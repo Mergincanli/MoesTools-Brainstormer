@@ -1631,9 +1631,9 @@ function checkSpice(ctx, add) {
       if (r.kind === 'category') return r.id === x.pattern.category
       return r.kind === 'passengers' && brings(data, { pattern: x.a.pattern, variant: y.id }, l)
     })
-    const serving = why.length ? fitting.filter(y => why.some(g => variantMeets(y, g))) : fitting
-    const lowest = Math.min(...serving.map(y => y.min_spice))
-    const ok = (neededPatterns.has(x.a.pattern) || why.length > 0) && !serving.some(y => y.min_spice <= card.spice) && v.min_spice === lowest
+    // One need is enough: seats that only this variant brings are not met by another variant that serves a second role.
+    const leastOf = serving => serving.length > 0 && v.min_spice === Math.min(...serving.map(y => y.min_spice))
+    const ok = why.length ? why.some(g => leastOf(fitting.filter(y => variantMeets(y, g)))) : neededPatterns.has(x.a.pattern) && leastOf(fitting)
     if (!ok) add('S6', `${x.at}/variant`, `variant '${v.id}' starts at spice ${v.min_spice}, above the card's ${card.spice}`)
   }
 }

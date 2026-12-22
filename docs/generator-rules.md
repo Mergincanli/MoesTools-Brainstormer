@@ -468,7 +468,7 @@ Locks:
 - **A locked part keeps the hard rules.** Counts, repeats, the family's damage types, traits and targets, the base's handling, the solo fallback and trait exclusions hold for locked parts as for rolled ones. A lock that breaks one is refused at once. One exception: a locked weapon's range outside its family's list is accepted when a pattern on the card sets that range.
 - **Locks that exclude each other** (one ability twice, one role twice, respawn with a wreck) are refused at once, with that reason.
 - **A lock that needs a pattern gets one.** An adaptive weapon, conditional weapons, a resource, a second form, passenger seats, and a pattern that a locked ability implies: the generator picks a signature or an extra that brings what the lock needs, above the spice gate when nothing within it does. When no pattern can, the request is refused.
-- **Nothing left within the gate.** A lock can rule out every value within the spice gate for a part that has no lock. That part then takes the least rare value that fits (G5, S6).
+- **Nothing left within the gate.** A lock can rule out every value within the spice gate for a part that has no lock. That part then takes the least rare value that fits (G5, S6). But a part that is rolled freely can also take the place in which a lock could be served from within the gate. So a card whose own abilities stand above the gate, and would not without the locks, is rolled again, up to 20 times. The first card without such an ability is taken; when there is none, the card with the fewest.
 - **The needs of a locked signature** count as chosen by you, not as the generator's own roll. So a pattern it implies or requires may stand above the spice gate.
 - **Seats follow the crew.** A lock on a weapon or an ability does not hold its seat, and a lock on the body does not hold the number of bodies. The key budget of a seat (K-c) is judged once the crew is known. A body-aim weapon stays on the driver's seat, so a crew that would put it on another seat is not offered.
 - **No secondary weapon, by a lock,** means no crew with a gunner.
@@ -508,4 +508,5 @@ Weights and flags:
 1. The rules as data (P1), the key count (P2) and the card schema line (P4).
 2. Done on 13 November 2026: the module in `src/core/`, the command that rolls cards (`npm run roll`), the cross-check with the separate checker (`npm run cross-check`) and a first page of sample cards ([docs/cards.md](cards.md)), which Mustafa sees before the review passes.
 3. Done on 22 December 2026, after his answers: the card property for K2 A, the list of patterns that are one mechanic under two names (it can name variants), and the wider data version (DV A); and rule T-c, a line fits its card.
-4. Then the two review passes and their fixes.
+4. Done on 22 December 2026: the two review passes ([research/generator/review.md](../research/generator/review.md)) and their fixes.
+5. Next, after batch R4 and the rule-fix round (the plan's step 4): these rules are brought up to date with R4's patterns. The lines and questions kept for it are at the end of the review record.

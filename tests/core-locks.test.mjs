@@ -88,6 +88,42 @@ describe('a lock that needs a pattern gets one, also above the spice gate', () =
     for (const c of rollAll('seats', 5, i => ({ spice: spice(i), inputs: VEHICLE, locks: { crew } }))) assert.deepEqual(c.parts.crew.passengers, crew.passengers)
   })
 
+  it('a part rolled freely does not push what a lock needs above the spice gate', () => {
+    // Before, a free signature or extra took the last key on these seeds, and the locked role got an ability from spice 2 or 3.
+    const locks = {
+      body: { plan: 'box-carrier' }, roles: { primary: 'assault', secondary: ['support', 'anti-air'] }, armour: { class: 'medium', models: ['self-repair'] },
+      primary: weapon('rockets', 'explosive', 'free-aim', 'projectile', 'medium', { traits: ['damage-over-time'] }),
+      secondary: weapon('autocannon', 'kinetic', 'free-aim', 'projectile', 'medium', { can_target: ALL, seat: 'gunner' }),
+    }
+    const roles = (primary, ...secondary) => ({ roles: { primary, secondary } })
+    const REQUESTS = [
+      { seed: 't6-3238-locked', inputs: { class: 'hover', role: 'assault' }, locks },
+      { seed: 't6-12936-locked', inputs: { class: 'vehicle', tier: 't2' }, locks: roles('scout', 'support', 'anti-air') },
+      { seed: 't6-13933-locked', inputs: { tier: 't2', role: 'scout' }, locks: roles('scout', 'support') },
+      { seed: 't6-15602-locked', inputs: { class: 'infantry' }, locks: roles('assault', 'logistics') },
+      ...Array.from({ length: 8 }, (_, i) => ({ seed: `gate-${i}`, inputs: { class: 'hover', role: 'assault' }, locks })),
+    ]
+    for (const c of rollAll('gate', REQUESTS.length, i => ({ spice: 1, ...REQUESTS[i] }))) {
+      const above = [c.parts.signature, ...c.parts.abilities].filter(a => data.patterns.find(p => p.id === a.pattern).variants.find(v => v.id === a.variant).min_spice > 1)
+      assert.deepEqual(above, [], c.seed)
+    }
+  })
+
+  it('an ability above the gate that the card has without the locks stays: a lock on its own value changes nothing (T2)', () => {
+    const REQUESTS = [
+      [{ seed: 'late-infiltrator50', inputs: { role: 'infiltrator', tier: 't3', class: 'vehicle' } }, 'crew-kill-blast', c => [{ speed: c.parts.mobility.speed }, { armour: c.parts.armour }]],
+      [{ seed: 'late-infiltrator59', inputs: { role: 'infiltrator', tier: 't3', class: 'hover' } }, 'crew-kill-blast', c => [{ speed: c.parts.mobility.speed }, { armour: c.parts.armour }]],
+      // The seats need this variant, whatever other variant of the pattern serves the second role.
+      [{ seed: 't6-6701-locked', inputs: { tier: 't2', role: 'transport' } }, 'disguised-carrier', c => [{ roles: c.parts.roles }]],
+    ]
+    for (const [q, variant, locksOf] of REQUESTS) {
+      const [free] = rollAll('free', 1, () => ({ spice: 1, ...q }))
+      assert.equal(free.parts.signature.variant, variant, 'opens above spice 1, for the role you chose')
+      const locks = locksOf(free)
+      for (const c of rollAll('own-value', locks.length, i => ({ spice: 1, ...q, locks: locks[i] }))) assert.deepEqual(c.parts, free.parts)
+    }
+  })
+
   it("a locked signature's needs count as chosen by you", () => {
     for (const c of rollAll('tunnel', 5, i => ({ spice: spice(i), inputs: { class: 'vehicle', tier: 't3', flavour: 'allied' }, locks: { signature: ability('carry-passengers', 'tunnel-carrier', 'passive') } }))) assert.ok(patternsOf(c).includes('burrow'), c.seed)
     rollAll('guardian', 5, i => ({ spice: spice(i), inputs: { class: 'vehicle', tier: 't3' }, locks: { signature: ability('become-invulnerable', 'linked-guardian', 'ultimate', 'per-life') } }))
