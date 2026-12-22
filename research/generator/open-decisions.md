@@ -15,12 +15,18 @@ Done on 22 December 2026, on branch `claude/project-thread-8av437`, which starts
 
 - His five answers below are built in, one commit each, with his approval in the commit message.
 - Two faults with locked extra abilities, found while the answers were built in, are fixed (rule sheet, section 18, "Settled about locks").
+- Pull request #10. The checks pass on Windows and Linux.
+- The cross-check over every combination of inputs (`t4`, in four parts: `node scripts/cross-check.mjs t4 --seeds 20 --shard 0/4 --out <file>`, then `1/4`, `2/4` and `3/4`), before the review fixes and again after them: each time 190,400 rolls and 187,200 cards, none with a problem.
+- Two review passes and their fixes: [review.md](review.md).
 
-His order for what comes next (22 December 2026): a draft pull request, so that the checks run on Windows and Linux; the cross-check over every combination of inputs (`t4`, 190,400 rolls, in four parts: `node scripts/cross-check.mjs t4 --seeds 20 --shard 0/4 --out <file>`, then `1/4`, `2/4` and `3/4`); two review passes and their fixes, then `t4` again if the generator changed; a report; and the merge to `main`, which he approved. Batch R4 does not start before he says so. [docs/handoff.md](../../docs/handoff.md) has the state of each.
+He approved the merge to `main`. Batch R4 does not start before he says so.
+
+No decision is open. The questions kept for step 4 are at the end of [review.md](review.md).
 
 Kept for step 4 (the rule-fix round), from the builder's and the checker's notes:
 
-- 208 of the 2,713 pattern lines a card can show name a real game or unit. Since rule T-c, 80 of them are shown without the bracket that holds the name; for the other 128 a card takes another line or a neutral sentence. Rewording those makes the cards read better.
+- 227 of the 2,713 pattern lines a card can show name a real game or unit (208 by the lists of names, the others in short form). 82 of them are shown without the bracket that holds the name; for the other 145 a card takes another line or a neutral sentence. Rewording those makes the cards read better.
+- The lines and questions the review passes left for it: the end of [review.md](review.md).
 - Four matchup reasons start with the research marker "Reasoned:".
 - The rule that body-aim weapons sit on the driver's seat is only prose in the aim-models word list.
 - A card has no text for what an extra ability does; the sample page reads it from the pattern.
@@ -121,7 +127,9 @@ And one new rule in the rule sheet, T-c: "A pattern's line goes on a card only w
 | Rules as data, text templates and name words | 1 to 1.5 | 0.74 |
 | Separate card checker | 1.5 to 2.5 (with the big roll tests) | 1.73 |
 | Module: four build jobs and two fix rounds | 5.5 to 8 | 5.15 |
-| Review in two passes and fixes | 2 to 3 | not started |
-| Agents together | | 11.43 |
+| Review in two passes and fixes | 2 to 3 | about 1.7 to 3.5 (see below) |
+| Agents together | | about 13 to 15 |
+
+The review's figure is an estimate. For its five agents only the harness's own count is known: 1.28 million (three reviewers 0.85, two fixers 0.43). For the earlier agents the new tokens were 1.3 to 2.7 times that count.
 
 The session's own work (estimate 3 to 5 million) is not in this table: its tokens are not measured by these records.
