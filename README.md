@@ -49,7 +49,7 @@ You need Node.js 22.18 or newer; `npm install` refuses older versions. Install o
 | `npm run format:check` | Lists JSON files that are not in the house style, without changing them. |
 | `npm run docs` | Rebuilds the generated pages in `docs/` (samples, vocabularies, fields) from the JSON. |
 | `npm run docs:check` | Fails if a generated page is out of date. |
-| `npm run manifest` | Rewrites `data/manifest.json`, the content hash of the word lists, the patterns and the generator's rules that every rolled card records. Run it after any change to those. `npm run manifest:check` fails when it is out of date. |
+| `npm run manifest` | Rewrites `data/manifest.json`, the content hash of the data the generator reads: the word lists, the patterns, the generator's rules, the pattern registry and the real names it checks against (from `data/units/` and `data/games.json`). Every rolled card records it. Run it after any change to those. `npm run manifest:check` fails when it is out of date. |
 | `npm run check:generator` | Checks the generator's data files (`data/generator/`) against their schema, the ids they name and the rule sheet's counts. |
 | `node scripts/check-cards.mjs <card.json>` | Checks rolled concept cards against the generator's rule sheet ([docs/generator-rules.md](docs/generator-rules.md)): a checker written apart from the generator, from the same rules. |
 | `npm run roll -- --seed <text>` | Rolls a concept card and prints it as text. Steer it with `--class`, `--tier`, `--flavour`, `--role`, `--spice <1 to 5>` and `--lock <part>=<value>`; `--count <n>` rolls several, `--json` prints the card objects, `--out <file>` saves them. The same seed and inputs always give the same card on the same data. |

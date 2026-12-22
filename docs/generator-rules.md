@@ -65,7 +65,7 @@ General rules for every step:
 - **G5** A part that your inputs or locks need is set, not rolled: hard rules (G1) apply, rarity does not. That covers a part you chose, a part that a pattern you chose implies or requires, and the tool that a role you chose needs (G13). When several parts would meet the need, the generator picks among them by the spice odds, and uses a part above the spice gate only when nothing at the gate fits. So spice never makes a combination you asked for unavailable (question SP). What the generator rolls on its own never goes above the gate: a pattern whose implied or required parts are above it is not offered, and a role is rolled only if the card can hold it at its spice (G14). From: I1 by analogy, P2.3 (spice 1 offers only common parts); NEW. In: R.
 - **G6** A flavour's avoided parts stay out below spice 3 even when a pattern implies them; such a pattern is then not offered. From: WL faction-flavours.avoided_until_spice; extension NEW. In: R.
 - **G7** A rolled card that breaks any rule of this sheet is rolled again, on the next attempt's dice (stream = seed + step + attempt). Locked parts never change. After 200 attempts the generator reports the inputs as unavailable for that seed. A lock never moves another part's dice, but it can change which attempt passes the rules, so a part that the locked value rules out can come out differently. From: P2.3 ("a card that breaks a rule is rerolled"); 200 NEW. In: R.
-- **G8** Every card records the data version it was rolled on; a card rolled before a data change is not rebuilt by its seed afterwards. From: plan change of 12 November (2.2), CS. In: code.
+- **G8** Every card records the data version it was rolled on. It covers all the data the generator reads: the word lists, the patterns, the generator files, the pattern registry and the real names it checks against (Mustafa, 22 December 2026, answer DV A). A card rolled before a data change is not rebuilt by its seed afterwards. From: plan change of 12 November (2.2), CS. In: code.
 - **G9** A term with no `rarity` counts as common: roles, sizes, speeds, armour classes, damage types, deliveries, ranges, targets, weapon traits, sight, nature, availability (except AV), resources, cooldowns, hooks. From: NEW. In: R.
 - **G10** Handling is always the mobility's `default_handling` (the handling list's rarities are not used in step 3b). From: FR mobility.handling; NEW for cards. In: R.
 - **G11** Range is the family's `default_range`; a range that a pattern implies or requires replaces it. From: WL default_range, PG implies and requires. In: WL, PG.
@@ -327,7 +327,7 @@ Templates are NEW and live in X; word banks in N. Every line taken from a patter
   - that a rolled card has a variant (A2), and its handling, ranges and mounts (G10 to G12);
   - the matchup lists (N4, M4) and the balance scores and cost band (B1 to B3);
   - the name check and the text check (T-a, T-b).
-- **P4 One line in `schemas/concept-card.schema.json`:** `generator.data_version` from "Content hash of the vocabularies and patterns used" to "Content hash of the vocabularies, patterns and generator rules used". Without it, a rule change would not change the data version (G8). `data/manifest.json` is already in the approved plan. Only if you answer K2 with A: one new optional property on the card's signature, `primary_fire` (true or false), described as "True when this ability is the card's primary weapon and is fired with primary fire: it then uses no key. Only the signature may set it, and only on a card that has a primary weapon. Left out means false." (the wording Mustafa approved on 22 December 2026). The validator refuses it on an extra ability and on a card without a primary weapon.
+- **P4 One line in `schemas/concept-card.schema.json`:** `generator.data_version` from "Content hash of the vocabularies and patterns used" to "Content hash of the vocabularies, patterns and generator rules used". Without it, a rule change would not change the data version (G8). On 22 December 2026 Mustafa approved the wider wording (DV A): "Content hash of the data the generator reads: the vocabularies, patterns, generator rules, pattern registry and the real names it checks against". `data/manifest.json` is already in the approved plan. Only if you answer K2 with A: one new optional property on the card's signature, `primary_fire` (true or false), described as "True when this ability is the card's primary weapon and is fired with primary fire: it then uses no key. Only the signature may set it, and only on a card that has a primary weapon. Left out means false." (the wording Mustafa approved on 22 December 2026). The validator refuses it on an extra ability and on a card without a primary weapon.
 
 ## 14. Problems found in the data
 
@@ -440,6 +440,11 @@ The checker of P3 is written from this sheet alone, apart from the module. Writi
 - **Body-aim weapons** sit on the driver's seat only. The validator asks for this; the aim-models word list says it only in prose (a data problem for step 4).
 - **Not on a card today:** what an extra ability does. The card schema has an effect text for the signature only. The sample page reads each extra's summary from the patterns instead.
 
+**Settled when the data version was widened** (22 December 2026, DV A).
+
+- **Real names, not whole units.** From the researched units and games only the names count: unit names, weapon names, factions, titles and franchises. A corrected fact about a unit keeps the data version; a new unit changes it.
+- **Not covered:** the kinds of typed links. They stand in the schemas, so they are field rules and not data.
+
 **Settled when the double patterns were listed** (22 December 2026).
 
 - **Whole pairs only.** The list keeps two abilities apart; it takes neither off the cards. With the first one on a card, the other is not offered. A lock on both is refused.
@@ -457,5 +462,5 @@ The checker of P3 is written from this sheet alone, apart from the module. Writi
 
 1. The rules as data (P1), the key count (P2) and the card schema line (P4).
 2. Done on 13 November 2026: the module in `src/core/`, the command that rolls cards (`npm run roll`), the cross-check with the separate checker (`npm run cross-check`) and a first page of sample cards ([docs/cards.md](cards.md)), which Mustafa sees before the review passes.
-3. Done on 22 December 2026: the card property for K2 A, and the list of patterns that are one mechanic under two names, which can name variants. Waiting to be built in: whether the data version also covers the real names and the pattern registry.
+3. Done on 22 December 2026, after his answers: the card property for K2 A, the list of patterns that are one mechanic under two names (it can name variants), and the wider data version (DV A).
 4. Then the two review passes and their fixes.

@@ -1,8 +1,8 @@
 {
-  "description": "The data version a rolled card records (generator.data_version, rule G8): a content hash of the word lists, the patterns and the generator files. Written by npm run manifest; checked by npm run manifest:check.",
-  "algorithm": "sha256 over data/vocab, data/patterns, data/generator: each file's parsed-and-reserialised JSON, by folder in name order (scripts/lib/generator-data.mjs)",
-  "data_version": "1027b3087620423a1e111fc7df065ce392aacd379fcfb52184479811a90bbfd8",
-  "folders": {
+  "description": "The data version a rolled card records (generator.data_version, rule G8): a content hash of the data the generator reads: the word lists, the patterns, the generator files, the pattern registry and the real names it checks against. Written by npm run manifest; checked by npm run manifest:check.",
+  "algorithm": "sha256 over data/vocab, data/patterns, data/generator, data/pattern-registry.json and the real names in data/units and data/games.json: parsed-and-reserialised JSON, each folder's files in name order (scripts/lib/generator-data.mjs)",
+  "data_version": "7fbdada01d277be7d53d077d5dc4654bde2ca241e361e60168056dabfd356b3c",
+  "parts": {
     "data/vocab": {
       "files": 39,
       "sha256": "373d4b376efdad9cd1ce7b59587f80721ba9ce67c4709546e547c8cd040a3bba"
@@ -14,6 +14,13 @@
     "data/generator": {
       "files": 3,
       "sha256": "fec42a635b01faed8d7a2be48634b0a066e1d87422ba88c8e7467ba76827c847"
+    },
+    "data/pattern-registry.json": {
+      "sha256": "b20f7baf3d25c74d0719eec3365da3424432354e337c712697bbcb3656339593"
+    },
+    "real names": {
+      "names": 307,
+      "sha256": "8b7feb381ea3a382d60415ca5bf84b6c40d6bfa22b543a7db7b1000d4cd4cc1e"
     }
   }
 }

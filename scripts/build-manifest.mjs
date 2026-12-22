@@ -1,5 +1,6 @@
-// Writes data/manifest.json: the data version every rolled card records (rule G8), a content hash of the word lists
-// (data/vocab), the patterns (data/patterns) and the generator files (data/generator), with each folder's own hash.
+// Writes data/manifest.json: the data version every rolled card records (rule G8), a content hash of the data the
+// generator reads: the word lists (data/vocab), the patterns (data/patterns), the generator files (data/generator), the
+// pattern registry and the real names it checks against (from data/units and data/games.json), with each part's own hash.
 // How the hash is made: dataVersionOf in scripts/lib/generator-data.mjs. A card rolled before a data change is not
 // rebuilt by its seed afterwards; the data version on the card says which data it was rolled on.
 //
@@ -10,19 +11,19 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { formatText } from './format-json.mjs'
-import { HASHED_FOLDERS, REPO_ROOT, dataVersionOf } from './lib/generator-data.mjs'
+import { HASHED_FOLDERS, REAL_NAMES_FROM, REGISTRY, REPO_ROOT, dataVersionOf } from './lib/generator-data.mjs'
 
 export const MANIFEST = 'data/manifest.json'
 
 /** The manifest's content for the data under root. */
 export function manifestOf(root = REPO_ROOT) {
-  const { data_version, folders } = dataVersionOf(root)
+  const { data_version, parts } = dataVersionOf(root)
   return {
     description:
-      'The data version a rolled card records (generator.data_version, rule G8): a content hash of the word lists, the patterns and the generator files. Written by npm run manifest; checked by npm run manifest:check.',
-    algorithm: `sha256 over ${HASHED_FOLDERS.join(', ')}: each file's parsed-and-reserialised JSON, by folder in name order (scripts/lib/generator-data.mjs)`,
+      'The data version a rolled card records (generator.data_version, rule G8): a content hash of the data the generator reads: the word lists, the patterns, the generator files, the pattern registry and the real names it checks against. Written by npm run manifest; checked by npm run manifest:check.',
+    algorithm: `sha256 over ${[...HASHED_FOLDERS, REGISTRY].join(', ')} and the real names in ${REAL_NAMES_FROM.join(' and ')}: parsed-and-reserialised JSON, each folder's files in name order (scripts/lib/generator-data.mjs)`,
     data_version,
-    folders,
+    parts,
   }
 }
 

@@ -71,6 +71,8 @@ All but 3 of the pairs hold between variants, not whole patterns. The approved s
 
 ### DV: what the data version covers
 
+**Mustafa, 22 December 2026: "A, approved with the line as written". Built in.**
+
 The name check reads the real names (units, games) and the pattern registry, which the data version does not cover today.
 
 - A (recommended): the data version also covers them. The line in `schemas/concept-card.schema.json` would read: "Content hash of the data the generator reads: the vocabularies, patterns, generator rules, pattern registry and the real names it checks against (data/manifest.json)."

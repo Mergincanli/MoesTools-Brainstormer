@@ -8,7 +8,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { after, describe, it } from 'node:test'
 import { manifestOf } from '../scripts/build-manifest.mjs'
-import { dataVersionOf, HASHED_FOLDERS, loadGeneratorData, REPO_ROOT } from '../scripts/lib/generator-data.mjs'
+import { dataVersionOf, HASHED_FOLDERS, loadGeneratorData, REAL_NAMES_FROM, REGISTRY, REPO_ROOT } from '../scripts/lib/generator-data.mjs'
 import { indexOf } from '../src/core/data.ts'
 import { LOCKABLE } from '../src/core/draft.ts'
 import { countKeys } from '../src/core/keys.ts'
@@ -17,15 +17,15 @@ const BUILD = path.join(REPO_ROOT, 'scripts/build-manifest.mjs')
 const tmpDirs = []
 after(() => { for (const d of tmpDirs) fs.rmSync(d, { recursive: true, force: true }) })
 
-/** A copy of the hashed folders; `rewrite` may change each file's text on the way. */
+/** A copy of what the data version is made from; `rewrite` may change each file's text on the way. */
 function copyData(rewrite = (name, text) => text) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'unit-forge-core-'))
   tmpDirs.push(dir)
-  for (const folder of HASHED_FOLDERS) {
-    fs.mkdirSync(path.join(dir, folder), { recursive: true })
-    for (const f of fs.readdirSync(path.join(REPO_ROOT, folder))) {
-      const text = fs.readFileSync(path.join(REPO_ROOT, folder, f), 'utf8')
-      fs.writeFileSync(path.join(dir, folder, f), rewrite(`${folder}/${f}`, text))
+  for (const part of [...HASHED_FOLDERS, REGISTRY, ...REAL_NAMES_FROM]) {
+    const files = part.endsWith('.json') ? [part] : fs.readdirSync(path.join(REPO_ROOT, part)).map(f => `${part}/${f}`)
+    for (const f of files) {
+      fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true })
+      fs.writeFileSync(path.join(dir, f), rewrite(f, fs.readFileSync(path.join(REPO_ROOT, f), 'utf8')))
     }
   }
   return dir
@@ -45,19 +45,40 @@ describe('G8: the data version', () => {
     assert.deepEqual(dataVersionOf(crlf), dataVersionOf(REPO_ROOT))
   })
 
-  it('a change to the data changes it, and the hash of that folder only', () => {
-    const changed = copyData((name, text) => {
-      if (name !== 'data/generator/rules.json') return text
+  const now = dataVersionOf(REPO_ROOT)
+  /** The parts whose hash differs when one file is changed, and the data version then. */
+  const after1 = (file, change) => {
+    const v = dataVersionOf(copyData((name, text) => {
+      if (name !== file) return text
       const d = JSON.parse(text)
-      d.attempts += 1
+      change(d)
       return JSON.stringify(d, null, 2)
-    })
-    const a = dataVersionOf(REPO_ROOT)
-    const b = dataVersionOf(changed)
-    assert.notEqual(b.data_version, a.data_version)
-    assert.notEqual(b.folders['data/generator'].sha256, a.folders['data/generator'].sha256)
-    assert.equal(b.folders['data/vocab'].sha256, a.folders['data/vocab'].sha256)
-    assert.equal(b.folders['data/patterns'].sha256, a.folders['data/patterns'].sha256)
+    }))
+    return { version: v.data_version, parts: Object.keys(v.parts).filter(k => v.parts[k].sha256 !== now.parts[k].sha256) }
+  }
+
+  it('it is made of the word lists, the patterns, the generator files, the registry and the real names (DV A)', () => {
+    assert.deepEqual(Object.keys(now.parts), ['data/vocab', 'data/patterns', 'data/generator', 'data/pattern-registry.json', 'real names'])
+  })
+
+  it('a change to a part changes it, and the hash of that part only', () => {
+    const cases = [
+      ['data/generator/rules.json', d => { d.attempts += 1 }, 'data/generator'],
+      ['data/pattern-registry.json', d => { d.patterns[0].category = 'other' }, 'data/pattern-registry.json'],
+      ['data/units/ra3.json', d => { d.units[0].name += ' II' }, 'real names'],
+      ['data/units/ra3.json', d => { d.units.find(u => u.armament?.length).armament[0].name = 'New gun' }, 'real names'],
+      ['data/games.json', d => { d.games[0].factions[0].name += ' II' }, 'real names'],
+    ]
+    for (const [file, change, part] of cases) {
+      const r = after1(file, change)
+      assert.deepEqual(r.parts, [part], file)
+      assert.notEqual(r.version, now.data_version, file)
+    }
+  })
+
+  it("a change to a researched unit's facts, not its names, keeps it", () => {
+    const r = after1('data/units/ra3.json', d => { d.units[0].summary = 'Another summary.' })
+    assert.deepEqual(r, { version: now.data_version, parts: [] })
   })
 
   it('the manifest check passes on the repository and fails on stale data', () => {
