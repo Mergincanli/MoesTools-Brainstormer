@@ -13,13 +13,15 @@
 //    checked by the schema; this adds patterns, variants, links and map keys).
 // 3. Cross-checks against the data and the sheet: sets that must equal a word list, the sheet's own counts
 //    (hard-control list 58 = 47 stun + 11 latch, 849 working names, 3,016 signature names, 110 bank words), the
-//    pattern points table of section 10 and the example card's scores.
+//    pattern points table of section 10 and the example card's scores. The Soviet, Allied and Empire words stand in the
+//    order of section 11; a sheet without those lists fails.
 // 4. Texts: every template's card fields exist in the card schema, every placeholder has a fill, every derived link
 //    kind has a sentence, no card sentence shares a run of six words with any pattern's text, and none names a real
 //    game, faction, unit, example name, franchise, title short form or the word wiki (the T-b check). Every unit word
 //    (T-c) has links that exist and is a word the patterns use.
 // 5. Coverage: every rule code of sections 2 to 11 of the sheet is in coverage.json; every place it names exists;
-//    every code the sheet places in R, N or X has a place in the files.
+//    every code the sheet places in R, N or X has a place in the files. A sheet without those sections, or without any
+//    rule code in one of them, fails.
 import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
@@ -28,6 +30,12 @@ import { fileURLToPath } from 'node:url'
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const args = process.argv.slice(2)
 const opt = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined }
+for (const [i, a] of args.entries()) {
+  if (!a.startsWith('--') || (['--coverage', '--sheet', '--bank'].includes(a) && args[i + 1] && !args[i + 1].startsWith('--'))) continue
+  console.log('ERROR', `the option ${a} is unknown or has no file after it`)
+  console.log('FAILED: 1 error(s)')
+  process.exit(1)
+}
 const positional = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--')))
 const REPO = path.resolve(HERE, '..')
 const ROOT = path.resolve(positional[0] || REPO)
@@ -73,7 +81,8 @@ for (const needle of [
   "new Ajv2020({ allErrors: true, strict: true, strictRequired: false })", 'addFormats(ajv)', "keyword: 'x-vocab'",
   "keyword: 'x-ref-kinds'", "keyword: 'x-provenance'", "keyword: 'x-required-unless'", "keyword: 'x-required-when'",
 ]) if (!validateSrc.includes(needle)) err(`validate.mjs no longer contains ${needle}: update this check's Ajv setup to match`)
-const require = createRequire(path.join(ROOT, 'package.json'))
+// this repository's packages: a copy of the data has none of its own
+const require = createRequire(path.join(REPO, 'package.json'))
 const ajvMod = require('ajv/dist/2020.js'), fmtMod = require('ajv-formats')
 const Ajv2020 = ajvMod.default || ajvMod, addFormats = fmtMod.default || fmtMod
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false })
@@ -300,7 +309,8 @@ for (const [key, list] of Object.entries(SHEET_POINTS)) for (const id of list) {
 }
 if (pointRows !== patterns.length) err(`rules points: the sheet's table has ${pointRows} patterns, the data ${patterns.length}`)
 else say(`rules points: the formula (with the 4 stored values winning) gives the sheet's table for all ${pointRows} patterns`)
-// the sheet's check: the example card (Rime Burr, T1) has power 4, complexity 4, cost 4 (low)
+// the sheet's check: the example card (Rime Burr, T1) has power 4, complexity 3, cost 4 (low). Its signature is its
+// primary weapon, fired with primary fire, so it is not a key (K2).
 function partPoints(score, card) {
   const pp = PT.parts, A = card.parts.armament
   const weapons = [A.primary, A.secondary, ...A.conditional.map(c => c.weapon)].filter(Boolean)
@@ -314,7 +324,8 @@ function scores(card) {
   const abilities = [card.parts.signature, ...card.parts.abilities]
   const pts = abilities.map(a => { const x = patternPoints(P[a.pattern]); return a.kind === 'ultimate' ? { ...x, power: Math.min(PT.pattern.max, x.power + PT.pattern.ultimate_bonus) } : x })
   const clamp = (v, s) => Math.max(s.min, Math.min(s.max, v))
-  const keys = abilities.filter(a => usesKey(a.kind)).length + (card.parts.armament.secondary ? 1 : 0)
+  const fired = a => a === card.parts.signature && a.primary_fire === true && !!card.parts.armament.primary
+  const keys = abilities.filter(a => usesKey(a.kind) && !fired(a)).length + (card.parts.armament.secondary ? 1 : 0)
   const seats = (terms['crew-models'][card.parts.crew.model].seats || []).filter(s => R.defaults.seats.operating.includes(s)).length
   const power = clamp(pts.reduce((s, x) => s + x.power - PT.power.ability_minus, 0) + partPoints('power', card), PT.power)
   const complexity = clamp(pts.reduce((s, x) => s + x.complexity - PT.complexity.ability_minus, 0) + keys * PT.complexity.per_key + seats * PT.complexity.per_operating_seat +
@@ -325,8 +336,8 @@ function scores(card) {
 }
 const example = rd('docs/examples/concept-card.example.json')
 const ex = scores(example)
-if (ex.power !== 4 || ex.complexity !== 4 || ex.cost !== 4 || ex.band !== 'low') err(`rules points on the example card: power ${ex.power}, complexity ${ex.complexity}, cost ${ex.cost} (${ex.band}); the sheet says 4, 4, 4 (low)`)
-else say(`rules points on the example card ${example.text.name}: power ${ex.power}, complexity ${ex.complexity}, cost ${ex.cost} (${ex.band}), as the sheet's check says (the card itself says power ${example.balance.power}, complexity ${example.balance.complexity}, ${example.balance.cost_band})`)
+if (ex.power !== 4 || ex.complexity !== 3 || ex.cost !== 4 || ex.band !== 'low' || ex.keys !== 1) err(`rules points on the example card: power ${ex.power}, complexity ${ex.complexity}, cost ${ex.cost} (${ex.band}), ${ex.keys} key(s); the sheet says 4, 3, 4 (low), 1 key`)
+else say(`rules points on the example card ${example.text.name}: power ${ex.power}, complexity ${ex.complexity}, cost ${ex.cost} (${ex.band}), ${ex.keys} key, as the sheet's check says (the card itself says power ${example.balance.power}, complexity ${example.balance.complexity}, ${example.balance.cost_band})`)
 // layout and controls
 if (!eqSet(Object.keys(X.templates.controls.actions), Object.keys(R.layout))) err(`texts templates.controls.actions vs rules layout: ${diff(Object.keys(X.templates.controls.actions), Object.keys(R.layout))}`)
 
@@ -354,10 +365,19 @@ same(N.empire.words.first, B.empire.first, 'empire first'); same(N.empire.words.
 for (const c of Object.keys(B.signature_nouns)) same(N.signature_nouns[c] || [], B.signature_nouns[c], `signature nouns ${c}`)
 // the order of each list as section 11 of the sheet writes it
 const sheetText = fs.readFileSync(SHEET, 'utf8')
-const sheetList = label => { const m = sheetText.match(new RegExp(`\\*\\*${label}\\*\\* \\([^)]*\\): ([^;\\n]+)`)); return m ? m[1].replace(/\.$/, '').split(', ') : null }
-const sovietSheet = sheetList('Soviet'), alliedSheet = sheetList('Allied')
-if (sovietSheet && sovietSheet.join(',') !== N.soviet.words.noun.join(',')) err(`names soviet nouns: not in the sheet's order (${sovietSheet.join(', ')})`)
-if (alliedSheet && alliedSheet.join(',') !== N.allied.words.word.join(',')) err(`names allied words: not in the sheet's order (${alliedSheet.join(', ')})`)
+const sheetList = (label, first) => {
+  const line = sheetText.match(new RegExp(`\\*\\*${label}\\*\\* \\([^)]*\\): ([^\\n]+)`))?.[1]
+  const part = line?.replace(/\.$/, '').split('; ').find(s => s.startsWith(first))
+  return part ? part.slice(first.length).split(', ') : null
+}
+for (const [what, list, label, first] of [
+  ['soviet nouns', N.soviet.words.noun, 'Soviet', ''], ['soviet numbers', N.soviet.words.number, 'Soviet', 'numbers '], ['allied words', N.allied.words.word, 'Allied', ''],
+  ['empire first', N.empire.words.first, 'Empire', 'first '], ['empire second', N.empire.words.second, 'Empire', 'second '],
+]) {
+  const inSheet = sheetList(label, first)
+  if (!inSheet) err(`names ${what}: section 11 of the sheet has no list '**${label}** (...): ${first}...', so the order can't be checked`)
+  else if (inSheet.join(',') !== list.join(',')) err(`names ${what}: not in the sheet's order (${inSheet.join(', ')})`)
+}
 const DROPPED = ['Halcyon', 'Daybreak', 'Sledge', 'Anvil', 'Badger', 'Lynx', 'Dusk', 'Bison', 'Corona', '88', 'C', 'K', 'Chisel', 'Rain', 'Crane', 'Dawn', 'Zone', 'Line', 'Lotus', 'Mercy', 'Ember', 'Blizzard', 'Ferry']
 const allWords = [...FLAVOURS.flatMap(f => Object.values(N[f].words).flat()), ...Object.values(N.signature_nouns).flat()].map(String)
 for (const w of DROPPED) if (allWords.includes(w)) err(`names: '${w}' was dropped from the banks (T-a)`)
@@ -485,8 +505,13 @@ if (fs.existsSync(COVERAGE)) {
   const pointer = (doc, ptr) => ptr.split('/').slice(1).map(s => s.replace(/~1/g, '/').replace(/~0/g, '~')).reduce((x, k) => (x !== undefined && x !== null && Object.hasOwn(Object(x), k)) ? x[k] : undefined, doc)
   // rule codes of sections 2 to 11: bold codes such as **G1**, **K-a What is a key:**, **T-a The name check**
   const sec = sheetText.split(/\n## /)
-  const inRange = sec.filter(s => /^(\d+)\./.test(s) && +s.match(/^(\d+)\./)[1] >= 2 && +s.match(/^(\d+)\./)[1] <= 11).join('\n')
-  const codes = [...new Set([...inRange.matchAll(/\*\*((?:G|S|A|HC|C|M|N|B)\d+|K-[a-g]|T-[ab])\b/g)].map(m => m[1]))]
+  const codes = []
+  for (let n = 2; n <= 11; n++) {
+    const text = sec.find(s => s.startsWith(`${n}. `)) ?? ''
+    const own = [...text.matchAll(/\*\*((?:G|S|A|HC|C|M|N|B)\d+|[KT]-[a-z])\b/g)].map(m => m[1])
+    if (!own.length) err(`coverage: the sheet has no section ${n} with rule codes in it (${path.relative(process.cwd(), SHEET)})`)
+    for (const c of own) if (!codes.includes(c)) codes.push(c)
+  }
   for (const c of codes) if (!cov[c]) err(`coverage: rule code ${c} of the sheet is missing`)
   let places = 0
   for (const [code, e] of Object.entries(cov)) {
