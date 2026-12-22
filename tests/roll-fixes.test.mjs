@@ -4,16 +4,18 @@
 // signature's word, the pitch's cut, and the readable card's extras and controls. And T-c: a line fits its card.
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
+import { loadCheckData, shownLine } from '../scripts/check-cards.mjs'
 import { loadGeneratorData } from '../scripts/lib/generator-data.mjs'
 import { renderCard } from '../scripts/lib/render-card.mjs'
 import { indexOf } from '../src/core/data.ts'
 import { userLineFor, withoutNamedBrackets } from '../src/core/fit.ts'
-import { realNameIn } from '../src/core/names.ts'
+import { realNameIn, realNameInLine } from '../src/core/names.ts'
 import { roll } from '../src/core/roll.ts'
 import { cutAtWord } from '../src/core/text.ts'
 
 const data = loadGeneratorData()
 const ix = indexOf(data)
+const check = loadCheckData()
 const pat = id => data.patterns.find(p => p.id === id)
 const cards = []
 for (let i = 0; i < 500; i++) {
@@ -45,7 +47,6 @@ describe('T-c: a line goes on a card only when it fits the card', () => {
     assert.equal(withoutNamedBrackets(ix, beam), 'Hold a beam or tool on one ally to restore its health; some versions overheat with use.')
     assert.equal(withoutNamedBrackets(ix, 'Two to four fliers (more at the top tier) spread out.'), 'Two to four fliers (more at the top tier) spread out.')
     const lines = patternLines().map(l => withoutNamedBrackets(ix, l))
-    assert.equal(lines.filter(l => realNameIn(ix, l) !== undefined).length, 128)
     assert.deepEqual(lines.filter(l => / [,.;:]|  |\(\s*\)/.test(l)), [], 'no gap is left behind')
   })
 
@@ -93,10 +94,32 @@ describe('T-c: a line goes on a card only when it fits the card', () => {
 })
 
 describe('the text check (T-b) as settled', () => {
-  it('208 of the 2,713 distinct pattern lines a card can show name a real thing', () => {
-    const lines = patternLines()
-    assert.equal(lines.length, 2713)
-    assert.equal(lines.filter(l => realNameIn(ix, l) !== undefined).length, 208)
+  // The separate checker (scripts/check-cards.mjs) has its own reading of the same rules. Both must read every pattern
+  // line a card can show alike; how many lines name a real thing changes with every new unit and pattern.
+  const lines = patternLines()
+  const { leaks } = check.textCheck
+  const apart = (a, b) => lines.filter(l => a(l) !== b(l)).map(l => `module ${a(l)}, checker ${b(l)}: ${l}`)
+
+  it('the module and the checker find a real name in the same lines: by the lists, and in short form', () => {
+    assert.ok(lines.length > 2000, `${lines.length} lines`)
+    assert.deepEqual(apart(l => realNameIn(ix, l) !== undefined, l => leaks(l, { listsOnly: true }).length > 0), [])
+    assert.deepEqual(apart(l => realNameInLine(ix, l) !== undefined, l => leaks(l).length > 0), [])
+    const named = lines.filter(l => realNameIn(ix, l) !== undefined), short = lines.filter(l => realNameInLine(ix, l) !== undefined)
+    assert.ok(named.length > 100, `${named.length} lines name a real thing`)
+    assert.deepEqual(named.filter(l => !short.includes(l)), [], 'the short form only adds lines')
+    assert.ok(short.length > named.length)
+  })
+
+  it('the module and the checker leave out the same bracketed parts', () => {
+    assert.deepEqual(apart(l => withoutNamedBrackets(ix, l), l => shownLine(check, l)), [])
+    assert.ok(lines.some(l => withoutNamedBrackets(ix, l) !== l))
+  })
+
+  it('a name no list holds is found by its capital in the middle of a sentence', () => {
+    const yamato = pat('fire-power-shot').generator.counters.find(r => r.why.includes('Yamato blast')).why
+    assert.equal(realNameIn(ix, yamato), undefined)
+    assert.equal(realNameInLine(ix, yamato), 'Yamato')
+    assert.equal(realNameInLine(ix, 'Press Q or hold Space; the EMP and the HUD stay on at T2.'), undefined)
   })
 
   it("the two lines of the second cross-check fail: an example game's short form, and a name after a colon", () => {
@@ -148,10 +171,12 @@ describe('the parts and text rulings', () => {
     assert.ok(space > 5, `${space} movement keys`)
   })
 
-  it('nature: the first entry whose condition holds; a creature-bodied walker is organic (seed t3-143)', () => {
-    const r = roll(data, { seed: 't3-143', spice: 5, inputs: { flavour: 'empire' } })
-    assert.ok(r.ok, r.reason)
-    if (r.card.parts.body.plan === 'beast' && ['walker', 'aircraft', 'infantry'].includes(r.card.parts.class)) assert.equal(r.card.parts.nature, 'organic')
+  it('nature: the first entry whose condition holds; a creature-bodied walker is organic', () => {
+    for (let i = 0; i < 3; i++) {
+      const r = roll(data, { seed: `beast-${i}`, spice: 5, inputs: { class: 'walker' }, locks: { body: { plan: 'beast' } } })
+      assert.ok(r.ok, r.reason)
+      assert.equal(r.card.parts.nature, 'organic')
+    }
     for (const c of cards) {
       const p = c.parts
       const first = data.rules.defaults.nature.find(e => {
@@ -182,12 +207,20 @@ describe('the parts and text rulings', () => {
   })
 
   it('N4: the conditional weapons count in counters, at the place of their adaptive weapon', () => {
-    const r = roll(data, { seed: 'n4-adaptive', spice: 5, inputs: { class: 'vehicle', tier: 't3' }, locks: { signature: { pattern: 'passenger-sets-weapon', variant: pat('passenger-sets-weapon').variants[0].id, kind: pat('passenger-sets-weapon').generator.kinds[0], cooldown: null } } })
-    assert.ok(r.ok, r.reason)
-    const strong = r.card.parts.armament.conditional.flatMap(c => data.vocab['damage-types'].terms.find(t => t.id === c.weapon.damage)?.strong_vs ?? [])
-    const refs = r.card.matchups.counters.map(x => x.ref)
-    const fromWeapons = refs.filter(x => strong.includes(x))
-    assert.ok(fromWeapons.length > 0 || refs.length === 5, `counters ${refs}, conditional damage links ${strong}`)
+    // No extra ability, so the list has room for the weapons' links after the signature's.
+    const sig = pat('passenger-sets-weapon'), max = data.rules.defaults.matchup_lists.max
+    const signature = { pattern: sig.id, variant: sig.variants[0].id, kind: sig.generator.kinds[0], cooldown: null }
+    let shown = 0
+    for (let i = 0; i < 6; i++) {
+      const r = roll(data, { seed: `n4-adaptive-${i}`, spice: 5, inputs: { class: 'vehicle', tier: 't1' }, locks: { signature, abilities: [] } })
+      assert.ok(r.ok, r.reason)
+      const { conditional, secondary } = r.card.parts.armament
+      const own = sig.generator.counters.map(x => x.ref)
+      const strong = [...conditional.map(c => c.weapon), secondary].flatMap(w => data.vocab['damage-types'].terms.find(t => t.id === w?.damage)?.strong_vs ?? [])
+      assert.deepEqual(r.card.matchups.counters.map(x => x.ref), [...new Set([...own, ...strong])].slice(0, max), r.card.seed)
+      if (own.length < max && conditional.some(c => data.vocab['damage-types'].terms.find(t => t.id === c.weapon.damage)?.strong_vs?.length)) shown++
+    }
+    assert.ok(shown >= 3, `${shown} cards show a conditional weapon's link`)
   })
 
   it("HC7: a second form's cryo, emp, psionic or magnetic weapon owes its escape line", () => {
@@ -236,10 +269,26 @@ describe('the parts and text rulings', () => {
     }
   })
 
-  it("HC4: a second form's weapon with a latch delivery owes the shake-off line (seed t3-9987)", () => {
-    const r = roll(data, { seed: 't3-9987', spice: 5, inputs: { tier: 't3', role: 'anti-armour' } })
-    assert.ok(r.ok, r.reason)
-    if ((r.card.parts.modes ?? []).some(m => m.armament?.some(w => w.delivery === 'attach'))) assert.ok(r.card.text.how_it_plays.as_target.includes(data.texts.escapes.latch))
+  it("HC4: a second form's weapon with a latch delivery owes the shake-off line", () => {
+    const sig = pat('transform'), v = sig.variants[0]
+    const signature = { pattern: sig.id, variant: v.id, kind: sig.generator.kinds[0], cooldown: 'short' }
+    const mine = { family: 'explosives', damage: 'explosive', mount: 'free-aim', delivery: 'attach', range: 'short', can_target: ['infantry', 'ground-vehicle', 'low-air', 'structure'], traits: [], seat: 'driver' }
+    const form = armament => [{ via: sig.id, class: 'walker', mobility: { base: 'legs-biped', handling: 'pivot', speed: 'medium' }, armament }]
+    const latch = data.texts.escapes.latch
+    let compared = 0
+    for (let i = 0; i < 12; i++) {
+      const make = armament => roll(data, { seed: `latch-${i}`, spice: 5, inputs: { class: 'vehicle', tier: 't3' }, locks: { signature, abilities: [], modes: form(armament) } })
+      const r = make([mine])
+      assert.ok(r.ok, r.reason)
+      assert.equal(r.card.parts.modes[0].armament[0].delivery, 'attach')
+      assert.ok(r.card.text.how_it_plays.as_target.includes(latch), r.card.seed)
+      // and it owes nothing without that weapon, unless another weapon of the card latches on
+      const without = make([])
+      if (!without.ok || [without.card.parts.armament.primary, without.card.parts.armament.secondary].some(w => w?.delivery === 'attach')) continue
+      compared++
+      assert.ok(!without.card.text.how_it_plays.as_target.includes(latch), without.card.seed)
+    }
+    assert.ok(compared >= 8, `${compared} compared`)
   })
 
   it("G5, G16: nothing above the spice gate on the generator's own roll; a gunner's crew only when the gunner can be armed within it (seed t3-5883)", () => {

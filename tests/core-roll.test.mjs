@@ -59,11 +59,13 @@ describe('T2: each field has its own dice', () => {
   })
 
   it('locking the class at another value does not move the dice of the tier, the flavour or the role', () => {
+    let compared = 0
     for (const seed of seeds) {
       const free = roll(data, { seed, spice: 2 })
       const other = CLASSES.find(c => c !== free.draft.parts.class)
       const locked = roll(data, { seed, spice: 2, locks: { class: other } })
       if (!sameAttempt(free, locked)) continue
+      compared++
       for (const f of ['tier', 'flavour']) {
         assert.equal(entry(locked, f).draw, entry(free, f).draw, `${seed} ${f}: same dice`)
         assert.equal(entry(locked, f).value, entry(free, f).value, `${seed} ${f}: same offer, so the same value`)
@@ -72,28 +74,36 @@ describe('T2: each field has its own dice', () => {
       const [a, b] = [entry(locked, 'roles.primary'), entry(free, 'roles.primary')]
       if (JSON.stringify(a.options) === JSON.stringify(b.options)) assert.equal(a.draw, b.draw, `${seed} roles.primary`)
     }
+    assert.ok(compared >= 30, `only ${compared} of ${seeds.length} compared`)
   })
 
   it('locking the tier or the flavour leaves the class roll alone', () => {
+    let compared = 0
     for (const seed of seeds) {
       const free = roll(data, { seed, spice: 4 })
       const t = roll(data, { seed, spice: 4, locks: { tier: free.draft.parts.tier === 't1' ? 't3' : 't1' } })
       const f = roll(data, { seed, spice: 4, locks: { flavour: free.draft.parts.flavour === 'soviet' ? 'empire' : 'soviet' } })
       for (const r of [t, f]) {
         if (!sameAttempt(free, r)) continue
+        compared++
         assert.equal(entry(r, 'class').draw, entry(free, 'class').draw)
         assert.equal(r.draft.parts.class, free.draft.parts.class)
       }
     }
+    assert.ok(compared >= 60, `only ${compared} of ${2 * seeds.length} compared`)
   })
 
   it('an input counts like a lock for the dice: choosing the tier the roll gave keeps everything', () => {
+    let compared = 0
     for (const seed of seeds.slice(0, 10)) {
       const free = roll(data, { seed, spice: 3 })
       const chosen = roll(data, { seed, spice: 3, inputs: { tier: free.draft.parts.tier } })
       assert.equal(entry(chosen, 'tier').how, 'input')
-      if (free.attempts === 1) assert.deepEqual(picked(chosen), picked(free))
+      if (free.attempts !== 1) continue
+      compared++
+      assert.deepEqual(picked(chosen), picked(free))
     }
+    assert.ok(compared >= 8, `only ${compared} compared`)
   })
 })
 

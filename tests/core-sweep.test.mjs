@@ -427,21 +427,29 @@ describe('steps 13 to 16 and the second form', () => {
   }
   const RANK = list => new Map(data.vocab[list].terms.map(t => [t.id, t.rank ?? 0]))
 
-  it('G1: every weapon family the word lists allow for a class is rolled for it, and none they leave out; adaptive only through its patterns (A10)', () => {
+  it('G1: every weapon family the word lists allow for a class is offered to it, and none they leave out; adaptive only through its patterns (A10)', () => {
+    // What a roll may pick from is in its trace, so this does not hang on what the dice pick.
     const classes = data.vocab.classes.terms.filter(t => !t.source_only).map(t => t.id)
     for (const cls of classes) {
-      const seen = new Set()
-      for (let i = 0; i < 150; i++) {
+      const offered = new Set(), seen = new Set()
+      for (let i = 0; i < 24; i++) {
         // Bombs drop (a flier only): half the infantry rolls fly on a jetpack.
         const locks = cls === 'infantry' && i % 2 ? { mobility: { base: 'jetpack', handling: 'strafe', traits: [] } } : {}
-        const r = roll(data, { seed: `fam-${cls}-${i}`, spice: locks.mobility ? 5 : 3 + (i % 3), inputs: { class: cls }, locks })
+        const r = roll(data, { seed: `fam-${cls}-${i}`, spice: 5, inputs: { class: cls }, locks })
         assert.ok(r.ok, r.reason)
+        for (const e of r.trace) if (/^armament\.(primary|secondary)\.family$/.test(e.field)) for (const o of e.options ?? []) offered.add(o.id)
         for (const w of weaponsOf(r.draft.parts)) seen.add(w.family)
       }
       const allowed = fams.filter(f => !f.classes || f.classes.includes(cls)).map(f => f.id)
-      const adaptiveHere = data.patterns.some(p => p.generator?.classes.includes(cls) && JSON.stringify([p.generator.implies, p.variants.map(v => v.overrides?.implies)]).includes('weapon:adaptive'))
-      assert.deepEqual(allowed.filter(f => !seen.has(f) && (f !== 'adaptive' || adaptiveHere)), [], `${cls}: allowed but never rolled`)
+      assert.deepEqual([...offered].sort(), allowed.filter(f => f !== 'adaptive').sort(), `${cls}: offered, and allowed`)
       assert.deepEqual([...seen].filter(f => !allowed.includes(f)), [], `${cls}: rolled but not allowed`)
+      // The adaptive weapon comes with each pattern that implies it, for the classes of that pattern.
+      for (const p of data.patterns.filter(x => (x.generator?.implies ?? []).includes('weapon:adaptive') && x.generator.classes.includes(cls))) {
+        const v = p.variants.find(x => !x.overrides?.implies && (x.overrides?.classes ?? p.generator.classes).includes(cls))
+        const r = roll(data, { seed: `fam-adaptive-${cls}`, spice: 5, inputs: { class: cls }, locks: { signature: lockSig(p.id, v.id) } })
+        assert.ok(r.ok, `${cls} ${p.id}: ${r.reason}`)
+        assert.ok(weaponsOf(r.draft.parts).some(w => w.family === 'adaptive'), `${cls} ${p.id}`)
+      }
     }
   })
 
@@ -575,12 +583,19 @@ describe('steps 13 to 16 and the second form', () => {
       if (links.length) named++
       if (p.resource !== null) assert.ok(links.includes(`resource:${p.resource}`), p.resource)
     }
-    const kill = data.patterns.find(q => (q.generator?.implies ?? []).some(l => l.startsWith('resource:')) && q.generator.slot !== 'extra')
-    if (kill) {
-      const r = roll(data, { seed: 'resource', spice: 5, inputs: { class: kill.generator.classes[0] }, locks: { signature: lockSig(kill.id, kill.variants.find(v => !v.overrides?.implies)?.id) } })
-      if (r.ok) assert.ok(kill.generator.implies.includes(`resource:${r.draft.parts.resource}`))
+    assert.ok(named >= 10, `only ${named} of ${cards.length} cards have an ability that names a resource`)
+    // each variant that names a resource brings that one
+    const naming = data.patterns.filter(q => q.generator && q.generator.slot !== 'extra').flatMap(q => q.variants.map(v => {
+      const b = { ...q.generator, ...v.overrides }
+      const link = [...(b.implies ?? []), ...(b.requires ?? []).flat()].find(l => l.startsWith('resource:'))
+      return link && { q, v, link, cls: b.classes.includes('aircraft') ? 'aircraft' : b.classes[0] }
+    })).filter(Boolean)
+    assert.ok(naming.length >= 4, `${naming.length} variants name a resource`)
+    for (const { q, v, link, cls } of naming) {
+      const r = roll(data, { seed: `resource-${v.id}`, spice: 5, inputs: { class: cls, tier: 't3' }, locks: { signature: lockSig(q.id, v.id) } })
+      assert.ok(r.ok, `${v.id}: ${r.reason}`)
+      assert.equal(`resource:${r.draft.parts.resource}`, link, v.id)
     }
-    assert.ok(named >= 0)
   })
 
   it('G14: secondary roles: 0 to 2, the roles the patterns name first, each one the finished card holds', () => {

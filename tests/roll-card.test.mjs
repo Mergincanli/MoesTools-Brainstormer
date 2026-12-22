@@ -155,6 +155,59 @@ describe('the finished card', () => {
     for (const c of sweep) for (const r of c.matchups.countered_by) assert.ok(satisfiable(ix, r.ref), `${c.seed}: ${r.ref}`)
   })
 
+  it('T5: every link of the counter table that a card can satisfy is held by a card rolled with that part locked', () => {
+    // The reading of a link is the test's own, so that a fault in the module's (src/core/links.ts) shows.
+    const weapons = p => [p.armament.primary, p.armament.secondary, ...p.armament.conditional.map(x => x.weapon)].filter(Boolean)
+    const abilities = p => [p.signature, ...p.abilities]
+    const flies = p => data.vocab.mobility.terms.find(t => t.id === p.mobility.base).target_type // enough for the layers of the air
+    const READ = {
+      class: ['classes', p => [p.class], 'class'], role: ['roles', p => [p.roles.primary, ...p.roles.secondary], 'roles'], pattern: [null, p => abilities(p).map(a => a.pattern)],
+      weapon: ['weapon-families', p => weapons(p).map(w => w.family), 'weapon'], 'weapon-trait': ['weapon-traits', p => weapons(p).flatMap(w => w.traits), 'weapon'], damage: ['damage-types', p => weapons(p).map(w => w.damage), 'weapon'],
+      delivery: ['weapon-delivery', p => weapons(p).map(w => w.delivery), 'weapon'], range: ['range-bands', p => weapons(p).map(w => w.range), 'weapon'],
+      speed: ['speed-bands', p => [p.mobility.speed], 'speed'], size: ['sizes', p => [p.body.size], 'size'], 'mobility-trait': ['mobility-traits', p => p.mobility.traits, 'mobility'], target: ['target-types', p => [flies(p)], 'mobility'],
+      'armour-class': ['armour-classes', p => [p.armour.class], 'armour'], 'armour-model': ['armour-models', p => p.armour.models, 'armour'], sensor: ['sensor-traits', p => p.sensors.traits, 'sensors'], nature: ['nature', p => [p.nature], 'nature'],
+      cost: ['cost-bands', (p, c) => [c.balance.cost_band], 'cost'],
+    }
+    const holds = (c, link) => {
+      const [, kind, cmp, id] = link.match(/^([a-z-]+):(>=|<=)?(.+)$/)
+      assert.ok(READ[kind], `a link of kind ${kind}: add it to READ`)
+      const [list, values] = READ[kind]
+      const rank = x => data.vocab[list].terms.find(t => t.id === x)?.rank
+      return values(c.parts, c).some(v => (cmp === '>=' ? rank(v) >= rank(id) : cmp === '<=' ? rank(v) <= rank(id) : v === id))
+    }
+    // The lock on the part that holds the link, taken from a card that has it; a pattern is locked as the ability it is.
+    const lockOf = (c, link) => {
+      const p = c.parts, part = READ[link.split(':')[0]][2]
+      if (part === 'weapon') {
+        const slot = ['primary', 'secondary'].find(k => p.armament[k] && holds({ ...c, parts: { ...p, armament: { primary: p.armament[k], secondary: null, conditional: [] } } }, link))
+        return slot && { [slot]: p.armament[slot] }
+      }
+      if (part === 'mobility') return { mobility: { base: p.mobility.base, handling: p.mobility.handling, traits: p.mobility.traits }, size: p.body.size }
+      if (part === 'nature') return { body: { plan: p.body.plan }, crew: p.crew }
+      if (part === 'cost') return { tier: p.tier }
+      return { [part]: part === 'speed' ? p.mobility.speed : part === 'size' ? p.body.size : p[part] }
+    }
+    const links = [...new Set(data.patterns.flatMap(p => [p.generator, ...p.variants.map(v => v.overrides)]).flatMap(b => b?.countered_by ?? []).map(r => r.ref))]
+    const can = links.filter(l => satisfiable(ix, l))
+    assert.ok(can.length >= 49, `${can.length} links`)
+    for (const link of can) {
+      let locks
+      const [kind, id] = link.split(':')
+      if (kind === 'pattern') {
+        const had = sweep.flatMap(c => [['signature', c.parts.signature], ...c.parts.abilities.map(a => ['abilities', a])]).find(([, a]) => a.pattern === id)
+        assert.ok(had, `${link}: no card of the sweep has it`)
+        locks = { [had[0]]: had[0] === 'abilities' ? [had[1]] : had[1] }
+      } else {
+        const own = sweep.find(c => holds(c, link) && lockOf(c, link))
+        assert.ok(own, `${link}: no card of the sweep has it`)
+        locks = lockOf(own, link)
+      }
+      const r = roll(data, { seed: `t5-${link}`, spice: 5, locks: structuredClone(locks) })
+      assert.ok(r.ok, `${link}: ${r.reason}`)
+      if (kind !== 'cost') assert.ok(holds(r.card, link), `${link} with ${JSON.stringify(locks)}`)
+    }
+  })
+
   it("section 10 on the plan's example card: power 4, complexity 3, cost 4 = low, 1 key", () => {
     const ex = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'docs/examples/concept-card.example.json'), 'utf8'))
     const b = balanceOf(ix, ex.parts)
