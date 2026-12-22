@@ -248,8 +248,23 @@ const avoid = HC.entries.filter(e => e.escape_avoids).length
 say(`rules hard_control: borderline marks ${borderline.length} (${borderline.join(', ')}), (avoid) marks ${avoid}, text tier gates ${HC.entries.filter(e => e.min_tier).length}`)
 for (const f of HC.weapon_families.families) if (!X.escapes[f]) err(`rules hard_control.weapon_families: no escape line for ${f} in texts`)
 if (!HC.weapon_families.note.includes('Exception to decision 5B (Mustafa, 13 November 2026')) err('rules hard_control.weapon_families.note: must carry the sheet\'s words on the exception to 5B')
-// same mechanic
-for (const pair of R.same_mechanic) for (const id of pair) checkPattern('rules same_mechanic', id)
+// same mechanic (A11): the ids exist, a pair is two patterns, no pair is listed twice, and no pattern brings its other half
+const sideKey = s => `${s.pattern}/${[...(s.variants || ['*'])].sort().join('+')}`
+const pairKeys = new Set()
+R.same_mechanic.forEach((e, i) => {
+  const where = `rules same_mechanic/${i}`
+  for (const s of [e.a, e.b]) if (checkPattern(where, s.pattern)) for (const v of s.variants || []) checkVariant(where, s.pattern, v)
+  if (e.a.pattern === e.b.pattern) err(`${where}: both sides name ${e.a.pattern}; no card holds a pattern twice anyway (A6)`)
+  const key = [sideKey(e.a), sideKey(e.b)].sort().join(' = ')
+  if (pairKeys.has(key)) err(`${where}: the pair ${key} is listed twice`)
+  pairKeys.add(key)
+  for (const [s, t] of [[e.a, e.b], [e.b, e.a]]) {
+    for (const v of (P[s.pattern]?.variants || []).filter(v => !s.variants || s.variants.includes(v.id))) {
+      const implies = v.overrides?.implies || P[s.pattern].generator?.implies || []
+      if (!t.variants && implies.includes(`pattern:${t.pattern}`)) err(`${where}: ${s.pattern}/${v.id} implies ${t.pattern}, so no card could hold it`)
+    }
+  }
+})
 // points: the scale, the cost bands, the sheet's pattern table and the example card
 const PT = R.points
 for (const r of ids('ratings')) if (PT.pattern.scale[r] !== terms.ratings[r].rank) err(`rules points.pattern.scale.${r} differs from the ratings rank`)

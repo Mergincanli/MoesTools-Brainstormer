@@ -71,6 +71,24 @@
       "description": "A pattern id: the name of a file in data/patterns.",
       "$ref": "common.schema.json#/$defs/slug"
     },
+    "mechanicSide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pattern"],
+      "properties": {
+        "pattern": {
+          "$ref": "#/$defs/patternId"
+        },
+        "variants": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/slug"
+          }
+        }
+      }
+    },
     "weights": {
       "description": "Weights by count: the first number is the weight of none, the second of one, and so on. A count is rolled with these relative weights; a weight of 0 means never.",
       "type": "array",
@@ -199,15 +217,27 @@
           "$ref": "#/$defs/hardControl"
         },
         "same_mechanic": {
-          "description": "One mechanic under two names (A11): pairs of patterns that Mustafa confirmed as the same mechanic. A listed pair is treated like conflicts_with: no card holds both. No pattern is merged or renamed. Empty today: the first check found two candidates and listed neither.",
+          "description": "Pairs that are one mechanic under two names (rule A11). Each side names a pattern and, when the pair holds only for some of its variants, those variants; a side with no variants means every variant of the pattern. No card holds both sides of a pair. Nothing is merged or renamed. Each pair says whether the two are the same mechanic or mostly a repeat, and why.",
           "type": "array",
           "uniqueItems": true,
           "items": {
-            "type": "array",
-            "minItems": 2,
-            "maxItems": 2,
-            "items": {
-              "$ref": "#/$defs/patternId"
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["a", "b", "verdict", "note"],
+            "properties": {
+              "a": {
+                "$ref": "#/$defs/mechanicSide"
+              },
+              "b": {
+                "$ref": "#/$defs/mechanicSide"
+              },
+              "verdict": {
+                "enum": ["same", "repeat"]
+              },
+              "note": {
+                "type": "string",
+                "minLength": 10
+              }
             }
           }
         },

@@ -33,10 +33,15 @@ describe('check of the generator data', () => {
     assert.equal(r.stdout.trim().split('\n').at(-1), 'PASSED')
   })
 
+  const pair = (a, b) => ({ a, b, verdict: 'same', note: 'a test entry' })
   const broken = [
     ['a top-level property that the schema does not have', 'data/generator/rules.json', d => { d.extra = true }],
     ['a pattern id that does not exist', 'data/generator/rules.json', d => { d.role_fit.engineer.patterns.push('no-such-pattern') }],
     ['a variant id that does not exist', 'data/generator/rules.json', d => { d.hard_control.entries.find(e => e.pattern === 'burrow').variants = ['no-such-variant'] }],
+    ['a same-mechanic pair of bare pattern ids', 'data/generator/rules.json', d => { d.same_mechanic.push(['dash', 'leap']) }],
+    ['a same-mechanic side with a variant that does not exist', 'data/generator/rules.json', d => { d.same_mechanic.push(pair({ pattern: 'dash', variants: ['no-such-variant'] }, { pattern: 'leap' })) }],
+    ['a same-mechanic pair listed twice, the sides swapped', 'data/generator/rules.json', d => { d.same_mechanic.push(pair({ pattern: 'dash' }, { pattern: 'leap' }), pair({ pattern: 'leap' }, { pattern: 'dash' })) }],
+    ['a same-mechanic pair where one side implies the other', 'data/generator/rules.json', d => { d.same_mechanic.push(pair({ pattern: 'carry-passengers', variants: ['tunnel-carrier'] }, { pattern: 'burrow' })) }],
     ['a name word that is a real unit\'s name', 'data/generator/names.json', d => { d.soviet.words.noun.push('Kirov') }],
     ['a card sentence that names a real game', 'data/generator/texts.json', d => { d.neutral.pitch = 'A unit in the style of Red Alert.' }],
     ['a missing escape line for a weapon family of the hard-control list', 'data/generator/texts.json', d => { delete d.escapes.cryo }],

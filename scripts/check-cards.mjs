@@ -38,7 +38,7 @@
 //   A4    a key kind has a cooldown band its kind can roll (rules.cooldowns); passive and triggered have none
 //   A6    no pattern twice; the number of abilities is within the tier's counts (counts.abilities); partial: a card
 //         below its tier's smallest count is not reported, since G16 lets a card take only what fits
-//   A7    conflicts_with, either side; A11 rules.same_mechanic pairs (pattern ids, or {pattern, variants} sides)
+//   A7    conflicts_with, either side; A11 rules.same_mechanic pairs (sides a and b: a pattern, and the variants it holds for)
 //   A8    an implied pattern: link is one of the card's abilities (the signature or an extra)
 //   A9    a second form only from transform (rules.defaults.second_form), one entry, another class the transform
 //         pattern allows, a mobility of that class with its default handling and an allowed speed, 0 or 1 weapon
@@ -235,12 +235,14 @@ const positive = w => (Array.isArray(w) ? w.flatMap((x, i) => (x > 0 ? [i] : [])
 const label = (data, vid, id) => data.terms[vid]?.[id]?.label ?? id
 const eqSet = (a, b) => a.length === b.length && [...a].sort().join('\u0000') === [...b].sort().join('\u0000')
 
-/** A11's list, read in one place: a pair of pattern ids, or of sides { pattern, variants? } (variants a list or 'all'). */
+/** A11's list, read in one place: each entry { a, b, verdict, note } as its two sides { pattern, variants }, where
+ *  variants null means every variant of the pattern. Both verdicts keep a pair off one card. An entry without two
+ *  sides is an error, never dropped in silence. */
 export function sameMechanicPairs(rules) {
-  const side = s => (typeof s === 'string'
-    ? { pattern: s, variants: null }
-    : { pattern: s?.pattern ?? s?.id, variants: Array.isArray(s?.variants) ? s.variants : null })
-  return (rules.same_mechanic || []).map(pair => (Array.isArray(pair) ? pair : pair?.pair || pair?.patterns || [])).filter(p => p.length === 2).map(p => p.map(side))
+  return (rules.same_mechanic || []).map((e, i) => ['a', 'b'].map(k => {
+    if (typeof e?.[k]?.pattern !== 'string') throw new Error(`rules same_mechanic/${i}: side ${k} names no pattern`)
+    return { pattern: e[k].pattern, variants: e[k].variants ?? null }
+  }))
 }
 
 /** The generator block of one ability: the pattern's block with its variant's overrides, as the validator reads them. */

@@ -69,11 +69,9 @@ function sideMatches(side: SameMechanicSide, a: Placed): boolean {
   return side.pattern === a.pattern && (!side.variants || (a.variant !== null && a.variant !== undefined && side.variants.includes(a.variant)))
 }
 
-/** A11: does a same-mechanic entry cover these two abilities (in either order)? Today's entries are pairs of pattern
- *  ids; the shape under discussion ({a, b, verdict}) names each side's pattern and, optionally, some variants (none =
- *  every variant). Both verdicts it may carry ("same", "repeat") are read as "never on one card", until Mustafa says. */
+/** A11: does a same-mechanic entry cover these two abilities (in either order)? Each side names a pattern and,
+ *  optionally, some variants (none = every variant). Both verdicts, "same" and "repeat", mean: never on one card. */
 function sameMechanic(entry: SameMechanicEntry, x: Placed, y: Placed): boolean {
-  if (Array.isArray(entry)) return entry.includes(x.pattern) && entry.includes(y.pattern) && x.pattern !== y.pattern
   return (sideMatches(entry.a, x) && sideMatches(entry.b, y)) || (sideMatches(entry.a, y) && sideMatches(entry.b, x))
 }
 

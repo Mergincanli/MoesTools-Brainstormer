@@ -58,6 +58,8 @@ The proposed entries for B are in [duplicates/same-mechanic-proposed.json](dupli
 
 ### DUP-WORDING: the list must be able to name variants
 
+**Mustafa, 22 December 2026: "approved as written". Built in.** The last line below was not right: the checker's `sameMechanicPairs` dropped entries of the new shape without a word. It now reads them, and an entry it cannot read is an error.
+
 All but 3 of the pairs hold between variants, not whole patterns. The approved shape of `same_mechanic` holds pattern ids only.
 
 - New description of `same_mechanic` in `schemas/generator.schema.json`: "Pairs that are one mechanic under two names (rule A11). Each side names a pattern and, when the pair holds only for some of its variants, those variants; a side with no variants means every variant of the pattern. No card holds both sides of a pair. Nothing is merged or renamed. Each pair says whether the two are the same mechanic or mostly a repeat, and why."

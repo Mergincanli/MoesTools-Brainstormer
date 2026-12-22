@@ -1,7 +1,7 @@
 // Tests for step 4 (the signature) and step 14 (the extra abilities): which patterns and variants can be offered
 // (A1, A6, and the four variants the hard-control rules keep off cards), the role's tool (G13), implied patterns as
 // extras (A8), the weights (S1, S5, role_weight), locked abilities (I1), a locked signature on primary fire (K2), and
-// the same-mechanic gate in its two shapes (A6, A7, A11).
+// the same-mechanic gate (A6, A7, A11).
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { checkCard, loadCheckData, validateCards } from '../scripts/check-cards.mjs'
@@ -208,14 +208,14 @@ describe('A6, A7, A11: may a pattern join the card?', () => {
     assert.equal(mayJoin(ix, placed, 'resupply-allies', 'dropped-crate'), undefined)
   })
 
-  it('same_mechanic in today\'s shape (a pair of pattern ids) and in the shape under discussion (sides with variants)', () => {
+  it('same_mechanic: a side with no variants means every variant, a side with variants only those', () => {
     const withPairs = same => indexOf({ ...data, rules: { ...data.rules, same_mechanic: same } })
-    const pairs = withPairs([['rally-allies', 'resupply-allies']])
+    const pairs = withPairs([{ a: { pattern: 'rally-allies' }, b: { pattern: 'resupply-allies' }, verdict: 'same', note: 'test entry' }])
     assert.match(mayJoin(pairs, placed, 'resupply-allies', 'dropped-crate'), /A11/)
     const sides = withPairs([{ a: { pattern: 'resupply-allies', variants: ['hand-off'] }, b: { pattern: 'rally-allies' }, verdict: 'same', note: 'test entry' }])
     assert.match(mayJoin(sides, placed, 'resupply-allies', 'hand-off'), /A11/)
     assert.equal(mayJoin(sides, placed, 'resupply-allies', 'dropped-crate'), undefined, 'only the listed variant')
-    const repeat = withPairs([{ a: { pattern: 'rally-allies', variants: ['timed-call'] }, b: { pattern: 'resupply-allies' }, verdict: 'repeat' }])
+    const repeat = withPairs([{ a: { pattern: 'rally-allies', variants: ['timed-call'] }, b: { pattern: 'resupply-allies' }, verdict: 'repeat', note: 'test entry' }])
     assert.match(mayJoin(repeat, placed, 'resupply-allies', 'open-crate'), /A11/, 'either side, either verdict')
   })
 })

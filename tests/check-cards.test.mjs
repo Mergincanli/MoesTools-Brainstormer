@@ -164,11 +164,16 @@ describe('patterns on a card (section 4)', () => {
     c.parts.abilities[0] = { pattern: 'deploy-siege-mode', variant: 'siege-gun', kind: 'deploy', seat: 'driver', cooldown: 'short' }
     has(c, 'A7') // transform conflicts with deploy-siege-mode
   })
-  test('A11: rules.same_mechanic, as pattern ids or as sides with variants', () => {
-    assert.deepEqual(data.sameMechanic, []) // empty today
-    only(card('c'), 'A11', withData({ sameMechanic: sameMechanicPairs({ same_mechanic: [['transform', 'dash']] }) }))
-    only(card('c'), 'A11', withData({ sameMechanic: sameMechanicPairs({ same_mechanic: [[{ pattern: 'dash', variants: ['quick-lunge'] }, { pattern: 'transform' }]] }) }))
-    assert.deepEqual(codes(card('c'), withData({ sameMechanic: sameMechanicPairs({ same_mechanic: [[{ pattern: 'dash', variants: ['sprint'] }, 'transform']] }) })), [])
+  test('A11: rules.same_mechanic: both sides of a pair, in either order and with either verdict', () => {
+    const pairs = (...list) => withData({ sameMechanic: sameMechanicPairs({ same_mechanic: list.map(([a, b, verdict = 'same']) => ({ a, b, verdict, note: 'test entry' })) }) })
+    only(card('c'), 'A11', pairs([{ pattern: 'transform' }, { pattern: 'dash' }]))
+    only(card('c'), 'A11', pairs([{ pattern: 'dash', variants: ['quick-lunge'] }, { pattern: 'transform' }, 'repeat']))
+    assert.deepEqual(codes(card('c'), pairs([{ pattern: 'dash', variants: ['sprint'] }, { pattern: 'transform' }])), [], 'only the listed variants')
+  })
+  test('A11: an entry in another shape is an error, never dropped in silence', () => {
+    assert.equal(data.sameMechanic.length, data.rules.same_mechanic.length)
+    assert.throws(() => sameMechanicPairs({ same_mechanic: [['transform', 'dash']] }), /names no pattern/)
+    assert.throws(() => sameMechanicPairs({ same_mechanic: [{ a: { pattern: 'dash' } }] }), /side b names no pattern/)
   })
   test('A8: an implied pattern must be on the card, as the signature or as an extra', () => {
     only(card('c'), 'A8', withPattern('dash', { implies: ['mobility-trait:boost', 'pattern:lay-smoke'] }))

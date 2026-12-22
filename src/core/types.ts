@@ -255,11 +255,14 @@ export interface SameMechanicSide {
   variants?: string[]
 }
 
-/**
- * A11: patterns Mustafa confirmed as one mechanic. Today a pair of pattern ids; the shape being discussed names each
- * side's pattern and, optionally, some of its variants, with a verdict. Both shapes are read (patterns.ts mayJoin).
- */
-export type SameMechanicEntry = string[] | { a: SameMechanicSide; b: SameMechanicSide; verdict?: string; note?: string }
+/** A11: a pair Mustafa confirmed as one mechanic under two names ("same"), or as mostly a repeat ("repeat"). No card
+ *  holds both sides, whatever the verdict (patterns.ts mayJoin). */
+export interface SameMechanicEntry {
+  a: SameMechanicSide
+  b: SameMechanicSide
+  verdict: 'same' | 'repeat'
+  note: string
+}
 
 export interface RulesFile {
   kind: 'rules'
