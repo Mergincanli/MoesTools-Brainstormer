@@ -440,6 +440,10 @@ The checker of P3 is written from this sheet alone, apart from the module. Writi
 - **Body-aim weapons** sit on the driver's seat only. The validator asks for this; the aim-models word list says it only in prose (a data problem for step 4).
 - **Not on a card today:** what an extra ability does. The card schema has an effect text for the signature only. The sample page reads each extra's summary from the patterns instead.
 
+**Settled about locks** (22 December 2026).
+
+- **A locked extra ability brings its own movement trait (G3, K-d).** A trait on a key, such as the boost of a dash, never comes as a free part. So the step that rolls the movement traits sets the one a locked ability implies. Before this, a lock on a dash as an extra ability gave no card.
+
 **Settled when the data version was widened** (22 December 2026, DV A).
 
 - **Real names, not whole units.** From the researched units and games only the names count: unit names, weapon names, factions, titles and franchises. A corrected fact about a unit keeps the data version; a new unit changes it.

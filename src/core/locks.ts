@@ -16,6 +16,7 @@ import { lockWaits, locksWaiting, withPendingLocks } from './draft.ts'
 import { abilitiesOf, budgetOf, impliedKeyTraits } from './keys.ts'
 import { allNeedsProblem, needsOfBlock } from './needs.ts'
 import { drawOne, poolOf, termProblem, UNIT_PARTS, type Candidate, type Pool } from './offer.ts'
+import { parseLink } from './links.ts'
 import { roleNeeds } from './steps.ts'
 import { blockFor, mayJoin, type Placed } from './patterns.ts'
 import type { AbilityDraft, Draft, DraftParts, Need, TraceEntry } from './types.ts'
@@ -56,6 +57,16 @@ function lockNeeds(ix: Index, d: Draft): Need[] {
   // The locked secondary roles: their requires and fit (G2, G13), until step 16 sets them.
   if (lockWaits(d, 'roles', 'secondary-roles')) for (const role of d.locked.roles?.secondary ?? []) out.push(...roleNeeds(ix, d, role, true))
   return out
+}
+
+/** K-d with G3: the key-bound mobility traits that the locked abilities not set yet imply, as needs. Such a trait never
+ *  comes as a free part, so step 9 sets it (a card's own trait of this kind came with its ability, so T2 holds). */
+export function lockedKeyTraitNeeds(ix: Index, d: Draft): Need[] {
+  const keyTrait = (l: string): boolean => {
+    const { kind, id } = parseLink(l)
+    return kind === 'mobility-trait' && term(ix, 'mobility-traits', id)?.uses_key === true
+  }
+  return lockNeeds(ix, d).filter(n => !n.avoid && n.links.every(keyTrait))
 }
 
 /** The needs of the locked secondary roles that an extra ability must still meet (a pattern or category no part

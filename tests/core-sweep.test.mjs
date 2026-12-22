@@ -352,6 +352,26 @@ describe('locks: each set at its own step, the steps before it keep to it (I1, G
     }
   })
 
+  it('G3, K-d: a locked extra ability brings the key-bound trait it implies', () => {
+    const keyBound = new Set(data.vocab['mobility-traits'].terms.filter(t => t.uses_key).map(t => `mobility-trait:${t.id}`))
+    let tried = 0
+    for (const p of data.patterns) {
+      if (!p.generator || p.generator.slot === 'signature' || p.id === 'transform') continue
+      const v = p.variants.find(x => (x.overrides?.implies ?? p.generator.implies ?? []).some(l => keyBound.has(l)))
+      if (!v) continue
+      tried++
+      const trait = (v.overrides?.implies ?? p.generator.implies).find(l => keyBound.has(l)).split(':')[1]
+      const kind = (v.overrides?.kinds ?? p.generator.kinds)[0]
+      const cooldown = Object.keys(data.rules.cooldowns[kind] ?? {}).find(b => data.rules.cooldowns[kind][b] > 0) ?? null
+      const abilities = [{ pattern: p.id, variant: v.id, kind, cooldown }]
+      const r = roll(data, { seed: `lock-extra-${p.id}`, spice: 5, locks: { abilities } })
+      assert.ok(r.ok, `${p.id}/${v.id}: ${r.reason}`)
+      assert.ok(r.draft.parts.mobility.traits.includes(trait), `${p.id}/${v.id}: ${trait}`)
+      assert.deepEqual(check(r.draft), [], `${p.id}/${v.id}`)
+    }
+    assert.ok(tried >= 4, `${tried} patterns`)
+  })
+
   it('section 7: locked passenger seats come with a pattern that brings them, of the locked kind', () => {
     for (let i = 0; i < 8; i++) {
       const passengers = { seats: 2, kind: 'passenger-cargo' }

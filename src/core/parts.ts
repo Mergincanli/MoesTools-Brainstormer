@@ -9,7 +9,7 @@ import { term, type Index } from './data.ts'
 import { diceFor } from './dice.ts'
 import { withPendingLocks } from './draft.ts'
 import { parseLink } from './links.ts'
-import { drawKeeping, keptTrace, lockedTraitsWithoutAbility, lockProblem } from './locks.ts'
+import { drawKeeping, keptTrace, lockedKeyTraitNeeds, lockedTraitsWithoutAbility, lockProblem } from './locks.ts'
 import { affectedBy, allNeedsProblem, lastChance, memoAfter, natureProblem, needAnswer, needProblem, needsAfter, newMemo, ownersOf, valuesLeft, type Memo } from './needs.ts'
 import type { Odds } from './odds.ts'
 import { offerTerms, onOwnRolls, poolOf, termProblem, UNIT_PARTS, withPart, type Candidate, type Mode, type Pool } from './offer.ts'
@@ -221,7 +221,8 @@ export function rollMulti(ix: Index, d: Draft, spec: MultiSpec): StepResult {
   }
   // Needs this step must meet, one part each (G3: implied parts are set; G5: from the gate, else the least rare).
   const kinds = kindsOf(ix, spec.list)
-  for (const n of dueNeeds(ix, d, spec.step).filter(x => x.links.some(l => kinds.has(parseLink(l).kind)))) {
+  const due = [...dueNeeds(ix, d, spec.step), ...(spec.keyBoundFromNeedsOnly ? lockedKeyTraitNeeds(ix, d) : [])]
+  for (const n of due.filter(x => x.links.some(l => kinds.has(parseLink(l).kind)))) {
     if (needAnswer(ix, spec.set(d.parts, chosen), n) === 'yes') continue
     const ids = n.links.map(l => l.slice(l.indexOf(':') + 1))
     const c = candidates([], ids)
