@@ -2,7 +2,7 @@
 
 Three reviewers, each with its own area, read the generator and the checker against the rule sheet ([docs/generator-rules.md](../../docs/generator-rules.md)) and rolled some thousands of cards to measure what they suspected. Two areas made up the first pass (A: the module's rules and locks; C: the checker, the cross-check and the tests), and one the second (B: how the cards read). Every finding was then tried again before anything was changed.
 
-**Result: 38 findings, 38 confirmed, 0 rejected.** 35 are fixed, 2 wait for step 4 (they need new wording in the patterns), and 1 stays as a known gap. How each rule is read since then is in section 18 of the rule sheet, "Settled by the two review passes".
+**Result: 38 findings, 38 confirmed, 0 rejected.** 35 are fixed, 2 needed new wording in the patterns (done later the same day, see the end), and 1 stays as a known gap. How each rule is read since then is in section 18 of the rule sheet, "Settled by the two review passes".
 
 "Cards" below are the figures from before the fixes.
 
@@ -31,10 +31,10 @@ Three reviewers, each with its own area, read the generator and the checker agai
 | B-1 | A real name in short form stood on the card ("a Yamato blast") | 464 of 4,002 cards | fixed: 0 |
 | B-2 | A sentence about "you buy a ..." did not fit the card (squad, unarmed, seats) | about 1 card in 11 | fixed |
 | B-3 | A summary told of a key on an ability that is always on | some variants | fixed |
-| B-4 | Three other lines state a fact that is false for some cards ("Unarmed and rooted while it earns") | 307 cards | step 4 |
+| B-4 | Three other lines state a fact that is false for some cards ("Unarmed and rooted while it earns") | 307 cards | reworded later that day |
 | B-5 | An ability without a key did not take the line that says so | some patterns | fixed |
 | B-6 | The pitch was cut in an odd place, or ended on a loose word | some cards | fixed |
-| B-7 | Single wordings that read oddly on a card | see below | step 4 |
+| B-7 | Single wordings that read oddly on a card | see below | reworded later that day |
 
 ## C: the flags, the checker and the tests
 
@@ -55,19 +55,19 @@ The checker, now exact, was run on new cards. It found four more differences, al
 
 ## For step 4 (the rule-fix round)
 
-**Lines to reword (B-4).** gather-resources, first counterplay line; generate-income, the weakness "Unarmed and rooted while it earns"; shroud-area, second counterplay line.
+**Lines to reword (B-4, B-7) and lines that never show (T-b): done** on 22 December 2026, after Mustafa's answer on the sample cards ("look for solutions and fix the text problems"). The rounds and the counts are in [log.md](log.md); how such a line is written now is in section 18 of the rule sheet, "Settled when the pattern lines were reworded".
 
-**Lines to reword (B-7).**
+**What wording alone could not solve.** Each needs a rule, a variant's own line or a change of the data:
 
-- disguise: the first teammates line prints "(capture-structure)".
-- gather-resources: the summaries of salvage-wrecks and worker-crew name pattern ids; warp-home says "Drives out like any vehicle", also for a drone.
-- mind-control: the first teammates line is what the victim's team does.
-- produce-unit-in-field: "safe and slow" in its first as-user line.
-- leech-weapon-on-kill: its first as-user line names a turret, also for infantry. hijack-vehicle and leap: the second as-user line does not fit every variant.
-- shroud-area, fixed-generator: "Drive with your team's push".
-- Summaries that start with "The default.", "The basic version." or "The base form:".
-
-**Lines that never show (T-b).** 145 of the 2,713 pattern lines name a real thing outside brackets, so a card takes another line. Rewording them gives the cards more variety. About 8 in 100 matchup reasons are a neutral sentence for this cause.
+- command-companion, helper-machine: the enemy is told to kill a companion that enemy weapons do not aim at.
+- ace-driver: its card gets the takeover advice of the pattern.
+- deploy-into-structure: "hit the site before it finishes" is printed also where nothing is built first.
+- overload-past-cap together with the hack-machine variant of mind-control: a machine without a crew can be taken after all. The two need a rule.
+- reveal-area, global-class-ping: takes the pattern's general "strong against" reasons. It needs its own.
+- block-abilities, break-passives, and heal-from-debuff, home-field and own-fire: their shared matchup reasons are true only with "can". Reasons of their own would say more.
+- dampen-missile-fire, moving-field: can be rolled as a deployed ability, although the field moves with the unit.
+- "Two to four seats" passes on a card without passenger seats. No line uses it now.
+- An idea for this round: player-translation lines per variant, as the matchup reasons have them in `overrides`. That changes the schema, so it needs Mustafa's approval.
 
 **Questions of rule, not faults.**
 

@@ -130,7 +130,7 @@ Step 3b builds what this section describes, without remix and with starting valu
 
 ### 2.4 The app (Phase 3) at a glance
 
-A static TypeScript site built with Vite, with no backend. The data ships as the JSON files in the repository. Rolls run in the browser and are instant. The library lists the source units (by game and faction) and the patterns, and filters them by class, role, tier and mechanic. The board is saved in the browser with a version number and migrated automatically when the format changes. It can be exported and imported as JSON, and exported as Markdown. The look is a design dossier: a corkboard of index cards that is readable, keyboard-friendly and has light and dark modes. It is deployed to GitHub Pages, so you just open a link.
+A static TypeScript site built with Vite, with no backend. The data ships as the JSON files in the repository. Rolls run in the browser and are instant. The library lists the source units (by game and faction) and the patterns, and filters them by class, role, tier and mechanic. The board is saved in the browser with a version number and migrated automatically when the format changes. It can be exported and imported as JSON, and exported as Markdown. A card can show the real units and examples behind it as a layer that appears only when you hover over it (Mustafa's wish of 22 December 2026). The card's own text, and every export, stay free of real names (section 9). The look is a design dossier: a corkboard of index cards that is readable, keyboard-friendly and has light and dark modes. It is deployed to GitHub Pages, so you just open a link.
 
 ## 3. Repository structure
 
