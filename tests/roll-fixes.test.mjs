@@ -36,7 +36,7 @@ function patternLines() {
 }
 
 describe('T-c: a line goes on a card only when it fits the card', () => {
-  const vehicle = { class: 'vehicle', tier: 't2', mobility: { speed: 'medium' }, armour: { class: 'medium' } }
+  const vehicle = { class: 'vehicle', tier: 't2', mobility: { speed: 'medium' }, armour: { class: 'medium' }, armament: { primary: { family: 'cannon' } } }
   const user = (id, start, c) => userLineFor(ix, pat(id).player_translation.as_user.find(l => l.startsWith(start)), { parts: vehicle, band: 'high', kind: 'active', input: 'R', ...c })
 
   it('a bracketed part that names a real thing is left out; other brackets stay', () => {
@@ -65,8 +65,9 @@ describe('T-c: a line goes on a card only when it fits the card', () => {
     assert.ok(user('passenger-sets-weapon', 'As the driver', { ...cheap, kind: 'passive', input: undefined }))
     assert.equal(user('passenger-sets-weapon', 'As the driver', { ...cheap, band: 'medium', kind: 'passive', input: undefined }), undefined, 'cheap')
     assert.ok(user('depend-on-relay', 'You buy a unit', { kind: 'passive', input: undefined }), 'the words after "such as" are examples')
-    assert.ok(user('mind-control', 'You buy a T2 or T3'), 'T2 or T3 on a T2 card')
-    assert.equal(user('mind-control', 'You buy a T2 or T3', { parts: { ...vehicle, tier: 't1' } }), undefined)
+    const unarmed = { ...vehicle, armament: { primary: null } } // the line says that it has no gun of its own
+    assert.ok(user('mind-control', 'You buy a T2 or T3', { parts: unarmed }), 'T2 or T3 on a T2 card')
+    assert.equal(user('mind-control', 'You buy a T2 or T3', { parts: { ...unarmed, tier: 't1' } }), undefined)
   })
 
   it('the three sample cards Mustafa asked about read right', () => {

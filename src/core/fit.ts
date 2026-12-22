@@ -2,23 +2,30 @@
 // as a whole; a line goes on a card only when it fits that card, and otherwise the pattern's next line is taken
 // (text.ts). Two parts:
 //   - every line: a bracketed part that names a real thing is left out, before the text check (T-b) reads the line;
-//   - the lines for the player who drives the unit (as_user): keys and unit words, below.
+//   - the lines for the player who drives the unit (as_user) and the variants' summaries: keys, and in the as_user
+//     lines also the words that say what unit you buy, below.
 import type { Index } from './data.ts'
 import { isKeyKind } from './keys.ts'
-import { matchLink } from './links.ts'
-import { realNameIn } from './names.ts'
+import { matchLink, weaponsOf } from './links.ts'
+import { realNameInLine } from './names.ts'
+import { tellsOfKey } from './patterns.ts'
 import type { DraftParts } from './types.ts'
 
 /** The line without the bracketed parts that name a real thing ("... with use (Battlefield repair tool)"). */
 export function withoutNamedBrackets(ix: Index, line: string): string {
-  return line.replace(/\s*\([^()]*\)/gu, part => (realNameIn(ix, part.trim()) === undefined ? part : '')).trim()
+  return line.replace(/\s*\([^()]*\)/gu, part => (realNameInLine(ix, part.trim()) === undefined ? part : '')).trim()
 }
 
-/** The words that name the ability's own key: Q and Space as the patterns write them, or the mouse button of a tool.
+/** The words that name the ability's own key: Q and Space as the patterns write them, "the key", or the mouse button of a tool.
  *  E, F, G and X are keys every unit has (enter, shake off, evict, bail out), so a line may name them on any card. */
-const NAMED_KEY = /\b(press|pressing|hold|tap|with) (?:Q|Space|left mouse)\b/giu
-const TELLS_KEY = /\b(?:press|pressing|hold|tap|with) (?:Q|Space|left mouse)\b|\bthe key\b|^Press\b/iu
-const TELLS_NO_KEY = /\bno key\b/iu
+const NAMED_KEY = /\b(press|pressing|hold|holding|tap|with) (?:Q|Space|left mouse|the key)\b/giu
+const TELLS_KEY = /\b(?:press|pressing|hold|holding|tap|with) (?:Q|Space|left mouse)\b|\bthe key\b|^Press\b/iu
+export const TELLS_NO_KEY = /\bno key\b/iu
+
+/** Words of a sentence about the unit you buy that need a card without a weapon, or one with a weapon. No typed link says
+ *  that a card is unarmed, so these stand here and not in the data (section 18). */
+const UNARMED = /\bno (?:real )?(?:gun|weapon)\b|\bunarmed\b/iu
+const ARMED = /\bas well as a weapon\b|\b(?:modest|main|default) weapon\b/iu
 
 /** What the fit is judged by: the card's parts, its cost band, and the ability with the input it is bound to. */
 export interface FitContext {
@@ -34,6 +41,8 @@ function unitWordsFit(ix: Index, line: string, c: FitContext): boolean {
   for (const sentence of line.match(/[^.!?]+[.!?]*/gu) ?? []) {
     if (!/\byou buy an?\b/iu.test(sentence)) continue
     let own = sentence.replace(/\bsuch as\b.*$/su, '')
+    const armed = weaponsOf(c.parts).weapons.length > 0
+    if (armed ? UNARMED.test(own) : ARMED.test(own)) return false
     for (const [word, links] of table) {
       const re = new RegExp(`\\b${word}\\b`, 'gu')
       if (!re.test(own)) continue
@@ -44,10 +53,20 @@ function unitWordsFit(ix: Index, line: string, c: FitContext): boolean {
   return true
 }
 
+/** A variant's summary as it reads on a card whose ability is bound to `input` ("On a key, ..." becomes "On R, ..."), or
+ *  undefined when the summary tells of a key and the ability has none. */
+export function summaryFor(ix: Index, summary: string, input: string | undefined): string | undefined {
+  const line = withoutNamedBrackets(ix, summary)
+  if (!tellsOfKey(line)) return line
+  return input === undefined ? undefined : named(line, input).replace(/\bQ\b/gu, input).replace(/\b(on|press|hold) a key\b/giu, (_: string, verb: string) => `${verb} ${input}`)
+}
+
+const named = (line: string, input: string): string => line.replace(NAMED_KEY, (_: string, verb: string) => `${verb} ${input}`)
+
 /** An as_user line as it reads on this card, with the key the card uses; or undefined when it does not fit. */
 export function userLineFor(ix: Index, line: string, c: FitContext): string | undefined {
   const onKey = isKeyKind(ix, c.kind) && c.input !== undefined
   if (onKey ? TELLS_NO_KEY.test(line) : TELLS_KEY.test(line)) return undefined
   if (!unitWordsFit(ix, line, c)) return undefined
-  return onKey ? line.replace(NAMED_KEY, (_: string, verb: string) => `${verb} ${c.input}`) : line
+  return onKey ? named(line, c.input as string) : line
 }

@@ -9,7 +9,7 @@ and so will the cards.
 Roll your own: `npm run roll -- --seed <any text>`. Add `--flavour soviet`, `--tier t2`, `--class walker`, `--role scout` or `--spice 4` to steer it,
 and `--count 5` for five at once.
 
-Rolled on data version `bf30b1f9837d950c6885f426347c268d9b580f4895b05cc159a520abd872b729` with generator version 0.1.0.
+Rolled on data version `2518c08a99e8af005b84809e2f6fab7337a57c72c198d0488ce5b62458488ff6` with generator version 0.1.0.
 
 Spice runs from 1 (grounded: common parts that fit the flavour) to 5 (wild: rare mixes).
 
@@ -47,7 +47,7 @@ Needs an escort: Setup and finisher: the gunner pins, teammates flank or throw e
 
 #### How it plays
 
-- As the player: Press the key and sweep a lane, a doorway or a crossing: enemy infantry there either dive for cover or get pinned in the open.
+- As the player: Press Q and sweep a lane, a doorway or a crossing: enemy infantry there either dive for cover or get pinned in the open.
 - Facing it: A loud stream of tracers and a growing pinned marker on your own character warn you before you are fully pinned.
 - For teammates: Escort: a rooted gunner needs someone watching its sides while it sweeps.
 - What others see: From above, the swept area shows as a fan or lane of dense tracers with a faint tint on the ground for as long as it lasts.
@@ -129,14 +129,14 @@ Counter-pick: Its team fights inside hazard zones or lays fields, letting it hol
 #### Strong against
 
 - Slow (weapon trait): Its abilities give it the edge over this kind of unit.
-- Leave a hazard zone (ability): Hazard fields meant to hurt or slow it become places where it heals, as Tiberium does for mutants.
+- Leave a hazard zone (ability): Its abilities give it the edge over this kind of unit.
 - Medium (armour): Its weapons deal damage that is strong against this armour.
 - Heavy (armour): Its weapons deal damage that is strong against this armour.
 - Super-heavy (armour): Its weapons deal damage that is strong against this armour.
 
 #### Countered by
 
-- Slow (weapon trait): Several enemies stacking the status at once push it into the overload stage, which hurts it faster than it repairs, as Overflow does the Sphere.
+- Slow (weapon trait): This kind of unit has an answer to its abilities.
 - Armour-piercing (damage): This kind of damage works well against this unit's armour, shields or body.
 - Electric (damage): This kind of damage works well against this unit's armour, shields or body.
 - Energy (damage): This kind of damage works well against this unit's armour, shields or body.
@@ -197,7 +197,7 @@ Needs an escort: Allies keep enemies inside: a stun, a pull or suppression right
 
 #### How it plays
 
-- As the player: Read where the enemy has to walk (a choke, a capture point, the lane behind a retreating tank) and cover it; the zone works while you shoot, reposition or hold. You play close to the edge: a hurt brawler with this passive is worth more in the fight than a healthy one, so you stay in rather than retreating at half health. Press R at the right moment: when the enemy commits its burst, to cross a deadly stretch, or to buy the seconds your teammates need to arrive. You buy a fast, lightly armed or unarmed unit and carry a few mines, shown as pips.
+- As the player: Read where the enemy has to walk (a choke, a capture point, the lane behind a retreating tank) and cover it; the zone works while you shoot, reposition or hold. You play close to the edge: a hurt brawler with this passive is worth more in the fight than a healthy one, so you stay in rather than retreating at half health. Press R at the right moment: when the enemy commits its burst, to cross a deadly stretch, or to buy the seconds your teammates need to arrive. The skill is reading the map: where vehicles must drive, which door the flankers use, which route the harvesters and supply runs take.
 - Facing it: A coloured ground patch with a sharp rim and a hiss or crackle shows the zone before it has hurt you much: step out, go round, or rush through if the prize is worth it. Get out of its fire and your machine comes back to life in a moment.
 - For teammates: Versions that hurt allies make the team plan around them: they must give way at the choke you flood, or the zone is tuned to spare friends.
 - What others see: A strongly coloured ground patch with a crisp rim, drawn under units but above terrain and readable from the top-down camera at any zoom; the colour tells what it does (green toxic, orange fire, blue slow).
@@ -516,13 +516,13 @@ Infantry · T1 · Empire · role: Disabler / control · spice 2 · seed `empire-
 
 #### Team play
 
-Setup and finisher: The owner's team uses drones to scout and screen: they spot over walls, soak a few shots and pin a target that a teammate then finishes, as Gekko's Wingman concusses a defender for his team.
+Setup and finisher: Support builds send a drone to a teammate to repair, heal or turn bullets aside for them, which makes the owner a protector.
 
 #### How it plays
 
 - As the player: Press Q to release your drones: two to four small fliers (more at the top tier) that spread around you, stay inside a short leash, and attack whatever you hit last, or the nearest enemy in sight if you hit nothing.
 - Facing it: Right now you can shoot them (they have little health), throw splash into the bunch, use an EMP to drop them all, break line of sight, or run past their owner's leash so they turn back.
-- For teammates: Support builds send a drone to a teammate to repair, heal or turn bullets aside for them, which makes the owner a protector.
+- For teammates: A piloting operator needs a bodyguard: a teammate guards the planted body while they fly.
 - What others see: Release: a hatch sound and the drones fanning out from the unit, each with a team-coloured light and a shadow on the ground so it reads over terrain from above.
 - Controls: LMB Sniper, RMB Flak, Q Bloom Kennel
 

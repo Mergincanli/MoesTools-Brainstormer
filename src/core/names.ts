@@ -13,6 +13,10 @@
 import type { Index } from './data.ts'
 import type { Pattern } from './types.ts'
 
+/** Capitalised words of our own in a pattern's line that name nothing real: abbreviations, tiers and single letters
+ *  (keys). The layout's inputs (Space, Shift) count too. */
+const OUR_CAPITALS = /^(?:AI|EMP|HUD|RTS|T[1-3]|\p{Lu})$/u
+
 interface NameIndex {
   /** Names of several words, as written. */
   phrases: string[]
@@ -152,6 +156,13 @@ function add2(set: Set<string>, s: string): void {
 
 const isBoundary = (ch: string | undefined): boolean => ch === undefined || !/[\p{L}\p{N}]/u.test(ch)
 
+/** Does a sentence start at this place? Only a full stop, a question mark, an exclamation mark, a quotation mark or a
+ *  line start begins one; after a colon or a semicolon the sentence goes on (section 18). */
+function startsSentence(text: string, at: number): boolean {
+  const before = text.slice(0, at).replace(/[ \t]+$/u, '')
+  return before === '' || /[.!?"“”‘\n]$/.test(before)
+}
+
 /** The real name a text holds (section 18's reading), or undefined. */
 export function realNameIn(ix: Index, text: string): string | undefined {
   const N = nameIndex(ix)
@@ -167,12 +178,26 @@ export function realNameIn(ix: Index, text: string): string | undefined {
     const w = m[0].replace(/['’]s$/u, '').replace(/(?<=s)['’]$/u, '').replace(/^['’]+|['’]+$/gu, '')
     if (w.toLowerCase() === WIKI) return w
     if (!N.words.has(w)) continue
-    // Only a full stop, a question mark, an exclamation mark, a quotation mark or a line start begins a sentence; after
-    // a colon or a semicolon the sentence goes on (section 18).
-    const before = text.slice(0, m.index).replace(/[ \t]+$/u, '')
-    const start = before === '' || /[.!?"“”‘\n]$/.test(before)
-    if (!start) return w
+    if (!startsSentence(text, m.index)) return w
     if (!N.lower.has(w.toLowerCase()) || /\p{Lu}/u.test(w.slice(1))) return w
+  }
+  return undefined
+}
+
+/** T-b for a line of a pattern: the real name it holds, or undefined. Besides the names the lists hold, a capitalised
+ *  word in the middle of a sentence is a name, because our texts are in sentence case ("a Yamato blast"); at the start
+ *  of a sentence a word of a real name counts when our own texts never write it in lower case (section 18, the review
+ *  passes). Not for names, controls or a whole pitch: those are not lines of a pattern. */
+export function realNameInLine(ix: Index, line: string): string | undefined {
+  const known = realNameIn(ix, line)
+  if (known !== undefined) return known
+  const N = nameIndex(ix)
+  const inputs = Object.values(ix.data.rules.layout)
+  for (const m of line.matchAll(/[\p{L}\p{N}]+(?:['’.][\p{L}\p{N}]+)*/gu)) {
+    const w = m[0].replace(/['’]s$/u, '')
+    if (!/\p{Lu}/u.test(w) || OUR_CAPITALS.test(w) || inputs.includes(w)) continue
+    if (!startsSentence(line, m.index)) return w
+    if (N.nameWords.has(w.toLowerCase()) && !N.lower.has(w.toLowerCase())) return w
   }
   return undefined
 }

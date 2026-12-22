@@ -11,9 +11,10 @@
 import { categoryOf, term, type Index } from './data.ts'
 import type { Dice } from './dice.ts'
 import { diceFor } from './dice.ts'
-import { userLineFor, withoutNamedBrackets } from './fit.ts'
+import { summaryFor, TELLS_NO_KEY, userLineFor, withoutNamedBrackets } from './fit.ts'
 import { abilitiesOf, isKeyKind, impliedKeyTraits, signatureIsPrimaryFire } from './keys.ts'
-import { nameProblem, realNameIn } from './names.ts'
+import { nameProblem, realNameInLine } from './names.ts'
+import { summaryOf } from './patterns.ts'
 import type { Matchups } from './matchups.ts'
 import type { AbilityDraft, Draft, DraftParts, NameStyle, Pattern, TraceEntry, WeaponDraft } from './types.ts'
 
@@ -35,9 +36,13 @@ export function firstSentence(s: string): string {
   return (m ? m[0] : s).trim()
 }
 
+/** Words a cut text never ends on (section 18, the review passes). */
+const DANGLING = /\s+(?:a|an|the|of|to|from|for|with|without|and|or|but|as|at|in|on|by|after|before|into|onto|over|under|until|while|when|that|which|its|their|your)$/iu
+
 /** Section 18: a text longer than `max` is cut after the last whole word that fits, then back to the last comma,
- *  semicolon, colon or bracket before the unfinished clause, that mark dropped; never on an opening bracket, and with
- *  no dots added. A text that fits is untouched. */
+ *  semicolon, colon or bracket before the unfinished clause, that mark dropped (a closing bracket stays); when fewer
+ *  than three words follow the mark before it, back to that one. Never on an opening bracket or a word that needs a
+ *  next one, and with no dots added. A text that fits is untouched. */
 export function cutAtWord(s: string, max: number, opening = 0): string {
   if (s.length <= max) return s
   const room = s.slice(0, max + 1)
@@ -46,12 +51,22 @@ export function cutAtWord(s: string, max: number, opening = 0): string {
   // The cut-back never reaches into the opening words before the summary and keeps at least half the allowed length;
   // otherwise the text ends after the last whole word that fits (section 18).
   const floor = Math.max(opening, Math.ceil(max / 2))
-  const mark = Math.max(...[',', ';', ':', '(', ')', '[', ']'].map(m => words.lastIndexOf(m)))
-  let cut = mark >= floor ? words.slice(0, mark) : words
+  const marks = [...words.matchAll(/[,;:()[\]]/g)].map(m => m.index)
+  let i = marks.length - 1
+  const closing = (at: number | undefined): boolean => at !== undefined && /[)\]]/.test(words[at] ?? '')
+  const before = (k: number): number => marks[k - 1] ?? -1
+  const count = (s: string): number => s.split(/\s+/).filter(Boolean).length
+  while (i > 0 && before(i) >= floor && !closing(marks[i]) && count(words.slice(before(i) + 1, marks[i])) < 3) i--
+  const mark = marks[i] ?? -1
+  let cut = mark >= floor ? words.slice(0, closing(mark) ? mark + 1 : mark) : words
   // A bracket the cut leaves open is an unfinished clause too, so the cut goes back to it (within the same limits).
   const open = cut.lastIndexOf('(')
   if (open > cut.lastIndexOf(')') && open >= floor) cut = cut.slice(0, open)
-  return cut.replace(/[\s,;:([]+$/u, '')
+  for (let last = ''; last !== cut; ) {
+    last = cut
+    cut = cut.replace(/[\s,;:([]+$/u, '').replace(DANGLING, '')
+  }
+  return cut
 }
 
 /** The card's text lines so far (a line is never shown twice) and the check (T-b). Every line is read without its
@@ -63,7 +78,7 @@ class Lines {
     this.ix = ix
   }
   ok(line: string | undefined): line is string {
-    return typeof line === 'string' && line.trim().length > 0 && realNameIn(this.ix, line) === undefined
+    return typeof line === 'string' && line.trim().length > 0 && realNameInLine(this.ix, line) === undefined
   }
   clean(line: string): string {
     return withoutNamedBrackets(this.ix, line)
@@ -250,11 +265,11 @@ export function textOf(ix: Index, d: Draft, m: Matchups, band: string): { text: 
   if (sn.problem) return { flag: 'name-collision', problem: sn.problem }
   trace.push({ field: 'text.signature.name', value: sn.name, how: 'rolled', rule: 'section 11 (signature name), T-a', candidates: 0 })
   // The pitch: the template, the summary's first sentence, cut at a word (section 18).
-  const variant = sp.variants.find(v => v.id === sig.variant)
-  const summary = (variant as unknown as { summary?: string } | undefined)?.summary ?? ''
+  const { controls, inputs } = controlsOf(ix, p, sn.name)
+  const summary = summaryFor(ix, summaryOf(ix, sp.id, sig.variant), inputs[0])
   const style = styleOf(ix, p.flavour)
   const size = (term(ix, 'sizes', p.body.size ?? '')?.label ?? p.body.size ?? '').toLowerCase()
-  const lead = lines.one(firstSentence(lines.clean(summary)), neutral.pitch ?? '')
+  const lead = lines.one(summary && firstSentence(summary), neutral.pitch ?? '')
   const pitchTemplate = templateOf(ix, 'pitch')
   const article = /^[aeiou]/i.test(size) ? 'An' : 'A'
   const frame = (pitchTemplate.template ?? '').replace('{A}', article).replace('{size}', size).replace('{flavour}', style?.flavour_word ?? '').replace('{class_noun}', style?.class_nouns[p.class ?? ''] ?? '')
@@ -269,11 +284,13 @@ export function textOf(ix: Index, d: Draft, m: Matchups, band: string): { text: 
   const team = pt(sp).teammates ?? []
   const hookText = lines.next(team, 0) ?? lines.one(undefined, neutral.team_play_hook ?? '')
   // How it plays. Each ability gives one line for the player, the extras the first sentence of theirs; a line that
-  // tells of a key or a unit this card does not have is passed over, and the key is the one the card uses (T-c).
-  const { controls, inputs } = controlsOf(ix, p, sn.name)
-  const userLine = (ab: AbilityDraft, i: number): string | undefined =>
-    lines.next(pt(i === 0 ? sp : (extras[i - 1] as Pattern)).as_user ?? [], 0, l =>
-      userLineFor(ix, i === 0 ? l : firstSentence(l), { parts: p, band, kind: ab.kind, input: inputs[i] }))
+  // tells of a key or a unit this card does not have is passed over, and the key is the one the card uses (T-c). An
+  // ability without a key first takes the lines that say so.
+  const userLine = (ab: AbilityDraft, i: number): string | undefined => {
+    const own = (pt(i === 0 ? sp : (extras[i - 1] as Pattern)).as_user ?? []).map(l => (i === 0 ? l : firstSentence(l)))
+    const noKey = own.filter(l => inputs[i] === undefined && TELLS_NO_KEY.test(l))
+    return lines.next([...noKey, ...own.filter(l => !noKey.includes(l))], 0, l => userLineFor(ix, l, { parts: p, band, kind: ab.kind, input: inputs[i] }))
+  }
   const userParts = abilitiesOf(p).map(userLine).filter((x): x is string => !!x)
   const asUser = userParts.length ? userParts.join(' ') : lines.one(undefined, neutral.as_user ?? '')
   const escapes = escapeLines(ix, p)

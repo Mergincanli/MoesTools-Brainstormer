@@ -28,6 +28,15 @@ export function neverOnCardWeapon(ix: Index, link: Link): boolean {
   return hardControlTerms(ix).some(e => e.term === link && e.never_on_card_weapon === true)
 }
 
+/** A variant's summary, as the pattern writes it. */
+export function summaryOf(ix: Index, patternId: string, variantId: string | null | undefined): string {
+  return ix.patternById.get(patternId)?.variants.find(v => v.id === variantId)?.summary ?? ''
+}
+
+/** T-c: does a variant's summary tell of a key ("Press to fade out", "On a key, ...", "Q spends a captive")? */
+export const tellsOfKey = (summary: string): boolean =>
+  /^(?:Press|Tap)\b|\b(?:on|press|hold) a key\b|\bthe key\b|\bQ\b/iu.test(summary) && !/\bno key\b|\bby itself\b/iu.test(summary)
+
 /**
  * A3 and HC3: the kinds a block can take at a tier: the kind's own min_tier (ultimate only at T3), only kinds that use
  * a key for a class whose key_kinds_only is set (stuns), and only kinds the tier's budget can hold at all (a key kind
@@ -36,11 +45,13 @@ export function neverOnCardWeapon(ix: Index, link: Link): boolean {
  */
 export function kindsAtTier(ix: Index, block: Block, tier: string, hc: HardControlEntry | undefined): string[] {
   const t = term(ix, 'tiers', tier)
+  // T-c: a variant whose summary tells of a key is never always on, while it has a kind that uses one.
+  const onKey = tellsOfKey(summaryOf(ix, block.pattern, block.variant)) && block.kinds.some(k => term(ix, 'ability-kinds', k)?.uses_key === true)
   const keyOnly = hc ? ix.data.rules.hard_control.classes[hc.class].key_kinds_only : false
   return block.kinds.filter(k => {
     const kind = term(ix, 'ability-kinds', k)
     if (!kind || !tierAtLeast(ix, tier, kind.min_tier)) return false
-    if (keyOnly && kind.uses_key !== true) return false
+    if ((keyOnly || onKey) && kind.uses_key !== true) return false
     return kind.uses_key === true ? (t?.max_keys ?? 0) >= 1 : (t?.max_passive ?? 0) >= 1
   })
 }
