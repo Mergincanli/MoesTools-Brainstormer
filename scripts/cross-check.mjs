@@ -1,23 +1,30 @@
-// The cross-check (tests T3 and T4 of docs/generator-rules.md): cards rolled by the generator (src/core/) are judged
-// by code that is separate from it: the rolled-card checker (scripts/check-cards.mjs) and the validator's card rules.
+// The cross-check (tests T3 and T4 of docs/generator-rules.md, and random locks): cards rolled by the generator
+// (src/core/) are judged by code that is separate from it: the rolled-card checker (scripts/check-cards.mjs) and the
+// validator's card rules.
 //
 // Usage: node scripts/cross-check.mjs t3 [--n 10000] [--out <file.json>]
 //        node scripts/cross-check.mjs t4 [--seeds 20] [--shard <i>/<n>] [--out <file.json>]
+//        node scripts/cross-check.mjs t6 [--n 1000] [--shard <i>/<n>] [--out <file.json>]
 //   t3   n random requests (each input open or chosen at even odds, a random spice), one seed each
 //   t4   every combination of inputs: 7 class choices (6 or open) x 4 tiers x 4 flavours x 17 roles x 5 spices,
 //        each with the given number of seeds; --shard 0/4 ... 3/4 splits the combinations over four runs
+//   t6   n random requests as in t3; each card is rolled again on another seed with the same inputs and spice and 1 to 5
+//        of its own parts locked. Both cards are judged, and each locked part must be on the second one (without its
+//        seat, which follows the crew: section 18, "Locks"). The first card shows that a card with these parts exists, so
+//        a refusal is a failure. --shard takes every n-th request, as in t4
 //   --out  writes the full result (counts, the unavailable combinations, a few examples per rule code) as JSON
 //
 // Output: one summary on standard output. Exit codes: 0 every card passes and nothing is unavailable that should
-// roll; 1 a card fails a check, a roll throws, or a combination is unavailable that the data does not rule out;
-// 2 bad usage.
+// roll; 1 a card fails a check, a roll throws, a combination is unavailable that the data does not rule out, or no card
+// was checked at all; 2 bad usage (an unknown option, a missing value, a count that is not a whole number of 1 or more).
 //
 // Unavailable by the data: a chosen role whose word-list entry does not allow the chosen class (today role transport
 // with class infantry or drone). Nothing else may be unavailable.
 //
 // The requests come from this file's own small random generator, not from the generator's dice. Full runs are slow
 // (about 25 ms a roll): t3 with 10,000 rolls takes about five minutes, t4 with 20 seeds about 80 minutes of
-// processor time. tests/cross-check.test.mjs runs a small slice of both on every `npm test`.
+// processor time; in t6 a refused lock can cost some seconds. tests/cross-check.test.mjs runs a small slice of each on
+// every `npm test`.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -75,18 +82,54 @@ export function* requestsT4(lists, seeds, shard = 0, of = 1) {
           }
 }
 
-const keyOf = q => `${q.inputs.class ?? '*'}|${q.inputs.tier ?? '*'}|${q.inputs.flavour ?? '*'}|${q.inputs.role ?? '*'}|${q.spice}`
+/** The parts of a card that can be locked (the card schema's list), each with its value in the shape a lock takes. The
+ *  speed, the size and the number of bodies are parts of their own, so the mobility and the body go without them. */
+export function lockableParts(card) {
+  const p = card.parts, m = p.mobility, A = p.armament
+  return {
+    class: p.class, tier: p.tier, flavour: p.flavour, name: card.text.name, roles: p.roles,
+    mobility: { base: m.base, handling: m.handling, traits: m.traits }, speed: m.speed, body: { plan: p.body.plan }, size: p.body.size,
+    primary: A.primary, secondary: A.secondary, conditional: A.conditional, armour: p.armour, sensors: p.sensors, crew: p.crew,
+    signature: p.signature, abilities: p.abilities, modes: p.modes ?? [], resource: p.resource ?? null, on_death: p.on_death,
+  }
+}
+// A value as text, for comparing: keys in one order, seats left out (a lock does not hold them).
+const plain = x => JSON.stringify(x, (k, v) => (k === 'seat' ? undefined : v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(n => [n, v[n]])) : v))
+
+/** Random locks: each request of requestsT3 with seeds 't6-<i>', then, when it gave a card, the same inputs and spice on
+ *  the seed 't6-<i>-locked' with 1 to 5 of that card's parts locked. crossCheck hands each roll's result back in. */
+export function* requestsT6(lists, n, shard = 0, of = 1, from = 20261222) {
+  const rnd = mulberry32(from)
+  let i = 0
+  for (const t3 of requestsT3(lists, n, from)) {
+    const draws = Array.from({ length: 6 }, rnd) // drawn for every request, so that a shard gives the same locks
+    if (i++ % of !== shard) continue
+    const q = { ...t3, seed: `t6-${i - 1}` }
+    const r = yield q
+    if (!r?.ok) continue
+    const parts = Object.entries(lockableParts(r.card))
+    const locks = {}
+    for (let k = 0; k <= Math.floor(draws[0] * 5); k++) {
+      const [name, value] = parts.splice(Math.floor(draws[k + 1] * parts.length), 1)[0]
+      locks[name] = structuredClone(value)
+    }
+    yield { ...q, seed: `${q.seed}-locked`, locks }
+  }
+}
+
+const keyOf = q => (q.locks ? `${q.seed}|${Object.keys(q.locks).join('+')}|` : '') + `${q.inputs.class ?? '*'}|${q.inputs.tier ?? '*'}|${q.inputs.flavour ?? '*'}|${q.inputs.role ?? '*'}|${q.spice}`
 
 /**
- * Rolls every request and checks every card. Returns the counts, the unavailable combinations (each marked expected
- * or not), the problems by rule code with a few examples, and `ok`.
+ * Rolls every request and checks every card. A request generator gets each roll's result back (requestsT6 locks its
+ * parts). Returns the counts, the unavailable combinations (each marked expected or not), the problems by rule code
+ * with a few examples, and `ok`.
  */
 export function crossCheck(requests, { root = ROOT, examples = 6, batch = 1000, progress } = {}) {
   const data = loadGeneratorData(root)
   const check = loadCheckData(root)
   const lists = inputLists(root)
   const ruledOut = q => q.inputs.class != null && q.inputs.role != null && lists.roleClasses[q.inputs.role] != null && !lists.roleClasses[q.inputs.role].includes(q.inputs.class)
-  const out = { rolls: 0, cards: 0, cardsWithProblems: 0, unavailable: {}, unexpectedUnavailable: 0, attempts: {}, byCode: {}, examples: {}, dataProblems: [...(check.dataProblems || [])] }
+  const out = { rolls: 0, cards: 0, lockedCards: 0, cardsWithProblems: 0, unavailable: {}, unexpectedUnavailable: 0, attempts: {}, byCode: {}, examples: {}, dataProblems: [...(check.dataProblems || [])] }
   const note = (code, q, p) => {
     out.byCode[code] = (out.byCode[code] || 0) + 1
     const ex = (out.examples[code] ||= [])
@@ -104,9 +147,12 @@ export function crossCheck(requests, { root = ROOT, examples = 6, batch = 1000, 
     })
     pending = []
   }
-  for (const q of requests) {
+  const each = requests[Symbol.iterator]()
+  let r
+  for (let next = each.next(); !next.done; next = each.next(r)) {
+    const q = next.value
     out.rolls++
-    let r
+    r = undefined
     try {
       r = roll(data, q)
     } catch (e) {
@@ -116,51 +162,75 @@ export function crossCheck(requests, { root = ROOT, examples = 6, batch = 1000, 
     out.attempts[r.attempts] = (out.attempts[r.attempts] || 0) + 1
     if (!r.ok) {
       const expected = ruledOut(q)
-      const u = (out.unavailable[keyOf(q)] ||= { count: 0, expected, reason: r.reason })
+      const u = (out.unavailable[keyOf(q)] ||= { count: 0, expected, reason: r.reason, request: q })
       u.count++
       if (!expected) out.unexpectedUnavailable++
       continue
     }
     if (ruledOut(q)) note('T4', q, { path: '/', message: 'a card came out for inputs the word lists rule out' })
     out.cards++
+    if (q.locks) {
+      out.lockedCards++
+      const have = lockableParts(r.card)
+      for (const [name, value] of Object.entries(q.locks)) if (plain(have[name]) !== plain(value)) note('LOCK', q, { path: `/${name}`, message: `the locked ${name} is ${plain(value)}, the card has ${plain(have[name])}` })
+      if (plain([...r.card.locks].sort()) !== plain(Object.keys(q.locks).sort())) note('LOCK', q, { path: '/locks', message: `the card lists the locks ${r.card.locks.join(', ')}` })
+    }
     pending.push({ request: q, card: r.card, problems: checkCard(r.card, check) })
     if (pending.length >= batch) flush()
     if (progress && out.rolls % 5000 === 0) progress(out)
   }
   flush()
-  out.ok = out.cardsWithProblems === 0 && out.unexpectedUnavailable === 0 && !out.byCode.THROW && !out.byCode.T4 && out.dataProblems.length === 0
+  out.ok = out.cards > 0 && out.cardsWithProblems === 0 && out.unexpectedUnavailable === 0 && !out.byCode.THROW && !out.byCode.T4 && !out.byCode.LOCK && out.dataProblems.length === 0
+  return out
+}
+
+const USAGE = ['t3 [--n 10000] [--out <file.json>]', 't4 [--seeds 20] [--shard <i>/<n>] [--out <file.json>]', 't6 [--n 1000] [--shard <i>/<n>] [--out <file.json>]']
+  .map((line, i) => `${i ? '      ' : 'Usage:'} node scripts/cross-check.mjs ${line}`).join('\n')
+const OPTIONS = { t3: { n: '10000', out: null }, t4: { seeds: '20', shard: '0/1', out: null }, t6: { n: '1000', shard: '0/1', out: null } }
+
+/** Reads the command line: { mode, n, seeds, shard, of, out }, or { error } with one sentence. */
+export function parseArgs(argv) {
+  const [mode, ...rest] = argv
+  if (!Object.hasOwn(OPTIONS, mode ?? '')) return { error: `Say which run: ${Object.keys(OPTIONS).join(', ')}.` }
+  const opts = { ...OPTIONS[mode] }
+  for (let i = 0; i < rest.length; i += 2) {
+    const name = rest[i].startsWith('--') ? rest[i].slice(2) : ''
+    if (!Object.hasOwn(opts, name)) return { error: `${mode} has no option ${rest[i]}; its options are ${Object.keys(opts).map(o => `--${o}`).join(', ')}.` }
+    if (rest[i + 1] === undefined || rest[i + 1].startsWith('--')) return { error: `The option --${name} needs a value.` }
+    opts[name] = rest[i + 1]
+  }
+  const out = { mode, out: opts.out }
+  for (const name of ['n', 'seeds']) {
+    if (!(name in opts)) continue
+    if (!/^[1-9]\d*$/.test(opts[name])) return { error: `--${name} takes a whole number of 1 or more, not ${opts[name]}.` }
+    out[name] = Number(opts[name])
+  }
+  if ('shard' in opts) {
+    const m = /^(\d+)\/([1-9]\d*)$/.exec(opts.shard)
+    if (!m || Number(m[1]) >= Number(m[2])) return { error: `--shard takes <i>/<n>, whole numbers with 0 <= i < n, not ${opts.shard}.` }
+    out.shard = Number(m[1])
+    out.of = Number(m[2])
+  }
   return out
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2)
-  const mode = args[0]
-  const opt = (name, dflt) => {
-    const i = args.indexOf(`--${name}`)
-    return i >= 0 ? args[i + 1] : dflt
-  }
-  const lists = inputLists()
-  let requests
-  if (mode === 't3') requests = requestsT3(lists, Number(opt('n', 10000)))
-  else if (mode === 't4') {
-    const [i, n] = String(opt('shard', '0/1')).split('/').map(Number)
-    if (!(n >= 1) || !(i >= 0) || i >= n) {
-      console.log('--shard takes <i>/<n> with 0 <= i < n')
-      process.exit(2)
-    }
-    requests = requestsT4(lists, Number(opt('seeds', 20)), i, n)
-  } else {
-    console.log('Usage: node scripts/cross-check.mjs t3 [--n 10000] [--out <file.json>]\n       node scripts/cross-check.mjs t4 [--seeds 20] [--shard <i>/<n>] [--out <file.json>]')
+  const o = parseArgs(process.argv.slice(2))
+  if (o.error) {
+    console.log(`${o.error}\n${USAGE}`)
     process.exit(2)
   }
-  const res = crossCheck(requests, { progress: o => console.error(`${o.rolls} rolls, ${o.cards} cards, ${o.cardsWithProblems} with problems`) })
-  const file = opt('out')
-  if (file) fs.writeFileSync(file, JSON.stringify({ mode, ...res }, null, 1))
+  const lists = inputLists()
+  const requests = { t3: () => requestsT3(lists, o.n), t4: () => requestsT4(lists, o.seeds, o.shard, o.of), t6: () => requestsT6(lists, o.n, o.shard, o.of) }[o.mode]()
+  const res = crossCheck(requests, { progress: x => console.error(`${x.rolls} rolls, ${x.cards} cards, ${x.cardsWithProblems} with problems`) })
+  if (o.out) fs.writeFileSync(o.out, JSON.stringify({ mode: o.mode, ...res }, null, 1))
   const unavailable = Object.values(res.unavailable)
-  console.log(`${mode}: ${res.rolls} rolls, ${res.cards} cards, ${res.cardsWithProblems} with problems`)
+  console.log(`${o.mode}: ${res.rolls} rolls, ${res.cards} cards${res.lockedCards ? ` (${res.lockedCards} with locks)` : ''}, ${res.cardsWithProblems} with problems`)
   console.log(`unavailable: ${unavailable.reduce((n, u) => n + u.count, 0)} rolls in ${unavailable.length} combinations, ${res.unexpectedUnavailable} of them not ruled out by the data`)
+  for (const u of unavailable.filter(x => !x.expected).slice(0, 5)) console.log(`  refused: ${u.reason}, for ${JSON.stringify(u.request)}`)
   for (const [code, n] of Object.entries(res.byCode)) console.log(`  ${code}: ${n}${res.examples[code]?.[0] ? `, for example ${JSON.stringify(res.examples[code][0].request)} ${res.examples[code][0].path}: ${res.examples[code][0].message}` : ''}`)
   for (const m of res.dataProblems) console.log(`  DATA ${m}`)
+  if (!res.cards) console.log('  no card was checked')
   console.log(res.ok ? 'PASS' : 'FAIL')
   process.exitCode = res.ok ? 0 : 1
 }
