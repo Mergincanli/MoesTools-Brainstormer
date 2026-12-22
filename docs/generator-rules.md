@@ -445,11 +445,39 @@ The checker of P3 is written from this sheet alone, apart from the module. Writi
 
 **Settled when T-c was built in** (22 December 2026).
 
-- **Which lines.** Bracketed names are left out of every line a card shows: summaries, reasons, counterplay and the lines of `player_translation`. Keys and unit words are read in the as-user lines only. In the other lines a key is one that every unit has, such as F to shake off.
+- **Which lines.** Bracketed names are left out of every line a card shows: summaries, reasons, counterplay and the lines of `player_translation`. Unit words are read in the as-user lines only. Keys are read there and in the variants' summaries (see the review passes, below). In the other lines a key is one that every unit has, such as F to shake off.
 - **What tells of a key.** "Press", "pressing", "hold", "tap" or "with", followed by Q, Space or left mouse; the words "the key"; or a line that starts with "Press". E, F, G and X are keys every unit has. A line that says "no key" needs an ability without one. For an extra ability only the sentence shown is read.
 - **What says which unit you buy.** A sentence with "you buy a" or "you buy an". The words after "such as" are examples and are not read. Of two entries that overlap, the longer is read ("T2 or T3").
 - **What it changed.** 80 of the 208 lines that named a real thing now pass without their brackets, and 128 still fail. On about 5,000 rolled cards none showed the placeholder for its signature any more, and every ability still had a line.
 - **The checker's list of real names** lacked the part before a colon in an example's name ("Swarm Host" in "Swarm Host: Spawn Locusts"), which this section asks for. It has it now, and both sides count the same 208 lines.
+
+**Settled by the two review passes** (22 December 2026). Three reviewers read the module and the checker against this sheet and measured a few thousand cards. Where they found a fault or a gap, the reading below holds.
+
+Texts:
+
+- **Real names in short form (T-b).** Our texts are written in sentence case. So a capitalised word in the middle of a sentence of a pattern's line names a real thing, also when no list holds it ("a Yamato blast", "as Gekko's Wingman concusses a defender"). At the start of a sentence, a word of a real name counts when our own texts never write it in lower case. Not names: the abbreviations AI, EMP, HUD and RTS, the tiers T1 to T3, single letters (keys), and the inputs of the layout, such as Space. In the pitch, the word after the colon starts a sentence. The names, the signature's name and the controls are not lines of a pattern; the name check (T-a) reads the first two. This comes on top of the lists of names above.
+- **Keys in a variant's summary (T-c).** Some summaries tell of a key too: they start with "Press", "Hold" or "Tap", or say "on a key", "the key" or "Q". They do not when they say "no key" or "by itself". A kind that uses no key is not offered for such a variant while the variant has a kind that uses one. So cloak-on-key is never always on. When a lock asks for it all the same, the summary gives way to the neutral sentence. A summary that names Q shows the key the card uses.
+- **"The key" (T-c).** After "press", "pressing", "hold", "holding", "tap" or "with", the words "the key" become the key the card uses.
+- **An ability without a key (T-c)** first takes the lines that say "no key", and then the others in their order.
+- **More words that say what unit you buy (T-c).** "Squad" needs a squad, "two to four seats" needs at most four passenger seats, and "few strong shots" needs a weapon with a magazine or finite ammunition. A sentence with "no gun", "no real weapon", "little or no gun", "little or no weapon" or "unarmed" needs a card without a weapon. One with "as well as a weapon", "modest weapon", "main weapon" or "default weapon" needs a card with one.
+- **The pitch's cut.** When the cut goes back to a closing bracket, the bracket stays. When fewer than three words stand between the last mark and the mark before it, the cut goes back to the mark before it (within the same limits). A pitch that is cut never ends on an article, a preposition or a joining word (a, an, the, of, to, from, for, with, without, and, or, but, as, at, in, on, by, after, before, into, onto, over, under, until, while, when, that, which, its, their, your): such words are dropped from the end.
+
+Locks:
+
+- **A lock has the shape of the card's part** and names terms that exist. A lock in another shape, or with an unknown term, is refused at once, in one sentence that names the lock.
+- **A locked part keeps the hard rules.** Counts, repeats, the family's damage types, traits and targets, the base's handling, the solo fallback and trait exclusions hold for locked parts as for rolled ones. A lock that breaks one is refused at once. One exception: a locked weapon's range outside its family's list is accepted when a pattern on the card sets that range.
+- **Locks that exclude each other** (one ability twice, one role twice, respawn with a wreck) are refused at once, with that reason.
+- **A lock that needs a pattern gets one.** An adaptive weapon, conditional weapons, a resource, a second form, passenger seats, and a pattern that a locked ability implies: the generator picks a signature or an extra that brings what the lock needs, above the spice gate when nothing within it does. When no pattern can, the request is refused.
+- **The needs of a locked signature** count as chosen by you, not as the generator's own roll. So a pattern it implies or requires may stand above the spice gate.
+- **Seats follow the crew.** A lock on a weapon or an ability does not hold its seat, and a lock on the body does not hold the number of bodies. The key budget of a seat (K-c) is judged once the crew is known. A body-aim weapon stays on the driver's seat, so a crew that would put it on another seat is not offered.
+- **No secondary weapon, by a lock,** means no crew with a gunner.
+- **A known gap in T2.** With the extras locked to their own values, a role's need can be met earlier in the order, and a weapon's traits can then come out differently (3 of 1,751 cards). The card is valid.
+
+Weights and flags:
+
+- **A pattern's weight** when its variants have rarities of their own for the card's class: the best weight among the variants that fit.
+- **The off-flavour flag (S4)** also reads a second form's weapon.
+- **A need with more than one way out (G2)**, such as crew casualties (a crew of several seats, or passengers), counts as met by any of them. Seats that a pattern on the card brings count.
 
 **Settled about locks** (22 December 2026).
 
