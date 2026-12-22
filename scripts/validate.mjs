@@ -34,7 +34,8 @@
 //    excludes, implies, conflicts_with; strength/weakness pairing, matchups that describe the card's own parts, no
 //    real unit names or unit links on a card, and body-aim only on the driver's weapons.
 //    Keys: an ability whose kind uses a key, a key-bound mobility trait, and the secondary weapon. A key-bound
-//    mobility trait and the ability that implies it are one button and count as one key.
+//    mobility trait and the ability that implies it are one button and count as one key. A signature that is the
+//    card's primary weapon and is fired with primary fire is not a key.
 // 5) Field rules on researched units (the coding rules in the field descriptions):
 //    - seats: 'driver' is never written (a weapon or ability with no seat is the driver's), and any other seat must
 //      be one the unit has: its crew model's seats, crew.seats or crew.passengers.kind;
@@ -770,7 +771,11 @@ export function validate(root = REPO_ROOT) {
       const v = a.variant ? pat?.variants?.find(x => x.id === a.variant) : undefined
       return v?.overrides?.implies || pat?.generator?.implies || []
     }).filter(r => r.startsWith('mobility-trait:')).map(r => r.slice('mobility-trait:'.length)))
-    const keys = abil.filter(a => isKey(a.kind)).length
+    // The signature that is the card's primary weapon, fired with primary fire (primary_fire), uses no key.
+    const onPrimaryFire = a => a === c.parts.signature && a.primary_fire === true && !!A.primary
+    if (c.parts.abilities.some(a => a.primary_fire === true)) err(`${f}: primary_fire is set on an extra ability: only the signature can be the card's primary weapon`)
+    if (c.parts.signature.primary_fire === true && !A.primary) err(`${f}: primary_fire is set, but the card has no primary weapon`)
+    const keys = abil.filter(a => isKey(a.kind) && !onPrimaryFire(a)).length
       + c.parts.mobility.traits.filter(t => terms['mobility-traits']?.[t]?.uses_key && !sameButton.has(t)).length
       + (c.parts.armament.secondary ? 1 : 0)
     const passives = abil.filter(a => !isKey(a.kind)).length

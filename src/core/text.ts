@@ -10,7 +10,7 @@
 import { categoryOf, term, type Index } from './data.ts'
 import type { Dice } from './dice.ts'
 import { diceFor } from './dice.ts'
-import { abilitiesOf, isKeyKind, impliedKeyTraits } from './keys.ts'
+import { abilitiesOf, isKeyKind, impliedKeyTraits, signatureIsPrimaryFire } from './keys.ts'
 import { nameProblem, realNameIn } from './names.ts'
 import type { Matchups } from './matchups.ts'
 import type { AbilityDraft, Draft, DraftParts, NameStyle, Pattern, TraceEntry, WeaponDraft } from './types.ts'
@@ -178,20 +178,29 @@ export function controlsOf(ix: Index, p: DraftParts, sigName: string): CardText[
     if (input !== undefined) out.push({ seat, input, action: fill(slot, values) })
   }
   const a = p.armament
-  if (a.primary) add(a.primary.seat ?? 'driver', a.primary.seat === 'gunner' ? 'gunner_weapon' : 'primary_weapon', { weapon: label('weapon-families', a.primary.family) })
+  // K2, K-f: a signature that is the primary weapon takes that weapon's button, and the button has one entry.
+  const fired = signatureIsPrimaryFire(p) && !!a.primary
+  if (a.primary && fired) {
+    const input = L[a.primary.seat === 'gunner' ? 'gunner_weapon' : 'primary_weapon']
+    if (input !== undefined) out.push({ seat: a.primary.seat ?? 'driver', input, action: fill('signature', { signature_name: sigName }) })
+  } else if (a.primary) add(a.primary.seat ?? 'driver', a.primary.seat === 'gunner' ? 'gunner_weapon' : 'primary_weapon', { weapon: label('weapon-families', a.primary.family) })
   // A gunner fires its gun with LMB; when the gunner seat also fires the primary (seat swap, needs crew), the second gun
   // keeps RMB.
   const gunnerLmb = a.secondary?.seat === 'gunner' && a.primary?.seat !== 'gunner'
   if (a.secondary) add(a.secondary.seat ?? 'driver', gunnerLmb ? 'gunner_weapon' : 'secondary_weapon', { weapon: label('weapon-families', a.secondary.family) })
   // Abilities on keys: the signature on Q, the first extra on R, the next on Shift; one that implies a key-bound movement
   // trait sits on Space, as the movement key. A passive or triggered ability has no entry. Reading (reported): when the
-  // signature is passive, a third key extra takes the free Q.
+  // signature is passive or on primary fire, a third key extra takes the free Q.
   const traitsWithAbility = new Set<string>()
   let movementUsed = false
-  const free = ['next_ability', 'fourth_key', ...(isKeyKind(ix, p.signature?.kind) ? [] : ['signature'])]
+  const free = ['next_ability', 'fourth_key', ...(isKeyKind(ix, p.signature?.kind) && !fired ? [] : ['signature'])]
   abilitiesOf(p).forEach((ab: AbilityDraft, i) => {
     if (!isKeyKind(ix, ab.kind)) return
     const traits = impliedKeyTraits(ix, ab)
+    if (i === 0 && fired) {
+      for (const t of traits) traitsWithAbility.add(t) // on primary fire, and the movement with it
+      return
+    }
     const name = ix.patternById.get(ab.pattern ?? '')?.name ?? ab.pattern ?? ''
     if (traits.length && !movementUsed) {
       // On the movement key, named as the ability is on any other key (section 18).

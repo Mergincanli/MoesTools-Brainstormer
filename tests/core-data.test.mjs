@@ -98,23 +98,27 @@ describe('locks and keys', () => {
     assert.deepEqual(LOCKABLE, schema.$defs.lockable.enum)
   })
 
-  it('K-a: the example card has 2 keys (its signature and its secondary weapon) and no passive, as the validator counts', () => {
+  it('K-a: the example card has 1 key (its secondary weapon; its signature is on primary fire) and no passive, as the validator counts', () => {
     const ix = indexOf(loadGeneratorData())
     const card = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'docs/examples/concept-card.example.json'), 'utf8'))
     assert.deepEqual(countKeys(ix, card.parts), { keys: card.balance.keys, passives: 0 })
   })
 
-  it('K1: a key-bound trait and the key ability that implies it are one button; K2 is one flag', () => {
+  it('K1: a key-bound trait and the key ability that implies it are one button; K2: a signature on primary fire is not a key', () => {
     const ix = indexOf(loadGeneratorData())
     const parts = {
       roles: {}, body: {}, armour: {}, sensors: {}, crew: {},
       mobility: { traits: ['leap'] },
       armament: { primary: { family: 'blades' }, secondary: null, conditional: [] },
-      signature: { pattern: 'leap', variant: null, kind: 'active', primaryFire: true },
+      signature: { pattern: 'leap', variant: null, kind: 'active' },
       abilities: [{ pattern: 'heal-self', variant: null, kind: 'passive' }],
     }
     assert.deepEqual(countKeys(ix, parts), { keys: 1, passives: 1 }, 'leap and its ability: one key')
-    assert.deepEqual(countKeys(ix, parts, false), { keys: 0, passives: 1 }, 'K2 A: the signature on primary fire is not a key')
+    const fired = { ...parts, signature: { ...parts.signature, primary_fire: true } }
+    assert.deepEqual(countKeys(ix, fired), { keys: 0, passives: 1 }, 'the signature on primary fire is not a key')
+    assert.deepEqual(countKeys(ix, { ...fired, armament: { ...parts.armament, primary: null } }), { keys: 1, passives: 1 }, 'without a primary weapon it stays a key')
+    const extra = { ...parts, abilities: [{ pattern: 'heal-self', variant: null, kind: 'active', primary_fire: true }] }
+    assert.deepEqual(countKeys(ix, extra), { keys: 2, passives: 0 }, 'an extra ability is never on primary fire')
     assert.deepEqual(countKeys(ix, { ...parts, signature: { ...parts.signature, kind: 'passive' } }), { keys: 1, passives: 2 }, 'under a passive ability the trait keeps its own key')
   })
 })

@@ -131,7 +131,7 @@
 //     used, and for T-b their franchises too). T-b: a single plain word that is also a real name (Spy, Engineers,
 //     Generals) at the start of a sentence, unless our own text never uses the word in lower case.
 //   - The adaptive family's damage, delivery and range (no default or allowed values in the data).
-//   - K2 is open: a signature fired with primary fire counts as a key, as the validator counts it (countKeys).
+//   - K2: whether a pattern's ability is a weapon at all (no pattern says so); only that the card has a primary weapon.
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -336,10 +336,10 @@ function matches(data, ref, P) {
  * The keys of a card (K-a), per seat (K-c), and its passive or triggered abilities.
  * A key: an ability whose kind uses a key, a key-bound mobility trait, the secondary weapon. A key-bound trait that a
  * key ability on the card implies is the same button as that ability and counts once (K1, answered A; the validator
- * counts it so). Question K2 is still open: a signature that is the card's primary weapon, fired with primary fire, is
- * counted as a key, as scripts/validate.mjs counts it today. When K2 A takes effect (the card property primary_fire),
- * change it here only.
+ * counts it so). A signature that is the card's primary weapon, fired with primary fire (primary_fire), is not a key
+ * (K2, answered A).
  */
+const onPrimaryFire = p => p.signature.primary_fire === true && !!p.armament.primary
 export function countKeys(card, data) {
   const p = card.parts
   const abil = [p.signature, ...(p.abilities || [])]
@@ -351,7 +351,9 @@ export function countKeys(card, data) {
     for (const r of blockOf(data, a.pattern, a.variant)?.implies || []) if (r.startsWith('mobility-trait:')) sameButton.add(r.slice('mobility-trait:'.length))
   }
   let total = 0
-  for (const a of abil) if (isKeyKind(data, a.kind)) { total++; add(a.seat) }
+  abil.forEach((a, i) => {
+    if (isKeyKind(data, a.kind) && !(i === 0 && onPrimaryFire(p))) { total++; add(a.seat) }
+  })
   // Movement traits sit with the driver (K-c).
   for (const t of p.mobility.traits || []) if (data.terms['mobility-traits']?.[t]?.uses_key && !sameButton.has(t)) { total++; add('driver') }
   if (p.armament.secondary) { total++; add(p.armament.secondary.seat) }
@@ -762,9 +764,10 @@ function checkSeats({ data, p, abil, weapons }, add) {
     for (const slot of D.seats?.[s] || []) {
       if (slot === 'secondary-weapon') { owner.set(slot, s); break }
       if (slot === 'last-extra' && abil.length > 1) { owner.set(abil.length - 1, s); break }
-      if (slot === 'signature') { owner.set(0, s); break }
+      if (slot === 'signature' && !onPrimaryFire(p)) { owner.set(0, s); break }
     }
   }
+  if (onPrimaryFire(p)) owner.set(0, p.armament.primary.seat) // K2: it is the primary weapon, so it sits where that sits
   for (const x of abil) {
     const want = owner.get(x.i) || 'driver'
     if (x.a.seat !== want) add('A5', `${x.at}/seat`, `this ability belongs to the ${want} seat, not '${x.a.seat}'`)
@@ -1484,7 +1487,9 @@ function checkControls({ data, card, p, abil }, add) {
   const want = [] // { seat, inputs, action, optional }
   const fill = (tpl, values) => String(tpl).replace(/\{([a-z_]+)\}/g, (_, k) => values[k] ?? `{${k}}`)
   const A = p.armament
-  if (A.primary) want.push({ seat: A.primary.seat, inputs: [A.primary.seat === 'gunner' ? L.gunner_weapon : L.primary_weapon], action: fill(X.primary_weapon, { weapon: label(data, 'weapon-families', A.primary.family) }) })
+  const fired = onPrimaryFire(p) // K2: the signature is the primary weapon, so that button is the signature's
+  const primaryInput = A.primary && (A.primary.seat === 'gunner' ? L.gunner_weapon : L.primary_weapon)
+  if (A.primary && !fired) want.push({ seat: A.primary.seat, inputs: [primaryInput], action: fill(X.primary_weapon, { weapon: label(data, 'weapon-families', A.primary.family) }) })
   if (A.secondary) want.push({ seat: A.secondary.seat, inputs: A.secondary.seat === 'gunner' ? [L.gunner_weapon, L.secondary_weapon] : [L.secondary_weapon], action: fill(X.secondary_weapon, { weapon: label(data, 'weapon-families', A.secondary.family) }) })
   const merged = new Set()
   abil.forEach(x => {
@@ -1492,9 +1497,10 @@ function checkControls({ data, card, p, abil }, add) {
     const traits = (x.block?.implies || []).filter(l => l.startsWith('mobility-trait:')).map(l => l.split(':')[1]).filter(t => p.mobility.traits.includes(t))
     traits.forEach(t => merged.add(t))
     const space = traits.length ? [L.key_bound_movement] : []
-    if (x.i === 0) want.push({ seat: x.a.seat, inputs: [L.signature, ...space], action: fill(X.signature, { signature_name: card.text.signature.name }) })
-    // an extra sits on R, then Shift; on Space when it is the movement ability; on Q when the signature is passive
-    else want.push({ seat: x.a.seat, inputs: [L.next_ability, L.fourth_key, L.key_bound_movement, ...(isKeyKind(data, abil[0].a.kind) ? [] : [L.signature])], action: fill(X.next_ability, { ability: x.pattern?.name ?? x.a.pattern }) })
+    if (x.i === 0 && fired) want.push({ seat: A.primary.seat, inputs: [primaryInput], action: fill(X.signature, { signature_name: card.text.signature.name }) })
+    else if (x.i === 0) want.push({ seat: x.a.seat, inputs: [L.signature, ...space], action: fill(X.signature, { signature_name: card.text.signature.name }) })
+    // an extra sits on R, then Shift; on Space when it is the movement ability; on Q when the signature is passive or on primary fire
+    else want.push({ seat: x.a.seat, inputs: [L.next_ability, L.fourth_key, L.key_bound_movement, ...(isKeyKind(data, abil[0].a.kind) && !fired ? [] : [L.signature])], action: fill(X.next_ability, { ability: x.pattern?.name ?? x.a.pattern }) })
   })
   for (const t of p.mobility.traits) {
     if (!data.terms['mobility-traits'][t]?.uses_key) continue

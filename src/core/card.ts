@@ -59,6 +59,8 @@ const weapon = (w: WeaponDraft): Record<string, unknown> => ({
   can_target: [...(w.can_target ?? [])], traits: [...(w.traits ?? [])], seat: w.seat ?? 'driver',
 })
 const ability = (a: AbilityDraft): Record<string, unknown> => ({ pattern: a.pattern, variant: a.variant ?? null, kind: a.kind, seat: a.seat ?? 'driver', cooldown: a.cooldown ?? null })
+/** The signature: as an ability, with primary_fire when it is the card's primary weapon (K2). */
+const signature = (a: AbilityDraft): Record<string, unknown> => ({ ...ability(a), ...(a.primary_fire === true ? { primary_fire: true } : {}) })
 
 /** The card's parts in the card schema's shape (the draft's working fields left out). */
 export function cardParts(p: DraftParts): Record<string, unknown> {
@@ -80,7 +82,7 @@ export function cardParts(p: DraftParts): Record<string, unknown> {
     armour: { class: p.armour.class, models: [...(p.armour.models ?? [])] },
     sensors: { sight: p.sensors.sight, traits: [...(p.sensors.traits ?? [])] },
     crew: { model: p.crew.model, solo_fallback: p.crew.solo_fallback ?? null, passengers: p.crew.passengers ? { seats: p.crew.passengers.seats, kind: p.crew.passengers.kind } : null },
-    signature: ability(p.signature as AbilityDraft),
+    signature: signature(p.signature as AbilityDraft),
     abilities: (p.abilities ?? []).map(ability),
     modes: (p.modes ?? []).map(mode),
     resource: p.resource ?? null,
@@ -116,6 +118,7 @@ export function finishCard(ix: Index, d: Draft, request: RollRequest): { card: C
   const b = balanceOf(ix, p)
   const cost = costProblem(ix, d, b.cost_band)
   if (cost) return { problem: cost }
+  if (p.signature?.primary_fire === true && !p.armament.primary) return { problem: 'the locked signature is fired as the primary weapon, and the card has none (K2)' }
   const budget = budgetProblem(ix, p)
   if (budget) return { flag: /seat/.test(budget) ? 'seat-overloaded' : 'too-many-keys-for-tier', problem: budget }
   const t = textOf(ix, d, m)

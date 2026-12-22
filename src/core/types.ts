@@ -381,8 +381,8 @@ export interface AbilityDraft {
   kind?: string
   seat?: string
   cooldown?: string | null
-  /** Question K2: true when the signature is the card's primary weapon, fired with primary fire (not a card field yet). */
-  primaryFire?: boolean
+  /** K2: true when the signature is the card's primary weapon, fired with primary fire (keys.ts signatureIsPrimaryFire). */
+  primary_fire?: boolean
 }
 
 export interface ModeDraft {

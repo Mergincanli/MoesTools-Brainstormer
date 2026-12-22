@@ -181,6 +181,11 @@ export function requestProblem(ix: Index, request: RollRequest): string | undefi
     const input = inputs[k]
     if (lock !== undefined && input !== null && lock !== input) return `the chosen ${k} '${input}' and the locked ${k} '${lock}' differ`
   }
+  // K2: primary_fire says that the signature is the primary weapon; no other ability can be, and a passive is not fired.
+  const pf = locks.signature?.primary_fire
+  if (pf !== undefined && typeof pf !== 'boolean') return 'the locked signature\'s primary_fire is true or false'
+  if (pf === true && term(ix, 'ability-kinds', locks.signature?.kind ?? '')?.uses_key !== true) return `a signature of kind '${String(locks.signature?.kind)}' is not fired, so it cannot be the primary weapon`
+  if (Array.isArray(locks.abilities) && locks.abilities.some(a => a?.primary_fire === true)) return 'primary_fire is set on a locked extra ability: only the signature can be the card\'s primary weapon'
   if (locks.roles !== undefined && inputs.role !== null && locks.roles.primary !== inputs.role) {
     return `the chosen role '${inputs.role}' and the locked primary role '${locks.roles.primary}' differ`
   }

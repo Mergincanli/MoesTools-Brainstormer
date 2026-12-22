@@ -155,9 +155,9 @@ describe('the finished card', () => {
     for (const c of sweep) for (const r of c.matchups.countered_by) assert.ok(satisfiable(ix, r.ref), `${c.seed}: ${r.ref}`)
   })
 
-  it("section 10 on the plan's example card: power 4, complexity 4, cost 4 = low, 2 keys", () => {
+  it("section 10 on the plan's example card: power 4, complexity 3, cost 4 = low, 1 key", () => {
     const ex = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'docs/examples/concept-card.example.json'), 'utf8'))
     const b = balanceOf(ix, ex.parts)
-    assert.deepEqual([b.power, b.complexity, b.cost, b.cost_band, b.keys], [4, 4, 4, 'low', 2])
+    assert.deepEqual([b.power, b.complexity, b.cost, b.cost_band, b.keys], [4, 3, 4, 'low', 1])
   })
 })

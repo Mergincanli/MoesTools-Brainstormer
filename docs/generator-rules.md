@@ -1,6 +1,6 @@
 # First generator (step 3b): the rule sheet
 
-**For:** Mustafa · **Status:** approved by Mustafa on 13 November 2026: P1, P3 and P4 with the wording of section 13, P2 with its sentence, and all eleven questions answered A (section 15). One part waits for his word: the new card property that answer K2 A needs. The sheet was checked twice by a second agent before he saw it (section 16) · **Data checked:** commit a592331, word lists 1.1.0, 55 units, 69 patterns (all proposed), 501 variants · **Counts:** every count here comes from a script in `research/generator/rule-sheet/scripts/`; each section names its script. To re-run one: `node research/generator/rule-sheet/scripts/<name>.mjs` (it only reads the data). The counts were taken at the commit named here.
+**For:** Mustafa · **Status:** approved by Mustafa on 13 November 2026: P1, P3 and P4 with the wording of section 13, P2 with its sentence, and all eleven questions answered A (section 15). The new card property that answer K2 A needs was approved, as worded, on 22 December 2026. The sheet was checked twice by a second agent before he saw it (section 16) · **Data checked:** commit a592331, word lists 1.1.0, 55 units, 69 patterns (all proposed), 501 variants · **Counts:** every count here comes from a script in `research/generator/rule-sheet/scripts/`; each section names its script. To re-run one: `node research/generator/rule-sheet/scripts/<name>.mjs` (it only reads the data). The counts were taken at the commit named here.
 
 ## TL;DR
 
@@ -116,7 +116,7 @@ Counts (`counts.mjs`, `feasibility.mjs`, `signature-counts.mjs`): slot any 54, s
 | T2 | 3 | 1 | 3 |
 | T3 | 4 | 1 | 3 |
 
-- **K-a What is a key:** an ability whose kind has `uses_key` true (active, toggle, deploy, channel, ultimate); a mobility trait with `uses_key` true (leap, boost, burrow, teleport, transform, deploy-anchor); the secondary weapon, even when a gunner fires it. Passive and triggered abilities count against `max_passive` (the signature too). A signature that is the card's primary weapon, fired with primary fire, is counted as a key today, although the tiers word list says it counts as primary fire (question K2). From: 1B, WL ability-kinds.uses_key, mobility-traits.uses_key, V (keys and passives), FR Main weapon. In: WL, V.
+- **K-a What is a key:** an ability whose kind has `uses_key` true (active, toggle, deploy, channel, ultimate); a mobility trait with `uses_key` true (leap, boost, burrow, teleport, transform, deploy-anchor); the secondary weapon, even when a gunner fires it. Passive and triggered abilities count against `max_passive` (the signature too). A signature that is the card's primary weapon, fired with primary fire, is not a key, as the tiers word list says: the card marks it with `primary_fire` (question K2). From: 1B, WL ability-kinds.uses_key, mobility-traits.uses_key, V (keys and passives), FR Main weapon. In: WL, V.
 - **K-b Never keys:** E interact, hold F shake off, hold X bail out, 1-3 switch seat, middle mouse ping, G evict passengers. From: 1B, P2.3, WL tiers description. In: WL.
 - **K-c Per seat:** no seat holds more than 3 keys; movement traits sit with the driver. So a solo card has at most 3 keys, even at T3 (question T3S). From: 1B, WL tiers.max_keys_per_seat, balance-flags.seat-overloaded, seat-roles.driver. In: WL.
 - **K-d Key-bound traits** are never rolled on their own. A card has one only when an ability on it implies the trait: its own pattern (leap, dash, burrow, teleport, transform, deploy-siege-mode), or a variant of another pattern that implies it (four variants imply deploy-anchor: gather-resources deploy-processor, leave-hazard-zone planted-field, reveal-area deployed-array, shroud-area fixed-generator). Such a variant does not add a second ability. From: WL mobility-traits description ("need their matching mechanic pattern"), PG implies; the wider reading NEW. In: WL, R.
@@ -231,7 +231,7 @@ An ultimate kind adds 1 power (at most 3). **Part points**: steps above the midd
 - **B1 Power (1 to 10)** = the sum over abilities of (pattern power − 1) + the part points for power, kept between 1 and 10.
 - **B2 Complexity (1 to 10)** = the sum over abilities of (pattern complexity − 1) + keys + operating seats beyond the driver + 1 for passengers + 1 for a squad + 1 for a second form, kept between 1 and 10.
 - **B3 Cost band** from the sum of pattern cost + the part points for cost: 0 to 2 very low, 3 or 4 low, 5 to 7 medium, 8 to 10 high, 11 or more very high. Expected bands: T1 very low to medium, T2 low to high, T3 medium to very high.
-- Check on the hand-made example card (Rime Burr, T1): power 4 (the card says 4), complexity 4 (3), cost 4, low (low).
+- Check on the hand-made example card (Rime Burr, T1): power 4 (the card says 4), complexity 3 (3; it was 4 before K2 A), cost 4, low (low), 1 key (1).
 - The spread is narrow: 68 of 69 patterns have power 2 or 3, and cost is 1 (45 patterns) or 2 (24). Every cost band can be reached in every tier (sums: T1 1 to 13, T2 1 to 16, T3 2 to 20), but a plain T3 card with three cheap abilities sums 3 or 4, which is "low". So the `cost-outside-tier` warning may show often on T3 cards until the points are tuned in step 5.
 - From: B3 and P2.3 ("a cost band derived from the parts, a power score and a complexity score"), CS (1 to 10, bands from `cost-bands`), WL ranks and ratings; method and every number NEW. In: R.
 
@@ -292,7 +292,7 @@ Templates are NEW and live in X; word banks in N. Every line taken from a patter
 
 **Word lists:** no change in step 3b. To be plain about why: the word lists already have empty `points` and `brings` fields, and the patterns a `points` field that only 4 of 69 fill; the approved plan reserves them for the generator, and this sheet does not fill them yet. Part points come from ranks (section 10), matchups from patterns and damage types (N4), and a few odds that belong to terms (availability, sight, the default rarity) sit in the new rules file. When the numbers are tuned in step 5, moving them into the word lists is a word-list change that comes to you then (questions PT and MU).
 
-**Also unchanged:** the example card (unless you answer K2 with A), the field rules, the pattern files and the pattern schema. The card schema allows deploy forms; step 3b simply does not roll them (question MD).
+**Also unchanged:** the example card (but for its `primary_fire` and its key count, K2 A), the field rules, the pattern files and the pattern schema. The card schema allows deploy forms; step 3b simply does not roll them (question MD).
 
 **Approved by Mustafa on 13 November 2026** (P1, P3 and P4 "with the wording in section 13 of the rule sheet"; P2 with its first sentence):
 
@@ -315,7 +315,7 @@ Templates are NEW and live in X; word banks in N. Every line taken from a patter
 | names: `signature_nouns` | category → words | section 11 |
 | texts: `templates`, `derived_reasons`, `escapes`, `neutral` | field → template; link kind → sentence; fixed escape lines (HC4, HC7); fixed neutral sentences (T-b) | section 11, N4 |
 
-- **P2 The key count in `scripts/validate.mjs` (K1):** a key-bound mobility trait that an ability on the card implies is the same button as that ability. Wording for the validator's header: "A key-bound mobility trait and the ability that implies it are one button and count as one key." If you answer K2 with A, a second sentence is added: "A signature that is the card's primary weapon and is fired with primary fire is not a key." Nothing on a card says today that its signature is its primary weapon, so K2 A also needs one new optional property in the card schema (P4), and the example card's key count changes from 2 to 1. Mustafa treats that as a fifth approval: its exact wording is shown to him first, and until he approves it the count stays as it is today.
+- **P2 The key count in `scripts/validate.mjs` (K1):** a key-bound mobility trait that an ability on the card implies is the same button as that ability. Wording for the validator's header: "A key-bound mobility trait and the ability that implies it are one button and count as one key." If you answer K2 with A, a second sentence is added: "A signature that is the card's primary weapon and is fired with primary fire is not a key." Nothing on a card says today that its signature is its primary weapon, so K2 A also needs one new optional property in the card schema (P4), and the example card's key count changes from 2 to 1. Mustafa treated that as a fifth approval and gave it, on the exact wording, on 22 December 2026.
 - **P3 A new, separate checker for rolled cards** (`scripts/check-cards.mjs`, with tests). The validator's rules stay as they are, so hand-made cards such as the example stay valid. The checker runs on what the generator rolls and is written apart from the generator. It checks the rules of this sheet that the validator does not. The list:
   - the generator files against their schema, and every id they name;
   - keys per seat (K-c), idle seats and seats that exist (C4, A5);
@@ -327,7 +327,7 @@ Templates are NEW and live in X; word banks in N. Every line taken from a patter
   - that a rolled card has a variant (A2), and its handling, ranges and mounts (G10 to G12);
   - the matchup lists (N4, M4) and the balance scores and cost band (B1 to B3);
   - the name check and the text check (T-a, T-b).
-- **P4 One line in `schemas/concept-card.schema.json`:** `generator.data_version` from "Content hash of the vocabularies and patterns used" to "Content hash of the vocabularies, patterns and generator rules used". Without it, a rule change would not change the data version (G8). `data/manifest.json` is already in the approved plan. Only if you answer K2 with A: one new optional property on the card's signature, `primary_fire` (true or false), described as "True when the signature is the card's primary weapon and is fired with primary fire; it then uses no key."
+- **P4 One line in `schemas/concept-card.schema.json`:** `generator.data_version` from "Content hash of the vocabularies and patterns used" to "Content hash of the vocabularies, patterns and generator rules used". Without it, a rule change would not change the data version (G8). `data/manifest.json` is already in the approved plan. Only if you answer K2 with A: one new optional property on the card's signature, `primary_fire` (true or false), described as "True when this ability is the card's primary weapon and is fired with primary fire: it then uses no key. Only the signature may set it, and only on a card that has a primary weapon. Left out means false." (the wording Mustafa approved on 22 December 2026). The validator refuses it on an extra ability and on a card without a primary weapon.
 
 ## 14. Problems found in the data
 
@@ -357,7 +357,7 @@ The static check found no class a block lists that a card of that class can neve
 
 ## 15. Decisions taken
 
-**Mustafa, 13 November 2026: K1 A, K2 A, HC A, SP A, FL A, RF A, MU A, PT A, AV A, T3S A, MD A.** K2 A takes effect once he has approved the wording of the new card property (P2, P4). HC A is an exception to his decision 5B, recorded in section 6. The questions as they were put:
+**Mustafa, 13 November 2026: K1 A, K2 A, HC A, SP A, FL A, RF A, MU A, PT A, AV A, T3S A, MD A.** K2 A took effect on 22 December 2026, when he approved the wording of the new card property (P2, P4). HC A is an exception to his decision 5B, recorded in section 6. The questions as they were put:
 
 - **K1. Count a dash, leap or teleport once or twice?** The validator counts the movement trait and its ability as two keys, though the player presses one button. *Why it matters:* 52 variants then fill a whole T1 card. *Options:* A) count once (change P2); B) keep two. *Recommendation:* A.
 - **K2. Is a signature fired with primary fire a key?** Your decision 1B lets a signature that is the unit's primary weapon sit on left mouse, and the tiers word list says it then counts as primary fire, so it is not a key. The validator and the plan's example card (the infester's pounce, 2 keys) count it as a key. *Why it matters:* a T1 card whose signature is its main attack has one key left, or two. *Options:* A) not a key, as the word list says (a validator change in P2, one new optional card property in P4 so that a card can say its signature is its primary weapon, and the example card's count goes from 2 to 1); B) a key, as the validator counts today (the sentence in the tiers word list then changes at the rule-fix round). *Recommendation:* A.
@@ -440,9 +440,17 @@ The checker of P3 is written from this sheet alone, apart from the module. Writi
 - **Body-aim weapons** sit on the driver's seat only. The validator asks for this; the aim-models word list says it only in prose (a data problem for step 4).
 - **Not on a card today:** what an extra ability does. The card schema has an effect text for the signature only. The sample page reads each extra's summary from the patterns instead.
 
+**Settled when K2 A was built in** (22 December 2026).
+
+- **The generator never sets `primary_fire` by itself.** No pattern says that its ability is a weapon, so nothing in the data can decide it. A card gets it when you lock a signature that carries it (or when a card is written by hand, as the plan's example card is). Whether patterns should say it is a question for step 4.
+- **Where such a signature sits.** On the primary weapon's button and seat. That button has one entry, named by the signature. Q is then free, and a third ability on a key takes it, as when the signature is passive.
+- **A key-bound movement trait** that such a signature implies is on the same button, so it uses no key either.
+- **What is refused.** `primary_fire` on a passive or triggered signature, on an extra ability, or on a card without a primary weapon.
+- **The example card** now has 1 key, and its complexity by section 10 is 3, which is what the card says.
+
 ## What comes next
 
 1. The rules as data (P1), the key count (P2) and the card schema line (P4).
 2. Done on 13 November 2026: the module in `src/core/`, the command that rolls cards (`npm run roll`), the cross-check with the separate checker (`npm run cross-check`) and a first page of sample cards ([docs/cards.md](cards.md)), which Mustafa sees before the review passes.
-3. Waiting for his word: the wording of the card property for K2 A, the list of patterns that are one mechanic under two names and the wording that lets it name variants, and whether the data version also covers the real names and the pattern registry.
+3. Done on 22 December 2026: the card property for K2 A. Waiting to be built in: the list of patterns that are one mechanic under two names and the wording that lets it name variants, and whether the data version also covers the real names and the pattern registry.
 4. Then the two review passes and their fixes.

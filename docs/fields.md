@@ -384,12 +384,14 @@ One generated unit concept (Phase 2). Example: [docs/examples/concept-card.examp
 | `parts.signature.kind` | term | yes | `ability-kinds` | A term from *Ability kinds*. |
 | `parts.signature.seat` | term | yes | `seat-roles` | A term from *Seat roles*. |
 | `parts.signature.cooldown` | term or empty | yes | `cooldown-bands` | Null for passive and triggered abilities. |
+| `parts.signature.primary_fire` | boolean |  |  | True when this ability is the card's primary weapon and is fired with primary fire: it then uses no key. Only the signature may set it, and only on a card that has a primary weapon. Left out means false. |
 | `parts.abilities[]` | list of groups (max 3) | yes |  | Extra abilities. Keys (signature included) fit the tier's budget. |
 | `parts.abilities[].pattern` | id | yes |  | Pattern id, e.g. 'infest-vehicle'. |
 | `parts.abilities[].variant` | text or empty | yes |  |  |
 | `parts.abilities[].kind` | term | yes | `ability-kinds` | A term from *Ability kinds*. |
 | `parts.abilities[].seat` | term | yes | `seat-roles` | A term from *Seat roles*. |
 | `parts.abilities[].cooldown` | term or empty | yes | `cooldown-bands` | Null for passive and triggered abilities. |
+| `parts.abilities[].primary_fire` | boolean |  |  | True when this ability is the card's primary weapon and is fired with primary fire: it then uses no key. Only the signature may set it, and only on a card that has a primary weapon. Left out means false. |
 | `parts.modes[]` | list of groups (max 1) |  |  | A second form from a transform or deploy pattern. |
 | `parts.modes[].via` | id | yes |  | Pattern id of the transform or deploy pattern, e.g. 'transform' or 'deploy-siege-mode'. |
 | `parts.modes[].class` | term | yes | `classes` | A term from *Unit classes*. |

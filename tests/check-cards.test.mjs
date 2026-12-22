@@ -99,12 +99,11 @@ describe('the plan\'s hand-made example card, read as a rolled card', () => {
 
   test('the rest it is reported for is hand-made, and the sheet says so where it speaks of the card', () => {
     // M1: section 8 says the example pairs its fast speed with its light armour, which parts never add on a rolled card.
-    // B2: section 10 computes complexity 4 for it; the card says 3.
     // Not named by the sheet, but true of any hand-made card: G8 (its data version is 'draft 1.0.0'), S11 (its texts
     // are written by hand, not by the templates), N4 and M4 (its counter lists add sensor:stealth and leave out derived
     // links), G12 (its blades carry no damage, and its weapons list fewer targets than family and delivery allow), and
     // T-a ('Frost' is a word of a real name in the patterns' examples: the Frost mage).
-    assert.deepEqual(codes(example), ['B2', 'G12', 'G8', 'HC4', 'HC7', 'M1', 'M3', 'M4', 'N4', 'S11', 'T-a'])
+    assert.deepEqual(codes(example), ['G12', 'G8', 'HC4', 'HC7', 'M1', 'M3', 'M4', 'N4', 'S11', 'T-a'])
   })
 
   test("it stays valid under the validator's card rules (P3: the validator's rules stay as they are)", () => {
@@ -204,10 +203,18 @@ describe('patterns on a card (section 4)', () => {
 })
 
 describe('keys (section 5)', () => {
-  test('countKeys: a key-bound trait and the ability that implies it are one key (K1); the signature counts (K2 open)', () => {
+  test('countKeys: a key-bound trait and the ability that implies it are one key (K1); the signature counts, unless it is the primary weapon on primary fire (K2)', () => {
     assert.deepEqual(countKeys(card('c'), data), { total: 3, perSeat: { driver: 3 }, passives: 1 })
     assert.deepEqual(countKeys(card('a'), data), { total: 1, perSeat: { driver: 1 }, passives: 0 })
     assert.deepEqual(countKeys(card('b'), data), { total: 3, perSeat: { driver: 2, gunner: 1 }, passives: 0 })
+    const fired = change => {
+      const c = card('a')
+      c.parts.signature.primary_fire = true
+      change?.(c)
+      return countKeys(c, data)
+    }
+    assert.deepEqual(fired(), { total: 0, perSeat: {}, passives: 0 })
+    assert.deepEqual(fired(c => { c.parts.armament.primary = null }), { total: 1, perSeat: { driver: 1 }, passives: 0 })
   })
   test('K-a: keys within max_keys and passives within max_passive', () => {
     only(card('a'), 'K-a', withTier('t1', { max_keys: 0 }))
@@ -505,9 +512,9 @@ describe('mobility and weapons (G10 to G13)', () => {
 })
 
 describe('balance (section 10)', () => {
-  test('computeBalance gives the sheet\'s numbers for the example card: power 4, complexity 4, cost 4 (low)', () => {
+  test('computeBalance gives the sheet\'s numbers for the example card: power 4, complexity 3, cost 4 (low), 1 key', () => {
     const example = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'examples', 'concept-card.example.json'), 'utf8'))
-    assert.deepEqual(computeBalance(example, data), { power: 4, complexity: 4, cost: 4, cost_band: 'low', keys: 2 })
+    assert.deepEqual(computeBalance(example, data), { power: 4, complexity: 3, cost: 4, cost_band: 'low', keys: 1 })
   })
   test('B1, B2, B3: power, complexity and cost band', () => {
     const a = card('a')

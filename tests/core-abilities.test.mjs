@@ -1,9 +1,10 @@
 // Tests for step 4 (the signature) and step 14 (the extra abilities): which patterns and variants can be offered
 // (A1, A6, and the four variants the hard-control rules keep off cards), the role's tool (G13), implied patterns as
-// extras (A8), the weights (S1, S5, role_weight), locked abilities (I1), and the same-mechanic gate in its two shapes
-// (A6, A7, A11).
+// extras (A8), the weights (S1, S5, role_weight), locked abilities (I1), a locked signature on primary fire (K2), and
+// the same-mechanic gate in its two shapes (A6, A7, A11).
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
+import { checkCard, loadCheckData, validateCards } from '../scripts/check-cards.mjs'
 import { loadGeneratorData } from '../scripts/lib/generator-data.mjs'
 import { variantDraftProblem } from '../src/core/abilities.ts'
 import { blockOf, indexOf } from '../src/core/data.ts'
@@ -146,6 +147,55 @@ describe('I1: locked abilities', () => {
     assert.equal(again.draft.parts.signature.variant, free.draft.parts.signature.variant)
     const stun = roll(data, { seed: 'x', spice: 5, inputs: { tier: 't1' }, locks: { signature: { pattern: 'lock-in-stasis', variant: 'erase-beam', kind: 'active', cooldown: 'medium' } } })
     assert.equal(stun.ok, false)
+  })
+})
+
+describe('K2: a locked signature that is the primary weapon, fired with primary fire', () => {
+  const check = loadCheckData()
+  const KEYED = data.vocab['ability-kinds'].terms.filter(t => t.uses_key).map(t => t.id)
+  const cards = []
+  for (let i = 0; i < 60; i++) {
+    const seed = `primary-fire-${i}`
+    const spice = 1 + (i % 5)
+    const free = roll(data, { seed, spice })
+    if (!free.ok || !KEYED.includes(free.card.parts.signature.kind)) continue
+    const { seat: _, ...signature } = free.card.parts.signature
+    const r = roll(data, { seed, spice, locks: { signature: { ...signature, primary_fire: true } } })
+    if (r.ok) cards.push(r.card)
+  }
+
+  it('the card says so, and passes both checkers', () => {
+    assert.ok(cards.length >= 25, `${cards.length} cards`)
+    for (const c of cards) {
+      assert.equal(c.parts.signature.primary_fire, true)
+      assert.ok(c.parts.armament.primary, `${c.seed} has a primary weapon`)
+      assert.deepEqual(checkCard(c, check), [], c.seed)
+    }
+    assert.deepEqual(validateCards(cards, check).problems.flat(), [])
+  })
+
+  it('it sits on the primary weapon\'s button and seat, that button has one entry, and Q stays free for an extra', () => {
+    for (const c of cards) {
+      const { signature, armament } = c.parts
+      assert.equal(signature.seat, armament.primary.seat, c.seed)
+      const lmb = c.text.how_it_plays.controls.filter(x => x.seat === signature.seat && x.input === 'LMB')
+      assert.deepEqual(lmb.map(x => x.action), [c.text.signature.name], c.seed)
+      assert.ok(!c.text.how_it_plays.controls.some(x => x.input !== 'LMB' && x.action === c.text.signature.name), c.seed)
+    }
+  })
+
+  it('is refused on a passive signature, on an extra ability and as anything but true or false', () => {
+    const sig = { pattern: 'heal-self', variant: null, kind: 'passive', cooldown: null, primary_fire: true }
+    assert.match(roll(data, { seed: 'x', spice: 3, locks: { signature: sig } }).reason, /is not fired/)
+    assert.match(roll(data, { seed: 'x', spice: 3, locks: { abilities: [sig] } }).reason, /only the signature/)
+    assert.match(roll(data, { seed: 'x', spice: 3, locks: { signature: { ...sig, primary_fire: 'yes' } } }).reason, /true or false/)
+  })
+
+  it('the generator never sets it by itself', () => {
+    for (let i = 0; i < 60; i++) {
+      const r = roll(data, { seed: `free-${i}`, spice: 1 + (i % 5) })
+      if (r.ok) assert.ok(!('primary_fire' in r.card.parts.signature), r.card.seed)
+    }
   })
 })
 

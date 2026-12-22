@@ -29,11 +29,13 @@ Kept for step 4 (the rule-fix round), from the builder's and the checker's notes
 - A card has no text for what an extra ability does; the sample page reads it from the pattern.
 - Points and weights are starting values: T3 cards sit at the top of the power and complexity scales, and the cost-outside-tier warning hardly ever shows.
 
-## Decisions that wait for Mustafa
+## The four decisions
 
-Each was shown to him with this wording on 13 November 2026. None is applied.
+Each was shown to Mustafa with this wording on 13 November 2026. He answered all four on 22 December 2026; each answer stands under its heading.
 
 ### K2-WORDING: the card property for answer K2 A
+
+**Mustafa, 22 December 2026: "approved as written". Built in.** Readings made while building it are in section 18 of the rule sheet.
 
 He answered K2 with A (a signature that is the primary weapon, fired with primary fire, is not a key) and asked to see the exact wording first.
 
