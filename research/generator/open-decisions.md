@@ -1,37 +1,34 @@
-# First generator (plan step 3b): where the work stopped, and the decisions that wait for Mustafa
+# First generator (plan step 3b): where the work stands, and Mustafa's decisions
 
-Written on 13 November 2026, when Mustafa paused the work. A later session continues from this page, [docs/handoff.md](../../docs/handoff.md) and the log next to it ([log.md](log.md)).
+Written on 13 November 2026, when Mustafa paused the work; updated on 22 December 2026, when he let it go on. A later session continues from this page, [docs/handoff.md](../../docs/handoff.md) and the log next to it ([log.md](log.md)).
 
-## Where the work stopped
+## Where the work stands
 
-Done and pushed on branch `claude/quirky-cray-tih1w4` (no pull request is open for it yet):
+Done by the pause of 13 November 2026, on branch `claude/quirky-cray-tih1w4`:
 
 - The rule sheet, approved ([docs/generator-rules.md](../../docs/generator-rules.md)); its section 18 lists every reading settled while the work was built and cross-checked.
 - The rules as data (`data/generator/`, approval P1), the key count in the validator (P2), the card schema line (P4), the separate rolled-card checker `scripts/check-cards.mjs` (P3).
 - The module `src/core/` (four build jobs, two fix rounds), `npm run roll`, `npm run cards` with `docs/cards.md`, and `npm run cross-check`.
-- `npm run check:merge` passes with 664 tests.
 - The cross-check with random requests (`npm run cross-check -- t3`): 10,000 rolls, 9,943 cards, none with a problem.
 
-Not done:
+Done on 22 December 2026, on branch `claude/project-thread-8av437`, which starts from the last commit of the branch above:
 
-1. **The cross-check over every combination of inputs** (`t4`, 190,400 rolls). It was stopped at the pause after about 40,000 rolls, with no failing card so far. Run it again in four parts, each in the background, and keep the four summaries:
-   `node scripts/cross-check.mjs t4 --seeds 20 --shard 0/4 --out <file>`, and the same with `--shard 1/4`, then `--shard 2/4`, then `--shard 3/4`. Together they take about 25 minutes on four processors. Record the result in the handoff.
-2. **Show Mustafa the sample page** ([docs/cards.md](../../docs/cards.md)). It was sent to him with the pause report; his remarks on it come first.
-3. **Two review passes and their fixes** (estimate 2 to 3 million tokens): one on the module against the rule sheet, one on the tests and the checker. Not started.
-4. **The pull request** for step 3b, with a description that starts with `## TL;DR`, then "Decisions needed", then "For Mustafa"; then wait for his "merge".
-5. **His four answers below**, each applied with his approval recorded in its commit message.
+- His five answers below are built in, one commit each, with his approval in the commit message.
+- Two faults with locked extra abilities, found while the answers were built in, are fixed (rule sheet, section 18, "Settled about locks").
+
+His order for what comes next (22 December 2026): a draft pull request, so that the checks run on Windows and Linux; the cross-check over every combination of inputs (`t4`, 190,400 rolls, in four parts: `node scripts/cross-check.mjs t4 --seeds 20 --shard 0/4 --out <file>`, then `1/4`, `2/4` and `3/4`); two review passes and their fixes, then `t4` again if the generator changed; a report; and the merge to `main`, which he approved. Batch R4 does not start before he says so. [docs/handoff.md](../../docs/handoff.md) has the state of each.
 
 Kept for step 4 (the rule-fix round), from the builder's and the checker's notes:
 
-- 208 of the 2,713 pattern lines a card can show name a real game or unit, so cards fall back on neutral sentences there. Rewording those lines makes the cards read better.
+- 208 of the 2,713 pattern lines a card can show name a real game or unit. Since rule T-c, 80 of them are shown without the bracket that holds the name; for the other 128 a card takes another line or a neutral sentence. Rewording those makes the cards read better.
 - Four matchup reasons start with the research marker "Reasoned:".
 - The rule that body-aim weapons sit on the driver's seat is only prose in the aim-models word list.
 - A card has no text for what an extra ability does; the sample page reads it from the pattern.
 - Points and weights are starting values: T3 cards sit at the top of the power and complexity scales, and the cost-outside-tier warning hardly ever shows.
 
-## The four decisions
+## The five decisions
 
-Each was shown to Mustafa with this wording on 13 November 2026. He answered all four on 22 December 2026; each answer stands under its heading.
+The first four were shown to Mustafa with this wording on 13 November 2026, and TEXT-FIT on 22 December 2026. He answered all five on 22 December 2026; each answer stands under its heading.
 
 ### K2-WORDING: the card property for answer K2 A
 
@@ -78,7 +75,9 @@ The name check reads the real names (units, games) and the pattern registry, whi
 - A (recommended): the data version also covers them. The line in `schemas/concept-card.schema.json` would read: "Content hash of the data the generator reads: the vocabularies, patterns, generator rules, pattern registry and the real names it checks against (data/manifest.json)."
 - B: keep it as approved (word lists, patterns, generator rules).
 
-## TEXT-FIT: three card texts that do not fit their card (waits for Mustafa)
+## TEXT-FIT: three card texts that do not fit their card
+
+**Mustafa, 22 December 2026: "A: all three fixes". Built in** as rule T-c.
 
 He asked on 22 December 2026 for a proposal before anything is built. The three cards are three kinds of one fault: a pattern's lines are written for the pattern as a whole, and the generator puts them on a card without looking whether they fit it. Counted on 5,968 rolled cards (random inputs, all spices):
 
