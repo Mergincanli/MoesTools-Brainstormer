@@ -372,6 +372,20 @@ describe('locks: each set at its own step, the steps before it keep to it (I1, G
     assert.ok(tried >= 4, `${tried} patterns`)
   })
 
+  it('G4: a locked extra ability that requires a pattern gets it as the signature', () => {
+    const cases = [['overload-past-cap', 'tipping-point', 'mind-control'], ['disguise', 'wolf-in-the-column', 'self-destruct']]
+    for (const [pattern, variant, signature] of cases) {
+      for (let i = 0; i < 4; i++) {
+        const abilities = [{ pattern, variant, kind: 'active', cooldown: 'medium' }]
+        const r = roll(data, { seed: `lock-needs-${i}`, spice: 1 + i, locks: { abilities } })
+        assert.ok(r.ok, `${pattern} ${i}: ${r.reason}`)
+        assert.equal(r.draft.parts.signature.pattern, signature)
+        assert.ok(r.attempts < 20, `${pattern} ${i}: ${r.attempts} attempts`)
+        assert.deepEqual(check(r.draft), [], `${pattern} ${i}`)
+      }
+    }
+  })
+
   it('section 7: locked passenger seats come with a pattern that brings them, of the locked kind', () => {
     for (let i = 0; i < 8; i++) {
       const passengers = { seats: 2, kind: 'passenger-cargo' }

@@ -12,8 +12,9 @@ import { anyOf, matchLink, parseLink } from './links.ts'
 import { drawKeeping, keptTrace, leastRareOf, lockProblem } from './locks.ts'
 import { offerTerms, poolOf, termProblem, type Candidate, type Mode, type Pool } from './offer.ts'
 import { termOdds } from './odds.ts'
-import { reachOf, reachWithAbilities, roleProblem, variantProblem } from './reach.ts'
-import type { Draft, DraftParts, Need } from './types.ts'
+import { blockFor } from './patterns.ts'
+import { reachOf, reachWithAbilities, roleProblem, variantProblem, type Reach } from './reach.ts'
+import type { AbilityDraft, Draft, DraftParts, Need } from './types.ts'
 
 export type StepResult = { ok: true } | { ok: false; reason: string; final: boolean }
 
@@ -47,6 +48,14 @@ function rolesProblem(ix: Index, d: Draft, roles: readonly string[], cls: string
   return undefined
 }
 
+/** The signatures that a locked extra ability's requires name (G4), each with a variant this reach offers. */
+function signaturesFor(ix: Index, R: Reach, x: AbilityDraft): AbilityDraft[] {
+  return blockFor(ix, x.pattern as string, x.variant ?? null).requires.flat()
+    .map(l => parseLink(l))
+    .filter(l => l.kind === 'pattern')
+    .flatMap(l => (R.patterns.get(l.id)?.signature ?? []).slice(0, 1).map(variant => ({ pattern: l.id, variant })))
+}
+
 /** Why a card of this class, tier and flavour cannot hold what the locks need: the locked roles, the locked signature
  *  and the locked extras (the hard rules, without rarity: I1, G5), or undefined. The same checks steps 3, 4 and 14
  *  make on the locked values themselves. */
@@ -65,9 +74,12 @@ function lockedHoldProblem(ix: Index, d: Draft, cls: string, tier: string, flavo
   for (let i = 0; i < extras.length; i++) {
     const x = extras[i]
     if (!x?.pattern || !x.variant || !ix.patternById.has(x.pattern)) continue
-    const Ri = reachWithAbilities(ix, R, { ...plain, signature: d.locked.signature, pending: extras.slice(0, i) })
-    const why = variantProblem(ix, Ri, x.pattern, x.variant)
-    if (why) return `the locked extra ${x.pattern}: ${why}`
+    const problemWith = (signature: AbilityDraft | undefined): string | undefined =>
+      variantProblem(ix, reachWithAbilities(ix, R, { ...plain, signature, pending: extras.slice(0, i) }), x.pattern as string, x.variant as string)
+    const why = problemWith(d.locked.signature)
+    // With no signature locked, a pattern the extra requires may still come as the signature (G4), also one that can be
+    // nothing else (mind-control for overload-past-cap).
+    if (why && (d.locked.signature || !signaturesFor(ix, R, x).some(s => problemWith(s) === undefined))) return `the locked extra ${x.pattern}: ${why}`
   }
   return undefined
 }

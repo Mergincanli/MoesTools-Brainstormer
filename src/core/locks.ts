@@ -16,7 +16,7 @@ import { lockWaits, locksWaiting, withPendingLocks } from './draft.ts'
 import { abilitiesOf, budgetOf, impliedKeyTraits } from './keys.ts'
 import { allNeedsProblem, needsOfBlock } from './needs.ts'
 import { drawOne, poolOf, termProblem, UNIT_PARTS, type Candidate, type Pool } from './offer.ts'
-import { parseLink } from './links.ts'
+import { matchLink, parseLink } from './links.ts'
 import { roleNeeds } from './steps.ts'
 import { blockFor, mayJoin, type Placed } from './patterns.ts'
 import type { AbilityDraft, Draft, DraftParts, Need, TraceEntry } from './types.ts'
@@ -128,6 +128,15 @@ export function lockProblem(ix: Index, d: Draft, next: DraftParts, listOpen = fa
     const why = mayJoin(ix, seen, a.pattern, a.variant ?? null)
     if (why) return `with the locked abilities, ${a.pattern}: ${why}`
     seen.push({ pattern: a.pattern, variant: a.variant })
+  }
+  // With the extras locked, a pattern one of them requires can only be the signature or another locked extra (G4): the
+  // signature step draws again until it is.
+  if (lockWaits(d, 'abilities', 'extra-abilities') && next.signature !== undefined) {
+    for (const a of d.locked.abilities ?? []) {
+      if (a.pattern === undefined || !ix.patternById.has(a.pattern)) continue
+      const group = blockFor(ix, a.pattern, a.variant ?? null).requires.find(g => g.every(l => parseLink(l).kind === 'pattern' && matchLink(ix, all, l) === 'no'))
+      if (group) return `the locked extra ${a.pattern} requires ${group.join(' or ')} (G4)`
+    }
   }
   const budget = budgetOf(ix, all)
   if (budget) return `with the locked parts, ${budget}`

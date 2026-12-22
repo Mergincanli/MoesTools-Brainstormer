@@ -443,6 +443,7 @@ The checker of P3 is written from this sheet alone, apart from the module. Writi
 **Settled about locks** (22 December 2026).
 
 - **A locked extra ability brings its own movement trait (G3, K-d).** A trait on a key, such as the boost of a dash, never comes as a free part. So the step that rolls the movement traits sets the one a locked ability implies. Before this, a lock on a dash as an extra ability gave no card.
+- **A locked extra ability that requires a pattern (G4)** gets it as the signature when no other locked extra is that pattern. Before this, a lock on overload-past-cap as an extra was refused, although a card with mind-control as its signature can hold it.
 
 **Settled when the data version was widened** (22 December 2026, DV A).
 
