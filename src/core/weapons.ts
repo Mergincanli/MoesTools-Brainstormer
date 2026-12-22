@@ -13,15 +13,16 @@
 // Every value keeps every need possible (needs.ts); a need no later weapon part can meet is met here, since its answer
 // turns to no once the card's weapons are all on the draft (weaponsOf). A value a lock of a later step rules out is
 // drawn again (locks.ts).
-import { term, termsOf, type Index } from './data.ts'
+import { term, termsOf, type Block, type Index } from './data.ts'
 import { diceFor } from './dice.ts'
+import { BODY_AIM } from './keys.ts'
 import { matchLink, parseLink } from './links.ts'
 import { drawKeeping, keptTrace, leastRareOf, lockProblem, type Kept } from './locks.ts'
 import { allNeedsProblem, lastChance, memoAfter, needAnswer, needsAfter, newMemo, ownersOf } from './needs.ts'
 import { offerTerms, onOwnRolls, poolOf, termProblem, type Candidate, type Pool } from './offer.ts'
-import { neverOnCardWeapon } from './patterns.ts'
+import { blockFor, neverOnCardWeapon } from './patterns.ts'
 import { weaponContextOf } from './reach.ts'
-import type { Draft, DraftParts, Need, TraceEntry, WeaponDraft } from './types.ts'
+import type { AbilityDraft, Draft, DraftParts, Need, TraceEntry, WeaponDraft } from './types.ts'
 
 /** The adaptive weapon family (A10) and the trait that lifts a weapon to high air (G12). */
 export const ADAPTIVE = 'adaptive'
@@ -79,10 +80,10 @@ function familyCan(ix: Index, d: Draft, parts: DraftParts, family: string, needs
 }
 
 /** Do the ways of this weapon (its family, with its delivery and damage where chosen) leave the needs within reach of
- *  it and of the weapons after it whose family is open (none: it meets them all; one: that one meets the rest)? */
-function jointOk(ix: Index, d: Draft, w: WeaponDraft, needs: readonly Need[], after: number): boolean {
+ *  it and of the weapons after it whose family is open (none: it meets them all; one: that one meets the rest)? `F` says
+ *  which of their parts may go above the spice gate. */
+function jointOk(ix: Index, d: Draft, w: WeaponDraft, needs: readonly Need[], after: number, F: Forced): boolean {
   if (!needs.length || after > 1 || w.family === undefined) return true
-  const F = forcedOf(ix, d)
   const ways = waysOf(ix, d, d.parts, w.family, F).filter(x => (w.delivery === undefined || x.delivery === w.delivery) && (w.damage === undefined || x.damage === w.damage))
   const meets = (way: Way, n: Need): boolean => n.links.some(l => wayMeets(ix, way, w.family as string, n, l))
   if (after === 0) return ways.some(way => needs.every(n => meets(way, n)))
@@ -113,13 +114,16 @@ const cmpRankOf = (ix: Index, r: string, cmp: string | null | undefined, id: str
 }
 
 /** Could this many weapons, all still open, meet the needs only weapons meet (none: no such need; one: one family meets
- *  them all together; more: taken as yes)? */
-export function weaponsCanMeet(ix: Index, d: Draft, parts: DraftParts, weapons: number): boolean {
+ *  them all together; more: taken as yes)? `atGate`: with parts within the spice gate alone (more: each need by some
+ *  family). */
+export function weaponsCanMeet(ix: Index, d: Draft, parts: DraftParts, weapons: number, atGate = false): boolean {
   const needs = weaponOnlyNeeds(ix, d, parts)
-  if (!needs.length || weapons > 1) return true
+  if (!needs.length || (weapons > 1 && !atGate)) return true
   if (weapons === 0) return false
-  const F = forcedOf(ix, d)
-  return offerTerms(ix, parts, d.spice, 'weapon-families', { weapon: {} }).candidates.some(c => c.id !== ADAPTIVE && (F.family || onOwnRolls(c)) && familyCan(ix, d, parts, c.id, needs, F))
+  const F = atGate ? NONE_FORCED : forcedOf(ix, d)
+  const families = offerTerms(ix, parts, d.spice, 'weapon-families', { weapon: {} }).candidates.filter(c => c.id !== ADAPTIVE && (F.family || onOwnRolls(c)))
+  const meets = (some: readonly Need[]): boolean => families.some(c => familyCan(ix, d, parts, c.id, some, F))
+  return weapons > 1 ? needs.every(n => meets([n])) : meets(needs)
 }
 
 /** Where a weapon is built: its dice path, how to read and place it on the draft, and its seat. */
@@ -179,7 +183,6 @@ function mountsThatFit(ix: Index, parts: DraftParts, spice: number, w: WeaponDra
   // Body aim is fired from the driver seat, never from a gunner's (aim-models word list, in prose; validate.mjs).
   return offerTerms(ix, parts, spice, 'aim-models', { weapon: w }).candidates.filter(c => c.id !== BODY_AIM || (w.seat ?? 'driver') === 'driver')
 }
-const BODY_AIM = 'body-aim'
 
 /** Does a weapon (its family and delivery chosen) leave a mount at the gate, or above it when `forced`? */
 function hasMount(ix: Index, parts: DraftParts, spice: number, w: WeaponDraft, forced: boolean): boolean {
@@ -261,13 +264,20 @@ function drawPart(
   const joint = (s.after ?? 99) <= 1 ? weaponOnlyNeeds(ix, d, d.parts) : []
   const recheck = needsAfter(ix, d.needs, list).filter(n => !joint.includes(n))
   const base = newMemo()
-  const fits = candidates
-    .filter(c => jointOk(ix, d, toWeapon(c.id), joint, s.after ?? 99) && allNeedsProblem(ix, s.set(d.parts, toWeapon(c.id)), d.spice, recheck, memoAfter(ix, base, list)) === undefined)
+  const fitting = (F: Forced): Candidate[] => candidates
+    .filter(c => jointOk(ix, d, toWeapon(c.id), joint, s.after ?? 99, F) && allNeedsProblem(ix, s.set(d.parts, toWeapon(c.id)), d.spice, recheck, memoAfter(ix, base, list)) === undefined)
     .map(c => times(c, factor(c.id)))
+  // G5: a chosen role's or a lock's needs are met within the spice gate when this weapon and the next can (a sniper next
+  // to a beam weapon); only when they cannot may one of them go above it (one prism for both).
+  let fits = joint.length ? fitting(NONE_FORCED) : []
   let pool: Pool = poolOf(ix, fits, 'gate', d.spice)
+  if (!pool.items.length) {
+    fits = fitting(forcedOf(ix, d))
+    pool = poolOf(ix, fits, 'gate', d.spice)
+  }
   if (!pool.items.length && forced) pool = poolOf(ix, fits, 'forced', d.spice)
   const accept = (id: string): string | undefined => lockProblem(ix, d, s.set(d.parts, toWeapon(id)))
-  return { got: drawKeeping(ix, d, diceFor(d.seed, `${s.path}.${field}`, d.attempt), pool, accept, leastRareOf(ix, d, fits)), fits }
+  return { got: drawKeeping(ix, d, diceFor(d.seed, `${s.path}.${field}`, d.attempt), pool, accept, can => leastRareOf(ix, d, fitting(forcedOf(ix, d)))(can)), fits }
 }
 
 function entry(s: WeaponSpec, field: string, value: unknown, got: Kept | undefined, rule: string, extra: Partial<TraceEntry> = {}): TraceEntry {
@@ -348,7 +358,8 @@ export function rollWeapon(ix: Index, d: Draft, s: WeaponSpec): string | undefin
       const meets = offered().filter(c => needAnswer(ix, s.set(d.parts, withTraits([...chosen, c.id])), n) === 'yes')
       let pool: Pool = poolOf(ix, meets, 'gate', d.spice)
       if (!pool.items.length && n.forced) pool = poolOf(ix, meets, 'forced', d.spice)
-      const got = drawKeeping(ix, d, dice, pool, id => lockProblem(ix, d, s.set(d.parts, withTraits([...chosen, id]))), leastRareOf(ix, d, meets))
+      // More traits may follow for the other needs, so the list is judged when it is full (locks.ts).
+      const got = drawKeeping(ix, d, dice, pool, id => lockProblem(ix, d, s.set(d.parts, withTraits([...chosen, id])), true), leastRareOf(ix, d, meets))
       if (!got || chosen.length >= max) return `${n.by} needs ${n.links.join(' or ')} (${n.rule}), and no trait of this ${family} gives it`
       chosen.push(got.id)
       notes.push(`${got.id} for ${n.by} (${n.rule})${got.pool.fallback ? `; ${got.pool.fallback}` : ''}`)
@@ -371,9 +382,20 @@ export function rollWeapon(ix: Index, d: Draft, s: WeaponSpec): string | undefin
   return undefined
 }
 
-/** Why a whole weapon (a locked one, or one on a finished card) breaks the rules of one weapon, or undefined. */
+/** The word with its article, for a reason. */
+export const aWord = (family: string | undefined): string => `${/^[aeiou]/u.test(family ?? '') ? 'an' : 'a'} ${family}`
+
+/** Why a whole weapon (a locked one, or one on a finished card) breaks the rules of one weapon, or undefined. Its range
+ *  is judged with the card's patterns (rangeProblem), its seat with the crew (keys.ts). */
 export function weaponProblem(ix: Index, parts: DraftParts, w: WeaponDraft): string | undefined {
   if (w.family === undefined || !term(ix, 'weapon-families', w.family)) return `a weapon needs a family`
+  if (w.family === ADAPTIVE) {
+    if (w.damage != null || w.delivery != null || w.range != null) return 'an adaptive weapon has no damage, delivery or range of its own (section 18)'
+  } else {
+    if (w.damage == null || w.delivery == null) return 'a weapon needs a damage type and a delivery'
+    if (!damagesOf(ix, w.family).includes(w.damage)) return `${aWord(w.family)} does ${damagesOf(ix, w.family).join(' or ')} damage, not ${w.damage} (G12)`
+    if (!deliveriesOf(ix, w.family).includes(w.delivery)) return `${aWord(w.family)} is delivered as ${deliveriesOf(ix, w.family).join(' or ')}, not ${w.delivery} (G12)`
+  }
   const lists: Array<[string, readonly (string | null | undefined)[]]> = [
     ['weapon-families', [w.family]], ['damage-types', [w.damage]], ['weapon-delivery', [w.delivery]], ['aim-models', [w.mount]],
     ['range-bands', [w.range]], ['target-types', w.can_target ?? []], ['weapon-traits', w.traits ?? []],
@@ -386,13 +408,35 @@ export function weaponProblem(ix: Index, parts: DraftParts, w: WeaponDraft): str
     }
   }
   if (w.mount === undefined) return 'a weapon needs a mount'
-  if ((w.traits ?? []).length > ix.data.rules.counts.weapon_traits.length - 1) return `more than ${ix.data.rules.counts.weapon_traits.length - 1} weapon traits (C1)`
-  if ((w.traits ?? []).some(t => neverOnCardWeapon(ix, `weapon-trait:${t}`))) return 'the stun trait is never on a card weapon (HC1)'
-  if (w.family === ADAPTIVE) {
-    if (w.damage != null || w.delivery != null || w.range != null) return 'an adaptive weapon has no damage, delivery or range of its own (section 18)'
-  } else {
-    if (typeof w.delivery === 'string' && !deliveryRequiresOk(ix, parts, w.delivery)) return `delivery ${w.delivery} needs what the unit is not (G2)`
-    if (w.damage == null || w.delivery == null) return 'a weapon needs a damage type and a delivery'
-  }
+  const traits = w.traits ?? []
+  if (traits.length > ix.data.rules.counts.weapon_traits.length - 1) return `${traits.length} weapon traits; a weapon has ${ix.data.rules.counts.weapon_traits.length - 1} at most (C1)`
+  const again = traits.find((t, i) => traits.indexOf(t) !== i)
+  if (again) return `the weapon trait ${again} twice (C1)`
+  if (traits.some(t => neverOnCardWeapon(ix, `weapon-trait:${t}`))) return 'the stun trait is never on a card weapon (HC1)'
+  if (typeof w.delivery === 'string' && !deliveryRequiresOk(ix, parts, w.delivery)) return `delivery ${w.delivery} needs what the unit is not (G2)`
+  // G12: a weapon hits every type it can, so a list that leaves one out, or is empty, is not a weapon's.
+  const hits = targetsOf(ix, w)
+  const named = w.can_target ?? []
+  if (hits.length !== named.length || hits.some(x => !named.includes(x))) return `${aWord(w.family)} like this one can target ${hits.join(', ')}, not ${named.join(', ') || 'nothing'} (G12)`
   return undefined
+}
+
+/** Can a pattern's block set this weapon range (G11: a range its implies, requires or strengths name)? */
+export function setsRange(ix: Index, block: Block, range: string | null | undefined): boolean {
+  if (typeof range !== 'string') return false
+  return [...block.implies, ...block.requires.flat(), ...[...block.adds_strengths, ...block.adds_weaknesses].map(r => r.ref)].some(l => {
+    const { kind, cmp, id } = parseLink(l)
+    return kind === 'range' && cmpRankOf(ix, range, cmp, id)
+  })
+}
+
+/** G11: is this the family's own range? An adaptive weapon has none. */
+export const ownRange = (ix: Index, w: WeaponDraft): boolean =>
+  w.family === undefined || (w.range ?? null) === (w.family === ADAPTIVE ? null : term(ix, 'weapon-families', w.family)?.default_range ?? null)
+
+/** G11: why a weapon's range is neither its family's nor one that an ability on the card sets, or undefined. */
+export function rangeProblem(ix: Index, abilities: readonly AbilityDraft[], w: WeaponDraft): string | undefined {
+  if (ownRange(ix, w)) return undefined
+  if (abilities.some(a => a.pattern !== undefined && setsRange(ix, blockFor(ix, a.pattern, a.variant ?? null), w.range))) return undefined
+  return `the range of ${aWord(w.family)} is ${term(ix, 'weapon-families', w.family as string)?.default_range ?? 'none'}, not ${w.range ?? 'none'}, unless a pattern on the card sets it (G11)`
 }

@@ -13,14 +13,15 @@
 // signature), and a role's requires group only a pattern can meet (G2).
 import { blockOf, categoryOf, type Block, type Index } from './data.ts'
 import { diceFor } from './dice.ts'
-import { lockWaits, withPendingLocks } from './draft.ts'
+import { locksWaiting, withPendingLocks } from './draft.ts'
 import { abilitiesOf, budgetOf, impliedKeyTraits, isKeyKind } from './keys.ts'
 import { matchLink, parseLink } from './links.ts'
-import { drawKeeping, keptTrace, lockedTraitsWithoutAbility, lockProblem } from './locks.ts'
+import { wantItem, wantsOpen } from './lock-needs.ts'
+import { drawKeeping, keptTrace, lockProblem } from './locks.ts'
 import { jointProblem, needProblem, needsOfBlock, newMemo, type Memo } from './needs.ts'
 import { patternOdds, type Odds } from './odds.ts'
 import { poolOf, type Candidate, type Mode, type Pool } from './offer.ts'
-import { blockFor, cooldownWeights, hardControlOf, kindsAtTier, mayJoin, passengerKind, roleNeedsTool, seatsBrought, servesRole, variantPool, type Placed } from './patterns.ts'
+import { blockFor, cooldownWeights, hardControlOf, kindsAtTier, mayJoin, roleNeedsTool, seatsBrought, servesRole, variantPool, type Placed } from './patterns.ts'
 import { canMeet, type Reach } from './reach.ts'
 import type { AbilityDraft, Draft, DraftParts, Link, Need, TraceEntry } from './types.ts'
 
@@ -100,7 +101,7 @@ const reachFor = (rs: Reaches, forced: boolean): Reach => (forced && rs.forced ?
 
 /** The variants the reach offers as extras for these patterns, with their kinds at the tier: from the gate reach, or
  *  for an input's or a lock's need from the forced one, each marked whether the gate reach offers it too (G5). */
-function extraOptions(ix: Index, rs: Reaches, forced: boolean, tier: string, patterns: readonly string[]): Option[] {
+export function extraOptions(ix: Index, rs: Reaches, forced: boolean, tier: string, patterns: readonly string[]): Option[] {
   const R = reachFor(rs, forced)
   const out: Option[] = []
   for (const id of patterns) {
@@ -124,9 +125,8 @@ export function gateToolExtra(ix: Index, d: Draft, rs: Reaches): boolean {
 export const roleChosen = (d: Draft): boolean => roleIsFixed(d)
 
 /** G13: the extras that serve the role (role_fit patterns, or a pattern that brings passenger seats). */
-function toolOptions(ix: Index, d: Draft, rs: Reaches): Option[] {
+function toolOptions(ix: Index, d: Draft, rs: Reaches, role: string): Option[] {
   if (rs.tools) return rs.tools
-  const role = d.parts.roles.primary
   const forced = roleIsFixed(d)
   rs.tools = extraOptions(ix, rs, forced, d.parts.tier ?? '', [...reachFor(rs, forced).patterns.keys()]).filter(o => servesRole(ix, role, o.block))
   return rs.tools
@@ -134,10 +134,10 @@ function toolOptions(ix: Index, d: Draft, rs: Reaches): Option[] {
 
 const roleIsFixed = (d: Draft): boolean => d.inputs.role !== null || d.locks.includes('roles')
 
-/** Was this ability placed for an input or a lock (its needs are forced, G5)? */
+/** Was this ability placed for an input or a lock (its needs are forced, G5)? A pattern is on a card once (A6), so the
+ *  pattern tells a locked ability, whether it is the lock itself or a copy being checked. */
 function abilityForced(d: Draft, a: AbilityDraft): boolean {
-  if (a === d.parts.signature && d.locks.includes('signature')) return true
-  if (d.locks.includes('abilities') && (d.parts.abilities ?? []).includes(a)) return true
+  if (d.locked.signature?.pattern === a.pattern || d.locked.abilities?.some(x => x.pattern === a.pattern)) return true
   return d.needs.some(n => n.by === `pattern:${a.pattern}` && n.forced)
 }
 
@@ -199,7 +199,7 @@ export function neededItems(ix: Index, d: Draft, parts: DraftParts, rs: Reaches)
   if (role !== undefined && roleNeedsTool(ix, role)) {
     const served = abilitiesOf(parts).some(a => a.pattern !== undefined && servesRole(ix, role, blockFor(ix, a.pattern, a.variant ?? null)))
     if (!served) {
-      const why = push(`role:${role}`, 'G13', roleIsFixed(d), toolOptions(ix, d, rs), 'a pattern that serves it')
+      const why = push(`role:${role}`, 'G13', roleIsFixed(d), toolOptions(ix, d, rs, role), 'a pattern that serves it')
       if (why) return { items, problem: why }
     }
   }
@@ -209,7 +209,11 @@ export function neededItems(ix: Index, d: Draft, parts: DraftParts, rs: Reaches)
       const { kind, id } = parseLink(l)
       return (kind === 'pattern' && have.has(id)) || (kind === 'category' && placedNow.some(a => categoryOf(ix, a.pattern) === id))
     })
-    if (met || !onlyAbilitiesMeet(ix, reachFor(rs, n.forced), n)) continue
+    if (met) continue
+    // A chosen role's need is read at the spice gate first (section 18): a part above it does not count as able to meet
+    // the need while an ability at the gate does; only when nothing at the gate can, the forced reach decides (G5).
+    const forced = n.forced && !n.links.some(l => canMeet(ix, rs.gate, l, { use: 'role' }))
+    if (!onlyAbilitiesMeet(ix, reachFor(rs, forced), n)) continue
     const why = push(n.by, 'G2', n.forced, extraOptions(ix, rs, n.forced, tier, patternsFor(ix, n.links)), `one of ${n.links.join(', ')}`)
     if (why) return { items, problem: why }
   }
@@ -303,11 +307,11 @@ export interface Chosen {
  * allows nothing at the gate, G5), the variant with equal odds among those open at the spice (S6), the kind with equal
  * odds among those that fit (A3), the cooldown by the kind's weights or the hard-control ones (A4). Each draw keeps to
  * the locks still waiting for their steps (locks.ts): a value they rule out is drawn again on the same dice; when no
- * pattern among the choices fits them, `more` gives further choices (the forced reach) for the least rare that fits.
+ * pattern among the choices fits them, `more` gives further choices, one set after another, for the least rare that fits.
  */
 export function drawAbility(
   ix: Index, d: Draft, parts: DraftParts, path: string, slot: Slot, choices: readonly PatternChoice[], forcedOk: boolean,
-  rs: Reaches, why: { how: TraceEntry['how']; by?: string; rule: string }, more?: () => readonly PatternChoice[],
+  rs: Reaches, why: { how: TraceEntry['how']; by?: string; rule: string }, more: ReadonlyArray<() => readonly PatternChoice[]> = [],
 ): Chosen | string {
   // The extras the card would still need with this variant placed (its own A8, G4 and the others left), and the kinds
   // that fit the budgets with them (worked out once per variant).
@@ -324,19 +328,20 @@ export function drawAbility(
   }
   const fitsLocks = (a: AbilityDraft): string | undefined => lockProblem(ix, d, placed(parts, a, slot))
   const variantFits = (patternId: string, variantId: string): string | undefined => {
-    let why: string | undefined = 'no kind of it fits the budgets'
+    // The kind changes only the budgets, so what else is wrong with the variant is found once, without a kind.
+    let why: string | undefined = fitsLocks({ pattern: patternId, variant: variantId })
+    if (why) return why
+    why = 'no kind of it fits the budgets'
     for (const kind of kindsOf(patternId, variantId)) {
       why = fitsLocks({ pattern: patternId, variant: variantId, kind })
       if (!why) return undefined
     }
     return why
   }
-  let extra: readonly PatternChoice[] | undefined
-  const moreChoices = (): readonly PatternChoice[] => (extra ??= (more?.() ?? []).filter(c => !choices.some(x => x.pattern === c.pattern)))
-  const byId = (id: string): PatternChoice | undefined => choices.find(c => c.pattern === id) ?? moreChoices().find(c => c.pattern === id)
+  let from: readonly PatternChoice[] = choices
   const patternFits = (id: string): string | undefined => {
     let why: string | undefined = 'no variant of it fits'
-    for (const v of byId(id)?.variants ?? []) {
+    for (const v of from.find(c => c.pattern === id)?.variants ?? []) {
       why = variantFits(id, v)
       if (!why) return undefined
     }
@@ -350,12 +355,17 @@ export function drawAbility(
     pool = poolOf(ix, candidates, 'forced', d.spice)
     mode = 'forced'
   }
-  const p = drawKeeping(ix, d, diceFor(d.seed, `${path}.pattern`, d.attempt), pool, patternFits, fits =>
-    poolOf(ix, [...choices, ...moreChoices()].filter(c => fits(c.pattern)).map(asCandidate), 'forced', d.spice),
-  )
+  const dice = diceFor(d.seed, `${path}.pattern`, d.attempt)
+  let drawn = drawKeeping(ix, d, dice, pool, patternFits, fits => poolOf(ix, choices.filter(c => fits(c.pattern)).map(asCandidate), 'forced', d.spice))
+  for (const next of locksWaiting(d) ? more : []) {
+    if (drawn) break
+    from = next()
+    drawn = drawKeeping(ix, d, dice, { items: [] }, patternFits, fits => poolOf(ix, from.filter(c => fits(c.pattern)).map(asCandidate), 'forced', d.spice))
+  }
+  const p = drawn
   if (!p) return `no pattern fits as ${slot === 'signature' ? 'the signature' : 'an extra ability'}`
   if (p.pool !== pool) mode = 'forced' // the least rare that fits the locks (G5)
-  const choice = byId(p.id)
+  const choice = from.find(c => c.pattern === p.id)
   const pattern = ix.patternById.get(p.id)
   if (!choice || !pattern) return `no pattern ${p.id}`
   const fitting = choice.variants.filter(v => kindsOf(p.id, v).length > 0)
@@ -419,40 +429,22 @@ export function placeItem(ix: Index, d: Draft, rs: Reaches, item: Item): string 
   return undefined
 }
 
-/**
- * Extras a waiting lock needs that only a pattern brings (G5: a part a lock needs is set): an ability that implies a
- * locked key-bound trait (K-d), and a pattern that brings the locked passenger seats (section 7). They come after the
- * card's own needed extras, so a lock on a card's own value adds none (T2): on that card one of those already does it.
- */
-function lockItems(ix: Index, d: Draft, parts: DraftParts, rs: Reaches): { items: Item[]; problem?: string } {
-  const all = withPendingLocks(d, parts)
-  if (!all) return { items: [] }
-  const placedNow = onCard(parts)
-  const options = (keep: (b: Block) => boolean): Option[] =>
-    extraOptions(ix, rs, true, parts.tier ?? '', [...reachFor(rs, true).patterns.keys()]).filter(o => keep(o.block) && mayJoin(ix, placedNow, o.block.pattern, o.block.variant) === undefined)
-  const trait = lockWaits(d, 'mobility', 'mobility-traits') ? lockedTraitsWithoutAbility(ix, d, parts)[0] : undefined
-  if (trait !== undefined) {
-    const o = options(b => b.implies.includes(`mobility-trait:${trait}`))
-    if (!o.length) return { items: [], problem: `the locked mobility trait ${trait} uses a key, so an ability must imply it (K-d), and no extra ability that does fits` }
-    return { items: [{ by: 'lock:mobility', rule: 'K-d', forced: true, options: o }] }
-  }
-  const locked = all.crew.passengers
-  if (lockWaits(d, 'crew', 'crew') && locked && locked.seats > 0 && (seatsNeeded(ix, all) === 0 || passengerKind(ix, all) !== locked.kind)) {
-    const kindWith = (b: Block): string | undefined => passengerKind(ix, placed(all, { pattern: b.pattern, variant: b.variant }, 'extra'))
-    const o = options(b => seatsBrought(b) > 0 && seatsBrought(b) <= locked.seats && kindWith(b) === locked.kind)
-    if (!o.length) return { items: [], problem: `the locked crew has ${locked.seats} ${locked.kind} seats, and no extra ability that brings them fits (section 7)` }
-    return { items: [{ by: 'lock:crew', rule: 'section 7', forced: true, options: o }] }
-  }
-  return { items: [] }
+/** The extra a waiting lock needs that only a pattern brings (section 18, lock-needs.ts): those that must be there before
+ *  the rest is rolled (`late` false), or the ones the free extras of step 14 could have brought too. They come after the
+ *  card's own needed extras, so a lock on a card's own value adds none (T2): on that card one of those already does it. */
+export function lockItem(ix: Index, d: Draft, rs: Reaches, late: boolean): Item | string | undefined {
+  const all = withPendingLocks(d, d.parts) ?? d.parts
+  const want = locksWaiting(d) ? wantsOpen(ix, d, all).find(w => w.late === late) : undefined
+  return want && wantItem(ix, d, all, rs, want)
 }
 
 /** Places the extras the card needs (A8, G4, G13, G2), one after another, then those a waiting lock needs. */
 export function placeNeededExtras(ix: Index, d: Draft, rs: Reaches): string | undefined {
   for (let guard = 0; guard < 8; guard++) {
-    let { items, problem } = neededItems(ix, d, d.parts, rs)
-    if (!problem && !items.length) ({ items, problem } = lockItems(ix, d, d.parts, rs))
+    const { items, problem } = neededItems(ix, d, d.parts, rs)
     if (problem) return problem
-    const item = items[0]
+    const item = items[0] ?? lockItem(ix, d, rs, false)
+    if (typeof item === 'string') return item
     if (!item) return undefined
     const why = placeItem(ix, d, rs, item)
     if (why) return why

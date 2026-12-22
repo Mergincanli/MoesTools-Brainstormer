@@ -5,7 +5,7 @@ import { seatsNeeded } from './abilities.ts'
 import { term, tierAtLeast, type Index } from './data.ts'
 import { diceFor } from './dice.ts'
 import { withPendingLocks } from './draft.ts'
-import { abilitiesOf, budgetOf, budgetProblem, seatPlan } from './keys.ts'
+import { abilitiesOf, budgetProblem, crewProblem } from './keys.ts'
 import { matchLink, parseLink } from './links.ts'
 import { drawKeeping, keptTrace, leastRareOf, lockProblem } from './locks.ts'
 import { allNeedsProblem, naturesLeft, needAnswer } from './needs.ts'
@@ -16,23 +16,6 @@ import { seatCanArm } from './weapons.ts'
 import type { StepResult } from './steps.ts'
 import type { Draft, DraftParts, Need } from './types.ts'
 
-/**
- * The crew's own rules: a gunner seat always comes with a secondary weapon (section 7), which takes a key (K-a), so the
- * budgets must hold it (seats too, K-c); and every operating seat must own a weapon or an ability (C4, idle-seat).
- */
-function crewProblem(ix: Index, parts: DraftParts, model: string): string | undefined {
-  const seats = term(ix, 'crew-models', model)?.seats ?? ['driver']
-  const gunner = ix.data.rules.defaults.secondary_weapon.always_with
-  const withGun: DraftParts = seats.includes(gunner) && !parts.armament.secondary ? { ...parts, armament: { ...parts.armament, secondary: {} } } : parts
-  const budget = budgetOf(ix, withGun)
-  if (budget) return `${budget}, with the secondary weapon a ${gunner} seat brings`
-  const plan = seatPlan(ix, withGun)
-  for (const seat of plan.operating) {
-    if (!plan.abilities.includes(seat) && plan.secondary !== seat) return `its ${seat} seat would own nothing (C4)`
-  }
-  return undefined
-}
-
 /** G5, G16: on the generator's own roll a crew whose gunner could get no weapon within the spice gate is not offered
  *  (the least rare fallback is for a crew an input or a lock asks for). */
 function gunnerProblem(ix: Index, parts: DraftParts, model: string, spice: number): string | undefined {
@@ -41,9 +24,24 @@ function gunnerProblem(ix: Index, parts: DraftParts, model: string, spice: numbe
   return seatCanArm(ix, parts, spice, gunner) ? undefined : `its ${gunner} could get no weapon within the spice gate`
 }
 
-/** The passengers: needs on the draft that one number of seats must meet. */
-function seatNeeds(d: Draft): Need[] {
-  return d.needs.filter(n => n.links.every(l => parseLink(l).kind === 'passengers'))
+/** The needs on the draft that the number of seats must meet: those on seats alone, and those that another part could
+ *  have met and none did (crew casualties need a crew of two or passengers). */
+function seatNeeds(ix: Index, d: Draft): Need[] {
+  return d.needs.filter(n => {
+    const seats = n.links.filter(l => parseLink(l).kind === 'passengers')
+    return seats.length === n.links.length || (seats.length > 0 && !n.avoid && needAnswer(ix, d.parts, n) === 'open')
+  })
+}
+
+/** Can the seats set right after the crew meet this need (section 7: from the number the card's patterns bring to the
+ *  cap of its size)? A crew that does not meet it alone is then as good as one that does. */
+function seatsMeet(ix: Index, parts: DraftParts, n: Need): boolean {
+  const kind = passengerKind(ix, parts)
+  const brought = seatsNeeded(ix, parts)
+  if (n.avoid || brought === 0 || kind === undefined || parts.crew.passengers !== undefined) return false
+  const cap = ix.data.rules.defaults.passengers.caps[parts.body.size as string] ?? 0
+  for (let seats = brought; seats <= cap; seats++) if (needAnswer(ix, { ...parts, crew: { ...parts.crew, passengers: { seats, kind } } }, n) === 'yes') return true
+  return false
 }
 
 function stepPassengers(ix: Index, d: Draft): StepResult {
@@ -64,7 +62,7 @@ function stepPassengers(ix: Index, d: Draft): StepResult {
   // From the needed minimum to the cap of the size, equally likely (rules.json passengers.seat_odds), meeting every need;
   // none when no pattern brings seats. A number a waiting lock rules out is drawn again; when none fits the locks, the
   // numbers the locked extras still to come need (locks.ts).
-  const needs = seatNeeds(d)
+  const needs = seatNeeds(ix, d)
   const optionsFor = (parts: DraftParts): Array<DraftParts['crew']['passengers']> => {
     const brought = seatsNeeded(ix, parts)
     if (brought === 0) return [null]
@@ -122,7 +120,8 @@ export function stepCrew(ix: Index, d: Draft): StepResult {
   const locked = d.locks.includes('crew')
   const model = rollSingle(ix, d, {
     step: 'crew', field: 'crew.model', list: 'crew-models', get: p => p.crew.model, locked, rule: 'G1, S1, S3',
-    extra: (parts, id) => crewProblem(ix, parts, id) ?? (locked ? undefined : gunnerProblem(ix, parts, id, d.spice)),
+    extra: (parts, id, forLocks) => crewProblem(ix, parts, id) ?? (forLocks ? undefined : gunnerProblem(ix, parts, id, d.spice)),
+    meets: (parts, n) => seatsMeet(ix, parts, n),
   })
   if (!model.ok) return model
   const crew = term(ix, 'crew-models', d.parts.crew.model as string)

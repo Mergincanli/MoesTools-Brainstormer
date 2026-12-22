@@ -6,17 +6,18 @@
 // values break no rule is rolled again into the same card, since every draw that fits the locks is the draw it was.
 // When nothing in the offer fits the locks, the least rare value that fits is used (G5: a part a lock needs is set).
 //
-// One gap is left as it is (reported): the needs of an input or a lock are forced (G5), and a forced need lets the
+// One gap is left as it is (section 18): the needs of an input or a lock are forced (G5), and a forced need lets the
 // look-ahead of a later step count parts above the spice gate as possible, so that step's own offer can be wider than
-// on the card rolled without the lock; a lock on a card's own value can then, rarely, change another part. The lock
-// sweeps have not met it.
+// on the card rolled without the lock; a lock on a card's own value can then, rarely, change another part. The sweeps
+// have met it with the extras locked to their own values: 3 of 1,751 cards had other traits on a weapon.
 import { term, type Index } from './data.ts'
 import type { Dice } from './dice.ts'
 import { lockWaits, locksWaiting, withPendingLocks } from './draft.ts'
-import { abilitiesOf, budgetOf, impliedKeyTraits } from './keys.ts'
-import { allNeedsProblem, needsOfBlock } from './needs.ts'
+import { abilitiesOf, budgetOf, crewLeftProblem } from './keys.ts'
+import { parseLink } from './links.ts'
+import { abilityNeeds, earlyNeedsProblem, lockedDeathProblem, lockedSeatsProblem, roomProblem, ruledOutProblem, wantLost, wantsOpen } from './lock-needs.ts'
+import { allNeedsProblem, natureProblem, needsOfBlock } from './needs.ts'
 import { drawOne, poolOf, termProblem, UNIT_PARTS, type Candidate, type Pool } from './offer.ts'
-import { matchLink, parseLink } from './links.ts'
 import { roleNeeds } from './steps.ts'
 import { blockFor, mayJoin, type Placed } from './patterns.ts'
 import type { AbilityDraft, Draft, DraftParts, Need, TraceEntry } from './types.ts'
@@ -69,42 +70,16 @@ export function lockedKeyTraitNeeds(ix: Index, d: Draft): Need[] {
   return lockNeeds(ix, d).filter(n => !n.avoid && n.links.every(keyTrait))
 }
 
-/** The needs of the locked secondary roles that an extra ability must still meet (a pattern or category no part
- *  meets yet): step 14 adds those after its free extras (G5: a part a lock needs is set). */
-export function lockedRoleNeeds(ix: Index, d: Draft): Need[] {
-  if (!lockWaits(d, 'roles', 'secondary-roles')) return []
-  return (d.locked.roles?.secondary ?? []).flatMap(role => roleNeeds(ix, d, role, true))
-}
-
-/** K-d: the locked key-bound mobility traits that no ability on the card implies (they need one that does). */
-export function lockedTraitsWithoutAbility(ix: Index, d: Draft, parts: DraftParts): string[] {
-  if (!ix.data.rules.defaults.key_traits_only_when_implied) return []
-  const all = withPendingLocks(d, parts) ?? parts
-  const implied = new Set(abilitiesOf(all).flatMap(a => impliedKeyTraits(ix, a)))
-  return (d.locked.mobility?.traits ?? []).filter(t => term(ix, 'mobility-traits', t)?.uses_key === true && !implied.has(t))
-}
-
-/** The mobility traits some pattern that can be an extra ability implies in one of its variants (worked out once). */
-const EXTRA_TRAITS = new WeakMap<Index, Set<string>>()
-function traitsExtrasImply(ix: Index): Set<string> {
-  let out = EXTRA_TRAITS.get(ix)
-  if (!out) {
-    out = new Set()
-    for (const p of ix.patterns) {
-      if (!p.generator || p.generator.slot === 'signature') continue
-      for (const v of p.variants) for (const l of blockFor(ix, p.id, v.id).implies) if (l.startsWith('mobility-trait:')) out.add(l.slice('mobility-trait:'.length))
-    }
-    EXTRA_TRAITS.set(ix, out)
-  }
-  return out
-}
-
 /**
  * Why a draft (a candidate placed on it) does not fit the locks still waiting for their steps, or undefined. With the
- * locks on top, every part must fit the others (G1, both ways), the abilities must go together (A6, A7, A11) and fit
- * the budgets (K-a, K-c), the extras placed so far must be among the locked extras, a locked key-bound trait must come
- * with an ability once the signature step has placed the needed extras (K-d), and, from step 5 on, every need must
- * stay possible, the locked abilities' and secondary roles' needs included.
+ * locks on top:
+ * - every part must fit the others (G1, both ways), and some crew must be able to seat them (K-c, A5, C4);
+ * - the abilities must go together (A6, A7, A11), fit the budgets (K-a, K-c), bring no part that a lock has otherwise, and
+ *   the extras placed so far must be among the locked extras;
+ * - once the signature is drawn, the patterns the locks need must still have room (lock-needs.ts);
+ * - from the primary role on, every need must stay possible, the locked abilities' and secondary roles' needs included.
+ * While a list is still being filled (`listOpen`: more parts of it may follow), a need it may still meet is left to the
+ * parts still to come; it is judged on the finished list.
  */
 export function lockProblem(ix: Index, d: Draft, next: DraftParts, listOpen = false): string | undefined {
   const waiting = withPendingLocks(d, next)
@@ -115,13 +90,7 @@ export function lockProblem(ix: Index, d: Draft, next: DraftParts, listOpen = fa
     if (why) return why
     all = { ...all, pending: undefined } // the extras placed so far are among the locked ones
   }
-  for (const list of Object.keys(UNIT_PARTS)) {
-    for (const id of UNIT_PARTS[list]?.(all) ?? []) {
-      if (typeof id !== 'string') continue
-      const why = termProblem(ix, all, list, id)
-      if (why) return `with the locked parts, ${list} ${id}: ${why}`
-    }
-  }
+  const abilitiesOnly = !d.done.includes('signature') && next.signature !== undefined
   const seen: Placed[] = []
   for (const a of abilitiesOf(all)) {
     if (a.pattern === undefined) continue
@@ -129,30 +98,28 @@ export function lockProblem(ix: Index, d: Draft, next: DraftParts, listOpen = fa
     if (why) return `with the locked abilities, ${a.pattern}: ${why}`
     seen.push({ pattern: a.pattern, variant: a.variant })
   }
-  // With the extras locked, a pattern one of them requires can only be the signature or another locked extra (G4): the
-  // signature step draws again until it is.
-  if (lockWaits(d, 'abilities', 'extra-abilities') && next.signature !== undefined) {
-    for (const a of d.locked.abilities ?? []) {
-      if (a.pattern === undefined || !ix.patternById.has(a.pattern)) continue
-      const group = blockFor(ix, a.pattern, a.variant ?? null).requires.find(g => g.every(l => parseLink(l).kind === 'pattern' && matchLink(ix, all, l) === 'no'))
-      if (group) return `the locked extra ${a.pattern} requires ${group.join(' or ')} (G4)`
+  const other = ruledOutProblem(ix, d.locked, all) ?? wantLost(ix, d, all)
+  if (other) return other
+  for (const list of Object.keys(UNIT_PARTS)) {
+    for (const id of UNIT_PARTS[list]?.(all) ?? []) {
+      if (typeof id !== 'string') continue
+      const why = termProblem(ix, all, list, id)
+      if (why) return `with the locked parts, ${list} ${id}: ${why}`
     }
   }
   const budget = budgetOf(ix, all)
   if (budget) return `with the locked parts, ${budget}`
-  if (lockWaits(d, 'mobility', 'mobility-traits') && next.signature !== undefined) {
-    // K-d: once the signature is drawn, a locked key-bound trait no ability implies must come with an extra (step 4
-    // places it), so some extra must be able to imply it; once step 4 is done, an ability must imply it.
-    const alone = lockedTraitsWithoutAbility(ix, d, next).filter(t => d.done.includes('signature') || !traitsExtrasImply(ix).has(t))
-    if (alone.length) return `the locked mobility trait ${alone[0]} uses a key, and no ability on the card implies it (K-d)`
-  }
-  // The needs are checked from step 5 on: before step 3 the card has no role, and during step 4 the extras the card
-  // needs come after the signature (a need they meet looks impossible until they are placed; the step checks its own).
-  // While a list is still being filled (`listOpen`: more parts of it may follow), a need it may still meet is left to
-  // the parts still to come; it is judged on the finished list.
-  if (!d.done.includes('signature') || listOpen) return undefined
-  const why = allNeedsProblem(ix, all, d.spice, [...d.needs, ...lockNeeds(ix, d)])
-  return why ? `with the locked parts: ${why}` : undefined
+  if (all.class === undefined || all.tier === undefined || all.flavour === undefined || all.roles.primary === undefined) return undefined
+  const crew = natureProblem(ix, all) ?? crewLeftProblem(ix, all) ?? lockedSeatsProblem(ix, d, all) ?? lockedDeathProblem(ix, d.locked, all)
+  if (crew) return `with the locked parts, ${crew}`
+  // Up to step 4 the needs of the abilities just drawn are not on the draft yet, and extras may still bring seats.
+  const needs = [...d.needs, ...lockNeeds(ix, d)]
+  if (!d.done.includes('signature')) needs.push(...roleNeeds(ix, { parts: all }, all.roles.primary, true), ...abilityNeeds(ix, next))
+  const why = listOpen ? undefined : d.done.includes('signature') ? allNeedsProblem(ix, all, d.spice, needs) : earlyNeedsProblem(ix, d, all, needs)
+  if (why) return `with the locked parts: ${why}`
+  // While step 4 places abilities the card's own needed extras count too; afterwards only a lock's want is still open.
+  if (next.signature === undefined || !(abilitiesOnly || wantsOpen(ix, d, all).length)) return undefined
+  return roomProblem(ix, d, all)
 }
 
 /** A draw that kept to the locks: the value, its dice result, the pool it came from, and what the locks ruled out. */

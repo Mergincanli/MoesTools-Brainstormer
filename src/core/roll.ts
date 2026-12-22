@@ -17,7 +17,7 @@
 // pure: no files, no clock, no randomness of its own.
 import { indexOf, type Index } from './data.ts'
 import { finishCard, type Card } from './card.ts'
-import { applyStepLocks, newDraft, requestProblem } from './draft.ts'
+import { applyStepLocks, lockedOf, newDraft, requestProblem } from './draft.ts'
 import { needAnswer, ownersOf } from './needs.ts'
 import { stepCrew } from './step-crew.ts'
 import { stepExtras } from './step-extras.ts'
@@ -76,9 +76,10 @@ export function roll(data: GeneratorData, request: RollRequest): RollResult {
   const bad = requestProblem(ix, request)
   if (bad) return { ok: false, reason: bad, attempts: 0 }
   const max = data.rules.attempts
+  const locks = lockedOf(request) // one copy for all attempts: what the locks need is worked out once (lock-needs.ts)
   let last = ''
   for (let attempt = 1; attempt <= max; attempt++) {
-    const d = newDraft(request, attempt)
+    const d = newDraft(request, attempt, locks)
     let failed: Extract<StepResult, { ok: false }> | undefined
     for (const step of STEPS) {
       applyStepLocks(d, step.id) // a lock is set at its own step; the steps before it keep to it (locks.ts)
@@ -104,7 +105,7 @@ export function roll(data: GeneratorData, request: RollRequest): RollResult {
         return { ok: true, card: fin.card, trace: d.trace, attempts: attempt, draft: d }
       }
     }
-    if (failed.final) return { ok: false, reason: failed.reason, attempts: attempt }
+    if (failed.final) return { ok: false, reason: failed.reason.replace(/^[a-z-]+: /u, ''), attempts: attempt }
     last = failed.reason
   }
   return { ok: false, reason: `no card passed the rules in ${max} attempts (G7); the last attempt failed at ${last}`, attempts: max }

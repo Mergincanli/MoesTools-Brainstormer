@@ -4,13 +4,13 @@
 // seat budgets allow, never the same pattern twice and never a conflict (A6, A7, A11); a pattern an extra implies comes
 // with it (A8). Then the seats are given out (A5): a commander takes the last extra (or the signature), a gunner the
 // secondary weapon, the driver everything else. Last, a card with a transform pattern gets its second form (A9).
-import { abilityCap, drawAbility, itemForNeed, placeItem, placeNeededExtras, placed, variantDraftProblem, type PatternChoice } from './abilities.ts'
+import { abilityCap, drawAbility, itemForNeed, lockItem, placeItem, placeNeededExtras, placed, variantDraftProblem, type PatternChoice } from './abilities.ts'
 import { blockOf, usablePattern, type Index } from './data.ts'
 import { diceFor } from './dice.ts'
 import { budgetOf, budgetProblem, seatPlan } from './keys.ts'
-import { matchLink, parseLink } from './links.ts'
-import { lockedRoleNeeds, pendingNotLocked } from './locks.ts'
-import { needAnswer, needsOfBlock, newMemo } from './needs.ts'
+import { parseLink } from './links.ts'
+import { pendingNotLocked } from './locks.ts'
+import { needsOfBlock, newMemo } from './needs.ts'
 import { dueNeeds, fail } from './parts.ts'
 import { blockFor, cooldownWeights, hardControlOf, kindsAtTier, mayJoin } from './patterns.ts'
 import { reachOf, reachWithAbilities, variantProblem } from './reach.ts'
@@ -115,13 +115,11 @@ export function stepExtras(ix: Index, d: Draft): StepResult {
       const why = placeNeededExtras(ix, d, reachesFor(ix, d)) // A8: a pattern the extra implies comes with it
       if (why) return fail(why)
     }
-    // G5: a tool a locked secondary role still lacks (a pattern or category its fit or requires names) comes last.
-    for (const n of lockedRoleNeeds(ix, d)) {
-      if (n.avoid || needAnswer(ix, d.parts, n) === 'yes' || !n.links.some(l => ['pattern', 'category'].includes(parseLink(l).kind))) continue
-      if (n.links.some(l => !['pattern', 'category'].includes(parseLink(l).kind) && matchLink(ix, d.parts, l) !== 'no')) continue
-      const item = itemForNeed(ix, d, reachesFor(ix, d), n)
+    // G5: what a waiting lock still needs and the free extras could have brought comes last: a pattern that uses the
+    // locked resource, or the tool of a locked secondary role (lock-needs.ts).
+    for (let item = lockItem(ix, d, reachesFor(ix, d), true); item !== undefined; item = lockItem(ix, d, reachesFor(ix, d), true)) {
       const why = typeof item === 'string' ? item : placeItem(ix, d, reachesFor(ix, d), item) ?? placeNeededExtras(ix, d, reachesFor(ix, d))
-      if (why) return fail(`the locked secondary role: ${why}`)
+      if (why) return fail(why)
     }
     d.trace.push({ field: 'abilities', value: target, how: 'rolled', rule: 'A6', candidates: weights.filter(w => w > 0).length, note: `${(d.parts.pending ?? []).length} extras${stopped ? `; stopped: ${stopped}` : ''}` })
     const { pending, ...rest } = d.parts

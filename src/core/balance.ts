@@ -93,7 +93,8 @@ export function warnFlags(ix: Index, p: DraftParts, band: string): string[] {
   if (!(ix.data.rules.points.tier_bands[p.tier ?? ''] ?? []).includes(band)) out.push('cost-outside-tier')
   const avoided = (p.flavour !== undefined ? term(ix, 'faction-flavours', p.flavour)?.avoided : undefined) ?? {}
   const on = (list: string): string[] => {
-    const ws = weaponsOf(p)
+    // S4 (section 18): the second form's weapon counts here, though it adds no points.
+    const ws = [...weaponsOf(p), ...(p.modes ?? []).flatMap(m => m.armament ?? [])]
     switch (list) {
       case 'weapon-families': return ws.map(w => w.family ?? '')
       case 'damage-types': return ws.map(w => w.damage ?? '')

@@ -7,14 +7,14 @@
 // locked signature or locked extras must be holdable with the class, tier and flavour drawn.
 import { termsOf, type Index } from './data.ts'
 import { diceFor } from './dice.ts'
-import { fixedBy, lockWaits, trace, weightedIds } from './draft.ts'
+import { fixedBy, trace, weightedIds } from './draft.ts'
 import { anyOf, matchLink, parseLink } from './links.ts'
+import { holdProblem, type Hold } from './lock-needs.ts'
 import { drawKeeping, keptTrace, leastRareOf, lockProblem } from './locks.ts'
 import { offerTerms, poolOf, termProblem, type Candidate, type Mode, type Pool } from './offer.ts'
 import { termOdds } from './odds.ts'
-import { blockFor } from './patterns.ts'
-import { reachOf, reachWithAbilities, roleProblem, variantProblem, type Reach } from './reach.ts'
-import type { AbilityDraft, Draft, DraftParts, Need } from './types.ts'
+import { reachOf, roleProblem } from './reach.ts'
+import type { Draft, Need } from './types.ts'
 
 export type StepResult = { ok: true } | { ok: false; reason: string; final: boolean }
 
@@ -48,67 +48,46 @@ function rolesProblem(ix: Index, d: Draft, roles: readonly string[], cls: string
   return undefined
 }
 
-/** The signatures that a locked extra ability's requires name (G4), each with a variant this reach offers. */
-function signaturesFor(ix: Index, R: Reach, x: AbilityDraft): AbilityDraft[] {
-  return blockFor(ix, x.pattern as string, x.variant ?? null).requires.flat()
-    .map(l => parseLink(l))
-    .filter(l => l.kind === 'pattern')
-    .flatMap(l => (R.patterns.get(l.id)?.signature ?? []).slice(0, 1).map(variant => ({ pattern: l.id, variant })))
-}
-
-/** Why a card of this class, tier and flavour cannot hold what the locks need: the locked roles, the locked signature
- *  and the locked extras (the hard rules, without rarity: I1, G5), or undefined. The same checks steps 3, 4 and 14
- *  make on the locked values themselves. */
-function lockedHoldProblem(ix: Index, d: Draft, cls: string, tier: string, flavour: string): string | undefined {
-  const roles = rolesProblem(ix, d, rolesToHold(d), cls, tier, flavour)
-  if (roles) return roles
-  const plain: DraftParts = { ...d.parts, class: cls, tier, flavour, roles: {} }
-  const sig = lockWaits(d, 'signature', 'signature') ? d.locked.signature : undefined
-  const extras = lockWaits(d, 'abilities', 'extra-abilities') ? d.locked.abilities ?? [] : []
-  if (!sig?.pattern && !extras.length) return undefined
-  const R = reachOf(ix, plain, d.spice, 'forced')
-  if (sig?.pattern && sig.variant && ix.patternById.has(sig.pattern)) {
-    const why = variantProblem(ix, R, sig.pattern, sig.variant)
-    if (why) return `the locked signature ${sig.pattern}: ${why}`
-  }
-  for (let i = 0; i < extras.length; i++) {
-    const x = extras[i]
-    if (!x?.pattern || !x.variant || !ix.patternById.has(x.pattern)) continue
-    const problemWith = (signature: AbilityDraft | undefined): string | undefined =>
-      variantProblem(ix, reachWithAbilities(ix, R, { ...plain, signature, pending: extras.slice(0, i) }), x.pattern as string, x.variant as string)
-    const why = problemWith(d.locked.signature)
-    // With no signature locked, a pattern the extra requires may still come as the signature (G4), also one that can be
-    // nothing else (mind-control for overload-past-cap).
-    if (why && (d.locked.signature || !signaturesFor(ix, R, x).some(s => problemWith(s) === undefined))) return `the locked extra ${x.pattern}: ${why}`
-  }
-  return undefined
-}
-
-/** The tiers and flavours still open: the fixed one (set, or locked when `withLocks`), or every one with input odds. */
+/** The tiers and flavours still open: the fixed one (set, or locked), or every one with input odds. */
 function tiersLeft(ix: Index, d: Draft, withLocks: boolean): string[] {
   const fixed = d.parts.tier ?? (withLocks ? d.locked.tier : undefined)
   return fixed !== undefined ? [fixed] : weightedIds(ix, 'tiers', ix.data.rules.defaults.input_odds.tier)
 }
-function flavoursLeft(ix: Index, d: Draft, withLocks: boolean): string[] {
-  const fixed = d.parts.flavour ?? (withLocks ? d.locked.flavour : undefined)
-  return fixed !== undefined ? [fixed] : weightedIds(ix, 'faction-flavours', ix.data.rules.defaults.input_odds.flavour)
+function flavoursLeft(ix: Index, d: Draft): string[] {
+  return d.parts.flavour !== undefined ? [d.parts.flavour] : weightedIds(ix, 'faction-flavours', ix.data.rules.defaults.input_odds.flavour)
 }
 
-/** Can some open tier and flavour hold the input role (or, `withLocks`, what the locks need) with this class? */
-function classHolds(ix: Index, d: Draft, cls: string, withLocks: boolean, tiers = tiersLeft(ix, d, withLocks)): string | undefined {
+/** Can some open tier and flavour hold the input role with this class? */
+function classHolds(ix: Index, d: Draft, cls: string, tiers = tiersLeft(ix, d, false)): string | undefined {
   let last: string | undefined
   for (const t of tiers) {
-    for (const f of flavoursLeft(ix, d, withLocks)) {
-      last = withLocks ? lockedHoldProblem(ix, d, cls, t, f) : rolesProblem(ix, d, inputRoles(d), cls, t, f)
+    for (const f of flavoursLeft(ix, d)) {
+      last = rolesProblem(ix, d, inputRoles(d), cls, t, f)
       if (last === undefined) return undefined
     }
   }
   return last ?? 'no tier or flavour is left'
 }
 
-/** Does anything before step 3 have to be held for the locks (roles, signature, extras)? */
-function holdsForLocks(d: Draft): boolean {
-  return d.locked.roles !== undefined || lockWaits(d, 'signature', 'signature') || lockWaits(d, 'abilities', 'extra-abilities')
+/** Can some open tier hold what the locks need with this class (lock-needs.ts)? The reason of the tier that came
+ *  furthest. */
+function locksHold(ix: Index, d: Draft, cls: string, tiers = tiersLeft(ix, d, true)): (Hold & { tier: string }) | undefined {
+  if (!d.locks.length) return undefined
+  let best: (Hold & { tier: string }) | undefined
+  for (const tier of tiers) {
+    const hold = holdProblem(ix, d, cls, tier)
+    if (!hold) return undefined
+    if (!best || hold.stage > best.stage) best = { ...hold, tier }
+  }
+  return best
+}
+
+/** The reason when no class or tier can hold the locks: the one of the class and tier that came furthest, which are named
+ *  when they were not chosen. */
+function locksReason(d: Draft, holds: ReadonlyArray<Hold & { cls: string; tier: string }>): string {
+  const best = holds.reduce((a, b) => (b.stage > a.stage ? b : a))
+  const open = holds.length > 1 || (d.parts.tier === undefined && d.locked.tier === undefined)
+  return `no card can hold the locks${open ? ` (class ${best.cls} at ${best.tier} comes nearest)` : ''}: ${best.why}`
 }
 
 /** Step 1: the class (rolled by the classes list's rarity, S1; an input role keeps only classes that can hold it). */
@@ -116,7 +95,9 @@ export function stepClass(ix: Index, d: Draft): StepResult {
   const fixed = d.parts.class
   if (fixed !== undefined) {
     const how = fixedBy(d, 'class') ?? 'input'
-    const why = termProblem(ix, d.parts, 'classes', fixed) ?? classHolds(ix, d, fixed, true) ?? lockProblem(ix, d, d.parts)
+    const why = termProblem(ix, d.parts, 'classes', fixed) ?? classHolds(ix, d, fixed)
+    const hold = why === undefined ? locksHold(ix, d, fixed) : undefined
+    if (hold) return { ok: false, reason: locksReason(d, [{ ...hold, cls: fixed }]), final: true }
     if (why) return { ok: false, reason: `the ${how === 'locked' ? 'locked' : 'chosen'} class ${fixed} does not fit: ${why}`, final: true }
     trace(d, { field: 'class', value: fixed, how, candidates: 0, rule: 'I1' })
     return ok
@@ -125,16 +106,20 @@ export function stepClass(ix: Index, d: Draft): StepResult {
   const dropped = [...offer.dropped]
   const fits: Candidate[] = []
   for (const c of offer.candidates) {
-    const why = classHolds(ix, d, c.id, false)
+    const why = classHolds(ix, d, c.id)
     if (why) dropped.push({ id: c.id, why })
     else fits.push(c)
   }
   // G5: when nothing at the gate can hold the input role, the least rare class that can is used.
   let pool = poolOf(ix, fits, 'gate', d.spice)
   if (!pool.items.length && inputRoles(d).length) pool = poolOf(ix, fits, forcedMode(ix), d.spice)
-  const accept = (id: string): string | undefined => lockProblem(ix, d, { ...d.parts, class: id }) ?? (holdsForLocks(d) ? classHolds(ix, d, id, true) : undefined)
+  const accept = (id: string): string | undefined => locksHold(ix, d, id)?.why
   const got = drawKeeping(ix, d, diceFor(d.seed, 'class', d.attempt), pool, accept, leastRareOf(ix, d, fits))
-  if (!got) return { ok: false, reason: 'no class fits the inputs and locks', final: true }
+  if (!got) {
+    const holds = fits.flatMap(c => { const hold = locksHold(ix, d, c.id); return hold ? [{ ...hold, cls: c.id }] : [] })
+    const inputs = dropped[0] ? `no class fits the inputs: ${dropped[0].id} ${dropped[0].why}` : 'no class fits the inputs'
+    return { ok: false, reason: holds.length ? locksReason(d, holds) : inputs, final: true }
+  }
   d.parts = { ...d.parts, class: got.id } // a parts object is never changed once made: a new one replaces it
   trace(d, { field: 'class', value: got.id, how: 'rolled', rule: 'S1, G1', ...keptTrace(got), dropped })
   return ok
@@ -151,7 +136,7 @@ export function stepTierFlavour(ix: Index, d: Draft): StepResult {
   const tierFixed = d.parts.tier
   if (tierFixed !== undefined) {
     const how = fixedBy(d, 'tier') ?? 'input'
-    const why = termProblem(ix, d.parts, 'tiers', tierFixed) ?? classHolds(ix, d, cls, true, [tierFixed]) ?? lockProblem(ix, d, d.parts)
+    const why = termProblem(ix, d.parts, 'tiers', tierFixed) ?? classHolds(ix, d, cls, [tierFixed]) ?? locksHold(ix, d, cls, [tierFixed])?.why
     if (why) return { ok: false, reason: `the ${how === 'locked' ? 'locked' : 'chosen'} tier ${tierFixed} does not fit: ${why}`, final }
     trace(d, { field: 'tier', value: tierFixed, how, candidates: 0, rule: 'I1' })
   } else {
@@ -160,11 +145,11 @@ export function stepTierFlavour(ix: Index, d: Draft): StepResult {
     for (const t of termsOf(ix, 'tiers')) {
       const w = odds.tier[t.id] ?? 0
       if (w <= 0) continue
-      const why = termProblem(ix, d.parts, 'tiers', t.id) ?? classHolds(ix, d, cls, false, [t.id])
+      const why = termProblem(ix, d.parts, 'tiers', t.id) ?? classHolds(ix, d, cls, [t.id])
       if (why) dropped.push({ id: t.id, why })
       else items.push({ id: t.id, weight: w })
     }
-    const accept = (id: string): string | undefined => lockProblem(ix, d, { ...d.parts, tier: id }) ?? (holdsForLocks(d) ? classHolds(ix, d, cls, true, [id]) : undefined)
+    const accept = (id: string): string | undefined => locksHold(ix, d, cls, [id])?.why
     const got = drawKeeping(ix, d, diceFor(d.seed, 'tier', d.attempt), { items }, accept)
     if (!got) return { ok: false, reason: `no tier fits class ${cls} and the inputs and locks`, final }
     d.parts = { ...d.parts, tier: got.id }
@@ -176,7 +161,7 @@ export function stepTierFlavour(ix: Index, d: Draft): StepResult {
   const flavourFixed = d.parts.flavour
   if (flavourFixed !== undefined) {
     const how = fixedBy(d, 'flavour') ?? 'input'
-    const why = lockedHoldProblem(ix, d, cls, tier, flavourFixed) ?? lockProblem(ix, d, d.parts)
+    const why = rolesProblem(ix, d, inputRoles(d), cls, tier, flavourFixed) ?? lockProblem(ix, d, d.parts)
     if (why) return { ok: false, reason: `the ${how === 'locked' ? 'locked' : 'chosen'} flavour ${flavourFixed} does not fit: ${why}`, final: final && d.parts.tier === tierFixed }
     trace(d, { field: 'flavour', value: flavourFixed, how, candidates: 0, rule: 'I1' })
     return ok
@@ -190,7 +175,7 @@ export function stepTierFlavour(ix: Index, d: Draft): StepResult {
     if (why) dropped.push({ id: f.id, why })
     else items.push({ id: f.id, weight: w })
   }
-  const accept = (id: string): string | undefined => lockProblem(ix, d, { ...d.parts, flavour: id }) ?? (holdsForLocks(d) ? lockedHoldProblem(ix, d, cls, tier, id) : undefined)
+  const accept = (id: string): string | undefined => lockProblem(ix, d, { ...d.parts, flavour: id })
   const got = drawKeeping(ix, d, diceFor(d.seed, 'flavour', d.attempt), { items }, accept)
   if (!got) return { ok: false, reason: `no flavour fits class ${cls}, tier ${tier} and the inputs and locks`, final: false }
   d.parts = { ...d.parts, flavour: got.id }
@@ -199,7 +184,7 @@ export function stepTierFlavour(ix: Index, d: Draft): StepResult {
 }
 
 /** G2 and G13: what a role passes on to the later steps (its requires groups not met yet, and its role fit). */
-export function roleNeeds(ix: Index, d: Draft, role: string, forced: boolean): Need[] {
+export function roleNeeds(ix: Index, d: Pick<Draft, 'parts'>, role: string, forced: boolean): Need[] {
   const out: Need[] = []
   const by = `role:${role}`
   const t = ix.terms.get('roles')?.get(role)

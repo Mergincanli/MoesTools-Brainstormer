@@ -440,9 +440,9 @@ export interface LockValues {
   flavour: string
   name: string
   roles: { primary: string; secondary: string[] }
-  mobility: { base: string; handling: string; traits: string[] }
+  mobility: { base: string; handling: string; traits: string[]; speed?: string }
   speed: string
-  body: { plan: string }
+  body: { plan: string; size?: string; count?: number }
   size: string
   primary: WeaponDraft | null
   secondary: WeaponDraft | null

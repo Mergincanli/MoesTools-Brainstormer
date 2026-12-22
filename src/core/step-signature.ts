@@ -64,7 +64,7 @@ function lockedProblem(ix: Index, d: Draft, rs: Reaches, sig: AbilityDraft): str
  * pass the draft's checks; only the tools of the role when the role needs one and one fits (G13). From the gate first;
  * from the least rare when nothing at the gate fits and an input or a lock may need it (G5).
  */
-export function signatureChoices(ix: Index, d: Draft, rs: Reaches): { choices: PatternChoice[]; forced: boolean; more: () => PatternChoice[] } {
+export function signatureChoices(ix: Index, d: Draft, rs: Reaches): { choices: PatternChoice[]; forced: boolean; more: Array<() => PatternChoice[]> } {
   const memo = newMemo()
   const choicesFrom = (R: Reach, forced: boolean): PatternChoice[] => {
     const out: PatternChoice[] = []
@@ -84,8 +84,9 @@ export function signatureChoices(ix: Index, d: Draft, rs: Reaches): { choices: P
       .filter(c => c.variants.length > 0)
     return tools.length ? tools : choices
   }
-  // The forced reach's choices, for a lock still waiting that no choice at the gate fits (G5, locks.ts).
-  const more = (): PatternChoice[] => (rs.forced ? toolsFirst(choicesFrom(rs.forced, true)) : [])
+  // For a lock still waiting that none of the choices fits (G5, locks.ts): the others at the gate (the role's tool then
+  // comes as an extra), then the tools above the gate, then every signature above it.
+  const more: Array<() => PatternChoice[]> = rs.forced ? [() => choicesFrom(rs.gate, false), () => toolsFirst(choicesFrom(rs.forced as Reach, true)), () => choicesFrom(rs.forced as Reach, true)] : []
   const gate = toolsFirst(choicesFrom(rs.gate, false))
   // A chosen role's tool, read with G5 (section 18): a tool as the signature at the gate; else a tool as an extra at the
   // gate; else, above the gate, a tool as the signature when one fits; else a tool as an extra above the gate.

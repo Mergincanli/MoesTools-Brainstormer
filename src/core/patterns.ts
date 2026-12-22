@@ -37,6 +37,18 @@ export function summaryOf(ix: Index, patternId: string, variantId: string | null
 export const tellsOfKey = (summary: string): boolean =>
   /^(?:Press|Tap)\b|\b(?:on|press|hold) a key\b|\bthe key\b|\bQ\b/iu.test(summary) && !/\bno key\b|\bby itself\b/iu.test(summary)
 
+/** T-c: does the summary of this block's variant tell of a key, and has the variant a kind that uses one (worked out once
+ *  per block)? */
+const ON_KEY = new WeakMap<Block, boolean>()
+function onKeyOnly(ix: Index, block: Block): boolean {
+  let out = ON_KEY.get(block)
+  if (out === undefined) {
+    out = tellsOfKey(summaryOf(ix, block.pattern, block.variant)) && block.kinds.some(k => term(ix, 'ability-kinds', k)?.uses_key === true)
+    ON_KEY.set(block, out)
+  }
+  return out
+}
+
 /**
  * A3 and HC3: the kinds a block can take at a tier: the kind's own min_tier (ultimate only at T3), only kinds that use
  * a key for a class whose key_kinds_only is set (stuns), and only kinds the tier's budget can hold at all (a key kind
@@ -46,7 +58,7 @@ export const tellsOfKey = (summary: string): boolean =>
 export function kindsAtTier(ix: Index, block: Block, tier: string, hc: HardControlEntry | undefined): string[] {
   const t = term(ix, 'tiers', tier)
   // T-c: a variant whose summary tells of a key is never always on, while it has a kind that uses one.
-  const onKey = tellsOfKey(summaryOf(ix, block.pattern, block.variant)) && block.kinds.some(k => term(ix, 'ability-kinds', k)?.uses_key === true)
+  const onKey = onKeyOnly(ix, block)
   const keyOnly = hc ? ix.data.rules.hard_control.classes[hc.class].key_kinds_only : false
   return block.kinds.filter(k => {
     const kind = term(ix, 'ability-kinds', k)
@@ -119,6 +131,14 @@ export function seatsBrought(block: Block): number {
   for (const l of block.implies) consider(l)
   for (const g of block.requires) if (g.every(l => parseLink(l).kind === 'passengers')) for (const l of g) consider(l)
   return need
+}
+
+/** A10: the place of the adaptive weapon a block implies (undefined: it implies none): the secondary when its requires
+ *  names another family for the card (rules.json adaptive.slot_when_family_required), else the primary. */
+export function adaptiveSlot(ix: Index, block: Block): 'primary' | 'secondary' | undefined {
+  if (!block.implies.includes('weapon:adaptive')) return undefined
+  const rule = ix.data.rules.defaults.adaptive
+  return block.requires.some(g => g.some(l => l.startsWith('weapon:') && l !== 'weapon:adaptive')) ? rule.slot_when_family_required : rule.slot
 }
 
 /** Section 7: the kind of passenger seats, from the first entry of rules.json passengers.kinds that matches a pattern

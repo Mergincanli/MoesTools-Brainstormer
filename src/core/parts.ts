@@ -9,7 +9,8 @@ import { term, type Index } from './data.ts'
 import { diceFor } from './dice.ts'
 import { withPendingLocks } from './draft.ts'
 import { parseLink } from './links.ts'
-import { drawKeeping, keptTrace, lockedKeyTraitNeeds, lockedTraitsWithoutAbility, lockProblem } from './locks.ts'
+import { wantsOpen } from './lock-needs.ts'
+import { drawKeeping, keptTrace, lockedKeyTraitNeeds, lockProblem } from './locks.ts'
 import { affectedBy, allNeedsProblem, lastChance, memoAfter, natureProblem, needAnswer, needProblem, needsAfter, newMemo, ownersOf, valuesLeft, type Memo } from './needs.ts'
 import type { Odds } from './odds.ts'
 import { offerTerms, onOwnRolls, poolOf, termProblem, UNIT_PARTS, withPart, type Candidate, type Mode, type Pool } from './offer.ts'
@@ -98,15 +99,18 @@ export interface SingleSpec {
   rule: string
   /** Own odds instead of the rarity odds (availability, sight). */
   odds?(id: string): Odds
-  /** A rule of this step only (the crew's budget); why the value does not fit, or undefined. */
-  extra?(parts: DraftParts, id: string): string | undefined
+  /** A rule of this step only (the crew's budget); why the value does not fit, or undefined. `forLocks`: for the least
+   *  rare value that fits the locks (G5), where the spice gate does not count. */
+  extra?(parts: DraftParts, id: string, forLocks: boolean): string | undefined
+  /** Does a value meet a due need together with what the same step sets right after it (the passenger seats)? */
+  meets?(parts: DraftParts, need: Need): boolean
 }
 
 /** One single-valued part. */
 export function rollSingle(ix: Index, d: Draft, spec: SingleSpec): StepResult {
   const now = spec.get(d.parts)
   if (now !== undefined && now !== null) {
-    const why = termProblem(ix, d.parts, spec.list, now) ?? allNeedsProblem(ix, d.parts, d.spice, d.needs) ?? spec.extra?.(d.parts, now) ?? lockProblem(ix, d, d.parts)
+    const why = termProblem(ix, d.parts, spec.list, now) ?? allNeedsProblem(ix, d.parts, d.spice, d.needs) ?? spec.extra?.(d.parts, now, true) ?? lockProblem(ix, d, d.parts)
     if (why) return fail(`the ${spec.locked ? 'locked' : 'chosen'} ${spec.field} ${now} does not fit: ${why}`)
     d.trace.push({ field: spec.field, value: now, how: spec.locked ? 'locked' : 'input', rule: 'I1', candidates: 0 })
     passOnRequires(ix, d, spec.list, now, true)
@@ -126,12 +130,12 @@ export function rollSingle(ix: Index, d: Draft, spec: SingleSpec): StepResult {
     const next = withPart(d.parts, spec.list, c.id)
     const memo = memoAfter(ix, base, spec.list)
     return (
-      due.map(n => (needAnswer(ix, next, n) === 'yes' ? undefined : `does not meet ${n.by} (${n.rule})`)).find(Boolean) ??
-      spec.extra?.(next, c.id) ??
+      due.map(n => (needAnswer(ix, next, n) === 'yes' || spec.meets?.(next, n) ? undefined : `does not meet ${n.by} (${n.rule})`)).find(Boolean) ??
+      spec.extra?.(next, c.id, forLocks) ??
       ownRequiresProblem(ix, d, next, spec.list, c.id, memo) ??
       allNeedsProblem(ix, next, d.spice, recheck, memo) ??
       natureProblem(ix, next) ??
-      (forLocks ? leavesOptions(ix, d, withPendingLocks(d, next) ?? next, spec.list, newMemo(), true) : leavesOptions(ix, d, next, spec.list, memo))
+      (forLocks ? undefined : leavesOptions(ix, d, next, spec.list, memo)) // with the locks on top: `accept`
     )
   }
   const withOdds = (c: Candidate): Candidate => (spec.odds ? { id: c.id, odds: spec.odds(c.id) } : c)
@@ -143,7 +147,11 @@ export function rollSingle(ix: Index, d: Draft, spec: SingleSpec): StepResult {
   let pool: Pool = poolOf(ix, fits, 'gate', d.spice)
   if (!pool.items.length && forcedFallback(ix, d, spec.step, due)) pool = poolOf(ix, fits, 'forced', d.spice)
   // A value a waiting lock rules out is drawn again; when none in the pool fits the locks, the least rare that does.
-  const accept = (id: string): string | undefined => lockProblem(ix, d, withPart(d.parts, spec.list, id))
+  const accept = (id: string): string | undefined => {
+    const next = withPart(d.parts, spec.list, id)
+    const all = withPendingLocks(d, next)
+    return all && (lockProblem(ix, d, next) ?? leavesOptions(ix, d, all, spec.list, newMemo(), true))
+  }
   const fallback = (fitsLocks: (id: string) => boolean): Pool =>
     poolOf(ix, offer.candidates.filter(c => fitsLocks(c.id) && problem(c, true) === undefined).map(withOdds), 'forced', d.spice)
   const got = drawKeeping(ix, d, diceFor(d.seed, spec.field, d.attempt), pool, accept, fallback)
@@ -189,10 +197,10 @@ export function rollMulti(ix: Index, d: Draft, spec: MultiSpec): StepResult {
       const why = termProblem(ix, lone, spec.list, id)
       if (why) return fail(`the ${spec.locked ? 'locked' : 'chosen'} ${spec.field} ${id} does not fit: ${why}`)
     }
-    const alone = spec.keyBoundFromNeedsOnly ? lockedTraitsWithoutAbility(ix, d, d.parts).filter(t => now.includes(t)) : []
+    const alone = spec.keyBoundFromNeedsOnly ? wantsOpen(ix, d, withPendingLocks(d, d.parts) ?? d.parts).find(w => w.lock === 'mobility') : undefined
     const why =
       allNeedsProblem(ix, d.parts, d.spice, d.needs) ??
-      (alone.length ? `${alone[0]} uses a key, and no ability on the card implies it (K-d)` : undefined) ??
+      (alone ? `it needs ${alone.what}, and the card has none (${alone.rule})` : undefined) ??
       lockProblem(ix, d, d.parts)
     if (why) return fail(`the ${spec.locked ? 'locked' : 'chosen'} ${spec.field} do not fit: ${why}`)
     d.trace.push({ field: spec.field, value: now, how: spec.locked ? 'locked' : 'input', rule: 'I1', candidates: 0 })

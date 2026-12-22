@@ -6,9 +6,10 @@
 // on a key takes the trait's key with it; under a passive one the trait keeps its own. Passive and triggered abilities
 // count against max_passive. A signature that is the card's primary weapon and is fired with primary fire is not a key
 // (K2, answered A). This is how scripts/validate.mjs counts keys.
-import { blockOf, patternOf, term, type Index } from './data.ts'
+import { blockOf, patternOf, term, termsOf, type Index } from './data.ts'
 import { parseLink } from './links.ts'
-import type { AbilityDraft, DraftParts } from './types.ts'
+import { termProblem } from './offer.ts'
+import type { AbilityDraft, DraftParts, WeaponDraft } from './types.ts'
 
 export interface KeyCount {
   keys: number
@@ -52,6 +53,14 @@ export function countKeys(ix: Index, parts: DraftParts): KeyCount {
 export function crewSeats(ix: Index, parts: DraftParts): string[] {
   const model = parts.crew.model
   return (model !== undefined ? term(ix, 'crew-models', model)?.seats : undefined) ?? ['driver']
+}
+
+/** A5: the seat of the primary weapon: the one rules.json primary_weapon_seat gives the crew's solo fallback, when the
+ *  crew has that seat; the driver otherwise. */
+export function primarySeat(ix: Index, parts: DraftParts): string {
+  const fallback = parts.crew.solo_fallback
+  const seat = typeof fallback === 'string' ? ix.data.rules.defaults.primary_weapon_seat[fallback] : undefined
+  return seat !== undefined && crewSeats(ix, parts).includes(seat) ? seat : 'driver'
 }
 
 export interface SeatPlan {
@@ -110,17 +119,77 @@ export function seatKeys(ix: Index, parts: DraftParts): Record<string, number> {
   return out
 }
 
-/** Section 5: why the parts break the key budget, the passive budget or the keys of a seat, or undefined when they fit. */
+/** K-c: why a seat holds too many keys, or undefined. */
+function seatProblem(ix: Index, parts: DraftParts, max: number): string | undefined {
+  const full = Object.entries(seatKeys(ix, parts)).find(([, n]) => n > max)
+  return full && `the ${full[0]} seat holds ${full[1]} keys, over ${max} (K-c)`
+}
+
+/** Section 5: why the parts break the key budget, the passive budget or the keys of a seat, or undefined when they fit.
+ *  While the crew is open nobody knows the seats yet (section 18): the keys fit as long as some crew can seat them. */
 export function budgetProblem(ix: Index, parts: DraftParts): string | undefined {
   const tier = parts.tier !== undefined ? term(ix, 'tiers', parts.tier) : undefined
   if (!tier) return undefined
   const { keys, passives } = countKeys(ix, parts)
   if (tier.max_keys !== undefined && keys > tier.max_keys) return `${keys} keys, over the ${parts.tier} budget of ${tier.max_keys} (K-a)`
   if (tier.max_passive !== undefined && passives > tier.max_passive) return `${passives} passives, over the ${parts.tier} budget of ${tier.max_passive} (K-a)`
-  for (const [seat, n] of Object.entries(seatKeys(ix, parts))) {
-    if (tier.max_keys_per_seat !== undefined && n > tier.max_keys_per_seat) return `the ${seat} seat holds ${n} keys, over ${tier.max_keys_per_seat} (K-c)`
+  const max = tier.max_keys_per_seat
+  const seats = max !== undefined ? seatProblem(ix, parts, max) : undefined
+  if (!seats || parts.crew.model !== undefined) return seats
+  const crews = termsOf(ix, 'crew-models').filter(t => (t.seats ?? []).length > 1 && termProblem(ix, parts, 'crew-models', t.id) === undefined)
+  return crews.some(t => crewProblem(ix, parts, t.id) === undefined) ? undefined : seats
+}
+
+/** The aim model that only the driver fires (aim-models word list, in prose; section 18; scripts/validate.mjs). */
+export const BODY_AIM = 'body-aim'
+
+/**
+ * Why a crew cannot seat the parts, or undefined: a gunner always comes with a secondary weapon (section 7), which takes
+ * a key (K-a), so the budgets must hold it (seats too, K-c), and a lock on no secondary weapon leaves no gunner; body aim
+ * stays with the driver; and every operating seat must own a weapon or an ability (C4, idle-seat), unless an ability that
+ * is still to come can be its own. The mobility traits the abilities imply count while they are open (budgetOf).
+ */
+export function crewProblem(ix: Index, given: DraftParts, model: string): string | undefined {
+  const parts: DraftParts = given.crew.model === model ? given : { ...given, crew: { ...given.crew, model } }
+  const seats = crewSeats(ix, parts)
+  const gunner = ix.data.rules.defaults.secondary_weapon.always_with
+  if (seats.includes(gunner) && parts.armament.secondary === null) return `its ${gunner} always has a secondary weapon, and the card has none (section 7)`
+  const withGun: DraftParts = seats.includes(gunner) && !parts.armament.secondary ? { ...parts, armament: { ...parts.armament, secondary: {} } } : parts
+  const budget = budgetOf(ix, withGun)
+  if (budget) return withGun === parts ? budget : `${budget}, with the secondary weapon a ${gunner} seat brings`
+  const plan = seatPlan(ix, withGun)
+  const seated = bodyAimProblem(ix, parts, plan.secondary)
+  if (seated) return seated
+  const later = parts.signature === undefined || (signatureIsPrimaryFire(parts) && parts.abilities === undefined)
+  for (const seat of plan.operating) {
+    if (!plan.abilities.includes(seat) && plan.secondary !== seat && !later) return `its ${seat} seat would own nothing (C4)`
   }
   return undefined
+}
+
+/** Why the crew on the parts cannot seat them (crewProblem) or, while the crew is open, why no crew that fits them can. */
+export function crewLeftProblem(ix: Index, parts: DraftParts): string | undefined {
+  if (parts.crew.model !== undefined) return crewProblem(ix, parts, parts.crew.model)
+  let first: string | undefined
+  for (const t of termsOf(ix, 'crew-models')) {
+    if (t.source_only || termProblem(ix, parts, 'crew-models', t.id) !== undefined) continue
+    const why = crewProblem(ix, parts, t.id)
+    if (why === undefined) return undefined
+    first ??= why
+  }
+  return `no crew can man it${first !== undefined ? `: ${first}` : ''}`
+}
+
+/** Section 18: why a body-aim weapon would sit on another seat than the driver's with this crew, or undefined. */
+function bodyAimProblem(ix: Index, parts: DraftParts, secondary: string | undefined): string | undefined {
+  const a = parts.armament
+  const first = primarySeat(ix, parts)
+  const aims = (w: WeaponDraft | null | undefined, seat: string | undefined, what: string): string | undefined =>
+    w?.mount === BODY_AIM && (seat ?? 'driver') !== 'driver' ? `the ${what} is aimed with the body, which only the driver can do, and it would sit on the ${seat} seat (section 18)` : undefined
+  const adaptive = a.secondary?.family === 'adaptive' ? secondary : first
+  return aims(a.primary, first, 'primary weapon') ?? aims(a.secondary, secondary, 'secondary weapon') ??
+    (a.conditional ?? []).map(c => aims(c.weapon, adaptive, 'conditional weapon')).find(Boolean) ??
+    (parts.modes ?? []).flatMap(m => m.armament ?? []).map(w => aims(w, first, 'second form\'s weapon')).find(Boolean)
 }
 
 /** The parts as the key count sees them while the mobility traits are open: each key-bound trait an ability implies is

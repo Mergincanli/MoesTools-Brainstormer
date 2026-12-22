@@ -10,13 +10,13 @@
 import { categoryOf, type Index } from './data.ts'
 import { diceFor } from './dice.ts'
 import { applyStepLocks, lockWaits } from './draft.ts'
-import { abilitiesOf, budgetOf, crewSeats, seatPlan } from './keys.ts'
+import { abilitiesOf, budgetOf, crewSeats, primarySeat, seatPlan } from './keys.ts'
 import { matchLink, parseLink } from './links.ts'
 import { drawKeeping, lockProblem } from './locks.ts'
 import { allNeedsProblem, needAnswer, ownersOf } from './needs.ts'
 import { offerTerms, poolOf } from './offer.ts'
 import { fail, ok } from './parts.ts'
-import { blockFor } from './patterns.ts'
+import { adaptiveSlot, blockFor } from './patterns.ts'
 import { itemChoices, itemForNeed, type Option, type Reaches } from './abilities.ts'
 import { reachesFor } from './step-signature.ts'
 import type { StepResult } from './steps.ts'
@@ -26,24 +26,21 @@ import { ADAPTIVE, rollWeapon, weaponProblem, weaponsCanMeet, type WeaponSpec } 
 /** A10: the pattern that implies an adaptive weapon, and its place: the secondary when the pattern's requires names
  *  another family for the card (rules.json adaptive.slot_when_family_required), else the primary. */
 export function adaptiveOf(ix: Index, parts: DraftParts): { slot: 'primary' | 'secondary'; pattern: string } | undefined {
-  const rule = ix.data.rules.defaults.adaptive
   for (const a of abilitiesOf(parts)) {
-    if (a.pattern === undefined) continue
-    const b = blockFor(ix, a.pattern, a.variant ?? null)
-    if (!b.implies.includes(`weapon:${ADAPTIVE}`)) continue
-    const family = b.requires.some(g => g.some(l => parseLink(l).kind === 'weapon' && parseLink(l).id !== ADAPTIVE))
-    return { slot: family ? rule.slot_when_family_required : rule.slot, pattern: a.pattern }
+    const slot = a.pattern !== undefined ? adaptiveSlot(ix, blockFor(ix, a.pattern, a.variant ?? null)) : undefined
+    if (slot) return { slot, pattern: a.pattern as string }
   }
   return undefined
 }
 
-/** Section 7: why this card may not be unarmed (the primary role and the signature's category the data names). */
-export function unarmedProblem(ix: Index, parts: DraftParts): string | undefined {
+/** Section 7: why this card may not be unarmed (the primary role and the signature's category the data names). `soFar`: a
+ *  part that is still open may yet fit. */
+export function unarmedProblem(ix: Index, parts: DraftParts, soFar = false): string | undefined {
   const rule = ix.data.rules.defaults.unarmed
   const role = parts.roles.primary
   const cat = parts.signature?.pattern !== undefined ? categoryOf(ix, parts.signature.pattern) : undefined
-  if (role === undefined || !rule.primary_roles.includes(role)) return `an unarmed card needs one of the primary roles ${rule.primary_roles.join(', ')} (section 7)`
-  if (cat === undefined || !rule.signature_categories.includes(cat)) return `an unarmed card needs a signature of category ${rule.signature_categories.join(', ')} (section 7)`
+  if (role === undefined ? !soFar : !rule.primary_roles.includes(role)) return `an unarmed card needs one of the primary roles ${rule.primary_roles.join(', ')} (section 7)`
+  if (cat === undefined ? !soFar : !rule.signature_categories.includes(cat)) return `an unarmed card needs a signature of category ${rule.signature_categories.join(', ')} (section 7)`
   return undefined
 }
 
@@ -86,14 +83,6 @@ function weaponsMustMeet(ix: Index, d: Draft): Need[] {
   return out
 }
 
-/** A5: the seat of the primary weapon: the one rules.json primary_weapon_seat gives the crew's solo fallback, when the
- *  crew has that seat; the driver otherwise. */
-export function primarySeat(ix: Index, parts: DraftParts): string {
-  const fallback = parts.crew.solo_fallback
-  const seat = typeof fallback === 'string' ? ix.data.rules.defaults.primary_weapon_seat[fallback] : undefined
-  return seat !== undefined && crewSeats(ix, parts).includes(seat) ? seat : 'driver'
-}
-
 /** The first part of the step: is there a secondary weapon? ({} on the draft until its parts are rolled.) */
 function secondaryPresence(ix: Index, d: Draft): StepResult {
   const a = d.parts.armament
@@ -115,8 +104,11 @@ function secondaryPresence(ix: Index, d: Draft): StepResult {
   const room = budgetOf(ix, withIt) === undefined
   const gunner = crewSeats(ix, d.parts).includes(rule.always_with)
   const adaptive = adaptiveOf(ix, d.parts)
-  // The needs only weapons meet may ask for two weapons (no one family meets them all): then a second one is set (G5).
-  const twoNeeded = !adaptive && !weaponsCanMeet(ix, d, { ...d.parts, armament: { ...a, secondary: null, conditional: [] } }, 1)
+  // The needs only weapons meet may ask for two weapons (no one family meets them all, or none within the spice gate while
+  // two can): then a second one is set (G5).
+  const alone: DraftParts = { ...d.parts, armament: { ...a, secondary: null, conditional: [] } }
+  const one = a.primary === undefined ? 1 : 0 // a locked primary weapon is there already: it meets what it meets
+  const twoNeeded = !adaptive && (!weaponsCanMeet(ix, d, alone, one) || (room && !weaponsCanMeet(ix, d, alone, one, true) && weaponsCanMeet(ix, d, alone, 2, true)))
   const forcedBy = gunner ? `crew:${d.parts.crew.model}` : adaptive?.slot === 'secondary' ? `pattern:${adaptive.pattern}` : twoNeeded ? 'the needs on weapon parts (no one weapon meets them all)' : undefined
   // A secondary weapon the waiting locks leave no key for is drawn again: there is none (locks.ts).
   const clash = forcedBy === undefined && room && roll === 0 ? lockProblem(ix, d, withIt) : undefined

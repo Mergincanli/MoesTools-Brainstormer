@@ -2,7 +2,7 @@
 // and the check of the finished card (G7).
 import { term, termsOf, type Index } from './data.ts'
 import { diceFor } from './dice.ts'
-import { abilitiesOf, budgetProblem, crewSeats, seatPlan } from './keys.ts'
+import { abilitiesOf, budgetProblem, crewProblem, crewSeats, primarySeat, seatPlan } from './keys.ts'
 import { matchLink, parseLink } from './links.ts'
 import { drawKeeping, keptTrace, leastRareOf, lockProblem } from './locks.ts'
 import { needAnswer, ownersOf } from './needs.ts'
@@ -10,10 +10,10 @@ import { offerTerms, poolOf, termProblem, UNIT_PARTS, WEAPON_PARTS, type Candida
 import { termOdds } from './odds.ts'
 import { fail, ok } from './parts.ts'
 import { blockFor, neverOnCardWeapon } from './patterns.ts'
-import { primarySeat, unarmedProblem } from './step-weapons.ts'
+import { adaptiveOf, unarmedProblem } from './step-weapons.ts'
 import type { StepResult } from './steps.ts'
 import type { Draft, DraftParts, Link, ModeDraft, WeaponDraft } from './types.ts'
-import { rollWeapon, weaponProblem } from './weapons.ts'
+import { ADAPTIVE, rangeProblem, rollWeapon, weaponProblem } from './weapons.ts'
 
 const pickPool = (ix: Index, d: Draft, cands: readonly Candidate[], forced: boolean): Pool => {
   const gate = poolOf(ix, cands, 'gate', d.spice)
@@ -45,6 +45,11 @@ function formProblem(ix: Index, parts: DraftParts, m: ModeDraft): string | undef
   if (!via || m.via !== via.pattern) return `a second form comes only from ${ix.data.rules.defaults.second_form.via.join(' or ')} on the card (A9)`
   const classes = blockFor(ix, via.pattern, via.variant).classes
   if (m.class === undefined || m.class === parts.class || !classes.includes(m.class)) return `its class must be one ${via.pattern} allows other than the card's own (A9)`
+  return formRulesProblem(ix, parts, m)
+}
+
+/** Why the parts of a second form do not go together (step 5, 8 and 13 rules on the form's own parts), or undefined. */
+export function formRulesProblem(ix: Index, parts: DraftParts, m: ModeDraft): string | undefined {
   const fp = formParts(parts, m)
   for (const [list, id] of [['classes', m.class], ['mobility', m.mobility?.base], ['speed-bands', m.mobility?.speed]] as const) {
     const why = id === undefined ? `needs a ${list} value` : termProblem(ix, fp, list, id)
@@ -53,7 +58,7 @@ function formProblem(ix: Index, parts: DraftParts, m: ModeDraft): string | undef
   if (m.mobility?.handling !== term(ix, 'mobility', m.mobility?.base ?? '')?.default_handling) return 'its handling is the mobility default (G10)'
   if ((m.armament ?? []).length > ix.data.rules.counts.second_form_weapons.length - 1) return `at most ${ix.data.rules.counts.second_form_weapons.length - 1} weapon (A9)`
   for (const w of m.armament ?? []) {
-    const why = weaponProblem(ix, fp, w)
+    const why = weaponProblem(ix, fp, w) ?? rangeProblem(ix, [], w)
     if (why) return `its weapon: ${why}`
   }
   return undefined
@@ -70,6 +75,9 @@ export function stepSecondForm(ix: Index, d: Draft): StepResult {
     if (via && !m) return fail(`${via.pattern} gives the card a second form; the locked modes have none (A9)`)
     const why = m ? formProblem(ix, d.parts, m) : undefined
     if (why) return fail(`the locked second form does not fit: ${why}`)
+    // Its weapon sits where the card's primary weapon does (A5): the lock does not hold a seat (section 18).
+    const seat = primarySeat(ix, d.parts)
+    d.parts = { ...d.parts, modes: d.parts.modes.map(x => (x.armament ? { ...x, armament: x.armament.map(w => ({ ...w, seat })) } : x)) }
     d.trace.push({ field: 'modes', value: d.parts.modes, how: 'locked', rule: 'I1', candidates: 0 })
     return ok
   }
@@ -120,13 +128,16 @@ export function stepSecondForm(ix: Index, d: Draft): StepResult {
 
 // ---------------------------------------------------------------- step 15: on death and the resource
 
-/** C3 and section 7: why a list of on-death outcomes contradicts itself or the card, or undefined. */
-function onDeathProblem(ix: Index, parts: DraftParts, list: readonly string[]): string | undefined {
+/** C3 and section 7: why a list of on-death outcomes contradicts itself or the card (left out: only itself), or undefined. */
+export function onDeathProblem(ix: Index, parts: DraftParts | undefined, list: readonly string[]): string | undefined {
   const rule = ix.data.rules.defaults.on_death
   const who = list.filter(x => rule.who_gets_out.includes(x))
   const left = list.filter(x => rule.what_is_left.includes(x))
-  if (who.length !== 1 || left.length > 1 || who.length + left.length !== list.length) return 'one "who gets out" outcome and at most one "what is left" outcome (C3)'
+  if (who.length !== 1 || left.length > 1 || who.length + left.length !== list.length) {
+    return `a card has one outcome of ${rule.who_gets_out.join(', ')} and at most one of ${rule.what_is_left.join(', ')} (C3)`
+  }
   for (const pair of rule.never_together) if (pair.every(x => list.includes(x))) return `${pair.join(' and ')} never go together (C3)`
+  if (!parts) return undefined
   for (const x of list) {
     if (rule.crewed_machine_only.includes(x) && parts.nature !== 'crewed-machine') return `${x} only for a crewed machine (section 7)`
     const why = termProblem(ix, { ...parts, on_death: list.filter(y => y !== x) }, 'on-death', x)
@@ -167,7 +178,7 @@ export function stepOnDeath(ix: Index, d: Draft): StepResult {
   // The resource: none, unless an open need names one (a pattern implies or requires it); its links in the needs' order.
   if (d.parts.resource !== undefined) {
     const r = d.parts.resource
-    const why = r !== null ? termProblem(ix, d.parts, 'resources', r) : undefined
+    const why = r !== null ? termProblem(ix, d.parts, 'resources', r) ?? resourceProblem(ix, d.parts) : undefined
     if (why) return fail(`the locked resource ${r} does not fit: ${why}`)
     d.trace.push({ field: 'resource', value: r, how: 'locked', rule: 'I1', candidates: 0 })
     return ok
@@ -185,6 +196,17 @@ export function stepOnDeath(ix: Index, d: Draft): StepResult {
   d.parts = { ...d.parts, resource: got.id }
   d.trace.push({ field: 'resource', value: got.id, how: 'needed', by: open.map(n => n.by).join(', '), rule: 'section 7, G3, G4', ...keptTrace(got) })
   return ok
+}
+
+/** Section 7: why the card has a resource that no pattern on it names, or undefined. */
+function resourceProblem(ix: Index, parts: DraftParts): string | undefined {
+  if (parts.resource == null) return undefined
+  const link = `resource:${parts.resource}`
+  const named = abilitiesOf(parts).some(a => {
+    const b = blockFor(ix, a.pattern as string, a.variant ?? null)
+    return b.implies.includes(link) || b.requires.some(g => g.includes(link)) || [...b.adds_strengths, ...b.adds_weaknesses].some(r => r.ref === link)
+  })
+  return named ? undefined : `no pattern on the card uses ${parts.resource} (section 7)`
 }
 
 // ---------------------------------------------------------------- step 16: the secondary roles
@@ -254,8 +276,9 @@ export function stepSecondaryRoles(ix: Index, d: Draft): StepResult {
 /**
  * Every rule that only the finished parts can answer (G7): the requires of every term (G2) and its maps both ways (G1),
  * the patterns' implies, requires and excludes and the links their strengths and weaknesses name (G3, G4, A7, M2), the
- * roles held (G2, G13, G14), the budgets and seats (K-a, K-c, C2, C4), on death (C3), the unarmed rule and the second
- * form (section 7, A9), no stun on a weapon (HC1), and every need left on the draft. Cost links wait for the card's cost
+ * roles held (G2, G13, G14), the budgets and seats (K-a, K-c, C2, C4), the adaptive weapon (A10), on death (C3), the
+ * resource, the unarmed rule and the second form (section 7, A9), no stun on a weapon (HC1), and every need left on the
+ * draft. Cost links wait for the card's cost
  * band (matchups, balance and text: the last step). Why the card breaks one, or undefined.
  */
 export function finishedProblem(ix: Index, d: Draft): string | undefined {
@@ -272,7 +295,7 @@ export function finishedProblem(ix: Index, d: Draft): string | undefined {
   }
   const weapons = [p.armament.primary, p.armament.secondary, ...(p.armament.conditional ?? []).map(c => c.weapon)].filter((w): w is WeaponDraft => !!w)
   for (const w of weapons) {
-    const why = weaponProblem(ix, p, w)
+    const why = weaponProblem(ix, p, w) ?? rangeProblem(ix, abilitiesOf(p), w)
     if (why) return `weapon ${w.family}: ${why}`
     for (const list of Object.keys(WEAPON_PARTS)) {
       for (const id of WEAPON_PARTS[list]?.(w) ?? []) {
@@ -303,7 +326,22 @@ export function finishedProblem(ix: Index, d: Draft): string | undefined {
   for (const seat of plan.operating) {
     if (!plan.abilities.includes(seat) && plan.secondary !== seat && primarySeatNow !== seat) return `the ${seat} seat owns nothing (C4)`
   }
-  if (p.armament.secondary && !crewSeats(ix, p).includes(p.armament.secondary.seat ?? 'driver')) return 'the secondary weapon sits on a seat the crew lacks (A5)'
+  const conditional = p.armament.conditional ?? []
+  const crewed = crew ? crewProblem(ix, p, crew.id) : undefined
+  if (crewed) return `the ${crew?.id} crew: ${crewed}`
+  for (const w of [...weapons, ...(p.modes ?? []).flatMap(m => m.armament ?? [])]) {
+    if (!crewSeats(ix, p).includes(w.seat ?? 'driver')) return `the ${w.family} sits on a seat the crew lacks (A5)`
+  }
+  // A10: an adaptive weapon in the place its pattern gives it, with its 2 to 4 conditional weapons, and none without one.
+  const adaptive = adaptiveOf(ix, p)
+  for (const slot of ['primary', 'secondary'] as const) {
+    if ((p.armament[slot]?.family === ADAPTIVE) !== (adaptive?.slot === slot)) return `an adaptive weapon and the pattern that brings it as the ${slot} weapon come together (A10)`
+  }
+  if (adaptive ? !(ix.data.rules.counts.conditional_weapons[conditional.length] ?? 0) : conditional.length > 0) return `${conditional.length} conditional weapons (A10)`
+  const kind = adaptive ? ix.data.rules.defaults.adaptive.when_links[adaptive.pattern] : undefined
+  if (conditional.some(c => c.when === undefined || parseLink(c.when).kind !== kind)) return `the conditional weapons of ${adaptive?.pattern} name a ${kind} each (A10)`
+  const resource = resourceProblem(ix, p)
+  if (resource) return resource
   const death = onDeathProblem(ix, p, p.on_death ?? [])
   if (death) return death
   if (p.armament.primary === null) {

@@ -2,6 +2,7 @@
 // always used), and the steps fill the rest in the roll order. The steps before a lock keep to it by drawing again
 // when it rules their draw out (locks.ts), so a lock on a card's own value gives the same card (T2).
 import { term, termsOf, type Index } from './data.ts'
+import { lockRuleProblem, lockShapeProblem } from './lock-rules.ts'
 import { maxSpice } from './odds.ts'
 import type { Draft, DraftParts, Inputs, LockName, LockValues, RollRequest, TraceEntry } from './types.ts'
 
@@ -23,6 +24,10 @@ interface LockPiece {
   step: string
   set(p: DraftParts): DraftParts
 }
+
+/** A primary and a secondary lock without an adaptive weapon leave no place for conditional weapons (A10). */
+export const noConditional = (L: Partial<LockValues>): boolean =>
+  L.primary !== undefined && L.secondary !== undefined && L.primary?.family !== 'adaptive' && L.secondary?.family !== 'adaptive'
 
 /**
  * The pieces of the locks, each with the step that sets its fields (rules.json roll_order ids). Readings (reported):
@@ -63,6 +68,7 @@ function lockPieces(L: Partial<LockValues>): LockPiece[] {
   }
   if (L.primary !== undefined) add('weapons', p => ({ ...p, armament: { ...p.armament, primary: L.primary } }))
   if (L.secondary !== undefined) add('weapons.secondary', p => ({ ...p, armament: { ...p.armament, secondary: L.secondary } }))
+  if (L.conditional === undefined && noConditional(L)) add('weapons.conditional', p => ({ ...p, armament: { ...p.armament, conditional: [] } }))
   if (L.conditional !== undefined) add('weapons.conditional', p => ({ ...p, armament: { ...p.armament, conditional: L.conditional } }))
   if (L.abilities !== undefined) add('extra-abilities', p => ({ ...p, abilities: L.abilities }))
   if (L.modes !== undefined) add('extra-abilities', p => ({ ...p, modes: L.modes }))
@@ -71,7 +77,17 @@ function lockPieces(L: Partial<LockValues>): LockPiece[] {
   return out
 }
 
-/** The pieces of a draft's locks (worked out once: the draft's locks are its own copy and never change). */
+/** The locks of a request as the drafts of its attempts use them: a copy, with a size given in the body lock and a speed
+ *  given in the mobility lock (the card has them there) set as the locks of their own that they are. The number of bodies
+ *  in a body lock is not held: it follows the crew (section 18). */
+export function lockedOf(request: RollRequest): Partial<LockValues> {
+  const L = copy(request.locks ?? {})
+  if (L.body?.size !== undefined) L.size ??= L.body.size
+  if (L.mobility?.speed !== undefined) L.speed ??= L.mobility.speed
+  return L
+}
+
+/** The pieces of a draft's locks (worked out once: a draft's locks are a copy and never change). */
 const PIECES = new WeakMap<object, LockPiece[]>()
 function piecesOf(d: Draft): LockPiece[] {
   let pieces = PIECES.get(d.locked)
@@ -107,6 +123,11 @@ export function withPendingLocks(d: Draft, parts: DraftParts): DraftParts | unde
   return waiting.reduce((p, piece) => piece.set(p), parts)
 }
 
+/** The parts with every lock on top, set already or not. */
+export function withLocks(d: Draft, parts: DraftParts): DraftParts {
+  return piecesOf(d).reduce((p, piece) => piece.set(p), parts)
+}
+
 /** An RFC 3339 date and time, as the card schema's created_at (format date-time) asks. */
 const DATE_TIME = /^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/
 
@@ -115,10 +136,10 @@ export function inputsOf(request: RollRequest): Inputs {
   return { class: i.class ?? null, tier: i.tier ?? null, flavour: i.flavour ?? null, role: i.role ?? null }
 }
 
-/** A fresh draft for one attempt: the inputs set, the locks waiting for their steps, nothing rolled yet. */
-export function newDraft(request: RollRequest, attempt: number): Draft {
+/** A fresh draft for one attempt: the inputs set, the locks waiting for their steps, nothing rolled yet. The attempts of
+ *  one request share its locks, so what is worked out from them is worked out once. */
+export function newDraft(request: RollRequest, attempt: number, locks: Partial<LockValues> = lockedOf(request)): Draft {
   const inputs = inputsOf(request)
-  const locks = request.locks ?? {}
   const parts = emptyParts()
   if (inputs.class !== null) parts.class = inputs.class
   if (inputs.tier !== null) parts.tier = inputs.tier
@@ -130,7 +151,7 @@ export function newDraft(request: RollRequest, attempt: number): Draft {
     attempt,
     inputs,
     locks: LOCKABLE.filter(n => locks[n] !== undefined),
-    locked: copy(locks),
+    locked: locks,
     lockSteps: [],
     parts,
     needs: [],
@@ -152,8 +173,9 @@ export function trace(d: Draft, entry: TraceEntry): void {
   d.trace.push(entry)
 }
 
-/** Why a request cannot be rolled at all (a value that is not a term, a spice out of range, an input and a lock that
- *  disagree), or undefined when it can be tried. */
+/** Why a request cannot be rolled at all (a value that is not a term, a spice out of range, a lock in another shape than
+ *  the card's part or one that breaks a rule by itself, an input and a lock that disagree), or undefined when it can be
+ *  tried. */
 export function requestProblem(ix: Index, request: RollRequest): string | undefined {
   if (typeof request.seed !== 'string' || request.seed.length === 0) return 'the seed must be a text of one character or more'
   if (request.created_at !== undefined && (typeof request.created_at !== 'string' || !DATE_TIME.test(request.created_at))) return 'created_at must be a date and time such as 2026-11-13T10:00:00Z (the card schema\'s date-time)'
@@ -166,26 +188,15 @@ export function requestProblem(ix: Index, request: RollRequest): string | undefi
     const v = inputs[k]
     if (v !== null && !termOk(list, v)) return `input ${k} '${String(v)}' is not a term of ${list} that a card can use`
   }
-  const locks = request.locks ?? {}
-  for (const k of Object.keys(locks)) if (!(LOCKABLE as readonly string[]).includes(k)) return `'${k}' is not a part that can be locked`
-  const simple: Array<[LockName, string]> = [['class', 'classes'], ['tier', 'tiers'], ['flavour', 'faction-flavours'], ['speed', 'speed-bands'], ['size', 'sizes']]
-  for (const [k, list] of simple) {
-    const v = locks[k]
-    if (v !== undefined && !termOk(list, v)) return `locked ${k} '${String(v)}' is not a term of ${list} that a card can use`
-  }
-  if (locks.roles !== undefined) {
-    const r = locks.roles
-    if (!termOk('roles', r.primary) || !Array.isArray(r.secondary) || !r.secondary.every(x => termOk('roles', x))) return 'the locked roles are not terms of roles'
-  }
+  return lockShapeProblem(ix, request.locks) ?? lockInputProblem(inputs, request.locks ?? {}) ?? lockRuleProblem(ix, lockedOf(request), inputs)
+}
+
+/** Why an input and a lock disagree, or undefined. */
+function lockInputProblem(inputs: Inputs, locks: Partial<LockValues>): string | undefined {
   for (const [k, lock] of [['class', locks.class], ['tier', locks.tier], ['flavour', locks.flavour]] as const) {
     const input = inputs[k]
     if (lock !== undefined && input !== null && lock !== input) return `the chosen ${k} '${input}' and the locked ${k} '${lock}' differ`
   }
-  // K2: primary_fire says that the signature is the primary weapon; no other ability can be, and a passive is not fired.
-  const pf = locks.signature?.primary_fire
-  if (pf !== undefined && typeof pf !== 'boolean') return 'the locked signature\'s primary_fire is true or false'
-  if (pf === true && term(ix, 'ability-kinds', locks.signature?.kind ?? '')?.uses_key !== true) return `a signature of kind '${String(locks.signature?.kind)}' is not fired, so it cannot be the primary weapon`
-  if (Array.isArray(locks.abilities) && locks.abilities.some(a => a?.primary_fire === true)) return 'primary_fire is set on a locked extra ability: only the signature can be the card\'s primary weapon'
   if (locks.roles !== undefined && inputs.role !== null && locks.roles.primary !== inputs.role) {
     return `the chosen role '${inputs.role}' and the locked primary role '${locks.roles.primary}' differ`
   }

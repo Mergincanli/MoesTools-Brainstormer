@@ -57,6 +57,7 @@ export function cardId(request: RollRequest, inputs: Inputs, dataVersion: string
 const weapon = (w: WeaponDraft): Record<string, unknown> => ({
   family: w.family, damage: w.damage ?? null, mount: w.mount, delivery: w.delivery ?? null, range: w.range ?? null,
   can_target: [...(w.can_target ?? [])], traits: [...(w.traits ?? [])], seat: w.seat ?? 'driver',
+  ...(w.affects !== undefined ? { affects: w.affects } : {}), // only a lock sets it
 })
 const ability = (a: AbilityDraft): Record<string, unknown> => ({ pattern: a.pattern, variant: a.variant ?? null, kind: a.kind, seat: a.seat ?? 'driver', cooldown: a.cooldown ?? null })
 /** The signature: as an ability, with primary_fire when it is the card's primary weapon (K2). */
