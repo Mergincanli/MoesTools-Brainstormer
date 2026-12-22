@@ -17,11 +17,11 @@
   "category": "weapon-behaviour",
   "summary": "The unit turns itself into the weapon: on a key, or by driving into a target, it blows up, damaging everything around it, and is spent. Because the price is the unit itself, the blast hits far harder than its guns could, and the drama is in the approach, since it has to arrive alive. Common shapes: lock down and charge behind a loud warning (the M.A.D. Tank stops for a long countdown while its crewman runs off), go off on contact (bomb trucks, banelings), or eject and let the empty shell blow a moment later. Many also explode when they are destroyed, so shooting one near your own side backfires, and bombs bunched together set each other off.",
   "counterplay": [
-    "Kill it at range before it arrives: most carriers are fragile or slow, and many have no other weapon.",
-    "Kill it far from your own side: carriers that blow up when destroyed hurt whatever is near them, and careless players have lost their own bases that way.",
+    "Kill it at range, before it gets close to anyone.",
+    "Make the threatened units immune for the moment, or block the blast with a barrier.",
     "Get out of the ring or behind cover during the countdown: a locked-down carrier can't follow, and in Overwatch any cover blocks D.Va's blast.",
     "Spread out, and catch bunched carriers together, since one blast can set off the rest.",
-    "Make the threatened units immune for the moment, or block the blast with a barrier.",
+    "Kill it far from your own side: carriers that blow up when destroyed hurt whatever is near them, and careless players have lost their own bases that way.",
     "Field units the blast can't hurt: soldiers against the M.A.D. Tank."
   ],
   "source_units": ["ra1.soviet.mad-tank"],
@@ -113,15 +113,15 @@
   "player_translation": {
     "summary": "A slow, lightly armed unit that is one big bomb. Get it into the enemy and press the key: it locks in place behind a loud countdown (or goes off on contact in the ram variant), you bail out as your infantry form, and the blast wrecks what is around it. One blast per life.",
     "as_user": [
-      "Your whole life is the approach: cover, escorts and timing get you into the enemy's clump; dying on the way wastes the purchase.",
-      "Pressing the key commits you: there is no cancel and no moving in the countdown form, so you choose the spot before you press.",
+      "Your blast is only as good as the approach: use cover, escorts and timing to get it into the enemy's clump.",
+      "Choose your moment and your spot with care: the blast uses up the unit.",
       "You hop out when the countdown starts and run for cover as your infantry form; the kills still count as yours.",
       "Your own team's units in the ring get hurt too (unless the card says otherwise), so you warn them first."
     ],
     "as_target": [
-      "A siren and a ring on the ground show when and where it will go off: leave the ring, get behind cover, or kill the carrier first.",
-      "Killing the carrier before the countdown ends stops the blast in the countdown form; in the death-blast variant it explodes where it dies, so kill it far from your friends.",
-      "Spread out when you hear one coming; a tight group loses the most."
+      "It is a bomb: keep your distance, use cover, and destroy it well away from your group.",
+      "Spread out when you hear one coming; a tight group loses the most.",
+      "Killing the carrier before the countdown ends stops the blast in the countdown form; in the death-blast variant it explodes where it dies, so kill it far from your friends."
     ],
     "teammates": [
       "Escorts clear the carrier's counters (enemy soldiers, for the M.A.D. Tank) and soak fire on the way in.",
@@ -135,8 +135,8 @@
       "Bailing out happens on its own when the countdown starts; the universal bail-out key (hold X) still works before you arm it."
     ],
     "feedback": [
-      "A ring on the ground showing the blast's reach, a countdown on the carrier and a rising alarm that everyone on screen hears; the ring is in team colour for allies and red for enemies.",
-      "A visible charging animation (a piston pumping faster, a glowing core) so the time left reads from above.",
+      "Once it is set off, a ring on the ground shows the blast's reach and an alarm sounds; the ring is in team colour for allies and red for enemies.",
+      "During a countdown, a visible charging animation (a piston pumping faster, a glowing core) shows the time left from above.",
       "In the death-blast variant a small hazard icon over the carrier at all times, so enemies know not to kill it among their friends."
     ],
     "changes_from_rts": [
@@ -199,7 +199,7 @@
           },
           {
             "ref": "pattern:become-invulnerable",
-            "why": "Units made immune shrug off the blast, and in Red Alert an invulnerable carrier can't even finish its countdown."
+            "why": "Units made immune shrug off the blast (and in Red Alert an invulnerable carrier can't even finish its countdown)."
           }
         ]
       }
@@ -207,7 +207,7 @@
     {
       "id": "ram-on-contact",
       "name": "Ram and blow",
-      "summary": "Drive into the target and blow up on contact; quick and hard to dodge, but the carrier must reach the target alive.",
+      "summary": "Charge into the target and blow up on contact; quick and hard to dodge, but the carrier must reach the target alive.",
       "min_spice": 1,
       "seen_in": "Red Alert Demolition Truck; Generals Bomb Truck; StarCraft II Baneling",
       "overrides": {
@@ -228,7 +228,7 @@
     {
       "id": "death-blast",
       "name": "Explodes when killed",
-      "summary": "The carrier also goes off when destroyed, wherever it is, so the enemy must kill it far from their own units.",
+      "summary": "It blows itself up, and it goes off just the same if it is destroyed first, so the enemy must kill it far from their own units.",
       "min_spice": 2,
       "seen_in": "Red Alert Demolition Truck; Company of Heroes Goliath; StarCraft II Baneling",
       "overrides": {
@@ -236,7 +236,7 @@
         "adds_strengths": [
           {
             "ref": "pattern:self-destruct",
-            "why": "One blast deals far more damage around it than its guns could, enough to break a group or a defence."
+            "why": "One blast deals heavy damage all around it, enough to break a group or a defence."
           },
           {
             "ref": "pattern:self-destruct",
@@ -248,7 +248,7 @@
     {
       "id": "chain-reaction",
       "name": "Chain reaction",
-      "summary": "One blast sets off any other carrier inside it, friend or foe, so bombs must keep apart.",
+      "summary": "It blows itself up, and its blast sets off any other bomb inside it, friend or foe, so bombs must keep apart.",
       "min_spice": 3,
       "seen_in": "Red Alert Demolition Truck; Company of Heroes Goliath",
       "overrides": {
@@ -267,7 +267,7 @@
     {
       "id": "disguised-bomb",
       "name": "Disguised bomb",
-      "summary": "The carrier looks like an ordinary vehicle until it strikes; detection or a sharp eye on how it moves gives it away.",
+      "summary": "The carrier looks like an ordinary unit until it strikes; detection or a sharp eye on how it moves gives it away.",
       "min_spice": 3,
       "seen_in": "Generals Bomb Truck",
       "overrides": {
@@ -295,7 +295,7 @@
     {
       "id": "remote-bomb",
       "name": "Remote bomb",
-      "summary": "The player steers a small expendable bomb from a safe spot and detonates it by hand, then returns to their own body.",
+      "summary": "The player steers an expendable bomb from a safe spot and detonates it by hand, then returns to their own body.",
       "min_spice": 3,
       "seen_in": "Company of Heroes Goliath; Red Alert Demolition Truck (remotely driven)",
       "overrides": {
@@ -346,7 +346,7 @@
     "adds_strengths": [
       {
         "ref": "pattern:self-destruct",
-        "why": "One blast deals far more damage around it than its guns could, enough to break a group or a defence."
+        "why": "One blast deals heavy damage all around it, enough to break a group or a defence."
       }
     ],
     "adds_weaknesses": [

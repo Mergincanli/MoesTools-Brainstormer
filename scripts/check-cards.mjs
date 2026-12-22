@@ -120,8 +120,8 @@
 //         of its own; our own words (the word lists' labels, pattern names, flavour words, class nouns) never). In every
 //         field but the two names, the controls and the pitch's opening words also a real name in short form: any word
 //         with a capital in the middle of a sentence, a word of a real name at its start when our texts never write it
-//         in lower case, and an abbreviation with full stops. Counted in December 2026: of the 2,713 distinct pattern
-//         lines a card can show it flags 227; 82 of them pass once the named brackets are left out, 145 never show
+//         in lower case, and an abbreviation with full stops. Counted in December 2026: of the 2,719 distinct pattern
+//         lines a card can show it flags 215; 115 of them pass once the named brackets are left out, 100 never show
 //   T-c   a pattern's line fits the card (checked with S11, in shownLine, userLine and summaryLine): bracketed parts
 //         that name a real thing (the T-b reading) are left out; an as_user line or a variant's summary that tells of
 //         the ability's key stands only on an ability with a key and names the key the card uses ("the key" and "a key"
@@ -672,9 +672,14 @@ export function computeBalance(card, data) {
 
 // ==================================================================== text helpers (section 11)
 const firstSentence = s => { const m = String(s).match(/^.*?[.!?](?=\s|$)/s); return m ? m[0] : String(s) }
-/** T-c: a pattern's line as a card shows it: without the bracketed parts that name a real thing. */
+/** T-c: a pattern's line as a card shows it: without the bracketed parts that name a real thing, and without the note
+ *  that a matchup was reasoned ("Reasoned: ..." or "(reasoned from ...)"). */
 export function shownLine(data, line) {
-  return String(line ?? '').replace(/\s*\([^()]*\)/g, part => (data.textCheck.leaks(part).length ? '' : part)).trim()
+  const note = part => /^\(reasoned(?![a-z])/i.test(part.trim())
+  const s = String(line ?? '').trim().split(/\s*(\([^()]*\))/).map((part, i) => (i % 2 && (note(part) || data.textCheck.leaks(part).length) ? '' : (i % 2 ? ` ${part}` : part))).join('')
+  if (!s.startsWith('Reasoned: ')) return s.trim()
+  const rest = s.slice('Reasoned: '.length).trim()
+  return rest.charAt(0).toUpperCase() + rest.slice(1)
 }
 const shownLines = (data, lines) => (lines || []).map(l => shownLine(data, l))
 // T-c: what a sentence says about the weapons of the unit you buy (section 18, the review passes), and whether the card

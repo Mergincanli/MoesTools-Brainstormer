@@ -176,22 +176,22 @@
   "player_translation": {
     "summary": "A fragile infiltrator that the enemy team's turrets, bots and HUD read as one of their own, or as scenery. The skill is acting the part: moving like the copy, choosing a route and choosing when to drop the cover, while enemy players learn the tells and check suspects cheaply.",
     "as_user": [
-      "Press Q on a unit in view to copy its look after a short, visible change-over; with the always-on variant you simply look like each viewer's own basic soldier.",
-      "Enemy turrets, drones and computer-driven units ignore you, your marker on their minimap is a friendly one, and enemy players see a teammate's name over your head.",
+      "Press the key to take on another unit's look, then move like the thing you copied and stay out of close view.",
+      "Enemy turrets, drones and computer-driven units take you for what you look like and hold their fire.",
       "You keep your own speed and hitbox, so the cover holds best when you move like the thing you copied and avoid close looks.",
       "Firing, using an ability, unloading riders or being hit ends the cover (the prop variant only flickers when you fire). You pick the moment, so your first shot or sabotage lands before anyone reacts.",
       "A detector or a scan near you unmasks you for the whole enemy team. The unit is cheap and fragile, so being found usually means a quick respawn rather than a long fight."
     ],
     "as_target": [
-      "The impostor looks like a teammate or a prop. The tells are there on purpose: its name belongs to a teammate your minimap shows somewhere else, it moves at the wrong speed, or it never answers pings.",
+      "The impostor looks like something harmless. Watch for tells: it turns up in the wrong place or behaves oddly, and a shot or a detector exposes it.",
       "You can shoot anything at any time. A hit on a disguised enemy breaks the disguise at once, so checking a suspect costs a moment and a little ammo.",
       "Detectors and scan abilities unmask it for your whole team with a loud reveal cue and a minimap marker.",
       "If it reaches a structure or your back line, the usual answers apply: guard, shoot, or follow it."
     ],
     "teammates": [
-      "Pair the disguise with a strike: the disguised player walks in, opens with a sabotage (capture-structure) or a surprise shot, and the team pushes in behind.",
+      "Pair the disguise with a strike: the disguised player gets into place unnoticed, opens with a sabotage or a surprise shot, and the team pushes in behind.",
+      "A disguised player can watch the enemy from close by and ping what they see, so the team knows when and where the push comes.",
       "A disguised transport carries a squad past the turrets and unloads deep in enemy lines; unloading ends the cover.",
-      "A disguised scout follows the enemy army and pings what it sees, so the team knows when and where the push comes.",
       "Defenders bring a detector or keep a scan ready, and call out suspects with pings; a team that leaves its turrets to watch the door gets surprised."
     ],
     "controls": [
@@ -263,7 +263,7 @@
     {
       "id": "look-like-their-own",
       "name": "Look like their own",
-      "summary": "Always on: each enemy sees you as one of their own basic soldiers. After you attack or are hit, the disguise comes back by itself a few seconds later.",
+      "summary": "Always on: each enemy sees you as one of their own basic units. After you attack or are hit, the disguise comes back by itself a few seconds later.",
       "min_spice": 1,
       "seen_in": "Red Alert 1 spy, StarCraft II changeling",
       "overrides": {
@@ -281,7 +281,7 @@
         "adds_weaknesses": [
           {
             "ref": "pattern:disguise",
-            "why": "Moving ends the cover and firing makes it flicker, and once found it is usually fragile."
+            "why": "Moving ends the cover and firing makes it flicker, so it can only hide while it stands still."
           }
         ]
       }
@@ -300,14 +300,14 @@
     {
       "id": "take-the-victims-face",
       "name": "Take the victim's face",
-      "summary": "A kill from behind gives you the victim's look at once, with no change-over smoke, so you can keep walking through their lines.",
+      "summary": "A kill from behind gives you the victim's look at once, with no change-over smoke, so you can keep moving through their lines.",
       "min_spice": 3,
       "seen_in": "Team Fortress 2 Spy (one knife unlock)"
     },
     {
       "id": "wolf-in-the-column",
       "name": "Wolf in the column",
-      "summary": "A disguised vehicle that drives into the enemy group and then blows itself up.",
+      "summary": "Slip into the enemy group in disguise, then blow yourself up.",
       "min_spice": 3,
       "seen_in": "Generals bomb truck",
       "overrides": {
@@ -331,29 +331,29 @@
     "adds_strengths": [
       {
         "ref": "pattern:disguise",
-        "why": "Turrets, bots and careless players let it walk through enemy lines, so it chooses where the fight starts."
+        "why": "Turrets, bots and careless players take it for harmless, so it chooses where the fight starts."
       }
     ],
     "adds_weaknesses": [
       {
         "ref": "pattern:disguise",
-        "why": "The cover ends when it attacks or is hit, and once found it is usually fragile and poorly armed."
+        "why": "The cover ends when it attacks or is hit, and once found it loses its surprise."
       }
     ],
     "counters": [
       {
         "ref": "pattern:deploy-turret",
-        "why": "Automatic turrets and devices don't fire at what looks like a friend."
+        "why": "Automatic turrets and devices don't fire at it while the disguise holds."
       },
       {
         "ref": "target:structure",
-        "why": "Base defences can't see through the disguise, so it slips past them."
+        "why": "Base defences can't see through the disguise and leave it be."
       }
     ],
     "countered_by": [
       {
         "ref": "sensor:detector",
-        "why": "Detectors unmask it for their whole team, and a found infiltrator has little to fight back with."
+        "why": "Detectors unmask it for their whole team, and then its surprise is gone."
       },
       {
         "ref": "pattern:reveal-area",

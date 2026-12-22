@@ -19,7 +19,7 @@
   "also_in": ["area", "support"],
   "summary": "On a key, the unit fills an area with a cloud of smoke for a short time: around itself, where a thrown or fired canister lands, or as a screen across the line of fire. Nobody sees through the cloud, so shooters outside cannot pick targets in or behind it, and units inside see only what is right beside them. It hides both sides alike, so it covers an advance, a retreat, a crossing or a revive, and it can be thrown onto the enemy to blind their guns. It does no damage and stops no bullet: area fire and anything that aims at the ground still hit what hides there. Unlike cloak, it hides an area from everyone rather than one unit from enemies; unlike shroud-area, it is a visible cloud both teams must respect.",
   "counterplay": [
-    "Fire blind into the cloud with grenades, mortars or other area weapons; they need no line of sight to hit what hides there.",
+    "If someone hides in the cloud, fire blind into it with grenades, mortars or other area weapons; they need no line of sight.",
     "Walk into or round the cloud: units inside see whatever is right beside them, and a short-range fighter wins there.",
     "Wait it out and cover its edges: the cloud is short-lived, so whoever hides in it has to come out somewhere.",
     "Watch for muzzle flashes: in some versions firing from inside gives the shooter away for a moment."
@@ -154,18 +154,18 @@
   "player_translation": {
     "summary": "On a key, drop a short-lived cloud of smoke around you or fire it to a spot: nobody can see through it, so teammates can cross open ground, pull back or revive behind it, or you blind an enemy gun line. It hides your side as much as theirs.",
     "as_user": [
-      "Smoke the open ground before your team crosses it, or behind you when you need to break off a losing fight.",
-      "Fire it onto the enemy's guns or a sniper's lane to blind them while your team closes in.",
+      "Use your smoke to shut out enemy guns while your team moves up, or to break off a losing fight.",
+      "Time it so the cloud blinds an enemy gun line as your team closes in.",
       "Remember it hides your enemies too: an enemy can walk into your smoke unseen, so do not park inside it.",
       "It does nothing against grenades and mortars, so do not mistake hidden for safe."
     ],
     "as_target": [
       "A cloud appears on the ground: you cannot see or aim at anything in or behind it, but you know where it is.",
-      "Throw grenades or call area fire into it, or move to watch where its edges open up.",
+      "If they hide in it, throw grenades or call area fire in, or watch where its edges open up.",
       "Close in: inside the cloud you see enemies right beside you, so short-range fighters can hunt in it."
     ],
     "teammates": [
-      "Smoke can hide a revive or a wounded teammate's escape, though it hides enemies closing in just as well.",
+      "Smoke can cover a revive or a wounded teammate's escape from enemy guns.",
       "The smoke-layer screens a vehicle or an assault squad crossing a field of fire.",
       "Bait and trap: a smoked lane may hide a push or nothing at all, and an ambush can wait inside it.",
       "On the enemy team, area weapons and short-range fighters become the answers."
@@ -176,8 +176,8 @@
       "No hold or channel: one press, then a wait that ends roughly when the cloud clears."
     ],
     "feedback": [
-      "From above, the cloud is drawn as a soft, opaque grey patch that hides units in it from enemies outside, with a clear edge so both teams can see its size.",
-      "Units inside are drawn only for players right next to them; a brief flash shows a shooter firing out of it, if that rule is used.",
+      "From above, the cloud is drawn as a soft grey patch with a clear edge, so both teams can see its size.",
+      "Units inside are drawn only for players right next to them.",
       "A hiss and a pop where the canister lands, heard from off screen.",
       "The minimap shows the cloud as a grey blot for both teams."
     ],
@@ -223,21 +223,21 @@
     {
       "id": "self-screen",
       "name": "Self-screen",
-      "summary": "The base form: pop a cloud at your own position that stays where you laid it, to break contact or cover nearby allies.",
+      "summary": "Pop a smoke cloud at your own position that stays where you laid it, to break contact or cover nearby allies.",
       "min_spice": 1,
       "seen_in": "Iron Harvest Mocny Smokescreen; World in Conflict M1A1 Abrams Smoke screen"
     },
     {
       "id": "lobbed-smoke",
       "name": "Lobbed smoke",
-      "summary": "Fire or throw a canister to a chosen spot within reach, where the cloud forms.",
+      "summary": "Fire or throw a smoke canister to a chosen spot within reach, where the cloud forms.",
       "min_spice": 1,
       "seen_in": "Iron Harvest Mocny Smoke Canister (siege mode); Company of Heroes 2 mortar Fire Smoke Barrage; Foxhole and ARC Raiders smoke grenades"
     },
     {
       "id": "smoke-wall",
       "name": "Smoke wall",
-      "summary": "The canister bursts into a short wall of clouds across the line of fire instead of one round cloud.",
+      "summary": "A smoke canister bursts into a short wall of clouds across the line of fire.",
       "min_spice": 2,
       "seen_in": "Apex Legends Bangalore Smoke Launcher"
     },
@@ -259,7 +259,7 @@
     {
       "id": "blinding-cloud",
       "name": "Blinding cloud",
-      "summary": "Enemies inside the cloud can fire only a very short distance until they walk out, so it cripples a gun line rather than hiding allies.",
+      "summary": "Lay a cloud that lets enemies inside fire only a very short distance until they walk out, crippling a gun line.",
       "min_spice": 3,
       "seen_in": "StarCraft II Viper Blinding Cloud",
       "overrides": {
@@ -304,13 +304,13 @@
     "adds_weaknesses": [
       {
         "ref": "pattern:lay-smoke",
-        "why": "The cloud hides enemies as well as friends and stops nothing that fires at the ground, so it is cover from sight, not from harm."
+        "why": "The cloud is no shield: fire aimed at the ground still lands, and enemies who walk in see what is right beside them."
       }
     ],
     "counters": [
       {
         "ref": "range:>=long",
-        "why": "Long-range shooters cannot pick targets in or behind the cloud; Company of Heroes 2 lets nothing fire through it except cannons and flamethrowers ordered to attack the ground."
+        "why": "Long-range shooters cannot pick targets in or behind the cloud (Company of Heroes 2 lets nothing fire through it except cannons and flamethrowers ordered to attack the ground)."
       },
       {
         "ref": "role:marksman",
@@ -320,11 +320,11 @@
     "countered_by": [
       {
         "ref": "weapon-trait:splash",
-        "why": "Area fire lands in the cloud without needing to see; Apex Legends players throw grenades into smoke."
+        "why": "Area fire lands in the cloud without needing to see (Apex Legends players throw grenades into smoke)."
       },
       {
         "ref": "weapon:flamethrower",
-        "why": "In Company of Heroes 2 flame units ordered to attack the ground can still fire into the smoke."
+        "why": "Flame weapons can fire into the cloud without seeing who is in it (in Company of Heroes 2 flame units ordered to attack the ground can still fire into the smoke)."
       },
       {
         "ref": "range:short",

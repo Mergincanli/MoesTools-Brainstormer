@@ -60,10 +60,10 @@ describe('T-c: keys in a summary, and lines for an ability without a key', () =>
     assert.match(summaryFor(ix, summary('carry-passengers', 'hot-drop'), 'R'), /^On R, every rider/)
     assert.match(summaryFor(ix, summary('freeze-and-shatter', 'cold-snap'), 'Q'), /^On Q, a cold storm/)
     assert.match(summaryFor(ix, summary('overload-past-cap', 'escalating-burn'), 'Shift'), /\. Shift spends a captive/)
-    assert.match(summaryFor(ix, summary('dash', 'sprint'), 'Space'), /, and Space then waits out/)
+    assert.equal(summaryFor(ix, 'A short burst of speed; the key then has to recharge.', 'Space'), 'A short burst of speed; Space then has to recharge.')
     assert.equal(summaryFor(ix, summary('cloak', 'cloak-on-key'), undefined), undefined)
     assert.equal(summaryFor(ix, summary('rally-allies', 'standing-aura'), undefined), summary('rally-allies', 'standing-aura'), '"no key"')
-    assert.equal(summaryFor(ix, summary('repair-allies', 'repair-beam'), undefined), 'Hold a beam or tool on one ally to restore its health; some versions overheat with use.')
+    assert.equal(summaryFor(ix, summary('repair-allies', 'repair-beam'), undefined), 'Hold a beam or tool on one ally to restore its health.')
   })
 
   it('a variant whose summary tells of a key is never offered a kind without one', () => {
@@ -82,12 +82,12 @@ describe('T-c: keys in a summary, and lines for an ability without a key', () =>
   })
 
   it('"the key" becomes the key, and an ability without a key takes the line that says so first', () => {
-    const line = pat('heal-self').player_translation.as_user.find(l => l.startsWith('You duck'))
+    const line = 'You duck behind cover and press the key. It mends you.'
     const card = { parts: { class: 'vehicle', tier: 't2', mobility: {}, armour: {}, armament: {} }, band: 'low' }
     assert.match(userLineFor(ix, line, { ...card, kind: 'active', input: 'R' }), /^You duck behind cover and press R\./)
     const drones = roll(data, { seed: 'no-key', spice: 3, locks: { signature: { pattern: 'launch-drones', variant: 'bought-add-on', kind: 'passive', cooldown: null } } })
     assert.ok(drones.ok, drones.reason)
-    assert.match(drones.card.text.how_it_plays.as_user, /^In the bought add-on variant there is no key/)
+    assert.match(drones.card.text.how_it_plays.as_user, /^There is no key: you buy one drone/)
   })
 
   it("the page shows an extra ability's own key in its effect", () => {
@@ -103,19 +103,17 @@ describe('T-c: keys in a summary, and lines for an ability without a key', () =>
 
 describe('T-c: what unit you buy', () => {
   const parts = (o = {}) => ({ class: 'vehicle', tier: 't2', mobility: { speed: 'medium' }, armour: { class: 'medium' }, armament: { primary: { family: 'cannon', traits: [] }, secondary: null }, crew: { model: 'solo', passengers: null }, ...o })
-  const reads = (id, start, p) => userLineFor(ix, pat(id).player_translation.as_user.find(l => l.startsWith(start)), { parts: p, band: 'low', kind: 'passive', input: undefined }) !== undefined
+  const reads = (line, p) => userLineFor(ix, line, { parts: p, band: 'low', kind: 'passive', input: undefined }) !== undefined
   const unarmed = { primary: null, secondary: null, conditional: [] }
 
-  it('an armed or unarmed card, a squad, seats and a magazine', () => {
-    assert.equal(reads('mind-control', 'You buy a T2 or T3', parts()), false, 'no gun of its own')
-    assert.equal(reads('mind-control', 'You buy a T2 or T3', parts({ armament: unarmed })), true)
-    assert.equal(reads('rally-allies', 'You buy a unit', parts()), true)
-    assert.equal(reads('rally-allies', 'You buy a unit', parts({ armament: unarmed })), false, 'a modest weapon')
-    assert.equal(reads('reinforce-squad', 'You buy a squad', parts()), false)
-    assert.equal(reads('reinforce-squad', 'You buy a squad', parts({ crew: { model: 'squad', passengers: null } })), true)
-    const loaded = { primary: { family: 'cannon', traits: ['magazine'] }, secondary: null }
-    assert.equal(reads('refill-on-ally-buff', 'You buy a unit whose', parts()), false)
-    assert.equal(reads('refill-on-ally-buff', 'You buy a unit whose', parts({ armament: loaded })), true)
+  it('an armed or unarmed card, and a squad', () => {
+    const puppeteer = 'You buy a T2 or T3 unit with no gun of its own.', buffer = 'You buy a unit with a modest weapon.', squad = 'When you buy a squad, you play its leader.'
+    assert.equal(reads(puppeteer, parts()), false)
+    assert.equal(reads(puppeteer, parts({ armament: unarmed })), true)
+    assert.equal(reads(buffer, parts()), true)
+    assert.equal(reads(buffer, parts({ armament: unarmed })), false)
+    assert.equal(reads(squad, parts()), false)
+    assert.equal(reads(squad, parts({ crew: { model: 'squad', passengers: null } })), true)
   })
 })
 

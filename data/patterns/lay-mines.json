@@ -28,7 +28,7 @@
   "summary": "A unit plants mines that the enemy can't easily see or target and that wait for contact. The first enemy to drive or walk over one, or to come very close, sets it off: an anti-tank mine wrecks or cripples a vehicle, an anti-personnel mine hurts every soldier near the blast, and a snare holds its victim instead. Friendly units pass safely or are steered around them. The owner sees its own mines, works from a small stock that only a resupply point or time refills, and is often far away when one goes off. The counterplay is information: detectors, sweepers and scans reveal mines, which can then be defused or set off from a safe distance, and fliers never touch them. The levers are what triggers a mine, what it does, how many can be out at once and how a hidden mine can be found.",
   "counterplay": [
     "Bring detection: a detector, a scan or a scout's mark reveals mines to the whole team, and a revealed mine can be driven around.",
-    "Sweep them: engineers with a sweeper kit or a repair tool defuse revealed mines in seconds, so cover them while they work.",
+    "Clear them before you move in: shoot revealed ones from a safe distance or defuse them with a repair tool, under cover from your team.",
     "Set them off from a distance: splash, shelling or fire aimed at suspect ground clears a minefield (Red Alert 1 Yaks strafe mined ground; Company of Heroes mortars shell it).",
     "Fly over them: ground mines never touch aircraft, and fliers can also hunt a planter that has to stop to lay them.",
     "Send the wrong target first: soldiers cross anti-tank mines safely and vehicles shrug off anti-personnel ones, so let the unit the mine ignores lead or clear the route.",
@@ -253,21 +253,21 @@
   "player_translation": {
     "summary": "A light planter (an engineer, a minelayer truck or a utility drone) carries a small stock of mines, plants them where enemies have to pass and gets a ping when one goes off. Mines stay hidden from enemies until revealed, arm after a short delay, never trigger for friends, and cripple or wound rather than erase, so the victim keeps a reaction and the enemy team gets a job: detect, sweep or blow them up.",
     "as_user": [
-      "You buy a fast, lightly armed or unarmed unit and carry a few mines, shown as pips. Press Q to plant one where you stand; a vehicle drops it under its rear. Planting takes a moment, and you are exposed while you work.",
-      "The skill is reading the map: where vehicles must drive, which door the flankers use, which route the harvesters and supply runs take. Pair mines with wire or walls that funnel enemies into them, and with a teammate's guns covering the field.",
+      "The skill is reading the map: which roads, doors and side paths the enemy has to use. Pair mines with wire or walls that funnel enemies into them, and with a teammate's guns covering the field.",
+      "Press the key to set your mines. It takes a moment, and you are exposed while you work.",
       "You see your own mines through walls and on the minimap. When one triggers you get a ping, the kill credit and a glimpse of who set it off, even from across the map, so a minefield is also a tripwire.",
       "Your stock refills at a resupply point or from a teammate's supply kit, not on its own (the snare variant recharges on a cooldown instead). Only a few mines can be out at once; planting past the cap removes your oldest.",
       "Your variant or your team's flavour decides the mine: anti-tank mines ignore soldiers and cripple vehicles, anti-personnel mines hurt the soldiers near the blast and barely scratch vehicles."
     ],
     "as_target": [
       "You can't see an enemy mine until someone reveals it: a detector, a scan, a scout's mark, or coming very close, where it shows a faint glint just ahead of you. A revealed mine is marked for your whole team.",
-      "If you set one off, the blast is loud, clear and names the planter. A vehicle loses its tracks or engine for a while and takes heavy damage, but a full-health vehicle survives; a soldier is badly hurt rather than killed outright.",
-      "Right now you can stop and scan, fire at suspect ground, call an engineer to sweep it with the repair tool, take another route, or let the unit type the mine ignores go first.",
+      "If you set one off, it is loud and clear, and you learn who planted it.",
+      "Right now you can stop and scan, fire at suspect ground, call an engineer to sweep it with the repair tool, or take another route.",
       "A crippled vehicle in a minefield is bait: expect the planter's team to follow up, and get your crew out or your support in."
     ],
     "teammates": [
-      "The planter's team guards the minefield with guns, funnels enemies with cover or wire, and pings the routes the enemy uses; resupply players refill the planter's stock.",
-      "The enemy team sweeps with repair tools, reveals with scouts and detectors, clears suspect ground with aircraft and artillery, and sends infantry ahead to check the road for its vehicles.",
+      "The planter's team guards the minefield with guns, funnels enemies with cover or wire, and pings the routes the enemy uses.",
+      "When a mine goes off, move in at once, while the enemy is hurt or held.",
       "A crippled vehicle sets up a kill: anti-armour teammates finish what the mine stopped, as Company of Heroes players pair minefields with gun emplacements.",
       "Bait and trap: a planter retreats through a mined doorway so its chasers run into the mine."
     ],
@@ -333,7 +333,7 @@
     {
       "id": "anti-tank",
       "name": "Anti-tank mine",
-      "summary": "Only vehicles and walkers set it off; soldiers cross it safely. It does heavy damage and cripples tracks or engine.",
+      "summary": "Plants mines that only vehicles and walkers set off; soldiers cross them safely. They do heavy damage and cripple tracks or engine.",
       "min_spice": 1,
       "seen_in": "Red Alert 1 Allied minelayer, Company of Heroes Teller Mines, Battlefield 4 M15 AT Mine, PlanetSide 2 Tank Mines",
       "overrides": {
@@ -350,7 +350,7 @@
           },
           {
             "ref": "class:aircraft",
-            "why": "Fliers never touch ground mines and can hunt a planter that has to stop to lay them."
+            "why": "Fliers never touch ground mines and can hunt the planter."
           },
           {
             "ref": "sensor:detector",
@@ -370,7 +370,7 @@
     {
       "id": "anti-personnel",
       "name": "Anti-personnel mine",
-      "summary": "Soldiers and small drones set it off; the blast hurts every soldier near it but barely scratches vehicles, which can roll straight over it.",
+      "summary": "Plants mines that soldiers and small drones set off; each blast hurts every soldier near it but barely scratches vehicles, which can roll straight over them.",
       "min_spice": 1,
       "seen_in": "Red Alert 1 Soviet minelayer, Renegade proximity C4",
       "overrides": {
@@ -387,7 +387,7 @@
           },
           {
             "ref": "class:aircraft",
-            "why": "Fliers never touch ground mines and can hunt a planter that has to stop to lay them."
+            "why": "Fliers never touch ground mines and can hunt the planter."
           },
           {
             "ref": "sensor:detector",
@@ -407,7 +407,7 @@
     {
       "id": "snare-trap",
       "name": "Snare trap",
-      "summary": "Holds instead of blowing up: the first enemy to touch it is rooted (or slowed; a freezing payload only from T2 up) for a moment and takes light damage, and the owner gets a ping. One or two at a time, recharging on a cooldown; enemies can shoot an unsprung trap.",
+      "summary": "Sets a trap that holds instead of blowing up: the first enemy to touch it is rooted (or slowed; a freezing payload only from T2 up) for a moment and takes light damage, and the owner gets a ping. One or two at a time, recharging on a cooldown; enemies can shoot an unsprung trap.",
       "min_spice": 2,
       "seen_in": "Overwatch Junkrat's Steel Trap; Halo Wars 2 Cryogenic Generator (a freezing payload)",
       "overrides": {
@@ -526,7 +526,7 @@
     "adds_weaknesses": [
       {
         "ref": "pattern:lay-mines",
-        "why": "A mine does nothing until an enemy touches it, the stock is small, and detection, sweeping or a blast at the ground removes it."
+        "why": "A mine does nothing until an enemy comes to it, the stock is small, and detection, sweeping or a blast at the ground removes it."
       }
     ],
     "counters": [
@@ -542,7 +542,7 @@
     "countered_by": [
       {
         "ref": "class:aircraft",
-        "why": "Fliers never touch ground mines and can hunt a planter that has to stop to lay them."
+        "why": "Fliers never touch ground mines and can hunt the planter."
       },
       {
         "ref": "sensor:detector",

@@ -11,8 +11,8 @@
   "also_in": ["weapon-behaviour"],
   "summary": "A vehicle whose weapon, or whole job, comes from whoever is inside. Empty, it has a modest default weapon or none at all. When someone boards, either the vehicle swaps its weapon for a vehicle-sized version of the passenger's specialty (a gun, a launcher or a tool such as a repair beam), or the passengers fight out of firing ports with their own weapons. One chassis becomes anti-air, anti-armour, anti-infantry or support depending on who rides it, so the composition choice moves from the factory to the battlefield. The design levers: how many seats count, whether the passenger weapon replaces or adds to the default, who aims it, whose upgrades apply, whether the vehicle must deploy first, how long a swap takes, and what happens to passengers when the vehicle dies.",
   "counterplay": [
-    "Read the loadout from the roof weapon, then fight it with what that loadout lacks; a passenger without anti-air removes the vehicle's anti-air.",
-    "Burst the light chassis: it throws both players out hurt and on foot, so keep anti-infantry fire ready for the follow-up.",
+    "Watch who climbs in: the riders set what it can do, so fight it with what they lack.",
+    "Destroy it: everyone inside is thrown out hurt and on foot, so keep anti-infantry fire ready for the follow-up.",
     "Out-range firing-port vehicles, whose reach is capped by the infantry inside.",
     "Target the crew rather than the hull: crew-killing shots force passengers out or leave the vehicle open to capture.",
     "Punish the swap: hit infantry while they walk to board or after they leave, before the vehicle's threat changes.",
@@ -233,20 +233,20 @@
     "summary": "A cheap, fast two-seat car. Alone, the driver has a modest default weapon. When a teammate climbs in, the roof weapon becomes a vehicle-sized version of their class weapon or tool, and they aim it. If the car dies, both players are thrown out hurt.",
     "as_user": [
       "As the driver you buy a cheap, fast chassis with a narrow but useful default weapon, so you aren't useless alone.",
-      "Your power spikes when a teammate climbs into the specialist seat: their class decides whether you become anti-armour, anti-infantry, anti-air or a repair platform. You pick up whoever answers the threat in front of you.",
+      "Your power spikes when teammates climb in: who boards decides what you can do. Pick up whoever answers the threat in front of you.",
       "The driver's skill is positioning: kiting, flanking, and keeping the gunner's arc on target.",
       "As the passenger you trade your fragile body for speed, armour and a vehicle-sized version of your class weapon at the car's tier, which you aim yourself; the risk is being thrown out hurt when the car dies."
     ],
     "as_target": [
-      "Check the roof weapon, the colour of its shots and the loadout icon before committing, then fight it with what it lacks.",
+      "Check the colour of its shots and the loadout icon before committing, then fight it with what it lacks.",
       "It is a high-value, fragile target: killing the light hull dumps two hurt players on foot in front of you, and a repair-loaded one keeps their tanks alive.",
       "Watch for swaps: boarding, leaving and the swap delay are when it is weakest and when its threat is about to change.",
       "If it shows a loadout without anti-air, your aircraft can engage it freely."
     ],
     "teammates": [
-      "A built-in two-player combo: 'need a ride' and 'need anti-tank' calls, and in-field counter-picking without re-buying.",
+      "Call for a ride or for anti-tank help: climbing in answers a new threat without anyone re-buying.",
+      "Squads rotate specialists through it as the enemy changes: anti-air when aircraft appear, anti-tank when armour pushes.",
       "An engineer passenger makes it a mobile repair station that also strips parasites off vehicles, a natural answer to infesters.",
-      "Squads rotate specialists through one car as the enemy changes: anti-air when aircraft appear, anti-tank when armour pushes.",
       "Kill credit and score go to both driver and passenger."
     ],
     "controls": [
@@ -256,7 +256,7 @@
       "The base pattern is passive and spends no budgeted key. Variants that need one put it on Q: deploying to fire, or launching the passengers."
     ],
     "feedback": [
-      "A distinct roof weapon model for each of 4-6 loadout groups (for example anti-armour, anti-infantry, anti-air and support tool), readable from above, plus colour-coded shots and a group icon on the nameplate.",
+      "Colour-coded shots and a loadout icon on its nameplate show what it can do, readable from above.",
       "A short, visible and audible swap animation, so enemies see the loadout change.",
       "An empty-seat marker for allies, and the passenger's class icon for everyone.",
       "The driver's HUD shows the passenger's class and health; the passenger's HUD shows the hull's health, the weapon's ammo or heat and its firing arc, with a warning when the hull is low, since both players are thrown out hurt if it dies.",
@@ -318,14 +318,14 @@
     {
       "id": "tool-seat",
       "name": "Tool seat",
-      "summary": "Some passengers give a tool instead of a gun: a repair beam that also strips parasites, a slowing horn (a stun only on T2 and higher carriers), a heal aura or a detector.",
+      "summary": "Some passengers give a tool instead of a gun. It may be a repair beam that also strips parasites, a slowing horn (a stun only from T2 up), a heal aura or a detector.",
       "min_spice": 1,
       "seen_in": "RA3 Multigunner IFV with an engineer (repairs and removes Terror Drones) or a dog or bear (stuns infantry); RA2 IFV with an engineer (repair crane); the heal aura and detector are new ideas"
     },
     {
       "id": "fire-ports",
       "name": "Fire ports",
-      "summary": "Passengers shoot their own weapons out of ports, possibly with a bonus; the vehicle's output is the sum of who is aboard.",
+      "summary": "Passengers shoot their own weapons out of ports, so the vehicle's output is the sum of who is aboard.",
       "min_spice": 1,
       "seen_in": "Battle Fortress, Battle Bus, half-tracks, Warthog, Battlefield Little Bird benches, PlanetSide 2 Harasser rumble seat",
       "overrides": {
@@ -335,7 +335,7 @@
     {
       "id": "modular-bay",
       "name": "Modular bay",
-      "summary": "A one-time purchase fits the bay as a passenger bunker whose riders fire their own weapons out of it, instead of a fixed weapon or aura; the options exclude each other.",
+      "summary": "A one-time purchase fits its bay as a passenger bunker, whose riders fire their own weapons out of it.",
       "min_spice": 2,
       "seen_in": "Overlord and Helix add-ons",
       "overrides": {
@@ -359,7 +359,7 @@
     {
       "id": "wreck-bunker",
       "name": "Wreck bunker",
-      "summary": "When the vehicle dies, both players are thrown out hurt as usual, but the wreck stays behind as hard cover they can fight from until it is destroyed.",
+      "summary": "When the vehicle dies, its wreck stays behind as hard cover until it is destroyed. Everyone inside is thrown out hurt and can fight from it.",
       "min_spice": 3,
       "seen_in": "Zero Hour Battle Bus",
       "overrides": {
@@ -381,7 +381,7 @@
     {
       "id": "vehicle-as-passenger",
       "name": "Vehicle as passenger",
-      "summary": "A host, in the known example a static bunker, takes a smaller vehicle inside and fires its weapon with a boost while the small one can't move.",
+      "summary": "It takes a smaller vehicle inside and fires that vehicle's weapon with a boost, while the small one can't move.",
       "min_spice": 4,
       "seen_in": "Yuri's Revenge tank bunker (a static structure that holds one turreted vehicle)",
       "overrides": {
@@ -419,23 +419,23 @@
     "adds_weaknesses": [
       {
         "ref": "passengers:>=1",
-        "why": "Alone it has at most a modest default weapon, and losing the vehicle leaves everyone inside hurt and on foot."
+        "why": "Much of its worth depends on who climbs in, and losing it leaves everyone inside hurt and on foot."
       }
     ],
     "counters": [
       {
         "ref": "class:infantry",
-        "why": "Brings whatever weapons its riders carry, or vehicle-sized versions of them, to soldiers who can't outrun it."
+        "why": "Brings its riders' firepower to soldiers who can't outrun it."
       }
     ],
     "countered_by": [
       {
         "ref": "role:anti-armour",
-        "why": "Its light hull falls fast to anti-armour, throwing everyone inside out hurt."
+        "why": "Anti-armour fire can destroy it, throwing everyone inside out hurt."
       },
       {
         "ref": "weapon-trait:splash",
-        "why": "Splash and burst damage kill the light hull and then catch the hurt players it throws out."
+        "why": "Splash and burst damage can wreck it and then catch the hurt players it throws out."
       }
     ]
   },

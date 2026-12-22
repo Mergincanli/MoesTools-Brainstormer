@@ -20,8 +20,8 @@
   "category": "support",
   "summary": "The unit spends a life to lift its team: a cheap minion, one of its own followers, or itself. Whoever stands in the chosen area gets a strong timed buff (less damage taken, more speed, more firepower), and on top of it each receiver may get a bonus of its own kind: ammo back, a repair, a short-lived helper, wider sight or income. The price is real. The minion is gone, the squad is a body short, or the player is out until the next buy. So the questions are whether this moment is worth a life and whether there are lives left to spend. Minions that double as currency have to be kept alive, and that gives the enemy something to hunt.",
   "counterplay": [
-    "Kill the minions before they are spent: they are cheap and frail, and each one killed is a buff that never happens.",
-    "Shoot the offering on its way: a minion has to reach the chosen spot, or stand with the group, before it can give itself up.",
+    "Strike early: kill the unit or any followers before they can be spent, and the boost never happens.",
+    "Push back after each use: the next one needs another life to spend.",
     "Back off for the buff's few seconds, then punish: afterwards the enemy is a body short.",
     "Bait it: a feint that draws the sacrifice early leaves them with nothing for the real push.",
     "Keep receivers out of the area: the buff lands on a place, so zone that place or split the group.",
@@ -158,21 +158,21 @@
   "player_translation": {
     "summary": "A leader with a few cheap AI followers spends one of them to give the teammates around a chosen spot a strong, short buff; a very cheap unit can spend itself the same way. Every use costs a body, so the player weighs each moment, and the enemy shoots the followers to starve the buff.",
     "as_user": [
-      "You play a leader with a handful of cheap AI followers (thralls, drones, conscripts). Press Q on a spot and the nearest follower goes there and gives itself up: every teammate in the ring gets a strong buff for several seconds.",
+      "Press the key to trade a life for a strong boost, and wait for a moment that is worth it.",
       "Followers are your ammunition: each one spent is one body fewer around you, and they come back slowly or cost money.",
       "You judge the moment. One life for a push that takes the point is a good trade; one life for a buff nobody uses is a waste.",
       "In the spend-yourself version the unit is very cheap: hold Q, the unit is used up, you go back to the buy screen, and your team gets a bigger buff. You score for what the buffed teammates then do.",
       "Teammates can ask for it: a ping from a tank that has fired off its shells shows where a life would pay most."
     ],
     "as_target": [
-      "You see the followers trailing their leader. They are frail, and every one you kill is a buff that never happens.",
-      "A follower walking to its spot is marked and slow enough to shoot; kill it on the way and the offering fails.",
+      "Kill it or whatever it means to spend before the moment comes: a life lost early buys them nothing.",
+      "A follower sent walking to a spot is marked; kill it on the way and the offering fails.",
       "When the flare goes off, back away for its few seconds; afterwards the enemy is a body short.",
       "A feint that draws the sacrifice early leaves them with nothing for the real push."
     ],
     "teammates": [
-      "Receivers gather in the ring when the leader calls it; those whose own card has a perk for it also get their own bonus, such as a reload, a repair or a helper.",
-      "Front-liners guard the followers, since the team's next buff walks with them.",
+      "Stay close and be ready to move when it spends a life, so that the life buys something.",
+      "Guard it and any followers it has, since the next boost comes from them.",
       "A transport can carry the followers so they arrive alive, and a carrier that spends them from range is a variant.",
       "On the enemy side, splash and anti-infantry players get a job: thin the followers before the push."
     ],
@@ -184,7 +184,7 @@
       "Middle mouse, the universal ping: teammates ask for the buff at their position."
     ],
     "feedback": [
-      "The follower count shows as pips on the leader's HUD, and enemies can count the bodies themselves.",
+      "A bright flare and a distinct sound mark the moment a life is spent.",
       "The follower that has been sent carries a marker and a thin line to its target ring, so both teams see what is coming.",
       "A bright flare and a distinct sound when the life is spent; the ring stays drawn on the ground while the buff lasts.",
       "Receivers get a buff icon with a timer, and a second icon when their own bonus fires."
@@ -256,7 +256,7 @@
     {
       "id": "spend-self",
       "name": "Spend yourself",
-      "summary": "The unit itself is used up: the player goes back to the buy screen and the team gets a bigger buff. Only for a very cheap unit.",
+      "summary": "The unit itself is used up: the player goes back to the buy screen and the team gets a strong buff.",
       "min_spice": 3,
       "seen_in": "Tempest Rising Enlightened, seen as the unit itself; Supreme Commander Aeon engineers (Sacrifice)",
       "overrides": {
@@ -273,14 +273,14 @@
     {
       "id": "receiver-bonus",
       "name": "A bonus per receiver",
-      "summary": "On top of the shared buff, each receiver adds a bonus set by its own perk: gun units reload, heavy units mend, support units gain a short-lived helper, scouts see farther.",
+      "summary": "Spends a life to buff allies, and each also gets a bonus set by its own perk. Gun units reload, heavy units mend, support units gain a short-lived helper and scouts see farther.",
       "min_spice": 3,
       "seen_in": "Tempest Rising Consecration and the Veti units' Consecrated perks"
     },
     {
       "id": "ranged-offering",
       "name": "Offering from a carrier",
-      "summary": "The minions ride inside the unit and are spent from the rear onto a distant spot, so they can't be shot on the way; the carrier's hold is the stock.",
+      "summary": "The minions ride inside the unit and are spent from the rear onto a distant spot, so they can't be shot on the way; what it carries is all it has.",
       "min_spice": 3,
       "seen_in": "Tempest Rising Luminary (Illuminated Sacrifice)",
       "overrides": {
@@ -318,7 +318,7 @@
     {
       "id": "either-side",
       "name": "Friend or foe",
-      "summary": "The same button can fall on a weak enemy instead of one's own minion: no buff, but the victim is hurt and its squad fights worse for a while.",
+      "summary": "Spends its own minion to buff allies, or can be turned on a weak enemy instead. Then there is no buff, but the victim is hurt and its squad fights worse for a while.",
       "min_spice": 4,
       "seen_in": "Dawn of War II: Retribution Commissar Lord (Inspire Terror)",
       "overrides": {
@@ -355,15 +355,15 @@
     "countered_by": [
       {
         "ref": "weapon-trait:splash",
-        "why": "Area damage kills the frail followers in a bunch before any can be spent."
+        "why": "Area damage catches it and any followers in a bunch before a life can be spent."
       },
       {
         "ref": "role:anti-infantry",
-        "why": "Anything built to clear light targets thins the followers and with them the buffs."
+        "why": "Anything built to clear light targets cuts down the bodies it means to spend, and the boosts go with them."
       },
       {
         "ref": "role:raider",
-        "why": "Fast flankers pick off the follower sent out alone to its spot."
+        "why": "Fast flankers can reach it or its followers and kill them before they are spent."
       }
     ]
   },

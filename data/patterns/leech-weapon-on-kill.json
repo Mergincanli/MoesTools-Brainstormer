@@ -11,8 +11,8 @@
   "also_in": ["weapon-behaviour"],
   "summary": "A unit turns enemy losses into its own power. It first claims a donor: a tether held on the target, a finishing blow, or touching the wreck or a dropped item. When the donor dies, something moves to the claimer: a copy of its weapon (so the reward depends on what was killed), an upgrade step, a new loadout or materials. The only living donor is a teammate who chooses to give (the willing-donor variant); taking a living enemy's vehicle or battery belongs to other patterns (hijack a vehicle; infest's grab-and-run). The usual limits are one slot or a short upgrade ladder, a short window to claim, and a vulnerable claiming state. Players pick targets by what they will get, and damaged players learn to back off before they become loot.",
   "counterplay": [
-    "Break the claim: get out of tether range before you die, so the enemy gets nothing.",
-    "Attack the claimer while it is busy: claiming usually silences its main gun and slows or roots it.",
+    "Starve it: it gains only from what it claims, so don't die near it, and destroy wrecks and drops first.",
+    "Attack it early, before its claims pay off.",
     "Deny the leftovers: destroy wrecks, crates and dropped weapons, or reach them first.",
     "Bring units that give nothing useful, or nothing that fills the claimer's gap (for example no anti-air donors).",
     "Use aircraft against ground claimers that can't tether them.",
@@ -260,19 +260,19 @@
   "player_translation": {
     "summary": "A mid-tier vehicle with a main gun and a tether. Hold the tether on a target the team is killing; if it dies while tethered, whoever landed the kill, a copy of its weapon scaled to your tier snaps onto your chassis and fires on right mouse.",
     "as_user": [
-      "The choice is tether or shoot: while tethered your main gun and stolen weapon are silent, you are heavily slowed and your turret stays locked on the target. Good players tether the target their team is already focusing.",
-      "Target choice becomes a shopping list: hunt the enemy's anti-air vehicle to cover your weakness to aircraft, or a heavy tank for its cannon. The vehicle under your cursor previews what it would give.",
+      "There is no key to press: you gain from what you claim, so keep your next claim in mind as you fight.",
+      "Hold the key to tether a target your team is shooting: while tethered your guns are silent, you are heavily slowed and your turret stays on it.",
       "The stolen weapon lasts for this life; on death it drops as a salvage crate for a short time that only a leech-capable unit can claim and anyone can shoot to destroy.",
       "A new claim always replaces the stolen weapon. The target's preview ring shows the swap before you start the tether, so not tethering is how you keep what you have."
     ],
     "as_target": [
-      "A tether on you is a countdown: if you die now, the enemy gets your gun. Get out of range, break line of sight, hold F to shake the tether off, or burst the slowed claimer while its guns are silent.",
-      "Damaged vehicles near a leecher should retreat earlier: 'don't feed' becomes a skill.",
+      "It gains from what it claims, so hit it while it goes after a claim and leave it nothing easy to take.",
+      "Damaged units near it should retreat earlier, so they don't feed it.",
       "Seeing your own weapon on an enemy tank is readable and gives a revenge goal: kill it and the weapon drops as salvage."
     ],
     "teammates": [
-      "Claim and finish: the leecher pings its tethered target and allies burst it, because the claim doesn't need the killing blow.",
-      "Escort the leecher while it is slowed and its guns are quiet.",
+      "Help it get to its claims, and keep enemies off it while it takes them.",
+      "Escort it after a claim too, so it lives long enough to use what it has taken.",
       "The team decides which weapon to take, based on what the team lacks.",
       "Friendly donations are limited to wrecks, abandoned allied vehicles and, in the willing-donor variant, a teammate who chooses to give; a leecher never takes from a living teammate by force, so teammates can't farm each other."
     ],
@@ -285,8 +285,8 @@
       "Target, with the universal keys: hold F for a moment to shake the tether off; you can drive but not fire while shaking."
     ],
     "feedback": [
-      "A thick beam in the leecher's team colour that pulses with the drain, and a hum that rises as the target's health drops.",
-      "A ring and icon over the enemy vehicle under your cursor, and over your tethered target, that preview the weapon you would get and show when it would replace the one you carry.",
+      "A ring and icon mark what it can claim, and a distinct sound plays when it takes it.",
+      "When a claim would give it a weapon, the icon shows which one before it is taken.",
       "On a claim: a distinct sound, the weapon visibly snapping onto the chassis, and the donor's icon in the HUD slot.",
       "On the target: a red edge vignette and a 'leeched' warning with an arrow to the source and a hold-F prompt.",
       "Each stolen weapon class has an oversized, distinct attachment model readable from above; claimable wrecks glow and show a despawn ring."
@@ -341,7 +341,7 @@
     {
       "id": "tether-copy",
       "name": "Tether and copy",
-      "summary": "Hold a beam on the target; if it dies while tethered, whoever landed the kill, you mount a copy of its weapon, so the enemy roster becomes a loot table. The copy can be weaker or altered; here it is scaled to your tier.",
+      "summary": "Hold a beam on the target; if it dies while tethered, you mount a copy of its weapon, whoever landed the kill. The enemy roster becomes a loot table, and the copy is scaled to your tier.",
       "min_spice": 1,
       "seen_in": "RA3 Hammer Tank; Mega Man boss weapons (a donor copy without the tether)",
       "overrides": {
@@ -358,7 +358,7 @@
     {
       "id": "upgrade-ladder",
       "name": "Upgrade ladder",
-      "summary": "Every claim moves the unit one step up a fixed ladder, whatever the donor was; extra claims become cash or experience. Easier to read and balance.",
+      "summary": "Each claim on a beaten enemy moves it one step up a fixed upgrade ladder, whatever that enemy was. Extra claims become cash or experience.",
       "min_spice": 1,
       "seen_in": "Generals salvage crates",
       "overrides": {
@@ -404,7 +404,7 @@
     {
       "id": "kit-swap",
       "name": "Kit swap",
-      "summary": "A pickup replaces the whole loadout or class for this life instead of adding a weapon, but only with a kit of the picker's tier or lower.",
+      "summary": "A picked-up kit replaces its whole loadout or class for this life, but only if the kit is of its tier or lower.",
       "min_spice": 2,
       "seen_in": "Iron Harvest kits, Battlefield kits",
       "overrides": {
@@ -464,7 +464,7 @@
     {
       "id": "limited-copy",
       "name": "Limited-ammo copy",
-      "summary": "The gained weapon runs on limited energy or ammo; when it runs dry it stays mounted but can't fire until refilled.",
+      "summary": "Gains a copy of a destroyed enemy's weapon that runs on limited energy or ammo. When it runs dry it stays mounted but can't fire until refilled.",
       "min_spice": 2,
       "seen_in": "Mega Man",
       "overrides": {
@@ -479,7 +479,7 @@
     {
       "id": "willing-donor",
       "name": "Willing donor",
-      "summary": "A living teammate chooses to hand over their vehicle's second weapon: they park beside the leecher and confirm with interact. The leecher mounts a copy at its own tier, and the donor loses that weapon for this life but keeps its main gun. One gift per life on each side and never by force, so teammates can't be farmed.",
+      "summary": "A living teammate can give this unit their vehicle's second weapon: they park beside it and confirm with interact. It mounts a copy at its own tier; they lose that weapon for this life but keep their main gun. One gift per life on each side, never by force.",
       "min_spice": 3,
       "seen_in": "An original twist on the Tiberium Wars Avatar, which strips friendly vehicles by destroying them; here the ally consents and survives",
       "overrides": {
@@ -542,13 +542,13 @@
     "counters": [
       {
         "ref": "class:vehicle",
-        "why": "Every vehicle it helps kill pays it something: a weapon, an upgrade step or materials."
+        "why": "Every vehicle it helps kill can make it stronger or richer."
       }
     ],
     "countered_by": [
       {
         "ref": "class:aircraft",
-        "why": "Ground claimers usually can't reach aircraft or their wrecks, and have no anti-air until they gain some."
+        "why": "It can rarely reach aircraft or their wrecks, so fliers seldom feed it."
       },
       {
         "ref": "speed:>=fast",

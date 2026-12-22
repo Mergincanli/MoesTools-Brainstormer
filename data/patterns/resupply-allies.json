@@ -22,11 +22,11 @@
   "category": "support",
   "summary": "A unit gives teammates back what they have used up: ammunition, fuel, energy or ability charges. It drops a crate or pack that refills everyone standing near it, parks a supply vehicle beside them, hands a pouch to one ally, or lands a buff that reloads whoever it touches. The supplier works from a limited stock of its own, or pays with a cooldown, money or a spent minion. It only matters where supplies are scarce: units on a finite stock, slow-reloading heavy weapons, grenades and gadgets. The supplier is soft, tends to sit still while it works and is a prime target; in some games its crate serves enemies too, or the whole vehicle can be captured.",
   "counterplay": [
-    "Kill the supplier: it is soft and often parked, and the heavy weapons in front of it run dry soon after.",
-    "Destroy the crate, or use it yourself where it serves anyone who stands near it (PlanetSide 2's ammo pack, Battlefield 2142's ammo hub).",
+    "Kill the supplier or cut off its supplies, and the teammates it feeds soon run dry.",
+    "Splash the queue: its teammates crowd together when they come for supplies.",
     "Cut the route: a supplier with a limited stock has to go back to a base to restock, so raid the road or the base behind it.",
     "Make them spend: draw out rockets, shells and grenades with feints and cover, then push while they wait at the crate.",
-    "Splash the queue: teammates bunch up around a crate, a truck or a landing pad.",
+    "Destroy the crate, or use it yourself where it serves anyone who stands near it (PlanetSide 2's ammo pack, Battlefield 2142's ammo hub).",
     "Where the game allows it, surround a supply vehicle and take it: in Wargame it gives up and changes sides."
   ],
   "source_units": ["tempest-rising.veti.enlightened", "tempest-rising.veti.vimana"],
@@ -159,21 +159,21 @@
   "player_translation": {
     "summary": "A supplier keeps the team's guns fed: drop a crate that gives ammo, gadgets and ability charges back to everyone standing near it, or park a supply vehicle behind the push. It matters wherever ammo is scarce, and the crate becomes a spot both teams fight over.",
     "as_user": [
-      "You buy a support unit that carries supplies as well as a weapon: press Q to drop a crate, and teammates inside its small ring get ammo, grenades and ability charges back over a few seconds.",
-      "You choose where the supply goes: behind cover near the fight, beside the tank that has fired off its shells, or on the route teammates fall back along.",
+      "Press the key to resupply teammates: they get back ammo and charges they have used up.",
+      "You choose where the supply goes: bring it close to the fight, but out of the worst of the fire.",
       "Your own stock is limited: the crate is on a cooldown, or you carry a few and restock at base, so each drop is a decision.",
       "You score for every refill a teammate takes from you, so the job pays even when you fire little.",
       "As a supply vehicle you park and teammates come to you, and you are a soft, still target while you work."
     ],
     "as_target": [
-      "You see the crate and its ring; destroy it and the enemy's refills stop.",
-      "Kill the supplier and the heavy weapons in front of it run dry within a fight or two.",
+      "You can see where the supplies come from; destroy that and the enemy's refills stop.",
+      "Stop the supply and the heavy weapons in front of it run dry within a fight or two.",
       "Count shots: a unit on a finite stock that has emptied it far from a crate is weak until it gets back.",
       "In the open-crate variant you can stand in an enemy crate and take its ammo yourself."
     ],
     "teammates": [
-      "Players on finite ammo, such as rocket troops, artillery and gadget-heavy kits, stay near the supplier or call it over with a ping.",
-      "The crate turns a piece of cover into a small forward base that the team holds.",
+      "Teammates on finite ammo stay close to the supply or call for it with a ping.",
+      "With supplies close by, the team can stay at the front instead of going back to base.",
       "Units built to be fed by teammates get their burst back when the supplier arrives.",
       "On the enemy side, raiders and artillery hunt the crate and the supplier; that is how a dug-in team is starved out."
     ],
@@ -184,7 +184,7 @@
       "Middle mouse, the universal ping: teammates call for ammo and the supplier marks where the crate is."
     ],
     "feedback": [
-      "The crate shows a team-coloured ring and a gauge of what it has left; teammates inside see their ammo counters tick up, with a soft sound.",
+      "The supply shows in team colour, and teammates being resupplied see their ammo counters tick up, with a soft sound.",
       "Teammates low on ammo show an ammo icon to suppliers, on screen and on the minimap.",
       "The supplier's HUD shows crates left or the cooldown, and counts the refills given.",
       "Enemies see a spotted crate as a marked object and hear it being placed."
@@ -244,7 +244,7 @@
     {
       "id": "hand-off",
       "name": "Hand-off",
-      "summary": "Throw a pouch to one teammate for a quick refill, or hold the bag close to top them up bit by bit: faster and more mobile than a crate, but for one ally at a time.",
+      "summary": "Throw a pouch to one teammate for a quick refill, or hold the bag close to top them up bit by bit: mobile, but for one ally at a time.",
       "min_spice": 1,
       "seen_in": "Battlefield 2 ammo bag",
       "overrides": {
@@ -254,7 +254,7 @@
     {
       "id": "supply-vehicle",
       "name": "Supply vehicle",
-      "summary": "A truck or helicopter carries a large but finite stock, has to park to hand it out and must drive back to base to restock; it is soft and worth hunting.",
+      "summary": "Carries a large but finite stock of supplies, has to stop to hand them out and must go back to base to restock. That makes it worth hunting.",
       "min_spice": 2,
       "seen_in": "Wargame supply trucks and helicopters; Foxhole logistics trucks",
       "overrides": {
@@ -275,7 +275,7 @@
     {
       "id": "docking-pad",
       "name": "Docking pad",
-      "summary": "The unit is a pad: aircraft or drones land on it to refuel and rearm at once, a few at a time, so a mobile carrier brings the pad to the front.",
+      "summary": "The unit is a pad: aircraft or drones land on it to refuel and rearm at once, a few at a time, and it can bring that pad to the front.",
       "min_spice": 3,
       "seen_in": "Supreme Commander air staging facility and aircraft carriers",
       "overrides": {
@@ -287,7 +287,7 @@
     {
       "id": "buff-borne-refill",
       "name": "Refill carried by a buff",
-      "summary": "No crate: the supplier's buff or support zone reloads whoever it lands on, or makes them reload and recharge faster while they stand in it.",
+      "summary": "The supplier's buff or support zone reloads whoever it lands on, or makes them reload and recharge faster while they stand in it.",
       "min_spice": 3,
       "seen_in": "Tempest Rising Enlightened (Sacrifice) and Vimana (Sacrificial Benediction); Destiny 2 Lunafaction Boots",
       "overrides": {
@@ -319,27 +319,27 @@
     "adds_strengths": [
       {
         "ref": "role:support",
-        "why": "Keeps teammates' heavy weapons, grenades and gadgets topped up at the front, so they need not go back to base."
+        "why": "Keeps teammates' ammo and charges topped up at the front, so they need not go back to base."
       }
     ],
     "adds_weaknesses": [
       {
         "ref": "pattern:resupply-allies",
-        "why": "Its own stock or cooldown limits it, and it is soft and often standing still beside the crate or parked to hand out supplies."
+        "why": "Its supply is held back by a stock, a cooldown or a single spot, and enemies who get to it stop the refills for everyone."
       }
     ],
     "countered_by": [
       {
         "ref": "role:raider",
-        "why": "Fast flankers reach the supplier and its crate behind the line and cut the refills off."
+        "why": "Fast flankers get to the source of supply behind the line and cut the refills off."
       },
       {
         "ref": "role:siege",
-        "why": "Artillery shells a parked supplier or a crate from beyond the fight."
+        "why": "From beyond the fight, artillery can shell the spot where the supplies are handed out."
       },
       {
         "ref": "weapon-trait:splash",
-        "why": "Teammates bunch up around the crate, and area damage hits them all."
+        "why": "Teammates bunch up where the supplies are, and area damage hits them all."
       }
     ]
   },

@@ -24,8 +24,8 @@
   "category": "support",
   "summary": "A unit makes the teammates around it fight better for a while: they fire faster, hit harder, move faster or take less damage. It comes as an always-on aura around the carrier, as a timed call on a key that covers everyone near the caller, or as a buff placed on a chosen area. The buffer itself is usually a modest fighter, or pays for the effect with a cooldown, money, a charge earned in combat or even a spent minion. It has to stay close to the units it lifts, so it is the first thing the enemy wants dead. The levers are which stat is raised, the radius, how long it lasts, whether the buffer gets the boost too and whether several buffs add up.",
   "counterplay": [
-    "Kill or drive off the buffer first: the boost ends with it, and many buffers (officers, casters, thralls) are fragile. Where the aura rides on a heavy unit, cut it off from the group it lifts or wait out its call.",
-    "Wait out a timed call: back off for its few seconds and come back while it is on cooldown.",
+    "Kill or drive off the buffer first: without it, no new boost reaches the group.",
+    "Fight outside the boost: catch stragglers, or draw the group out of its reach.",
     "Fight the group outside the ring: catch stragglers, or pull the allies away from the buffer so they leave its radius.",
     "Splash the clump: an aura draws teammates into one tight group.",
     "Switch the aura off or block it where the game allows: in Overwatch a hacked Lúcio loses his aura, and in Tempest Rising infantry under Subjugation can't receive buffs at all.",
@@ -183,21 +183,21 @@
   "player_translation": {
     "summary": "A buffer player makes the teammates around them stronger: a ring that follows the unit, or a call on a key that gives everyone inside the ring a few seconds of faster fire, faster movement or tougher armour. The unit is worth more than its own gun, so both teams fight over where it stands.",
     "as_user": [
-      "You buy a unit with a modest weapon whose real value is the ring around it: teammates inside fire faster, move faster or take less damage.",
-      "With the timed call you pick the moment: press Q as your team's push starts or as the enemy commits, the ring flares for a few seconds, and then you wait out the cooldown.",
+      "Your real value is your boost: the teammates it reaches fire faster, move faster or last longer.",
+      "Pick your moment: bring your boost in as your team's push starts or as the enemy commits.",
       "Positioning is the job: stay inside the group you lift but behind its front, and move with it. A buffer who dies first wasted the pick.",
       "You get assist score for what your buffed teammates do, and your HUD counts how many allies stand in the ring.",
       "Variants ask for more: earn the call by dealing damage, pay team money for a buff placed at range, or flip the aura between two effects."
     ],
     "as_target": [
-      "You see the ring on the ground and a marker on every buffed enemy, so you know who is boosted and from where.",
-      "Kill or push away the buffer and the boost ends, at once or after a moment.",
+      "You see the boost marked on the ground and on every buffed enemy, so you know who is boosted.",
+      "Kill or push away the buffer and no more boosts come.",
       "Against a timed call, back off for its few seconds and return while it is on cooldown.",
       "The ring pulls enemies together, so splash and area weapons pay off."
     ],
     "teammates": [
-      "Allies gather on the buffer before a push and ask for the boost with a ping; the buffer answers when the call is ready.",
-      "Two buffers of different kinds, such as speed and armour, add up to a strong push; two of the same kind should not.",
+      "Time pushes around the buffer: group up where its boost reaches and move in together.",
+      "Bring buffers of different kinds, such as speed and armour: together they make a strong push.",
       "Keeping the buffer alive is a team task: front-liners screen it, and it follows them.",
       "On the enemy side, snipers and flankers get a clear target, and a disabler who can silence the buffer shuts the ring off."
     ],
@@ -208,7 +208,7 @@
       "Middle mouse, the universal ping: teammates ask for a boost here, and the buffer answers that it is coming."
     ],
     "feedback": [
-      "A team-coloured ring on the ground around the buffer, brighter while a call is active and visible to both teams.",
+      "A team-coloured marking on the ground shows where the boost reaches, visible to both teams.",
       "Buffed units carry a small marker at their feet or a tint on their weapon, with an icon and a timer on their own HUD.",
       "A horn, a shout or a loudspeaker when the call starts, and a softer sound when it ends.",
       "The buffer's HUD shows the allies in the ring and the cooldown or charge."
@@ -258,7 +258,7 @@
     {
       "id": "timed-call",
       "name": "Timed call",
-      "summary": "Press a key and everyone near you gets a short, strong boost; then the call is on cooldown. The default for a player unit.",
+      "summary": "Press the key and everyone near you gets a short, strong boost; then the call is on cooldown.",
       "min_spice": 1,
       "seen_in": "Tempest Rising Line Officer (Inspire Troops); Company of Heroes Lieutenant (Heroic Charge)",
       "overrides": {
@@ -278,7 +278,7 @@
     {
       "id": "ward-aura",
       "name": "Ward",
-      "summary": "The boost is protection: allies inside take less damage, either a share off everything or a fixed cut to each ranged hit that blunts small arms more than heavy guns.",
+      "summary": "It protects the allies around it: inside its ring they take less damage.",
       "min_spice": 1,
       "seen_in": "StarCraft II Sentry (Guardian Shield); Tempest Rising Consecration",
       "overrides": {
@@ -288,7 +288,7 @@
     {
       "id": "earned-call",
       "name": "Earned call",
-      "summary": "The call has no cooldown; a meter fills as the buffer deals damage and empties on death, so only a buffer who fights gets to rally.",
+      "summary": "Its damage fills a meter, and a full meter lets it rally the teammates around it. The meter empties on death and the call has no cooldown, so only a buffer who fights gets to rally.",
       "min_spice": 2,
       "seen_in": "Team Fortress 2 Buff Banner",
       "overrides": {
@@ -300,7 +300,7 @@
     {
       "id": "placed-blessing",
       "name": "Placed blessing",
-      "summary": "The buff is put on a chosen area at range and covers whoever stands there, not the caster; each use costs team money or another price and has a long wait.",
+      "summary": "The buff is put on a chosen area at range and covers whoever stands there, not the caster; each use costs team money or another price and then has to recharge.",
       "min_spice": 2,
       "seen_in": "Tempest Rising Vimana (Sacrificial Benediction, paid in credits) and Enlightened (Sacrifice, paid with the unit)",
       "overrides": {
@@ -330,7 +330,7 @@
     {
       "id": "growing-call",
       "name": "Growing call",
-      "summary": "The call starts small and grows with every hit the caller lands while it runs, so the buffer has to fight at the front to make it count.",
+      "summary": "Its rally call starts small and grows with every hit the caller lands while it runs, so the buffer has to fight at the front to make it count.",
       "min_spice": 3,
       "seen_in": "Dawn of War II: Retribution Commissar Lord (Lead by Example)",
       "overrides": {
@@ -364,27 +364,27 @@
     "adds_strengths": [
       {
         "ref": "role:buffer",
-        "why": "Teammates near it fire faster, move faster or take less damage, so a group with it beats the same group without it."
+        "why": "Its boost makes teammates fire faster, move faster or last longer, so a group with it beats the same group without it."
       }
     ],
     "adds_weaknesses": [
       {
         "ref": "pattern:rally-allies",
-        "why": "Its worth lies in others: alone it is a modest fighter, and it has to stand close to the group it lifts, where splash and snipers find it."
+        "why": "Its boost is worth little without a team to receive it, and enemies will hunt it to stop the boost."
       }
     ],
     "countered_by": [
       {
         "ref": "role:marksman",
-        "why": "Snipers pick the buffer out of the group, and the boost ends with it."
+        "why": "Snipers pick off the buffer, and no more boosts come."
       },
       {
         "ref": "role:raider",
-        "why": "Flankers get behind the front line to the buffer standing just inside it."
+        "why": "Flankers get behind the front line to reach the buffer."
       },
       {
         "ref": "weapon-trait:splash",
-        "why": "The ring pulls teammates into one clump that area damage hits all at once."
+        "why": "The boost pulls teammates into one clump that area damage hits all at once."
       }
     ]
   },

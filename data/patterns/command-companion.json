@@ -23,7 +23,7 @@
   "summary": "The unit is a pair: the player's own body and one lasting AI partner, usually an animal, with its own health and its own attack. In most versions the partner stays close, joins a fight by itself and obeys a few short orders on one key: go for that enemy, come back, sometimes stay there or scout ahead. It takes the enemy's attention off its fragile master. In some versions it also heals allies near it, carries its master as a mount or warns of enemies. It is not expendable: once killed it is gone for a long wait, and the master is much weaker until it returns. Unlike launched drones there is one partner (or a fixed pair) for the whole life, normally out at its master's side (the mount version stays hidden until called), and its worth lies in where the player sends it.",
   "counterplay": [
     "Kill the companion when it is sent in alone: it stays away for a long time, and its master is much weaker without it.",
-    "Or go past it: the animal is the tough half and the master the fragile one, so a unit that can reach the master ends the pair.",
+    "Or go past it: a unit that can reach the master ends the pair.",
     "Stay out of its leash: a companion fights only near its master, so fight from further away or pull it out of his reach.",
     "Use splash and sustained anti-infantry fire, which hurt both bodies when they stand together and cut the animal down on its way in.",
     "Bring armour: claws and teeth do little to vehicles, which can ignore the animal and run its master down.",
@@ -148,19 +148,19 @@
   "player_translation": {
     "summary": "You are a fragile specialist with an AI animal at your side. It follows you and attacks whatever attacks you, and one key gives it orders: point at an enemy to send it, point at yourself to call it back. It has its own health bar, and if it dies you fight alone until it returns after a long wait.",
     "as_user": [
-      "You play two bodies with one hand: you aim and fire your own weapon while the companion looks after itself, and your skill is the timing of 'go' and 'come back'.",
-      "You send it to hold an enemy's attention while you shoot or slip away, and you call it back before it dies, because losing it costs you most of your strength for a long time.",
+      "You play two bodies with one hand: the companion looks after itself, and your skill is in when and where you use it.",
+      "If you send it to hold an enemy's attention while you shoot or slip away, call it back before it dies: losing it leaves you much weaker for a long time.",
       "You watch two health bars and the distance between you: a companion too far from you stops fighting.",
       "Depending on the twist it also heals teammates near it, carries you across open ground until you attack, or runs ahead to look."
     ],
     "as_target": [
-      "You see an AI animal in its owner's colour with a small health bar of its own coming at you, and you choose: kill it, kite it out of its leash, or go through to the owner.",
-      "It fights up close, so distance and armour blunt it; inside a vehicle you can ignore it.",
+      "You see an AI partner in its owner's colour with a small health bar of its own, and you choose: kill it, kite it out of its leash, or go through to the owner.",
+      "If it only fights up close, distance and armour blunt it, and inside a vehicle you can ignore it.",
       "A companion without its owner in view means the owner is near, and a dead companion puts a timer on the owner's nameplate: that is the moment to push."
     ],
     "teammates": [
-      "The companion holds a target still for the team: a bear on an enemy gunner gives teammates a free shot.",
-      "In the healing twist the owner parks the animal beside hurt teammates; in the scouting twist the team sees what the animal sees.",
+      "When the companion keeps an enemy busy, take the free shot.",
+      "Cover the owner while the companion is down: they are much weaker until it returns.",
       "Medics can heal the companion like a soldier, which shortens the time the owner spends alone.",
       "The enemy team calls out 'kill the bear' or 'ignore the bear' and commits together; a split answer feeds the pair."
     ],
@@ -172,7 +172,7 @@
     ],
     "feedback": [
       "The companion wears its owner's team colour and a marker that only AI bodies have, so nobody takes it for a player.",
-      "It has a small health bar of its own; it roars when sent, loud enough for the target to hear, and the owner whistles when calling it back.",
+      "It has a small health bar of its own; it gives a loud call when sent, loud enough for the target to hear, and the owner whistles when calling it back.",
       "The owner's HUD shows its portrait, health and state (following, attacking, returning, or down with a timer) and a faint ring for the leash.",
       "When it dies both teams hear it, and the owner's nameplate shows a small timer until it returns."
     ],
@@ -231,7 +231,7 @@
     {
       "id": "healing-partner",
       "name": "Healer at your side",
-      "summary": "The companion also slowly heals friendly soldiers near it and walks over to wounded ones, so where the master leaves it matters to the team.",
+      "summary": "A companion fights at its master's side and slowly heals friendly soldiers near it. It walks over to wounded ones, so where the master leaves it matters to the team.",
       "min_spice": 2,
       "seen_in": "Iron Harvest Wojtek"
     },
@@ -248,14 +248,14 @@
     {
       "id": "scout-pack",
       "name": "Scouting pair",
-      "summary": "Two smaller animals that can be sent far ahead to look, and sent again as soon as they are back; they attack only once the master is close to the enemy and are hard to focus.",
+      "summary": "Two small animals can be sent far ahead to look, and sent again as soon as they are back. They attack only once the master is close to the enemy, and are hard to focus.",
       "min_spice": 2,
       "seen_in": "Iron Harvest Gunter and his wolves"
     },
     {
       "id": "helper-drone",
       "name": "Helper machine",
-      "summary": "A small machine in place of an animal: it does chores and little damage, enemies don't target it, and it picks its owner up once when they go down.",
+      "summary": "A small helper machine does chores and little damage. Enemies don't target it, and it picks its owner up once when they go down.",
       "min_spice": 3,
       "seen_in": "Deep Rock Galactic Bosco"
     },
@@ -304,19 +304,19 @@
     "adds_strengths": [
       {
         "ref": "pattern:command-companion",
-        "why": "Fights as two bodies: the companion takes the enemy's attention and holds targets while its master shoots from safety."
+        "why": "Adds a second body: a lasting AI partner with its own health and attack that helps its master."
       }
     ],
     "adds_weaknesses": [
       {
         "ref": "pattern:command-companion",
-        "why": "Loses most of its strength for a long time when the companion dies, and the master alone is fragile."
+        "why": "Is much weaker for a long time when the companion dies."
       }
     ],
     "counters": [
       {
         "ref": "class:infantry",
-        "why": "The companion runs soldiers down and keeps them busy while its master picks them off."
+        "why": "A lone soldier has to deal with the companion as well as its master."
       }
     ],
     "countered_by": [
@@ -326,11 +326,11 @@
       },
       {
         "ref": "weapon:machine-gun",
-        "why": "Sustained anti-infantry fire cuts the animal down before it reaches its target."
+        "why": "Sustained anti-infantry fire cuts the companion down before it reaches its target."
       },
       {
         "ref": "class:vehicle",
-        "why": "Claws and teeth barely mark armour, so a vehicle can ignore the companion and go for its master."
+        "why": "The companion does little against armour, so a vehicle can ignore it and go for its master."
       }
     ]
   },

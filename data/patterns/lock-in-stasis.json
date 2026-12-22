@@ -21,8 +21,8 @@
   "also_in": ["defence"],
   "summary": "Takes a target out of the fight altogether for a while: it can't move, fire or use abilities, and nothing can hurt or help it until the effect ends. Unlike a freeze, it sets up no bonus damage; the held target is shielded too, so the point is to isolate it, split a fight or buy time. Some versions hold one target, by a beam the caster must keep on it or by a timed prison; others catch everyone in an area, or wait as a hidden trap. In the harshest form the hold becomes an erasure: kept on long enough (longer for tougher targets) the target is removed outright, but it never wears down, and if the caster lets go or dies it comes back unharmed. Turned on a teammate, the same effect becomes a shelter from burst damage, at the cost of taking them out of the fight as well.",
   "counterplay": [
-    "Kill or interrupt the caster: a beam or channel ends the moment it does, and the target comes back unharmed.",
-    "Struggle out of a beam hold: the held player holds F to fill a break bar, and the beam snaps if the bar fills before the erase does.",
+    "Kill or drive off the caster before it gets to use its hold.",
+    "Don't waste shots on a held unit: they can't hurt it, so fight on elsewhere and be ready for the moment it returns.",
     "Bring numbers: a single-target caster holds one enemy at a time, so the rest of the group can focus it down.",
     "Out-range it or catch it with area fire while it stands still on its target.",
     "Don't waste shots on a target in stasis; reposition around the spot where it will reappear instead.",
@@ -128,21 +128,21 @@
   "player_translation": {
     "summary": "Hold a beam on one enemy (or a teammate) to lift them out of the fight: while it holds, they can't act and nobody can hurt them. Let go, or get killed, and they drop back in unharmed. The harsh version erases a target that is held long enough, which counts as a kill.",
     "as_user": [
-      "You pick one target and take it out of the fight: the enemy tank that was winning is suddenly a statue nobody can touch, so your team fights the rest of theirs a player short.",
-      "In erase versions you commit: you stand still with the beam on, a bar fills more slowly for tougher targets, and if you are interrupted all that time is lost.",
+      "Use your hold at the right moment: it takes whoever it catches out of the fight for a while.",
+      "You do no damage yourself, so your value is in timing: hold the right target at the right moment, and let your team handle what is left.",
       "You can turn it on a teammate who is about to die, sheltering them from a burst or a bombardment; they lose their turn in the fight while you hold, and in erase versions you must let go before the bar fills.",
-      "You do no damage yourself, so your value is in timing: hold the right target at the right moment, and let your team handle what is left."
+      "In erase versions you commit: you stand still with the beam on, a bar fills more slowly for tougher targets, and if you are interrupted all that time is lost."
     ],
     "as_target": [
-      "Your screen greys out and your unit is frozen in place inside a visible shell; you can still watch the fight and ping, but you can't move or fire.",
-      "A bar shows how long the hold has left, or how close an erase is; your team sees it too.",
-      "Against a beam you are not helpless: hold F, the universal shake-off, to struggle. A second bar fills while you struggle and the beam snaps when it is full, so an erase becomes a race between the two bars. Timed prisons and fields can't be shaken off, but they are short.",
+      "Its hold cuts a unit off from the fight for a while: if it takes you, watch the fight, ping your team and plan your return.",
+      "A bar shows how the hold is running, and your team sees it too.",
+      "If a beam holds you, hold F to struggle, and the beam snaps if your break bar fills first. Any other hold lasts until its timer ends.",
       "From a beam hold, your team can also free you at once, and unharmed, by killing or knocking out the caster.",
       "When it ends you reappear where you were, so plan your first move while you wait."
     ],
     "teammates": [
-      "Defenders get a clear rescue job: find and kill the caster, who is fragile and standing still.",
-      "Attackers use the hold to win a numbers fight: lock the enemy's biggest threat, then focus the rest.",
+      "Use the time a hold buys to press or regroup, and keep the caster safe while it works.",
+      "Don't waste shots on a held unit: be ready near it for the moment it returns.",
       "Sheltering works across the team: a stasis user can save a carrier, a healer or the player holding the objective from a burst.",
       "Both teams learn not to shoot a target in stasis, and to stand around the spot where it will return."
     ],
@@ -154,8 +154,8 @@
       "Target, with the universal keys: hold F to struggle against a beam hold, which fills a break bar; middle mouse pings the caster for your team."
     ],
     "feedback": [
-      "A distinct stasis look, such as a clock-like shell or a desaturated, translucent body, clearly different from ice (which means freeze and shatter: shoot it) so players know shots are wasted.",
-      "A beam line from caster to target, readable from above, with a ring around the target that fills as the hold or erase timer runs.",
+      "A distinct stasis look, such as a clock-like shell or a faded, see-through body, clearly different from ice, so players know shots are wasted.",
+      "A ring around the target, readable from above, fills as the hold's timer runs.",
       "Shots that hit a held target visibly pass through or flash off it, with a 'no effect' sound.",
       "Kill feed entry for an erase, credited to the caster; a separate 'sheltered' icon when a teammate was saved.",
       "On the minimap, held units show as hollow markers so both teams know who is out of the fight."
@@ -219,7 +219,7 @@
     {
       "id": "timed-prison",
       "name": "Timed prison",
-      "summary": "A targeted shot locks one enemy or teammate away for a short fixed time; there is no erase, and the target returns where it was when the time runs out.",
+      "summary": "A targeted shot locks one enemy or teammate away for a short fixed time; they return where they were when it ends.",
       "min_spice": 1,
       "seen_in": "Dota 2 Astral Imprisonment",
       "overrides": {
@@ -245,7 +245,7 @@
     {
       "id": "shelter-ally",
       "name": "Shelter a teammate",
-      "summary": "Only friendly targets: lift a teammate out of the fight to save them from a burst or a bombardment, at the cost of their turn in the fight and, in erase versions, the risk of holding too long.",
+      "summary": "Lift a teammate out of the fight to save them from a burst or a bombardment, at the cost of their turn in the fight. It works on friends only.",
       "min_spice": 2,
       "seen_in": "Red Alert 2 Chrono Legionnaire force-firing on friends; Dota 2 Astral Imprisonment on allies; Red Alert 3 Chrono Rift against superweapons",
       "overrides": {
@@ -268,7 +268,7 @@
     {
       "id": "stasis-field",
       "name": "Stasis field",
-      "summary": "An area version thrown at a spot: everything inside, friend and foe, is held for a short time, splitting one fight into two.",
+      "summary": "A stasis field thrown at a spot holds everything inside, friend and foe, for a short time, splitting one fight into two.",
       "min_spice": 2,
       "seen_in": "StarCraft Arbiter Stasis Field, Red Alert 3 Chrono Rift, League of Legends Bard's Tempered Fate",
       "overrides": {
@@ -326,7 +326,7 @@
     {
       "id": "return-displacement",
       "name": "Crushing return",
-      "summary": "While held units are out of time their space is empty; anything standing there when they return is destroyed, and the returning units are badly hurt too.",
+      "summary": "Units it holds vanish for a while; anything in their place when they return is destroyed, and they return badly hurt.",
       "min_spice": 4,
       "seen_in": "Red Alert 3 Chrono Rift",
       "overrides": {
@@ -341,7 +341,7 @@
     {
       "id": "other-plane",
       "name": "Shift to another plane",
-      "summary": "Instead of freezing, the target is pushed into a separate layer of the battlefield for a time: it can still move, but can only hurt or be hurt by others in the same layer, and a teammate of the caster can step in to finish it.",
+      "summary": "Push one target into a separate layer of the battlefield for a time. It can still move, but can only hurt or be hurt by others in the same layer, and a teammate of the caster can step in to finish it.",
       "min_spice": 5,
       "seen_in": "Warframe Limbo's Banish and Rift plane",
       "overrides": {
@@ -390,7 +390,7 @@
       },
       {
         "ref": "range:>=long",
-        "why": "Long-range fire kills the caster from beyond its reach while it holds a target, and the target returns unharmed."
+        "why": "Long-range fire kills the caster from beyond its reach while it holds a target."
       }
     ]
   },

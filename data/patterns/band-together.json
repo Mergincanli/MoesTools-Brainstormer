@@ -12,8 +12,8 @@
   "counterplay": [
     "Use splash: members bunch up to keep the bonus, so area weapons hit many at once; the Generals wiki names the Ranger's flash-bang grenades against massed Red Guards.",
     "Pick off a few: each loss can drop the rest below the count, and the Generals wiki notes that losing a single Battlemaster can break the bonus for the others.",
-    "Split them: ambush the group at a chokepoint so it can't mass, or draw part of it away with a feint.",
-    "Make them string out: vehicle columns spread out when they fire at full range and lose the bonus, so fight them at long range where they can't stay packed.",
+    "Thin them out: ambush the group at a chokepoint, or draw part of it away with a feint and pick those off.",
+    "Use area weapons: a packed group takes many hits at once, and every loss brings the bonus closer to switching off.",
     "Bring what the pack lacks: a blob of cheap rifle troops still has no answer to aircraft or tanks, and escorts that cover those gaps don't count toward the bonus."
   ],
   "source_units": ["generals.china.red-guard"],
@@ -102,20 +102,20 @@
   "player_translation": {
     "summary": "A passive for cheap T1 cards that several teammates buy: while enough teammates on cards of the same group stand within a short radius, each of them fires faster, shown by a ring under every member. No one card gives the bonus, so the group plays as a pack, and the enemy answers with splash, picks and splits.",
     "as_user": [
-      "You buy a cheap soldier card with the group passive. Alone you are ordinary; with two or more teammates on cards of the same group close by, a ring lights under you and you fire much faster.",
-      "You win by moving as a pack: follow your squad, stay inside the radius and push together. A straggler loses the bonus, and as the group thins the others lose it too.",
+      "While enough of your group holds together, a ring lights under you and you fight better. Alone you get no bonus.",
+      "You win by moving as a pack: stay with your group and push together. As the group thins, the bonus is lost.",
       "Cards of different types count toward each other when they share a group, as Red Guards and Tank Hunters do, so an anti-armour card can hide in a crowd of riflemen and keep the bonus going.",
       "The blob is your weakness: when grenades or other splash weapons appear, spread out to the edge of the radius and kill the grenadier first."
     ],
     "as_target": [
       "You see a ring under every enemy who has the bonus, so you know which pack is dangerous and which straggler is weak.",
-      "Throw splash into the pack, snipe one member to drop the rest below the count, or pull a few apart with a feint; each member's ring goes out the moment it falls short.",
+      "Throw splash into the pack or snipe members to drop the rest below the count; each ring goes out the moment the bonus is lost.",
       "Fight them where they can't mass, such as a chokepoint or a long sightline that makes them string out."
     ],
     "teammates": [
-      "The group's team: three or four teammates on group cards move as one, which suits a squad of four; bots on the team count like players.",
-      "The enemy team: splash weapons and area denial are the hard counter, and a marksman who removes one member weakens all the others.",
-      "Escorts that don't share the group, such as an anti-air vehicle, can travel with the pack to cover its gaps but don't add to the count."
+      "Cover the group so it keeps its numbers: every member lost brings the bonus closer to switching off.",
+      "Escorts that don't share the group, such as an anti-air vehicle, can travel with the pack to cover its gaps but don't add to the count.",
+      "The enemy team: splash weapons and area denial are the hard counter, and a marksman who removes one member weakens all the others."
     ],
     "controls": [
       "No key: the bonus is a passive and uses the card's one passive slot.",
@@ -124,7 +124,7 @@
     ],
     "feedback": [
       "A coloured ring under every member while the bonus holds, with pips for the members who count; it flickers when one more loss would break it.",
-      "A faster, punchier firing sound while boosted, so both teams hear the difference.",
+      "A punchier sound while the bonus holds, so both teams hear the difference.",
       "Members of a mixed group share one ring colour, so enemies can tell which units count toward it."
     ],
     "changes_from_rts": [
@@ -169,14 +169,14 @@
     {
       "id": "horde-fire",
       "name": "Horde fire",
-      "summary": "With enough members of its group nearby, each member fires faster; a loss that drops it below the count switches the bonus off. The basic version.",
+      "summary": "With enough of its group nearby, each member fires faster; dropping below the count switches the bonus off.",
       "min_spice": 1,
       "seen_in": "Generals Red Guard, Tank Hunter and Mini-Gunner horde bonus"
     },
     {
       "id": "close-ranks",
       "name": "Close ranks",
-      "summary": "Standing close to more teammates makes shields or toughness refill faster, and the card's aura reaches only allies in range; a defensive version that rewards staying together without raising damage.",
+      "summary": "Standing close to more teammates refills shields or toughness faster. Its aura reaches only allies in range, and it rewards staying together without raising damage.",
       "min_spice": 1,
       "seen_in": "Warhammer 40,000: Darktide coherency",
       "overrides": {
@@ -191,7 +191,7 @@
     {
       "id": "armoured-pack",
       "name": "Armoured pack",
-      "summary": "The vehicle version: only vehicles of the same card count, and the pack's footprint means only some of them can fire at one target at a time.",
+      "summary": "With enough vehicles of the same card close by, each one fights better. The pack is so big that only some of them can fire at one target at a time.",
       "min_spice": 2,
       "seen_in": "Generals Battlemaster tank",
       "overrides": {
@@ -239,29 +239,29 @@
     "adds_strengths": [
       {
         "ref": "pattern:band-together",
-        "why": "With enough teammates of its group close by it fires much faster, so a pack of cheap cards outguns a lone stronger unit."
+        "why": "While enough of its group holds together it fights better, so a pack of them can beat a lone stronger unit."
       }
     ],
     "adds_weaknesses": [
       {
         "ref": "pattern:band-together",
-        "why": "Alone or cut off from its pack it loses the bonus, so it is weak in small games and against enemies who pick off or split the group."
+        "why": "It loses the bonus when its group thins out, so it is weak against enemies who pick off its members."
       }
     ],
     "counters": [
       {
         "ref": "cost:>=high",
-        "why": "A boosted pack of cheap cards overwhelms a single expensive unit that can only shoot one of them at a time, the numbers game the Generals wiki describes for massed Battlemasters."
+        "why": "A boosted pack can overwhelm a single expensive unit that can only shoot one member at a time (the numbers game the Generals wiki describes for massed Battlemasters)."
       }
     ],
     "countered_by": [
       {
         "ref": "weapon-trait:splash",
-        "why": "The bonus makes the pack bunch up, so area weapons hit many members at once; the Generals wiki names flash-bang grenades against massed Red Guards."
+        "why": "Its group stays close together, so area weapons can hit many members at once (the Generals wiki names flash-bang grenades against massed Red Guards)."
       },
       {
         "ref": "role:marksman",
-        "why": "Picking off a single member can drop the rest below the count, as losing one Battlemaster can break the bonus for its group."
+        "why": "Picking off a single member can drop the rest below the number the bonus needs (losing one Battlemaster can break the bonus for its group)."
       }
     ]
   },

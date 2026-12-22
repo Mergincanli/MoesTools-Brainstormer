@@ -21,7 +21,7 @@
   "also_in": ["support"],
   "summary": "For a large price and a long wait, the unit brings a full, lasting unit into play at its side, far from any factory: a support craft, a tank, an engineer. The new unit is an ordinary member of the army that stays until destroyed, unlike the short-lived escorts of launch-drones. In the player version a simple AI runs it until a teammate waiting to respawn claims it and spawns straight into it at the front. Some producers must stop and unfold into a field factory first, some build units inside their hull and release them together, and some lay an egg that hatches; while producing, some go quiet or can't move. The producer is a slow, precious target: killing it ends the flow of new units at the front.",
   "counterplay": [
-    "Kill the producer: field factories are slow, costly and often unarmed, or quiet while they build, and every unit they would have made dies with them.",
+    "Kill the producer: every unit it would have made later dies with it.",
     "Strike before it is finished: a frame, an egg or a pod is fragile while it grows, and Supreme Commander's Megalith eggs fall to the weakest attackers.",
     "Make each unit expensive: it costs a large sum and a long wait, so killing it quickly drains the producer's team.",
     "Catch it unfolded: a field factory that has set up can't move, and in Firestorm an engineer can even capture a deployed one.",
@@ -184,20 +184,20 @@
   "player_translation": {
     "summary": "Press Q and pay a large sum: after a short assembly beside you, a full extra unit joins your team, such as a healing support craft. It stays until destroyed: a simple AI keeps it at your side, and any teammate waiting to respawn can claim it and spawn straight into it at the front. Then Q waits out a long cooldown.",
     "as_user": [
-      "You are a walking factory: your value is the extra units you put on the field, so you stay back, safe and slow, and spend your money on the team.",
+      "You are a factory at heart: your value is the extra units you put on the field, so stay back, stay safe and spend your money on the team.",
       "Timing matters: produce just before a push so the new unit joins it, or just as a teammate dies, so they are back at the front at once.",
       "The price is steep and the wait long; losing a fresh unit straight away hurts, so produce behind cover and let it come out between you and the enemy.",
       "Factory variant: you unfold into a field factory and can't move or fight, so you pick a spot your team can hold."
     ],
     "as_target": [
-      "The producer is the prize: slow, expensive and weak while it builds, and killing it stops every unit it would make.",
-      "A unit under assembly (a frame, an egg, a pod) shows a progress ring; destroy it before it finishes.",
+      "The producer is the prize: killing it stops every unit it would still make.",
+      "Watch for the progress ring of a unit being built, and strike before it is finished.",
       "AI-run units fight worse than players; focus them down, or lure them away from the producer.",
       "When the producer settles and unfolds, call in artillery or aircraft."
     ],
     "teammates": [
       "Teammates on the respawn screen see the new unit as a spawn choice and can claim it, so the producer buys a teammate a ride to the front.",
-      "Escorts and healers keep the producer alive, since it defends itself badly while it builds.",
+      "Escorts and healers keep the producer alive: lose it and no more units arrive.",
       "Teammates ping what the team needs (a healer, anti-air), and the producer picks accordingly where the card offers a choice.",
       "Enemy scouts look for the producer and call strikes onto it."
     ],
@@ -208,7 +208,7 @@
       "Factory variant: Q unfolds into a factory or packs up; while unfolded, a small menu chooses what to build."
     ],
     "feedback": [
-      "An assembly frame with a progress ring beside the producer, visible to both teams.",
+      "A progress ring shows a unit being built, visible to both teams.",
       "A team-wide notice when a unit is ready, and its icon on the respawn map.",
       "AI-run units carry an 'AI' tag on their nameplate until a player claims them.",
       "Producer HUD: price, cooldown, how many produced units are alive against the cap, and a warning when the frame is hit."
@@ -259,7 +259,7 @@
     {
       "id": "call-to-side",
       "name": "Call to your side",
-      "summary": "Pay and wait out a short assembly: a full unit appears beside you and stays until destroyed; then a long cooldown.",
+      "summary": "Pay and wait out a short assembly: a full unit appears beside you and stays until destroyed; then it recharges.",
       "min_spice": 1,
       "seen_in": "Tempest Rising Vimana (Summon Caretaker)"
     },
@@ -290,14 +290,14 @@
     {
       "id": "quiet-while-building",
       "name": "Quiet while building",
-      "summary": "You can fight or build, not both: while a unit is being made your own main guns stop, so you turn away from the enemy and let the new unit come out between you and the threat.",
+      "summary": "You can fight or build, not both: while a unit is being made your own main weapon stops, so you turn away from the enemy and let the new unit come out between you and the threat.",
       "min_spice": 2,
       "seen_in": "Supreme Commander Fatboy",
       "overrides": {
         "adds_weaknesses": [
           {
             "ref": "pattern:produce-unit-in-field",
-            "why": "Its main guns stop while it builds, so a well-timed attack catches it unable to answer."
+            "why": "Its main weapon stops while it builds, so a well-timed attack catches it unable to answer."
           }
         ]
       }
@@ -320,7 +320,7 @@
     {
       "id": "build-for-a-teammate",
       "name": "Build for a teammate",
-      "summary": "The new unit arrives empty and only a teammate can drive it: someone on the respawn screen claims it and spawns straight into it beside you; unclaimed, it waits idle.",
+      "summary": "It builds an empty unit that only a teammate can drive. Someone on the respawn screen claims it and spawns straight into it beside you; unclaimed, it waits idle.",
       "min_spice": 3,
       "seen_in": "An original twist; Battlefield 2042 lets a player spawn inside a vehicle as it is called in at the team's deployment"
     }
@@ -345,17 +345,17 @@
     "adds_weaknesses": [
       {
         "ref": "pattern:produce-unit-in-field",
-        "why": "Each unit costs a large sum and a long wait, and the producer is a slow, precious target whose loss stops the flow."
+        "why": "Each unit costs a large sum and a long wait, and the producer is a precious target whose loss stops the flow."
       }
     ],
     "countered_by": [
       {
         "ref": "class:aircraft",
-        "why": "Field factories are slow and weak against air attack, so aircraft reach the producer before its new units can protect it (the Fatboy's page names aircraft among its main threats)."
+        "why": "Aircraft can reach the producer before its new units are there to protect it (the Fatboy's page names aircraft among its main threats)."
       },
       {
         "ref": "role:raider",
-        "why": "Fast flankers reach the slow producer, or its half-built unit, behind the lines before help arrives (reasoned from its speed)."
+        "why": "Fast flankers can reach the producer, or a half-built unit, behind the lines before help arrives (reasoned from its speed)."
       }
     ]
   },

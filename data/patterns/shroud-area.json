@@ -11,8 +11,8 @@
   "also_in": ["support", "area"],
   "summary": "An always-on field around the unit keeps the nearby ground dark for the enemy team: nothing inside shows on their screens or minimap, so the unit and the teammates beside it are hidden from watchers and scouts outside. It is a rule about vision, not invisibility: an enemy who walks into the field sees whatever lies within its own sight as usual, and the darkness closes again once it leaves or dies. The field travels with its carrier, which is usually fragile and unarmed. Unlike cloak, detectors do not undo it, because it hides by vision, not stealth; whether an attack from inside gives the shooter away differs (League of Legends brush briefly exposes an attacker); unlike smoke, it blinds only the enemy; unlike jamming, it hides from eyes, not just from radar and locks.",
   "counterplay": [
-    "Send a scout, or any unit, into the field: it sees everything within its own sight there, and the dark closes behind it only after it leaves.",
-    "Find and kill the carrier: it is fragile and unarmed, and the field goes with it.",
+    "Send a scout, or any unit, to look in person: it sees everything within its own sight.",
+    "Find and kill the unit behind it, and its team loses this advantage.",
     "Treat a dark patch as a warning: something is under it, so prepare where it is heading.",
     "Scan it or fire area weapons blind into it; a reveal lights it up at least for a moment."
   ],
@@ -87,20 +87,20 @@
   "player_translation": {
     "summary": "A fragile support unit, usually unarmed, that carries darkness with it: the ground around it stays black for the enemy team, so the teammates moving with it cannot be seen coming. The enemy sees inside only by walking in.",
     "as_user": [
-      "Drive with your team's push: the enemy sees only a dark patch moving on the map, not what is in it, so they cannot read the size or make-up of the attack until it arrives.",
+      "Press the key to hide your team's plans, and time it so the enemy cannot read your push until it arrives.",
       "Park beside a flank, an objective or a revive to hide what is there; the field is always on, with no key to press.",
       "You have no gun, so your skill is positioning: stay in the middle of your escort, inside the dark, out of the enemy's reach.",
       "Your field blinds enemy scouts and long-range spotting from outside, so their artillery and snipers have nothing to aim at."
     ],
     "as_target": [
-      "A moving black patch on the ground and the minimap is itself the warning: something is in there.",
-      "To see inside, send someone in; whoever enters sees only within their own sight, and the dark closes again behind them.",
+      "Lost sight is itself a warning: where your view or map suddenly tells you nothing, something is being hidden.",
+      "To see what is hidden, send someone in; they see only within their own sight, and it is hidden again once they leave.",
       "Shell the patch blind with area weapons, or scan it: a reveal lights it up at least for a moment.",
       "Find the carrier and kill it; it is fragile and cannot shoot back, and once it dies the field lifts."
     ],
     "teammates": [
-      "Escort dependency: the carrier needs teammates around it, and they need it to stay hidden.",
-      "Bait and trap: a dark patch near an objective may hide a full squad or nothing at all, so the enemy must commit someone to check.",
+      "Protect it, and move while it keeps the enemy guessing.",
+      "Use their doubt: what they can't see may be your full squad or nothing at all, so they must send someone to check.",
       "On the enemy team, scouts and reveal abilities become key picks."
     ],
     "controls": [
@@ -108,8 +108,8 @@
       "The pure version has no weapon and uses only movement and the universal keys; variants may add Q to switch the field off for speed, or to throw a short-lived blackout elsewhere."
     ],
     "feedback": [
-      "Seen by the enemy, the field is drawn as black shroud with a soft edge, on screen and on the minimap, and units inside are not drawn.",
-      "The owner's team sees a faint team-coloured ring at the field's edge, so allies know where they are hidden.",
+      "What it hides is not drawn on the enemy's screen or minimap.",
+      "The owner's team sees a faint team-coloured ring around any area it hides, so allies know where they are hidden.",
       "An enemy inside sees its own sight circle cut out of the dark.",
       "A low hum and a turning dish on the carrier when seen up close."
     ],
@@ -158,14 +158,14 @@
     {
       "id": "escort-field",
       "name": "Escort field",
-      "summary": "The base form: an always-on field around the carrier that hides it and nearby allies and moves with it.",
+      "summary": "An always-on field around the carrier that hides it and nearby allies and moves with it.",
       "min_spice": 1,
       "seen_in": "Red Alert 1 Mobile Gap Generator"
     },
     {
       "id": "fixed-generator",
       "name": "Fixed generator",
-      "summary": "Deploy into a stationary generator that casts a wider field while planted; pack up to move again.",
+      "summary": "Deploy into a stationary generator that keeps a wide area dark for the enemy while planted; pack up to move again.",
       "min_spice": 2,
       "seen_in": "Red Alert 1 and 2 Gap Generator buildings, static and wider than the truck's field",
       "overrides": {
@@ -199,7 +199,7 @@
     {
       "id": "reveal-resistant",
       "name": "Reveal-resistant",
-      "summary": "The field renews itself constantly: scans and spotting passes show what is inside for only a moment before the dark returns.",
+      "summary": "A field hides it and nearby allies from the enemy and keeps renewing itself. Scans and spotting passes show what is inside for only a moment.",
       "min_spice": 3,
       "seen_in": "Red Alert 2 Gap Generator against spy planes and the psychic reveal"
     },
@@ -257,7 +257,7 @@
     "adds_strengths": [
       {
         "ref": "pattern:shroud-area",
-        "why": "Hides itself and nearby teammates from enemies watching from outside, so the enemy cannot read a push until it arrives."
+        "why": "Hides teammates from enemies watching from outside, so the enemy cannot read a push until it arrives."
       }
     ],
     "adds_weaknesses": [
@@ -269,29 +269,29 @@
     "counters": [
       {
         "ref": "role:scout",
-        "why": "Scouts watching from outside the field see only darkness."
+        "why": "It robs enemy scouts of what they would have reported."
       },
       {
         "ref": "role:siege",
-        "why": "Long-range guns that rely on spotters find no targets under the field."
+        "why": "Long-range guns that rely on spotters lose track of their targets."
       },
       {
         "ref": "sight:long",
-        "why": "Long sight shows nothing inside the field."
+        "why": "Seeing far is little help against it."
       }
     ],
     "countered_by": [
       {
         "ref": "pattern:reveal-area",
-        "why": "A scan lights up the field and everything under it, at least for a moment."
+        "why": "A scan shows what is there again, at least for a moment."
       },
       {
         "ref": "role:raider",
-        "why": "Fast flankers dive into the field, see what is there and hunt the fragile carrier."
+        "why": "Fast flankers get close, see what is there for themselves and hunt it down."
       },
       {
         "ref": "weapon-trait:splash",
-        "why": "Area fire into the dark patch hits whatever hides there without needing to see it."
+        "why": "Area fire can hit hidden targets without needing to see them."
       }
     ]
   },

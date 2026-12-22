@@ -22,9 +22,9 @@
   "also_in": ["conversion"],
   "summary": "A unit earns money for its team by working the map instead of fighting. It mines ore, crystals or salvage from a field, or breaks down wrecks, and brings the haul to a drop-off (a refinery, a silo, a deployed base or a robot that follows the team), where it becomes team money. Some gatherers process on the spot by deploying beside the field, send out worker minions to do the digging, or warp home when full. The load is usually at risk until it is banked. The gatherer is either tough, like the Red Alert miners, or fragile, like the cheap Generals Workers and the Battlezone Scavengers, and weak in a fight either way. Its route, its field and its drop-off are all places the enemy can raid, so a team must decide how many players to spend on income and on escorts.",
   "counterplay": [
-    "Raid the gatherer away from its escort: it is slow and lightly armed or unarmed, and a kill before it banks also costs the team its load.",
-    "Kill the soft workers or haulers rather than the tough drop-off; the income stops until they are back.",
+    "Raid the gatherer away from its escort: a kill stops its income and can cost the team an unbanked load.",
     "Contest or deny the field: hold it, mine it out first, or cover it with mines or a hazard. Some fields run dry and need a long while to regrow.",
+    "Kill the soft workers or haulers rather than the tough drop-off; the income stops until they are back.",
     "Hit the bank: destroy the refinery or silo, or slip a spy or thief inside to steal what is stored there.",
     "Use aircraft: most gatherers have nothing that shoots upward.",
     "Deny salvage: destroy or reclaim wrecks yourself before the enemy's salvagers get to them."
@@ -206,18 +206,18 @@
   "player_translation": {
     "summary": "A tough, nearly harmless economy unit that earns money for the whole team by working a node and banking the haul. Its player trades kills for income: picking safe or rich fields, timing runs home and calling for escorts, while enemy raiders treat it as a prize.",
     "as_user": [
-      "You buy a slow, tough hauler and spend the life on the economy: drive to a node, hold the mining tool on it to fill your hopper, then drive into a drop-off's ring to bank the load. Every load adds to the team's money, and the scoreboard credits you with the income.",
-      "Until you bank it, the load is yours to lose: if you die on the way home it spills as a pickup the enemy can take, so you judge when a half-full hopper is worth the trip.",
+      "You earn money for the team: get the haul from a field or wrecks into the bank, and guard what is not banked yet. The scoreboard credits you with the income.",
+      "Until you bank it, the load is yours to lose: if you die carrying it, it spills as a pickup the enemy can take, so bank before you take risks.",
       "Safe nodes near your base pay little and rich ones sit in contested ground. Your light self-defence gun scares off a lone raider but loses any real fight, so you call for help early.",
       "With the worker-crew variant you park and deploy beside the field instead: AI workers do the digging and the walking, and your job is to keep the spot safe and stay alive."
     ],
     "as_target": [
-      "A gatherer is a raid prize: killing it costs the enemy income and drops its load for you. It is tough, so bring focus fire or anti-armour and catch it away from its escort.",
+      "A gatherer is a raid prize: killing it costs the enemy income, and any load it carries drops for you. Catch it away from its escort.",
       "Watch the nodes and the routes to the drop-offs; standing on a node, or mining it out first, starves the other team.",
       "Workers and haulers are the soft part: kill them to stop the money, then deal with the master or the bank."
     ],
     "teammates": [
-      "Escorts get a clear job: ride along the route, and bring anti-air and anti-raider picks.",
+      "Escorts get a clear job: stay with the gatherer, and bring anti-air and anti-raider picks.",
       "Everyone gains from the shared income, which lets the whole team buy better units sooner, so the team agrees on how many players to spend on the economy.",
       "Repair players keep the tough hauler going, and a transport can carry a worker-crew gatherer to a far field.",
       "On the enemy side, raiders, aircraft and infiltrators get a target worth hunting."
@@ -229,7 +229,7 @@
       "Middle mouse, the universal ping, marks 'escort me' or 'node contested'."
     ],
     "feedback": [
-      "A hopper meter on the HUD and a visible load on the vehicle that grows as it fills, so a full hauler is obvious from above.",
+      "A hopper meter on the HUD and a visible load that grows as it fills, so a full hauler is obvious from above.",
       "Team-coloured rings around nodes and drop-offs, showing each node's remaining yield and its regrow timer.",
       "A coin sound and a money pop on banking, shown to the whole team, and a 'load lost' line in the kill feed when a gatherer dies full.",
       "Minimap icons for nodes, contested nodes and gatherers under attack."
@@ -286,7 +286,7 @@
     {
       "id": "warp-home",
       "name": "Warp home when full",
-      "summary": "Drives out like any vehicle but teleports straight back to the drop-off once full, so it can be caught only on the way out or at the field, never on the trip home (and it can be ordered to warp home early to escape an attack); the price is a smaller load and no gun.",
+      "summary": "Once full, it teleports straight back to the drop-off, so it can be caught only on the way out or at the field. It can also warp home early to escape an attack. It carries a smaller load in return.",
       "min_spice": 2,
       "seen_in": "Red Alert 2 Chrono Miner"
     },
@@ -311,7 +311,7 @@
     {
       "id": "worker-crew",
       "name": "Worker crew",
-      "summary": "Fields a few AI workers that dig and carry for it instead of mining itself. The workers are soft, so the enemy can kill them to cut the income; lost ones come back as in reinforce-squad's respawning-followers variant.",
+      "summary": "Fields a few AI workers that dig and carry for it instead of mining itself. The workers are soft, so the enemy can kill them to cut the income; lost ones come back by themselves after a delay.",
       "min_spice": 3,
       "seen_in": "Red Alert 2: Yuri's Revenge Slave Miner (free slaves); Generals GLA Workers (bought one by one)",
       "overrides": {
@@ -322,7 +322,7 @@
     {
       "id": "salvage-wrecks",
       "name": "Salvage wrecks",
-      "summary": "The battlefield is the field: it breaks down wrecks, and rocks or trees where the map has them, into money, so every fight leaves salvage and players can deny it by destroying wrecks first. Unlike leech-weapon-on-kill, the pay is team money from any wreck, salvaged by holding the tool on it, not a claim on a kill the unit made.",
+      "summary": "The battlefield is the field: it breaks down wrecks, and rocks or trees where the map has them, into money, so every fight leaves salvage and players can deny it by destroying wrecks first. The pay is team money from any wreck, gathered by holding the tool on it; it needs no kill of its own.",
       "min_spice": 2,
       "seen_in": "Supreme Commander reclaim; Battlezone scavengers collecting scrap from downed vehicles",
       "overrides": {
@@ -394,17 +394,17 @@
     "adds_weaknesses": [
       {
         "ref": "role:logistics",
-        "why": "Spends its life mining instead of fighting, risks its load until it banks it, and is helpless against raiders without an escort."
+        "why": "Its job is income, not fighting, so raiders hunt it, and whatever it has not banked is at risk."
       }
     ],
     "countered_by": [
       {
         "ref": "role:raider",
-        "why": "Fast flankers catch it on the way home, kill it away from its escort and take or destroy its load."
+        "why": "Fast flankers catch it away from its escort, stop its income and take or destroy what it has not banked."
       },
       {
         "ref": "class:aircraft",
-        "why": "Most gatherers have nothing that shoots upward, so aircraft raid them freely."
+        "why": "Aircraft fly over ground escorts to reach it and raid its income."
       },
       {
         "ref": "role:infiltrator",

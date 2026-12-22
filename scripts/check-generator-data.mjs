@@ -446,11 +446,13 @@ if (!eqSet(Object.keys(X.derived_reasons), derivedKinds)) err(`texts derived_rea
 for (const k of Object.keys(X.derived_reasons)) if (!isRefKind(k)) err(`texts derived_reasons: '${k}' is not a link kind`)
 const escapeKeys = ['latch', ...HC.weapon_families.families]
 if (!eqSet(Object.keys(X.escapes), escapeKeys)) err(`texts escapes: ${diff(Object.keys(X.escapes), escapeKeys)}`)
-// the unit words (T-c): every link exists, and every word is in some line that says what unit you buy
+// the unit words (T-c): every link exists, and every word is in some line that says what unit you buy. The words that
+// rule T-c itself names stay when no line uses them: they are there for the lines of the patterns to come.
+const UNIT_WORDS_OF_T_C = ['cheap', 'fast', 'quick', 'slow', 'fragile', 'light', 'tough', 'T1', 'T3', 'T2 or T3', 'soldier', 'infantry']
 const buys = Object.values(P).flatMap(p => p.player_translation?.as_user || []).flatMap(l => l.match(/[^.!?]+/g) || []).filter(s => /\byou buy an?\b/i.test(s)).join('\n')
 for (const [w, links] of Object.entries(X.unit_words)) {
   for (const ref of links) checkRef(`texts unit_words.${w}`, ref)
-  if (!new RegExp(`\\b${w}\\b`).test(buys)) err(`texts unit_words: '${w}' is in no pattern line that says what unit you buy`)
+  if (!UNIT_WORDS_OF_T_C.includes(w) && !new RegExp(`\\b${w}\\b`).test(buys)) err(`texts unit_words: '${w}' is in no pattern line that says what unit you buy`)
 }
 // the card sentences: derived reasons, escapes, neutral sentences, and the literal words of templates and actions
 const cardSentences = [

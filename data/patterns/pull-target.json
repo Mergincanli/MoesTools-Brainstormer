@@ -10,8 +10,8 @@
   "category": "control",
   "summary": "Grab one enemy with a hook, a beam or a psychic grip and move it against its will: drag it to you, haul it toward your team, lift it into the air, or take it out of its formation or over a wall. While held, the target usually can't move or fire, and a lifted ground target often becomes something anti-air can shoot. The pull itself may do little harm; the payoff is where the target ends up: in front of your guns or under your treads, over water or a drop, or within reach of your teammates. It is usually one target at a time, with a visible throw or beam (hooks can be dodged; most RTS beams and grips lock on), and the puller is busy or rooted while it holds. Pushing targets away is the knockback weapon trait; taking over a target's actions is mind control.",
   "counterplay": [
-    "Dodge the throw or break line of sight before the pull starts; hooks and beams are visible and often loud.",
-    "Stay beyond its reach, or get inside its minimum range: some pullers can't grab a target right next to them.",
+    "Dodge the grab or break line of sight before the pull starts; it is easy to see and often loud.",
+    "Stay beyond its reach, where it can't grab you at all.",
     "Hit the puller while it holds: it is rooted or silent, and killing or stunning it ends the pull at once.",
     "Bring units it can't grab, such as soldiers against a vehicle-only beam, or aircraft in flight.",
     "Have a teammate pull or shield the victim back out, or body-block the hook with someone tougher.",
@@ -127,20 +127,20 @@
   "player_translation": {
     "summary": "A skillshot hook or a held beam aimed with the mouse: hit an enemy and it is hauled toward you, or lifted and helpless, for a moment, then set down where you choose, in your team's guns or over a hazard. You are rooted while you hold, and a missed throw leaves you waiting for the cooldown.",
     "as_user": [
-      "The skill is aim and timing: the hook flies along a visible line and grabs the first enemy it meets. Lead moving targets and catch the one standing out of position.",
+      "Your pull rewards aim and timing: grab the enemy that is standing out of position.",
       "On a hit you hold the pull for a short moment. Your own gun is silent and you can't move, so pull when your team can cover you.",
       "The payoff is where the target lands: at your feet in front of your team, behind a wall away from its friends, or over a hazard. In the lift variant a held enemy becomes an air target for your anti-air teammates.",
       "Weight matters: light targets come to you, while a target much heavier than you pulls you to it instead (the heavy-reel variant), which turns the hook into a gap closer."
     ],
     "as_target": [
-      "The throw shows and sounds: sidestep it, break line of sight or duck behind cover during the wind-up.",
-      "Once hooked you can't fire during the short pull. A lift lasts longer, so hold F to struggle free sooner and call for help.",
+      "The grab shows and sounds: sidestep it, break line of sight or duck behind cover before it takes hold.",
+      "While it has you, you can't fire. A short yank ends by itself; if it drags on, hold F to struggle free and call for help.",
       "Being dropped hurts only where the map makes it hurt (water, hazards, falling onto units), and those spots are marked.",
       "After a pull you are briefly immune to the next one."
     ],
     "teammates": [
-      "The puller's team: a classic setup for a finisher. Anti-air teammates punish a lifted target, and a mind-controller or a heavy tank waits where the target lands.",
-      "The target's team: shoot or stun the rooted puller to cut the pull, body-block the hook with a tougher teammate, or pull the victim back with your own hook."
+      "Wait where the target ends up, with something that can finish it, such as a heavy tank or a mind-controller.",
+      "Guard the puller while it holds: a stun or a kill ends the pull at once."
     ],
     "controls": [
       "Move with WASD and aim with the mouse; left mouse fires your main weapon.",
@@ -149,8 +149,8 @@
       "Victim, with the universal keys: hold F to break a lift early; a short hook pull can't be broken."
     ],
     "feedback": [
-      "A chain or beam drawn from puller to target, a throw sound both teams hear and a clank on a hit.",
-      "A landing marker on the ground under a lifted target, and a shadow that grows and shrinks so its height reads from above.",
+      "A line drawn from puller to target, and sounds both teams hear when it fires and when it hits.",
+      "A marker on the ground shows where a pulled target will end up.",
       "Water, edges and hazards light up when a lifted target is held over them.",
       "A cooldown ring under the puller, and a 'hooked' banner with a direction arrow on the victim's HUD."
     ],
@@ -227,7 +227,7 @@
       "id": "ally-rescue",
       "name": "Ally rescue",
       "min_spice": 2,
-      "summary": "The same pull works on teammates, to yank a friend out of danger.",
+      "summary": "Pull an enemy out of position, or use the same grab to yank a teammate out of danger.",
       "seen_in": "StarCraft II Viper's Abduct, Dota 2 Pudge's hook on allies"
     },
     {
@@ -244,14 +244,14 @@
       "id": "heavy-reel",
       "name": "Heavy reel",
       "min_spice": 3,
-      "summary": "Against targets heavier than you, the hook pulls you to them instead, which makes it a gap closer.",
+      "summary": "A hook that drags a target to you, or drags you to one heavier than you, closing the gap.",
       "seen_in": "Red Alert 3 Apocalypse Tank against buildings and bigger units"
     },
     {
       "id": "grinder-hold",
       "name": "Grinder hold",
       "min_spice": 4,
-      "summary": "Drag a vehicle under your own treads or blades and keep hurting it for as long as it is held.",
+      "summary": "Drag a vehicle right under you and keep grinding it for as long as it is held.",
       "seen_in": "Red Alert 3 Apocalypse Tank grinder treads",
       "overrides": {
         "classes": ["vehicle", "walker"],
@@ -262,7 +262,7 @@
       "id": "lingering-juggle",
       "name": "Lingering juggle",
       "min_spice": 4,
-      "summary": "The disable lasts a few seconds after you let go, so you can lift several enemies in turn.",
+      "summary": "Lift an enemy and it stays disabled for a few seconds after you let go, so you can lift several in turn.",
       "seen_in": "Red Alert 3 Yuriko Omega",
       "overrides": {
         "min_tier": "t3",
@@ -283,13 +283,13 @@
     "adds_strengths": [
       {
         "ref": "pattern:pull-target",
-        "why": "Pulls one enemy out of its group and into your team's guns, behind a wall or up into the air where it can't fight back."
+        "why": "Grabs one enemy and pulls it out of its group into your team's guns, and it can't fire while held."
       }
     ],
     "adds_weaknesses": [
       {
         "ref": "pattern:pull-target",
-        "why": "One target at a time; it stands still and holds fire while it pulls, and a missed throw leaves it waiting."
+        "why": "One target at a time; it stands still and holds fire while it pulls, and a missed grab leaves it waiting."
       }
     ],
     "counters": [
@@ -299,17 +299,17 @@
       },
       {
         "ref": "role:marksman",
-        "why": "Snipers holding a far sightline are hooked off it."
+        "why": "Snipers holding a far sightline are pulled off it."
       },
       {
         "ref": "class:vehicle",
-        "why": "Lone vehicles are lifted out of the fight or hauled away from their escort."
+        "why": "Lone vehicles are pulled out of the fight, away from their escort."
       }
     ],
     "countered_by": [
       {
         "ref": "speed:>=fast",
-        "why": "Quick targets sidestep the hook and close in while it is on cooldown."
+        "why": "Quick targets sidestep the grab and close in while it is on cooldown."
       },
       {
         "ref": "weapon-trait:stun",
@@ -317,7 +317,7 @@
       },
       {
         "ref": "range:>=long",
-        "why": "Long-range fire hits the puller from beyond the reach of its hook."
+        "why": "Long-range fire hits the puller from beyond the reach of its pull."
       }
     ]
   },

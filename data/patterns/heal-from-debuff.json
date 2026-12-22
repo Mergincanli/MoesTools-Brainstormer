@@ -21,8 +21,8 @@
   "counterplay": [
     "Stop feeding it: keep your slowing or charging weapons and fields off it and switch to plain damage it can't use; cannon hits strike the Tempest Sphere at full strength.",
     "Push it past the limit: stack the status fast enough to reach the overload stage, which hurts the Sphere faster than its plating repairs it; in Tempest Rising some shots also destroy any vehicle caught in Overflow outright.",
-    "Fight it away from its field: a unit that heals in a hazard zone (mutants in Tiberium, Veti machines in Tempest fields) is an ordinary target once it is lured or pushed out.",
-    "Wait out the window: against a version that turns all damage into healing for a few seconds (Abaddon's Borrowed Time), hold fire until it ends, or take it from healthy to dead in one blow so the automatic trigger never fires.",
+    "Don't feed it: when you see it healing, change how you attack or hold your fire until the healing stops.",
+    "Finish it in one sudden burst while it isn't healing, so its healing has no time to save it (Abaddon's Borrowed Time).",
     "Use the attacks it can't take in: PSI Magnet drinks mainly energy shots, so physical projectiles and close attacks get through."
   ],
   "source_units": ["tempest-rising.dynasty.tempest-sphere"],
@@ -170,19 +170,19 @@
   "player_translation": {
     "summary": "The enemy's slowing or poisoning tool heals you instead. You wade into their hazard fields and invite their status weapons, turning what would cripple another unit into repairs, until the dose gets so heavy that it overloads and hurts you anyway.",
     "as_user": [
-      "You go where others can't: through the enemy's slowing fields or into their charge-weapon fire, repairing as the status builds on you.",
+      "Some harm heals you instead: know what feeds you, use it, and stay wary of everything else.",
       "You watch your own meter: the status stacks show on your HUD, and you back off before they reach the overload stage, which still hurts, as Overflow does to the Tempest Sphere.",
       "Home-field versions make you a defender of hazard zones: fight inside the field and you mend; step out and you are ordinary.",
       "Against a team that relies on that status you are a counter-pick; against plain damage you are just a unit with no extra protection."
     ],
     "as_target": [
-      "Your status weapon visibly heals it (green sparks instead of the usual effect, and a heal number), so you learn quickly to switch to plain damage.",
+      "If what should hurt it heals it instead, sparks and a heal number show it, so stop feeding it.",
       "Or pile on together: several sources stacking the status at once push it into the overload stage, where it loses more than it mends.",
       "Lure it out of its field before you fight it, and keep your own hazards away from it."
     ],
     "teammates": [
-      "Its team fights inside hazard zones or lays fields, letting it hold ground the enemy cannot.",
-      "The enemy team needs a plan: send plain-damage units against it, or coordinate a burst of the status to overload it.",
+      "Let it take the harm that feeds it, and cover it against the attacks that don't.",
+      "Push with it while it is healing, before the enemy changes how they attack.",
       "A friendly field-layer and this unit make a pair, if friendly fields are allowed to heal it (see open questions)."
     ],
     "controls": [
@@ -190,7 +190,7 @@
       "The absorb-shots variant holds a field on Q while the key is held, one counted key; the borrowed-time variant is a key with a long cooldown that may also start by itself at low health."
     ],
     "feedback": [
-      "The status looks different on this unit (gold or green sparks instead of the usual effect), so enemies see that it is being eaten, not suffered.",
+      "Gold or green sparks replace the usual effect when harm turns into healing, so enemies can see it.",
       "A green tick rises on its health bar each time a dose turns into repairs.",
       "An overload warning (flashing stacks and a crackle) as it nears the stage that hurts it, readable by both sides.",
       "Field versions tint the unit while it stands in a field that heals it."
@@ -305,7 +305,7 @@
     {
       "id": "borrowed-time",
       "name": "Borrowed time",
-      "summary": "For a few seconds every hit heals it instead of hurting it; it starts on a key or by itself when health drops low, then waits out a long cooldown.",
+      "summary": "For a few seconds every hit heals it instead of hurting it; it starts on a key or by itself when health drops low, then has to recharge.",
       "min_spice": 4,
       "seen_in": "Dota 2 Abaddon (Borrowed Time)",
       "overrides": {
@@ -342,29 +342,29 @@
     "adds_strengths": [
       {
         "ref": "pattern:heal-from-debuff",
-        "why": "Enemy weapons or fields that would slow or poison it repair it instead."
+        "why": "Some harm that would hurt or slow another unit gives it health back instead."
       }
     ],
     "adds_weaknesses": [
       {
         "ref": "pattern:heal-from-debuff",
-        "why": "The feeding has a limit: an overload stage or a heavy dose still hurts it, and other damage hits it normally."
+        "why": "The healing has a limit, and damage it doesn't feed on hits it normally."
       }
     ],
     "counters": [
       {
         "ref": "weapon-trait:slow",
-        "why": "A lone enemy whose weapon slows or charges it only feeds it repairs, as Tempest Charge does for the Tempest Sphere."
+        "why": "A slowing weapon whose effect it feeds on repairs it instead of holding it back (as Tempest Charge does for the Tempest Sphere)."
       },
       {
         "ref": "pattern:leave-hazard-zone",
-        "why": "Hazard fields meant to hurt or slow it become places where it heals, as Tiberium does for mutants."
+        "why": "Hazard fields meant to hurt or slow it can become places where it heals (as Tiberium does for mutants)."
       }
     ],
     "countered_by": [
       {
         "ref": "weapon-trait:slow",
-        "why": "Several enemies stacking the status at once push it into the overload stage, which hurts it faster than it repairs, as Overflow does the Sphere."
+        "why": "Several enemies stacking their effects on it at once can hurt it faster than it heals (as Overflow does the Tempest Sphere)."
       }
     ]
   },
