@@ -1,16 +1,16 @@
 # Handoff: continuing Unit Forge in a new session
 
-Written on 10 November 2026, when the project moved from the session that ran it from 17 October to a new account. Read this first, then [CLAUDE.md](../CLAUDE.md) and the [research runbook](research-runbook.md). Updated on 11 November 2026: the phases that were open then are done, the saved work in progress (`research/handoff/`) has been used and deleted, and Mustafa approved pull request #6 (section 4). Updated on 12 November 2026: pull requests #7 and #8 are merged, batch R4 is parked after its prep, and the next work is a first generator, the plan's step 3b (section 3, "What is left", and section 4).
+Written on 10 November 2026, when the project moved from the session that ran it from 17 October to a new account. Read this first, then [CLAUDE.md](../CLAUDE.md) and the [research runbook](research-runbook.md). Updated on 11 November 2026: the phases that were open then are done, the saved work in progress (`research/handoff/`) has been used and deleted, and Mustafa approved pull request #6 (section 4). Updated on 12 November 2026: pull requests #7 and #8 are merged, batch R4 is parked after its prep, and the next work is a first generator, the plan's step 3b (section 3, "What is left", and section 4). Updated on 13 November 2026: pull request #9 is merged, and Mustafa approved the generator's rule sheet ([docs/generator-rules.md](generator-rules.md)), so the build has started. Updated on 22 December 2026: he let the paused step 3b go on; it is finished and merged with pull request #10 (section 3, "What is left", item 2, and section 4).
 
 ## TL;DR
 
 - **The project:** Unit Forge, a tool for Mustafa that turns a researched database of real RTS and shooter units into original unit concepts for his game, Shamble Frontlines. The brief is [docs/brief.md](brief.md) and the plan is [docs/proposal.md](proposal.md).
-- **Where it stands (12 November 2026):** the next work is the first generator, the plan's step 3b, which Mustafa moved ahead of batch R4 that day (section 3, "What is left"). Its first step is a rule sheet that he approves before any code is written. Batch R4 is parked after its prep: the record is in [research/r4/prep/](../research/r4/prep/README.md), and R4 starts only when he says so.
+- **Where it stands (22 December 2026):** the first generator, the plan's step 3b, is finished: it rolls complete concept cards by the approved rule sheet ([docs/generator-rules.md](generator-rules.md)), a separate checker judges them, two review passes are done and their fixes are in, and a page of sample cards exists ([docs/cards.md](cards.md)). Pull request #10 brings it to `main`, with Mustafa's approval of 22 December 2026. **Nothing is running, and nothing starts without his word.** The next step in the plan is batch R4. Batch R4 is parked after its prep: the record is in [research/r4/prep/](../research/r4/prep/README.md), and R4 starts only when he says so.
 - **Batch R3** (Command & Conquer: Generals with Zero Hour, Tempest Rising, Iron Harvest), in plan step 3, the research run, is done.
   - All 27 R3 units are coded, checked and in `data/units/` (commit 6c817f1).
   - The merge pass, the patterns, the checker, the rule problems, the report, the final review and the claims check followed on 10 and 11 November (section 3). The report is [research/r3/README.md](../research/r3/README.md).
   - R3 is finished. Mustafa approved its pull request on 11 November 2026. R4 waits for his word: do not start it before he says so.
-- **Everything is on one branch, `claude/quirky-cray-tih1w4`, in [pull request #6](https://github.com/Mergincanli/MoesTools-Brainstormer/pull/6).** That pull request also holds Mustafa's plan change of 24 October. He approved the plan change, the wording change in `schemas/game.schema.json` and the merge on 11 November 2026 (section 4). It is merged with a merge commit that records his approval.
+- **Batch R3 was on one branch, `claude/quirky-cray-tih1w4`, in [pull request #6](https://github.com/Mergincanli/MoesTools-Brainstormer/pull/6).** That pull request also holds Mustafa's plan change of 24 October. He approved the plan change, the wording change in `schemas/game.schema.json` and the merge on 11 November 2026 (section 4). It is merged with a merge commit that records his approval.
 - **First thing to do in the new session:** section 7.
 
 ## 1. What the project is
@@ -26,7 +26,8 @@ Written on 10 November 2026, when the project moved from the session that ran it
   | 2 | Calibration pilot: word lists 1.0 | done |
   | 3 | Research run: batches R1, R3, R4 | R1 and R3 merged; R4 next, on Mustafa's word |
   | 4 | Pattern consolidation: merge duplicates, coverage report, top-30 list | after R4 and its rule-fix round |
-  | 5 | Generator (TypeScript, seeded rolls) | not started |
+  | 3b | A first generator on R1's and R3's data, before R4 (plan change of 12 November 2026) | done on 22 December 2026 (pull request #10) |
+  | 5 | Generator (TypeScript, seeded rolls): the first one, extended to all the data | after step 4 |
   | 6 | App (GitHub Pages) | not started |
 
 - **Plan change of 24 October 2026** (Mustafa):
@@ -107,6 +108,16 @@ CI runs four check jobs on every push; it was green on each head it has finished
    1. **The rule sheet comes before any code.** It states every rule the generator applies and every number it uses, for his approval.
    2. **A new schema file or a word-list change:** show him the wording too, and wait for his approval.
    3. **A first page of sample cards** as soon as the module rolls valid cards, before the review passes.
+   How it went:
+   - **Done:** the rule sheet (approved); the rules as data (`data/generator/`, approval P1); the key count in the validator (P2); the card schema line (P4); the separate checker `scripts/check-cards.mjs` (P3); the module `src/core/` in four build jobs and two fix rounds; `npm run roll`; `npm run cards` and `docs/cards.md`; `npm run cross-check`. The cross-check with random requests passed: 10,000 rolls gave 9,943 cards and none failed the checker or the validator. Section 18 of the rule sheet lists every reading that was settled on the way.
+   - **Paused by Mustafa on 13 November 2026, resumed by him on 22 December 2026,** on branch `claude/project-thread-8av437`, which starts from the last commit of `claude/quirky-cray-tih1w4`. The decisions with their exact wording are in [research/generator/open-decisions.md](../research/generator/open-decisions.md); the running record is [research/generator/log.md](../research/generator/log.md).
+   - **Built in on 22 December 2026:** the card property `primary_fire` (K2 A); the list of patterns that are one mechanic under two names, 35 pairs, with entries that can name variants; the wider data version (DV A); rule T-c, a line fits its card; and the fix of two faults with locked extra abilities.
+   - **Done after that, in his order (22 December 2026):**
+     - Draft pull request #10. GitHub's checks pass on Windows and Linux, with Node 22 and 24.
+     - The cross-check over every combination of inputs (`t4`): 190,400 rolls, 187,200 cards, none with a problem. The other 3,200 are the role transport on infantry or a drone, which the word lists rule out.
+     - Two review passes: 38 findings, all confirmed; 35 fixed, 2 for step 4, 1 a known gap. Record: [research/generator/review.md](../research/generator/review.md).
+     - `t4` again after the fixes: the same counts, none with a problem. The new cross-check of cards with locked parts (`t6`) passes too.
+   - **Then stop.** R4 waits for his word.
    4. **The stop rule:** report the tokens after the rule sheet and after the first build job, and stop to ask him above one and a half times the estimate. The estimate given to him on 11 November 2026, in million tokens: the rule sheet with the points 1.5 to 2.5; the check for double patterns 1.5 to 2.5; the module 5.5 to 8, in four build jobs; a separate card checker and the big roll tests 1.5 to 2.5; text templates and name words 1 to 1.5; review in two passes and fixes 2 to 3; the roll command and the sample page 0.3 to 0.5; the session's own work 3 to 5; about 16 to 25 in all. About 4 to 7 of that comes back after R4 and the rule-fix round (rules and points for the new patterns, tests on the bigger data, tuning, a re-check of R4's prep).
 3. **R4** (StarCraft II: Legacy of the Void, Halo Wars, Halo Wars 2, Planetary Annihilation: TITANS, MechWarrior/BattleTech), parked after its prep, and **only when Mustafa says so**. The prep ran on 11 November 2026. Its record is in [research/r4/prep/](../research/r4/prep/README.md), which also says how to go on. In short:
    - **The tool work of the prep is merged** (pull request #8): the copy-check reads rendered wiki pages (plant test on the StarCraft Wiki: 5 of 5, as he required), the plant test and a page reader are scripts in the repository, and every agent brief carries his line on evidence and asks for tool problems apart from the hesitations.
@@ -140,6 +151,27 @@ CI runs four check jobs on every push; it was green on each head it has finished
 4. **The first generator, the plan's step 3b:** approved on 12 November with the plan lines as shown to him, and with four conditions (section 3, "What is left", item 2).
 5. **R4's prep record** is kept under `research/r4/prep/`. The games registry and the notes file stay untouched until R4 resumes.
 
+**Decided on 13 November 2026:**
+
+1. **Pull request #9** (the plan lines for the first generator, and R4's parked prep record): merged on his word.
+2. **The rule sheet** ([docs/generator-rules.md](generator-rules.md)), which he saw after a second agent had checked it twice:
+   - P1, P3 and P4 approved "with the wording in section 13 of the rule sheet": a new schema with three data files under `data/generator/`; a new, separate checker for rolled cards; one line of wording in the card schema.
+   - P2 approved with its sentence: "A key-bound mobility trait and the ability that implies it are one button and count as one key."
+   - Each approval is recorded in its commit message, as he asked.
+   - All eleven questions answered A: K1, K2, HC, SP, FL, RF, MU, PT, AV, T3S, MD.
+3. **K2 A needs a fifth approval.** It adds a new property to the card schema (`primary_fire`) and changes the example card's key count. He sees its exact wording first; until he approves it, a signature fired with primary fire is counted as a key, as before.
+4. **HC A is an exception to his decision 5B,** and he asked for that to be said, with the date, where the rule is written. It is in the rule sheet's section 6 and in the hard-control part of `data/generator/rules.json`.
+5. **His reminder:** a first page of sample cards as soon as the module rolls valid cards, before the review passes.
+
+**Decided on 22 December 2026:**
+
+1. **Step 3b goes on,** in the order of section 3, "What is left", item 2, and is merged to `main` at the end. R4 does not start before he says so.
+2. **K2-WORDING:** approved as written. This is the fifth approval that K2 A needed (above).
+3. **DUP-LIST:** B, the pairs that are the same mechanic and those that are mostly a repeat. **DUP-WORDING:** approved as written.
+4. **DV:** A, approved with the line as written.
+5. **TEXT-FIT:** A, all three fixes for card texts that do not fit their card (rule T-c), with the schema line as worded in the proposal.
+6. **The merge of pull request #10** to `main`, after the checks, the reviews and the report.
+
 **Still open:**
 
 1. The five questions from R3's prep (pull request #6, items 3 to 7). He gave no other answer, so the units stay coded by the recommended answers:
@@ -152,7 +184,6 @@ CI runs four check jobs on every push; it was green on each head it has finished
 3. Left for him at the pattern review (plan step 4): whether to fold `stack-to-overload` into `freeze-and-shatter`.
 4. For the rule-fix round after R4: the 83 rule problems in `research/r3/rule-problems.md`, among them the walker body-plan tie-break and the confidence rule (`research/r3/opening/splits.json`).
 5. For R4, when it goes on: the eight questions of its prep and the Liquipedia decision (`research/r4/prep/README.md`, sections 3 and 6).
-6. For the first generator: his approval of the rule sheet, before any code is written.
 
 ## 5. How the work is done
 
@@ -178,8 +209,8 @@ The procedure is [docs/research-runbook.md](research-runbook.md): its sections 1
 ## 7. First steps in the new session
 
 1. Make sure the Claude GitHub app can reach `Mergincanli/MoesTools-Brainstormer`, with push access.
-2. Run `npm install` (Node.js 22 or newer), then `npm run check:merge`. It should pass every test (386 on 12 November 2026).
-3. Check out `claude/quirky-cray-tih1w4` at this handoff commit or later.
+2. Run `npm install` (Node.js 22.18 or newer), then `npm run check:merge`. It should pass every test.
+3. Check out the branch of the current work (section 3, "What is left", item 2), or `main` when that work is merged.
 4. Read this file, CLAUDE.md and the runbook.
 5. Go on with section 3, "What is left".
 

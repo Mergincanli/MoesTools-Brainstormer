@@ -1,0 +1,985 @@
+{
+  "$schema": "../../schemas/generator.schema.json",
+  "schema_version": "1.0.0",
+  "kind": "rules",
+  "version": "0.1.0",
+  "status": "draft",
+  "defaults": {
+    "spice": 2,
+    "input_odds": {
+      "tier": {
+        "t1": 1,
+        "t2": 1,
+        "t3": 1
+      },
+      "flavour": {
+        "soviet": 1,
+        "allied": 1,
+        "empire": 1
+      }
+    },
+    "fill_pattern_requires": true,
+    "spice_fallback": "least-rare",
+    "avoided_blocks_implied": true,
+    "default_rarity": "common",
+    "handling": "default_handling",
+    "weapon_default_weight": 3,
+    "mount_uses_aim_rarity": true,
+    "role_weight": 3,
+    "pattern_roles_first": true,
+    "take_what_fits": true,
+    "favoured_step": 1,
+    "flavour_lean": "favoured",
+    "variant_odds": "equal",
+    "always_variant": true,
+    "kind_odds": "equal",
+    "seats": {
+      "operating": ["gunner", "commander"],
+      "gunner": ["secondary-weapon"],
+      "commander": ["last-extra", "signature"]
+    },
+    "implied_pattern_as_extra": true,
+    "second_form": {
+      "via": ["transform"],
+      "uses_body_rule": false
+    },
+    "adaptive": {
+      "slot": "primary",
+      "slot_when_family_required": "secondary",
+      "when_links": {
+        "passenger-sets-weapon": "role",
+        "leech-weapon-on-kill": "weapon"
+      }
+    },
+    "same_mechanic_check": {
+      "related": ["variant-of", "generalises"],
+      "likeness": 0.5,
+      "likeness_of": ["categories", "kinds", "classes", "implies", "requires", "countered_by", "counters", "hooks"],
+      "shared_unit_entries": 2
+    },
+    "key_traits_only_when_implied": true,
+    "primary_weapon_seat": {
+      "full-control": "driver",
+      "auto-gunner": "driver",
+      "seat-swap": "gunner",
+      "needs-crew": "gunner",
+      "note": "Reading: section 7 says that with full control or an auto-gunner the buyer drives and fires the primary weapon, that with seat-swap the lone player switches between driving and shooting, and that with needs-crew the main gun needs a second player. The last two are read as the gunner seat firing the primary weapon, as the solo-fallback word list describes them."
+    },
+    "passengers": {
+      "only_from_patterns": true,
+      "caps": {
+        "tiny": 0,
+        "small": 1,
+        "medium": 4,
+        "large": 6,
+        "huge": 8
+      },
+      "seat_odds": "equal",
+      "kinds": [
+        {
+          "pattern": "passenger-sets-weapon",
+          "variants": ["fire-ports"],
+          "kind": "passenger-firing"
+        },
+        {
+          "pattern": "passenger-sets-weapon",
+          "kind": "passenger-module"
+        },
+        {
+          "kind": "passenger-cargo"
+        }
+      ],
+      "note": "Not in the sheet: seat_odds. Section 7 gives the range (from the needed minimum to the cap for the size) but no odds within it, so each number of seats in the range is equally likely."
+    },
+    "nature": [
+      {
+        "when": "body:beast",
+        "nature": "organic"
+      },
+      {
+        "when": "crew:remote",
+        "nature": "uncrewed-machine"
+      },
+      {
+        "when": "class:infantry",
+        "nature": "organic"
+      },
+      {
+        "when": "class:drone",
+        "nature": "uncrewed-machine"
+      },
+      {
+        "nature": "crewed-machine"
+      }
+    ],
+    "on_death": {
+      "who_gets_out": ["respawn", "bail-out", "pilot-eject"],
+      "what_is_left": ["wreck", "death-blast"],
+      "default": {
+        "crewed-machine": "bail-out",
+        "organic": "respawn",
+        "uncrewed-machine": "respawn"
+      },
+      "default_weight": 3,
+      "crewed_machine_only": ["bail-out", "pilot-eject"],
+      "never_together": [["wreck", "respawn"]]
+    },
+    "unarmed": {
+      "primary_roles": ["support", "transport", "infiltrator", "engineer", "logistics"],
+      "signature_categories": ["support", "transport-garrison", "infiltration", "summon", "control"],
+      "one_in": 3,
+      "note": "Reading: the sheet says 'the role'; it is read as the primary role, the only role known when the weapons are rolled (step 13; secondary roles come at step 16)."
+    },
+    "secondary_weapon": {
+      "always_with": "gunner",
+      "one_in": 2
+    },
+    "resource": null,
+    "set_unguaranteed_links": true,
+    "pair_within_ability": true,
+    "matchup_lists": {
+      "lists": ["strengths", "weaknesses", "counters", "countered_by"],
+      "max": 5,
+      "signature_first": true,
+      "note": "Reading: M4 sits under strengths and weaknesses, but it cites the field rules' Matchups rule 7, which covers counters and countered by as well, so all four lists are capped."
+    },
+    "counter_check": {
+      "list": "countered_by",
+      "drop_unsatisfiable": true
+    },
+    "derived_links": {
+      "damage_vs": ["armour-class", "nature", "armour-model"],
+      "flier_hits": {
+        "low-air": "hits:low-air",
+        "high-air": "hits:high-air"
+      },
+      "no_air_weapon": "class:aircraft",
+      "drop_immune": true,
+      "counters_from_damage": true
+    }
+  },
+  "roll_order": [
+    "class",
+    "tier-and-flavour",
+    "primary-role",
+    "signature",
+    "mobility",
+    "body",
+    "size",
+    "speed",
+    "mobility-traits",
+    "armour",
+    "sensors",
+    "crew",
+    "weapons",
+    "extra-abilities",
+    "on-death",
+    "secondary-roles",
+    "matchups-balance-text"
+  ],
+  "counts": {
+    "mobility_traits": [6, 3, 1],
+    "armour_models": [0, 3, 1],
+    "sight": {
+      "short": 1,
+      "medium": 4,
+      "long": 1
+    },
+    "sight_boost": {
+      "band": "long",
+      "times": 3,
+      "roles": ["scout", "marksman"]
+    },
+    "sensor_traits": [6, 3, 1],
+    "body_count": {
+      "squad": [0, 0, 1, 1, 1, 1],
+      "other": [0, 1]
+    },
+    "availability": {
+      "open": {
+        "weight": 10
+      },
+      "limited": {
+        "weight": 2,
+        "min_spice": 2
+      },
+      "unique": {
+        "weight": 1,
+        "min_spice": 4,
+        "min_tier": "t2"
+      }
+    },
+    "weapon_traits": [4, 4, 2, 1],
+    "conditional_weapons": [0, 0, 1, 1, 1],
+    "abilities": {
+      "t1": [0, 2, 1],
+      "t2": [0, 1, 2, 1],
+      "t3": [0, 0, 1, 2, 1]
+    },
+    "second_form_weapons": [1, 1],
+    "on_death": [4, 1],
+    "secondary_roles": [2, 2, 1],
+    "note": "Not in the sheet: the weights of conditional_weapons (A10 says 2 to 4 conditional weapons) and second_form_weapons (A9 says 0 or 1 weapon); each count is equally likely. Reading: sight_boost reads the primary role, the only role known when the sensors are rolled (step 11)."
+  },
+  "cooldowns": {
+    "active": {
+      "short": 1,
+      "medium": 2,
+      "long": 1
+    },
+    "toggle": {
+      "spam": 2,
+      "short": 1
+    },
+    "deploy": {
+      "spam": 1,
+      "short": 2
+    },
+    "channel": {
+      "short": 1,
+      "medium": 2
+    },
+    "ultimate": {
+      "long": 2,
+      "per-life": 1
+    },
+    "hard_control": {
+      "medium": 1,
+      "long": 1
+    },
+    "hard_control_ultimate": {
+      "per-life": 1
+    },
+    "note": "Not in the sheet: the hard_control weights. A4 says a hard-control ability takes medium or long whatever its kind, without odds, so the two are equally likely. Reading: A4 speaks of every hard-control ability, HC3 of the stun class only; both are followed, so the cooldown override covers both classes and the rule that only key kinds are allowed covers the stun class (hard_control/classes)."
+  },
+  "role_fit": {
+    "engineer": {
+      "patterns": ["capture-structure", "build-structure", "host-spawn-point", "build-linked-exits"]
+    },
+    "logistics": {
+      "patterns": ["gather-resources", "generate-income"]
+    },
+    "buffer": {
+      "patterns": ["rally-allies", "sacrifice-for-allies"]
+    },
+    "infiltrator": {
+      "patterns": ["capture-structure", "hijack-vehicle", "infest-vehicle", "cloak", "disguise"]
+    },
+    "anti-infantry": {
+      "any": ["weapon-trait:splash", "weapon:small-arms", "weapon:machine-gun", "weapon:shotgun"]
+    },
+    "assault": {
+      "all": ["armour-class:>=medium", "range:<=medium"],
+      "note": "Reading: G13 asks for a main weapon of medium range or less, so range:<=medium is read on the primary weapon only, although a typed link on its own matches any weapon (N1)."
+    },
+    "raider": {
+      "all": ["speed:>=fast", "armour-class:<=light"]
+    },
+    "transport": {
+      "all": ["passengers:>=2"]
+    }
+  },
+  "hard_control": {
+    "classes": {
+      "stun": {
+        "min_tier": "t2",
+        "key_kinds_only": true
+      },
+      "latch": {
+        "min_tier": "t1",
+        "key_kinds_only": false
+      }
+    },
+    "entries": [
+      {
+        "term": "weapon-trait:stun",
+        "class": "stun",
+        "never_on_card_weapon": true
+      },
+      {
+        "term": "delivery:attach",
+        "class": "latch",
+        "escape_line": "latch"
+      },
+      {
+        "pattern": "freeze-and-shatter",
+        "class": "stun",
+        "variants": "all",
+        "except": ["brittle-chill", "shatter-strike", "shatter-threshold"],
+        "escape": 1
+      },
+      {
+        "pattern": "lock-in-stasis",
+        "class": "stun",
+        "variants": "all",
+        "except": ["shelter-ally", "other-plane"],
+        "escape": 2
+      },
+      {
+        "pattern": "pull-target",
+        "class": "stun",
+        "variants": "all",
+        "escape": 1
+      },
+      {
+        "pattern": "mind-control",
+        "class": "stun",
+        "variants": "all",
+        "escape": 2
+      },
+      {
+        "pattern": "hijack-vehicle",
+        "class": "stun",
+        "variants": "all",
+        "escape": 0
+      },
+      {
+        "pattern": "disable-machine",
+        "class": "stun",
+        "variants": ["shutdown-pulse", "charged-burst", "clamp-on-stunner"],
+        "escape": 1
+      },
+      {
+        "pattern": "stack-to-overload",
+        "class": "stun",
+        "variants": ["stagger-window"],
+        "escape": 3
+      },
+      {
+        "pattern": "confuse-enemies",
+        "class": "stun",
+        "variants": ["curse-one-ally"],
+        "escape": null
+      },
+      {
+        "pattern": "burrow",
+        "class": "stun",
+        "variants": ["erupt"],
+        "escape": 3,
+        "escape_avoids": true,
+        "min_tier": "t2"
+      },
+      {
+        "pattern": "lay-mines",
+        "class": "stun",
+        "variants": ["snare-trap"],
+        "escape": 2,
+        "escape_avoids": true,
+        "min_tier": "t2"
+      },
+      {
+        "pattern": "passenger-sets-weapon",
+        "class": "stun",
+        "variants": ["tool-seat"],
+        "escape": null,
+        "min_tier": "t2"
+      },
+      {
+        "pattern": "suppress-with-fire",
+        "class": "stun",
+        "variants": ["knockdown-barrage"],
+        "escape": 1,
+        "escape_avoids": true,
+        "borderline": true
+      },
+      {
+        "pattern": "dash",
+        "class": "stun",
+        "variants": ["pin-charge"],
+        "escape": null,
+        "borderline": true
+      },
+      {
+        "pattern": "launch-drones",
+        "class": "stun",
+        "variants": ["summoned-brute"],
+        "escape": 1,
+        "escape_avoids": true,
+        "borderline": true
+      },
+      {
+        "pattern": "execute-target",
+        "class": "stun",
+        "variants": ["committed-takedown"],
+        "escape": 1,
+        "escape_avoids": true,
+        "borderline": true
+      },
+      {
+        "pattern": "become-invulnerable",
+        "class": "stun",
+        "variants": ["lock-and-pulse"],
+        "escape": 1,
+        "escape_avoids": true
+      },
+      {
+        "pattern": "retaliate-on-hit",
+        "class": "stun",
+        "variants": ["reflect-window"],
+        "escape": 1,
+        "escape_avoids": true
+      },
+      {
+        "pattern": "infest-vehicle",
+        "class": "latch",
+        "variants": "all",
+        "escape": 1
+      },
+      {
+        "pattern": "throw-explosive",
+        "class": "latch",
+        "variants": ["sticky-charge"],
+        "escape": 1
+      }
+    ],
+    "weapon_families": {
+      "families": ["cryo", "emp", "psionic", "magnetic"],
+      "note": "Exception to decision 5B (Mustafa, 13 November 2026; question HC, answer A). Decision 5B allows stuns only from T2, kept short and on a medium or longer cooldown. Weapons of the cryo, emp, psionic and magnetic families may freeze or stop a target at any tier and without a cooldown, because a weapon has no cooldown. Of 5B, only the rule that the card states the victim's escape applies to them (HC7)."
+    }
+  },
+  "same_mechanic": [
+    {
+      "a": {
+        "pattern": "deal-percent-damage",
+        "variants": ["blast-spends-user"]
+      },
+      "b": {
+        "pattern": "self-destruct"
+      },
+      "verdict": "same",
+      "note": "L2-01: Two once-per-life keys that lock the vehicle behind a loud countdown, bail the player out and spend the vehicle; only killing it first stops the blast, or you leave the ring."
+    },
+    {
+      "a": {
+        "pattern": "passenger-sets-weapon",
+        "variants": ["wreck-bunker"]
+      },
+      "b": {
+        "pattern": "fortify-on-death",
+        "variants": ["cover-wreck"]
+      },
+      "verdict": "same",
+      "note": "L2-02: Both throw the players out hurt and leave the dead hull as hard cover with its own health; cover-wreck says it was written from wreck-bunker and has no source."
+    },
+    {
+      "a": {
+        "pattern": "mind-control",
+        "variants": ["weapon-puppet"]
+      },
+      "b": {
+        "pattern": "infest-vehicle",
+        "variants": ["latched-control"]
+      },
+      "verdict": "same",
+      "note": "L2-03: Both take only the victim's weapon for a few seconds while it keeps moving; shake-off and the controller's death end it."
+    },
+    {
+      "a": {
+        "pattern": "gather-resources",
+        "variants": ["salvage-wrecks"]
+      },
+      "b": {
+        "pattern": "leech-weapon-on-kill",
+        "variants": ["loot-currency"]
+      },
+      "verdict": "same",
+      "note": "L2-04: Both turn wrecks into money and both are answered by denying or destroying the wrecks first."
+    },
+    {
+      "a": {
+        "pattern": "deploy-turret",
+        "variants": ["support-station"]
+      },
+      "b": {
+        "pattern": "resupply-allies",
+        "variants": ["built-station"]
+      },
+      "verdict": "same",
+      "note": "L2-05: Both place a fragile device that supplies allies in a radius, answered by shooting it and splashing the crowd around it."
+    },
+    {
+      "a": {
+        "pattern": "lay-mines",
+        "variants": ["snare-trap"]
+      },
+      "b": {
+        "pattern": "freeze-and-shatter",
+        "variants": ["cold-trap"]
+      },
+      "verdict": "same",
+      "note": "L2-06: Both are a hidden trap that holds the first enemy to touch it; the answer is to detect it or shoot it unsprung."
+    },
+    {
+      "a": {
+        "pattern": "carry-passengers",
+        "variants": ["hot-drop"]
+      },
+      "b": {
+        "pattern": "drop-in-from-above",
+        "variants": ["rope-drop"]
+      },
+      "verdict": "same",
+      "note": "L2-08: A flying carrier drops all its riders over a chosen spot without landing; anti-air on the carrier and splash on the arrivals answer both."
+    },
+    {
+      "a": {
+        "pattern": "dash",
+        "variants": ["untouchable-dash"]
+      },
+      "b": {
+        "pattern": "rewind-self",
+        "variants": ["rewind-dash"]
+      },
+      "verdict": "same",
+      "note": "L2-10: Both are a short dash during which nothing can hurt the unit, both from Dota 2's Time Walk; the answer is to bait it out and punish the recharge."
+    },
+    {
+      "a": {
+        "pattern": "dash",
+        "variants": ["untouchable-dash"]
+      },
+      "b": {
+        "pattern": "become-invulnerable",
+        "variants": ["phase-out"]
+      },
+      "verdict": "repeat",
+      "note": "L2-11: Two keys that make the unit untouchable while it slips through or away; the answers are to wait it out, silence it before it starts and punish the end."
+    },
+    {
+      "a": {
+        "pattern": "teleport",
+        "variants": ["home-jump"]
+      },
+      "b": {
+        "pattern": "gather-resources",
+        "variants": ["warp-home"]
+      },
+      "verdict": "same",
+      "note": "L2-12: Both teleport the unit back to a fixed friendly point to bank cargo or escape, both from Red Alert 2's Chrono Miner; the answer is to catch it on the way out or at the field."
+    },
+    {
+      "a": {
+        "pattern": "rally-allies",
+        "variants": ["shadow-one"]
+      },
+      "b": {
+        "pattern": "join-ally-crew",
+        "variants": ["squad-attach"]
+      },
+      "verdict": "same",
+      "note": "L2-15: Both tie the card to one teammate's squad, follow it, and keep it steadier and healing faster while attached; the answer is to kill or separate the buffer and splash the group."
+    },
+    {
+      "a": {
+        "pattern": "sacrifice-for-allies",
+        "variants": ["spend-minion"]
+      },
+      "b": {
+        "pattern": "rally-allies",
+        "variants": ["placed-blessing"]
+      },
+      "verdict": "same",
+      "note": "L2-16: Both put a strong timed buff on an area at range for a price; the answer is to back off for its seconds and stay out of the area."
+    },
+    {
+      "a": {
+        "pattern": "capture-structure",
+        "variants": ["clamp-a-device"]
+      },
+      "b": {
+        "pattern": "disable-machine",
+        "variants": ["clamp-on-stunner"]
+      },
+      "verdict": "repeat",
+      "note": "L2-18: Both stick a device on an enemy thing that stops it until the device is knocked off; the answer is to repair it off or kill the sapper."
+    },
+    {
+      "a": {
+        "pattern": "passenger-sets-weapon",
+        "variants": ["anchor-to-fire"]
+      },
+      "b": {
+        "pattern": "fortify-on-death",
+        "variants": ["anchor-by-choice"]
+      },
+      "verdict": "repeat",
+      "note": "L2-19: Both put the carrier on a key into a static bunker so riders can fire; the answers are to catch it moving, flank it and out-range the riders."
+    },
+    {
+      "a": {
+        "pattern": "burrow"
+      },
+      "b": {
+        "pattern": "self-destruct",
+        "variants": ["buried-trap"]
+      },
+      "verdict": "repeat",
+      "note": "L2-21: Both lie buried on a route and fire automatically on the first enemy near; the answers are detection, scans and avoiding the obvious paths."
+    },
+    {
+      "a": {
+        "pattern": "lay-mines",
+        "variants": ["be-the-mine"]
+      },
+      "b": {
+        "pattern": "burrow"
+      },
+      "verdict": "repeat",
+      "note": "L2-22: Both bury the card on a route and strike the first enemy that comes near; the answers are a detector, and shooting it when it shows itself."
+    },
+    {
+      "a": {
+        "pattern": "infest-vehicle",
+        "variants": ["mine-latch"]
+      },
+      "b": {
+        "pattern": "lay-mines",
+        "variants": ["snare-trap"]
+      },
+      "verdict": "repeat",
+      "note": "L2-23: Both plant one or two hidden traps that slow the first enemy over them and ping the owner; the answers are to detect, sweep or take another route."
+    },
+    {
+      "a": {
+        "pattern": "mind-control",
+        "variants": ["hack-machine"]
+      },
+      "b": {
+        "pattern": "capture-structure",
+        "variants": ["take-over"]
+      },
+      "verdict": "repeat",
+      "note": "L2-25: Both turn an enemy turret or device to your side after a warned hack; the answers are to interrupt the hack, kill the hacker and retake it."
+    },
+    {
+      "a": {
+        "pattern": "build-linked-exits",
+        "variants": ["recall-to-carrier"]
+      },
+      "b": {
+        "pattern": "teleport",
+        "variants": ["move-teammates"]
+      },
+      "verdict": "repeat",
+      "note": "L2-26: Both bring teammates out at your position on a key; the answers are to punish the arrivals and kill the caller."
+    },
+    {
+      "a": {
+        "pattern": "launch-drones",
+        "variants": ["scout-drone"]
+      },
+      "b": {
+        "pattern": "reveal-area"
+      },
+      "verdict": "same",
+      "note": "L2-27: The scout drone widens sight, reveals stealthed units or marks enemies over a chosen spot for the team: reveal-area delivered by a drone, and delivery is a variant under the Granularity rule."
+    },
+    {
+      "a": {
+        "pattern": "shroud-area",
+        "variants": ["thrown-blackout"]
+      },
+      "b": {
+        "pattern": "lay-smoke",
+        "variants": ["lobbed-smoke"]
+      },
+      "verdict": "repeat",
+      "note": "L2-28: Both throw a device that hides allies in an area for several seconds; the answers are to walk in, fire area weapons blind or wait it out."
+    },
+    {
+      "a": {
+        "pattern": "gather-resources",
+        "variants": ["worker-crew"]
+      },
+      "b": {
+        "pattern": "reinforce-squad",
+        "variants": ["respawning-followers"]
+      },
+      "verdict": "repeat",
+      "note": "L2-29: worker-crew's own text says lost workers come back as in reinforce-squad's respawning-followers, so a card with both writes the same respawn twice; the answers are to kill the soft followers, then the master."
+    },
+    {
+      "a": {
+        "pattern": "self-destruct",
+        "variants": ["disguised-bomb"]
+      },
+      "b": {
+        "pattern": "disguise"
+      },
+      "verdict": "repeat",
+      "note": "L2-30: disguised-bomb is a self-destruct carrier that already looks like an ordinary vehicle; copy-target adds a key to choose whose look."
+    },
+    {
+      "a": {
+        "pattern": "throw-explosive",
+        "variants": ["remote-charge"]
+      },
+      "b": {
+        "pattern": "lay-mines",
+        "variants": ["command-trigger"]
+      },
+      "verdict": "repeat",
+      "note": "L2-32: Both lay explosives to trap a route and blow them by hand when the right target comes."
+    },
+    {
+      "a": {
+        "pattern": "bombard-area",
+        "variants": ["planted-beacon"]
+      },
+      "b": {
+        "pattern": "throw-explosive",
+        "variants": ["demolition-charge"]
+      },
+      "verdict": "same",
+      "note": "L2-33: Both are planted by hand and run a long countdown the enemy can see; only reaching and disarming them in time stops them, so the planter's team guards them."
+    },
+    {
+      "a": {
+        "pattern": "build-structure",
+        "variants": ["deploy-into-structure"]
+      },
+      "b": {
+        "pattern": "deploy-siege-mode",
+        "variants": ["become-structure"]
+      },
+      "verdict": "repeat",
+      "note": "L2-34: Both are a deploy key that unfolds the vehicle into a team building; the answers are to catch it on the way and then hit the building."
+    },
+    {
+      "a": {
+        "pattern": "upgrade-in-field",
+        "variants": ["exclusive-bay"]
+      },
+      "b": {
+        "pattern": "passenger-sets-weapon",
+        "variants": ["modular-bay"]
+      },
+      "verdict": "repeat",
+      "note": "L2-35: modular-bay is exclusive-bay with the passenger bunker picked, riders firing out of it; both cite the Overlord's add-ons."
+    },
+    {
+      "a": {
+        "pattern": "dash",
+        "variants": ["sprint"]
+      },
+      "b": {
+        "pattern": "overclock-self",
+        "variants": ["slump-after"]
+      },
+      "verdict": "same",
+      "note": "L3-07: Both are a key for a few seconds of much higher speed; the slump only bites when the boost is overused, a cost lever rather than a second tool."
+    },
+    {
+      "a": {
+        "pattern": "deal-percent-damage",
+        "variants": ["share-zone"]
+      },
+      "b": {
+        "pattern": "leave-hazard-zone",
+        "variants": [
+          "thrown-pool",
+          "planted-field",
+          "ranged-storm",
+          "trap-canisters",
+          "indiscriminate",
+          "stacking-fields"
+        ]
+      },
+      "verdict": "same",
+      "note": "L3-32: Both put a damaging field on a spot within reach for a few seconds, and the answer is to leave it quickly."
+    },
+    {
+      "a": {
+        "pattern": "produce-unit-in-field",
+        "variants": ["unfold-into-factory"]
+      },
+      "b": {
+        "pattern": "deploy-siege-mode",
+        "variants": ["become-structure"]
+      },
+      "verdict": "repeat",
+      "note": "L3-20: Both unfold the vehicle into a stationary, unarmed team building and pack up again; the answers are to catch it unfolded and capture or destroy it."
+    },
+    {
+      "a": {
+        "pattern": "bombard-area",
+        "variants": ["called-strike"]
+      },
+      "b": {
+        "pattern": "leave-hazard-zone",
+        "variants": ["ranged-storm"]
+      },
+      "verdict": "repeat",
+      "note": "L3-23: Both pick a spot at range and hurt everyone in the circle after a short, visible warning; the answer is to leave the circle."
+    },
+    {
+      "a": {
+        "pattern": "sacrifice-for-allies",
+        "variants": ["ranged-offering"]
+      },
+      "b": {
+        "pattern": "rally-allies",
+        "variants": ["placed-blessing"]
+      },
+      "verdict": "same",
+      "note": "X-02: As L2-16, but even closer: minions are spent from a carrier onto a distant spot, so no walk to shoot at; what is left is a buff placed on an area at range for a price, which is placed-blessing."
+    },
+    {
+      "a": {
+        "pattern": "gather-resources",
+        "variants": ["deploy-processor"]
+      },
+      "b": {
+        "pattern": "deploy-siege-mode",
+        "variants": ["become-structure"]
+      },
+      "verdict": "same",
+      "note": "X-03: Both are the Yuri's Revenge Slave Miner deploying into a refinery that earns for the team and can't move while deployed."
+    },
+    {
+      "a": {
+        "pattern": "shroud-area",
+        "variants": ["escort-field"]
+      },
+      "b": {
+        "pattern": "lay-smoke",
+        "variants": ["trailing-screen"]
+      },
+      "verdict": "repeat",
+      "note": "X-04: The twin of L2-28, which the finder named inside L2-28 but did not list: a hiding cover that moves with the unit, one-way darkness versus a two-way smoke cloud."
+    },
+    {
+      "a": {
+        "pattern": "build-structure",
+        "variants": ["deploy-into-structure"]
+      },
+      "b": {
+        "pattern": "produce-unit-in-field",
+        "variants": ["unfold-into-factory"]
+      },
+      "verdict": "repeat",
+      "note": "X-05: The third side of the L2-34 and L3-20 cluster: two deploy keys that turn the vehicle into a team building (one way versus packs up)."
+    }
+  ],
+  "points": {
+    "pattern": {
+      "power": "risks.balance.level",
+      "complexity": "risks.readability.level",
+      "scale": {
+        "low": 1,
+        "medium": 2,
+        "high": 3
+      },
+      "cost_divisor": 2,
+      "cost_rounding": "up",
+      "stored_wins": true,
+      "ultimate_bonus": 1,
+      "max": 3
+    },
+    "parts": {
+      "armour_class": {
+        "power": {
+          "heavy": 1,
+          "super-heavy": 2
+        },
+        "cost": {
+          "heavy": 1,
+          "super-heavy": 2
+        }
+      },
+      "speed": {
+        "power": {
+          "fast": 1,
+          "very-fast": 2
+        },
+        "cost": {
+          "fast": 1,
+          "very-fast": 2
+        }
+      },
+      "best_weapon_range": {
+        "power": {
+          "long": 1,
+          "off-screen": 2
+        },
+        "cost": {
+          "long": 1,
+          "off-screen": 2
+        }
+      },
+      "size": {
+        "cost": {
+          "large": 1,
+          "huge": 2
+        }
+      },
+      "secondary_weapon": {
+        "power": 1,
+        "cost": 1
+      },
+      "availability": {
+        "power": {
+          "unique": 1
+        },
+        "cost": {
+          "limited": 1,
+          "unique": 2
+        }
+      },
+      "passenger_seats": {
+        "cost": 1,
+        "complexity": 1
+      }
+    },
+    "power": {
+      "ability_minus": 1,
+      "min": 1,
+      "max": 10
+    },
+    "complexity": {
+      "ability_minus": 1,
+      "per_key": 1,
+      "per_operating_seat": 1,
+      "squad": 1,
+      "second_form": 1,
+      "min": 1,
+      "max": 10
+    },
+    "cost_bands": {
+      "very-low": {
+        "min": 0,
+        "max": 2
+      },
+      "low": {
+        "min": 3,
+        "max": 4
+      },
+      "medium": {
+        "min": 5,
+        "max": 7
+      },
+      "high": {
+        "min": 8,
+        "max": 10
+      },
+      "very-high": {
+        "min": 11
+      }
+    },
+    "tier_bands": {
+      "t1": ["very-low", "low", "medium"],
+      "t2": ["low", "medium", "high"],
+      "t3": ["medium", "high", "very-high"]
+    }
+  },
+  "layout": {
+    "primary_weapon": "LMB",
+    "secondary_weapon": "RMB",
+    "signature": "Q",
+    "next_ability": "R",
+    "key_bound_movement": "Space",
+    "fourth_key": "Shift",
+    "gunner_weapon": "LMB"
+  },
+  "attempts": 200
+}

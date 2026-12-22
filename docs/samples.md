@@ -795,6 +795,6 @@ A hand-written illustration of the card format, not generator output. It moves t
 | Controls | LMB: Pounce and latch (Frost Tag); RMB: Cryo beam: slows infantry and vehicles (not while latched); Space: Leap off |
 | Tells | A pale blue glint on the hull, a frost layer that visibly spreads across the vehicle from above as it fills, a crack-and-flash when it turns brittle, and cracked, glowing ice on the hull for as long as the brittle window lasts. |
 | Inspiration | Infest a vehicle (parasite tracker variant; closest real examples: Firestorm limpet drone, Battlefield tracer dart); Terror Drone |
-| Balance hints | cost low, power 4/10, complexity 3/10, 2 keys (T1 allows 2), no flags |
+| Balance hints | cost low, power 4/10, complexity 3/10, 1 keys (T1 allows 2), no flags |
 | Seed | `example-rime-burr` at spice 2 |
 

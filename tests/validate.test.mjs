@@ -826,6 +826,87 @@ describe('validator', () => {
   })
 })
 
+// ---------------------------------------------------------------- the key count on a card
+
+// A card's keys: abilities on a key, key-bound mobility traits and the secondary weapon. A key-bound trait and the
+// ability that implies it are one button (Mustafa, 13 November 2026). The cases change the example card, which has
+// a signature on primary fire (not a key: Mustafa, 22 December 2026) and a secondary weapon; they look only at the
+// count, whatever else the changed card breaks.
+describe('validator: the key count on a card', () => {
+  const countLine = errors => errors.filter(e => /balance\.keys says|keys exceeds/.test(e))
+  const withLeap = (dir, { ability, kind = 'active', keys }) => edit(dir, CARD, c => {
+    c.parts.tier = 't3'
+    c.parts.mobility.traits = ['leap']
+    if (ability) c.parts.abilities = [{ pattern: 'leap', variant: 'vault', kind, seat: 'driver', cooldown: kind === 'active' ? 'short' : null }]
+    c.balance.keys = keys
+  })
+
+  it('counts a key-bound trait and the ability that implies it as one key', () => {
+    const dir = freshCopy()
+    withLeap(dir, { ability: true, keys: 2 }) // the leap (ability and trait together), the secondary weapon
+    assert.deepEqual(countLine(validate(dir).errors), [])
+  })
+
+  it('still counts a key-bound trait that no ability implies', () => {
+    const dir = freshCopy()
+    withLeap(dir, { ability: false, keys: 1 })
+    assert.equal(countLine(validate(dir).errors).length, 1)
+    assert.match(countLine(validate(dir).errors)[0], /balance\.keys says 1, counted 2/)
+  })
+
+  it('keeps the trait\'s key when the ability that implies it is not on a key itself', () => {
+    const dir = freshCopy()
+    edit(dir, PATTERN('leap'), p => { p.generator.kinds = ['active', 'passive'] })
+    withLeap(dir, { ability: true, kind: 'passive', keys: 2 }) // the trait, the secondary weapon
+    assert.deepEqual(countLine(validate(dir).errors), [])
+  })
+
+  it('reads the implied trait from the variant when the variant sets its own', () => {
+    const dir = freshCopy()
+    // The variant 'ledge-hop' implies nothing, so a leap trait beside it is a key of its own.
+    edit(dir, CARD, c => {
+      c.parts.tier = 't3'
+      c.parts.mobility.traits = ['leap']
+      c.parts.abilities = [{ pattern: 'leap', variant: 'ledge-hop', kind: 'active', seat: 'driver', cooldown: 'short' }]
+      c.balance.keys = 3
+    })
+    assert.deepEqual(countLine(validate(dir).errors), [])
+  })
+
+  const primaryFire = errors => errors.filter(e => /primary_fire/.test(e))
+
+  it('does not count a signature that is the primary weapon, fired with primary fire', () => {
+    const dir = freshCopy()
+    assert.deepEqual(validate(dir).errors, [], 'the example card: its signature is on primary fire, 1 key')
+    edit(dir, CARD, c => { delete c.parts.signature.primary_fire })
+    assert.match(countLine(validate(dir).errors)[0], /balance\.keys says 1, counted 2/)
+    edit(dir, CARD, c => { c.parts.signature.primary_fire = false; c.balance.keys = 2 })
+    assert.deepEqual(validate(dir).errors, [], 'false reads the same as left out')
+  })
+
+  it('refuses primary_fire on an extra ability, and still counts its key', () => {
+    const dir = freshCopy()
+    edit(dir, CARD, c => {
+      c.parts.tier = 't3'
+      c.parts.abilities = [{ pattern: 'leap', variant: 'ledge-hop', kind: 'active', seat: 'driver', cooldown: 'short', primary_fire: true }]
+      c.balance.keys = 2
+    })
+    const { errors } = validate(dir)
+    assert.deepEqual(countLine(errors), [])
+    assert.equal(primaryFire(errors).length, 1)
+    assert.match(primaryFire(errors)[0], /primary_fire is set on an extra ability: only the signature can be the card's primary weapon/)
+  })
+
+  it('refuses primary_fire on a card without a primary weapon, and counts the signature as a key', () => {
+    const dir = freshCopy()
+    edit(dir, CARD, c => { c.parts.armament.primary = null; c.balance.keys = 2 })
+    const { errors } = validate(dir)
+    assert.deepEqual(countLine(errors), [])
+    assert.equal(primaryFire(errors).length, 1)
+    assert.match(primaryFire(errors)[0], /primary_fire is set, but the card has no primary weapon/)
+  })
+})
+
 // ---------------------------------------------------------------- research checker tools
 
 describe('sample-for-check', () => {
