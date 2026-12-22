@@ -1700,7 +1700,17 @@
       "description": "data/generator/texts.json: the card text templates and the fixed sentences (section 11, HC4, HC7, N4, T-b). Every line taken from a pattern is our own paraphrased text. A line that names a real game, franchise, faction, unit or wiki never goes onto a card (T-b): the generator takes the next line of the same field that passes the check, or else the field's sentence in neutral.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["schema_version", "kind", "version", "status", "templates", "derived_reasons", "escapes", "neutral"],
+      "required": [
+        "schema_version",
+        "kind",
+        "version",
+        "status",
+        "templates",
+        "derived_reasons",
+        "escapes",
+        "neutral",
+        "unit_words"
+      ],
       "properties": {
         "$schema": {
           "type": "string"
@@ -1862,6 +1872,19 @@
             },
             "countered_by": {
               "$ref": "#/$defs/sentence"
+            }
+          }
+        },
+        "unit_words": {
+          "description": "Words in a pattern's line that say what unit you buy, each with the parts a card needs for it (any one of them is enough). A sentence with such a word goes on a card only when the card has such a part; otherwise the card takes the pattern's next line.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "common.schema.json#/$defs/ref"
             }
           }
         }

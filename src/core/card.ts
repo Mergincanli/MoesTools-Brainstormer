@@ -121,7 +121,7 @@ export function finishCard(ix: Index, d: Draft, request: RollRequest): { card: C
   if (p.signature?.primary_fire === true && !p.armament.primary) return { problem: 'the locked signature is fired as the primary weapon, and the card has none (K2)' }
   const budget = budgetProblem(ix, p)
   if (budget) return { flag: /seat/.test(budget) ? 'seat-overloaded' : 'too-many-keys-for-tier', problem: budget }
-  const t = textOf(ix, d, m)
+  const t = textOf(ix, d, m, b.cost_band)
   if ('problem' in t) return t
   const flags = warnFlags(ix, p, b.cost_band)
   for (const f of flags) if (term(ix, 'balance-flags', f)?.severity === 'block') return { flag: f, problem: `block flag ${f}` }

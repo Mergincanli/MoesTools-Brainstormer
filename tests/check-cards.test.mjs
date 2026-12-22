@@ -16,7 +16,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { loadCheckData, checkCard, validateCards, checkCards, countKeys, computeBalance, sameMechanicPairs } from '../scripts/check-cards.mjs'
+import { loadCheckData, checkCard, validateCards, checkCards, countKeys, computeBalance, sameMechanicPairs, userLine } from '../scripts/check-cards.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const FIXTURES = path.join(ROOT, 'tests', 'fixtures', 'cards')
@@ -641,6 +641,33 @@ describe('names and text (section 11, T-a, T-b)', () => {
     const b = card('a')
     b.matchups.counterplay = ['Watch for the wind-up, as Company of Heroes players learn to.', lines[1]]
     assert.deepEqual(codes(b, d), ['S11', 'T-b'])
+  })
+
+  test('T-c: userLine reads a line for one ability of a card', () => {
+    const profile = { class: 'vehicle', tier: 't3', cost: 'very-high', speed: 'fast', armour: 'light', roles: [], weapons: [] }
+    const read = (line, key) => userLine(data, line, { profile, key })
+    assert.equal(read('Press Q and hold Space, or tap Q again.', 'R'), 'Press R and hold R, or tap R again.')
+    assert.equal(read('Press Q to go.', null), null)
+    assert.equal(read('Wait until the key is ready.', null), null)
+    assert.equal(read('Leave with E, or hold F to shake it off.', null), 'Leave with E, or hold F to shake it off.')
+    assert.equal(read('It is always on, with no key.', 'Q'), null)
+    assert.equal(read('You buy a cheap unit.', 'Q'), null)
+    assert.equal(read('You buy a fast, light unit. Slow tanks are your prey.', 'Q'), 'You buy a fast, light unit. Slow tanks are your prey.')
+    assert.equal(read('You buy a unit with a trick, such as a cheap tank.', 'Q'), 'You buy a unit with a trick, such as a cheap tank.')
+    assert.equal(read('You buy a T2 or T3 unit.', 'Q'), 'You buy a T2 or T3 unit.')
+  })
+
+  test('T-c with S11: a card that keeps a line that does not fit is reported', () => {
+    const a = card('a')
+    const p = data.patterns[a.parts.signature.pattern]
+    const d = withPatternDoc(p.id, x => {
+      x.player_translation.as_user.unshift('You buy a cheap super-fast T3 unit.')
+      return x
+    })
+    assert.deepEqual(checkCard(a, d), [], 'the line does not fit this T1 card, so the next one is right')
+    const b = card('a')
+    b.text.how_it_plays.as_user = b.text.how_it_plays.as_user.replace(p.player_translation.as_user[0], 'You buy a cheap super-fast T3 unit.')
+    only(b, 'S11', d)
   })
 
   test('S11: counterplay, inspiration and controls', () => {

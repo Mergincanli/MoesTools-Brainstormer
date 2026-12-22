@@ -49,6 +49,8 @@ describe('check of the generator data', () => {
     ['a same-mechanic pair where one side implies the other', 'data/generator/rules.json', d => { d.same_mechanic.push(pair({ pattern: 'carry-passengers', variants: ['tunnel-carrier'] }, { pattern: 'burrow' })) }],
     ['a name word that is a real unit\'s name', 'data/generator/names.json', d => { d.soviet.words.noun.push('Kirov') }],
     ['a card sentence that names a real game', 'data/generator/texts.json', d => { d.neutral.pitch = 'A unit in the style of Red Alert.' }],
+    ['a unit word that no pattern line uses', 'data/generator/texts.json', d => { d.unit_words.gigantic = ['size:huge'] }],
+    ['a unit word with a part that does not exist', 'data/generator/texts.json', d => { d.unit_words.cheap = ['cost:no-such-band'] }],
     ['a missing escape line for a weapon family of the hard-control list', 'data/generator/texts.json', d => { delete d.escapes.cryo }],
   ]
   for (const [name, file, change] of broken) {

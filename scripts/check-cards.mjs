@@ -104,13 +104,16 @@
 //         source term; neither name equals a real name or a source term
 //   T-b   no text field names a real game, franchise, faction or unit, a short form of a game title, or the word wiki
 //         (reading in buildTextCheck: whole names, a name of several words when written as a name, a single plain
-//         word only in mid-sentence, a bracketed part of an example's name as a name of its own, our own words (the
-//         word lists' labels, pattern names, flavour words, class nouns) never; on the 2,713 distinct pattern lines a
-//         card can show it flags 206)
+//         word only in mid-sentence; in an example's name each bracketed part, and the part before a colon, is a name
+//         of its own; our own words (the word lists' labels, pattern names, flavour words, class nouns) never; on the
+//         2,713 distinct pattern lines a card can show it flags 208, as the module does)
+//   T-c   a pattern's line fits the card (checked with S11, in shownLine and userLine): bracketed parts that name a
+//         real thing are left out; an as_user line that tells of the ability's key stands only on an ability with a key
+//         and names the key the card uses; one that says what unit you buy holds only words that fit (texts.unit_words)
 //   S11   each text field is what the templates of texts.json build from the card and the data: name, pitch,
 //         signature name and effect, team-play hook and its text, as_user, as_target, teammates, tells, matchup reasons,
-//         counterplay, inspiration; where a pattern line fails T-b, its fallback (the next passing line of the same
-//         field, or the neutral sentence) is accepted, and a counterplay line that would then show twice may show once;
+//         counterplay, inspiration; where a pattern line fails T-b or T-c, its fallback (the next passing line of the
+//         same field, or the neutral sentence) is accepted, and a counterplay line that would then show twice may show once;
 //         partial: controls (one entry per bound input: the primary and secondary weapons, the signature and extras
 //         that use a key, a key-bound trait no key ability implies; seats, actions and the inputs of K-f are checked,
 //         which of R, Shift or Space an extra takes is not; a trait that shares its ability's button may be listed or
@@ -441,7 +444,12 @@ function buildTextCheck(data) {
     for (const part of g.title.split(/[:()/]| - /)) addName(part.trim())
   }
   for (const p of Object.values(data.patterns)) {
-    for (const x of [...(p.other_examples || []), ...(p.shooter_analogues || [])]) { addName(x.unit); addName(x.franchise) }
+    for (const x of [...(p.other_examples || []), ...(p.shooter_analogues || [])]) {
+      addName(x.unit)
+      addName(x.franchise)
+      // an example such as 'Swarm Host (Zerg): Spawn Locusts' names a unit before the colon (section 18)
+      if (typeof x.unit === 'string' && x.unit.includes(':')) addName(x.unit.replace(/\([^)]*\)/g, ' ').split(':')[0])
+    }
   }
   for (const t of exampleGameTitles(data)) { addName(t); for (const part of t.split(/[:()/]| - /)) addName(part.trim()) }
   // Our own texts, to tell plain words from names: every word they use in lower case.
@@ -632,10 +640,35 @@ export function computeBalance(card, data) {
 
 // ==================================================================== text helpers (section 11)
 const firstSentence = s => { const m = String(s).match(/^.*?[.!?](?=\s|$)/s); return m ? m[0] : String(s) }
+/** T-c: a pattern's line as a card shows it: without the bracketed parts that name a real thing. */
+function shownLine(data, line) {
+  return String(line ?? '').replace(/\s*\([^()]*\)/g, part => (data.textCheck.leaks(part).length ? '' : part)).trim()
+}
+const shownLines = (data, lines) => (lines || []).map(l => shownLine(data, l))
+/** T-c: an as_user line as it reads for one ability of a card (the key it names is the ability's), or null when the
+ *  line does not fit the card. `profile` is the card's, `key` the input the card binds the ability to (null: none). */
+export function userLine(data, line, { profile, key }) {
+  const ownKey = /\b(press|pressing|hold|tap|with)( Q| Space| left mouse)(?![A-Za-z0-9])/gi
+  const tellsOfKey = ownKey.test(line) || /\bthe key\b/i.test(line) || /^press(?![a-z])/i.test(line)
+  if (key === null ? tellsOfKey : /\bno key\b/i.test(line)) return null
+  const words = Object.keys(data.texts.unit_words || {}).sort((a, b) => b.length - a.length)
+  for (let s of String(line).split(/(?<=[.!?])/)) {
+    if (!/\byou buy an? /i.test(s)) continue
+    s = s.split(/\bsuch as\b/)[0]
+    for (const w of words) {
+      const parts = ` ${s} `.split(new RegExp(`(?<![A-Za-z0-9])${w}(?![A-Za-z0-9])`))
+      if (parts.length === 1) continue
+      if (!data.texts.unit_words[w].some(l => matches(data, l, profile))) return null
+      s = parts.join(' ')
+    }
+  }
+  return key === null ? line : line.replace(ownKey, `$1 ${key}`)
+}
 // A field's lines with T-b applied: the line at the template's place if it passes, else the next line of the same
 // field that passes, else the neutral sentence (T-b).
 function passingFrom(data, lines, from, neutral) {
-  for (let i = from; i < (lines || []).length; i++) if (!data.textCheck.leaks(lines[i]).length) return lines[i]
+  const shown = shownLines(data, lines)
+  for (let i = from; i < shown.length; i++) if (!data.textCheck.leaks(shown[i]).length) return shown[i]
   return neutral
 }
 // Does `text` equal the components in order, each one of its accepted strings ('' = left out), joined by spaces?
@@ -816,7 +849,7 @@ function checkHardControl({ data, card, p, abil, weapons, tier }, add) {
       const bands = positive(x.a.kind === 'ultimate' ? data.rules.cooldowns?.hard_control_ultimate : data.rules.cooldowns?.hard_control)
       if (!bands.includes(x.a.cooldown)) add(x.hc.class === 'stun' ? 'HC3' : 'A4', `${x.at}/cooldown`, `${what} takes a cooldown of ${bands.join(' or ')}, not ${x.a.cooldown}`)
     } else if (x.a.cooldown !== null) add('A4', `${x.at}/cooldown`, `a '${x.a.kind}' ability takes no cooldown`)
-    if (x.hc.escape !== null && x.hc.escape !== undefined) need.push(['HC4', x.at, x.pattern?.player_translation?.as_target?.[x.hc.escape], what])
+    if (x.hc.escape !== null && x.hc.escape !== undefined) need.push(['HC4', x.at, shownLine(data, x.pattern?.player_translation?.as_target?.[x.hc.escape]), what])
   }
   for (const [code, at, line, what] of need) {
     if (!line) continue
@@ -828,7 +861,7 @@ function checkHardControl({ data, card, p, abil, weapons, tier }, add) {
 function expectedCounterLists(ctx) {
   const { data, p, abil, P, weapons } = ctx
   const D = data.rules.defaults, X = data.texts, T = data.terms
-  const why = (rel, list) => (data.textCheck.leaks(rel.why).length ? X.neutral?.[list] : rel.why)
+  const why = (rel, list) => (data.textCheck.leaks(shownLine(data, rel.why)).length ? X.neutral?.[list] : shownLine(data, rel.why))
   const by = []
   for (const x of abil) for (const rel of x.block?.countered_by || []) by.push({ ref: rel.ref, why: why(rel, 'countered_by'), src: x.i })
   for (const [dt, t] of Object.entries(T['damage-types'] || {})) {
@@ -921,7 +954,7 @@ function checkStrengths({ data, card, abil }, add) {
   const max = data.rules.defaults.matchup_lists?.max
   const M = card.matchups
   const entries = list => abil.flatMap(x => (x.block?.[list === 'strengths' ? 'adds_strengths' : 'adds_weaknesses'] || []).map((rel, k) => ({
-    ref: rel.ref, why: data.textCheck.leaks(rel.why).length ? X.neutral?.[list] : rel.why, src: x.i, k,
+    ref: rel.ref, why: data.textCheck.leaks(shownLine(data, rel.why)).length ? X.neutral?.[list] : shownLine(data, rel.why), src: x.i, k,
   })))
   const ES = entries('strengths'), EW = entries('weaknesses')
   const sources = (list, E) => M[list].map(e => E.filter(x => x.ref === e.ref && x.why === e.why))
@@ -1399,14 +1432,15 @@ function checkTexts(ctx, add) {
   const parts = text.signature.name.split(' ')
   if (parts.length !== 2 || !sigWords.includes(parts[0]) || !nouns.includes(parts[1])) add('S11', '/text/signature/name', `'${text.signature.name}' is not '{a ${p.flavour} name word} {${nouns.join('|')}}'`)
   // signature effect: the variant's summary, or the neutral sentence when it names a real thing.
-  const summaryOk = !data.textCheck.leaks(v.summary).length
-  const effect = summaryOk ? v.summary : neutral.signature_effect
+  const summary = shownLine(data, v.summary)
+  const summaryOk = !data.textCheck.leaks(summary).length
+  const effect = summaryOk ? summary : neutral.signature_effect
   if (text.signature.effect !== effect) add('S11', '/text/signature/effect', `the effect is the variant's summary${summaryOk ? '' : ' (here the neutral sentence, T-b)'}: '${effect}'`)
   // pitch: '{A} {size} {flavour} {class_noun}: {first sentence of the summary}', cut at a word to max_length.
   const tp = X.templates?.pitch || {}
   const size = String(label(data, 'sizes', p.body.size)).toLowerCase()
   const head = `${/^[aeiou]/i.test(size) ? 'An' : 'A'} ${size} ${fl.flavour_word} ${fl.class_nouns?.[p.class]}:`
-  const first = firstSentence(v.summary)
+  const first = firstSentence(summary)
   const fulls = data.textCheck.leaks(first).length ? [`${head} ${neutral.pitch}`, neutral.pitch] : [`${head} ${first}`]
   const max = tp.max_length ?? Infinity
   const pitchOk = fulls.some(full => {
@@ -1425,21 +1459,19 @@ function checkTexts(ctx, add) {
   const PT = sp.player_translation || {}
   const hookText = passingFrom(data, PT.teammates, 0, neutral.team_play_hook)
   if (text.team_play_hook.text !== hookText) add('S11', '/text/team_play_hook/text', `the hook's text is '${hookText}'`)
-  // as user: the signature's as_user[0], then the first sentence of each extra's as_user[0].
-  const sigUser = passingFrom(data, PT.as_user, 0, neutral.as_user)
-  const extras = abil.slice(1).map(x => {
-    const lines = x.pattern?.player_translation?.as_user || []
-    const firstOk = lines.length && !data.textCheck.leaks(firstSentence(lines[0])).length
-    if (firstOk) return [firstSentence(lines[0])]
-    const later = lines.slice(1).filter(l => !data.textCheck.leaks(firstSentence(l)).length)[0]
-    return later ? [firstSentence(later), later] : ['', neutral.as_user] // T-b: next passing line, or neutral (or left out)
+  // as user: the signature's first as_user line that passes T-b and T-c, then the first sentence of each extra's.
+  const users = abil.map((x, i) => {
+    const key = isKeyKind(data, x.a.kind) ? text.how_it_plays.controls.find(c => c.action === (i ? x.pattern?.name : text.signature.name))?.input ?? null : null
+    const lines = shownLines(data, x.pattern?.player_translation?.as_user).map(l => (i ? firstSentence(l) : l))
+    const line = lines.map(l => userLine(data, l, { profile: ctx.P, key })).find(l => l !== null && !data.textCheck.leaks(l).length)
+    return line === undefined ? ['', neutral.as_user] : [line]
   })
-  if (!sequenceMatches(text.how_it_plays.as_user, [[sigUser], ...extras])) add('S11', '/text/how_it_plays/as_user', `as_user is the signature's line '${sigUser}' then the first sentence of each extra's first as_user line`)
+  if (!sequenceMatches(text.how_it_plays.as_user, users)) add('S11', '/text/how_it_plays/as_user', `as_user is the signature's line '${users[0].at(-1)}' then the first sentence of each extra's line, each the first that passes T-b and T-c (${users.slice(1).map(u => `'${u.at(-1)}'`).join(', ')})`)
   // as target: the signature's as_target[0], then every hard-control escape line, none repeated (any order).
   const sigTarget = passingFrom(data, PT.as_target, 0, neutral.as_target)
   const escapes = []
   const HC = data.rules.hard_control || {}
-  for (const x of abil) if (x.hc && x.hc.escape != null) escapes.push(x.pattern.player_translation.as_target[x.hc.escape])
+  for (const x of abil) if (x.hc && x.hc.escape != null) escapes.push(shownLine(data, x.pattern.player_translation.as_target[x.hc.escape]))
   for (const { w } of ctx.weapons) {
     for (const e of HC.entries || []) if (e.term?.startsWith('delivery:') && e.escape_line && w.delivery === e.term.split(':')[1]) escapes.push(X.escapes?.[e.escape_line])
     if ((HC.weapon_families?.families || []).includes(w.family)) escapes.push(X.escapes?.[w.family])
@@ -1455,18 +1487,18 @@ function checkTexts(ctx, add) {
   const mates = passingFrom(data, PT.teammates, from, neutral.teammates)
   // When T-b moved the hook's text onto this same line, the next passing line is accepted too, so no line shows twice.
   const matesOk = [mates]
-  if (mates === hookText) matesOk.push(passingFrom(data, PT.teammates, PT.teammates.indexOf(mates) + 1, neutral.teammates))
+  if (mates === hookText) matesOk.push(passingFrom(data, PT.teammates, shownLines(data, PT.teammates).indexOf(mates) + 1, neutral.teammates))
   if (!matesOk.includes(text.how_it_plays.teammates)) add('S11', '/text/how_it_plays/teammates', `teammates is '${mates}'`)
   const tells = passingFrom(data, PT.feedback, 0, neutral.tells)
   if (text.how_it_plays.tells !== tells) add('S11', '/text/how_it_plays/tells', `tells is '${tells}'`)
   // counterplay: the signature's counterplay[0] and [1], then each extra's counterplay[0]. A line that fails T-b gives
   // way to the next passing line of the same list (or the neutral sentence when none passes); when that line is one the
   // card already shows, showing it once is accepted as well.
-  const passing = (ls, n) => (ls || []).filter(l => !data.textCheck.leaks(l).length).slice(0, n)
+  const passing = (ls, n) => shownLines(data, ls).filter(l => !data.textCheck.leaks(l).length).slice(0, n)
   const comps = []
   const sigLines = passing(sp.counterplay, 2)
   const want2 = Math.min(2, (sp.counterplay || []).length)
-  const sigFailed = (sp.counterplay || []).slice(0, want2).some(l => data.textCheck.leaks(l).length)
+  const sigFailed = shownLines(data, sp.counterplay).slice(0, want2).some(l => data.textCheck.leaks(l).length)
   for (let k = 0; k < want2; k++) comps.push(sigLines[k] ? (k > 0 && sigFailed ? [sigLines[k], ''] : [sigLines[k]]) : [neutral.counterplay, ''])
   for (const x of abil.slice(1)) { const l = passing(x.pattern?.counterplay, 1)[0]; comps.push(l ? [l] : [neutral.counterplay, '']) }
   const cp = card.matchups.counterplay

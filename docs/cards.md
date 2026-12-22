@@ -9,7 +9,7 @@ and so will the cards.
 Roll your own: `npm run roll -- --seed <any text>`. Add `--flavour soviet`, `--tier t2`, `--class walker`, `--role scout` or `--spice 4` to steer it,
 and `--count 5` for five at once.
 
-Rolled on data version `7fbdada01d277be7d53d077d5dc4654bde2ca241e361e60168056dabfd356b3c` with generator version 0.1.0.
+Rolled on data version `bf30b1f9837d950c6885f426347c268d9b580f4895b05cc159a520abd872b729` with generator version 0.1.0.
 
 Spice runs from 1 (grounded: common parts that fit the flavour) to 5 (wild: rare mixes).
 
@@ -63,7 +63,7 @@ Needs an escort: Setup and finisher: the gunner pins, teammates flank or throw e
 #### Countered by
 
 - Tank / ground vehicle (class): This kind of unit has an answer to its abilities.
-- Lobbed (delivery): This kind of unit has an answer to its abilities.
+- Lobbed (delivery): Attacks that need no aim, such as grenades, still land while pinned, and the gunner stands still for them.
 - Raider / flanker (role): Reasoned: the shooter is rooted or busy in one direction, so a fast flanker from outside its arc reaches it unpinned.
 - Armour-piercing (damage): This kind of damage works well against this unit's armour, shields or body.
 - Electric (damage): This kind of damage works well against this unit's armour, shields or body.
@@ -156,7 +156,8 @@ Cost Medium, power 4 of 10, complexity 4 of 10, 1 key.
 
 #### Counterplay
 
-- Fight it where its signature ability is of no use.
+- Fight it away from its field: a unit that heals in a hazard zone is an ordinary target once it is lured or pushed out.
+- Wait out the window: against a version that turns all damage into healing for a few seconds, hold fire until it ends, or take it from healthy to dead in one blow so the automatic trigger never fires.
 
 #### Inspiration
 
@@ -196,7 +197,7 @@ Needs an escort: Allies keep enemies inside: a stun, a pull or suppression right
 
 #### How it plays
 
-- As the player: Read where the enemy has to walk (a choke, a capture point, the lane behind a retreating tank) and cover it; the zone works while you shoot, reposition or hold. You play close to the edge: a hurt brawler with this passive is worth more in the fight than a healthy one, so you stay in rather than retreating at half health. Press Q at the right moment: when the enemy commits its burst, to cross a deadly stretch, or to buy the seconds your teammates need to arrive. You buy a fast, lightly armed or unarmed unit and carry a few mines, shown as pips.
+- As the player: Read where the enemy has to walk (a choke, a capture point, the lane behind a retreating tank) and cover it; the zone works while you shoot, reposition or hold. You play close to the edge: a hurt brawler with this passive is worth more in the fight than a healthy one, so you stay in rather than retreating at half health. Press R at the right moment: when the enemy commits its burst, to cross a deadly stretch, or to buy the seconds your teammates need to arrive. You buy a fast, lightly armed or unarmed unit and carry a few mines, shown as pips.
 - Facing it: A coloured ground patch with a sharp rim and a hiss or crackle shows the zone before it has hurt you much: step out, go round, or rush through if the prize is worth it. Get out of its fire and your machine comes back to life in a moment.
 - For teammates: Versions that hurt allies make the team plan around them: they must give way at the choke you flood, or the zone is tuned to spare friends.
 - What others see: A strongly coloured ground patch with a crisp rim, drawn under units but above terrain and readable from the top-down camera at any zoom; the colour tells what it does (green toxic, orange fire, blue slow).
@@ -239,7 +240,7 @@ Cost High, power 9 of 10, complexity 10 of 10, 4 keys.
 #### Counterplay
 
 - Step out or go round: the zone is fixed to the ground and shows its edge, so leaving it ends the harm.
-- Spread out: zones punish packed groups far more than one runner.
+- Punish the caster while it feeds the zone: planted or dousing casters can't move or fire, so out-range them or flank them.
 - Finish it in one burst: take it from healthy to dead before it can trade blows at its peak, since a badly hurt one is the most dangerous.
 - Stop wasting fire and wait it out: back off, reposition and save your burst for the moment it ends; many versions can't be ended early, so the timing is known.
 - Bring detection: a detector, a scan or a scout's mark reveals mines to the whole team, and a revealed mine can be driven around.
@@ -251,7 +252,7 @@ Cost High, power 9 of 10, complexity 10 of 10, 4 keys.
 
 ### Icefall A5
 
-*A small Allied soldier: Built around one signature ability.*
+*A small Allied soldier: Hold a beam or tool on one ally to restore its health; some versions overheat with use.*
 
 Infantry · T1 · Allies · role: Frontline assault · spice 2 · seed `allied-t1-6`
 
@@ -271,7 +272,7 @@ Infantry · T1 · Allies · role: Frontline assault · spice 2 · seed `allied-t
 
 #### Abilities
 
-- **Polar Relay** (signature): Active, Short cooldown, key Q. Its signature ability comes from the pattern listed under inspiration.
+- **Polar Relay** (signature): Active, Short cooldown, key Q. Hold a beam or tool on one ally to restore its health; some versions overheat with use.
 - **Disguise**: Passive. Standing still turns you into a piece of scenery, a tree or a crate for instance; firing makes you flicker for a moment, and moving ends it.
 
 #### Team play
@@ -280,7 +281,7 @@ Protector: Drivers protect their mechanic and stay inside its range, and the mec
 
 #### How it plays
 
-- As the player: You buy a fragile support unit whose main tool is a repair or healing beam: hold left mouse on a damaged teammate (vehicles or soldiers, depending on the tool) to restore health, and score points for every bit you restore. Press Q on a unit in view to copy its look after a short, visible change-over; with the always-on variant you simply look like each viewer's own basic soldier.
+- As the player: Positioning is the skill: stay close behind the armour you mend, out of the enemy's sight lines, and break off when they focus you. Enemy turrets, drones and computer-driven units ignore you, your marker on their minimap is a friendly one, and enemy players see a teammate's name over your head.
 - Facing it: Every repairer is a priority target: it is fragile, and its patient starts losing again once it falls.
 - For teammates: A natural protector pair: repairers make tanks last, and tanks shield repairers.
 - What others see: A team-coloured beam with sparks on vehicles or crosses on soldiers, and green numbers on the patient.
@@ -354,13 +355,13 @@ Drone / support · T2 · Allies · role: Support, Area denial (also) · spice 3 
 
 #### Team play
 
-Setup and finisher: Setups keep enemies in the ring: stuns, slows, pulls and walls that pin them in the open.
+Setup and finisher: Escorts clear the carrier's counters and soak fire on the way in.
 
 #### How it plays
 
 - As the player: Your whole life is the approach: cover, escorts and timing get you into the enemy's clump; dying on the way wastes the purchase. Read where the enemy has to walk (a choke, a capture point, the lane behind a retreating tank) and cover it; the zone works while you shoot, reposition or hold.
 - Facing it: A siren and a ring on the ground show when and where it will go off: leave the ring, get behind cover, or kill the carrier first. Break the line of fire and the frost stops building.
-- For teammates: Defenders answer with barriers, invulnerability or a 'can't die' field timed to the blast, and healers stand ready for afterwards.
+- For teammates: Setups keep enemies in the ring: stuns, slows, pulls and walls that pin them in the open.
 - What others see: A ring on the ground showing the blast's reach, a countdown on the carrier and a rising alarm that everyone on screen hears; the ring is in team colour for allies and red for enemies.
 - Controls: LMB Cryo, RMB Repair tool, R Leave a hazard zone
 
@@ -436,7 +437,7 @@ Seat synergy: A built-in two-player combo: 'need a ride' and 'need anti-tank' ca
 
 #### How it plays
 
-- As the player: As the driver you buy a cheap, fast chassis with a narrow but useful default weapon, so you aren't useless alone. You buy a unit that is better than its tier suggests, such as a cheap hover tank that can't be mind-controlled or a light tank carrying a heavy laser, because part of it lives in the relay. Big targets fill slowly and soldiers quickly, so freezing a tank means holding the beam for a while in the open. You buy a slow, tough hauler and spend the life on the economy: drive to a node, hold the mining tool on it to fill your hopper, then drive into a drop-off's ring to bank the load.
+- As the player: Your power spikes when a teammate climbs into the specialist seat: their class decides whether you become anti-armour, anti-infantry, anti-air or a repair platform. You pick up whoever answers the threat in front of you. You buy a unit that is better than its tier suggests, such as a cheap hover tank that can't be mind-controlled or a light tank carrying a heavy laser, because part of it lives in the relay. Big targets fill slowly and soldiers quickly, so freezing a tank means holding the beam for a while in the open. Until you bank it, the load is yours to lose: if you die on the way home it spills as a pickup the enemy can take, so you judge when a half-full hopper is worth the trip.
 - Facing it: Check the roof weapon, the colour of its shots and the loadout icon before committing, then fight it with what it lacks. Break the line of fire and the frost stops building.
 - For teammates: An engineer passenger makes it a mobile repair station that also strips parasites off vehicles, a natural answer to infesters.
 - What others see: A distinct roof weapon model for each of 4-6 loadout groups (for example anti-armour, anti-infantry, anti-air and support tool), readable from above, plus colour-coded shots and a group icon on the nameplate.
@@ -521,22 +522,22 @@ Setup and finisher: The owner's team uses drones to scout and screen: they spot 
 
 - As the player: Press Q to release your drones: two to four small fliers (more at the top tier) that spread around you, stay inside a short leash, and attack whatever you hit last, or the nearest enemy in sight if you hit nothing.
 - Facing it: Right now you can shoot them (they have little health), throw splash into the bunch, use an EMP to drop them all, break line of sight, or run past their owner's leash so they turn back.
-- For teammates: A piloting operator needs a bodyguard: a teammate guards the planted body while they fly.
+- For teammates: Support builds send a drone to a teammate to repair, heal or turn bullets aside for them, which makes the owner a protector.
 - What others see: Release: a hatch sound and the drones fanning out from the unit, each with a team-coloured light and a shadow on the ground so it reads over terrain from above.
 - Controls: LMB Sniper, RMB Flak, Q Bloom Kennel
 
 #### Strong against
 
-- Structures (target): Its abilities give it the edge over this kind of unit.
+- Structures (target): Free, repeated drone waves wear down buildings and fixed defences from beyond their reach.
 - Deploy a turret (ability): Its abilities give it the edge over this kind of unit.
 - Unarmoured (armour): Its weapons deal damage that is strong against this armour.
 - Light (armour): Its weapons deal damage that is strong against this armour.
 
 #### Countered by
 
-- Anti-air (role): This kind of unit has an answer to its abilities.
-- Splash (weapon trait): This kind of unit has an answer to its abilities.
-- EMP (weapon): This kind of unit has an answer to its abilities.
+- Anti-air (role): Most drones fly, so anti-air guns and flak shoot them down and strip their owner of most of his damage.
+- Splash (weapon trait): Drones and minions bunch up, so area damage clears a whole wave at once.
+- EMP (weapon): EMP destroys drones outright, and hacking shuts a summoned robot off for a moment.
 - Raider / flanker (role): A fast flanker reaches the owner, whose drones fall when he dies, and a piloting operator stands still and can't fight back.
 - Kinetic (damage): This kind of damage works well against this unit's armour, shields or body.
 
@@ -554,7 +555,8 @@ Cost Medium, power 5 of 10, complexity 3 of 10, 2 keys.
 
 #### Counterplay
 
-- Fight it where its signature ability is of no use.
+- Shoot the drones down: they are small and fragile, so anti-air guns, flak and steady rifle fire pick them off, and the owner loses most of his damage with them.
+- Splash the swarm: drones and minions bunch up, so area damage clears a whole wave at once.
 
 #### Inspiration
 
@@ -590,7 +592,7 @@ Protector: Protector: allies holding ground inside the field take much less rock
 
 #### How it plays
 
-- As the player: Stop beside the team's hold point or a vehicle push and the field comes up by itself; there is no key to press.
+- As the player: You read the enemy line-up: against rocket troops, missile vehicles and launcher defences you blunt their main damage; against guns and cannons you do nothing, so you pick your fights.
 - Facing it: Your rocket or missile weapon's fire rate visibly drops and an interference icon shows on your HUD while you are inside the field.
 - For teammates: Escort dependency: the field unit stands still and is usually lightly armed, so it needs teammates to keep enemies off it.
 - What others see: From above, a faint shimmering ring at the field's edge, team-coloured for allies and red for enemies, visible only while it is up.
@@ -599,7 +601,7 @@ Protector: Protector: allies holding ground inside the field take much less rock
 #### Strong against
 
 - Rockets (weapon): Its abilities give it the edge over this kind of unit.
-- Guided missiles (weapon): Its abilities give it the edge over this kind of unit.
+- Guided missiles (weapon): Missile launchers inside the field fire slower or are thrown off target.
 - Medium (armour): Its weapons deal damage that is strong against this armour.
 - Heavy (armour): Its weapons deal damage that is strong against this armour.
 - Super-heavy (armour): Its weapons deal damage that is strong against this armour.
@@ -666,7 +668,7 @@ Spotter: Pair the disguise with a strike: the disguised player walks in, opens w
 
 #### How it plays
 
-- As the player: Press Q on a unit in view to copy its look after a short, visible change-over; with the always-on variant you simply look like each viewer's own basic soldier. You carry one turret (two at the top tier), shown on your HUD with its health. Your weapon's hits, or an aura around you, tag enemy soldiers for a few seconds; the tag refreshes while you keep hitting them or while they stay in range.
+- As the player: Enemy turrets, drones and computer-driven units ignore you, your marker on their minimap is a friendly one, and enemy players see a teammate's name over your head. You carry one turret (two at the top tier), shown on your HUD with its health. Your weapon's hits, or an aura around you, tag enemy soldiers for a few seconds; the tag refreshes while you keep hitting them or while they stay in range.
 - Facing it: The impostor looks like a teammate or a prop. The tells are there on purpose: its name belongs to a teammate your minimap shows somewhere else, it moves at the wrong speed, or it never answers pings.
 - For teammates: A disguised transport carries a squad past the turrets and unloads deep in enemy lines; unloading ends the cover.
 - What others see: The disguised player sees their real unit with a mask outline and a banner naming the current disguise, so they always know what the enemy sees.
@@ -676,7 +678,7 @@ Spotter: Pair the disguise with a strike: the disguised player walks in, opens w
 
 - Deploy a turret (ability): Automatic turrets and devices don't fire at what looks like a friend.
 - Structures (target): Base defences can't see through the disguise, so it slips past them.
-- Infantry (class): Its abilities give it the edge over this kind of unit.
+- Infantry (class): Most turrets are anti-infantry guns that shred and pin soldiers in their reach.
 - Buffer / aura (role): A buffer's boosts do nothing for tagged soldiers.
 - Medium (armour): Its weapons deal damage that is strong against this armour.
 
@@ -708,7 +710,7 @@ Cost High, power 8 of 10, complexity 7 of 10, 3 keys.
 
 - Bring a detector: attack dogs, scout drones, psychic sensors and similar units see through a disguise, and several of them attack the impostor on their own.
 - Scan the area: a reveal ability or a detector sweep shows which units are real.
-- Use splash and explosives: rockets, grenades and shelling break turrets fast, and a cluster of turrets or of players around a support station takes splash together.
+- Outrange it: a turret can't move or chase, so artillery, snipers and long-range guns kill it from outside its reach.
 - Pull tagged soldiers back rather than letting them die there: a soldier who leaves the aura, or outlives a short curse, rises as nothing.
 
 #### Inspiration
@@ -752,7 +754,7 @@ Protector: Riders make the shell dangerous: its firepower is whoever stayed insi
 
 #### How it plays
 
-- As the player: As the driver, where you die becomes a choice: when the hull is nearly gone you steer for the spot where a bunker helps most, such as the objective or a choke point. You buy a cheap card with no real weapon. You buy a unit with a modest weapon whose real value is the ring around it: teammates inside fire faster, move faster or take less damage.
+- As the player: As the driver, where you die becomes a choice: when the hull is nearly gone you steer for the spot where a bunker helps most, such as the objective or a choke point. Every payment gives you experience, so you rank up without fighting and each rank raises your pay; staying alive is the whole job. You buy a unit with a modest weapon whose real value is the ring around it: teammates inside fire faster, move faster or take less damage.
 - Facing it: You see the hull flung up and slammed down, its outline change and a new bar with a bunker icon appear: the kill is not finished. Get out of its fire and your machine comes back to life in a moment.
 - For teammates: The team gets a forward strongpoint where the carrier died: medics treat the hurt riders, an engineer repairs the shell, and others fight around it.
 - What others see: The crash is loud and unlike a normal death: the hull is thrown up, lands on its belly and throws a ring of dust, and it looks like a bunker from above.
@@ -833,7 +835,7 @@ Needs an escort: The earner's team: an escort or a friendly turret near its spot
 
 #### How it plays
 
-- As the player: You buy a cheap card with no real weapon. Press the key to unpack: after a short set-up you earn a payment for the team every few seconds, and a bar shows how close you are to the next rank. Press, place the target circle (on screen, or on a zoomed-out map for the longest strikes), confirm; the strike lands after a set delay. The skill is aim and timing: the hook flies along a visible line and grabs the first enemy it meets.
+- As the player: Every payment gives you experience, so you rank up without fighting and each rank raises your pay; staying alive is the whole job. Press, place the target circle (on screen, or on a zoomed-out map for the longest strikes), confirm; the strike lands after a set delay. The skill is aim and timing: the hook flies along a visible line and grabs the first enemy it meets.
 - Facing it: Somewhere on the map an enemy earner is feeding their team's money. A faint signal pulse every so often gives its rough direction, so hunting it is worth a detour. Once hooked you can't fire during the short pull. A lift lasts longer, so hold F to struggle free sooner and call for help.
 - For teammates: The enemy team: scouts and raiders hunt the earner, and a scout who spots it should ping it so a hunter can finish it.
 - What others see: A laptop or antenna unfolds over the model, and a soft coin tick plays with each payment; teammates see small money pop-ups.
@@ -962,7 +964,7 @@ Cost High, power 7 of 10, complexity 6 of 10, 3 keys.
 - Shoot the delivery first: a hovering carrier, a slow transport plane or a falling pod can be brought down before anyone gets out, and whoever is still aboard is lost.
 - Step out or go round: the zone is fixed to the ground and shows its edge, so leaving it ends the harm.
 - Shoot it down on the approach: the hunter is usually fragile and must close in, so fast-firing small arms in a group stop it short, and a group of riflemen standing still is the worst place to send dogs.
-- Keep fighting with your gun: weapons still work, so a unit that leans on its weapon loses little; save your abilities until the block fades.
+- Stay out of reach: most blocks need a hit, a short link or a set radius, so keep your distance or break line of sight.
 
 #### Inspiration
 

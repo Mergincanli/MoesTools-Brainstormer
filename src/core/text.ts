@@ -4,12 +4,14 @@
 //
 // The text check (T-b) runs on every line: a line that names a real thing never goes on the card. A field with one
 // value (a summary, a reason) then takes its neutral sentence; a field with several lines takes the next line that
-// passes and is not on the card yet, and the neutral sentence when there is none (section 18). Readings (reported):
+// passes and is not on the card yet, and the neutral sentence when there is none (section 18). A line that does not
+// fit the card is passed over in the same way (T-c, fit.ts). Readings (reported):
 // the pitch keeps its frame and puts the neutral sentence where the summary was; "A" and "An", which the pitch's
 // template names, are the only words written here.
 import { categoryOf, term, type Index } from './data.ts'
 import type { Dice } from './dice.ts'
 import { diceFor } from './dice.ts'
+import { userLineFor, withoutNamedBrackets } from './fit.ts'
 import { abilitiesOf, isKeyKind, impliedKeyTraits, signatureIsPrimaryFire } from './keys.ts'
 import { nameProblem, realNameIn } from './names.ts'
 import type { Matchups } from './matchups.ts'
@@ -52,7 +54,8 @@ export function cutAtWord(s: string, max: number, opening = 0): string {
   return cut.replace(/[\s,;:([]+$/u, '')
 }
 
-/** The card's text lines so far (a line is never shown twice) and the check (T-b). */
+/** The card's text lines so far (a line is never shown twice) and the check (T-b). Every line is read without its
+ *  bracketed parts that name a real thing (T-c). */
 class Lines {
   readonly used = new Set<string>()
   private readonly ix: Index
@@ -62,23 +65,21 @@ class Lines {
   ok(line: string | undefined): line is string {
     return typeof line === 'string' && line.trim().length > 0 && realNameIn(this.ix, line) === undefined
   }
+  clean(line: string): string {
+    return withoutNamedBrackets(this.ix, line)
+  }
   /** One value: the line if it passes, else the neutral sentence. */
   one(line: string | undefined, neutral: string): string {
-    const out = this.ok(line) ? line : neutral
+    const shown = line === undefined ? undefined : this.clean(line)
+    const out = this.ok(shown) ? shown : neutral
     this.used.add(out)
     return out
   }
-  /** Several lines: the first that passes and is not on the card yet, from `start`; undefined when none does. */
-  next(lines: readonly string[], start = 0, cut: (s: string) => string = s => s): string | undefined {
-    for (let i = start; i < lines.length; i++) {
-      const line = cut(lines[i] ?? '')
-      if (this.ok(line) && !this.used.has(line)) {
-        this.used.add(line)
-        return line
-      }
-    }
-    for (let i = 0; i < Math.min(start, lines.length); i++) {
-      const line = cut(lines[i] ?? '')
+  /** Several lines: the first that passes and is not on the card yet, from `start` (then from the first); undefined
+   *  when none does. `shape` gives a line as it is shown, or undefined when it does not fit the card. */
+  next(lines: readonly string[], start = 0, shape: (s: string) => string | undefined = s => s): string | undefined {
+    for (const raw of [...lines.slice(start), ...lines.slice(0, start)]) {
+      const line = shape(this.clean(raw))
       if (this.ok(line) && !this.used.has(line)) {
         this.used.add(line)
         return line
@@ -166,11 +167,13 @@ export interface CardText {
   how_it_plays: { as_user: string; as_target: string; teammates: string; controls: Array<{ seat: string; input: string; action: string }>; tells: string }
 }
 
-/** The controls (K-f, section 18): one entry per bound input, by rules.json layout. */
-export function controlsOf(ix: Index, p: DraftParts, sigName: string): CardText['how_it_plays']['controls'] {
+/** The controls (K-f, section 18): one entry per bound input, by rules.json layout; and the input of each ability, in
+ *  the card's order (undefined for one that is not on a key). */
+export function controlsOf(ix: Index, p: DraftParts, sigName: string): { controls: CardText['how_it_plays']['controls']; inputs: Array<string | undefined> } {
   const L = ix.data.rules.layout
   const acts = templateOf(ix, 'controls').actions ?? {}
   const out: CardText['how_it_plays']['controls'] = []
+  const inputs: Array<string | undefined> = abilitiesOf(p).map(() => undefined)
   const label = (list: string, id: string | undefined): string => (id !== undefined ? term(ix, list, id)?.label ?? id : '')
   const fill = (slot: string, values: Record<string, string>): string => (acts[slot] ?? '').replace(/\{(\w+)\}/g, (_: string, k: string) => values[k] ?? '')
   const add = (seat: string, slot: string, values: Record<string, string>): void => {
@@ -182,6 +185,7 @@ export function controlsOf(ix: Index, p: DraftParts, sigName: string): CardText[
   const fired = signatureIsPrimaryFire(p) && !!a.primary
   if (a.primary && fired) {
     const input = L[a.primary.seat === 'gunner' ? 'gunner_weapon' : 'primary_weapon']
+    inputs[0] = input
     if (input !== undefined) out.push({ seat: a.primary.seat ?? 'driver', input, action: fill('signature', { signature_name: sigName }) })
   } else if (a.primary) add(a.primary.seat ?? 'driver', a.primary.seat === 'gunner' ? 'gunner_weapon' : 'primary_weapon', { weapon: label('weapon-families', a.primary.family) })
   // A gunner fires its gun with LMB; when the gunner seat also fires the primary (seat swap, needs crew), the second gun
@@ -207,14 +211,14 @@ export function controlsOf(ix: Index, p: DraftParts, sigName: string): CardText[
       movementUsed = true
       for (const t of traits) traitsWithAbility.add(t)
       const input = L.key_bound_movement
+      inputs[i] = input
       if (input !== undefined) out.push({ seat: ab.seat ?? 'driver', input, action: i === 0 ? fill('signature', { signature_name: sigName }) : fill('next_ability', { ability: name }) })
       return
     }
+    const slot = i === 0 ? 'signature' : free.shift()
+    inputs[i] = slot && L[slot]
     if (i === 0) add(ab.seat ?? 'driver', 'signature', { signature_name: sigName })
-    else {
-      const slot = free.shift()
-      if (slot) add(ab.seat ?? 'driver', slot, slot === 'signature' ? { signature_name: name } : { ability: name })
-    }
+    else if (slot) add(ab.seat ?? 'driver', slot, slot === 'signature' ? { signature_name: name } : { ability: name })
   })
   // A key-bound trait under a passive ability keeps its own key, on Space.
   for (const t of p.mobility.traits ?? []) {
@@ -222,14 +226,15 @@ export function controlsOf(ix: Index, p: DraftParts, sigName: string): CardText[
     movementUsed = true
     add('driver', 'key_bound_movement', { trait: label('mobility-traits', t) })
   }
-  return out
+  return { controls: out, inputs }
 }
 
 /**
  * The card's text, or why it cannot have one (a name that fails the name check: the block flag name-collision; a
- * hard-control part with no escape line: hard-control-without-escape; no control at all).
+ * hard-control part with no escape line: hard-control-without-escape; no control at all). `band` is the card's cost
+ * band (a line that calls the unit cheap goes on a cheap card only, T-c).
  */
-export function textOf(ix: Index, d: Draft, m: Matchups): { text: CardText; counterplay: string[]; whys: Matchups; trace: TraceEntry[] } | { flag?: string; problem: string } {
+export function textOf(ix: Index, d: Draft, m: Matchups, band: string): { text: CardText; counterplay: string[]; whys: Matchups; trace: TraceEntry[] } | { flag?: string; problem: string } {
   const p = d.parts
   const T = ix.data.texts
   const neutral = T.neutral as Record<string, string>
@@ -249,7 +254,7 @@ export function textOf(ix: Index, d: Draft, m: Matchups): { text: CardText; coun
   const summary = (variant as unknown as { summary?: string } | undefined)?.summary ?? ''
   const style = styleOf(ix, p.flavour)
   const size = (term(ix, 'sizes', p.body.size ?? '')?.label ?? p.body.size ?? '').toLowerCase()
-  const lead = lines.one(firstSentence(summary), neutral.pitch ?? '')
+  const lead = lines.one(firstSentence(lines.clean(summary)), neutral.pitch ?? '')
   const pitchTemplate = templateOf(ix, 'pitch')
   const article = /^[aeiou]/i.test(size) ? 'An' : 'A'
   const frame = (pitchTemplate.template ?? '').replace('{A}', article).replace('{size}', size).replace('{flavour}', style?.flavour_word ?? '').replace('{class_noun}', style?.class_nouns[p.class ?? ''] ?? '')
@@ -263,27 +268,31 @@ export function textOf(ix: Index, d: Draft, m: Matchups): { text: CardText; coun
   const hook = hooks.find(h => favoured.includes(h)) ?? hooks[0] ?? ''
   const team = pt(sp).teammates ?? []
   const hookText = lines.next(team, 0) ?? lines.one(undefined, neutral.team_play_hook ?? '')
-  // How it plays.
-  const userParts = [lines.next(pt(sp).as_user ?? [], 0), ...extras.map(x => lines.next(pt(x).as_user ?? [], 0, firstSentence))].filter((x): x is string => !!x)
+  // How it plays. Each ability gives one line for the player, the extras the first sentence of theirs; a line that
+  // tells of a key or a unit this card does not have is passed over, and the key is the one the card uses (T-c).
+  const { controls, inputs } = controlsOf(ix, p, sn.name)
+  const userLine = (ab: AbilityDraft, i: number): string | undefined =>
+    lines.next(pt(i === 0 ? sp : (extras[i - 1] as Pattern)).as_user ?? [], 0, l =>
+      userLineFor(ix, i === 0 ? l : firstSentence(l), { parts: p, band, kind: ab.kind, input: inputs[i] }))
+  const userParts = abilitiesOf(p).map(userLine).filter((x): x is string => !!x)
   const asUser = userParts.length ? userParts.join(' ') : lines.one(undefined, neutral.as_user ?? '')
   const escapes = escapeLines(ix, p)
   if (escapes === undefined) return { flag: 'hard-control-without-escape', problem: 'a hard-control part with no escape line (HC4)' }
   const targetLine = lines.next(pt(sp).as_target ?? [], 0)
   const esc: string[] = []
-  for (const e of escapes) {
+  for (const e of escapes.map(l => lines.clean(l))) {
     if (!lines.ok(e)) return { flag: 'name-collision', problem: `an escape line names a real thing (T-b): ${e}` }
     if (e !== targetLine && !esc.includes(e)) esc.push(e)
   }
   const asTarget = [targetLine ?? neutral.as_target ?? '', ...esc].join(' ')
   const teammates = lines.next(team, team.length > 1 ? 1 : 0) ?? lines.one(undefined, neutral.teammates ?? '')
   const tells = lines.next(pt(sp).feedback ?? [], 0) ?? lines.one(undefined, neutral.tells ?? '')
-  const controls = controlsOf(ix, p, sn.name)
   if (!controls.length) return { problem: 'the card has no bound input (every ability passive and no weapon)' }
   // Counterplay: the signature's first two lines, then each extra's first.
   const cp = [lines.next(counterplayOf(sp), 0), lines.next(counterplayOf(sp), 1), ...extras.map(x => lines.next(counterplayOf(x), 0))].filter((x): x is string => !!x)
   const counterplay = cp.length ? cp : [neutral.counterplay ?? '']
   // Matchup reasons: one value each.
-  const why = <L extends { why: string; list: string }>(l: L): L => ({ ...l, why: lines.ok(l.why) ? l.why : neutral[l.list] ?? l.why })
+  const why = <L extends { why: string; list: string }>(l: L): L => ({ ...l, why: lines.ok(lines.clean(l.why)) ? lines.clean(l.why) : neutral[l.list] ?? l.why })
   const whys: Matchups = { strengths: m.strengths.map(why), weaknesses: m.weaknesses.map(why), countered_by: m.countered_by.map(why), counters: m.counters.map(why) }
   return {
     text: { name: name.name, pitch, signature: { name: sn.name, effect }, team_play_hook: { hook, text: hookText }, how_it_plays: { as_user: asUser, as_target: asTarget, teammates, controls, tells } },

@@ -16,7 +16,8 @@
 //    pattern points table of section 10 and the example card's scores.
 // 4. Texts: every template's card fields exist in the card schema, every placeholder has a fill, every derived link
 //    kind has a sentence, no card sentence shares a run of six words with any pattern's text, and none names a real
-//    game, faction, unit, example name, franchise, title short form or the word wiki (the T-b check).
+//    game, faction, unit, example name, franchise, title short form or the word wiki (the T-b check). Every unit word
+//    (T-c) has links that exist and is a word the patterns use.
 // 5. Coverage: every rule code of sections 2 to 11 of the sheet is in coverage.json; every place it names exists;
 //    every code the sheet places in R, N or X has a place in the files.
 import fs from 'node:fs'
@@ -425,6 +426,12 @@ if (!eqSet(Object.keys(X.derived_reasons), derivedKinds)) err(`texts derived_rea
 for (const k of Object.keys(X.derived_reasons)) if (!isRefKind(k)) err(`texts derived_reasons: '${k}' is not a link kind`)
 const escapeKeys = ['latch', ...HC.weapon_families.families]
 if (!eqSet(Object.keys(X.escapes), escapeKeys)) err(`texts escapes: ${diff(Object.keys(X.escapes), escapeKeys)}`)
+// the unit words (T-c): every link exists, and every word is in some line that says what unit you buy
+const buys = Object.values(P).flatMap(p => p.player_translation?.as_user || []).flatMap(l => l.match(/[^.!?]+/g) || []).filter(s => /\byou buy an?\b/i.test(s)).join('\n')
+for (const [w, links] of Object.entries(X.unit_words)) {
+  for (const ref of links) checkRef(`texts unit_words.${w}`, ref)
+  if (!new RegExp(`\\b${w}\\b`).test(buys)) err(`texts unit_words: '${w}' is in no pattern line that says what unit you buy`)
+}
 // the card sentences: derived reasons, escapes, neutral sentences, and the literal words of templates and actions
 const cardSentences = [
   ...Object.entries(X.derived_reasons).map(([k, s]) => [`derived_reasons.${k}`, s]),

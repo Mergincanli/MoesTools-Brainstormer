@@ -3,6 +3,7 @@
 // ids, and for each extra ability what it does: its variant's summary from the patterns, when that summary passes the
 // text check (the card schema has an effect text for the signature only). No rule codes.
 import { indexOf } from '../../src/core/data.ts'
+import { withoutNamedBrackets } from '../../src/core/fit.ts'
 import { realNameIn } from '../../src/core/names.ts'
 
 /** Plain words for the kinds of typed links. */
@@ -83,7 +84,8 @@ export function renderCard(card, data, { level = 2 } = {}) {
     const key = keyOf(name)
     const how = [L.label('ability-kinds', a.kind), a.cooldown ? `${L.label('cooldown-bands', a.cooldown)} cooldown` : null, key ? `key ${key.input}` : null, a.seat !== 'driver' ? `${L.label('seat-roles', a.seat)} seat` : null].filter(Boolean).join(', ')
     // An extra's effect: its variant's summary in the patterns, when it names no real thing.
-    const summary = i === 0 ? t.signature.effect : data.patterns.find(x => x.id === a.pattern)?.variants.find(v => v.id === a.variant)?.summary
+    const own = data.patterns.find(x => x.id === a.pattern)?.variants.find(v => v.id === a.variant)?.summary
+    const summary = i === 0 ? t.signature.effect : own && withoutNamedBrackets(ix, own)
     const effect = i === 0 || (summary && realNameIn(ix, summary) === undefined) ? ` ${summary ?? ''}` : ''
     out.push(`- **${name}**${i === 0 ? ' (signature)' : ''}: ${how}.${effect}`.trimEnd())
   })

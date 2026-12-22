@@ -1,12 +1,13 @@
 // The rulings of the first cross-check (section 18, "Settled by the first cross-check"): the text check's possessives
 // and example name parts, the controls of an ability on the movement key, nature, the cap of abilities (A6), a chosen
 // role's tool (G13 with G5), conditional weapons in counters (N4), escape lines of a second form's weapon (HC7), the
-// signature's word, the pitch's cut, and the readable card's extras and controls.
+// signature's word, the pitch's cut, and the readable card's extras and controls. And T-c: a line fits its card.
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { loadGeneratorData } from '../scripts/lib/generator-data.mjs'
 import { renderCard } from '../scripts/lib/render-card.mjs'
 import { indexOf } from '../src/core/data.ts'
+import { userLineFor, withoutNamedBrackets } from '../src/core/fit.ts'
 import { realNameIn } from '../src/core/names.ts'
 import { roll } from '../src/core/roll.ts'
 import { cutAtWord } from '../src/core/text.ts'
@@ -33,6 +34,62 @@ function patternLines() {
   }
   return [...lines]
 }
+
+describe('T-c: a line goes on a card only when it fits the card', () => {
+  const vehicle = { class: 'vehicle', tier: 't2', mobility: { speed: 'medium' }, armour: { class: 'medium' } }
+  const user = (id, start, c) => userLineFor(ix, pat(id).player_translation.as_user.find(l => l.startsWith(start)), { parts: vehicle, band: 'high', kind: 'active', input: 'R', ...c })
+
+  it('a bracketed part that names a real thing is left out; other brackets stay', () => {
+    const beam = pat('repair-allies').variants.find(v => v.id === 'repair-beam').summary
+    assert.notEqual(realNameIn(ix, beam), undefined)
+    assert.equal(withoutNamedBrackets(ix, beam), 'Hold a beam or tool on one ally to restore its health; some versions overheat with use.')
+    assert.equal(withoutNamedBrackets(ix, 'Two to four fliers (more at the top tier) spread out.'), 'Two to four fliers (more at the top tier) spread out.')
+    const lines = patternLines().map(l => withoutNamedBrackets(ix, l))
+    assert.equal(lines.filter(l => realNameIn(ix, l) !== undefined).length, 128)
+    assert.deepEqual(lines.filter(l => / [,.;:]|  |\(\s*\)/.test(l)), [], 'no gap is left behind')
+  })
+
+  it('a line that tells of a key needs an ability on a key, and names the key the card uses', () => {
+    assert.match(user('disguise', 'Press Q'), /^Press R on a unit/)
+    assert.equal(user('disguise', 'Press Q', { kind: 'passive', input: undefined }), undefined)
+    assert.match(user('dash', 'Press Space', { input: 'Shift' }), /^Press Shift and you surge/)
+    assert.equal(user('heal-self', 'You duck', { kind: 'triggered', input: undefined }), undefined, '"the key"')
+    assert.equal(user('dampen-missile-fire', 'Stop beside', { kind: 'deploy' }), undefined, '"no key" on a key')
+    assert.ok(user('dampen-missile-fire', 'Stop beside', { kind: 'passive', input: undefined }))
+    assert.match(user('carry-passengers', 'Teammates load', { kind: 'passive', input: undefined }), /with E/, 'a key every unit has')
+  })
+
+  it('a sentence that says what unit you buy needs a card its words fit', () => {
+    const cheap = { band: 'low', parts: { ...vehicle, mobility: { speed: 'very-fast' } } }
+    assert.equal(user('passenger-sets-weapon', 'As the driver', { kind: 'passive', input: undefined }), undefined)
+    assert.ok(user('passenger-sets-weapon', 'As the driver', { ...cheap, kind: 'passive', input: undefined }))
+    assert.equal(user('passenger-sets-weapon', 'As the driver', { ...cheap, band: 'medium', kind: 'passive', input: undefined }), undefined, 'cheap')
+    assert.ok(user('depend-on-relay', 'You buy a unit', { kind: 'passive', input: undefined }), 'the words after "such as" are examples')
+    assert.ok(user('mind-control', 'You buy a T2 or T3'), 'T2 or T3 on a T2 card')
+    assert.equal(user('mind-control', 'You buy a T2 or T3', { parts: { ...vehicle, tier: 't1' } }), undefined)
+  })
+
+  it('the three sample cards Mustafa asked about read right', () => {
+    const [icefall, lucent, hare] = [['allied-t1-6', 2, 'allied', 't1'], ['allied-t3-29', 3, 'allied', 't3'], ['empire-t3-3', 3, 'empire', 't3']]
+      .map(([seed, spice, flavour, tier]) => roll(data, { seed, spice, inputs: { flavour, tier } }).card.text)
+    assert.deepEqual([icefall.name, lucent.name, hare.name], ['Icefall A5', 'Lucent E6', 'Hare Current'])
+    assert.match(icefall.signature.effect, /^Hold a beam or tool on one ally/)
+    assert.doesNotMatch(lucent.how_it_plays.as_user, /cheap, fast chassis/)
+    assert.doesNotMatch(hare.how_it_plays.as_user, /Press/)
+  })
+
+  it('no rolled card tells of a key it does not have, and none falls back to the neutral line', () => {
+    const usesKey = Object.fromEntries(data.vocab['ability-kinds'].terms.map(t => [t.id, t.uses_key]))
+    for (const c of cards) {
+      const u = c.text.how_it_plays.as_user
+      const keys = new Set(c.text.how_it_plays.controls.map(x => x.input))
+      for (const m of u.matchAll(/\b(?:press|hold|tap) (Q|R|Shift|Space|LMB)\b/gi)) assert.ok(keys.has(m[1]), `${c.seed}: ${m[0]}`)
+      if (![c.parts.signature, ...c.parts.abilities].some(a => usesKey[a.kind])) assert.doesNotMatch(u, /\bthe key\b|\b[Pp]ress [QS]/, c.seed)
+      assert.notEqual(u, data.texts.neutral.as_user, c.seed)
+      assert.notEqual(c.text.signature.effect, data.texts.neutral.signature_effect, c.seed)
+    }
+  })
+})
 
 describe('the text check (T-b) as settled', () => {
   it('208 of the 2,713 distinct pattern lines a card can show name a real thing', () => {

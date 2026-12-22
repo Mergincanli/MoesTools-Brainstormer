@@ -331,6 +331,8 @@ export interface TextsFile {
   derived_reasons: Record<string, string>
   escapes: Record<string, string>
   neutral: Record<string, string>
+  /** T-c: words that say what unit you buy, each with the parts a card needs for it (any one of them). */
+  unit_words: Record<string, Link[]>
 }
 
 /** Names of real units, factions and games in the data, for the name and text checks (T-a, T-b). */
