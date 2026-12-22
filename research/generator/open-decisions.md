@@ -78,6 +78,41 @@ The name check reads the real names (units, games) and the pattern registry, whi
 - A (recommended): the data version also covers them. The line in `schemas/concept-card.schema.json` would read: "Content hash of the data the generator reads: the vocabularies, patterns, generator rules, pattern registry and the real names it checks against (data/manifest.json)."
 - B: keep it as approved (word lists, patterns, generator rules).
 
+## TEXT-FIT: three card texts that do not fit their card (waits for Mustafa)
+
+He asked on 22 December 2026 for a proposal before anything is built. The three cards are three kinds of one fault: a pattern's lines are written for the pattern as a whole, and the generator puts them on a card without looking whether they fit it. Counted on 5,968 rolled cards (random inputs, all spices):
+
+| Card | What is wrong | Cards with this fault |
+|---|---|---|
+| Icefall A5 | The signature's text gives an example tool from another game in brackets. The text check refuses the whole text for that name, so the card shows the placeholder. | 66 (1%) |
+| Lucent E6 | The line says what unit you buy ("a cheap, fast chassis"), and this card is another unit. | 1,074 (18%) |
+| Hare Current | The line says to press a key, and this disguise is always on. | 945 (16%) |
+| (found on the way) | The line says "Press Q", and the ability sits on R, Shift or Space. | 1,242 (21%) |
+
+**Proposed: a card shows a line only when the line fits the card. If not, it takes the pattern's next line, as it does today for a line that names a real game.** No pattern text changes.
+
+1. **Brackets.** A bracketed part that names a real thing is left out, then the text is checked. This saves 65 of the 66 placeholder texts; the last one is reworded at step 4.
+2. **Keys.** A line that tells the player to press a key is shown only for an ability on a key, and the key it names becomes the key the card uses.
+3. **Unit words.** A sentence that says what unit you buy is shown only when its words fit the card: cheap = cost very low or low; fast or quick = speed fast or more; slow = speed slow or less; fragile or light = no or light armour; tough = medium armour or more; T1, T2 and T3 = that tier; soldier or infantry = the infantry class.
+
+In a trial on the same 5,968 cards every ability still had a line that fits, so no card falls back to a placeholder there.
+
+The three cards after the fix, as the player:
+
+- **Icefall A5**, signature: "Hold a beam or tool on one ally to restore its health; some versions overheat with use."
+- **Lucent E6** starts with: "Your power spikes when a teammate climbs into the specialist seat: their class decides whether you become anti-armour, anti-infantry, anti-air or a repair platform."
+- **Hare Current** starts with: "Enemy turrets, drones and computer-driven units ignore you, your marker on their minimap is a friendly one, and enemy players see a teammate's name over your head."
+
+What needs his approval is one new entry in `schemas/generator.schema.json`, for the word list of point 3 in `data/generator/texts.json`:
+
+- `"unit_words"`: "Words in a pattern's line that say what unit you buy, each with the parts a card needs for it (any one of them is enough). A sentence with such a word goes on a card only when the card has such a part; otherwise the card takes the pattern's next line."
+
+And one new rule in the rule sheet, T-c: "A pattern's line goes on a card only when it fits the card: a line that tells the player to press a key needs an ability on a key, and shows the key the card uses; a sentence that says what unit you buy needs a card its words fit. A bracketed part that names a real thing is left out before the text check."
+
+- A (recommended): all three, as worded.
+- B: only brackets and keys. No new entry in the schema. Lucent E6 stays as it is until step 4.
+- C: none now. The lines are reworded in the patterns at step 4 (the rule-fix round).
+
 ## Tokens so far (new tokens: input, cache writes and output, from the agents' own records)
 
 | Part | Estimate given (million) | Used (million) |
