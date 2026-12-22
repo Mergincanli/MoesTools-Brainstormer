@@ -39,29 +39,28 @@ export function firstSentence(s: string): string {
 /** Words a cut text never ends on (section 18, the review passes). */
 const DANGLING = /\s+(?:a|an|the|of|to|from|for|with|without|and|or|but|as|at|in|on|by|after|before|into|onto|over|under|until|while|when|that|which|its|their|your)$/iu
 
-/** Section 18: a text longer than `max` is cut after the last whole word that fits, then back to the last comma,
- *  semicolon, colon or bracket before the unfinished clause, that mark dropped (a closing bracket stays); when fewer
- *  than three words follow the mark before it, back to that one. Never on an opening bracket or a word that needs a
- *  next one, and with no dots added. A text that fits is untouched. */
+/** Section 18: a text longer than `max` is cut after the last whole word that fits (a closing bracket behind it stays when
+ *  it fits). When that leaves a clause unfinished (neither a mark nor the end of the sentence follows, or a bracket is
+ *  still open), it is cut back to the last comma, semicolon, colon or bracket, that mark dropped (a closing bracket stays).
+ *  When a bracket is still open there, or fewer than three words stand between that mark and the one before it, back to
+ *  that one; so too when the mark is the one right behind the cut. The cut-back
+ *  never reaches into the opening words before the summary and keeps at least half the allowed length. Never on a word that
+ *  needs a next one, and with no dots added. A text that fits is untouched. */
 export function cutAtWord(s: string, max: number, opening = 0): string {
   if (s.length <= max) return s
-  const room = s.slice(0, max + 1)
-  const at = room.lastIndexOf(' ')
-  const words = (at > 0 ? room.slice(0, at) : s.slice(0, max)).replace(/[\s,;:([]+$/u, '')
-  // The cut-back never reaches into the opening words before the summary and keeps at least half the allowed length;
-  // otherwise the text ends after the last whole word that fits (section 18).
-  const floor = Math.max(opening, Math.ceil(max / 2))
-  const marks = [...words.matchAll(/[,;:()[\]]/g)].map(m => m.index)
-  let i = marks.length - 1
-  const closing = (at: number | undefined): boolean => at !== undefined && /[)\]]/.test(words[at] ?? '')
-  const before = (k: number): number => marks[k - 1] ?? -1
-  const count = (s: string): number => s.split(/\s+/).filter(Boolean).length
-  while (i > 0 && before(i) >= floor && !closing(marks[i]) && count(words.slice(before(i) + 1, marks[i])) < 3) i--
-  const mark = marks[i] ?? -1
-  let cut = mark >= floor ? words.slice(0, closing(mark) ? mark + 1 : mark) : words
-  // A bracket the cut leaves open is an unfinished clause too, so the cut goes back to it (within the same limits).
-  const open = cut.lastIndexOf('(')
-  if (open > cut.lastIndexOf(')') && open >= floor) cut = cut.slice(0, open)
+  let end = Math.max(0, ...[...s.matchAll(/[^\s,;:()[\]]*[^\s,;:()[\].!?]/gu)].map(m => m.index + m[0].length).filter(e => e <= max))
+  if (end < max && /[)\]]/u.test(s[end] ?? '')) end++
+  const isOpen = (e: number): boolean => s.slice(0, e).replace(/[^([]/gu, '').length > s.slice(0, e).replace(/[^)\]]/gu, '').length
+  const whole = /[)\]]/u.test(s[end - 1] ?? '') || /^[.!?]*$/u.test(s.slice(end))
+  if (isOpen(end) || !whole) {
+    const marks = [...s.slice(0, end).matchAll(/[,;:()[\]]/gu)].map(m => ({ at: m.index, end: /[)\]]/u.test(m[0]) ? m.index + 1 : m.index })).filter(m => m.at >= opening && m.end >= max / 2)
+    if (/^[.!?]*[,;:]/u.test(s.slice(end))) marks.push({ at: end, end }) // a mark right behind the cut: the clause is whole
+    const between = (i: number): number => s.slice((marks[i - 1]?.at ?? 0) + 1, marks[i]?.at).split(/\s+/u).filter(Boolean).length
+    let i = marks.length - 1
+    while (i > 0 && (isOpen(marks[i]?.end ?? 0) || between(i) < 3)) i--
+    end = marks[i]?.end ?? end
+  }
+  let cut = s.slice(0, end)
   for (let last = ''; last !== cut; ) {
     last = cut
     cut = cut.replace(/[\s,;:([]+$/u, '').replace(DANGLING, '')

@@ -99,8 +99,8 @@
 //         fitted in its place (fitInPlace: G1 against what the earlier steps and the locks set)
 //   S4/G6 below avoided_until_spice no part the flavour avoids, unless locked or needed as above
 //   S6    every variant's min_spice is at most the spice, unless the ability is locked, or its pattern is needed and no
-//         variant of it within the spice fits the card's class, tier and free keys (then the least rare:
-//         defaults.spice_fallback)
+//         variant of it within the spice fits the card's class, tier, free keys and free places for a passive one (then
+//         the least rare: defaults.spice_fallback); on a card with locks a rolled primary role counts as such a need
 //   G10   handling is the mobility's default_handling (second form too)
 //   G11   a weapon's range is its family's default_range, or a range a pattern on the card implies or requires
 //   G12   damage and delivery are the family's default or allowed ones (or implied); the mount is one the body allows;
@@ -673,7 +673,7 @@ export function computeBalance(card, data) {
 // ==================================================================== text helpers (section 11)
 const firstSentence = s => { const m = String(s).match(/^.*?[.!?](?=\s|$)/s); return m ? m[0] : String(s) }
 /** T-c: a pattern's line as a card shows it: without the bracketed parts that name a real thing. */
-function shownLine(data, line) {
+export function shownLine(data, line) {
   return String(line ?? '').replace(/\s*\([^()]*\)/g, part => (data.textCheck.leaks(part).length ? '' : part)).trim()
 }
 const shownLines = (data, lines) => (lines || []).map(l => shownLine(data, l))
@@ -721,8 +721,8 @@ function summaryLine(data, summary, key) {
  *  - after the last whole word that fits; a closing bracket right after it stays when it fits too;
  *  - when that leaves a clause unfinished (no mark follows, or a bracket is still open), back to the last comma,
  *    semicolon, colon or bracket. Both conditions hold for the new end too: while a bracket is still open there, or fewer
- *    than three words stand between that mark and the one before it, on to the one before. Never into the opening, never
- *    below half the length. The mark goes, a closing bracket stays;
+ *    than three words stand between that mark and the one before it, on to the one before. A mark right behind the cut
+ *    counts as the last one. Never into the opening, never below half the length. The mark goes, a closing bracket stays;
  *  - an article, a preposition or a joining word at the end goes.
  */
 const DANGLING = new Set('a an the of to from for with without and or but as at in on by after before into onto over under until while when that which its their your'.split(' '))
@@ -732,10 +732,11 @@ export function cutPitch(full, head, max) {
   for (const m of full.matchAll(/[^\s,;:()[\]]*[^\s,;:()[\].!?]/g)) if (m.index + m[0].length <= max) end = m.index + m[0].length
   if (/[)\]]/.test(full[end]) && end < max) end++
   const open = to => (full.slice(0, to).match(/[([]/g) || []).length > (full.slice(0, to).match(/[)\]]/g) || []).length
-  if (open(end) || !(/[)\]]/.test(full[end - 1]) || /^[.!?]*(?:[,;:]|$)/.test(full.slice(end)))) {
+  if (open(end) || !(/[)\]]/.test(full[end - 1]) || /^[.!?]*$/.test(full.slice(end)))) {
     // the marks the cut may go back to, the last one first: { at, to: where the pitch would end }
     const marks = [...full.slice(0, end).matchAll(/[,;:()[\]]/g)].map(m => ({ at: m.index, to: /[)\]]/.test(m[0]) ? m.index + 1 : m.index }))
       .filter(m => m.at >= head.length && m.to >= max / 2).reverse()
+    if (/^[.!?]*[,;:]/.test(full.slice(end))) marks.unshift({ at: end, to: end }) // the clause is whole, but it may be a loose word
     if (marks.length) {
       const words = (a, b) => full.slice(a.at + 1, b.at).split(/\s+/).filter(Boolean).length
       let k = 0
@@ -1604,6 +1605,10 @@ function checkSpice(ctx, add) {
     // the signature itself stands in the copy as a passive one: it takes no place from itself
     return { key: n.total < t.max_keys && (n.perSeat.driver || 0) < t.max_keys_per_seat, passive: n.passives - (x.i === 0 ? 1 : 0) < (t.max_passive ?? Infinity) }
   }
+  // On a card with locks the primary role counts too when it was rolled: the locks can rule out every variant within the
+  // spice that serves it (section 18, "Nothing left within the gate").
+  const fit = data.rules.role_fit?.[p.roles.primary]
+  const rolledRole = locks.size ? [...(data.terms.roles[p.roles.primary]?.requires || []), ...(fit?.patterns ? [fit.patterns.map(id => `pattern:${id}`)] : [])].map(links => ({ links })) : []
   for (const x of abil) {
     const v = x.pattern?.variants.find(y => y.id === x.a.variant)
     if (!v || v.min_spice <= card.spice) continue
@@ -1619,7 +1624,7 @@ function checkSpice(ctx, add) {
     // The needs this ability is on the card for: a variant counts when its own block meets one of them (a pattern or
     // category link holds for every variant; passenger seats and what a lock needs only for a variant that brings them).
     const part = parts.find(q => q.ability === x)
-    const why = part ? groups.filter(g => meets(part, g) && !meetsAtGate(g)) : []
+    const why = part ? [...groups, ...rolledRole].filter(g => meets(part, g) && !meetsAtGate(g)) : []
     const variantMeets = (y, g) => g.by?.({ pattern: x.a.pattern, variant: y.id }) || g.links.some(l => {
       const r = parseRef(l)
       if (r.kind === 'pattern') return r.id === x.a.pattern

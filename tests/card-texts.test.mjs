@@ -60,6 +60,7 @@ describe('T-c: keys in a summary, and lines for an ability without a key', () =>
     assert.match(summaryFor(ix, summary('carry-passengers', 'hot-drop'), 'R'), /^On R, every rider/)
     assert.match(summaryFor(ix, summary('freeze-and-shatter', 'cold-snap'), 'Q'), /^On Q, a cold storm/)
     assert.match(summaryFor(ix, summary('overload-past-cap', 'escalating-burn'), 'Shift'), /\. Shift spends a captive/)
+    assert.match(summaryFor(ix, summary('dash', 'sprint'), 'Space'), /, and Space then waits out/)
     assert.equal(summaryFor(ix, summary('cloak', 'cloak-on-key'), undefined), undefined)
     assert.equal(summaryFor(ix, summary('rally-allies', 'standing-aura'), undefined), summary('rally-allies', 'standing-aura'), '"no key"')
     assert.equal(summaryFor(ix, summary('repair-allies', 'repair-beam'), undefined), 'Hold a beam or tool on one ally to restore its health; some versions overheat with use.')
@@ -123,6 +124,9 @@ describe('the pitch is cut where it still reads', () => {
   it('a closing bracket stays; a loose word or two after a mark goes; no last word that needs a next one', () => {
     assert.equal(cut('A vehicle: It buys one drone (a scout or a repair drone) that follows it'), 'A vehicle: It buys one drone (a scout or a repair drone)')
     assert.equal(cut('A vehicle: It strikes anywhere at all on the map; destroying, in time, all'), 'A vehicle: It strikes anywhere at all on the map')
+    // a mark or the end of the sentence right behind the cut: the clause is whole
+    assert.equal(cut('A vehicle: It strikes anywhere at all, but only once a month.'), 'A vehicle: It strikes anywhere at all, but only once a month')
+    assert.equal(cut('A vehicle: It strikes anywhere at all, but only once a week, then rests'), 'A vehicle: It strikes anywhere at all, but only once a week')
     assert.equal(cut('A vehicle: Its little helpers fly around it and then expire after a short'), 'A vehicle: Its little helpers fly around it and then expire')
     for (const c of cards) assert.doesNotMatch(c.text.pitch, /(?:[\s,;:([]|\s(?:a|an|the|of|to|from|with|and|or|as|at|in|on|by|after))$/i, c.text.pitch)
   })

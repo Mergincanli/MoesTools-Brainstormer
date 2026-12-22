@@ -58,7 +58,7 @@ function unitWordsFit(ix: Index, line: string, c: FitContext): boolean {
 export function summaryFor(ix: Index, summary: string, input: string | undefined): string | undefined {
   const line = withoutNamedBrackets(ix, summary)
   if (!tellsOfKey(line)) return line
-  return input === undefined ? undefined : named(line, input).replace(/\bQ\b/gu, input).replace(/\b(on|press|hold) a key\b/giu, (_: string, verb: string) => `${verb} ${input}`)
+  return input === undefined ? undefined : line.replace(/\bQ\b/gu, input).replace(/\b(?:the|a) key\b/giu, input)
 }
 
 const named = (line: string, input: string): string => line.replace(NAMED_KEY, (_: string, verb: string) => `${verb} ${input}`)

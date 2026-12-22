@@ -143,7 +143,10 @@ export function matchLink(ix: Index, parts: DraftParts, link: Link, costBand?: s
       return anyWeapon(w => some(w.traits, v => v === id))
     case 'target': {
       const t = targetOf(ix, parts.mobility.base, parts.body.size)
-      return t === undefined ? 'open' : tri(t === id)
+      if (t !== undefined) return tri(t === id)
+      // A ground unit of a size not known (yet) is a vehicle or, when small, infantry: never one of the air.
+      const ground = parts.mobility.base !== undefined && !['ground-vehicle', 'infantry'].includes(id)
+      return ground ? 'no' : 'open'
     }
     case 'hits':
       return anyWeapon(w => some(w.can_target, v => v === id))

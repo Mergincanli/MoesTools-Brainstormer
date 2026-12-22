@@ -79,6 +79,8 @@ describe('N1 on a partly filled draft', () => {
     assert.equal(matchLink(ix, { ...d, body: { size: 'small' } }, 'target:infantry'), 'yes')
     assert.equal(matchLink(ix, { ...d, body: { size: 'medium' } }, 'target:infantry'), 'no')
     assert.equal(matchLink(ix, { ...emptyParts(), mobility: { base: 'jet' } }, 'target:high-air'), 'yes')
+    // whatever its size, a ground unit is never one of the air: a second form has no size, and only a flier drops a weapon
+    assert.equal(matchLink(ix, d, 'target:low-air'), 'no')
   })
 
   it('weapons: a match on a chosen weapon is yes; no is said only once every weapon is chosen', () => {
