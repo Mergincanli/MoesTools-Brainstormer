@@ -680,10 +680,15 @@ describe('batches and the command', () => {
 
   test('the command: exit 0 when every card passes, 1 with a problem, 2 without a file', () => {
     const run = (...args) => spawnSync(process.execPath, [SCRIPT, ...args], { encoding: 'utf8' })
-    const ok = run('--no-validator', ...Object.values(FILES).map(f => path.join(FIXTURES, f)))
-    assert.equal(ok.status, 0, ok.stdout + ok.stderr)
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-cards-test-'))
     try {
+      const good = Object.keys(FILES).map(k => {
+        const f = path.join(dir, FILES[k])
+        fs.writeFileSync(f, JSON.stringify(card(k)))
+        return f
+      })
+      const ok = run('--no-validator', ...good)
+      assert.equal(ok.status, 0, ok.stdout + ok.stderr)
       const a = card('a')
       a.balance.keys = 2
       const file = path.join(dir, 'cards.json')

@@ -9,7 +9,7 @@ and so will the cards.
 Roll your own: `npm run roll -- --seed <any text>`. Add `--flavour soviet`, `--tier t2`, `--class walker`, `--role scout` or `--spice 4` to steer it,
 and `--count 5` for five at once.
 
-Rolled on data version `d3ec703f39df46e4868d2a0c451cefaf896db1ef64a33f7a546119fa15631dc9` with generator version 0.1.0.
+Rolled on data version `1027b3087620423a1e111fc7df065ce392aacd379fcfb52184479811a90bbfd8` with generator version 0.1.0.
 
 Spice runs from 1 (grounded: common parts that fit the flavour) to 5 (wild: rare mixes).
 

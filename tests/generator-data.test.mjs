@@ -33,6 +33,11 @@ describe('check of the generator data', () => {
     assert.equal(r.stdout.trim().split('\n').at(-1), 'PASSED')
   })
 
+  it('A11: the list Mustafa confirmed (answer B): 17 pairs the same mechanic, 18 mostly a repeat', () => {
+    const { same_mechanic: list } = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/generator/rules.json'), 'utf8'))
+    assert.deepEqual(['same', 'repeat'].map(v => list.filter(e => e.verdict === v).length), [17, 18])
+  })
+
   const pair = (a, b) => ({ a, b, verdict: 'same', note: 'a test entry' })
   const broken = [
     ['a top-level property that the schema does not have', 'data/generator/rules.json', d => { d.extra = true }],

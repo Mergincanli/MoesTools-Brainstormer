@@ -48,6 +48,8 @@ He answered K2 with A (a signature that is the primary weapon, fired with primar
 
 ### DUP-LIST: which pairs of patterns count as one mechanic under two names
 
+**Mustafa, 22 December 2026: "B". Built in:** the 35 entries are in `data/generator/rules.json`.
+
 The list is [duplicates/pairs.md](duplicates/pairs.md): 18 pairs the same mechanic, 18 mostly a repeat, 9 real second tools, 1 rejected, 3 already kept apart by the patterns themselves.
 
 - A: mark the 18 "same" pairs.

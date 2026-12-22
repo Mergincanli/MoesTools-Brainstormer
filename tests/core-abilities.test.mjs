@@ -208,6 +208,20 @@ describe('A6, A7, A11: may a pattern join the card?', () => {
     assert.equal(mayJoin(ix, placed, 'resupply-allies', 'dropped-crate'), undefined)
   })
 
+  it('A11: the listed pairs are never offered together, and a lock on both is refused', () => {
+    for (const { a, b } of data.rules.same_mechanic) {
+      const of = s => s.variants ?? ix.patternById.get(s.pattern).variants.map(v => v.id)
+      for (const v of of(a)) for (const w of of(b)) {
+        assert.match(mayJoin(ix, [{ pattern: a.pattern, variant: v }], b.pattern, w), /A7|A11/)
+        assert.match(mayJoin(ix, [{ pattern: b.pattern, variant: w }], a.pattern, v), /A7|A11/)
+      }
+    }
+    const signature = { pattern: 'bombard-area', variant: 'planted-beacon', kind: 'active', cooldown: 'long' }
+    const abilities = [{ pattern: 'throw-explosive', variant: 'demolition-charge', kind: 'active', cooldown: 'medium' }]
+    const both = list => roll({ ...data, rules: { ...data.rules, same_mechanic: list } }, { seed: 'both', spice: 5, inputs: { tier: 't3' }, locks: { signature, abilities } })
+    assert.equal(both([]).ok, true, 'nothing but the list keeps the two apart')
+    assert.equal(both(data.rules.same_mechanic).ok, false)
+  })
   it('same_mechanic: a side with no variants means every variant, a side with variants only those', () => {
     const withPairs = same => indexOf({ ...data, rules: { ...data.rules, same_mechanic: same } })
     const pairs = withPairs([{ a: { pattern: 'rally-allies' }, b: { pattern: 'resupply-allies' }, verdict: 'same', note: 'test entry' }])
