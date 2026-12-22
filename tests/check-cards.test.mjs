@@ -16,7 +16,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { loadCheckData, checkCard, validateCards, checkCards, countKeys, computeBalance, sameMechanicPairs, userLine } from '../scripts/check-cards.mjs'
+import { loadCheckData, checkCard, validateCards, checkCards, countKeys, computeBalance, sameMechanicPairs, userLine, summaryTellsOfKey, cutPitch } from '../scripts/check-cards.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const FIXTURES = path.join(ROOT, 'tests', 'fixtures', 'cards')
@@ -101,9 +101,11 @@ describe('the plan\'s hand-made example card, read as a rolled card', () => {
     // M1: section 8 says the example pairs its fast speed with its light armour, which parts never add on a rolled card.
     // Not named by the sheet, but true of any hand-made card: G8 (its data version is 'draft 1.0.0'), S11 (its texts
     // are written by hand, not by the templates), N4 and M4 (its counter lists add sensor:stealth and leave out derived
-    // links), G12 (its blades carry no damage, and its weapons list fewer targets than family and delivery allow), and
-    // T-a ('Frost' is a word of a real name in the patterns' examples: the Frost mage).
-    assert.deepEqual(codes(example), ['G12', 'G8', 'HC4', 'HC7', 'M1', 'M3', 'M4', 'N4', 'S11', 'T-a'])
+    // links), G12 (its blades carry no damage, and its weapons list fewer targets than family and delivery allow),
+    // T-a ('Frost' is a word of a real name in the patterns' examples: the Frost mage), T-b (its pitch has no opening
+    // words of the template, so 'Allied' stands with a capital in mid-sentence), and K-a (its signature is fired with
+    // primary fire and is not locked, which a rolled card never has: K2).
+    assert.deepEqual(codes(example), ['G12', 'G8', 'HC4', 'HC7', 'K-a', 'M1', 'M3', 'M4', 'N4', 'S11', 'T-a', 'T-b'])
   })
 
   test("it stays valid under the validator's card rules (P3: the validator's rules stay as they are)", () => {
@@ -131,6 +133,39 @@ describe('schema, data version, inputs', () => {
     const d = card('d')
     d.inputs.role = 'support'
     only(d, 'I1')
+  })
+})
+
+describe('terms and counts (G1, C1)', () => {
+  test('G1: a term that is for research only is never a part, typed link or not', () => {
+    const source = (list, id) => withData({ terms: { ...data.terms, [list]: { ...data.terms[list], [id]: { ...data.terms[list][id], source_only: true } } } })
+    for (const [k, list, id] of [['a', 'classes', 'vehicle'], ['a', 'bodies', 'hull-turret'], ['a', 'handling', 'pivot'], ['b', 'solo-fallback', 'auto-gunner'], ['b', 'sensor-traits', 'radar'], ['c', 'weapon-families', 'plasma'], ['d', 'weapon-families', 'flak'], ['a', 'on-death', 'bail-out']]) {
+      has(card(k), 'G1', source(list, id))
+    }
+    only(card('a'), 'G1', source('handling', 'pivot'))
+  })
+  test("G1: a second form's weapon goes with the second form's class and way of moving, and with its own parts", () => {
+    const c = card('c')
+    const w = c.parts.modes[0].armament[0]
+    assert.ok(data.terms['weapon-delivery'].drop.requires?.length, 'a dropped weapon requires a flier')
+    Object.assign(w, { family: 'chemical', damage: 'toxic', delivery: 'drop', range: data.terms['weapon-families'].chemical.default_range, can_target: ['infantry', 'ground-vehicle', 'structure'] })
+    assert.ok(!codes(c).includes('G1'), 'a jet may drop it')
+    c.parts.modes[0].mobility = { base: 'tracks', handling: 'pivot', speed: 'slow' }
+    has(c, 'G1')
+  })
+  test('C1 and S7: no more traits or models than the rules give a weight, and none twice', () => {
+    const b = card('b')
+    b.parts.mobility.traits = ['amphibious', 'amphibious']
+    only(b, 'C1')
+    only(card('b'), 'C1', withRules({ counts: { ...data.rules.counts, weapon_traits: [1] } }))
+    only(card('c'), 'C1', withRules({ counts: { ...data.rules.counts, armour_models: [1, 1] } }))
+    const b2 = card('b')
+    b2.parts.sensors.traits = ['radar', 'radar']
+    only(b2, 'S7')
+    // the weapon of a second form and a conditional weapon count as well
+    const c = card('c')
+    c.parts.modes[0].armament[0].traits = ['chain', 'chain']
+    only(c, 'C1')
   })
 })
 
@@ -205,6 +240,9 @@ describe('patterns on a card (section 4)', () => {
     a.parts.armament.conditional = [{ when: 'role:anti-air', weapon: { ...a.parts.armament.primary } }]
     has(a, 'A10') // conditional weapons without an adaptive weapon
   })
+  test('A10: an adaptive weapon only with an ability that implies it', () => {
+    only(card('d'), 'A10', withPattern('passenger-sets-weapon', { implies: ['passengers:>=1'] }))
+  })
 })
 
 describe('keys (section 5)', () => {
@@ -240,6 +278,33 @@ describe('keys (section 5)', () => {
   })
 })
 
+describe('a signature fired with primary fire (K2, section 18)', () => {
+  // fixture a with the flag: the signature is then the primary weapon, on its button, and no key
+  const fired = change => {
+    const a = card('a')
+    a.parts.signature.primary_fire = true
+    a.locks = ['signature']
+    a.balance.keys = 0
+    a.text.how_it_plays.controls = [{ seat: 'driver', input: 'LMB', action: a.text.signature.name }]
+    a.text.how_it_plays.as_user = a.text.how_it_plays.as_user.replace(/\bQ\b/g, 'LMB')
+    change?.(a)
+    return a
+  }
+  test('it passes on a locked signature with a key kind, on a card with a primary weapon', () => {
+    assert.deepEqual(checkCard(fired(), data), [], fmt(checkCard(fired(), data)))
+  })
+  test('K-a: the generator never sets it by itself', () => only(fired(a => { a.locks = [] }), 'K-a'))
+  test('K-a: never on a passive signature, without a primary weapon, or on an extra ability', () => {
+    const at = c => checkCard(c, data).filter(p => p.code === 'K-a').map(p => p.path)
+    assert.deepEqual(at(fired(a => { a.parts.signature.kind = 'passive' })), ['/parts/signature/primary_fire'])
+    assert.deepEqual(at(fired(a => { a.parts.armament.primary = null })), ['/parts/signature/primary_fire'])
+    const b = card('b')
+    b.parts.abilities[0].primary_fire = true
+    b.locks = ['abilities']
+    assert.deepEqual(at(b), ['/parts/abilities/0/primary_fire'])
+  })
+})
+
 describe('seats (A5, C4)', () => {
   test('A5: the gunner owns the secondary weapon; the primary follows the solo fallback; abilities sit with the driver', () => {
     const b = card('b')
@@ -252,6 +317,15 @@ describe('seats (A5, C4)', () => {
     const a = card('a')
     a.parts.armament.primary.seat = 'gunner' // a seat the card does not have
     has(a, 'A5')
+  })
+  test("A5: a body-aim weapon sits on the driver's seat", () => {
+    const b = card('b')
+    b.parts.armament.secondary.mount = 'body-aim'
+    const at = checkCard(b, data).filter(p => p.code === 'A5').map(p => p.path)
+    assert.deepEqual(at, ['/parts/armament/secondary/mount'])
+    const b2 = card('b')
+    b2.parts.armament.primary.mount = 'body-aim'
+    assert.ok(!codes(b2).includes('A5'))
   })
   test('C4: an operating seat that owns nothing is idle', () => {
     const b = card('b')
@@ -322,6 +396,39 @@ describe('counters and matchups (sections 8 and 9)', () => {
     const b = card('b')
     b.matchups.counters[4] = { ref: 'class:infantry', why: 'It shoots soldiers.' }
     only(b, 'N4')
+  })
+  test('N4: the links in their order: the abilities first, then the parts, the primary weapon before the secondary', () => {
+    const swap = (c, list, i, j) => { const l = c.matchups[list]; [l[i], l[j]] = [l[j], l[i]]; return c }
+    only(swap(card('a'), 'countered_by', 1, 2), 'N4') // two derived links
+    only(swap(card('c'), 'counters', 1, 2), 'N4') // the EMP gun's
+    const c = card('c')
+    c.matchups.counters[4] = { ref: 'armour-class:heavy', why: data.texts.derived_reasons['armour-class'] } // the missiles', past the first five
+    only(c, 'N4')
+  })
+  test("N4: a second form's weapon adds no link; conditional weapons stand in their order", () => {
+    const c = card('c')
+    c.parts.modes[0].armament[0].damage = 'psionic'
+    assert.ok(!codes(c).some(x => x === 'N4' || x === 'M4'), fmt(checkCard(c, data)))
+    // fixture d without the abilities' own links, its second conditional weapon electric
+    const bare = withData({ patterns: { ...data.patterns, ...Object.fromEntries(['passenger-sets-weapon', 'lay-smoke'].map(id => [id, { ...data.patterns[id], generator: { ...data.patterns[id].generator, counters: [] } }])) } })
+    const links = change => {
+      const d = card('d')
+      d.parts.armament.conditional[1].weapon.damage = 'electric'
+      change?.(d.parts.armament.conditional)
+      return checkCard(d, bare).filter(p => p.code === 'N4').map(p => p.message).join(' ')
+    }
+    assert.match(links(), /target:structure is missing.*nature:uncrewed-machine is missing/s)
+    assert.match(links(list => list.reverse()), /nature:uncrewed-machine is missing.*target:structure is missing/s)
+  })
+  test('M1: the same strength twice is one too many; M4: the abilities stand in their order', () => {
+    const b = card('b')
+    b.matchups.strengths.push({ ...b.matchups.strengths[1] })
+    only(b, 'M1')
+    const c = card('c')
+    const W = c.matchups.weaknesses, S = c.matchups.strengths
+    c.matchups.weaknesses = [W[0], W[2], W[1]]
+    c.matchups.strengths = [S[0], { ...S[1], paired_with: 2 }, { ...S[2], paired_with: 1 }]
+    only(c, 'M4')
   })
   test('M1: strengths come from the abilities, all of them when there is room', () => {
     const b = card('b')
@@ -485,6 +592,42 @@ describe('spice and flavour (section 3, G5, T6)', () => {
   })
 })
 
+describe('spice on a card with locks (G5, S6)', () => {
+  const rare = (list, id) => withData({ terms: { ...data.terms, [list]: { ...data.terms[list], [id]: { ...data.terms[list][id], rarity: 'rare' } } } })
+  test('G5: a lock is no excuse for a part above the gate that another part at the gate could replace', () => {
+    const a = card('a')
+    a.locks = ['tier']
+    only(a, 'G5', rare('weapon-families', 'cannon'))
+    a.locks = ['primary']
+    assert.deepEqual(checkCard(a, rare('weapon-families', 'cannon')), [], 'the locked part itself is yours')
+  })
+  test('G5: a part above the gate stands when nothing at the gate fits the locked parts', () => {
+    // tracks made rare, and every other way of moving kept from hull-turret bodies
+    const only1 = { ...data.terms.mobility, tracks: { ...data.terms.mobility.tracks, rarity: 'rare' } }
+    for (const m of Object.values(only1)) if (m.id !== 'tracks') only1[m.id] = { ...m, excluded: { ...m.excluded, bodies: ['hull-turret'] } }
+    const d = withData({ terms: { ...data.terms, mobility: only1 } })
+    const a = card('a')
+    has(a, 'G5', d)
+    a.locks = ['body']
+    assert.deepEqual(checkCard(a, d), [], fmt(checkCard(a, d)))
+  })
+  test('S6: a needed pattern may take a variant above the spice only when none within it fits, the free keys counted', () => {
+    // fixture c: a locked signature on a key, a dash and a passive. The passive's pattern is what the locked role needs.
+    const role = withRules({ role_fit: { ...data.rules.role_fit, raider: { ...data.rules.role_fit.raider, patterns: ['rage-when-wounded'] } } })
+    const c = card('c')
+    c.parts.abilities[1].variant = 'pay-to-rage' // from spice 3
+    c.spice = 3
+    c.locks = ['roles', 'signature', 'modes']
+    const d = { ...role, patterns: { ...data.patterns, 'rage-when-wounded': { ...data.patterns['rage-when-wounded'], variants: data.patterns['rage-when-wounded'].variants.map(v => (v.id === 'pay-to-rage' ? { ...v, min_spice: 4 } : v)) } } }
+    has(c, 'S6', d) // the variants of spice 1 and 2 fit
+    // ... until they all need a key and the tier has none left
+    const onKey = { ...d, patterns: { ...d.patterns, 'rage-when-wounded': { ...d.patterns['rage-when-wounded'], variants: d.patterns['rage-when-wounded'].variants.map(v => (v.id === 'pay-to-rage' ? v : { ...v, overrides: { ...v.overrides, kinds: ['active'] } })) } } }
+    has(c, 'S6', onKey) // a T3 card has a key left
+    const full = { ...onKey, terms: { ...onKey.terms, tiers: { ...onKey.terms.tiers, t3: { ...onKey.terms.tiers.t3, max_keys: 2 } } } }
+    assert.ok(!codes(c, full).includes('S6'), fmt(checkCard(c, full)))
+  })
+})
+
 describe('mobility and weapons (G10 to G13)', () => {
   test('G10: handling is the mobility default', () => {
     const a = card('a')
@@ -570,18 +713,53 @@ describe('names and text (section 11, T-a, T-b)', () => {
     a.text.pitch = `${a.text.pitch.slice(0, a.text.pitch.indexOf(': ') + 1)} ${summary}`
     assert.deepEqual(checkCard(a, d), [], fmt(checkCard(a, d)))
   })
-  test('S11 controls: a key ability may sit on Q when the signature is passive, and only then', () => {
-    const d = card('d') // a passive signature and one key extra, on R
-    const smoke = d.text.how_it_plays.controls.find(c => c.input === data.rules.layout.next_ability)
-    assert.ok(smoke, 'fixture d binds its extra to the next-ability key')
-    smoke.input = data.rules.layout.signature
-    assert.deepEqual(checkCard(d, data), [], fmt(checkCard(d, data)))
-    const b = card('b') // a key signature on Q and a key extra
-    const extra = b.text.how_it_plays.controls.find(c => c.input === data.rules.layout.next_ability)
-    assert.ok(extra, 'fixture b binds its extra to the next-ability key')
-    b.text.how_it_plays.controls.find(c => c.input === data.rules.layout.signature).input = data.rules.layout.fourth_key
-    extra.input = data.rules.layout.signature
-    has(b, 'S11')
+  test("T-b: a real name in short form, for the lines of a pattern only", () => {
+    const { leaks } = data.textCheck
+    assert.deepEqual(leaks('Only the toughest live through a Yamato blast.'), ['Yamato'], 'a capital in mid-sentence names a thing, in no list or in one')
+    assert.deepEqual(leaks('A rider in the Wumpus version waits.'), ['Wumpus'])
+    assert.deepEqual(leaks('Soldiers in the M.A.D. version are safe.'), ['M.A.D'])
+    assert.deepEqual(leaks('Press Q, then hold LMB: the EMP and the HUD stay on at T2, unlike AI units.'), [], 'keys, tiers and our own capitals')
+    assert.deepEqual(leaks('It waits. Then it fires.'), [], 'a sentence starts with a capital')
+    assert.deepEqual(leaks('Yamato blasts hurt.'), ['Yamato'], 'at the start a word of a real name that we never write in lower case')
+    assert.deepEqual(leaks('Battle drones hurt.'), [], '... and not one that we do')
+    assert.deepEqual(leaks('Girder Wumpus', { listsOnly: true }), [], 'names and controls are read by the lists only')
+    const a = card('a')
+    a.matchups.counterplay[1] = 'Wait for the Wumpus to pass.'
+    has(a, 'T-b')
+  })
+  test('T-b: how many of the pattern lines name a real thing (measured in December 2026), as the header says', () => {
+    // Limits and not totals: new patterns and units change the counts.
+    const lines = new Set()
+    for (const p of Object.values(data.patterns)) {
+      for (const v of p.variants) lines.add(v.summary)
+      for (const k of ['as_user', 'as_target', 'teammates', 'feedback']) for (const l of p.player_translation?.[k] || []) lines.add(l)
+      for (const l of p.counterplay || []) lines.add(l)
+    }
+    const share = [...lines].filter(l => data.textCheck.leaks(l).length).length / lines.size
+    assert.ok(share > 0.02 && share < 0.2, `${(share * 100).toFixed(1)}% of ${lines.size} lines`)
+  })
+  test('S11 controls: exactly the inputs the sheet gives, each with its seat and action', () => {
+    const L = data.rules.layout
+    const move = (k, from, to) => { const c = card(k); c.text.how_it_plays.controls.find(x => x.input === from).input = to; return c }
+    only(move('d', L.next_ability, L.signature), 'S11') // a passive signature leaves Q free, and R still comes first
+    only(move('b', L.next_ability, L.fourth_key), 'S11')
+    // fixture c: transform and dash both imply a key-bound trait; the first in order, the signature, takes Space
+    const c = card('c')
+    for (const x of c.text.how_it_plays.controls) x.input = { [L.key_bound_movement]: L.next_ability, [L.next_ability]: L.key_bound_movement }[x.input] ?? x.input
+    only(c, 'S11')
+    const b = card('b')
+    b.text.how_it_plays.controls.push({ seat: 'driver', input: L.secondary_weapon, action: 'Guided missiles' })
+    only(b, 'S11')
+    const b2 = card('b')
+    b2.text.how_it_plays.controls.reverse()
+    assert.deepEqual(checkCard(b2, data), [], 'the order of the entries is not checked')
+  })
+  test('S11: a movement ability takes Space whether it is the signature or an extra; the signature is on Q otherwise', () => {
+    // fixture c with a signature that brings no movement trait: it goes to Q, and the dash to Space
+    const c = card('c')
+    const d = withPattern('transform', { implies: [] })
+    const at = checkCard(c, d).find(p => p.path === '/text/how_it_plays/controls')
+    assert.match(at.message, /driver Q 'Willow Fold'; driver Space 'Dash'/)
   })
   test('T-b: no card text names a real game', () => {
     const a = card('a')
@@ -592,6 +770,21 @@ describe('names and text (section 11, T-a, T-b)', () => {
     const a = card('a')
     a.text.name = 'Girder-8' // 8 is not one of the Soviet numbers
     only(a, 'S11')
+  })
+  test("S11: no word of the working name in the signature's name", () => {
+    const a = card('a')
+    a.text.signature.name = a.text.signature.name.replace(/^\S+/, 'Girder')
+    a.text.how_it_plays.controls[1].action = a.text.signature.name
+    only(a, 'S11')
+  })
+  test("a locked name may have any style (S11), and the name check reads it all the same (T-a)", () => {
+    const a = card('a')
+    a.text.name = 'Quickbrick'
+    only(a, 'S11')
+    a.locks = ['name']
+    assert.deepEqual(checkCard(a, data), [], fmt(checkCard(a, data)))
+    a.text.name = 'Kirov Airship'
+    assert.deepEqual(codes(a), ['T-a', 'T-b'])
   })
   test('S11: pitch, effect and hook', () => {
     const a = card('a')
@@ -622,8 +815,8 @@ describe('names and text (section 11, T-a, T-b)', () => {
     a.text.signature.effect = N.signature_effect
     a.text.pitch = `A medium Soviet vehicle: ${N.pitch}`
     assert.deepEqual(checkCard(a, d), [], fmt(checkCard(a, d)))
-    a.text.pitch = N.pitch // the neutral sentence alone is read as the pitch too
-    assert.deepEqual(checkCard(a, d), [], fmt(checkCard(a, d)))
+    a.text.pitch = N.pitch // the opening words stay
+    only(a, 'S11', d)
     only(card('a'), 'S11', d) // the old summary is no longer what the template builds
   })
 
@@ -636,11 +829,27 @@ describe('names and text (section 11, T-a, T-b)', () => {
     const a = card('a')
     a.matchups.counterplay = [lines[1], lines[2]]
     assert.deepEqual(checkCard(a, d), [], fmt(checkCard(a, d)))
-    a.matchups.counterplay = [lines[1]] // the next passing line, shown once
-    assert.deepEqual(checkCard(a, d), [], fmt(checkCard(a, d)))
+    a.matchups.counterplay = [lines[1]] // two different lines pass, so both are shown
+    only(a, 'S11', d)
     const b = card('a')
     b.matchups.counterplay = ['Watch for the wind-up, as Company of Heroes players learn to.', lines[1]]
     assert.deepEqual(codes(b, d), ['S11', 'T-b'])
+  })
+
+  test('S11: when one passing counterplay line serves both places, the neutral sentence may stand second or be left out', () => {
+    const lines = data.patterns['fire-power-shot'].counterplay
+    const named = 'Watch for the wind-up, as Company of Heroes players learn to.'
+    const d = withPatternDoc('fire-power-shot', p => { p.counterplay = [named, lines[1]]; return p })
+    const a = card('a')
+    for (const want of [[lines[1], data.texts.neutral.counterplay], [lines[1]]]) {
+      a.matchups.counterplay = want
+      assert.deepEqual(checkCard(a, d), [], fmt(checkCard(a, d)))
+    }
+    a.matchups.counterplay = [data.texts.neutral.counterplay]
+    only(a, 'S11', d)
+    // no line passes at all: the neutral sentence, once
+    const none = withPatternDoc('fire-power-shot', p => { p.counterplay = [named, `${named} Again.`]; return p })
+    assert.deepEqual(checkCard(a, none), [], fmt(checkCard(a, none)))
   })
 
   test('T-c: userLine reads a line for one ability of a card', () => {
@@ -655,6 +864,64 @@ describe('names and text (section 11, T-a, T-b)', () => {
     assert.equal(read('You buy a fast, light unit. Slow tanks are your prey.', 'Q'), 'You buy a fast, light unit. Slow tanks are your prey.')
     assert.equal(read('You buy a unit with a trick, such as a cheap tank.', 'Q'), 'You buy a unit with a trick, such as a cheap tank.')
     assert.equal(read('You buy a T2 or T3 unit.', 'Q'), 'You buy a T2 or T3 unit.')
+    assert.equal(read('Press the key to go, or tap the key twice.', 'R'), 'Press R to go, or tap R twice.')
+    // armed and unarmed: this profile has no weapon
+    assert.equal(read('You buy a unit with no gun.', 'Q'), 'You buy a unit with no gun.')
+    assert.equal(read('You buy a unit with a modest weapon.', 'Q'), null)
+    const armed = line => userLine(data, line, { profile: { ...profile, weapons: [{}] }, key: 'Q' })
+    assert.equal(armed('You buy a unit with little or no gun.'), null)
+    assert.equal(armed('You buy a unit with this as well as a weapon.'), 'You buy a unit with this as well as a weapon.')
+  })
+
+  test("T-c: which summaries tell of a key", () => {
+    for (const s of ['Press once to prime it.', 'Tap to fire.', 'It ends, and the key then recharges.', 'Hold Q to aim.', 'On a key, shots fly back.', 'Hold a key to boost.']) assert.ok(summaryTellsOfKey(s), s)
+    for (const s of ['No key: it works by itself.', 'It fires by itself when you press on.', 'Pressing on, it slows.', 'It is a key part of the team.', '']) assert.ok(!summaryTellsOfKey(s), s)
+  })
+
+  test("T-c: a summary shows the card's key in the effect and the pitch, and gives way on an ability without a key", () => {
+    // fixture d: a passive signature; fixture a: an active one, on Q
+    const say = (id, variant, summary) => withPatternDoc(id, p => { p.variants.find(v => v.id === variant).summary = summary; return p })
+    const N = data.texts.neutral
+    const a = card('a')
+    const da = say('fire-power-shot', 'wind-up-shot', 'Hold the key to aim, and a key press fires.')
+    a.text.signature.effect = 'Hold Q to aim, and Q press fires.'
+    a.text.pitch = 'A medium Soviet vehicle: Hold Q to aim, and Q press fires.'
+    assert.deepEqual(checkCard(a, da), [], fmt(checkCard(a, da)))
+    a.text.signature.effect = 'Hold the key to aim, and a key press fires.'
+    only(a, 'S11', da)
+    const d = card('d')
+    const dd = say('passenger-sets-weapon', 'class-swap', 'Hold Q to swap the weapon.')
+    d.text.signature.effect = N.signature_effect
+    d.text.pitch = `A medium Allied vehicle: ${N.pitch}`
+    assert.deepEqual(checkCard(d, dd), [], fmt(checkCard(d, dd)))
+    // ... and with a kind on the variant that uses a key, the kind itself is wrong (T-c on the ability)
+    const kinds = withPatternDoc('passenger-sets-weapon', p => { const v = p.variants.find(x => x.id === 'class-swap'); v.summary = 'Hold Q to swap the weapon.'; v.overrides = { ...v.overrides, kinds: ['passive', 'active'] }; return p })
+    assert.deepEqual(checkCard(d, kinds).map(p => `${p.code} ${p.path}`), ['T-c /parts/signature/kind'])
+  })
+
+  test("T-c: an ability without a key first takes the lines that say 'no key'", () => {
+    const c = card('c') // rage-when-wounded is passive
+    const first = data.patterns['rage-when-wounded'].player_translation.as_user[0]
+    const d = withPatternDoc('rage-when-wounded', p => { p.player_translation.as_user = [first, 'It needs no key at all.']; return p })
+    only(c, 'S11', d)
+    const own = c.text.how_it_plays.as_user
+    c.text.how_it_plays.as_user = `${own.slice(0, own.indexOf('You play close to the edge'))}It needs no key at all.`
+    assert.deepEqual(checkCard(c, d), [], fmt(checkCard(c, d)))
+  })
+
+  test('the cut of the pitch (section 18), one case per rule', () => {
+    const cut = (body, max = 60) => cutPitch(`A big unit: ${body}`, 'A big unit:', max).slice('A big unit: '.length)
+    assert.equal(cut('It fits as it is.'), 'It fits as it is.')
+    // 48 characters are left for the body
+    assert.equal(cut('One plain sentence that runs on for much longer than it may.'), 'One plain sentence that runs on for much longer', 'no mark to go back to: at a whole word')
+    assert.equal(cut('It holds the enemy in place, and the target returns where it was.'), 'It holds the enemy in place', 'an unfinished clause goes back to the last comma')
+    assert.equal(cut('It holds the enemy in place for a short fixed time, then it lets go.'), 'It holds the enemy in place for a short fixed', 'a comma past the limit is no help')
+    assert.equal(cut('It holds the enemy in place for a fixed moment, then it lets go.'), 'It holds the enemy in place for a fixed moment', 'the clause ends right at the cut: it is whole')
+    assert.equal(cut('It holds what it hits, slowly, and the target returns to where.'), 'It holds what it hits', 'fewer than three words between two marks: on to the one before')
+    assert.equal(cut('It holds the enemy in place (a long time for a tank) and more.'), 'It holds the enemy in place', 'never an open bracket')
+    assert.equal(cut('It holds an enemy (a tank at most) and then it goes away again.'), 'It holds an enemy (a tank at most)', 'a closing bracket stays')
+    assert.equal(cut('A longer sentence that says what it does to the enemies there.'), 'A longer sentence that says what it does', 'no article, preposition or joining word at the end')
+    assert.equal(cut('Go, then wait while it charges up the big gun it carries around.'), 'Go, then wait while it charges up the big gun it', 'never below half the length')
   })
 
   test('T-c with S11: a card that keeps a line that does not fit is reported', () => {
