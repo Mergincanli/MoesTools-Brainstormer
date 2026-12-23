@@ -2962,7 +2962,7 @@
       "franchise": "Planetary Annihilation",
       "control": "commanded",
       "research_bucket": "r4",
-      "version_researched": "The live TITANS build as listed by the PA Lobby units database (version 'TITANS') in October 2026; the last numbered build archived there is 124632. Base-game units only: the Legion Expansion community mod is not used.",
+      "version_researched": "The live TITANS build as the PA Lobby units database lists it under version 'TITANS' (read on 10 and 11 November 2026). It includes the balance update of 26 July 2026 (builds 124666 and 124667), the hotfix of 21 August 2026 and the patches of 3 and 8 October 2026, the latest posts on the game's Steam news feed. PA Lobby's numbered builds stop at 124632, from before the July 2026 update, so they are not used. Base-game units only: the Legion Expansion community mod is not used.",
       "expansions": [
         {
           "id": "pa-titans",
@@ -3024,20 +3024,20 @@
           "band": "t2"
         },
         {
-          "gate": "Titan (built by an advanced fabricator)",
+          "gate": "Titan (built by an advanced fabricator or the orbital fabrication bot)",
           "band": "t3"
         }
       ],
       "cost_thresholds": {
         "currency": "metal",
-        "basis": "Units cost metal only (energy is spent while building, not as a price). Anchor: the Leveler, the advanced vehicle factory's assault tank, 800 metal, chosen to match the T2 heavy tank anchor used for Supreme Commander; thresholds at 0.5, 0.9, 1.4 and 2 times the anchor. Every T1 land, air and orbital unit falls in very low (the Ant light tank is 150); the T1 naval Narwhal (450), Barracuda (500) and Orca (600) fall in low, and the Titans (30,000) in very high.",
+        "basis": "Units cost metal only (energy is spent while building, not as a price). Anchor: the Leveler, the advanced vehicle factory's assault tank, 800 metal, chosen to match the T2 heavy tank anchor used for Supreme Commander; thresholds at 0.5, 0.9, 1.4 and 2 times the anchor. The balance update of 11 April 2022 calls the Ant, the T1 light tank (150), the game's intended main battle tank, but an anchor of 150 would put every unit from 300 metal up, every T2 unit among them, in very high, so the Leveler is kept. Every T1 land and air unit falls in very low (the Ant is 150), apart from the commander, which is never bought. T1 naval units run from very low (the Piranha at 150 and the Fabrication Ship at 200) to low (the Narwhal at 450, Barracuda 500, Barnacle 550 and Orca 600), and T1 orbital units from very low (the Astraeus and Hermes at 200 and the Avenger at 300) through medium (the ARKYD radar satellite, 800) to high (the orbital fabrication bot, 1,300). T2 units run from low (the Locusts, Slammer and Nyx at 500) to very high, and the Titans (30,000) are very high.",
         "low": 400,
         "medium": 720,
         "high": 1120,
         "very-high": 1600
       },
       "speed_reference": "Dox (the bot factory's basic infantry bot; the game has no infantry): max speed 20 in the PA Lobby units database (the game's distance units per second). Most tanks are 10, so they come out very slow.",
-      "sight_reference": "Dox: vision radius 105 in the PA Lobby database. Radar is a sensor, not sight",
+      "sight_reference": "Dox: vision radius 105 in the PA Lobby database (its sight over land, the sea surface and the air; its underwater vision is also 105). Use each unit's Vision radius, the Vision column of PA Lobby's tables. Underwater, orbital and mine vision, radar and sonar are separate layers for sensors.notes and sensor traits; radar is a sensor, not sight. A unit that sees only into orbit (the Avenger, Artemis and Solar Array) has a Vision of 0: band it from that figure, short with basis in-game, and give its orbital vision in sensors.notes.",
       "range_reference": "Dox's gun: range 75",
       "scope": "starting",
       "status": "planned",
@@ -3054,9 +3054,9 @@
           "url": "https://palobby.com/units/table/titans?version=titans",
           "title": "TITANS - Planetary Annihilation: TITANS & Legion Expansion Units Database, PA Lobby",
           "kind": "database",
-          "accessed": "2026-10-18",
+          "accessed": "2026-11-11",
           "supports": ["tier_map"],
-          "note": "Lists the Ares, Atlas, Helios and Zeus (30,000 metal each) and the Ragnarok structure (60,000) as T3. The Atlas unit page names the advanced fabrication bot among its builders (and, oddly, the orbital fabrication bot)."
+          "note": "Lists the Ares, Atlas, Helios and Zeus (30,000 metal each) and the Ragnarok structure (60,000) as T3. Their own pages' Built By boxes show that the T1 orbital fabrication bot builds all four titans and is the Helios's only builder; the advanced fabricator of each kind also builds the Ares, Atlas and Zeus (the Atlas also the Colonel), and the advanced fabricators and the Colonel build the Ragnarok. Their Unit Types boxes give the game's own Titan type."
         },
         {
           "url": "https://palobby.com/units/table/vehicles?version=titans",
@@ -3073,6 +3073,15 @@
           "accessed": "2026-10-18",
           "supports": ["speed_reference", "sight_reference", "range_reference"],
           "note": "Described as basic infantry: fast, expendable and amphibious. Build cost 45 metal, max speed 20, built at the bot factory (T1). Vision radius 105; weapon range 75."
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=386070&count=40&maxlength=0&format=json",
+          "title": "Planetary Annihilation: TITANS news feed (Community Announcements), Steam",
+          "kind": "official",
+          "accessed": "2026-11-11",
+          "supports": ["version_researched", "cost_thresholds"],
+          "note": "The developers' posts, 14 August 2021 to 8 October 2026; only the items labelled Community Announcements are theirs. The post of 26 July 2026 (builds 124666 and 124667) is the last balance update, followed by a hotfix on 21 August 2026 and bug-fix patches on 3 and 8 October 2026. The balance post of 11 April 2022 says the Ant is meant to be the game's main battle tank.",
+          "version": "Posts up to 8 October 2026"
         }
       ]
     },
@@ -3269,13 +3278,13 @@
       ],
       "cost_thresholds": {
         "currency": "minerals and vespene gas (minerals + 3 x gas)",
-        "basis": "Price = minerals + 3 x gas: a saturated base mines about 925 minerals and 325 gas a minute (about 2.85 to 1), rounded to 3. Anchor: the Siege Tank, the game's only tank, 150 minerals and 125 gas, so 525; thresholds at 0.5, 0.9, 1.4 and 2 times the anchor, rounded to the nearest 10. Morphed units (Baneling, Ravager, Lurker, Brood Lord, Archon) count the parent's price too.",
+        "basis": "Price = minerals + 3 x gas: a saturated base mines about 925 minerals and 325 gas a minute (about 2.85 to 1), rounded to 3. Anchor: the Siege Tank, the game's only tank, 150 minerals and 125 gas, so 525; thresholds at 0.5, 0.9, 1.4 and 2 times the anchor, rounded to the nearest 10. Morphed and merged units (Baneling, Ravager, Lurker, Overseer, Brood Lord, Archon) count the price of the unit or units they are made from too: the Baneling one Zergling (25 minerals, half of a two-Zergling purchase), so 125 in all; the Archon two templar, so 1,000 whichever two merge.",
         "low": 260,
         "medium": 470,
         "high": 740,
         "very-high": 1050
       },
-      "speed_reference": "Marine (Terran basic infantry): movement speed 3.15 as the wikis give it for versus mode (Faster game-speed values); keep every speed at the same game speed. Speeds and cooldowns are in Faster seconds, as Liquipedia gives them; divide Normal values by 1.4.",
+      "speed_reference": "Marine (Terran basic infantry): movement speed 3.15 as the wikis give it for versus mode (Faster game-speed values); keep every speed at the same game speed. Speeds are distances per Faster second, and cooldowns and durations are Faster seconds, as Liquipedia and the StarCraft Wiki's versus lines and ability boxes give them. To convert a figure given at Normal game speed, multiply a speed by 1.4 and divide a duration by 1.4. Never use the StarCraft Wiki's Co-op lines (the Marine's 2.25), and treat its per-second regeneration lines as Normal-scale figures.",
       "sight_reference": "Marine: sight 9.",
       "range_reference": "Marine: range 5.",
       "scope": "starting",
@@ -3316,6 +3325,237 @@
       ]
     },
     {
+      "id": "hw1",
+      "title": "Halo Wars",
+      "kind": "game",
+      "year": 2009,
+      "developer": "Ensemble Studios (Definitive Edition: 343 Industries and Behaviour Interactive)",
+      "franchise": "Halo",
+      "control": "commanded",
+      "research_bucket": "r4",
+      "version_researched": "Halo Wars: Definitive Edition, Standard skirmish and multiplayer values (not Deathmatch), as read in November 2026: figures from its game data, role words and matchups from the 2009 manual and Halopedia's building tables. From 20 December 2016 it ran on Xbox One and on Windows 10, inside Halo Wars 2's Ultimate Edition, and sold on its own, Steam included, from 20 April 2017. Its five Steam patches (21 April to 5 June 2017) list no balance change, and its game data keeps the Xbox 360 game's balance after Title Updates 2 to 4; Title Update 4 (18 December 2009) is the last balance change on record. Title Update 6, which Halopedia names, has no notes in any page read, and no page read covers the patches of the Xbox One and Windows 10 builds",
+      "factions": [
+        {
+          "id": "unsc",
+          "name": "UNSC (United Nations Space Command)"
+        },
+        {
+          "id": "covenant",
+          "name": "The Covenant",
+          "flavour_affinity": ["empire"]
+        },
+        {
+          "id": "cutter",
+          "name": "Captain Cutter (UNSC leader)",
+          "parent": "unsc"
+        },
+        {
+          "id": "forge",
+          "name": "Sergeant Forge (UNSC leader)",
+          "parent": "unsc"
+        },
+        {
+          "id": "anders",
+          "name": "Professor Anders (UNSC leader)",
+          "parent": "unsc"
+        },
+        {
+          "id": "arbiter",
+          "name": "The Arbiter (Covenant leader)",
+          "parent": "covenant"
+        },
+        {
+          "id": "brute-chieftain",
+          "name": "Brute Chieftain (Covenant leader)",
+          "parent": "covenant"
+        },
+        {
+          "id": "prophet-of-regret",
+          "name": "Prophet of Regret (Covenant leader)",
+          "parent": "covenant"
+        }
+      ],
+      "has_tiers": true,
+      "has_costs": true,
+      "tier_map": [
+        {
+          "gate": "Tech level 0",
+          "band": "t1"
+        },
+        {
+          "gate": "Tech level 1",
+          "band": "t2"
+        },
+        {
+          "gate": "Tech level 2",
+          "band": "t2"
+        },
+        {
+          "gate": "Tech level 3",
+          "band": "t2",
+          "faction": "unsc"
+        },
+        {
+          "gate": "Tech level 4",
+          "band": "t3",
+          "faction": "unsc"
+        },
+        {
+          "gate": "Tech level 3",
+          "band": "t3",
+          "faction": "covenant"
+        },
+        {
+          "gate": "Temple (Covenant leader units)",
+          "band": "t2",
+          "faction": "covenant"
+        }
+      ],
+      "cost_thresholds": {
+        "currency": "supplies",
+        "basis": "Price = supplies, the only resource a unit costs; the tech level and population room it needs are not spent. Anchor: the two main battle tanks, both with the role line Main Vehicle: the UNSC Scorpion (500) and the Covenant Wraith (350); the mean is 425. Thresholds at 0.5, 0.9, 1.4 and 2 times the anchor, rounded to the nearest 10. The Wraith is far cheaper than the Scorpion, so it falls in low and the Scorpion in medium. A super unit (ODSTs, Grizzly, Hawk) costs what its base unit costs, since the upgrade that unlocks it is bought for every unit of the type. A Covenant leader's price is the 400 paid to bring it back; the first comes free with the Temple. Leader-power prices and the Covenant leaders' running cost per second are not unit prices.",
+        "low": 210,
+        "medium": 380,
+        "high": 600,
+        "very-high": 850
+      },
+      "speed_reference": "Marines (the UNSC main infantry squad, four soldiers, trained at the Barracks). In the Definitive Edition's game data (objects.xml) each Marine has Velocity 10; the manual and Halopedia give no speeds. Ratio = the unit's Velocity / 10, both from that data. Whether the engine moves a squad at exactly this figure was not checked (Grunts have the same figure, but official text calls them slow).",
+      "sight_reference": "Marines: LOS 55 in the Definitive Edition's game data (objects.xml), how far a unit clears the fog of war; the game shows no sight figure and Halopedia gives none. Every unit read has an LOS from 55 to 80, so every sight band comes out medium.",
+      "range_reference": "The Marines' assault rifle: MaxRange 25 in its tactics file (unsc_inf_marine_01.tactics in the Definitive Edition's game data). Use the weapon in the open: the same file gives the squad in-cover copies of its weapons, reaching 60, which work only from cover or a garrisoned structure.",
+      "damage_map": {
+        "Fire": "fire",
+        "ArmorPiercing": "armour-piercing",
+        "FuelRod": "armour-piercing",
+        "BansheeFuelRod": "armour-piercing",
+        "Missile": "armour-piercing",
+        "AntiAir": "explosive",
+        "Explosive": "explosive",
+        "Grenade": "explosive",
+        "BruteShot": "explosive",
+        "Beam": "energy",
+        "AntiInfantry": "kinetic",
+        "GaussCannon": "kinetic"
+      },
+      "armour_map": {
+        "Light": "unarmoured",
+        "LightArmored": "light",
+        "CovenantLeader": "light",
+        "Medium": "medium",
+        "MediumAir": "light",
+        "Heavy": "heavy"
+      },
+      "scope": "added",
+      "added_reason": "Added by Mustafa's plan change of 24 October 2026 (docs/proposal.md, section 2.2), which names no mechanic. What it teaches: a hero soldier who takes enemy vehicles and boards friendly ones to make them stronger (the Spartan), a tank hunter that locks down into artillery (the Cobra), a mobile base that trains infantry once it deploys (the Elephant), an EMP vehicle that switches enemy vehicles off (the Gremlin), and leaders who fight on the field as heroes and pay for their powers by the second (the three Covenant leaders).",
+      "teaches_patterns": ["hijack-vehicle", "join-ally-crew", "deploy-siege-mode", "host-spawn-point", "disable-machine"],
+      "status": "planned",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Halo_Wars",
+          "title": "Halo Wars, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-11-11",
+          "supports": ["factions", "tier_map", "version_researched"],
+          "note": "Game concepts: the UNSC raise their tech level with reactors and the Covenant with Ages bought at the Temple, both also by holding Forerunner secondary reactors; losing a source lowers it. Leaders are described as sub-factions with their own units and bonuses, and the visible table pairs each of the six with its power or hero ability and unique units. The online section says Title Updates 5 and 6 followed the move to Halo Waypoint."
+        },
+        {
+          "url": "https://www.halopedia.org/Halo_Wars:_Definitive_Edition",
+          "title": "Halo Wars: Definitive Edition, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-11-11",
+          "supports": ["developer", "version_researched"],
+          "note": "Infobox and lead: a remaster of the 2009 Xbox 360 game by 343 Industries and Behaviour Interactive, with Ensemble Studios named for the original; from 20 December 2016 it ran on Xbox One and on Windows 10, inside Halo Wars 2's Ultimate Edition, and sold on its own, Steam included, from 20 April 2017."
+        },
+        {
+          "url": "https://www.halopedia.org/UNSC_Vehicle_Depot",
+          "title": "UNSC Vehicle Depot, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-11-11",
+          "supports": ["cost_thresholds", "tier_map"],
+          "note": "Halo Wars table (Type and Description copy the in-game role line and rollover text): the Scorpion is a Main Vehicle at 500 supplies, 3 population and tech 2; the depot itself needs tech 2; the Cobra and Wolverine need tech 3. Its Grizzly upgrade row says tech 3, where the game data and the John Forge/Gameplay page say 4."
+        },
+        {
+          "url": "https://www.halopedia.org/Covenant_Factory",
+          "title": "Covenant Factory, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-11-11",
+          "supports": ["cost_thresholds", "tier_map", "factions"],
+          "note": "Halo Wars table: the Wraith is a Main Vehicle at 350 supplies, 3 population and tech 1; the Ghost is built for the Arbiter and the Prophet, the Brute Chopper for the Brute Chieftain; the Locust needs tech 2. Its Chopper price (100) differs from the game data (200)."
+        },
+        {
+          "url": "https://www.halopedia.org/Covenant_Temple",
+          "title": "Covenant Temple, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-11-11",
+          "supports": ["tier_map", "factions"],
+          "note": "Halo Wars: building the Temple sets the Covenant tech level to 1 and its two Age upgrades raise it further; with the Temple gone the level falls to 0. Only one Temple at a time. The leader unit appears when it is built, one at a time and outside the population count, and costs 400 to bring back."
+        },
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-11-11",
+          "supports": ["tier_map", "factions", "sight_reference"],
+          "note": "Halopedia's copy of Microsoft's own PDF (its page https://www.halopedia.org/Halo_Wars_manual names the download.microsoft.com original). Each unit entry gives its building and required tech level; reactors give up to four tech levels and the Temple up to three; each UNSC leader brings a power, a special unit and a super upgrade, while each Covenant leader is a unit on the field with a power, special units and its own upgrades; enemies show only near your own units and buildings (PDF pages 6 to 23)."
+        },
+        {
+          "url": "https://www.halopedia.org/Halo_Wars_Title_Updates",
+          "title": "Halo Wars Title Updates, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-11-11",
+          "supports": ["version_researched"],
+          "note": "Patch notes of Title Updates 2 (12 May 2009), 3 (17 July 2009), 4 (18 December 2009, the last balance changes on record, among them a second reactor needed for the Gremlin and a stronger Scarab) and 5 (23 March 2011, theater and server fixes only)."
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=459220&count=100&maxlength=0&format=json",
+          "title": "Halo Wars: Definitive Edition news feed, Steam",
+          "kind": "official",
+          "accessed": "2026-11-11",
+          "supports": ["version_researched"],
+          "note": "The feed of Steam app 459220. The five patch posts by 343 Industries (21 April to 5 June 2017) list technical fixes and new options only, with no balance change; Valve's post of 20 April 2017 marks the Steam release."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml",
+          "title": "objects.xml, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-11-11",
+          "supports": ["speed_reference", "sight_reference", "armour_map"],
+          "note": "One entry per unit body. Marine: Velocity 10, LOS 55, DamageType Light. The DamageType of each unit is its armour category: Light for Marines, ODSTs, Grunts, Jackals, Brutes, Suicide Grunts and the Engineer; LightArmored for Flamethrowers, the Cyclops and Hunters; CovenantLeader for the Arbiter and the Brute Chieftain; Medium for the Warthog, Gremlin, Cobra, Wolverine and Brute Chopper; MediumAir for the Hornet, Hawk, Vulture, Banshee and Vampire; Heavy for the Scorpion, Grizzly, Elephant and Scarab; Shielded for the Spartan, Elite Honor Guard, Prophet of Regret, Wraith, Ghost and Locust."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/unsc_inf_marine_01.tactics.xml",
+          "title": "unsc_inf_marine_01.tactics, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-11-11",
+          "supports": ["range_reference", "damage_map"],
+          "note": "The Marines' weapons: the assault rifle (WeaponType SmallArms) reaches 25 in the open and 60 in its in-cover copy; the grenade special reaches 35 and the rocket upgrade 50 (WeaponType Grenade)."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml",
+          "title": "weapontypes.xml, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-11-11",
+          "supports": ["damage_map", "armour_map"],
+          "note": "The damage table: seventeen weapon types, each with a multiplier against every target category (Light, LightInCover, LightArmored, CovenantLeader, Medium, MediumAir, Heavy, Building, Shielded, Flood). For example AntiAir is tripled against MediumAir, ArmorPiercing tripled against Medium and Heavy, Fire tripled against Light and harmless to MediumAir, Beam doubled against Building and Shielded, and SmallArms cut well below full against Heavy."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/squads.xml",
+          "title": "squads.xml, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-11-11",
+          "supports": ["cost_thresholds", "tier_map"],
+          "note": "One entry per purchase, with its price in Supplies and the tech level it needs as a Power cost: Scorpion 500 at tech 2, Wraith 350 at tech 1, Vulture 900 at tech 4, Scarab 3,000 at tech 3, Marines 100 at none (four soldiers)."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/techs_update.xml",
+          "title": "techs_update.xml, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-11-11",
+          "supports": ["version_researched"],
+          "note": "The update archive's balance techs, which match Title Updates 2 to 4: Anders' upgrade costs, the Prophet's speed, Vampire upgrades, the Warthog's build time, turrets, the Elephant's health, one more tech level for the Gremlin, the Scarab's boost."
+        }
+      ]
+    },
+    {
       "id": "hw2",
       "title": "Halo Wars 2",
       "kind": "game",
@@ -3324,7 +3564,7 @@
       "franchise": "Halo",
       "control": "commanded",
       "research_bucket": "r4",
-      "version_researched": "The final balance update of 13 August 2020 (Season 15; 343 Industries announced in February 2021 that no further balance patches would follow), standard skirmish and multiplayer values (not Blitz), as given by Halopedia in October 2026. Tech 1 is mapped t1 on the assumption that the UNSC, like the Banished, starts a match with HQ tech 1; no source found says so for the UNSC, and if it starts at tech 0, its tech 1 units are t2",
+      "version_researched": "The final balance state: Season 15's patch of 13 August 2020 and its follow-up of 4 September 2020, which retuned only Kinsano's Hellcharge leader power (in February 2021 343 Industries said it was planning no more, though it would not rule them out). Standard skirmish and multiplayer values (not Blitz), as Halopedia gives them in October and November 2026; its building tables are not tied to one patch, so each price is checked against the patch notes on its Season pages, newest first. Tech 0 and tech 1 are both t1: the official patch notes treat both as tier 1 (the notes of 7 July 2017, Season 4, want Jerome's Mantis beatable at tier 1 by scout vehicles or by core infantry with upgrades, units of tech 0 and 1, and compare the heroes, all tech 1, at tier 1) and name the tech-2 vehicles tier 2 and the tech-3 tanks tier 3 (Season 6); the notes of 29 June 2017 also count the tech-2 Kodiak among the tier 3 vehicles, the one exception found. Whether a match starts at tech 0 or tech 1 is disputed (the Banished outpost page says it opens with a Stronghold, while both base tables sell the first HQ upgrade for 400 power from tech 0); no band depends on it.",
       "expansions": [
         {
           "id": "hw2-awakening-the-nightmare",
@@ -3370,14 +3610,14 @@
       ],
       "cost_thresholds": {
         "currency": "supplies and power (supplies + power)",
-        "basis": "Price = supplies + power, counted at par: no source gives income rates, and units are paid mostly in supplies while power mostly buys tech and upgrades. Anchor: the two main battle tanks, the UNSC Scorpion (550 supplies, 90 power) and the Banished Wraith (550 supplies, 75 power), about 630 (the mean is 632.5); thresholds at 0.5, 0.9, 1.4 and 2 times the anchor, rounded to the nearest 10. Leader-power and Blitz card prices are not unit prices.",
+        "basis": "Price = supplies + power, counted at par: no source gives supply income rates (the patch notes give only the power income of the map's Energy Capture Points), and units are paid mostly in supplies while power mostly buys tech and upgrades. Anchor: the two main battle tanks, the UNSC Scorpion (550 supplies, 90 power) and the Banished Wraith (550 supplies, 75 power); their mean of 632.5 is rounded to 630, and the thresholds are 0.5, 0.9, 1.4 and 2 times 630, rounded to the nearest 10. The Wraith's price is in doubt: the Foundry table and the Wraith's own page give 550 + 75, but the last change in the patch notes (20 March 2017) set 525 + 70, which would give thresholds of 310, 560, 870 and 1,240; a unit priced where the two sets differ gets an uncertain entry at cost_band. Leader-power and Blitz card prices are not unit prices.",
         "low": 320,
         "medium": 570,
         "high": 880,
         "very-high": 1260
       },
-      "speed_reference": "Marines (the UNSC core infantry squad trained at the Firebase). No source found gives movement speeds as numbers, so speed bands come from the in-game descriptions ('very fast moving', 'slow moving') and patch notes, at lower confidence.",
-      "sight_reference": "None: no source found gives sight figures (the patch notes give only some changes in per cent), so every sight band is a medium proposal",
+      "speed_reference": "Marines (the UNSC core infantry squad trained at the Firebase). No source gives the Marines' speed as a number, so no unit has speed_raw; the patch notes give only a few other units' speeds on the game's own scale (see the registry note). The game's speed words are read as bands: a speed word in the unit's in-game description sets the band of the same name, so Very fast moving gives very-fast; Fast moving or Fast movement speed gives fast; Slow moving, Slow speed, Slow movement speed or Slow and Tough gives slow. A unit with no speed word is judged against units with words and the patch-note figures, with an uncertain entry at mobility/speed; where two copies of a description give different words, take the band nearer medium and mark that entry sources_disagree.",
+      "sight_reference": "None: no source gives the Marines' line of sight, so every sight band is a medium proposal. The patch of 2 April 2018 (Season 10) set each detector's detection range to its base line of sight on flat ground and gives them on the game's own scale: Engineer and Nightingale 65, Elite Rangers 70, Chopper, Reaver and Wolverine 75, Ghost and Jackrabbit 80, Sniper 90. Later notes change sight only in per cent. High ground raises sight but not detection. sensors.notes may compare these units in words.",
       "range_reference": "None: no source found gives weapon reach as a number",
       "scope": "starting",
       "status": "planned",
@@ -3386,17 +3626,17 @@
           "url": "https://www.halopedia.org/Firebase",
           "title": "Firebase, Halopedia",
           "kind": "wiki",
-          "accessed": "2026-10-18",
+          "accessed": "2026-11-11",
           "supports": ["tier_map", "speed_reference", "sight_reference", "range_reference"],
-          "note": "Halo Wars 2 section: the base upgrades Combat Station, Command Center and Headquarters (400, 1,000 and 1,500 power) unlock HQ tech 1, 2 and 3. It does not say whether a match starts with the Combat Station already built, so the UNSC start at tech 1 is an assumption (see version_researched). Marines are the core infantry trained at the base for 150 supplies at tech 0. Its unit tables give no sight or weapon range."
+          "note": "Halo Wars 2 section: the base upgrades Combat Station, Command Center and Headquarters (400, 1,000 and 1,500 power) unlock HQ tech 1, 2 and 3. The table sells the Combat Station from tech 0, and the page does not say whether a match starts with it built; the start is disputed and no band depends on it (see version_researched). Marines are the core infantry trained at the base for 150 supplies at tech 0. Its unit tables give no sight or weapon range."
         },
         {
           "url": "https://www.halopedia.org/Banished_outpost",
           "title": "Banished outpost, Halopedia",
           "kind": "wiki",
-          "accessed": "2026-10-18",
+          "accessed": "2026-11-11",
           "supports": ["tier_map"],
-          "note": "The Banished equivalents are Stronghold (HQ tech 1), Citadel (tech 2) and Fortress (tech 3); the page says a match starts with a Stronghold, so tech 1 is available from the start."
+          "note": "The Banished equivalents are Stronghold (HQ tech 1), Citadel (tech 2) and Fortress (tech 3). The page says a match opens with a Stronghold, but its own table sells the Stronghold as a 400-power upgrade from tech 0 and its Phoenix log has the Outpost upgraded into one, so the start level is disputed (see version_researched)."
         },
         {
           "url": "https://www.halopedia.org/UNSC_Garage",
@@ -3421,6 +3661,59 @@
           "accessed": "2026-10-18",
           "supports": ["factions"],
           "note": "A co-op wave mode added by Awakening the Nightmare; each wave is drawn from one AI side (UNSC, Banished, Flood or Forerunner Sentinels). Flood waves mix infected infantry, vehicles and aircraft with forms of their own: Pod Infectors hunt infantry, Infesters vehicles and Seeder Infectors aircraft, Spawners come with the big waves, and an Abomination is the boss. The Abomination page adds that Flood units are enemy-only, met in this mode and the expansion's campaign. Flood units have no tech level or price, so band them by judgement against similar UNSC or Banished units and mark them atypical. The Sentinel waves (three Sentinel types) are not added as a side."
+        },
+        {
+          "url": "https://www.halopedia.org/Season_15_(Halo_Wars_2)",
+          "title": "Season 15 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-11-11",
+          "supports": ["version_researched"],
+          "version": "Patches of 13 August and 4 September 2020",
+          "note": "Copies and cites the official Halo Waypoint forum posts for the game's last two patches: 13 August 2020, and 4 September 2020, which retuned only Kinsano's Hellcharge leader power."
+        },
+        {
+          "url": "https://www.halowaypoint.com/news/lovely-letters",
+          "title": "Lovely Letters, Halo Waypoint",
+          "kind": "official",
+          "accessed": "2026-11-11",
+          "supports": ["version_researched"],
+          "note": "343 Industries' community update of February 2021. Its Halo Wars 2 part says the studio has no current plans for more Halo Wars 2 work, balance patches included, without ruling it out for good, and dates the latest balance patch to the August before."
+        },
+        {
+          "url": "https://www.halopedia.org/Season_4_(Halo_Wars_2)",
+          "title": "Season 4 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-11-11",
+          "supports": ["tier_map"],
+          "version": "Patches of 29 June and 7 July 2017",
+          "note": "Copies and cites the official patch notes. The 7 July notes want Jerome's Mantis beatable at tier 1 by scout vehicles or by core infantry with upgrades (tech 0 and 1 in the tables) and compare the heroes, all tech 1, at tier 1; the 29 June notes count the Colossus, Grizzly and Kodiak as the tier 3 UNSC vehicles, though the Garage table puts the Kodiak at tech 2."
+        },
+        {
+          "url": "https://www.halopedia.org/Season_6_(Halo_Wars_2)",
+          "title": "Season 6 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-11-11",
+          "supports": ["tier_map", "cost_thresholds"],
+          "version": "Patch of 17 August 2017",
+          "note": "Copies and cites the official patch notes. They name the Warthog, Flame Warthog, Mantis and Marauder (tech 2) as tier 2 vehicles and Medium units, and the Scorpion, Wraith, Colossus and Grizzly (tech 3) as tier 3 vehicles and Heavy units, and cut the power income of the map's Energy Capture Points from 2 to 1.5 a second."
+        },
+        {
+          "url": "https://www.halopedia.org/Season_1_(Halo_Wars_2)",
+          "title": "Season 1 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-11-11",
+          "supports": ["cost_thresholds"],
+          "version": "Patch of 20 March 2017",
+          "note": "Copies and cites the official patch notes of 20 March 2017, the last that change the Wraith's price: 525 + 70, up from 550 + 40; no later Season page prices it, and the Foundry table's 550 + 75 matches no listed change."
+        },
+        {
+          "url": "https://www.halopedia.org/Season_10_(Halo_Wars_2)",
+          "title": "Season 10 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-11-11",
+          "supports": ["speed_reference", "sight_reference", "cost_thresholds"],
+          "version": "Patches of 2 April and 14 May 2018",
+          "note": "Copies and cites the official patch notes. The 2 April notes set every detector's detection range to its base line of sight on flat ground, with nine units' figures, and give the Banshee's speed of 20.5 as a yardstick; the 14 May notes cut the Scorpion's price from 600 + 90 to 550 + 90."
         }
       ]
     },
@@ -4294,7 +4587,7 @@
       "franchise": "BattleTech",
       "control": "both",
       "research_bucket": "r4",
-      "version_researched": "Standard 'Mech designs as the BattleTechWiki (Sarna) describes them from the tabletop Technical Readouts, with MechWarrior Online and MechWarrior 5: Clans (2024) for how they play when piloted; archetypes by weight class, October 2026",
+      "version_researched": "MechWarrior 5: Clans (2024; patch of 10 February 2026, with the Ghost Bear: Flash Storm and Wolves of Tukayyid DLCs and the free updates, Trials of War included) and MechWarrior Online (patch of 20 October 2026) for how 'Mechs play when piloted; standard 'Mech designs as the BattleTechWiki (Sarna) describes them from the tabletop Technical Readouts for what each carries, its armour, weight class, speed and weapon ranges; archetypes by weight class, November 2026",
       "factions": [
         {
           "id": "inner-sphere",
@@ -4337,9 +4630,9 @@
       ],
       "has_tiers": false,
       "has_costs": false,
-      "speed_reference": "Centurion CN9-A, a standard 50-ton medium BattleMech (the games have no playable infantry, and mediums are the workhorse class): top speed 64.8 km/h, cruising 43.2 km/h in the BattleTechWiki. Compare top speeds; MechWarrior Online and MechWarrior 5 speeds differ slightly with engine rating",
+      "speed_reference": "Centurion CN9-A, a standard 50-ton medium BattleMech (the games have no playable infantry, and mediums are the workhorse class): 4/6 movement, top speed 64.8 km/h and cruising 43.2 km/h in the Weapons and Equipment section of its BattleTechWiki page; MechWarrior Online moves a 50-ton 'Mech with the CN9-A's stock 200-rated engine at the same 64.8 km/h. Compare top speeds: the running speed without MASC, triple-strength myomer or a supercharger, as the BattleTechWiki infobox's Speed field gives it. Tabletop speeds are whole multiples of 10.8 km/h (running MP times 10.8), but some infoboxes cut the figure to whole km/h (the Centurion's says 64, the Jenner's 118): divide the nearest multiple of 10.8 (64.8, 118.8), since 64 against 64.8 rounds to 0.99, which is slow. The piloted games' own speeds can differ (Timber Wolf: 86.4 km/h on the tabletop, 81 in MechWarrior 5: Clans); use the tabletop figure",
       "sight_reference": "None: in the MechWarrior games the pilot sees the battlefield directly, and the BattleTechWiki gives no sight distances, so every sight band is a medium proposal",
-      "range_reference": "Centurion CN9-A's Autocannon/10: long range 15 hexes on the tabletop (BattleTechWiki). Compare other weapons' tabletop long range, as the speeds also come from the BattleTechWiki",
+      "range_reference": "Centurion CN9-A's Autocannon/10: long range 15 hexes on the tabletop (the Long Range field of its BattleTechWiki infobox, 11-15). Compare the top of other weapons' Long Range field, as the speeds also come from the BattleTechWiki; the Extreme Range field that the Autocannon/10's infobox also shows (16-20) is not used",
       "damage_map": {
         "Energy": "energy",
         "Ballistic": "kinetic",
@@ -4394,6 +4687,30 @@
           "accessed": "2026-10-19",
           "supports": ["range_reference"],
           "note": "Tabletop ranges in hexes: short 1-5, medium 6-10, long 11-15, with no minimum range."
+        },
+        {
+          "url": "https://mwo.fandom.com/wiki/Centurion_CN9-A",
+          "title": "Centurion CN9-A, MechWarrior Online Wiki",
+          "kind": "wiki",
+          "accessed": "2026-11-11",
+          "supports": ["speed_reference"],
+          "note": "The stock CN9-A in MechWarrior Online: 50 tons and a standard engine rated 200, moving at 64.8 km/h, the BattleTechWiki's top speed; the infobox also says how far the torso and arms twist. Page last edited in 2014."
+        },
+        {
+          "url": "https://www.sarna.net/wiki/Template:InfoBoxBattleMech",
+          "title": "Template:InfoBoxBattleMech, BattleTechWiki",
+          "kind": "wiki",
+          "accessed": "2026-11-11",
+          "supports": ["armour_map", "speed_reference"],
+          "note": "The infobox fills in the weight class from the mass (Ultralight below 20 tons, then Light, Medium, Heavy, Assault and Superheavy) and has no role field. Its Speed field is the running speed without MASC, triple-strength myomer or a supercharger, which have fields of their own; some 'Mech pages cut that figure to whole km/h and others keep the decimal."
+        },
+        {
+          "url": "https://mwomercs.com/legends/Onyx",
+          "title": "Centurion CN9-ON(LGD) Legendary 'Mech, MechWarrior Online official site",
+          "kind": "official",
+          "accessed": "2026-11-11",
+          "supports": ["speed_reference"],
+          "note": "MechWarrior Online's own spec block for a 50-ton Centurion variant with a 200-rated engine (an XL one) lists 64.8 km/h as its top speed, the CN9-A's figure on the BattleTechWiki; the page has no role line."
         }
       ]
     }

@@ -1,7 +1,8 @@
-# Batch R4: the prep, parked before the fill
+# Batch R4: the prep
 
 ## TL;DR
 
+- **R4 is running since 23 December 2026, 21:01** ("continue with R4 full steam ahead"). The editors' notes, the registry edits and Mustafa's answers are in the notes file and in `data/games.json`. The unit list with his answers is [`units.json`](units.json). The points below tell how it stood while it was parked.
 - **Parked on 12 November 2026.** The prep ran on 11 November 2026, on Mustafa's word. That evening he stopped R4 before the fill, and on 12 November he moved a first generator ahead of it ([proposal, section 2.2](../../../docs/proposal.md#22-the-research-run)). R4 starts from this record, when he says so.
 - **The unit list is ready:** 85 units. StarCraft II 49 (every Legacy of the Void multiplayer unit except the three workers, no trim), and 9 each for Halo Wars, Halo Wars 2, Planetary Annihilation: TITANS and MechWarrior/BattleTech. 21 candidates were cut, each with a reason.
 - **The Hellion and the Hellbat are one unit** by the field rules as written (the modes rule), so StarCraft II has 49 units, not 50.
@@ -18,6 +19,7 @@
   - `verdicts`: a skeptic's check of every claim in the notes, each marked as holding or not, with a correction where it does not, plus the points the notes missed (`missing`);
   - `candidates`: the candidate units, each with what it teaches, its pattern ids, its pages and a line on how it would play.
 - `editors.json`: one editor per game, from [`research/workflows/notes-and-trim.js`](../../workflows/notes-and-trim.js). Each applied the skeptic's corrections and returned the final texts for the notes file (`role_lines`, `game_wide`, `research_notes`), the lines of the notes file that those texts replace (`remove_from_existing`), exact edits of the game's registry entry (`registry_edits`), questions for Mustafa (`open_questions`) and what it changed against the draft (`changes`).
+- `units.json`: the 85 units that the fill uses: the judge's list with Mustafa's answers of 23 December 2026 (two units swapped, eleven ids moved to their leader).
 - `trim.json`: the one judge's unit list for the batch: `keep` (each with a one-line brief for its researcher), `cut` (each with its reason), `coverage`, and `new_patterns` (27 mechanics in the kept units that no pattern id covers yet).
 - `integrate-notes.mjs`: the script that puts the editors' texts into the notes file and their edits into the registry (section 7). It was tried without writing, never run for real.
 - [`../tool-problems.md`](../tool-problems.md): the tool problems the agents reported, apart from their hesitations.
@@ -219,3 +221,11 @@ He numbered them 1 to 9: first the Liquipedia decision of section 3, then the ei
 9. **The Master Unit List (MW-3): B, with an agent** of the smaller model family as the reader.
    - The site refused automated reading on 11 November, and an agent is automated reading too. So it asks once, in the plain way. If the site still refuses, nobody works around it: Mustafa looks up the roles of the nine 'Mechs himself, or A holds (no Master Unit List, an uncertain entry at the main role).
    - The sources rule wants the page the coder read. So the reader saves the page's text in the page cache, and the coder reads it there before citing it.
+
+## 9. Put in on 23 December 2026
+
+- **The editors' texts and their 30 registry edits,** with `integrate-notes.mjs`.
+- **Answers 3 to 9** in the notes file: the leaders as subfactions, no orbital units, six seats on OmniMechs with handholds, the Leveler as the anchor for now, fast light 'Mechs by the rules as written, and one more plain try at the Master Unit List.
+- **Halo Wars 2's sixteen leaders are not in the registry yet.** No record of the prep lists all sixteen with their side. The thread that codes the game reads them on Halopedia and writes them in before its first unit. `units.json` uses the ids cutter, kinsano, johnson, colony and yapyap.
+- **Two threads run the fill side by side** (Mustafa, 23 December 2026): one takes StarCraft II, the other the four other games.
+- **Token estimate for the new set-up:** about 100 to 135 million for the 85 units, the same as before: more agents, and a larger part of the work on the smaller model family. Measured again after the first StarCraft II race.
