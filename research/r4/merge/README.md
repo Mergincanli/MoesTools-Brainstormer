@@ -38,3 +38,7 @@ The Phoenix also gains the Empire flavour, which follows from its new role and i
 - `allow-building-targets` (the Baneling's switch): it only changes what the unit picks by itself, and a player picks their own targets. The fit note stays.
 
 **Left as coded, with its uncertain entry:** the families for living ammunition (acid, spines, glaives, spores), the Ghost's rifle (small arms), the Thor's cannon, the Viking's gatling, the mounts (proposals), the Archon as a floating walker, the Medivac as support first, the Adept's speed without a figure, and the Force Field's wait. The rule questions behind them go to the report.
+
+## Part 1, second half: the 36 other units
+
+The second half of the batch was filled on a branch of its own and joined here with a merge commit. Its final files ([merge-todo-b.md](../fill/merge-todo-b.md) names them) are joined in `data/units/hw1.json`, `hw2.json`, `pa.json` and `mechwarrior.json`, nine units each, unchanged. What was settled on them after that, and which of the eighteen proposed patterns were made, is in [README-b.md](README-b.md).

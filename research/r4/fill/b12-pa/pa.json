@@ -1,0 +1,512 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "pa",
+  "units": [
+    {
+      "id": "pa.shared.bluehawk",
+      "game": "pa",
+      "faction": "shared",
+      "name": "Bluehawk",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Advanced Bot Factory",
+        "basis": "Built at the Advanced Bot Factory, the game's second tech tier."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 700,
+        "basis": "Priced a little under the Leveler, the cost anchor, so it sits just below the medium threshold."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "very-slow",
+        "speed_raw": 0.6,
+        "notes": "Walks at about three fifths of the Dox's pace, a little quicker than the Leveler and the Ant tank. Handling is the default for many legs."
+      },
+      "body": {
+        "plan": "launcher-rack",
+        "size": "medium",
+        "notes": "A robot that stands on four limbs, two long front ones and shorter hind ones, with a large box launcher on top. It stands clearly over a Dox, and its blueprint gives it a smaller footprint radius than the Leveler."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["flat-pool"],
+        "notes": "Step 4 of the armour-class order: a walking robot bigger than a soldier counts as a light walker. Its health is many times a Dox's and well under the Leveler's."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as the Dox and has no underwater vision. Its missiles fly well past what it can see itself."
+      },
+      "armament": [
+        {
+          "name": "Bluehawk Tactical Missile",
+          "slot": "primary",
+          "family": "guided-missiles",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "lock-on",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": [],
+          "summary": "Two homing launchers that answer the same attack order. The main one hits units, buildings and surface ships, picks defences first and commanders next, and is flagged to pass through shields, though no unit read carries one. The second fires only at objects in orbit, with a heavier and faster missile that reaches further but reloads more slowly. Neither has a blast radius, and neither can touch aircraft."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A robot with no crew in the game."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Leaves a wreck holding half its metal price, which builders can reclaim."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Fires from beyond its own view, about a third further than the Leveler's gun."
+        },
+        {
+          "ref": "weapon:guided-missiles",
+          "why": "The missiles home in and go for defences and commanders ahead of other targets."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Each missile hits hard; the official line stresses its heavy damage."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "It has a lot of health for a missile carrier, so it can stand near the front."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "Walks far slower than the basic infantry bot, so it cannot easily get away."
+        },
+        {
+          "ref": "sight:medium",
+          "why": "Its missiles reach further than it sees, so it needs a teammate's eyes to use that reach."
+        },
+        {
+          "ref": "weapon:guided-missiles",
+          "why": "One missile at a time on a single target, with a few seconds between shots and no blast."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "None of its launchers reaches aircraft."
+        },
+        {
+          "ref": "armour-model:interceptor",
+          "why": "Anti-missile fire knocks its ground missiles out of the air before they land."
+        },
+        {
+          "ref": "unit:pa.shared.gil-e",
+          "why": "Anti-missile fire knocks its ground missiles out of the air; the Gil-E sniper bot does this and also outranges it."
+        },
+        {
+          "ref": "cost:<=low",
+          "why": "A crowd of cheap units outlasts single missiles that have no blast."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "Base defences are its first pick, and it fires at them from a long way off."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "It reaches further than a battle tank's gun and walks a little faster than the Leveler, so it can chip at tanks from outside their reach."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "sight:long",
+          "why": "A far-seeing teammate spots targets for missiles that outreach its own view."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "An anti-air escort covers the aircraft it cannot shoot at."
+        }
+      ],
+      "memorable": "A walking missile box that hunts the enemy's defences from off the screen and can even reach up into orbit.",
+      "as_player": "Walk slowly behind your front line and lock homing missiles onto targets far past your own view, which a teammate's eyes make much easier. You cannot touch anything that flies, so keep an anti-air friend close.",
+      "sources": [
+        {
+          "url": "https://palobby.com/units/unit/bot_tactical_missile?version=titans",
+          "title": "Bluehawk - Planetary Annihilation: TITANS units database, PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "supports": ["tier", "cost_band", "mobility/speed", "armour", "sensors", "armament", "roles", "strengths"],
+          "note": "The italic line under the name copies the in-game description. The page still lists the third launcher that the patch of 15 November 2026 removed.",
+          "version": "TITANS, live page read in December 2026"
+        },
+        {
+          "url": "https://palobby.com/units/json/bot_tactical_missile_ammo?version=titans",
+          "title": "bot_tactical_missile_ammo blueprint, PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "supports": ["armament/0"],
+          "note": "Sets no splash for the ground missile and lets it ignore shields."
+        },
+        {
+          "url": "https://palobby.com/units/json/bot_tactical_missile_tool_antidrop?version=titans",
+          "title": "bot_tactical_missile_tool_antidrop blueprint, PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "supports": ["armament", "countered_by"],
+          "note": "The third launcher fired only at Unit Cannon deployments, so losing it takes nothing off what the Bluehawk can attack."
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=386070&count=40&maxlength=0&format=json",
+          "title": "Planetary Annihilation: TITANS news feed (Community Announcements), Steam",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "supports": ["armament", "cost_band", "armour", "on_death", "roles", "strengths", "countered_by"],
+          "note": "Posts of 15 November 2026 (third launcher removed), 16 March 2026 (shorter reach, meant as a skirmisher), 4 July 2025 (split launcher), 26 June 2025 (more health, lower price, equal wrecks).",
+          "version": "Posts up to 17 December 2026"
+        },
+        {
+          "url": "https://planetaryannihilation.fandom.com/wiki/Bluehawk",
+          "title": "Bluehawk, Planetary Annihilation Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["mobility/base", "body/plan"],
+          "note": "Its picture shows long front limbs planted on the ground, a hind leg behind them and a box launcher on top. Its figures predate the current build and are not used."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament",
+          "note": "PA Lobby still lists a third launcher against air and orbit that targets Unit Cannon deployments; the developers' post of 15 November 2026 says the drop-pod weapon was removed, so it is left off.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/primary",
+          "note": "The blueprint puts defences first among its targets, which could read as siege. It is kept out because ordinary buildings rank below mobile units and the developers describe it as a skirmisher, so the generalist step gives assault."
+        },
+        {
+          "path": "mobility/base",
+          "note": "No page says how many legs it has. The wiki page's picture shows two front limbs planted on the ground and a hind leg behind them, with the second hind leg mostly hidden; File:Bluehawk.png on the same wiki, seen from above, fits that."
+        },
+        {
+          "path": "body/plan",
+          "note": "Judged from the wiki's picture; a body carried between several legs (spider frame) would also describe it."
+        },
+        {
+          "path": "body/size",
+          "note": "No page names a size class; judged from the blueprint's footprint against the Dox and the Leveler."
+        },
+        {
+          "path": "counters",
+          "note": "Both entries are reasoned from reach, speed and target priorities; a developer post of June 2025 says it was long used mainly against vehicles and orbital units."
+        },
+        {
+          "path": "countered_by",
+          "note": "The interceptor and Gil-E entries rest on the Gil-E's anti-missile list on PA Lobby (https://palobby.com/units/unit/bot_sniper?version=titans); the cheap-crowd entry is reasoned from its single-target missiles. A June 2025 post says Gil-Es fully countered it before its health was raised."
+        },
+        {
+          "path": "combos",
+          "note": "Both pairings are reasoned from its sight gap and lack of anti-air."
+        },
+        {
+          "path": "weaknesses",
+          "note": "Reasoned from its speed, sight and missile figures."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "armament/0/can_target",
+          "used": "infantry, ground vehicles, structures, naval",
+          "wanted": "an orbital target kind",
+          "note": "The second launcher reaches only units in orbit, which no target type covers."
+        },
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "skirmisher",
+          "note": "The developers want it to open and force fights from middle distance (post of 16 March 2026) and cut its reach so that it kites less. Assault is the closest role, but it describes leading a push and soaking damage."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:legs-multi allowed.speed-bands very-slow",
+          "note": "It walks on four limbs at about three fifths of the Dox's pace, and our many-legs type starts at slow. The Dox is unusually fast for a reference unit, so most of this game's tanks and heavier bots come out very slow too."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b12"
+    },
+    {
+      "id": "pa.shared.gil-e",
+      "game": "pa",
+      "faction": "shared",
+      "name": "Gil-E",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "marksman",
+        "secondary": ["scout"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Advanced Bot Factory",
+        "basis": "Built at the Advanced Bot Factory, the game's second tech tier."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 800,
+        "basis": "Costs the same as the Leveler, the cost anchor."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "very-slow",
+        "speed_raw": 0.6,
+        "notes": "Walks at about three fifths of the Dox's pace, a little quicker than the Leveler and the Ant tank. A March 2026 patch made it speed up and turn more sluggishly. Handling is the default for two legs."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "medium",
+        "notes": "A two-legged robot with a head, a torso and two arms: one ends in a hand, the other carries a very long rifle. Its legs bend backwards. It is wider than a Dox and has a smaller footprint radius than the Leveler."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["interceptor"],
+        "notes": "Step 4 of the armour-class order: a walking robot bigger than a soldier counts as a light walker, yet it has very little health, only a few times a Dox's. A second beam shoots down tactical missiles from the Bluehawk, Hornet, Catapult and Stingray on its own, then needs a few seconds before it can fire again, so several at once get through."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about twice as far as the Dox, as far as its gun reaches, and has no underwater vision."
+      },
+      "armament": [
+        {
+          "name": "Gil-E sniper gun",
+          "slot": "primary",
+          "family": "sniper",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "naval"],
+          "traits": ["anti-air"],
+          "summary": "A single heavy, very fast slug with a long wait of several seconds between shots, hitting one target with no blast. It reaches ground units, surface ships and aircraft from very far off, and it picks tactical, heavy and missile-defence aircraft first."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A robot with no crew in the game."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Leaves a wreck holding half its metal price, which builders can reclaim."
+      },
+      "strengths": [
+        {
+          "ref": "range:long",
+          "why": "Its gun reaches further than a battle tank's and as far as it can see."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "One heavy shot removes most bots outright."
+        },
+        {
+          "ref": "sight:long",
+          "why": "Sees about twice as far as the basic bot, which helps the whole team."
+        },
+        {
+          "ref": "armour-model:interceptor",
+          "why": "Its second beam destroys incoming tactical missiles."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "The same gun also shoots down aircraft."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Very little health for its kind, a small fraction of the Bluehawk's, so a few hits end it."
+        },
+        {
+          "ref": "speed:very-slow",
+          "why": "Walks far slower than the basic bot and speeds up slowly, so it cannot escape a charge."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "One target at a time with a long wait, so crowds get past it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "speed:>=fast",
+          "why": "Fast raiders cross its reach and finish it, since its health is very low."
+        },
+        {
+          "ref": "cost:<=low",
+          "why": "Many cheap units soak up its slow single shots."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "Its gun reaches fliers, and the developers name it among the chief answers to the Hornet bomber."
+        },
+        {
+          "ref": "unit:pa.shared.hornet",
+          "why": "Its gun reaches fliers, and the developers name it among the chief answers to the Hornet bomber."
+        },
+        {
+          "ref": "weapon:guided-missiles",
+          "why": "Its second beam kills tactical missiles before they land, such as those from a Bluehawk or a Catapult."
+        },
+        {
+          "ref": "unit:pa.shared.bluehawk",
+          "why": "Its second beam kills tactical missiles before they land, and its gun outranges the Bluehawk."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:assault",
+          "why": "A front line keeps raiders away while it shoots from behind."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "Its long sight spots targets for allies whose weapons outreach their own view."
+        }
+      ],
+      "memorable": "A frail, long-legged sniper robot that also swats enemy missiles out of the sky.",
+      "as_player": "Hang far back and pick the most valuable target with one heavy shot at a time, while the missile-stopping beam works by itself. You die in a few hits, so move as soon as something fast comes for you.",
+      "sources": [
+        {
+          "url": "https://palobby.com/units/unit/bot_sniper?version=titans",
+          "title": "Gil-E - Planetary Annihilation: TITANS units database, PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "armour",
+            "sensors",
+            "armament",
+            "roles",
+            "strengths",
+            "counters"
+          ],
+          "note": "The italic line under the name copies the in-game description. The page lists both weapons with their target layers and the missiles the beam shoots down.",
+          "version": "TITANS, live page read in December 2026"
+        },
+        {
+          "url": "https://palobby.com/units/json/bot_sniper_beam_tool_weapon?version=titans",
+          "title": "bot_sniper_beam_tool_weapon blueprint, PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "supports": ["armour/models", "counters"],
+          "note": "The beam fires only at the listed tactical missiles, on its own."
+        },
+        {
+          "url": "https://palobby.com/units/json/bot_sniper_ammo?version=titans",
+          "title": "bot_sniper_ammo blueprint, PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "supports": ["armament/0"],
+          "note": "The slug has no splash and does not hurt allies with splash."
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=386070&count=40&maxlength=0&format=json",
+          "title": "Planetary Annihilation: TITANS news feed (Community Announcements), Steam",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "supports": ["roles", "mobility", "on_death", "counters"],
+          "note": "Posts of 16 March 2026 (slower turning), 4 July 2025 (more damage and reach), 26 June 2025 (sniper role, Hornet counter, equal wrecks).",
+          "version": "Posts up to 17 December 2026"
+        },
+        {
+          "url": "https://palobby.com/units/table/bots?version=titans",
+          "title": "Bots - Planetary Annihilation: TITANS units database, PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "supports": ["weaknesses", "strengths", "mobility/speed"],
+          "note": "Sets its health, speed, sight and reach beside the other bots."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/can_target",
+          "note": "The blueprint's target priorities include buildings, but the batch note reads the land layer as not reaching structures for a sniper-family weapon and no page says in words that it damages them, so structures are left out."
+        },
+        {
+          "path": "body/plan",
+          "note": "Judged from the pictures Gil-E Sniper.jpg and Gil-E.png kept on the Planetary Annihilation Wiki. The legs bend backwards like those of a reverse-joint walker, but body plans go by the upper body, and that is a torso with two arms rather than a cockpit or gun pod."
+        },
+        {
+          "path": "mobility/base",
+          "note": "Two legs, judged from the same wiki picture; no page read says how many legs it has."
+        },
+        {
+          "path": "body/size",
+          "note": "No page names a size class; judged from the blueprint's footprint against the Dox and the Leveler."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from its low health, slow speed and slow single shot."
+        },
+        {
+          "path": "counters",
+          "note": "The Bluehawk and missile entries follow from its beam's anti-missile list; the Hornet entry is from the developer posts of April 2024 and June 2025."
+        },
+        {
+          "path": "strengths",
+          "note": "That one shot removes most bots is reasoned by comparing its damage with the health on the bots table."
+        },
+        {
+          "path": "combos",
+          "note": "Both pairings are reasoned from its frailty and long sight."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "armour/models/0",
+          "used": "interceptor",
+          "wanted": "anti-missile cover for allies",
+          "note": "The beam also downs tactical missiles aimed at teammates within its reach, which the model does not say."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b12"
+    }
+  ]
+}

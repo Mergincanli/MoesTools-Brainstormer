@@ -1,0 +1,384 @@
+{
+  "file_written": "data/units/mechwarrior.json (new file, header as given, two units)",
+  "units": ["mechwarrior.inner-sphere.phoenix-hawk-lam", "mechwarrior.clan.elemental"],
+  "validator_result": "OK (exit 0). One ATYPICAL line for these units, recorded on the Elemental: mobility:foot allowed.speed-bands very-slow. Expected warnings only: source_units of transform, leap, infest-vehicle, execute-target and reinforce-squad, and the unit link to mechwarrior.clan.nova.",
+  "copy_check_result": "exit 0 over the 10 cited pages (all read, none left out). The first run found two runs, both rewritten. A six-word check of my own against the 140 cached Sarna, Mordel.Net, mw5clans.com and blog pages, uncited ones included, also comes back empty.",
+  "hesitations": [
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "modes",
+      "chosen": "one mode (AirMech), the fighter form in mobility.notes and the conversion ability",
+      "alternatives": ["two modes, AirMech and fighter"],
+      "reason": "The brief says to put the third form in notes because a card holds one mode, and I did. But the source-unit field allows up to three modes, and its rule (a second form that changes how the unit moves) fits the fighter form too, so a checker who reads only docs/fields.md would expect two. If you prefer that, add: id fighter, name Aerospace fighter, via transform, class aircraft, mobility jet / forward-only / very-fast, body fixed-wing large."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "modes/0/mobility/base",
+      "chosen": "rotor (low air)",
+      "alternatives": ["hover (ground vehicle)", "jet"],
+      "reason": "Hover's note sends a craft that flies over walls to hovering flight. The Wing in Ground Effect page calls such craft low-altitude aircraft, yet says the tabletop counts them as ground units because they fly so low. The rule is clear, the source is mixed."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "modes/0/mobility/handling",
+      "chosen": "strafe",
+      "alternatives": ["forward-only"],
+      "reason": "Default for rotor. No page read says whether an AirMech can hover on the spot, so reason (2) of the Handling tie-break could not be used."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "modes/0/body/plan",
+      "chosen": "fixed-wing",
+      "alternatives": ["humanoid-mech (leave the body out)", "rotorcraft"],
+      "reason": "The page says it looks like a fighter that kept its limbs. Fixed-wing pairs only with jet in the list; the validator does not check a mode's body, so nothing is printed."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "roles/primary",
+      "chosen": "assault",
+      "alternatives": ["raider", "scout"],
+      "reason": "Step 5 read as written: medium speed and medium armour on foot. The sources call it a raiding and recon machine in the wiki's own words. A member's post on Mordel.Net lists the role Striker, which names none of ours."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry",
+      "alternatives": ["anti-infantry and raider"],
+      "reason": "Raider could enter at step 2 through the very fast AirMech mode (as the Mecha Tengu has it), but its requires (at least fast) fails on the base form. The rule does not say whether a mode's speed can meet a role's requires. Left out, with a fit_note."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "armour/models",
+      "chosen": "zonal, directional",
+      "alternatives": ["zonal only"],
+      "reason": "The registry note says no page read gives rear armour. The Mordel.Net readout of the PHX-HK2 does (rear of each torso section about a third of the front), so directional is coded by the note's own rule."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "resources",
+      "chosen": "heat, fuel",
+      "alternatives": ["heat, limited-ammo"],
+      "reason": "Three gauges apply and the list holds two; no rule says which to drop. Fuel shapes play more, and the machine guns' ammunition is kept as the finite-ammo trait. The trait's rule only speaks of units that have the limited-ammo resource."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "armament/0",
+      "chosen": "one laser entry, medium range",
+      "alternatives": ["separate entries for the large and medium lasers"],
+      "reason": "Weapon entries rule 2 (each family on a seat is one entry) is clear; it hides that the medium lasers would be short on their own."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "armament/0/mount",
+      "chosen": "limited-arc",
+      "alternatives": ["slow-turret", "body-aim"],
+      "reason": "Proposal, by the registry note on 'Mechs whose torso twists partway. No page read gives this design's twist."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "crew/model",
+      "chosen": "solo",
+      "alternatives": ["driver-gunner"],
+      "reason": "The torso gun and the arm guns could count as separate mounts, but no page read says they fire together, and the source has one pilot."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "crew/basis and on_death/basis",
+      "chosen": "proposal (bail-out on death)",
+      "alternatives": ["in-game (respawn)"],
+      "reason": "The registry's respawn rule is for 'Mechs in the piloted titles. This design is in neither of them, so I read it as a commanded tabletop unit, as the brief says."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "countered_by/1/ref",
+      "chosen": "target:high-air",
+      "alternatives": ["class:aircraft", "mobility:jet"],
+      "reason": "The point holds for aerospace fighters only, so rule 2's one-layer clause. The source says it of the sister HK1 model."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "abilities",
+      "chosen": "jam kept inside the conversion ability",
+      "alternatives": ["a passive entry for the jammed conversion"],
+      "reason": "It is part of how the change works, and the transform pattern has it as a variant."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "confidence",
+      "chosen": "high",
+      "alternatives": ["medium"],
+      "reason": "Two sites each describe the exact model and agree (Sarna and Mordel.Net), if Mordel.Net counts as an established site."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "roles/primary",
+      "chosen": "anti-armour",
+      "alternatives": ["assault"],
+      "reason": "Step 4: the official post has Elementals ripping through enemy 'Mechs and killing one with a bare head. Whether such praise counts as official text saying the unit is strong against a target is not spelled out."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "availability",
+      "chosen": "limited",
+      "alternatives": ["open"],
+      "reason": "MechWarrior 5: Clans gives the player one Point per mission; the tabletop has no cap. Whether a mission's fixed escort is a cap on the unit is not clear from the term."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "armament/0/slot",
+      "chosen": "SRM 2 is primary",
+      "alternatives": ["the small laser in the modular mount"],
+      "reason": "The infobox lists the missiles first, but the page's text calls the modular mount's weapon the primary one."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "armament/0/family",
+      "chosen": "rockets",
+      "alternatives": ["guided-missiles"],
+      "reason": "Follows the registry note on SRMs in MechWarrior Online. No page says how battle armour missiles fly."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "armament/0/mount",
+      "chosen": "free-aim",
+      "alternatives": ["limited-arc", "body-aim"],
+      "reason": "The page keeps both targets of a split volley inside a front quarter. I read that as a limit on splitting, not on aim, since a soldier turns freely (step 4 of the mount list)."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "armament/2",
+      "chosen": "one machine-gun entry in slot secondary, short range",
+      "alternatives": ["a loadout group with a small-arms option", "medium range (family default)"],
+      "reason": "The page says only what the mount usually holds. Rifles and submachine guns come from the mount's general page, so they are in the summary. Its reach has no figure of its own."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "armament/3",
+      "chosen": "battle claw, attach, linked to infest-vehicle",
+      "alternatives": ["a separate leap-and-latch ability", "melee delivery"],
+      "reason": "The Conventions keep a latch on the weapon that does it, as with the Terror Drone's claws."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "armament/3/damage",
+      "chosen": "melee",
+      "alternatives": ["armour-piercing"],
+      "reason": "It is built to tear 'Mech armour, but the melee family does not allow armour-piercing (step 5)."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "abilities/1/kind",
+      "chosen": "triggered",
+      "alternatives": ["active"],
+      "reason": "The Point does it by itself when a head is bare, and the player can also send it at a target."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "abilities/2/patterns",
+      "chosen": "reinforce-squad",
+      "alternatives": ["none"],
+      "reason": "The squad form cannot bring back a wiped squad; the pattern's follower form (AI followers returning on their own) fits."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "abilities/2/cooldown",
+      "chosen": "long",
+      "alternatives": ["short", "medium"],
+      "reason": "The wiki's figure is about a minute per suit lost; the official post only says the wait is short. Figure over word."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "abilities/4",
+      "chosen": "kept as an ability with no pattern, per-life",
+      "alternatives": ["only in the weapon summary"],
+      "reason": "The pack page gives an order to drop it as well as the automatic drop, so it is a button; no pattern fits."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "sensors/traits",
+      "chosen": "none",
+      "alternatives": ["stealth"],
+      "reason": "A novel cited on the page says the suit is harder for electronic sensors to find. It is not in the suit's equipment, and only a later version has stealth armour."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "armour/class",
+      "chosen": "light",
+      "alternatives": ["medium"],
+      "reason": "The infobox's medium is a weight class; the registry note sends battle armour to step 4."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "resources",
+      "chosen": "limited-ammo",
+      "alternatives": ["none"],
+      "reason": "Only the missiles run out in practice; the machine guns also carry finite rounds, but far more than a fight uses."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "countered_by/1/ref",
+      "chosen": "weapon:laser",
+      "alternatives": ["role:anti-infantry", "only the unit link"],
+      "reason": "The source praises massed medium lasers on one 'Mech, while the suit's own page says it can survive a single medium laser hit; the reason says many beams together."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "modes",
+      "used": "AirMech only",
+      "wanted": "a third form on a card",
+      "note": "A card's second form is capped at one entry, so a three-form unit cannot be shown whole. This is the limit you asked me to report as a rule problem."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "modes/0/mobility/base",
+      "used": "rotor",
+      "wanted": "low flight in ground effect",
+      "note": "Very low, very fast, winged; between hover and hovering flight."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "modes/0/body/plan",
+      "used": "fixed-wing",
+      "wanted": "a winged 'Mech",
+      "note": "Fighter body with arms and legs down."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "roles",
+      "used": "assault, anti-infantry",
+      "wanted": "raider",
+      "note": "Fast only in its flying forms, so the requires fails on the base form."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "resources",
+      "used": "heat, fuel",
+      "wanted": "limited-ammo as a third",
+      "note": "The list holds two."
+    },
+    {
+      "unit": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "path": "combos",
+      "used": "empty",
+      "note": "No page read names a pairing for it."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "abilities/3/patterns",
+      "used": "none",
+      "wanted": "ride-on-ally",
+      "note": "The rider's side of riding on a friendly machine's outside."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "abilities/4/patterns",
+      "used": "none",
+      "wanted": "drop-spent-weapon",
+      "note": "Throwing away an empty launcher to move better."
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "mobility/speed",
+      "used": "very-slow (atypical)",
+      "note": "The reference is a 'Mech, so every walking soldier of this game breaks the foot rule."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "modes: one or several",
+      "note": "docs/fields.md lets a source unit hold three modes; docs/generator-rules.md A9 and the card schema hold one. The brief applied the card's limit to the source unit. A line saying which wins for a unit with three forms would settle it."
+    },
+    {
+      "topic": "roles and a mode's speed",
+      "note": "Does a mode's speed, armour or class count when a role's requires is checked? The Mecha Tengu's uncertain note asks the same."
+    },
+    {
+      "topic": "more than two resources",
+      "note": "No rule ranks resources when three apply, as armour models have one. Every 'Mech that has heat, ammunition and another gauge meets this."
+    },
+    {
+      "topic": "finite-ammo without limited-ammo",
+      "note": "The trait's coding rule covers only units that carry the resource. I used the trait alone on the LAM."
+    },
+    {
+      "topic": "a 'Mech no piloted title has",
+      "note": "The registry gives respawn, in-game, for all 'Mechs. A tabletop-only one is not covered in words; I used the 3C default."
+    },
+    {
+      "topic": "rear armour note",
+      "note": "The game-wide note says no page gives rear armour. Mordel.Net's readouts do, for this design at least, so directional could be rechecked on the other 'Mechs of the batch."
+    }
+  ],
+  "new_mechanics": [
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "abilities/3",
+      "proposed_id": "ride-on-ally",
+      "summary": "A soldier or squad climbs onto the outside of a friendly vehicle, is carried at its speed, adds a little cover to it, and jumps off to fight. Enemies can shoot the carrier while it is loaded, catch the riders as they mount or drop, and gain nothing from the handholds, which open only to friends.",
+      "pages": [
+        "https://www.sarna.net/wiki/Mechanized_Battle_Armor",
+        "https://www.sarna.net/wiki/OmniMech",
+        "https://www.sarna.net/wiki/Battle_Claw"
+      ]
+    },
+    {
+      "unit": "mechwarrior.clan.elemental",
+      "path": "abilities/4",
+      "proposed_id": "drop-spent-weapon",
+      "summary": "The unit throws away a heavy, limited weapon, by key or when it runs dry, and moves better for the rest of its life. Enemies can bait out the few heavy shots, then fight it knowing that they are gone.",
+      "pages": [
+        "https://www.sarna.net/wiki/Detachable_Missile_Pack",
+        "https://www.sarna.net/wiki/Elemental_(Battle_Armor)"
+      ]
+    }
+  ],
+  "pages_read_not_cited": [
+    "https://www.sarna.net/wiki/Medium_laser",
+    "https://www.sarna.net/wiki/Jump_Jet",
+    "https://www.sarna.net/wiki/Wing_in_Ground_Effect",
+    "https://www.sarna.net/wiki/Aerospace_fighter",
+    "https://www.sarna.net/wiki/Stinger_LAM",
+    "https://www.sarna.net/wiki/Shadow_Hawk_LAM",
+    "https://www.sarna.net/news/?p=8196",
+    "https://www.mordel.net/tro.php?a=vt&ut=bm&id=5157",
+    "https://www.mordel.net/equipment.php?a=ve&id=26",
+    "https://www.mordel.net/equipment.php?a=ve&id=31",
+    "https://www.mordel.net/equipment.php?a=ve&id=68",
+    "https://www.mordel.net/equipment.php?a=ve&id=214",
+    "https://www.mordel.net/equipment.php?a=ve&id=217",
+    "https://www.mordel.net/equipment.php?a=ve&id=437 (about 25 other ids of this list were opened only to find these entries)",
+    "https://www.sarna.net/wiki/Battle_Claw",
+    "https://www.sarna.net/wiki/Battle_armor",
+    "https://www.sarna.net/wiki/Detachable_Missile_Pack",
+    "https://www.sarna.net/wiki/SRM-2_(Battle_Armor)",
+    "https://www.sarna.net/wiki/Modular_weapon_mount",
+    "https://www.sarna.net/wiki/Anti-personnel_weapon_mount",
+    "https://www.sarna.net/wiki/Small_Laser_(Battle_Armor)",
+    "https://www.sarna.net/wiki/ER_Micro_Laser_(Battle_Armor)",
+    "https://www.sarna.net/wiki/Micro_Pulse_Laser_(Battle_Armor)",
+    "https://www.sarna.net/wiki/Machine_Gun_(Battle_Armor)",
+    "https://www.sarna.net/wiki/Heavy_Machine_Gun_(Battle_Armor)",
+    "https://www.sarna.net/wiki/Flamer_(Battle_Armor)",
+    "https://www.sarna.net/wiki/Anti-Personnel_Gauss_Rifle_(Battle_Armor)",
+    "https://www.sarna.net/wiki/Elemental",
+    "https://www.sarna.net/wiki/Nova_(Black_Hawk)",
+    "https://www.sarna.net/wiki/BattleMech",
+    "https://mw5clans.com/dlc/ghost-bear-flash-storm",
+    "https://mw5clans.com/news/2026/02/180-mw5-clans-patch-notes-and-update (searched for Elementals only: no mention)",
+    "https://operationbulldog.blogspot.com/2011/02/game-guide-clan-elementals.html (a personal blog; no code rests on it)",
+    "https://pcgamer.com/games/strategy/mechwarrior-5-clans-is-getting-dlc-with-playable-elementals-and-a-fight-on-the-outside-of-a-spaceship (searched for Elementals only)"
+  ],
+  "source_problems": "The Master Unit List was not asked, as instructed, so roles step 1 rests on the batch note's refusal. Sources disagree on whether the PHX-HK2 can carry bombs: the Land-Air BattleMech page (fighter mode section) says no, a Sarna News article says a bomb bay was added, and neither the infobox nor the Mordel.Net readout lists one; none is recorded. The Mordel.Net readout sits in a forum topic on that site, posted by its administrator from the database; I cite it as a database. A later member post in the same topic adds the role. How players clear Elementals off a 'Mech (brushing, jumping, falling) was found only on a personal blog, so it is left out of the unit. The official site has no page on how a Point's weapons work in MechWarrior 5: Clans, so the armament is the tabletop's. The Elemental's machine-gun, laser and Nova counters rest on the Nova page, which talks about battle armour in general and is named in uncertain rather than cited. The Battle armor page lets only suits lighter than one ton swarm, and this suit weighs exactly that; the official post shows it clinging to 'Mechs, so the latch is recorded. Riding friendly 'Mechs is tabletop material: no page read shows it in MechWarrior 5: Clans.",
+  "tool_problems": [
+    "page-text.mjs on github.com (the MegaMek data folder): HTTP 403; not asked again.",
+    "page-text.mjs on api.github.com (the same folder): HTTP 403; not asked again.",
+    "page-text.mjs on battletech.com/forums (a LAM design topic): HTTP 403; not asked again.",
+    "page-text.mjs on bg.battletech.com (two forum topics): network error, fetch failed.",
+    "page-text.mjs on goonhammer.com (an infantry overview and an armour article): fetched, but the text came back empty.",
+    "page-text.mjs on the MegaMek Unit Digest: HTTP 404 for the Elemental page; its front page says the site has shut down.",
+    "page-text.mjs on sarna.net for Swarm_attack and Anti-Mech_attack: no such pages.",
+    "curl on mordel.net's equipment list: HTTP 406; the page reader reads that site well, but its tabs for weight and Alpha Strike load by script and stay out of reach."
+  ]
+}

@@ -1,0 +1,499 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "pa",
+  "units": [
+    {
+      "id": "pa.shared.icarus",
+      "game": "pa",
+      "introduced_in": "pa-titans",
+      "faction": "shared",
+      "name": "Icarus",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-air",
+        "secondary": ["raider"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Air Factory",
+        "basis": "Built at the basic Air Factory, the first step for air units; the advanced air factory can build it too."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 175,
+        "basis": "Price in metal after the patch of 17 December 2026, which made it dearer: still among the cheapest units, at under a quarter of the Leveler tank that anchors the bands."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "speed": "fast",
+        "speed_raw": 2.25,
+        "notes": "A solar flier that circles its target while attacking. The developers call it slow: among aircraft it moves at about half the pace of the Hummingbird fighter and is slower than the Pelican transport, though it is still more than twice as fast as a Dox. The December 2026 patch slowed it a little."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A winged drone with two thrusters, its lightning leaving from the wings. Its model is wider than the main battle tank is long, so it is not one of the tiny or small drones."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 4 of the armour-class steps: a flying machine of the plane and helicopter kind is light. It has very little health, only slightly more than a Dox."
+      },
+      "sensors": {
+        "sight": "short",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "It sees about half as far as a Dox, over land, sea surface and air, with the same reach under water. No radar."
+      },
+      "armament": [
+        {
+          "name": "Chaining lightning",
+          "slot": "primary",
+          "family": "tesla",
+          "damage": "electric",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["chain", "anti-air", "magazine"],
+          "summary": "Fires a quick burst of two lightning bolts that only strike air units. Each bolt jumps from the first target to further fliers close by, three targets in all since 17 December 2026 (four before). It then has to recharge for a few seconds, a little longer since the same patch, which also shortened the gap a bolt can jump. Recharging draws energy from the side's pool, at a faster rate than the unit itself produces it. It reaches somewhat further than a Dox's gun and can aim all round.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "An uncrewed drone; one player flies it and aims the lightning."
+      },
+      "abilities": [
+        {
+          "name": "Energy production",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": [],
+          "summary": "A solar plant that flies: for as long as it is alive it adds a steady flow of energy to its side's income, whether it is moving, hovering or fighting, with no key and no setting up. Destroying it ends that income."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Like every unit since June 2025, it leaves a wreck holding half its metal price for builders to reclaim; aircraft wrecks fall to the ground."
+      },
+      "strengths": [
+        {
+          "ref": "weapon-trait:chain",
+          "why": "One bolt hurts up to three fliers that are close together, and the developers expect a swarm of them to be very good at keeping the enemy out of a stretch of sky."
+        },
+        {
+          "ref": "mobility:rotor",
+          "why": "Its energy plant flies with it, so it feeds its side's income all the time it is alive, on the move too, while also guarding the air."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "One of the cheapest units, available from the first air factory, so it is easy to build in numbers."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Very little health, and slow for an aircraft, so it dies quickly and, in the developers' view, makes a poor escort."
+        },
+        {
+          "ref": "weapon:tesla",
+          "why": "Its lightning reaches only air units, so it cannot hurt anything on land or at sea."
+        },
+        {
+          "ref": "weapon-trait:magazine",
+          "why": "After its short burst it waits several seconds to recharge, and each recharge draws on the side's energy."
+        },
+        {
+          "ref": "sight:short",
+          "why": "It sees far less than its lightning reaches, so it relies on others to spot targets at the edge of its reach."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Anything built to shoot aircraft makes short work of a fragile, slow flier, and area-hitting anti-air punishes a tight swarm. Earlier posts named Stryker and Stinger fire among its answers."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "Its bolts jump between fliers, so groups of enemy aircraft take damage together."
+        },
+        {
+          "ref": "unit:pa.shared.hummingbird",
+          "why": "The December 2026 nerf says the reworked unit had been too oppressive against this fighter, an air unit its chain lightning can hit in groups."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:pa.shared.icarus",
+          "why": "The developers expect a swarm of them to lock down an airspace, the bolts of several adding up."
+        }
+      ],
+      "memorable": "A flying solar panel that powers its own side and zaps chains of enemy aircraft.",
+      "as_player": "You drift above your team as a fragile air warden: every second you stay alive adds energy to the side, and when fliers bunch up you release a two-bolt burst that leaps between them. You cannot touch the ground war and you are slow, so hang back behind friendly lines and pick your moment.",
+      "sources": [
+        {
+          "url": "https://palobby.com/units/unit/solar_drone?version=titans",
+          "title": "Icarus - Planetary Annihilation: TITANS & Legion Expansion Units Database, PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "Unit page: the italic line under the name copies the in-game description (official text through a faithful copy); speed, vision, health, energy made and used, factories and the weapon box. The page still shows the values from before 17 December 2026.",
+          "supports": ["name", "roles", "tier", "mobility", "armour", "sensors", "armament/0", "abilities/0", "memorable"],
+          "version": "TITANS, before the November and December 2026 patches"
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=386070&count=40&maxlength=0&format=json",
+          "title": "Planetary Annihilation: TITANS news feed (Community Announcements), Steam",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Post of 17 December 2026: new price, speed, recharge, jump distance and number of jumps, and the Hummingbird remark. Post of 21 August 2026: the two-bolt burst. Post of 26 July 2026: the rework to air-only chain lightning, swarms and poor escorts. Post of 26 June 2025: wrecks for all units, and Stryker anti-air aimed partly at this unit. Post of 11 April 2024: faster Stinger kills on it.",
+          "supports": [
+            "cost_band",
+            "mobility",
+            "armament/0",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ],
+          "version": "Posts up to 17 December 2026"
+        },
+        {
+          "url": "https://palobby.com/units/json/solar_drone?version=titans",
+          "title": "Icarus blueprint (solar_drone) - PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "Unit file: unit types, energy production, navigation (air, circles when attacking), sight layers, mesh size; it sets no wreck fraction of its own.",
+          "supports": ["nature", "class", "body", "mobility", "abilities/0", "sensors"],
+          "version": "TITANS, before the November and December 2026 patches"
+        },
+        {
+          "url": "https://palobby.com/units/json/solar_drone_ammo?version=titans",
+          "title": "solar_drone_ammo blueprint - PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "Ammo file: a beam-type shot that chains, with its jump count and distance (old values) and no splash.",
+          "supports": ["armament/0"],
+          "version": "TITANS, before the November and December 2026 patches"
+        },
+        {
+          "url": "https://palobby.com/units/json/base_flyer?version=titans",
+          "title": "Base Flyer blueprint (base_flyer) - PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "Base file every aircraft inherits from: it sets the wreck to keep the full share.",
+          "supports": ["on_death"],
+          "version": "TITANS"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "introduced_in",
+          "note": "No cited page says it came with TITANS. It rests on PA Lobby's table of mobile units for the original game (https://palobby.com/units/table/mobile?version=classic), which leaves it out, while the TITANS version of the same table lists it."
+        },
+        {
+          "path": "cost_band",
+          "sources_disagree": true,
+          "note": "PA Lobby still shows the price from before 17 December 2026; the post of that day raises it. The newer price is coded; the band is very low either way."
+        },
+        {
+          "path": "mobility/speed",
+          "sources_disagree": true,
+          "note": "PA Lobby still shows the higher speed from before 17 December 2026; the post lowers it. Both fall in the fast band (the old one exactly on its upper edge). The comparisons in the mobility notes use the unit files of the Hummingbird (https://palobby.com/units/json/fighter?version=titans) and the Pelican (https://palobby.com/units/json/transport?version=titans)."
+        },
+        {
+          "path": "armament/0/summary",
+          "sources_disagree": true,
+          "note": "PA Lobby, its description line included, still shows four targets, the shorter recharge and the longer jump; the post of 17 December 2026 gives three targets, a longer recharge and a shorter jump."
+        },
+        {
+          "path": "mobility/base",
+          "note": "The game has one air layer that only anti-air weapons reach, and no page says the drone hovers in so many words. Hovering flight is chosen because it is slow for an aircraft and circles its target; jet would match the high-air layer."
+        },
+        {
+          "path": "body/size",
+          "note": "No size example covers a flying solar drone. It is banded large like the game's other aircraft; by the model width against the Leveler it could even read as huge, and a light helicopter comparison would give medium. The Leveler model size is in its unit file (https://palobby.com/units/json/tank_laser_adv?version=titans)."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "PA Lobby types the shot as a beam, but the posts describe separate lightning bolts in a burst, not a beam held on the target, so it is coded as hitscan."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Raider comes from the speed-and-armour step alone, although the official line calls the unit slow and nothing calls it a raider. Logistics would suit its second job, but the energy income is a passive, not a button, mode or weapon, so no step of the rule gives that role and it is left out."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from its low health and speed; the posts naming Stryker and Stinger fire against it (June 2025, April 2024) date from before the July 2026 rework. The point on area-hitting anti-air draws on the wider Spinner blast in the July 2026 post, meant for clumped fliers."
+        },
+        {
+          "path": "counters",
+          "note": "The aircraft entry is reasoned from the chain and the July 2026 post on swarms. The Hummingbird entry reads the December 2026 nerf reason as saying the matchup still favours this unit."
+        },
+        {
+          "path": "combos",
+          "note": "The July 2026 post says only that swarms are strong at holding airspace; that their bolts add up is our reading."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b14",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "none",
+          "wanted": "generate-income-while-mobile",
+          "note": "Makes resources all the time it lives, while moving and fighting. The generate-income pattern needs the unit to stop and set up, so no pattern is linked."
+        },
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "wanted": "a single air layer for games that do not split fliers",
+          "note": "Only anti-air weapons reach fliers in this game, yet this one hovers and is slow, which fits neither the low-air nor the high-air types cleanly."
+        }
+      ],
+      "atypical": []
+    },
+    {
+      "id": "pa.shared.nyx",
+      "game": "pa",
+      "introduced_in": "pa-titans",
+      "faction": "shared",
+      "name": "Nyx",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Advanced Vehicle Factory",
+        "basis": "Built only at the advanced vehicle factory, one tech step up."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 500,
+        "basis": "Price in metal since the July 2026 cut: under two thirds of the Leveler tank that anchors the bands."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "very-slow",
+        "speed_raw": 0.5,
+        "notes": "As slow as the Leveler, the standard tank, and the Ant light tank: half the pace of a Dox. It turns quickly and cannot cross water. Added in the June 2025 update; since 15 November 2026 the Unit Cannon can launch it."
+      },
+      "body": {
+        "plan": "launcher-rack",
+        "size": "large",
+        "notes": "A ground vehicle built around its radar and jamming gear, with no weapon and no passengers. Its model is about as big as the Leveler's."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["flat-pool"],
+        "notes": "No class description names a jamming vehicle, so step 5 of the armour-class steps decides: its health is several times the Ant light tank's and many times a Dox's, but below the Leveler's, and it is no battle tank."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": ["radar", "jammer"],
+        "basis": "in-game",
+        "notes": "It sees about as far as a Dox, and nothing under water. Its radar covers a circle about two and a half times that wide. Its jammer hides it and units close by from enemy radar, over a much smaller circle, reaching out about as far as a Dox's gun; since 17 December 2026 that covers teammates' units as well as its own side's. Both are always on and run on energy taken all the time from the side's pool, a heavy upkeep of several flying solar drones' worth, and do not work without it. The developers say it goes on jamming while carried in a transport."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "No page says whether it is crewed; one player drives it."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Leaves a wreck holding half its metal price for builders to reclaim, as every unit has since June 2025."
+      },
+      "strengths": [
+        {
+          "ref": "sensor:jammer",
+          "why": "Hides itself and nearby friends, teammates included, from enemy radar, for surprise attacks and against long guns that aim by radar."
+        },
+        {
+          "ref": "sensor:radar",
+          "why": "Carries a wide radar with it, showing its side enemy blips far beyond what it can see."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Sturdy for a sensor carrier, so it survives stray fire while it moves with an army."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "body:launcher-rack",
+          "why": "It carries only sensor and jamming gear and no weapon, so it cannot fight back at all."
+        },
+        {
+          "ref": "speed:very-slow",
+          "why": "Half the pace of a Dox, so it cannot run from raiders and lags behind fast squads."
+        },
+        {
+          "ref": "sensor:radar",
+          "why": "Radar and jamming take a large, constant share of the side's energy, and a side that runs short loses both."
+        },
+        {
+          "ref": "sensor:jammer",
+          "why": "It hides from radar only: anyone who sets eyes on it can still target it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:raider",
+          "why": "Fast attackers that get close enough to see it can cut it down, since it has no weapon and cannot get away."
+        },
+        {
+          "ref": "role:scout",
+          "why": "A scout that gets eyes on the hidden group gives it away, since jamming does nothing against sight."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Fliers reach it from above and it has nothing to shoot them with."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "role:siege",
+          "why": "The developers name long-range artillery that needs radar to pick targets as something it foils."
+        },
+        {
+          "ref": "sensor:radar",
+          "why": "Enemy radar shows nothing inside its jamming circle, so units there can sneak up unseen."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "Long-range artillery relies on radar for targets, and this vehicle brings the radar forward with it."
+        },
+        {
+          "ref": "passengers:>=1",
+          "why": "It keeps jamming while loaded in a transport, so a drop can arrive without showing on radar."
+        },
+        {
+          "ref": "role:assault",
+          "why": "A ground army advancing or dropped by the Unit Cannon stays off radar while it is nearby; the developers added it to the cannon to cover landings."
+        }
+      ],
+      "memorable": "An unarmed vehicle that lights up the map for its side while wiping its own army off the enemy's radar.",
+      "as_player": "You drive the quiet jamming vehicle: park yourself in the middle of your team so they vanish from enemy radar, and call out the blips your own radar picks up. You cannot shoot, so stay behind the front, keep the energy flowing and run early when something fast spots you.",
+      "sources": [
+        {
+          "url": "https://palobby.com/units/unit/tank_jammer?version=titans",
+          "title": "Nyx - Planetary Annihilation: TITANS & Legion Expansion Units Database, PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "Unit page: the italic line copies the in-game description (official text through a faithful copy); health, price, speed, vision, radar and jammer radius, energy upkeep, unit types and factory.",
+          "supports": ["name", "roles", "tier", "cost_band", "mobility", "armour", "sensors", "armament", "abilities"],
+          "version": "TITANS, before the November and December 2026 patches"
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=386070&count=40&maxlength=0&format=json",
+          "title": "Planetary Annihilation: TITANS news feed (Community Announcements), Steam",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Post of 17 December 2026: allies' units hidden too. Post of 15 November 2026: Unit Cannon launch and covering drops. Post of 26 July 2026: price cut. Post of 26 June 2025: the unit added, radar and jamming, artillery, transports, and wrecks. Post of 11 April 2024: mobile radar needs energy.",
+          "supports": [
+            "introduced_in",
+            "cost_band",
+            "mobility",
+            "sensors",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "memorable"
+          ],
+          "version": "Posts up to 17 December 2026"
+        },
+        {
+          "url": "https://palobby.com/units/json/tank_jammer?version=titans",
+          "title": "Nyx blueprint (tank_jammer) - PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "Unit file: energy use, the radar and jammer marked as using energy, land navigation, transport size, unit types and mesh size; no weapon tools and no wreck fraction of its own.",
+          "supports": ["mobility", "body", "sensors", "armament"],
+          "version": "TITANS, before the November and December 2026 patches"
+        },
+        {
+          "url": "https://palobby.com/units/json/base_vehicle?version=titans",
+          "title": "Base Vehicle blueprint (base_vehicle) - PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "Base file every land vehicle inherits from: it sets the wreck to keep the full share.",
+          "supports": ["on_death"],
+          "version": "TITANS"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "sensors/notes",
+          "sources_disagree": true,
+          "note": "PA Lobby still shows the unit as before the November and December 2026 patches; the posts of those days add the Unit Cannon launch and the hiding of allied units."
+        },
+        {
+          "path": "mobility/base",
+          "note": "No page read says whether it runs on tracks or wheels. Tracks are coded: it is as slow as the tanks, turns quickly and is typed as a tank in the game data."
+        },
+        {
+          "path": "body/size",
+          "note": "No size example names a jamming vehicle. Its model is about as big as the Leveler's, so large; the truck example would give medium. Compared with the Leveler unit file (https://palobby.com/units/json/tank_laser_adv?version=titans)."
+        },
+        {
+          "path": "armour/class",
+          "note": "No armour word or map exists. If it counts as a truck the class would be light; by health alone it is close to the battle tank. Health and speed comparisons use the unit files of the Leveler (https://palobby.com/units/json/tank_laser_adv?version=titans), the Ant (https://palobby.com/units/json/tank_light_laser?version=titans) and the Dox (https://palobby.com/units/json/assault_bot?version=titans)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from the facts that it has no weapon, is very slow and that jamming hides from radar but not from sight."
+        },
+        {
+          "path": "counters",
+          "note": "The radar entry is reasoned from the jammer and the June 2025 post on sneaking up."
+        },
+        {
+          "path": "combos",
+          "note": "The artillery, transport and assault pairings are reasoned from the June 2025 and November 2026 posts (artillery aims by radar, jamming goes on in transports, the vehicle covers cannon drops)."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b14",
+      "fit_notes": [
+        {
+          "path": "roles/secondary",
+          "used": "none",
+          "wanted": "an electronic-warfare or concealment role",
+          "note": "Half of its job is hiding friends from radar, which no role describes; the jammer trait records it."
+        }
+      ],
+      "atypical": []
+    }
+  ]
+}

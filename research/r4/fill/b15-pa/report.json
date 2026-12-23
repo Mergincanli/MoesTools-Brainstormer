@@ -1,0 +1,279 @@
+{
+  "file_written": "data/units/pa.json",
+  "units": ["pa.shared.locusts", "pa.shared.kaiju"],
+  "validator_result": "OK. The only ATYPICAL lines for these units (Locusts 1, Kaiju 6) are each recorded in atypical; no errors.",
+  "copy_check_result": "Exit 0, no shared runs: all 8 cited pages checked from cache, none unchecked.",
+  "hesitations": [
+    {
+      "unit": "pa.shared.locusts",
+      "path": "armament/0",
+      "chosen": "plain damaging beam, no pattern",
+      "alternatives": ["a deconstruct-target pattern that pays the owner"],
+      "reason": "No page read says what damage to metal does or who gets the metal. Evidence: https://palobby.com/units/json/bot_nanoswarm_ammo?version=titans (the damage target field names metal); https://steamcommunity.com/app/386070/discussions/0/142260895146397972/ (fourth reply: the unit attacks by consuming things; nothing about payment)."
+    },
+    {
+      "unit": "pa.shared.locusts",
+      "path": "armament/0/damage",
+      "chosen": "toxic",
+      "alternatives": ["armour-piercing", "a metal-eating type that the list lacks"],
+      "reason": "Step 5: nanites default. Neither exception applies. The rule is clear but the term says little about a weapon that damages metal (toxic is described as weak against sealed vehicles)."
+    },
+    {
+      "unit": "pa.shared.locusts",
+      "path": "armament/0/delivery",
+      "chosen": "beam",
+      "alternatives": ["projectile (nanites default)", "hitscan"],
+      "reason": "The ammo type is a beam and it stays on the target; recorded as atypical for nanites."
+    },
+    {
+      "unit": "pa.shared.locusts",
+      "path": "roles/primary",
+      "chosen": "assault",
+      "alternatives": ["raider"],
+      "reason": "Step 5: speed is exactly 1.5 times the Dox, so medium, which fails raider although the official line stresses extreme speed."
+    },
+    {
+      "unit": "pa.shared.locusts",
+      "path": "body/size",
+      "chosen": "small",
+      "alternatives": ["tiny", "medium"],
+      "reason": "No size example names a nanobot swarm. Blueprint mesh width equals the Dox's (https://palobby.com/units/json/bot_nanoswarm?version=titans and https://palobby.com/units/json/assault_bot?version=titans, mesh_bounds)."
+    },
+    {
+      "unit": "pa.shared.locusts",
+      "path": "class",
+      "chosen": "drone",
+      "alternatives": ["walker", "hover"],
+      "reason": "Follows from small and uncrewed; a tiny or small choice gives drone, a medium size would give class hover."
+    },
+    {
+      "unit": "pa.shared.locusts",
+      "path": "body/plan",
+      "chosen": "micro-bot",
+      "alternatives": ["a swarm term (none)"],
+      "reason": "Closest drone plan on a hover mobility; fit_note added."
+    },
+    {
+      "unit": "pa.shared.locusts",
+      "path": "crew/model",
+      "chosen": "solo",
+      "alternatives": ["squad"],
+      "reason": "The crew rules call a pack of tiny drones moved as one a squad. The game data holds one unit with one health bar and no members, so solo was taken; the rule does not say how to treat a swarm."
+    },
+    {
+      "unit": "pa.shared.locusts",
+      "path": "mobility/handling",
+      "chosen": "drift",
+      "alternatives": ["strafe"],
+      "reason": "Hover default. The blueprint's very high acceleration and turn rate do not count under the handling tie-break, and reason 1 covers only legs."
+    },
+    {
+      "unit": "pa.shared.locusts",
+      "path": "on_death/outcomes",
+      "chosen": "respawn, proposal",
+      "alternatives": ["wreck"],
+      "reason": "Blueprint wreck health fraction is zero; the June 2025 post says all units leave wrecks; the registry note says to take the default."
+    },
+    {
+      "unit": "pa.shared.locusts",
+      "path": "countered_by/1",
+      "chosen": "target:structure",
+      "alternatives": ["leave out"],
+      "reason": "Rests on one community reply, so that page is cited in the fifth source slot."
+    },
+    {
+      "unit": "pa.shared.locusts",
+      "path": "counters/1",
+      "chosen": "speed:<=slow",
+      "alternatives": ["leave out"],
+      "reason": "The guide names slow single-target units; single-target has no link, so only the slowness is linked."
+    },
+    {
+      "unit": "pa.shared.locusts",
+      "path": "lineage",
+      "chosen": "none",
+      "alternatives": ["locust (Halo Wars, MechWarrior)"],
+      "reason": "Same name in other registry games but a different job and design."
+    },
+    {
+      "unit": "pa.shared.kaiju",
+      "path": "armament/0/mount",
+      "chosen": "limited-arc",
+      "alternatives": ["slow-turret"],
+      "reason": "Aim tie-break step 3 comes before step 5. The main turrets' yaw limit is lower than on full turrets (https://palobby.com/units/unit/hover_ship?version=titans, first Weapon box, Yaw line); reading it as an angle to each side is my inference from the Ant's and Dox's full-circle turrets. Where the two main turrets face is not given, so together they may cover the whole circle."
+    },
+    {
+      "unit": "pa.shared.kaiju",
+      "path": "armament/0/damage",
+      "chosen": "explosive",
+      "alternatives": ["armour-piercing"],
+      "reason": "Damage step 5: cannon default is armour-piercing, but its hit is a blast over an area and nothing calls it anti-armour. This also decides that anti-armour is not a possible role."
+    },
+    {
+      "unit": "pa.shared.kaiju",
+      "path": "armament/1/family",
+      "chosen": "machine-gun",
+      "alternatives": ["autocannon", "cannon (merged with the main guns)"],
+      "reason": "No page names the side guns. Their ammo builds on base_bullet (https://palobby.com/units/json/hover_ship_ammo_side?version=titans, base_spec), and they fire several times a second. Merging them into cannon would leave one entry and a solo crew."
+    },
+    {
+      "unit": "pa.shared.kaiju",
+      "path": "armament/0/range",
+      "chosen": "long",
+      "alternatives": ["off-screen"],
+      "reason": "Main reach is just under the unit's own vision, so off-screen's first reason fails."
+    },
+    {
+      "unit": "pa.shared.kaiju",
+      "path": "armament/1/range",
+      "chosen": "medium",
+      "alternatives": ["long"],
+      "reason": "Ratio to the Dox is just under the 1.5 edge."
+    },
+    {
+      "unit": "pa.shared.kaiju",
+      "path": "crew/model",
+      "chosen": "driver-gunner",
+      "alternatives": ["solo"],
+      "reason": "Separate mounts with different reach on one attack order; taken as firing at the same time (PA Lobby's total damage rate counts all four mounts). Whether the second main turret should also go to the gunner: no, it is a copy in the same weapon entry."
+    },
+    {
+      "unit": "pa.shared.kaiju",
+      "path": "body/plan",
+      "chosen": "multi-turret",
+      "alternatives": ["hull-turret", "ship (research only)"],
+      "reason": "Four turning mounts; multi-turret's rules exclude hover and t2, recorded as atypical. Hull-turret would break nothing but says one turret."
+    },
+    {
+      "unit": "pa.shared.kaiju",
+      "path": "body/size",
+      "chosen": "huge",
+      "alternatives": ["large"],
+      "reason": "No example names a hover warship (submarines are in large). Measured by mesh_bounds against the Leveler; mesh bounds may not equal footprint, and the blueprint's collision radius is smaller than the Ant's."
+    },
+    {
+      "unit": "pa.shared.kaiju",
+      "path": "armour/class",
+      "chosen": "heavy",
+      "alternatives": ["light", "medium"],
+      "reason": "Step 4 names boats as light and hovering walkers as medium; a hover destroyer is neither clearly, so step 5 by health against the Leveler. The rule does not say whether a warship is a boat."
+    },
+    {
+      "unit": "pa.shared.kaiju",
+      "path": "class",
+      "chosen": "hover",
+      "alternatives": ["naval"],
+      "reason": "It crosses land, and naval is research-only."
+    },
+    {
+      "unit": "pa.shared.kaiju",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry, scout",
+      "alternatives": ["anti-infantry only", "siege"],
+      "reason": "Anti-infantry from the main gun's splash (step 3), scout from long sight (step 4). Siege: direct-fire cannon, excluded by its coding rule."
+    },
+    {
+      "unit": "pa.shared.kaiju",
+      "path": "counters/1",
+      "chosen": "cost:very-low",
+      "alternatives": ["tier:t1", "armour-class:light"],
+      "reason": "The guide speaks of a force of first-tier units; the Conventions keep tier links for tech reasons."
+    },
+    {
+      "unit": "pa.shared.kaiju",
+      "path": "nature",
+      "chosen": "crewed-machine",
+      "alternatives": ["uncrewed-machine"],
+      "reason": "No source calls it a robot or drone."
+    },
+    {
+      "unit": "pa.shared.kaiju",
+      "path": "countered_by",
+      "chosen": "one entry, class:aircraft",
+      "alternatives": ["add a reasoned role:siege or a submarine entry"],
+      "reason": "No source names what beats it; whether underwater torpedoes can hit a hovercraft was not established."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "pa.shared.locusts",
+      "path": "roles",
+      "used": "assault",
+      "wanted": "raider",
+      "note": "Raider needs fast; the band is medium at the edge."
+    },
+    {
+      "unit": "pa.shared.locusts",
+      "path": "armament/0/damage",
+      "used": "toxic",
+      "wanted": "metal-stripping damage",
+      "note": "The game data damages metal rather than health."
+    },
+    {
+      "unit": "pa.shared.locusts",
+      "path": "body/plan",
+      "used": "micro-bot",
+      "wanted": "swarm cloud",
+      "note": "No plan for a shapeless nanomachine cloud."
+    },
+    {
+      "unit": "pa.shared.kaiju",
+      "path": "body/plan",
+      "used": "multi-turret",
+      "wanted": "hover warship hull",
+      "note": "The ship plan is research-only and for naval class."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "squad or solo for a swarm",
+      "note": "The crew rules mention packs of tiny drones but not a swarm the game treats as one body with one health bar."
+    },
+    {
+      "topic": "boats in armour-class step 4",
+      "note": "It is not said whether warships or hover warships count as boats (light)."
+    },
+    {
+      "topic": "partial-circle main turrets",
+      "note": "A large unit's main turret with a wide but incomplete arc falls to limited-arc by tie-break order, though the slow-turret coding rule also describes it. Worth a note for PA, whose blueprints give yaw limits."
+    },
+    {
+      "topic": "size from mesh bounds",
+      "note": "PA has mesh bounds and a collision radius that disagree on how large the Kaiju is against tanks; the registry note does not say which to use."
+    }
+  ],
+  "new_mechanics": [],
+  "pages_read_not_cited": [
+    "https://palobby.com/units/json/bot_nanoswarm_ammo?version=titans",
+    "https://palobby.com/units/json/bot_nanoswarm_tool_weapon?version=titans",
+    "https://palobby.com/units/json/base_bot?version=titans",
+    "https://palobby.com/units/json/assault_bot?version=titans",
+    "https://palobby.com/units/unit/assault_bot?version=titans",
+    "https://palobby.com/units/json/tank_light_laser?version=titans",
+    "https://palobby.com/units/json/tank_laser_adv?version=titans",
+    "https://palobby.com/units/json/tank_hover?version=titans",
+    "https://palobby.com/units/json/tank_light_laser_ammo?version=titans",
+    "https://palobby.com/units/json/tank_light_laser_tool_weapon?version=titans",
+    "https://palobby.com/units/json/tank_laser_adv_tool_weapon?version=titans",
+    "https://palobby.com/units/json/tank_laser_adv_ammo?version=titans",
+    "https://palobby.com/units/json/hover_ship_tool_weapon?version=titans",
+    "https://palobby.com/units/json/hover_ship_tool_weapon_side?version=titans",
+    "https://palobby.com/units/json/hover_ship_ammo?version=titans",
+    "https://palobby.com/units/json/base_ship?version=titans",
+    "https://palobby.com/units/json/base_bullet?version=titans",
+    "https://palobby.com/units/json/base_shell?version=titans",
+    "https://palobby.com/units/json/base_ammo?version=titans",
+    "https://palobby.com/units/table/hover?version=titans",
+    "https://palobby.com/units/table/mobile?version=classic",
+    "https://palobby.com/units/table/naval?version=classic",
+    "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=386070&count=500&maxlength=0&format=json",
+    "https://planetaryannihilation.fandom.com/wiki/Locusts",
+    "https://planetaryannihilation.fandom.com/wiki/Units",
+    "https://steamcommunity.com/app/386070/discussions/0/1368380934265217430/",
+    "https://steamcommunity.com/app/386070/discussions/0/6893400166992201668/",
+    "https://steamcommunity.com/app/386070/discussions/0/357284767253246444",
+    "https://en.wikipedia.org/wiki/Planetary_Annihilation"
+  ],
+  "source_problems": "The Fandom wiki's Locusts page is empty and it has no Kaiju page; searches on planetaryannihilation.wiki.gg (API) and wiki.palobby.com found no page on either unit. A web search listed a thread on the units at forums.planetaryannihilation.com; it was not opened, because planetaryannihilation.com is recorded as refusing with 403. It may be worth a decision whether that forum may be read, as it could say whether eating metal pays the owner. The Steam guide is old (earlier Locusts price and health, land-only target line, no teleporting for the Kaiju), so only its advice on use was taken. PA Lobby still shows values from before the November 2026 patch; the two newest posts name neither unit. The task's proposed pages (Kaiju unit page and hover table) do not show the side guns' ammo family, so a blueprint was cited instead of the table.",
+  "tool_problems": []
+}

@@ -52,6 +52,11 @@ function plainAntiAir(dir) {
     v.terms = v.terms.filter(t => t.id !== 'anti-air')
     v.terms.push({ id: 'anti-air', label: 'Anti-air', description: 'Test copy: reaches high air whatever its family.' })
   })
+  // A unit may record a break of the trait's own rules (Halo Wars' Arbiter leaps at aircraft with his swords): with the rules gone, so is the break.
+  for (const f of fs.readdirSync(path.join(dir, 'data/units')).filter(f => f.endsWith('.json')).map(f => `data/units/${f}`)) {
+    if (!load(dir, f).units.some(u => (u.atypical || []).some(a => a.rule.startsWith('weapon-traits:anti-air ')))) continue
+    edit(dir, f, d => { for (const u of d.units) if (u.atypical) u.atypical = u.atypical.filter(a => !a.rule.startsWith('weapon-traits:anti-air ')) })
+  }
 }
 const allowedTargets = (dir, family) => term(load(dir, VOCAB('weapon-families')), family).allowed['target-types']
 // The IFV weapon (and its index) whose break an atypical entry records, found by the start of the entry's rule.

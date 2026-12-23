@@ -10,7 +10,7 @@ and so will the units.
 Roll your own: `npm run roll -- --seed <any text>`. Add `--flavour soviet`, `--tier t2`, `--class walker`, `--role scout`, `--spice 4` or `--parts 8` to steer it,
 and `--count 5` for five at once.
 
-Rolled on data version `d898011b01e0fae6acaf2edfe3351ec76d4b9722c1f81783924a43575932ff3e` with generator version 0.2.0.
+Rolled on data version `6807df8eb077ec6c72f88489a1730e3c071b72b4a1ffa4e916a912ef0bf9fd87` with generator version 0.2.0.
 
 Spice runs from 1 (grounded: common parts that fit the flavour) to 5 (wild: rare mixes).
 
@@ -122,7 +122,7 @@ Cost Medium, power 3 of 10, complexity 4 of 10, 2 keys. Without its parts: cost 
 #### Inspiration
 
 - Patterns: `leave-hazard-zone`
-- Source units: `ra2.iraq.desolator`, `sc2.protoss.high-templar`, `sc2.protoss.mothership`
+- Source units: `hw1.brute-chieftain.brute-chieftain`, `ra2.iraq.desolator`, `sc2.protoss.mothership`
 
 ### Piston
 
@@ -458,7 +458,7 @@ Cost Low, power 4 of 10, complexity 1 of 10, 0 keys. Without its parts: cost Low
 #### Inspiration
 
 - Patterns: `cloak`
-- Source units: `generals.gla.jarmen-kell`, `sc2.protoss.dark-templar`, `sc2.terran.banshee`
+- Source units: `hw2.banished.shroud`, `sc2.protoss.dark-templar`, `sc2.protoss.mothership`
 
 ### Glint A4
 
@@ -688,7 +688,7 @@ Cost Very high, power 7 of 10, complexity 7 of 10, 4 keys. Without its parts: co
 #### Inspiration
 
 - Patterns: `launch-drones`, `switch-weapon-mode`, `lay-smoke`
-- Source units: `sc2.zerg.overseer`, `tempest-rising.gdf.drone-operator`, `tempest-rising.veti.vimana`
+- Source units: `sc2.protoss.carrier`, `sc2.zerg.overseer`, `tempest-rising.gdf.drone-operator`
 
 ### Wisteria Mist
 
@@ -797,7 +797,7 @@ Cost Very high, power 6 of 10, complexity 6 of 10, 2 keys. Without its parts: co
 #### Inspiration
 
 - Patterns: `gather-resources`, `disguise`
-- Source units: `generals.usa-air-force.combat-chinook`, `ra2.yuri.slave-miner`
+- Source units: `generals.usa-air-force.combat-chinook`, `pa.shared.commander`, `ra2.yuri.slave-miner`
 
 ### Koi Grace
 
@@ -1033,7 +1033,7 @@ Cost Very high, power 8 of 10, complexity 6 of 10, 3 keys. Without its parts: co
 #### Inspiration
 
 - Patterns: `capture-structure`, `lay-smoke`, `leap`, `earn-veterancy`
-- Source units: `generals.china.red-guard`, `ra1.allied.spy`, `sc2.zerg.overseer`
+- Source units: `generals.china.hacker`, `pa.shared.commander`, `ra1.allied.spy`
 
 ## One wild card per flavour
 
@@ -1278,7 +1278,7 @@ Cost Very high, power 10 of 10, complexity 6 of 10, 3 keys. Without its parts: c
 #### Inspiration
 
 - Patterns: `dash`, `rewind-self`, `launch-drones`
-- Source units: `sc2.protoss.zealot`, `sc2.terran.medivac`, `tempest-rising.dynasty.tempest-sphere`
+- Source units: `hw1.covenant.banshee`, `sc2.terran.medivac`, `tempest-rising.dynasty.tempest-sphere`
 
 ### Maple Current
 

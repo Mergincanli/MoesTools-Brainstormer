@@ -1,0 +1,339 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "mechwarrior",
+  "units": [
+    {
+      "id": "mechwarrior.inner-sphere.atlas",
+      "game": "mechwarrior",
+      "faction": "inner-sphere",
+      "name": "Atlas AS7-D",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault"
+      },
+      "tier": {
+        "band": null,
+        "basis": "The game has no tech tiers; tech eras in the setting are dates, not gates."
+      },
+      "cost_band": {
+        "band": null,
+        "basis": "No 'Mech is bought during a fight; prices outside the match are not a cost band."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "speed": "slow",
+        "speed_raw": 0.83,
+        "notes": "Speed is the tabletop AS7-D's running speed against the Centurion CN9-A reference: a little below that medium 'Mech, and behind most 'Mechs, which the design page says can simply get away from it. MechWarrior Online's stock AS7-D is listed slower again. Handling keeps the two-legs default: the legs turn and drive like a tank while the torso twists only part of the way to aim."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "large",
+        "notes": "A two-legged assault 'Mech with a torso, two arms with working hands and a head shaped like a skull, which holds the cockpit."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["zonal"],
+        "notes": "The armour map puts assault 'Mechs in heavy (step 1). It carries more armour than nearly any other 'Mech, thickest on the front of the chest and the legs. Head, torso sections, arms and legs are armoured separately; losing a location takes its weapons with it. The torso sections also have rear armour of their own, whose value no cited page gives, so directional armour is not coded."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "The pilot sees the battlefield directly and no sight distance is given. The stock AS7-D carries no ECM; the AS7-D-DC variant can in MechWarrior Online."
+      },
+      "armament": [
+        {
+          "name": "Autocannon/20",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
+          "traits": ["finite-ammo"],
+          "summary": "The heaviest autocannon class, in the right torso: each shot MechWarrior Online fires is one huge slug that can wreck a light 'Mech at once. It reaches only a short way, carries few shots and runs hot. MechWarrior Online's heat scaling, which adds heat when too many alike fire together, covers it, but the stock 'Mech has only one."
+        },
+        {
+          "name": "LRM 20",
+          "slot": "secondary",
+          "family": "guided-missiles",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "lock-on",
+          "range": "off-screen",
+          "can_target": ["ground-vehicle", "naval"],
+          "traits": ["min-range", "finite-ammo"],
+          "summary": "A rack of twenty long-range missiles in the left torso. It locks on and flies to the target, and can also fire indirectly over cover at an enemy that a teammate keeps marked, for instance with a TAG laser. Very close targets are inside its dead zone. MechWarrior Online's heat scaling covers it, adding heat if several such racks fire at once; the stock 'Mech has one."
+        },
+        {
+          "name": "SRM 6",
+          "slot": "secondary",
+          "family": "rockets",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
+          "traits": ["finite-ammo"],
+          "summary": "A volley of six short-range missiles from the left torso. In MechWarrior Online they do not lock on; they spread out, so fewer hit the further away the target is. The BattleTechWiki calls the type self-guided in the tabletop setting, but also says its guidance is crude. MechWarrior Online's heat scaling covers it too, though a single launcher does not set it off."
+        },
+        {
+          "name": "Medium Laser",
+          "slot": "secondary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "limited-arc",
+          "delivery": "beam",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
+          "summary": "Four mid-sized lasers: a forward-firing one on either arm and two in the centre torso that, in the tabletop design, face backwards to punish anyone who gets behind. MechWarrior Online lists the torso pair without saying which way they point. Each shot needs the aim kept steady for a moment. MechWarrior Online's heat scaling covers the type, but only for bigger groups than these four."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "in-game",
+        "notes": "One pilot. No passenger seats: it is not an OmniMech. Command variant AS7-D-DC: adds a command console, gives up the rear-facing lasers and some LRM ammunition, and in MechWarrior Online can also carry ECM. The design's tabletop quirks (handier fists, a command bonus, an unnerving look, stronger comms) and MechWarrior Online's variant quirks only change numbers."
+      },
+      "abilities": [],
+      "resources": ["heat", "limited-ammo"],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "in-game",
+        "notes": "The pilot comes back in a later drop or match."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Its armour is near the top of all 'Mechs, so it can head a push and go on firing under punishment."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Its huge autocannon tears lighter 'Mechs apart and a single good hit to a head can finish even the largest."
+        },
+        {
+          "ref": "body:humanoid-mech",
+          "why": "In the tabletop game its great weight and working hands make it a dangerous brawler with its fists, said to toss medium 'Mechs about."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "The missile rack lets it join a fight it cannot yet see or walk to, once a teammate holds a mark on the target."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:slow",
+          "why": "It plods, so most opponents can leave a fight with it and it is slow to reach one."
+        },
+        {
+          "ref": "range:short",
+          "why": "The main gun, the lasers and the short-range rockets only work close in, which a slow walker has to earn."
+        },
+        {
+          "ref": "armour-model:zonal",
+          "why": "Enemies often pick on the right torso, because breaking it takes away the autocannon and the arm attached to it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "range:>=long",
+          "why": "An enemy that reaches much further can wear it down from outside the reach of its main guns, and it is too slow to close the gap quickly."
+        },
+        {
+          "ref": "speed:>=medium",
+          "why": "Most 'Mechs are quicker and can stay out of its grasp, choosing when to meet it or not at all."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:<=medium",
+          "why": "Lighter 'Mechs that come within reach can be crippled by one autocannon shot."
+        },
+        {
+          "ref": "role:raider",
+          "why": "Flankers who get behind it meet the two rear-facing lasers instead of an undefended back."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon-trait:mark",
+          "why": "A teammate who keeps a TAG laser on an enemy feeds its missiles a target from beyond its own view, even one hidden by ECM."
+        }
+      ],
+      "memorable": "A skull-headed assault giant designed to frighten: slow to arrive, terrible up close, and still armed when you sneak behind it.",
+      "as_player": "Walk in behind cover while your missiles work on whatever the team has marked, then commit: one huge gun, backed by lasers and a rocket volley. Turn the legs early, use the rear lasers on anyone who slips behind, and count your shells.",
+      "sources": [
+        {
+          "url": "https://www.sarna.net/wiki/Atlas",
+          "title": "Atlas, BattleTechWiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Infobox, Description, Weapons and Equipment, Variants and Design Quirks sections; the AS7-D design, retold from Technical Readouts.",
+          "supports": [
+            "name",
+            "faction",
+            "class",
+            "nature",
+            "mobility/speed",
+            "mobility/speed_raw",
+            "body",
+            "armour",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "armament/3",
+            "crew/notes",
+            "resources",
+            "strengths",
+            "weaknesses/0",
+            "countered_by",
+            "counters/1",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://mwo.fandom.com/wiki/Atlas_AS7-D",
+          "title": "Atlas AS7-D, MechWarrior Online Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Model infobox (stock weapons by location, hardpoint types, torso twist, speed) and the Overview, Strengths and Weaknesses sections. Page last edited in 2014.",
+          "supports": [
+            "mobility/notes",
+            "body/size",
+            "armour/models",
+            "armament/0/summary",
+            "armament/1/summary",
+            "armament/2/summary",
+            "armament/3/summary",
+            "armament/0/mount",
+            "armament/1/mount",
+            "armament/2/mount",
+            "armament/3/mount",
+            "armament/2/damage",
+            "armament/3/damage",
+            "sensors/notes",
+            "strengths/0",
+            "weaknesses/2",
+            "counters/0"
+          ]
+        },
+        {
+          "url": "https://mwo.fandom.com/wiki/Long_Range_Missile_20",
+          "title": "Long Range Missile 20, MechWarrior Online Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Infobox and Overview and ECM sections: indirect fire, minimum range, lock and TAG spotting. Page last edited in 2014.",
+          "supports": ["armament/1", "strengths/3", "combos/0"]
+        },
+        {
+          "url": "https://mwo.fandom.com/wiki/Short_Range_Missile_6",
+          "title": "Short Range Missile 6, MechWarrior Online Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Infobox and Overview: non-locking volley of six that spreads and loses hits with distance. Page last edited in 2014.",
+          "supports": ["armament/2/family", "armament/2/delivery", "armament/2/damage", "armament/2/range"]
+        },
+        {
+          "url": "https://www.sarna.net/wiki/Autocannon%E2%88%9520",
+          "title": "Autocannon/20, BattleTechWiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Infobox (ballistic type, ranges) and Description.",
+          "supports": ["armament/0/damage", "armament/0/range", "strengths/1", "weaknesses/1"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The Master Unit List, which holds the official unit role, could not be read (the site refuses the page reader), so the role comes from the later steps: no weapon bonus and not fast, hence frontline assault."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Cannon follows the registry rule for an autocannon that MechWarrior Online fires one shell at a time, as the MechWarrior Online Wiki's Weapons page (https://mwo.fandom.com/wiki/Weapons) says Inner Sphere ones do. On the tabletop side the BattleTechWiki says the class fires singly or in bursts depending on the maker."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "Projectile rests on the muzzle velocity on the MechWarrior Online Wiki's Autocannon 20 page (https://mwo.fandom.com/wiki/Autocannon_20), which also speaks of its single massive slugs."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "Off-screen rests on the indirect fire at a teammate's mark. By reach alone the BattleTechWiki's LRM 20 page (https://www.sarna.net/wiki/LRM_20) would give medium against the reference gun."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Lists only 'Mechs (and naval by the naval rule), which is what the pages read show MechWarrior Online locking onto. None of them says whether the rack can be fired without a lock, which would widen the list."
+        },
+        {
+          "path": "armament/2/family",
+          "note": "Rockets because MechWarrior Online, which decides how an Inner Sphere design plays, has these missiles not lock. The BattleTechWiki's Short-Range Missile page (https://www.sarna.net/wiki/Short-Range_Missile) calls them self-guided; its SRM 6 page says they lack advanced guidance."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "Short from the long range on the BattleTechWiki's SRM 6 page (https://www.sarna.net/wiki/SRM_6), well under the reference autocannon's."
+        },
+        {
+          "path": "armament/3/range",
+          "note": "Short from the long range on the BattleTechWiki's Medium laser page (https://www.sarna.net/wiki/Medium_laser), well under the reference autocannon's."
+        },
+        {
+          "path": "armament/3/delivery",
+          "note": "Beam rests on the MechWarrior Online Wiki's Medium Laser page (https://mwo.fandom.com/wiki/Medium_Laser): the player has to keep it trained on the enemy briefly."
+        },
+        {
+          "path": "armament/3/mount",
+          "note": "The entry covers all four lasers. The rear-facing pair comes from the tabletop design; the MechWarrior Online page says nothing about which way its centre-torso pair points."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The tabletop figure gives slow. MechWarrior Online's stock engine speed on the AS7-D page is lower and would read as the same band."
+        },
+        {
+          "path": "armour/models",
+          "note": "Directional armour is left off: no cited page gives the rear torso value."
+        },
+        {
+          "path": "crew/notes",
+          "note": "ECM on the command variant rests on the MechWarrior Online Wiki's AS7-D-DC page (https://mwo.fandom.com/wiki/Atlas_AS7-D-DC), which also backs the ECM remark in sensors/notes."
+        },
+        {
+          "path": "strengths/2",
+          "note": "Fist fighting is game-wide for 'Mechs and is read from the tabletop; no page read shows it in the piloted titles."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned: the pages give its short-reaching main gun, its low speed and that most 'Mechs can outrun it; they do not name an enemy that beats it."
+        },
+        {
+          "path": "counters/1",
+          "note": "Reasoned from the design page's statement that the rear lasers are there to deter flankers; it describes a deterrent, not a kill."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b20",
+      "atypical": [
+        {
+          "path": "armament/0/family",
+          "rule": "weapon-families:cannon allowed.damage-types kinetic",
+          "note": "The game's damage map turns this ballistic weapon into kinetic, while the cannon list allows only armour-piercing and explosive."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "armament/3/mount",
+          "used": "limited-arc",
+          "wanted": "a way to record a rear-facing mount",
+          "note": "Two of the four lasers cover the rear arc and two the front; the aim terms cannot say which way a partial arc faces, and the one-entry-per-family rule puts both pairs together."
+        }
+      ]
+    }
+  ]
+}

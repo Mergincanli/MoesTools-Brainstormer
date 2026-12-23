@@ -1,0 +1,340 @@
+{
+  "file_written": "data/units/pa.json",
+  "units": ["pa.shared.commander"],
+  "validator_result": "FAILED with 1 error(s): \"ERROR    data/units/pa.json pa.shared.commander: cost band is null but pa has costs\". Left on purpose: the task and the batch notes both say the commander has no cost band, and scripts/validate.mjs (line 644) refuses an empty band in any game with has_costs true. The script was not touched, because its rules need approval. Both ATYPICAL lines are recorded. The other lines about this unit are the expected source_units warnings.",
+  "copy_check_result": "exit 0, no shared runs, on all five cited pages (5 from cache). A first run flagged one list of factory kinds in abilities/1; it was reworded. A six-word comparison of the unit with every cached PA page, the uncited ones included, found only page titles.",
+  "hesitations": [
+    {
+      "unit": "pa.shared.commander",
+      "path": "cost_band/band",
+      "chosen": "null",
+      "alternatives": ["very-high with no raw price"],
+      "reason": "fields.md allows null only when units are not bought in the game, which can mean the game or this unit. The task and games-r4.md (The commander) say no cost band; the validator forbids it. games-r6.md records other never-bought units (PlanetSide 2 Colossus and Bastion) as very-high with no raw price, which would pass."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "roles/primary",
+      "chosen": "assault",
+      "alternatives": ["engineer"],
+      "reason": "The steps are clear: no designation (the line is only a skin name), armed from its own seat so step 2 is skipped, medium reach, no bonus, slow, so step 5 gives assault. The unit spends most of its time building, and step 2 has no opening for an armed builder."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "roles/secondary",
+      "chosen": "support, area-denial",
+      "alternatives": ["engineer, support", "support, logistics", "engineer, area-denial"],
+      "reason": "Support, area denial, engineer and logistics all rank at step 2 (buttons every copy has). The order of the roles list then puts engineer third, so the cap drops the job the unit does most. Followed as written; noted in uncertain."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "nature",
+      "chosen": "crewed-machine",
+      "alternatives": ["uncrewed-machine"],
+      "reason": "The coding rule is clear (crewed when the source says nothing), the source is not. PA Lobby, Unit Types box: no Bot tag. The opening of the June 2025 post hints at a commander brain in charge of armies but never calls it a robot."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": ["huge"],
+      "reason": "The size examples name both medium to assault mechs (large) and giant mechs (huge). By mesh size in the blueprints its footprint is just under twice a Leveler, and huge starts at twice. The Atlas is far bigger, so large."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "body/plan",
+      "chosen": "humanoid-mech",
+      "alternatives": ["power-suit", "chicken-walker (Raptor bodies)", "hull-turret (Tank bodies)"],
+      "reason": "The task says to code the Imperial body. No page describes it in words; it was read from the picture PA Lobby shows and from bone names in the skin blueprint."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "armour/class",
+      "chosen": "heavy",
+      "alternatives": ["super-heavy"],
+      "reason": "Step 5 on health gives at least heavy (nearly ten Levelers). Check A needs t3 and huge, so super-heavy is closed. In a fit_note."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "armament/0/family",
+      "chosen": "autocannon",
+      "alternatives": ["cannon", "machine-gun"],
+      "reason": "The tie-break goes by firing rhythm, whatever the sources call it. Two rounds a second with no pause reads as rapid, but no rate is given as the border; the posts say main cannon and the game file says bullet weapon. With cannon, damage would be armour-piercing and flavour_affinity would gain soviet (role plus weapon, two points)."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "armament/0/damage",
+      "chosen": "explosive",
+      "alternatives": ["kinetic", "armour-piercing"],
+      "reason": "Family default by step 5; the round has no blast in its ammo file, so the default sits badly."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "armament/0/delivery",
+      "chosen": "projectile with the homing trait",
+      "alternatives": ["lock-on"],
+      "reason": "PA Lobby gives Flight type Seeking with a low turn rate. The autocannon and cannon families allow only projectile, and the guided note sends a self-steering shot that is no missile to projectile plus homing."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "armament/1/traits",
+      "chosen": "anti-air, splash",
+      "alternatives": ["anti-air only"],
+      "reason": "A radius figure counts as an area hit by the splash rule, though the side damage is a small fraction of the direct hit."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "armament/2/delivery",
+      "chosen": "projectile with the homing trait",
+      "alternatives": ["lock-on"],
+      "reason": "The lock-on rule for homing shots in commanded games names rockets and missiles only, not torpedoes."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "armament/2/range",
+      "chosen": "off-screen",
+      "alternatives": ["long"],
+      "reason": "Long by its reach and just past its own sight figure, so the first reason of off-screen applies; in play it is hardly further than sight."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "armament/*/mount",
+      "chosen": "slow-turret",
+      "alternatives": ["free-aim"],
+      "reason": "Step 5 of the mount tie-break gives slow-turret to the main turret of a large ground unit, though the game data turns this torso very quickly."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "crew/model",
+      "chosen": "solo",
+      "alternatives": ["driver-gunner"],
+      "reason": "Gun and torpedo can fire together (April 2024 post), but they share one torso and one muzzle in the base blueprint, so there is no separate mount."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "abilities/0/cooldown",
+      "chosen": "spam",
+      "alternatives": ["left out"],
+      "reason": "The rule gives no band to an ability held back by a stock filled from income, unless the source also gives a cooldown. PA Lobby prints both a loading time and a time between shots, so it is banded; the time is really the energy fill."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "abilities/5/kind",
+      "chosen": "channel (also abilities/6)",
+      "alternatives": ["active"],
+      "reason": "No page says in words that the work stops when interrupted. Read from the build-beam loop in the base blueprint and from the worked examples (the Iron Harvest Engineer)."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "abilities/6",
+      "chosen": "gather-resources with no fit_note",
+      "alternatives": ["gather-resources with a fit_note"],
+      "reason": "The task text asks for a fit note; games-r4.md (Builders) says No fit_note, because the salvage-wrecks variant covers reclaim. The notes were followed."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "abilities/7/patterns",
+      "chosen": "mind-control and capture-structure",
+      "alternatives": ["mind-control only", "hijack-vehicle", "empty list"],
+      "reason": "The task names no pattern and the notes ask for a test of three. Mind-control fits the held beam that hands over a whole unit, some for good; capture-structure fits taking an enemy building at a short way off. Hijack-vehicle needs a crew thrown out. What is left over is in a fit_note."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "abilities/7/kind",
+      "chosen": "channel",
+      "alternatives": ["active"],
+      "reason": "The post says progress starts to fall soon after the beam stops, so it must be kept on."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "abilities/9",
+      "chosen": "a triggered ability with no pattern",
+      "alternatives": ["left off as a game-mode rule"],
+      "reason": "The task leaves this to the notes. games-r4.md states the default defeat under The commander and tells coders to leave off Eradication and the other modes, without calling the default defeat a mode rule, so it is recorded."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "resources",
+      "chosen": "empty",
+      "alternatives": ["energy"],
+      "reason": "The older task text says resource energy; the notes and the resources list say energy from the side stock is no resource. The notes were followed and each use says it draws on that stock."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "on_death/outcomes",
+      "chosen": "death-blast, wreck",
+      "alternatives": ["death-blast only"],
+      "reason": "Both are sourced (Death Explosion box; June 2025 post on wrecks and the full wreck share in the base blueprint). No page says whether the wreck survives the blast."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "countered_by/1",
+      "chosen": "weapon:explosives plus unit:pa.shared.boom",
+      "alternatives": ["pattern:self-destruct", "role:anti-armour"],
+      "reason": "The post names only the unit. The batch notes give the Boom anti-armour from the July 2026 post, but what decides this fight is its speed and its suicide blast, so what it fires was used."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "countered_by/3",
+      "chosen": "weapon:artillery",
+      "alternatives": ["role:siege", "unit:pa.shared.grenadier"],
+      "reason": "The Grenadier is not coded yet and its label names no role, so what it fires was used."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "counters/1",
+      "chosen": "cost:very-low",
+      "alternatives": ["size:<=small", "tier:t1", "nature:uncrewed-machine"],
+      "reason": "Reasoned entry. No link means cheap basic units in a pack; tier is kept for tech reasons, and the size of PA bots is not settled in the data."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "confidence",
+      "chosen": "medium",
+      "alternatives": ["high"],
+      "reason": "PA Lobby and the Fandom page each describe the unit, but the Fandom page is an old copy of the same game data and is out of date on the blast; patch notes do not count toward high."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "lineage",
+      "chosen": "left out",
+      "alternatives": ["commander"],
+      "reason": "Supreme Commander is in the registry and its command unit does the same job, but the names differ and no page read presents them as one unit."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "pa.shared.commander",
+      "path": "armour/class",
+      "used": "heavy",
+      "wanted": "super-heavy",
+      "note": "A start-of-match hero machine with many times a tank's health cannot be super-heavy, which needs t3."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "abilities/7/patterns",
+      "used": "mind-control, capture-structure",
+      "wanted": "a beam that captures any unit or building by matching its remaining health",
+      "note": "Neither pattern covers one tool for both, for good, with the time set by the health left."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "abilities/8/patterns",
+      "used": "none",
+      "wanted": "income made on the move",
+      "note": "Generate-income needs the unit to stop and set up."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "abilities/9/patterns",
+      "used": "none",
+      "wanted": "lose-match-on-death",
+      "note": "No pattern takes a whole side out of the match when one unit dies."
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "roles/secondary",
+      "used": "support, area-denial",
+      "wanted": "engineer",
+      "note": "Dropped by the list order and the cap of two, not by its requires, so it is in uncertain and not in fit_notes."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "No cost band against the validator",
+      "note": "games-r4.md and the task want an empty band for the commander, and scripts/validate.mjs rejects one in a game with prices. Either the checker learns an exception for never-bought units (a rule change that needs approval; Supreme Commander's ACU in games-r5.md will hit the same error), or the unit takes very-high with no raw price, as games-r6.md does for two PlanetSide 2 units."
+    },
+    {
+      "topic": "Order inside a step of roles.secondary",
+      "note": "For a builder with many buttons the roles list order always favours support and area denial over engineer and logistics. That leaves the most typical builder in the batch without the engineer role."
+    },
+    {
+      "topic": "Autocannon or cannon",
+      "note": "The tie-break gives no rate of fire that separates rapid shells from single shells with a pause. The PA units need one shared reading."
+    },
+    {
+      "topic": "Reclaim fit note",
+      "note": "The task text and the batch notes disagree (with a fit note, against no fit_note)."
+    },
+    {
+      "topic": "Homing torpedoes",
+      "note": "No rule names torpedoes for the choice between lock-on and projectile plus homing. The only earlier torpedo (Red Alert's submarine) is a plain projectile."
+    }
+  ],
+  "new_mechanics": [
+    {
+      "unit": "pa.shared.commander",
+      "path": "abilities/9",
+      "proposed_id": "lose-match-on-death",
+      "summary": "The death or capture of one key unit takes its whole side out of the match, whatever else it still has. Enemies hunt it with air strikes and suicide attacks, while its team must guard it, hide it or keep it at home.",
+      "pages": [
+        "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=386070&count=40&maxlength=0&format=json",
+        "https://en.wikipedia.org/wiki/Planetary_Annihilation",
+        "https://palobby.com/units/unit/imperial_able?version=titans"
+      ]
+    },
+    {
+      "unit": "pa.shared.commander",
+      "path": "abilities/8",
+      "proposed_id": "earn-while-active",
+      "summary": "The unit makes income for its side all the time, even while it moves, builds or fights, with nothing to set up or collect. The enemy can only stop the income by killing the unit, so each earner is a target worth a raid.",
+      "pages": [
+        "https://palobby.com/units/unit/imperial_able?version=titans",
+        "https://palobby.com/units/json/base_commander?version=titans"
+      ]
+    }
+  ],
+  "pages_read_not_cited": [
+    "https://palobby.com/units/table/commanders?version=titans",
+    "https://palobby.com/units/table/builders?version=titans",
+    "https://palobby.com/units/unit/imperial_alpha?version=titans",
+    "https://palobby.com/units/unit/quad_osiris?version=titans",
+    "https://palobby.com/units/unit/raptor_base?version=titans",
+    "https://palobby.com/units/unit/tank_base?version=titans",
+    "https://palobby.com/units/json/imperial_able?version=titans",
+    "https://palobby.com/units/json/imperial_base?version=titans",
+    "https://palobby.com/units/json/uber_cannon?version=titans",
+    "https://palobby.com/units/json/cannon_uber?version=titans",
+    "https://palobby.com/units/json/base_commander_tool_bullet_weapon?version=titans",
+    "https://palobby.com/units/json/base_commander_ammo?version=titans",
+    "https://palobby.com/units/json/base_commander_ammo_bullet?version=titans",
+    "https://palobby.com/units/json/base_commander_aa_ammo?version=titans",
+    "https://palobby.com/units/json/base_missile_aa_seeking?version=titans",
+    "https://palobby.com/units/json/base_commander_torpedo_ammo_land?version=titans",
+    "https://palobby.com/units/json/base_commander_torpedo_ammo_water?version=titans",
+    "https://palobby.com/units/json/nuke_pbaoe?version=titans",
+    "https://palobby.com/units/unit/tank_laser_adv?version=titans",
+    "https://palobby.com/units/json/tank_laser_adv?version=titans",
+    "https://palobby.com/units/json/tank_light_laser?version=titans",
+    "https://palobby.com/units/unit/assault_bot?version=titans",
+    "https://palobby.com/units/json/assault_bot?version=titans",
+    "https://palobby.com/units/unit/bot_grenadier?version=titans",
+    "https://palobby.com/units/unit/bot_bomb?version=titans",
+    "https://palobby.com/units/json/titan_bot?version=titans",
+    "https://palobby.com/units/json/orbital_lander?version=titans",
+    "https://palobby.com/units/json/transport?version=titans",
+    "https://palobby.com/units/unit/teleporter?version=titans",
+    "https://palobby.com/units/unit/air_defense?version=titans",
+    "https://palobby.com/units/unit/laser_defense_single?version=titans",
+    "https://palobby.com/units/unit/torpedo_launcher?version=titans",
+    "https://palobby.com/units/unit/ion_defense?version=titans",
+    "https://palobby.com/units/unit/land_barrier?version=titans",
+    "https://palobby.com/units/unit/metal_extractor?version=titans",
+    "https://palobby.com/units/unit/metal_extractor_adv?version=titans",
+    "https://planetaryannihilation.fandom.com/wiki/Able_Commander",
+    "https://planetaryannihilation.fandom.com/wiki/Unicorn_Commander",
+    "https://planetaryannihilation.fandom.com/wiki/Commanders",
+    "https://planetaryannihilation.fandom.com/wiki/Units",
+    "https://planetaryannihilation.fandom.com/wiki/Planetary_Annihilation",
+    "https://store.steampowered.com/app/386070/Planetary_Annihilation_TITANS/",
+    "https://wiki.palobby.com/wiki/Planetary_Annihilation_World_Layers",
+    "https://wiki.palobby.com/wiki/Use_Enemy_Teleporter"
+  ],
+  "source_problems": "PA Lobby is behind the game: it shows neither capture nor the advanced metal extractor for the commander, so both rest on the post of 17 December 2026 alone. That post adds a Geothermal Plant without saying who builds it, so it is left out of the build menu. The Fandom Commander page is an old copy of the same data, with Legion mod structures in its build list and a death blast that still hurts allies. The Fandom Able Commander page is older still (slower, less firepower) and was not used. The July 2026 post blames the anti-air missile's low rate of fire, while PA Lobby shows two shots a second; the unit follows the post for the weakness. That nuclear missiles do commanders a third of their harm was taken from the batch notes and not checked on a page. Four commander pictures on PA Lobby's image server were looked at to tell the body shapes and then deleted.",
+  "tool_problems": [
+    "scripts/page-text.mjs: https://palobby.com/units/json/base_commander_tool_bullet_weapon?version=titans timed out once (ETIMEDOUT) and was read on the second try.",
+    "scripts/page-text.mjs: https://palobby.com/units/unit/energy_plant?version=titans timed out (ETIMEDOUT) and was not tried again; nothing rests on it. The same happened with https://palobby.com/units/unit/bomber_heavy?version=titans.",
+    "scripts/page-text.mjs: guessed ids orbital_defense and wall are not on the site (HTTP 404); the right ids, ion_defense and land_barrier, were read.",
+    "Bash: two chains of page reads ran past the two-minute limit and went on in the background; their output was read afterwards.",
+    "scripts/validate.mjs: gives an error for the empty cost band that the task asks for (see validator_result)."
+  ]
+}

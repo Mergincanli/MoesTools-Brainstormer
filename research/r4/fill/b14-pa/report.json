@@ -1,0 +1,251 @@
+{
+  "file_written": "data/units/pa.json",
+  "units": ["pa.shared.icarus", "pa.shared.nyx"],
+  "validator_result": "OK (no errors; no ATYPICAL line about either unit; the warnings include the expected not-yet-researched link to pa.shared.hummingbird)",
+  "copy_check_result": "OK, no shared runs: --only palobby.com (11 pages) and --only api.steampowered.com (2 pages), both exit 0, none unchecked",
+  "hesitations": [
+    {
+      "unit": "pa.shared.icarus",
+      "path": "class",
+      "chosen": "aircraft",
+      "alternatives": ["drone"],
+      "reason": "Note: a drone by name, but the drone class needs tiny or small size; its model is far wider than a Dox, so it is classed by how it moves. Turns on body/size."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": ["medium", "huge", "small"],
+      "reason": "No size example covers a flying solar drone. PA Lobby mesh_bounds make it over twice the Leveler in width (measure rule would say huge); aircraft examples (jets, transport helicopters) give large. PA draws aircraft big relative to tanks, and the rules do not say whether mesh bounds are a footprint measure."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "body/plan",
+      "chosen": "rotorcraft",
+      "alternatives": ["disc", "fixed-wing"],
+      "reason": "VTOL airframe wording of rotorcraft; follows from the mobility choice. No page describes the shape."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "mobility/base",
+      "chosen": "rotor",
+      "alternatives": ["jet", "airship"],
+      "reason": "PA has one air layer only anti-air reaches (that reads as high air: jet), but the unit is slow for an aircraft, circles its target and its game file carries the hover setting every PA aircraft has (rotor). The notes rule on this only for orbital units (jet or airship). Affects whether target:low-air or high-air describes it."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "mobility/speed",
+      "chosen": "fast (speed_raw 2.25, value after 17 December)",
+      "alternatives": ["very-fast"],
+      "reason": "Rule clear; PA Lobby is older (on the 2.5 edge, which is also fast). The official line calls it slow, which is kept in notes."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "roles/secondary",
+      "chosen": "[logistics, raider]",
+      "alternatives": ["[raider]", "[]", "[raider, logistics]"],
+      "reason": "Logistics rests on a passive, which is not a button, mode or weapon in any roles.secondary step; data already coded (Combat Chinook) gives logistics from a passive, so kept and ranked first. Raider comes mechanically from step 4 (fast, light) though the unit is AA-only, officially slow, and nothing calls it a raider; the description-fits clause could drop it."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "armament/0/delivery",
+      "chosen": "hitscan",
+      "alternatives": ["beam"],
+      "reason": "PA Lobby ammo Type is Beam and the task calls it a beam; the posts describe separate lightning bolts in a two-shot burst, nothing held on the target, so the beam term description does not fit."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "armament/0/family",
+      "chosen": "tesla",
+      "alternatives": ["laser", "plasma"],
+      "reason": "Chaining lightning; tesla does not reach high air by family, the anti-air trait allows it (validator accepted)."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "armament/0/traits",
+      "chosen": "[chain, anti-air, magazine]",
+      "alternatives": ["[chain, anti-air]"],
+      "reason": "Magazine: the 21 August 2026 post speaks of a short burst of two and PA Lobby shows a two-shot store that refills. The coding rule excludes a fixed burst repeated at the normal rate of fire unless there is a clip or ammo count; an ammo store counts here, but it is close. No splash: ammo splash is zero."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "armament/0/range",
+      "chosen": "medium",
+      "alternatives": ["long"],
+      "reason": "Reach 105 against the Dox 75 is 1.4; chain jumps were not added to the longest reach, and the rules do not say whether they should."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "armament/0/mount",
+      "chosen": "free-aim",
+      "alternatives": ["auto-target", "slow-turret"],
+      "reason": "Proposal; step 5 of the mount tie-break (any aircraft turret, full yaw)."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "armament/0/name",
+      "chosen": "Chaining lightning",
+      "alternatives": ["Weapon"],
+      "reason": "No page names the weapon; named after the description wording."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "abilities/0",
+      "chosen": "passive Energy production, no pattern, fit_note",
+      "alternatives": ["link generate-income (its walking-generator variant is passive and mobile)"],
+      "reason": "The registry note says no pattern because generate-income needs a stop; the pattern file has a walking-generator variant that moves, which cuts against the summary. Summary and note followed."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "resources",
+      "chosen": "none",
+      "alternatives": ["energy"],
+      "reason": "The task bracket says resource energy; the registry note and the Resources list say a price paid from the side pool is not a resource. Followed the rules. The weapon does have its own small energy store, refilled from the pool."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "countered_by",
+      "chosen": "[role:anti-air]",
+      "alternatives": ["add weapon-trait:splash", "add weapon:flak"],
+      "reason": "Splash link would cover ground-only weapons for which the reason is false, so splash is only named in the reason."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "counters/1",
+      "chosen": "unit:pa.shared.hummingbird",
+      "alternatives": ["leave out"],
+      "reason": "Reads the nerf reason (less oppressive against Hummingbirds) as the matchup still favouring the Icarus after the nerf."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "combos",
+      "chosen": "[unit:pa.shared.icarus]",
+      "alternatives": ["[]", "add a ground-attack partner"],
+      "reason": "The post says swarms zone out airspace; self-link used under Matchups rule 3."
+    },
+    {
+      "unit": "pa.shared.nyx",
+      "path": "roles/primary",
+      "chosen": "scout",
+      "alternatives": ["buffer", "disabler"],
+      "reason": "Step 2 asks for the main button or action; the unit has no button, only two always-on sensors. Radar fits scout; hiding allies fits no role."
+    },
+    {
+      "unit": "pa.shared.nyx",
+      "path": "mobility/base",
+      "chosen": "tracks",
+      "alternatives": ["wheels"],
+      "reason": "No page read says. Tracks: very slow (wheels do not allow very slow), turn rate, typed Tank in game data. The task calls it a truck."
+    },
+    {
+      "unit": "pa.shared.nyx",
+      "path": "body/plan",
+      "chosen": "launcher-rack",
+      "alternatives": ["box-carrier", "hull-turret"],
+      "reason": "Launcher rack names radar-mast sensor carriers; no page describes the model."
+    },
+    {
+      "unit": "pa.shared.nyx",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": ["medium"],
+      "reason": "Trucks are a medium example, tanks large; no source calls it either beyond the Tank unit type. Model about the Leveler size. The measure rule with soldiers would give medium (about two Dox widths) if the Dox counted as a foot soldier; the registry says the game has no infantry."
+    },
+    {
+      "unit": "pa.shared.nyx",
+      "path": "armour/class",
+      "chosen": "medium",
+      "alternatives": ["light", "heavy"],
+      "reason": "Step 4 names trucks light, but no source calls it a truck (only the task does); step 5 by health (between the Ant and the Leveler) gives medium."
+    },
+    {
+      "unit": "pa.shared.nyx",
+      "path": "strengths/2",
+      "chosen": "armour-class:medium",
+      "alternatives": ["leave out"],
+      "reason": "Sturdiness is reasoned from health figures; no page praises it."
+    },
+    {
+      "unit": "pa.shared.nyx",
+      "path": "counters",
+      "chosen": "[role:siege, sensor:radar]",
+      "alternatives": ["[role:siege]", "[]"],
+      "reason": "Matchups rule 5: a unit that harms nothing lists only what it foils; long-range artillery using radar is named, enemy radar is its own effect."
+    },
+    {
+      "unit": "pa.shared.nyx",
+      "path": "combos",
+      "chosen": "[role:siege, passengers:>=1, role:assault]",
+      "alternatives": ["pattern:carry-passengers", "unit:pa.shared.inferno", "[]"],
+      "reason": "Passengers link chosen because the Pelican links passenger-sets-weapon, not carry-passengers. The November post names Infernos and Nyx as separate new cannon loads, so no unit link for Inferno."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "pa.shared.icarus",
+      "path": "abilities/0/patterns",
+      "used": "none",
+      "wanted": "generate-income-while-mobile",
+      "note": "Always-on income from a unit that moves and fights."
+    },
+    {
+      "unit": "pa.shared.icarus",
+      "path": "mobility/base",
+      "used": "rotor",
+      "wanted": "a single air layer",
+      "note": "PA fliers are reached only by anti-air, yet hover; neither low-air nor high-air types fit cleanly."
+    },
+    {
+      "unit": "pa.shared.nyx",
+      "path": "roles/secondary",
+      "used": "none",
+      "wanted": "electronic-warfare or concealment role",
+      "note": "No role covers hiding allies from radar."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "roles.secondary from a passive",
+      "note": "The ranking steps name buttons, modes, weapons, speed/armour/senses and picks; a passive (income) fits none, yet earlier data gives a role from one."
+    },
+    {
+      "topic": "Sizes for PA aircraft",
+      "note": "Model bounds draw aircraft larger than tanks; whether examples or measurement wins for a solar drone is open."
+    },
+    {
+      "topic": "Air mobility type in a one-layer game",
+      "note": "No rule for atmosphere fliers that hover but are reached only by anti-air."
+    },
+    {
+      "topic": "Magazine for a two-shot energy store",
+      "note": "Unclear whether a self-refilling two-shot store is a clip or a fixed repeated burst."
+    }
+  ],
+  "new_mechanics": [
+    {
+      "unit": "pa.shared.icarus",
+      "path": "abilities/0",
+      "proposed_id": "generate-income-while-mobile",
+      "summary": "The unit adds resources to its side all the time it is alive, while moving and fighting, with no setup or node. The enemy stops it only by destroying the unit.",
+      "pages": [
+        "https://palobby.com/units/unit/solar_drone?version=titans",
+        "https://palobby.com/units/json/solar_drone?version=titans"
+      ]
+    }
+  ],
+  "pages_read_not_cited": [
+    "https://palobby.com/units/json/solar_drone_tool_weapon?version=titans",
+    "https://palobby.com/units/json/fighter?version=titans",
+    "https://palobby.com/units/json/transport?version=titans",
+    "https://palobby.com/units/json/tank_laser_adv?version=titans",
+    "https://palobby.com/units/json/tank_light_laser?version=titans",
+    "https://palobby.com/units/json/assault_bot?version=titans",
+    "https://palobby.com/units/json/bomber?version=titans",
+    "https://palobby.com/units/json/gunship?version=titans",
+    "https://palobby.com/units/json/fabrication_aircraft?version=titans",
+    "https://palobby.com/units/json/air_scout?version=titans",
+    "https://planetaryannihilation.fandom.com/api.php (searches for Icarus, Nyx, solar drone: no page)"
+  ],
+  "source_problems": "PA Lobby still shows the pre-November 2026 build (Icarus price, speed, chain count, recharge; Nyx without allied jamming or cannon launch). No Fandom wiki page for either unit, so each unit rests on PA Lobby and the Steam feed. The task text says resource energy for the Icarus, which conflicts with the rules (coded none).",
+  "tool_problems": []
+}

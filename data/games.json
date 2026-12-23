@@ -2962,7 +2962,7 @@
       "franchise": "Planetary Annihilation",
       "control": "commanded",
       "research_bucket": "r4",
-      "version_researched": "The live TITANS build as the PA Lobby units database lists it under version 'TITANS' (read on 10 and 11 November 2026). It includes the balance update of 26 July 2026 (builds 124666 and 124667), the hotfix of 21 August 2026 and the patches of 3 and 8 October 2026, the latest posts on the game's Steam news feed. PA Lobby's numbered builds stop at 124632, from before the July 2026 update, so they are not used. Base-game units only: the Legion Expansion community mod is not used.",
+      "version_researched": "The live TITANS build after the patch of 17 December 2026 (the World Builders Update), the newest post on the game's Steam news feed. Unit values are those of the PA Lobby units database (version 'TITANS', read in December 2026), which still shows the build from before the patch of 15 November 2026; the changes of that patch and of the December one are taken from their posts and put on top. PA Lobby's numbered builds stop at 124632, from before the July 2026 update, so they are not used. Base-game units only: the Legion Expansion community mod is not used.",
       "expansions": [
         {
           "id": "pa-titans",
@@ -3078,10 +3078,10 @@
           "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=386070&count=40&maxlength=0&format=json",
           "title": "Planetary Annihilation: TITANS news feed (Community Announcements), Steam",
           "kind": "official",
-          "accessed": "2026-11-11",
+          "accessed": "2026-12-23",
           "supports": ["version_researched", "cost_thresholds"],
-          "note": "The developers' posts, 14 August 2021 to 8 October 2026; only the items labelled Community Announcements are theirs. The post of 26 July 2026 (builds 124666 and 124667) is the last balance update, followed by a hotfix on 21 August 2026 and bug-fix patches on 3 and 8 October 2026. The balance post of 11 April 2022 says the Ant is meant to be the game's main battle tank.",
-          "version": "Posts up to 8 October 2026"
+          "note": "The developers' posts, 14 August 2021 to 17 December 2026; only the items labelled Community Announcements are theirs. The last three with balance changes are of 26 July 2026 (builds 124666 and 124667), 15 November 2026 and 17 December 2026; the last one also lets the commander and some builders capture units. The balance post of 11 April 2022 says the Ant is meant to be the game's main battle tank.",
+          "version": "Posts up to 17 December 2026"
         }
       ]
     },
@@ -3446,7 +3446,7 @@
       },
       "scope": "added",
       "added_reason": "Added by Mustafa's plan change of 24 October 2026 (docs/proposal.md, section 2.2), which names no mechanic. What it teaches: a hero soldier who takes enemy vehicles and boards friendly ones to make them stronger (the Spartan), a tank hunter that locks down into artillery (the Cobra), a mobile base that trains infantry once it deploys (the Elephant), an EMP vehicle that switches enemy vehicles off (the Gremlin), and leaders who fight on the field as heroes and pay for their powers by the second (the three Covenant leaders).",
-      "teaches_patterns": ["hijack-vehicle", "join-ally-crew", "deploy-siege-mode", "host-spawn-point", "disable-machine"],
+      "teaches_patterns": ["hijack-vehicle", "join-ally-crew", "deploy-siege-mode", "produce-unit-in-field", "disable-machine"],
       "status": "planned",
       "sources": [
         {
@@ -3586,6 +3586,88 @@
           "id": "flood",
           "name": "The Flood (AI only: the Awakening the Nightmare campaign and Terminus Firefight)",
           "introduced_in": "hw2-awakening-the-nightmare"
+        },
+        {
+          "id": "cutter",
+          "name": "Captain Cutter (UNSC leader)",
+          "parent": "unsc"
+        },
+        {
+          "id": "isabel",
+          "name": "Isabel (UNSC leader)",
+          "parent": "unsc"
+        },
+        {
+          "id": "anders",
+          "name": "Professor Anders (UNSC leader)",
+          "parent": "unsc"
+        },
+        {
+          "id": "forge",
+          "name": "Sergeant Forge (UNSC leader)",
+          "parent": "unsc"
+        },
+        {
+          "id": "kinsano",
+          "name": "Kinsano (UNSC leader)",
+          "parent": "unsc"
+        },
+        {
+          "id": "johnson",
+          "name": "Sergeant Johnson (UNSC leader)",
+          "parent": "unsc"
+        },
+        {
+          "id": "jerome",
+          "name": "Commander Jerome (UNSC leader)",
+          "parent": "unsc"
+        },
+        {
+          "id": "serina",
+          "name": "Serina (UNSC leader)",
+          "parent": "unsc"
+        },
+        {
+          "id": "atriox",
+          "name": "Atriox (Banished leader)",
+          "parent": "banished"
+        },
+        {
+          "id": "decimus",
+          "name": "Decimus (Banished leader)",
+          "parent": "banished"
+        },
+        {
+          "id": "shipmaster",
+          "name": "The Shipmaster (Let 'Volir, Banished leader)",
+          "parent": "banished"
+        },
+        {
+          "id": "colony",
+          "name": "Colony (Banished leader)",
+          "parent": "banished"
+        },
+        {
+          "id": "arbiter",
+          "name": "The Arbiter (Ripa 'Moramee, Banished leader)",
+          "parent": "banished"
+        },
+        {
+          "id": "yapyap",
+          "name": "Yapyap the Destroyer (Banished leader)",
+          "parent": "banished"
+        },
+        {
+          "id": "voridus",
+          "name": "Voridus (Banished leader)",
+          "parent": "banished",
+          "introduced_in": "hw2-awakening-the-nightmare"
+        },
+        {
+          "id": "pavium",
+          "name": "Pavium (Banished leader)",
+          "parent": "banished",
+          "introduced_in": "hw2-awakening-the-nightmare"
         }
       ],
       "has_tiers": true,
@@ -3616,9 +3698,9 @@
         "high": 880,
         "very-high": 1260
       },
-      "speed_reference": "Marines (the UNSC core infantry squad trained at the Firebase). No source gives the Marines' speed as a number, so no unit has speed_raw; the patch notes give only a few other units' speeds on the game's own scale (see the registry note). The game's speed words are read as bands: a speed word in the unit's in-game description sets the band of the same name, so Very fast moving gives very-fast; Fast moving or Fast movement speed gives fast; Slow moving, Slow speed, Slow movement speed or Slow and Tough gives slow. A unit with no speed word is judged against units with words and the patch-note figures, with an uncertain entry at mobility/speed; where two copies of a description give different words, take the band nearer medium and mark that entry sources_disagree.",
-      "sight_reference": "None: no source gives the Marines' line of sight, so every sight band is a medium proposal. The patch of 2 April 2018 (Season 10) set each detector's detection range to its base line of sight on flat ground and gives them on the game's own scale: Engineer and Nightingale 65, Elite Rangers 70, Chopper, Reaver and Wolverine 75, Ghost and Jackrabbit 80, Sniper 90. Later notes change sight only in per cent. High ground raises sight but not detection. sensors.notes may compare these units in words.",
-      "range_reference": "None: no source found gives weapon reach as a number",
+      "speed_reference": "Marines (the UNSC core infantry squad trained at the Firebase), speed 11 on the game's own scale in HaloWars2.com's unit pages. That fan database shows figures taken from the game's files; its sight figures match all nine that the patch of 2 April 2018 gives, and its speeds match the patch notes for the Banshee, Vulture, Hunters, Jump Pack Brutes and classic Spartans. It differs only on the Shroud (13 there, 11 in the note of 8 February 2018; see the registry note). Put the unit's speed divided by 11 in speed_raw. The game's own speed words (fast moving, slow moving) are used only for a unit with no figure there, read as the band of the same name; otherwise they go in notes.",
+      "sight_reference": "Marines, line of sight 65 on HaloWars2.com's unit page. The patch of 2 April 2018 (Season 10) set each detector's detection range to its base line of sight on flat ground, and the site has the same figures: Engineer and Nightingale 65, Elite Rangers 70, Chopper, Reaver and Wolverine 75, Ghost and Jackrabbit 80, Sniper 90. Later notes change sight only in per cent. High ground raises sight but not detection.",
+      "range_reference": "Marines' rifles, reach 40 on HaloWars2.com's unit page",
       "scope": "starting",
       "status": "planned",
       "sources": [
@@ -3627,8 +3709,16 @@
           "title": "Firebase, Halopedia",
           "kind": "wiki",
           "accessed": "2026-11-11",
-          "supports": ["tier_map", "speed_reference", "sight_reference", "range_reference"],
+          "supports": ["tier_map", "speed_reference"],
           "note": "Halo Wars 2 section: the base upgrades Combat Station, Command Center and Headquarters (400, 1,000 and 1,500 power) unlock HQ tech 1, 2 and 3. The table sells the Combat Station from tech 0, and the page does not say whether a match starts with it built; the start is disputed and no band depends on it (see version_researched). Marines are the core infantry trained at the base for 150 supplies at tech 0. Its unit tables give no sight or weapon range."
+        },
+        {
+          "url": "https://halowars2.com/marine.html",
+          "title": "Marine, HaloWars2.com unit guide",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "supports": ["speed_reference", "sight_reference", "range_reference"],
+          "note": "A fan database that shows figures taken from the game's files: the Marines move at 11, see 65 and shoot 40. Each unit's page gives the same row (Speed, LOS, Range). Its author says the figures are not confirmed in play; see speed_reference for how they compare with the patch notes."
         },
         {
           "url": "https://www.halopedia.org/Banished_outpost",
@@ -3714,6 +3804,14 @@
           "supports": ["speed_reference", "sight_reference", "cost_thresholds"],
           "version": "Patches of 2 April and 14 May 2018",
           "note": "Copies and cites the official patch notes. The 2 April notes set every detector's detection range to its base line of sight on flat ground, with nine units' figures, and give the Banshee's speed of 20.5 as a yardstick; the 14 May notes cut the Scorpion's price from 600 + 90 to 550 + 90."
+        },
+        {
+          "url": "https://www.halopedia.org/Leader",
+          "title": "Leader, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["factions"],
+          "note": "Halo Wars 2 section: two tables, one a side, list eight UNSC and eight Banished leaders for skirmish and multiplayer, with each leader's own units and powers. The expansion's page says that it added Pavium and Voridus."
         }
       ]
     },
@@ -4587,7 +4685,7 @@
       "franchise": "BattleTech",
       "control": "both",
       "research_bucket": "r4",
-      "version_researched": "MechWarrior 5: Clans (2024; patch of 10 February 2026, with the Ghost Bear: Flash Storm and Wolves of Tukayyid DLCs and the free updates, Trials of War included) and MechWarrior Online (patch of 20 October 2026) for how 'Mechs play when piloted; standard 'Mech designs as the BattleTechWiki (Sarna) describes them from the tabletop Technical Readouts for what each carries, its armour, weight class, speed and weapon ranges; archetypes by weight class, November 2026",
+      "version_researched": "MechWarrior 5: Clans (2024; patch of 10 February 2026, with the Ghost Bear: Flash Storm and Wolves of Tukayyid DLCs and the free updates, Trials of War included) and MechWarrior Online (patch of 1 December 2026) for how 'Mechs play when piloted; standard 'Mech designs as the BattleTechWiki (Sarna) describes them from the tabletop Technical Readouts for what each carries, its armour, weight class, speed and weapon ranges; archetypes by weight class, December 2026",
       "factions": [
         {
           "id": "inner-sphere",
