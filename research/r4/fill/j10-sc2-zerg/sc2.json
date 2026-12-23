@@ -1,0 +1,629 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.zerg.roach",
+      "game": "sc2",
+      "faction": "zerg",
+      "name": "Roach",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Roach Warren (counted as basic: an early step most openings take)",
+        "basis": "Hatched from a Larva once a Roach Warren stands. The games registry counts the Warren as an early step that most openings take, not as a tech step."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 150,
+        "basis": "Minerals plus three times its small gas price comes to under a third of the Siege Tank's, well below the low threshold. Research is not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["burrow"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Exactly as fast as the Marine, the speed reference, and as the Siege Tank, the game's standard tank. Glial Reconstitution, researched at the Roach Warren with a Lair, makes it a third faster above ground. Creep speeds it up by the usual Zerg amount. The burrow trait comes from research: stock Burrow only hides it where it stands, and Tunneling Claws lets it crawl underground. Strafe is the default for a unit on foot."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "medium",
+        "notes": "A heavily carapaced creature with scythe-like blades on its back. Background text puts it a little below an armoured Terran soldier in height; its footprint in the game data is about one and two thirds times a Marine's across, and it takes twice a Marine's room in a transport."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["self-repair"],
+        "notes": "Step 2 of the armour-class steps decided: its attribute is Armored and it is bigger than one soldier, which the sc2 registry note codes as medium. One point of armour only trims each hit, so it does not get the damage-reduction model; carapace levels from the Evolution Chamber add more. A little over three times the Marine's health. It slowly regains health at the rate the whole Zerg race shares; the much faster healing while burrowed is in abilities/0."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as the Marine."
+      },
+      "armament": [
+        {
+          "name": "Acid Saliva",
+          "slot": "primary",
+          "family": "chemical",
+          "damage": "toxic",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Spits a gob of acid at one ground target at a steady, unhurried rate, reaching a little less far than the Marine's rifle. A hit is heavy, well over twice a rifle bullet, with no bonus against any kind of target and no splash or lingering pool. It cannot attack fliers. Missile attack levels from the Evolution Chamber raise the damage."
+        },
+        {
+          "name": "Claws",
+          "slot": "secondary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "The blades it uses by itself on an enemy right against it, in place of the spit: the same damage at the same pace. Ground targets only."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One creature under its own orders. It can be carried by an Overlord that has bought its transport morph."
+      },
+      "abilities": [
+        {
+          "name": "Burrow",
+          "kind": "deploy",
+          "source": "upgrade",
+          "summary": "Needs the Burrow research from a Hatchery. The Roach digs in, or climbs out, in a moment and is then hidden from enemies without detection; it cannot attack while under, and without further research it cannot move either. While burrowed it heals many times faster than it does above ground (the passive Rapid Regeneration, which needs only Burrow), so a hurt Roach can duck under, mend and come back. Tunneling Claws, a second research at the Roach Warren that needs a Lair, lets it crawl underground, at close to its walking pace by the unit box, leaving a faint ripple that can give it away. Since patch 4.7.1 the claws no longer make the healing any faster.",
+          "patterns": ["burrow", "heal-self", "upgrade-in-field"]
+        },
+        {
+          "name": "Morph to Ravager",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "per-life",
+          "summary": "Pays a small mineral price, a larger gas price and one more supply to turn this Roach into a Ravager for good. It needs nothing beyond the Roach Warren. The change takes some seconds in which it cannot fight, and there is no way back. Blizzard noted that players had used the morph to heal damaged Roaches in mid-fight, and patch 5.0.11 made it slower.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "burrowed",
+          "name": "Burrowed",
+          "via": "burrow",
+          "summary": "Dug in after the Burrow research: hidden from enemies without detection, unable to attack with either weapon, and healing fast. It cannot move unless Tunneling Claws has been researched, and then crawls underground. It stays a ground target."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Very hard to kill for so little money: it has far more health than basic infantry and soaks damage for the units behind it."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap ranged body, so it can be fielded in numbers early."
+        },
+        {
+          "ref": "pattern:heal-self",
+          "why": "With Burrow researched it can go under and win back its health far faster than the rest of its race."
+        },
+        {
+          "ref": "pattern:burrow",
+          "why": "It can hide to ambush or to wait out a fight, and with Tunneling Claws slip away or close in underground."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:chemical",
+          "why": "The acid only reaches the ground, so it has no answer to anything flying."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Its Armored attribute means anti-armour weapons hit it for extra damage."
+        },
+        {
+          "ref": "range:medium",
+          "why": "It has to walk a little closer than a Marine before it can fire."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Its Armored attribute gives Marauders, Immortals, Stalkers, Siege Tanks and the like bonus damage against it."
+        },
+        {
+          "ref": "unit:sc2.protoss.immortal",
+          "why": "A named hard counter: it hits armoured ground units much harder."
+        },
+        {
+          "ref": "unit:sc2.terran.marauder",
+          "why": "The Marine, Marauder and Medivac army is named as a threat, with the Marauder's bonus falling on the Roach."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "It cannot shoot up at all, so fliers can pick at it freely."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "A Raven, Observer, Overseer, detecting building or Scanner Sweep shows where it has burrowed, and then it is a helpless target that cannot fire back."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Weapons that get their edge against Light units, such as the Hellion's flame and the Baneling's blast, do no extra damage to the Armored Roach."
+        },
+        {
+          "ref": "unit:sc2.terran.hellion",
+          "why": "The wiki names it as a unit Roaches are strong against: its bonus is against Light units only."
+        },
+        {
+          "ref": "range:melee",
+          "why": "Its spit reaches further than claws and blades, and its health lasts through them, above all in chokes."
+        },
+        {
+          "ref": "unit:sc2.protoss.zealot",
+          "why": "Named as a unit Roaches are strong against."
+        },
+        {
+          "ref": "unit:sc2.zerg.zergling",
+          "why": "Cost for cost Roaches beat them in chokes, and in large numbers even in the open, though a small group loses in open ground."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "hits:high-air",
+          "why": "Partners that shoot fliers cover its one blind spot while it takes the damage in front."
+        },
+        {
+          "ref": "unit:sc2.zerg.hydralisk",
+          "why": "The usual partner: Roaches take the hits in front and Hydralisks supply the firepower, air cover included."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "A burst attacker against light troops can get close behind the Roaches' bulk."
+        },
+        {
+          "ref": "unit:sc2.zerg.baneling",
+          "why": "Roaches soak the fire so that Banelings reach their targets."
+        },
+        {
+          "ref": "unit:sc2.zerg.zergling",
+          "why": "Fast Zerglings beside the Roaches are said to be very hard to stop for Marines without tanks or bunkers."
+        }
+      ],
+      "memorable": "A squat, armoured acid spitter that ducks underground, shrugs off its wounds and comes back for more.",
+      "as_player": "A cheap, tough brawler at short rifle range that holds the front. Buy it early to soak fire and crack melee rushes; once Burrow is in, dive under to heal, and with Tunneling Claws crawl out of trouble or up to the enemy. Bring friends who can shoot the sky.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Roach",
+          "title": "Roach, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities/0",
+            "abilities/1",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ],
+          "note": "Unit box: versus or unmarked figures only. Versus section, ability boxes and strategy prose for abilities and matchups; the prose is the wiki's own. Overview for body and weapon background."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Burrow",
+          "title": "Burrow, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["abilities/0", "mobility/traits", "modes", "countered_by"],
+          "note": "Who may move while burrowed, the ripple it leaves, detection, where Burrow is researched."
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes",
+          "title": "StarCraft II 4.7.1 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "4.7.1",
+          "supports": ["abilities/0"],
+          "note": "Tunneling Claws stopped raising the burrowed healing rate."
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes",
+          "title": "StarCraft II 5.0.16 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.16",
+          "supports": ["abilities/0"],
+          "note": "Bug fix: the Rapid Regeneration passive icon shows that it requires Burrow."
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes",
+          "title": "StarCraft II 5.0.11 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.11",
+          "supports": ["abilities/1"],
+          "note": "The Roach to Ravager morph was made longer, partly to curb its use as a mid-fight heal."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "armament/0/family",
+          "used": "chemical",
+          "wanted": "spat acid as a direct single shot",
+          "note": "Chemical is the only family that covers acid, but it is described as leaving a lingering hazard and as short-ranged by default; this spit hits one target, leaves nothing behind and reaches rifle distance."
+        },
+        {
+          "path": "armament/0/damage",
+          "used": "toxic",
+          "wanted": "kinetic or a plain corrosive type",
+          "note": "Toxic is the family's only damage type, yet its matchup hints (weak against crewed machines) are not true of this attack, which hurts armour and vehicles as much as anything."
+        },
+        {
+          "path": "class",
+          "used": "infantry",
+          "wanted": "a medium-sized war creature",
+          "note": "Neither class is a clean fit: infantry names war animals but wants a small hitbox and gives it movement on foot, walker names war beasts only when giant. The registry note reads small and medium creatures as infantry, so the way its legs carry it is not coded."
+        },
+        {
+          "path": "roles",
+          "used": "assault",
+          "wanted": "raider",
+          "note": "The wiki says Roaches with both the speed and the underground-movement research harass exposed bases well, but even the speed research leaves it in the medium band, so raider's requires fail."
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested); the batch's registry note reports no saved line for the Roach. It is armed, reaches medium, has no bonus and is of medium speed, so the steps end at assault."
+        },
+        {
+          "path": "class",
+          "note": "Infantry follows the registry note's reading for small and medium creatures; walker, which would let its legs be coded, is the other choice (see the fit note)."
+        },
+        {
+          "path": "mobility/base",
+          "note": "On foot follows from the infantry class. No page read states how many legs it has; if the merge pass codes it as a walker, this becomes many legs with pivot handling."
+        },
+        {
+          "path": "body/size",
+          "note": "No size example covers a creature like this. Medium rests on the footprint in the unit boxes set against the Marine's and the Siege Tank's; it takes the same transport room as the Marauder, which is coded small, so small (and then light armour) is arguable."
+        },
+        {
+          "path": "armament/1",
+          "note": "The unit box lists the claws as a second weapon and the wiki says they do the same damage up close. It could be read as part of the one attack."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The unit box still shows a faster burrowed healing rate with Tunneling Claws, which Blizzard's 4.7.1 notes removed; the official note is followed. The wiki's figures for burrowed speed also disagree between its boxes.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/traits",
+          "note": "The trait is recorded although both Burrow and the ability to move underground are researched."
+        },
+        {
+          "path": "counters",
+          "note": "That Banelings are weak against Roaches comes from the StarCraft Wiki's Baneling page (https://starcraft.fandom.com/wiki/Baneling), read but not cited. The role link for anti-light attackers and the melee link are our reading of why the named units lose. The size of the Hellion's and Baneling's extra damage against Light units rests on their pages (https://starcraft.fandom.com/wiki/Hellion, https://starcraft.fandom.com/wiki/Baneling)."
+        },
+        {
+          "path": "countered_by",
+          "note": "The detector entry is reasoned: burrowed units are invisible only without detection and cannot attack while under. The bonus the Immortal and Marauder carry against Armored targets, and the Roach named as one, comes from their StarCraft Wiki pages (https://starcraft.fandom.com/wiki/Immortal and https://starcraft.fandom.com/wiki/Marauder), read but not cited."
+        },
+        {
+          "path": "combos",
+          "note": "The flier-shooting and anti-infantry links are our reading of what the named partners bring. The Zergling pairing is from the page's tactics text, which leans on a novel; its matchup section also speaks of the two used together early."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a10"
+    },
+    {
+      "id": "sc2.zerg.ravager",
+      "game": "sc2",
+      "introduced_in": "sc2-legacy-of-the-void",
+      "faction": "zerg",
+      "name": "Ravager",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Roach Warren (counted as basic: an early step most openings take)",
+        "basis": "Morphed from a Roach, its parent, and needs only the Roach Warren that the Roach itself needs."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 400,
+        "basis": "The price of its parent Roach plus the morph, in minerals plus three times gas, comes to about three quarters of the Siege Tank's: above the low threshold and below the medium one."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "speed": "medium",
+        "speed_raw": 1.22,
+        "notes": "About a fifth faster than the Marine and the Siege Tank, the game's standard tank. Creep speeds it up by the usual Zerg amount. Pivot is the default for legs on a unit of this size."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "large",
+        "notes": "A bigger, heavier growth of the Roach with bone spikes on its back, from which it lobs the bile. Background text puts it at two to four times the height of an armoured Terran soldier; it fills as much transport room as a Siege Tank."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["self-repair"],
+        "notes": "It is neither Light nor Armored, so step 2 gives nothing; the soldier rule for animals decided, since it has a point of armour where the Marine has none, so it is coded light. No weapon gets attribute bonus damage against it for being Light or Armored. A little less health than a Roach and well over twice the Marine's. It slowly regains health at the shared Zerg rate. It can burrow like most Zerg with the side-wide research, with nothing extra."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as the Marine."
+      },
+      "armament": [
+        {
+          "name": "Plasma Discharge",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Shoots a bolt of fiery plasma at one ground target, a little further than the Marine's rifle reaches, at an unhurried rate. A hit is the same weight as a Roach's spit, with no bonus against any kind of target. It cannot attack fliers. Missile attack levels from the Evolution Chamber raise the damage."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One creature under its own orders."
+      },
+      "abilities": [
+        {
+          "name": "Corrosive Bile",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "short",
+          "summary": "Lobs a gob of bile in a high arc onto a chosen spot, from close to twice the Marine's rifle reach. It lands after a short, visible delay and deals a heavy hit, several times that of its own gun, to what is in a small area, on the ground or in the air. Units that keep moving can step out of it; it is strongest against things that cannot, such as deployed units and buildings. A single bile destroys a Sentry's Force Field.",
+          "patterns": ["bombard-area"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:bombard-area",
+          "why": "From well beyond its gun's reach it can hit a chosen spot, ground or air, and punish anything that cannot move away."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "It carries neither the Light nor the Armored attribute, so the weapons built around those bonuses get none against it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:bombard-area",
+          "why": "The bile is slow to arrive, so much of the unit's worth depends on careful aim against enemies who can see it coming and move."
+        },
+        {
+          "ref": "weapon:plasma",
+          "why": "Its gun only reaches the ground and only a little past a Marine, so between biles it has nothing for fliers."
+        },
+        {
+          "ref": "cost:low",
+          "why": "For its price it is a poor straight fighter and wants cheaper bodies in front."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Immortals and Marauders, both armour hunters, are named as dealing with it when the player steers them out of the bile; neither gets its bonus on the Ravager."
+        },
+        {
+          "ref": "unit:sc2.protoss.immortal",
+          "why": "Named as able to beat it with careful movement."
+        },
+        {
+          "ref": "unit:sc2.terran.marauder",
+          "why": "Named as able to beat it with careful movement."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Its gun cannot shoot up, and a flier that keeps moving can slip out from under the bile."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Units that set themselves up cannot step out of the way. The wiki names the Siege Tank, the Liberator and a Warp Prism that has deployed as good targets."
+        },
+        {
+          "ref": "unit:sc2.terran.siege-tank",
+          "why": "One of the key targets the Zerg otherwise struggle with."
+        },
+        {
+          "ref": "unit:sc2.terran.liberator",
+          "why": "Named beside the Siege Tank; the bile reaches it in the air, where it holds still to shoot."
+        },
+        {
+          "ref": "unit:sc2.protoss.sentry",
+          "why": "Only the Sentry makes Force Fields, and one bile breaks one."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Buildings cannot dodge, and the bile is said to work well against them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Sturdy units in front take the fire while the Ravagers lob bile from behind."
+        },
+        {
+          "ref": "unit:sc2.zerg.roach",
+          "why": "Its parent is named as the front line it does best behind."
+        },
+        {
+          "ref": "range:melee",
+          "why": "Melee swarms hold enemies busy at close quarters and keep them off the Ravagers."
+        },
+        {
+          "ref": "unit:sc2.zerg.zergling",
+          "why": "Named with the Roach as the screen that lets the Ravager do its damage."
+        }
+      ],
+      "memorable": "A spiny walking mortar whose falling gob of bile cracks open force fields and punishes anyone who stands still.",
+      "as_player": "A Roach grown into a mid-range gunner with a great long lob. Stand behind friends, call the bile onto deployed guns, buildings, clumps and barriers, and aim where the enemy is going, not where it is.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Ravager",
+          "title": "Ravager, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ],
+          "note": "Unit box: versus or unmarked figures only. Corrosive Bile box for delay, targets, reach and cooldown; its Force Field figure is older than 5.0.17. Matchup prose is the wiki's own."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Roach",
+          "title": "Roach, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["cost_band", "tier"],
+          "note": "The parent's price and the Roach Warren requirement, and the morph."
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+          "title": "StarCraft II 5.0.17 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.17",
+          "supports": ["abilities/0"],
+          "note": "One bile is again enough to destroy a Force Field."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Sentry",
+          "title": "Sentry, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["counters"],
+          "note": "Force Fields are the Sentry's ability, and corrosive bile is named as breaking them."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "siege",
+          "note": "The wiki and background text treat it as an artillery unit, but siege's requires is read from weapons and its gun is a medium-range direct shot; the long lob is an ability."
+        },
+        {
+          "path": "roles/secondary",
+          "used": "none",
+          "wanted": "siege",
+          "note": "Corrosive Bile is a lobbed long-reach button that every Ravager has; the rules let a button meet a role's requires only for the anti roles."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "used": "bombard-area",
+          "wanted": "a strike that also destroys enemy barriers",
+          "note": "The pattern covers the delayed strike on a spot; breaking Force Fields is not part of it."
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested). The batch's registry note reports that its saved line calls the Ravager ranged artillery; that would name siege, which the stock weapon still fails. So the steps end at assault."
+        },
+        {
+          "path": "class",
+          "note": "Walker, read as a large war beast; infantry, which names war animals but wants a small hitbox, is the other choice."
+        },
+        {
+          "path": "mobility/base",
+          "note": "No page read states how many legs it has; many legs is our reading of the creature as the game shows it."
+        },
+        {
+          "path": "body/size",
+          "note": "No footprint figure on the unit box. Large rests on it taking the Siege Tank's transport room and on background text about its height; a tabletop-game remark on the wiki compares it with the Stalker."
+        },
+        {
+          "path": "armour/class",
+          "note": "Light by the soldier rule for animals with tougher data than the Marine. Reading it as a light walker bigger than a soldier (step 4) would give medium."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Plasma from the weapon's name and the background talk of plasma fire; no page read describes the shot in play."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The wiki box and Blizzard's 5.0.16 hotfix (https://news.blizzard.com/en-us/article/24289266/starcraft-ii-5-0-16-hotfix-patch-notes) say a bile takes only half a Force Field's duration; the 5.0.17 notes made one bile enough again, and they are followed. The wiki box speaks of damage to enemies only; whether it also hurts friends was not read.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by",
+          "note": "The flier entry is reasoned from the gun reaching ground only and the bile's delay."
+        },
+        {
+          "path": "counters",
+          "note": "The link to deploying units is our reading of why the named targets are caught; the building entry rests on background text the wiki repeats."
+        },
+        {
+          "path": "combos",
+          "note": "The armour and melee links are our reading of what the named screen units bring."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a10"
+    }
+  ]
+}

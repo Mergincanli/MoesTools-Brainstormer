@@ -24,3 +24,12 @@ Collected while the jobs of the fill came in. Each line names the unit, the fiel
 - **Infestor, roles/primary:** anti-infantry only because Fungal Growth has no pattern yet; disabler when `snare-in-area` is registered under control.
 - **Overlord, roles/primary:** logistics is the closest fit, with a fit note.
 - **Queen, roles:** assault, then support and engineer, which pushes anti-air out.
+- **Zergling, roles/secondary:** raider rests on Blizzard's 2012 guide, not on the wiki.
+- **Baneling, abilities/2:** whether a buried Baneling links `lay-mines`; its area-denial role hangs on it. Its counter through Psionic Storm must match the High Templar's link.
+- **Ravager, countered_by/0:** an anti-armour link although it is not Armored.
+- **Acid and spines:** one family for each kind of living ammunition: the Roach's acid (chemical), the Queen's and the Hydralisk's spines and the Corruptor's spores (small arms), the Mutalisk's glaive (small arms), the Lurker's spine line (small arms).
+- **Traits that only research gives** (moving while burrowed, Lunge): coded as a mobility trait on some units and not on others.
+- **Overlord and Overseer, supply:** the same passive on both, the same pattern (`raise-team-cap`, called `raise-unit-cap` in one report), and the same answer about logistics.
+- **Massive fliers:** armour class super-heavy through check A on every one (Battlecruiser, Brood Lord, Carrier, Tempest, Mothership).
+- **Brood Lord and Carrier, mount:** auto-target against an aimed launch; both alike.
+- **Ultralisk:** its immunity to control as a passive ability (`shrug-off-control`, proposed) or as strengths only.
