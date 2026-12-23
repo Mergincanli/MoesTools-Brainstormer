@@ -1,0 +1,539 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "pa",
+  "units": [
+    {
+      "id": "pa.shared.locusts",
+      "game": "pa",
+      "introduced_in": "pa-titans",
+      "faction": "shared",
+      "name": "Locusts",
+      "flavour_affinity": [],
+      "class": "drone",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Advanced Bot Factory",
+        "basis": "Built at the Advanced Bot Factory, a second-tier factory; the Unit Cannon, also second tier, can build and launch it too."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 500,
+        "basis": "Paid in metal only. The stock price is above the low threshold and below the medium one, well under the Leveler that anchors the bands."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "Hovers over land, water and lava. It moves half as fast again as the Dox, exactly on the edge between medium and fast, so medium; that is about three times the pace of the Ant and the Leveler. The in-game line stresses how fast it is. Balance posts slowed it twice, in June 2025 and March 2026. It speeds up, stops and turns almost at once, which does not change the hover default of drift."
+      },
+      "body": {
+        "plan": "micro-bot",
+        "size": "small",
+        "notes": "A cloud of nanobots that the game treats as one bot with one health bar. Its footprint in the blueprint is about as wide as the Dox's, the game's basic infantry bot."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 4 of the armour-class order: a robot no bigger than a soldier is light. Several times the Dox's health but only a small part of the Leveler's. A June 2025 post doubled its health."
+      },
+      "sensors": {
+        "sight": "short",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees well under half as far as the Dox. It sees the same distance under water. No radar or sonar."
+      },
+      "armament": [
+        {
+          "name": "Nanoswarm beam",
+          "slot": "primary",
+          "family": "nanites",
+          "damage": "toxic",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "summary": "A very short beam, well under half the Dox's reach, that stays on one target and hits ten times a second, for a very high damage rate. No splash. The game data aims its damage at metal, not at health as other weapons do; no page read says what that changes or whether the owner gets the metal back. It cannot attack aircraft."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player is the whole swarm."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "No death blast is listed, and the blueprint sets the wreck's health fraction to zero, unlike most units."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:nanites",
+          "why": "The in-game line calls its damage devastating: the swarm takes a target apart far faster than basic bots do."
+        },
+        {
+          "ref": "mobility:hover",
+          "why": "Skims over water and lava as easily as land, so it can come from sides that walkers and tanks cannot."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "Half as fast again as the Dox and about three times as fast as most tanks, even though the band against the Dox is only medium."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "range:short",
+          "why": "It has to get right up to its target, under fire from anything with a longer reach."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Little health for its price, so focused fire removes it before it arrives."
+        },
+        {
+          "ref": "sight:short",
+          "why": "Sees only about half again as far as its own beam reaches, so it needs someone else to find targets."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "The beam only reaches land and sea, so aircraft can strike it freely."
+        },
+        {
+          "ref": "target:structure",
+          "why": "A player discussion holds that simple base defence turrets are enough to stop it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "A player guide recommends it against buildings, which cannot move away from the beam."
+        },
+        {
+          "ref": "speed:<=slow",
+          "why": "The same guide recommends it against slow targets that fire at one enemy at a time."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:pa.shared.locusts",
+          "why": "A player guide says they destroy targets quickly when many attack together."
+        },
+        {
+          "ref": "pattern:drop-in-from-above",
+          "why": "The same guide pairs it with the Unit Cannon, which fires the swarm down close to targets it would seldom live to reach over the ground."
+        }
+      ],
+      "memorable": "A cheap hovering cloud of metal-eating nanobots that skims across water and lava to chew through whatever it reaches.",
+      "as_player": "You are the swarm: quick, fragile and able to cross water or lava to come in from an odd side. Get onto a building or a slow machine and keep the beam on it, and stay away from turrets and aircraft.",
+      "sources": [
+        {
+          "url": "https://palobby.com/units/unit/bot_nanoswarm?version=titans",
+          "title": "Locusts - Planetary Annihilation: TITANS & Legion Expansion Units Database, PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "The italic line under the name is a copy of the in-game description, so official text read through a faithful copy. Shows values from before the November 2026 patch, whose post does not name this unit.",
+          "supports": ["tier", "cost_band", "mobility", "armament/0", "roles", "strengths/0", "strengths/1"]
+        },
+        {
+          "url": "https://palobby.com/units/json/bot_nanoswarm?version=titans",
+          "title": "Locusts (bot_nanoswarm) blueprint - PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "Game data: unit types, health, mesh size, sight radii, hover movement and a wreck health fraction of zero.",
+          "supports": ["nature", "armour", "sensors", "body", "mobility", "on_death"]
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=386070&count=40&maxlength=0&format=json",
+          "title": "Planetary Annihilation: TITANS news feed (Community Announcements), Steam",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Posts of 26 June 2025 (price and health raised, speed lowered) and 16 March 2026 (speed lowered again).",
+          "supports": ["mobility/speed", "cost_band", "armour"]
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=502728521",
+          "title": "PA:Titans: All New Units, Steam Community guide",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "note": "Old figures and an older target line, so only its advice on use is taken.",
+          "supports": ["counters", "combos", "armament/0/can_target", "armament/0/summary"]
+        },
+        {
+          "url": "https://steamcommunity.com/app/386070/discussions/0/142260895146397972/",
+          "title": "Cheesing, Planetary Annihilation: TITANS General Discussions, Steam Community",
+          "kind": "community",
+          "accessed": "2026-12-23",
+          "note": "A player reply from January 2017 saying the unit attacks by consuming units and buildings and that simple defences stop it.",
+          "supports": ["countered_by/1", "armament/0/can_target"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0",
+          "note": "The ammo damages metal, not health. The PA Lobby unit page shows that and a unit type named Deconstruction, which hints that it takes targets apart, and nothing more; a player discussion says it consumes units and structures. No page read says whether the owner is paid the metal, so it is coded as a plain damaging beam with no pattern (a deconstruct-target pattern was considered)."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "Toxic is only the family default. The damage list says toxic does nothing to uncrewed machines, yet this beam works on the game's bots as on everything else, so the term misleads here."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The Steam guide's older copy of the in-game line names land targets only; PA Lobby's weapon targets land and the water surface, which is coded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "The June 2025 post says all units leave wrecks, but this blueprint sets the wreck health fraction to zero and no page says outright what that means. Coded as the default for an uncrewed machine."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The in-game line calls it extremely fast, but its speed is exactly on the medium and fast edge, so the generalist step gives assault, not raider."
+        },
+        {
+          "path": "crew/model",
+          "note": "A swarm of many tiny machines could read as a squad. Coded solo because the game data holds one unit with one health bar and no members to lose."
+        },
+        {
+          "path": "body/size",
+          "note": "No page gives it a size class. Small rests on it being a bot about as wide as the Dox; tiny (each nanobot) and medium (the whole cloud) were the alternatives."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Rests on one player's reply in a discussion thread of January 2017, from before the June 2025 post doubled the unit's health and rate of fire, so turrets may now stop it less easily."
+        },
+        {
+          "path": "introduced_in",
+          "note": "Rests on PA Lobby's Classic mobile table (https://palobby.com/units/table/mobile?version=classic), which does not list it."
+        },
+        {
+          "path": "counters",
+          "note": "Both entries, and both combos, rest on a player guide that its own author marks as outdated; it was last updated in January 2016, before the reworks of June 2025 and March 2026."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b15",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "assault",
+          "wanted": "raider",
+          "note": "A very fast-feeling unit that hunts buildings and slow targets, but its speed band against the Dox is medium, which fails raider's requirement."
+        },
+        {
+          "path": "armament/0/damage",
+          "used": "toxic",
+          "wanted": "a damage type that strips metal",
+          "note": "Toxic is the nanites default; the game data damages metal, which says nothing about organic or sealed targets."
+        },
+        {
+          "path": "body/plan",
+          "used": "micro-bot",
+          "wanted": "swarm cloud",
+          "note": "No body plan describes a shapeless cloud of nanomachines."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armament/0/family",
+          "rule": "weapon-families:nanites allowed.weapon-delivery beam",
+          "note": "The swarm's attack is a beam in the game data, held on one target."
+        }
+      ]
+    },
+    {
+      "id": "pa.shared.kaiju",
+      "game": "pa",
+      "introduced_in": "pa-titans",
+      "faction": "shared",
+      "name": "Kaiju",
+      "flavour_affinity": ["soviet"],
+      "class": "hover",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry", "scout"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Advanced Naval Factory",
+        "basis": "Built only at the Advanced Naval Factory, a second-tier factory."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 1500,
+        "basis": "Paid in metal only. The stock price is above the high threshold and just under the very high one, nearly twice the Leveler's."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "speed": "very-slow",
+        "speed_raw": 0.55,
+        "notes": "Hovers over water, land and lava. It moves at a little over half the Dox's speed, about the pace of the Ant and the Leveler. It can step through teleporters since April 2024."
+      },
+      "body": {
+        "plan": "multi-turret",
+        "size": "huge",
+        "notes": "A hover warship with four turning mounts: two twin main guns and two twin side guns. Its mesh in the blueprint is more than three times as long as the Leveler's and wider, so it counts as more than twice a battle tank."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 5 of the armour-class order: no class description names a hover warship, and its health is well above the Leveler's, which is heavy. Not super-heavy, being second tier. The in-game line calls it durable."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees nearly twice as far as the Dox, and the same distance under water. No radar or sonar."
+      },
+      "armament": [
+        {
+          "name": "Main guns (weapon 1)",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["splash"],
+          "summary": "Two twin turrets that each fire a pair of heavy shells every couple of seconds, with a blast around the hit that spares allies. Reach is well over twice the Dox's and a little inside the ship's own sight. Each turret turns through most but not all of a circle. They cannot attack aircraft or anything under water."
+        },
+        {
+          "name": "Side guns (weapon 2)",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "summary": "Two twin guns that stream light rounds several times a second at closer targets, out to about half as far again as the Dox reaches. No splash. Each covers about half a circle. They cannot attack aircraft or anything under water."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The driver steers and fires the main guns; a gunner works the side guns, which fire alongside them from their own mounts. Alone, the driver keeps the main guns and the side guns wait for a teammate."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "The wreck holds half the price in metal for builders to reclaim, and sinks if it dies over water. No death blast is listed."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "The in-game line calls it durable, and it has more health than the standard advanced tank."
+        },
+        {
+          "ref": "range:long",
+          "why": "Long reach on the main guns, as the in-game line says."
+        },
+        {
+          "ref": "sight:long",
+          "why": "Sees far enough to aim its own main guns without a spotter."
+        },
+        {
+          "ref": "mobility:hover",
+          "why": "Crosses water, land and lava, so a ship built at the naval yard can keep going ashore. Submarines, the Narwhal and torpedo launchers cannot aim their torpedoes at hover units."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "The main shells burst over an area and catch bunched targets."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "Far slower than the Dox, so it is hard to pull back once committed."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Neither the main guns nor the side guns can fire at anything in the air or under water."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Nothing aboard can shoot back at aircraft."
+        },
+        {
+          "ref": "mobility-trait:amphibious",
+          "why": "Bots that walk the sea bed are below the reach of its guns while it is over water, and those with torpedoes can hit it from there unanswered."
+        },
+        {
+          "ref": "unit:pa.shared.slammer",
+          "why": "The sea-bed bot that a player answer names for killing it on the water; its torpedoes can be aimed at hover units, unlike those of submarines."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "A player guide says its reach, guns and health let it hold up against basic base defences."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "The same guide says it holds up against a force of first-tier units, which on land are all very cheap."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "A player answer on naval fights asks for fighter cover over such ships, whose guns cannot reach aircraft."
+        },
+        {
+          "ref": "class:naval",
+          "why": "The same answer puts it in one fleet with submarines and Leviathan battleships: they add numbers and reach, it adds hitting power."
+        }
+      ],
+      "memorable": "A warship built at sea that glides straight up the beach, or across lava, with four turrets blazing.",
+      "as_player": "You drive a slow, tough hover warship and drop bursting shells from far out, over water or up onto land. A second player works the side guns against anything that closes in; alone you must keep your distance and watch the sky.",
+      "sources": [
+        {
+          "url": "https://palobby.com/units/unit/hover_ship?version=titans",
+          "title": "Kaiju - Planetary Annihilation: TITANS & Legion Expansion Units Database, PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "The italic line under the name is a copy of the in-game description, so official text read through a faithful copy. Shows values from before the November 2026 patch, whose post does not name this unit.",
+          "supports": ["tier", "cost_band", "mobility", "sensors", "armament", "roles", "strengths", "weaknesses"]
+        },
+        {
+          "url": "https://palobby.com/units/json/hover_ship?version=titans",
+          "title": "Kaiju (hover_ship) blueprint - PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "Game data: health, mesh size, hover movement and four weapon mounts with their own aim bones.",
+          "supports": ["body", "armour", "mobility", "sensors", "armament", "crew"]
+        },
+        {
+          "url": "https://steamcommunity.com/app/386070/discussions/0/3288067088093385690/",
+          "title": "Countering Naval from land, Planetary Annihilation: TITANS General Discussions, Steam Community",
+          "kind": "community",
+          "accessed": "2026-12-23",
+          "note": "One player's answers of April 2018 on naval fights: what beats this unit on the water, and which ships and escorts go with it.",
+          "supports": ["countered_by", "combos"]
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=386070&count=40&maxlength=0&format=json",
+          "title": "Planetary Annihilation: TITANS news feed (Community Announcements), Steam",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Posts of 20 April 2023 (hover wrecks sink), 11 April 2024 (teleporter use) and 26 June 2025 (all wrecks hold half the price).",
+          "supports": ["mobility/notes", "on_death"]
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=502728521",
+          "title": "PA:Titans: All New Units, Steam Community guide",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "note": "An old guide: its remark that the unit cannot use teleporters was true before April 2024.",
+          "supports": ["counters"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/mount",
+          "note": "The yaw limit on PA Lobby reads as an angle to each side (full turrets show a half circle), so these turrets leave a blind arc and are coded limited arc; slow turret is the natural alternative for the main turret of a huge unit. No page says where the two main turrets face."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "Cannon defaults to armour-piercing; explosive is coded because the shell is a blast over an area and no source calls it anti-armour."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "No page names the side guns. Machine gun rests on their ammo blueprint, read but not cited (https://palobby.com/units/json/hover_ship_ammo_side?version=titans), which builds on the game's base bullet, not the base shell; autocannon was the alternative."
+        },
+        {
+          "path": "body/size",
+          "note": "Measured from mesh bounds, since no size example names a hover warship."
+        },
+        {
+          "path": "body/plan",
+          "note": "Multi-turret is the closest plan for four turning mounts; its rules are written for tanks and walkers."
+        },
+        {
+          "path": "armour/class",
+          "note": "Heavy by health; light would follow if the class description's mention of boats were taken to cover a hover warship."
+        },
+        {
+          "path": "combos",
+          "note": "Both entries rest on one player's answer of April 2018 in a discussion thread, from before the later balance changes."
+        },
+        {
+          "path": "introduced_in",
+          "note": "Rests on PA Lobby's Classic mobile table (https://palobby.com/units/table/mobile?version=classic), which does not list it."
+        },
+        {
+          "path": "countered_by",
+          "note": "The sea-bed entries rest on one player's answer of April 2018. PA Lobby agrees today: the Slammer's torpedo blueprint, read but not cited (https://palobby.com/units/json/assault_bot_adv_torpedo_tool_weapon?version=titans), targets the water surface and leaves out no unit type, and this unit's guns target neither the sea bed nor under water."
+        },
+        {
+          "path": "strengths/3",
+          "note": "The torpedo point rests on weapon blueprints read but not cited: that of the Barracuda (https://palobby.com/units/json/attack_sub_tool_weapon?version=titans) and those of the Kraken, the Narwhal and both torpedo launchers bar hover units from their targets."
+        },
+        {
+          "path": "counters",
+          "note": "Both entries rest on a player guide that its own author marks as outdated; it was last updated in January 2016."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b15",
+      "fit_notes": [
+        {
+          "path": "body/plan",
+          "used": "multi-turret",
+          "wanted": "hover warship hull",
+          "note": "The only ship plan is research-only and for naval units; multi-turret is meant for super-heavy tanks."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:hover allowed.speed-bands very-slow",
+          "note": "A large hovercraft that moves at only a little over half the Dox's speed."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:multi-turret classes hover",
+          "note": "A hovercraft with four turning mounts."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:multi-turret min_tier t3",
+          "note": "A second-tier unit."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:multi-turret allowed.mobility hover",
+          "note": "The many-turreted hull rides on a hover cushion."
+        },
+        {
+          "path": "body/size",
+          "rule": "sizes:huge min_tier t3",
+          "note": "A second-tier unit far larger than the game's tanks."
+        }
+      ]
+    }
+  ]
+}
