@@ -681,7 +681,7 @@
           "kind": "toggle",
           "source": "innate",
           "summary": "His special attack turns him from a unit under orders into one the player steers by hand: the camera fixes on him, the player moves him and points him at one enemy after another, and he lunges at each. While it runs he moves twice as fast, hits about three times as hard and can reach aircraft, but he takes a quarter more damage. It has no cooldown; instead it costs a small sum to start and then drains the player's supplies for every second it runs, faster while he strikes, with an extra charge for each lunge. Three upgrades at the Temple change it: Defiant Rage gives him back some health for each kill, Spiteful Rage makes it cheaper to keep up, and Blinding Rage raises his damage again and, for as long as he rages, makes friendly military units in a wide circle around him, an allied player's UNSC troops included, do about a quarter more damage. In the data each upgrade also makes a raging Arbiter take more damage.",
-          "patterns": ["switch-weapon-mode", "overclock-self"]
+          "patterns": ["switch-weapon-mode", "overclock-self", "drain-team-funds"]
         },
         {
           "name": "Fiendish Return",
@@ -907,12 +907,6 @@
       ],
       "fit_notes": [
         {
-          "path": "abilities/0/patterns",
-          "used": "switch-weapon-mode, overclock-self",
-          "wanted": "drain-team-funds",
-          "note": "Rage is paid from the player's supplies for every second it runs, so the whole economy is its fuel gauge. Overclock-self covers a boost paid in health, heat or a slump, and the resources list leaves out a shared stock, so nothing codes the drain."
-        },
-        {
           "path": "armament/1/traits",
           "used": "splash, anti-air",
           "wanted": "a trait or pattern for healing on a kill",
@@ -1033,7 +1027,7 @@
           "kind": "toggle",
           "source": "innate",
           "summary": "He raises a spinning ball of force that the player steers a good way out from him. It tears at whatever is near with bolts and flying wreckage, draws units up into itself, and it is his only way to hurt aircraft. The longer it runs and the more it holds, the more damage it stores; when the player cancels it, it blows up and hurls its catch outward. It has no cooldown but costs a small sum to start and then drains the player's supplies every second, about twice as fast as an attacking Arbiter's Rage. Three upgrades at the Temple, Tsunami, Hurricane and Singularity, let it hold more units, reach wider and hit harder.",
-          "patterns": ["leave-hazard-zone", "pull-target"]
+          "patterns": ["leave-hazard-zone", "pull-target", "drain-team-funds"]
         },
         {
           "name": "Birthright",
@@ -1272,15 +1266,9 @@
         },
         {
           "path": "abilities/0/patterns",
-          "used": "leave-hazard-zone, pull-target",
+          "used": "leave-hazard-zone, pull-target, drain-team-funds",
           "wanted": "detonate-on-release",
           "note": "Vortex stores damage while it runs and lets it all go in one blast when he ends it, so the enemy must scatter before the burst. No pattern covers a field whose end is its biggest hit."
-        },
-        {
-          "path": "abilities/0/patterns",
-          "used": "leave-hazard-zone, pull-target",
-          "wanted": "drain-team-funds",
-          "note": "Vortex is paid from the player's supplies for every second it runs, as the Arbiter's Rage is. The resources list leaves out a shared stock, so nothing codes the drain."
         }
       ],
       "researched_by": "batch r4, agent b02",
@@ -1375,7 +1363,7 @@
           "kind": "channel",
           "source": "innate",
           "cooldown": "medium",
-          "patterns": [],
+          "patterns": ["steer-orbital-beam", "drain-team-funds"],
           "summary": "His leader power, on the special-attack button: a warship in orbit fires a burning beam down at the ground, and from then on the player steers the beam by hand to any spot within the Prophet's own sight. It burns every unit it passes over, fliers included, his own army and his allies too, but never the Prophet himself. The beam creeps, a little slower than a Marine walks, so it is deadly to what stands still and easy to walk away from. It costs a little to start and then drains the player's supplies for every second it runs: each second takes about an eighth of what buying him back costs. After use the button has to recharge. In the data the beam does half damage to buildings and shielded units. Three Temple upgrades (Regret's Sentence, Regret's Doom, Regret's Condemnation) make the beam wider and nearly half as strong again each. With all three bought, it also swells much wider once it has run for a few seconds. A Disruption Bomb cuts it off, and a Vampire's stasis stops him calling it once he flies."
         },
         {
@@ -1672,18 +1660,6 @@
       },
       "researched_by": "batch r4, agent b03",
       "fit_notes": [
-        {
-          "path": "abilities/0/patterns",
-          "used": "none",
-          "wanted": "steer-orbital-beam",
-          "note": "The player drives a continuous beam across the ground in real time, anywhere in the caster's sight, and enemies answer by walking out of its slow path or stopping the caster. bombard-area is a strike on a picked spot after a warning delay, and leave-hazard-zone stays where it is laid, so neither gives the same play or the same escape."
-        },
-        {
-          "path": "abilities/0/patterns",
-          "used": "none",
-          "wanted": "drain-team-funds",
-          "note": "The power's fuel is the player's supplies, the stock that also buys the army, spent every second it stays on, so the limit is what the player can afford rather than a gauge on the unit. No pattern covers an ability that runs on that purse, and the resources list leaves such a price out by its own rule."
-        },
         {
           "path": "nature",
           "used": "crewed-machine",
@@ -2433,7 +2409,7 @@
           "kind": "passive",
           "source": "upgrade",
           "summary": "Second upgrade, which needs Bonded Shield and the second tech level. The pair deals much more damage, but only as long as neither Hunter has fallen; it also adds health.",
-          "patterns": ["upgrade-in-field"]
+          "patterns": ["upgrade-in-field", "bond-with-partner"]
         }
       ],
       "on_death": {
@@ -2608,12 +2584,6 @@
           "used": "upgrade-in-field",
           "wanted": "deflect-shots",
           "note": "A passive that turns aside part of the incoming fire. No pattern covers it: raise-shield is a shield switched on for a time, and dodging is not the same as deflecting."
-        },
-        {
-          "path": "abilities/1/patterns",
-          "used": "upgrade-in-field",
-          "wanted": "bond-with-partner",
-          "note": "A damage boost that lasts only while both bonded bodies live. Band-together needs a crowd of a set group close by, not one partner, so it was not linked."
         }
       ],
       "atypical": [

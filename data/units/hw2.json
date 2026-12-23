@@ -1026,7 +1026,7 @@
           "kind": "active",
           "cooldown": "medium",
           "summary": "A bought upgrade adds this button: the walker slams its feet down and a shockwave stuns and damages the enemy ground units close around it. Later patches widened its area and made the upgrade cheaper.",
-          "patterns": [],
+          "patterns": ["ground-slam"],
           "source": "upgrade"
         }
       ],
@@ -1219,16 +1219,10 @@
       ],
       "fit_notes": [
         {
-          "path": "abilities/0/patterns",
-          "used": "no pattern",
-          "wanted": "ground-slam",
-          "note": "A blast sent out from the walker's feet: it hurts foes on the ground nearby and briefly stops them acting. No registered pattern covers it."
-        },
-        {
           "path": "roles",
           "used": "anti-armour, anti-infantry",
           "wanted": "disabler",
-          "note": "Stomp stuns, but disabler needs a stun weapon trait or a control pattern, and the stun sits on an ability with no registered pattern."
+          "note": "Stomp stuns, but disabler needs a stun weapon trait or a control pattern. The stun sits on an ability whose pattern, a slam that hurts everything around, belongs to the weapon patterns."
         }
       ],
       "review": {
@@ -1646,7 +1640,7 @@
           "kind": "active",
           "cooldown": "per-life",
           "source": "innate",
-          "patterns": [],
+          "patterns": ["ride-on-ally"],
           "summary": "Ordered onto a friendly unit, the Skitterer hops up and clamps on for good. It rides along, adds its health to the host's and goes on shooting as an extra turret. Nearly every Banished unit can take at least one, infantry and aircraft included. The host's size sets the number: a Grunt squad, a Chopper or an Engineer holds one; a Wraith, a Hunter pair or the Hunter Captain two; a Scarab three. There is no way to get off again during a match. It is lost when the host dies; very rarely the Skitterer is destroyed before its host, which then goes back to how it was without it. Climbing onto a hurt host used to restore all its health; a patch of August 2017 ended that."
         }
       ],
@@ -1857,12 +1851,6 @@
       },
       "researched_by": "batch r4, agent b08",
       "fit_notes": [
-        {
-          "path": "abilities/0/patterns",
-          "used": "(none)",
-          "wanted": "ride-on-ally",
-          "note": "No registered pattern covers clamping onto a friendly unit for good as an extra gun and extra health. join-ally-crew is the nearest, but its rider gives up his own gun, sits inside a vehicle as crew and comes out alive; infest-vehicle needs an enemy."
-        },
         {
           "path": "modes",
           "used": "(none)",
@@ -2237,7 +2225,7 @@
           "kind": "passive",
           "source": "innate",
           "summary": "In normal flight it fires by itself at incoming shots that threaten it or its allies, two at a time, and has to recharge between them. Halo Alpha says it stops missiles and shells but lets bullets and energy weapons through. It is switched off while the cloak is up.",
-          "patterns": []
+          "patterns": ["intercept-for-allies"]
         }
       ],
       "on_death": {
@@ -2399,12 +2387,6 @@
         }
       ],
       "fit_notes": [
-        {
-          "path": "abilities/1/patterns",
-          "used": "no pattern",
-          "wanted": "intercept-for-allies",
-          "note": "An always-on system that shoots incoming projectiles aimed at nearby allies out of the air, a couple at a time, then recharges. The interceptor armour model covers only the carrier."
-        },
         {
           "path": "roles/primary",
           "used": "buffer",
