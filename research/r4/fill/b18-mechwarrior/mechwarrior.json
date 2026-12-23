@@ -1,0 +1,795 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "mechwarrior",
+  "units": [
+    {
+      "id": "mechwarrior.inner-sphere.phoenix-hawk-lam",
+      "game": "mechwarrior",
+      "faction": "inner-sphere",
+      "name": "Phoenix Hawk LAM PHX-HK2",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": null,
+        "basis": "The game has no tech tiers. The design dates from the Star League era, which is a time in the setting, not a gate."
+      },
+      "cost_band": {
+        "band": null,
+        "basis": "No 'Mech is bought during a fight, so there is no price to band. The background calls Land-Air 'Mechs costly and very rare, which is lore, not a price."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["transform", "leap"],
+        "speed": "medium",
+        "speed_raw": 1.33,
+        "notes": "BattleTech tabletop, model PHX-HK2, in 'Mech form (the base form): its top running speed is about a third above the reference Centurion's, so it is quicker than the usual 50-ton 'Mech but not one of the fast light ones. The registry names no standard tank. Its five jump jets carry it well over half as far again as an Elemental's single bound. Both flying forms are recorded in modes: the AirMech flies low at nearly four times the reference's speed, and the fighter is far faster still. Handling is the default for two legs."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "large",
+        "notes": "A 50-ton two-legged 'Mech with a torso and arms, large as a medium 'Mech. In AirMech form it looks like a fighter that has kept its arms and legs (see modes); in fighter form it is a fighter airframe."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["zonal", "directional"],
+        "notes": "Step 1 decided: a medium 'Mech maps to medium. It carries ordinary plating, and its page calls it poorly protected for its size. Zonal as every 'Mech: once a location's armour is gone, hits there break what sits inside, and on this design the limb joints, both hips and the gyro also belong to the conversion gear. Directional by the design's own values: the readout on Mordel.Net gives the rear of each torso section about a third of the front's armour. The avionics in the head and side torsos and the landing gear only matter once it flies: hits there make the flying forms harder to control or to land."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No source gives sight distances for this game, so medium is the standard proposal. No sensor trait on this model; the earlier HK1R variant carried an active probe."
+      },
+      "armament": [
+        {
+          "name": "Large laser and two medium lasers",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "limited-arc",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
+          "traits": [],
+          "summary": "One large laser in the right side of the torso and a medium laser in each arm, one family on the pilot's own fire groups, so one entry. The large laser hits hardest, runs hottest and reaches exactly as far as the reference autocannon; the medium lasers reach a little over half as far and heat the machine much less. They need no ammunition, but firing everything at once strains its single heat sinks. They fire in all three forms."
+        },
+        {
+          "name": "Two machine guns",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
+          "traits": ["finite-ammo"],
+          "summary": "One in each arm beside the medium laser. They fire streams of bullets with no heat, reach only about a fifth as far as the reference autocannon and scratch 'Mech armour, but do several times their usual damage to foot soldiers. Both feed from one bin in the left torso, which nothing refills during a fight."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One pilot runs all three forms in the source and has to be trained both as a MechWarrior and as an aerospace pilot. The design appears only on the tabletop, where units are commanded, so solo is our proposal. A Clan test machine based on this design had two cockpits, one pilot for the walking form and one for the flying ones; the standard model has one. No passenger seats."
+      },
+      "abilities": [
+        {
+          "name": "Conversion ('Mech, AirMech and fighter modes)",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "Switches between three forms, all with the same guns: a walking 'Mech, a winged AirMech that skims low over the ground, and an aerospace fighter that flies high on a small fuel reserve and carries no bombs. It can move in every form. The gear is fragile: damage to an arm or leg actuator, a hip or the gyro hampers the change or stops it, and the machine is then stuck in the form it was in, which costs it its main advantage. The jammed-conversion variant of transform. The pages read give no wait between changes.",
+          "patterns": ["transform"]
+        },
+        {
+          "name": "Jump jets",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "In 'Mech form, five jets throw it over walls, gaps and rough ground in one short leap. A jumping 'Mech is harder to hit, but its own aim suffers, the jets heat it more than running does, and leg or gyro damage can make it stumble on landing. The jets burn for only a few seconds; no wait between jumps is given.",
+          "patterns": ["leap"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "airmech",
+          "name": "AirMech",
+          "via": "transform",
+          "class": "aircraft",
+          "mobility": {
+            "base": "rotor",
+            "handling": "strafe",
+            "speed": "very-fast"
+          },
+          "body": {
+            "plan": "fixed-wing",
+            "size": "large"
+          },
+          "summary": "Wings out but arms and legs still down, it flies very low on the cushion of air between its wings and the ground, at nearly three times its running speed. Guns, armour and heat stay the same, so it is the form for crossing the map, getting behind a target and breaking off. It is flown with a MechWarrior's skills rather than a fighter pilot's. Hits to the avionics make it harder to handle."
+        },
+        {
+          "id": "fighter",
+          "name": "Aerospace fighter",
+          "via": "transform",
+          "class": "aircraft",
+          "mobility": {
+            "base": "jet",
+            "handling": "forward-only",
+            "speed": "very-fast"
+          },
+          "body": {
+            "plan": "fixed-wing",
+            "size": "large"
+          },
+          "summary": "A true aerospace fighter that keeps its guns. It flies high, like a jet, in air or in space, many times faster than anything on the ground, but on a modest load of fuel. It can launch from a DropShip's fighter bays and fly down from orbit on its own. It is in as much danger as any fighter: a lucky hit can send it into a crash that usually kills the pilot."
+        }
+      ],
+      "resources": ["heat", "fuel"],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "The tabletop pages read show nothing special when it is destroyed in 'Mech form, so this is the default for a crewed machine. In fighter form a lucky hit can bring it down, and such a crash usually kills the pilot."
+      },
+      "strengths": [
+        {
+          "ref": "mobility-trait:transform",
+          "why": "It walks and fights like a 'Mech, skims the ground as an AirMech and flies as a fighter, so it gets into places other 'Mechs cannot reach and slips out again quickly."
+        },
+        {
+          "ref": "mobility-trait:leap",
+          "why": "Even stuck in 'Mech form it can jump over obstacles, and a jumping 'Mech is harder to hit."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its two arm machine guns do several times their usual damage to foot soldiers and make no heat."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:transform",
+          "why": "Hits to its actuators, hips or gyro can jam the change and lock it in one form, which takes away the one thing it does better than others."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Thinly armoured for a 50-ton 'Mech, and thinnest behind, so it cannot stand in a slugging match."
+        },
+        {
+          "ref": "mobility-trait:transform",
+          "why": "The conversion gear takes up weight and rules out lighter engines and frames, so it carries less than a plain 'Mech or fighter of its size."
+        },
+        {
+          "ref": "resource:fuel",
+          "why": "As a fighter it has only a small fuel reserve, so it cannot stay in the air for long."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "The LAM page says no Land-Air 'Mech seen in battle was heavier than this one, which leaves it badly matched against heavy and assault 'Mechs and fighters."
+        },
+        {
+          "ref": "target:high-air",
+          "why": "In the air an aerospace fighter of equal tonnage preys on it, as it is short of fuel, armour and agility; it can still get away from heavier ones."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Machine guns mounted on 'Mechs cut down whole platoons in a few passes, and this design carries two."
+        },
+        {
+          "ref": "role:logistics",
+          "why": "Star League forces used Land-Air 'Mechs behind enemy lines to break up supply lines, a job for a machine that comes and goes quickly."
+        }
+      ],
+      "combos": [],
+      "memorable": "A 'Mech, a ground-skimming half-plane and a space fighter in one machine, whose best trick is also its weakest joint: one bad hit and it is stuck in whatever shape it is in.",
+      "as_player": "A quick, thin-skinned medium 'Mech with a second life in the air. Left mouse fires the lasers, right mouse the machine guns for soldiers, Space jumps. Press Q to unfold the wings and skim low across the map at several times your walking speed, then stand up behind the target. Heat limits how often you fire and fuel how long you fly. Protect your legs and back: a heavy hit there can jam the change and leave you stuck in one form.",
+      "sources": [
+        {
+          "url": "https://www.sarna.net/wiki/Phoenix_Hawk_LAM",
+          "title": "Phoenix Hawk LAM, BattleTechWiki (Sarna)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The infobox gives the model (PHX-HK2), weight class, speed and weapons, large laser first; the text says where the guns sit, that it is poorly armoured and that it can be crippled while converting. The HK1 entry under Variants is the source for how it fares against fighters.",
+          "supports": [
+            "mobility/speed",
+            "body",
+            "armour/class",
+            "armour/notes",
+            "armament",
+            "abilities/0",
+            "modes/1",
+            "weaknesses/1",
+            "countered_by/1",
+            "memorable"
+          ],
+          "version": "PHX-HK2, Technical Readout: 3025 and 3085"
+        },
+        {
+          "url": "https://www.sarna.net/wiki/Land-Air_BattleMech",
+          "title": "Land-Air BattleMech, BattleTechWiki (Sarna)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Sections on construction, combat abilities and each of the three modes, from the tabletop rulebooks.",
+          "supports": [
+            "crew/notes",
+            "abilities/0",
+            "modes/0",
+            "modes/1",
+            "resources",
+            "on_death/notes",
+            "strengths/0",
+            "weaknesses/0",
+            "weaknesses/2",
+            "weaknesses/3",
+            "countered_by/0",
+            "counters/1",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://mordel.net/barandgrill.php?redirect=viewtopic&t=11883",
+          "title": "Phoenix Hawk LAM PHX-HK2, Mordel.Net",
+          "kind": "community",
+          "accessed": "2026-12-23",
+          "note": "A topic on the site's forum. The first post, by the site's administrator, is the database's own readout of the design from the published record sheet: movement in each form, armour by location with front and rear, and where each weapon and jump jet sits.",
+          "supports": [
+            "mobility",
+            "armour/models",
+            "armour/notes",
+            "armament",
+            "abilities/1",
+            "modes/0/mobility/speed",
+            "weaknesses/1"
+          ],
+          "version": "Record Sheets: 3085 Unabridged"
+        },
+        {
+          "url": "https://www.sarna.net/wiki/Machine_Gun",
+          "title": "Machine Gun, BattleTechWiki (Sarna)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Type Ballistic; the Damage field gives extra damage against infantry (Total Warfare).",
+          "supports": ["roles/secondary", "armament/1", "strengths/2", "counters/0"]
+        },
+        {
+          "url": "https://www.sarna.net/wiki/Large_laser",
+          "title": "Large laser, BattleTechWiki (Sarna)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Type Energy, with heat and ranges; lists the model this design carries.",
+          "supports": ["armament/0/damage", "armament/0/delivery", "armament/0/range"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Step 1 finds no official line: the Master Unit List refuses the page reader (HTTP 403, by the batch note), so its role could not be read there. A member's later post in the cited Mordel.Net topic lists the role Striker, which names none of our roles, so it would change nothing. Steps 2 to 4 find nothing: the lasers have no bonus against any kind of target. Step 5 gives assault, since it is medium in speed and armour on foot, although the sources describe a raider and scout (see fit_notes)."
+        },
+        {
+          "path": "armament/0",
+          "note": "One entry for both kinds of laser by the one-entry-per-family rule. The Medium laser page (https://www.sarna.net/wiki/Medium_laser, read, not cited) gives the same Energy type and a shorter reach. Beam is how the laser pages describe the light and the family's default; the tabletop does not say whether it is held on the target, and no piloted title covers this 'Mech."
+        },
+        {
+          "path": "armament/1/delivery",
+          "note": "No page says how the bullets travel; hitscan is the family's default."
+        },
+        {
+          "path": "armament",
+          "note": "Whether it can carry bombs is disputed. The Land-Air BattleMech page says the fighter form cannot, and neither the infobox nor the Mordel.Net readout lists a bomb bay, so none is recorded. A Sarna News article on Land-Air 'Mechs (https://www.sarna.net/news/?p=8196, read, not cited) says this design added one.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1",
+          "note": "That a jump makes the 'Mech harder to hit, spoils its aim, adds heat and can end in a stumble comes from the Jump Jet page (https://www.sarna.net/wiki/Jump_Jet, read, not cited), which covers every jumping 'Mech. The cited pages give the jets and how far they carry it."
+        },
+        {
+          "path": "strengths/1",
+          "note": "Rests on the Jump Jet page of the BattleTechWiki (read, not cited), which covers all jumping 'Mechs, not this one by name."
+        },
+        {
+          "path": "modes/0/mobility/base",
+          "note": "Hovering flight is a judgement. The LAM page says an AirMech moves like a wing-in-ground-effect craft, and the Wing in Ground Effect page (https://www.sarna.net/wiki/Wing_in_Ground_Effect, read, not cited) calls those low-altitude aircraft, a cross of fighter and hovercraft, that the rules count as ground units because they fly so low. Hover (a ground target) is the other reading; the hover note sends anything that flies over walls to hovering flight, and the same page says such craft are far less bound by terrain than other ground units."
+        },
+        {
+          "path": "modes/0/mobility/handling",
+          "note": "Strafe is the default for hovering flight. Whether an AirMech can stop and hover is not said in the pages read; if it cannot, forward only fits better."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The conversion details for flying forms (avionics and landing gear hits) come from Mordel.Net's equipment pages for Avionics and Landing Gear (https://www.mordel.net/equipment.php?a=ve&id=26 and id=217, read, not cited), which retell Interstellar Operations: Alternate Eras; its Standard Land-Air BattleMechs page (id=437, read, not cited) confirms the three modes and names this design."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Partly reasoned: the wiki says this of the sister model PHX-HK1, for its short fuel, armour and agility. The HK2 shares the frame and the small fuel reserve, so the point is carried over."
+        },
+        {
+          "path": "counters/1",
+          "note": "Said of Land-Air 'Mechs in general (History section of the LAM page), not of this design by name."
+        },
+        {
+          "path": "crew/model",
+          "note": "Solo because the source gives it one pilot, and no page read says whether the torso and arm guns fire at the same moment; if they do, the separate mounts could be read as driver and gunner."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b18",
+      "fit_notes": [
+        {
+          "path": "modes/0/mobility/base",
+          "used": "rotor",
+          "wanted": "low flight in ground effect",
+          "note": "A winged craft that skims just above the ground at great speed: lower and faster than a helicopter, but freer of terrain than a hovercraft."
+        },
+        {
+          "path": "modes/0/body/plan",
+          "used": "fixed-wing",
+          "wanted": "a winged 'Mech, half fighter and half walker",
+          "note": "The wings and fuselage are out but the arms and legs stay down. Fixed-wing is the nearest shape, though the list pairs it only with jet flight."
+        },
+        {
+          "path": "roles",
+          "used": "assault, anti-infantry",
+          "wanted": "raider",
+          "note": "The sources describe fast strikes and raids on supply lines, but raider needs at least fast speed and the base form is medium; only the flying forms are fast. The wiki also calls it a recon machine, which without an official label or a sensor part gives no scout."
+        },
+        {
+          "path": "resources",
+          "used": "heat, fuel",
+          "wanted": "limited-ammo as a third",
+          "note": "All three gauges are on the machine and only two fit. Heat is on every 'Mech and fuel limits the fighter form, so the machine guns' ammunition is shown by the finite-ammo trait instead."
+        }
+      ]
+    },
+    {
+      "id": "mechwarrior.clan.elemental",
+      "game": "mechwarrior",
+      "faction": "clan",
+      "name": "Elemental",
+      "flavour_affinity": ["soviet"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "limited",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": null,
+        "basis": "The game has no tech tiers. The suit dates from the Clans' early centuries, which is a time in the setting, not a gate."
+      },
+      "cost_band": {
+        "band": null,
+        "basis": "Units are not bought during a fight, so there is no price to band; in MechWarrior 5: Clans the Point simply comes with the player's Star."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["leap"],
+        "speed": "very-slow",
+        "speed_raw": 0.17,
+        "notes": "BattleTech tabletop, from the infobox: the suit runs at about a sixth of the reference Centurion's top speed. The registry names no standard tank; among the infantry and 'Mechs of the game it is a crawler on foot. Each suit's jump jets carry it in single bounds instead, which is how it really gets about, and even bounding without a break it averages only about half the Centurion's top speed. That is why it rides OmniMechs to the fight. The Elemental II variant gives up the jets for a much faster run."
+      },
+      "body": {
+        "plan": "power-suit",
+        "size": "small",
+        "count": 5,
+        "notes": "Powered armour of about a ton around one very large soldier, bred to stand two metres or more. A Clan Point is five suits; other armies' battle armour squads are mostly four or six."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 4 decided: the armour map covers only 'Mechs, and the medium in its infobox is a weight class of battle armour, not an armour word, so a power-suit trooper of one soldier's size is light. It is tough for infantry: a suit can take several hits from 'Mech weapons, even a medium laser, and a gel that seals breaches keeps its wearer alive, though an exact shot through the visor can still kill. Each suit takes its own damage; losing suits is the squad crew model."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No source gives sight distances for this game, so medium is the standard proposal. A novel gives the suit countermeasures that make it harder to pick up on electronic sensors, but the standard suit has no stealth armour in its equipment, so no stealth trait; the later Elemental III has it, and the Headhunter variant adds better sensors."
+      },
+      "armament": [
+        {
+          "name": "SRM 2 launcher (detachable missile pack)",
+          "slot": "primary",
+          "family": "rockets",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
+          "traits": ["finite-ammo"],
+          "summary": "A twin-tube launcher on each suit with four short-range missiles, so two volleys and no more. The pair can go at one target or be split between two in front of the trooper. It is the suit's hardest-hitting and longest-reaching stock weapon, but still reaches only about three fifths as far as the reference autocannon. Once empty the pack is thrown away (see Jettison missile pack)."
+        },
+        {
+          "name": "Small laser, ER micro laser or micro pulse laser (modular weapon mount)",
+          "slot": "secondary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
+          "traits": [],
+          "option_group": "modular-mount",
+          "default": true,
+          "summary": "The suit's heavy weapon, picked before the battle; the small laser is the first choice listed. It reaches only a fifth as far as the reference autocannon and does most to a 'Mech when aimed into holes already torn in its armour. Later choices of the same kind are an extended-range micro laser, with a slightly longer reach and a weaker hit, and a micro pulse laser."
+        },
+        {
+          "name": "Anti-personnel machine gun (anti-personnel weapon mount)",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
+          "traits": [],
+          "summary": "A second, lighter gun for soldiers and other soft targets, so the suit need not waste its heavy weapons on them. A machine gun is the usual fit; the mount also takes ordinary rifles, submachine guns and other infantry weapons."
+        },
+        {
+          "name": "Battle claw",
+          "slot": "secondary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "attach",
+          "range": "melee",
+          "can_target": ["ground-vehicle"],
+          "traits": ["damage-over-time"],
+          "summary": "A strong three- or four-fingered hand. The Point leaps onto an enemy 'Mech, holds on with its claws and keeps hurting it, tearing armour and muscle off the frame; tabletop squads can also go for a 'Mech's leg joints. In MechWarrior 5: Clans enemy Points do this to the player's 'Mech, where it hurts but seldom kills. The same claw grips the handholds of a friendly OmniMech. It is too clumsy for most other work.",
+          "patterns": ["infest-vehicle"]
+        },
+        {
+          "name": "Machine gun or heavy machine gun (modular weapon mount)",
+          "slot": "option",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
+          "traits": [],
+          "option_group": "modular-mount",
+          "summary": "Takes the small laser's place. The plain gun reaches as far as the small laser and is the cheap answer to foot soldiers, who take extra damage from it; the later heavy one hits harder over a shorter reach."
+        },
+        {
+          "name": "Flamer (modular weapon mount)",
+          "slot": "option",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": [],
+          "option_group": "modular-mount",
+          "summary": "Takes the small laser's place. A fire thrower fed from its own small fuel tank, as short-ranged as the laser, that does many times its usual damage to infantry."
+        },
+        {
+          "name": "Anti-personnel Gauss rifle (modular weapon mount)",
+          "slot": "option",
+          "family": "railgun",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
+          "traits": [],
+          "option_group": "modular-mount",
+          "summary": "A late choice for the same mount: a scaled-down Gauss rifle built mainly against foot soldiers. It has the longest reach of the mount's choices, level with the missiles."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "In-game squad: five suits move and fight as one Point under one order, on the tabletop and in MechWarrior 5: Clans, where the friendly Point fights nearby enemies by itself and takes orders from the command wheel. Players never drive one there. No passenger seats; the squad is itself a passenger on OmniMechs."
+      },
+      "abilities": [
+        {
+          "name": "Jump jets",
+          "kind": "active",
+          "cooldown": "short",
+          "source": "innate",
+          "summary": "Each suit leaps about as far as a medium 'Mech with three jump jets, over walls, gaps and other obstacles, or up onto a 'Mech. It can make one such bound every several seconds, so the Point crosses ground in a string of hops. The missile pack does not get in the way of a Clan suit's jump.",
+          "patterns": ["leap"]
+        },
+        {
+          "name": "Head takedown",
+          "kind": "triggered",
+          "source": "innate",
+          "summary": "In MechWarrior 5: Clans, when an enemy 'Mech has lost the armour on its head, friendly Elementals close to it can finish it on the spot, however healthy the rest of it is. The strike works only on that opening, so the armour must come off first. The player can point the Point at the target.",
+          "patterns": ["execute-target"]
+        },
+        {
+          "name": "Redeploy",
+          "kind": "triggered",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "In MechWarrior 5: Clans, a friendly Point that is wiped out comes back into the mission by itself. The wait grows with the number of suits lost. The follower form of reinforce-squad: AI followers that return to their master.",
+          "patterns": ["reinforce-squad"]
+        },
+        {
+          "name": "Ride an OmniMech",
+          "kind": "active",
+          "source": "innate",
+          "summary": "The squad climbs onto a friendly OmniMech, hangs on outside by its claws and is carried into battle, then drops off to fight. The handholds stay shut until a suit sends the friendly signal, which makes it harder for enemy suits to climb on. One 'Mech takes six suits at most (a superheavy twice that), so a full Point fits. Riders give the carrier a little extra protection. A standard 'Mech has no handholds: only suits with magnetic clamps can ride it, and they slow it down.",
+          "patterns": []
+        },
+        {
+          "name": "Jettison missile pack",
+          "kind": "active",
+          "cooldown": "per-life",
+          "source": "innate",
+          "summary": "Drops the missile launcher, by itself when the last missile is gone or earlier on the trooper's command, and the lighter suit moves more freely. The missiles are gone for the rest of the fight.",
+          "patterns": []
+        }
+      ],
+      "resources": ["limited-ammo"],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "Nothing special is shown when a suit or the whole Point dies, so this is the infantry default. The friendly Point in MechWarrior 5: Clans returns after a wait (see Redeploy)."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:infest-vehicle",
+          "why": "It leaps onto a 'Mech, clings to it and pulls it apart by hand, so a handful of soldiers can bring down a machine many times their size."
+        },
+        {
+          "ref": "pattern:execute-target",
+          "why": "A 'Mech with a bare head dies to it at once, whatever armour it has left."
+        },
+        {
+          "ref": "mobility-trait:leap",
+          "why": "Long bounds over obstacles make it hard to keep at a distance and put it on top of a target in one jump."
+        },
+        {
+          "ref": "body:power-suit",
+          "why": "The armour lets it live through several hits from 'Mech weapons that would wipe out ordinary infantry."
+        },
+        {
+          "ref": "size:small",
+          "why": "Man-sized, so it fights well on cramped ground that keeps larger machines from turning and moving freely."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "On foot it is far slower than any 'Mech, and even jumping it matches only the slowest, so it needs a ride to reach the fight."
+        },
+        {
+          "ref": "range:short",
+          "why": "None of its weapons reaches far; the wiki says that without a carrier it is of real use only as a fixed defender against skilled enemies."
+        },
+        {
+          "ref": "resource:limited-ammo",
+          "why": "Each suit has only four missiles, its strongest shots, and nothing refills them in the fight."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Massed machine guns cut battle armour down quickly: the wiki says so of a Nova configuration that carries eight."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "Many beams fired together do the same: the Nova's usual load of a dozen medium lasers makes it a known killer of battle armour."
+        },
+        {
+          "ref": "unit:mechwarrior.clan.nova",
+          "why": "The OmniMech the wiki singles out as a battle armour killer, for its massed medium lasers and, in one configuration, its machine guns."
+        },
+        {
+          "ref": "range:>=medium",
+          "why": "An enemy that keeps its distance outreaches every weapon the suits have and need not let them close."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:walker",
+          "why": "It jumps onto 'Mechs, tears their armour away and finishes one whose head is bare; against the player's own 'Mech in MechWarrior 5: Clans it does real but limited damage."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Suits outmatch ordinary foot soldiers in armour and firepower, and one of its guns is there just for them."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "The wiki says well-used battle armour can beat combat vehicles as well as 'Mechs, best in tight ground where they cannot manoeuvre."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "OmniMechs carry the whole Point on handholds to the fight and pick it up again under fire, which makes up for its lack of speed."
+        },
+        {
+          "ref": "unit:mechwarrior.clan.nova",
+          "why": "The first OmniMech built with handholds for Elementals; Clans pair the two in mixed units drilled to work together."
+        },
+        {
+          "ref": "class:walker",
+          "why": "A 'Mech teammate that shoots the armour off an enemy's head opens the way for the takedown."
+        }
+      ],
+      "memorable": "Five armoured giants who hop across the battlefield, land on a machine many times their size and tear it open by hand, then hitch a ride on the next friendly 'Mech.",
+      "as_player": "You lead five power-suit troopers who move as one. Left mouse fires the lasers, right mouse spends the few missiles, and the empty packs drop off. Space sends the squad on a long bound; land on an enemy vehicle to cling to it and tear at it until you are shaken off or shot. Look for targets with a stripped cockpit and finish them at once. You are slow on foot, so press E beside a friendly heavy walker and ride it to the front.",
+      "sources": [
+        {
+          "url": "https://mw5clans.com/news/2025/04/144-elementals",
+          "title": "Elementals, MechWarrior 5: Clans news",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Piranha Games' preview of the unit for the Ghost Bear: Flash Storm DLC, 8 April 2025, with sections on friendly and enemy Points.",
+          "supports": [
+            "availability",
+            "roles/primary",
+            "body/notes",
+            "armament/3",
+            "crew",
+            "abilities/1",
+            "abilities/2",
+            "strengths/0",
+            "strengths/1",
+            "counters/0",
+            "combos/2",
+            "memorable"
+          ],
+          "version": "Ghost Bear: Flash Storm (May 2025)"
+        },
+        {
+          "url": "https://www.sarna.net/wiki/Elemental_(Battle_Armor)",
+          "title": "Elemental (Battle Armor), BattleTechWiki (Sarna)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The infobox lists the weapons, missile launcher first, with speed and jump; Weapons and Equipment gives the choices for each mount, the armour and the claw.",
+          "supports": [
+            "mobility",
+            "body",
+            "armour",
+            "sensors/notes",
+            "armament",
+            "abilities/0",
+            "abilities/4",
+            "resources",
+            "strengths/2",
+            "strengths/3",
+            "weaknesses/2"
+          ]
+        },
+        {
+          "url": "https://www.sarna.net/wiki/OmniMech",
+          "title": "OmniMech, BattleTechWiki (Sarna)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "History tells how often the suits can leap, why they needed carrying and how the Nova came to carry them; a later section covers the protection riders give.",
+          "supports": [
+            "mobility/notes",
+            "abilities/0/cooldown",
+            "abilities/3",
+            "weaknesses/0",
+            "weaknesses/1",
+            "countered_by/3",
+            "combos/0",
+            "combos/1"
+          ]
+        },
+        {
+          "url": "https://www.sarna.net/wiki/Mechanized_Battle_Armor",
+          "title": "Mechanized Battle Armor, BattleTechWiki (Sarna)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "How handholds open to a friendly signal, how many suits a 'Mech takes and what magnetic clamps change.",
+          "supports": ["abilities/3", "combos/0"]
+        },
+        {
+          "url": "https://www.sarna.net/wiki/MechWarrior_5:_Clans",
+          "title": "MechWarrior 5: Clans, BattleTechWiki (Sarna)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The Ghost Bear: Flash Storm entry gives the wait before a lost Point returns and repeats what Points do to 'Mechs.",
+          "supports": ["abilities/1", "abilities/2", "armament/3"],
+          "version": "Ghost Bear: Flash Storm"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "availability",
+          "note": "Limited because MechWarrior 5: Clans, the newest counted title, gives the player's side one Point per mission. The tabletop puts no cap on them; read by that alone it would be open."
+        },
+        {
+          "path": "roles/primary",
+          "note": "Step 1 finds no role: the Master Unit List could not be read (HTTP 403), and the official post's words for them, shock infantry, name none of ours. Step 4 gives anti-armour because the same post presents them as ripping through enemy 'Mechs and killing one whose head is bare. Anti-armour's requires is met by the claw's infest-vehicle link and the small laser's energy damage. If that text is not read as strong against 'Mechs, step 5 gives assault."
+        },
+        {
+          "path": "body/count",
+          "note": "Five is the size of a Clan Point as the Battle armor page gives it (https://www.sarna.net/wiki/Battle_armor, read, not cited). The cited pages speak of a Point of Elementals without saying how many it holds."
+        },
+        {
+          "path": "armament",
+          "note": "Kinds and reaches come from each weapon's own page on the BattleTechWiki (read, not cited): SRM-2 (Battle Armor), Small Laser, ER Micro Laser, Micro Pulse Laser, Machine Gun, Heavy Machine Gun, Flamer and Anti-Personnel Gauss Rifle, each with (Battle Armor) in its title. The missiles are Missile, the lasers Energy, the machine guns and the Gauss rifle Ballistic; the flamer's page shows no type, and the registry note makes flamers fire."
+        },
+        {
+          "path": "armament/0/slot",
+          "note": "Primary by the infobox order, which lists the missile launcher before the modular mount. The wiki's text calls the modular mount's weapon the suit's primary one, but every suit carries both, so the list order decides."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "The Short-Range Missile page (https://www.sarna.net/wiki/Short-Range_Missile, read, not cited) calls these missiles self-guided, and no page read shows them needing a lock. The registry note leaves such wording in notes and takes MechWarrior Online's non-locking short-range missiles as rockets without homing. No counted title says how the suit's own missiles fly, so they are coded the same way, with the family's default delivery."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "No page read gives this gun's own reach. Short follows the battle armour machine gun's page and the OmniMech page's remark that the suits lack long-ranged weapons; the family default would be medium."
+        },
+        {
+          "path": "armament/3",
+          "note": "What the claw is for comes from the Battle Claw page (https://www.sarna.net/wiki/Battle_Claw, read, not cited), and going for the leg joints and tearing out muscle from the Battle armor page (https://www.sarna.net/wiki/Battle_armor, read, not cited). That page allows swarming only for suits under a ton, while this suit weighs just that; the official post shows it clinging to 'Mechs, so it is recorded."
+        },
+        {
+          "path": "abilities/2/cooldown",
+          "note": "Long rests on the wiki, which gives about a minute for each suit lost. The official post only calls the wait short."
+        },
+        {
+          "path": "abilities/4",
+          "note": "That the pack drops when dry or on command, and that only Inner Sphere suits must drop it before they jump, comes from the Detachable Missile Pack page (https://www.sarna.net/wiki/Detachable_Missile_Pack, read, not cited)."
+        },
+        {
+          "path": "countered_by",
+          "note": "The machine gun, laser and Nova entries rest on the Nova page (https://www.sarna.net/wiki/Nova_(Black_Hawk), read, not cited), which speaks of battle armour in general. The distance entry restates the reach gap on the OmniMech page."
+        },
+        {
+          "path": "strengths/4",
+          "note": "Said of battle armour in general on the Battle armor page of the BattleTechWiki (read, not cited), as are the counters against infantry and vehicles."
+        },
+        {
+          "path": "combos/2",
+          "note": "Reasoned: the official post has the takedown wait for a head stripped of armour, and the player's 'Mechs are what does the stripping."
+        },
+        {
+          "path": "combos/1",
+          "note": "The Nova page (read, not cited) says it was the first OmniMech made for Elementals to ride, and the Battle armor page (read, not cited) describes the mixed units called Novas."
+        },
+        {
+          "path": "abilities/3",
+          "note": "Riding comes from the tabletop; the pages read on MechWarrior 5: Clans do not show Elementals riding friendly 'Mechs."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b18",
+      "fit_notes": [
+        {
+          "path": "abilities/3/patterns",
+          "used": "none",
+          "wanted": "ride-on-ally: hang on to the outside of a friendly vehicle to be carried",
+          "note": "carry-passengers is the carrier's side of this and has riders protected inside. Here the squad chooses to climb on, hangs outside where it can be shot, and shields its carrier a little. join-ally-crew makes the rider part of the vehicle's crew, which this does not."
+        },
+        {
+          "path": "abilities/4/patterns",
+          "used": "none",
+          "wanted": "drop-spent-weapon: throw away a heavy weapon to move better",
+          "note": "A one-way trade of a used-up launcher for easier movement. switch-weapon-mode swaps two weapons back and forth, which this does not."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:foot allowed.speed-bands very-slow",
+          "note": "The speed reference is a 50-ton 'Mech, not a foot soldier, so anything that walks at human pace falls under the slowest speed the list allows on foot."
+        }
+      ]
+    }
+  ]
+}

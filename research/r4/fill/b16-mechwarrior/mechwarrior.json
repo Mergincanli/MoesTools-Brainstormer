@@ -1,0 +1,662 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "mechwarrior",
+  "units": [
+    {
+      "id": "mechwarrior.liao.raven",
+      "game": "mechwarrior",
+      "faction": "liao",
+      "name": "Raven RVN-3L",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["scout"]
+      },
+      "tier": {
+        "band": null,
+        "basis": "MechWarrior has no tech tiers; no 'Mech is unlocked by a tech step during a fight."
+      },
+      "cost_band": {
+        "band": null,
+        "basis": "No 'Mech is bought during a fight. The in-game and tabletop prices are paid outside matches, so there is no cost band."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "On the tabletop and in MechWarrior Online it tops out half as fast again as the standard Centurion, right on the edge between medium and fast, so medium. It is quick for its weight but slower than a Jenner. Its torso twists well to each side. This model has no jump jets."
+      },
+      "body": {
+        "plan": "chicken-walker",
+        "size": "medium",
+        "notes": "A light 'Mech, so medium. The design carries only minimal arms (a design quirk), so it is coded as a reverse-joint walker rather than a mech with a torso and arms; see uncertain."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["zonal"],
+        "notes": "Step 1 of the armour-class order: the armour map makes a light 'Mech medium, however thin it is for a 'Mech. It wears ferro-fibrous plating. Armour and structure are split by location; the SRM ammunition sits in a protected (CASE) compartment in the left torso, and the weight-saving engine spreads into both side torsos, so destroying either one kills the 'Mech (MechWarrior Online). Each torso section has rear armour of its own, but no page read gives its value, so no directional armour."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": ["jammer", "detector"],
+        "basis": "proposal",
+        "notes": "Jammer: the Guardian ECM suite in its default disrupt mode, which is on without any key press. In current MechWarrior Online it hides only partly: enemies must get closer to pick up a covered 'Mech and need longer to lock it (the lock slowdown was halved in April 2024), and the bubble was made smaller in December 2023. TAG held from outside, a Narc pod on the carrier and an enemy probe get past it. Detector: the Beagle probe, which on the tabletop finds camouflaged and shut-down units (ordinary foot soldiers excepted), and in MechWarrior Online adds sensor reach and lets the pilot target powered-down 'Mechs close by; no page read says whether teammates see them too. On a 'Mech that also carries ECM the probe does not counter enemy ECM. MechWarrior Online also builds a seismic sensor into this variant as a quirk: enemy 'Mechs on the move nearby show as dots on the pilot's minimap. The stealth armour belongs to the RVN-4L only, not this model."
+      },
+      "armament": [
+        {
+          "name": "SRM 6 and Narc Missile Beacon",
+          "slot": "primary",
+          "family": "rockets",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "naval"],
+          "traits": ["mark", "finite-ammo"],
+          "summary": "One missile group: a short-range launcher of six tubes (right side of the torso) paired with the Narc launcher on the left arm. The SRMs fly unguided in MechWarrior Online, with no lock, and spread out. The Narc pod does only a token amount of damage: it clamps onto a 'Mech and broadcasts for a while, so friendly missiles lock it sooner and home better without keeping it in view, and a pod on an ECM carrier cancels that carrier's ECM. It carries few pods."
+        },
+        {
+          "name": "Medium Lasers and TAG",
+          "slot": "secondary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "limited-arc",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "naval"],
+          "traits": ["mark"],
+          "summary": "One laser group: a pair of medium lasers on the right arm plus the TAG designator, mounted on the right side of the torso. The lasers fire short beams that do damage while held on target. TAG does no damage: while its beam stays on a 'Mech, friendly missiles lock it faster and track better, and from outside an enemy ECM bubble it reveals a hidden 'Mech to the team. On the tabletop it reaches as far as the reference autocannon, well past the lasers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "in-game",
+        "notes": "One pilot per 'Mech."
+      },
+      "abilities": [
+        {
+          "name": "ECM mode toggle",
+          "kind": "toggle",
+          "summary": "Switches the Guardian suite from its default disrupt mode (hides the Raven and friends close by from enemy sensors and cuts enemies close by off from team targeting) to counter mode and back. Counter mode gives up all of that and instead cancels one enemy ECM at a time within the same small radius. It has no cooldown.",
+          "patterns": [],
+          "source": "innate"
+        }
+      ],
+      "resources": ["heat", "limited-ammo"],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "in-game",
+        "notes": "A destroyed 'Mech leaves the match and the pilot comes back in a later drop or match. In MechWarrior Online the loss of either side torso is enough to destroy this one, because its engine reaches into both."
+      },
+      "strengths": [
+        {
+          "ref": "sensor:jammer",
+          "why": "Its always-on ECM hides it and friends close by from enemy sensors: they must come much nearer to pick them up and take longer to lock them."
+        },
+        {
+          "ref": "weapon-trait:mark",
+          "why": "TAG and Narc pods light up a target so teammates' missiles lock faster and home better, and TAG can reveal a 'Mech hidden by enemy ECM."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Its probe lets it target 'Mechs that have powered down nearby and adds to its sensor reach."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-model:zonal",
+          "why": "Losing either side torso destroys it, and the left one also holds the ECM suite and the SRM ammunition."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Thin for a 'Mech: tabletop doctrine keeps it out of straight fights, and being drawn into one counted as a failed mission."
+        },
+        {
+          "ref": "range:short",
+          "why": "Its missiles only reach a short way, so it must close in to fire them or plant a pod."
+        },
+        {
+          "ref": "resource:limited-ammo",
+          "why": "SRMs and Narc pods run out in a long fight; only the lasers carry on."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "sensor:detector",
+          "why": "An enemy 'Mech with an active probe and no ECM of its own cancels the cover from well outside the bubble."
+        },
+        {
+          "ref": "weapon-trait:mark",
+          "why": "A TAG beam held from outside the bubble, or a Narc pod stuck on the Raven, lets the enemy lock it despite its ECM."
+        },
+        {
+          "ref": "sensor:jammer",
+          "why": "An enemy ECM in counter mode strips its hiding, and one in disrupt mode close by cuts it off from team targeting."
+        },
+        {
+          "ref": "class:walker",
+          "why": "An enemy 'Mech that aims at the left torso can wreck the ECM suite, and stripping either side torso kills the Raven through its engine."
+        },
+        {
+          "ref": "weapon:plasma",
+          "why": "A hit from a PPC, a particle cannon, knocks the ECM suite out for a while, so the Raven and everyone under its cover can be seen and locked."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "delivery:lock-on",
+          "why": "Enemy missile boats take longer to lock anything under its cover, and cannot lock at all while its bubble disrupts them."
+        },
+        {
+          "ref": "sensor:jammer",
+          "why": "Switched to counter mode, it cancels an enemy ECM near it, so teammates can see and lock what that suite was hiding."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "delivery:lock-on",
+          "why": "Teammates with lock-on missiles hit what it tags or pods faster and more accurately, and a pod keeps working after it moves off."
+        },
+        {
+          "ref": "role:siege",
+          "why": "It was built to designate targets for artillery, so bombarding teammates can drop strikes on what it marks."
+        },
+        {
+          "ref": "unit:mechwarrior.liao.catapult",
+          "why": "The Catapult is the heavy missile carrier named as its partner: the Raven finds and marks targets, and the Catapult fires on them from behind."
+        }
+      ],
+      "memorable": "The electronic-warfare light: it drops the friends around it off enemy sensors while painting targets for their missiles.",
+      "as_player": "You are a quick, fragile spotter: keep teammates near you hidden, and paint enemies with TAG or a Narc pod so your missile carriers can finish them. Switch the ECM to counter mode to strip an enemy's cover, and use the lasers and SRMs on stragglers.",
+      "sources": [
+        {
+          "url": "https://www.sarna.net/wiki/Raven",
+          "title": "Raven, BattleTechWiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Tabletop design of the RVN-3L: weight, speed, weapons with their locations, electronic warfare equipment, ammunition, design quirk and variants (stealth armour arrives with the RVN-4L). Its text calls the medium lasers the primary weapons, while the infobox lists the SRM 6 first.",
+          "supports": [
+            "mobility/speed",
+            "body",
+            "armour",
+            "sensors/traits",
+            "armament/0",
+            "armament/1",
+            "weaknesses/1",
+            "combos/1"
+          ]
+        },
+        {
+          "url": "https://mwo.fandom.com/wiki/Raven_RVN-3L",
+          "title": "Raven RVN-3L, MechWarrior Online Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Stock MechWarrior Online loadout with hardpoint types and locations, torso twist, ECM and probe, no jump jets, and the engine weakness in the side torsos. Recent patch notes change only this variant's quirk numbers, where they change anything.",
+          "supports": ["mobility/speed", "armour", "armament/0", "armament/1", "strengths/1", "weaknesses/0"]
+        },
+        {
+          "url": "https://mwo.fandom.com/wiki/Electronic_Countermeasure_(ECM)",
+          "title": "Electronic Countermeasure (ECM), MechWarrior Online Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Disrupt and counter modes, the key that switches them, and the ways of beating ECM (probe, TAG, a PPC hit, wrecking the section that holds it). The page is old; bubble size and lock slowdown follow later patch notes.",
+          "supports": [
+            "abilities/0",
+            "sensors/traits",
+            "countered_by/0",
+            "countered_by/1",
+            "countered_by/2",
+            "countered_by/4",
+            "countered_by/3",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://mwomercs.com/game/patch-notes/2814",
+          "title": "Patch Notes 1.4.289.0, 12 December 2023, MechWarrior Online official site",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "1.4.289.0 (12 December 2023)",
+          "note": "Shrinks the ECM bubble for Inner Sphere and Clan suites, and says it still both disrupts enemies and protects friends inside it.",
+          "supports": ["sensors/traits", "abilities/0"]
+        },
+        {
+          "url": "https://mwo.fandom.com/wiki/NARC_Beacon",
+          "title": "NARC Beacon, MechWarrior Online Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The pod is an unguided missile that clamps onto a 'Mech, speeds up and tightens friendly missile locks without line of sight, and cancels ECM when it lands on the carrier.",
+          "supports": ["armament/0/family", "armament/0/traits", "strengths/1", "countered_by/1"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The Master Unit List role could not be read (the site had refused the page reader and was not asked), so step 1 finds nothing and the unit falls to assault at step 5 although its sources treat it as an electronic-warfare scout."
+        },
+        {
+          "path": "body/plan",
+          "note": "No page read describes how the legs bend; the reverse-joint plan rests on the minimal-arms quirk and the design's look."
+        },
+        {
+          "path": "armament/0",
+          "note": "The BattleTechWiki infobox lists the SRM 6 first, so that group is primary, although the same page's text calls the medium lasers the primary weapons."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "The group is coded projectile after the SRMs; the MechWarrior Online Narc page has the pod clamping onto its target, which on its own would read as attach."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Tabletop long ranges from the BattleTechWiki's SRM 6 (https://www.sarna.net/wiki/SRM_6) and Narc Missile Beacon (https://www.sarna.net/wiki/Narc_Missile_Beacon) pages: both well under the reference autocannon's."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "MechWarrior Online's patch of 17 March 2026 (https://mwomercs.com/game/patch-notes/3063) gives the Narc pod a token amount of damage; the pod's job is still to mark."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The band comes from TAG's long range on the BattleTechWiki (https://www.sarna.net/wiki/Target_Acquisition_Gear), the longest in the group; the medium lasers alone (https://www.sarna.net/wiki/Medium_Laser) would be short."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "The MechWarrior Online Wiki's TAG page (https://mwo.fandom.com/wiki/Target_Acquisition_Gear_(TAG)) gives the faster lock, better tracking and ECM reveal. Only TAG marks; the lasers in the same group do not."
+        },
+        {
+          "path": "sensors/traits",
+          "note": "Jammer is the closest term for an ECM that only shortens enemy detection and slows locks: the patch of 23 April 2024 (https://mwomercs.com/game/patch-notes/2854) halves the lock slowdown. The probe's powered-down targeting is on the MechWarrior Online Wiki's Beagle Active Probe page (https://mwo.fandom.com/wiki/Beagle_Active_Probe) and the BattleTechWiki's (https://www.sarna.net/wiki/Beagle_Active_Probe)."
+        },
+        {
+          "path": "sensors/notes",
+          "note": "The seismic sensor is a MechWarrior Online quirk of the RVN-3L, added by the patch of 19 October 2021 (https://mwomercs.com/game/patch-notes/2560) and widened by the one of 24 January 2023 (https://mwomercs.com/game/patch-notes/2712); what it shows is on the MechWarrior Online Wiki's Seismic Sensor page (https://mwo.fandom.com/wiki/Seismic_Sensor). It stays in notes because the tabletop design, which decides what a 'Mech carries, has none."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The counter-mode key is listed on the MechWarrior Online Wiki's interface guide (https://mwo.fandom.com/wiki/Beginners_Guide:_Interface/Basics) and on the ECM page; both are old, and no patch note read says the mode was removed."
+        },
+        {
+          "path": "on_death",
+          "note": "The MechWarrior Online Wiki's Goal of the Game guide (https://mwo.fandom.com/wiki/Beginners_Guide:_Goal_of_the_Game) has a destroyed 'Mech leave the match; coming back in a later match follows the batch's registry note."
+        },
+        {
+          "path": "countered_by",
+          "note": "The probe, TAG, Narc and enemy-ECM counters are stated by the MechWarrior Online Wiki; aiming at the torsos is reasoned from the ECM page's note that wrecking its section disables it and the engine weakness on the variant page."
+        },
+        {
+          "path": "countered_by/4",
+          "note": "The MechWarrior Online Wiki's ECM page has any PPC hit switch the suite off for a time. The page is old, though no patch note read takes this away. No PPC is coded yet: plasma is the family expected for a travelling bolt of charged energy."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the ECM page's effects on enemy locks and its counter mode."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned from the BattleTechWiki's statement that the design designates for and calls down artillery."
+        },
+        {
+          "path": "combos/2",
+          "note": "The pairing is named in the introduction of the MechWarrior Online Wiki's Raven page (https://mwo.fandom.com/wiki/Raven); the BattleTechWiki's Catapult page (https://www.sarna.net/wiki/Catapult) also pairs Ravens with the Catapult's artillery model, the CPLT-C3."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b16",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "no pattern",
+          "wanted": "counter-jamming",
+          "note": "A key that switches a jammer from hiding friends to cancelling an enemy's jammer fits no registered pattern. jam-sensors is a bubble raised on a key, while this suite hides all the time."
+        },
+        {
+          "path": "sensors/traits",
+          "used": "jammer",
+          "wanted": "partial jammer",
+          "note": "Current MechWarrior Online ECM shortens enemy detection and slows locks instead of removing the unit from minimaps and lock-ons."
+        },
+        {
+          "path": "armament/1/family",
+          "used": "laser",
+          "wanted": "a designator that is not counted as one of the lasers",
+          "note": "The fire-group rule merges TAG with the damage lasers, which gives the group TAG's longer reach and spreads its mark trait over lasers that do not mark."
+        },
+        {
+          "path": "armament/0/traits",
+          "used": "mark",
+          "note": "Narc and TAG make friendly missiles lock and home better rather than adding damage to every hit on the target."
+        },
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "scout",
+          "note": "The sources treat this as a recon and electronic-warfare machine that avoids fights, the opposite of a role that leads pushes. The step order gives assault only because no official role line could be read."
+        }
+      ]
+    },
+    {
+      "id": "mechwarrior.liao.catapult",
+      "game": "mechwarrior",
+      "faction": "liao",
+      "name": "Catapult CPLT-C1",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": null,
+        "basis": "MechWarrior has no tech tiers; no 'Mech is unlocked by a tech step during a fight."
+      },
+      "cost_band": {
+        "band": null,
+        "basis": "No 'Mech is bought during a fight. The in-game and tabletop prices are paid outside matches, so there is no cost band."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["leap"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "On the tabletop and in MechWarrior Online it tops out at the same pace as the standard Centurion, ordinary for a heavy 'Mech. Its torso twists well to each side. Four jump jets let it hop up to high ground and over obstacles."
+      },
+      "body": {
+        "plan": "chicken-walker",
+        "size": "large",
+        "notes": "A heavy 'Mech, so large. It has no real arms (a design quirk): the two missile racks sit like ears beside the cockpit and four lasers below and beside it. Coded as a reverse-joint walker; see uncertain."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["zonal"],
+        "notes": "Step 1 of the armour-class order: the armour map makes a heavy 'Mech heavy. Armour and structure are split by location. It has weak head armour (a tabletop quirk), and MechWarrior Online players find its head and centre torso easy to hit. Each torso section has rear armour of its own, but no page read gives its value, so no directional armour. The stock loadout has no anti-missile system."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "Standard 'Mech sensors only; no probe or ECM."
+      },
+      "armament": [
+        {
+          "name": "LRM 15 (two launchers)",
+          "slot": "primary",
+          "family": "guided-missiles",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "lock-on",
+          "range": "off-screen",
+          "can_target": ["ground-vehicle", "naval"],
+          "traits": ["min-range", "finite-ammo"],
+          "summary": "Two racks of fifteen long-range missiles in the arm pods. They lock on to a 'Mech and then home, and can arc over cover at a target a teammate has spotted or locked, even one the pilot cannot see. Recent patches made indirect volleys scatter more and made the missiles peak sooner, so they clear obstacles near the launcher better but cover near the target stops more of them. Too close and they do almost nothing. Ammunition is scarce. MechWarrior Online adds extra heat when too many LRM launchers fire together."
+        },
+        {
+          "name": "Medium Lasers",
+          "slot": "secondary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "limited-arc",
+          "delivery": "beam",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "naval"],
+          "traits": [],
+          "summary": "Four medium lasers in the torso: two in the centre and one in each side. They are the close-in defence inside the missiles' minimum range and the only weapon once the racks run dry."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "in-game",
+        "notes": "One pilot per 'Mech."
+      },
+      "abilities": [
+        {
+          "name": "Jump jets",
+          "kind": "channel",
+          "cooldown": "short",
+          "summary": "The jets burn their own small fuel supply to lift the 'Mech onto roofs and ridges, over obstacles or out of trouble; the pilot can cut them and fire them again while fuel lasts. The supply refills by itself, and jumping adds heat. In MechWarrior Online they push mostly upward, so there is little steering in the air. In MechWarrior 5: Clans, where this design is only an enemy, jump jets now push the way the pilot steers.",
+          "patterns": ["leap"],
+          "source": "innate"
+        }
+      ],
+      "resources": ["heat", "limited-ammo"],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "in-game",
+        "notes": "A destroyed 'Mech leaves the match and the pilot comes back in a later drop or match. The tabletop design has a sideways ejection system; nothing read shows the pilot getting out as a new body in the piloted games."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "It can rain missiles over hills and buildings at targets teammates have spotted or locked, far beyond its own view."
+        },
+        {
+          "ref": "mobility-trait:leap",
+          "why": "Jump jets take it to roofs and ridges for a better angle and help it escape."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "Four medium lasers cover the ground inside the missiles' minimum range and usually put off lighter 'Mechs from closing."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "A back-line missile carrier with a heavy 'Mech's armour."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Its missiles do almost nothing to anything that gets right up to it."
+        },
+        {
+          "ref": "resource:limited-ammo",
+          "why": "Each rack holds only a few salvos, so a long fight leaves it with lasers alone."
+        },
+        {
+          "ref": "armour-model:zonal",
+          "why": "Its head and centre torso are large targets, and the head is thinly armoured."
+        },
+        {
+          "ref": "delivery:lock-on",
+          "why": "Its best fire needs a lock, so it leans on a clear view or a teammate's eyes, and enemy ECM slows or stops it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "sensor:jammer",
+          "why": "Targets inside an enemy ECM bubble take much longer to lock, and a suite disrupting the Catapult itself stops its locks altogether."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Fast light 'Mechs slip inside the missiles' minimum range and harass it."
+        },
+        {
+          "ref": "range:>=long",
+          "why": "Long-range direct fire can harass a missile boat while it stands off."
+        },
+        {
+          "ref": "armour-model:interceptor",
+          "why": "Anti-missile systems shoot its volleys down, and a few friendly ones close together can beat even a large volley."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "It carries no anti-infantry guns, so foot soldiers that reach it are hard to clear."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:medium",
+          "why": "A player guide warns medium pilots that a few volleys from missile carriers leave them ripe for the kill; light 'Mechs share that armour class."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "A spotter such as a Raven locks a target so the Catapult can fire over cover at it without seeing it."
+        },
+        {
+          "ref": "weapon-trait:mark",
+          "why": "A teammate's TAG or Narc pod speeds up its locks and tightens its volleys, even through enemy ECM when TAG is held from outside."
+        },
+        {
+          "ref": "sensor:jammer",
+          "why": "A teammate's ECM keeps a parked missile carrier off enemy sensors and slows any lock on it."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Lighter escorts keep enemy strikers and scouts from getting to it."
+        },
+        {
+          "ref": "unit:mechwarrior.liao.raven",
+          "why": "The Raven is the spotter named as its partner: it finds and marks targets up front while the Catapult fires from the rear."
+        }
+      ],
+      "memorable": "A walking missile battery: two racks like big ears that drop volleys over hills onto targets someone else can see.",
+      "as_player": "You are the team's long-range rain: stay behind cover, lock what your spotters mark and pour missiles over the top, then jump to a fresh perch. Keep the lasers for anyone who slips inside your minimum range, and watch your ammunition.",
+      "sources": [
+        {
+          "url": "https://www.sarna.net/wiki/Catapult",
+          "title": "Catapult, BattleTechWiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Tabletop CPLT-C1: weight, speed, two LRM 15 racks and four medium lasers with where they sit, ammunition limit, jump jets, its artillery model working best beside Ravens, ejection system, no arms or anti-infantry guns, and weak head armour.",
+          "supports": [
+            "mobility/speed",
+            "body",
+            "armour",
+            "armament",
+            "weaknesses/1",
+            "weaknesses/2",
+            "countered_by/4",
+            "combos/4"
+          ]
+        },
+        {
+          "url": "https://mwo.fandom.com/wiki/Catapult_CPLT-C1",
+          "title": "Catapult CPLT-C1, MechWarrior Online Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Stock MechWarrior Online loadout with hardpoint types and locations, jump jets, torso twist, and its large head and centre torso hitboxes. Recent patch notes change only this variant's quirk numbers, where they change anything.",
+          "supports": ["mobility", "armament", "abilities/0", "weaknesses/2"]
+        },
+        {
+          "url": "https://mwo.fandom.com/wiki/Long_Range_Missile_15",
+          "title": "Long Range Missile 15, MechWarrior Online Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Indirect fire, the minimum range that drops damage to almost nothing, ammunition shortages, and how ECM affects locks. Older page; later patch notes were checked for changes.",
+          "supports": ["armament/0/range", "armament/0/traits", "weaknesses/0", "countered_by/0"]
+        },
+        {
+          "url": "https://mwo.fandom.com/wiki/Playing_With_Friends,_Groups,_and_Teams:_Know_Your_Role",
+          "title": "Playing With Friends, Groups, and Teams: Know Your Role, MechWarrior Online Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "A player guide page: light 'Mechs spot and lock targets for missile boats and harass enemy ones, volleys punish medium 'Mechs, direct fire can harass a missile boat from range, and missile boats need lighter escorts.",
+          "supports": ["countered_by/1", "countered_by/2", "counters/0", "combos/0", "combos/3"]
+        },
+        {
+          "url": "https://mwo.fandom.com/wiki/Catapult",
+          "title": "Catapult, MechWarrior Online Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The chassis page: built for indirect fire on enemies the pilot cannot see, strongest with a scout spotting for it and hard to answer at range, with jump jets and medium lasers for close work.",
+          "supports": ["armament/0/range", "strengths/0", "combos/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The Master Unit List role could not be read (the site had refused the page reader and was not asked), so step 1 finds nothing. Lock-on missiles give no siege at step 3, so it falls to assault at step 5 although its sources call it fire support."
+        },
+        {
+          "path": "body/plan",
+          "note": "No page read describes how the legs bend; the reverse-joint plan rests on the missing arms and the design's look."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off-screen because the missiles fire indirectly at targets a teammate spots or locks: see the chassis page cited and the MechWarrior Online Wiki's Spotting Assist page (https://mwo.fandom.com/wiki/Spotting_Assist). By reach alone the tabletop LRM 15 (https://www.sarna.net/wiki/LRM_15) would be medium against the reference autocannon."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "The flight changes are from the patch of 23 June 2026 (https://mwomercs.com/game/patch-notes/3087); the wider indirect scatter and the higher extra-heat penalty are from the patch of 20 October 2026 (https://mwomercs.com/game/patch-notes/3116)."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Coded as what it locks onto in MechWarrior Online ('Mechs, plus ships by the naval rule). No page read says outright that an LRM can be fired without a lock: the patch of 23 June 2026 (https://mwomercs.com/game/patch-notes/3087) mentions unlocked fire only in its ATM changes. If a source confirms it for LRMs, infantry, structures and low air would be added."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The tabletop medium laser page (https://www.sarna.net/wiki/Medium_Laser) puts its long range well under the reference autocannon's."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The steered jets come from the free update that arrived with Wolves of Tukayyid: the BattleTechWiki's MechWarrior 5: Clans page (https://www.sarna.net/wiki/MechWarrior_5:_Clans) and the official DLC page (https://mw5clans.com/dlc/wolves-of-tukayyid). MechWarrior Online decides how this design plays, so they change no term."
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "The Jump Jets page (https://mwo.fandom.com/wiki/Jump_Jets) has the pilot firing and cutting the jets and keeping fuel in reserve, which reads as held rather than a one-shot jump, though no page says outright to hold the key."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "Derived from the burn time and refill rate the patch of 20 July 2021 gives heavy-class jets (https://mwomercs.com/game/patch-notes/2535); no later patch note read changes that class."
+        },
+        {
+          "path": "on_death",
+          "note": "The MechWarrior Online Wiki's Goal of the Game guide (https://mwo.fandom.com/wiki/Beginners_Guide:_Goal_of_the_Game) has a destroyed 'Mech leave the match; coming back in a later match follows the batch's registry note."
+        },
+        {
+          "path": "on_death/notes",
+          "note": "The sideways ejection system is on the BattleTechWiki's Catapult page (Weapons and Equipment). No page read shows the pilot getting out when the 'Mech dies in the piloted games, so pilot-eject is left out."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The tabletop page says the four lasers usually put light and medium 'Mechs off closing in; the MechWarrior Online guide has light 'Mechs harass missile boats. Kept as a counter only for a fast 'Mech that gets inside the minimum range."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "Anti-missile systems shooting LRMs down is from the MechWarrior Online Wiki's Anti Missile System page (https://mwo.fandom.com/wiki/Anti_Missile_System), which is old."
+        },
+        {
+          "path": "countered_by/4",
+          "note": "Reasoned from the BattleTechWiki's statement that the design has no anti-infantry weapons; infantry exists on the tabletop, not in MechWarrior Online."
+        },
+        {
+          "path": "combos/1",
+          "note": "The TAG and Narc bonuses are from the MechWarrior Online Wiki's TAG page (https://mwo.fandom.com/wiki/Target_Acquisition_Gear_(TAG))."
+        },
+        {
+          "path": "combos/2",
+          "note": "Reasoned from the ECM effects in the MechWarrior Online Wiki's Electronic Countermeasure page (https://mwo.fandom.com/wiki/Electronic_Countermeasure_(ECM))."
+        },
+        {
+          "path": "combos/4",
+          "note": "The MechWarrior Online Wiki's Raven page (https://mwo.fandom.com/wiki/Raven) names the Catapult as a partner the Raven spots for. The BattleTechWiki's Catapult page pairs Ravens with the artillery model, the CPLT-C3, not with this one."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b16",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "siege",
+          "note": "The sources describe a back-line fire-support carrier. Its indirect fire is lock-on, not lobbed, and it is not built mainly against structures, so the coding rule for siege leaves it out and the generalist step gives a front-line role."
+        }
+      ]
+    }
+  ]
+}
