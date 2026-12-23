@@ -1,0 +1,659 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.terran.reaper",
+      "game": "sc2",
+      "faction": "terran",
+      "name": "Reaper",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Barracks",
+        "basis": "Built at the Barracks. Multiplayer asks for no Tech Lab; the add-on requirement belongs to the Wings of Liberty campaign."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 200,
+        "basis": "Equal amounts of minerals and gas come to about two fifths of the Siege Tank's price, under the low threshold."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["leap"],
+        "speed": "fast",
+        "speed_raw": 1.67,
+        "notes": "Moves on foot. The jet pack only hops between cliff levels and gives no flight in multiplayer. About two thirds faster than the Marine, the speed reference, and a little slower than the Hellion. Campaign and co-op speeds are ignored."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "One soldier in a sealed body suit and goggles, with a jet pack and a pistol in each hand. The page speaks of body suits, not powered armour. It fills one transport slot, like a Marine."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["self-repair"],
+        "notes": "Step 2 of the armour-class order decided: the attributes are Light and Biological, not Mechanical, so unarmoured, as for the Marine. No armour value. Self-repair is the Combat Drugs box: once it has gone unhit for several seconds it heals steadily. About a third more health than the Marine. Infantry armour levels from the Engineering Bay are side-wide and left off."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as the Marine, the sight reference."
+      },
+      "armament": [
+        {
+          "name": "P-45 Reaper pistols",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A pistol in each hand, so every attack is two small hits, on ground targets only. The multiplayer line gives no bonus against any kind of target, and armour takes its share off each hit. Reaches as far as the Marine's rifle and fires somewhat less often, for about the same damage over time."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A lone soldier in an RTS has no player seats, so solo is our proposal."
+      },
+      "abilities": [
+        {
+          "name": "KD8 Charge",
+          "kind": "active",
+          "cooldown": "short",
+          "summary": "Throws a small demolition charge onto a chosen spot on the ground. After a short delay it explodes, doing very little damage and knocking nearby units back, which breaks up a chase or a tight group. It must recharge before the next throw.",
+          "patterns": ["throw-explosive"],
+          "source": "innate"
+        },
+        {
+          "name": "Jet Pack",
+          "kind": "passive",
+          "summary": "No button: it hops up or down a single level of cliff by itself, with no dropship or spotter. It cannot clear obstacles or Force Fields and does not fly.",
+          "patterns": ["leap"],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "mobility-trait:leap",
+          "why": "The jet pack takes it over a cliff edge on its own, so it raids and gets away where ground pursuers must go round."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Much quicker than basic soldiers, so it can pick its fights and slip out of them."
+        },
+        {
+          "ref": "armour-model:self-repair",
+          "why": "A few seconds out of fire and its health starts to return, so it can raid again without a healer."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "The charge shoves chasers back, buying room to escape or keep shooting."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "No armour and modest health for its price, so focused fire kills it before it can recover."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Its pistols hit in small bites, get no bonus against armoured units and cannot touch anything in the air."
+        },
+        {
+          "ref": "mobility-trait:leap",
+          "why": "The hop handles only one cliff level and never clears obstacles or Force Fields, so a closed position still stops it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Stalkers, Roaches and other armoured units shave part off each small pistol hit and win a straight fight, so it has to keep moving and use the cliffs."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Its pistols cannot fire at the air, and fliers follow it over any cliff."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "role:logistics",
+          "why": "It hops into mining areas and shoots down workers, one of its best targets."
+        },
+        {
+          "ref": "range:melee",
+          "why": "With some stepping back and forth it shoots Zealots and Zerglings while staying out of their reach."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:sc2.terran.reaper",
+          "why": "Works well in threes for early raids."
+        },
+        {
+          "ref": "role:raider",
+          "why": "Raids alongside another fast raider: one, the other or both, as the ground allows."
+        },
+        {
+          "ref": "unit:sc2.terran.hellion",
+          "why": "The Hellion is the raiding partner the Terran guide pairs it with: one, the other or both."
+        }
+      ],
+      "memorable": "A jet-packed raider that hops cliffs into the back of a base, shoves pursuers off with a short-fuse charge and heals up between raids.",
+      "as_player": "You are one quick trooper: aim twin pistols with the mouse at ground targets and press Q to lob a short-fuse charge that barely hurts but shoves enemies away. Walk into a cliff edge to hop it, and stay out of fire for a few seconds to heal.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Reaper",
+          "title": "Reaper, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos/0"
+          ],
+          "version": "Legacy of the Void versus values, checked against the 5.0.15 to 5.0.17 patch notes"
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/KD8_charge",
+          "title": "KD8 charge, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["abilities/0"],
+          "version": "Legacy of the Void versus values, checked against the 5.0.15 to 5.0.17 patch notes"
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes",
+          "title": "StarCraft II 5.0.16 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "A bug fix in this note shows that the charge is meant to land on the targeted spot.",
+          "supports": ["abilities/0"],
+          "version": "Patch 5.0.16"
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5740272/game-guide-terran-unit-combos",
+          "title": "Game Guide: Terran Unit Combos, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "note": "Blizzard's own strategy guide of the Wings of Liberty era; used for the raiding pairing only, never for figures or roles.",
+          "supports": ["combos/1", "combos/2"],
+          "version": "Wings of Liberty (2012 guide)"
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/4546772/game-guide-unit-types",
+          "title": "Game Guide: Unit Types, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "note": "Lists the Reaper among the units that go up and down cliffs.",
+          "supports": ["mobility/traits", "abilities/1"],
+          "version": "Wings of Liberty (2012 guide)"
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Raider by step 5 (fast, no armour). The in-game description could not be read (Liquipedia not requested). The batch's registry note reports that it opens with the raider label, which would give the same answer at step 1; the wiki box's own role line says the same."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The wiki page's prose and Blizzard's 2012 guide say the Reaper hits light units harder, but the versus weapon line shows no bonus (the bonus is marked for the older campaigns). Coded from the versus line; with a bonus, step 4 would make anti-infantry the primary role.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry rests on small arms that do little to vehicles, reasoned from the weapon line (small hits, no bonus, ground only). The registry note reports that the in-game strong-against list names the three workers. The wiki's remark that it suits scouting is not official text and it has no information part, so no scout."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No page read says whether the pistol shots travel, so the family default, hitscan."
+        },
+        {
+          "path": "armament/0",
+          "note": "Comparisons with the Marine's health, reach and rate of fire use the StarCraft Wiki page Marine (StarCraft II)."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The jet pack is coded both as the leap trait and as a passive with the leap pattern (its ledge-hop variant), although the trait is worded as jumping walls or gaps and counts as a key, while the Reaper only hops one cliff level, by itself."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The figure comes from the wiki's ability box and sits just under the edge of the medium band. The patch notes of 5.0.15 to 5.0.17 do not change it."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned: aircraft from the pistols' lack of air targets; medium armour from the small hits, the lack of a bonus and the modest health. The registry note reports that the in-game weak-against list names the Stalker, Marauder and Roach, which could not be read; the Marauder is light by this game's rules, so the armour link misses it. That Stalkers and Roaches are armoured, with a point of armour, rests on the StarCraft Wiki pages Stalker and Roach."
+        },
+        {
+          "path": "counters/1",
+          "note": "The wiki names Zealots and Zerglings; the link to melee attackers and the keep-away reason are our reading of its remark that some manoeuvring is needed. That both fight in melee rests on the StarCraft Wiki pages Zealot (StarCraft II) and Zergling (StarCraft II)."
+        },
+        {
+          "path": "combos/0",
+          "note": "The wiki's line about threes dates from the Heart of the Swarm alpha, and its example of one volley killing a worker does not fit today's damage, so only the grouping is kept."
+        },
+        {
+          "path": "combos/1",
+          "note": "The pairing with Hellions rests on Blizzard's 2012 guide, written for Wings of Liberty."
+        },
+        {
+          "path": "counters/0",
+          "note": "The registry note reports that the in-game strong-against list names the three workers; coded from the wiki's own line, which names workers too."
+        },
+        {
+          "path": "armour/models",
+          "note": "The registry note reports that the in-game description says the Reaper heals out of combat; that page could not be read, so this rests on the wiki's Combat Drugs box."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a02",
+      "fit_notes": [
+        {
+          "path": "mobility/traits",
+          "used": "leap",
+          "wanted": "a passive hop between ledge levels",
+          "note": "Leap is worded as jumping over walls or gaps and counts as a key; the Reaper only goes up or down a cliff by itself and clears no wall or barrier."
+        }
+      ]
+    },
+    {
+      "id": "sc2.terran.hellion",
+      "game": "sc2",
+      "faction": "terran",
+      "name": "Hellion",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["assault", "raider"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Factory",
+        "basis": "Built at the Factory with no Tech Lab. The Hellbat is its second mode: once an Armory stands, the Factory can also build it directly and the two forms can switch."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 100,
+        "basis": "Minerals only, about a fifth of the Siege Tank's price. A Hellbat built directly costs the same."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": ["transform"],
+        "speed": "fast",
+        "speed_raw": 1.89,
+        "notes": "Nearly twice the speed of the Siege Tank, which moves at the Marine's pace, and a little faster than the Reaper. Steer is the wheels default. The Hellbat form drops to the Marine's pace (see modes)."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "A light four-wheeled buggy on a bare frame that carries its flame weapon, with a driver in a sealed cab. It takes half as many transport slots as the Hellbat form."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 2 of the armour-class order decided: Light and Mechanical, so light. No armour value. The Hellbat form keeps the class and has half as much health again. Armory plating levels are side-wide and left off."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than the Marine, the sight reference, in both forms."
+      },
+      "armament": [
+        {
+          "name": "Infernal flamethrower",
+          "slot": "primary",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "pierce"],
+          "summary": "A burst of burning fuel aimed at one target that hurts every ground enemy along a straight line, harder against light units, and never hurts allies. The buggy stops to fire, and it waits nearly three times as long between bursts as a Marine does between shots. It reaches as far as the Marine's rifle, with the flame running about a third further. The Infernal Pre-Igniter research raises the bonus against light units a lot."
+        },
+        {
+          "name": "Napalm Spray",
+          "slot": "alternate",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "A short, wide cone of flame in front that catches every ground enemy inside it. Its base hit is more than twice as heavy as the buggy's and comes a little less often. It has no bonus against light units until the Infernal Pre-Igniter is researched, which adds a large one. It reaches under a third as far as the Marine's rifle.",
+          "condition": "In Hellbat form: after transforming once an Armory stands, or on a Hellbat built directly at the Factory.",
+          "patterns": ["transform"],
+          "mode": "hellbat"
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The pages give it one driver in a sealed cab, but an RTS vehicle has no player seats, so solo is our proposal. The buyer drives, fires and switches forms."
+      },
+      "abilities": [
+        {
+          "name": "Hellion Transformation",
+          "kind": "toggle",
+          "summary": "Switches between the buggy and the Hellbat walker, both ways, once the side has an Armory; nothing has to be researched. The change takes a few seconds. The Smart Servos research at a Factory Tech Lab makes it quicker.",
+          "patterns": ["transform"],
+          "source": "innate"
+        }
+      ],
+      "modes": [
+        {
+          "id": "hellbat",
+          "name": "Hellbat",
+          "via": "transform",
+          "class": "walker",
+          "mobility": {
+            "base": "legs-biped",
+            "handling": "pivot",
+            "speed": "medium"
+          },
+          "body": {
+            "plan": "humanoid-mech",
+            "size": "medium"
+          },
+          "summary": "The buggy stands up into a two-legged walker. It moves only at the Marine's pace, has half as much health again, and counts as Biological as well as Mechanical, so Medivacs can heal it while SCVs can still repair it, and bonuses against Biological units now apply to it. The line of flame becomes a short, wide cone, and it takes twice the room in a Medivac."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "weapon:flamethrower",
+          "why": "Its flame burns several light units at once, in a line from the buggy and a cone from the Hellbat, so it tears through workers and packed light troops."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Quick enough to run enemies down, reposition and get out of trouble between bursts."
+        },
+        {
+          "ref": "mobility-trait:transform",
+          "why": "Raids as a buggy, then stands up as a tougher brawler that Medivacs can heal."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A small price in minerals alone, so a lost raider costs little."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "A thin frame and no armour value leave it delicate once enemies reach it."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "It burns only the ground, gets no bonus against armoured units, and the buggy has to stop to fire."
+        },
+        {
+          "ref": "pattern:transform",
+          "why": "The Hellbat form is slow and easy to keep at a distance, its cone is very short, and being Biological it takes the bonuses aimed at flesh."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Stalkers and Roaches are armoured, take no extra damage from the flame and beat it."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "The Thor, big and armoured, soaks up the flame and destroys it."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Banelings and Archons punish the slow Hellbat form with damage over an area."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Its flame never reaches the air, so fliers attack it freely."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Light soldiers such as Marines and Zerglings burn in rows along the buggy's line or in groups inside the Hellbat's cone."
+        },
+        {
+          "ref": "range:melee",
+          "why": "Charging Zealots and Zerglings run into the flame; the buggy can back off between bursts and the Hellbat catches a whole pack."
+        },
+        {
+          "ref": "role:logistics",
+          "why": "It drives into mining lines and burns several workers at once."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "SCVs repair either form, and the Biological Hellbat can be healed as well."
+        },
+        {
+          "ref": "unit:sc2.terran.medivac",
+          "why": "The Medivac is the healer that can keep the Biological Hellbat form alive."
+        },
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "A Medivac can carry four Hellions to an enemy's mineral line for a sudden strike."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Tanks and Thors behind it deal with the armoured units its flame struggles with."
+        },
+        {
+          "ref": "unit:sc2.terran.siege-tank",
+          "why": "The Terran guide teams the Siege Tank with Hellions: it kills the armour the flame cannot."
+        }
+      ],
+      "memorable": "A cheap fire buggy that burns whole rows of light units in quick raids, then stands up into a squat walker with a wide cone of flame when the fight turns into a brawl.",
+      "as_player": "You drive and fire a fast, fragile buggy alone: stop, send a line of flame through a row of light enemies and drive off before they close in. Once your side has an Armory, press Q to stand up into the Hellbat, slower and tougher, healed by Medivacs, with a short wide cone for brawls; press Q again to race away.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Hellion",
+          "title": "Hellion, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "countered_by/1",
+            "counters/1",
+            "counters/2",
+            "combos/2"
+          ],
+          "version": "Legacy of the Void versus values, checked against the 5.0.15 to 5.0.17 patch notes"
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Hellbat",
+          "title": "Hellbat, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "armament/1",
+            "modes/0",
+            "abilities/0",
+            "strengths/2",
+            "weaknesses/2",
+            "countered_by/2",
+            "counters/0",
+            "counters/1",
+            "combos/0"
+          ],
+          "version": "Legacy of the Void versus values, checked against the 5.0.15 to 5.0.17 patch notes"
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Infernal_flamethrower",
+          "title": "Infernal flamethrower, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["armament/0"],
+          "version": "Legacy of the Void versus values, checked against the 5.0.15 to 5.0.17 patch notes"
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5740272/game-guide-terran-unit-combos",
+          "title": "Game Guide: Terran Unit Combos, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "note": "Blizzard's own strategy guide of the Wings of Liberty era; used for the line attack and the pairings, never for figures or roles.",
+          "supports": ["counters/0", "combos/3", "combos/4"],
+          "version": "Wings of Liberty (2012 guide)"
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Medivac_dropship",
+          "title": "Medivac dropship, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Says which units the Medivac can heal.",
+          "supports": ["combos/0", "combos/1"],
+          "version": "Legacy of the Void versus values, checked against the 5.0.15 to 5.0.17 patch notes"
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Anti-infantry by step 4, from the bonus against light units. The in-game description could not be read (Liquipedia not requested). The wiki box's role line speaks of scouting and Blizzard's 2012 guide of harassment; neither is official role text."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Assault comes from the Hellbat mode (step 2, so it ranks first) and raider from speed and light armour (step 4). The mode's armour stays light, so step 4 alone would not give assault."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "One line of the wiki's unit section says the weapon strikes at once (from a 2008 question and answer), another that the flame takes time to reach its target and can be stepped out of. Coded projectile, the family's only delivery.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0",
+          "note": "Comparisons with the Marine's reach and rate of fire and with the Siege Tank's speed and price use the StarCraft Wiki pages Marine (StarCraft II) and Siege tank (StarCraft II)."
+        },
+        {
+          "path": "countered_by",
+          "note": "The armour links rest on the attribute boxes of the StarCraft Wiki pages Stalker, Roach and Thor, all armoured. The area damage rests on the pages Baneling and Archon (StarCraft II)."
+        },
+        {
+          "path": "weaknesses/2",
+          "note": "That bonuses against Biological units apply to the Hellbat follows from the attribute rules; the Archon (StarCraft II) page of the StarCraft Wiki shows one such bonus."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The wiki calls it splash damage along a line that strikes every unit on it, so both splash and pierce; keeping only one of the two is arguable."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "The Hellbat page's background text warns troops to stay out of the spray, but no line says the multiplayer cone hurts allies, so no friendly-fire."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The Hellion page's prose says the forms cannot switch without a Transformation Servos research. The ability box on both unit pages asks only for an Armory, and Smart Servos merely speeds the change. Coded from the box.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The ability box lists a few seconds as a cost beside a time icon. Read as how long the change takes, not as a cooldown, so no band."
+        },
+        {
+          "path": "abilities/0/source",
+          "note": "Innate because nothing is researched for it; the Armory it needs is a building, as for the morphs the batch note codes as innate."
+        },
+        {
+          "path": "body/plan",
+          "note": "The driver sits in a sealed cab and no page read says the weapon turns on a turret; open mount is the closest plan for a buggy that carries its gun on the frame."
+        },
+        {
+          "path": "modes/0/body",
+          "note": "No page read says whether the Hellbat has arms; humanoid mech was picked over the reverse-joint walker."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "The Hellbat page names Archons and Banelings among what the Hellbat is weak against; tying both to area damage is our reading."
+        },
+        {
+          "path": "combos/3",
+          "note": "The tank and Thor pairing rests on Blizzard's 2012 guide, written for Wings of Liberty."
+        },
+        {
+          "path": "combos",
+          "note": "The two healing entries (first and second) are reasoned: the Hellbat page says the form can be healed, and the Medivac page says the Medivac heals biological units."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a02",
+      "fit_notes": [
+        {
+          "path": "nature",
+          "used": "crewed-machine",
+          "wanted": "a mode that adds a nature",
+          "note": "As a Hellbat the unit is Biological as well as Mechanical: Medivacs heal it and bonuses against Biological units apply. Modes cannot change nature."
+        },
+        {
+          "path": "armament/0/traits",
+          "used": "splash, pierce",
+          "wanted": "a trait for a weapon the unit must stop to fire",
+          "note": "The buggy has to stand still to use its flame, which no weapon trait says."
+        },
+        {
+          "path": "body/plan",
+          "used": "open-mount",
+          "wanted": "a light enclosed buggy with a weapon on its frame",
+          "note": "Open mount is meant for exposed crew; this driver sits in a sealed cab."
+        }
+      ]
+    }
+  ]
+}

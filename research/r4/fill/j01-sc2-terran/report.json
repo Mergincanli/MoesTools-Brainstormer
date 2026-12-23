@@ -1,0 +1,224 @@
+{
+  "label": "j01-sc2-terran",
+  "game": "sc2",
+  "file_written": "data/units/sc2.json",
+  "units": ["sc2.terran.marine", "sc2.terran.marauder"],
+  "validator_result": "OK (exit 0; no ERROR and no ATYPICAL line for either unit; only warnings for pattern source_units out of date and unit links not yet researched)",
+  "copy_check_result": "exit 0, no shared runs, 9 of 9 cited pages checked from cache, none skipped. The 5.0.15 patch notes, named only in uncertain entries, were also checked through --also: no shared runs.",
+  "hesitations": [
+    {
+      "unit": "sc2.terran.marine",
+      "path": "roles/primary",
+      "chosen": "assault",
+      "alternatives": ["(an official description line, if Liquipedia holds one)"],
+      "reason": "Step 1 unreadable (Liquipedia not requested; the registry note reports no saved Marine line). Step 5 gives assault."
+    },
+    {
+      "unit": "sc2.terran.marine",
+      "path": "roles/secondary",
+      "chosen": "empty",
+      "alternatives": ["anti-infantry", "anti-air"],
+      "reason": "roles.secondary gives anti-infantry to small arms that do little to vehicles. SC2 has no damage table and no page read says the rifle does little to vehicles; the wiki only says few Marines do badly against heavy giants. Anti-air needs a bonus, official strong-against text, a label or air-only; only wiki prose says Marines counter fliers, and the Blizzard guides do not count as official text."
+    },
+    {
+      "unit": "sc2.terran.marine",
+      "path": "armament/0/delivery",
+      "chosen": "projectile",
+      "alternatives": ["hitscan"],
+      "reason": "The delivery rule counts a muzzle velocity as travel; the only velocity statement is the C-14 page's background (lore) text calling the spikes hypersonic. No page read says how the versus attack behaves. A coder who treats lore speed as not counting gets the small-arms default, hitscan. This is the call most worth checking."
+    },
+    {
+      "unit": "sc2.terran.marine",
+      "path": "armament/0/damage",
+      "chosen": "kinetic",
+      "alternatives": ["armour-piercing"],
+      "reason": "C-14 lore text calls the usual round armour-piercing; step 5 asks for the weapon to be called anti-tank or anti-armour, which it is not."
+    },
+    {
+      "unit": "sc2.terran.marine",
+      "path": "body/plan",
+      "chosen": "power-suit",
+      "alternatives": ["humanoid"],
+      "reason": "Rule is clear (powered armour means power-suit). The source is the general CMC armour page, lore text whose wording about standard issue refers to the Great War; the Marine page itself does not mention the suit."
+    },
+    {
+      "unit": "sc2.terran.marine",
+      "path": "abilities/0/cooldown",
+      "chosen": "left out",
+      "alternatives": ["spam"],
+      "reason": "5.0.15 added a very short cooldown with no figure. The field says to leave it out without a figure, though the ability does have a wait."
+    },
+    {
+      "unit": "sc2.terran.marine",
+      "path": "confidence",
+      "chosen": "high",
+      "alternatives": ["medium"],
+      "reason": "High rests on the StarCraft Wiki plus the Marines entry in Blizzard's Wings of Liberty era Terran Basics guide agreeing with it. The registry note limits that guide to matchups, so a reader may say it should not lift confidence; then medium."
+    },
+    {
+      "unit": "sc2.terran.marine",
+      "path": "lineage",
+      "chosen": "left out",
+      "alternatives": ["marines (from hw1)"],
+      "reason": "Halo Wars has Marines with the same name and job; the lineage rule links same name and job but also speaks of the same design, and these are unrelated franchises. For the merge pass."
+    },
+    {
+      "unit": "sc2.terran.marine",
+      "path": "armour/class",
+      "chosen": "unarmoured",
+      "alternatives": ["light"],
+      "reason": "Rule is clear (step 2 and the soldier rule), noted only because the power-suit body normally suggests light."
+    },
+    {
+      "unit": "sc2.terran.marine",
+      "path": "countered_by",
+      "chosen": "weapon-trait:splash, role:siege, unit:siege-tank, role:anti-infantry, unit:hellion",
+      "alternatives": ["fewer unit links; an armour-class:>=heavy entry"],
+      "reason": "Heavy giants are only said to beat small numbers of Marines, so they are a weakness and not a counter (Matchups rule 6)."
+    },
+    {
+      "unit": "sc2.terran.marine",
+      "path": "counters",
+      "chosen": "class:aircraft, unit:void-ray, role:anti-armour, unit:marauder",
+      "alternatives": ["counters against zealot, stalker, roach and immortal"],
+      "reason": "The zealot, stalker and roach results are credited to the whole Marine, Marauder, Medivac army. The immortal claim on the Marine page rests on a mechanic from early development, so it was left out."
+    },
+    {
+      "unit": "sc2.terran.marine",
+      "path": "strengths",
+      "chosen": "hits:high-air, cost:very-low, pattern:overclock-self",
+      "alternatives": ["adding a Combat Shield point"],
+      "reason": "Judgement on which points to keep."
+    },
+    {
+      "unit": "sc2.terran.marauder",
+      "path": "armament/0/family",
+      "chosen": "cannon",
+      "alternatives": ["explosives", "rockets"],
+      "reason": "Explosives names grenades but allows only place, lobbed, attach or ram delivery and its tie-break speaks of placed or thrown charges; these grenades are fired straight at the target. Judged by behaviour. A fit_note records the gap."
+    },
+    {
+      "unit": "sc2.terran.marauder",
+      "path": "armament/1",
+      "chosen": "acquired weapon entry with trait slow and pattern upgrade-in-field",
+      "alternatives": ["trait slow on the primary entry, explained in its summary", "an ability with source upgrade"],
+      "reason": "Stock values leave researched upgrades out, and research that swaps in a weapon version is an acquired entry; but rule 1 also says one in-game weapon is one entry, and the rules do not say where a researched trait goes. The task text called it a weapon trait, which this entry keeps."
+    },
+    {
+      "unit": "sc2.terran.marauder",
+      "path": "roles/secondary",
+      "chosen": "disabler",
+      "alternatives": ["empty"],
+      "reason": "roles.secondary step 5 lets an acquired weapon give a role whose requires it meets (slow). The wiki also calls the Marauder a support unit that slows melee units, which names no role here."
+    },
+    {
+      "unit": "sc2.terran.marauder",
+      "path": "roles/primary",
+      "chosen": "anti-armour",
+      "alternatives": ["assault"],
+      "reason": "Step 4 bonus against Armored; step 1 unreadable (no Liquipedia)."
+    },
+    {
+      "unit": "sc2.terran.marauder",
+      "path": "body/plan",
+      "chosen": "power-suit",
+      "alternatives": ["humanoid"],
+      "reason": "The pages call it an armoured suit developed from a CMC suit (the powered combat suit line); the word powered is not on the Marauder page itself."
+    },
+    {
+      "unit": "sc2.terran.marauder",
+      "path": "body/size",
+      "chosen": "small",
+      "alternatives": ["medium"],
+      "reason": "Wider than a Marine and takes two transport slots, but handled as infantry; the registry note names it as small."
+    },
+    {
+      "unit": "sc2.terran.marauder",
+      "path": "armour/models",
+      "chosen": "flat-pool",
+      "alternatives": ["damage-reduction"],
+      "reason": "One point of armour is below the quarter test in the registry note, and the model is not allowed on light armour."
+    },
+    {
+      "unit": "sc2.terran.marauder",
+      "path": "counters",
+      "chosen": "armour-class:>=medium, unit:stalker, unit:roach, target:structure",
+      "alternatives": ["immortal, colossus, thor, ultralisk, siege tank unit links"],
+      "reason": "The wiki also lists immortals, but from background knowledge of the coder, not from any page read, the current Immortal hits Armored units hard, so the claim looks doubtful and was left out; the large ones are covered by the armour-class link."
+    },
+    {
+      "unit": "sc2.terran.marauder",
+      "path": "countered_by",
+      "chosen": "class:aircraft, range:melee, unit:zergling, armour-class:unarmoured, unit:marine",
+      "alternatives": ["weapon:blades; unit:zealot; unit:void-ray; an immortal entry"],
+      "reason": "Which word link to use for light melee swarms and for Marines is our reading of why they win."
+    },
+    {
+      "unit": "sc2.terran.marauder",
+      "path": "confidence",
+      "chosen": "medium",
+      "alternatives": ["high"],
+      "reason": "Only one established site has an entry about the Marauder; the Blizzard combos guide mentions it in prose, not as its own entry."
+    },
+    {
+      "unit": "sc2.terran.marauder",
+      "path": "mobility/traits",
+      "chosen": "none",
+      "alternatives": ["boost"],
+      "reason": "Stimpack is a researched timed boost that also costs health, so it links overclock-self and gives no boost trait; same for the Marine."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "sc2.terran.marauder",
+      "path": "armament/0/family",
+      "used": "cannon",
+      "wanted": "grenade launcher",
+      "note": "Direct-fire launched grenades fit neither explosives (no projectile delivery) nor cannon (heavy gun shells) cleanly. Recorded in fit_notes."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "delivery and lore velocity",
+      "note": "Does a speed statement in a weapon page's fiction text (no figure for the game) count as a muzzle velocity? It decides projectile against hitscan for most SC2 guns."
+    },
+    {
+      "topic": "research that adds a trait",
+      "note": "No rule says whether a researched effect on the stock weapon (Concussive Shells) is a second acquired weapon entry or a trait on the one weapon. SC2 has more such research, so one choice should be fixed."
+    },
+    {
+      "topic": "small arms that do little to vehicles",
+      "note": "For games with no damage table it is not said how to judge this, which decides anti-infantry for every rifleman."
+    },
+    {
+      "topic": "old Blizzard guide and confidence",
+      "note": "Does an entry in the 2012 game guide count as a second established site for high? The registry note says it counts only for matchups."
+    },
+    {
+      "topic": "lineage across franchises",
+      "note": "Generic names such as Marine appear in unrelated franchises in the registry."
+    },
+    {
+      "topic": "very short cooldown without a figure",
+      "note": "The cooldown field drops a wait that exists but has no number, though spam would plainly fit."
+    }
+  ],
+  "new_mechanics": [],
+  "pages_read_not_cited": [
+    "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes (named in uncertain)",
+    "https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes (searched: no Marine or Marauder change)",
+    "https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes (searched: only a selection priority line)",
+    "https://news.blizzard.com/en-us/article/24289266/starcraft-ii-5-0-16-hotfix-patch-notes (searched: none)",
+    "https://news.blizzard.com/en-us/article/24291949/starcraft-ii-5-0-16b-hotfix-patch-notes (searched: none)",
+    "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes (searched and Terran section read: no Marine or Marauder change)",
+    "5.0.11 to 5.0.14 and 4.7.1 patch notes from the cache (searched: no change to either unit or to Stimpack)",
+    "https://starcraft.fandom.com/wiki/M98_ballistic_alloy_combat_shield",
+    "https://starcraft.fandom.com/wiki/Punisher_grenade",
+    "https://starcraft.fandom.com/wiki/5-4_Armored_Infantry_Suit (same text as the CMC armor page)",
+    "https://starcraft.fandom.com/wiki/Medivac_dropship (healing lines searched)",
+    "https://news.blizzard.com/en-us/article/5963107/game-guide-protoss-attacks (searched)",
+    "https://news.blizzard.com/en-us/article/5740264/game-guide-zerg-basics, .../4546772/game-guide-unit-types, .../4552960/game-guide-glossary, .../7178492/game-guide-updated-race-pages (searched only)"
+  ],
+  "source_problems": "The StarCraft Wiki matchup prose is old in places (the Marine page credits its Immortal matchup to a 2007 trailer; the Marauder page cites 2008 forum posts and lists Immortals as prey). Body and weapon facts for power suit, C-14 and Quad K12 come from lore text. The Blizzard guides are Wings of Liberty era. The wiki Stimpack box and the unit boxes give no cooldown. No 5.0.15 to 5.0.17 note changes either unit, so the wiki figures were used as they stand.",
+  "tool_problems": []
+}

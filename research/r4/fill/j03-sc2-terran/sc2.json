@@ -1,0 +1,710 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.terran.ghost",
+      "game": "sc2",
+      "faction": "terran",
+      "name": "Ghost",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["scout"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Ghost Academy",
+        "basis": "Trained at a Barracks with a tech lab, but only once a Ghost Academy stands. The registry puts the Ghost Academy at t2; the tech lab is an add-on and no tier step."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 525,
+        "basis": "Its versus price in minerals and gas, weighted by the registry formula, comes to exactly the Siege Tank anchor, so medium. None of the notes from 5.0.15 to 5.0.17 changes the price; of what it costs they move only the supply, which is left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.25,
+        "notes": "On foot, about a quarter faster than the Marine, the reference. The figure is the one patch 5.0.17 restored; the UnitBox still shows the slightly lower pace of 5.0.16. No versus research changes it."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "One soldier in a close-fitting stealth suit that the wiki sets apart from bulky powered armour, so humanoid and not power suit."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "Step 2 decided: the registry note reads the attributes Light and Biological as unarmoured. It has carried Light since patch 5.0.15, so weapons with a bonus against Light hit it harder. It has no armour points, only a health bar nearly three times as long as a Marine's (set by the 5.0.15 hotfix, cut in 5.0.16 and given back in 5.0.17). Infantry armour levels from the Engineering Bay are class-wide and left out. Its cloak is an ability, not an armour model."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than the Marine, still inside the medium band. It is no detector; its EMP only shows cloaked units for a moment (abilities/2)."
+      },
+      "armament": [
+        {
+          "name": "C-10 rifle",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "A canister rifle that fires single shots at a slower beat than the Marine's gun, at ground and air alike, and reaches only slightly further. Each shot counts double against Light units and does modest damage to everything else, which is the 5.0.17 version; 5.0.16 had tried one flat value with a longer reach. The slow, precise sniper round is a separate button (abilities/1). Hitscan is the family default; no page says how the shots travel."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One soldier, one player. In transports and Bunkers it fills two places where a Marine fills one."
+      },
+      "abilities": [
+        {
+          "name": "Cloak (Personal Cloaking)",
+          "kind": "toggle",
+          "source": "upgrade",
+          "summary": "Researched once at the Ghost Academy for every Ghost. A switch that makes it invisible for a small lump of energy and then a steady drain, until it is switched off or the bar runs dry. Firing does not break it. Enemies cannot target it unless a detector or a scan is near, though splash damage still lands. The fire-from-cloak variant of cloak.",
+          "patterns": ["cloak", "upgrade-in-field"]
+        },
+        {
+          "name": "Steady Targeting",
+          "kind": "channel",
+          "source": "innate",
+          "cooldown": "spam",
+          "summary": "Pick one living (Biological) enemy, on the ground or in the air, from about twice the Marine's reach. The Ghost stands and aims for a moment, then fires one heavy round that ignores armour and does about a third more to Psionic targets. Since 5.0.17 any damage to the Ghost while it aims calls the shot off; so does the target running well beyond its reach, or the player's own order. A failed shot gives its energy back. It costs energy, less since 5.0.17 than in 5.0.16, and needs no wait beyond the aim itself. The interruptible-aim variant of fire-power-shot.",
+          "patterns": ["fire-power-shot"]
+        },
+        {
+          "name": "EMP Shot",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Fires a pulse round at a spot about twice as far away as a Marine shoots. In a small circle it takes a large fixed amount of shields from Protoss units and as much energy as half a full bar, friendly units included, and does no harm to health. Cloaked units caught in it show for a moment; burrowed ones do not. Paid for in energy, with no cooldown given. A caster left without enough energy cannot cast until its bar refills by itself.",
+          "patterns": []
+        },
+        {
+          "name": "Tactical Nuke (Nuclear Strike)",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "Marks a spot a little beyond its own sight, then stands frozen and aims while a missile falls, a wait about ten times as long as the aim of Steady Targeting. Everything in a large area takes more damage than two Ghosts have health, and buildings take more still. The caller sees a big red marker; the enemy gets only a small red dot. Ordering the Ghost to move away is possible, but it obeys only once it is free. Each missile is bought first at a Ghost Academy, which needs a Factory for it, and is spent by one call, so the limit is the side's stock and not a cooldown or energy. The held-designator variant of bombard-area.",
+          "patterns": ["bombard-area"]
+        }
+      ],
+      "resources": ["energy"],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "In the source it is simply gone, so the infantry default applies."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Once Cloak is researched it can walk in unseen, shoot, snipe and call a nuke while invisible, and only detection or splash answers it."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "Steady Targeting takes big or precious living targets from far outside rifle reach and ignores their armour."
+        },
+        {
+          "ref": "resource:energy",
+          "why": "Its energy pays for an EMP that strips shields and energy from a whole clump in one throw; patches 5.0.11 and 5.0.12 both trimmed its largest size to spare Protoss armies and casters."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "One hidden soldier can threaten a base from beyond its own sight, since the nuke hits a large area and hurts buildings hardest."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "resource:energy",
+          "why": "Cloak, Steady Targeting and EMP all draw on one slow bar, so using one leaves less for the rest, and a High Templar's Feedback empties it and hurts the Ghost as well."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "Since 5.0.17 any hit while it aims cancels Steady Targeting, so it needs calm or distance."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "It is frozen for the whole nuke call and a red dot shows where the missile will land, so an alert enemy walks out or hunts the caller."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "No armour points, and since 5.0.15 it counts as Light, so every weapon with a bonus against Light hits it harder."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "sensor:detector",
+          "why": "A detector takes its cloak away. Missile Turrets, Spore Crawlers, Photon Cannons and the Orbital Command's Scanner Sweep do the same."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "Zerglings and Zealots, which the wiki names as bad matchups, run up in numbers and cut it down while its slow single shots pick off only one at a time."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Banshees, another matchup the wiki names, strike it from the air while cloaked, and without a detector or an EMP in hand it cannot shoot back."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Splash still hurts a cloaked Ghost nobody can target, and any such hit breaks off its aimed shot."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Since 5.0.15 it counts as Light, so weapons with a bonus against Light, such as the Colossus beam and the Hellion flame, hurt it more than they used to."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "The wiki also names Marauders and Stalkers. Both are Armored, so its rifle does only its modest base damage to them."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "resource:energy",
+          "why": "Spellcasters such as High Templar, Infestors and Ravens: one EMP takes as much energy as half a full bar, which often leaves them unable to cast."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "Every Protoss unit leans on its shields, and EMP strips a large part of them from a whole group at once."
+        },
+        {
+          "ref": "nature:organic",
+          "why": "Large or costly living targets, such as Ultralisks and Vipers: Steady Targeting hits only Biological units and ignores their armour."
+        },
+        {
+          "ref": "armour-class:<=light",
+          "why": "Its rifle does double damage to Light units, so Mutalisks, which the wiki names twice, trade badly with it in the open."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Nukes do far more to buildings than to units, and a base cannot step out of the marked area."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "Medivacs carry Ghosts from one nuke site to the next."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "The same Medivacs heal them when a detector exposes them and they get hurt."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "The Orbital Command's Scanner Sweep gives the sight that Steady Targeting needs to finish living units as they retreat; Blizzard capped the chase distance because the pair was so punishing."
+        }
+      ],
+      "memorable": "An invisible commando with one energy bar and three nasty choices: silence the casters, snipe the monster, or stand very still while a nuke falls on the red dot.",
+      "as_player": "A soldier with a rifle and one energy bar to spend. Vanish on a key and keep shooting while the bar drains, hold still to line up a heavy shot that any hit will spoil, or throw an EMP that empties enemy shields and energy (your friends' too). Once your team has paid for a missile, mark a spot and stay put until it lands. A detector or a rush ends your day.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Ghost_(StarCraft_II)",
+          "title": "Ghost (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus lines updated to 5.0.17 for health, damage, reach and Steady Targeting; the speed line is still that of 5.0.16",
+          "note": "Read through the wiki's API. UnitBox: attributes (Light marked for versus only), price, requirements, sight, energy, health, no armour points, transport room, and the C-10 rifle with Ground and Air marks. Prose: the units it is good and bad against, Medivac support, EMP against Protoss and casters. Versus boxes: Steady Targeting, EMP Shot, Cloak, Nuclear Strike. Its unit prose is the wiki's own, not in-game text.",
+          "supports": [
+            "class",
+            "nature",
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "crew/notes",
+            "abilities",
+            "resources",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos/0",
+            "combos/1",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+          "title": "StarCraft II 5.0.17 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.17 (7 October 2026)",
+          "note": "The newest note that touches the Ghost. It gives back the health, rifle damage with its Light bonus, reach and speed of 5.0.15, and lowers Steady Targeting's damage and energy price while making damage cancel it.",
+          "supports": [
+            "roles/primary",
+            "mobility",
+            "armour/notes",
+            "armament/0",
+            "abilities/1",
+            "weaknesses/1",
+            "countered_by/3",
+            "countered_by/4"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes",
+          "title": "StarCraft II 5.0.11 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.11",
+          "note": "Steady Targeting stops when its target gets well out of reach and can be called off by hand. The designers' comment says EMP is strong against late Protoss armies and casters, and that Steady Targeting with Scan punished retreating living units. Its EMP size was changed again in 5.0.12.",
+          "supports": ["abilities/1", "abilities/2", "strengths/2", "counters/0", "counters/1", "counters/2", "combos/2"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Cloaking",
+          "title": "Cloaking, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Read through the wiki's API. Cloaked units stay hidden while they attack, a Terran cloak lasts only while energy does, detectors and splash damage are the answers, and cloaked units suit ambushes, worker raids and scouting.",
+          "supports": ["roles/secondary", "abilities/0", "strengths/0", "countered_by/0", "countered_by/3"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Nuclear_missile",
+          "title": "Nuclear missile, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Read through the wiki's API. StarCraft II part, Versus: the missile is bought at the Ghost Academy with a Factory standing, the Nuclear Strike box, extra damage to buildings, and the enemy's small red dot. That a call is lost when the Ghost dies or acts stands only in the part on the first StarCraft.",
+          "supports": ["abilities/3", "strengths/3", "weaknesses/2", "counters/4"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description line could not be read (Liquipedia is not requested in this batch), so roles step 1 is open; the merge pass can revisit it. Step 4 decides instead: the rifle's bonus against Light, which the registry note reads as a bonus against anti-infantry's target. The wiki's own role label is Sniper, which is not official text."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout rests only on the researched cloak (step 5) and on the Cloaking page, which speaks of scouting for cloaked units in general; no source calls the Ghost a scout."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "Patch 5.0.17 (official) gives a slightly higher speed than the UnitBox, which still shows the value of 5.0.16. The official figure is used; both fall in the medium band.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/class",
+          "note": "Light comes from the 5.0.15 patch notes (https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes, read, not cited) and the UnitBox; the wiki's Attributes page (https://starcraft.fandom.com/wiki/Attributes) still lists Ghosts as neither light nor armored. The official note settles it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Small arms or sniper. The C-10 rifle page (https://starcraft.fandom.com/wiki/C-10_rifle, read, not cited) says in its background text that Ghosts use the gun both on automatic and as a sniper weapon. In versus the ordinary attack fires steadily and barely outreaches the Marine's rifle, while the slow sniper round is the Steady Targeting button, so the attack is coded by how it behaves."
+        },
+        {
+          "path": "body/plan",
+          "note": "That the suit is a close-fitting skinsuit and not powered armour is from the Hostile environment suit page (https://starcraft.fandom.com/wiki/Hostile_environment_suit), read, not cited."
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "The Steady Targeting box gives a cooldown equal to the aiming time, so the figure may only be the aim and not a wait of its own. Banded as given; energy is what really limits it."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The prose of the Ghost page still gives the damage of 5.0.16, while its box and Blizzard's 5.0.17 note agree on the lower value with a bonus against Psionic units. The 5.0.17 version is described.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "The EMP Shot page (https://starcraft.fandom.com/wiki/EMP_Shot, read, not cited) repeats the box. The size of the circle is that of 5.0.12 (https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes, read, not cited)."
+        },
+        {
+          "path": "abilities/3",
+          "note": "The Nuclear missile page gives two landing times for versus, one in the Ghost's box and one nearly half as long again in the Ghost Academy's box; neither decides a code.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/3/kind",
+          "note": "Channel rests on the page's StarCraft II text that the Ghost stays frozen while it aims, and on the Ghost page's remark about a call-down that can be interrupted. That the strike is lost when the Ghost is killed or does something else is stated only for the first StarCraft."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "What Feedback does is from the Feedback page (https://starcraft.fandom.com/wiki/Feedback), read, not cited."
+        },
+        {
+          "path": "countered_by",
+          "note": "The Ghost page names Zerglings, Zealots, Banshees, Marauders and Stalkers but not why they win; the reasons are ours, from their melee attacks, cloak and Armored attribute. The splash entry is reasoned from the Cloaking page and the 5.0.17 rule that damage cancels the shot, and the anti-infantry entry from the Light attribute it gained in 5.0.15. The anti-armour link is the job Marauders and Stalkers share, used because the page leaves the cause open. The bonus against Light on the Colossus beam and the Hellion flame is from their pages (https://starcraft.fandom.com/wiki/Colossus and https://starcraft.fandom.com/wiki/Hellion), read, not cited."
+        },
+        {
+          "path": "counters",
+          "note": "Named by pages read but not cited: Mutalisk (https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II)), High Templar (https://starcraft.fandom.com/wiki/High_templar_(StarCraft_II)), Infestor (https://starcraft.fandom.com/wiki/Infestor), Ultralisk (https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II)), and Vipers in Blizzard's 5.0.12 notes. The structure entry is reasoned from the nuke's extra damage to buildings."
+        },
+        {
+          "path": "combos",
+          "note": "The Medivac pairing is the wiki's, from a Blizzard battle report of 2009, before release; nothing read contradicts it at 5.0.17. The Scan pairing is from the designers' comment in 5.0.11, before the damage of Steady Targeting was cut in 5.0.12."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a03",
+      "fit_notes": [
+        {
+          "path": "abilities/2/patterns",
+          "used": "none",
+          "wanted": "burn-energy",
+          "note": "No registered pattern covers emptying energy and shields in an area so that casters cannot cast until the bar refills. block-abilities is a timed lock and disable-machine stops machines only."
+        },
+        {
+          "path": "roles",
+          "used": "anti-infantry, scout",
+          "wanted": "marksman",
+          "note": "Steady Targeting is a long-reaching sniper shot, but it is an ability; the rifle itself reaches only medium range, so the role's requires and coding rule fail."
+        },
+        {
+          "path": "roles",
+          "used": "anti-infantry, scout",
+          "wanted": "disabler",
+          "note": "EMP stops casters from casting by emptying their energy, but no trait, damage type or Control pattern records that, so the role's requires fail until a pattern for it exists."
+        },
+        {
+          "path": "roles",
+          "used": "anti-infantry, scout",
+          "wanted": "siege",
+          "note": "The Tactical Nuke breaks bases from beyond its own sight, but siege needs a lobbed, dropped or long-reaching weapon and the nuke is an ability."
+        },
+        {
+          "path": "roles",
+          "used": "anti-infantry, scout",
+          "wanted": "raider",
+          "note": "The wiki says Ghosts can harass mineral lines, but it is not fast enough for raider's requires."
+        }
+      ]
+    },
+    {
+      "id": "sc2.terran.raven",
+      "game": "sc2",
+      "faction": "terran",
+      "name": "Raven",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": ["area-denial", "disabler"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Starport",
+        "basis": "Built at the Starport, which needs a tech lab for it. The registry puts the Starport at t2; the tech lab is an add-on and no tier step."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 550,
+        "basis": "Its versus price in minerals and gas (the gas part cut in patch 5.0.11), weighted by the registry formula, is a little above the Siege Tank anchor and well inside the medium band."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.31,
+        "notes": "Flies about a third faster than the Marine and the Siege Tank, which move at the same pace. Among fliers it is a little quicker than the Banshee, the airborne Viking and the Medivac, and clearly slower than the Liberator, the Phoenix and the Mutalisk. It can stop and hold still like every flier in the game, so hovering flight. No versus research changes its speed."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "medium",
+        "notes": "A surveillance drone with a rear engine, two forward thrusters and stabiliser fins; no source mentions rotors, so rotorcraft stands for a hovering VTOL airframe. No size example covers it, so it is measured: the circle the game gives it is under two Marine-widths across and clearly smaller than the Siege Tank's and the Banshee's, so medium."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 2 decided: the registry note reads the attributes Light and Mechanical as light. Its single point of armour trims a Marine's hits by about a sixth, too little for the damage-reduction model. Its health matches the Banshee's. Ship armour levels from the Armory are class-wide and left out. It does not mend by itself in versus; SCVs can repair it, as any machine."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": ["detector"],
+        "basis": "in-game",
+        "notes": "Sees a little further than the Marine, still inside the medium band. Always-on detection reaches as far as its sight and shows cloaked and burrowed units and unmasks hallucinations for its whole side."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The wiki says a pilot steers it from afar with an AI core aboard, but no operator stands on the field, so remote does not apply. Solo is our proposal: one player is the machine."
+      },
+      "abilities": [
+        {
+          "name": "Interference Matrix",
+          "kind": "active",
+          "source": "upgrade",
+          "summary": "Needs a cheap research at the Starport's tech lab since patch 5.0.12. Aims at one Mechanical or Psionic enemy from a little under twice the Marine's reach; for somewhat longer than an Auto-Turret lives, that unit can neither attack nor use abilities, though it can still move, and a cloaked victim becomes visible. A unit already caught or targeted cannot be caught again on top. It costs a large lump of energy, with no cooldown given. The weapons-lock variant of disable-machine, which here also works on living Psionic units.",
+          "patterns": ["disable-machine", "upgrade-in-field"]
+        },
+        {
+          "name": "Auto-Turret",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Drops a small automatic gun on the ground close by. It picks its own targets on the ground and in the air, fires about as fast as a Marine but with far heavier hits, reaches a little further, and vanishes after a few seconds. It counts as a building with no armour and modest health since 5.0.11, so it is a quick jab at a spot and not a fortification. Paid for in energy, with no cooldown given. A team research at the Engineering Bay lets it shoot slightly further. The timed-drop variant of deploy-turret.",
+          "patterns": ["deploy-turret"]
+        },
+        {
+          "name": "Anti-Armor Missile",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Fires a missile at one enemy from about twice the Marine's reach. The burst does no damage, but the target and those close around it lose some armour, and shield armour too, for about twice as long as the matrix holds, so every hit from the whole side bites deeper. The victims are tinted while it lasts. Paid for in energy, with no cooldown given.",
+          "patterns": ["mark-target"]
+        }
+      ],
+      "resources": ["energy"],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "In the source it is simply gone. It is an uncrewed machine, so nobody bails out."
+      },
+      "strengths": [
+        {
+          "ref": "sensor:detector",
+          "why": "The Terran army's own flying detector: it moves with the troops and shows cloaked and burrowed enemies to all of them."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "Interference Matrix takes one key machine or psionic caster out of the fight for a good while."
+        },
+        {
+          "ref": "pattern:mark-target",
+          "why": "One missile thins the armour of a whole clump, which helps every gun on its side."
+        },
+        {
+          "ref": "pattern:deploy-turret",
+          "why": "Turrets dropped behind enemy lines make quick raids possible without risking troops."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:deploy-turret",
+          "why": "The turret is its only way to do damage: it has no gun of its own, must fly close to drop one, and the turret is frail and soon gone."
+        },
+        {
+          "ref": "resource:energy",
+          "why": "All three tools share one slow bar, so a Raven that has cast, or been drained, is only a flying detector."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "Interference Matrix must be researched first, takes one target at a time, and does nothing to living units without a Psionic tag."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "A costly caster with a light airframe: modest health and hardly any armour."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "hits:high-air",
+          "why": "Only weapons that can attack air units reach it, and it has no gun to answer them."
+        },
+        {
+          "ref": "unit:sc2.protoss.high-templar",
+          "why": "Feedback burns away all its energy and hurts it in proportion, so a full Raven loses most of its health. The unit link stands alone because no word-list term or pattern names energy burning yet, and energy users in general do not beat it."
+        },
+        {
+          "ref": "unit:sc2.terran.ghost",
+          "why": "The wiki names the Raven among the Ghost's good matchups: EMP empties the energy it lives on, and the rifle does double damage to Light fliers. The unit link stands alone for the same reason."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "pattern:cloak",
+          "why": "It shows hidden units to its whole side, Banshees, Ghosts and Dark Templar among them, so they can be shot."
+        },
+        {
+          "ref": "pattern:burrow",
+          "why": "Burrowed Zerg and Widow Mines show up under it too."
+        },
+        {
+          "ref": "nature:crewed-machine",
+          "why": "Interference Matrix silences one machine at a time. Blizzard put it behind a research because a lone early Raven could shut down the key units of a Protoss defence."
+        },
+        {
+          "ref": "unit:sc2.terran.siege-tank",
+          "why": "The same point: the wiki names Siege Tanks as its prey, a machine it can switch off and one that cannot shoot at fliers."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Blizzard's old guide puts Ravens in armies of Marines, Marauders and Medivacs. The foot soldiers bring the guns it lacks, and the armour it strips helps their many small hits most."
+        }
+      ],
+      "memorable": "A flying toolbox with no gun: it sees what hides, switches off the enemy's best machine, softens a whole clump and drops a turret that burns out in seconds.",
+      "as_player": "You fly a hovering drone with no gun of your own; hidden enemies near you light up for the team. Spend one energy bar on three keys: jam an enemy machine so it cannot fire, drop a short-lived turret, or launch a missile that softens a group for your teammates' guns. Stay behind the soldiers, because anything that can shoot up will chase you.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Raven",
+          "title": "Raven, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus lines at the values of 5.0.11 and later",
+          "note": "Read through the wiki's API. UnitBox: attributes, versus price and speed, sight and detection, energy, health, armour. Overview: an unmanned drone steered from afar, detection of hidden units and hallucinations. Game Unit prose: no attack of its own, and Siege Tanks as prey (the wiki's own words). Versus boxes: Detector, Interference Matrix, Auto-Turret, Anti-Armor Missile. Development: the redesign in 4.0 and the return of the turret in 4.1.4.",
+          "supports": [
+            "class",
+            "nature",
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "crew/notes",
+            "abilities",
+            "resources",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "counters/0",
+            "counters/1",
+            "counters/3",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Auto-turret",
+          "title": "Auto-turret, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus lines at the values of 5.0.11 and later",
+          "note": "Read through the wiki's API. UnitBox, versus lines: a building with a short life, its health and armour, a gun with Ground and Air marks, its reach and rate of fire. The Versus part calls it a tool for quick harassment since Legacy of the Void.",
+          "supports": ["abilities/1", "roles/secondary", "strengths/3", "weaknesses/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes",
+          "title": "StarCraft II 5.0.12 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.12",
+          "note": "Puts Interference Matrix behind a research at the Starport's tech lab. The balance council's comment: one early Raven could switch off several key defenders in a push against Protoss.",
+          "supports": ["abilities/0", "roles/secondary", "weaknesses/2", "counters/2"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes",
+          "title": "StarCraft II 5.0.11 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.11",
+          "note": "Cheaper gas price, a weaker Anti-Armor Missile and a shorter-lived, frailer Auto-Turret. The designers' comment wants the Raven used more as a detector and its turret kept for harassing Protoss. Bug fixes show that a matrixed unit can still be ordered to move.",
+          "supports": [
+            "roles/primary",
+            "cost_band",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "strengths/3",
+            "weaknesses/0"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5740272/game-guide-terran-unit-combos",
+          "title": "Game Guide: Terran Unit Combos, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era (2012)",
+          "note": "The makers' old strategy guide. Three of its sample armies put Ravens beside Marines, Marauders and Medivacs. Used for that pairing only, never for a role or a figure.",
+          "supports": ["combos/0"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia is not requested in this batch). The batch's registry note reports that it presents the Raven as aerial support, which names support, but the Raven has no healing, repair or resupply and fails that role's requires. Step 2 then rests on our reading of its main job: always-on detection plus the marking missile, both in every copy, with Blizzard's 5.0.11 comment about its use as a detector. The Auto-Turret (area denial) is the other candidate."
+        },
+        {
+          "path": "nature",
+          "note": "The wiki calls it unmanned and says a pilot controls it remotely, yet its vehicle box counts one Terran and one AI as crew. Read as a pilot who is not aboard, so uncrewed. By the word list an uncrewed machine is immune to psionic attacks, yet the High Templar's psionic Feedback works on the Raven (https://starcraft.fandom.com/wiki/High_templar_(StarCraft_II) and https://starcraft.fandom.com/wiki/Feedback, read, not cited). The value stays by the rule.",
+          "sources_disagree": true
+        },
+        {
+          "path": "body/size",
+          "note": "Measured from the size circles in the UnitBoxes of the Raven, the Marine (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)), the Siege Tank (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)) and the Banshee (https://starcraft.fandom.com/wiki/AH_G-24_Banshee), the last three read, not cited. The background text gives it the length of an airliner, which play does not show."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The comparison with other fliers uses the versus speed lines on the wiki's pages for the Banshee, Viking, Medivac, Liberator, Phoenix and Mutalisk, read for that line only, not cited."
+        },
+        {
+          "path": "abilities/0",
+          "note": "That a unit already caught or targeted cannot be caught again is from Blizzard's 5.0.13 notes (https://news.blizzard.com/en-us/article/24078322/starcraft-ii-5-0-13-patch-notes), read, not cited."
+        },
+        {
+          "path": "abilities/1",
+          "note": "A note under one of the Raven page's achievements says turrets are gone from versus, against the page's own boxes and development text (back since 4.1.4). Blizzard's 5.0.16 notes (https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes, read, not cited) still fix an Auto-Turret bug, so it is in the game.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1/summary",
+          "note": "The box gives a slightly longer drop distance than the page's development text for patch 4.3; both are close by. The extra reach is Hi-Sec Auto Tracking (https://starcraft.fandom.com/wiki/Hi-Sec_Auto_Tracking), read, not cited.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "That the missile does no damage is from Blizzard's 4.7.1 notes (https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes), read, not cited; the Anti-armor missile page (https://starcraft.fandom.com/wiki/Anti-armor_missile) only repeats the box. Those notes remove the splash damage by name; no damage on the main target is named there or in the box. No page says whether friendly units near the target lose armour too."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "From the High Templar page (https://starcraft.fandom.com/wiki/High_templar_(StarCraft_II)), which names Ravens as victims of Feedback, and the Feedback page (https://starcraft.fandom.com/wiki/Feedback), read, not cited. The High Templar page says a Raven with a full bar dies at once, but the damage in the Feedback box, half the energy drained, comes to less than the Raven's health. The box is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by/2",
+          "note": "From the Ghost page (https://starcraft.fandom.com/wiki/Ghost_(StarCraft_II)), read, not cited here; it names the matchup, and the reason is ours, from the EMP and rifle lines."
+        },
+        {
+          "path": "counters",
+          "note": "The unit names in the cloak and burrow entries are examples of the detection its box states. The registry note reports that the in-game help lists the Dark Templar, the Banshee and the Roach as its prey, which could not be read here; the wiki names only the Siege Tank and gives no reason, so the reason is ours."
+        },
+        {
+          "path": "combos/0",
+          "note": "The guide only shows the armies; the reason is ours, from the armour the missile takes away and the rule that armour comes off every hit."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a03",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "note": "The game's fliers hover, yet only weapons marked for Air reach them, unlike the low fliers this term describes. The game has one air layer."
+        },
+        {
+          "path": "roles",
+          "used": "scout, area-denial, disabler",
+          "wanted": "support",
+          "note": "The makers rebuilt it as a supporting caster in 4.0, and the registry note reports aerial support in its description, but the role asks for healing, repair or resupply, which it lacks."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "used": "disable-machine",
+          "wanted": "a version that also locks living casters",
+          "note": "The matrix works on Psionic units too, such as Ghosts and High Templar, while the pattern says soldiers are immune."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "mark-target",
+          "wanted": "an armour-stripping variant",
+          "note": "The missile makes the whole side hit a group harder for a time, but it reveals nobody: the sight half of the pattern is missing."
+        }
+      ]
+    }
+  ]
+}

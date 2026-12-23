@@ -1,0 +1,558 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.terran.marine",
+      "game": "sc2",
+      "faction": "terran",
+      "name": "Marine",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Barracks",
+        "basis": "Trained at the Barracks with no add-on and no further building (unit box)."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 50,
+        "basis": "Minerals only, about a tenth of the Siege Tank's weighted price, far below the low threshold. Stimpack and Combat Shield research are not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "This is the game's speed reference itself. Stimpack, once researched, makes it move half again as fast for a short while."
+      },
+      "body": {
+        "plan": "power-suit",
+        "size": "small",
+        "notes": "A trooper sealed in a CMC powered combat suit with a rifle. It takes up a single transport slot. With Combat Shield researched, a shield plate shows on the left shoulder."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "Step 2: the game marks it Light and Biological, which the sc2 note turns into unarmoured, and the soldier rule keeps the basic rifle infantry there despite the powered suit. It has no stock armour, so nothing is taken off incoming hits. Combat Shield, a Tech Lab research, adds a little over a fifth to its health; it only changes a number, so it is recorded here and not as an ability. Infantry armour levels from the Engineering Bay are side-wide. Its health does not come back without a healer."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "This is the game's sight reference itself."
+      },
+      "armament": [
+        {
+          "name": "C-14 Rifle",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "summary": "A gauss-assisted rifle that fires quick bursts at ground and air targets alike, with no extra damage against any kind of target. It is the game's range reference. Stimpack makes it fire half again as fast for a short while. Infantry weapon levels, bought for the whole side, raise its damage."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One soldier under its own orders. It can ride in a Medivac or man a Bunker."
+      },
+      "abilities": [
+        {
+          "name": "Stimpack",
+          "kind": "active",
+          "source": "upgrade",
+          "summary": "Researched at a Tech Lab on a Barracks, for Marines and Marauders together. Each use takes a fixed slice of the soldier's own health, about a fifth of an unshielded Marine's, and for a short while it moves and shoots half again as fast. The health stays lost until a Medivac heals it. Patch 5.0.15 added a very brief delay before it can be triggered again, so that health is not drained by accident.",
+          "patterns": ["overclock-self", "upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "hits:high-air",
+          "why": "The rifle reaches fliers as well as ground units, so one cheap unit covers both."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap enough to train in large numbers, and the group grows stronger the bigger it gets."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "With Stimpack it can trade health for a burst of speed and fire rate when a fight calls for it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Very fragile: area damage can take out a bunched group of them almost at once."
+        },
+        {
+          "ref": "damage:kinetic",
+          "why": "No bonus damage against anything, so a few Marines do badly against heavily armoured giants such as Thors, Ultralisks and Battlecruisers."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "The health spent on Stimpack does not grow back on its own, so long fights lean on Medivac healing."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Area damage from Colossi, Infestors or sieged tanks clears clumped Marines very quickly."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Tanks in siege mode shell large groups of Marines from far beyond the rifle's reach."
+        },
+        {
+          "ref": "unit:sc2.terran.siege-tank",
+          "why": "In siege mode it outranges the rifle by a wide margin and hits a whole cluster at once."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Units with extra damage against Light targets, such as Hellions and Hellbats, cut Marines down."
+        },
+        {
+          "ref": "unit:sc2.terran.hellion",
+          "why": "In either of its forms it does bonus damage to Light units like the Marine."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "Large formations of Marines shoot down attacking fliers such as Void Rays and Mutalisks."
+        },
+        {
+          "ref": "unit:sc2.protoss.void-ray",
+          "why": "A big enough group of rifles brings it down."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "In larger numbers Marines beat anti-armour infantry, whose extra damage against Armored targets is wasted on them."
+        },
+        {
+          "ref": "unit:sc2.terran.marauder",
+          "why": "More numerous Marines win the fight, since its bonus damage does not apply to them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Healing lets Marines survive hits and keep using Stimpack; a little more health from Combat Shield gives the healer time to act."
+        },
+        {
+          "ref": "unit:sc2.terran.medivac",
+          "why": "It heals the squad in the field and can carry it to where it is needed."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "An anti-armour partner takes on the armoured targets while Marines supply the bulk of the fire."
+        },
+        {
+          "ref": "unit:sc2.terran.marauder",
+          "why": "Together with Medivacs it forms the classic Terran infantry ball: grenades for armour, rifles for light units and fliers."
+        }
+      ],
+      "memorable": "The baseline soldier of the game: a cheap rifle that shoots at everything, sky included, and burns its own health to go faster.",
+      "as_player": "A nimble twin-stick rifleman who can engage ground and air from the start. Buy it for numbers and teamwork: pop Stimpack to chase or escape, then find a healer before doing it again.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)",
+          "title": "Marine (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body/size",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ],
+          "note": "Unit box: versus figures taken, not the Co-op or Nova Covert Ops ones. Game Unit section and Versus boxes for matchups, Combat Shield and Stimpack. Its matchup prose is the wiki's own."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/C-14_rifle",
+          "title": "C-14 rifle, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["armament/0/family", "armament/0/damage", "armament/0/delivery"],
+          "note": "Background description of the weapon: an automatic gauss rifle whose metal spikes leave at very high speed, fired in short bursts."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Stimpack",
+          "title": "Stimpack, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["abilities/0"],
+          "note": "StarCraft II section: effect, health cost by unit, length, where it is researched."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/CMC_armor",
+          "title": "Powered combat suit (CMC armor), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["body/plan"],
+          "note": "CMC suits are powered armoured exoskeletons and the standard issue of marines. Background text, not specific to multiplayer."
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5740263/game-guide-terran-basics",
+          "title": "Game Guide: Terran Basics, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era",
+          "supports": ["strengths", "weaknesses", "countered_by", "combos"],
+          "note": "Marines entry: scaling in numbers, fragility against area damage, Medivac pairing. Used for matchups that still hold, not for figures."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description line could not be read (Liquipedia not requested); the batch's registry note reports no saved line for the Marine. Assault comes from step 5."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Left empty. The rifle is small arms, but the pages read do not settle whether it does little to vehicles: the wiki only says that a few Marines fare badly against very heavy units, the Thor among them, and the weapon has no penalty of its own against armour, so anti-infantry is not claimed. It can hit fliers, but no official text read calls it strong against them."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "Projectile rests on the C-14 page's background text, which gives the spikes a very high speed; the delivery rule counts a muzzle velocity as travel. No page read says how the versus attack is drawn; if the lore line does not count, the small-arms default is hitscan."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "Kinetic, the family default. The C-14 page's background text calls the usual round armour-piercing, but nothing calls the weapon anti-armour and it has no bonus damage."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "Left out. Blizzard's 5.0.15 patch notes (https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes) say a very short cooldown was added against double casts but give no figure."
+        },
+        {
+          "path": "counters",
+          "note": "The wiki names Marauders as losing to more numerous Marines; the anti-armour link and its reason (the bonus is wasted on an unarmoured target) are reasoned from the unit boxes."
+        },
+        {
+          "path": "countered_by",
+          "note": "The siege-tank and Hellion unit links sit beside word links for matchups the wiki names."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a01"
+    },
+    {
+      "id": "sc2.terran.marauder",
+      "game": "sc2",
+      "faction": "terran",
+      "name": "Marauder",
+      "flavour_affinity": ["soviet"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["disabler"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Barracks",
+        "basis": "Trained at a Barracks that has a Tech Lab attached; an add-on is not a tier step."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 175,
+        "basis": "Minerals plus three times its small gas price comes to about a third of the Siege Tank's, below the low threshold. The Tech Lab and research are not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Exactly as fast as the Marine, the speed reference. Stimpack, once researched, makes it move half again as fast for a short while."
+      },
+      "body": {
+        "plan": "power-suit",
+        "size": "small",
+        "notes": "One trooper in a bulky 5-4 armoured suit with a pair of grenade launchers on each arm. It is wider than a Marine and fills twice the transport slots, but is still handled as a soldier."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 2: Armored and soldier-sized, which the sc2 note codes as light. It has only a little stock armour, which trims each hit without changing which weapons work, so it does not get the damage-reduction model. Close to three times the Marine's health. Infantry armour levels from the Engineering Bay are side-wide. Its health does not come back without a healer."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than the Marine."
+      },
+      "armament": [
+        {
+          "name": "Quad K12 Punisher grenade launchers",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Arm-mounted launchers that send grenades straight at one ground target, with a steady pause between shots, a little further than the Marine's rifle reaches. Armored targets, buildings among them, take twice the damage. It cannot fire at aircraft. Stimpack makes it fire half again as fast; infantry weapon levels raise both the base and the bonus damage."
+        },
+        {
+          "name": "Concussive Shells",
+          "slot": "acquired",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["slow"],
+          "summary": "The same launchers after the research: each hit also slows its one target to about half speed. The slow lasts about as long as the pause between shots, so steady fire keeps a target slowed. Massive units are not affected. It costs no key or cooldown.",
+          "condition": "Added by the Concussive Shells research at a Barracks Tech Lab; it reaches Marauders already in the field and replaces the plain shells for good.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One soldier under its own orders. It can ride in a Medivac or man a Bunker."
+      },
+      "abilities": [
+        {
+          "name": "Stimpack",
+          "kind": "active",
+          "source": "upgrade",
+          "summary": "The same Tech Lab research the Marine uses. Each use costs the Marauder twice the health a Marine pays, and for a short while it moves and shoots half again as fast. The health stays lost until a Medivac heals it. Patch 5.0.15 added a very brief delay before it can be triggered again.",
+          "patterns": ["overclock-self", "upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Double damage against Armored targets makes it good against armoured ground units and quick to tear down buildings."
+        },
+        {
+          "ref": "weapon-trait:slow",
+          "why": "Once researched, its hits slow anything that is not Massive, holding back fast attackers while others shoot."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Much sturdier than a Marine, with far more health and a little armour."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "Stimpack gives it a burst of speed and fire rate to press an attack or pull back."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:cannon",
+          "why": "Its launchers only reach the ground, so it has no answer to anything flying."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Against targets that are not Armored it does only half as much, one target at a time, so crowds of light units overrun it."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "Stimpack takes a bigger bite out of it than out of a Marine, and only healing gives it back."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "It cannot shoot up; faced with Void Rays or Mutalisks it can only fall back."
+        },
+        {
+          "ref": "range:melee",
+          "why": "Large numbers of fast, light melee units, attacking from several sides, take no bonus damage and swarm it."
+        },
+        {
+          "ref": "unit:sc2.zerg.zergling",
+          "why": "A swarm of them surrounds a Marauder faster than its single grenades can thin them out."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Massed light infantry takes only its base damage and out-shoots it."
+        },
+        {
+          "ref": "unit:sc2.terran.marine",
+          "why": "Marines in numbers beat it, since its bonus does not apply to them."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:>=medium",
+          "why": "Armoured ground units, from Stalkers and Roaches up to tanks and giants, take double damage from its grenades."
+        },
+        {
+          "ref": "unit:sc2.protoss.stalker",
+          "why": "It is Armored, so the grenades hit it twice as hard as they hit unarmoured targets."
+        },
+        {
+          "ref": "unit:sc2.zerg.roach",
+          "why": "It is Armored too and takes the full bonus."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Buildings count as Armored, and a group of Marauders levels them very fast."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "hits:high-air",
+          "why": "A partner that shoots fliers covers the gap the Marauder cannot, while the slow keeps melee units off that partner."
+        },
+        {
+          "ref": "unit:sc2.terran.marine",
+          "why": "Marines add rifle fire against light units and aircraft; Marauders take the armour."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Healing wins back the health Stimpack costs and keeps the front line standing."
+        },
+        {
+          "ref": "unit:sc2.terran.medivac",
+          "why": "The third part of the usual Marine, Marauder and Medivac army, healing and carrying them."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Tanks shell from long range while Marauders act as the mobile shock troops in front of them."
+        }
+      ],
+      "memorable": "A suited grenadier who cracks armour and makes running away slow going, yet can never fire at the sky.",
+      "as_player": "A tough, deliberate foot soldier who hunts vehicles and buildings and keeps targets from escaping. Buy it when the enemy fields armour, stick with riflemen against swarms and fliers, and use Stimpack with a healer nearby.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Marauder",
+          "title": "Marauder, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "countered_by"
+          ],
+          "note": "Unit box: versus figures taken, not the Co-op or campaign ones. Game Unit prose and Versus boxes for matchups, Concussive Shells and Stimpack. Its matchup prose is the wiki's own."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Quad_K12_grenade_launcher",
+          "title": "Quad K12 grenade launcher, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["armament/0", "body/notes"],
+          "note": "Two launchers per arm, armour-piercing or concussive grenades, ground targets only. Background text."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Concussive_Shells",
+          "title": "Concussive Shells, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["armament/1"],
+          "note": "Ability box: slow strength, length, single target, Massive units unaffected, research place."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Stimpack",
+          "title": "Stimpack, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["abilities/0"],
+          "note": "StarCraft II section: effect, the Marauder's higher health cost, length, research place."
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5740272/game-guide-terran-unit-combos",
+          "title": "Game Guide: Terran Unit Combos, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era",
+          "supports": ["countered_by", "counters", "combos", "weaknesses"],
+          "note": "Ground-only bonus against Armored, weakness to light melee swarms and fliers, the Marine, Marauder and Medivac mix. Used for matchups that still hold, not for figures."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "armament/0/family",
+          "used": "cannon",
+          "wanted": "grenade launcher",
+          "note": "A launcher firing grenades straight at its target: the explosives family names grenades but allows no projectile delivery, and cannon is meant for heavy gun shells."
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description line could not be read (Liquipedia not requested); the batch's registry note reports no saved line for the Marauder. Anti-armour comes from the step 4 bonus against Armored."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Disabler rests only on the researched Concussive Shells (roles.secondary step 5); the stock unit slows nothing."
+        },
+        {
+          "path": "body/plan",
+          "note": "Power suit leans on a page read but not cited. The cited pages show an armoured infantry suit, developed from the Firebat's and carrying a generator on its back; that it belongs to the line of powered combat suits is said on the StarCraft Wiki's CMC armor page (https://starcraft.fandom.com/wiki/CMC_armor), in its part on the 5-4 suit. All of it is background text, not specific to multiplayer."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "Left out. Blizzard's 5.0.15 patch notes (https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes) say a very short cooldown was added against double casts but give no figure."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Cannon, judged by how it fires: single heavy rounds straight at the target with a pause between them. The explosives family names grenades but does not allow projectile delivery and is about placed or thrown charges."
+        },
+        {
+          "path": "armament/1",
+          "note": "Recorded as a weapon the research swaps in, so that the stock entry carries no slow. It could instead be read as a trait of the one weapon."
+        },
+        {
+          "path": "countered_by",
+          "note": "The wiki and Blizzard's guide name Marines and light melee units; the unarmoured and melee links are our reading of why they win."
+        },
+        {
+          "path": "counters",
+          "note": "The armour-class link stands for the game's Armored attribute, which the wiki names through units such as Stalkers and Roaches."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a01"
+    }
+  ]
+}

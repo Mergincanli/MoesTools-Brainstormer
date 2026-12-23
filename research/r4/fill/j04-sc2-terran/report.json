@@ -1,0 +1,313 @@
+{
+  "label": "j04-sc2-terran",
+  "game": "sc2",
+  "file_written": "data/units/sc2.json (new file: it did not exist, so it holds only these two units)",
+  "units": ["sc2.terran.widow-mine", "sc2.terran.siege-tank"],
+  "validator_result": "OK (node scripts/validate.mjs .), no errors and no ATYPICAL lines for either unit; only the expected source_units-out-of-date and not-yet-researched-link warnings (sc2.protoss.immortal, sc2.terran.medivac, sc2.terran.viking, sc2.zerg.mutalisk).",
+  "copy_check_result": "OK: no shared runs, exit 0, on all 9 cited pages (from cache). A first run found two copied runs from the 5.0.17 note (Abduct wording); both were reworded. A separate 6-word check of the unit text against every cached page also found nothing.",
+  "band_arithmetic": "Siege Tank: 150 minerals + 3 x 125 gas = 525, the anchor itself; thresholds 260/470/740/1050, so 470 <= 525 < 740: medium. Widow Mine: 75 + 3 x 25 = 150, under 260: very-low. Speed: 3.94/3.15 = 1.25 and 3.15/3.15 = 1.00, both medium. Tank sight 11/9 = 1.22: medium. Tank gun range 7/5 = 1.4: medium; siege gun 13/5 = 2.6 and past its own sight 11: off-screen. Mine range 5/5 = 1.0: medium. In the file these are given in words only, as the fields doc requires.",
+  "hesitations": [
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "roles/primary",
+      "chosen": "assault",
+      "alternatives": ["area-denial", "anti-infantry"],
+      "reason": "Rule clear, result odd. No readable role line; step 2 skips armed units; no siege or marksman reach; step 4 has no bonus against a kind (shields name none, and step 4 lacks the splash clause that secondary has); step 5 gives assault at medium speed. No step leads an armed mine to area-denial, though the wiki's own role field calls it area denial. Fit note added."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry, area-denial",
+      "alternatives": ["area-denial alone", "anti-air"],
+      "reason": "Splash weapon gives anti-infantry and the lay-mines pattern meets area-denial's requires, both at step 2 (button plus the alternate weapon), ordered by the roles list. Anti-air left out: it hits air but has no bonus, label or official strong-against text."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "class",
+      "chosen": "drone",
+      "alternatives": ["infantry", "vehicle"],
+      "reason": "Uncrewed robot of small size; the drone rule covers it. The wiki infobox has no soldier or vehicle class."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "body/size",
+      "chosen": "small",
+      "alternatives": ["tiny"],
+      "reason": "Sizes: knee-high bots are tiny, units handled like a soldier are small. The wiki says just under half an armoured Terran's height; it takes two transport slots. No footprint source."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "body/plan",
+      "chosen": "spider-frame",
+      "alternatives": ["micro-bot"],
+      "reason": "Four legs named in the wiki overview; micro-bot excludes prominent legs."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "armament/0",
+      "chosen": "a weapon entry",
+      "alternatives": ["an ability only (no weapon)"],
+      "reason": "Weapons vs abilities: the wiki draws the missile both as a unit-box weapon row and as an autocast ability box. It has no button of its own (digging in arms it), so it is a weapon."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "armament/0/slot",
+      "chosen": "alternate, mode burrowed",
+      "alternatives": ["primary, mode burrowed"],
+      "reason": "primary is chosen among weapons the base form always has (none); alternate is 'swapped in by a button' but replaces nothing here. Followed Paired entries and the iron-harvest Nakovalnya precedent. The unit therefore has no primary, and the roles 'main weapon' was read as this entry."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "armament/0/family",
+      "chosen": "guided-missiles",
+      "alternatives": ["rockets", "explosives"],
+      "reason": "Rockets-or-guided tie-break: the 5.0.16 hotfix speaks of the mine's lock-on time (official), and 5.0.13 of a targeting line. No page read says the missile steers in flight. Explosives fits the mine but not lock-on delivery."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "armament/0/delivery",
+      "chosen": "lock-on",
+      "alternatives": ["projectile"],
+      "reason": "Follows from the patch note's lock-on wording."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "armament/0/damage",
+      "chosen": "explosive",
+      "alternatives": ["armour-piercing"],
+      "reason": "Damage step 5: no anti-armour label or bonus; a blast over an area takes the explosive exception."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "armament/0/mount",
+      "chosen": "auto-target",
+      "alternatives": ["free-aim"],
+      "reason": "Aim tie-break (2) lists a deployed sentry gun, which a dug-in mine that fires by itself matches; (4), built into a small body, would give free-aim. Which one a player mine should be is a design choice."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "armament/0/can_target",
+      "chosen": "infantry, ground-vehicle, low-air, high-air",
+      "alternatives": ["also structure"],
+      "reason": "The wiki says the attack targets units, not structures; whether the splash damages buildings beside the target is not said."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "armament/0/traits",
+      "chosen": "splash, friendly-fire, shield-breaker, anti-air",
+      "alternatives": ["magazine"],
+      "reason": "Magazine left off: one shot per reload. Anti-air set because can_target has high-air. Shield-breaker from the extra damage to shields."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "abilities/0/patterns",
+      "chosen": "burrow, lay-mines",
+      "alternatives": ["burrow, lay-mines, cloak", "deploy-siege-mode"],
+      "reason": "Its hiding is that of burrowing (the burrow pattern already covers it), so no cloak link, though the registry note says to record each cloak with cloak and the wiki calls the buried mine cloaked; its list of cloaks does not name the mine. The mode's via is burrow, so no deploy-siege-mode."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "abilities",
+      "chosen": "one entry (Activate/Deactivate Mine)",
+      "alternatives": ["a second passive entry for Concealment or Drilling Claws"],
+      "reason": "The wiki gives Concealment its own box, but it only changes how the burrow works, which the abilities rule keeps in that ability's summary; no upgrade-in-field link since it adds no ability."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "mobility/traits",
+      "chosen": "burrow",
+      "alternatives": ["burrow and deploy-anchor"],
+      "reason": "It goes underground and must dig out to move; deploy-anchor would need a deploy-siege-mode link."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "sensors/sight",
+      "chosen": "medium, basis proposal",
+      "alternatives": ["a sourced figure"],
+      "reason": "The unit box's sight field is empty and no other page read gives it."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "countered_by",
+      "chosen": "sensor:detector, range:>=long (reasoned)",
+      "alternatives": ["add weapon-trait:splash, speed:>=fast"],
+      "reason": "No page read names what beats the mine."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "combos",
+      "chosen": "role:transport plus unit:sc2.terran.medivac",
+      "alternatives": ["empty list", "add a Terran army screen"],
+      "reason": "5.0.13 speaks of mine drops without naming the transport."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "abilities/0/summary",
+      "chosen": "not hidden while reloading unless Drilling Claws is researched",
+      "alternatives": ["Armory alone, as two wiki boxes still say"],
+      "reason": "The 5.0.13 patch note is followed; no later note through 5.0.17 changes it."
+    },
+    {
+      "unit": "sc2.terran.siege-tank",
+      "path": "roles/secondary",
+      "chosen": "anti-armour, anti-infantry",
+      "alternatives": ["assault"],
+      "reason": "Rule clear: both enter at step 2 (siege mode: bonus against Armored; splash); assault would only be step 4."
+    },
+    {
+      "unit": "sc2.terran.siege-tank",
+      "path": "armament/0/family",
+      "chosen": "cannon",
+      "alternatives": ["autocannon"],
+      "reason": "Tie-break: an autocannon fires shells rapidly. Tank mode fires about as often as a rifle, but sources call them a tank's twin cannons and set them only against the slower siege gun."
+    },
+    {
+      "unit": "sc2.terran.siege-tank",
+      "path": "armament/0/delivery",
+      "chosen": "projectile",
+      "alternatives": ["hitscan"],
+      "reason": "No page read says how the shot travels; family default."
+    },
+    {
+      "unit": "sc2.terran.siege-tank",
+      "path": "armament/1/family",
+      "chosen": "artillery",
+      "alternatives": ["cannon"],
+      "reason": "Tie-break: the wiki calls it an artillery cannon and it outreaches the tank's sight, so artillery; yet it is aimed at a unit, not lobbed at a chosen ground point."
+    },
+    {
+      "unit": "sc2.terran.siege-tank",
+      "path": "armament/1/delivery",
+      "chosen": "lobbed",
+      "alternatives": ["projectile"],
+      "reason": "Artillery allows only lobbed; the delivery term also covers targets the shooter cannot see; no page describes an arc."
+    },
+    {
+      "unit": "sc2.terran.siege-tank",
+      "path": "armament/1/damage",
+      "chosen": "explosive",
+      "alternatives": ["armour-piercing"],
+      "reason": "Step 5's bonus-against-armour exception needs a family that allows it; artillery does not."
+    },
+    {
+      "unit": "sc2.terran.siege-tank",
+      "path": "armament/1/mount",
+      "chosen": "slow-turret",
+      "alternatives": ["limited-arc"],
+      "reason": "Same turret as the tank gun; the tank is large and moves on the ground, though not while sieged. Tie-break wording about 'moves on the ground' could be read either way for the planted mode."
+    },
+    {
+      "unit": "sc2.terran.siege-tank",
+      "path": "strengths/3",
+      "chosen": "immune:pull-target",
+      "alternatives": ["leave out", "note it only in the ability"],
+      "reason": "5.0.17 says Abduct cannot be cast on Siege Tanks without naming a mode; 5.0.15 and 5.0.16 spoke of sieged tanks. An unsieged tank may or may not be covered."
+    },
+    {
+      "unit": "sc2.terran.siege-tank",
+      "path": "countered_by/1",
+      "chosen": "weapon:blades",
+      "alternatives": ["class:infantry", "speed:>=fast as its own entry"],
+      "reason": "The guide names fast light melee units, flanking and catching tank mode; put in one entry."
+    },
+    {
+      "unit": "sc2.terran.siege-tank",
+      "path": "counters/1",
+      "chosen": "armour-class:>=medium",
+      "alternatives": ["armour-class:heavy", "units only"],
+      "reason": "Bonus is against the Armored attribute, which spans our light (Marauder-sized), medium and heavy classes; >=medium is the nearest link."
+    },
+    {
+      "unit": "sc2.terran.siege-tank",
+      "path": "mobility/base",
+      "chosen": "tracks",
+      "alternatives": ["cite none and add uncertain"],
+      "reason": "Only the wiki's series page (not the StarCraft II unit page) says treads."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "roles/primary",
+      "used": "assault",
+      "note": "An armed mine of medium speed falls to step 5.",
+      "wanted": "area-denial"
+    },
+    {
+      "unit": "sc2.terran.siege-tank",
+      "path": "armament/1/damage",
+      "used": "explosive",
+      "note": "Artillery shell with a bonus against armoured targets.",
+      "wanted": "armour-piercing allowed for artillery"
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "armament/0/slot",
+      "used": "alternate",
+      "note": "A weapon that only exists in a mode, on a unit whose base form is unarmed, fits neither primary nor alternate cleanly.",
+      "wanted": "a primary that a mode gives"
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "sensors/sight",
+      "used": "medium (proposal)",
+      "note": "No sight figure found in any readable source; a later pass with Liquipedia access could fill it."
+    },
+    {
+      "unit": "sc2.terran.widow-mine",
+      "path": "abilities/0",
+      "used": "summary text",
+      "note": "The attack alert on digging in near enemies (a warning to the victim) has no term; described in text only."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "Weapon slot for mode-only weapons",
+      "note": "Whether the only weapon of a unit that must deploy to fire is primary (main weapon, per Main weapon) or alternate (Paired entries). Should be decided once for all such units (Widow Mine, Lurker, Liberator-like)."
+    },
+    {
+      "topic": "Roles for mines",
+      "note": "Steps 1 to 6 have no route to area-denial for an armed mine: step 2 covers only non-fighters and step 5 gives assault or raider. Likely to recur (Lurker, Swarm Host, Baneling)."
+    },
+    {
+      "topic": "Aim tie-break in commanded games",
+      "note": "(2) auto-target names a deployed sentry gun; unclear whether a unit that is itself the deployed sentry counts, or (4) free-aim for small bodies applies."
+    },
+    {
+      "topic": "Band arithmetic in text",
+      "note": "The task asked to show the price arithmetic while the fields doc bars figures in text fields; the file words it, and the figures are in band_arithmetic here."
+    },
+    {
+      "topic": "Burrow versus cloak",
+      "note": "The registry note says to record each cloak with the cloak pattern; the wiki calls the buried Widow Mine cloaked but the note's list of cloaks omits it. Coded as burrow only."
+    }
+  ],
+  "new_mechanics": [],
+  "pages_read_not_cited": [
+    "https://starcraft.fandom.com/wiki/Sentinel_missile",
+    "https://starcraft.fandom.com/wiki/Widow_mine/development",
+    "https://starcraft.fandom.com/wiki/StarCraft_II:_Heart_of_the_Swarm_beta_patch (searched only)",
+    "https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_4.0.0 (mine and tank lines)",
+    "https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_4.7.0 (mine lines)",
+    "https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_4.11.0 (mine lines)",
+    "https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_4.12.0 (mine lines)",
+    "https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_5.0.0 (snippets)",
+    "https://starcraft.fandom.com/wiki/Burrow (search only)",
+    "https://starcraft.fandom.com/wiki/Viking",
+    "https://starcraft.fandom.com/wiki/Immortal",
+    "https://starcraft.fandom.com/wiki/Marauder",
+    "https://starcraft.fandom.com/wiki/Ravager",
+    "https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Hydralisk_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Baneling",
+    "https://starcraft.fandom.com/wiki/Roach",
+    "https://starcraft.fandom.com/wiki/Stalker",
+    "https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Thor, /Zealot_(StarCraft_II), /Zergling_(StarCraft_II) (weapon rows only)",
+    "https://news.blizzard.com/en-us/article/5740263/game-guide-terran-basics",
+    "https://news.blizzard.com/en-us/article/5740264/game-guide-zerg-basics, 5963107, 4552960, 4546772, 7178492 (searched only)",
+    "Blizzard patch notes 5.0.11, 5.0.12, 5.0.14, 5.0.15 hotfix, 5.0.16, 5.0.16b (searched for the two units)"
+  ],
+  "source_problems": "Widow mine wiki page lags 5.0.13: its ability boxes still have an Armory hiding the reloading mine (one even ties any burrowed cloak to the Armory) and give a larger blast radius than its own unit box; its sight field is empty. The Immortal page still describes an older shield mechanic. The 5.0.17 Abduct line does not name siege mode. No official description line for either unit could be read (Liquipedia not requested, per the brief).",
+  "tool_problems": []
+}
