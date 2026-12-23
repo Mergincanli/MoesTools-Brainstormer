@@ -1,0 +1,283 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "hw2",
+  "units": [
+    {
+      "id": "hw2.colony.hunter-captain",
+      "game": "hw2",
+      "faction": "colony",
+      "name": "Hunter Captain",
+      "flavour_affinity": ["soviet"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tech level 1",
+        "basis": "Colony's hero, trained at the War Council. The War Council table and the unit's page both put it at tech 1, which the registry maps to t1."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 575,
+        "basis": "Supplies plus power as the War Council table and the unit's page give them. The sum matches the lowest price the 7 July 2017 patch notes allow any hero, and no later note read changes it. A little under the price of the main battle tanks the bands are anchored on."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "slow",
+        "notes": "The game's description calls it slow, which is read as the band of the same name. No figure on a common scale is given. A May 2017 patch had already raised its pace by about a fifth, and it stayed one of the most sluggish units."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "A colony of Lekgolo worms walking in a Hunter-like armoured suit, taller and more thickly plated than other Hunters, with a large two-part shield on one arm. Much bulkier than a soldier, but the game counts it as hero infantry."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["regen-shield"],
+        "notes": "Step 2 decided: the game's description words its armour as heavy. The in-game log calls it a superheavy hero with a massive shield, but the super-heavy check does not reach a tech 1 unit of this size. The June 2017 patch notes give it an SP value beside its health, read as shield points. Each hero upgrade raises its toughness."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives its sight or calls it a detector."
+      },
+      "armament": [
+        {
+          "name": "Siphon beam",
+          "slot": "primary",
+          "family": "drain",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air"],
+          "traits": ["heal-on-hit", "anti-air"],
+          "summary": "A heavy arm cannon that holds a red beam on a target, damaging it and feeding the lost health back to the Captain. It is the only weapon it is bought with, and its damage grows with each hero upgrade."
+        },
+        {
+          "name": "Siphon beam with Siphon Overcharge",
+          "slot": "acquired",
+          "family": "drain",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air"],
+          "traits": ["heal-on-hit", "splash", "anti-air"],
+          "summary": "The overcharged beam reaches further, hits harder and also strikes an area around what it is aimed at, while still draining health.",
+          "condition": "The Siphon Overcharge upgrade, bought for the hero at tech 2."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Taunt",
+          "kind": "active",
+          "summary": "A bought upgrade (tech 1). For a short while, enemies close to the Captain are made to fire on it and on nothing else, which spares the allies around it. A further upgrade, Improved Taunt (tech 3), widens the area and makes the taunted enemies hit more softly.",
+          "patterns": ["draw-fire"],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Thick plating and a great shield make it very hard to bring down, so it can stand at the front."
+        },
+        {
+          "ref": "weapon-trait:heal-on-hit",
+          "why": "Its beam takes health from whatever it fires on and adds it to its own, so it recovers in the middle of a fight."
+        },
+        {
+          "ref": "pattern:draw-fire",
+          "why": "Once Taunt is bought, it can pull the shots of surrounding enemies off its allies and onto its own heavy frame."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:slow",
+          "why": "It trudges, so it cannot run a target down, slip away from a losing fight or cross the map in good time."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "A player may field only one, so its death leaves the army without a hero until another is bought."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:marksman",
+          "why": "The April 2018 patch notes single out Snipers and Elite Rangers and make both of them hurt heroes on foot more, and this Captain is one of those."
+        },
+        {
+          "ref": "range:>=long",
+          "why": "Guns that outreach its beam can wear it down while it plods toward them, and it drains nothing until it gets there."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Quicker enemies choose the fight: they can pull away before the beam wears them down and strike where the Captain is not."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its beam drains soldiers, and the bought overcharge adds an area hit that can catch several of them together."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "armour-class:light",
+          "why": "Fragile allies beside it can keep shooting while Taunt makes the enemies nearby spend their fire on the Captain."
+        },
+        {
+          "ref": "role:support",
+          "why": "A healer adds to what the beam gives back and keeps a Captain that is soaking a whole group's fire standing longer."
+        }
+      ],
+      "memorable": "A hulking officer made of worms that feeds on whatever it shoots and then dares everyone nearby to shoot back.",
+      "as_player": "You walk, never run, into the thick of it, hold the beam on whatever is in reach to win back health, and press Taunt once bought to take the heat off your team. The overcharge later lets the same beam punish a bunched group.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Hunter_Captain",
+          "title": "Hunter Captain, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Halo Wars 2, not tied to a patch",
+          "note": "The unit's gameplay page: description line, price, tech level and the three upgrades. Its Blitz part is used only for what the beam can hit and for the shield coming back.",
+          "supports": [
+            "availability",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "armour",
+            "armament/0/can_target",
+            "armament/1",
+            "abilities/0",
+            "weaknesses"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Phoenix_Logs/Banished_Units/Hunter_Captain",
+          "title": "Phoenix Logs, Banished Units, Hunter Captain, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Copies the unit's in-game Phoenix Log entry (official text; https://www.halopedia.org/Phoenix_Logs says the entries are taken from the game as they are). Armour and shield, the draining beam, the taunt and what the overcharge adds.",
+          "supports": ["armour", "armament/0", "armament/1", "abilities/0", "strengths"]
+        },
+        {
+          "url": "https://www.halopedia.org/Banished_War_Council",
+          "title": "Banished War Council, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Building table; its type and description cells read as copies of in-game text. Hero infantry type, tech, price, slow pace, heavy armour, and the Taunt row.",
+          "supports": ["class", "roles/primary", "tier", "cost_band", "mobility/speed", "armour/class", "abilities/0"]
+        },
+        {
+          "url": "https://www.halopedia.org/Season_4_(Halo_Wars_2)",
+          "title": "Season 4 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Patches of 28 and 29 June and 7 July 2017",
+          "note": "Copies and cites the official patch notes: the hero rework that lists shield points for the Captain, and the price floor for all heroes.",
+          "supports": ["cost_band", "armour/models"]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/Hunter_Captain",
+          "title": "Hunter Captain, Halo Alpha",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "A second site: superheavy infantry hero, plating, the two-part shield, the draining beam and the taunt.",
+          "supports": ["class", "body", "armament/0", "abilities/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The unit's page grades it in words as good against foot soldiers, ground vehicles and fliers alike, but the sentence closes the paragraph about the Blitz card. Blitz is outside the version researched, so it is not read as a skirmish grade, and the type line names no role. If it counted, step 4 would give anti-infantry (infantry is named first), with anti-armour and anti-air as the secondary roles."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry rests only on the area attack that the bought overcharge adds, taken as splash (roles.secondary step 5)."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "A draining weapon lists only named kinds. Vehicles and aircraft rest on that Blitz paragraph, read here as a fact about the same cannon. Infantry also rests on https://www.halopedia.org/Season_11_(Halo_Wars_2), which says an earlier patch had fixed the gun so that it could hit infantry. Buildings are left out because no page read says the beam damages them, which is probably a gap in the sources."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No figure, range word or comparison is given for the unupgraded beam, so the drain family's default is taken."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No speed figure; the band comes from the game's word. The earlier raise is on https://www.halopedia.org/Season_2_(Halo_Wars_2) (patch of 5 May 2017)."
+        },
+        {
+          "path": "body/size",
+          "note": "Coded as one soldier's size because the game counts it as infantry and the size examples name infantry. Its model is clearly much bigger than a Marine, so medium (two to three soldier-widths, with a creature body plan) is arguable and would also remove the atypical armour entry."
+        },
+        {
+          "path": "armour/models",
+          "note": "That the shield comes back by itself is stated only on the Blitz card (the unit's page). The patch notes list an SP value for it, read here as shield points. A late patch also trimmed its base health a little because it was so hard to kill (https://www.halopedia.org/Season_15_(Halo_Wars_2))."
+        },
+        {
+          "path": "armament/1",
+          "note": "Recorded as an upgraded weapon, as the unit's page types the upgrade, although the in-game log words the overcharge as an ability. No upgrade-in-field link: no page read shows this upgrade reaching a Captain already out. The Season 4 notes do show a hero upgrade for Jerome taking effect in the middle of a fight. The range stays medium because no source says it becomes much longer."
+        },
+        {
+          "path": "abilities/0",
+          "note": "No cooldown is given. No upgrade-in-field link, for the same reason as at the overcharge. The War Council table's Taunt row names the Arbiter in its type cell, apparently a copy error, and also credits the upgrade with more health and damage. The June 2017 notes speak of the taunt being broken off, so it may be a held action (channel); no page says it is held or stops at once, so it stays active."
+        },
+        {
+          "path": "countered_by",
+          "note": "The marksman entry rests on https://www.halopedia.org/Season_10_(Halo_Wars_2) (patch of 2 April 2018), which speaks of all infantry-type heroes and does not name the Captain. The other two are reasoned from its slow pace; the beam's reach is not sourced."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the draining beam, the overcharge's area hit and the Season 11 note that the gun proved too strong early once it could hit infantry. The vehicle and aircraft matchups of the Blitz paragraph are not used."
+        },
+        {
+          "path": "combos",
+          "note": "Both entries are reasoned from the taunt and its toughness; no page names a partner."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b09",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "draw-fire",
+          "wanted": "a weakening effect on enemies",
+          "note": "Improved Taunt also lowers the damage the taunted enemies deal. No weapon trait or registered pattern covers weakening an enemy's output; it is described in the ability's summary."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "availability",
+          "rule": "availability:unique min_tier t2",
+          "note": "A hero with a limit of one that the game sells at tech 1, which the registry maps to t1."
+        },
+        {
+          "path": "armour/class",
+          "rule": "armour-classes:heavy allowed.sizes small",
+          "note": "The game words this hero's armour as heavy, and counts it as infantry, which the size rules make small."
+        }
+      ]
+    }
+  ]
+}

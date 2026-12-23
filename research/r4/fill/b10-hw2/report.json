@@ -1,0 +1,387 @@
+{
+  "file_written": "data/units/hw2.json",
+  "units": ["hw2.banished.shroud", "hw2.yapyap.methane-wagon"],
+  "validator_result": "OK (no errors; the only ATYPICAL lines for these units, rotor/slow and hover/slow, are recorded in their atypical lists; source_units warnings are left for the merge pass)",
+  "copy_check_result": "exit 0: all 9 cited pages checked from cache, no shared runs. An extra offline --also pass of the unit text against every cached page found no shared runs after two rewordings (exit 3 only because other units' cited pages are not cached).",
+  "hesitations": [
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "roles/primary",
+      "chosen": "buffer",
+      "alternatives": ["support", "scout", "area-denial"],
+      "reason": "The type line says support unit, but support requires repair or resupply, so step 1 skips it; it is unarmed, so step 2 asks what its tools do. Buffer's definition speaks of making allies stronger (damage, armour, speed, accuracy), which hiding and point defence only loosely do."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "roles/secondary",
+      "chosen": "none",
+      "alternatives": ["scout", "area-denial"],
+      "reason": "Cloak is in the stealth category, so scout's requirement passes, and nothing about the unit finds or marks enemies."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "abilities/0/kind",
+      "chosen": "deploy",
+      "alternatives": ["active", "toggle"],
+      "reason": "The codex says the field comes on when the Shroud is deployed, and the brief calls it deployed. The type line can mean deploying the cloak itself, the unit's in-game pick line and the fan database suggest casting at a point, and no page says it cannot move. If it can move: active, no mode, no deploy-anchor, patterns cloak only."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "abilities/0/patterns",
+      "chosen": "cloak, deploy-siege-mode",
+      "alternatives": ["cloak only", "cloak, commander-power", "shroud-area"],
+      "reason": "deploy-siege-mode follows the deploy reading and the worked deploy examples. shroud-area was rejected because the field cloaks allies."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "abilities",
+      "chosen": "no separate entry for the Shipmaster's Advanced Cloaking; mentioned in the Cloaking Field summary",
+      "alternatives": ["own ability entry linking commander-power"],
+      "reason": "The brief tags the widening as commander-power, but the registry rule says a leader power that only changes numbers is not an ability, and this one widens, lengthens and discounts."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "abilities/0/cooldown",
+      "chosen": "long",
+      "alternatives": ["leave cooldown out"],
+      "reason": "Only the fan database gives the figure (80 s wait, 20 s field)."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "abilities/1",
+      "chosen": "passive ability with no pattern, beside the interceptor armour model",
+      "alternatives": ["armour model only, no ability", "no interceptor model, ability only"],
+      "reason": "The Conventions make automatic anti-projectile protection the interceptor model; guarding allies is a distinct mechanic no pattern covers. The brief proposes intercept-for-allies."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "armour/models",
+      "chosen": "interceptor",
+      "alternatives": ["flat-pool"],
+      "reason": "It shoots down shots aimed at itself as well as at allies (codex says incoming projectiles; the unit page and Halo Alpha say itself or allies)."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "armour/class",
+      "chosen": "light",
+      "alternatives": ["medium"],
+      "reason": "Step 4 (aircraft) plus the patch note's low durability; the database health (5500) is not far below medium vehicles."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "modes",
+      "chosen": "one mode 'cloaking' via deploy-siege-mode with flat-pool armour and unchanged target kind",
+      "alternatives": ["no mode", "mode that lands (ground target)"],
+      "reason": "The mode exists only on the deploy reading; no page says whether it sets down."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "mobility/traits",
+      "chosen": "deploy-anchor",
+      "alternatives": ["none"],
+      "reason": "Goes with the deploy kind; the trait is marked rare on aircraft."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "mobility/speed",
+      "chosen": "slow (atypical for rotor)",
+      "alternatives": ["medium"],
+      "reason": "Official patch note: 10 raised to 11, called slow; slow-moving Hunters raised to 12. The fan database gives 13 against 11 for Marines, which would be medium, and the registry says there is no Marine figure."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "body/plan",
+      "chosen": "rotorcraft",
+      "alternatives": ["disc"],
+      "reason": "It is a rounded, legged anti-gravity flier; neither term fits well."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": ["medium"],
+      "reason": "No size example covers a support flier; by length (11.7 m against the Wraith's 10.2 m) it is about tank size."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "cost_band/raw",
+      "chosen": "460 (low)",
+      "alternatives": ["450 (low)"],
+      "reason": "Registry rule: table and page agree, last patch note differs; both totals give the same band."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "sensors/sight",
+      "chosen": "medium, proposal",
+      "alternatives": ["medium on an in-game basis from the database LOS"],
+      "reason": "The registry says every HW2 sight band is a medium proposal; the database gives the same LOS as Marines anyway."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "counters",
+      "chosen": "role:siege, target:structure, weapon:guided-missiles",
+      "alternatives": ["role:siege only", "no counters, since it harms nothing"],
+      "reason": "Matchups rule 5 allows what a harmless unit foils; Season 8 names base turrets (buildings) and the Kodiak."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "countered_by",
+      "chosen": "sensor:detector, role:anti-air, damage:kinetic",
+      "alternatives": ["drop damage:kinetic", "weapon:machine-gun"],
+      "reason": "Anti-air is reasoned; bullets passing the point defence rests on Halo Alpha alone."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "confidence",
+      "chosen": "high",
+      "alternatives": ["medium"],
+      "reason": "Official codex and type text through wikis; the deploy behaviour and cooldown are the weak points and have uncertain entries."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "class",
+      "chosen": "hover",
+      "alternatives": ["vehicle"],
+      "reason": "No page says how the wagon moves. Its base, the Shadow, has an anti-gravity drive (Halo 2 manual, on Halopedia)."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "mobility/base",
+      "chosen": "hover",
+      "alternatives": ["wheels"],
+      "reason": "Same evidence; 'Wagon' and a wooden parking brake hint at a cart."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "mobility/speed",
+      "chosen": "slow (atypical for hover)",
+      "alternatives": ["medium"],
+      "reason": "The codex calls it slow; the registry speaks of the description's speed word, and the codex is not the short description. Database speed 14 against Marines 11 and Wraith 15 would read medium."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "roles/primary",
+      "chosen": "buffer",
+      "alternatives": ["assault (if its plain attack is recorded)", "disabler"],
+      "reason": "Step 2: no weapon recorded, and its tool is the aura. Disabler's requirement is not met."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "roles/secondary",
+      "chosen": "area-denial",
+      "alternatives": ["none"],
+      "reason": "The kegs leave a lingering cloud (leave-hazard-zone, area category), but the cloud mostly debuffs and buffs rather than holding ground."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "armament",
+      "chosen": "empty, with fit_note and uncertain entry",
+      "alternatives": ["one weapon entry for an unnamed weak gun or keg launcher as the plain attack"],
+      "reason": "Halopedia grades it poor, not unable, against all kinds including aircraft, the database lists DPS 30 at range 55, and hijack trivia says the Grunts aboard keep fighting; no page names or describes a weapon, and the keg is an ability on a key (patch note's Y ability). Please check this one first."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "abilities/0/patterns",
+      "chosen": "rally-allies with a fit_note",
+      "alternatives": ["empty patterns with a fit_note"],
+      "reason": "rally-allies covers the ally half of the cloud; the curse half has no pattern (buff-and-curse-aura proposed by the brief)."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "abilities/1/patterns",
+      "chosen": "leave-hazard-zone, rally-allies, throw-explosive",
+      "alternatives": ["leave-hazard-zone only", "leave-hazard-zone, rally-allies"],
+      "reason": "The keg bursts for damage (patch note names shell damage), leaves a zone, and the zone carries the ally boost."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "abilities/1/cooldown",
+      "chosen": "long",
+      "alternatives": ["leave cooldown out"],
+      "reason": "Only the fan database gives the figure (80 s)."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "tier/gate",
+      "chosen": "t1, gate 'Tech level 1'",
+      "alternatives": ["'Tech level 0'", "gate naming the leader power"],
+      "reason": "Outpost table says 1, unit page says 0; both map to t1."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "body/plan",
+      "chosen": "launcher-rack",
+      "alternatives": ["box-carrier", "open-mount"],
+      "reason": "The troop bay is traded for keg or methane launchers; box-carrier needs a passenger compartment."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "body/size",
+      "chosen": "medium",
+      "alternatives": ["large"],
+      "reason": "Trucks and carriers are medium by example; the page's dimensions (11.8 by 11.9 m) exceed the Wraith's."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "armour/class",
+      "chosen": "medium",
+      "alternatives": ["light"],
+      "reason": "Step 4 names APCs medium and trucks light; a Shadow is called a troop transport."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "counters",
+      "chosen": "unit:hw2.banished.marauder alone",
+      "alternatives": ["no counters", "class:vehicle"],
+      "reason": "The wiki says it usually outperforms Marauders, which may compare usefulness rather than a fight; rule 3 allows a lone unit link because it rates poorly against vehicles."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "countered_by",
+      "chosen": "range:>=long, role:anti-armour",
+      "alternatives": ["range:>=medium", "class:vehicle"],
+      "reason": "Both are reasoned; nearly any ranged weapon outreaches the cloud in the database figures."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "combos",
+      "chosen": "class:infantry and unit:hw2.yapyap.cannon-fodder",
+      "alternatives": ["unit links only, since non-Grunt infantry gain nothing"],
+      "reason": "No word-list term means Grunts."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "on_death/outcomes",
+      "chosen": "death-blast",
+      "alternatives": ["death-blast, bail-out"],
+      "reason": "No page says the crew gets out."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "abilities/1/patterns",
+      "used": "none",
+      "wanted": "intercept-for-allies",
+      "note": "Automatic interception of shots aimed at nearby allies; the armour model covers only the carrier."
+    },
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "roles/primary",
+      "used": "buffer",
+      "wanted": "a protector or concealment support role",
+      "note": "Nothing fits a unit whose job is to hide and shield allies."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "abilities/0/patterns",
+      "used": "rally-allies",
+      "wanted": "buff-and-curse-aura",
+      "note": "The same cloud buffs allies and weakens enemies."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "armament",
+      "used": "empty",
+      "wanted": "a weapon entry once a source names it",
+      "note": "A weak unnamed attack seems to exist in game data."
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "combos",
+      "used": "class:infantry",
+      "wanted": "a link for Grunts (a unit family or species)",
+      "note": "The boost goes only to Grunts."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "interceptor model against ally interception",
+      "note": "The rule makes automatic anti-projectile protection the interceptor armour model, but does not say what to code when it also guards allies: model, ability or both."
+    },
+    {
+      "topic": "HW2 speed words outside the description",
+      "note": "The registry reads the description's speed word as the band. It does not say whether a word in a patch note or Phoenix Log counts the same, or how a fan database figure (with its own Marine figure) weighs against such a word."
+    },
+    {
+      "topic": "cooldowns from a fan database only",
+      "note": "The rules do not say whether a fan-extracted figure is enough for a cooldown band."
+    },
+    {
+      "topic": "an attack that exists but is named nowhere",
+      "note": "No rule says whether to record a weapon that only health-and-damage data hints at; the choice changes the roles result."
+    },
+    {
+      "topic": "the word deploy",
+      "note": "'Deploy a cloak' and 'the unit deploys' differ (stationary or not), and the deploy kind, mode and mobility trait all hang on it."
+    },
+    {
+      "topic": "outperforms claims",
+      "note": "Unclear whether a wiki's statement that one unit outperforms another counts as a named matchup."
+    }
+  ],
+  "new_mechanics": [
+    {
+      "unit": "hw2.banished.shroud",
+      "path": "abilities/1",
+      "proposed_id": "intercept-for-allies",
+      "summary": "The unit automatically shoots down a few incoming projectiles aimed at itself or nearby allies, then has to recharge. Enemies beat it with volleys, with damage it cannot stop, or by killing the fragile carrier.",
+      "pages": [
+        "https://www.halopedia.org/Klavbrig_Workshop_Shroud",
+        "https://halo.fandom.com/wiki/Klavrig_Workshop_Deceiver",
+        "https://www.halopedia.org/Season_8_(Halo_Wars_2)"
+      ]
+    },
+    {
+      "unit": "hw2.yapyap.methane-wagon",
+      "path": "abilities/0",
+      "proposed_id": "buff-and-curse-aura",
+      "summary": "A cloud around the unit makes nearby allies of one kind deal more and take less, while enemies inside it deal less and take more. Enemies counter it by shooting from outside the cloud or killing the carrier.",
+      "pages": [
+        "https://www.halopedia.org/Methane_Wagon",
+        "https://www.halopedia.org/Banished_outpost",
+        "https://halowars2.com/methane-wagon.html"
+      ]
+    }
+  ],
+  "pages_read_not_cited": [
+    "https://www.halopedia.org/Season_4_(Halo_Wars_2)",
+    "https://www.halopedia.org/Season_6_(Halo_Wars_2)",
+    "https://www.halopedia.org/Season_8_(Halo_Wars_2)",
+    "https://www.halopedia.org/Season_10_(Halo_Wars_2)",
+    "https://www.halopedia.org/Let_%27Volir/Gameplay",
+    "https://www.halopedia.org/Active_camouflage",
+    "https://www.halopedia.org/Banished_Raid_Camp",
+    "https://www.halopedia.org/Yapyap/Gameplay",
+    "https://www.halopedia.org/Cannon_Fodder",
+    "https://www.halopedia.org/Halo_Wars_2",
+    "https://www.halopedia.org/Halo_2_manual",
+    "https://www.halopedia.org/Death_Wagon",
+    "https://halowars2.com/nerd-stats.html",
+    "https://halowars2.com/units.html",
+    "https://halowars2.com/yap-yap.html"
+  ],
+  "source_problems": "The fan database disagrees with itself on the Methane Wagon's damage (its unit page lists 30, its Yapyap page 138.5). Halo Alpha's Shroud price block is from the beta and there is no Halo Alpha page for the Methane Wagon. Halopedia marks its Methane Wagon page as of doubtful canon. The two official Phoenix Log texts were read as Halopedia copies. A community spreadsheet and two guide pages were looked at and not used. Cloak and keg timings rest on the fan database alone.",
+  "tool_problems": [
+    {
+      "tool": "page reader",
+      "what": "halowaypoint.com news page welcoming Yapyap (two address forms)",
+      "happened": "HTTP 500"
+    },
+    {
+      "tool": "page reader",
+      "what": "web.archive.org copy of that page",
+      "happened": "connection timed out"
+    },
+    {
+      "tool": "page reader",
+      "what": "halowaypoint.com universe page for the Shadow",
+      "happened": "HTTP 404"
+    },
+    {
+      "tool": "page reader",
+      "what": "keengamer.com guide to Yapyap",
+      "happened": "HTTP 403; the site was not asked again"
+    }
+  ]
+}
