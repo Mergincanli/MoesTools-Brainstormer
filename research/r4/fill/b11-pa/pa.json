@@ -1,0 +1,515 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "pa",
+  "units": [
+    {
+      "id": "pa.shared.commander",
+      "game": "pa",
+      "faction": "shared",
+      "name": "Commander",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "unique",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["support", "area-denial"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Start of the match",
+        "basis": "Every player has one from the first second and no factory makes another, so it needs no tech; the tier map gives the start of the match as a t1 gate. All it could build until December 2026 was basic too."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "basis": "Never bought: each player starts with one, and its game data marks it as something nobody can build, so there is no price to band. It is coded very-high with no raw price, because the database needs a band in every game that has prices and very-high is the band for heroes and epic units; units that no resource buys in another researched game are coded the same way. The data file also carries a nominal metal value, far above any advanced bot's or tank's and a little under a titan's, which sets what its wreck holds and is not recorded as a price."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["amphibious"],
+        "speed": "very-slow",
+        "speed_raw": 0.4,
+        "notes": "Walks at two fifths of the Dox's pace and four fifths of the Leveler's, the standard tank here, so nearly every land unit outruns it; until September 2022 it was slower still. It turns on the spot. It walks into water and along the sea bed, where its main gun falls silent. It can step through teleporters, and the Astraeus can carry it to another planet, but the Pelican's data shuts it out. This is the Imperial body; the Quadruped bodies walk on four legs, the Raptor ones on two backward-bending legs and the Tank ones roll on tracks, all at the same speed."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "large",
+        "notes": "Coded from the Imperial body: a broad torso on two legs, with every gun in the right arm and the building beam in the left. PA Lobby lists 76 commanders with one stat block, in four body classes: Imperial, Quadruped (the same kind of torso on four legs), Raptor (reverse-jointed legs) and Tank (a torso on tracks). They differ only in looks. Its tutorial commander, with far more health, is not covered. By its size data it is about one and a half times as wide as a Leveler and a small fraction of an Atlas."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 5 of the armour-class steps: no map, no armour word, not the cost anchor, and no kind of unit named in the class list. It has nearly ten times the health of the Leveler, which is heavy. Check A keeps it out of super-heavy, since it is a t1 unit and smaller than two tanks (see fit_notes). The game gives commanders an armour type of their own, which grades no toughness; nuclear missiles do them only a third of their usual harm."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little under one and a half times as far as the Dox, near the top of the medium band, and just as far under water. It has no radar or sonar of its own."
+      },
+      "armament": [
+        {
+          "name": "Main gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["homing"],
+          "summary": "The arm gun fires a steady stream of single rounds, about two a second, each strong enough to destroy a Dox. The rounds bend gently toward the target and have no blast. It hits land units, buildings and surface ships, and units walking on the sea bed; it reaches a third further than the Dox's gun, but both the Leveler and the Grenadier outrange it. It goes quiet while the commander is under water (April 2024 post)."
+        },
+        {
+          "name": "Anti-air missile",
+          "slot": "secondary",
+          "family": "guided-missiles",
+          "damage": "explosive",
+          "mount": "slow-turret",
+          "delivery": "lock-on",
+          "range": "long",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air", "splash"],
+          "summary": "Seeking missiles from the same arm, fired only at aircraft and reaching twice as far as the Dox's gun. Each one hits a single plane very hard and scratches others right beside it; the July 2026 patch widened that small burst and sped the missile up. Transports, bombers, gunships, titans and planes that make energy come first in its target list."
+        },
+        {
+          "name": "Torpedo",
+          "slot": "secondary",
+          "family": "torpedoes",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["naval"],
+          "traits": ["homing"],
+          "summary": "A homing torpedo from the same arm, one a second, against ships, submarines and units on the sea bed. It can be fired from dry land as well as in the water, and is the commander's longest reach: more than twice the Dox's and slightly past its own sight. No blast."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One pilot by proposal. The game data hangs all the weapons and the building arm on one turning torso, and every weapon leaves the same right-arm muzzle, so there is no second mount for a gunner."
+      },
+      "abilities": [
+        {
+          "name": "Uber Cannon",
+          "kind": "active",
+          "cooldown": "spam",
+          "source": "innate",
+          "summary": "One heavy homing shot fired only on its own order; the game data turns its automatic fire off. It bursts over a wide circle, at full force near the middle, and hits almost nine times as hard as a round of the main gun over the same reach. It strikes land units, buildings, surface ships and aircraft. Each shot is paid from the side's shared energy: about what the commander itself makes in several seconds, and over a fifth of the store it brings. The next shot takes a few seconds to load, longer if the side is short of energy. The stored-energy-shot variant of fire-power-shot.",
+          "patterns": ["fire-power-shot"]
+        },
+        {
+          "name": "Factories, economy and storage (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "The base-building part of its menu: the basic factories for bots, tanks, planes and ships, and the orbital launcher, plus metal extractors, energy plants and stores for both. Since 17 December 2026 it can also raise the advanced metal extractor, its only advanced building. It works with a short-range beam, under half its gun's reach, at two to four times the pace of the basic fabricators; metal and energy drain from the side's stock while it builds. The same beam helps other builders and factories finish their work (assist). The production-building variant of build-structure.",
+          "patterns": ["build-structure"]
+        },
+        {
+          "name": "Defence turrets (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "The same menu's self-firing defences: the single laser tower against land units and ships, the Galata turret against aircraft, the torpedo launcher against ships, and the Umbrella against orbital units and drop pods. The commander puts up the first three within seconds and the Umbrella more slowly, all paid from the side's metal and energy.",
+          "patterns": ["deploy-turret"]
+        },
+        {
+          "name": "Teleporter (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Builds a teleporter that links with another of the side's, on this planet or a different one, so land units walk into one and out of the other. It is the slowest thing on the commander's basic menu to build, and a standing teleporter keeps drawing energy from the side. The pad-pair variant of build-linked-exits.",
+          "patterns": ["build-linked-exits"]
+        },
+        {
+          "name": "Wall (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Raises plain wall blocks almost at once, which stop units and soak up shots around a base or a turret.",
+          "patterns": ["build-cover"]
+        },
+        {
+          "name": "Repair",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "Holds the building beam on a damaged unit or structure of its own side or an ally's and restores its health, within the same short reach as building. It must stay close until the job is done or it is ordered away. The repair-beam variant of repair-allies.",
+          "patterns": ["repair-allies"]
+        },
+        {
+          "name": "Reclaim",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "Breaks down wrecks, trees and rocks with the same beam and turns them into metal for the side at once, with nothing to carry home. The arm's game file also lists whole units among the things it can reclaim. Since June 2025 every wreck holds half of what the unit cost, so each battlefield is worth a visit. It can also break up neutral map units (December 2026). The salvage-wrecks variant of gather-resources.",
+          "patterns": ["gather-resources"]
+        },
+        {
+          "name": "Capture",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "New on 17 December 2026: a beam held on a finished enemy or neutral unit or building fills a bar over its health, and the target joins the player's side for good once the bar matches the health it has left. Hurt targets therefore turn sooner: a healthy Leveler takes a handful of seconds, a healthy basic factory about three times as long. If the beam breaks off, the bar soon starts to run down. It reaches three quarters as far as the main gun and burns the side's energy faster than the commander makes it. All its other abilities are off meanwhile.",
+          "patterns": ["mind-control", "capture-structure"]
+        },
+        {
+          "name": "Built-in economy",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Makes metal and energy for the side without pause, even while it walks, builds or fights, and brings the side's first storage for both. Its energy output more than covers its own building beam; its metal output covers about two thirds of it, so a side still needs extractors.",
+          "patterns": []
+        },
+        {
+          "name": "Loss of the last commander",
+          "kind": "triggered",
+          "source": "innate",
+          "summary": "In the default mode a player is out of the match once their last commander falls, whatever army remains. A captured commander counts as a destroyed one (December 2026). The Eradication mode of June 2025 lifts this and asks for other targets instead.",
+          "patterns": []
+        }
+      ],
+      "resources": [],
+      "on_death": {
+        "outcomes": ["death-blast", "wreck"],
+        "basis": "in-game",
+        "notes": "It goes up in a blast like a small nuclear bomb, which reaches further than its own main gun and is worst close in. It can take most of an attacking army along, and an enemy commander standing close loses about a quarter of its health. The June 2025 patch made it bigger and stronger and stopped it hurting its own side and allies; orbital units take nothing. It also leaves a wreck that builders can reclaim, worth half its nominal metal."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:build-structure",
+          "why": "It founds the whole base by itself: every kind of basic factory and all the basic economy, built two to four times as fast as the basic fabricators manage (its Builds box; builders table)."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Nearly ten times the health of a Leveler from the first moment of the match, when everything else is a basic unit."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "One Uber Cannon burst clears a pack of basic units, on the ground or in the air, as long as the side has energy to spare."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "Its anti-air missile hits very hard and reaches twice as far as a Dox's gun; the July 2026 post says it is meant to be formidable."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "Since December 2026 it can turn enemy and neutral units and buildings to its side for good, damaged ones fastest."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "availability:unique",
+          "why": "There is only one and it cannot be rebuilt: in the default mode losing it loses the match, so every fight risks everything."
+        },
+        {
+          "ref": "speed:very-slow",
+          "why": "Slower than nearly every other land unit, so it can neither run from an attack nor dodge; the April 2024 post counts commanders among the slow targets."
+        },
+        {
+          "ref": "weapon:guided-missiles",
+          "why": "The July 2026 post calls its anti-air missile rather weak against basic aircraft, since it fires too seldom and wastes most of its punch on each small plane; the wider burst that patch added helps only a little, against planes packed close together."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "Capturing reaches less far than its gun, eats energy and turns off all its other abilities while the beam runs."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Massed air strikes are the known way to snipe it: the July 2026 post calls its anti-air missile rather weak against basic aircraft and speaks of air strikes meant to kill commanders, and says the Wyrm bomber had been used for little besides that and hunting anti-nuke sites."
+        },
+        {
+          "ref": "weapon:explosives",
+          "why": "Suicide bots run at several times its speed and burst on contact, so it can neither outrun nor dodge them; the April 2024 post rates the Boom as great at sniping commanders."
+        },
+        {
+          "ref": "unit:pa.shared.boom",
+          "why": "The cheap suicide bot that the April 2024 post names as a commander killer."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Grenadiers lob shells over walls from beyond its gun's reach and put commanders ahead of other moving targets; the April 2024 post makes them more of a threat to slow units such as commanders."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "Another commander, a Colonel or a combat fabricator can capture it, and a captured commander counts as destroyed (December 2026 post)."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:naval",
+          "why": "From the shore it fires its gun and torpedoes together, which the April 2024 post meant to win coasts back from basic warships."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap basic units in a pack die to one Uber Cannon burst, and a single round of its gun is enough for a Dox."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Its capture beam takes finished enemy buildings whole, turrets and factories included, sooner when they are already damaged (December 2026 post)."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "Anti-air escorts thin out the tight air swarms that its own missile cannot stop alone."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Artillery wears a turret or factory down from afar, and the commander's beam then needs far less time to take it over."
+        },
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "The Astraeus can lift it to another planet, away from an attack or to found a second base; the Pelican cannot carry it."
+        }
+      ],
+      "memorable": "Your first builder, first power source and toughest gun are one walking machine, and when the last one falls the match falls with it, in a blast that can take the attackers along.",
+      "as_player": "A slow, very tough lone machine that starts the match alone and raises the base. You build, repair, salvage or capture with one arm and shoot with the other, saving energy for one huge Uber Cannon shot when you are rushed. Stay behind friends once the fighting grows: your death ends your side's match, though the blast may take your killers with you.",
+      "sources": [
+        {
+          "url": "https://palobby.com/units/unit/imperial_able?version=titans",
+          "title": "Able Commander - Planetary Annihilation: TITANS & Legion Expansion Units Database, PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "version": "TITANS, showing values from before the patch of 15 November 2026",
+          "note": "Data mined from the game files. Its italic line, a copy of the in-game description, is only the skin's name. The boxes give health, speed, amphibious movement, sight above and under water, income, storage, build pace and reach, the build list, each weapon's reach, targets and ammo, the Uber Cannon's energy per shot and loading time, and the death blast. The pages of an Alpha, an Osiris (Quadruped) and the Raptor and Tank base entries show the same block.",
+          "supports": [
+            "name",
+            "mobility",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "abilities/8",
+            "on_death",
+            "strengths",
+            "counters/1"
+          ]
+        },
+        {
+          "url": "https://palobby.com/units/json/base_commander?version=titans",
+          "title": "Base Commander blueprint - Planetary Annihilation: TITANS & Legion Expansion Units Database, PA Lobby",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "version": "TITANS, showing values from before the patch of 15 November 2026",
+          "note": "The game file every commander inherits. Lists its orders (build, attack, reclaim, repair, assist, use and a separate one for the secondary weapon), marks the Uber Cannon as that secondary weapon, hangs all weapons on one torso and one right-arm muzzle with the build effect on the left arm, and sets the armour type, the size data, turning on the spot, the full wreck share and the not-buildable flag.",
+          "supports": [
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "crew",
+            "abilities/0",
+            "abilities/5",
+            "abilities/6",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=386070&count=40&maxlength=0&format=json",
+          "title": "Planetary Annihilation: TITANS news feed (Community Announcements), Steam",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "Posts up to 17 December 2026",
+          "note": "The developers' posts. The World Builders Update (17 December 2026) adds capture and the advanced metal extractor; the post of 26 July 2026 improves the anti-air missile and describes air snipes and the Wyrm; Defender's Advantage (26 June 2025) enlarges the death blast, spares allies, evens out wrecks and adds Eradication; the post of 11 April 2024 covers build reach, firing on ships from the shore, the silent gun under water, Booms and Grenadiers; that of 19 September 2022 raises its speed.",
+          "supports": [
+            "abilities/1",
+            "abilities/5",
+            "abilities/6",
+            "abilities/7",
+            "abilities/9",
+            "armament",
+            "mobility/notes",
+            "on_death",
+            "strengths/3",
+            "strengths/4",
+            "weaknesses",
+            "countered_by",
+            "counters/0",
+            "counters/2"
+          ]
+        },
+        {
+          "url": "https://planetaryannihilation.fandom.com/wiki/Commander",
+          "title": "Commander, Planetary Annihilation Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Older build: the build reach and death blast from before the 2024 and 2025 patches",
+          "note": "Names the four body classes and repeats an older copy of the same stat block, with the four weapons and their targets. Its build list mixes in structures of the Legion mod, and its death blast still hurts allies, which stopped in June 2025.",
+          "supports": ["body/notes", "mobility", "armament", "abilities/0", "abilities/8"]
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Planetary_Annihilation",
+          "title": "Planetary Annihilation, Wikipedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Its gameplay section says each match starts with a commander that can put up basic economy and military buildings, and that the end comes when a player loses the last one.",
+          "supports": ["tier", "cost_band", "abilities/1", "abilities/9", "weaknesses/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "cost_band",
+          "note": "The band is a convention, not a price, since nobody can buy a commander. PA Lobby does print a build cost for it, which matters only for how much metal its wreck holds. The batch notes give commanders no cost band, but the database rejects an empty one in a game with prices."
+        },
+        {
+          "path": "nature",
+          "note": "No page read says whether commanders carry a crew. Their Unit Types box has no Bot tag, unlike the game's robots, so the nature list's default for a walker applies. The opening of the June 2025 post speaks of armies run by a central commander brain, which hints at a thinking machine but does not call it a robot."
+        },
+        {
+          "path": "roles/primary",
+          "note": "Step 5. The description line is only a skin's name, so step 1 gives nothing; it fires its own guns, so step 2 does not apply; its main gun reaches only medium, has no bonus and hits several kinds of target. Its everyday work is building, which would be engineer."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Support (the repair beam), area denial (turrets and walls), engineer (factories, teleporter, capture of buildings) and logistics (reclaim) all rank at step 2, as buttons every commander has. The roles list's order puts support and area denial first, and the cap of two leaves out engineer, the job it does most, and logistics. Anti-air comes later, at step 3, through its missile."
+        },
+        {
+          "path": "body/plan",
+          "note": "No page describes the Imperial body in words. It was read from PA Lobby's picture of the Able Commander and from the spine and elbow bones named in that skin's blueprint (https://palobby.com/units/json/imperial_able?version=titans, read, not cited). The other three classes were checked on the pictures of one skin each. The number of commanders, their one stat block and the tutorial commander's health come from PA Lobby's commanders table (https://palobby.com/units/table/commanders?version=titans, read, not cited)."
+        },
+        {
+          "path": "body/size",
+          "note": "Large as a big mech. By the size data in the blueprints, it is about one and a half times as wide as a Leveler (https://palobby.com/units/json/tank_laser_adv?version=titans, read, not cited) and covers nearly twice its ground, just short of the huge band. The game's own giant mech, the Atlas (https://palobby.com/units/json/titan_bot?version=titans, read, not cited), is several times wider."
+        },
+        {
+          "path": "armour/class",
+          "note": "Rests on comparing its health with the Leveler's page on PA Lobby (https://palobby.com/units/unit/tank_laser_adv?version=titans, read, not cited). Read as one of the class list's assault mechs, step 4 would give heavy as well. The nuclear missile's smaller harm to commanders comes from its ammo file (https://palobby.com/units/json/nuke_launcher_ammo?version=titans, read, not cited)."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The posts call it the main or primary cannon, but the tie-break goes by what a gun fires. The game files name the weapon a bullet weapon and build its round on the bullet base that the Dox's gun also uses, while the tank guns of the Ant and the Leveler build on the shell base (https://palobby.com/units/json/base_commander_tool_bullet_weapon?version=titans, https://palobby.com/units/json/base_commander_ammo_bullet?version=titans, https://palobby.com/units/json/base_commander_ammo?version=titans, https://palobby.com/units/json/assault_bot_ammo?version=titans, https://palobby.com/units/json/tank_light_laser_ammo?version=titans and https://palobby.com/units/json/tank_laser_adv_ammo?version=titans, read, not cited). It fires two rounds a second without a pause, so it is a machine gun: an autocannon fires shells, and a cannon single heavy shells with a wait between them. Going by the posts' word cannon alone, it would be an autocannon."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "The machine-gun default, since the game has no damage categories. The round itself has no blast (https://palobby.com/units/json/base_commander_ammo_bullet?version=titans, read, not cited)."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "PA Lobby lists land, the water surface and the sea bed. The sea bed has no target kind of its own, so it is named in the summary only. The April 2024 post says the gun no longer fires while the commander is under water."
+        },
+        {
+          "path": "armament/1",
+          "note": "The game file calls it the commander's anti-air missile and gives it no effect on structures (https://palobby.com/units/json/base_commander_aa_ammo?version=titans, read, not cited). Splash is set because its page gives a blast radius, though the side damage is very small."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "Off-screen by figures alone: long by its reach and only slightly past its own sight. No page says it needs a spotter."
+        },
+        {
+          "path": "abilities/0",
+          "note": "That it never fires by itself comes from the Uber Cannon's own file, which turns manual fire on and automatic fire off (https://palobby.com/units/json/uber_cannon?version=titans, read, not cited)."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "PA Lobby gives a loading time of a few seconds, just inside the lowest band. It is really the time the side's energy takes to fill the shot, so it grows when energy is short."
+        },
+        {
+          "path": "abilities/1",
+          "note": "PA Lobby's build list, from before the patch, leaves out the advanced metal extractor that the December 2026 post gives the commander. The same post adds a basic Geothermal Plant for energy spots without saying who builds it, so it is not listed. How its building pace compares with the basic fabricators', here and under strengths, comes from PA Lobby's builders table (https://palobby.com/units/table/builders?version=titans, read, not cited).",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "What each turret shoots at comes from its own page on PA Lobby (https://palobby.com/units/unit/laser_defense_single?version=titans, https://palobby.com/units/unit/air_defense?version=titans, https://palobby.com/units/unit/torpedo_launcher?version=titans and https://palobby.com/units/unit/ion_defense?version=titans, read, not cited); the Umbrella's fire on drop pods comes from the post of 15 November 2026."
+        },
+        {
+          "path": "abilities/3",
+          "note": "That linked teleporters can join two planets, and the energy a standing one uses, come from the teleporter's own page (https://palobby.com/units/unit/teleporter?version=titans, read, not cited) and the batch notes."
+        },
+        {
+          "path": "abilities/4",
+          "note": "What a wall does comes from its own page on PA Lobby (https://palobby.com/units/unit/land_barrier?version=titans, read, not cited)."
+        },
+        {
+          "path": "abilities/5/kind",
+          "note": "Channel for repair and reclaim is read from the game file, whose build-beam loop runs while there is a target and stops when there is none; no page says in words that the work stops when the commander leaves. No page read says what a repair costs."
+        },
+        {
+          "path": "abilities/6",
+          "note": "That the arm can reclaim units too comes from its own game file (https://palobby.com/units/json/commander_build_arm?version=titans, read, not cited). No page read says plainly whether that takes in enemy units."
+        },
+        {
+          "path": "abilities/7",
+          "note": "Rests on the post of 17 December 2026 alone; PA Lobby does not show capture yet. The times are worked out from the capture rate in the post and the health of the Leveler and of the factories in the same post."
+        },
+        {
+          "path": "abilities/9",
+          "note": "Default-mode defeat is taken from Wikipedia, from the capture rule in the December 2026 post and from the June 2025 post, which presents Eradication as the mode where the fight goes on after commanders are gone. The batch notes list the default defeat with the commander and leave only the other modes to the game rules."
+        },
+        {
+          "path": "on_death",
+          "note": "The Fandom page still has the smaller blast that hurts allies; the June 2025 post settles it. The blast's effect on other commanders and orbital units is from its ammo file (https://palobby.com/units/json/nuke_pbaoe?version=titans, read, not cited). No page says whether the wreck outlives the blast.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/notes",
+          "note": "What may carry it comes from the carriers' own files (https://palobby.com/units/json/orbital_lander?version=titans for the Astraeus and https://palobby.com/units/json/transport?version=titans for the Pelican, both read, not cited)."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "That Booms are cheap, far quicker than the commander and armed with a self-destruct blast comes from their own page (https://palobby.com/units/unit/bot_bomb?version=titans, read, not cited)."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "The Grenadier's longer reach, its firing over walls and its preference for commanders come from its own page (https://palobby.com/units/unit/bot_grenadier?version=titans, read, not cited)."
+        },
+        {
+          "path": "counters/1",
+          "note": "Reasoned, not named by a source: the Uber Cannon's harm and blast width and the gun's harm per round, set against the Dox's health (https://palobby.com/units/unit/assault_bot?version=titans, read, not cited)."
+        },
+        {
+          "path": "combos",
+          "note": "All three are reasoned: anti-air escorts from the weakness to air snipes in the July 2026 post, artillery from the rule that damaged targets are captured sooner (December 2026 post), and the Astraeus from its transport block."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "armour/class",
+          "used": "heavy",
+          "wanted": "super-heavy",
+          "note": "It has nearly ten times a standard tank's health but stands at t1 from the first second, and super-heavy is only for huge t3 units. A start-of-match hero machine has no fitting class."
+        },
+        {
+          "path": "abilities/7/patterns",
+          "used": "mind-control, capture-structure",
+          "wanted": "capture by a beam that must match the target's remaining health",
+          "note": "Between them the two patterns cover a held link that turns a unit and one that takes a building. Neither covers one tool that takes machines and buildings alike, for good, crewed or not, neutral ones too, with the needed time set by the health left. Hijack-vehicle was left out because no crew is thrown out and no contact is needed."
+        },
+        {
+          "path": "abilities/8/patterns",
+          "used": "none",
+          "wanted": "a pattern for income that a unit makes on its own while it moves and fights",
+          "note": "Generate-income needs the unit to stop and set up, and gather-resources needs something to collect. The commander does neither."
+        },
+        {
+          "path": "abilities/9/patterns",
+          "used": "none",
+          "wanted": "lose-match-on-death",
+          "note": "No pattern covers a unit whose death, or capture, takes its whole side out of the match."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "availability",
+          "rule": "availability:unique min_tier t2",
+          "note": "The one commander unit of each army is what the unique term describes, but it is there from the start of the match, so it sits at t1."
+        },
+        {
+          "path": "armament/2/family",
+          "rule": "weapon-families:torpedoes classes walker",
+          "note": "A walking machine that carries torpedoes. It wades and walks on the sea bed, and shoots them from the shore too; the family is kept for ships only."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b11"
+    }
+  ]
+}
