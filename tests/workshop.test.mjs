@@ -2,37 +2,46 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { describe, it } from 'node:test'
+import { checkCard, loadCheckData } from '../scripts/check-cards.mjs'
 import { loadGeneratorData } from '../scripts/lib/generator-data.mjs'
 import { indexOf } from '../src/core/data.ts'
 import { nameProblem, realNameInLine } from '../src/core/names.ts'
-import { fill, fitOut, forge } from '../src/core/workshop.ts'
+import { fill, fitOut, forge, optionsAt, placesOf, wrongWords } from '../src/core/workshop.ts'
 
 const data = loadGeneratorData()
 const shop = Object.fromEntries(['rules', 'parts', 'words'].map(n => [n, JSON.parse(fs.readFileSync(new URL(`../data/workshop/${n}.json`, import.meta.url), 'utf8'))]))
 const ids = list => data.vocab[list].terms.map(t => t.id)
 const { fittings, guns, actions, twists } = shop.parts
 const CLASSES = ['infantry', 'vehicle', 'walker', 'hover', 'aircraft', 'drone']
-const asKept = p => ({ id: p.id, ...(p.family ? { family: p.family } : {}) })
+const asKept = p => ({ id: p.id, ...(p.family ? { family: p.family } : {}), ...(p.kind === 'gun' ? { hand: p.hand === true } : {}) })
 const keepAll = b => ({ twist: null, ...Object.fromEntries(b.parts.map(p => [p.at, asKept(p)])) })
 /** Every sentence a build shows. */
-const lines = b => [b.pitch, ...b.links.map(l => l.text), ...b.fight.map(f => f.text), ...b.holes, ...[...b.parts, ...b.choice].flatMap(p => [`${p.name}.`, p.does, p.price])]
+const lines = b => [b.pitch, ...b.links.map(l => l.text), ...b.fight.map(f => f.text), ...b.holes, ...[...b.parts, ...b.choice].flatMap(p => [`${p.name}.`, p.does, p.drawback])]
 
 const units = []
 for (let i = 0; i < 90; i++) {
-  const parts = 2 + (i % 7), spice = 1 + (i % 5), r = forge(data, shop, { seed: `shop-${i}`, spice, inputs: { class: CLASSES[i % 6] } }, { parts })
+  const parts = 2 + (i % 7), spice = 1 + (i % 5), r = forge(data, shop, { seed: `shop-${i}`, spice, inputs: { class: CLASSES[i % 6] } }, { parts, fit: 'best' })
   if (r.ok) units.push({ parts, spice, ...r })
 }
 
 describe('the workshop\'s data', () => {
-  it('every id is there once, and every part has a name, what it does and its price', () => {
+  it('every id is there once, and every part has a name, what it does and its drawback', () => {
     const all = [...fittings, ...guns, ...actions, ...twists]
     assert.equal(new Set(all.map(x => x.id)).size, all.length)
-    for (const x of all) for (const k of ['name', 'does', 'price']) assert.ok(x[k]?.length > 2, `${x.id} has no ${k}`)
+    for (const x of all) for (const k of ['name', 'does', 'drawback']) assert.ok(x[k]?.length > 2, `${x.id} has no ${k}`)
+    for (const x of [...fittings, ...guns, ...twists]) assert.ok(x.cost.price >= 0 && x.cost.price <= 20 && x.cost.speed >= 0 && x.cost.speed <= 10, `${x.id}: cost`)
+    for (const x of guns) assert.ok(x.hand.does.length > 10 && x.hand.drawback.length > 5, `${x.id}: says nothing for a player who fires it`)
   })
   it('classes, places, weapon families and patterns are the word lists\' own', () => {
     for (const x of [...fittings, ...guns, ...twists]) for (const c of x.classes) assert.ok(CLASSES.includes(c), `${x.id}: class ${c}`)
     for (const x of [...fittings, ...guns]) for (const c of x.classes) assert.ok(shop.words.slots[c][x.slot], `${x.id}: ${c} has no place ${x.slot}`)
     for (const x of [...guns, ...actions]) for (const f of x.families) assert.ok(ids('weapon-families').includes(f), `${x.id}: family ${f}`)
+    for (const x of [...fittings, ...guns, ...twists]) {
+      for (const b of x.fit?.base ?? []) assert.ok(ids('mobility').includes(b), `${x.id}: base ${b}`)
+      for (const b of [...(x.fit?.plan ?? []), ...(x.fit?.not ?? [])]) assert.ok(ids('bodies').includes(b), `${x.id}: plan ${b}`)
+    }
+    const bank = Object.values(data.names).flatMap(s => Object.values(s?.words ?? {})).flat().map(String)
+    for (const n of Object.values(shop.words.names).flat()) assert.ok(bank.includes(n), `${n} is no name word`)
     for (const f of [...new Set(guns.flatMap(g => g.families))]) assert.ok(shop.words.families[f], `no words for ${f}`)
     for (const p of data.patterns) assert.ok(shop.words.patterns[p.id], `no tags for the pattern ${p.id}`)
   })
@@ -50,7 +59,7 @@ describe('the workshop\'s data', () => {
     const ix = indexOf(data), all = [...fittings, ...guns, ...actions, ...twists]
     // A part's name is a plain description, so its first word may be a word of a real name ("Rain tank"), but the whole may not be one.
     for (const x of all) assert.doesNotMatch(nameProblem(ix, x.name.replace(/\{.*?\}/g, 'gun')) ?? '', /^the name/, x.id)
-    for (const s of [...all.flatMap(x => [x.does, x.price]), ...Object.values(shop.words.holes), ...shop.words.links.map(l => l.text)]) assert.equal(realNameInLine(ix, s), undefined, s)
+    for (const s of [...all.flatMap(x => [x.does, x.drawback, ...(x.hand ? [x.hand.does, x.hand.drawback] : [])]), ...Object.values(shop.words.holes), ...shop.words.links.map(l => l.text)]) assert.equal(realNameInLine(ix, s), undefined, s)
   })
 })
 
@@ -86,9 +95,9 @@ describe('the units the workshop builds', () => {
   it('the same request gives the same unit, and the card itself stays as it was rolled', () => {
     for (const { card, build, parts, spice } of units.slice(0, 12)) {
       const before = JSON.stringify(card)
-      assert.deepEqual(fitOut(data, shop, card, { parts }), build)
+      assert.deepEqual(fitOut(data, shop, card, { parts, fit: 'best' }), build)
       assert.equal(JSON.stringify(card), before)
-      const i = Number(card.seed.match(/^shop-(\d+)/)[1]), again = forge(data, shop, { seed: `shop-${i}`, spice, inputs: { class: CLASSES[i % 6] } }, { parts })
+      const i = Number(card.seed.match(/^shop-(\d+)/)[1]), again = forge(data, shop, { seed: `shop-${i}`, spice, inputs: { class: CLASSES[i % 6] } }, { parts, fit: 'best' })
       assert.deepEqual(again.build, build)
     }
   })
@@ -111,6 +120,66 @@ describe('keep, swap and more parts', () => {
       for (const p of build.parts) assert.ok(next.parts.some(x => x.at === p.at && x.id === p.id), `${card.seed}: lost ${p.id}`)
       assert.equal(next.parts.length, build.parts.length + 1)
     }
+  })
+})
+
+describe('the player\'s choices', () => {
+  const some = units.filter((u, i) => i % 5 === 0)
+  const gunsOf = b => b.parts.filter(p => p.kind === 'gun')
+  it('any number of parts, none included, and any number of extra guns', () => {
+    for (const { card } of some) {
+      const bare = fitOut(data, shop, card, { parts: 0, keep: { twist: null } })
+      assert.equal(bare.parts.filter(p => p.at !== 'action').length, 0, card.seed)
+      assert.deepEqual([bare.cost, bare.cost_steps], [{ price: 0, speed: 0 }, 0])
+      for (const guns of [0, 1, 2, 3]) assert.equal(gunsOf(fitOut(data, shop, card, { parts: 7, guns })).length, guns, `${card.seed}: ${guns} guns`)
+    }
+  })
+  it('extra guns shoot by themselves or go along with the fire button, as many of each as was asked for', () => {
+    for (const { card } of some) for (const self of [0, 1, 2]) {
+      const mine = gunsOf(fitOut(data, shop, card, { parts: 6, guns: 2, self }))
+      assert.equal(mine.filter(p => !p.hand).length, self, card.seed)
+      for (const p of mine) { const g = guns.find(x => x.id === p.id); assert.equal(p.does, p.hand ? g.hand.does : g.does) }
+      const again = fitOut(data, shop, card, { parts: 6, guns: 2, self: 0, keep: { [mine[0].at]: { ...asKept(mine[0]), hand: false } } })
+      assert.equal(gunsOf(again).find(p => p.at === mine[0].at).hand, undefined, `${card.seed}: a kept gun changed hands`)
+    }
+  })
+  it('parts that fit best work with more of the others than parts that are picked freely', () => {
+    const pairs = (card, b) => b.parts.reduce((n, p) => n + optionsAt(shop, card, b, p.at).find(x => x.id === p.id && x.family === p.family).pairs, 0)
+    const links = fit => some.reduce((n, { card }) => n + pairs(card, fitOut(data, shop, card, { parts: 6, fit })), 0)
+    const [free, mixed, best] = ['free', 'mixed', 'best'].map(links)
+    assert.ok(free < mixed && mixed < best, `${free}, ${mixed}, ${best}`)
+  })
+  it('a part suits the body: every option of every place can be fitted, and nothing else is', () => {
+    for (const { card, build } of some) for (const at of placesOf(shop, card)) {
+      const all = optionsAt(shop, card, build, at)
+      assert.ok(all.length, `${card.seed}: nothing fits ${at}`)
+      for (const x of all.filter((_, i) => i % 9 === 0)) {
+        const next = fitOut(data, shop, card, { parts: 8, keep: { ...keepAll(build), [at]: asKept(x) } }).parts.find(p => p.at === at)
+        assert.deepEqual([next?.id, next?.family], [x.id, x.family], `${card.seed}: ${at}`)
+      }
+    }
+    for (const { card, build } of units) for (const p of build.parts) {
+      const x = [...fittings, ...guns, ...twists].find(y => y.id === p.id), { base } = card.parts.mobility, { plan } = card.parts.body
+      if (x?.fit?.base) assert.ok(x.fit.base.includes(base), `${card.seed}: ${p.id} on ${base}`)
+      if (x?.fit?.plan) assert.ok(x.fit.plan.includes(plan), `${card.seed}: ${p.id} on ${plan}`)
+      assert.ok(!x?.fit?.not?.includes(plan), `${card.seed}: ${p.id} on ${plan}`)
+    }
+  })
+  it('what a unit costs is what its parts cost together', () => {
+    for (const { card, build: b } of units) {
+      assert.deepEqual(b.cost, { price: b.parts.reduce((n, p) => n + p.cost.price, 0), speed: b.parts.reduce((n, p) => n + p.cost.speed, 0) }, card.seed)
+      assert.equal(b.cost_steps, shop.rules.price_steps.filter(n => b.cost.price >= n).length, card.seed)
+    }
+  })
+  it('a name says nothing wrong about its unit, and it is still a name the lists can make', () => {
+    const ix = indexOf(data)
+    for (const { card } of units) {
+      const wrong = wrongWords(shop, card), { name, signature } = card.text
+      for (const word of [...name.split(/[ -]/), ...signature.name.split(' ')]) assert.ok(!wrong.has(word), `${card.seed}: ${name}, ${signature.name}`)
+      assert.equal(nameProblem(ix, name), undefined, name)
+    }
+    const check = loadCheckData()
+    for (const { card } of units.slice(0, 40)) assert.deepEqual(checkCard(card, check), [], `${card.seed}: ${card.text.name}`)
   })
 })
 

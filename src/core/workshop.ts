@@ -2,13 +2,16 @@
 //
 // A card of the rule sheet has at most two weapons and says of each only its family, damage and range. The workshop
 // takes such a card and builds the rest of the unit on it: how the main weapon fires, guns that shoot by themselves (so
-// they need no key, decision 1B), gear for each place on the unit, from spice 3 on a rule-breaker, and the choice at
-// the first rank. Each part has tags for what it gives and what it wants (data/workshop). The picks go to parts that
-// want what the others give, and every such pair becomes a sentence.
+// they need no key, decision 1B) or that go along with the fire button, gear for each place on the unit, from spice 3 on
+// a rule-breaker, and the choice at the first rank. Everything is a choice of the player (WorkshopRequest): how many
+// parts and guns, which guns shoot by themselves, what sits on a place, and how much the parts have to fit together.
 //
-// forge() also looks at a few cards before it takes one: a card whose signature suits its class and its gun is taken
-// before one whose parts have nothing to do with each other. Everything is drawn from the same seeded dice as the card,
-// so the same request always gives the same unit. Like the rest of src/core, the module is pure: the caller loads the data.
+// Each part has tags for what it gives and what it wants (data/workshop). A pick that looks at them goes to a part that
+// wants what the others give; how many picks do is the request's fit. Every such pair becomes a sentence. With "mixed"
+// and "best", forge() also looks at a few cards before it takes one, so that the signature suits the class and the gun.
+//
+// Everything is drawn from the same seeded dice as the card, so the same request always gives the same unit. Like the
+// rest of src/core, the module is pure: the caller loads the data.
 import type { Card as AnyCard } from './card.ts'
 import { diceFor, type Dice } from './dice.ts'
 import { roll, type RollResult } from './roll.ts'
@@ -20,18 +23,24 @@ interface CardAbility { pattern: string; variant: string | null }
 interface Card extends Omit<AnyCard, 'parts'> {
   parts: {
     class: string; tier: string; flavour: string
-    roles: { primary: string }; body: { plan: string; size: string }; mobility: { speed: string }; armour: { class: string }; sensors: { sight: string }
+    roles: { primary: string }; body: { plan: string; size: string }; mobility: { base: string; speed: string }; armour: { class: string }; sensors: { sight: string }
     armament: { primary: CardWeapon | null; secondary: CardWeapon | null; conditional?: { weapon: CardWeapon }[] }
     signature: CardAbility; abilities: CardAbility[]
   }
 }
 
 interface Tagged { gives: string[]; wants: string[] }
-interface Item extends Tagged { id: string; name: string; does: string; price: string }
-export interface Fitting extends Item { slot: string; classes: string[]; say: string; many: boolean; draw: string }
-export interface Gun extends Item { slot: string; classes: string[]; families: string[]; draw: string }
+interface Item extends Tagged { id: string; name: string; does: string; drawback: string }
+/** What a part costs, in per cent: on the unit's price, and of its speed. */
+export interface Cost { price: number; speed: number }
+/** What a part needs of the body it goes on: one of these bases, one of these plans, none of those plans. */
+interface Suits { base?: string[]; plan?: string[]; not?: string[] }
+interface OnBody { classes: string[]; cost: Cost; fit?: Suits }
+export interface Fitting extends Item, OnBody { slot: string; say: string; many: boolean; draw: string }
+/** hand: what the gun does when the player fires it. needs_main: by itself it only follows the main weapon. */
+export interface Gun extends Item, OnBody { slot: string; families: string[]; draw: string; hand: { does: string; drawback: string }; needs_main?: boolean }
 export interface Action extends Item { families: string[]; fire: string }
-export interface Twist extends Item { classes: string[]; say: string; many: boolean }
+export interface Twist extends Item, OnBody { say: string; many: boolean }
 interface FamilyWords extends Tagged { say: string; many: boolean; one: string; several: string; draw: string }
 
 export interface WorkshopData {
@@ -39,10 +48,13 @@ export interface WorkshopData {
     parts: { min: number; max: number; default: number }
     /** From how many parts on the unit has one, two, three extra guns, by class. */
     guns_from: Record<string, number[]>
+    guns: { max: number }
     /** In 100, by spice. */
     twist_chance: number[]
-    /** How many cards forge() looks at. */
-    candidates: number
+    /** By how much the parts have to fit together: how many cards forge() looks at, and how many picks in 100 look at the links. */
+    fit: Record<Fit, { cards: number; links: number }> & { default: Fit }
+    /** From how many per cent on top the unit costs one band more, two bands more. */
+    price_steps: number[]
     weights: Record<'link' | 'link_cap' | 'dice' | 'gun_wanted' | 'gun_spare' | 'twin' | 'feel_up' | 'feel_down' | 'unarmed' | 'extra_link' | 'favoured', number>
   }
   parts: { fittings: Fitting[]; guns: Gun[]; actions: Action[]; twists: Twist[] }
@@ -57,14 +69,23 @@ export interface WorkshopData {
     feel: Record<string, { up: string[]; down: string[] }>
     fight: Record<'in' | 'strike' | 'turn' | 'out', Record<string, string>>
     holes: Record<string, string>
+    /** By what a unit is ("big", "flies"): the name words that say something else. */
+    names: Record<string, string[]>
   }
 }
 
-/** One part that is kept: by its id, and a gun with its family. */
-export interface Kept { id: string; family?: string }
+/** How much the parts have to fit together: not at all, now and then, or as well as they can. */
+export type Fit = 'free' | 'mixed' | 'best'
+/** One part that is kept: by its id, and a gun with its family and with who fires it. */
+export interface Kept { id: string; family?: string; hand?: boolean }
 export interface WorkshopRequest {
   /** How many parts are added to the card's own (rules.parts). */
   parts?: number
+  /** How many of them are guns. Left out, it follows from the number of parts (rules.guns_from). */
+  guns?: number
+  /** How many of those guns shoot by themselves. Left out, all of them. The player fires the others with the fire button. */
+  self?: number
+  fit?: Fit
   /** Parts that stay, by place ("action", "twist", or a slot; "inside" and "inside2"). null keeps a place empty. */
   keep?: Record<string, Kept | null>
   /** Places to fill with another part: the ids that place has had, which it does not get again. */
@@ -81,9 +102,14 @@ export interface BuiltPart {
   where: string
   family?: string
   does: string
-  price: string
+  /** What it costs you in a fight, in words. */
+  drawback: string
+  /** What it costs you when you buy the unit, and in speed. A way to fire costs neither. */
+  cost: Cost
   draw: string
   fire?: string
+  /** For a gun: the player fires it, with the fire button. */
+  hand?: boolean
 }
 export interface Build {
   /** Such as "siege tank". */
@@ -97,7 +123,10 @@ export interface Build {
   /** Two parts to choose from at the first rank. */
   choice: BuiltPart[]
   holes: string[]
+  /** What all the parts cost together. */
+  cost: Cost
   power: number
+  /** How many cost bands the parts add to the card's own. */
   cost_steps: number
 }
 
@@ -156,10 +185,18 @@ function best<T>(dice: Dice, spread: number, xs: readonly T[], score: (x: T) => 
 /** The order in which the parts of a unit are listed. */
 const ORDER = ['coax', 'roof', 'front', 'sides', 'rear', 'drive', 'inside', 'inside2']
 
-interface Placed { at: string; kind: 'gun' | 'fitting'; item: Fitting | Gun; family?: string; say: string; many: boolean; name: string }
+interface Placed { at: string; kind: 'gun' | 'fitting'; item: Fitting | Gun; family?: string; hand?: boolean; say: string; many: boolean; name: string }
+
+/** True when a part suits the unit's class, what it moves on and its body: tracks go on tracks, wings on wings. */
+function suits(c: Card, x: OnBody): boolean {
+  const { base, plan, not } = x.fit ?? {}
+  return x.classes.includes(c.parts.class) && (!base || base.includes(c.parts.mobility.base)) && (!plan || plan.includes(c.parts.body.plan)) && !not?.includes(c.parts.body.plan)
+}
+const slotOf = (at: string): string => at.replace(/2$/, '')
+const isGun = (x: Fitting | Gun): x is Gun => 'families' in x
 
 function asPlaced(w: WorkshopData, at: string, item: Fitting | Gun, family?: string): Placed {
-  if (!('families' in item)) return { at, kind: 'fitting', item, say: item.say, many: item.many, name: item.name }
+  if (!isGun(item)) return { at, kind: 'fitting', item, say: item.say, many: item.many, name: item.name }
   const f = familyOf(w, family) as FamilyWords
   const name = item.name.replace('{guns}', f.several).replace('{gun}', bare(f.one)).replace('{a gun}', f.one)
   return { at, kind: 'gun', item, family: family as string, say: `the ${name.charAt(0).toLowerCase()}${name.slice(1).replace(/ with .*/, '')}`, many: item.name.includes('{guns}'), name }
@@ -172,7 +209,12 @@ export function fitOut(data: GeneratorData, w: WorkshopData, card: AnyCard, requ
   const W = rules.weights
   const cls = c.parts.class
   const { keep = {}, swap = {} } = request
-  const count = Math.max(rules.parts.min, Math.min(rules.parts.max, Math.round(request.parts ?? rules.parts.default)))
+  const within = (n: number, low: number, high: number): number => Math.max(low, Math.min(high, Math.round(n)))
+  const asked = request.guns === undefined ? undefined : within(request.guns, 0, rules.guns.max)
+  const count = Math.max(asked ?? 0, within(request.parts ?? rules.parts.default, rules.parts.min, rules.parts.max))
+  const { links: look } = rules.fit[request.fit ?? rules.fit.default]
+  /** Whether this pick looks at what the other parts give and want. */
+  const looks = (d: Dice): boolean => (look > 0 && look < 100 ? d.below(100) < look : look > 0)
   const dice = (at: string): Dice => diceFor(c.seed, `workshop.${at}`, swap[at]?.length ?? 0)
   const favoured = (data.vocab['faction-flavours']?.terms.find(t => t.id === c.parts.flavour) as { favoured?: Record<string, string[]> } | undefined)?.favoured?.['weapon-families'] ?? []
   const main = c.parts.armament.primary?.family
@@ -180,16 +222,20 @@ export function fitOut(data: GeneratorData, w: WorkshopData, card: AnyCard, requ
 
   // 1. How the main weapon fires.
   const ways = w.parts.actions.filter(a => main && a.families.includes(main) && !swap.action?.includes(a.id))
+  const firing = dice('action'), aimed = looks(firing)
   const action = keep.action !== undefined ? ways.find(a => a.id === keep.action?.id)
-    : best(dice('action'), W.dice, ways, a => { const p: Piece = { at: 'action', say: '', many: false, ...a }; return W.link * sigTags.filter(s => linked(w, p, s)).length })
+    : best(firing, W.dice, ways, a => { const p: Piece = { at: 'action', say: '', many: false, ...a }; return aimed ? W.link * sigTags.filter(s => linked(w, p, s)).length : 0 })
   const pieces = ownPieces(w, c, action)
 
   // 2. The rule-breaker.
-  const tricks = w.parts.twists.filter(t => t.classes.includes(cls) && !swap.twist?.includes(t.id))
+  const tricks = w.parts.twists.filter(t => suits(c, t) && !swap.twist?.includes(t.id))
   let twist: Twist | undefined
   const tricky = dice('twist')
   if (keep.twist !== undefined) twist = tricks.find(t => t.id === keep.twist?.id)
-  else if (tricky.below(100) < (rules.twist_chance[c.spice] ?? 0) || swap.twist) twist = best(tricky, W.dice, tricks, t => W.link * Math.min(2, pieces.filter(p => linked(w, { at: 'twist', ...t }, p)).length))
+  else if (tricky.below(100) < (rules.twist_chance[c.spice] ?? 0) || swap.twist) {
+    const see = looks(tricky)
+    twist = best(tricky, W.dice, tricks, t => (see ? W.link * Math.min(2, pieces.filter(p => linked(w, { at: 'twist', ...t }, p)).length) : 0))
+  }
   if (twist) pieces.push({ at: 'twist', say: twist.say, many: twist.many, gives: twist.gives, wants: twist.wants })
 
   // 3. The places on the unit. Each round takes the part that fits best with what is there, wherever it goes.
@@ -199,28 +245,30 @@ export function fitOut(data: GeneratorData, w: WorkshopData, card: AnyCard, requ
   for (const [at, k] of Object.entries(keep)) {
     if (at === 'action' || at === 'twist') continue
     taken.add(at)
-    const item = k && [...w.parts.fittings, ...w.parts.guns].find(x => x.id === k.id && x.classes.includes(cls))
-    if (item) add(asPlaced(w, at, item, k.family))
+    const item = k && [...w.parts.fittings, ...w.parts.guns].find(x => x.id === k.id && x.slot === slotOf(at) && suits(c, x))
+    if (item) add({ ...asPlaced(w, at, item, k.family), ...(k.hand === undefined ? {} : { hand: k.hand }) })
   }
   const armed = main !== undefined && main !== null
   const from = rules.guns_from[cls] ?? rules.guns_from.default ?? []
-  const wanted = armed ? from.filter(n => count >= n).length : 0
+  const wanted = asked ?? (armed ? from.filter(n => count >= n).length : 0)
   const slotsOf = (slot: string): string | undefined => (slot === 'inside' ? ['inside', 'inside2'].find(s => !taken.has(s)) : taken.has(slot) ? undefined : slot)
-  const candidates = [...w.parts.guns, ...w.parts.fittings].filter(x => x.classes.includes(cls))
+  const candidates = [...w.parts.guns, ...w.parts.fittings].filter(x => suits(c, x) && (armed || !isGun(x) || !x.needs_main))
   const gunFamily = (g: Gun, at: string): string => {
     const d = dice(`family.${at}`)
     return best(d, W.dice, g.families, (f: string) => (favoured.includes(f) ? W.favoured : 0) + (f === main || f === c.parts.armament.secondary?.family || placed.some(p => p.family === f) ? W.twin : 0)) as string
   }
   const nextPart = (at: string, stay: number, only?: string): Placed | undefined => {
     const d = dice(at)
+    const see = looks(d)
     const guns = placed.filter(p => p.kind === 'gun').length
+    const full = !only && asked !== undefined && guns >= asked
     const pool = candidates.flatMap(x => {
-      const free = only ? (only.replace(/2$/, '') === x.slot && !swap[only]?.includes(x.id) ? only : undefined) : slotsOf(x.slot)
-      return !free || placed.some(p => p.item.id === x.id || (p.kind === 'fitting' && !('families' in x) && p.item.draw === x.draw && p.item.slot === x.slot)) ? [] : [asPlaced(w, free, x, 'families' in x ? gunFamily(x, free) : undefined)]
+      const free = only ? (slotOf(only) === x.slot && !swap[only]?.includes(x.id) ? only : undefined) : slotsOf(x.slot)
+      return !free || (full && isGun(x)) || placed.some(p => p.item.id === x.id || (p.kind === 'fitting' && !isGun(x) && p.item.draw === x.draw && p.item.slot === x.slot)) ? [] : [asPlaced(w, free, x, isGun(x) ? gunFamily(x, free) : undefined)]
     })
     return best(d, W.dice, pool, p => {
       const me = pieceOf(w, { at: p.at, item: p.item, say: p.say, many: p.many, family: p.family })
-      const links = Math.min(W.link_cap, pieces.filter(x => linked(w, me, x)).length)
+      const links = see ? Math.min(W.link_cap, pieces.filter(x => linked(w, me, x)).length) : 0
       return W.link * links + (p.kind === 'gun' ? (guns < wanted && stay > 0 && stay <= wanted - guns ? 1000 : guns < wanted ? W.gun_wanted : W.gun_spare) : 0)
     })
   }
@@ -235,12 +283,17 @@ export function fitOut(data: GeneratorData, w: WorkshopData, card: AnyCard, requ
     taken.add(p.at)
     add(p)
   }
+  placed.sort((a, b) => ORDER.indexOf(a.at) - ORDER.indexOf(b.at))
+  // Who fires the extra guns: a kept gun says so itself, and the others go by the number that was asked for.
+  const extra = placed.filter(p => p.kind === 'gun')
+  let alone = (request.self ?? extra.length) - extra.filter(p => p.hand === false).length
+  for (const p of extra) p.hand ??= alone-- <= 0
 
   // 4. Two parts to choose from at the first rank: what the unit does not have yet, one for each of two places.
   const choice: Placed[] = []
   for (const at of ['rank1', 'rank2']) {
     const d = dice(at)
-    const pool = w.parts.fittings.filter(x => x.classes.includes(cls) && ![...placed, ...choice].some(p => p.item.id === x.id || p.item.draw === x.draw || (choice.includes(p) && p.item.slot === x.slot)))
+    const pool = w.parts.fittings.filter(x => suits(c, x) && ![...placed, ...choice].some(p => p.item.id === x.id || p.item.draw === x.draw || (choice.includes(p) && p.item.slot === x.slot)))
     const x = best(d, W.dice * 2, pool, p => W.link * Math.min(1, pieces.filter(q => linked(w, { at, ...p }, q)).length))
     if (x) choice.push(asPlaced(w, x.slot, x))
   }
@@ -264,26 +317,62 @@ export function fitOut(data: GeneratorData, w: WorkshopData, card: AnyCard, requ
   const speed = c.parts.mobility.speed
   const has = (t: string): boolean => pieces.some(p => p.gives.includes(t))
   const parts: BuiltPart[] = [
-    ...(action ? [{ at: 'action', kind: 'action' as const, id: action.id, name: action.name, where: 'Main gun', family: main as string, does: action.does, price: action.price, draw: familyOf(w, main)?.draw ?? 'cannon', fire: action.fire }] : []),
-    ...[...placed].sort((a, b) => ORDER.indexOf(a.at) - ORDER.indexOf(b.at)).map(p => builtOf(w, cls, p)),
-    ...(twist ? [{ at: 'twist', kind: 'twist' as const, id: twist.id, name: twist.name, where: 'Breaks a rule', does: twist.does, price: twist.price, draw: twist.id }] : []),
+    ...(action ? [{ at: 'action', kind: 'action' as const, id: action.id, name: action.name, where: 'Main gun', family: main as string, does: action.does, drawback: action.drawback, cost: NOTHING, draw: familyOf(w, main)?.draw ?? 'cannon', fire: action.fire }] : []),
+    ...placed.map(p => builtOf(w, c, p)),
+    ...(twist ? [{ at: 'twist', kind: 'twist' as const, id: twist.id, name: twist.name, where: 'Breaks a rule', does: twist.does, drawback: twist.drawback, cost: twist.cost, draw: twist.id }] : []),
   ]
-  const extra = placed.filter(p => p.kind === 'gun')
+  const cost = parts.reduce((n, p) => ({ price: n.price + p.cost.price, speed: n.speed + p.cost.speed }), NOTHING)
   const guns = (armed ? 1 : 0) + (c.parts.armament.secondary ? 1 : 0) + extra.reduce((n, p) => n + (p.many ? 2 : 1), 0)
   const noun = nounOf(w, c)
   return {
     noun, parts, guns, links,
     pitch: pitchOf(w, c, noun, action, extra, twist, links),
     fight: fightOf(w, pieces, action, armed),
-    choice: choice.map(p => builtOf(w, cls, p)),
+    choice: choice.map(p => builtOf(w, c, p)),
     holes: holesOf(w, c, has, speed, placed),
     power: Math.min(10, c.balance.power + Math.floor(extra.length / 2) + Math.floor(placed.length / 4) + (twist ? 1 : 0)),
-    cost_steps: Math.floor(Math.max(0, placed.length - 3) / 2),
+    cost,
+    cost_steps: rules.price_steps.filter(n => cost.price >= n).length,
   }
 }
 
-function builtOf(w: WorkshopData, cls: string, p: Placed): BuiltPart {
-  return { at: p.at, kind: p.kind, id: p.item.id, name: p.name, where: w.words.slots[cls]?.[p.item.slot] ?? p.item.slot, ...(p.family ? { family: p.family } : {}), does: p.item.does, price: p.item.price, draw: p.item.draw }
+const NOTHING: Cost = { price: 0, speed: 0 }
+
+/** The name of a place on this unit, such as "Roof", "Helmet" or, on a beast, "Crown". */
+export function placeName(w: WorkshopData, card: AnyCard, at: string): string {
+  const { class: cls, body } = (card as Card).parts
+  return (w.words.slots[body.plan] ?? w.words.slots[cls])?.[slotOf(at)] ?? at
+}
+
+function builtOf(w: WorkshopData, c: Card, p: Placed): BuiltPart {
+  const says = p.hand && isGun(p.item) ? p.item.hand : p.item
+  return { at: p.at, kind: p.kind, id: p.item.id, name: p.name, where: placeName(w, c, p.at), ...(p.family ? { family: p.family } : {}), does: says.does, drawback: says.drawback, cost: p.item.cost, draw: p.item.draw, ...(p.hand ? { hand: true } : {}) }
+}
+
+/** The places a unit has, in the order they are listed, with the way to fire first and the rule-breaker last. */
+export function placesOf(w: WorkshopData, card: AnyCard): string[] {
+  const c = card as Card
+  const all = [...w.parts.fittings, ...w.parts.guns].filter(x => suits(c, x) && (c.parts.armament.primary || !isGun(x) || !x.needs_main))
+  return [...(c.parts.armament.primary ? ['action'] : []), ...ORDER.filter(at => all.some(x => x.slot === slotOf(at))), 'twist']
+}
+
+/** Everything that fits on one place of a unit, for a player who picks by hand. pairs: how many of the other parts it works with. */
+export function optionsAt(w: WorkshopData, card: AnyCard, build: Build, at: string): (BuiltPart & { pairs: number })[] {
+  const c = card as Card
+  const main = c.parts.armament.primary?.family
+  const others = build.parts.filter(p => p.at !== at)
+  const pieces = ownPieces(w, c, at === 'action' ? undefined : w.parts.actions.find(a => a.id === others.find(p => p.at === 'action')?.id)).filter(p => p.at !== at)
+  for (const p of others) {
+    if (p.at === 'action') continue
+    const item = [...w.parts.fittings, ...w.parts.guns].find(x => x.id === p.id), twist = w.parts.twists.find(x => x.id === p.id)
+    if (item) { const q = asPlaced(w, p.at, item, p.family); pieces.push(pieceOf(w, { ...q, family: q.family })) } else if (twist) pieces.push({ at: 'twist', say: twist.say, many: twist.many, gives: twist.gives, wants: twist.wants })
+  }
+  const pairs = (me: Piece): number => pieces.filter(p => linked(w, me, p)).length
+  if (at === 'action') return w.parts.actions.filter(a => main && a.families.includes(main)).map(a => ({ at, kind: 'action', id: a.id, name: a.name, where: 'Main gun', family: main as string, does: a.does, drawback: a.drawback, cost: NOTHING, draw: familyOf(w, main)?.draw ?? 'cannon', fire: a.fire, pairs: pairs({ at, say: '', many: false, gives: a.gives, wants: a.wants }) }))
+  if (at === 'twist') return w.parts.twists.filter(t => suits(c, t)).map(t => ({ at, kind: 'twist', id: t.id, name: t.name, where: 'Breaks a rule', does: t.does, drawback: t.drawback, cost: t.cost, draw: t.id, pairs: pairs({ at, say: '', many: false, gives: t.gives, wants: t.wants }) }))
+  return [...w.parts.guns, ...w.parts.fittings].filter(x => x.slot === slotOf(at) && suits(c, x) && (main || !isGun(x) || !x.needs_main) && !others.some(p => p.id === x.id))
+    .flatMap(x => (isGun(x) ? x.families.map(f => asPlaced(w, at, x, f)) : [asPlaced(w, at, x)]))
+    .map(p => ({ ...builtOf(w, c, p), pairs: pairs(pieceOf(w, { ...p, family: p.family })) }))
 }
 
 /** Such as "siege tank" or "mech that hunts aircraft". */
@@ -366,11 +455,49 @@ export function fitScore(w: WorkshopData, card: AnyCard): number {
   return s
 }
 
+/** What a unit is, as far as a name can say it wrong. */
+function looksLike(c: Card): string[] {
+  const { class: cls, body, armour, mobility, armament } = c.parts
+  const hot = ['flamethrower', 'plasma'], main = armament.primary?.family ?? ''
+  const is: [string, boolean][] = [
+    ['big', ['large', 'huge'].includes(body.size)], ['small', ['tiny', 'small'].includes(body.size)],
+    ['fast', ['fast', 'very-fast'].includes(mobility.speed)], ['slow', ['slow', 'very-slow'].includes(mobility.speed)],
+    ['flies', cls === 'aircraft' || ['rotor', 'jet', 'airship'].includes(mobility.base)],
+    ['heavy', ['heavy', 'super-heavy'].includes(armour.class)], ['soft', ['unarmoured', 'light'].includes(armour.class)],
+    ['hot', hot.includes(main)], ['cold', main === 'cryo'],
+  ]
+  return is.filter(([, on]) => on).map(([k]) => k)
+}
+
+/** The name words that would say something wrong about this unit: no "Hare" for a slow one, no "Hail" for a flamethrower. */
+export function wrongWords(w: WorkshopData, card: AnyCard): Set<string> {
+  return new Set(looksLike(card as Card).flatMap(k => w.words.names[k] ?? []))
+}
+
+/** The card with a name that suits it. A name that already does stays; otherwise its wrong words are drawn again from
+ *  the same lists of the flavour (names.json), and every text that uses the name follows. */
+export function suitName(data: GeneratorData, w: WorkshopData, card: AnyCard): AnyCard {
+  const c = card as Card, wrong = wrongWords(w, card)
+  const lists = Object.values((data.names as unknown as Record<string, { words?: Record<string, (string | number)[]> }>)[c.parts.flavour]?.words ?? {}).map(l => l.map(String))
+  const dice = diceFor(c.seed, 'workshop.name', 0)
+  const used = new Set([...c.text.name.split(/[ -]/), ...c.text.signature.name.split(' ')])
+  const better = (name: string): string => name.replace(/[A-Z][a-z]+/g, word => {
+    const list = wrong.has(word) ? lists.find(l => l.includes(word))?.filter(x => !wrong.has(x) && !used.has(x)) : undefined
+    if (!list?.length) return word
+    const next = list[dice.below(list.length)] as string
+    used.add(next)
+    return next
+  })
+  let text = JSON.stringify(card)
+  for (const old of [c.text.name, c.text.signature.name]) { const next = better(old); if (next !== old) text = text.split(old).join(next) }
+  return JSON.parse(text) as AnyCard
+}
+
 /** Rolls a few cards on one seed, takes the one whose parts belong together best, and fits it out. */
 export function forge(data: GeneratorData, w: WorkshopData, request: RollRequest, workshop: WorkshopRequest = {}): ForgeResult {
   let top: AnyCard | undefined, high = -Infinity, looked = 0
   let failed: Extract<RollResult, { ok: false }> | undefined
-  for (let i = 0; i < w.rules.candidates; i++) {
+  for (let i = 0; i < w.rules.fit[workshop.fit ?? w.rules.fit.default].cards; i++) {
     const r = roll(data, { ...request, seed: i ? `${request.seed}~${i}` : request.seed })
     if (!r.ok) {
       failed = r
@@ -382,5 +509,6 @@ export function forge(data: GeneratorData, w: WorkshopData, request: RollRequest
     if (s > high) { high = s; top = r.card }
   }
   if (!top) return { ok: false, reason: failed?.reason ?? 'no card' }
-  return { ok: true, card: top, build: fitOut(data, w, top, workshop), looked }
+  const card = suitName(data, w, top)
+  return { ok: true, card, build: fitOut(data, w, card, workshop), looked }
 }
