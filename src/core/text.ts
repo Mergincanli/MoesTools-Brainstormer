@@ -36,6 +36,12 @@ export function firstSentence(s: string): string {
   return (m ? m[0] : s).trim()
 }
 
+/** A sentence without its opening "No key:", for the pitch, where that note would stand right behind the colon. */
+export function withoutNoKey(s: string): string {
+  const rest = s.replace(/^No key:\s*/, '')
+  return rest === s ? s : rest.charAt(0).toUpperCase() + rest.slice(1)
+}
+
 /** Words a cut text never ends on (section 18, the review passes). */
 const DANGLING = /\s+(?:a|an|the|of|to|from|for|with|without|and|or|but|as|at|in|on|by|after|before|into|onto|over|under|until|while|when|that|which|its|their|your)$/iu
 
@@ -263,12 +269,13 @@ export function textOf(ix: Index, d: Draft, m: Matchups, band: string): { text: 
   const sn = signatureName(ix, d, name.name)
   if (sn.problem) return { flag: 'name-collision', problem: sn.problem }
   trace.push({ field: 'text.signature.name', value: sn.name, how: 'rolled', rule: 'section 11 (signature name), T-a', candidates: 0 })
-  // The pitch: the template, the summary's first sentence, cut at a word (section 18).
+  // The pitch: the template, the summary's first sentence without the note that it needs no key, cut at a word
+  // (section 18).
   const { controls, inputs } = controlsOf(ix, p, sn.name)
   const summary = summaryFor(ix, summaryOf(ix, sp.id, sig.variant), inputs[0])
   const style = styleOf(ix, p.flavour)
   const size = (term(ix, 'sizes', p.body.size ?? '')?.label ?? p.body.size ?? '').toLowerCase()
-  const lead = lines.one(summary && firstSentence(summary), neutral.pitch ?? '')
+  const lead = lines.one(summary && withoutNoKey(firstSentence(summary)), neutral.pitch ?? '')
   const pitchTemplate = templateOf(ix, 'pitch')
   const article = /^[aeiou]/i.test(size) ? 'An' : 'A'
   const frame = (pitchTemplate.template ?? '').replace('{A}', article).replace('{size}', size).replace('{flavour}', style?.flavour_word ?? '').replace('{class_noun}', style?.class_nouns[p.class ?? ''] ?? '')

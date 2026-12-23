@@ -1758,10 +1758,11 @@ function checkTexts(ctx, add) {
   const summaryOk = summary !== null && !data.textCheck.leaks(summary).length
   const effect = summaryOk ? summary : neutral.signature_effect
   if (text.signature.effect !== effect) add('S11', '/text/signature/effect', `the effect is the variant's summary${summaryOk ? '' : ' (here the neutral sentence, T-b or T-c)'}: '${effect}'`)
-  // pitch: '{A} {size} {flavour} {class_noun}: {first sentence of the summary}', cut to max_length (cutPitch).
+  // pitch: '{A} {size} {flavour} {class_noun}: {first sentence of the summary}', cut to max_length (cutPitch). A
+  // summary's opening 'No key:' is left out (section 18).
   const size = String(label(data, 'sizes', p.body.size)).toLowerCase()
   const head = `${/^[aeiou]/i.test(size) ? 'An' : 'A'} ${size} ${fl.flavour_word} ${fl.class_nouns?.[p.class]}:`
-  const first = summary === null ? null : firstSentence(summary)
+  const first = summary === null ? null : firstSentence(summary).replace(/^No key:\s*(.)/, (_, c) => c.toUpperCase())
   const pitch = cutPitch(`${head} ${first === null || data.textCheck.leaks(first).length ? neutral.pitch : first}`, head, X.templates?.pitch?.max_length ?? Infinity)
   if (text.pitch !== pitch) add('S11', '/text/pitch', `the pitch should be '${pitch}'`)
   // team-play hook: the first of the pattern's hooks the flavour favours, else its first; its text teammates[0].
