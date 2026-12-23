@@ -600,6 +600,112 @@
         }
       }
     },
+    "build": {
+      "description": "Optional. The parts the workshop fitted on the card (rule sheet, section 19). A card without it is a valid card. An extra gun shoots by itself or along with the fire button, so it is not in armament and takes no key.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["noun", "pitch", "parts", "guns", "links", "fight", "choice", "holes", "cost", "cost_steps", "power"],
+      "properties": {
+        "noun": {
+          "description": "What the unit is, such as \"siege tank\".",
+          "type": "string",
+          "minLength": 3
+        },
+        "pitch": {
+          "description": "The unit in two sentences, with its extra guns.",
+          "type": "string",
+          "minLength": 10
+        },
+        "parts": {
+          "description": "The parts, one for each place. action: how the main weapon fires. twist: the rule-breaker.",
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/builtPart"
+          }
+        },
+        "guns": {
+          "description": "Every weapon on the unit, a pair counted as two.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "links": {
+          "description": "How two parts help each other, one sentence each.",
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "text"],
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 10
+              }
+            }
+          }
+        },
+        "fight": {
+          "description": "One fight in three or four steps.",
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["step", "text"],
+            "properties": {
+              "step": {
+                "enum": ["in", "strike", "turn", "out"]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 10
+              }
+            }
+          }
+        },
+        "choice": {
+          "description": "Two parts to choose from at the first rank.",
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/builtPart"
+          }
+        },
+        "holes": {
+          "description": "What the unit cannot do.",
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 10
+          }
+        },
+        "cost": {
+          "description": "What all the parts cost together.",
+          "$ref": "#/$defs/partCost"
+        },
+        "cost_steps": {
+          "description": "How many cost bands the parts add to balance.cost_band.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "power": {
+          "description": "The power hint of the whole unit, parts included. balance.power stays the hint of the card without them.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      }
+    },
     "created_at": {
       "description": "Not part of the reproduction key.",
       "type": "string",
@@ -708,6 +814,80 @@
         "primary_fire": {
           "description": "True when this ability is the card's primary weapon and is fired with primary fire: it then uses no key. Only the signature may set it, and only on a card that has a primary weapon. Left out means false.",
           "type": "boolean"
+        }
+      }
+    },
+    "builtPart": {
+      "description": "One part of the workshop (data/workshop/parts.json).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at", "kind", "id", "name", "where", "does", "drawback", "cost", "draw"],
+      "properties": {
+        "at": {
+          "description": "The place.",
+          "enum": ["action", "coax", "roof", "front", "sides", "rear", "drive", "inside", "inside2", "twist"]
+        },
+        "kind": {
+          "enum": ["action", "gun", "fitting", "twist"]
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3
+        },
+        "where": {
+          "description": "The place's name on this class and body, such as \"Helmet\".",
+          "type": "string",
+          "minLength": 3
+        },
+        "family": {
+          "description": "The weapon family, for a gun and for the main weapon.",
+          "type": "string",
+          "x-vocab": "weapon-families"
+        },
+        "hand": {
+          "description": "For a gun: the player fires it, with the fire button. Left out, it shoots by itself.",
+          "const": true
+        },
+        "does": {
+          "type": "string",
+          "minLength": 10
+        },
+        "drawback": {
+          "description": "What it costs the player in a fight.",
+          "type": "string",
+          "minLength": 3
+        },
+        "cost": {
+          "$ref": "#/$defs/partCost"
+        },
+        "draw": {
+          "description": "The picture that stands for it.",
+          "type": "string"
+        },
+        "fire": {
+          "description": "For action: how it shoots on the test range.",
+          "type": "string"
+        }
+      }
+    },
+    "partCost": {
+      "description": "What a part costs outside a fight, in per cent. price: added to the unit's price. speed: taken off its speed.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["price", "speed"],
+      "properties": {
+        "price": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "speed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
         }
       }
     }

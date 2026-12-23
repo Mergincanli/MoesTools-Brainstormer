@@ -197,7 +197,7 @@ const flierTypes = [...new Set(ids('mobility').map(m => terms.mobility[m].target
 if (!eqSet(Object.keys(D.derived_links.flier_hits), flierTypes)) err(`rules defaults.derived_links.flier_hits: ${diff(Object.keys(D.derived_links.flier_hits), flierTypes)}`)
 checkRef('rules defaults.derived_links.no_air_weapon', D.derived_links.no_air_weapon)
 // roll order
-if (R.roll_order.length !== 17) err(`rules roll_order: ${R.roll_order.length} steps, the sheet has 17`)
+if (R.roll_order.length !== 17) err(`rules roll_order: ${R.roll_order.length} steps, the sheet has 17 before the workshop (row 18, data/workshop)`)
 // counts
 const C = R.counts
 if (!eqSet(Object.keys(C.abilities), ids('tiers'))) err(`rules counts.abilities: ${diff(Object.keys(C.abilities), ids('tiers'))}`)
@@ -503,14 +503,15 @@ say(`ids: ${patternsChecked} pattern ids, ${variantsChecked} variant ids and ${l
 // ------------------------------------------------------------------ 5. coverage
 if (fs.existsSync(COVERAGE)) {
   const cov = JSON.parse(fs.readFileSync(COVERAGE, 'utf8')).codes
-  const docs = { 'rules.json': R, 'names.json': N, 'texts.json': X, 'generator.schema.json': rd('schemas/generator.schema.json') }
+  const docs = { 'rules.json': R, 'names.json': N, 'texts.json': X, 'generator.schema.json': rd('schemas/generator.schema.json'),
+    ...Object.fromEntries(['rules', 'parts', 'words'].map(n => [`workshop/${n}.json`, rd(`data/workshop/${n}.json`)])) }
   const pointer = (doc, ptr) => ptr.split('/').slice(1).map(s => s.replace(/~1/g, '/').replace(/~0/g, '~')).reduce((x, k) => (x !== undefined && x !== null && Object.hasOwn(Object(x), k)) ? x[k] : undefined, doc)
-  // rule codes of sections 2 to 11: bold codes such as **G1**, **K-a What is a key:**, **T-a The name check**
+  // rule codes of sections 2 to 11 and 19: bold codes such as **G1**, **K-a What is a key:**, **T-a The name check**, **W1**
   const sec = sheetText.split(/\n## /)
   const codes = []
-  for (let n = 2; n <= 11; n++) {
+  for (const n of [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 19]) {
     const text = sec.find(s => s.startsWith(`${n}. `)) ?? ''
-    const own = [...text.matchAll(/\*\*((?:G|S|A|HC|C|M|N|B)\d+|[KT]-[a-z])\b/g)].map(m => m[1])
+    const own = [...text.matchAll(/\*\*((?:G|S|A|HC|C|M|N|B|W)\d+|[KT]-[a-z])\b/g)].map(m => m[1])
     if (!own.length) err(`coverage: the sheet has no section ${n} with rule codes in it (${path.relative(process.cwd(), SHEET)})`)
     for (const c of own) if (!codes.includes(c)) codes.push(c)
   }
@@ -528,7 +529,7 @@ if (fs.existsSync(COVERAGE)) {
       if (pointer(docs[file], ptr || '') === undefined) err(`coverage ${code}: ${w} does not exist`)
     }
   }
-  say(`coverage: ${codes.length} rule codes in sections 2 to 11, all listed; ${Object.keys(cov).length} entries in all, ${places} places, every one found`)
+  say(`coverage: ${codes.length} rule codes in sections 2 to 11 and 19, all listed; ${Object.keys(cov).length} entries in all, ${places} places, every one found`)
 } else err(`coverage file not found: ${COVERAGE}`)
 
 for (const m of info) console.log('OK   ', m)

@@ -17,7 +17,9 @@
 //
 // As a module:
 //   loadCheckData(root)                 reads everything the checker needs (its own reading; no shared loader)
-//   checkCard(card, data)               the problems of one card, [{ code, path, message }]; an empty list = it passes
+//   checkCard(card, data, options)      the problems of one card, [{ code, path, message }]; an empty list = it passes.
+//                                       options.workshop is what the player asked of the workshop, when it is known: the
+//                                       counts and the defaults of section 19 are then checked too
 //   validateCards(cards, root)          the validator's own card rules on a batch (one validate() call on a throwaway
 //                                       copy of the folders it reads, with the cards written where it looks for
 //                                       example cards); scripts/validate.mjs is not changed
@@ -128,6 +130,19 @@
 //         too); an ability without a key first takes the lines that say so; a line that says what unit you buy holds
 //         only words that fit (texts.unit_words, and armed or unarmed); and, on the ability itself, no kind without a
 //         key on a variant whose summary tells of one while it has a kind that uses a key
+//   W3    the workshop's parts (section 19), on a card with a build: each place once, a part of that place, no more parts
+//         than the most. With the request known: as many as asked (else the default), or as many as the unit has places for
+//   W4    no more extra guns than the most; build.guns counts every weapon, a pair as two; only a gun says who fires it.
+//         With the request known: as many guns as asked (else by the number of parts and the class, none on an unarmed
+//         unit), and as many of them by themselves as asked (else all)
+//   W5    a sentence about a pair names two different pieces that are on the unit
+//   W6    at most one rule-breaker. With the request known, and none picked, swapped or taken off: none where the chance is
+//         0 in 100, one where it is 100
+//   W7    a part's texts, cost and picture are the data's (a gun you fire has its own two texts), and the costs add up
+//   W8    the cost bands and the power hint follow from the price, the guns, the parts and the rule-breaker
+//   W10   every part, and both parts of the first rank, suit the unit's class, base and body; the way to fire is one of the
+//         main weapon's family; the place has the name it has on this class and body
+//   W12   no text of the workshop names a real thing (the T-b reading, lists only)
 //   S11   each text field is what the templates of texts.json build from the card and the data: name (a locked name may
 //         have any style), pitch with its exact cut (cutPitch), signature name (no word of the working name) and effect,
 //         team-play hook and its text, as_user, as_target, teammates, tells, matchup reasons, counterplay, the
@@ -152,6 +167,8 @@
 //     used, and for T-b their franchises too). T-b: a single plain word that is also a real name (Spy, Engineers,
 //     Generals) at the start of a sentence, unless our own text never uses the word in lower case.
 //   - The adaptive family's damage, delivery and range (no default or allowed values in the data).
+//   - W5: how well the parts match, and how many cards were looked at; W9: rebuilding a unit needs the generator (its
+//     tests do that); W6: the odds between 0 and 100; W11: the sheet does not say what makes a unit big, fast or heavy.
 //   - K2: whether a pattern's ability is a weapon at all (no pattern says so); only that the card has a primary weapon.
 import fs from 'node:fs'
 import os from 'node:os'
@@ -194,6 +211,7 @@ export function loadCheckData(root = REPO_ROOT) {
     units: ls('data/units').flatMap(f => rd(`data/units/${f}`).units || []),
     manifest: exists('data/manifest.json') ? rd('data/manifest.json') : null,
     refKinds: rd('schemas/common.schema.json')['x-ref-kinds'] || {},
+    workshop: exists('data/workshop/parts.json') ? { rules: rd('data/workshop/rules.json'), parts: rd('data/workshop/parts.json'), words: rd('data/workshop/words.json') } : null,
     dataProblems: [],
   }
 
@@ -771,8 +789,9 @@ function sequenceMatches(text, components) {
 }
 
 // ==================================================================== the checks
-/** The problems of one rolled card: [{ code, path, message }]. An empty list means the card passes. */
-export function checkCard(card, data) {
+/** The problems of one rolled card: [{ code, path, message }]. An empty list means the card passes. options.workshop: what
+ *  the player asked of the workshop, when it is known. */
+export function checkCard(card, data, { workshop } = {}) {
   const out = []
   const add = (code, at, message) => out.push({ code, path: at, message })
   if (!data.validateCardSchema(card)) {
@@ -781,7 +800,7 @@ export function checkCard(card, data) {
     }
     return out // the rule checks rely on the shape, as in the validator
   }
-  const ctx = context(card, data)
+  const ctx = { ...context(card, data), asked: workshop }
   for (const check of CHECKS) {
     try { check(ctx, add) } catch (e) { add('internal', '/', `the ${check.name} check stopped: ${e.message}`) }
   }
@@ -1887,9 +1906,93 @@ function checkControls(ctx, add) {
   if (!told && !eqSet(have.map(line), want.map(line))) add('S11', '/text/how_it_plays/controls', `controls are one entry per bound input: ${want.map(line).join('; ')}`)
 }
 
+// Section 19: the workshop's parts on the card. asked: what the player asked for, when it is known.
+function checkBuild({ data, card, p, asked }, add) {
+  const b = card.build
+  if (!b) {
+    if (asked) add('W3', '/build', 'the workshop was asked for parts, and the card has no build')
+    return
+  }
+  const shop = data.workshop
+  if (!shop) return add('W3', '/build', 'the card has a build, and the data has no workshop')
+  const { rules, parts: lists, words } = shop
+  const main = p.armament.primary?.family ?? null
+  const slot = at => (at === 'inside2' ? 'inside' : at)
+  const suits = x => (x.classes || []).includes(p.class) && (!x.fit?.base || x.fit.base.includes(p.mobility.base)) && (!x.fit?.plan || x.fit.plan.includes(p.body.plan)) && !(x.fit?.not || []).includes(p.body.plan)
+  const nameOfPlace = at => (at === 'action' ? 'Main gun' : at === 'twist' ? 'Breaks a rule' : (words.slots[p.body.plan] || words.slots[p.class] || {})[slot(at)])
+  const listOf = { action: lists.actions, gun: lists.guns, fitting: lists.fittings, twist: lists.twists }
+
+  // One part against the data.
+  const judge = (x, at) => {
+    const item = listOf[x.kind].find(i => i.id === x.id)
+    if (!item) return add('W3', at, `there is no ${x.kind} '${x.id}'`)
+    const place = x.kind === 'action' || x.kind === 'twist' ? x.kind : item.slot
+    if (slot(x.at) !== place) add('W3', at, `'${x.id}' goes on ${place}, not on ${x.at}`)
+    if (x.hand && x.kind !== 'gun') add('W4', at, `'${x.id}' is not a gun, so nobody fires it`)
+    const says = x.hand && item.hand ? item.hand : item
+    const costs = item.cost || { price: 0, speed: 0 }
+    if (x.does !== says.does || x.drawback !== says.drawback) add('W7', at, `the texts of '${x.id}' are not the data's`)
+    if (x.cost.price !== costs.price || x.cost.speed !== costs.speed) add('W7', at, `'${x.id}' costs ${costs.price}% price and ${costs.speed}% speed, the card says ${x.cost.price}% and ${x.cost.speed}%`)
+    if (x.kind === 'action' ? x.fire !== item.fire : x.fire !== undefined) add('W7', at, `'${x.id}' does not fire that way`)
+    if (x.kind === 'action' ? !main || x.family !== main || !item.families.includes(main) : !suits(item)) add('W10', at, `'${x.id}' does not suit a ${p.class} with ${p.mobility.base}, ${p.body.plan} and ${main ?? 'no main weapon'}`)
+    if (x.kind === 'gun' ? !item.families.includes(x.family) : x.kind !== 'action' && x.family !== undefined) add('W10', at, `'${x.id}' cannot be ${x.family}`)
+    if (x.where !== nameOfPlace(x.at)) add('W10', at, `the place ${x.at} is called '${nameOfPlace(x.at)}' here, not '${x.where}'`)
+  }
+  b.parts.forEach((x, i) => judge(x, `/build/parts/${i}`))
+  b.choice.forEach((x, i) => {
+    judge(x, `/build/choice/${i}`)
+    if (x.kind !== 'fitting' || b.parts.some(y => y.id === x.id)) add('W3', `/build/choice/${i}`, `'${x.id}' is not a new piece of gear`)
+  })
+
+  // W3, W4, W6: how many.
+  const on = b.parts.map(x => x.at)
+  for (const at of new Set(on)) if (on.filter(x => x === at).length > 1) add('W3', '/build/parts', `the place ${at} holds more than one part`)
+  const guns = b.parts.filter(x => x.kind === 'gun'), placed = guns.length + b.parts.filter(x => x.kind === 'fitting').length
+  const twists = b.parts.filter(x => x.kind === 'twist').length
+  if (placed > rules.parts.max) add('W3', '/build/parts', `${placed} parts, more than ${rules.parts.max}`)
+  if (guns.length > rules.guns.max) add('W4', '/build/parts', `${guns.length} extra guns, more than ${rules.guns.max}`)
+  const barrels = guns.reduce((n, x) => n + ((lists.guns.find(g => g.id === x.id)?.name || '').includes('{guns}') ? 2 : 1), 0) + (main ? 1 : 0) + (p.armament.secondary ? 1 : 0)
+  if (b.guns !== barrels) add('W4', '/build/guns', `${b.guns} weapons, and the unit has ${barrels}`)
+  if (asked) {
+    // A part that was picked, kept, swapped or taken off is a choice of its own, so only the counts nobody touched are exact.
+    const byHand = [...Object.keys(asked.keep || {}), ...Object.keys(asked.swap || {})]
+    const count = Math.max(asked.guns ?? 0, asked.parts ?? rules.parts.default)
+    if (!byHand.some(at => at !== 'action' && at !== 'twist')) {
+      const from = rules.guns_from[p.class] || rules.guns_from.default
+      const places = [...new Set([...lists.guns, ...lists.fittings].map(x => x.slot))].flatMap(s => (s === 'inside' ? ['inside', 'inside2'] : [s]))
+      // the second place inside needs a second part that suits: a part is on a unit once
+      const takes = list => places.filter(at => list.filter(x => x.slot === slot(at) && suits(x) && (main || !x.needs_main)).length > (at === 'inside2' ? 1 : 0))
+      const forGuns = takes(lists.guns), forGear = takes(lists.fittings)
+      const wantGuns = Math.min(asked.guns ?? (main ? from.filter(n => count >= n).length : 0), forGuns.length)
+      const room = forGear.length + Math.min(wantGuns, forGuns.filter(at => !forGear.includes(at)).length)
+      if (guns.length !== wantGuns) add('W4', '/build/parts', `${guns.length} extra guns, and the request gives ${wantGuns}`)
+      if (placed !== Math.min(count, room)) add('W3', '/build/parts', `${placed} parts, and the request gives ${Math.min(count, room)}`)
+      const alone = guns.filter(x => !x.hand).length, wantAlone = Math.min(asked.self ?? guns.length, guns.length)
+      if (alone !== wantAlone) add('W4', '/build/parts', `${alone} guns shoot by themselves, and the request gives ${wantAlone}`)
+    }
+    const chance = rules.twist_chance[card.spice]
+    if (!byHand.includes('twist') && ((chance === 0 && twists) || (chance === 100 && !twists))) add('W6', '/build/parts', `${twists} rule-breakers at spice ${card.spice}, where ${chance} in 100 units have one`)
+  }
+
+  // W7, W8: the sums.
+  const sum = k => b.parts.reduce((n, x) => n + x.cost[k], 0)
+  for (const k of ['price', 'speed']) if (b.cost[k] !== sum(k)) add('W7', `/build/cost/${k}`, `${b.cost[k]}%, and the parts add up to ${sum(k)}%`)
+  const steps = rules.price_steps.filter(n => sum('price') >= n).length
+  if (b.cost_steps !== steps) add('W8', '/build/cost_steps', `${b.cost_steps} bands for ${sum('price')}% on top; it is ${steps}`)
+  const power = Math.min(10, card.balance.power + Math.floor(guns.length / 2) + Math.floor(placed / 4) + twists)
+  if (b.power !== power) add('W8', '/build/power', `${b.power}; the card's ${card.balance.power}, ${guns.length} guns, ${placed} parts and ${twists} rule-breakers give ${power}`)
+
+  // W5: a pair is about two pieces of the unit; W12: no real names.
+  const pieces = [...on, 'signature', ...(p.armament.secondary ? ['secondary'] : []), ...(main ? ['action'] : [])]
+  b.links.forEach((l, i) => { if (l.from === l.to || !pieces.includes(l.from) || !pieces.includes(l.to)) add('W5', `/build/links/${i}`, `${l.from} and ${l.to} are not two pieces of this unit`) })
+  const texts = [['/build/noun', b.noun], ['/build/pitch', b.pitch], ...['links', 'fight'].flatMap(k => b[k].map((x, i) => [`/build/${k}/${i}/text`, x.text])), ...b.holes.map((x, i) => [`/build/holes/${i}`, x]),
+    ...['parts', 'choice'].flatMap(k => b[k].flatMap((x, i) => ['name', 'does', 'drawback'].map(f => [`/build/${k}/${i}/${f}`, x[f]])))]
+  for (const [at, s] of texts) for (const name of data.textCheck.leaks(s, { listsOnly: true })) add('W12', at, `the text names '${name}'`)
+}
+
 const CHECKS = [
   checkDataVersion, checkInputs, checkTerms, checkCounts, checkAbilities, checkKeys, checkSeats, checkHardControl, checkCounters, checkStrengths,
-  checkDeath, checkCrew, checkWeapons, checkRoles, checkModes, checkSpice, checkBalance, checkNames, checkTexts,
+  checkDeath, checkCrew, checkWeapons, checkRoles, checkModes, checkSpice, checkBalance, checkNames, checkTexts, checkBuild,
 ]
 
 // ==================================================================== the validator's card rules, on a batch

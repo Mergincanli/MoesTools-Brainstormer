@@ -1,5 +1,5 @@
 {
-  "about": "Every rule code of sections 2 to 11 of docs/generator-rules.md, plus the uncoded rows of its tables, and where each is in the generator files. in = the sheet's own In marker (R rules.json, N names.json, X texts.json, WL word lists, PG patterns, V validator, P3 rolled-card checker, code the generator's code). where = JSON pointers into the files (rules.json, names.json, texts.json, generator.schema.json); the schema's description of each place states the rule. not_data = the rule lives elsewhere, and where. note = what the files do not hold, or a reading.",
+  "about": "Every rule code of sections 2 to 11 and 19 of docs/generator-rules.md, plus the uncoded rows of its tables, and where each is in the generator files. in = the sheet's own In marker (R rules.json, N names.json, X texts.json, WL word lists, PG patterns, V validator, P3 rolled-card checker, workshop data/workshop/, code the generator's code). where = JSON pointers into the files (rules.json, names.json, texts.json, generator.schema.json, workshop/<file>); the schema's description of each place states the rule. not_data = the rule lives elsewhere, and where. note = what the files do not hold, or a reading.",
   "codes": {
     "G1": { "in": "WL", "not_data": "Word lists: source_only, classes, min_tier, allowed and excluded (both ways); the validator checks them on cards." },
     "G2": { "in": "WL", "not_data": "Word lists' requires groups; the validator checks them on cards." },
@@ -41,6 +41,7 @@
     "K-e": { "in": "none", "not_data": "The K1 conflict; Mustafa answered K1 A, which changes the validator's key count (P2)." },
     "K-f": { "in": "R", "where": ["rules.json#/layout", "texts.json#/templates/controls"], "note": "Left out: 'A signature that is the primary weapon may sit on LMB.' A card cannot say that its signature is its primary weapon until the card property of answer K2 A is approved, so the files hold nothing about K2." },
     "K-g": { "in": "code", "not_data": "balance.keys is computed by the generator's code." },
+    "K-h": { "in": "code", "not_data": "The workshop gives a gun or a piece of gear no key: a card's controls and balance.keys are made before it." },
     "HC1": { "in": "R", "where": ["rules.json#/hard_control/entries/0"] },
     "HC2": { "in": "R", "where": ["rules.json#/hard_control/classes/stun/min_tier", "rules.json#/hard_control/entries/10/min_tier", "rules.json#/hard_control/entries/11/min_tier", "rules.json#/hard_control/entries/12/min_tier"] },
     "HC3": { "in": "R, P3", "where": ["rules.json#/hard_control/classes/stun/key_kinds_only", "rules.json#/cooldowns/hard_control", "rules.json#/cooldowns/hard_control_ultimate"] },
@@ -117,6 +118,18 @@
     "11 word banks": { "in": "N", "where": ["names.json#/soviet/words", "names.json#/allied/words", "names.json#/empire/words"] },
     "11 signature nouns": { "in": "N", "where": ["names.json#/signature_nouns"] },
     "13 P1": { "in": "R, N, X", "where": ["generator.schema.json#/$defs/rules", "generator.schema.json#/$defs/names", "generator.schema.json#/$defs/texts"] },
-    "15 K2": { "in": "none", "not_data": "Left out as instructed: answer K2 A waits for the primary_fire card property, which is not approved yet." }
+    "15 K2": { "in": "none", "not_data": "Left out as instructed: answer K2 A waits for the primary_fire card property, which is not approved yet." },
+    "W1": { "in": "workshop, code", "where": ["workshop/parts.json#/guns"], "note": "The two weapons of the card itself are step 13." },
+    "W2": { "in": "code", "not_data": "The choices are the options of the request (WorkshopRequest in src/core/workshop.ts); the defaults stand with W3 to W6." },
+    "W3": { "in": "workshop", "where": ["workshop/rules.json#/parts", "workshop/words.json#/slots"] },
+    "W4": { "in": "workshop, code", "where": ["workshop/rules.json#/guns", "workshop/rules.json#/guns_from"] },
+    "W5": { "in": "workshop, code", "where": ["workshop/rules.json#/fit", "workshop/rules.json#/weights", "workshop/words.json#/links", "workshop/words.json#/feel"] },
+    "W6": { "in": "workshop", "where": ["workshop/rules.json#/twist_chance", "workshop/parts.json#/twists"] },
+    "W7": { "in": "workshop", "where": ["workshop/parts.json#/fittings", "workshop/parts.json#/guns", "workshop/parts.json#/actions", "workshop/parts.json#/twists"] },
+    "W8": { "in": "workshop, code", "where": ["workshop/rules.json#/price_steps"], "note": "The points of the power hint are in the code." },
+    "W9": { "in": "code", "not_data": "The dice, and the card's id (withBuild)." },
+    "W10": { "in": "workshop, code", "where": ["workshop/parts.json#/fittings", "workshop/parts.json#/guns", "workshop/parts.json#/twists"], "note": "Each part's classes and fit." },
+    "W11": { "in": "workshop, code", "where": ["workshop/words.json#/names"], "note": "What makes a unit big, fast or heavy is in the code." },
+    "W12": { "in": "workshop", "where": ["workshop/parts.json#", "workshop/words.json#"], "note": "Read by the tests and by the separate checker." }
   }
 }
