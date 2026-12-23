@@ -1,0 +1,598 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "hw1",
+  "units": [
+    {
+      "id": "hw1.cutter.elephant",
+      "game": "hw1",
+      "faction": "cutter",
+      "name": "Elephant",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["engineer", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tech level 0",
+        "basis": "Bought at the Firebase with no tech level needed. Only Captain Cutter has it."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 400,
+        "basis": "Priced a little under a Scorpion tank, which puts it among the standard main units."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["deploy-anchor"],
+        "speed": "slow",
+        "speed_raw": 0.9,
+        "notes": "A shade slower than Marines and under half the pace of a Scorpion. It cannot move at all while deployed. The Twin Engine upgrade raises top speed (by half again in the game data) and also adds a little health and damage."
+      },
+      "body": {
+        "plan": "box-carrier",
+        "size": "large",
+        "notes": "A long armoured hull on four track sets, with the same footprint in the data as a Scorpion and a bit more height. It has a troop bay in the fiction but takes no riders in skirmish. The Defense Turrets upgrade adds a turret on the roof."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 1 decided: the data's Heavy type maps to heavy. With the title update's extra health it has about as much as a Scorpion. The Ceramic Armor upgrade adds a lot more health."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game"
+      },
+      "armament": [
+        {
+          "name": "AIE-486H machine gun turrets",
+          "slot": "secondary",
+          "mode": "deployed",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "summary": "Three small turrets, one on the cab roof and one at each rear side, that pick targets on their own while the Elephant is deployed. They do extra damage to light foot soldiers and to aircraft, and little to heavy armour and buildings.",
+          "patterns": ["deploy-siege-mode"]
+        },
+        {
+          "name": "Defense Turret (light autocannon)",
+          "slot": "acquired",
+          "mode": "deployed",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "condition": "After the Defense Turrets upgrade is bought, and only while deployed.",
+          "summary": "An extra roof turret that hits much harder than the machine guns, with no damage bonus or penalty against ordinary armour types. In the upgraded data the machine guns lose some reach, so this gun outranges them.",
+          "patterns": ["upgrade-in-field", "deploy-siege-mode"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player drives, deploys and buys troops while the turrets aim for themselves. Halo Nation gives a lore crew of a driver and two gunners, which changes nothing. No passenger seats: the manual and data give none."
+      },
+      "abilities": [
+        {
+          "name": "Deploy",
+          "kind": "deploy",
+          "source": "innate",
+          "summary": "Locks down where it stands: it can no longer drive, its turrets come on and it can train infantry. Using it again packs up.",
+          "patterns": ["deploy-siege-mode"]
+        },
+        {
+          "name": "Train infantry",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Only while deployed: buys Marines (ODSTs once upgraded), Hellbringers or Spartans, who step out beside it, as a Barracks would make them. The side's limit of three Spartans still holds.",
+          "patterns": ["produce-unit-in-field"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "deployed",
+          "name": "Deploy mode",
+          "via": "deploy-siege-mode",
+          "summary": "Planted and unable to move. The machine gun turrets and any Defense Turret are active and infantry can be trained. Armour and target type do not change."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:produce-unit-in-field",
+          "why": "Once planted near the front it turns out Marines, Hellbringers and Spartans there, cutting out the long walk from base."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Thick heavy armour and about a Scorpion's health, so it survives a good while where it is planted."
+        },
+        {
+          "ref": "tier:t1",
+          "why": "Needs no tech level, so it can be sent forward very early."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Three turrets give the deployed vehicle its own cover against soldiers and aircraft."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:slow",
+          "why": "Slower than infantry, so it takes a long while to get into place and can be caught on the way."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Its guns and its training work only when planted; on the move it is a big target that cannot shoot back."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Armour-piercing weapons do about three times normal damage to its heavy armour."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "An EMP, such as the Gremlin's, can shut the vehicle down while attackers close in."
+        },
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "A Spartan on the other side can jack it and turn it against its owner."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its turrets do extra damage to light foot soldiers who attack the deployed vehicle."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "The same turrets do extra damage to aircraft that come within reach while it is planted."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Fresh squads come out beside its turrets and push from there, each covering the other."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "A teammate's repairer, such as a Cyclops with its Repair Kit, keeps it standing while it holds a forward spot."
+        }
+      ],
+      "memorable": "A rolling barracks that crawls to the front, plants itself and starts turning out troops behind its own guns.",
+      "as_player": "Drive it to a covered forward spot and deploy. You guard the area while teammates buy back in beside it and fresh squads walk out. Pack up and pull back when anti-tank fire appears; on the road you cannot shoot, so take an escort.",
+      "sources": [
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Elephant entry with its Deploy mode and three upgrades, Captain Cutter's page and the Firebase's unit list.",
+          "supports": [
+            "tier",
+            "mobility",
+            "armament",
+            "abilities",
+            "modes",
+            "crew",
+            "strengths",
+            "countered_by",
+            "memorable",
+            "uncertain"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Firebase",
+          "title": "Firebase, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars table only; its Type and Description columns copy the in-game role line and rollover text.",
+          "supports": ["availability", "roles", "tier", "cost_band", "abilities", "modes"]
+        },
+        {
+          "url": "https://www.halopedia.org/M312_Elephant",
+          "title": "M312 Elephant, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "body",
+            "armament",
+            "abilities",
+            "modes",
+            "crew",
+            "mobility/notes",
+            "armour/notes",
+            "strengths",
+            "uncertain"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml",
+          "title": "objects.xml, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "supports": [
+            "class",
+            "mobility",
+            "body/size",
+            "armour",
+            "sensors",
+            "armament/0/mount",
+            "armament/1/delivery",
+            "countered_by",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/unsc_veh_elephant_01.tactics.xml",
+          "title": "unsc_veh_elephant_01.tactics, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "supports": ["armament/0", "counters", "uncertain"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/mode",
+          "note": "The manual says deploying brings the turrets into action, so the machine guns are coded for deploy mode. The data does not mark them that way: only the upgraded file's roof cannon sits on a mount named for lockdown (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/unsc_veh_elephant_02.tactics.xml, read, not cited), and the machine guns carry accuracy values for firing on the move. No page read says whether they shoot while driving. If they do, they become the primary weapon and the roles change."
+        },
+        {
+          "path": "armament/0/slot",
+          "note": "No weapon works in the base form, so there is no primary and the turrets are entered as secondary with the mode. The slot rule speaks of a mode adding a weapon beside a primary, and here there is none."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off-screen by the range rule: in the stock data the machine guns reach a little past the Elephant's own sight. The upgraded data file cuts their reach to under it."
+        },
+        {
+          "path": "armament/1",
+          "note": "Target list, reach, shot speed and damage type of the roof cannon rest on the upgraded unit's data: https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/unsc_veh_elephant_02.tactics.xml and the damage table https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml (both read, not cited). Its data damage type is one the damage map leaves out, so the autocannon family's default is used."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "The manual calls the upgrade light autocannons; Halopedia's M312 Elephant page identifies the roof weapon as an M247, which is a general purpose machine gun. The manual is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/primary",
+          "note": "No role line names a role (Halopedia gives Mobile Mini-Base), and the order then reaches the generalist step. Someone who reads the turrets as gunner-seat guns on a vehicle built to train troops would stop at the not-a-fighter step and give engineer."
+        },
+        {
+          "path": "mobility/base",
+          "note": "Of the pages read, only Halo Nation (https://halo.fandom.com/wiki/M312_Heavy_Recovery_Vehicle, read, not cited) says it runs on tracks. Its wording leaves open whether there are four in all or four on each side."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The data (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml, read, not cited) raises top speed by half with Twin Engine; Halopedia and Halo Nation put the gain at about a third.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/notes",
+          "note": "The data raises health by three quarters with Ceramic Armor (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml); Halopedia and Halo Nation put it at about a quarter. The title update's health buff is in https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/techs_update.xml (all read, not cited).",
+          "sources_disagree": true
+        },
+        {
+          "path": "crew",
+          "note": "Halopedia and Halo Nation (https://halo.fandom.com/wiki/M312_Heavy_Recovery_Vehicle, read, not cited; it also gives the lore crew, the turret positions and the track sets) call it an armoured personnel carrier, but the manual gives no seats, the data has no containment entry and no buildable unit in this game carries others, so no passenger seats are recorded."
+        },
+        {
+          "path": "body/plan",
+          "note": "Box-carrier is chosen for the enclosed hull with a troop bay and small turrets, although it carries nobody in skirmish."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned: the armour-piercing bonus comes from the damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml), the EMP weakness from the data's list of what EMP can touch and the manual's EMP rule, and hijacking from the Spartan boarding type the data gives it."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the machine guns' damage type, which the damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml, read, not cited) boosts against light soldiers and aircraft."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned. Halopedia's James Cutter gameplay page (https://www.halopedia.org/James_Cutter/Gameplay, read, not cited) has it sent to the enemy base to harass with infantry; the data marks it as something a Cyclops can repair."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b01",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "engineer",
+          "note": "The point of the unit is to be a barracks and spawn point at the front; its guns only guard that job."
+        },
+        {
+          "path": "body/plan",
+          "used": "box-carrier",
+          "note": "It is a mobile troop factory rather than a carrier; no body plan describes a vehicle that unfolds into a building."
+        }
+      ]
+    },
+    {
+      "id": "hw1.forge.cyclops",
+      "game": "hw1",
+      "faction": "forge",
+      "name": "Cyclops",
+      "lineage": "cyclops",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["support"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech level 1",
+        "basis": "Bought at the Firebase once the side has its first tech level. Only Sergeant Forge has it."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 125,
+        "basis": "About a quarter of a Scorpion tank's price."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the Marines' pace, half that of a Scorpion. The High-Torque Joint upgrade raises top speed by half again in the game data."
+      },
+      "body": {
+        "plan": "power-suit",
+        "size": "medium",
+        "notes": "A one-person exoskeleton first built for construction work, far bigger than a soldier: its collision circle is some two and a half times a Marine's, and Halo Nation gives it more than twice a person's height."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["flat-pool"],
+        "notes": "The soldier rule decided: a suit bigger than a soldier is medium, although step 1 would give light from the data's LightArmored type. As bought it has a little more health than a whole Marine squad. The Repair Kit and High-Torque upgrades each add some health."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game"
+      },
+      "armament": [
+        {
+          "name": "Torque gauntlets and pile driver",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "limited-arc",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Heavy punches and wrist-driver blows at touching distance. The data gives it a stronger jackhammer strike against buildings, and both bought upgrades raise its damage."
+        },
+        {
+          "name": "Repair Kit tools",
+          "slot": "acquired",
+          "family": "repair-tool",
+          "damage": "repair",
+          "mount": "limited-arc",
+          "delivery": "beam",
+          "range": "short",
+          "can_target": ["ground-vehicle", "structure"],
+          "affects": "allies",
+          "traits": [],
+          "condition": "After the Repair Kit upgrade is bought at the Firebase.",
+          "summary": "Manipulator arms and arm tools that mend the side's ground vehicles and buildings, or an ally's. It cannot heal soldiers or aircraft.",
+          "patterns": ["upgrade-in-field", "repair-allies"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One operator wears the suit."
+      },
+      "abilities": [
+        {
+          "name": "Throw",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Rips a chunk off a wrecked vehicle or a building, or grabs a beaten soldier, and flings it at one enemy. The throw reaches far past a rifle, lands several times as hard as a punch and also hurts whatever stands right beside the target. Then it has to recharge.",
+          "patterns": ["fire-power-shot"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "weapon:blades",
+          "why": "Made to tear down structures; the manual files it as the answer to buildings."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Very cheap for how hard it hits, so losing one costs little."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "Throw gives a brawler one hard hit at long reach, on an enemy it could not walk up to."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "With the Repair Kit it also keeps vehicles and buildings standing."
+        },
+        {
+          "ref": "immune:emp",
+          "why": "The data counts it among foot soldiers that EMP does not affect, unlike vehicles."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "range:melee",
+          "why": "Apart from its Throw special, which must recharge, it has to walk up to anything it wants to hurt, at no more than a Marine's pace, and its fists reach nothing in flight."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Its fists cannot reach the sky and a thrown chunk is at best one shot per recharge, so aircraft can strafe it almost freely."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Several squads at once are too many for it to punch through before it falls."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "Walks up to enemy buildings and breaks them apart quickly."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Marines alongside deal with the massed squads that would otherwise swarm it."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Warthogs screen it, and with the Repair Kit it patches up tanks and other ground vehicles in return."
+        }
+      ],
+      "memorable": "A cheap construction exosuit that strides up to an enemy base and takes it apart with its fists.",
+      "as_player": "Use cover and friends to reach a wall, then pound it flat. Fling a chunk of wreckage at a target you cannot reach, then wait for the throw to recharge. With the Repair Kit, drop back to mend the team's vehicles between pushes. Keep away from open ground when aircraft or several squads are about.",
+      "sources": [
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Cyclops entry with its upgrades and starting special attack, and Sergeant Forge's page.",
+          "supports": [
+            "faction",
+            "roles",
+            "tier",
+            "mobility",
+            "body",
+            "armament",
+            "abilities",
+            "strengths",
+            "counters",
+            "uncertain"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Firebase",
+          "title": "Firebase, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars table only; its Type and Description columns copy the in-game role line and rollover text.",
+          "supports": ["roles", "tier", "cost_band", "mobility/notes", "armament/1"]
+        },
+        {
+          "url": "https://www.halopedia.org/HRUNTING_Mark_III_(B)_Cyclops",
+          "title": "HRUNTING Mark III [B] Cyclops, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["availability", "body", "armament", "weaknesses", "countered_by", "counters", "uncertain"]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/HRUNTING_Mark_III_(B)_Exoskeleton",
+          "title": "HRUNTING Mark III [B] Exoskeleton, Halo Nation",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["body/size", "crew", "armament", "abilities", "countered_by", "combos", "uncertain"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml",
+          "title": "objects.xml, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "supports": ["mobility", "body/size", "armour", "sensors", "armament/0/mount", "abilities", "strengths"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "abilities/0",
+          "note": "Whether a throw can hit aircraft is disputed: Halo Nation says it can, while Halopedia's Cyclops page gives the unit melee attacks only and says it cannot attack aircraft. The manual names the special and what it throws, and Halopedia's John Forge gameplay page mentions it too (https://www.halopedia.org/John_Forge/Gameplay, read, not cited). Its reach, force and small blast come from https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/unsc_inf_cyclops_01.tactics.xml (read, not cited).",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "Medium rests on the recovery time in https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml (read, not cited), read as seconds. No other page gives the wait."
+        },
+        {
+          "path": "body/size",
+          "note": "No page read compares it with vehicles or names a size. Medium rests on the data's collision radius and Halo Nation's height."
+        },
+        {
+          "path": "armour/class",
+          "note": "Medium comes from the soldier rule, which overrides the armour map's light; it depends on the size being medium."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The data lets the torso turn only partway (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml); the strikes themselves are listed in https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/unsc_inf_cyclops_01.tactics.xml (read, not cited)."
+        },
+        {
+          "path": "armament/1/delivery",
+          "note": "No page says how the repair reaches its target. Beam and short are the repair tool family's defaults; a touching repair would read as melee."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Support rests only on the bought Repair Kit."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The upgrade's speed gain and the upgrades' health and damage gains are read from https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml (read, not cited)."
+        },
+        {
+          "path": "strengths",
+          "note": "The EMP immunity is reasoned: the data's object types leave the Cyclops out of what EMP affects, and the manual lets EMP disable only units other than infantry."
+        },
+        {
+          "path": "countered_by",
+          "note": "The aircraft gap is stated by Halopedia and the weakness to several squads by Halo Nation. Halo Nation adds that wreckage thrown with the special can hit air units, so for it the gap is only between throws."
+        },
+        {
+          "path": "combos",
+          "note": "Halo Nation advises backing it with Warthogs or Marines; the repair return is reasoned from the Repair Kit."
+        },
+        {
+          "path": "lineage",
+          "note": "Halo Wars 2 has a Cyclops too (https://www.halopedia.org/HRUNTING_Mark_III_(S)_Cyclops, read, not cited), but there it is a gun-armed anti-vehicle unit, so the jobs differ."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b01",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "assault",
+          "wanted": "siege",
+          "note": "It exists to wreck structures, but siege needs a lobbed or dropped weapon or long reach. Its only weapon that harms strikes at touching distance, and the long-reaching Throw is a button, not a weapon."
+        }
+      ]
+    }
+  ]
+}

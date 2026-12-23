@@ -1,0 +1,223 @@
+{
+  "file_written": "data/units/pa.json",
+  "units": ["pa.shared.bluehawk", "pa.shared.gil-e"],
+  "validator_result": "OK (no errors; no ATYPICAL lines for either unit)",
+  "copy_check_result": "exit 0: 9 cited pages checked from cache, none unchecked, no shared runs",
+  "hesitations": [
+    {
+      "unit": "pa.shared.bluehawk",
+      "path": "roles/primary",
+      "chosen": "assault (generalist step)",
+      "alternatives": ["siege"],
+      "reason": "Closest call. The ground weapon's target priority list (PA Lobby unit page, Weapon 1) puts defence structures first, then commanders, then mobile units; other buildings are not listed ahead of units. Siege's coding rule asks that sources show structures as first or only target. I read defences-only priority plus the developers' skirmisher wording (16 March 2026 post) as not 'built mainly to destroy structures'. A checker who takes the priority list literally gets siege."
+    },
+    {
+      "unit": "pa.shared.bluehawk",
+      "path": "roles/secondary",
+      "chosen": "empty",
+      "alternatives": ["anti-armour", "siege"],
+      "reason": "The 26 June 2025 post says it had long served as a counter to vehicles and orbit, but as past use it wants to move away from; the batch note says that names no role. Siege fails for the same reason as at primary."
+    },
+    {
+      "unit": "pa.shared.bluehawk",
+      "path": "armament",
+      "chosen": "one guided-missiles entry covering both launchers",
+      "alternatives": ["two entries, the orbital one with an empty can_target"],
+      "reason": "Weapon entries rule 2 merges same-family guns of one seat on the same attack order. The task speaks of two launchers, and the batch note's Target layers line mentions a weapon that reaches only orbit and lists no kind, which could suggest a separate entry. Rule 2 was followed; the orbital launcher is described in the summary."
+    },
+    {
+      "unit": "pa.shared.bluehawk",
+      "path": "armament/0/damage",
+      "chosen": "armour-piercing (family default)",
+      "alternatives": ["explosive"],
+      "reason": "Both ammo blueprints set splash radius zero, so no area blast; no anti-tank label either, so the default applies."
+    },
+    {
+      "unit": "pa.shared.bluehawk",
+      "path": "armament/0/mount",
+      "chosen": "free-aim",
+      "alternatives": ["body-aim"],
+      "reason": "Proposal. The tool blueprint gives no turret turn (yaw range zero) but an all-round firing arc, so it is a fixed launcher that can still fire any way. Launcher-rack also does not allow body-aim."
+    },
+    {
+      "unit": "pa.shared.bluehawk",
+      "path": "armament/0/traits",
+      "chosen": "none",
+      "alternatives": ["shield-breaker"],
+      "reason": "The ammo ignores shields, but the trait is defined as bonus damage to shields, and the batch note says the flag belongs to a test system that no unit uses."
+    },
+    {
+      "unit": "pa.shared.bluehawk",
+      "path": "body/plan",
+      "chosen": "launcher-rack",
+      "alternatives": ["chicken-walker", "humanoid-mech"],
+      "reason": "Judged from the wiki page's screenshot (two legs, big box launcher on top, no arms). The body tie-break for launcher-rack is written about vehicles; no tie-break sets it against chicken-walker."
+    },
+    {
+      "unit": "pa.shared.bluehawk",
+      "path": "body/size",
+      "chosen": "medium",
+      "alternatives": ["small", "large"],
+      "reason": "No footprint example covers PA bots. Blueprint footprint radius is between the Dox's and the Leveler's (clearly smaller than the tank), but its mesh bounds are about as wide and deep as the Leveler's, which would point to large. Size also decides class (walker, not drone) and armour class."
+    },
+    {
+      "unit": "pa.shared.bluehawk",
+      "path": "armour/class",
+      "chosen": "medium (light walker bigger than a soldier)",
+      "alternatives": ["light"],
+      "reason": "Armour-class step 4; depends on the size call. Same for the Gil-E."
+    },
+    {
+      "unit": "pa.shared.bluehawk",
+      "path": "counters",
+      "chosen": "target:structure and class:vehicle, both reasoned",
+      "alternatives": ["empty apart from structures", "armour-class:heavy instead of class:vehicle"],
+      "reason": "No current source names a unit or kind it beats; the structure entry rests on target priorities and the vehicle entry on reach and speed figures plus the historical developer remark."
+    },
+    {
+      "unit": "pa.shared.bluehawk",
+      "path": "countered_by",
+      "chosen": "class:aircraft, armour-model:interceptor, unit:pa.shared.gil-e, cost:<=low",
+      "alternatives": ["weapon:sniper for the Gil-E", "drop the cheap-crowd entry"],
+      "reason": "armour-model:interceptor is wider than the facts (other PA interceptors stop other things). The June 2025 post's statement that Gil-Es fully countered it predates its health increase, so only the anti-missile list is relied on."
+    },
+    {
+      "unit": "pa.shared.bluehawk",
+      "path": "strengths",
+      "chosen": "damage:armour-piercing for hard hits; armour-class:medium for its health",
+      "alternatives": ["drop either"],
+      "reason": "Neither link says exactly 'heavy damage' or 'much health'; the nearest typed link was used."
+    },
+    {
+      "unit": "pa.shared.gil-e",
+      "path": "armament/0/can_target",
+      "chosen": "infantry, ground-vehicle, low-air, high-air, naval (no structure)",
+      "alternatives": ["add structure and record 'weapon-families:sniper allowed.target-types structure' as atypical"],
+      "reason": "The batch note says the land layer gives structures only where the family allows them, and sniper does not. But the tool blueprint's priority list includes non-wall structures, so the game does fire it at buildings. A checker may well add structure."
+    },
+    {
+      "unit": "pa.shared.gil-e",
+      "path": "roles/secondary",
+      "chosen": "scout",
+      "alternatives": ["empty", "anti-air"],
+      "reason": "Long sight meets scout at step 4, though nothing official calls it a spotter. The developers name it among the answers to the Hornet, which names a unit and not a kind, so no anti-air."
+    },
+    {
+      "unit": "pa.shared.gil-e",
+      "path": "armament/0/range",
+      "chosen": "long",
+      "alternatives": ["off-screen"],
+      "reason": "Reach equals its own vision figure exactly; off-screen needs it to reach past. Clear rule, razor-thin case."
+    },
+    {
+      "unit": "pa.shared.gil-e",
+      "path": "armament/0/mount",
+      "chosen": "free-aim",
+      "alternatives": ["slow-turret"],
+      "reason": "Proposal. The weapon turns all the way round but slowly; slow-turret is for large or huge units, and it was coded medium."
+    },
+    {
+      "unit": "pa.shared.gil-e",
+      "path": "body/plan",
+      "chosen": "chicken-walker",
+      "alternatives": ["humanoid-mech"],
+      "reason": "From a wiki screenshot: backward-bending legs, a torso with a long rifle on one side."
+    },
+    {
+      "unit": "pa.shared.gil-e",
+      "path": "mobility/base",
+      "chosen": "legs-biped",
+      "alternatives": ["legs-multi"],
+      "reason": "No page read states the leg count; taken from the screenshot Gil-E Sniper.jpg on the wiki, which no cited page embeds (named in uncertain)."
+    },
+    {
+      "unit": "pa.shared.gil-e",
+      "path": "countered_by",
+      "chosen": "speed:>=fast and cost:<=low, both reasoned",
+      "alternatives": ["class:vehicle"],
+      "reason": "No source names what beats it today."
+    },
+    {
+      "unit": "pa.shared.gil-e",
+      "path": "counters",
+      "chosen": "class:aircraft + unit:pa.shared.hornet, weapon:guided-missiles + unit:pa.shared.bluehawk",
+      "alternatives": ["role:siege for the Hornet", "target:structure for Catapults"],
+      "reason": "Matchup rule 1 leaves open which part of the Hornet decides it (flying, its missiles, or its bomber job)."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "pa.shared.bluehawk",
+      "path": "armament/0/can_target",
+      "used": "ground kinds and naval",
+      "wanted": "orbital target kind",
+      "note": "The second launcher reaches only orbit."
+    },
+    {
+      "unit": "pa.shared.bluehawk",
+      "path": "roles/primary",
+      "used": "assault",
+      "wanted": "long-range skirmisher",
+      "note": "Assault's description is short-to-medium brawling."
+    },
+    {
+      "unit": "pa.shared.gil-e",
+      "path": "armour/models/0",
+      "used": "interceptor",
+      "wanted": "anti-missile cover for allies",
+      "note": "The beam also protects teammates within reach."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "siege by target priority",
+      "note": "Does a game-data priority list that puts only defence structures (and commanders) first count as sources naming structures as first target? Affects any PA missile unit with such a list."
+    },
+    {
+      "topic": "sniper and structures",
+      "note": "The batch note's land-layer reading keeps buildings off a sniper weapon, while the same blueprint's priority list names buildings and the Generals and Iron Harvest snipers in data/units are recorded with structure as atypical."
+    },
+    {
+      "topic": "PA bot size",
+      "note": "The game has no foot soldiers in the registry's sense, yet the Dox is its basic infantry. A batch-wide ruling on advanced bots (medium or small or large) would keep PA agents consistent; it decides class, armour class and body plan."
+    },
+    {
+      "topic": "merged launcher reaching a missing target kind",
+      "note": "Whether a longer reach against orbit counts as the longest reach for the range band. Here both reaches give off-screen, so nothing changed."
+    },
+    {
+      "topic": "batch note out of date",
+      "note": "games-r4.md, Orbital units and planets, still speaks of two Bluehawk launchers reaching orbit; after 15 November 2026 only one does."
+    }
+  ],
+  "new_mechanics": [],
+  "pages_read_not_cited": [
+    "https://palobby.com/units/json/bot_tactical_missile?version=titans",
+    "https://palobby.com/units/json/bot_sniper?version=titans",
+    "https://palobby.com/units/json/bot_tactical_missile_tool_weapon?version=titans",
+    "https://palobby.com/units/json/bot_tactical_missile_tool_orbital?version=titans",
+    "https://palobby.com/units/json/bot_tactical_missile_ammo_orbital?version=titans",
+    "https://palobby.com/units/json/bot_tactical_missile_antidrop_ammo?version=titans",
+    "https://palobby.com/units/json/bot_sniper_tool_weapon?version=titans",
+    "https://palobby.com/units/json/bot_sniper_beam_ammo?version=titans",
+    "https://palobby.com/units/json/base_bot?version=titans",
+    "https://palobby.com/units/json/base_vehicle?version=titans",
+    "https://palobby.com/units/json/base_missile_tactical?version=titans",
+    "https://palobby.com/units/json/base_missile_tactical_turret?version=titans",
+    "https://palobby.com/units/json/base_shell?version=titans",
+    "https://palobby.com/units/json/assault_bot?version=titans",
+    "https://palobby.com/units/json/tank_laser_adv?version=titans",
+    "https://palobby.com/units/json/tank_light_laser?version=titans",
+    "https://palobby.com/units/json/bot_bomb?version=titans",
+    "https://palobby.com/units/table/vehicles?version=titans",
+    "https://planetaryannihilation.fandom.com/wiki/Units",
+    "https://en.wikipedia.org/wiki/Planetary_Annihilation",
+    "https://store.steampowered.com/app/386070/Planetary_Annihilation_TITANS/",
+    "Planetary Annihilation Wiki picture file Gil-E Sniper.jpg (viewed, then deleted)"
+  ],
+  "source_problems": "PA Lobby still lists the Bluehawk's removed third launcher, and its total damage figure still includes it. The Fandom wiki's Bluehawk figures (health, price, reach) are from an old build. No wiki or database page describes the Gil-E beyond PA Lobby and an old unit-list row. The Unit Cannon page was not opened: the third launcher is left off, and its tool blueprint already shows it aimed only at Unit Cannon deployments.",
+  "tool_problems": [
+    "curl to the Wikimedia Commons API: asked for a file search for a Gil-E picture; it refused with a rate-limit notice.",
+    "curl to upload.wikimedia.org: asked for the Wikipedia Bluehawk screenshot; it returned an HTML page instead of the image (not needed, the wiki's picture was used)."
+  ]
+}
