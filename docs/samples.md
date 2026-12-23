@@ -335,7 +335,7 @@ Contents: [Terror Drone](#ra3-soviet-terror-drone) · [Hammer Tank](#ra3-soviet-
 - Abandon the host: hold X to bail out and deny the kill (in the RTS originals, owners even destroyed their own infested vehicle to stop a chain jump).
 - Spread vehicles out so a chain jump or contagion can't spread through a group.
 
-**Source units in the database:** Terror Drone
+**Source units in the database:** Terror Drone, Viper
 
 **Other examples found (to be entered as source units during the research run)**
 
