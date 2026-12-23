@@ -101,12 +101,18 @@ describe('sync-patterns', () => {
 
   it('leaves a pattern that no unit links as it is', () => {
     const dir = syncedCopy()
-    const linked = id => load(dir, UNITS).units.filter(u => linkedPatterns(u).has(id))
-    edit(dir, UNITS, d => {
-      for (const u of d.units) {
-        for (const x of [...(u.abilities || []), ...(u.armament || [])]) if (x.patterns) x.patterns = x.patterns.filter(p => p !== 'infest-vehicle')
-      }
-    })
+    // Units of more than one game may link the pattern, so every unit file is searched.
+    const files = fs.readdirSync(path.join(dir, 'data/units')).filter(f => f.endsWith('.json')).map(f => `data/units/${f}`)
+    const linked = id => files.flatMap(f => load(dir, f).units).filter(u => linkedPatterns(u).has(id))
+    assert.ok(linked('infest-vehicle').length > 0)
+    for (const f of files) {
+      if (!load(dir, f).units.some(u => linkedPatterns(u).has('infest-vehicle'))) continue
+      edit(dir, f, d => {
+        for (const u of d.units) {
+          for (const x of [...(u.abilities || []), ...(u.armament || [])]) if (x.patterns) x.patterns = x.patterns.filter(p => p !== 'infest-vehicle')
+        }
+      })
+    }
     assert.deepEqual(linked('infest-vehicle'), [])
     const before = text(dir, PATTERN('infest-vehicle'))
     const result = syncPatterns(dir)
