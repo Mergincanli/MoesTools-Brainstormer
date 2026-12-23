@@ -17,8 +17,8 @@
   "also_in": ["support"],
   "summary": "A unit made of several bodies, its own squad or a crew of AI followers tied to it, gets lost bodies back in the field without being bought again. In the squad form each lost member is replaced one at a time, for a price and a short wait, near a friendly base, a held point or a teammate's vehicle that doubles as a reinforcement point; a squad with nobody left can't be topped up, so players pull a hurt squad back to save the last member and everything it has earned. In the follower form, separate AI followers (workers or escorts) come back by themselves at their master after a delay, free and up to a cap, until the master dies. Either way, damage that neither wipes the group nor removes its source is only temporary.",
   "counterplay": [
-    "Wipe the whole group: a squad with no survivors can't be topped up, so chase down the last members before they reach a source.",
-    "Take away the source: destroy the reinforcing vehicle or point, push the squad away from it, or block call-ins.",
+    "Killing a few only buys time, so finish the whole group or destroy what keeps refilling it.",
+    "Strike while the group is short of members: each replacement takes a while to arrive.",
     "Punish the refill: new members arrive one at a time and cost money, so push while the squad is still rebuilding.",
     "Against respawning followers, go for the master: killing followers only buys a delay, and the master's death ends the stream.",
     "Strike in the gap right after the followers fall and before they return, when the unit is at its weakest.",
@@ -164,21 +164,21 @@
   "player_translation": {
     "summary": "A player who leads a small group, a squad of AI soldiers or a crew of AI followers tied to their unit, and keeps it at strength in the field. Lost members come back near a friendly source or at the unit itself, so the enemy must wipe the group or kill its source to make the damage count.",
     "as_user": [
-      "You buy a squad: you play its leader, and three or four AI followers move with you and shoot at what you shoot, so your firepower and staying power grow with every member you keep alive.",
-      "Losses weaken you without killing you: inside the ring of a friendly source (the spawn, a held point or a teammate's transport) hold Q to bring back one lost follower. Each costs a little money and a few seconds, and the new member runs in from the source.",
+      "When you buy a squad, you play its leader: AI followers move with you and shoot at what you shoot, so each one you keep alive adds firepower and staying power.",
+      "Press the key to keep squads topped up at the front: lost members come back at a friendly source, such as a forward post.",
       "When the squad is nearly gone the smart play is to pull back: while anyone lives, rebuilding is cheaper than a new purchase and you keep any ranks.",
-      "With the respawning-followers variant there is no key: your followers come back at you one by one, free, after a delay, so your job is to stay alive and guard them while they work or fight."
+      "There is no key for the refill: lost squad members or followers come back after a wait, so your job is to stay alive."
     ],
     "as_target": [
-      "Damage on a squad only sticks if you finish it: the nameplate shows how many members are left, so you know when a last push will wipe it.",
-      "A refilling squad is weakest while new members trickle in; hit it then, or catch it on the walk back to its source.",
+      "Lost squad members and followers come back after a wait, so press your attack while the numbers are still down.",
+      "A refilling group is weakest while new members trickle in, so hit it then.",
       "Find and kill the source: a transport or point that feeds squads shows a reinforcement ring.",
       "Against followers, aim at the master; their respawn timers show how long you have before they return."
     ],
     "teammates": [
-      "A teammate's transport or vehicle becomes a mobile reinforcement point, so squads stay with it and infantry and vehicles push together.",
-      "Allies can top up at each other's sources, which makes running a reinforcing vehicle a support job in its own right.",
+      "Guard what feeds the refill, so lost members keep coming back and the push does not stall.",
       "Healers restore health while reinforcement restores bodies, so the two work together.",
+      "Allies can top up at each other's sources, which makes running a reinforcing vehicle a support job in its own right.",
       "On the enemy side, splash and area-damage picks become the answer to bunched squads."
     ],
     "controls": [
@@ -188,7 +188,7 @@
       "Middle mouse, the universal ping, on a transport: 'need reinforcement'."
     ],
     "feedback": [
-      "A squad strip in the HUD with a pip per follower that empties when one dies and refills with a timer or a price.",
+      "Each replacement visibly arrives, so both teams can see the numbers climb back.",
       "Reinforcement sources show a team-coloured ring when a squad that can refill is near, and a runner or a drop shows the new member arriving.",
       "The nameplate shows the squad's size (such as 4/5) to everyone, so enemies can read how close it is to being wiped.",
       "Respawning followers: a countdown icon over the master for each follower on its way back."
@@ -244,7 +244,7 @@
     {
       "id": "field-reinforce",
       "name": "Reinforce anywhere",
-      "summary": "Members can be replaced anywhere, but each one takes longer or costs more and arrives from above or from the map edge.",
+      "summary": "Replace lost squad members anywhere; each one costs extra time or money and arrives from above or the map edge.",
       "min_spice": 2,
       "seen_in": "Dawn of War II's global drop-pod reinforcement, named on the Razorback strategy page",
       "overrides": {
@@ -252,7 +252,7 @@
         "adds_weaknesses": [
           {
             "ref": "crew:squad",
-            "why": "Each replacement costs more or takes longer than at a friendly point, and a squad wiped out entirely is gone with everything it earned."
+            "why": "Each replacement is costly or slow, and a squad wiped out entirely is gone with everything it earned."
           }
         ]
       }
@@ -260,7 +260,7 @@
     {
       "id": "mobile-source",
       "name": "Be the reinforcement point",
-      "summary": "A vehicle that doubles as a reinforcement point: squads near it, teammates' included, top up their losses without walking back, and it may carry them as well.",
+      "summary": "Works as a reinforcement point, so squads near it, teammates' included, top up their losses without walking back.",
       "min_spice": 2,
       "seen_in": "Company of Heroes M3 Halftrack; Dawn of War II Razorback, which allies can also use",
       "overrides": {
@@ -279,7 +279,7 @@
         "adds_weaknesses": [
           {
             "ref": "pattern:reinforce-squad",
-            "why": "It has to stay near the infantry it feeds, which puts a support vehicle close to the front."
+            "why": "It has to stay near the infantry it feeds, which puts it close to the front."
           }
         ],
         "countered_by": [
@@ -323,7 +323,7 @@
     {
       "id": "respawning-followers",
       "name": "Respawning followers",
-      "summary": "The bodies are separate AI followers tied to the unit, a work crew or an escort, rather than its own members: each one lost comes back at the unit by itself after a delay, free, up to a cap, and the whole crew ends when the unit dies.",
+      "summary": "AI followers come with it, and each one lost comes back by itself after a delay, free, up to a cap. They are workers or an escort, and the whole crew ends when it dies.",
       "min_spice": 2,
       "seen_in": "Red Alert 2: Yuri's Revenge Slave Miner (worker slaves); Diablo III Command Skeletons; Risk of Rain 2 Empathy Cores",
       "overrides": {
@@ -357,7 +357,7 @@
     {
       "id": "turncoat-followers",
       "name": "Turncoat followers",
-      "summary": "As respawning followers, but when the master dies its followers switch to the killer's side for the rest of their lives, so killing it pays twice; they can no longer do their old job.",
+      "summary": "When it dies, its AI followers join the killer for good and drop their old job, so killing it pays twice. Until then, lost ones come back by themselves, free, after a delay, up to a cap.",
       "min_spice": 4,
       "seen_in": "Red Alert 2: Yuri's Revenge Slave Miner, whose freed slaves join whoever destroyed it",
       "overrides": {

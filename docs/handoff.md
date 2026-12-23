@@ -5,7 +5,7 @@ Written on 10 November 2026, when the project moved from the session that ran it
 ## TL;DR
 
 - **The project:** Unit Forge, a tool for Mustafa that turns a researched database of real RTS and shooter units into original unit concepts for his game, Shamble Frontlines. The brief is [docs/brief.md](brief.md) and the plan is [docs/proposal.md](proposal.md).
-- **Where it stands (22 December 2026):** the first generator, the plan's step 3b, is finished: it rolls complete concept cards by the approved rule sheet ([docs/generator-rules.md](generator-rules.md)), a separate checker judges them, two review passes are done and their fixes are in, and a page of sample cards exists ([docs/cards.md](cards.md)). Pull request #10 brings it to `main`, with Mustafa's approval of 22 December 2026. **Nothing is running, and nothing starts without his word.** The next step in the plan is batch R4. Batch R4 is parked after its prep: the record is in [research/r4/prep/](../research/r4/prep/README.md), and R4 starts only when he says so.
+- **Where it stands (22 December 2026):** the first generator, the plan's step 3b, is finished: it rolls complete concept cards by the approved rule sheet ([docs/generator-rules.md](generator-rules.md)), a separate checker judges them, two review passes are done and their fixes are in, and a page of sample cards exists ([docs/cards.md](cards.md)). Pull request #10 brought it to `main`, with Mustafa's approval of 22 December 2026. After that the pattern lines were reworded, so that they read right on a card about one unit (pull request #11, from the same branch, `claude/project-thread-8av437`). **Nothing is running, and nothing starts without his word.** The next step in the plan is batch R4. Batch R4 is parked after its prep: the record is in [research/r4/prep/](../research/r4/prep/README.md), and R4 starts only when he says so.
 - **Batch R3** (Command & Conquer: Generals with Zero Hour, Tempest Rising, Iron Harvest), in plan step 3, the research run, is done.
   - All 27 R3 units are coded, checked and in `data/units/` (commit 6c817f1).
   - The merge pass, the patterns, the checker, the rule problems, the report, the final review and the claims check followed on 10 and 11 November (section 3). The report is [research/r3/README.md](../research/r3/README.md).
@@ -141,7 +141,7 @@ CI runs four check jobs on every push; it was green on each head it has finished
 6. **R4:** not until he says so.
 7. **The games registry's `status`:** the six games of R1 and R3 say `done`, and the schema describes the field. He approved that wording change in `schemas/`.
 8. **Liquipedia:** before any fill, a report on how it will be read within its terms (section 3, "What is left").
-9. **Models for the agents:** the session itself may run on the most capable model. Every work agent runs on the family below it, at the highest effort. Set the model on every agent call, so that no agent takes the session's model. Model names are not written in files: if in doubt, ask him.
+9. **Models for the agents** (replaced on 22 December 2026, below): the session itself may run on the most capable model. Every work agent runs on the family below it, at the highest effort. Set the model on every agent call, so that no agent takes the session's model. Model names are not written in files: if in doubt, ask him.
 
 **Decided late on 11 November and on 12 November 2026:**
 
@@ -171,6 +171,13 @@ CI runs four check jobs on every push; it was green on each head it has finished
 4. **DV:** A, approved with the line as written.
 5. **TEXT-FIT:** A, all three fixes for card texts that do not fit their card (rule T-c), with the schema line as worded in the proposal.
 6. **The merge of pull request #10** to `main`, after the checks, the reviews and the report.
+
+**Decided late on 22 December 2026** (his answers to the questions on the status page):
+
+1. **The sample cards:** "look for solutions and fix the text problems". Done: 988 pattern lines reworded (rule sheet, section 18; [research/generator/log.md](../research/generator/log.md)).
+2. **Already in pull request #10 as he now says it:** main-gun signatures (yes), all the pairs of twin patterns blocked, single variants in that list (approved), and real unit names covered by the data stamp ("sure").
+3. **Real names on hover:** a card may show its real units and examples as a layer that appears only when you hover over it. Read as a wish for the app, step 6 (plan, section 2.4). It fits the rule that real names never stand in a card's text: the app shows them beside the card, never in it, and leaves them out of every export. The data is there: a card keeps the ids of its real units in `inspiration.source_units`, and many pattern lines end with their real example in a bracket that the generator leaves out.
+4. **The agents from now on:** two model families, the strong one at extra-high effort and the smaller one at high and extra-high effort, and about 50% more agents than usual. This replaces item 9 of 11 November. How to split the work: runbook, "Where things are". His rule of at most two workflows at once stands. The token estimate for R4 was made for the old setup: give him a new one before R4 starts.
 
 **Still open:**
 

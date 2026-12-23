@@ -11,8 +11,8 @@
   "also_in": ["conversion"],
   "summary": "The unit reaches an enemy building, turret or device and works on it in contact or from inside instead of destroying it. Depending on the version it takes the structure over for its own team, switches one of its functions off for a while (power, production, spawning, a countdown), robs it (money, the enemy's view, word of what they are building) or clamps on a device that shuts it down and slowly wrecks it. The work needs contact or a short reach and takes time; the RTS originals often use the unit up, and big or healthy structures may need damaging first. Defenders answer by guarding, detecting or killing the capturer, removing its device and taking the structure back. A neutral control point is a game-mode rule, and taking a neutral building is not this pattern: it needs an enemy one.",
   "counterplay": [
-    "Guard the structures that matter: anti-infantry fire, mines or a turret covering the way in, since capturers are usually fragile and often unarmed.",
-    "Bring detection: many capturers rely on stealth or a disguise to get close.",
+    "Guard the structures that matter: cover the way in with fire, mines or a turret, since it has to get close to work.",
+    "Answer the alarm at once: kill or shove away the capturer, and knock off any device it left behind.",
     "Interrupt the work: a hack or capture takes time and stops if the capturer dies or is pushed out of reach.",
     "Knock planted devices off: an engineer or repair tool removes a sapper before it wrecks the structure.",
     "Take it back: a captured structure can be recaptured or destroyed, and a sabotage wears off after a while.",
@@ -184,20 +184,20 @@
     "summary": "An infiltrator's objective tool: get next to, or inside, an enemy turret, spawn beacon or base structure and hold to turn it, switch it off or rob it. It lets sneaky players win without winning gunfights, and gives defenders a reason to guard, check and repair.",
     "as_user": [
       "Pick a target: a turret or device an enemy player placed, a deployed spawn beacon, or one of the team structures the map provides (a generator, a supply depot, a terminal).",
-      "Hold Q at touching distance and a progress ring fills over the structure; you can't fire while you work and must stay close, so the approach and those few seconds are the risk.",
+      "The risk is the approach: you have to get close to the structure and finish the job before the defenders stop you.",
       "What finishing does depends on the variant: take-over turns the structure to your team at its current health; switch-off stops one function for a fixed time (a turret stops firing, a beacon stops spawning, a depot stops paying); spy-inside shares what it sees or builds with your team.",
       "Unlike the RTS original you are not used up: you walk away from the finished job and can do it again elsewhere.",
       "With the break-then-take variant a healthy structure only takes damage from you; teammates must bring it low first."
     ],
     "as_target": [
-      "You get a clear alarm: a 'structure under attack' message with a direction marker, a progress ring over the structure and a sound from it, so you have the length of the hack to respond.",
+      "You get a clear alarm: a 'structure under attack' message with a direction marker and a sound from the structure, so respond at once.",
       "You stop it by killing or shoving the capturer out of reach, by hitting the structure with a repair tool (which drains the progress), or by knocking a planted device off.",
       "After a take-over your old turret shoots at you; retake it with your own capturer or destroy it.",
       "A switch-off shows a countdown on the structure, so you know when it comes back."
     ],
     "teammates": [
-      "Attackers escort or distract while the capturer works; a disguised or cloaked capturer reaches the target on its own.",
-      "Turning an enemy turret flips a fortified position in one move, so it is a natural opener for a push.",
+      "Attackers escort or distract while the capturer works.",
+      "A finished job gives the team an edge, so it makes a natural opener for a push.",
       "Spying inside a structure, or turning a spawn beacon off, tells the whole team where and when the enemy will gather.",
       "Defenders keep a repair class near key structures: repairing in time blocks damage-first captures and clears devices."
     ],
@@ -209,7 +209,7 @@
       "The pattern uses one counted key (Q), within any tier's budget."
     ],
     "feedback": [
-      "A progress ring over the structure, coloured by the capturing team and visible to both teams from above.",
+      "A marker over the structure, coloured by the capturing team and visible to both teams from above.",
       "An alarm and minimap ping for the owners, and a distinct sound loop at the structure while it is worked on.",
       "A captured structure changes colour and flag at once, with a short 'captured' banner for both teams.",
       "A switched-off structure sparks or goes dark and shows a countdown until it recovers.",
@@ -331,7 +331,7 @@
     {
       "id": "hack-from-range",
       "name": "Hack from range",
-      "summary": "Works from a short distance, so you can stay behind cover or outside a fence, but starting the hack gives your position away.",
+      "summary": "Hacks an enemy structure from a short way off, from cover or past a fence. Starting the hack gives your position away.",
       "min_spice": 3,
       "seen_in": "Generals Black Lotus",
       "overrides": {
@@ -378,7 +378,7 @@
     "adds_strengths": [
       {
         "ref": "pattern:capture-structure",
-        "why": "Turns enemy turrets and structures to its own side, switches them off, robs them or spies through them, without having to destroy them."
+        "why": "Hurts the enemy through their own turrets and structures, without having to shoot them down."
       }
     ],
     "adds_weaknesses": [
@@ -390,17 +390,17 @@
     "counters": [
       {
         "ref": "pattern:deploy-turret",
-        "why": "Enemy turrets and devices can be turned or switched off instead of destroyed."
+        "why": "Enemy turrets and devices are its targets: it can get at them up close without having to shoot them down."
       },
       {
         "ref": "pattern:host-spawn-point",
-        "why": "A deployed spawn point can be switched off or taken, cutting the enemy's way back to the front."
+        "why": "A deployed spawn point is a prize for it: getting at one can spoil the enemy's way back to the front."
       }
     ],
     "countered_by": [
       {
         "ref": "weapon:machine-gun",
-        "why": "Sustained fire around the structure kills the fragile capturer while it works."
+        "why": "Sustained fire around the structure can kill the capturer while it works."
       },
       {
         "ref": "pattern:lay-mines",

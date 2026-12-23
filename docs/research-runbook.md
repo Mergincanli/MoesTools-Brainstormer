@@ -50,7 +50,11 @@ Commands, all run from the repository root:
 - `npm run sync-patterns`: run at merge time, then `npm run docs`.
 
 **Keep the count of agents to what the phase needs.**
-- At most 10 agents per workflow (CPU limits allow 2 at a time in each).
+- At most 15 agents per workflow (CPU limits allow 2 at a time in each). It was 10 until 22 December 2026, when Mustafa asked for about 50% more agents than usual.
+- **Use two model families** (Mustafa, 22 December 2026): the strong one at extra-high effort, and the smaller one at high and extra-high effort. Set the model and the effort on every agent call. The names are not written in files: they are in the project's memory, and otherwise ask him.
+  - A starting split: the smaller family does the wide first pass (reading many pages or lines, coding, proposing changes); the strong family judges it, settles conflicts and takes the hard units. So a checker is always from the other family than the writer.
+  - It was tried on the pattern lines on 22 December 2026: of 940 changes by the smaller family, the strong family took 769, improved 166 and rejected 5.
+  - Spend the extra agents where a second look finds faults: checkers and skeptics first.
 - At most two workflows at once. While the usage limit sets the pace, more agents at once do not finish the batch sooner: they only cut off more agents part way when the limit hits.
 - Do not change the model or the effort in the middle of a run (Mustafa, 11 November 2026). Set both before the launch, and let a running workflow finish.
 - Each workflow's agents own only their files: their own workspace, or the files the prompt names.
@@ -165,6 +169,7 @@ Keep both codings, the agreement report and the hesitations in `research/r<N>/op
 - Collect every mechanic the batch's agents reported with no registry id, and remove duplicates across the batch.
 - Each one gets a registry entry and a proposed pattern file (`data/patterns/<id>.json`, per `schemas/pattern.schema.json`). Do the same for registered ids that the batch's units link and that have no file yet.
 - Use `patterns.js`: a writer, then a skeptic, then the writer applies the confirmed corrections.
+- **Write each line for a card about one unit.** Summaries, matchup reasons, counterplay and player-translation lines are printed on cards as they stand. The rules are in section 18 of [generator-rules.md](generator-rules.md), "Settled when the pattern lines were reworded": true for every variant, nothing about the rest of the unit, real names only in one bracket at the end. Give the writer and the skeptic that part to read.
 - Link the units to the new ids, replacing the fit notes that asked for them. Run `npm run sync-patterns`, then `npm run docs`.
 - When `sync-patterns` changes the `source_units` of a pattern file whose review status is `checked` (here or in the merge pass), take `source_units` and every `source_units/N` out of its `review.checked_paths`, and say in `review.notes` which units the checker saw and which ones the batch added.
 

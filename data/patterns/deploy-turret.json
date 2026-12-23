@@ -35,7 +35,7 @@
   "summary": "The unit sets down a fixed machine, such as a gun turret, a bunker gun or a sentry, that holds that spot and works on its own: it picks targets in its reach and shoots them while its owner moves on or fights elsewhere. The machine is plainly visible and has its own health, so enemies can outrange it, blow it up, flank a fixed firing arc, or disable or take it over with special tools. The owner can usually repair, rearm or upgrade it, and sometimes pick it up or call it back. In shooters each owner keeps only one or a few out at a time; RTS versions are mostly held back by what they cost instead. A support variant heals, repairs or resupplies nearby allies instead of fighting.",
   "counterplay": [
     "Outrange it: a turret can't move or chase, so artillery, snipers and long-range guns kill it from outside its reach (Supreme Commander point defences fall to artillery that outranges them).",
-    "Use splash and explosives: rockets, grenades and shelling break turrets fast, and a cluster of turrets or of players around a support station takes splash together.",
+    "Use splash and explosives: rockets, grenades and shelling break turrets fast, and anything bunched around one takes the splash too.",
     "Flank the firing arc: emplacements that face one way (Company of Heroes machine-gun nests, Dawn of War II Tarantulas, the Battlefield 2142 sentry) can't cover their sides or rear.",
     "Disable or steal it: EMP grenades switch PlanetSide 2 and Battlefield 2142 sentries off for a moment, a Team Fortress 2 Spy's sapper shuts a sentry down, and a PlanetSide 2 Infiltrator can hack one to fight for his side.",
     "Fool it: a fighting turret fires at whatever comes first, so a decoy, a drone or a tough unit can soak its fire while the team moves past or kills it (PlanetSide 2 decoy grenades throw off the Spitfire's aim).",
@@ -306,21 +306,21 @@
   "player_translation": {
     "summary": "A builder-type unit (an engineer, a combat walker, a hero whose suit can stand on its own) carries one turret, places it where enemies must come, and goes on fighting or building while the turret guards that spot. The turret is loud and visible, has a clear range ring, and fights worse than a player would, so it denies ground and buys time rather than winning fights alone. The enemy team gets clear jobs: outrange it, blow it up, flank its arc, or disable it, and the owner gets the job of keeping it repaired and placed well.",
     "as_user": [
-      "You carry one turret (two at the top tier), shown on your HUD with its health. Press Q to show a ghost of it at your aim point, with its range ring and, for an emplacement, its firing arc; click to place it. It builds itself over a second or two, and it is weak while it builds.",
+      "Press the key to leave a machine holding a spot: it works on its own while you move on or fight elsewhere. You see its health on your HUD.",
       "The turret shoots the first or closest enemy in range and sight by itself. Your own shots mark its target, so you can steer it onto the enemy you are fighting, as Torbjörn's turret does.",
       "Your repair tool (or a wrench hit) mends it and refills its ammo; some variants take your resource to upgrade it. Its kills and assists count as yours.",
       "If it is destroyed, the cooldown for the next one is longer than if you had picked it up yourself, so you are rewarded for moving it before it dies.",
       "Your variant decides what it shoots: an anti-infantry sentry, an anti-air emplacement, or a support station that heals or repairs teammates instead of fighting."
     ],
     "as_target": [
-      "You see an enemy turret from far away: a team-coloured silhouette, a range ring once you come close, and a warning beep when it locks on to you, so walking into it is a choice.",
-      "Right now you can back off out of its ring, shoot it from beyond its reach, throw an explosive at it, circle to the side its arc doesn't cover, or use an EMP or a sapping tool to switch it off for a few seconds.",
+      "You see an enemy turret from far away: a team-coloured silhouette, then a range ring once you come close, so walking into it is a choice.",
+      "Right now you can back off out of its ring, shoot it from beyond its reach, throw an explosive at it, or use an EMP or a sapping tool to switch it off for a few seconds.",
       "It shoots whatever it sees first, so a tough teammate or a decoy can soak its fire while you run past or kill it.",
       "Killing the turret gives you points, and killing the engineer behind it stops the repairs."
     ],
     "teammates": [
-      "The owner's team builds around it: sandbags in front of it, mines on the side paths, and a sniper or a second gun covering the flank its arc leaves open.",
-      "Support players keep the turret fed and repaired; around a support station, teammates gather to heal before the next push.",
+      "Build around the machine it leaves: sandbags in front of it, mines on the side paths, and a sniper or a second gun covering its flanks.",
+      "Watch over the machine it leaves: enemies will try to shoot it from afar, blow it up or get round it.",
       "The enemy team splits jobs: an artillery or long-range player removes it, a scout marks where it stands, and a flanker or saboteur disables it before the push.",
       "Bait and trap: the turret's team retreats through its ring so chasers run into its fire."
     ],
@@ -332,7 +332,7 @@
       "The pattern spends one counted key (Q); the recall variant puts the call-back on holding Q, and the leave-the-machine variant uses the unit's existing enter and exit key."
     ],
     "feedback": [
-      "Placement: a ghost turret, green when the spot is allowed and red when it isn't, with its range ring and firing arc drawn on the ground.",
+      "The machine stands in plain sight in its team colour; when destroyed it leaves a clear wreck for a few seconds.",
       "Building: a short assembly animation and a filling ring; the turret can't fire until the ring is full.",
       "Lock-on: a laser line or a cone flash toward its target and a rising beep that enemies hear before it fires, as PlanetSide 2's Spitfire and Team Fortress 2's sentry warn before shooting.",
       "Owner's HUD: the turret's health and ammo, a ping when it takes damage or is sapped, and a kill-feed icon for its kills.",
@@ -406,7 +406,7 @@
         "counters": [
           {
             "ref": "class:infantry",
-            "why": "Most turrets are anti-infantry guns that shred and pin soldiers in their reach (PlanetSide 2 Spitfire, Company of Heroes machine-gun nest)."
+            "why": "Its gun nest shreds and pins soldiers caught in its forward arc (PlanetSide 2 Spitfire, Company of Heroes machine-gun nest)."
           }
         ]
       }
@@ -446,7 +446,7 @@
     {
       "id": "support-station",
       "name": "Support station",
-      "summary": "The device does no fighting: for its short life it heals soldiers, repairs vehicles or hands out ammo to allies in a radius, and it is fragile, so the enemy must shoot it while the defenders lean on it.",
+      "summary": "It sets down a device that heals soldiers, repairs vehicles or hands out ammo to allies in a radius for a short time. The device does no fighting and is fragile, so the enemy must shoot it while the defenders lean on it.",
       "min_spice": 2,
       "seen_in": "Tempest Rising Shieldmaiden Repair Turret and Riot Medic Healing Turret, Team Fortress 2 Dispenser, Overwatch Illari's Healing Pylon, Apex Legends D.O.C. Heal Drone",
       "overrides": {
@@ -493,14 +493,14 @@
     {
       "id": "team-assembled",
       "name": "Team-assembled",
-      "summary": "The owner only places the frame; anyone on the team finishes it by holding the interact key beside it, faster with more hands, so a squad decides together where the gun goes.",
+      "summary": "It places the frame of a turret, which anyone on the team finishes by holding the interact key beside it. More hands are faster, so a squad decides together where the gun goes.",
       "min_spice": 2,
       "seen_in": "Deep Rock Galactic LMG Gun Platform, Battlefield V fortifications (several builders work faster)"
     },
     {
       "id": "recall-to-owner",
       "name": "Recall to owner",
-      "summary": "The owner calls the parked machine back: it packs up and flies or rocket-jumps to a spot beside them on a cooldown, keeping its health and ammo, and it can't fire while it travels.",
+      "summary": "It can call its parked turret back. The turret packs up and comes to a spot beside its owner, on a cooldown, keeping its health and ammo; it can't fire on the way.",
       "min_spice": 2,
       "seen_in": "Iron Harvest William Mason's Relocate (the empty suit jumps to him), Deep Rock Galactic sentry recall, Team Fortress 2 hauling (the Engineer carries a packed building)"
     },
@@ -548,7 +548,7 @@
     "adds_weaknesses": [
       {
         "ref": "pattern:deploy-turret",
-        "why": "The turret can't move, is easy to see and outrange, and the owner loses time placing and repairing it."
+        "why": "The turret can't move, is easy to see and outrange, and the owner loses time placing it."
       }
     ],
     "counters": [
@@ -558,7 +558,7 @@
       },
       {
         "ref": "class:infantry",
-        "why": "Most turrets are anti-infantry guns that shred and pin soldiers in their reach (PlanetSide 2 Spitfire, Company of Heroes machine-gun nest)."
+        "why": "Its turret shreds and pins soldiers in its reach (PlanetSide 2 Spitfire, Company of Heroes machine-gun nest)."
       }
     ],
     "countered_by": [

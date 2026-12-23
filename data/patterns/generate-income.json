@@ -20,8 +20,8 @@
   "summary": "A unit stops wherever it likes, sets up and earns money for its team for as long as it stays put, with no field to work, nothing to carry and no drop-off. In Command & Conquer: Generals the Hacker sits down with a laptop and draws a small payment every couple of seconds; each payment gives him experience, so he climbs the ranks without fighting, and a top-rank Hacker brings in twice what a new one does. Packing up to move takes a few seconds, and while working he is unarmed and in the open, so the enemy's answer is to find the earner and kill it; some versions earn faster, and more safely, inside a friendly building. Unlike gather-resources, there is no node, route or bank to raid: only the earner itself.",
   "counterplay": [
     "Hunt the earner: it has no weapon and sits still, so any soldier, vehicle or aircraft that finds it gets an easy kill and stops the income at once; the Generals wiki notes that vehicles simply run Hackers over.",
-    "Strike early: a new earner brings in little and grows with every rank, so a kill before it ranks up costs the enemy the most future income.",
-    "Force it to move: packing up takes a few seconds, so even a threat makes it stop earning and leaves it slow to escape.",
+    "Strike early: every payment helps the whole enemy team, so stopping the income soon is worth a raid.",
+    "Go after the source of the money: there is no field, route or bank to raid instead.",
     "Search the quiet corners: it can set up anywhere, so scouts must sweep the places nobody watches, and a camouflaged earner such as the Infantry General's Hacker stays hidden even while it earns, so bring detection (the Generals wiki names Pathfinder snipers).",
     "Hit the shelter: earners working inside a friendly building, such as Hackers in an Internet Center, are safe only while it stands, so the building becomes the target.",
     "Use toxins or radiation where they exist: the Hacker has no protection against them."
@@ -107,8 +107,8 @@
   "player_translation": {
     "summary": "A cheap, unarmed T2 support card. On a key it sets up wherever its player likes and then earns team money every few seconds for as long as it stays put, ranking up as it earns so that each rank pays more. It can't fight while set up and needs a moment to pack up, so its game is choosing hidden, safe spots and leaving before hunters arrive; the enemy's game is finding it.",
     "as_user": [
-      "You buy a cheap card with no real weapon. Press the key to unpack: after a short set-up you earn a payment for the team every few seconds, and a bar shows how close you are to the next rank.",
-      "Every payment gives you experience, so you rank up without fighting and each rank raises your pay; staying alive is the whole job.",
+      "Earning money is part of your job: press the key to start earning for your team, then keep that spot safe.",
+      "There is no key to press: you earn money for your whole team all the time, even while you move and fight, so stay alive.",
       "You pick spots the enemy won't check: behind your lines, in a dead-end corner, inside a friendly shelter. Packing up takes a few seconds, so you leave when hunters are on their way, not when they arrive.",
       "Your team's money grows faster while you live, so you call for an escort when a hunter finds you."
     ],
@@ -118,8 +118,8 @@
       "Killing it stops its income at once and resets its rank, so the enemy's next earner starts from the bottom."
     ],
     "teammates": [
-      "The earner's team: an escort or a friendly turret near its spot keeps it alive, and the money it brings lets everyone buy better cards sooner.",
-      "The enemy team: scouts and raiders hunt the earner, and a scout who spots it should ping it so a hunter can finish it.",
+      "An escort or a friendly turret close by keeps it alive, and the money it brings lets everyone buy better cards sooner.",
+      "Watch for enemy scouts and raiders hunting it, and ping them so it can be guarded in time.",
       "Each extra earner on a team pays less than the one before, as each extra worshipper does in Age of Mythology, so one or two earners are enough and the rest of the team fights."
     ],
     "controls": [
@@ -128,7 +128,7 @@
       "Middle mouse, the universal ping: 'earner here, guard me'."
     ],
     "feedback": [
-      "A laptop or antenna unfolds over the model, and a soft coin tick plays with each payment; teammates see small money pop-ups.",
+      "A soft coin tick plays with each payment, and teammates see small money pop-ups.",
       "A rank badge and a progress bar to the next rank, visible to both teams, so a high-rank earner reads as a prize.",
       "A periodic signal pulse that enemies see as a direction cue on their screen edge, so the earner can be hunted rather than only stumbled upon."
     ],
@@ -175,7 +175,7 @@
     {
       "id": "set-up-and-earn",
       "name": "Set up and earn",
-      "summary": "Deploy anywhere and earn a payment every few seconds while set up, ranking up with the payments; pack up to move. The basic version.",
+      "summary": "Deploy anywhere and earn a payment every few seconds while set up, ranking up with the payments; pack up to move.",
       "min_spice": 1,
       "seen_in": "Generals Hacker (Hack Internet)"
     },
@@ -189,29 +189,29 @@
     {
       "id": "sheltered-earners",
       "name": "Sheltered earners",
-      "summary": "Earners can work from inside a friendly shelter that holds several of them and pays a little faster; they are safe while it stands, so the shelter becomes the enemy's target.",
+      "summary": "It can earn money from inside a friendly shelter that holds several earners and pays a little faster. It is safe while the shelter stands, so the shelter becomes the enemy's target.",
       "min_spice": 2,
       "seen_in": "Generals Internet Center (holds up to eight Hackers)"
     },
     {
       "id": "camouflaged-earner",
       "name": "Camouflaged earner",
-      "summary": "Hidden even while it earns. It shows itself only while it uses its other hacks or when a detector finds it, and once found, idle enemies that can see it go for it, so hunters need stealth detection.",
+      "summary": "Earns money for its team and stays hidden while it does. It shows itself only while it uses another ability or when a detector finds it, so hunters need stealth detection.",
       "min_spice": 3,
       "seen_in": "Generals Infantry General's Super Hacker",
       "overrides": {
         "countered_by": [
           {
             "ref": "sensor:detector",
-            "why": "It stays hidden even while it earns, so only a detector can find it; the Generals wiki names Pathfinder snipers, which spot the Infantry General's Hacker and kill it from far away."
+            "why": "It stays hidden even while it earns, so only a detector can find it (the Generals wiki names Pathfinder snipers, which spot the Infantry General's Hacker and kill it from far away)."
           },
           {
             "ref": "class:aircraft",
-            "why": "Once revealed it has nothing that shoots upward, and the Generals wiki counts aircraft among the attackers that strike the Infantry General's Hacker from beyond its reach."
+            "why": "Once it is revealed, aircraft can fly past the front line and strike it (the Generals wiki counts them among the attackers that strike the Infantry General's Hacker from beyond its reach; it has nothing that shoots upward)."
           },
           {
             "ref": "class:vehicle",
-            "why": "Once revealed it is still unarmed and slow to pack up, so vehicles run it down; the Generals wiki notes that vehicles simply run Hackers over."
+            "why": "Once it is revealed, vehicles can reach it quickly and destroy it before it gets away (the Generals wiki notes that vehicles simply run Hackers over)."
           }
         ]
       }
@@ -219,7 +219,7 @@
     {
       "id": "placed-collector",
       "name": "Placed collector",
-      "summary": "Instead of sitting down, place a collector that pumps out money for a limited lifetime and pays a little more when destroyed; it costs a lot up front, and the enemy can spend a strike or a raid to kill it before it pays off.",
+      "summary": "Place a collector that pumps out money for a limited lifetime and pays a little more when destroyed. It costs a lot up front, and the enemy can spend a strike or a raid to kill it before it pays off.",
       "min_spice": 2,
       "seen_in": "Clash Royale Elixir Collector; Team Fortress 2 Dispenser's metal store",
       "overrides": {
@@ -229,7 +229,7 @@
     {
       "id": "walking-generator",
       "name": "Walking generator",
-      "summary": "A costly upgrade makes a sturdy unit produce money by itself all the time, even while moving and fighting, so there is no set-up to catch it in, only a big price up front.",
+      "summary": "A costly upgrade makes it produce money by itself all the time, even while moving and fighting. There is no set-up to catch it in, only a big price up front.",
       "min_spice": 3,
       "seen_in": "Supreme Commander command units with the Resource Allocation System",
       "overrides": {
@@ -256,27 +256,27 @@
     "adds_strengths": [
       {
         "ref": "role:logistics",
-        "why": "Earns money for the whole team wherever it sets up, with no field or route to defend, and earns more with every rank it gains."
+        "why": "Earns money for the whole team, with no field to work, nothing to carry and no drop-off."
       }
     ],
     "adds_weaknesses": [
       {
         "ref": "pattern:generate-income",
-        "why": "Unarmed and rooted while it earns, and slow to pack up, so anything that finds it can kill it and stop the income."
+        "why": "The income stops if its source is destroyed, so the enemy has good reason to hunt it."
       }
     ],
     "countered_by": [
       {
         "ref": "class:vehicle",
-        "why": "Vehicles run an unarmed earner down before it can pack up; the Generals wiki notes that vehicles simply run Hackers over."
+        "why": "Vehicles can quickly reach whatever is earning and destroy it, which stops the income (the Generals wiki notes that vehicles simply run Hackers over)."
       },
       {
         "ref": "class:aircraft",
-        "why": "An unarmed earner has nothing that shoots upward, and the Generals wiki counts aircraft among the attackers that pick off Hackers from beyond their reach."
+        "why": "Aircraft can fly past the front line and strike whatever is earning (the Generals wiki counts them among the attackers that pick off Hackers from beyond their reach; Hackers have nothing that shoots upward)."
       },
       {
         "ref": "role:scout",
-        "why": "It hides by setting up where nobody looks, so scouts who find and mark it hand their team an easy kill."
+        "why": "Scouts can find and mark whatever is earning, so their team knows where to strike."
       }
     ]
   },

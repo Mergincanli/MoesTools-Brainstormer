@@ -24,9 +24,9 @@
   "also_in": ["weapon-behaviour"],
   "summary": "Several allied weapons feed one meter on an enemy vehicle: each hit adds a stack of charge, and every stack hampers it a little more (in Tempest Rising, slower movement and fire). When the stacks are full the charge tips over into an overload: the vehicle burns, crawls and can't use its abilities. Finisher weapons destroy an overloaded vehicle outright, whatever its health, so builders lay the stacks and a finisher cashes them in. Soldiers, buildings and specially shielded vehicles are immune. It is a variant of freeze-and-shatter: unlike a freeze, the overloaded vehicle can still crawl and fire slowly while it burns and loses its abilities, the stacks ride on ordinary damaging weapons, and only designated finisher weapons cash them in.",
   "counterplay": [
-    "Break contact while the meter fills: an overload needs many hits, so a vehicle that pulls back or puts cover between itself and the builders early never reaches it.",
+    "Break contact early: pulling back or using cover stops the charge from building and keeps the heavy hits off you.",
     "Hunt the builders: without stacks the finisher is an ordinary gun, and the Voltaic Tank lays no charge of its own.",
-    "Keep away from the finisher while overloaded: the overload alone only burns and slows, and only a finisher weapon turns it into an instant kill.",
+    "Once you carry charge, get out of reach: that is when enemy hits pay off most.",
     "Field units the charge can't touch: soldiers, buildings and harvesters are immune to Tempest Charge, Tempest Shielded vehicles ignore both stages, and Reliable Systems vehicles ignore the overload.",
     "Spread out: the Voltaic beam arcs to vehicles packed close around its target, so a tight column hands it several victims.",
     "Attack the finisher from the air: the Voltaic Tank's cannon can't fire at aircraft."
@@ -199,21 +199,21 @@
   "player_translation": {
     "summary": "A team combo for T2 and T3 cards. Builder weapons add a charge pip to every enemy vehicle they hit, and each pip slows it a little. At five pips the vehicle overloads for a few seconds: it burns, crawls and loses its ability keys, and a finisher weapon on another card hits it for heavy bonus damage. The victim sees the pips filling and can break contact, is briefly immune after an overload, and their team can hunt the builders or the finisher.",
     "as_user": [
-      "As a builder you buy a card whose main weapon also charges vehicles, such as a grenade launcher, a sensor gun or artillery shells. Every hit adds a pip on top of normal damage; your job is to tip enemy tanks into overload just as your finisher arrives.",
+      "Charge up enemy vehicles, then call your team in so the heavy hits land while the charge counts. Soldiers and buildings cannot be charged.",
       "As a finisher you carry a slow, heavy gun that does fair damage to anything and a crushing hit to an overloaded vehicle. You watch the pips over enemy vehicles and time your shot for the overload, like the Voltaic Tank winding up its beam.",
       "Several builders on one tank fill it fast; one builder alone takes long enough that the target can react, so you play as a group.",
       "The ping is the teamwork: an overload with no finisher nearby still burns and slows, but the kill is wasted, so call 'overloaded' and pull your finisher in.",
       "The charge does nothing to soldiers, buildings or immune vehicles, so read the enemy line-up before you buy."
     ],
     "as_target": [
-      "Sparking pips appear over your vehicle and on your HUD, with a crackle that grows louder; each one slows your driving and your rate of fire a little. Break contact, pop smoke or kill a builder before the fifth.",
-      "Overloaded, you burn, crawl and lose your ability keys for a few seconds, shown by heavy sparks and a countdown ring; your guns still fire, slowly.",
+      "Sparks and a crackle on your vehicle mean you are being charged: break contact, or kill whoever is charging you, before it pays off for them.",
+      "A full charge is the worst moment, shown by heavy sparks: expect the biggest hits then, and call your team to cover you.",
       "The real danger is the finisher: back away from it, put a wall between you, or get a teammate onto it before it fires.",
       "Hold F, the universal shake-off, to vent pips faster while nothing is hitting you; after an overload ends you can't gain pips for a short while, shown by a white outline."
     ],
     "teammates": [
-      "The builders' team: two or three cards with charging weapons and one finisher form the combo; the builders call targets and the finisher closes in for the overload.",
-      "The victim's team: kill the builders or the finisher, body-block the overloaded ally, and bring units the charge can't touch, such as soldiers or shielded vehicles.",
+      "Teammates should focus the same vehicle, call it out, and land their heavy hits while the charge counts.",
+      "Teammates cover this unit and handle enemy soldiers and buildings, which the charge cannot touch.",
       "A teammate's repair tool clears pips from an ally's vehicle (but not a running overload), which gives the victim's team a rescue.",
       "The finisher's arcs punish vehicles that bunch up, so the victim's team should spread out when a finisher is on the field."
     ],
@@ -276,14 +276,14 @@
     {
       "id": "shared-charge",
       "name": "Shared charge",
-      "summary": "Builder weapons on any card add pips to enemy vehicles; full pips overload the vehicle, and finisher weapons hit an overloaded vehicle for heavy bonus damage. The basic version.",
+      "summary": "Its hits charge an enemy vehicle until it overloads, and finisher weapons then deal it heavy bonus damage.",
       "min_spice": 1,
       "seen_in": "Tempest Rising Tempest Charge, Tempest Overflow and Voltaic Reaction"
     },
     {
       "id": "affinity-bonus",
       "name": "Affinity bonus",
-      "summary": "No overload at all: charged targets simply take extra damage from affinity weapons, so the pips are a soft mark rather than a lockout. The gentle version for low spice.",
+      "summary": "Its hits charge enemy vehicles, which then take extra damage from affinity weapons on its team. The charge only marks them and never locks them up.",
       "min_spice": 1,
       "seen_in": "Tempest Rising Tempest Affinity (Veti weapons)",
       "overrides": {
@@ -304,7 +304,7 @@
     {
       "id": "charge-and-cash-in",
       "name": "Charge and cash in",
-      "summary": "One card does both jobs: its main weapon lays pips, and a slower finisher shot on a key cashes in the overload, so a lone player can complete the combo, slowly.",
+      "summary": "Its main weapon lays pips and a slower finisher shot on a key cashes in the overload, so one player can do both, slowly.",
       "min_spice": 2,
       "seen_in": "Tempest Rising Machinist (Searchlight Sensor builds Charge, Tempest Arc has Voltaic Reaction)",
       "overrides": {
@@ -315,7 +315,7 @@
     {
       "id": "overload-shot",
       "name": "Overload shot",
-      "summary": "A single heavy shot, usually from stealth or long range, overloads a vehicle at once without any pips, setting it up for any finisher on the team.",
+      "summary": "A single heavy shot overloads a vehicle at once, without any pips, setting it up for any finisher on the team.",
       "min_spice": 2,
       "seen_in": "Tempest Rising GDF Sniper's shot from stealth and the Tempest Instability Missile",
       "overrides": {
@@ -336,7 +336,7 @@
     {
       "id": "ignite-burst",
       "name": "Ignite burst",
-      "summary": "At full stacks the target bursts instead of locking up: an explosion hurts it and everything near it, the meter resets, and in some versions the burst spreads stacks to the targets it catches.",
+      "summary": "At full stacks the target bursts: an explosion hurts it and everything near it, and the meter resets.",
       "min_spice": 2,
       "seen_in": "Destiny 2 Scorch and Ignition, Monster Hunter blastblight"
     },
@@ -357,14 +357,14 @@
     {
       "id": "heat-to-shutdown",
       "name": "Heat to shutdown",
-      "summary": "The stacks are heat. Builders can fill the target only to just below its limit, so it shuts down only if its own firing adds the rest: a trap that punishes a careless shooter.",
+      "summary": "Its hits heat an enemy vehicle to just below its limit, so the vehicle shuts down only if its own firing adds the rest. It is a trap that punishes a careless shooter.",
       "min_spice": 3,
       "seen_in": "MechWarrior Online flamer heat cap; tabletop BattleTech flamers"
     },
     {
       "id": "outright-execution",
       "name": "Outright execution",
-      "summary": "As in Tempest Rising: a finisher hit destroys an overloaded vehicle outright, whatever its health or armour.",
+      "summary": "A finisher hit destroys an overloaded vehicle outright, whatever its health or armour.",
       "min_spice": 4,
       "seen_in": "Tempest Rising Voltaic Reaction (Voltaic Tank, Operative, Machinist)",
       "overrides": {
@@ -389,29 +389,29 @@
     "adds_strengths": [
       {
         "ref": "pattern:stack-to-overload",
-        "why": "Its hits charge enemy vehicles, slowing them more with each pip; a full charge overloads them, and a finisher on the team turns the overload into a kill."
+        "why": "It charges up enemy vehicles, setting them up for the team to hit much harder."
       }
     ],
     "adds_weaknesses": [
       {
         "ref": "pattern:stack-to-overload",
-        "why": "Does little alone: the pips need many hits or teammates to fill, soldiers and buildings are immune, and only a finisher turns an overload into a kill."
+        "why": "The charge does nothing to soldiers or buildings, and pays off best when teammates hit the charged vehicle."
       }
     ],
     "counters": [
       {
         "ref": "class:vehicle",
-        "why": "Stacks slow enemy vehicles more with every hit and an overload takes their abilities away, so the team can run them down."
+        "why": "Charged enemy vehicles are set up to be punished, so the whole team can focus them down."
       },
       {
         "ref": "armour-class:>=heavy",
-        "why": "The overload ignores armour: a finisher hits an overloaded heavy tank just as hard as a light one."
+        "why": "The charge builds on heavy armour as well as light, so big tanks can be set up for the kill."
       }
     ],
     "countered_by": [
       {
         "ref": "class:infantry",
-        "why": "Soldiers can't be charged at all, so an infantry-heavy enemy leaves the card with only its base damage."
+        "why": "Soldiers can't be charged at all, so an infantry-heavy enemy leaves it with only its base damage."
       },
       {
         "ref": "immune:stack-to-overload",

@@ -19,8 +19,8 @@
   "category": "control",
   "summary": "An electric or electromagnetic effect stops a machine for a short time without destroying it. Versions differ in what they stop: a pin keeps a vehicle from moving, deploying or transforming while its guns still work; a weapons lock leaves it driving but unable to fire or use abilities; a full shutdown stops both and may also knock out shields, sensors or the crew's display. It comes as a held beam, a fired or thrown pulse, a hack, or a burst around the user. Only machines are affected (vehicles, walkers, drones, turrets, robots); soldiers are immune or only dazzled. It deals little or no damage, so its worth is what the team does in the window: catch, surround or kill the stalled machine. Many area versions stop friendly machines too.",
   "counterplay": [
-    "Kill or drive off the disabler: most are light support units that must stay close or keep line of sight, with little to fight soldiers with.",
-    "Break the link: a beam or hack ends the moment it loses its target, and the machine starts up again.",
+    "Kill or drive off the disabler: it has to come within range of your machines to cripple them.",
+    "Keep soldiers beside your machines: its effect does nothing to soldiers, so they can cover a machine that is hit.",
     "Spread out, so one pulse stops only one machine.",
     "Fight on with what still works: a pinned vehicle can still turn its gun on the disabler, and soldiers riding in a stalled transport can keep shooting or jump out.",
     "Bring soldiers or aircraft against ground-only disablers: infantry are immune, and most pins and pulses can't reach fliers.",
@@ -201,21 +201,21 @@
   "player_translation": {
     "summary": "A support or skirmisher tool that stops one enemy machine, or a small group, for a short and clearly shown window so teammates can kill or slip past it. The disabler gives up damage for control, and the machine's driver always keeps something to do.",
     "as_user": [
-      "Hold the beam on an enemy vehicle in range to pin it, or fire or throw a pulse that stops the machines in a small circle.",
+      "Time your disable for when your team is ready to pounce on the enemy machine.",
       "Your effect does little or no damage: ping the stalled target and let your team finish it.",
       "A beam needs line of sight and stays within a capped range, so you are exposed while you hold it.",
       "Pulses also stop your own team's machines in the area, so place them with care.",
       "Soldiers are immune, so you pick your targets: tanks, walkers, drones, turrets."
     ],
     "as_target": [
-      "An 'EMP' or 'pinned' banner with a timer ring and a marker pointing at the source; the vehicle visibly sparks.",
-      "Pinned, you can't move but can still aim and fire, so shoot the disabler. Weapons-locked, you can drive to cover. A full shutdown comes only from T2 and is short, and you can bail out (hold X) and fight on foot.",
+      "A banner says what is off, with a timer ring and a marker pointing at the source; your machine visibly sparks.",
+      "A full shutdown stops you moving and firing. It is short, and you can bail out (hold X) and fight on foot.",
       "A beam is a tether: hold F to shake it off after a moment, or break line of sight.",
       "When the effect ends you get a few seconds of immunity, so nobody can chain-lock you."
     ],
     "teammates": [
-      "Setup and finish: the disabler pins, anti-armour teammates kill; it also sets up infesters and boarders.",
-      "Passengers matter: soldiers riding a stalled transport can still shoot from it or jump out and fight.",
+      "The disabler opens a window and anti-armour teammates make the kill; it also sets up infesters and boarders.",
+      "Watch for passengers: soldiers in a stalled enemy transport can still shoot from it or jump out and fight.",
       "Repair and support classes shorten a disable on a friendly machine.",
       "Defenders screen their vehicles with anti-infantry escorts and spotters that catch disablers early."
     ],
@@ -227,7 +227,7 @@
       "The pattern uses one counted key (right mouse or Q), within any tier's budget."
     ],
     "feedback": [
-      "A crackling blue beam, or a visible expanding ring for pulses, and sparks and a stalled-engine sound on the affected machine.",
+      "Crackling sparks and a stalled-engine sound mark the affected machine.",
       "A countdown ring over the disabled machine that both teams see from above, followed by a short immunity shimmer.",
       "The victim's HUD says what is off (movement, weapons or both), not just 'disabled'.",
       "Pulse areas are drawn on the ground before they land, in the thrower's team colour, so friendly drivers can get out of the way.",
@@ -311,7 +311,7 @@
     {
       "id": "charged-burst",
       "name": "Charged burst",
-      "summary": "After a visible charge-up you release a pulse around yourself; you can carry the charge while you close in, and you are not affected by your own burst.",
+      "summary": "After a visible charge-up you release a pulse that stops machines around you. You can carry the charge while you close in, and your own burst does not affect you.",
       "min_spice": 2,
       "seen_in": "Firestorm mobile EMP",
       "overrides": {
@@ -322,7 +322,7 @@
     {
       "id": "scramble-systems",
       "name": "Scramble systems",
-      "summary": "Little stopping power: it blinds the machine's display and minimap for a moment and drains its shield, opening it up to anti-armour fire.",
+      "summary": "A weak jolt blinds a machine's display and minimap for a moment and drains its shield, opening it to anti-armour fire.",
       "min_spice": 2,
       "seen_in": "Titanfall arc grenade, Halo plasma pistol overcharge (shields)"
     },
@@ -340,7 +340,7 @@
     {
       "id": "forced-landing",
       "name": "Forced landing",
-      "summary": "A low flier that is hit loses lift and settles to the ground for a few seconds, where ground weapons can reach it, instead of crashing.",
+      "summary": "A hit forces a low flier to settle on the ground for a few seconds, without crashing, where ground weapons can reach it.",
       "min_spice": 4,
       "seen_in": "Zero Hour EMP Patriot (aircraft crash outright there)",
       "overrides": {
@@ -358,7 +358,7 @@
     "adds_strengths": [
       {
         "ref": "pattern:disable-machine",
-        "why": "Stops an enemy machine from moving or firing for a few seconds, so the team can catch it or kill it."
+        "why": "Cripples an enemy machine for a few seconds, so the team can catch it or kill it."
       }
     ],
     "adds_weaknesses": [
@@ -370,25 +370,25 @@
     "counters": [
       {
         "ref": "nature:crewed-machine",
-        "why": "Tanks, walkers and other crewed machines stall in place or go quiet while the effect lasts."
+        "why": "Tanks, walkers and other crewed machines are crippled while the effect lasts."
       },
       {
         "ref": "nature:uncrewed-machine",
-        "why": "Drones, robots and turrets are machines through and through and stop just the same."
+        "why": "Drones, robots and turrets are machines through and through, and it works on them just the same."
       },
       {
         "ref": "mobility-trait:transform",
-        "why": "A pinned machine can't transform or deploy, so it is stuck in its current form."
+        "why": "A transforming machine is crippled in whichever form it is caught in."
       }
     ],
     "countered_by": [
       {
         "ref": "class:infantry",
-        "why": "Soldiers are immune, and the disabler usually has little to hurt them with."
+        "why": "Soldiers are immune, so they can go straight for the disabler without fear of its effect."
       },
       {
         "ref": "class:aircraft",
-        "why": "Most pins and pulses only reach ground machines, so fliers can attack the disabler freely."
+        "why": "Aircraft that stay high are hard to affect and can attack the disabler freely."
       }
     ]
   },

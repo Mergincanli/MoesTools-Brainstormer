@@ -12,7 +12,7 @@
   "summary": "On a key, the unit snaps back to where it stood, at the health it had, a few seconds earlier, undoing the damage it took and the ground it covered since; then it waits out a recharge. It is a dive-and-escape tool: run in, do the job, rewind out with the wounds of the raid gone. Unlike a teleport the destination is not chosen, it is wherever the unit was, so an enemy who knows the window can wait there; unlike a heal it also moves the unit, and it never restores more than the unit had a few seconds ago. Some versions also clear debuffs, reload the weapon or make the unit untouchable for the instant of the rewind; one shows an echo at the return spot, one ends with a blast where it lands, and one rewinds only health during a dash to a chosen spot.",
   "counterplay": [
     "Burst it down inside the window: a kill before the key is pressed is final, and damage dealt before the window began stays.",
-    "Strike while the key recharges: after a rewind it has no second escape for a while.",
+    "Strike while the key recharges: it can't rewind again for a while.",
     "Freeze, stun or silence it, so it can't press the key at all.",
     "Wait at the spot it will snap back to, which you can work out from where it stood a few seconds ago.",
     "Spread damage out over time instead of front-loading it, so little of it falls inside the window that the rewind undoes."
@@ -87,20 +87,20 @@
   "player_translation": {
     "summary": "Press Q and you snap back to where you stood a few seconds ago, with the health you had then. Dive in, do the damage, rewind out; but the key then recharges, and anyone who saw where you came from knows where you will reappear.",
     "as_user": [
-      "You play aggressively because you have an undo: commit to a dive, plant a charge or take a bad trade, then rewind before it kills you.",
+      "You play aggressively because you have an undo: commit to a dive or take a bad trade, then rewind before it kills you.",
       "Timing is everything: press too early and you lose the gains of the dive, too late and you are already dead.",
       "You think a few seconds ahead: wherever you stand now is your escape route, so you pass through safe spots on your way in.",
       "After a rewind you are exposed until the key comes back, so you play safe for a while."
     ],
     "as_target": [
       "The damage you just dealt vanishes, which feels bad, but you know the trick now: finish it in one burst, or wait.",
-      "An echo or trail shows where it will return to; turn your guns there.",
+      "Where an echo or trail shows its return spot, turn your guns there.",
       "Watch its cooldown indicator: once it has rewound, the next fight is a fair one.",
       "Freezes, stuns and silences stop the rewind; save them for this unit."
     ],
     "teammates": [
       "A rewinder is natural bait: it draws a crowd into the open, then vanishes, leaving them exposed to its team.",
-      "Its team knows where it will reappear and can cover that spot.",
+      "Cover it where it reappears, so the enemy can't finish it there.",
       "In the ally variant it rescues a teammate who is about to die, pulling them back a few seconds.",
       "Enemy teams coordinate a disable and a burst on it at the same time."
     ],
@@ -110,10 +110,10 @@
       "Anchor variant: tap Q to drop an anchor at your current spot and health, tap again within a short time to return to it."
     ],
     "feedback": [
-      "A faint echo or ghost trail behind the unit, visible to everyone while the rewind is ready, marking where it would land.",
+      "A clear flash and a distinct sound when it rewinds, and its health bar visibly jumps back up.",
       "A rewind effect that plays the unit's path backwards in a flash, then a clear arrival flash; the health bar visibly refills to its old value.",
       "A cooldown ring around the unit's health bar that enemies can read.",
-      "A distinct sound on use, loud enough for nearby enemies to hear."
+      "A faint echo or ghost trail behind the unit, visible to everyone while the rewind is ready, marking where it would land."
     ],
     "changes_from_rts": [
       "Nothing in the RA3 sources marks where Tanya will return; from a top-down camera the enemy needs a visible echo, or the escape feels unfair.",
@@ -181,7 +181,7 @@
     {
       "id": "rewind-dash",
       "name": "Rewind while dashing",
-      "summary": "Only the health rewinds: a quick dash to a spot you choose, untouchable on the way, heals back the damage taken in the last moment. The enemy can no longer camp the return spot, so the window is shorter.",
+      "summary": "Only the health rewinds: a quick dash to a spot you choose, untouchable on the way, heals back the damage taken in the last moment. There is no return spot to camp, and the window is short.",
       "min_spice": 2,
       "seen_in": "Dota 2 Faceless Void's Time Walk",
       "overrides": {
@@ -209,7 +209,7 @@
     {
       "id": "arrival-blast",
       "name": "Arrival blast",
-      "summary": "The return ends with a burst that damages enemies around the spot where the unit reappears, turning a camped return point into a trap.",
+      "summary": "You snap back to your place and health of a few seconds ago, and a burst damages the enemies around you there. It turns a camped return point into a trap.",
       "min_spice": 3,
       "seen_in": "League of Legends Ekko's Chronobreak",
       "overrides": {
@@ -220,7 +220,7 @@
     {
       "id": "rewind-ally",
       "name": "Rewind a teammate",
-      "summary": "Cast on a nearby teammate to send them back to their own earlier spot and health; the user can still target itself.",
+      "summary": "Cast on a nearby teammate to send them back to their own earlier spot and health; the user can also target itself.",
       "min_spice": 3,
       "seen_in": "Dota 2 Weaver's Time Lapse with its upgrade",
       "overrides": {
@@ -261,7 +261,7 @@
     "adds_weaknesses": [
       {
         "ref": "pattern:rewind-self",
-        "why": "Its escape is fixed in advance: it can only go back to where it was, and while the key recharges it has no way out."
+        "why": "Its escape is fixed in advance: it can only go back to where it was, and while the key recharges it can't rewind again."
       }
     ],
     "counters": [
@@ -277,7 +277,7 @@
       },
       {
         "ref": "damage:cryo",
-        "why": "A frozen unit can't use abilities, so freezing it stops the rewind before a teammate breaks it."
+        "why": "A frozen unit can't use abilities, so freezing it stops the rewind."
       }
     ]
   },

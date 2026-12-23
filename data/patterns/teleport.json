@@ -10,8 +10,8 @@
   "category": "mobility",
   "summary": "The unit vanishes from one spot and appears at another without crossing the ground between: walls, cliffs, water and enemy lines don't matter. Short versions are an instant hop on a short cooldown or a few charges, used to dodge, chase or slip behind a target. Long versions reach any spot the unit can see, but pay for it with a long recharge, a large energy cost or a dangerous arrival, where the unit stands frozen and exposed for longer the farther it jumped. Some versions jump to a marker or a projected image the unit sent ahead, or back to a fixed friendly point, and some move teammates instead of the user. Teleporting moves the unit within the fight; arriving on the battlefield is a separate pattern, drop in from above.",
   "counterplay": [
-    "Watch the tell: a marker, an image sent ahead, a charge display or a flash at the departure point gives the destination away.",
-    "Punish the arrival: area fire or a waiting group catches a long-range jumper while it phases in, unable to move or fire.",
+    "Watch the tell: a flash marks the departure and a second one the arrival, so you know at once where to turn.",
+    "Punish the arrival: turn area fire or a waiting group on the spot the moment it shows up.",
     "Bait out the jump, then fight it while it recharges; with no charges left it can't escape.",
     "Silence or root it: effects that block abilities strand it where it last landed.",
     "Shoot or guard the marker in beacon versions; damaging it can kill the user who jumps to it.",
@@ -206,8 +206,8 @@
   "player_translation": {
     "summary": "Press Space to vanish and reappear a short way off, through walls and over gaps. The long-range version lets you pick any spot you can see, but you arrive frozen for a moment, longer the farther you went, so the enemy can punish a careless jump.",
     "as_user": [
-      "You pick fights on your terms: hop behind a slow tank, onto a sniper's ledge or across a river, then hop out before the enemy turns.",
-      "Every jump is a decision: spend a charge to engage and you have one less to escape.",
+      "Walls, cliffs, water and enemy lines don't stop your teleport, so choose your moment to use it.",
+      "Every jump is a decision: use it to get in and you may not have it to get out.",
       "Long jumps are a gamble: you cross half the map at once, but arrive helpless for a moment, so short hops are safer than one big one.",
       "Beacon and recall versions let you plan ahead: send a marker to a flank, then jump when the fight turns."
     ],
@@ -218,7 +218,7 @@
       "In beacon versions, shoot the marker or wait beside it."
     ],
     "teammates": [
-      "Recall and swap variants move teammates: pull your squad to a flank, or trade places with a slow ally to bring them to the front.",
+      "Plan around the teleporter: it moves in an instant, so be ready to act when it does.",
       "A teleporter makes a good bait: it draws fire, then vanishes, so teammates can punish enemies who chased it.",
       "Defenders guard their long-range and support players, who are what a jump usually aims at."
     ],
@@ -280,7 +280,7 @@
     {
       "id": "short-blink",
       "name": "Short blink",
-      "summary": "An instant short hop toward where the unit is moving or aiming, from a few charges that refill over a few seconds or on a short cooldown; it needs a clear landing spot.",
+      "summary": "An instant short hop toward where it is moving or aiming, ready again after a few seconds; it needs a clear landing spot.",
       "min_spice": 1,
       "seen_in": "StarCraft II Stalker Blink; Overwatch Tracer's Blink"
     },
@@ -302,7 +302,7 @@
     {
       "id": "charged-shift",
       "name": "Charged shift",
-      "summary": "A long recharge, or a large energy cost, buys one jump to anywhere in sight; the unit stays where it lands, with no way back until it recharges.",
+      "summary": "It jumps to anywhere in sight, then has to recharge. It stays where it lands, with no way back until that is done.",
       "min_spice": 2,
       "seen_in": "Red Alert: The Aftermath Chrono Tank; Supreme Commander commander teleporter",
       "overrides": {
@@ -319,14 +319,14 @@
     {
       "id": "home-jump",
       "name": "Jump home",
-      "summary": "Teleport back to a fixed friendly point, such as a spawn, a depot or a deployed beacon, to escape or to deliver cargo; elsewhere the unit has to travel normally.",
+      "summary": "Teleport back to a fixed friendly point, such as a spawn, a depot or a deployed beacon, to escape; elsewhere the unit has to travel normally.",
       "min_spice": 2,
       "seen_in": "Red Alert 2 Chrono Miner",
       "overrides": {
         "adds_strengths": [
           {
             "ref": "mobility-trait:teleport",
-            "why": "Gets back to a fixed friendly point in an instant from anywhere, to escape a losing fight or to bring cargo home without the trip."
+            "why": "Gets back to a fixed friendly point in an instant from anywhere, to escape a losing fight or skip the trip home."
           }
         ],
         "counters": []
@@ -394,13 +394,13 @@
     "adds_weaknesses": [
       {
         "ref": "mobility-trait:teleport",
-        "why": "Each jump has a tell and a recharge; caught with no charges left, it has no way out."
+        "why": "Each jump has a tell and a recharge; caught while it recharges, it has no way out."
       }
     ],
     "counters": [
       {
         "ref": "role:siege",
-        "why": "Jumps past the escorts onto artillery and other long-range units that can't defend themselves up close."
+        "why": "A teleport gets attackers past the escorts and onto artillery and other long-range units that can't defend themselves up close."
       }
     ],
     "countered_by": [

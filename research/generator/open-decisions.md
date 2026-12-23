@@ -25,9 +25,9 @@ No decision is open. The questions kept for step 4 are at the end of [review.md]
 
 Kept for step 4 (the rule-fix round), from the builder's and the checker's notes:
 
-- 227 of the 2,713 pattern lines a card can show name a real game or unit (208 by the lists of names, the others in short form). 82 of them are shown without the bracket that holds the name; for the other 145 a card takes another line or a neutral sentence. Rewording those makes the cards read better.
+- 215 of the 2,719 pattern lines a card can show name a real game or unit. 115 of them are shown without the bracket that holds the name; for the other 100, all counterplay or player-translation lines, a card takes the next line. (Before the rewording of 22 December 2026: 227 of 2,713, and 145 never showed.)
 - The lines and questions the review passes left for it: the end of [review.md](review.md).
-- Four matchup reasons start with the research marker "Reasoned:".
+- The research marker "Reasoned:" stays in the data; since 22 December 2026 a card leaves it out.
 - The rule that body-aim weapons sit on the driver's seat is only prose in the aim-models word list.
 - A card has no text for what an extra ability does; the sample page reads it from the pattern.
 - Points and weights are starting values: T3 cards sit at the top of the power and complexity scales, and the cost-outside-tier warning hardly ever shows.

@@ -27,10 +27,10 @@
   "summary": "Your attacks or an aura tag enemy soldiers while they keep being hit or stay in range. A tagged soldier cannot receive buffs from its own side, and if it dies while tagged it rises as a weak minion for you, in some games a resource as well. Vehicles and machines cannot be tagged, and what rises is a new, lesser unit rather than the victim: only the dead change sides. Teammates' kills count too, so the tag rewards focus fire around its source. Some versions put a short curse on one target, so the kill must come quickly; others raise copies of the latest kills on a key. Unlike mind-control it never takes a living unit; unlike leech-weapon-on-kill it gains bodies, not weapons; unlike execute-target's spawn-from-victim twist, the kill itself is ordinary and the tag decides what rises.",
   "counterplay": [
     "Fight it with vehicles and machines: in Tempest Rising only infantry can be Subjugated, so armour feeds it nothing.",
-    "Pull tagged soldiers back rather than letting them die there: a soldier who leaves the aura, or outlives a short curse, rises as nothing.",
+    "Pull marked or hurt soldiers back: one that gets away alive gives it nothing.",
     "Clear the minions with splash: they are weak and come in clumps, and Halo Wars 2 players beat the Flood's swarms with area damage.",
     "Deny the body: in Warcraft III magic-immune units are untouched by the curse, and a unit its own side sacrifices first spawns nothing; in Halo, breaking up a body stops it being raised.",
-    "Kill or outrange the source: the aura carrier or the tagging units are the root, so burst them first or fight from beyond their reach.",
+    "Kill or outrange the source: everything starts with this unit, so burst it first or fight from beyond its reach.",
     "Keep buffs for untagged soldiers: a boost on a tagged soldier is wasted."
   ],
   "source_units": ["tempest-rising.veti.enlightened", "tempest-rising.veti.vimana"],
@@ -154,19 +154,19 @@
   "player_translation": {
     "summary": "A curse or aura that turns the enemy's losses into your reinforcements. Tagged enemy soldiers glow and cannot be buffed, and any that die while tagged leave behind a weak AI minion that fights for your team for a short while. Players never change sides; only an AI husk rises from the body.",
     "as_user": [
-      "Your weapon's hits, or an aura around you, tag enemy soldiers for a few seconds; the tag refreshes while you keep hitting them or while they stay in range.",
+      "Make your kills count: fallen enemy soldiers can rise as minions that fight on your side for a while.",
       "Tagged soldiers shrug off their team's buffs (speed, armour or damage boosts), so you are at your best against a buffed push.",
       "When a tagged enemy dies, by your hand or a teammate's, a minion rises at the body after a short delay: a weak AI soldier on your side that attacks enemies nearby and crumbles after a while. Only a few can be alive at once; the oldest crumbles when a new one rises.",
       "Vehicles and machines cannot be tagged. The minions are fodder, not an army: a moment of pressure or a screen for your team."
     ],
     "as_target": [
-      "A tagged soldier gets a clear mark (golden rays, as Tempest Rising shows it) and a HUD icon, and buffs from teammates visibly fizzle on it.",
-      "Step out of the aura or away from the tagger and the tag fades after a few seconds; if you die untagged, nothing rises.",
+      "Do not die cheaply near this unit: a minion may rise to fight your team. Any mark it puts on you (golden rays, as Tempest Rising shows it) shows on your HUD and stops your teammates' buffs.",
+      "Get away alive and it gains nothing from you: any tag it put on you fades after a few seconds.",
       "If you die tagged you respawn as usual; the minion is an AI copy, so your team should clear it fast, ideally with splash."
     ],
     "teammates": [
-      "The tagger's team focuses fire on tagged soldiers, since every kill is worth a minion: a setup-and-finish between the tagger and the damage dealers.",
-      "The victim's team keeps its buffs for untagged teammates, brings vehicles against the tagger and clears minions with splash.",
+      "Help it bring enemy soldiers down, any marked ones first, since every minion helps the whole team.",
+      "Teammates can push in behind its minions, which fight on your side and draw fire for a short while.",
       "Minions count for the whole team, so a teammate's kill on a tagged enemy pays off for everyone."
     ],
     "controls": [
@@ -175,8 +175,8 @@
       "Raise-the-latest variant: Q raises copies of the last few enemies you killed, on a long cooldown."
     ],
     "feedback": [
-      "Tagged enemies carry a coloured glow and an icon that both teams see, and a refused buff makes a small fizzle.",
-      "The aura's reach is a soft ring around its carrier for its own team and a tinted edge for enemies inside it.",
+      "Any mark it puts on a soldier glows for both teams, and a rising minion plays its own short animation and sound.",
+      "Any aura's reach is a soft ring around its carrier for its own team and a tinted edge for enemies inside it.",
       "A rising minion plays a short animation and sound at the body, and minions wear the team colour with a dimmer, distinct silhouette so nobody takes them for players.",
       "A small HUD counter shows how many minions are alive and the cap."
     ],
@@ -224,7 +224,7 @@
     {
       "id": "tag-on-hit",
       "name": "Tag on hit",
-      "summary": "Each hit of your weapon tags the enemy soldier for a few seconds. The default.",
+      "summary": "Each weapon hit tags an enemy soldier for a few seconds; one that dies tagged rises as your minion.",
       "min_spice": 1,
       "seen_in": "Tempest Rising Enlightened and Subjugator (Subjugating Attack)",
       "overrides": {
@@ -255,7 +255,7 @@
     {
       "id": "silencing-tag",
       "name": "Silencing tag",
-      "summary": "The tag also blocks the victim's abilities and slows its attacks while it lasts.",
+      "summary": "An enemy soldier you tag can't use its abilities and attacks more slowly; if it dies tagged, it rises as your minion.",
       "min_spice": 3,
       "seen_in": "Tempest Rising Vile Subjugation doctrine"
     },
@@ -273,7 +273,7 @@
     {
       "id": "spreading-tag",
       "name": "Spreading tag",
-      "summary": "The risen minions carry the tag themselves, so every enemy soldier they hit can rise in turn.",
+      "summary": "Enemy soldiers that die tagged rise as your minions, and every enemy soldier those minions hit is tagged in turn.",
       "min_spice": 4,
       "seen_in": "Tempest Rising (risen Enlightened keep the Subjugating Attack); Halo and Call of Duty infection modes",
       "overrides": {
@@ -291,37 +291,37 @@
     "adds_strengths": [
       {
         "ref": "pattern:convert-on-kill",
-        "why": "Enemy soldiers that die tagged come back as minions on its side, and buffs on tagged soldiers are wasted."
+        "why": "Fallen enemy soldiers can come back as minions on its side, and buffs are wasted on any it marks."
       }
     ],
     "adds_weaknesses": [
       {
         "ref": "pattern:convert-on-kill",
-        "why": "Does nothing to vehicles and machines, and its minions are weak and short-lived."
+        "why": "Its minions do not last, and vehicles and machines cannot be marked."
       }
     ],
     "counters": [
       {
         "ref": "class:infantry",
-        "why": "Only soldiers can be tagged, and each one that dies tagged turns into a minion against its own team."
+        "why": "Soldiers that fall to it or to its mark can come back as minions against their own team."
       },
       {
         "ref": "role:buffer",
-        "why": "A buffer's boosts do nothing for tagged soldiers."
+        "why": "A buffer's boosts are wasted on any soldier this unit marks."
       }
     ],
     "countered_by": [
       {
         "ref": "class:vehicle",
-        "why": "Vehicles cannot be tagged, so they fight it without feeding it minions and run the weak minions down."
+        "why": "Vehicles cannot be tagged, so they fight it without feeding it minions and run its minions down."
       },
       {
         "ref": "weapon-trait:splash",
-        "why": "Splash clears the weak, clumped minions quickly, as Halo Wars 2 players do against the Flood."
+        "why": "Splash can clear its minions quickly where they bunch up (as Halo Wars 2 players do against the Flood)."
       },
       {
         "ref": "range:>=long",
-        "why": "Long-range fire hits the tagger from beyond its aura or reach, so no tagged soldier dies near it."
+        "why": "Long-range fire hits it from beyond its reach, so it gets no fallen soldiers out of the exchange."
       }
     ]
   },

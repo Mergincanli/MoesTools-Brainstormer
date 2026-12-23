@@ -8,7 +8,7 @@ import { loadCheckData, shownLine } from '../scripts/check-cards.mjs'
 import { loadGeneratorData } from '../scripts/lib/generator-data.mjs'
 import { renderCard } from '../scripts/lib/render-card.mjs'
 import { indexOf } from '../src/core/data.ts'
-import { userLineFor, withoutNamedBrackets } from '../src/core/fit.ts'
+import { userLineFor, withoutNotes } from '../src/core/fit.ts'
 import { realNameIn, realNameInLine } from '../src/core/names.ts'
 import { roll } from '../src/core/roll.ts'
 import { cutAtWord } from '../src/core/text.ts'
@@ -41,20 +41,30 @@ describe('T-c: a line goes on a card only when it fits the card', () => {
   const vehicle = { class: 'vehicle', tier: 't2', mobility: { speed: 'medium' }, armour: { class: 'medium' }, armament: { primary: { family: 'cannon' } } }
   const user = (id, start, c) => userLineFor(ix, pat(id).player_translation.as_user.find(l => l.startsWith(start)), { parts: vehicle, band: 'high', kind: 'active', input: 'R', ...c })
 
-  it('a bracketed part that names a real thing is left out; other brackets stay', () => {
-    const beam = pat('repair-allies').variants.find(v => v.id === 'repair-beam').summary
+  it('the notes about a source are left out: a bracketed part that names a real thing, and that a reason was reasoned', () => {
+    const beam = 'Hold a beam on one ally to restore its health; it overheats with use (Battlefield repair tool).'
     assert.notEqual(realNameIn(ix, beam), undefined)
-    assert.equal(withoutNamedBrackets(ix, beam), 'Hold a beam or tool on one ally to restore its health; some versions overheat with use.')
-    assert.equal(withoutNamedBrackets(ix, 'Two to four fliers (more at the top tier) spread out.'), 'Two to four fliers (more at the top tier) spread out.')
-    const lines = patternLines().map(l => withoutNamedBrackets(ix, l))
+    const shown = [
+      [beam, 'Hold a beam on one ally to restore its health; it overheats with use.'],
+      ['Reasoned: the shooter is busy in one direction.', 'The shooter is busy in one direction.'],
+      ['It can\'t step off in time (reasoned from the crush on landing).', 'It can\'t step off in time.'],
+      ['It is a reasoned guess (with a bracket).', 'It is a reasoned guess (with a bracket).'],
+    ]
+    for (const [line, reads] of shown) {
+      assert.equal(withoutNotes(ix, line), reads)
+      assert.equal(shownLine(check, line), reads, 'the checker')
+    }
+    assert.equal(withoutNotes(ix, 'Two to four fliers (more at the top tier) spread out.'), 'Two to four fliers (more at the top tier) spread out.')
+    const lines = patternLines().map(l => withoutNotes(ix, l))
     assert.deepEqual(lines.filter(l => / [,.;:]|  |\(\s*\)/.test(l)), [], 'no gap is left behind')
   })
 
   it('a line that tells of a key needs an ability on a key, and names the key the card uses', () => {
-    assert.match(user('disguise', 'Press Q'), /^Press R on a unit/)
-    assert.equal(user('disguise', 'Press Q', { kind: 'passive', input: undefined }), undefined)
-    assert.match(user('dash', 'Press Space', { input: 'Shift' }), /^Press Shift and you surge/)
-    assert.equal(user('heal-self', 'You duck', { kind: 'triggered', input: undefined }), undefined, '"the key"')
+    assert.match(user('disguise', 'Press the key'), /^Press R to take on/)
+    assert.equal(user('disguise', 'Press the key', { kind: 'passive', input: undefined }), undefined)
+    assert.match(user('dash', 'Press the key', { input: 'Shift' }), /^Press Shift to surge/)
+    assert.equal(userLineFor(ix, 'You duck behind cover and press the key.', { parts: vehicle, band: 'high', kind: 'triggered', input: undefined }), undefined, '"the key"')
+    assert.equal(userLineFor(ix, 'Hold Space to charge.', { parts: vehicle, band: 'high', kind: 'active', input: 'Shift' }), 'Hold Shift to charge.', 'a key by its letter')
     assert.equal(user('dampen-missile-fire', 'Stop beside', { kind: 'deploy' }), undefined, '"no key" on a key')
     assert.ok(user('dampen-missile-fire', 'Stop beside', { kind: 'passive', input: undefined }))
     assert.match(user('carry-passengers', 'Teammates load', { kind: 'passive', input: undefined }), /with E/, 'a key every unit has')
@@ -65,10 +75,10 @@ describe('T-c: a line goes on a card only when it fits the card', () => {
     assert.equal(user('passenger-sets-weapon', 'As the driver', { kind: 'passive', input: undefined }), undefined)
     assert.ok(user('passenger-sets-weapon', 'As the driver', { ...cheap, kind: 'passive', input: undefined }))
     assert.equal(user('passenger-sets-weapon', 'As the driver', { ...cheap, band: 'medium', kind: 'passive', input: undefined }), undefined, 'cheap')
-    assert.ok(user('depend-on-relay', 'You buy a unit', { kind: 'passive', input: undefined }), 'the words after "such as" are examples')
-    const unarmed = { ...vehicle, armament: { primary: null } } // the line says that it has no gun of its own
-    assert.ok(user('mind-control', 'You buy a T2 or T3', { parts: unarmed }), 'T2 or T3 on a T2 card')
-    assert.equal(user('mind-control', 'You buy a T2 or T3', { parts: { ...unarmed, tier: 't1' } }), undefined)
+    const fits = (line, parts) => userLineFor(ix, line, { parts, band: 'high', kind: 'passive', input: undefined }) !== undefined
+    assert.ok(fits('You buy a unit that is better than its tier, such as a cheap hover tank.', vehicle), 'the words after "such as" are examples')
+    assert.ok(fits('You buy a T2 or T3 unit.', vehicle), 'T2 or T3 on a T2 card')
+    assert.ok(!fits('You buy a T2 or T3 unit.', { ...vehicle, tier: 't1' }))
   })
 
   it('the three sample cards Mustafa asked about read right', () => {
@@ -77,7 +87,7 @@ describe('T-c: a line goes on a card only when it fits the card', () => {
     assert.deepEqual([icefall.name, lucent.name, hare.name], ['Icefall A5', 'Lucent E6', 'Hare Current'])
     assert.match(icefall.signature.effect, /^Hold a beam or tool on one ally/)
     assert.doesNotMatch(lucent.how_it_plays.as_user, /cheap, fast chassis/)
-    assert.doesNotMatch(hare.how_it_plays.as_user, /Press/)
+    assert.doesNotMatch(hare.how_it_plays.as_user, /[Pp]ress Q/, 'its disguise is always on')
   })
 
   it('no rolled card tells of a key it does not have, and none falls back to the neutral line', () => {
@@ -111,8 +121,8 @@ describe('the text check (T-b) as settled', () => {
   })
 
   it('the module and the checker leave out the same bracketed parts', () => {
-    assert.deepEqual(apart(l => withoutNamedBrackets(ix, l), l => shownLine(check, l)), [])
-    assert.ok(lines.some(l => withoutNamedBrackets(ix, l) !== l))
+    assert.deepEqual(apart(l => withoutNotes(ix, l), l => shownLine(check, l)), [])
+    assert.ok(lines.some(l => withoutNotes(ix, l) !== l))
   })
 
   it('a name no list holds is found by its capital in the middle of a sentence', () => {
@@ -139,8 +149,8 @@ describe('the text check (T-b) as settled', () => {
       ['fire-power-shot/marked-lock summary', variant('fire-power-shot', 'marked-lock').summary],
       ['freeze-and-shatter as_user', pat('freeze-and-shatter').player_translation.as_user.find(l => l.includes("Cryocopter's"))],
       ['freeze-and-shatter counterplay', pat('freeze-and-shatter').counterplay.find(l => l.includes("Overwatch's"))],
-      ['launch-drones/timed-wave summary', variant('launch-drones', 'timed-wave').summary],
-      ['launch-drones as_user', pat('launch-drones').player_translation.as_user.find(l => l.startsWith('In the bought add-on variant'))],
+      ['a unit in brackets with its ability', 'Some waves are free (Swarm Host Locusts), and others cost money each time.'],
+      ['launch-drones as_user', pat('launch-drones').player_translation.as_user.find(l => l.startsWith('There is no key: you buy one drone'))],
       ['launch-drones teammates', pat('launch-drones').player_translation.teammates.find(l => l.includes('Defender'))],
       ['overclock-self counterplay', pat('overclock-self').counterplay.find(l => l.includes('Void Ray'))],
       ['produce-unit-in-field countered_by', why(block('produce-unit-in-field').countered_by, 'Fatboy')],

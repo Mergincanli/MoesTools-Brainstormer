@@ -1,7 +1,8 @@
 // Which of a pattern's lines fit a card, and how they read on it (T-c). A pattern's lines are written for the pattern
 // as a whole; a line goes on a card only when it fits that card, and otherwise the pattern's next line is taken
 // (text.ts). Two parts:
-//   - every line: a bracketed part that names a real thing is left out, before the text check (T-b) reads the line;
+//   - every line: the notes about where a reason comes from are left out (a bracketed part that names a real thing, and
+//     the word that says a matchup was reasoned), before the text check (T-b) reads the line;
 //   - the lines for the player who drives the unit (as_user) and the variants' summaries: keys, and in the as_user
 //     lines also the words that say what unit you buy, below.
 import type { Index } from './data.ts'
@@ -11,9 +12,13 @@ import { realNameInLine } from './names.ts'
 import { tellsOfKey } from './patterns.ts'
 import type { DraftParts } from './types.ts'
 
-/** The line without the bracketed parts that name a real thing ("... with use (Battlefield repair tool)"). */
-export function withoutNamedBrackets(ix: Index, line: string): string {
-  return line.replace(/\s*\([^()]*\)/gu, part => (realNameInLine(ix, part.trim()) === undefined ? part : '')).trim()
+/** The line without the notes about its source: the bracketed parts that name a real thing ("... with use (Battlefield
+ *  repair tool)") or say how a reason was reasoned, and "Reasoned:" at the start. */
+export function withoutNotes(ix: Index, line: string): string {
+  return line
+    .replace(/\s*\([^()]*\)/gu, part => (/^\s*\(reasoned\b/iu.test(part) || realNameInLine(ix, part.trim()) !== undefined ? '' : part))
+    .replace(/^\s*Reasoned:\s*(\p{L})/u, (_: string, first: string) => first.toUpperCase())
+    .trim()
 }
 
 /** The words that name the ability's own key: Q and Space as the patterns write them, "the key", or the mouse button of a tool.
@@ -56,7 +61,7 @@ function unitWordsFit(ix: Index, line: string, c: FitContext): boolean {
 /** A variant's summary as it reads on a card whose ability is bound to `input` ("On a key, ..." becomes "On R, ..."), or
  *  undefined when the summary tells of a key and the ability has none. */
 export function summaryFor(ix: Index, summary: string, input: string | undefined): string | undefined {
-  const line = withoutNamedBrackets(ix, summary)
+  const line = withoutNotes(ix, summary)
   if (!tellsOfKey(line)) return line
   return input === undefined ? undefined : line.replace(/\bQ\b/gu, input).replace(/\b(?:the|a) key\b/giu, input)
 }

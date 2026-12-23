@@ -11,7 +11,7 @@
 import { categoryOf, term, type Index } from './data.ts'
 import type { Dice } from './dice.ts'
 import { diceFor } from './dice.ts'
-import { summaryFor, TELLS_NO_KEY, userLineFor, withoutNamedBrackets } from './fit.ts'
+import { summaryFor, TELLS_NO_KEY, userLineFor, withoutNotes } from './fit.ts'
 import { abilitiesOf, isKeyKind, impliedKeyTraits, signatureIsPrimaryFire } from './keys.ts'
 import { nameProblem, realNameInLine } from './names.ts'
 import { summaryOf } from './patterns.ts'
@@ -80,7 +80,7 @@ class Lines {
     return typeof line === 'string' && line.trim().length > 0 && realNameInLine(this.ix, line) === undefined
   }
   clean(line: string): string {
-    return withoutNamedBrackets(this.ix, line)
+    return withoutNotes(this.ix, line)
   }
   /** One value: the line if it passes, else the neutral sentence. */
   one(line: string | undefined, neutral: string): string {

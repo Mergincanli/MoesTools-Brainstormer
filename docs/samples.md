@@ -326,8 +326,8 @@ Contents: [Terror Drone](#ra3-soviet-terror-drone) · [Hammer Tank](#ra3-soviet-
 
 **Counterplay**
 
-- Kill it on the approach: infesters are fragile, so anti-infantry fire and point defence stop them before they connect.
-- Keep moving and avoid stalls; a pin (stasis beam or EMP) is the infester's setup tool, so dodging the pin is the first defence.
+- Shoot it before it latches: anti-infantry fire and point defence can stop it short of your hull.
+- Once it is on you, act at once: shake it off or get a repair tool on your vehicle before the clock runs out.
 - Remove it with repair: a repair station, repair drones, a mobile repair vehicle or an engineer-crewed vehicle pulls the infester out.
 - Use a self-cleanse on a cooldown, such as an electric discharge, smoke or a hold-to-shake-off input.
 - Get a teammate to shoot the rider off, or to use an ability that clears the hull.
@@ -360,8 +360,8 @@ A cheap, very fast, fragile pouncer whose skill is the approach. Once latched, t
 
 **As the user**
 
-- You buy a cheap T1 unit with very low health and a short respawn; losing it on the approach is normal, not a disaster.
-- The skill is the approach: flank, use cover, wait for a stalled or lone vehicle, or have a teammate pin it first. The pounce is a short committed leap toward the cursor that snaps onto any enemy hull it touches.
+- Since you buy a cheap T1 unit, losing it in a fight is normal, not a disaster.
+- Your skill is picking the place and the victim: use flanks and cover, and catch a lone vehicle that has no help near when the latch lands.
 - Once latched, your camera follows the host and you still have decisions: hold to drill if your variant does damage (it ramps up), with the anchor variant pick your sabotage on a multi-seat host by where you land (on the turret to jam its gun, on the rear to slow it, on the front to block deploying), and choose when to leap off.
 - If your own damage finishes the host, you pop out with a short grace period. If anything else destroys it, you are thrown clear at low health and briefly stunned, so your team can finish a host you are riding without killing you.
 - Against infantry, a pounce should not kill outright as in the RTS; at most it finishes weakened soldiers.
@@ -375,8 +375,8 @@ A cheap, very fast, fragile pouncer whose skill is the approach. Once latched, t
 
 **Teammates**
 
-- Engineers and repair classes get a clear job: a repair beam on an infested hull pulls the infester out faster than it repairs.
-- Escort infantry with anti-small-target weapons screen vehicles; spacing vehicles out becomes a team skill.
+- When it latches onto a vehicle, join in and attack that vehicle while its crew is busy getting it off.
+- Go after the escorts and repair tools around its target: they are what can save a latched vehicle.
 - On the attacking side a pinner (stasis beam or EMP) sets up the pounce, and a transport can drop several infesters at once.
 - Friendly infantry in a vehicle's firing seat can shoot an infester off the hull, which gives infantry a reason to ride with tanks.
 
@@ -390,8 +390,8 @@ A cheap, very fast, fragile pouncer whose skill is the approach. Once latched, t
 
 **Readability cues**
 
-- Before the latch: a high-pitched skitter and a visible lunge arc, so alert victims can react.
 - On the latch: a clang, sparks at the attach point, the hull rocking, and an icon on the host that everyone can see from above.
+- Before the latch: a high-pitched skitter and a visible lunge arc, so alert victims can react.
 - Victim HUD: an 'infested' banner, a direction marker, a timer ring and per-seat status icons, plus an announcer line.
 - A minimap marker on the infested vehicle for the host's team; the infester's team sees it only with the tracker variant.
 - A clear sound for a successful removal, and a pop when the infester is thrown out or dies; a radius ring on the ground for charge or contagion variants.
@@ -441,9 +441,9 @@ A cheap, very fast, fragile pouncer whose skill is the approach. Once latched, t
 | Parasite tracker (`tracker`) | 1 | Shows the host to the infester's team or enables lock-on; lasts long or until cleansed. | - | Firestorm limpet drone, Battlefield tracer dart |
 | Chain jump (`chain-jump`) | 2 | If its own damage kills the host it pops out unharmed and can dive the next vehicle (two jumps at most); if anything else kills the host it is thrown clear at low health instead of dying with it. | - | Red Alert 2 and 3 terror drones |
 | Ticking charge (`ticking-charge`) | 2 | Latches, then arms a charge as it leaps off; the charge detonates after a short fuse, hurting the host and nearby vehicles, and the victim gets a window to shake it off or spread out. | - | RA3 burst drone (Halo's grenade dropped into a tank's hatch is a looser, player-planted version) |
-| Pin then pounce (`pin-then-pounce`) | 2 | A ranged pin holds the vehicle first so the latch lands safely; can be split between two teammates. The pin never blocks the victim's shake-off. | sets first: Attach (delivery), Melee (range), Root / pin (weapon trait) | RA3 terror drone stasis ray, Halo plasma-pistol EMP before boarding |
+| Pin then pounce (`pin-then-pounce`) | 2 | A ranged pin holds the vehicle first so the latch lands safely; one teammate can pin while another latches. The pin never blocks the victim's shake-off. | sets first: Attach (delivery), Melee (range), Root / pin (weapon trait) | RA3 terror drone stasis ray, Halo plasma-pistol EMP before boarding |
 | Grab and run (`grab-and-run`) | 3 | A brief latch that rips a resource out of the host (a battery, a shield) after a short, visible pull that a quick shake-off stops; the thief then leaps off, the host can chase it, and the stolen resource can power up a friendly vehicle. | - | Titanfall 2 rodeo |
-| Mine latch (`mine-latch`) | 3 | You plant up to two hidden latch-mines; the first enemy vehicle to drive over one is tagged (tracker) or slowed (anchor), never gnawed, and you get a ping. You never wait inside the mine yourself. | as: active; sets first: Place (delivery); own strengths: Works while you are elsewhere: the first vehicle over a hidden mine is tagged or slowed, and you get a ping. [Place (delivery)]; own weaknesses: A mine sits still and does nothing until a vehicle drives over it; a driver who spots it goes around it or shoots it. [Place (delivery)] | Firestorm limpet drone |
+| Mine latch (`mine-latch`) | 3 | You plant up to two hidden latch-mines that tag or slow the first enemy vehicle to drive over one. You get a ping when one goes off, and you can be elsewhere when it does. | as: active; sets first: Place (delivery); own strengths: Works while you are elsewhere: the first vehicle over a hidden mine is tagged or slowed, and you get a ping. [Place (delivery)]; own weaknesses: A mine sits still and does nothing until a vehicle drives over it; a driver who spots it goes around it or shoots it. [Place (delivery)] | Firestorm limpet drone |
 | Contagion (`contagion`) | 4 | The latched effect also hurts the host's allies nearby, so the victim's best move is to leave its group. | - | StarCraft II parasitic bomb |
 | Latched control (`latched-control`) | 5 | Latches on and takes over only the host's weapon, never its movement, for a few seconds at most; it ends at once if the infester is shaken off, repaired off or killed, and the victim can drive the whole time. | from T3 | StarCraft II neural parasite |
 
@@ -458,9 +458,9 @@ The pattern itself is uncommon, so on a rolled card these variants appear from s
 - Adds strength: While latched it is hard to hit and keeps working until the host shakes it off, gets repaired or a teammate removes it. *[Attach (delivery)]*
 - Adds weakness: It has to reach touching distance, so it is exposed on the way in. *[Melee (range)]*
 - Counters: Lone or slow vehicles without an escort or a cleanse are its prey. *[Tank / ground vehicle (class)]*
-- Countered by: Sustained anti-infantry fire stops a fragile infester before it connects. *[Machine gun (weapon)]*
+- Countered by: Sustained anti-infantry fire can stop it before it latches on. *[Machine gun (weapon)]*
 - Countered by: Repair tools pull the infester out of the host. *[Repair tool (weapon)]*
-- Countered by: Out of its reach: it can't latch onto or hit aircraft in flight, and they can shoot it freely. *[Aircraft (class)]*
+- Countered by: It can't latch onto aircraft in flight, and they can shoot at it. *[Aircraft (class)]*
 - Related: Disable a machine (combos with), Hijack a vehicle (often confused with).
 
 **Open design questions**
@@ -480,8 +480,8 @@ The pattern itself is uncommon, so on a rolled card these variants appear from s
 
 **Counterplay**
 
-- Break the claim: get out of tether range before you die, so the enemy gets nothing.
-- Attack the claimer while it is busy: claiming usually silences its main gun and slows or roots it.
+- Starve it: it gains only from what it claims, so don't die near it, and destroy wrecks and drops first.
+- Attack it early, before its claims pay off.
 - Deny the leftovers: destroy wrecks, crates and dropped weapons, or reach them first.
 - Bring units that give nothing useful, or nothing that fills the claimer's gap (for example no anti-air donors).
 - Use aircraft against ground claimers that can't tether them.
@@ -513,21 +513,21 @@ A mid-tier vehicle with a main gun and a tether. Hold the tether on a target the
 
 **As the user**
 
-- The choice is tether or shoot: while tethered your main gun and stolen weapon are silent, you are heavily slowed and your turret stays locked on the target. Good players tether the target their team is already focusing.
-- Target choice becomes a shopping list: hunt the enemy's anti-air vehicle to cover your weakness to aircraft, or a heavy tank for its cannon. The vehicle under your cursor previews what it would give.
+- There is no key to press: you gain from what you claim, so keep your next claim in mind as you fight.
+- Hold the key to tether a target your team is shooting: while tethered your guns are silent, you are heavily slowed and your turret stays on it.
 - The stolen weapon lasts for this life; on death it drops as a salvage crate for a short time that only a leech-capable unit can claim and anyone can shoot to destroy.
 - A new claim always replaces the stolen weapon. The target's preview ring shows the swap before you start the tether, so not tethering is how you keep what you have.
 
 **As the target**
 
-- A tether on you is a countdown: if you die now, the enemy gets your gun. Get out of range, break line of sight, hold F to shake the tether off, or burst the slowed claimer while its guns are silent.
-- Damaged vehicles near a leecher should retreat earlier: 'don't feed' becomes a skill.
+- It gains from what it claims, so hit it while it goes after a claim and leave it nothing easy to take.
+- Damaged units near it should retreat earlier, so they don't feed it.
 - Seeing your own weapon on an enemy tank is readable and gives a revenge goal: kill it and the weapon drops as salvage.
 
 **Teammates**
 
-- Claim and finish: the leecher pings its tethered target and allies burst it, because the claim doesn't need the killing blow.
-- Escort the leecher while it is slowed and its guns are quiet.
+- Help it get to its claims, and keep enemies off it while it takes them.
+- Escort it after a claim too, so it lives long enough to use what it has taken.
 - The team decides which weapon to take, based on what the team lacks.
 - Friendly donations are limited to wrecks, abandoned allied vehicles and, in the willing-donor variant, a teammate who chooses to give; a leecher never takes from a living teammate by force, so teammates can't farm each other.
 
@@ -542,8 +542,8 @@ A mid-tier vehicle with a main gun and a tether. Hold the tether on a target the
 
 **Readability cues**
 
-- A thick beam in the leecher's team colour that pulses with the drain, and a hum that rises as the target's health drops.
-- A ring and icon over the enemy vehicle under your cursor, and over your tethered target, that preview the weapon you would get and show when it would replace the one you carry.
+- A ring and icon mark what it can claim, and a distinct sound plays when it takes it.
+- When a claim would give it a weapon, the icon shows which one before it is taken.
 - On a claim: a distinct sound, the weapon visibly snapping onto the chassis, and the donor's icon in the HUD slot.
 - On the target: a red edge vignette and a 'leeched' warning with an arrow to the source and a hold-F prompt.
 - Each stolen weapon class has an oversized, distinct attachment model readable from above; claimable wrecks glow and show a despawn ring.
@@ -587,13 +587,13 @@ A mid-tier vehicle with a main gun and a tether. Hold the tether on a target the
 
 | Variant | From spice | What changes | Rules that differ | Seen in |
 |---|---|---|---|---|
-| Tether and copy (`tether-copy`) | 1 | Hold a beam on the target; if it dies while tethered, whoever landed the kill, you mount a copy of its weapon, so the enemy roster becomes a loot table. The copy can be weaker or altered; here it is scaled to your tier. | as: channel; sets first: Adaptive (weapon); own weaknesses: Starts each life with an empty stolen-weapon slot, loses it on death, and goes quiet while it tethers. [Adaptive (weapon)] | RA3 Hammer Tank; Mega Man boss weapons (a donor copy without the tether) |
-| Upgrade ladder (`upgrade-ladder`) | 1 | Every claim moves the unit one step up a fixed ladder, whatever the donor was; extra claims become cash or experience. Easier to read and balance. | from T1; as: triggered; sets first: nothing; own strengths: Each claim moves it one step up a fixed upgrade ladder, whatever the donor was. [Leech the weapon of what you destroy (pattern)]; own weaknesses: Starts each life at the bottom of the ladder and loses its steps on death; once at the top, claims pay only a little. [Leech the weapon of what you destroy (pattern)] | Generals salvage crates |
+| Tether and copy (`tether-copy`) | 1 | Hold a beam on the target; if it dies while tethered, you mount a copy of its weapon, whoever landed the kill. The enemy roster becomes a loot table, and the copy is scaled to your tier. | as: channel; sets first: Adaptive (weapon); own weaknesses: Starts each life with an empty stolen-weapon slot, loses it on death, and goes quiet while it tethers. [Adaptive (weapon)] | RA3 Hammer Tank; Mega Man boss weapons (a donor copy without the tether) |
+| Upgrade ladder (`upgrade-ladder`) | 1 | Each claim on a beaten enemy moves it one step up a fixed upgrade ladder, whatever that enemy was. Extra claims become cash or experience. | from T1; as: triggered; sets first: nothing; own strengths: Each claim moves it one step up a fixed upgrade ladder, whatever the donor was. [Leech the weapon of what you destroy (pattern)]; own weaknesses: Starts each life at the bottom of the ladder and loses its steps on death; once at the top, claims pay only a little. [Leech the weapon of what you destroy (pattern)] | Generals salvage crates |
 | Wreck crate race (`wreck-crate`) | 2 | A kill drops a pickup that the first unit to touch claims, before it decays; enemies can grab or destroy it first. | as: triggered; own strengths: Any wreck it reaches first can arm it, whoever made the kill. [Adaptive (weapon)]; own weaknesses: Starts each life with an empty slot and must reach a crate before it decays or an enemy grabs or destroys it. [Adaptive (weapon)] | Battlefield kits, Company of Heroes dropped weapons and abandoned team weapons, Generals salvage (only GLA players can see or take crates) |
-| Kit swap (`kit-swap`) | 2 | A pickup replaces the whole loadout or class for this life instead of adding a weapon, but only with a kit of the picker's tier or lower. | classes: Infantry; from T1; as: triggered; sets first: nothing; own strengths: Can become another class mid-fight by picking up a kit. [Leech the weapon of what you destroy (pattern)]; own weaknesses: Takes only kits of its own tier or lower, only where they drop, and loses the new loadout on death. [Leech the weapon of what you destroy (pattern)]; own counters: Soldiers it helps kill drop kits it can take. [Infantry (class)]; own countered by: A kit only swaps one soldier loadout for another, so vehicles still outclass it. [Tank / ground vehicle (class)] | Iron Harvest kits, Battlefield kits |
+| Kit swap (`kit-swap`) | 2 | A picked-up kit replaces its whole loadout or class for this life, but only if the kit is of its tier or lower. | classes: Infantry; from T1; as: triggered; sets first: nothing; own strengths: Can become another class mid-fight by picking up a kit. [Leech the weapon of what you destroy (pattern)]; own weaknesses: Takes only kits of its own tier or lower, only where they drop, and loses the new loadout on death. [Leech the weapon of what you destroy (pattern)]; own counters: Soldiers it helps kill drop kits it can take. [Infantry (class)]; own countered by: A kit only swaps one soldier loadout for another, so vehicles still outclass it. [Tank / ground vehicle (class)] | Iron Harvest kits, Battlefield kits |
 | Loot as currency (`loot-currency`) | 2 | Wrecks pay out in resources or crafting material rather than direct power. | as: triggered; sets first: nothing; own strengths: Every wreck it salvages pays out resources or materials for later purchases. [Leech the weapon of what you destroy (pattern)]; own weaknesses: Salvage adds no power in the current fight, and wrecks must be reached before they decay or the enemy denies them. [Leech the weapon of what you destroy (pattern)] | Supreme Commander reclaim, ARC Raiders salvage |
-| Limited-ammo copy (`limited-copy`) | 2 | The gained weapon runs on limited energy or ammo; when it runs dry it stays mounted but can't fire until refilled. | own weaknesses: Its stolen weapon runs dry and stays silent until refilled, and it starts each life with an empty slot. [Adaptive (weapon)] | Mega Man |
-| Willing donor (`willing-donor`) | 3 | A living teammate chooses to hand over their vehicle's second weapon: they park beside the leecher and confirm with interact. The leecher mounts a copy at its own tier, and the donor loses that weapon for this life but keeps its main gun. One gift per life on each side and never by force, so teammates can't be farmed. | as: triggered; own strengths: A teammate can hand it a copy of their second weapon, so the team chooses what it carries. [Adaptive (weapon)]; own weaknesses: Needs a teammate to park beside it, at most once per life, and the gift costs that teammate their second weapon. [Adaptive (weapon)]; own counters: none; own countered by: Catches it and its donor while they park side by side for the gift. [Anti-armour (role)] | An original twist on the Tiberium Wars Avatar, which strips friendly vehicles by destroying them; here the ally consents and survives |
+| Limited-ammo copy (`limited-copy`) | 2 | Gains a copy of a destroyed enemy's weapon that runs on limited energy or ammo. When it runs dry it stays mounted but can't fire until refilled. | own weaknesses: Its stolen weapon runs dry and stays silent until refilled, and it starts each life with an empty slot. [Adaptive (weapon)] | Mega Man |
+| Willing donor (`willing-donor`) | 3 | A living teammate can give this unit their vehicle's second weapon: they park beside it and confirm with interact. It mounts a copy at its own tier; they lose that weapon for this life but keep their main gun. One gift per life on each side, never by force. | as: triggered; own strengths: A teammate can hand it a copy of their second weapon, so the team chooses what it carries. [Adaptive (weapon)]; own weaknesses: Needs a teammate to park beside it, at most once per life, and the gift costs that teammate their second weapon. [Adaptive (weapon)]; own counters: none; own countered by: Catches it and its donor while they park side by side for the gift. [Anti-armour (role)] | An original twist on the Tiberium Wars Avatar, which strips friendly vehicles by destroying them; here the ally consents and survives |
 
 The pattern itself is uncommon, so on a rolled card these variants appear from spice 2 at the earliest.
 
@@ -604,8 +604,8 @@ The pattern itself is uncommon, so on a rolled card these variants appear from s
 - Sets first: Adaptive (weapon).
 - Adds strength: Gains a weapon from kills that can cover its own gaps. *[Adaptive (weapon)]*
 - Adds weakness: Starts each life with an empty stolen-weapon slot and loses it on death. *[Adaptive (weapon)]*
-- Counters: Every vehicle it helps kill pays it something: a weapon, an upgrade step or materials. *[Tank / ground vehicle (class)]*
-- Countered by: Ground claimers usually can't reach aircraft or their wrecks, and have no anti-air until they gain some. *[Aircraft (class)]*
+- Counters: Every vehicle it helps kill can make it stronger or richer. *[Tank / ground vehicle (class)]*
+- Countered by: It can rarely reach aircraft or their wrecks, so fliers seldom feed it. *[Aircraft (class)]*
 - Countered by: Fast targets get away before they die near it, leaving nothing to claim. *[at least Fast (speed)]*
 - Countered by: Punishes it while it is busy claiming. *[Anti-armour (role)]*
 - Related: Drain health (planned; combos with), Hijack a vehicle (often confused with), Infest a vehicle (combos with), Switch weapon mode (combos with).
@@ -629,8 +629,8 @@ The pattern itself is uncommon, so on a rolled card these variants appear from s
 
 **Counterplay**
 
-- Read the loadout from the roof weapon, then fight it with what that loadout lacks; a passenger without anti-air removes the vehicle's anti-air.
-- Burst the light chassis: it throws both players out hurt and on foot, so keep anti-infantry fire ready for the follow-up.
+- Watch who climbs in: the riders set what it can do, so fight it with what they lack.
+- Destroy it: everyone inside is thrown out hurt and on foot, so keep anti-infantry fire ready for the follow-up.
 - Out-range firing-port vehicles, whose reach is capped by the infantry inside.
 - Target the crew rather than the hull: crew-killing shots force passengers out or leave the vehicle open to capture.
 - Punish the swap: hit infantry while they walk to board or after they leave, before the vehicle's threat changes.
@@ -662,22 +662,22 @@ A cheap, fast two-seat car. Alone, the driver has a modest default weapon. When 
 **As the user**
 
 - As the driver you buy a cheap, fast chassis with a narrow but useful default weapon, so you aren't useless alone.
-- Your power spikes when a teammate climbs into the specialist seat: their class decides whether you become anti-armour, anti-infantry, anti-air or a repair platform. You pick up whoever answers the threat in front of you.
+- Your power spikes when teammates climb in: who boards decides what you can do. Pick up whoever answers the threat in front of you.
 - The driver's skill is positioning: kiting, flanking, and keeping the gunner's arc on target.
 - As the passenger you trade your fragile body for speed, armour and a vehicle-sized version of your class weapon at the car's tier, which you aim yourself; the risk is being thrown out hurt when the car dies.
 
 **As the target**
 
-- Check the roof weapon, the colour of its shots and the loadout icon before committing, then fight it with what it lacks.
+- Check the colour of its shots and the loadout icon before committing, then fight it with what it lacks.
 - It is a high-value, fragile target: killing the light hull dumps two hurt players on foot in front of you, and a repair-loaded one keeps their tanks alive.
 - Watch for swaps: boarding, leaving and the swap delay are when it is weakest and when its threat is about to change.
 - If it shows a loadout without anti-air, your aircraft can engage it freely.
 
 **Teammates**
 
-- A built-in two-player combo: 'need a ride' and 'need anti-tank' calls, and in-field counter-picking without re-buying.
+- Call for a ride or for anti-tank help: climbing in answers a new threat without anyone re-buying.
+- Squads rotate specialists through it as the enemy changes: anti-air when aircraft appear, anti-tank when armour pushes.
 - An engineer passenger makes it a mobile repair station that also strips parasites off vehicles, a natural answer to infesters.
-- Squads rotate specialists through one car as the enemy changes: anti-air when aircraft appear, anti-tank when armour pushes.
 - Kill credit and score go to both driver and passenger.
 
 **Controls (proposal)**
@@ -689,7 +689,7 @@ A cheap, fast two-seat car. Alone, the driver has a modest default weapon. When 
 
 **Readability cues**
 
-- A distinct roof weapon model for each of 4-6 loadout groups (for example anti-armour, anti-infantry, anti-air and support tool), readable from above, plus colour-coded shots and a group icon on the nameplate.
+- Colour-coded shots and a loadout icon on its nameplate show what it can do, readable from above.
 - A short, visible and audible swap animation, so enemies see the loadout change.
 - An empty-seat marker for allies, and the passenger's class icon for everyone.
 - The driver's HUD shows the passenger's class and health; the passenger's HUD shows the hull's health, the weapon's ammo or heat and its firing arc, with a warning when the hull is low, since both players are thrown out hurt if it dies.
@@ -734,13 +734,13 @@ A cheap, fast two-seat car. Alone, the driver has a modest default weapon. When 
 | Variant | From spice | What changes | Rules that differ | Seen in |
 |---|---|---|---|---|
 | Class swap (`class-swap`) | 1 | One specialist seat: the passenger's class replaces the default weapon with a vehicle-sized version of its own; empty, the default returns. | - | Red Alert 2 and 3 IFVs |
-| Tool seat (`tool-seat`) | 1 | Some passengers give a tool instead of a gun: a repair beam that also strips parasites, a slowing horn (a stun only on T2 and higher carriers), a heal aura or a detector. | - | RA3 Multigunner IFV with an engineer (repairs and removes Terror Drones) or a dog or bear (stuns infantry); RA2 IFV with an engineer (repair crane); the heal aura and detector are new ideas |
-| Fire ports (`fire-ports`) | 1 | Passengers shoot their own weapons out of ports, possibly with a bonus; the vehicle's output is the sum of who is aboard. | sets first: at least 1 passenger seat(s) | Battle Fortress, Battle Bus, half-tracks, Warthog, Battlefield Little Bird benches, PlanetSide 2 Harasser rumble seat |
-| Modular bay (`modular-bay`) | 2 | A one-time purchase fits the bay as a passenger bunker whose riders fire their own weapons out of it, instead of a fixed weapon or aura; the options exclude each other. | sets first: at least 1 passenger seat(s) | Overlord and Helix add-ons |
+| Tool seat (`tool-seat`) | 1 | Some passengers give a tool instead of a gun. It may be a repair beam that also strips parasites, a slowing horn (a stun only from T2 up), a heal aura or a detector. | - | RA3 Multigunner IFV with an engineer (repairs and removes Terror Drones) or a dog or bear (stuns infantry); RA2 IFV with an engineer (repair crane); the heal aura and detector are new ideas |
+| Fire ports (`fire-ports`) | 1 | Passengers shoot their own weapons out of ports, so the vehicle's output is the sum of who is aboard. | sets first: at least 1 passenger seat(s) | Battle Fortress, Battle Bus, half-tracks, Warthog, Battlefield Little Bird benches, PlanetSide 2 Harasser rumble seat |
+| Modular bay (`modular-bay`) | 2 | A one-time purchase fits its bay as a passenger bunker, whose riders fire their own weapons out of it. | sets first: at least 1 passenger seat(s) | Overlord and Helix add-ons |
 | Anchor to fire (`anchor-to-fire`) | 3 | Passengers can only shoot once the vehicle deploys into a static bunker, trading mobility for firepower. | rare on: Aircraft; as: deploy; sets first: at least 1 passenger seat(s) | Kane's Wrath Reckoner |
-| Wreck bunker (`wreck-bunker`) | 3 | When the vehicle dies, both players are thrown out hurt as usual, but the wreck stays behind as hard cover they can fight from until it is destroyed. | uncommon on: Aircraft | Zero Hour Battle Bus |
+| Wreck bunker (`wreck-bunker`) | 3 | When the vehicle dies, its wreck stays behind as hard cover until it is destroyed. Everyone inside is thrown out hurt and can fight from it. | uncommon on: Aircraft | Zero Hour Battle Bus |
 | Human ammunition (`human-ammunition`) | 4 | The passengers are the payload: the vehicle launches them over obstacles into the fight, briefly exposed in the air. | as: active | RA3 Bullfrog |
-| Vehicle as passenger (`vehicle-as-passenger`) | 4 | A host, in the known example a static bunker, takes a smaller vehicle inside and fires its weapon with a boost while the small one can't move. | uncommon on: Hovercraft; rare on: Aircraft; from T2; needs at least Large (size) | Yuri's Revenge tank bunker (a static structure that holds one turreted vehicle) |
+| Vehicle as passenger (`vehicle-as-passenger`) | 4 | It takes a smaller vehicle inside and fires that vehicle's weapon with a boost, while the small one can't move. | uncommon on: Hovercraft; rare on: Aircraft; from T2; needs at least Large (size) | Yuri's Revenge tank bunker (a static structure that holds one turreted vehicle) |
 | Cross-faction hybrids (`cross-faction`) | 5 | A passenger from another faction produces its own distinct result, so captured or allied troops unlock hybrid weapons. | - | RA3 IFV result tables for all three factions |
 
 The pattern itself is uncommon, so on a rolled card these variants appear from spice 2 at the earliest.
@@ -751,10 +751,10 @@ The pattern itself is uncommon, so on a rolled card these variants appear from s
 - Never with: at most Small (size).
 - Sets first: at least 1 passenger seat(s), Adaptive (weapon).
 - Adds strength: Changes role mid-match depending on who climbs in. *[at least 1 passenger seat(s)]*
-- Adds weakness: Alone it has at most a modest default weapon, and losing the vehicle leaves everyone inside hurt and on foot. *[at least 1 passenger seat(s)]*
-- Counters: Brings whatever weapons its riders carry, or vehicle-sized versions of them, to soldiers who can't outrun it. *[Infantry (class)]*
-- Countered by: Its light hull falls fast to anti-armour, throwing everyone inside out hurt. *[Anti-armour (role)]*
-- Countered by: Splash and burst damage kill the light hull and then catch the hurt players it throws out. *[Splash (weapon trait)]*
+- Adds weakness: Much of its worth depends on who climbs in, and losing it leaves everyone inside hurt and on foot. *[at least 1 passenger seat(s)]*
+- Counters: Brings its riders' firepower to soldiers who can't outrun it. *[Infantry (class)]*
+- Countered by: Anti-armour fire can destroy it, throwing everyone inside out hurt. *[Anti-armour (role)]*
+- Countered by: Splash and burst damage can wreck it and then catch the hurt players it throws out. *[Splash (weapon trait)]*
 - Related: Switch weapon mode (often confused with), Infest a vehicle (counters).
 
 **Open design questions**

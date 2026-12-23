@@ -11,7 +11,7 @@
   "also_in": ["stealth-deception"],
   "summary": "The unit leaves the level the fight happens on, going under the ground or under water, and comes back up to act. While below it is hidden from everyone without a detector and out of reach of most weapons; in return it usually can't attack, moves slowly or not at all, and sees less. Coming up takes a moment and gives its position away, and it may have to stay up until its weapon has reloaded. Versions differ in whether it can travel below, whether one special attack works from below, and which ground it can dig into. The line with cloak: a cloaked unit attacks straight from hiding, while a burrower must come up before it acts. Digging in to harden a hull while still firing is deploy-siege-mode, and tunnel entrances that teammates share are build-linked-exits.",
   "counterplay": [
-    "Bring detection: a detector near the burrower shows it to the whole team, and in most versions anything that hits the ground can then hit it.",
+    "Bring detection: a detector near the burrower shows it to the whole team, and then most weapons that hit the ground can reach it.",
     "Scan likely hiding spots with an area reveal, or watch for the tell: ripples, dust or a shadow where it moves below.",
     "Punish the surfacing: it can't fire while it comes up, so pre-aim the cracking ground and hit it before it can dive again.",
     "Deny the ground: hard floors, paving and water keep the ground versions from digging in or coming up there, so hold the fight on them.",
@@ -248,15 +248,15 @@
   "player_translation": {
     "summary": "A hide-and-ambush tool for one player: on soft ground you dig in, then wait or crawl below as a faint ripple that only detectors uncover. You can't shoot or hold objectives from below, and coming up is a telegraphed moment that can knock back whoever stands over you.",
     "as_user": [
-      "Press Q on soft ground and you sink in over about a second; damage while digging cancels it, so it is a repositioning tool, not a panic button.",
-      "Below, your view shrinks, but nobody without a detector sees you and most weapons can't reach you. Depending on the variant you wait where you are or crawl at reduced speed.",
+      "Press the key where you can go under and you sink in over about a second; damage while digging cancels it, so it is not a panic button.",
+      "While buried, your view shrinks, but nobody without a detector sees you and most weapons can't reach you.",
       "You choose where to come up: behind a turret, under a backline healer, on a flank. Surfacing takes a short moment and you can't fire until you are up, so timing is the skill.",
       "From below you can't capture or contest objectives, pick things up or use most abilities, so hiding never wins a point by itself.",
       "A breath meter limits time under and refills on the surface, so you can't sit out the match below."
     ],
     "as_target": [
-      "A moving burrower leaves a ripple or dust trail on the ground (in most variants nothing while it keeps still), and the ground cracks and rumbles a moment before it comes up.",
-      "Bring or call detection: a detector or a scan shows it to your whole team, and once it is shown the variant decides whether every weapon or only some can hit it.",
+      "A moving burrower leaves a ripple or dust trail on the ground, and the ground cracks and rumbles a moment before it comes up.",
+      "Bring or call detection: a detector or a scan shows it to your whole team, and then most weapons that hit the ground can reach it.",
       "Stand on hard floors such as paving, metal decks or shallow water: it can't come up through them.",
       "When the ground cracks, step away or turn and fire: it is slow to act right after surfacing.",
       "An EMP forces a tunnelling machine to the surface."
@@ -276,7 +276,7 @@
     ],
     "feedback": [
       "A ripple or dust trail on the ground where a burrower moves, seen by everyone and stronger at speed.",
-      "A cracking ground decal and a rumble a moment before it surfaces, with the eruption radius drawn on the ground.",
+      "A cracking ground decal and a rumble a moment before it surfaces, with any eruption radius drawn on the ground.",
       "Its team sees a team-coloured outline of the buried unit; the burrower sees a smaller, darker view, and with tremor sense the footsteps of moving enemies as rings.",
       "A distinct outline and sound for both teams when a detector uncovers it, so a revealed burrower never looks like a surfaced one.",
       "Floors that can't be dug are drawn with a clearly different texture, and the dig prompt greys out on them."
@@ -372,7 +372,7 @@
     {
       "id": "erupt",
       "name": "Erupting ambush",
-      "summary": "Coming up knocks the enemies around you back or up (a brief stun only from T2 up), and ordering an attack on a nearby enemy from below surfaces you with the knock-up on it.",
+      "summary": "Coming up from below knocks the enemies around you back or up (a brief stun only from T2 up). If you order an attack on a nearby enemy while buried, you surface and the knock-up hits it.",
       "min_spice": 2,
       "seen_in": "Dawn of War II raveners, League of Legends Rek'Sai",
       "overrides": {
@@ -387,7 +387,7 @@
     {
       "id": "tripwire-ambush",
       "name": "Tripwire ambush",
-      "summary": "You wait buried on a spot; when an enemy comes close you surface by yourself, with the eruption if you have it, so you can guard a route while watching the map.",
+      "summary": "You wait buried on a spot; when an enemy comes close you surface by yourself, so you can guard a route while watching the map.",
       "min_spice": 2,
       "seen_in": "StarCraft II automatic unburrow and banelings buried as mines",
       "overrides": {
@@ -443,7 +443,7 @@
     {
       "id": "tremor-sense",
       "name": "Tremor sense",
-      "summary": "Below, your own sight shrinks, but enemies moving near you show as rings on the ground for you and your team.",
+      "summary": "While buried, your own sight shrinks, but enemies moving near you show as rings on the ground for you and your team.",
       "min_spice": 2,
       "seen_in": "League of Legends Rek'Sai"
     },
@@ -470,7 +470,7 @@
     "adds_strengths": [
       {
         "ref": "mobility-trait:burrow",
-        "why": "Below the surface it is hidden from everyone without a detector and out of reach of most weapons, so it chooses when and where to come up."
+        "why": "Below the surface it is hidden from everyone without a detector and out of reach of most weapons, so it can lie in wait for its moment."
       }
     ],
     "adds_weaknesses": [
@@ -482,7 +482,7 @@
     "counters": [
       {
         "ref": "target:structure",
-        "why": "Turrets and other fixed defences can't see or reach it below, so it comes up inside their guard."
+        "why": "Turrets and other fixed defences have trouble tracking it once it goes under."
       }
     ],
     "countered_by": [
@@ -496,7 +496,7 @@
       },
       {
         "ref": "damage:emp",
-        "why": "An EMP drags it to the surface in the versions that use machines to tunnel."
+        "why": "If it is a machine, an EMP drags it to the surface."
       }
     ]
   },

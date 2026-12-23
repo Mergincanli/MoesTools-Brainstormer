@@ -11,8 +11,8 @@
   "also_in": ["area", "weapon-behaviour"],
   "summary": "On a key, the unit pours out a long stream of heavy fire over an area or at one target. Enemy soldiers caught in it are suppressed: they move slowly, aim badly and, if they stay under it, are pinned and can barely act until the fire stops or they crawl out. The fire still hurts as usual, but its real job is to hold enemies in place for teammates who flank or finish them. The shooter usually pays with a lock-in: it roots itself, fires less accurately, or is busy for the burst. Vehicles and crews behind armour mostly ignore it. It is the ability home of the suppress weapon trait: a gun that suppresses with every ordinary burst uses the trait instead.",
   "counterplay": [
-    "Get out of the beaten zone, or into hard cover or a building, before you are pinned; the effect builds while you stay under the fire.",
-    "Answer with something that needs no aim: grenades, mortars and other lobbed fire still land while you are pinned.",
+    "Get out of the fire, or into hard cover or a building, early: the longer you stay in it, the worse it gets.",
+    "Answer with something that needs no aim, such as grenades, mortars and other lobbed fire.",
     "Send armour or a fast flanker at the shooter from outside its arc: it is rooted or busy for the burst, and vehicles shrug the suppression off.",
     "Wait it out behind cover: the burst is timed and the key has a long wait, so the window to push opens right after it ends."
   ],
@@ -94,20 +94,20 @@
   "player_translation": {
     "summary": "A heavy gunner who, on a key, turns its gun into a hose: for a few seconds it sprays a lane or a chosen enemy, and enemy soldiers caught in it slow to a crawl and lose their aim, so teammates can walk round and finish them. The gunner pays by standing still or firing wildly while it lasts.",
     "as_user": [
-      "Press the key and sweep a lane, a doorway or a crossing: enemy infantry there either dive for cover or get pinned in the open.",
+      "Press the key to pour heavy fire where you aim: soldiers caught in it must reach cover or struggle to fight back.",
       "You are not trying to kill with it; you are buying your team a few seconds in which the enemy cannot move or shoot back well.",
       "While it lasts you are rooted (or much less accurate), so pick the moment and the angle: a flanker you did not see can walk up to your side.",
       "Call the push as you fire: the pinned enemy is easy prey for a teammate's grenade or a flank."
     ],
     "as_target": [
-      "A loud stream of tracers and a growing pinned marker on your own character warn you before you are fully pinned.",
-      "Under the fire you move slowly and your aim wobbles; once pinned you can only crawl, so break line of sight or reach hard cover early.",
+      "A loud stream of tracers warns you that you are caught in it, so get out early.",
+      "Break line of sight or reach hard cover early: the longer you stay under the fire, the less you can do.",
       "Throw a grenade or call lobbed fire on the gunner: it needs no steady aim, and the gunner is standing still.",
       "In a vehicle you shrug it off, so armour is the natural answer to a gunner holding a lane."
     ],
     "teammates": [
-      "Setup and finisher: the gunner pins, teammates flank or throw explosives into the pinned group.",
-      "Escort: a rooted gunner needs someone watching its sides while it sweeps.",
+      "The gunner holds enemies under fire while teammates flank or throw explosives into them.",
+      "Watch the gunner's sides: it is busy while the burst lasts.",
       "On the enemy team, vehicles and lobbed-fire units become the counter-picks to a heavy gunner holding a choke."
     ],
     "controls": [
@@ -116,7 +116,7 @@
       "Primary fire stays the ordinary gun; the key adds rate and suppression, not a new weapon."
     ],
     "feedback": [
-      "From above, the swept area shows as a fan or lane of dense tracers with a faint tint on the ground for as long as it lasts.",
+      "From above, the fire shows as dense tracers, with a faint tint on the ground under it for as long as it lasts.",
       "Suppressed enemies show a marker over their head that fills as suppression builds and flashes when they are pinned (Iron Harvest added such a marker to portraits and overhead in Change Log #20).",
       "The suppressed player's own screen shows the effect through weapon sway and a pinned icon, not by blurring the whole view.",
       "A distinct heavy, rising gun sound when the burst starts, heard from well off screen."
@@ -164,7 +164,7 @@
     {
       "id": "raking-burst",
       "name": "Raking burst",
-      "summary": "The base form: on a key, for a few seconds your gun fires faster and pins much harder, but hits less often; you can still move slowly.",
+      "summary": "On a key, for a few seconds your gun fires faster and pins much harder, but hits less often; you can still move slowly.",
       "min_spice": 1,
       "seen_in": "Company of Heroes Riflemen Suppression Fire"
     },
@@ -187,14 +187,14 @@
     {
       "id": "single-target-pin",
       "name": "Single-target pin",
-      "summary": "Concentrate fire on one enemy, which is suppressed gradually or at once while the effect lasts.",
+      "summary": "Concentrate fire on one enemy to keep it suppressed while the effect lasts.",
       "min_spice": 2,
       "seen_in": "Company of Heroes 2 Rear Echelon Volley Fire; Dawn of War II Shoota Boyz Aiming? Wotz Dat?"
     },
     {
       "id": "pin-and-punish",
       "name": "Pin and punish",
-      "summary": "The pinned target loses aim, and if it moves while pinned you get a free reaction shot at it.",
+      "summary": "Your fire pins a target and spoils its aim; if it moves while pinned you get a free reaction shot at it.",
       "min_spice": 3,
       "seen_in": "XCOM: Enemy Unknown Suppression"
     },
@@ -208,7 +208,7 @@
     {
       "id": "knockdown-barrage",
       "name": "Knockdown barrage",
-      "summary": "Rake an area with explosive rounds that knock soldiers off their feet instead of pinning them.",
+      "summary": "Rake an area with explosive rounds that knock soldiers off their feet.",
       "min_spice": 3,
       "seen_in": "Dawn of War II Dreadnought Assault Cannon Barrage (explosive sweep with knockback; no suppression named)",
       "overrides": {
@@ -232,33 +232,33 @@
     "adds_strengths": [
       {
         "ref": "pattern:suppress-with-fire",
-        "why": "Pins enemy infantry in a lane or at one target for a few seconds, so teammates can flank or finish them."
+        "why": "Holds enemy soldiers under heavy fire for a few seconds, so teammates can flank or finish them."
       }
     ],
     "adds_weaknesses": [
       {
         "ref": "pattern:suppress-with-fire",
-        "why": "Rooted, inaccurate or busy while the burst lasts, and the key has a long wait, so the push comes right after it ends."
+        "why": "Busy while the burst lasts, then it has to recharge, so the enemy can push when the fire stops."
       }
     ],
     "counters": [
       {
         "ref": "class:infantry",
-        "why": "Soldiers are what suppression slows and pins; Company of Heroes and Dawn of War II use it to hold infantry for a flank."
+        "why": "Soldiers suffer most under its fire: they must reach cover or struggle to fight back (Company of Heroes and Dawn of War II use suppression to hold infantry for a flank)."
       }
     ],
     "countered_by": [
       {
         "ref": "class:vehicle",
-        "why": "Vehicles cannot be suppressed in Dawn of War II, so armour drives through the fire."
+        "why": "Vehicles shrug off what holds soldiers down, so armour can drive through the fire (vehicles cannot be suppressed in Dawn of War II)."
       },
       {
         "ref": "delivery:lobbed",
-        "why": "Attacks that need no aim, such as grenades, still land while pinned (XCOM), and the gunner stands still for them."
+        "why": "Attacks that need no aim, such as grenades, still land under its fire (XCOM), and the gunner is busy firing."
       },
       {
         "ref": "role:raider",
-        "why": "Reasoned: the shooter is rooted or busy in one direction, so a fast flanker from outside its arc reaches it unpinned."
+        "why": "Reasoned: the shooter is busy in one direction, so a fast flanker from outside its arc reaches it untouched."
       }
     ],
     "points": {

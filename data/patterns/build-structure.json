@@ -22,7 +22,7 @@
   "also_in": ["area"],
   "summary": "A builder lays out a building from a build menu, such as a headquarters, a barracks, a workshop or a forward base, inside a zone where building is allowed, and pays for it from the team's resources. The building rises over a build time while the builder works on it, faster with more builders, and the site is fragile until finished. Once standing it serves the whole team: it trains or unlocks new units, opens a tech step, or gives a forward point to buy, refit or respawn at. Enemies can shoot the site, kill the unarmed builder, and destroy or capture the finished building.",
   "counterplay": [
-    "Kill the builder: builders are weak or unarmed and are priority targets (Generals dozers and Workers, Supreme Commander engineers), so raiders who catch one stop the whole project.",
+    "Kill the builder first: a raider who catches it stops the whole project (Generals dozers and Workers, Supreme Commander engineers).",
     "Hit the site before it finishes: a build site is fragile and whatever went into it is lost when it falls (Foxhole).",
     "Destroy or capture the building: a forward base that is knocked down or taken over can cost the builders their foothold and the stock inside it (Foxhole bunker bases change hands when the other side rebuilds the ruin).",
     "Deny the ground: building is barred near enemy bases and in contested places (Foxhole), so holding the ground blocks expansion.",
@@ -115,15 +115,15 @@
   "player_translation": {
     "summary": "One cheap, weak builder unit (an engineer squad member, a dozer, a utility walker) opens a short build menu, places the outline of a team building in a zone its team controls, pays from the team's purse, and builds it by working on the site, with teammates helping. When it stands, the whole team gains something it did not have: new units in the buy menu, a tech step, or a forward point to buy, refit or respawn at. The building is a big, lasting target, so the match gains an objective the enemy wants to destroy.",
     "as_user": [
-      "You open the build menu with Q and see a few buildings, each with its price in team resources and what it gives the team. Pick one and a ghost outline follows your aim, green inside an allowed zone and red outside it.",
-      "Place it, then hold your build tool on the site to raise it; a progress bar fills, faster for every teammate who joins in. You can't shoot while building, so you need an escort or a quiet moment.",
+      "Press the key and an outline of your building shows where it may stand: green is allowed, red is not.",
+      "Place it and guard the site: it is fragile until the building is finished, so you need an escort or a quiet moment.",
       "Your team pays, not just you: the team's purse drops as the building goes up, so the menu says who agreed (a team vote, or the commander role, decides on expensive buildings).",
       "When it finishes, every teammate gets a message and the reward: new unit cards in the buy menu, a tech step, or a new respawn point near the front.",
       "You repair your buildings with the same tool, and you are the one the enemy hunts, so you play carefully."
     ],
     "as_target": [
       "You see the outline and scaffolding from far away, with a progress bar over it and a map icon for your team once it is spotted.",
-      "Right now you can shoot the builder, who is weak and busy, or hit the site while it is fragile; anything poured into an unfinished site is lost when it falls.",
+      "Right now you can shoot the builder or hit the site while it is fragile; anything poured into an unfinished site is lost when it falls.",
       "A finished building is a big target: bring siege units, explosives or a saboteur to bring it down or take it over, and the reward the enemy team got from it goes away.",
       "If you hold the ground around it, the enemy can't build there in the first place."
     ],
@@ -141,7 +141,7 @@
       "A team prompt (accept or decline) appears for buildings above a price threshold, so one player can't empty the purse alone."
     ],
     "feedback": [
-      "Placement: a ghost outline, green in allowed zones and red outside, with the allowed zones tinted on the minimap while the menu is open.",
+      "Placement: a ghost outline, green in allowed zones and red outside, with the allowed zones tinted on the minimap meanwhile.",
       "Building: scaffolding rising, hammering sounds, a progress bar visible to both teams once seen, and a team ping when a site is started.",
       "Finished: a team-wide banner naming the building and what it unlocked, with the new buy-menu cards highlighted.",
       "Damage: fire and smoke on hurt buildings, a team alert when a building is under attack, and a map icon that flashes.",
@@ -194,28 +194,28 @@
     {
       "id": "production-building",
       "name": "Production building",
-      "summary": "A barracks or workshop that adds new unit types to the team's buy menu while it stands; lose it and those cards grey out until it is rebuilt.",
+      "summary": "Builds a barracks or workshop that adds new unit types to the team's buy menu while it stands. Lose it and those cards grey out until it is rebuilt.",
       "min_spice": 1,
       "seen_in": "Iron Harvest Headquarters, Barracks and Workshop, Generals and Supreme Commander factories"
     },
     {
       "id": "tech-building",
       "name": "Tech building",
-      "summary": "A building that opens the team's next tech step or a set of upgrades instead of units; it must stay standing for the step to stay open.",
+      "summary": "Puts up a building that opens the team's next tech step or a set of upgrades. It must stay standing for the step to stay open.",
       "min_spice": 1,
       "seen_in": "Generals USA Strategy Center"
     },
     {
       "id": "forward-base",
       "name": "Forward base",
-      "summary": "A small base near the front that extends the team's build zone and gives teammates a place to respawn, buy or refit; it grows more useful the more teammates use it, and the enemy can take it over.",
+      "summary": "Builds a small base near the front, where teammates respawn, buy or refit. It extends the team's build zone, grows more useful the more teammates use it, and the enemy can take it over.",
       "min_spice": 2,
       "seen_in": "Foxhole Bunker Base, Red Alert 3 Sputnik outpost, Supreme Commander remote factories"
     },
     {
       "id": "deploy-into-structure",
       "name": "Deploy into a structure",
-      "summary": "The unit itself unpacks into the building at a spot it drives to; it is slow and fragile on the way, and once deployed it can't move again, so choosing the spot is the whole decision.",
+      "summary": "The unit drives to a spot and unpacks into a building there. Once deployed it can't move again, so choosing the spot is the whole decision.",
       "min_spice": 3,
       "seen_in": "Red Alert 3 Sputnik",
       "overrides": {
@@ -248,19 +248,19 @@
     "adds_strengths": [
       {
         "ref": "pattern:build-structure",
-        "why": "Gives the whole team new units, a tech step or a forward base that lasts after the builder moves on."
+        "why": "Gives the whole team a building that lasts: one that adds new units, a tech step or a forward base."
       }
     ],
     "adds_weaknesses": [
       {
         "ref": "pattern:build-structure",
-        "why": "The builder is weak and busy while building, sites are fragile, and the finished building is a big target the enemy wants."
+        "why": "The site is fragile until it is finished, and the finished building is a big target the enemy wants."
       }
     ],
     "countered_by": [
       {
         "ref": "role:raider",
-        "why": "Fast raiders catch unarmed builders and half-built sites away from the team (Generals dozers and Workers need escorts)."
+        "why": "Fast raiders catch lone builders and half-built sites away from the team (Generals dozers and Workers need escorts)."
       },
       {
         "ref": "role:siege",

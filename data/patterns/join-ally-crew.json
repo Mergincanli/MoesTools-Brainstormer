@@ -19,9 +19,9 @@
   "also_in": ["support", "progression"],
   "summary": "A soldier boards a teammate's vehicle, not as cargo and not to bring a weapon, but as extra crew. While he rides, the vehicle is lifted to a higher level: in the source unit to the top veterancy rank, with the toughness, damage, rate of fire and self-repair that go with it. He gives up his own gun and his other abilities for the ride, only one such rider counts per vehicle, and if the vehicle is destroyed he is thrown clear alive and fights on. The boost is as large as a rank earned over a whole life, but it is on loan: it sits in one hull, it shows, and it leaves with him. The levers: what the boost is, whether it ends when he steps out, how long boarding takes, what he can still do from inside, and how he fares when the hull dies.",
   "counterplay": [
-    "Focus the boosted vehicle: its badge shows which hull carries the rider, and destroying it ends the boost and leaves him on foot among your guns.",
-    "Catch him on the way: he has to reach the vehicle on foot and climb in, and he is a soldier until he does.",
-    "Be ready when the hull dies: he comes out alive but exposed, so keep anti-infantry fire on the wreck before he reaches the next vehicle.",
+    "Focus the unit that carries the boost, marked by the rider's icon: destroying it ends the boost and leaves the rider exposed among your guns.",
+    "Catch the rider on the way: they have to reach a teammate first, and until they join one you can shoot them as normal.",
+    "Be ready when the hull dies: the rider comes out alive but exposed, so keep anti-infantry fire on the wreck before they reach the next vehicle.",
     "Use the vehicle's usual counter: the boost raises its numbers, not what it can hit or resist.",
     "Play the numbers elsewhere: two players are tied up in one hull, so the enemy is a gun short somewhere else."
   ],
@@ -117,21 +117,21 @@
   "player_translation": {
     "summary": "An officer on foot walks up to a teammate's vehicle and presses one key to join its crew. While they ride, the vehicle wears a top-rank badge: it is tougher, hits harder and mends itself. The rider can't shoot; they watch, ping and decide when to step out. If the hull is destroyed they are thrown clear, hurt but alive.",
     "as_user": [
-      "Your best weapon is somebody else's vehicle: you pick the teammate and the hull that will make the most of a top rank, and the moment to commit to it.",
-      "Climbing in takes a moment next to the hull. Once inside, your own gun and your other ability are locked, and you get a look-out camera and pings instead.",
+      "Your best weapon is somebody else: you pick which teammate to join and the moment to commit to it.",
+      "Joining takes a moment beside your ally. Stay with the one who needs you most, because your boost goes where they go.",
       "You can step out whenever you like, for example to boost the infantry with your other call, but boarding again has to wait for a cooldown.",
       "When the hull dies you land beside the wreck with part of your health gone: run for the next vehicle or fight on with your sidearm.",
       "Alone, with no teammate's vehicle near, the key does nothing, so you fall back on your gun and your other ability."
     ],
     "as_target": [
-      "A boosted vehicle shows a top-rank badge and an officer icon on its nameplate, so you know which hull is carrying a rider.",
-      "It is the same vehicle with the same counters, only more of it, and it repairs itself, so chip damage won't hold: commit to a burst with teammates or back off.",
+      "An enemy carrying this rider shows the rider's icon on its nameplate, so you know which one is boosted.",
+      "It has the same counters as before, only with help on top, so commit to a burst with teammates or back off.",
       "When it blows up, watch the wreck: the rider tumbles out alive and hurt, and will head for the next hull if you let them.",
       "Before boarding, the rider is a lone soldier crossing open ground toward a vehicle."
     ],
     "teammates": [
-      "A built-in two-player unit: the driver fights, the officer boosts and spots, and both share credit for what the vehicle destroys.",
-      "The officer chooses whom to back, so drivers ask for it with a ping ('officer wanted') and the team steers the boost to the hull holding the line.",
+      "A built-in two-player team: the ally fights, the rider boosts them, and both share credit for what the ally destroys.",
+      "The rider chooses whom to back, so teammates ask for them with a ping and the team steers the boost to whoever holds the line.",
       "Only one rider counts per vehicle, so a second officer has to find a second hull: two officers make two strong vehicles, not one unbeatable one.",
       "The driver can refuse: the seat lock and the evict key work on a rider like on any passenger.",
       "The enemy team calls out the badge, focuses the boosted hull together, and keeps someone on anti-infantry duty for the moment it dies."
@@ -143,8 +143,8 @@
       "Out of the vehicle, the rider's own weapon and abilities work as usual."
     ],
     "feedback": [
-      "The vehicle shows rank chevrons and the rider's icon on its nameplate, and flies a small pennant in the team colour that reads from above.",
-      "Boarding plays a short climb-in animation and a call that nearby enemies hear.",
+      "The boosted ally shows the rider's icon on its nameplate, and flies a small pennant in the team colour that reads from above.",
+      "Joining plays a short animation and a call that nearby enemies hear.",
       "The driver's HUD lists what the rider adds; the rider's HUD shows the hull's health, the driver's name and the cooldown.",
       "When the hull dies the rider is flung out along a visible arc and staggers for a moment, and the kill feed says the rider got away.",
       "A hull that already has a rider shows a filled officer slot, so a second officer doesn't walk over for nothing."
@@ -202,14 +202,14 @@
     {
       "id": "squad-attach",
       "name": "Join a squad",
-      "summary": "The host is a teammate's infantry squad instead of a vehicle: the leader walks with it, steadies it and speeds its healing while attached.",
+      "summary": "Joins a teammate's infantry squad: it walks with them, steadies them and speeds their healing while attached.",
       "min_spice": 2,
       "seen_in": "Dawn of War Commissar"
     },
     {
       "id": "fast-learner",
       "name": "Hero at the controls",
-      "summary": "While the rider is aboard, the vehicle can also earn more rank than it could without them, so a long ride leaves it better than it was.",
+      "summary": "The rider boards a teammate's vehicle, which can then earn more rank than it could without them. A long ride leaves it better than it was.",
       "min_spice": 2,
       "seen_in": "Halo Wars Spartans in friendly vehicles"
     },
@@ -229,7 +229,7 @@
         "adds_weaknesses": [
           {
             "ref": "pattern:join-ally-crew",
-            "why": "Has one gift to give, and must carry it on foot, unarmed, across the field to deliver it."
+            "why": "Has one gift to give, and must cross the field in person to deliver it."
           }
         ]
       }
@@ -257,7 +257,7 @@
         "adds_weaknesses": [
           {
             "ref": "pattern:join-ally-crew",
-            "why": "Fragile and slow by itself, and stranded among enemies the moment its host dies."
+            "why": "Left in the open among enemies the moment its host dies."
           }
         ]
       }
@@ -276,23 +276,23 @@
     "adds_strengths": [
       {
         "ref": "pattern:join-ally-crew",
-        "why": "Turns one teammate's vehicle into a top-rank one for as long as it rides, and gets away alive if the hull is lost."
+        "why": "Makes one teammate stronger for as long as it stays with them, and gets away alive if they are lost."
       }
     ],
     "adds_weaknesses": [
       {
         "ref": "pattern:join-ally-crew",
-        "why": "Worth little without a teammate's vehicle to board, gives up its own weapon while riding, and has to cross open ground on foot to reach a hull."
+        "why": "Worth little without a teammate to join, has to cross open ground to reach one, and cannot shoot from inside a hull."
       }
     ],
     "countered_by": [
       {
         "ref": "role:anti-armour",
-        "why": "Destroying the boosted vehicle ends the boost and drops the rider on foot, hurt, in front of the guns."
+        "why": "Destroying the boosted ally ends the boost and leaves the rider exposed in front of the guns."
       },
       {
         "ref": "role:anti-infantry",
-        "why": "Catches the rider on the walk to a hull, or as it is thrown clear of a wreck."
+        "why": "Catches the rider on the way to an ally, or as it is left in the open when its host dies."
       }
     ]
   },

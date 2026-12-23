@@ -20,8 +20,8 @@
   "also_in": ["defence", "area"],
   "summary": "The unit stops and plants itself: stabilisers or legs dig in, a soldier builds a small nest, a hovering flier sets down or locks onto one spot. While planted it cannot move, and in return it gets a stronger stationary mode: a heavier or longer-reaching weapon it can't fire on the move, more armour and a full turret arc, a faster-firing locked stance, or a field or building that works only while it stays put. Setting up takes a moment and packing up often does too, so planting is a commitment to a spot. The design levers are what the mode gives, how long set-up and pack-up take, whether the mobile weapon still works, the arc and any dead zone close in, and what can force it out of the mode.",
   "counterplay": [
-    "Catch it on the move, or while it sets up or packs up, when neither its mobile weapon nor its planted one is fully working.",
-    "Flank or dive it: it can't step away, and many planted weapons have a narrow arc or a blind zone right next to the unit.",
+    "Catch it on the move, or while it sets up or packs up, when it has none of the strength that planting gives.",
+    "Flank or dive it: while planted it cannot step away from an enemy who gets close.",
     "Come from the air: most planted modes only hit the ground, and the siege units of Red Alert 2 and Tiberian Sun fall to air attack.",
     "Out-range it with artillery or bombard its spot: a unit that can't move can't dodge.",
     "Take away its spotters: long planted weapons often reach past their own sight and need teammates to see targets for them.",
@@ -261,20 +261,20 @@
   "player_translation": {
     "summary": "One key plants the unit: after a short, visible set-up it becomes a stationary emplacement with a stronger weapon, more armour or a field, and the same key packs it up again after a short delay. The player trades mobility for holding a spot, and the team decides which spot is worth holding.",
     "as_user": [
-      "You pick the spot before the fight reaches it: a choke point, a ridge with long sight lines, the flank your team must hold. Planting where the enemy will come is the skill.",
-      "Set-up is your danger window: for about a second neither weapon is fully ready. Pack-up is quicker but not instant, so you plan your exit before you need it.",
+      "You pick the spot before the fight reaches it, and once planted you are stuck there. Choosing where your team needs you is the skill.",
+      "Set-up is your danger window: for about a second you are not yet ready. Pack-up is quicker but not instant, so you plan your exit before you need it.",
       "Planted, you get a clear payoff: longer reach aimed at the cursor (often past your own sight, so a teammate's spotting matters), a heavier gun, less damage taken and a full turret arc, or a field around you.",
       "You can't dodge, so you rely on cover, the planted armour and teammates to stop divers; a blind zone right next to you is common."
     ],
     "as_target": [
-      "A planted enemy is a fixed, telegraphed threat: its reach and arc are drawn on the ground, so you go around it, come at it from its blind side or from the air.",
+      "A planted enemy cannot move: what it can reach is drawn on the ground, so go around it or strike where it cannot answer.",
       "Its set-up and pack-up animations are your openings: dive it then, or flank it when it has planted in the wrong place.",
       "A pull, knockdown or stun throws it out of the mode and into a fresh set-up, which is the moment your team kills it.",
       "Artillery and lobbed weapons hit it easily because it can't move."
     ],
     "teammates": [
-      "Scouts and spotters mark targets past its sight so its long weapon can fire.",
-      "Shield, cover-building and repair classes keep the planted unit alive, and escorts guard its blind zone.",
+      "Scouts call out who is coming, so it plants in the right place and packs up in time.",
+      "Shield, cover-building and repair classes keep the planted unit alive, and escorts stop enemies who get close.",
       "A transport can carry it to a spot and set it down ready (the carried variant).",
       "On the enemy side, divers and fliers coordinate to break a planted line, and a pull or stun sets it up for the team."
     ],
@@ -286,7 +286,7 @@
     ],
     "feedback": [
       "A clear set-up animation with a progress ring and a heavy thud when planted, and a different sound on pack-up.",
-      "Planted: stabilisers, sandbags or a lowered hull visible from above, and the weapon's reach and arc drawn faintly on the ground for everyone, with any blind zone shaded.",
+      "Planted: stabilisers, sandbags or a lowered hull visible from above, and any weapon's reach, arc and blind zone drawn faintly on the ground for everyone.",
       "HUD: mode icon, set-up and pack-up progress, and a warning when an enemy enters the blind zone or moves behind the arc.",
       "Minimap: planted units show to their own team as fixed emplacements with their reach."
     ],
@@ -337,21 +337,21 @@
     {
       "id": "siege-gun",
       "name": "Siege gun",
-      "summary": "Planted, the same job gets a heavier, longer-reaching weapon it can't fire on the move, often with splash and a blind zone close in.",
+      "summary": "Planted, it gets a heavier, longer-reaching weapon for the same job, one it can't fire on the move.",
       "min_spice": 1,
       "seen_in": "StarCraft II Siege Tank, Tiberian Sun Artillery and Juggernaut, Generals Nuke Cannon, Red Alert 2 GI"
     },
     {
       "id": "weapon-swap",
       "name": "Weapon swap",
-      "summary": "Planted, it swaps its weapon for one with a different job: a rifle becomes anti-tank missiles, a machine gun becomes a howitzer, miniguns become an artillery cannon.",
+      "summary": "Planted, it swaps its weapon for one that does a different job.",
       "min_spice": 1,
       "seen_in": "Yuri's Revenge Guardian GI and Siege Chopper, Uprising Pacifier FAV"
     },
     {
       "id": "dig-in",
       "name": "Dig in",
-      "summary": "Planting adds armour and a full turret arc instead of a new gun, turning the unit into a turret it can place anywhere.",
+      "summary": "Planting adds armour and a full turret arc, turning the unit into a turret it can place anywhere.",
       "min_spice": 1,
       "seen_in": "Tiberian Sun Tick Tank, Company of Heroes hull-down British tanks",
       "overrides": {
@@ -512,11 +512,11 @@
     "countered_by": [
       {
         "ref": "class:aircraft",
-        "why": "Most planted modes only hit the ground, and fliers ignore the spot it holds."
+        "why": "Fliers pass over the ground it holds and strike it where it sits."
       },
       {
         "ref": "speed:>=fast",
-        "why": "Fast flankers get behind its arc or inside its blind zone before it can pack up."
+        "why": "Fast flankers reach it before it can pack up, and it can't step away from them."
       },
       {
         "ref": "role:siege",
