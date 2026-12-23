@@ -1,0 +1,324 @@
+{
+  "file_written": "data/units/pa.json (new file, two units)",
+  "units": ["pa.shared.atlas", "pa.shared.manhattan"],
+  "validator_result": "OK. About these units only: two WARN lines (self-destruct source_units waits for npm run sync-patterns; links to pa.shared.commander and pa.shared.gil-e, not yet researched, fall in the general warning) and one ATYPICAL (Manhattan launcher-rack with a radial mount), recorded in its atypical list.",
+  "copy_check_result": "Exit 0, no shared runs, on all 9 distinct cited pages (an earlier run found two 6+ word runs in source notes; reworded). Pages named only in uncertain entries are not compared by the tool against the unit text.",
+  "hesitations": [
+    {
+      "unit": "pa.shared.atlas",
+      "path": "armament/0/family",
+      "chosen": "blades",
+      "alternatives": ["sonic", "explosives"],
+      "reason": "No family describes a self-centred ground shockwave. Melee weapon (body blow) taken, although the family is meant for touching distance; sonic fits the Seismic label but nothing says it pushes. Explosives allows only place, lobbed, attach and ram. The source only gives the tool name stomp and an area ammo."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "armament/0/damage",
+      "chosen": "melee",
+      "alternatives": ["explosive", "sonic"],
+      "reason": "Follows the family default; the explosive exception is not allowed for blades. Melee is weak vs heavy armour in the word list, which is wrong for this weapon, so the merge pass should look."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "armament/0/delivery",
+      "chosen": "melee",
+      "alternatives": ["projectile", "hitscan"],
+      "reason": "Sources do not say how it travels (family default). The ammo file has a delayed, outward-spreading damage volume that could count as a travel time."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "armament/0/range",
+      "chosen": "long",
+      "alternatives": ["melee", "medium"],
+      "reason": "Range bands say longest reach by figure: max_range 135 against the Dox 75. The melee-or-short tie-break says a gap-crossing hit is never melee. Odd beside a melee delivery."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "armament/0/mount",
+      "chosen": "radial",
+      "alternatives": ["body-aim"],
+      "reason": "Aim tie-break (1) is clear: hits all around at once. The data gives it yaw 360."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "armament/0/traits",
+      "chosen": "splash",
+      "alternatives": ["splash + shield-breaker"],
+      "reason": "The ignore-shields flag is not bonus damage, and the registry says code no shield model; mentioned in the summary only."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "armament/0/name",
+      "chosen": "Stomp",
+      "alternatives": ["Weapon #1"],
+      "reason": "PA Lobby prints no weapon name; taken from the tool file name."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry, scout",
+      "alternatives": ["anti-infantry only"],
+      "reason": "Splash gives anti-infantry (roles.secondary step 3); long sight gives scout (step 4). The rule is mechanical; a huge slow titan hardly reads as a scout."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "roles/primary",
+      "chosen": "assault",
+      "alternatives": ["anti-infantry"],
+      "reason": "Seismic Titan names no role; no bonus; step 5 generalist. The rule was clear."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "body/plan",
+      "chosen": "humanoid-mech",
+      "alternatives": ["beast", "chicken-walker"],
+      "reason": "No page read gives its leg count or shape; bot unit type and walk animations only. Needs a check by someone who can look at the model."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "mobility/base",
+      "chosen": "legs-biped",
+      "alternatives": ["legs-multi"],
+      "reason": "Same gap as body/plan."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "mobility/traits",
+      "chosen": "amphibious",
+      "alternatives": ["amphibious + crush"],
+      "reason": "No source says it crushes units by walking over them."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "nature",
+      "chosen": "uncrewed-machine",
+      "alternatives": ["crewed-machine"],
+      "reason": "Rule clear (Bot unit type, registry note)."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "lineage",
+      "chosen": "left out",
+      "alternatives": ["atlas"],
+      "reason": "The MechWarrior Atlas has the same name and is also a heavy front-line walker, so the literal lineage rule could link them, but they are unrelated designs. Decide at merge, together with the mechwarrior Atlas entry."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "countered_by",
+      "chosen": "class:aircraft and role:siege",
+      "alternatives": ["plus a link for orbital units"],
+      "reason": "The guide names orbital units; no word-list term for that layer."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "combos",
+      "chosen": "role:anti-air, role:siege, unit:pa.shared.gil-e",
+      "alternatives": ["role:marksman for the sniper bots"],
+      "reason": "The guide calls the sniper bots artillery support; Matchups rule 1 takes the job named first, but the Gil-E itself is a marksman. A Pelican combo was left out for the Atlas (see source_problems)."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "counters",
+      "chosen": "structure, vehicle, size<=small, commander (availability:unique plus unit)",
+      "alternatives": ["drop vehicle and small entries"],
+      "reason": "Guide says armies and bases; vehicle and small-unit links are reasoned. Five entries."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "armament/0 (vs abilities)",
+      "chosen": "primary weapon linking self-destruct",
+      "alternatives": ["ability (active, per-life) with an empty armament", "both"],
+      "reason": "Set off by the attack order; auto_attack false; no own command. The registry says weapons or abilities. Check the Boom and Kessler are coded the same way."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "armament/0/range",
+      "chosen": "short",
+      "alternatives": ["long"],
+      "reason": "max_range 40 is the trigger reach; the blast radius 150 would band long. Range bands speak of reach, not blast radius."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "armament/0/mount",
+      "chosen": "radial",
+      "alternatives": ["free-aim", "body-aim"],
+      "reason": "Blast on all sides; breaks launcher-rack mount rule, recorded atypical. The ammo file of the tool itself is a ballistic Dox bullet."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "armament/0/delivery",
+      "chosen": "ram",
+      "alternatives": ["place", "projectile (the dummy bullet)"],
+      "reason": "Ram/kamikaze: the unit is the weapon. It goes off within its short reach, not on contact."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "armament/0/can_target",
+      "chosen": "infantry, ground-vehicle, structure, naval",
+      "alternatives": ["also low-air"],
+      "reason": "Targets line is land and water surface. The blast file does not zero air damage (titan blasts do), but no page says the nuke reaches aircraft."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "roles/primary",
+      "chosen": "assault",
+      "alternatives": ["siege", "anti-armour"],
+      "reason": "Step 5 generalist; siege needs long reach or lob, anti-armour needs a bonus. fit_note added."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry, scout",
+      "alternatives": ["anti-infantry only"],
+      "reason": "Splash; own radar (step 4)."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "mobility/base",
+      "chosen": "tracks",
+      "alternatives": ["wheels"],
+      "reason": "No page states it. Only a scrolling texture in the blueprint hints at treads."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "body/plan",
+      "chosen": "launcher-rack",
+      "alternatives": ["hull-turret", "casemate", "open-mount"],
+      "reason": "No page describes the shape; same choice as the RA1 M.A.D. Tank."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": ["huge"],
+      "reason": "Bounds about 1.8 to 1.9 times the Leveler in length and width; examples (tanks are large) win over measurements."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "armour/class",
+      "chosen": "heavy",
+      "alternatives": ["super-heavy"],
+      "reason": "Step 5 by health; check A rules out super-heavy (large, t2). Rule clear."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "nature",
+      "chosen": "crewed-machine",
+      "alternatives": ["uncrewed-machine"],
+      "reason": "No source says robot; vehicle-class default."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "on_death/outcomes",
+      "chosen": "death-blast, wreck",
+      "alternatives": ["death-blast only"],
+      "reason": "Registry: units with a death explosion that leave a wreck get both. No page says whether a wreck survives its own nuke."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "combos",
+      "chosen": "pattern:carry-passengers (reasoned)",
+      "alternatives": ["empty"],
+      "reason": "From the Pelican and Astraeus transporter blocks and its very slow speed; no page names the pairing."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "mobility/speed",
+      "chosen": "very-slow (PA Lobby figure)",
+      "alternatives": ["Fandom lower figure"],
+      "reason": "Band the same either way; sources_disagree entry added."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "pa.shared.atlas",
+      "path": "armament/0/family",
+      "used": "blades",
+      "wanted": "ground shockwave / slam",
+      "note": "Self-centred wide area blow from a body strike."
+    },
+    {
+      "unit": "pa.shared.atlas",
+      "path": "countered_by",
+      "used": "class:aircraft",
+      "wanted": "orbital target or class",
+      "note": "Cannot reach orbital units; the guide names them as a counter."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "roles",
+      "used": "assault",
+      "wanted": "mobile bomb (or siege)",
+      "note": "No role for a walking nuke."
+    },
+    {
+      "unit": "pa.shared.manhattan",
+      "path": "body/plan",
+      "used": "launcher-rack",
+      "wanted": "bomb carrier hull",
+      "note": "Nothing fits a chassis that is itself the warhead."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "Self-destruct set off by the attack order",
+      "note": "Weapons-vs-abilities gives weapon, while cooldown bands and the self-destruct pattern talk of an ability. The registry allows either; one line for PA would keep Manhattan, Boom and Kessler alike."
+    },
+    {
+      "topic": "Range band of self-centred or self-destruct weapons",
+      "note": "Nothing says whether the reach is the order range or the radius that is hurt; the Atlas comes out long with melee delivery and the Manhattan short despite a huge blast."
+    },
+    {
+      "topic": "Lineage for same names across unrelated franchises",
+      "note": "Atlas (PA) and Atlas (MechWarrior): the name-and-job rule and the meaning of same design pull apart."
+    },
+    {
+      "topic": "Manual delete/self-destruct command",
+      "note": "A community wiki summary (NamuWiki, unverified) says the player can delete the Manhattan to set it off, chaining other nukes. If PA lets any unit be self-destructed this way it is a game-wide mechanic missing from the registry list; not coded."
+    },
+    {
+      "topic": "Pelican carrying titans",
+      "note": "The Pelican transporter block takes any mobile land unit but the commander, so by data it could lift an Atlas. Worth checking before anyone codes that as a combo; left out for the Atlas."
+    }
+  ],
+  "new_mechanics": [
+    {
+      "unit": "pa.shared.atlas",
+      "path": "armament/0",
+      "proposed_id": "ground-slam",
+      "summary": "On a cycle (or in other games on a key) the unit slams the ground and every enemy ground unit in a wide ring around it is hit at once. Counterplay: stay outside the ring, fight it from the air, or hit it from beyond reach with artillery while it walks in.",
+      "pages": [
+        "https://palobby.com/units/unit/titan_bot?version=titans",
+        "https://palobby.com/units/json/titan_bot_ammo_stomp?version=titans",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=502511698"
+      ]
+    }
+  ],
+  "pages_read_not_cited": [
+    "https://palobby.com/units/json/titan_bot_tool_weapon_stomp?version=titans",
+    "https://palobby.com/units/json/titan_bot_ammo_death?version=titans",
+    "https://palobby.com/units/json/tank_nuke?version=titans",
+    "https://palobby.com/units/json/base_bot?version=titans",
+    "https://palobby.com/units/json/base_vehicle?version=titans",
+    "https://palobby.com/units/json/transport?version=titans",
+    "https://palobby.com/units/json/orbital_lander?version=titans",
+    "https://palobby.com/units/unit/transport?version=titans",
+    "https://palobby.com/units/unit/orbital_lander?version=titans",
+    "https://palobby.com/units/table/titans?version=titans",
+    "https://palobby.com/units/unit/bot_support_commander?version=titans",
+    "https://palobby.com/units/unit/imperial_able?version=titans",
+    "https://palobby.com/units/json/tank_laser_adv?version=titans",
+    "https://palobby.com/units/json/tank_light_laser?version=titans",
+    "https://palobby.com/units/json/assault_bot?version=titans",
+    "https://planetaryannihilation.fandom.com/wiki/Units",
+    "https://planetaryannihilation.fandom.com/wiki/Planetary_Annihilation:_TITANS",
+    "https://store.steampowered.com/app/386070/Planetary_Annihilation_TITANS/",
+    "https://en.wikipedia.org/wiki/Planetary_Annihilation (searched, nothing on either unit)",
+    "https://en.namu.wiki/w/PLANETARY%20ANNIHILATION/%EC%9C%A0%EB%8B%9B (only a WebFetch summary of a stored copy; nothing coded from it)"
+  ],
+  "source_problems": "No wiki has an Atlas unit page (Fandom lists it only in its Units table with old health; wiki.gg has no unit pages). The Fandom Manhattan page has an older, lower speed and turn rate. The Steam guide is from an old build (lower Atlas health). No page read describes either unit's shape, legs or tracks. The Fandom claim that Manhattans set each other off still holds by current data: blast damage is more than twice their health, full over most of a wide radius, allies included. The planetaryannihilation.wiki.gg site exists and is not named in the registry note.",
+  "tool_problems": [
+    "page-text.mjs: asked for the NamuWiki unit page; HTTP 403. A WebFetch call on the same address then returned a summary of a stored copy; it was not cited or coded.",
+    "page-text.mjs: asked for wiki.palobby.com/wiki/Atlas and /Manhattan; wiki API says the pages do not exist (a curl search at /api.php on that site returned 404)."
+  ]
+}

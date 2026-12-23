@@ -1,0 +1,582 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "hw2",
+  "units": [
+    {
+      "id": "hw2.unsc.jackrabbit",
+      "game": "hw2",
+      "faction": "unsc",
+      "name": "Jackrabbit",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": ["raider"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tech level 0",
+        "basis": "Every UNSC leader can train it at the Firebase with no tech upgrade; the Firebase table and the unit page give the same tech level."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 212,
+        "basis": "Supplies and power added at par, from the patch of 20 March 2017, the newest note that changes the price. The Firebase table still shows the older price of early March 2017, and the unit page's multiplayer block shows a much higher supply cost that no patch note read lists. The coded price is about a third of the anchor set by the two main battle tanks."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "speed": "very-fast",
+        "notes": "The game's text grades it very fast moving, the top speed word, which this game's registry entry reads as the very-fast band; no speed figure exists. The standard tank, the Scorpion, carries no speed word, and no page read compares the two directly. The lore has the front split into two wheels when it slows, which changes nothing about control, so it keeps the default wheeled steering."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "A bike-like three-wheeler with one driver in a half-enclosed cockpit and a swivelling weapon mount at the rear. Buggy-sized."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 2 of the armour-class steps decided: the Firebase table gives it light armour. A single health bar. The Support Drone upgrade mends it after a short wait, which is added by an upgrade and so is not coded as self-repair."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No Marine sight figure exists to compare with, so the band is medium. The Support Drone upgrade lets it see further and reveals cloaked units; a patch of July 2018 moved the extra sight onto the drone itself. The codex entry speaks of the Jackrabbit detecting cloaked units on its own (see uncertain)."
+      },
+      "armament": [
+        {
+          "name": "Mini-frag launcher",
+          "slot": "primary",
+          "family": "explosives",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "A self-loading grenade launcher on the rear mount that sends out fragmentation grenades one after another. In multiplayer it has been standard kit since late June 2017; before that it was a bought upgrade. The unit page grades the Jackrabbit middling against infantry and vehicles and poor against aircraft and buildings. Later patches raised its damage against rushing infantry and other scouts and made its shots faster so that fewer miss."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The lore gives it a single driver, and it has one weapon, so one player drives and shoots."
+      },
+      "abilities": [
+        {
+          "name": "Support Drone",
+          "kind": "passive",
+          "summary": "A unit upgrade from the Firebase that needs the first tech level: a small flying drone stays with the Jackrabbit, repairs it, widens its view, reveals cloaked enemies and shoots at enemy units (the drone's own page gives it a laser).",
+          "patterns": ["launch-drones"],
+          "source": "upgrade"
+        },
+        {
+          "name": "De-capture",
+          "kind": "passive",
+          "summary": "It can break the enemy's hold on a captured point and turn it neutral again. Taking the point for its own side still needs infantry, or the Raid II power.",
+          "patterns": [],
+          "source": "innate"
+        },
+        {
+          "name": "UNSC Raid II",
+          "kind": "passive",
+          "summary": "Captain Cutter's second Raid leader power lets Jackrabbits capture points, which otherwise only infantry can claim.",
+          "patterns": [],
+          "source": "commander-power"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "In the source the unit is simply gone. Sergeant Johnson's Combat Salvage leader power, a side-wide pick, can bring destroyed non-infantry units back at the home base. The separate Wild Jackrabbit card of the Blitz mode explodes on death."
+      },
+      "strengths": [
+        {
+          "ref": "speed:very-fast",
+          "why": "Very quick across the map: it explores, picks up supply and power crates fast and reaches enemy-held points to turn them neutral."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "One of the cheapest units, so losing one costs little."
+        },
+        {
+          "ref": "tier:t1",
+          "why": "It is on the field from the first minutes, with its launcher already fitted."
+        },
+        {
+          "ref": "pattern:launch-drones",
+          "why": "With the drone bought, it gets repaired, sees further and shows cloaked enemies to the team."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Light armour, and a patch of early March 2017 made scout vehicles take more from turrets, basic infantry guns, grenades, mines and leader powers."
+        },
+        {
+          "ref": "weapon:explosives",
+          "why": "Its grenades are a poor answer to aircraft and buildings, by the unit page's grades."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "The balance team intends core infantry, such as Marines and Grunt squads, to beat scout vehicles in a straight fight."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Aircraft hit scouts harder since February 2018, and the Jackrabbit answers them badly."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "The February 2018 patch raised the damage of the top-tier tanks against scouts."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Base turrets were set to hurt scout vehicles harder in March 2017."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "role:scout",
+          "why": "It carries a damage bonus against other scouts, raised in July 2018."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Against the rushing kind of infantry that goes for buildings: patches meant scouts to beat them and raised the Jackrabbit's damage against them. Core infantry are another matter (see countered by)."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "An anti-air escort covers the aircraft that its launcher handles badly."
+        }
+      ],
+      "memorable": "A dirt-cheap, very fast trike that scouts, grabs crates, strips the enemy's captured points and, with its drone, sniffs out cloaked units.",
+      "as_player": "You race ahead on a fragile trike, snatch crates, turn enemy points neutral and lob grenades into rushing infantry, while steering clear of core infantry, tanks and aircraft. Buy the drone and you become the team's eyes: it mends you and shows what is cloaked.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/M121_Jackrabbit",
+          "title": "M121 Jackrabbit, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The Halo Wars 2 section: the campaign and multiplayer blocks copy in-game description lines, the prose reports the good-to-poor grades, and the codex box copies the in-game Phoenix Log.",
+          "supports": [
+            "name",
+            "tier",
+            "mobility/speed",
+            "body",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "sensors/traits",
+            "weaknesses"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Firebase",
+          "title": "Firebase, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars 2 building table, whose descriptions copy in-game text.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "cost_band/basis",
+            "armour/class",
+            "mobility/speed",
+            "abilities/0",
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Season_1_(Halo_Wars_2)",
+          "title": "Season 1 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Patch of 20 March 2017",
+          "note": "Copies and cites the official patch notes.",
+          "supports": ["cost_band"]
+        },
+        {
+          "url": "https://www.halopedia.org/Season_10_(Halo_Wars_2)",
+          "title": "Season 10 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Patches of 2 April and 14 May 2018",
+          "note": "Copies and cites the official patch notes.",
+          "supports": ["countered_by", "counters", "armament/0/delivery", "sensors/notes"]
+        },
+        {
+          "url": "https://www.halopedia.org/James_Cutter/Gameplay",
+          "title": "James Cutter/Gameplay, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Cutter's leader powers list.",
+          "supports": ["abilities/2"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "cost_band/raw",
+          "note": "Three prices are on show: the Firebase table and the page's campaign block keep the early-March 2017 one, the page's multiplayer block has a much higher supply cost that no patch note read lists, and the Season 1 (Halo Wars 2) page's note of 20 March 2017 is lower than both. The note is taken. With the page's multiplayer figure the band would be low.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Raider rests on its speed and light armour. Anti-infantry is left out: no page gives its grenades a blast area, the unit page grades it only middling against infantry, and the 2 April 2018 notes (Season 10) are mixed, with scouts meant to beat rush infantry but to lose to core infantry."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No page gives the launcher a reach or a range word, so the explosives family's default is used."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash is not set: the unit page calls the shells fragmentation grenades, but no page read says that a hit hurts the area around it or gives a blast size."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Both air layers rest on the unit page's grade of poor against aircraft, which on this game's scale still means it can attack them; no page says outright that the grenades hit fliers."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No page describes an arc. The 14 May 2018 notes (Season 10) speak of faster shots that miss less often, so the shot travels and is coded projectile."
+        },
+        {
+          "path": "sensors/traits",
+          "note": "The codex entry on the unit page has the Jackrabbit detect cloaked units, while the current description lines give detection only with the Support Drone. The upgrade reading is coded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page read says the Support Drone upgrade reaches Jackrabbits already in the field, so upgrade-in-field is not linked. The drone's laser rests on the MQ-96 Support Drone page, Halopedia."
+        },
+        {
+          "path": "countered_by",
+          "note": "Besides the cited Season 10 page: Season 0 (Halo Wars 2), Halopedia (the 7 March 2017 notes make scouts take more from turrets, infantry weapons, grenades, mines and powers) and Season 9 (Halo Wars 2), Halopedia (8 February 2018: aircraft and top-tier tanks do more damage to scouts)."
+        },
+        {
+          "path": "counters",
+          "note": "Season 9 (Halo Wars 2), Halopedia, also raised its damage against rush infantry, and Season 11 (Halo Wars 2), Halopedia (18 July 2018), raised its bonus against scouts and moved the extra sight to the drone."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned: no page pairs it with anti-air cover; the escort follows from the poor grade against aircraft."
+        },
+        {
+          "path": "on_death/notes",
+          "note": "Combat Salvage rests on the Sergeant Johnson (leader) page, Halopedia, whose power list has it return a set number of lost non-infantry units to the home base."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armament/0/family",
+          "rule": "weapon-families:explosives allowed.weapon-delivery projectile",
+          "note": "A grenade launcher sends its grenades out like shots, with no arc, placing or ramming described; the explosives family lists only place, lobbed, attach and ram."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "no pattern",
+          "wanted": "a pattern for neutralising or taking map control points",
+          "note": "Turning an enemy-held point back to neutral is a game-mode capture rule that no registered pattern covers; capture-structure needs an enemy building."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "no pattern",
+          "wanted": "a pattern for neutralising or taking map control points",
+          "note": "The leader power lets this vehicle claim control points, which no registered pattern covers."
+        },
+        {
+          "path": "roles",
+          "used": "scout, raider",
+          "wanted": "anti-armour",
+          "note": "The patch notes give it a damage bonus against other scout vehicles, but its explosive damage does not meet what anti-armour requires, and it is only middling against vehicles as a whole."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b07"
+    },
+    {
+      "id": "hw2.johnson.colossus",
+      "game": "hw2",
+      "faction": "johnson",
+      "name": "Colossus",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tech level 3",
+        "basis": "Sergeant Johnson builds it at the Garage at the top tech level, where it takes the Scorpion's place; the Garage table and the unit page agree."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 870,
+        "basis": "Supplies plus power at par, as the Garage table and the unit page give them; no patch note read changes the price. A bit under one and a half times the anchor set by the two main battle tanks, just short of the high band."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "speed": "slow",
+        "notes": "The Garage table grades it slow moving and the codex calls it fairly slow; a patch of April 2018 made it a little quicker. No page compares it with the Scorpion, whose row has no speed word. A large two-legged machine keeps the default tank-style turning."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "large",
+        "notes": "A tall two-legged exoskeleton with a single operator. In its usual fit the railgun rides high on the left side, over the arm that holds the autocannon. It stands high, but it covers less ground than a battle tank."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 2 of the armour-class steps decided: the patch notes of August 2017 group it with the heavy top-tier vehicles. Check A does not apply to a large unit. The lore gives it titanium plating and an energy shield kit, but no description line or patch note shows a shield in play."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No Marine sight figure exists to compare with, so the band is medium. A patch of November 2017 widened its line of sight."
+      },
+      "armament": [
+        {
+          "name": "Heavy Railgun",
+          "slot": "primary",
+          "family": "railgun",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "hitscan",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "A huge electromagnetic gun on the shoulder that throws a heavy slug at ground targets from a very great distance, with a slow rate of fire. It cannot aim at aircraft. A patch of November 2017 lengthened its reach."
+        },
+        {
+          "name": "Autocannon",
+          "slot": "secondary",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "A rapid-firing shell gun on the left arm that can shoot at anything on the ground or in the air, though the walker as a whole does poorly against aircraft. A patch of November 2017 lengthened its reach."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The lore gives it one operator. The two guns sit on separate hardpoints, but no page read says they fire at the same moment, so by decision 2A they count as firing one at a time and both stay with the driver."
+      },
+      "abilities": [
+        {
+          "name": "Stomp",
+          "kind": "active",
+          "summary": "A bought upgrade adds this button: the walker slams its feet down and a shockwave stuns and damages the enemy ground units close around it. Later patches widened its area and made the upgrade cheaper.",
+          "patterns": [],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "In the source the unit is simply gone. Sergeant Johnson's Combat Salvage leader power, a side-wide pick, can bring destroyed non-infantry units back at the home base."
+      },
+      "strengths": [
+        {
+          "ref": "range:long",
+          "why": "The railgun strikes ground targets from very far off."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Even without upgrades it is graded effective against vehicles."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "It is counted with the heavy tanks, so it can stay in a fight that would break lighter machines."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:railgun",
+          "why": "Its main gun hits only the ground, leaving fliers to the arm gun, and the walker is graded poor against aircraft."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "Slow on its legs, so it is late to reposition and hard to pull out of trouble."
+        },
+        {
+          "ref": "tier:t3",
+          "why": "It needs the top tech level and a large purchase, so it arrives late."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Graded poor against them, and Hornets and Banshees keep a damage bonus against it, trimmed a little in April 2018."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "The August 2017 patch raised the damage that anti-vehicle Cyclops and Hunters do to the heavy top-tier vehicles, naming this one."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Graded effective against vehicles, which the railgun can hit long before they close."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Once Stomp is bought it is graded good against soldiers: those that close in are stunned and hurt."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:support",
+          "why": "Johnson players are advised to field extra Nightingales so that their mechs stay healed."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Anti-air cover takes care of the aircraft it handles badly."
+        }
+      ],
+      "memorable": "A towering two-legged walker that picks off vehicles from very far with a shoulder railgun and, once upgraded, stamps out a stunning shockwave.",
+      "as_player": "You stride slowly behind the front as the team's long gun, lining up vehicles with the railgun and using the arm cannon on whatever else comes near. With Stomp bought, anything that rushes your feet gets stunned.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Mark_II_(J)_Colossus",
+          "title": "Mark II (J) Colossus, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The gameplay section copies in-game description lines and reports the good-to-poor grades; the codex box copies the in-game Phoenix Log.",
+          "supports": [
+            "name",
+            "tier",
+            "cost_band",
+            "armament",
+            "abilities/0",
+            "roles",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/UNSC_Garage",
+          "title": "UNSC Garage, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars 2 building table, whose descriptions copy in-game text.",
+          "supports": ["tier", "cost_band", "mobility/speed", "armament/0/range", "abilities/0"]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/HRUNTING/YGGDRASIL_Mark_II_(J)_Armor_Defense_System",
+          "title": "HRUNTING/YGGDRASIL Mark II (J) Armor Defense System, Halo Alpha",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["mobility/base", "body/plan", "armament/0", "armament/1", "abilities/0"]
+        },
+        {
+          "url": "https://www.halopedia.org/Season_6_(Halo_Wars_2)",
+          "title": "Season 6 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Patch of 17 August 2017",
+          "note": "Copies and cites the official patch notes.",
+          "supports": ["armour/class", "countered_by"]
+        },
+        {
+          "url": "https://www.halopedia.org/Mark_2555_heavy_railgun",
+          "title": "Mark 2555 heavy railgun, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["body/notes", "armament/0/mount", "armament/0/can_target"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "cost_band/band",
+          "note": "With the Wraith's last listed price in the anchor, the thresholds drop just far enough that this price would fall in the high band (see the registry's cost basis)."
+        },
+        {
+          "path": "body/size",
+          "note": "The codex calls it a super-heavy vehicle and the unit page the biggest UNSC combat exoskeleton, so huge, and with it super-heavy armour, is arguable. Large is coded because it covers less ground than a battle tank, by the measurements on the unit page and on the M808S Main Battle Tank page, Halo Alpha."
+        },
+        {
+          "path": "armour/models",
+          "note": "The unit page's design notes give it an energy shielding kit from the lore, and the in-game codex, copied there, mentions shield generators in passing. No description line, patch note or grade shows a shield in play, so only the health bar is coded. If the codex counts as giving it a stock shield, the registry's shield note would make this a recharging shield."
+        },
+        {
+          "path": "armament/0/slot",
+          "note": "The codex calls the railgun the main weapon and Halo Alpha calls it the main source of power, while the description line names the autocannons first."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Long from the range words. Nothing says it fires past its own sight or needs a spotter, so it is not off-screen."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No page gives the autocannon a reach word of its own, so it takes the family default, although the Garage table calls the walker as a whole long range."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "Halo Alpha calls the second gun a small machine gun; the unit page, the codex and the M193LP autocannon page, Halopedia, call it an autocannon."
+        },
+        {
+          "path": "crew/model",
+          "note": "Driver plus gunner if the two guns are taken to fire together: they sit on separate hardpoints (the M193LP autocannon page, Halopedia, puts it on the left arm), but no page says they shoot at the same moment."
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page says Stomp reaches walkers already built, so upgrade-in-field is not linked. Season 8 (Halo Wars 2), Halopedia, widened its area, and Season 9 (Halo Wars 2), Halopedia, made the upgrade cheaper; the unit page still shows the older price."
+        },
+        {
+          "path": "countered_by",
+          "note": "The aircraft bonus rests on Season 10 (Halo Wars 2), Halopedia (2 April 2018 notes)."
+        },
+        {
+          "path": "combos",
+          "note": "The Nightingale pairing rests on the strategy notes of the Sergeant Johnson (leader) page, Halopedia. The anti-air escort is reasoned from the poor grade against aircraft."
+        },
+        {
+          "path": "on_death/notes",
+          "note": "Combat Salvage rests on the Sergeant Johnson (leader) page, Halopedia."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "no pattern",
+          "wanted": "ground-slam",
+          "note": "A blast sent out from the walker's feet: it hurts foes on the ground nearby and briefly stops them acting. No registered pattern covers it."
+        },
+        {
+          "path": "roles",
+          "used": "anti-armour, anti-infantry",
+          "wanted": "disabler",
+          "note": "Stomp stuns, but disabler needs a stun weapon trait or a control pattern, and the stun sits on an ability with no registered pattern."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b07"
+    }
+  ]
+}

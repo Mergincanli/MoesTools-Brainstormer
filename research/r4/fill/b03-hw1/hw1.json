@@ -1,0 +1,424 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "hw1",
+  "units": [
+    {
+      "id": "hw1.prophet-of-regret.prophet-of-regret",
+      "game": "hw1",
+      "faction": "prophet-of-regret",
+      "name": "Prophet of Regret",
+      "flavour_affinity": ["empire"],
+      "class": "hover",
+      "nature": "crewed-machine",
+      "availability": "unique",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["anti-armour", "assault"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Temple (Covenant leader units)",
+        "basis": "Needs a Temple, which the tier map puts at t2 for the Covenant's leader units. He appears for free when the first Temple is finished and can be bought again there after a death. He has no tech level of his own: the Temple table lists none and his squad entry in the game data asks for none. Only the player who picked Regret as leader fields him, one at a time and outside the population count. The Ages bought at the Temple open his upgrades, not the unit itself."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 400,
+        "basis": "The price of buying him back at the Temple, the same on Halopedia's Temple table and in the game data, a little under the anchor price and so medium. The first copy is free. His upgrades and the supplies Cleansing burns while it runs are left out, as the registry says."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.2,
+        "notes": "Rides an anti-gravity throne that skims the ground; the game data moves him as a land unit, so he goes round cliffs like any ground unit until his last upgrade (modes/0). The data gives him twice the Marines' speed, and a balance tech from the title updates then cuts it in two steps, leaving him about a fifth faster than the Marines and well slower than the Scorpion and the Wraith, which both keep the full double (see uncertain). The title update note says his land speed came down to match the other leaders. Drift is the default for hover."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "One old San'Shyuum sitting in plain view on a floating throne with its cannons built in: an exposed rider on an open vehicle, so open-mount. No size example covers it, so it was measured by the footprint in the game data: about four times a Marine's radius, a little more than a Ghost's and half a Scorpion's, so clearly smaller than the battle tank and medium. The throne grants flight after the last upgrade but keeps its shape."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["regen-shield"],
+        "notes": "Step 5 decided (see uncertain). His damage category in the data is Shielded, which the armour map leaves out, the game has no armour word for him, he is no tank, and no class description names a floating throne. His health and shield together are about a fifth more than the Scorpion's health and two thirds more than the Wraith's, and the Wraith, a heavy cost-anchor tank, is in the same damage category. The two other Covenant leaders have more health than he has. That category takes a little extra from rifles, half as much again from fire and double from beam weapons. He has a shield from the start, a bit under half as big as his health; Covenant shields recharge, faster once the Temple's side-wide Forerunner Shield is bought. Blessed Immolation makes the shield more than twice as big and Ancestral Perversion nearly doubles it again."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The game data lets him see about a quarter further than the Marines, which stays inside the medium band. His sight also sets how far Cleansing reaches. No page or data flag read gives him a sensor trait."
+      },
+      "armament": [
+        {
+          "name": "Plasma cannons",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "patterns": [],
+          "summary": "The throne's stock guns: steady plasma fire at one target at a time. The data files them with small arms, a category that does well over the normal damage to ordinary soldiers and a little extra to armoured infantry, shielded units and the data's medium vehicle category, but less than half to heavy vehicles such as the Scorpion and to buildings, and has them pick infantry first, then turrets. The damage map leaves that category out, so energy is the plasma default. They reach nearly two and a half times as far as the Marines' rifle, a little short of his own sight. Blessed Immolation replaces them for good (armament/1)."
+        },
+        {
+          "name": "Fuel rod cannons (Blessed Immolation)",
+          "slot": "acquired",
+          "family": "cannon",
+          "damage": "explosive",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "patterns": ["upgrade-in-field"],
+          "condition": "Bought upgrade: Blessed Immolation, researched at the Temple at tech level 1, swaps the plasma cannons for these on the Prophet in the field and on every later copy.",
+          "summary": "Slow, heavy fuel rods that burst in a small area, several seconds apart. The upgrade also nearly doubles his damage. The data gives them the leader damage category, which hits soldiers, vehicles and aircraft alike but does half to buildings, shielded units and other Covenant leaders, and has them pick ground vehicles first, then turrets. They reach exactly as far as the plasma cannons and are inaccurate at a distance, more so on the move. The last upgrade adds more than half again to their damage once he flies."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "No player seats in the source, so solo is our proposal: he sits alone on the throne and fires one weapon at a time."
+      },
+      "abilities": [
+        {
+          "name": "Cleansing",
+          "kind": "channel",
+          "source": "innate",
+          "cooldown": "medium",
+          "patterns": [],
+          "summary": "His leader power, on the special-attack button: a warship in orbit fires a burning beam down at the ground, and from then on the player steers the beam by hand to any spot within the Prophet's own sight. It burns every unit it passes over, fliers included, his own army and his allies too, but never the Prophet himself. The beam creeps, a little slower than a Marine walks, so it is deadly to what stands still and easy to walk away from. It costs a little to start and then drains the player's supplies for every second it runs: each second takes about an eighth of what buying him back costs. After use the button has to recharge. In the data the beam does half damage to buildings and shielded units. Three Temple upgrades (Regret's Sentence, Regret's Doom, Regret's Condemnation) make the beam wider and nearly half as strong again each. With all three bought, it also swells much wider once it has run for a few seconds. A Disruption Bomb cuts it off, and a Vampire's stasis stops him calling it once he flies."
+        },
+        {
+          "name": "Ancestral Perversion (two Protector Sentinels)",
+          "kind": "passive",
+          "source": "upgrade",
+          "patterns": ["launch-drones", "upgrade-in-field"],
+          "summary": "A Temple upgrade at tech level 2, after Blessed Immolation, that gives him two small flying Forerunner machines. They hover beside him and shoot whoever attacks him with a laser that reaches somewhat further than the Marines' rifle; there is no button. They are the offensive kind of Protector, which other units can only get one at a time on the map Labyrinth. In the game data his pair cannot be destroyed, so they last as long as he does. If one of the map's other Protectors was already attached to him, one of the two does not appear."
+        }
+      ],
+      "modes": [
+        {
+          "id": "flight",
+          "name": "Divine Absolution (flying throne)",
+          "via": "upgrade-in-field",
+          "class": "aircraft",
+          "mobility": {
+            "base": "rotor",
+            "handling": "strafe",
+            "speed": "fast"
+          },
+          "summary": "The last of his three combat upgrades, bought at the Temple at tech level 3, turns the throne into a true flying unit for good: there is no button and no way back. He hovers over cliffs and walls, no longer held to the ground, at two and a half times the Marines' speed, as fast as a Banshee but slower than a Hornet or a Vampire. He keeps his fuel rod cannons, which now hit harder, his shield, his two escorts and Cleansing. In exchange he counts as an aircraft: anti-air weapons can fire at him, and a Vampire's stasis holds him still, unable to shoot or to call the beam."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "The source shows nothing special: he is gone until the player buys him back at a Temple. Bail-out is the default for a crewed machine."
+      },
+      "strengths": [
+        {
+          "ref": "sight:medium",
+          "why": "Cleansing reaches every spot he can see and burns everything under the beam, on the ground or in the air, without the Prophet moving or needing to line up a shot."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Health and shield together beat either side's battle tank, yet he takes no population and the first copy is free."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "He has a recharging shield from the start, and two of his upgrades make it several times bigger."
+        },
+        {
+          "ref": "range:long",
+          "why": "His cannons reach nearly two and a half times as far as the Marines' rifle, so foot soldiers in the open are under fire well before they can answer."
+        },
+        {
+          "ref": "immune:emp",
+          "why": "The game data leaves him without the mark that lets an EMP switch a machine off, a mark the Ghost, the Wraith and other vehicles carry, so the Gremlin's pulse should pass him by."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "cost:medium",
+          "why": "Buying him back is the small bill: Cleansing burns the player's supplies every second it runs, and his six upgrades cost far more than he does, so a long beam starves the army."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "There is only ever one, and he carries the side's leader power himself: kill him and the beam is gone until a Temple brings him back."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "The shielded damage category he is in takes double damage from beam weapons and half as much again from fire, and before upgrades the shield is less than half the size of his health."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "After the title update that slowed him he is outrun by most vehicles, tanks included, so he cannot easily leave a fight he is losing until he can fly."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Once his last upgrade lifts him off the ground he counts as an aircraft, so the weapons built to bring down fliers can be turned on him."
+        },
+        {
+          "ref": "unit:hw1.covenant.vampire",
+          "why": "The anti-air aircraft both wikis name: its Stasis holds the flying Prophet in place so he can neither shoot nor call Cleansing, and with its upgrade drains him as well."
+        },
+        {
+          "ref": "pattern:block-abilities",
+          "why": "The Disruption Bomb every UNSC leader can drop ends a running leader power and blocks new ones in a small area for a good while, so Cleansing is lost where it lands."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "The beam creeps slower than a soldier walks, so fast units step out from under it and reach him while his supplies run down."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "His stock cannons do their largest bonus damage to soldiers and pick them out first, from far beyond a rifle's reach."
+        },
+        {
+          "ref": "mobility-trait:deploy-anchor",
+          "why": "Units locked in place, such as a Cobra in lockdown or a deployed Elephant, cannot drive out from under the beam."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Bases and turrets cannot move away either, so the beam can stay on one until the supplies run out, though it does only half damage to buildings."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:blades",
+          "why": "His own guards, the Elite Honor Guard, carry plasma swords: a melee screen that holds off whoever comes close while he fires and burns from behind."
+        },
+        {
+          "ref": "unit:hw1.prophet-of-regret.elite-honor-guard",
+          "why": "The same reason: the game's own text presents them as the troops that guard the Prophet, and only his side can train them."
+        }
+      ],
+      "memorable": "An old prophet on a floating throne who steers a warship's beam across the battlefield by hand, burning friend and foe alike while his treasury drains away.",
+      "as_player": "You float over the field on a shielded throne, outranging infantry with plasma bolts. Your special calls a beam from orbit and you steer it with the cursor anywhere you can see: it burns your own team too and drains the team's money every second, so aim at what cannot move and let go early. Later upgrades bring heavier guns, two guardian drones and at last flight, which opens you to anti-air.",
+      "sources": [
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "Xbox 360 release, 2009",
+          "note": "Read with pdftotext; paraphrases checked by hand, since the copy-check cannot read a PDF. PDF page 18: the Prophet starts with the plasma cannon and Cleansing, a beam from a vessel in orbit, and buys six upgrades at the Temple, the last combat one making him a flying unit. PDF page 17: Covenant leaders fight on the field, can be retrained at a Temple, and pay for their powers by the second. PDF page 6: a special attack has to charge up again after use. PDF page 23: the Vampire's Stasis locks enemy aircraft for a time.",
+          "supports": [
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "modes/0",
+            "availability",
+            "tier",
+            "weaknesses/0",
+            "countered_by/1"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Covenant_Temple",
+          "title": "Covenant Temple, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Halo Wars table",
+          "note": "The table's Type and Description columns copy the in-game role line (Leader) and rollover text. It gives his price, no tech level, the one-at-a-time limit outside the population count, and all six upgrades with their tech levels and effects; the prose says the leader appears when the Temple is built and can be rebuilt after a death.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "availability",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "modes/0",
+            "armour/notes",
+            "strengths/1",
+            "weaknesses/1"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Energy_projector",
+          "title": "Energy projector, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Halo Wars section",
+          "note": "The page of the weapon behind Cleansing. Its Halo Wars section covers the button, steering the beam with the stick inside the Prophet's field of view, harm to the player's own and allied units, the Prophet's own safety from it and the three upgrades.",
+          "supports": ["abilities/0", "strengths/0", "memorable"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml",
+          "title": "objects.xml, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "version": "Definitive Edition",
+          "note": "Entries cov_inf_prophet_01 (as bought) and cov_inf_prophet_02 (after the last upgrade): speed, sight, health, shield, damage category Shielded, footprint, land or air movement and object types, with no EMP or Spartan boarding type and no turret hardpoint. Also the Marine, Scorpion, Wraith, Ghost, Banshee, Hornet, Vampire, Arbiter and Brute Chieftain entries used for comparison, and cov_air_monitor_01, the escort, which is flagged as invulnerable.",
+          "supports": [
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "modes/0",
+            "abilities/1",
+            "strengths/1",
+            "strengths/2",
+            "strengths/4",
+            "weaknesses/3"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/cov_inf_prophet_01.tactics.xml",
+          "title": "cov_inf_prophet_01.tactics, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "version": "Definitive Edition",
+          "note": "His weapons: the plasma cannon (WeaponType SmallArms) and the fuel rod cannon (WeaponType leaderPower, with an area radius), with reach, rate of fire and target priorities, and the action that brings out the escorts.",
+          "supports": ["roles", "armament/0", "armament/1", "abilities/1", "strengths/3", "counters/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "His own speed figure in the cited objects.xml is twice the Marines'. The balance tech covenant_LeaderProphet_balance (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/techs_update.xml, read, not cited) multiplies it by three quarters and again by four fifths; read as two cuts in a row, that gives the stored ratio. The patch note on Halopedia's Halo Wars Title Updates page (https://www.halopedia.org/Halo_Wars_Title_Updates, read, not cited) says only that he was slowed to the other leaders' speed, which fits the first cut alone and would put him exactly on the upper edge of medium. The band is medium either way. The tech does not touch the flying form.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/base",
+          "note": "Hover rests on Halopedia's Anti-gravity chair page (https://www.halopedia.org/Anti-gravity_chair, read, not cited), where a Hierarch's gravity throne is a levitating anti-gravity chair. The game data moves the unit as bought as a land unit, and no page read shows it crossing water or sliding through turns."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The role line, Leader, names no role, and he is no tool user and has no lobbed or sniper weapon, so step 4 decides. The damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml, read, not cited) gives the small-arms category of his stock cannons its largest bonus against infantry."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour rests on roles.secondary step 3 alone: the same damage table gives his plasma cannons a small bonus against the medium vehicle category, and their energy damage meets the role's requires, but they do less than half damage to heavy vehicles such as the Scorpion. Assault rests on step 4: heavy armour and a gun that reaches less far than the Scorpion's and the Wraith's main guns. If the armour class were light (armour/class), assault would fall away."
+        },
+        {
+          "path": "class",
+          "note": "The game data types him as infantry on land and as both infantry and aircraft once he flies. Coded hover because the sources seat him on a floating anti-gravity throne, the class description's anti-gravity ride; no source shows him crossing water. That the throne floats rests on Halopedia's Anti-gravity chair page (https://www.halopedia.org/Anti-gravity_chair, read, not cited), which has the San'Shyuum ride levitating chairs and calls a Hierarch's one a gravity throne."
+        },
+        {
+          "path": "nature",
+          "note": "Coded as a crewed machine because a visible rider sits on a machine that carries the weapons and, later, flies. The game treats him as flesh and blood: the data types him as infantry, gives him a flesh surface and leaves out the EMP mark of the machines."
+        },
+        {
+          "path": "armour/class",
+          "note": "The registry leaves his category, Shielded, out of the armour map and sends such units to steps 2 to 5. Step 5 gives heavy by comparing health and shield with the Scorpion and the Wraith. The map makes the other two Covenant leaders, who have more health, light through a category of their own, and light weapons do hurt him, so light is the other reading."
+        },
+        {
+          "path": "body/plan",
+          "note": "No source describes the throne's guns in Halo Wars beyond calling them his plasma cannons. Halopedia's Anti-gravity chair page (https://www.halopedia.org/Anti-gravity_chair, read, not cited) says a Hierarch's throne carries two built-in cannons and a shield, from Halo 2."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Aircraft are left out because no source read says his guns attack them; none says they cannot. The data gives his guns no priority against fliers but no ban either, and the damage table would let both weapons do full damage to aircraft. The same holds for armament/1."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "The damage map leaves out the data's SmallArms category, so step 5 gives the plasma default. Halo Nation's Prophet of Regret page (https://halo.fandom.com/wiki/Prophet_of_Regret, read, not cited) likens the stock guns to plasma rifles, and their projectile in the tactics file is the plasma rifle's."
+        },
+        {
+          "path": "armament/1",
+          "note": "Halopedia's own Prophet of Regret page (https://www.halopedia.org/Prophet_of_Regret, read, not cited) says in its prose that the plasma cannon is replaced by a gravity cannon, but its upgrade list, the manual, the Temple table and the game data all say fuel rod cannons. The size of the damage increase and the bigger shields come from the upgrade techs in techs.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml, read, not cited).",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The band rests on the recovery time of the entry CovLeaderGlassing in abilities.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml, read, not cited), the field that holds every special attack's recharge there. The manual says special attacks must charge up again; no page read times Cleansing itself, and all three Covenant leader powers carry the same figure."
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "Channel because the power runs only while the player keeps steering it and paying, and it ends when it is cut off. The sources say the beam is started with one press and then moved with the stick; none says how the player ends it."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The beam's slow travel, its reach, equal to his sight, its cost per moment and its effect on aircraft come from the power's entry in powers.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/powers.xml, read, not cited), and its damage category from pow_proj_cleansing_01.tactics in the same data. Halopedia's Energy projector page says the upgrades also lower the supply cost; the data's upgrade levels change only the beam's size and damage. That the fully upgraded beam swells after a few seconds is from Halopedia's Prophet of Regret page (https://www.halopedia.org/Prophet_of_Regret, read, not cited); no data file read shows it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1",
+          "note": "That the escorts are the game data's cov_air_monitor_01, flagged as invulnerable, is read from the last upgrade, which swaps that object for a second version; its weapon file (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/cov_air_monitor_01.tactics.xml, read, not cited) gives a beam that reaches somewhat further than a rifle. Halopedia's Protector Sentinel (Trove) page (https://www.halopedia.org/Protector_Sentinel_(Trove), read, not cited) names them Offensive Protectors, describes how they repel attackers and the case of a Protector attached earlier, and says an attached Protector can be destroyed, though of those bought on the map."
+        },
+        {
+          "path": "modes/0",
+          "note": "The flying form's speed is the data's figure for cov_inf_prophet_02 and falls exactly on the edge between fast and very fast, which reads as fast. That he hovers low rather than flying high is inferred from the hovering throne; the game does not split its fliers."
+        },
+        {
+          "path": "strengths/4",
+          "note": "Reasoned from the object types in the cited objects.xml: he lacks the EMP type that marks the vehicles an EMP can stop. No page says he shrugs it off."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "Reasoned: the manual and the Temple table make him a full flying unit, and the game's anti-air units attack fliers. In the damage table anti-air weapons get no bonus against his shielded category, only the ability to reach him."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The matchup is named on the Vampire's own page on Halopedia (https://www.halopedia.org/Bkowe'nei-pattern_Vampire) and on Halo Nation (https://halo.fandom.com/wiki/Type-29_Close_Support_Fighter), both read, not cited. The cited manual describes Stasis only against aircraft in general."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "From the UNSC table on Halopedia's Leader power page (https://www.halopedia.org/Leader_power, read, not cited), which covers all leader powers without naming Cleansing."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "Reasoned from the beam's top speed in powers.xml, below that of the Marines and of every other unit of the two armies."
+        },
+        {
+          "path": "counters",
+          "note": "All three are reasoned. Infantry rests on the damage table's largest multiplier and the target priorities in the cited tactics file; the two others on a slow beam that cannot be dodged by what does not move. The halved damage to buildings is in the damage table."
+        },
+        {
+          "path": "combos",
+          "note": "The link between him and his guards is the rollover text of the Elite Honor Guard on Halopedia's Covenant Citadel page (https://www.halopedia.org/Covenant_Citadel, read, not cited). How they work together, blades in front and guns behind, is reasoned from their weapons; the same rollover text names their plasma swords."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b03",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "none",
+          "wanted": "steer-orbital-beam",
+          "note": "The player drives a continuous beam across the ground in real time, anywhere in the caster's sight, and enemies answer by walking out of its slow path or stopping the caster. bombard-area is a strike on a picked spot after a warning delay, and leave-hazard-zone stays where it is laid, so neither gives the same play or the same escape."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "used": "none",
+          "wanted": "drain-team-funds",
+          "note": "The power's fuel is the player's supplies, the stock that also buys the army, spent every second it stays on, so the limit is what the player can afford rather than a gauge on the unit. No pattern covers an ability that runs on that purse, and the resources list leaves such a price out by its own rule."
+        },
+        {
+          "path": "nature",
+          "used": "crewed-machine",
+          "wanted": "organic",
+          "note": "A single rider on a hovering throne is half person and half machine. The nature list allows organic only for infantry, walkers and aircraft, while the game treats him as infantry that EMP does not stop."
+        },
+        {
+          "path": "modes/0/via",
+          "used": "upgrade-in-field",
+          "note": "A bought, permanent change of form with no button. transform is a key that switches back and forth, so the upgrade pattern, which allows a whole new form, fits better."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:open-mount allowed.aim-models body-aim",
+          "note": "The cannons are part of the throne: the game data gives him no turret hardpoint, so the whole throne turns to face its target, which is body-aim. The open-mount body lists only free aim and a limited arc."
+        }
+      ]
+    }
+  ]
+}

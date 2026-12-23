@@ -1,0 +1,642 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "hw1",
+  "units": [
+    {
+      "id": "hw1.covenant.vampire",
+      "game": "hw1",
+      "faction": "covenant",
+      "name": "Vampire",
+      "flavour_affinity": ["empire", "allied"],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-air",
+        "secondary": ["disabler", "anti-armour"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech level 2",
+        "basis": "Trained at the Summit once the side has tech level 2; the manual, the Summit table and the game data agree, and the tier map reads that level as t2."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 250,
+        "basis": "Its supply price is about three fifths of the average of the two main tanks, inside the low band."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "very-fast",
+        "speed_raw": 3.5,
+        "notes": "The game data gives it three and a half times the Marines' pace. Among fliers it matches the Hawk, is a little quicker than the Hornet, well ahead of the Banshee and about three times as quick as the Vulture. Halo Nation instead calls it slower than the Banshee (see uncertain)."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A flying craft with a full-turning needle turret on top and two small plasma turrets on its sides."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 1 decided: the data files it under the MediumAir armour category, which the registry's armour map reads as light. It has about twice the Banshee's health, and each bought upgrade adds about a quarter more."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The data gives it the same line of sight as the Marines. No page read gives it a detector."
+      },
+      "armament": [
+        {
+          "name": "Heavy needler turret",
+          "slot": "primary",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["homing", "anti-air"],
+          "summary": "The main gun: a turret on top that turns all the way round and sends a stream of crystal needles which chase their target and burst. It is for aircraft only, and the game's damage table gives it several times its normal damage against them. It reaches about three times as far as the Marines' rifle, further than the Vampire itself sees. It falls silent while the stasis holds a target."
+        },
+        {
+          "name": "Plasma cannons",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "Two side turrets with a limited swing that fire plasma bolts at the same time as the needler. Their reach equals the needler's. In the game's damage table they do extra harm to soldiers and a little extra to medium vehicles, but well under full harm to heavy vehicles and buildings."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The needle turret and the side plasma cannons fire at once from separate mounts, so a second player gets the cannons while the pilot keeps the needler and the stasis. A lone pilot still flies and fires the needler, while the side cannons wait for someone to take their seat. In the background text one pilot flies it, with room for an optional second."
+      },
+      "abilities": [
+        {
+          "name": "Stasis",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "summary": "A special attack aimed at one enemy aircraft. It holds that craft for a time so it can neither move nor shoot, and does no damage by itself; the needle turret stops firing while the hold lasts. It also catches the Prophet of Regret when the Prophet is airborne. With the Stasis Drain upgrade from the Summit, the beam also siphons the held craft's health to mend the Vampire and brings it crashing down. With the later Stasis Bomb upgrade, a craft drained to nothing bursts in the air instead, doing heavy damage across a broad area around it.",
+          "patterns": ["disable-machine", "drain-health"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-air",
+          "why": "The Covenant's specialist against fliers: its homing needles bring an enemy aircraft down quickly, all the more when several Vampires fire together."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "Stasis takes one enemy aircraft out of the fight, unable to fly off or fire back, while the Vampire or its team finishes it."
+        },
+        {
+          "ref": "pattern:drain-health",
+          "why": "With Stasis Drain it repairs itself out of the health of the aircraft it holds."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:autocannon",
+          "why": "The needle turret, its main gun, only engages aircraft, and the side plasma cannons do little to heavy vehicles and buildings."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "While the stasis holds, the needle turret goes quiet, only one craft can be held, and the stasis then has to recharge."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "A light airframe that ground anti-air can shoot down easily."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Anti-air units such as the Wolverine bring it down easily."
+        },
+        {
+          "ref": "weapon:rockets",
+          "why": "Marines who fire their rocket launchers at it can also knock it out of the sky."
+        },
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "A Spartan can jack it like most vehicles and aircraft and turn it against its own side."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "Built to kill fliers: Halo Nation rates it extremely good against Hornets, Hawks and Vultures, and Halopedia says it is a grave threat to Banshees."
+        },
+        {
+          "ref": "unit:hw1.covenant.banshee",
+          "why": "The attack flyer of its own side is badly exposed to it when two Covenant players meet."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:hw1.covenant.vampire",
+          "why": "The official site says it does very well in groups."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "As an escort it clears enemy fighters out of the way of friendly aircraft."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "A partner that kills anti-air vehicles covers its soft spot against fire from the ground."
+        }
+      ],
+      "memorable": "The Covenant's air hunter: it pins an enemy aircraft in mid-air, drinks its health and can blow it up over the heads of its friends.",
+      "as_player": "You fly a quick hovering fighter and keep the needle turret on enemy aircraft; the special key freezes one of them, and with upgrades you feed on it and set it off like a bomb. A second player works the side plasma cannons against whatever else comes near.",
+      "sources": [
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Vampire entry on PDF page 23: built at the Summit at tech level 2, a counter-air unit whose needler turret covers a large area; it starts with Stasis, and its two upgrades add the drain and the bomb. PDF page 15 gives the Spartan's jacking exceptions. Paraphrases checked by hand, since the copy-check cannot read the PDF.",
+          "supports": ["roles/primary", "tier", "armament/0", "abilities/0", "countered_by/2"],
+          "version": "2009 manual (Xbox 360 release)"
+        },
+        {
+          "url": "https://www.halopedia.org/Covenant_Summit",
+          "title": "Covenant Summit, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars table, whose Type and Description columns copy the in-game role line and rollover text: the Vampire's type is Anti-Air, with its price, population, tech level and the two upgrades. Page text above the table says the Summit trains it.",
+          "supports": ["roles/primary", "tier", "cost_band", "armament/0", "abilities/0"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/cov_air_vampire_01.tactics.xml",
+          "title": "cov_air_vampire_01.tactics, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "Weapons: two PlasmaCannon entries of type SmallArms, a HeavyNeedler of type AntiAir, and the Stasis, StasisDrain and StasisBomb weapons, with their MaxRange, Hardpoint, TargetPriority and AOERadius tags.",
+          "supports": ["armament", "abilities/0", "crew/model"],
+          "version": "Definitive Edition game data"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml",
+          "title": "objects.xml, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "Entry cov_air_vampire_01: Velocity, LOS, DamageType MediumAir, Pop, MovementType Air, the turret Hardpoint arcs, the flying Spartan boarding object type and the Tactics file name.",
+          "supports": [
+            "mobility/speed",
+            "sensors/sight",
+            "armour/class",
+            "armament/0/mount",
+            "armament/1/mount",
+            "countered_by/2"
+          ],
+          "version": "Definitive Edition game data"
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/Type-29_Close_Support_Fighter",
+          "title": "Type-29 Close Support Fighter, Halo Nation",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars section: strong against aircraft and weaker against ground units, needle turret and wing plasma cannons engage several targets at once, the needler stops during stasis, the targets and threats it names, the value as an escort, and that Spartans can hijack it.",
+          "supports": [
+            "nature",
+            "armament/1",
+            "abilities/0",
+            "crew/model",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "armament/0/family",
+          "note": "No page calls the needler an autocannon. Autocannon is coded for a turret gun that fires large bursting rounds in a stream at aircraft. Guided missiles is the other close reading, since the needles track their target by themselves; it is not coded because no page calls them missiles or rockets, and with it the delivery would be lock-on and the homing trait would go. The tie-break that leaves exploding rounds to machine guns speaks of bullets and bolts, so machine gun stays possible; flak is for air-bursting shells, which needles are not."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash is left off although the manual and the chart say the turret hits a large area: the data gives this weapon no AOERadius, while it does give one to the drain beam and to the Banshee's fuel rod.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "The homing comes from the Heavy Needler page of Halo Nation (https://halo.fandom.com/wiki/Heavy_Needler), the Needle cannon page of Halopedia (https://www.halopedia.org/Needle_cannon) and the Tracking flag on its projectile in objects.xml. No lock step is mentioned, so it is a projectile with homing."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Only the air layers are listed. The Vampire's own pages, the Summit table and the manual all present it as an anti-air gun, and its TargetPriority in the tactics file names only flying targets. Halo Nation's Heavy Needler page (https://halo.fandom.com/wiki/Heavy_Needler) opens by calling soldiers on the ground the weapon type's first target, but it covers several games there, and its Halo Wars part keeps to the anti-aircraft use."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off-screen comes only from the reach test: in the data the needler reaches long and past the Vampire's own line of sight. No page calls it a very long-range weapon or says it needs a spotter, so long is how it may feel in play. The same holds for the plasma cannons (armament/1/range), whose reach is equal."
+        },
+        {
+          "path": "armament/1",
+          "note": "The Summit table and the manual mention only the needler. The two plasma cannons come from the tactics file, where no upgrade switches them on, and from Halo Nation and Halopedia's Vampire page (https://www.halopedia.org/Bkowe'nei-pattern_Vampire). The needler is taken as the main weapon because the sources list it first or call it the main gun, although the data file lists the cannons first."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "The air targets rest on the tactics file, whose TargetPriority for both cannons ranks flying targets highest; no page says outright that these cannons shoot at aircraft."
+        },
+        {
+          "path": "abilities/0",
+          "note": "Disable a machine is linked because the hold stops moving and firing: Halo Nation's Stasis cannon page (https://halo.fandom.com/wiki/Stasis_cannon) says so, and Halopedia's Vampire page calls it an electromagnetic pulse. Lock in stasis is not linked, because nothing read says the held craft cannot be hurt, and the drain hurts it."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The official site's page, copied at https://www.halopedia.org/Archive:Halowars.com/Covenant, says instead that draining also damages the Vampire and that the bomb freezes ground units. The manual, the Summit table and Halo Nation say the drain mends it and the bomb is a blast, which is coded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The wait comes from the CovStasis entry of the data's abilities.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml). No page read gives it."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "Drain health holds only with the Stasis Drain upgrade; the unupgraded stasis does no damage. The upgrade swaps are in the data's techs.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml)."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour rests only on the small extra damage that the side cannons' weapon type does to medium vehicles in the data's damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml), read with the roles rules. Halopedia and Halo Nation call the Vampire poor against ground targets; no official text does. Anti-infantry and raider also qualify and are cut by the limit of two."
+        },
+        {
+          "path": "mobility/base",
+          "note": "No page read says how the Vampire flies. Hovering flight is coded because the data gives every flier of the game the same Air movement type and no jet class, and because Halo Nation's Banshee page (https://halo.fandom.com/wiki/Type-26_Ground_Support_Aircraft) says that craft hovers in this game."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The data makes it quicker than the Banshee, while Halo Nation's Vampire page says it is slower. The data is followed, as the registry note says.",
+          "sources_disagree": true
+        },
+        {
+          "path": "body/size",
+          "note": "No size example names a Covenant flier. Large is coded for a jet-like fighter; its footprint in the data is a little under a main tank's."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "A Spartan can take it. The manual's Spartan entry excepts only Scarabs and Vultures, and the line on PDF page 23 about a unit that Spartans cannot jack stands in the Scarab's column, not the Vampire's. The data also gives the Vampire the flying boarding type."
+        },
+        {
+          "path": "counters/1",
+          "note": "The pages cited here do not name the Banshee as its prey. That comes from the Banshee pages of Halopedia (https://www.halopedia.org/Type-26_Banshee/Gameplay) and Halo Nation (https://halo.fandom.com/wiki/Type-26_Ground_Support_Aircraft), which both list the Vampire as one of two great dangers to Banshees. The Banshee half of counters/0 rests on them too."
+        },
+        {
+          "path": "combos/0",
+          "note": "This pairing, and the point about several firing together in strengths/0, rest on the official site's page as copied at https://www.halopedia.org/Archive:Halowars.com/Covenant."
+        },
+        {
+          "path": "armament/1/summary",
+          "note": "The damage notes on both guns come from the data's damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml)."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned from Halo Nation calling it a useful escort that clears enemy aircraft away."
+        },
+        {
+          "path": "combos/2",
+          "note": "Reasoned from Halo Nation saying it may need cover of its own against ground-based anti-air."
+        },
+        {
+          "path": "confidence",
+          "note": "Medium comes only from the High or Medium tie-break. Two of the cited sources clash on points that decide coded terms: Halo Nation and the data on whether it outruns the Banshee (the speed band), and the manual and the data on whether the needler hits an area (the splash trait). The rest is backed by the manual, which is official text, and by pages that agree."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b04",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "disable-machine, drain-health",
+          "wanted": "detonate-victim",
+          "note": "The Stasis Bomb upgrade makes a drained aircraft burst with area damage instead of crashing. No registry pattern covers blowing up the victim of a hold or drain so that it hurts its own side."
+        },
+        {
+          "path": "armament/0/family",
+          "used": "autocannon",
+          "wanted": "needle-launcher",
+          "note": "The needler sends out a stream of crystal shards that seek their target, stick in it and burst. No family describes that: autocannons fire shells that fly straight, and guided missiles are single locked shots."
+        }
+      ]
+    },
+    {
+      "id": "hw1.covenant.banshee",
+      "game": "hw1",
+      "faction": "covenant",
+      "name": "Banshee",
+      "flavour_affinity": ["empire"],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "lineage": "banshee",
+      "roles": {
+        "primary": "anti-air",
+        "secondary": ["scout", "raider"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech level 1",
+        "basis": "Trained at the Summit once the side has tech level 1; the manual, the chart, the Summit table and the game data agree, and the tier map reads that level as t2."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 200,
+        "basis": "Its supply price is a little under half the average of the two main tanks, just below the low band."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.5,
+        "notes": "The game data gives it two and a half times the Marines' pace, on the edge that goes to fast. At stock it is slower than the Vampire, Hawk and Hornet and about twice as quick as the Vulture. The Boost upgrade adds a burst at about three times its normal pace, which makes it quicker than anything else in the game; the boost trait is not coded, since it takes an upgrade."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "medium",
+        "notes": "A small one-seat anti-gravity flyer that hovers, with its guns fixed to fire forward."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 1 decided: the data files it under the MediumAir armour category, which the registry's armour map reads as light. It has about half the Vampire's health, and each bought upgrade adds about a quarter more. The tactics file gives it a dodge action with no stated chance, so evasive is not coded."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The data gives it the same line of sight as the Marines."
+      },
+      "armament": [
+        {
+          "name": "Plasma cannons",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "A pair of forward guns that spit plasma bolts. They reach a bit less than twice as far as the Marines' rifle, inside the Banshee's own sight. The game's damage table gives them extra harm against aircraft and soldiers and a little against medium vehicles, but well under full harm against heavy vehicles and buildings. The Repeating Cannon upgrade makes the guns fire faster."
+        },
+        {
+          "name": "Fuel rod cannon",
+          "slot": "secondary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["splash", "anti-air"],
+          "summary": "A single forward gun that fires heavy explosive rods straight ahead, each bursting over a small area, with the same reach as the plasma guns. It does several times normal damage to tanks, extra to aircraft and somewhat more to buildings, and less to soldiers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One pilot flies it and fires both guns, which point the way the craft faces. The official site speaks of a single pilot."
+      },
+      "abilities": [
+        {
+          "name": "Boost",
+          "kind": "active",
+          "source": "upgrade",
+          "summary": "An upgrade bought at the Summit that gives the special key a burst of speed, about three times the Banshee's normal pace, toward a chosen spot or target. Banshees with it are the quickest things on the map, and use it to close in or get away.",
+          "patterns": ["dash", "upgrade-in-field"]
+        },
+        {
+          "name": "Sacrifice",
+          "kind": "triggered",
+          "cooldown": "per-life",
+          "source": "upgrade",
+          "summary": "The third upgrade, bought at the Summit. A Banshee that is critically hurt or being destroyed flies itself down into a target on the ground, and the crash hurts everything around it with far more force than its guns. The pilot gives no order, and the craft is lost.",
+          "patterns": ["self-destruct", "upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "With the Sacrifice upgrade, bought for every Banshee, a doomed one crashes into the ground and hurts what is near."
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "The fuel rod cannon hits vehicles very hard, heavy tanks most of all."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "A nimble flyer for scouting and hit-and-run; with Boost it outpaces every other unit."
+        },
+        {
+          "ref": "hits:low-air",
+          "why": "Both kinds of gun also reach enemy fliers and do extra damage to them."
+        },
+        {
+          "ref": "pattern:self-destruct",
+          "why": "With Sacrifice, even a shot-down Banshee can still take ground units with it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Little health: dedicated anti-air cuts Banshees to pieces."
+        },
+        {
+          "ref": "weapon:plasma",
+          "why": "The plasma guns do less than half their normal damage to heavy vehicles and buildings, so the fuel rod has to do that work."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Halopedia and Halo Nation say Banshees are extremely exposed to anti-air units, Wolverines and Vampires above all."
+        },
+        {
+          "ref": "unit:hw1.unsc.wolverine",
+          "why": "The UNSC's anti-air vehicle is one of its two named threats."
+        },
+        {
+          "ref": "unit:hw1.covenant.vampire",
+          "why": "The Covenant's own counter-air flyer is the other, in matches between two Covenant sides."
+        },
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "A Spartan can jack it and fly it against its former owner."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Aircraft are the manual's answer to ground vehicles, and Banshees beat most of them, all the more in a large group."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:hw1.covenant.banshee",
+          "why": "A big swarm, around twenty, is a common way to overrun an army, above all one made of vehicles."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "A friendly Vampire clears enemy fighters away, the threat Banshees fear most in the air."
+        }
+      ],
+      "memorable": "The Covenant's cheap attack flyer: fast, swarming, and with the right upgrade it crashes itself into you as it dies.",
+      "as_player": "You fly a light hovering fighter, pointing it to aim both guns: plasma for soldiers and fliers, fuel rod bursts for tanks. Boost gets you in and out, and once Sacrifice is bought your death is one last dive into the enemy.",
+      "sources": [
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Banshee entry on PDF page 23: Summit at tech level 1, the Covenant's mainline flier, carrying guns of both the plasma and the fuel rod kind, and its three upgrades. PDF page 7 gives the three-way triangle in which aircraft beat vehicles and infantry beats aircraft. Paraphrases checked by hand, since the copy-check cannot read the PDF.",
+          "supports": ["roles", "tier", "armament", "abilities", "counters/0"],
+          "version": "2009 manual (Xbox 360 release)"
+        },
+        {
+          "url": "https://www.halopedia.org/Covenant_Summit",
+          "title": "Covenant Summit, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars table, whose Type and Description columns copy the in-game role line and rollover text: the Banshee's type is Main Air, with price, population, tech level and the Boost, Repeating Cannon and Sacrifice upgrades.",
+          "supports": ["roles/primary", "tier", "cost_band", "armament", "abilities"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/cov_air_banshee_01.tactics.xml",
+          "title": "cov_air_banshee_01.tactics, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "Weapons PlasmaCannon (type AASmallArms) and FuelRodCannon (type BansheeFuelRod, with an AOERadius), the KamikazeDive weapon and KamikazeOnDeath action, and a Dodge action.",
+          "supports": ["armament", "abilities/1", "armour/notes"],
+          "version": "Definitive Edition game data"
+        },
+        {
+          "url": "https://www.halopedia.org/Archive:Halowars.com/Covenant",
+          "title": "Halowars.com Covenant pages, archived on Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Copy of the official site's Banshee entry (halowars.com): a nimble one-pilot aircraft used to scout and to harass; it carries two plasma guns plus a fuel rod gun, is dangerous to targets on land and aloft, and has a burst of speed.",
+          "supports": ["roles/secondary", "nature", "armament", "crew", "strengths"]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/Type-26_Ground_Support_Aircraft",
+          "title": "Type-26 Ground Support Aircraft, Halo Nation",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars section: the three upgrades, hovering, strength against soldiers and the majority of vehicles, fastest only while boosting, the large swarm, and the two anti-air units that threaten it.",
+          "supports": ["mobility/base", "strengths", "weaknesses", "countered_by", "counters", "combos", "abilities/1"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The role line Main Air names no role, so the bonus step decides. The data's damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml) gives the plasma guns more extra damage against aircraft than against soldiers or vehicles, so anti-air wins, although the manual's triangle and both wikis present the Banshee mainly as a vehicle and ground attacker."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout and raider rest on the official site's words for scouting and harassing. Anti-armour, which the manual's triangle and the fuel rod would give, is cut by the limit of two."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "Halopedia's Banshee gameplay page (https://www.halopedia.org/Type-26_Banshee/Gameplay) calls it the fastest unit in the game, while the data in objects.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml) puts the Warthog, Ghost, Vampire, Hawk, Brute Chopper and Hornet above its stock speed. Halo Nation says it is fastest only while boosting, which fits the data.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/class",
+          "note": "Rests on the DamageType in objects.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml) and the registry's armour map."
+        },
+        {
+          "path": "armour/models",
+          "note": "The tactics file lists a Dodge action for the Banshee that no page describes."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "Rests on the LOS in objects.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml)."
+        },
+        {
+          "path": "body/size",
+          "note": "No size example names a small one-seat flyer. Medium is coded by its footprint in objects.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml), about half a main tank's; large would follow if it were counted as an attack aircraft like a helicopter or jet."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "The damage notes on both guns come from the data's damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml), and the reach from the tactics file."
+        },
+        {
+          "path": "armament",
+          "note": "The manual and the Summit table say that Repeating Cannon speeds up the guns' fire. The data's techs.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml) has no change to the rate of fire: that upgrade raises the damage of the fuel rod cannon alone, by half, and the craft's health.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/family",
+          "note": "The game's text calls it a cannon or gun and does not say whether its shots are plasma or shells. Halopedia's Fuel rod cannon page (https://www.halopedia.org/Fuel_rod_cannon) describes a solid explosive round, so cannon is coded."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "The official site speaks of the two weapon types together hurting air and ground; the data's damage table gives the fuel rod extra harm against aircraft, though its target priorities name only ground vehicles and buildings."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "Left out. The only figure is a recovery time of a few seconds in the CovBoost entry of the data's abilities.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml), and that entry marks the attack as the thing that recovers, while every other special there with a recovery marks the ability itself. So it reads as how long the guns are held back once a boost starts, not as the wait between boosts. The manual says on PDF page 6 that every special must recharge, without a time."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The speed multiplier and the choice of a spot or target come from the same abilities.xml entry. Dash is linked, not overclock-self, as nothing read says a boost costs health or heat."
+        },
+        {
+          "path": "abilities/1",
+          "note": "When it sets off is told two ways: the manual and the chart say a critically damaged Banshee tries it, while the Summit table and Halo Nation say a destroyed one does. The data ties it to death (KamikazeOnDeath).",
+          "sources_disagree": true
+        },
+        {
+          "path": "counters/0",
+          "note": "The manual's triangle also says infantry beats aircraft, while Halo Nation calls Banshees good against ground troops and Halopedia against some. Soldiers are therefore left out of both counters and countered by.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by/3",
+          "note": "Reasoned: the manual's Spartan entry excepts only Scarabs and Vultures, and the data gives the Banshee the flying boarding type."
+        },
+        {
+          "path": "combos/0",
+          "note": "The number comes from Halopedia's Banshee gameplay page and Halo Nation."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned from Halo Nation naming the Vampire as a useful escort that clears enemy aircraft."
+        },
+        {
+          "path": "on_death",
+          "note": "Stock Banshees show nothing special. The crash belongs to an upgrade bought for every Banshee, which the rules do not count as the unit's own outcome."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b04"
+    }
+  ]
+}
