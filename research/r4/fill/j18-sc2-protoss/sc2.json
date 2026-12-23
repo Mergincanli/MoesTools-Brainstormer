@@ -1,0 +1,621 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.protoss.stalker",
+      "game": "sc2",
+      "faction": "protoss",
+      "name": "Stalker",
+      "flavour_affinity": ["allied"],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["assault"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Cybernetics Core (counted as basic: every opening builds it)",
+        "basis": "Trained at a Gateway, or warped in once that has become a Warp Gate, and needs a Cybernetics Core, which the registry counts as basic. Blink is a later research at the Twilight Council."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 275,
+        "basis": "Mostly minerals with a little gas. By the registry formula it costs a bit over half as much as the Siege Tank anchor, just above the floor of the low band. No patch note from 5.0.15 to 5.0.17 changes the price. Blink research is not counted."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": ["teleport"],
+        "speed": "medium",
+        "speed_raw": 1.31,
+        "notes": "Walks on four legs, about a third faster than the Marine, the speed reference, and the Siege Tank, the standard tank. Pivot is the default for many legs, and nothing read shows it cannot turn on the spot. The teleport trait stands for Blink, which needs research and is how it gets up and down cliffs."
+      },
+      "body": {
+        "plan": "spider-frame",
+        "size": "medium",
+        "notes": "A shield-bearing war machine slung between four legs, with the weapon built into its shell. Background text makes it about double the height of a soldier in Terran combat armour. In the game its circle is about two thirds wider than that of a Marine, and it takes twice the transport room of a Marine."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["regen-shield"],
+        "notes": "Step 2 decided: the attributes are Armored and Mechanical and it is bigger than one soldier, so medium. Weapons with a bonus against Armored hit it harder. Health and shield are equal halves of a pool about three and a half times the health of a Marine, and the shield refills quickly after a short spell unhurt. The single point of armour only trims hits. Armour and shield levels from the Forge are class-wide and left out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than the Marine. It detects nothing."
+      },
+      "armament": [
+        {
+          "name": "Particle Disruptors",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "Fires blasts of Void energy at one target on the ground or in the air, from slightly further than a Marine shoots, with a long pause between shots. Armored targets take a little over a third more damage; against everything else each hit is only about twice a rifle bullet. Forge weapon levels raise its damage."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player. In the background story a single Dark Templar, whose shadow essence is fused into the metal for good, is its pilot and body at once."
+      },
+      "abilities": [
+        {
+          "name": "Blink",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "short",
+          "summary": "Researched once at the Twilight Council for every Stalker. It jumps in an instant to a spot it has sight of, well beyond the reach of a Marine, and loses no distance to cliffs or other obstacles, going up or down. Used to chase, to slip into a base, to get away, or to pull a hurt Stalker behind the line so that the enemy switches target; a jump can also dodge a shot already in the air. Fungal Growth stops it. The short-blink variant of teleport.",
+          "patterns": ["teleport", "upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "In the source it is simply gone, so the default for a crewed machine applies. The background story says the fused pilot cannot be separated from the machine, so a player version may prefer a plain respawn."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Its bonus against Armored targets lets it punish Roaches, Cyclones and other armoured units."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "The same gun shoots ground units and fliers, so a group of them answers most air raids without a second unit type."
+        },
+        {
+          "ref": "pattern:teleport",
+          "why": "Blink lets it pick its fights: jump onto a cliff or past defences, run down a retreating enemy, or leave when the fight turns."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "Half of its staying power is shield that comes back, so blinking hurt ones out of reach saves them for the next fight."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "damage:energy",
+          "why": "Slow, modest hits: without an Armored target to bite on, it does little damage for its price."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Fragile for an armoured machine, and its Armored tag draws the bonus of every anti-armour weapon."
+        },
+        {
+          "ref": "pattern:teleport",
+          "why": "The jump needs research and then recharges, too slowly to shake off a fast swarm that surrounds it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Marauders, Immortals, sieged Siege Tanks and burrowed Lurkers all do extra damage to Armored targets and win the exchange."
+        },
+        {
+          "ref": "range:melee",
+          "why": "A large swarm of cheap melee attackers, Zerglings above all, surrounds it, and its slow single shots cannot thin them in time."
+        },
+        {
+          "ref": "unit:sc2.zerg.zergling",
+          "why": "Named as the cost-effective answer to it: they close in and Blink does not recharge fast enough to keep saving it."
+        },
+        {
+          "ref": "unit:sc2.zerg.infestor",
+          "why": "Its Fungal Growth stops hurt Stalkers from blinking to safety. The unit link stands alone because no word-list term or pattern names that ability."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "Massed together they beat most air units, Banshees, Mutalisks and Void Rays among them."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Armoured mid-weight units such as Roaches and Cyclones take its bonus, and Blink lets it close on a Cyclone or break away from one."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Adepts and Hellions do their extra damage only to Light targets, so it takes their weak plain hit and shoots them down."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:sc2.protoss.sentry",
+          "why": "A common pairing in the middle of a game: the Stalkers do the shooting while the Sentries shield and split the fight."
+        },
+        {
+          "ref": "pattern:build-cover",
+          "why": "Force Fields hold melee swarms away from the gun line."
+        },
+        {
+          "ref": "role:scout",
+          "why": "A spotter above the high ground gives the sight that Blink needs to jump up there."
+        },
+        {
+          "ref": "unit:sc2.protoss.observer",
+          "why": "The named spotter for a jump into the enemy's main base."
+        },
+        {
+          "ref": "role:assault",
+          "why": "Zealots in front keep attackers busy while the Stalkers fire past them."
+        }
+      ],
+      "memorable": "A four-legged walker with a warrior's spirit inside that blinks in, shoots, and blinks out before the answer lands.",
+      "as_player": "A mobile gunner who hunts armour and fliers. Keep your distance, blink up a ledge or behind the enemy when your team can see the landing spot, and save a jump for the moment your shield breaks. Never let a swarm get round you.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Stalker",
+          "title": "Stalker, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus values of the unit box; no note from 5.0.15 to 5.0.17 changes those used",
+          "note": "Read through the API of the wiki. Infobox of the background article (four legs, one pilot), unit box (versus figures, not campaign or Co-op ones), prose under Game Unit, overview and design text.",
+          "supports": [
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "crew",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters/0",
+            "combos/0",
+            "combos/4",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Blink",
+          "title": "Blink, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Versus ability box: range, cooldown, sight requirement, cliffs, Fungal Growth, the research.",
+          "supports": ["abilities/0", "mobility/traits"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5963107/game-guide-protoss-attacks",
+          "title": "Game Guide: Protoss Attacks, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era",
+          "note": "Section on the Blink Stalker rush and its counter. A strategy guide: used for matchups only, never for figures or role words.",
+          "supports": ["abilities/0", "countered_by/0", "countered_by/2", "countered_by/3", "combos/2", "combos/3"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Adept",
+          "title": "Adept, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Versus prose: the armoured units that answer the Adept, Stalkers among them.",
+          "supports": ["counters/2"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Particle_disruptor",
+          "title": "Particle disruptor, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Background text on the weapon: blasts of energy that do most against armour.",
+          "supports": ["armament/0/family", "armament/0/damage"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia is not requested in this batch), and no skin-collection text is quoted on the wiki pages read. So step 1 gives nothing and the step 4 bonus against Armored decides. Blizzard's Zergling guide of 2012 (https://news.blizzard.com/en-us/article/5967867/game-guide-zerg-zergling-tips, read, not cited) lists Stalkers with Hellions and Reapers as quick harassers, which would point to raider; a strategy guide is not official role text, and raider would fail on walking speed."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-air is left out although it shoots fliers and the wiki says massed Stalkers beat most of them: the gun has no bonus against air, and words about what it is good at are not a label. Assault rests on medium armour and a medium-range gun. The wiki calls it a raider of economies, but its speed is below the fast band."
+        },
+        {
+          "path": "body/size",
+          "note": "No size example names it beyond the light walker. Measured by the collision circle against the Marine's (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II), read, not cited), which also gives medium."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The sources say the disruptor sits on the carapace and name no turret and no arc of fire. It is read as fixed to the body, as the walker has to face its target."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No page read says how fast the shot travels. Projectile is the plasma family's default."
+        },
+        {
+          "path": "armour/notes",
+          "note": "How the shield refills is from the Plasma shield page (https://starcraft.fandom.com/wiki/Plasma_shield), read, not cited. The health of the Marine used in comparisons is from its wiki page, read, not cited."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned: the wiki names only Zerglings as the swarm that beats it; the general melee link rests on that one case."
+        },
+        {
+          "path": "counters/1",
+          "note": "Roaches rest on the Roach page (https://starcraft.fandom.com/wiki/Roach), which names Stalkers as a threat, and Cyclones on the Cyclone page (https://starcraft.fandom.com/wiki/Cyclone), which names Blink Stalkers as a good answer; both read, not cited."
+        },
+        {
+          "path": "counters/2",
+          "note": "The Hellion side rests on the Hellion page (https://starcraft.fandom.com/wiki/Hellion), read, not cited, which names Stalkers as a weakness. The reason is reasoned from the two units' bonus against Light and the Armored attribute of the Stalker."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned: the pairing with Sentries is named on the Stalker page and on the Sentry page (https://starcraft.fandom.com/wiki/Sentry, read, not cited); that Force Fields are the part that keeps melee off is ours."
+        },
+        {
+          "path": "combos/4",
+          "note": "The overview of the Stalker page says it often supports Zealots; the reason why is ours."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a18",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "anti-armour, assault",
+          "wanted": "anti-air",
+          "note": "It is one of the Protoss answers to fliers, but a gun that hits air without a bonus or a label gives no anti-air role."
+        },
+        {
+          "path": "roles",
+          "used": "anti-armour, assault",
+          "wanted": "raider",
+          "note": "The wiki calls it a fine raider of economies and Blink gives it that play, but raider needs fast walking speed, and a teleport does not count."
+        },
+        {
+          "path": "countered_by/3",
+          "used": "unit:sc2.zerg.infestor",
+          "wanted": "snare-in-area",
+          "note": "No registered pattern holds Fungal Growth, an area hit that slows a group and shuts off its teleports, so the counter can only be named by the unit that carries it. The Infestor entry asks for the same pattern."
+        }
+      ]
+    },
+    {
+      "id": "sc2.protoss.dark-templar",
+      "game": "sc2",
+      "faction": "protoss",
+      "name": "Dark Templar",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["scout"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Dark Shrine",
+        "basis": "Trained at a Gateway or warped in, but only once a Dark Shrine stands, which itself needs a Twilight Council. The registry puts the shrine at t3."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 500,
+        "basis": "As much gas as minerals. By the registry formula it comes just under the Siege Tank anchor, inside the medium band. No patch note from 5.0.15 to 5.0.17 changes the price. Shadow Stride research is not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["teleport"],
+        "speed": "medium",
+        "speed_raw": 1.25,
+        "notes": "A quarter faster than the Marine, the speed reference. The teleport trait stands for Shadow Stride, which needs research. No versus research raises its walking speed."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "One Nerazim warrior with a scythe or a curved blade; the two looks play the same. Its circle is as wide as that of a Marine, and it takes twice the transport room."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["regen-shield"],
+        "notes": "Step 2 gives unarmoured (Light and Biological, with Psionic besides), and the soldier rule then lifts it: the game data gives it a point of armour where the Marine has none, so light. Shield and health together are more than two and a half times the health of a Marine, two thirds of it shield, which refills quickly after a spell unhurt. The single point of armour only trims hits. Armour and shield levels from the Forge are class-wide."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little less far than the Marine. It detects nothing. Its permanent invisibility is the cloak ability, not the stealth trait."
+      },
+      "armament": [
+        {
+          "name": "Warp Blade / Shadow Scythe",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "One heavy cut at touching distance, enough to fell a Marine or a worker in a single blow. It has no bonus against any kind of target and cannot reach fliers. Each Forge weapon level adds a big step of damage. The attack does not lift the cloak."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One warrior, one player. The merge into an Archon takes a second templar."
+      },
+      "abilities": [
+        {
+          "name": "Permanent Cloaking",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Invisible all the time, moving, attacking and warping in alike. Enemies cannot pick it as a target unless a detector or a scan uncovers it, though area damage still lands on it and a faint ripple can give it away.",
+          "patterns": ["cloak"]
+        },
+        {
+          "name": "Shadow Stride",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "short",
+          "summary": "Researched at the Dark Shrine. Jumps in an instant to a nearby spot, about as far as a Marine shoots, leaving a puff of smoke, and needs a brief moment before it can strike. It serves to reach a victim, slip past a choke or get away from a detector. The short-blink variant of teleport.",
+          "patterns": ["teleport", "upgrade-in-field"]
+        },
+        {
+          "name": "Archon Warp",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "per-life",
+          "summary": "Two templar, Dark or High in any mix, give themselves up and fuse into one Archon, a Massive fighter with a deep shield whose blasts hit an area on the ground or in the air. It is about one and a half times as tough as the two Dark Templar together, but it is not cloaked. The fusion takes several seconds, costs no resources and cannot be undone. Close to the morph-up variant of upgrade-in-field.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "In the source it is simply gone, so the infantry default applies."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Without a detector on the spot the enemy cannot shoot back at all, even while being cut down."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "Huge damage per cut: workers die to one blow, and an unguarded base is taken apart fast."
+        },
+        {
+          "ref": "pattern:teleport",
+          "why": "Shadow Stride closes the last gap to a victim or takes it out of a trap."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "When its surprise is spent, two of them can become a sturdy Archon for the front line."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Its whole defence: once detected it is a soldier in the open, and area damage hurts it even unseen."
+        },
+        {
+          "ref": "range:melee",
+          "why": "It has to walk up to its target, and nothing it carries reaches a flier."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Little health under its shield, so focused fire kills it quickly once it is seen."
+        },
+        {
+          "ref": "tier:t3",
+          "why": "It waits for a late, expensive building and much gas, and an enemy who scouts the Dark Shrine prepares detectors."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "sensor:detector",
+          "why": "Missile Turrets, Spore Crawlers, Photon Cannons and detecting units uncover it for their whole team, and then it can be shot."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "A Scanner Sweep or an Oracle's Revelation lights it up for a time, wherever it is; a Ghost's EMP or Fungal Growth shows it too."
+        },
+        {
+          "ref": "range:>=medium",
+          "why": "Once it is seen, Marines, Hydralisks and Stalkers kill it before it gets to touching distance."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Banshees and Mutalisks shoot it from above, and it has no way to answer."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Area damage needs no lock on it: Banelings blown up where it stands wipe out a group."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "role:logistics",
+          "why": "Among a mineral line with no detector it kills a worker with every swing."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Left alone in a base it cuts down tech and supply buildings, which sets back the enemy's economy and production."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:transport",
+          "why": "A carrier sets them down inside the enemy base, behind the defences at the front."
+        },
+        {
+          "ref": "unit:sc2.protoss.warp-prism",
+          "why": "Carries them in, or opens its phasing field inside the enemy base so that new ones warp in there."
+        },
+        {
+          "ref": "role:assault",
+          "why": "Mixed into a fighting army, the unseen blades add damage that an enemy without detectors cannot even find."
+        },
+        {
+          "ref": "unit:sc2.protoss.high-templar",
+          "why": "A High Templar can be the other half of an Archon. The unit link stands alone because only templar can merge."
+        }
+      ],
+      "memorable": "An assassin nobody can see, who walks into a base and ends a worker with every swing until someone brings a detector.",
+      "as_player": "Go where no detector is: flank wide, cut down workers and buildings, and hold the stride for the moment a scan lights you up. Once the enemy has detection everywhere, pair up and merge into an Archon.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Dark_templar_(StarCraft_II)",
+          "title": "Dark templar (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus values of the unit box; no note from 5.0.15 to 5.0.17 changes those used",
+          "note": "Read through the API of the wiki. Unit box (versus figures, not Co-op ones), overview prose, ability boxes of Permanent Cloaking, Archon Warp and Shadow Stride, development section.",
+          "supports": [
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters/0",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Archon_(StarCraft_II)",
+          "title": "Archon (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Unit box: merge time, health and shield, the area attack on ground and air, transport size; prose on which templar can merge.",
+          "supports": ["abilities/2", "strengths/3"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Cloaking",
+          "title": "Cloaking, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Overview: detectors, attacking while cloaked, the ripple, splash damage, and the use of cloaked units for scouting and worker raids.",
+          "supports": ["roles/secondary", "abilities/0", "weaknesses/0", "countered_by/4"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5963107/game-guide-protoss-attacks",
+          "title": "Game Guide: Protoss Attacks, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era",
+          "note": "Section on the Dark Templar rush, its targets and its counter. A strategy guide: used for matchups only, never for figures or role words.",
+          "supports": ["counters", "countered_by/0", "weaknesses/3"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes",
+          "title": "StarCraft II 4.7.1 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "4.7.1",
+          "note": "Dark Templar lines: the present cooldown of Shadow Stride.",
+          "supports": ["abilities/1"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia is not requested in this batch), and no skin-collection text is quoted on the wiki pages read. The wiki's own role field calls it a stealthy harassment warrior, which is not official text, and raider would fail anyway on walking speed. With no bonus on the blade, step 5 gives assault."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout rests on the permanent cloak alone, read as the stealth of secondary step 4, and on the Cloaking page speaking of scouting by cloaked units in general. No source calls the Dark Templar a scout."
+        },
+        {
+          "path": "armour/class",
+          "note": "Light rests on the soldier rule, which turns on the Marine having no stock point of armour. That is from the StarCraft Wiki's Marine page (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)), read, not cited. The attributes alone would give unarmoured; the registry note settles that a Light warrior with a stock point of armour is light, as for the Zealot and the Adept."
+        },
+        {
+          "path": "armour/notes",
+          "note": "How the shield refills is from the Plasma shield page (https://starcraft.fandom.com/wiki/Plasma_shield), and the health of the Marine from https://starcraft.fandom.com/wiki/Marine_(StarCraft_II); both read, not cited."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The research building is from the Dark Shrine page (https://starcraft.fandom.com/wiki/Dark_shrine) and the smoke from the wiki's copy of patch 3.8.0 (https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_3.8.0); the shorter pause before attacking is from the 5.0.15 notes (https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes). All read, not cited. No page says whether the jump needs sight of the spot or clears cliffs, so neither is claimed; the uses in the summary are reasoned."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "The three detector buildings, and the units that detect, are listed on the StarCraft Wiki's Detector page (https://starcraft.fandom.com/wiki/Detector), read, not cited, which also has the Scanner Sweep of the next entry."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned from the cloak and the reveals: Revelation from the Oracle page (https://starcraft.fandom.com/wiki/Oracle), Fungal Growth from the Infestor page (https://starcraft.fandom.com/wiki/Infestor), both read, not cited; the Ghost's EMP is named on the Dark Templar page, and the Scanner Sweep is in the registry note."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "The page names the three units with detectors; that reach is what beats a melee attacker is our reading."
+        },
+        {
+          "path": "countered_by/4",
+          "note": "Banelings rest on the Baneling page (https://starcraft.fandom.com/wiki/Baneling), read, not cited."
+        },
+        {
+          "path": "combos/1",
+          "note": "The page names the Warp Prism for putting them straight into a base; the phasing field is from the Warp Prism page (https://starcraft.fandom.com/wiki/Warp_prism), read, not cited."
+        },
+        {
+          "path": "combos/2",
+          "note": "The page says an army can hide them and their attacks when the enemy lacks detectors; the added damage is reasoned from that."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a18",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "assault, scout",
+          "wanted": "raider",
+          "note": "A cloaked assassin that hunts workers is a raider in all but speed, which is only medium."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "merge-into-unit",
+          "note": "The pattern covers the one-way change into another form, but not that it takes two units, that both are used up, and that the result is one stronger unit."
+        }
+      ]
+    }
+  ]
+}

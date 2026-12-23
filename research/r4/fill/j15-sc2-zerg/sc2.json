@@ -1,0 +1,543 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.zerg.mutalisk",
+      "game": "sc2",
+      "faction": "zerg",
+      "name": "Mutalisk",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Spire",
+        "basis": "Hatched from larvae once a Spire (or its upgraded Greater Spire) stands, and the Spire itself is Lair-level tech."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 400,
+        "basis": "Minerals plus three times gas at the versus price. That is about three quarters of the Siege Tank's price, so it falls in the low band."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "speed": "fast",
+        "speed_raw": 1.78,
+        "notes": "Flies well under twice as fast as the Marine walks. Among the game's fliers it is one of the quickest: a shade behind the Phoenix, well ahead of the Viking and Banshee. It can stop and hold still like every flier in the game."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "medium",
+        "notes": "A winged living creature. Its collision circle is only somewhat wider than the Marine's, which on measure alone would be small, but a flier is coded at least medium because the aircraft class is for fliers bigger than a drone."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["self-repair"],
+        "notes": "Step 2 of the armour-class order: a Light, biological creature, so unarmoured. No stock armour value; the Zerg flyer carapace upgrades add to it. Its wounds close on their own about five times as fast as those of other Zerg units (the Roach's burrowed healing aside), a trait the wiki lists as Tissue Regeneration."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than the Marine."
+      },
+      "armament": [
+        {
+          "name": "Glaive Wurm",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["chain", "anti-air"],
+          "summary": "Flings a living parasite at ground or air targets. After the first hit it skips on to the nearest further enemy, and then to one more, each skip doing only about a third of the damage of the one before. It reaches a little over half as far as the Marine's rifle, and the skips carry about as far again."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A single creature with no seats. One player flies it."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "No page read shows anything special when a Mutalisk dies, so the default for an organic unit applies."
+      },
+      "strengths": [
+        {
+          "ref": "weapon-trait:chain",
+          "why": "One shot can hurt three enemies, so a flock shreds bunched workers, soldiers and light fliers."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "It reaches undefended spots, strikes and is gone before a slower force arrives."
+        },
+        {
+          "ref": "armour-model:self-repair",
+          "why": "Heals far faster than other Zerg, so a flock that pulls out of a raid soon returns fresh."
+        },
+        {
+          "ref": "mobility:rotor",
+          "why": "Flies over cliffs and walls and attacks from whichever side is open."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Frail, and weapons with extra damage against light targets tear it apart."
+        },
+        {
+          "ref": "range:short",
+          "why": "It must close in to shoot; a Phoenix with its range upgrade reaches more than twice as far and can hit it without reply."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Area hits punish a bunched flock: Thors, Liberators, Archons and Widow Mines. Spreading out blunts it."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Fliers built to hunt fliers, the Phoenix and the Corruptor, beat it in the air."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Massed soldiers that shoot upward, above all Marines, Hydralisks and Ghosts, bring it down quickly."
+        },
+        {
+          "ref": "category:control",
+          "why": "Infestors' Fungal Growth slows a flock badly, so it cannot slip away."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "Slower fliers such as Vikings, Void Rays and Brood Lords lose to a flock; fighters made for killing light fliers do not."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-armour troops and vehicles that cannot shoot upward, such as Marauders, can only run from it."
+        },
+        {
+          "ref": "role:logistics",
+          "why": "A flock drops on a mining line, where the workers cannot shoot back and each shot skips between them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "Mutalisks can guard slow Brood Lords from the air while the Brood Lords break the ground defence."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Zerglings press on the ground while the flock strikes from above, a pairing the wiki names as one force."
+        }
+      ],
+      "memorable": "A flapping swarm whose spit skips from victim to victim, and which licks its wounds shut between raids.",
+      "as_player": "You fly: left click flings a glaive that skips to two more enemies, on the ground or in the air. Dive on workers and stragglers, leave before the area weapons arrive, and let your wounds close before the next run.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II)",
+          "title": "Mutalisk (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "strengths",
+            "weaknesses/0",
+            "countered_by",
+            "counters/0",
+            "counters/2"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Phoenix",
+          "title": "Phoenix, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Versus section: how the Phoenix, with its range upgrade, picks off Mutalisks.",
+          "supports": ["weaknesses/1", "countered_by/1"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Liberator",
+          "title": "Liberator, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Game Unit section: the anti-air splash works well on massed Mutalisks.",
+          "supports": ["countered_by/0"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Brood_lord",
+          "title": "Brood lord, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Game Unit section: Brood Lords escorted by Mutalisks or Corruptors.",
+          "supports": ["combos/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5740272/game-guide-terran-unit-combos",
+          "title": "Game Guide: Terran unit combos, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "note": "The makers' strategy guide from the Wings of Liberty era; used only for the Marauder matchup, which still holds because the Marauder cannot attack fliers.",
+          "supports": ["counters/1"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No designation line or in-game description could be read for this unit (Liquipedia not requested, and the StarCraft Wiki carries none), so role step 1 gives nothing; the merge pass should revisit. Raider comes from step 5 (fast, unarmoured, no bonus damage against any role target); the wiki's own infobox role, harassment, agrees."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "No family fits a thrown living parasite that skips between targets. Small arms is taken as the nearest, by way of its thrown blades; drone launcher is the other candidate, since the parasite is described as semi-sentient (StarCraft Wiki, Glaive wurm page, https://starcraft.fandom.com/wiki/Glaive_wurm)."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "Projectile rests on the StarCraft Wiki's Glaive wurm page (https://starcraft.fandom.com/wiki/Glaive_wurm), which is not cited: its lore text has the parasite shot out hard and flying on through the air to its victims. The unit's own page tells only of the skips, and the family default would be hitscan."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "That each skip goes to the nearest enemy comes from an old developer answer retold on the Mutalisk page. Blizzard's 5.0.16 notes (https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes) made the skips favour some targets over others, and the 5.0.17 notes (https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes) took that back, so the older behaviour is coded."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "No splash: the old lore text on the Glaive wurm page (https://starcraft.fandom.com/wiki/Glaive_wurm) says the parasite bursts, but the versus entry shows only single hits that skip on."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "The Mutalisk page names Thors, Liberators and Archons as threats and the Liberator page gives splash. That the others hit an area comes from StarCraft Wiki pages that are not cited: Thor (https://starcraft.fandom.com/wiki/Thor) and Archon (https://starcraft.fandom.com/wiki/Archon_(StarCraft_II)). Widow Mines are added from their own page (https://starcraft.fandom.com/wiki/Widow_mine), which says their splash suits bunched Mutalisks."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "The Mutalisk page names Infestors as a threat; that Fungal Growth is the reason is reasoned from the StarCraft Wiki's ability box (https://starcraft.fandom.com/wiki/Template:SC2InfestorFungalGrowth), which shows it cutting the speed of those caught by most of it."
+        },
+        {
+          "path": "counters/2",
+          "note": "The page speaks of raiding and harassing enemies that cannot shoot upward; aiming the raid at workers is reasoned from that."
+        },
+        {
+          "path": "combos/1",
+          "note": "The pairing is named on the StarCraft Wiki's Hydralisk page (https://starcraft.fandom.com/wiki/Hydralisk_(StarCraft_II)), in a remark that Roaches and Hydralisks can beat it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a15",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "wanted": "a flier that hovers but that only anti-air weapons can reach",
+          "note": "The game has one air layer: its fliers can stop and hover, yet only weapons marked for air reach them."
+        },
+        {
+          "path": "armament/0/family",
+          "used": "small-arms",
+          "wanted": "a family for living or organic projectiles",
+          "note": "The weapon is a parasite spat by a creature that skips between targets; no family describes a bio-weapon that leaves no hazard behind."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armour/class",
+          "rule": "armour-classes:unarmoured allowed.sizes medium",
+          "note": "A light, living creature takes the unarmoured class by the registry rule, while a flier is coded at least medium."
+        }
+      ]
+    },
+    {
+      "id": "sc2.zerg.corruptor",
+      "game": "sc2",
+      "faction": "zerg",
+      "name": "Corruptor",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-air",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Spire",
+        "basis": "Hatched from larvae once a Spire (or its upgraded Greater Spire) stands, and the Spire itself is Lair-level tech."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 450,
+        "basis": "Minerals plus three times gas at the versus price. That is somewhat less than the Siege Tank's price and just short of the medium band."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "Flies one and a half times as fast as the Marine walks, which sits exactly on the edge and so takes the medium band. Among the game's fliers it is in the middle: quicker than the Viking and Banshee, slower than the Mutalisk and Phoenix."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "medium",
+        "notes": "A squid-like flying creature with tentacles. Its collision circle is between one and a half and two times the Marine's, so medium."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["damage-reduction", "self-repair"],
+        "notes": "Step 2 of the armour-class order: armoured and biological but not Massive, so medium. Its stock armour takes about a third off each hit from a Marine's rifle, and the Zerg flyer carapace upgrades add to it. It heals slowly on its own, at the rate most Zerg share."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than the Marine."
+      },
+      "armament": [
+        {
+          "name": "Parasite Spores",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "Douses one flying target at a time in corrosive spores, from a little further than a Marine's rifle reaches. Massive targets take extra damage. It cannot fire at the ground, though it does reach lifted buildings and the Colossus, a walker tall enough for anti-air weapons to hit. It hits rather weakly for so tough a flier."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A single creature with no seats. One player flies it."
+      },
+      "abilities": [
+        {
+          "name": "Caustic Spray",
+          "kind": "channel",
+          "cooldown": "medium",
+          "summary": "Holds a stream of acid on one enemy building. It opens with a burst, eats slowly for a few seconds, then burns several times faster for as long as it is kept up. The Corruptor cannot move while spraying, so shooting it down or forcing it to leave saves the building.",
+          "patterns": [],
+          "source": "innate"
+        },
+        {
+          "name": "Brood Lord Morph",
+          "kind": "active",
+          "cooldown": "per-life",
+          "summary": "Once a Greater Spire stands, the Corruptor can pay to seal itself in a cocoon and, after a helpless wait, come out as a Brood Lord, a slow flying siege creature. There is no way back.",
+          "patterns": ["upgrade-in-field"],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "No page read shows anything special when a Corruptor dies, so the default for an organic unit applies."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-air",
+          "why": "Its spores do extra damage to Massive targets, so it breaks capital ships and Colossi."
+        },
+        {
+          "ref": "armour-model:damage-reduction",
+          "why": "Thick hide and plenty of health let it outlast light fliers that hit softly."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "When the sky is won, the same body can become a Brood Lord and turn on the ground."
+        },
+        {
+          "ref": "mobility:rotor",
+          "why": "Flies over any terrain to a poorly guarded building and melts it with Caustic Spray."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "role:anti-air",
+          "why": "Its gun cannot touch ground units, so shooters below fire on it without reply."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Counted as armoured, so weapons built against armour hit it harder."
+        },
+        {
+          "ref": "mobility:rotor",
+          "why": "Caustic Spray pins it in place in the air, an easy mark while it works on a building."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Fliers that hit armour harder, the Viking from very far off and the Void Ray with Prismatic Alignment on, beat it."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Massed soldiers that shoot upward, such as Marines and Hydralisks, cannot be shot back at."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "Its bonus against Massive targets wears down Battlecruisers, Carriers, Tempests, Motherships and Brood Lords, and its thick hide outlasts light fliers with small hits, such as Mutalisks and Phoenixes. Vikings and Void Rays turn the fight round."
+        },
+        {
+          "ref": "unit:sc2.protoss.colossus",
+          "why": "The Colossus is a ground walker that its spores can still reach, and it takes the Massive bonus. No word-list link covers only it."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Caustic Spray brings down a building that nobody comes to defend."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "Corruptors keep enemy fliers off Brood Lords while the Brood Lords break the ground defence."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Hydralisks shoot down the Void Rays that would otherwise melt the Corruptors."
+        }
+      ],
+      "memorable": "A floating squid that hunts the biggest ships in the sky, drools buildings away and can ripen into a siege monster.",
+      "as_player": "You fly: left click spits spores at anything airborne, hardest at the giants, and nothing on the ground. Hold Q to hang still and melt a building, faster the longer you dare stay; press E once the sky is safe to turn into a Brood Lord for good.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Corruptor",
+          "title": "Corruptor, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Brood_lord",
+          "title": "Brood lord, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Game Unit section: Brood Lords escorted by Corruptors.",
+          "supports": ["abilities/1", "combos/0"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Void_ray",
+          "title": "Void ray, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Versus section: strong against Corruptors, weak against Hydralisks.",
+          "supports": ["countered_by/0", "combos/1"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Viking",
+          "title": "Viking, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Game Unit section: hit-and-run at very long range against slower fliers, Corruptors among them.",
+          "supports": ["countered_by/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes",
+          "title": "StarCraft II 5.0.15 Hotfix Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Undid a change to how a group casts Caustic Spray; no damage or cooldown change.",
+          "supports": ["abilities/0"],
+          "version": "5.0.15"
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No designation line or in-game description could be read for this unit (Liquipedia not requested, and the StarCraft Wiki carries none), so role step 1 gives nothing; the merge pass should revisit. Anti-air comes from step 4: the main weapon can hit nothing but fliers."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "No family fits spores spat by a creature. Small arms is taken for a single shot at one target; chemical is meant for lingering hazards and cannot reach fliers, and no page calls the spores shells."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No page read states a shot speed. Projectile rests on the spores being a substance thrown onto the target, as the lore text on the Corruptor page describes; the family default would be hitscan."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The weapon row is marked for air only. The page adds that it reaches lifted buildings and the Colossus; those are left out of the list and told in the summary."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned: the page shows the weapon is air-only, so ground troops that shoot upward go unanswered."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned: the Void Ray page says it beats Corruptors and loses to Hydralisks."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a15",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "wanted": "a flier that hovers but that only anti-air weapons can reach",
+          "note": "The game has one air layer: its fliers can stop and hover, yet only weapons marked for air reach them."
+        },
+        {
+          "path": "armament/0/family",
+          "used": "small-arms",
+          "wanted": "a family for living or organic projectiles",
+          "note": "The weapon is a spat clot of corrosive spores that leaves no hazard; no family describes it."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "used": "",
+          "wanted": "channel-ramping-damage",
+          "note": "A held stream on one target whose damage climbs the longer it stays on; the user must stand still, and breaking the hold resets it. No registered pattern covers this."
+        },
+        {
+          "path": "roles",
+          "used": "anti-air",
+          "wanted": "siege",
+          "note": "Caustic Spray gives it a real job against buildings, but siege's coding rule needs a lobbed, dropped or long-range weapon; this is a held stream on a button, and no page read says how far it reaches."
+        }
+      ]
+    }
+  ]
+}

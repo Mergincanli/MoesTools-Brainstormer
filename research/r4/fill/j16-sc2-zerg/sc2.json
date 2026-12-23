@@ -1,0 +1,594 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.zerg.brood-lord",
+      "game": "sc2",
+      "faction": "zerg",
+      "name": "Brood Lord",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Greater Spire",
+        "basis": "A Corruptor morphs into it once a Greater Spire stands, which is Hive-level tech. The registry puts that gate at t3."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1050,
+        "basis": "The price counts the Corruptor it is made from plus the morph itself, taken from the StarCraft Wiki's versus price lines for both, with gas counted three times. The total is exactly twice the Siege Tank anchor, on the lower edge of very high, so it takes that band."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "speed": "slow",
+        "speed_raw": 0.71,
+        "notes": "Slower than the Marine runs and among the slowest fliers, at about half the speed of the Corruptor it grows from. Blizzard's 5.0.15 hotfix took its last speed increase back; the figure in the wiki's unit box lags behind that note. It hovers and passes over cliffs and other ground that blocks walkers, so strafe stays the default handling."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "huge",
+        "notes": "A great flying creature shaped a bit like a manta, carrying sacs full of Broodlings."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["self-repair"],
+        "notes": "Check A of the armour-class order decided: huge (a Massive unit) and t3. Its attributes alone (Armored, Biological, Massive) would give heavy at step 2. Its thin flat armour trims a stock Marine's rifle shot only a little, so damage reduction is not coded. Health comes back slowly, at the rate the Zerg share. Flyer Carapace levels at the Spire, shared by all Zerg fliers, add armour."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Its sight figure is about a third longer than the Marine's, which stays within medium. It is not a detector."
+      },
+      "armament": [
+        {
+          "name": "Broodling Strike",
+          "slot": "primary",
+          "family": "drone-launcher",
+          "damage": "explosive",
+          "mount": "auto-target",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Throws Broodlings at a ground target from about twice the Marine's reach: two with the opening volley, then one at a time in a slow, steady stream. Each one hurts what it lands on, then fights on by itself as a small clawed ground creature for a few seconds, until it is killed or its short life runs out. As solid ground units the Broodlings get in the way of enemy troops and draw fire that would otherwise go elsewhere. Nothing about the attack reaches fliers.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A creature with no player seats in the source and one attack, so the proposal is solo. No passengers."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "No page read shows anything special when a Brood Lord dies in multiplayer; the default for an organic unit applies."
+      },
+      "strengths": [
+        {
+          "ref": "range:long",
+          "why": "Outreaches defensive turrets and most ground armies, so it can grind down a position before anything there answers."
+        },
+        {
+          "ref": "weapon:drone-launcher",
+          "why": "Every shot leaves a short-lived fighter behind that keeps attacking and pulls the enemy's ground fire away from the Brood Lord."
+        },
+        {
+          "ref": "mobility:rotor",
+          "why": "Flies over cliffs, lava and chasms to strike bases from odd angles, and weapons that only hit the ground cannot touch it."
+        },
+        {
+          "ref": "immune:pull-target",
+          "why": "Being Massive, it cannot be lifted by the Phoenix's Graviton Beam and is left alone by Force Fields and Concussive Shells, though all of those act on ground units anyway. The Viper's Abduct, another pull, still works on it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:drone-launcher",
+          "why": "It only sends Broodlings down to the ground, so it has nothing at all against anything in the air."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "Once fliers or anti-air troops get close it cannot get away."
+        },
+        {
+          "ref": "size:huge",
+          "why": "A large Massive and Armored target without much health for its price, so weapons with a bonus against either attribute cut it down."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "Among the dearest Zerg units once the Corruptor is counted, so a lost one hurts and large flocks are slow to build."
+        },
+        {
+          "ref": "tier:t3",
+          "why": "It waits on a Greater Spire and on Corruptors made first."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Air-to-air hunters such as Vikings, Corruptors and Phoenixes destroy it, and so do anti-air troops such as Stalkers that get underneath and focus their fire."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Fliers that can shoot other fliers, such as Mutalisks and Void Rays, attack it while it has no way to answer."
+        },
+        {
+          "ref": "pattern:pull-target",
+          "why": "A Viper's Abduct can drag one out of its flock and over waiting anti-air."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "It shells bases and base defences from beyond their reach, and the Broodlings soak up the fire of turrets that could shoot upward."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Artillery that only fires at the ground, such as sieged tanks, cannot shoot back at it."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "Melee beasts such as the Ultralisk can fight its Broodlings but never reach the Brood Lord itself."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "An escort of Corruptors or even plain Mutalisks covers its blind spot, and the group is then very hard to stop."
+        },
+        {
+          "ref": "unit:sc2.zerg.corruptor",
+          "why": "Corruptors kept back from the morph guard the Brood Lords against air-to-air fighters."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "A Queen's Transfusion can pull a costly Brood Lord back from near death when fliers attack."
+        },
+        {
+          "ref": "unit:sc2.zerg.queen",
+          "why": "The Queen is the Zerg healer that can patch up a Brood Lord."
+        }
+      ],
+      "memorable": "A slow flying monster whose ammunition is alive: it shells the ground with little beasts that keep biting after they land.",
+      "as_player": "You drift high over the terrain and hurl Broodlings from far off, using each shot to hurt, block and distract. You cannot touch anything that flies and you are slow to leave, so pick your angle and bring friends who watch the sky.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Brood_lord",
+          "title": "Brood lord, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void versus values; checked against the 5.0.15 to 5.0.17 patch notes",
+          "note": "UnitBox: morph source, requirement, price of the morph, sight, armour, attributes and the Broodling Strike row (ground only, versus reach and shot count). Game Unit prose: siege comparison, out-ranging turrets, Broodlings drawing ground fire, what it is vulnerable to and the escort that protects it. The quote box that opens the Overview copies the unit's text from the game's own skin collection (official text; the original is in the game).",
+          "supports": [
+            "nature",
+            "roles/primary",
+            "tier",
+            "cost_band",
+            "mobility/base",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "countered_by/1",
+            "counters",
+            "combos/0",
+            "combos/1"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Broodling_(StarCraft_II)",
+          "title": "Broodling (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "UnitBox and versus text: the Broodling is a small ground creature with a melee claw and a timed life, shorter when a Brood Lord throws it, which first does an impact hit.",
+          "supports": ["armament/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes",
+          "title": "StarCraft II 5.0.15 Hotfix Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "Patch 5.0.15 hotfix",
+          "note": "Lowers the Brood Lord's movement speed.",
+          "supports": ["mobility"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Corruptor",
+          "title": "Corruptor, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "UnitBox: the parent's price and speed. Game Unit prose: Corruptors are strong against Brood Lords.",
+          "supports": ["cost_band", "mobility", "countered_by/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5967865/game-guide-zerg-queen-tips",
+          "title": "Game Guide: Zerg Queen Tips, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era",
+          "note": "Transfusion section: names Brood Lords and Ultralisks among the costly units worth healing. Used only for the pairing, which still holds.",
+          "supports": ["combos/2", "combos/3"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The official text that could be read names no role: the skin collection's line, copied in a quote box on the wiki's Brood lord page, has the creature throw Broodlings at its enemies, and a Blizzard news post (https://news.blizzard.com/en-us/starcraft2/17635807/the-creme-de-la-zerg) only calls it deadly to whatever stands on the ground. The build-menu description could not be read (Liquipedia not requested). So step 1 gives nothing and step 5 gives assault. The unit reads as siege: the wiki's box calls it a heavy siege flyer (wiki wording), and Blizzard's 2012 game guide glossary (https://news.blizzard.com/en-us/article/4552960/game-guide-glossary) gives it as an example of a siege unit, but a strategy guide is not official text for roles."
+        },
+        {
+          "path": "body/size",
+          "note": "Huge follows the registry note that makes Massive units huge; no page sets its footprint beside a tank, and the collision circle in its unit box, set against the Marine's, would only give medium."
+        },
+        {
+          "path": "armour/class",
+          "note": "Super-heavy follows only from the huge size through check A; its attributes alone give heavy. It looks too high for this flier: it has little more health than the Corruptor it grows from, and the wiki calls it not very durable."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Proposal. The mount tie-break gives auto-target for launched drones that act on their own; free aim is the other reading, since the launch itself is aimed at a target."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "No damage map, so the drone launcher's default stands, although after landing the Broodlings claw in melee."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "That Broodlings block enemy movement is reasoned from their being ground units with a body (Broodling unit box); no page read says it in those words."
+        },
+        {
+          "path": "strengths/3",
+          "note": "The Massive immunities rest on the wiki's Massive page (https://starcraft.fandom.com/wiki/Massive), which lists Force Field, Concussive Shells and Graviton Beam as unable to affect Massive units."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Reasoned: the Abduct box on the wiki (https://starcraft.fandom.com/wiki/Viper) pulls any non-heroic unit to the Viper, and the Brood Lord page says it is helpless against anti-air."
+        },
+        {
+          "path": "counters/2",
+          "note": "Reasoned from the ground-only reach of melee weapons; the Ultralisk page also lists Brood Lords among the Ultralisk's threats (https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II))."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a16",
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:rotor allowed.speed-bands slow",
+          "note": "A heavy flying beast that hovers but crawls, slower than the basic rifle infantry runs."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:beast allowed.aim-models auto-target",
+          "note": "A creature whose attack is launching small living drones that then act on their own."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "note": "The game's fliers hover, yet only weapons marked for Air reach them, so they do not behave as low fliers that most direct-fire weapons can hit."
+        },
+        {
+          "path": "roles",
+          "used": "assault",
+          "wanted": "siege",
+          "note": "A slow flyer that bombards the ground from very far is artillery in play, but siege's coding rule wants a lobbed shot, bombs, a deploy gun or a structure-hunting missile, and a launcher of living projectiles is none of these."
+        }
+      ]
+    },
+    {
+      "id": "sc2.zerg.ultralisk",
+      "game": "sc2",
+      "faction": "zerg",
+      "name": "Ultralisk",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Ultralisk Cavern",
+        "basis": "Hatched from a Larva once an Ultralisk Cavern stands, a Hive-level building that the registry puts at t3."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 875,
+        "basis": "Minerals plus three times gas, with the mineral price Blizzard's 5.0.12 notes lowered. About two thirds again as much as the Siege Tank anchor, so high."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "speed": "medium",
+        "speed_raw": 1.31,
+        "notes": "Quicker than both the Marine and the Siege Tank. Anabolic Synthesis, researched at the Ultralisk Cavern, makes it faster off creep and leaves its creep speed as it is. Creep speeds it up as much as most Zerg ground units. It can burrow with the research that nearly all Zerg ground units share."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "huge",
+        "notes": "A giant beast on several legs, with great scythe blades that grow from its back and sweep forward."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["damage-reduction", "self-repair"],
+        "notes": "Check A of the armour-class order decided: huge (a Massive unit) and t3. Its attributes alone (Armored, Biological, Massive) would give heavy at step 2. Its flat armour takes about a third off each hit of a stock Marine's rifle. Health comes back slowly, at the rate the Zerg share. Chitinous Plating, researched at the Ultralisk Cavern, doubles the flat armour, and ground carapace levels add more."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Its sight matches the Marine's. It is not a detector."
+      },
+      "armament": [
+        {
+          "name": "Kaiser Blades",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "Fast, heavy swings of its blades at whatever it touches on the ground. Each swing also cleaves everything in a half circle in front, for about a third of the main hit. It cannot reach fliers.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A creature with no player seats in the source and one attack, so the proposal is solo. No passengers."
+      },
+      "abilities": [
+        {
+          "name": "Frenzied",
+          "kind": "passive",
+          "summary": "Always on. Snares, stuns, slows and mind control have no effect on it, so it cannot be held back or turned against its owner on the way in.",
+          "patterns": [],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "No page read shows anything special when an Ultralisk dies in multiplayer; the default for an organic unit applies."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "The toughest ground beast the Zerg field, able to live through a single nuclear strike."
+        },
+        {
+          "ref": "armour-model:damage-reduction",
+          "why": "Thick hide takes a fixed amount off every hit, which blunts many small shots far more than a few big ones."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Each swing cuts through everything bunched in front, so packed light troops melt."
+        },
+        {
+          "ref": "immune:mind-control",
+          "why": "Frenzied: the Infestor's Neural Parasite and other takeovers cannot seize it."
+        },
+        {
+          "ref": "size:huge",
+          "why": "A Massive beast with Frenzied: stuns, snares and slows such as Concussive Shells do not hold it back."
+        },
+        {
+          "ref": "immune:build-cover",
+          "why": "Being Massive, it smashes a Force Field simply by walking through it."
+        },
+        {
+          "ref": "immune:pull-target",
+          "why": "Being Massive, it cannot be lifted by the Phoenix's Graviton Beam. The Viper's Abduct, another pull, still works on it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:blades",
+          "why": "Its blades only meet what stands on the ground, so it can do nothing to fliers."
+        },
+        {
+          "ref": "range:melee",
+          "why": "It has to reach its target first, so enemies that back away, block the path or shoot from longer range get free hits."
+        },
+        {
+          "ref": "size:huge",
+          "why": "A huge Armored body: anti-armour weapons hit it harder, and it takes a lot of room to get many into a fight."
+        },
+        {
+          "ref": "cost:high",
+          "why": "Expensive and supply-hungry, so trading one badly costs much."
+        },
+        {
+          "ref": "tier:t3",
+          "why": "It needs a Hive and its own cavern, so it arrives late."
+        },
+        {
+          "ref": "size:huge",
+          "why": "The big beast needs longer than smaller Zerg to dig in and to come back up, so burrowing out of trouble is harder for it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Banshees, Void Rays, Tempests and Brood Lords attack it from the air, where it cannot strike back."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Immortals, and to a lesser degree Marauders, do extra damage to its Armored hide."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Siege Tanks in siege mode, screened by infantry, shell it before it arrives."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "Ghosts aim Steady Targeting at it to take off a large piece of its health from range."
+        },
+        {
+          "ref": "role:raider",
+          "why": "Hit-and-run attackers such as Cyclones fire and fall back before its blades arrive."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its cleave tears through groups of low-health soldiers such as Marines, Zealots and Zerglings."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "Infestors do badly against it, since their takeover cannot touch a Frenzied beast."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "A Queen's Transfusion keeps this costly beast on its feet in the middle of a push."
+        },
+        {
+          "ref": "unit:sc2.zerg.queen",
+          "why": "The Queen is the Zerg healer that can patch up an Ultralisk."
+        }
+      ],
+      "memorable": "A towering beast that wades into an army and scythes down everything in front of it, shrugging off the tricks meant to stop it.",
+      "as_player": "You are the battering ram: run in, swing wide and ignore stuns, slows and mind tricks while your team follows. You cannot touch the sky and fast shooters can lead you around, so pick a crowded fight and bring cover from above.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II)",
+          "title": "Ultralisk (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void versus values; checked against the 5.0.15 to 5.0.17 patch notes",
+          "note": "UnitBox: requirement, price, speed, sight, armour, attributes, transport room and the Kaiser Blades row (ground only, melee, splash arc). Overview: what it is good and weak against, immunities and surviving a nuke. Versus boxes: Frenzied, Chitinous Plating, Anabolic Synthesis, Burrow.",
+          "supports": [
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes",
+          "title": "StarCraft II 5.0.12 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "Patch 5.0.12",
+          "note": "Ultralisk lines: lower mineral cost and a quicker burrow.",
+          "supports": ["cost_band"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Massive",
+          "title": "Massive, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Lead and list of unaffected abilities: Massive units break Force Fields, take the most transport room and are untouched by Force Field, Concussive Shells and Graviton Beam.",
+          "supports": ["body/size", "strengths/4", "strengths/5", "strengths/6"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Infestor",
+          "title": "Infestor, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Game Unit prose: Infestors are weak against Ultralisks.",
+          "supports": ["counters/1"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5967865/game-guide-zerg-queen-tips",
+          "title": "Game Guide: Zerg Queen Tips, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era",
+          "note": "Transfusion section: names Brood Lords and Ultralisks among the costly units worth healing. Used only for the pairing, which still holds.",
+          "supports": ["combos"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested), so step 1 gives nothing and step 5 gives assault."
+        },
+        {
+          "path": "body/size",
+          "note": "Huge follows the rule that Massive ground beasts filling the most transport room are huge; the collision circle in the unit box, set against the Marine's, would only give medium."
+        },
+        {
+          "path": "strengths/6",
+          "note": "The Massive page covers only Graviton Beam. That Abduct still works rests on the ability's box on the wiki's Viper page (https://starcraft.fandom.com/wiki/Viper), which leaves out only heroic units."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "The siege tank matchup also rests on the wiki's Siege Tank page (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)), which says sieged tanks with infantry work well against Ultralisks."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The Immortal page (https://starcraft.fandom.com/wiki/Immortal) quotes a Blizzard balance preview from the beta naming Immortals a good counter; the Marauder page (https://starcraft.fandom.com/wiki/Marauder) calls Marauders effective to a lesser extent."
+        },
+        {
+          "path": "mobility/base",
+          "note": "No unit box counts its legs. The wiki's general Ultralisk page (https://starcraft.fandom.com/wiki/Ultralisk), Physiology section, speaks of hind legs, which fits a beast on many legs."
+        },
+        {
+          "path": "weaknesses/2",
+          "note": "The crowding half rests on Blizzard's 5.0.11 notes (https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes), which said its bulk often left it stuck behind its own side. The 5.0.14 notes (https://news.blizzard.com/en-us/article/24162754/starcraft-ii-5-0-14-patch-notes) then let it push allies aside and brought the larger size back, so the problem is smaller now."
+        },
+        {
+          "path": "weaknesses/5",
+          "note": "The unit page says it burrows more slowly than smaller Zerg. Blizzard's 5.0.12 notes then shortened the time, but it still takes longer to surface than the Zergling and the Hydralisk do since the 4.7.1 notes (https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes)."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a16",
+      "atypical": [],
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "none",
+          "wanted": "a passive that shrugs off stuns, slows, snares and mind control",
+          "note": "No registry pattern covers a standing immunity to crowd control; becoming invulnerable and bracing are about damage."
+        },
+        {
+          "path": "strengths",
+          "used": "size:huge",
+          "wanted": "an immune link that can name a weapon trait such as slow or stun",
+          "note": "The beast ignores slows and stuns, and the immune link takes only damage types, patterns and mobility traits."
+        }
+      ]
+    }
+  ]
+}

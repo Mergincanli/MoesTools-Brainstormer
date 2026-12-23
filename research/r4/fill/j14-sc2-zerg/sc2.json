@@ -1,0 +1,557 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.zerg.overseer",
+      "game": "sc2",
+      "faction": "zerg",
+      "name": "Overseer",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": ["infiltrator"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Lair",
+        "basis": "Morphed from an Overlord once the player has a Lair or the later Hive. The registry puts the Lair at t2."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 300,
+        "basis": "A morphed unit counts its parent: the Overlord's mineral price plus the morph's minerals and gas, with gas weighted three times by the registry formula. The sum is a bit above half of the Siege Tank anchor, so low. The 5.0.15 to 5.0.17 notes change none of these prices."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": ["deploy-anchor"],
+        "speed": "slow",
+        "speed_raw": 0.83,
+        "notes": "Floats a bit slower than the Marine and the Siege Tank, which keep the same pace. Among fliers it is one of the slower ones: clearly behind the Medivac, Viper, Raven and the air fighters and a little behind the Observer, but quicker than the Brood Lord and far quicker than an Overlord that has no speed research. Pneumatized Carapace, researched at the main base building, lifts it to about half again the Marine's pace. It can stop and hold still like every flier in the game, so hovering flight."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "medium",
+        "notes": "A floating creature with a swollen body, trailing tendrils, extra eyes and a thick plate over its face. No size example covers a flying creature, so it is measured: the circle the game gives it is under three times the Marine's, and a flier is at least medium."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["self-repair"],
+        "notes": "Step 2 decided: the attributes make it Armored and Biological, which at bigger than infantry size reads as medium. It mends slowly, at the rate the whole Zerg race shares. Its single point of armour trims a Marine's hit by about a sixth, too little for the damage-reduction model. Its health is a little above a Siege Tank's and more than four times a Marine's. Flyer Carapace levels from the Spire are class-wide and left out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": ["detector"],
+        "basis": "in-game",
+        "notes": "Sees a little further than the Marine, inside the medium band. Always-on detection reaches as far as its sight and shows cloaked, burrowed and hallucinated enemies. In Oversight Mode both reach about half again further, which would read as long."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "No player seats in the source. The morph also drops the Overlord's cargo role, so it carries nobody."
+      },
+      "abilities": [
+        {
+          "name": "Spawn Changeling",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Spends energy, about a quarter of a full bar, to make a Changeling beside the Overseer (coded here, not as a unit). The Changeling is a frail creature with no attack that lasts many times as long as a Locust and sees a little less far than a Marine. Once it comes near an enemy it takes that enemy's colour and the look of its race's basic fighter (Marine, Zealot or Zergling), for good. It then appears to have that fighter's health while its real health stays tiny. It serves as a spy that walks into enemy ground to look around. Since 5.0.16 it starts with a copy of the Overseer's queued orders, and when one dies the Changelings close to it die too. The look-like-their-own variant of disguise, worn by a separate short-lived body and not by the caster; sending that body out to look around is the scout-drone variant of launch-drones.",
+          "patterns": ["disguise", "launch-drones"]
+        },
+        {
+          "name": "Contaminate",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Spends well over half of a full energy bar to cover one enemy building in slime from closer than a Marine's rifle reaches. For a good while that building makes no units or Larvae and researches nothing. Since 5.0.15 it can only be cast on buildings that train or research. It does no damage. No cooldown is given, so energy is the only limit. The switch-off variant of capture-structure, done with one cast from a short way off.",
+          "patterns": ["capture-structure"]
+        },
+        {
+          "name": "Oversight Mode",
+          "kind": "deploy",
+          "source": "innate",
+          "summary": "The Overseer stops and hangs in place, unable to move, while its sight and detection reach about half again further; a second button lets it move again. The switch takes a few seconds either way. The sight-only variant of deploy-siege-mode.",
+          "patterns": ["deploy-siege-mode"]
+        },
+        {
+          "name": "Supply",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "While alive it raises its side's unit cap by the same amount as the Overlord it grew from, so the morph costs no supply and losing the Overseer lowers the cap.",
+          "patterns": []
+        }
+      ],
+      "modes": [
+        {
+          "id": "oversight",
+          "name": "Oversight Mode",
+          "via": "deploy-siege-mode",
+          "summary": "Holds still and cannot move. Sight and detection reach about half again further (long). Body, armour and air layer stay as they are."
+        }
+      ],
+      "resources": ["energy"],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "In the source it is simply gone, and the supply it gave goes with it."
+      },
+      "strengths": [
+        {
+          "ref": "sensor:detector",
+          "why": "A detector that flies with the army and shows cloaked and burrowed enemies, so teammates can shoot them."
+        },
+        {
+          "ref": "pattern:disguise",
+          "why": "Its Changelings pass as one of the enemy's own basic fighters and give the side a view from inside enemy ground."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Planted in Oversight Mode it watches well past the edge of its player's screen for the whole team."
+        },
+        {
+          "ref": "mobility:rotor",
+          "why": "As a flier it crosses cliffs and sees up onto high ground that ground troops cannot look onto."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "class:aircraft",
+          "why": "It flies but carries no weapon of any kind, so whatever attacks it has to be dealt with by someone else."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "Until the speed research it lags behind foot soldiers and most fliers, so it cannot run from a hunter."
+        },
+        {
+          "ref": "resource:energy",
+          "why": "Changelings and slime draw on one slowly refilling bar that starts only about a quarter full."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "While it watches from Oversight Mode it cannot move at all."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Slow and unable to shoot back, it falls to whatever hunts fliers. The wiki names air fighters and packs of Terran infantry as the usual hunters of the Overlord it grows from."
+        },
+        {
+          "ref": "unit:sc2.protoss.high-templar",
+          "why": "Feedback empties its energy bar and takes health in proportion, so no Changeling or slime follows. No word-list or pattern link covers an attack that punishes stored energy, so the unit link stands alone."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "pattern:cloak",
+          "why": "It shows cloaked units to its whole side, so their hiding stops working."
+        },
+        {
+          "ref": "pattern:burrow",
+          "why": "Burrowed units near it show up and can be targeted."
+        },
+        {
+          "ref": "pattern:spawn-decoy",
+          "why": "Its detection tells hallucinated units from real ones."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Contaminate stalls a production or research building, such as a Barracks or a Gateway, for a while."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "An anti-air escort guards the slow, unarmed flier, and in return can see the cloaked attackers it reveals."
+        },
+        {
+          "ref": "range:>=long",
+          "why": "Its planted sight reaches far ahead, so long-reaching teammates get targets they could not see alone."
+        }
+      ],
+      "memorable": "A floating cluster of eyes with no weapon that sees what hides, sends impostors into the enemy base and smears a factory with slime.",
+      "as_player": "You float without a gun as your team's eyes: hidden enemies near you light up for everyone. Spend energy to send a disguised Changeling ahead or to slime a building, and plant yourself to watch much farther. Stay behind your anti-air, because you are slow and anything that can shoot up wants you.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Overseer",
+          "title": "Overseer, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus lines at 5.0.x values",
+          "note": "Read through the wiki's API. UnitBox: attributes, versus price and speed, sight and detection, energy, health, armour, morph from the Overlord and Lair or Hive requirement. Versus boxes: Detector, Contaminate, Spawn Changeling, Oversight Mode. The Observation section quotes the in-game unit description from the Collections tab, which says it turns to scouting and revealing hidden enemies.",
+          "supports": [
+            "class",
+            "nature",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "abilities",
+            "modes",
+            "resources",
+            "strengths",
+            "weaknesses",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Changeling",
+          "title": "Changeling, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus lines including the 5.0.16 death chain",
+          "note": "Read through the wiki's API. UnitBox: life span, sight, health and energy cost. Versus and Shapeshifting boxes: no attack, the shape and colour it copies, the death chain.",
+          "supports": ["abilities/0", "strengths/1"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Overlord_(StarCraft_II)",
+          "title": "Overlord (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus lines",
+          "note": "Read through the wiki's API. UnitBox: the parent's mineral price, size circle and supply. Game Unit prose: supply lost when Overlords are picked off, and who usually hunts them (the wiki's own words).",
+          "supports": ["cost_band", "body/size", "abilities/3", "countered_by/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes",
+          "title": "StarCraft II 5.0.16 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.16",
+          "note": "Changelings copy their Overseer's queued orders, and one dying takes nearby ones with it. 5.0.17 does not revert these two lines.",
+          "supports": ["abilities/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes",
+          "title": "StarCraft II 5.0.15 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.15",
+          "note": "A bug fix that stops Contaminate being cast on buildings that cannot research or train.",
+          "supports": ["abilities/1"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game tooltip description could not be read (Liquipedia is not requested in this batch). The Overseer page quotes a Collections-tab unit description that speaks of scouting and revealing hidden enemies, which names scout; the steps for a non-fighter reach the same role from its detection."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Infiltrator is our reading of its two buttons: a spy that passes as the enemy, and a shut-down of an enemy building."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The speed comparisons with other fliers use the versus speed lines at https://starcraft.fandom.com/wiki/Medivac, https://starcraft.fandom.com/wiki/Viper, https://starcraft.fandom.com/wiki/Raven, https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II), https://starcraft.fandom.com/wiki/Phoenix, https://starcraft.fandom.com/wiki/Corruptor, https://starcraft.fandom.com/wiki/Observer_(StarCraft_II) and https://starcraft.fandom.com/wiki/Brood_lord, read for that line only, not cited. The Overlord and Brood Lord values follow Blizzard's 5.0.17 notes (https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes) and 5.0.15 hotfix (https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes), read, not cited."
+        },
+        {
+          "path": "body/size",
+          "note": "Measured from the size circles in the UnitBoxes of the Overseer and the Marine (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II), read, not cited)."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The short casting reach is from the wiki's Ranged page (https://starcraft.fandom.com/wiki/Ranged), read, not cited; the ability box gives none."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The box gives the switch a small cost figure without a unit, read as a few seconds. The wiki's patch 4.0 history gives a smaller sight gain than the current boxes (https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_4.0.0, read, not cited); the current boxes are followed."
+        },
+        {
+          "path": "strengths/3",
+          "note": "That Overseers give sight onto high ground is a Blizzard answer copied at https://starcraft.fandom.com/wiki/StarCraft_II_Q%26A_batches/40, read, not cited."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both are reasoned: the first from its speed, its lack of a weapon and what the Overlord page says hunts Overlords; the second from the Feedback ability (https://starcraft.fandom.com/wiki/Feedback, read, not cited), which drains energy from casters."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned from the detection, the lack of a weapon and the longer sight of Oversight Mode; no page names a pairing."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a14",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "note": "The game's fliers hover, yet only weapons marked for Air reach them, unlike the low fliers this term describes. The game has one air layer."
+        },
+        {
+          "path": "roles",
+          "used": "scout, infiltrator",
+          "wanted": "disabler",
+          "note": "Contaminate stops an enemy building from working, but its pattern sits under infiltration, not control, and no trait or damage type records the stop, so the role's requires fail."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "deploy-siege-mode",
+          "wanted": "a sight-only deploy variant",
+          "note": "Planting here gives only wider sight and detection, with no weapon or armour."
+        },
+        {
+          "path": "abilities/3/patterns",
+          "used": "none",
+          "wanted": "raise-unit-cap",
+          "note": "A living unit that raises its side's unit cap; only the Overlord and the Overseer do this among units."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:rotor allowed.speed-bands slow",
+          "note": "A floating creature that hovers but moves more slowly than the basic rifle infantry runs."
+        }
+      ]
+    },
+    {
+      "id": "sc2.zerg.swarm-host",
+      "game": "sc2",
+      "introduced_in": "sc2-heart-of-the-swarm",
+      "faction": "zerg",
+      "name": "Swarm Host",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "area-denial",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Infestation Pit",
+        "basis": "Hatched from a Larva once an Infestation Pit stands. The registry puts the Pit at t2."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 325,
+        "basis": "Versus minerals plus gas weighted three times by the registry formula, a little over three fifths of the Siege Tank anchor, so low. The 5.0.15 to 5.0.17 notes change nothing in its price."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": ["burrow"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the pace of the Marine and the Siege Tank; creep speeds it up as much as most Zerg ground units. Burrowing needs the research at the Hatchery, and it cannot move underground."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "large",
+        "notes": "A heavy many-legged creature with a mushroom-shaped breeding sac on its back. Its box gives no size circle, so it is measured by transport room: it takes the four slots a Siege Tank takes, so large."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["self-repair"],
+        "notes": "Step 2 decided: Armored and Biological, bigger than infantry, so medium; it is not huge, so check A does not lift it. It heals slowly, at the rate the race shares. One point of armour trims a Marine's hit by about a sixth, too little for damage reduction. Its health is a little under a Siege Tank's, about three and a half times a Marine's. Ground Carapace levels are class-wide and left out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives the Swarm Host's sight."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "No player seats in the source."
+      },
+      "abilities": [
+        {
+          "name": "Spawn Locusts",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Releases a pair of Locusts at no cost, then waits well over twice as long as a Locust lives. It is cast by hand, never by itself, and works on the move or buried. The Locusts start in the air, so they cross cliffs and walls, but must swoop down onto a spot before they can attack, and then stay ground units. Landed, each spits acid at ground targets only, from a bit over half a Marine's reach and with well over twice its damage per second. It is Light, about as tough as a Marine, moves a bit slower, sees about two thirds as far and dies when its short life runs out. The Locust is coded here, not as a unit. The timed-wave variant of launch-drones.",
+          "patterns": ["launch-drones"]
+        },
+        {
+          "name": "Burrow",
+          "kind": "deploy",
+          "source": "upgrade",
+          "summary": "After the Burrow research at the Hatchery, it digs into the ground and comes out again, each taking a moment. Underground it cannot move and only a detector finds it, yet it can still release Locusts.",
+          "patterns": ["burrow", "upgrade-in-field"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "burrowed",
+          "name": "Burrowed",
+          "via": "burrow",
+          "summary": "Underground it cannot move and is hidden from enemies without detection, while Spawn Locusts still works."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "In the source it is simply gone. No page read says what happens to Locusts already out when it dies."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:launch-drones",
+          "why": "Free waves come again after every wait, so it strikes from far off without ever coming near what it hits."
+        },
+        {
+          "ref": "pattern:burrow",
+          "why": "Buried in a good spot, it stays hidden from enemies without detection and keeps sending waves."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:launch-drones",
+          "why": "Its only tool: it has no weapon, the Locusts hit only the ground and soon die, and between waves it can do nothing to an enemy."
+        },
+        {
+          "ref": "pattern:burrow",
+          "why": "Burrowing needs research, and once a detector finds a buried host it can neither walk away nor hit back."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Neither the host nor a landed Locust can strike anything that flies; the wiki advises air units against groups of them."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Quicker enemies get round the waves and run down the host; the wiki advises flanking and names Hellions."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "The wiki counts area damage, such as the Hellion's flame, among the things the slow host is weak to, and it sweeps up landed Locusts too."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "A buried host can only be found and shot with detection."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "A fresh wave that flies over cliffs and walls after every wait slowly wears down a position that cannot chase the host."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "An anti-air escort covers the air, which the host and its landed Locusts cannot touch."
+        }
+      ],
+      "memorable": "It never fires a shot: it buries itself and throws a new pair of short-lived flyers over the walls again and again.",
+      "as_player": "You walk an unarmed brood carrier: dig in somewhere safe, fling two Locusts over the walls and pick where they land. Then stay hidden through the long wait while teammates guard you from fliers and fast flankers.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Swarm_host",
+          "title": "Swarm host, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void versus lines",
+          "note": "Read through the wiki's API. UnitBox: attributes, versus price, supply, speed, health, armour, transport room, requirement. Overview: the breeding sac, its lack of mobility against quick area-damage units (from Blizzard's old unit page), and the design history. Versus section: no attack of its own, manual Locusts on the move, detection, air and flanking.",
+          "supports": [
+            "class",
+            "nature",
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Locust",
+          "title": "Locust, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus lines",
+          "note": "Read through the wiki's API. Versus section: two per cast, the cooldown, no autocast, casting while burrowed, landing before attacking. UnitBox: life span, health, sight, speed, armour type, ground-only Acid Spit.",
+          "supports": ["abilities/0", "weaknesses/0", "countered_by/0"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Flying_locust",
+          "title": "Flying locust, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void notes on the Heart of the Swarm strain",
+          "note": "Read through the wiki's API. The overview says multiplayer Locusts in Legacy of the Void fly by default, swoop onto ground and turn into ground units. Its stat box is the campaign strain and is not used.",
+          "supports": ["abilities/0"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Burrow",
+          "title": "Burrow, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus lines",
+          "note": "Read through the wiki's API. Research cost and place of research, and that burrowed units are unseen until a detector reveals them. Its list of exceptions that act while burrowed leaves out the Swarm Host.",
+          "supports": ["abilities/1", "modes", "mobility/traits"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia is not requested in this batch); the registry note reports that it calls the Swarm Host a siege unit. Siege fails its requires, since the host has no weapon, so area denial, which its drone-style ability meets, is the closest fit."
+        },
+        {
+          "path": "armour/models",
+          "note": "The Swarm Host's own UnitBox leaves the health-recovery line empty. The model follows the race-wide rule; the boxes of the Overseer (https://starcraft.fandom.com/wiki/Overseer) and the Roach (https://starcraft.fandom.com/wiki/Roach), read, not cited, show the shared slow rate."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "Neither the UnitBox nor another page read gives a figure, so the band is a proposal."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The cited Locust page still gives the wait that the April 2015 rework set, a figure counted in Normal-speed seconds; read as it stands it would be long. The other figures of that rework (the host's pace, the Locust's life and attack speed; https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_2.1, read, not cited) stand in the versus lines converted to the Faster clock, and the beta notes of the third expansion (https://starcraft.fandom.com/wiki/StarCraft_II:_Legacy_of_the_Void_beta_patch, read, not cited) say the game clock was moved to real time. Converted the registry's way, the wait falls just short of the long band, so medium."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The wiki's sentence on quick area-damage units comes from Blizzard's unit page of 2014, when the host walked more slowly than now."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Rests on the same old sentence; that area damage also clears landed Locusts is our own reasoning from their low health."
+        },
+        {
+          "path": "counters/0",
+          "note": "Reasoned from the flight over terrain, the free repeated waves and the wiki's remark that ignored waves slowly grind an army down."
+        },
+        {
+          "path": "combos/0",
+          "note": "Reasoned from the ground-only Locusts; no page names a pairing."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a14",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "area-denial",
+          "wanted": "siege",
+          "note": "A long-range harasser that the makers present as a siege unit, but siege needs a lobbed, dropped or long-reaching weapon and it has none."
+        }
+      ]
+    }
+  ]
+}

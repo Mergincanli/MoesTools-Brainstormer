@@ -1,0 +1,738 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.protoss.sentry",
+      "game": "sc2",
+      "faction": "protoss",
+      "name": "Sentry",
+      "flavour_affinity": ["allied"],
+      "class": "drone",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["area-denial", "buffer"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Cybernetics Core (counted as basic: every opening builds it)",
+        "basis": "Made at a Gateway once a Cybernetics Core stands. The registry counts both buildings as t1."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 350,
+        "basis": "Few minerals but a good deal of gas. Weighted by the registry formula, that is about two thirds of the Siege Tank anchor, inside the low band. No patch note from 5.0.15 to 5.0.17 changes the price."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.11,
+        "notes": "Floats just above the ground on generators that cancel gravity (wiki background), but the game counts it as a ground unit, so it skims and does not fly. About a tenth faster than the Marine, the reference, and than the Siege Tank, the standard tank, which moves at the pace of the Marine. Patch 5.0.11 raised it from that same pace so that it keeps up with its army. No versus research changes it. Drift is the default for hover; no page describes it sliding."
+      },
+      "body": {
+        "plan": "micro-bot",
+        "size": "small",
+        "notes": "A floating robot with no legs, which the wiki lists among the protoss combat drones. No size example names it, so it is measured: the circle the game gives it is about a third wider than that of a Marine, still one soldier by the reading of this batch. It takes twice the transport room of a Marine."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["regen-shield"],
+        "notes": "Step 4 decided: a robot no bigger than a soldier. In versus it is neither Light nor Armored, since patch 5.0.13 took its Light tag away, so bonuses against either do nothing to it. Shield and health are equal halves of a pool that is a little under twice the health of a Marine. The shield refills quickly after a spell without damage. It also has a touch of armour where the Marine has none, which only trims small hits. Armour and shield levels from the Forge are class-wide and left out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees slightly further than the Marine. It detects nothing by itself; for scouting it sends a false copy (see abilities)."
+      },
+      "armament": [
+        {
+          "name": "Disruption Beam",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["shield-breaker", "anti-air"],
+          "summary": "A thin beam held on one target, on the ground or in the air, exactly as far off as a Marine shoots. Each tick hurts as much as one rifle bullet and comes a little less often, so it kills slowly. Since patch 5.0.13 it does about two thirds more to plasma shields, which only Protoss units and buildings have."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A robot with nobody aboard and no operator on the field, so solo is our proposal: one player is the machine."
+      },
+      "abilities": [
+        {
+          "name": "Force Field",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "short",
+          "summary": "Raises a small barrier of energy on a spot no further off than its beam reaches. Units standing there are pushed aside, and nothing on foot, wheels or tracks gets through, friend or foe, for almost as long as a Guardian Shield lasts; Reapers cannot hop over it either. Shots still pass. Several in a row close a ramp or cut an army in two. Massive units break it just by walking into it, those of its own side included, and since 5.0.17 a single Corrosive Bile from a Ravager destroys it again. It runs on energy. The energy-wall variant of build-cover.",
+          "patterns": ["build-cover"]
+        },
+        {
+          "name": "Guardian Shield",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "short",
+          "summary": "Wraps the Sentry in a dome that moves with it, nearly as wide to each side as a Marine shoots. Every friendly unit inside, on the ground or in the air, takes a fixed slice less from each ranged hit, worth a third of a rifle bullet. That spoils many small shots and barely touches heavy ones, and melee blows are not cut at all. The wait before the next use is as long as the effect, so energy is the real limit. It ends at once when the Sentry dies. The ward-aura variant of rally-allies.",
+          "patterns": ["rally-allies"]
+        },
+        {
+          "name": "Hallucination",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Makes false copies of a protoss unit picked from a list: four Probes, two of a Gateway unit such as the Zealot, or one of anything else on the list, such as a Colossus or a Phoenix. The side need not own the tech for the real thing; Dark Templar cannot be copied. The copies look real to an enemy without a detector, do no damage, break faster than the original under fire, and fade by themselves after a bit more than three Guardian Shields. Psionic Storm wipes them out at once. A fake Phoenix is a cheap fast scout; fake ground units pad an army, soak up shots or fake an attack elsewhere. Paid for in energy, with no cooldown given.",
+          "patterns": ["spawn-decoy"]
+        }
+      ],
+      "resources": ["energy"],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "In the source it is simply gone. It is an uncrewed machine, so nobody bails out. A Guardian Shield it was holding up ends with it."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:build-cover",
+          "why": "A few Force Fields shut a ramp or split an army, so a smaller force fights only the part it wants to."
+        },
+        {
+          "ref": "pattern:rally-allies",
+          "why": "Guardian Shield covers a whole group at once, fliers included, and makes it last far longer against many small shots."
+        },
+        {
+          "ref": "pattern:spawn-decoy",
+          "why": "Its copies scout for the price of some energy, soak up fire and make an army look bigger than it is."
+        },
+        {
+          "ref": "weapon-trait:shield-breaker",
+          "why": "Its weak beam bites clearly harder into the shields of other Protoss."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "resource:energy",
+          "why": "Everything useful it does draws on one slow bar, and it arrives with less than a Guardian Shield or a Hallucination costs."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "The beam hits one target for little at a time, so a Sentry left alone wins few fights."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "It dies quickly for something that costs so much gas, and has to stand close to the units it covers."
+        },
+        {
+          "ref": "pattern:rally-allies",
+          "why": "The shield does nothing against melee and next to nothing against one heavy shell, and it is gone as soon as the Sentry falls."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "size:>=huge",
+          "why": "Massive units such as Ultralisks, Thors and Colossi smash a Force Field by walking through it. The Archon, smaller but also Massive, does the same."
+        },
+        {
+          "ref": "unit:sc2.zerg.ravager",
+          "why": "One Corrosive Bile from afar destroys a Force Field. The unit link stands alone because only the bile of the Ravager does this; other units that shell an area cannot."
+        },
+        {
+          "ref": "range:>=medium",
+          "why": "Stalkers and Hydralisks shoot from at least as far as its beam reaches, with hits about twice as heavy, so a wall that stops walkers does not save it and the shield takes off only a small part."
+        },
+        {
+          "ref": "role:raider",
+          "why": "Hellions and Reapers are far quicker than it is, so they can get round the wall and catch it among the troops it covers."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "Psionic Storm makes every false copy vanish at once and falls on the tight group that Guardian Shield asks for."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "A detector shows which units are copies, so nobody wastes a shot or a retreat on them."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "range:melee",
+          "why": "Zealots, Zerglings and Banelings have to touch their target, and a Force Field across the way leaves them standing in front of the guns."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Marines and Mutalisks live on many light hits, and Guardian Shield takes a large bite out of each one."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "range:>=medium",
+          "why": "Teammates with guns stand behind the wall and shoot whatever is stuck on the other side of it."
+        },
+        {
+          "ref": "unit:sc2.protoss.stalker",
+          "why": "The pairing the wiki calls common in the middle of a game: Stalkers do the shooting while Sentries hold the enemy off and take the edge off return fire."
+        }
+      ],
+      "memorable": "It barely fights at all; it decides where everyone else fights, by raising walls in mid-battle, dimming enemy fire and filling the field with soldiers who are not there.",
+      "as_player": "You float along in the middle of your team and spend one energy bar on three tricks: wall off a gap, cover the group against small shots, or send out fake units to scout and mislead. Your own beam is only good for finishing something weak. Placement and timing win you fights; being caught alone, or with an empty bar, loses them.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Sentry",
+          "title": "Sentry, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus values, with the changes of 5.0.13",
+          "note": "Read through the API of the wiki. UnitBox: attributes, versus price, speed, sight, energy, health, shield, armour, collision circle, transport size, the beam and its targets. Overview: a protoss combat drone that levitates. StarCraft II section: what it does well and badly against, the pairing with Stalkers, the boxes for Force Field, Guardian Shield and Hallucination. Strategies section: which attackers Guardian Shield helps against, with a table.",
+          "supports": [
+            "class",
+            "nature",
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "resources",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+          "title": "StarCraft II 5.0.17 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.17",
+          "note": "Sentry section: one bile is enough to destroy a Force Field again, where the 5.0.16 hotfix had made it two. Apart from that, only its warp-in wait changes.",
+          "supports": ["abilities/0", "countered_by/1"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24078322/starcraft-ii-5-0-13-patch-notes",
+          "title": "StarCraft II 5.0.13 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.13",
+          "note": "Sentry section: the beam gains a bonus against shields and the unit loses its Light attribute.",
+          "supports": ["armour/class", "armour/notes", "armament/0/traits", "strengths/3"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5963109/game-guide-protoss-force-field",
+          "title": "Game Guide: Protoss Force Field, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era (2012)",
+          "note": "The old strategy guide from the makers. Which big units walk through a field, that it runs on energy, and how fields hold a ramp, split an army or keep melee units off. Used for matchups and tactics only, never for a role or a figure.",
+          "supports": ["abilities/0", "strengths/0", "countered_by/0", "counters/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5963110/game-guide-protoss-hallucination",
+          "title": "Game Guide: Protoss Hallucination, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era (2012)",
+          "note": "From the same guide: copies do no damage and only detection gives them away; the fake Phoenix as a scout, fakes mixed into an army or sent as a feint. It still speaks of a research that later versions dropped. Used for tactics only.",
+          "supports": ["abilities/2", "strengths/2", "countered_by/5"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia is not requested in this batch), so step 1 gives nothing. It carries a real weapon, so step 2 is skipped; its only bonus is against shields, which is none of the three targets; step 5 gives assault. The wiki calls it a support unit in its own words. A comment by the makers in the 5.0.11 notes (https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes, read, not cited) says that a quicker Sentry allows an earlier scout by Hallucination; that is read as something one button allows and not as the job of the unit."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Force Field gives area denial and Guardian Shield gives buffer, both step 2. Scout would also stand at step 2, and push buffer out, if a false copy sent ahead counts as an information part. The tie-break lists long sight, a sensor trait, stealth, a mark or a reveal, so it is left out."
+        },
+        {
+          "path": "nature",
+          "note": "The wiki calls it a combat drone and files it under protoss robots. By the word list an uncrewed machine is immune to psionic attacks, yet the game tags the Sentry Psionic, and the wiki page of the High Templar (https://starcraft.fandom.com/wiki/High_templar_(StarCraft_II), read, not cited) names it as a unit the templar does well against. The value stays by the rule."
+        },
+        {
+          "path": "body/size",
+          "note": "Compared with the circle and the transport room in the UnitBox of the Marine (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)), read, not cited. The bullet and the health of the Marine used in the comparisons are from the same page."
+        },
+        {
+          "path": "armour/class",
+          "note": "The registry note, the 5.0.13 notes and the Attributes page of the wiki (https://starcraft.fandom.com/wiki/Attributes, read, not cited) agree that the versus unit is neither Light nor Armored. The class then follows from the kind of unit, a small robot."
+        },
+        {
+          "path": "armour/notes",
+          "note": "How the shield refills, and that a bonus against the unit counts against its shield too, is from the Plasma shield page (https://starcraft.fandom.com/wiki/Plasma_shield), read, not cited."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The Force Field box gives a cooldown exactly as long as the field lasts and leaves the energy price empty for versus, so the figure may be the duration entered twice. Banded as given. The guide of 2012 says that sentries can keep a ramp shut while their energy lasts, so energy is the likelier limit."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "That Reapers cannot hop over a field is from the Reaper page (https://starcraft.fandom.com/wiki/Reaper), and that a Colossus of its own side would break one follows from the Colossus page (https://starcraft.fandom.com/wiki/Colossus) and the Massive page (https://starcraft.fandom.com/wiki/Massive); all read, not cited. That shots pass follows from the advice to shoot melee units held behind a field; no page says it outright."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The 5.0.16 hotfix notes (https://news.blizzard.com/en-us/article/24289266/starcraft-ii-5-0-16-hotfix-patch-notes) and the Ravager page (https://starcraft.fandom.com/wiki/Ravager) say that a bile only halves the time a field has left; both read, not cited. The 5.0.17 notes took that back and are followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1/summary",
+          "note": "That melee attacks are not cut follows from the box, which speaks of ranged damage, and from the Hydralisk page (https://starcraft.fandom.com/wiki/Hydralisk_(StarCraft_II), read, not cited), which says so of the claws of the Hydralisk. The present duration is that of the 5.0.12 notes (https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes, read, not cited)."
+        },
+        {
+          "path": "abilities/2/summary",
+          "note": "The wiki box says that a copy has the health of the original and takes double damage; the Blizzard guide of 2012 says a fifth more damage, with no shields or armour. Both mean that it breaks sooner. The list of units that can be copied is from the box, which is newer.",
+          "sources_disagree": true
+        },
+        {
+          "path": "strengths/3",
+          "note": "Reasoned from the bonus against shields and from the fact that every Protoss unit has them. No page names a matchup it wins with this."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "The page names Stalkers and Hydralisks as bad matchups without a reason. The reason is ours, from the damage and reach on their pages (https://starcraft.fandom.com/wiki/Stalker and https://starcraft.fandom.com/wiki/Hydralisk_(StarCraft_II)), read, not cited, and from the Guardian Shield table. The link also covers the Marine, whose light hits the shield does blunt, and which stands in counters through what it fires."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "The page names Hellions and Reapers without a reason. The old one was probably their bonus against Light, which has not applied to the Sentry since 5.0.13, so the matchup may be weaker now. The reason given is ours, from their speeds on their pages (https://starcraft.fandom.com/wiki/Hellion and https://starcraft.fandom.com/wiki/Reaper), read, not cited."
+        },
+        {
+          "path": "countered_by/4",
+          "note": "The Hallucination box names the Storm. That it punishes a group under the shield is reasoned from the area it hits; no page read says whether Guardian Shield softens it."
+        },
+        {
+          "path": "counters/0",
+          "note": "The Sentry page names Zealots and Zerglings, and the Baneling page (https://starcraft.fandom.com/wiki/Baneling, read, not cited) names Force Field as an answer to Banelings."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a19",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "a role for casters that carry a token weapon",
+          "note": "Because the beam does real damage, step 2 never looks at the buttons, and step 5 makes it a frontline brawler, which is the opposite of how it is played. Buffer or area denial would describe it."
+        },
+        {
+          "path": "roles",
+          "used": "assault, area-denial, buffer",
+          "wanted": "scout",
+          "note": "Sending a false Phoenix to look at the enemy base is a well-known use, named by the makers, but the scout tie-break has no place for information gathered by a decoy."
+        },
+        {
+          "path": "armament/0/family",
+          "used": "laser",
+          "wanted": "an energy beam that is not light",
+          "note": "The background says that the beam takes matter apart rather than burning it. It behaves like a held laser, so laser is the closest family."
+        }
+      ]
+    },
+    {
+      "id": "sc2.protoss.high-templar",
+      "game": "sc2",
+      "faction": "protoss",
+      "name": "High Templar",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["area-denial"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Templar Archives",
+        "basis": "Made at a Gateway, but only once the Templar Archives stand, which the registry puts at t3. Its Psionic Storm is a further research in that building."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 500,
+        "basis": "Very few minerals and a lot of gas. Weighted by the registry formula, it comes out slightly below the Siege Tank anchor, inside the medium band. No patch note from 5.0.15 to 5.0.17 changes the price."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "slow",
+        "speed_raw": 0.9,
+        "notes": "About a tenth slower than the Marine, the reference. The figure is the one patch 5.0.11 set to help it keep up with a ground army; the UnitBox still shows the older, lower one, which is slow as well. Background text has templar levitate in battle, but the game treats it as a ground unit the size of a soldier. No versus research makes it faster."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "One robed warrior whose circle in the game is as wide as that of a Marine. It wears a light suit under cloth, a cut-down cousin of the power suit of the Zealot. It takes twice the transport room of a Marine."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["regen-shield"],
+        "notes": "Step 2 decided: the registry note reads the attributes Light and Biological as unarmoured, so weapons with a bonus against Light hit it harder. Shield and health are equal halves of a pool that is a little under twice the health of a Marine. The shield refills quickly after a spell without damage. It has no armour points. Armour and shield levels from the Forge are class-wide and left out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees slightly further than the Marine, which is exactly as far as Feedback reaches. It detects nothing."
+      },
+      "armament": [
+        {
+          "name": "Psi Blast",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "A weak burst of psychic energy thrown at one ground target from slightly further than a Marine shoots. Each hit does less than one rifle bullet and comes only half as often, so it is a token attack. Patch 4.0 added it so that a templar on an attack order stops and shoots instead of drifting into the enemy. It cannot reach fliers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One warrior, one player. The merge into an Archon would need two players, or one player and a helper."
+      },
+      "abilities": [
+        {
+          "name": "Psionic Storm",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "spam",
+          "summary": "Researched at the Templar Archives. Picks a spot well beyond the reach of a Marine but inside its own sight; after a short warning mark on the ground, a storm rages there for a few seconds. It hurts every unit inside, on the ground and in the air, friends included, in many small ticks. Standing in it to the end costs about two and a half times the health of a Marine, and a Marine dies before halfway. Patch 5.0.15 made it wider, stretched its harm over a longer time and shortened its reach; its hotfix set the present damage, which 5.0.16 cut and 5.0.17 gave back. Two storms on one spot do no more than one. The wait between casts is tiny, so energy is the real limit. The ranged-storm variant of leave-hazard-zone.",
+          "patterns": ["leave-hazard-zone", "upgrade-in-field"]
+        },
+        {
+          "name": "Feedback",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Aims at one unit that runs on energy, from twice as far off as a Marine shoots, and empties its whole bar at once. The victim loses health worth half of what was taken: a full bar costs it a bit more than twice the health of a Marine, an empty one nothing. It then cannot cast until the bar refills. Patch 4.7.1 halved the damage, so few casters still die to it from full health. It costs two thirds of the energy of a Storm, with no cooldown given.",
+          "patterns": []
+        },
+        {
+          "name": "Archon Warp",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "per-life",
+          "summary": "Two templar, High or Dark in any mix, give themselves up and fuse into one Archon, a Massive psionic fighter that hits an area on the ground or in the air and takes more than twice the punishment of two High Templar together. The change takes about half as long again as a Storm lasts, and there is no way back. The boxes name no price in minerals, gas or energy, so it is what drained templar can still do. Close to the morph-up variant of upgrade-in-field.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "resources": ["energy"],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "In the source it is simply gone, so the infantry default applies. Background text says that the suit whisks a dying wearer to safety, which changes nothing in a match."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "One Storm hurts a whole crowd at once, fliers included, and makes the enemy give up the ground it covers."
+        },
+        {
+          "ref": "resource:energy",
+          "why": "Its bar pays for two quite different answers: Storm against crowds, and Feedback, which turns the stored energy of an enemy caster against that caster."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "A pair that has run dry is not wasted: it fuses into an Archon, a tough fighter for the front line."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Costly in gas, yet it can take less than two Marines together, and its Light tag invites weapons with a bonus against light units."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "It is slower than almost everything that hunts it, so it cannot get away once the front line breaks."
+        },
+        {
+          "ref": "resource:energy",
+          "why": "A new templar has too little energy for a Storm, and once the bar is spent or drained it can only poke or merge. The Energy Recharge of a Nexus helps only close to that Nexus."
+        },
+        {
+          "ref": "weapon:plasma",
+          "why": "Its own attack is a token that hits weakly and never reaches fliers."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "The Storm needs its own research, shows a mark before it strikes, and burns its own side too, so a careless one hurts the team."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "unit:sc2.terran.ghost",
+          "why": "EMP takes half of a full energy bar and all of its shield in one shot, from further off than a Storm reaches. The unit link stands alone because no word-list term or pattern names energy burning yet."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "The aimed sniper round of a Ghost outranges the Storm, does extra damage to Psionic targets and kills a templar in one hit."
+        },
+        {
+          "ref": "range:melee",
+          "why": "Zealots that get through to it kill it fast: it has little health and next to no attack of its own."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "The beams of a Colossus sweep over a line of troops and do half as much again to Light units, which the templar is."
+        },
+        {
+          "ref": "armour-class:>=medium",
+          "why": "A Roach has more health than a whole Storm takes, so a group of them walks through one and reaches the caster."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Tight groups of Marines, Hydralisks or Banelings melt under a single Storm unless they run at once."
+        },
+        {
+          "ref": "resource:energy",
+          "why": "Feedback empties Infestors, Ravens and other casters and hurts them the more they have saved up."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Storm reaches into the air, where a clump of Mutalisks or Banshees takes as much harm as troops on the ground."
+        },
+        {
+          "ref": "pattern:spawn-decoy",
+          "why": "A Storm makes the false copies of a Sentry vanish at once, and Feedback works on the Sentry behind them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:sc2.protoss.dark-templar",
+          "why": "A Dark Templar can be the second half of an Archon. The unit link stands alone because only templar can merge."
+        },
+        {
+          "ref": "unit:sc2.protoss.high-templar",
+          "why": "Two of its own kind can merge as well, so it is best bought in pairs, and once their energy is gone they still have a use."
+        },
+        {
+          "ref": "pattern:build-cover",
+          "why": "Force Fields from a Sentry shut a group in or hold it at a ramp, so it cannot simply walk out of the Storm."
+        }
+      ],
+      "memorable": "A frail, slow mystic who can wipe out an army with one well-placed storm, burn casters with their own energy, and in the end fuse with a comrade into something far bigger.",
+      "as_player": "You walk behind your team and never lead. Watch for clumps and drop a storm where the enemy will be, warn your friends off that spot, and pick off enemy casters with Feedback the moment their energy bar is full. When yours is empty, find a second templar and merge into an Archon, or get out of the way: anything that reaches you kills you.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/High_templar_(StarCraft_II)",
+          "title": "High templar (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus boxes at the values of 5.0.17, apart from the duration line of the Storm; the speed is from before 5.0.11",
+          "note": "Read through the API of the wiki. UnitBox: attributes, versus price, sight, energy, health, shield, collision circle, transport size, Psi Blast. Game Unit prose: what it does well and badly against. Versus boxes: Psionic Storm, Feedback, Archon Warp. Development section: why it was given an attack.",
+          "supports": [
+            "class",
+            "nature",
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility/base",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "resources",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos/0",
+            "combos/1",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes",
+          "title": "StarCraft II 5.0.15 Hotfix Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.15 hotfix",
+          "note": "Balance section: lowers the total damage of Psionic Storm to the present figure and gives the time over which it lands.",
+          "supports": ["abilities/0", "countered_by/4"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+          "title": "StarCraft II 5.0.17 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.17",
+          "note": "High Templar section: puts the damage of the Storm back to the value of the 5.0.15 hotfix. Ghost section: the present damage and energy price of the sniper round.",
+          "supports": ["abilities/0", "countered_by/1", "countered_by/4"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes",
+          "title": "StarCraft II 5.0.11 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.11",
+          "note": "High Templar section: the present walking speed, with a comment by the makers that armies with templar should cross the map more easily.",
+          "supports": ["mobility/speed", "mobility/speed_raw", "mobility/notes"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/High_templar",
+          "title": "High templar, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The page on High Templar across the series. Its part on psionic powers quotes the unit description from the skin collection of StarCraft II, a copy of official text that names no job. It also has the background on templar who levitate in battle.",
+          "supports": ["roles/primary", "mobility/notes"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The build-menu description could not be read (Liquipedia is not requested in this batch). The general High templar page of the wiki (https://starcraft.fandom.com/wiki/High_templar), cited, quotes the description the game shows in its skin collection, which is the collection text and not the build-menu line; it speaks of experience and honed minds and names no role, so step 1 gives nothing. It carries a weapon that does damage, so step 2 is skipped; the weapon has no bonus, and step 5 gives assault."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Area denial rests on Psionic Storm, which needs a research, so it enters at step 5. Anti-infantry is left out: the Storm hurts every kind of target alike, which gives a button no anti role, although the wiki lists mostly soldiers among its victims."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The 5.0.11 notes give a higher speed than the UnitBox, which still shows the one from before that patch. No later note read, from 5.0.12 to 5.0.17, takes it back, so the official figure is used. Both fall in the slow band.",
+          "sources_disagree": true
+        },
+        {
+          "path": "body/plan",
+          "note": "Humanoid or power suit. The Light armor suit page (https://starcraft.fandom.com/wiki/Light_armor_suit, read, not cited) describes a scaled-down, cloth-covered version of the power suit that Zealots wear, with limited protection. It is read as body armour, since the page does not say that it is powered."
+        },
+        {
+          "path": "body/size",
+          "note": "Compared with the UnitBox of the Marine (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)), read, not cited; the bullet and the health of the Marine used in the comparisons are from the same page."
+        },
+        {
+          "path": "armour/notes",
+          "note": "How the shield refills is from the Plasma shield page (https://starcraft.fandom.com/wiki/Plasma_shield), read, not cited."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Plasma or psionic. The Psi blast page (https://starcraft.fandom.com/wiki/Psi_blast, read, not cited) calls it a psionic power and describes a burst of energy launched at the target. It hurts bodies and buildings like an energy bolt and does nothing to minds, so it is coded by how it behaves. No page says how fast it travels; projectile is the family default."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The box gives the present damage over the same few seconds as the 5.0.15 hotfix, but its duration line still shows the shorter storm from before 5.0.15. The official notes are followed. The wider area and the shorter reach are from the 5.0.15 notes (https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes), and the cut in between is from the 5.0.16 notes (https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes); both read, not cited.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "That storms on one spot do not add up is from the Psionic storm page (https://starcraft.fandom.com/wiki/Psionic_storm, read, not cited), whose source is an old page about the first StarCraft; the co-op version says that stacking is an extra, which fits. Whether buildings are hurt is stated only for the first game, so it is left out."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The prose of the page still says that Feedback kills most energy users at once. Its own box, the Feedback page (https://starcraft.fandom.com/wiki/Feedback, read, not cited) and the 4.7.1 notes (https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes, read, not cited) set the damage at half of the energy drained, and they are followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "The toughness, the area attack and the time of the merge are from the Archon page (https://starcraft.fandom.com/wiki/Archon_(StarCraft_II)), read, not cited. That nothing is paid follows from empty price lines and from the registry note."
+        },
+        {
+          "path": "weaknesses/2",
+          "note": "What Energy Recharge does is from the Nexus page (https://starcraft.fandom.com/wiki/Nexus) and the 5.0.15 notes, read, not cited."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "The High Templar, Ghost and Colossus pages of the wiki name the matchup. The reason is from the EMP box on the Ghost page (https://starcraft.fandom.com/wiki/Ghost_(StarCraft_II)), read, not cited."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned from the Steady Targeting box on the Ghost page, the Psionic attribute and the health of a templar. No page names this shot against it."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "The page names Zealots without a reason; the reason is ours. A Blizzard glossary of 2012 (https://news.blizzard.com/en-us/article/4552960/game-guide-glossary, read, not cited) gives the High Templar as its example of a caster that is weak in close combat."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "The page names Colossi without a reason; the reason is ours, from the area and the bonus on the Colossus page (https://starcraft.fandom.com/wiki/Colossus), read, not cited."
+        },
+        {
+          "path": "countered_by/4",
+          "note": "The page names Roaches without a reason; the reason is ours, from the health on the Roach page (https://starcraft.fandom.com/wiki/Roach), read, not cited."
+        },
+        {
+          "path": "counters/0",
+          "note": "Marines and Hydralisks are named on the page; the Marine page (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)) names the Storm, and the Baneling page (https://starcraft.fandom.com/wiki/Baneling) names it against tight groups of Banelings. Both read, not cited. The page also names Stalkers, with no reason and no clear one to give, so they are left out."
+        },
+        {
+          "path": "counters/2",
+          "note": "Rests on two uncited pages: the Archon page names the Storm as one of the best answers to Mutalisks, and the Banshee page (https://starcraft.fandom.com/wiki/AH/G-24_Banshee) names it against Banshees. The Blizzard guide of 2012 (https://news.blizzard.com/en-us/article/5963107/game-guide-protoss-attacks, read, not cited) gives the same advice against Void Rays, because they bunch up."
+        },
+        {
+          "path": "counters/3",
+          "note": "The page names Sentries without a reason. That a Storm removes the copies is from the Hallucination box on the Sentry page (https://starcraft.fandom.com/wiki/Sentry), read, not cited."
+        },
+        {
+          "path": "combos/2",
+          "note": "Reasoned from the Blizzard guide on Force Field (https://news.blizzard.com/en-us/article/5963109/game-guide-protoss-force-field, read, not cited), which tells players to shut enemies in, and from a Storm that does not hold anyone. No page read names this pairing."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a19",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "a role for casters that carry a token weapon",
+          "note": "Because Psi Blast does a little damage, step 2 never looks at the buttons, and step 5 makes a frail caster that stays at the back a frontline brawler."
+        },
+        {
+          "path": "roles",
+          "used": "assault, area-denial",
+          "wanted": "disabler",
+          "note": "Feedback stops casters from casting by emptying their energy, but no trait, damage type or control pattern records that, so the role's requires fail until a pattern for it exists."
+        },
+        {
+          "path": "roles",
+          "used": "assault, area-denial",
+          "wanted": "anti-infantry",
+          "note": "Killing packed soldiers is what the Storm is known for, but it hurts everything alike, so by the button rule it supports no anti role."
+        },
+        {
+          "path": "armament/0/family",
+          "used": "plasma",
+          "wanted": "psychic energy that wounds bodies",
+          "note": "The psionic family is for control, fear and telekinesis, cannot hit buildings and does nothing to machines without a crew. None of that is true of this attack."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "used": "none",
+          "wanted": "burn-energy",
+          "note": "Empties the energy of one target and hurts it in proportion to what it had saved. drain-health pulls the energy into the user, block-abilities is a timed lock and disable-machine stops machines only."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "merge-into-unit",
+          "note": "The pattern covers the one-way change into another form, but not that it takes two units, that both are used up, and that the result is one stronger unit."
+        }
+      ]
+    }
+  ]
+}

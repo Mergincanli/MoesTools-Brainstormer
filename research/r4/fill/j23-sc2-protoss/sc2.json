@@ -1,0 +1,606 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.protoss.phoenix",
+      "game": "sc2",
+      "faction": "protoss",
+      "name": "Phoenix",
+      "flavour_affinity": ["allied"],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-air",
+        "secondary": ["raider", "disabler"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Stargate",
+        "basis": "Built at the Stargate, which the registry puts at t2. The unit's box asks for no further building in versus."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 450,
+        "basis": "Its versus price in minerals and gas, weighted by the registry formula, sits under the Siege Tank anchor and inside the low band, near the upper edge. No patch note from 5.0.15 to 5.0.17 changes it."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 1.89,
+        "notes": "Flies almost twice as fast as the Marine and the Siege Tank, which share one pace. Among the game's fliers it is one of the very quickest: a little ahead of the Oracle and the Mutalisk, clearly ahead of the Corruptor and the Liberator, and far ahead of the Void Ray, the Banshee and the airborne Viking. It can stop and hold still like every flier in the game, so hovering flight. It banks as it turns. No versus research changes its speed."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A one-pilot starfighter without rotors; rotorcraft stands for a hovering airframe (see fit_notes). It does the job of a fighter jet, one of the examples for large, although its collision circle alone would read smaller."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["regen-shield"],
+        "notes": "Step 2 decided: Light and Mechanical, so light. It has no stock armour. A third of its toughness is plasma shield, which refills after a short spell without damage; shield and health together come to about as much as the health of a Siege Tank. Shield levels from the Forge and air armour levels from the Cybernetics Core are side-wide and left out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees slightly further than the Marine. It is no detector."
+      },
+      "armament": [
+        {
+          "name": "Ion Cannons",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "Twin cannons that fire short pulses of charged ions at fliers only, in pairs and in quick succession, with the Phoenix free to keep moving while it shoots. Each hit does about twice as much to Light targets. Reach matches the Marine's rifle; the Anion Pulse-Crystals research at the Fleet Beacon lengthens it by not quite half. Air weapon levels from the Cybernetics Core add damage.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One pilot in the fiction. An RTS flier has no player seats, so solo is our proposal: one player flies it, fires and works the beam. The two cannons are copies of one gun. No passengers."
+      },
+      "abilities": [
+        {
+          "name": "Graviton Beam",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "Lifts one ground unit into the air for several seconds. While it hangs there it cannot move, attack or use abilities, and weapons that hit fliers can shoot it, the Phoenix's own side's and other Phoenixes included. The Phoenix that holds it can neither move nor fire. It can let go early, and the lift ends at once if either the Phoenix or the victim dies. Massive units cannot be lifted, and a burrowed Zerg unit is pulled out of the ground until it drops. The victim's side can still heal it with Medivacs or recharge it with a Shield Battery. Costs a quarter of a full energy bar, which is as much as a new Phoenix starts with, and has no cooldown figure. The lift-and-hold variant of pull-target.",
+          "patterns": ["pull-target"]
+        }
+      ],
+      "resources": ["energy"],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No page read shows anything special when one is destroyed; the default for a crewed machine applies."
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "Outruns most of what flies and shoots while it moves, so it can chase a fleeing force, hit workers and leave, or keep its distance from slower fliers."
+        },
+        {
+          "ref": "weapon:plasma",
+          "why": "The ion pulses carry a large bonus against Light targets and shred lightly built aircraft."
+        },
+        {
+          "ref": "pattern:pull-target",
+          "why": "One lift takes a ground unit out of the fight and hangs it where anti-air fire can reach it, including the Phoenix's own wingmates."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:plasma",
+          "why": "The cannons cannot be fired at the ground, so against a ground army the only tool is the beam, and someone else has to shoot the lifted unit unless a second Phoenix is there."
+        },
+        {
+          "ref": "pattern:pull-target",
+          "why": "Holding a unit pins the Phoenix in place with its guns silent, and Massive units cannot be lifted at all."
+        },
+        {
+          "ref": "resource:energy",
+          "why": "The beam is paid from an energy bar that refills slowly; a new Phoenix has only enough for one lift."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "A light hull with no stock armour: weapons with a bonus against Light hurt it more."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Dedicated air killers that stand up to its small shots beat it; the wiki puts the Corruptor among its bad matchups."
+        },
+        {
+          "ref": "unit:sc2.zerg.corruptor",
+          "why": "An armoured anti-air flier, so the cannons get no bonus against it."
+        },
+        {
+          "ref": "armour-class:>=medium",
+          "why": "Against armoured ships such as the Battlecruiser, Carrier and Liberator its cannons lose their bonus and barely wear them down."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "Outnumbered by units that can shoot upward it loses even to types it normally beats, and it has to use its speed to get away. A Phoenix holding a lift is standing still for them."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "Light fliers die fast to its bonus, and it can shoot while circling slower ones; the wiki also names Vikings and Void Rays as prey at fair numbers."
+        },
+        {
+          "ref": "unit:sc2.zerg.mutalisk",
+          "why": "A light flier that is slower than the Phoenix, so it takes the bonus and cannot close the gap, above all once the range research is in."
+        },
+        {
+          "ref": "unit:sc2.terran.banshee",
+          "why": "A Light flier with no weapon that reaches upward."
+        },
+        {
+          "ref": "role:logistics",
+          "why": "It flies into a mineral line, lifts workers and lets its allies or other Phoenixes shoot them."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "A ground unit that shoots upward, such as a Queen, cannot fire while lifted and can be finished off in the air."
+        },
+        {
+          "ref": "pattern:burrow",
+          "why": "Lifting a burrowed Zerg unit drags it into the open, where allies can shoot it; a detector has to find it first."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:sc2.protoss.void-ray",
+          "why": "The wiki pairs them: Phoenixes clear poorly armoured fliers and lift ground units while Void Rays burn the lifted and the armoured ones."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "The same pairing by job: an anti-armour teammate takes the tough targets that the ion cannons barely mark."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "Any teammate that can shoot upward can pour fire into a unit the Phoenix holds, which cannot answer."
+        }
+      ],
+      "memorable": "A nimble starfighter that shoots on the run and can pluck a tank off the ground and hold it there.",
+      "as_player": "You fly a fast, light fighter that fires at aircraft while moving in any direction. Hold the beam on a ground unit to hoist it for your team, at the price of hanging still with your guns off. Pick your lift when friends are ready to shoot and nothing is aimed at you.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Phoenix",
+          "title": "Phoenix, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus values",
+          "note": "Read through the wiki's API. UnitBox: attributes, versus price, speed, sight, energy, shield, health, the cannons with their Air mark, reach and bonus, the move-and-shoot note. Overview: one pilot, air superiority craft, the beam at the cost of mobility. Versus prose and boxes: Graviton Beam, matchups, the Void Ray pairing, the Queen lift, research.",
+          "supports": [
+            "class",
+            "nature",
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "resources",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/17862499/death-from-above-protoss",
+          "title": "Death from Above: Protoss, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "A Blizzard article on the Stargate ships, written in the voice of an in-world broadcast. It calls the Phoenix a quick air harasser that hurts unarmoured enemies, shoots only at fliers and lifts ground units in front of its guns. Used for its job, never for a figure.",
+          "supports": [
+            "roles/secondary",
+            "armament/0/family",
+            "armament/0/can_target",
+            "abilities/0",
+            "strengths/1",
+            "strengths/2"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Massive",
+          "title": "Massive, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Lists Graviton Beam among the abilities that do not work on Massive units.",
+          "supports": ["abilities/0/summary", "weaknesses/1"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes",
+          "title": "StarCraft II 4.7.1 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "4.7.1",
+          "note": "Units held by Graviton Beam became reachable for Medivac healing and Shield Battery recharge.",
+          "supports": ["abilities/0/summary"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No designation or in-game description line could be read (Liquipedia not requested, and the batch registry note reports no saved line for this unit), so step 1 gives nothing and step 4 gives anti-air, the cannons hitting nothing else. The cited Blizzard article calls it a harass ship; it is neither a type line, a one-line description nor a patch note, so it was used for the secondary role only. Read as step 1 text it would make the Phoenix a raider, with disabler and anti-air as its other jobs, in that order, and a second flavour (empire). The wiki infobox's role line names anti-air and harassment in the wiki's own words."
+        },
+        {
+          "path": "cost_band",
+          "note": "No change to this unit in the Blizzard notes for 5.0.15, the 5.0.15 hotfix, 5.0.16, the 5.0.16 hotfix, 5.0.16b and 5.0.17 (read, not cited), which mention it only in a 5.0.16 bug fix about which way it faces while holding a target."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The comparison with other fliers uses the versus speed lines on the StarCraft Wiki pages of the Oracle (https://starcraft.fandom.com/wiki/Oracle), Mutalisk (https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II)), Corruptor (https://starcraft.fandom.com/wiki/Corruptor), Liberator (https://starcraft.fandom.com/wiki/Liberator), Void Ray (https://starcraft.fandom.com/wiki/Void_ray), Banshee (https://starcraft.fandom.com/wiki/Banshee) and Viking (https://starcraft.fandom.com/wiki/Viking), read for that line, not cited."
+        },
+        {
+          "path": "body/size",
+          "note": "Large because it is a crewed ship doing a fighter's job. Measured by its collision circle alone, which is two Marine-widths across, it would be medium."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Both cited pages speak of short-wavelength energy beams made of ions; the wiki also speaks of blasters and of how far each shot travels, so it is read as travelling bolts (plasma, projectile). Read as pulsed light it would be a laser with beam or hitscan delivery."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Proposal. No page says how the cannons are mounted and the body plan has no turret, so the default of the family is used."
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "Coded as channel because the Phoenix must stay still and can break it off, and a 5.0.16 bug fix in Blizzard's notes (read, not cited) calls the target channelled. The lift does run out by itself after its set time."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The box gives the energy price and the length but no reach. That the lifted unit can be shot by the Phoenix's own side follows from the wiki's note that anti-air weapons and other Phoenixes can hit it."
+        },
+        {
+          "path": "counters/2",
+          "note": "Reasoned from the wiki's general claim that the Phoenix counters the Banshee; that the Banshee cannot shoot upward and is Light comes from the Banshee page (https://starcraft.fandom.com/wiki/Banshee), and the Mutalisk's Light tag from its page (https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II)), both read, not cited."
+        },
+        {
+          "path": "counters/3",
+          "note": "The wiki speaks of economy raiding by lifting workers. Workers are not coded units, so the job that stands for them is logistics."
+        },
+        {
+          "path": "counters/5",
+          "note": "Reasoned from the note that the lift unburrows Zerg units. The need for a detector comes from the game's cloaking rule on the Cloaking page (https://starcraft.fandom.com/wiki/Cloaking), read, not cited."
+        },
+        {
+          "path": "countered_by",
+          "note": "The wiki's Versus prose names the Battlecruiser, Liberator, Carrier and Corruptor; the reasons about the missing bonus are ours, from the Light-only bonus. The prose is not dated to the current patch."
+        },
+        {
+          "path": "combos",
+          "note": "The Void Ray pairing is named on the wiki; the second and third entries are reasoned from it and from the note that anti-air weapons can hit a lifted unit."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a23",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "wanted": "a hovering flier that only anti-air weapons reach",
+          "note": "The fliers of this game hover, yet only weapons marked for Air reach them, unlike the low fliers this term describes. The game has one air layer."
+        },
+        {
+          "path": "body/plan",
+          "used": "rotorcraft",
+          "wanted": "a body plan for a small hovering spacecraft",
+          "note": "A swept starfighter hull without rotors is only loosely a helicopter or VTOL airframe, and fixed-wing is tied to jets."
+        }
+      ]
+    },
+    {
+      "id": "sc2.protoss.void-ray",
+      "game": "sc2",
+      "faction": "protoss",
+      "name": "Void Ray",
+      "flavour_affinity": ["allied"],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["assault"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Stargate",
+        "basis": "Built at the Stargate, which the registry puts at t2. The unit's box asks for no further building in versus."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 700,
+        "basis": "Its versus price in minerals and gas, weighted by the registry formula, is a third above the Siege Tank anchor and still inside the medium band. No patch note from 5.0.15 to 5.0.17 changes it."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.22,
+        "notes": "A little faster than the Marine and the Siege Tank. Among the game's fliers it is on the slow side: level with the Banshee and the airborne Viking, and well behind the Phoenix, Oracle and Mutalisk. It can stop and hold still like every flier in the game, so hovering flight. The Flux Vanes research at the Fleet Beacon speeds it up by about a fifth, and Prismatic Alignment slows it (abilities/0)."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A big crewed warship that hovers without rotors; rotorcraft stands for a hovering airframe (see fit_notes). It does the job of a gunship, one of the examples for large, and its collision circle is well over twice the Marine's."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["regen-shield"],
+        "notes": "Step 2 decided: Armored but not Massive, and far bigger than a soldier, so medium. It has no stock armour. Two fifths of its toughness is plasma shield, which refills after a short spell without damage; shield and health together come to well above the health of a Siege Tank. Shield levels from the Forge and air armour levels from the Cybernetics Core are side-wide and left out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees slightly further than the Marine. Its box gives no detection; lore text on the wiki about sensors that find cloaked craft is not a game trait."
+      },
+      "armament": [
+        {
+          "name": "Prismatic Beam",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "summary": "A rapidly ticking beam that the ship keeps on one target, on the ground or in the air, and can hold while it closes in. Each tick does about two thirds more to Armored targets, and Prismatic Alignment raises that a great deal further. Reach is a little over the Marine's rifle. Air weapon levels from the Cybernetics Core add damage.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The fiction gives it a commander and a bridge crew, but an RTS flier has no player seats, so solo is our proposal: one player flies it, aims the beam and triggers the alignment. No passengers."
+      },
+      "abilities": [
+        {
+          "name": "Prismatic Alignment",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "For a fairly long burst the beam does far more against Armored targets (the extra damage becomes two and a half times as large, and each tick more than half as strong again in all), while the Void Ray flies a quarter slower. It gains nothing against targets that are not Armored. The wait before the next use is about three times as long as the effect. It costs nothing but the lost speed. The slow-but-strong variant of overclock-self.",
+          "patterns": ["overclock-self"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No page read shows anything special when one is destroyed; the default for a crewed machine applies."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:laser",
+          "why": "One beam works on ground, buildings and air alike and hits armoured things noticeably harder."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "One key turns it into a specialist killer of big armoured ships, heavy ground units and buildings for a while."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "It fights aircraft as well as ground units, so one group can answer an armoured army and its air support."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:laser",
+          "why": "The beam holds one target at a time and has no bonus against anything that is not Armored, so crowds of small cheap units wear it down."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "While aligned it is slower still, so it cannot chase well or slip away, and the wait for the next use is long."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Its Armored hull takes extra damage from anti-armour weapons, and it is too slow for a flier to escape fast hunters."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Specialised anti-air units beat it; the wiki lists Vikings and Phoenixes among its bad matchups."
+        },
+        {
+          "ref": "unit:sc2.protoss.phoenix",
+          "why": "A faster air fighter that the wiki counts as a counter to it."
+        },
+        {
+          "ref": "unit:sc2.terran.viking",
+          "why": "An anti-air flier that the wiki counts as a counter to it."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "Swarms of cheap units that shoot upward, such as Hydralisks or Mutalisks, outlast a beam that kills them one by one."
+        },
+        {
+          "ref": "unit:sc2.zerg.hydralisk",
+          "why": "Cheap, numerous and able to shoot it, with no Armored tag for the bonus to work on."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:>=medium",
+          "why": "Armoured targets, above all big ships such as the Battlecruiser, Carrier and Mothership, take the bonus and more again under the alignment."
+        },
+        {
+          "ref": "unit:sc2.terran.battlecruiser",
+          "why": "A huge armoured ship with a lot of health, which the beam eats into with its bonus."
+        },
+        {
+          "ref": "unit:sc2.zerg.corruptor",
+          "why": "An armoured flier that the wiki counts among its prey."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Buildings count as Armored and cannot dodge, so the beam brings them down quickly."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:sc2.protoss.phoenix",
+          "why": "The wiki pairs them as raiders: the Phoenix lifts ground defenders for the Void Ray to burn and drives off the light fliers it handles badly."
+        },
+        {
+          "ref": "pattern:pull-target",
+          "why": "A lifted unit can neither fire nor move, so the beam finishes it without reply; it matters most for anti-air defenders such as a Queen."
+        }
+      ],
+      "memorable": "A warship with a searing beam that trades speed for a surge of power against anything armoured.",
+      "as_player": "You fly a sturdy, unhurried ship and hold one beam on whatever matters most, on the ground or in the air. Save the alignment for armoured prey and buildings, and trigger it when you do not need to run. Keep teammates around to clear the small fry.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Void_ray",
+          "title": "Void ray, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus values",
+          "note": "Read through the wiki's API. UnitBox: attributes, versus price, speed, sight, shield, health, the beam with its Ground and Air marks, reach and bonus. A quote box marked as the unit's description copies the game's skin collection text, which calls it an assault ship and names no role. Versus prose and boxes: Prismatic Alignment, matchups, the Phoenix pairing, research.",
+          "supports": [
+            "class",
+            "nature",
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/17862499/death-from-above-protoss",
+          "title": "Death from Above: Protoss, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "A Blizzard article on the Stargate ships, written in the voice of an in-world broadcast. It says the Void Ray's weapons are made for armoured targets. It names no role.",
+          "supports": ["roles/primary", "strengths/0", "counters/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes",
+          "title": "StarCraft II 4.7.1 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "4.7.1",
+          "note": "Cuts the slow from Prismatic Alignment to the share the wiki's box still gives.",
+          "supports": ["abilities/0/summary", "weaknesses/1"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Prismatic_beam",
+          "title": "Prismatic beam, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Describes the weapon as one focused beam at a target, built up to work harder on armour.",
+          "supports": ["armament/0/family", "armament/0/delivery"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The build-menu description could not be read (Liquipedia not requested); the batch registry note reports that it calls the ship a craft for surgical strikes, which names no role, and the collection text quoted on the wiki names none either. Step 4 gives anti-armour from the bonus against Armored."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Assault rests on step 4: medium armour and a medium-range main weapon. The wiki infobox's role line calls it an assault warship in its own words."
+        },
+        {
+          "path": "cost_band",
+          "note": "No change to price or combat values in the Blizzard notes for 5.0.15, the 5.0.15 hotfix, 5.0.16, the 5.0.16 hotfix, 5.0.16b and 5.0.17 (read, not cited); 5.0.16 lists only two bug fixes about its sound and beam effect."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The comparison with other fliers uses the versus speed lines on the StarCraft Wiki pages of the Phoenix (https://starcraft.fandom.com/wiki/Phoenix), Oracle (https://starcraft.fandom.com/wiki/Oracle), Mutalisk (https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II)), Banshee (https://starcraft.fandom.com/wiki/Banshee) and Viking (https://starcraft.fandom.com/wiki/Viking), read for that line, not cited. That Flux Vanes is still a versus research also shows on the Fleet Beacon page (https://starcraft.fandom.com/wiki/Fleet_beacon), read, not cited."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "The wiki's Versus prose still has beam arms joining one by one and damage building up, and the Armament section beams growing stronger over time. The versus damage line in its own box is flat, with no charge stages, so the build-up is taken to be from older versions of the game and is not coded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "The bonus against Armored would point to armour-piercing, but the laser family does not allow that type, so the family default stays."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Proposal. No page says how the beam is mounted and the body plan has no turret, so the default of the family is used."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "No page read says whether the alignment can be ended early; the registry's overclock-self pattern note says it can. The box gives the length, the wait, the extra damage and the slow."
+        },
+        {
+          "path": "countered_by",
+          "note": "The Vikings, Phoenixes, Mutalisks and Hydralisks are named in the wiki's Versus prose, parts of which describe the older charging beam. Its swarm point is kept because the beam still hits one target at a time."
+        },
+        {
+          "path": "countered_by/4",
+          "note": "The Hydralisk's Light tag, low price and air attack are on its page (https://starcraft.fandom.com/wiki/Hydralisk_(StarCraft_II)), read, not cited; that swarms of cheap units beat the Void Ray is the Void Ray page's own point, and the Hydralisk is named there among its bad matchups."
+        },
+        {
+          "path": "counters",
+          "note": "The Battlecruiser, Corruptor, Carrier and Mothership are named in the wiki's Versus prose; the point about buildings is reasoned from the game's rule that buildings count as Armored (https://starcraft.fandom.com/wiki/Attributes), and the prose says it does best against targets with much health."
+        },
+        {
+          "path": "combos",
+          "note": "The pairing with the Phoenix is named on the wiki; the reasons are ours, from the lift's effect and the Phoenix's bonus against Light."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a23",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "wanted": "a hovering flier that only anti-air weapons reach",
+          "note": "The fliers of this game hover, yet only weapons marked for Air reach them, unlike the low fliers this term describes. The game has one air layer."
+        },
+        {
+          "path": "body/plan",
+          "used": "rotorcraft",
+          "wanted": "a body plan for a hovering warship",
+          "note": "A large rotorless starship is only loosely a helicopter or VTOL airframe, and fixed-wing is tied to jets."
+        }
+      ]
+    }
+  ]
+}

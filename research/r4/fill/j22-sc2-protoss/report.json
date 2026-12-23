@@ -1,0 +1,308 @@
+{
+  "label": "j22-sc2-protoss",
+  "game": "sc2",
+  "file_written": "data/units/sc2.json (did not exist before; created with the header from the task)",
+  "units": ["sc2.protoss.colossus", "sc2.protoss.disruptor"],
+  "validator_result": "OK (exit 0). No errors and no ATYPICAL line about either unit, so both have no atypical list. The only new warning is that the unit link sc2.protoss.immortal points to a unit not researched yet.",
+  "copy_check_result": "Exit 0 on the 9 cited pages, all read from the cache (two phrases were reworded after the first run). A further 6-word comparison of my two units against all 296 cached pages, uncited ones included, found no shared run (script .progress/code/ngram.cjs).",
+  "hesitations": [
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "roles/primary",
+      "chosen": "anti-infantry",
+      "alternatives": ["assault"],
+      "reason": "Step 4 is clear from the bonus against Light on the versus weapon line. The only doubt is step 1: the in-game description could not be read."
+    },
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "roles/secondary",
+      "chosen": "[assault]",
+      "alternatives": ["empty", "siege"],
+      "reason": "Secondary step 4 gives assault from super-heavy armour and a medium-range gun, yet the wiki says it needs a front line ahead of it, which fits the role description (leads pushes, soaks damage) badly. Siege is only the wiki own word, and a direct beam at medium range fails its coding rule."
+    },
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "abilities",
+      "chosen": "none; only the climb trait",
+      "alternatives": ["a passive entry Cliff Walk with the leap pattern"],
+      "reason": "The wiki has a passive box for the cliff walking. The abilities rule says to use a word-list term when one says the same (climb). The settled reading that movement without a button is both trait and passive is worded for movement a pattern covers; the leap pattern speaks of a passive ledge hop, but the climb coding rule says a jump is not climb, so I read this walk as not leap. The registry note names only the trait."
+    },
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "body/plan",
+      "chosen": "spider-frame",
+      "alternatives": ["hull-turret"],
+      "reason": "Four legs with the weapons on the body and no turret."
+    },
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "body/size",
+      "chosen": "huge",
+      "alternatives": ["large", "medium"],
+      "reason": "The size list names giant mechs as huge and the batch reading makes a Massive unit with 8 transport slots huge. But the unit box footprint (1) is about a Siege Tank own (0.875), which by measure is large, and by the creature circle measure (against the Marine) medium."
+    },
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "armour/class",
+      "chosen": "super-heavy",
+      "alternatives": ["heavy"],
+      "reason": "Check A is clear (huge and t3), but it rests on the size call above, and the unit is less tough than the Thor."
+    },
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "armament/0/family",
+      "chosen": "laser",
+      "alternatives": ["plasma"],
+      "reason": "The family tie-break (a hit at once is laser) against lore text that calls the beams plasma."
+    },
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "armament/0/delivery",
+      "chosen": "hitscan",
+      "alternatives": ["beam"],
+      "reason": "The page says all targets on the line are damaged at the same moment, and quotes a 2008 developer post that the sweep is only a picture. Nothing is held or builds, so not beam, although beam is the family default and the drawn animation is a sweeping beam."
+    },
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "armament/0/mount",
+      "chosen": "body-aim",
+      "alternatives": ["limited-arc", "free-aim", "slow-turret"],
+      "reason": "Tie-break step 3 sends a gun on the side of a hull to limited-arc, step 6 sends fixed side pods to body-aim. The lances sit one on each side and the line is set by the facing; no page says the head turns by itself. A proposal."
+    },
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "armament/0/traits",
+      "chosen": "[splash]",
+      "alternatives": ["splash, pierce", "pierce"],
+      "reason": "The line runs across the facing, so nothing passes through one target to the next. The Hellion, whose line runs away from it, was coded splash and pierce. No page read says whether it hurts friends."
+    },
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "strengths",
+      "chosen": "immune:build-cover, immune:pull-target; the Marauder slow said in the armour-class:super-heavy reason",
+      "alternatives": ["size:huge as for the Thor"],
+      "reason": "immune: cannot name a weapon trait. size:huge is already a weakness here (anti-air), so I did not reuse it. immune:build-cover assumes the Force Field is coded with build-cover, as the Thor assumed."
+    },
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "weaknesses",
+      "chosen": "size:huge, weapon:laser, cost:high",
+      "alternatives": ["armour-class link", "fewer entries"],
+      "reason": "Matchups rules 4 and 5: the exposure to anti-air is hung on size (height), the lack of an air weapon on the family."
+    },
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "countered_by",
+      "chosen": "role:anti-air, armour-class:>=heavy, role:anti-armour (for the Immortal), class:aircraft",
+      "alternatives": ["unit: links for Viking, Thor, Immortal", "pattern:pull-target", "pattern:mind-control"],
+      "reason": "The wiki names units only; rule 1 leaves the choice of what makes them win. Immortal is not coded yet and is medium armour, so the armour link misses it. Neural Parasite is named only in a 2009 pre-release quote, so left out."
+    },
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "counters",
+      "chosen": "class:infantry only",
+      "alternatives": ["unit: links for Marine, Zergling, Hydralisk", "armour-class:unarmoured"],
+      "reason": "All four named targets are infantry in our classes."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "class",
+      "chosen": "hover",
+      "alternatives": ["drone", "vehicle", "walker"],
+      "reason": "A floating robot bigger than a drone. Drone needs tiny or small, vehicle needs wheels or tracks, walker needs legs. A guess, with a fit note."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "body/plan",
+      "chosen": "disc",
+      "alternatives": ["casemate", "micro-bot"],
+      "reason": "No hovercraft body plan is a round body with no gun. No page read describes its shape; only that it floats."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "body/size",
+      "chosen": "medium",
+      "alternatives": ["large"],
+      "reason": "The unit box has no collision circle. The 5.0.12 notes give a radius of 0.625 (Marine 0.375, Siege Tank 0.875): medium. The batch reading for a box without a circle would take the transport room (4, as the Siege Tank): large. Armour class is medium either way."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "mobility/handling",
+      "chosen": "drift",
+      "alternatives": ["pivot", "strafe"],
+      "reason": "Drift is the hover default and no listed reason applies, although the unit is probably not slidey in play; no page read says."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "roles/primary",
+      "chosen": "anti-infantry (step 6)",
+      "alternatives": ["area-denial", "siege", "anti-armour"],
+      "reason": "Unarmed, and step 2 lists no anti role. Area denial needs something that stays on the ground, and its requires fails with no pattern (linking bombard-area would meet it). Siege requires a lobbed, dropped or long weapon."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "roles/secondary",
+      "chosen": "none",
+      "alternatives": ["siege", "area-denial"],
+      "reason": "Neither requires is met; the shield bonus is none of the three targets."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "abilities/0/patterns",
+      "chosen": "empty, fit note wanting steer-delayed-blast",
+      "alternatives": ["fire-power-shot", "bombard-area"],
+      "reason": "The pattern-link test: fire-power-shot is a heavy shot with a wind-up whose counter is the exposed shooter, bombard-area a fixed marked spot. Neither covers a ball the player steers. The task allowed a fire-power-shot variant, so the merge pass may prefer that."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "abilities/0/cooldown",
+      "chosen": "medium",
+      "alternatives": ["short"],
+      "reason": "The wiki box says 14.3 (short); Blizzard 5.0.15 notes cut 21.4 to 17 (medium) and nothing later changes it. Took the patch note; marked sources_disagree."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "abilities/0/kind",
+      "chosen": "active",
+      "alternatives": ["channel"],
+      "reason": "Steering runs to its own end after about two seconds; no page says it stops if the Disruptor moves or is interrupted."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "abilities/0/summary",
+      "chosen": "ground units only, friends included",
+      "alternatives": ["enemies only", "structures also hit"],
+      "reason": "Box and prose of the same page differ on friendly damage. No page read says whether buildings are hit, so the summary speaks of ground units. That it spares aircraft rests on the page naming air support as a counter and ground forces as its targets."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "weaknesses",
+      "chosen": "body:disc and role:anti-infantry",
+      "alternatives": ["a single body:disc entry", "armour-class:medium"],
+      "reason": "With no weapon and no pattern there is no good part to hang dodging and friendly fire on; the second reuses the ref of the only strength."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "countered_by",
+      "chosen": "armour-class:>=heavy, unit:sc2.protoss.immortal, class:aircraft, mobility-trait:teleport, speed:>=fast",
+      "alternatives": ["role:anti-armour", "armour-class:>=medium"],
+      "reason": "The wiki names high-health units, air support and mobile units such as Stalkers. Stalker speed is in the medium band, hence the teleport link; the speed link is reasoned from the same remark."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "combos",
+      "chosen": "role:transport",
+      "alternatives": ["empty", "unit:sc2.protoss.warp-prism"],
+      "reason": "Reasoned from the box wait after a drop and the 5.0.13 note about Warp Prism drops; no page names the pairing as such."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "mobility/base",
+      "used": "legs-multi",
+      "wanted": "a ground unit that air-only weapons can also hit",
+      "note": "Target types has no way to say both; it is only in weaknesses, countered_by and a fit note."
+    },
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "sensors/traits",
+      "used": "none",
+      "wanted": "sees up onto higher ground",
+      "note": "It sees the top of a cliff without a flier or spotter."
+    },
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "armament/0/traits",
+      "used": "splash",
+      "wanted": "a line swept across the front",
+      "note": "Neither an area around the impact nor a pierce."
+    },
+    {
+      "unit": "sc2.protoss.colossus",
+      "path": "strengths",
+      "used": "the armour-class reason",
+      "wanted": "an immune: link that can name a weapon trait (slow)",
+      "note": "Same gap as noted on the Thor."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "class",
+      "used": "hover",
+      "wanted": "a floating robot bigger than a drone",
+      "note": "A guess."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "body/plan",
+      "used": "disc",
+      "wanted": "a floating sphere",
+      "note": "No hovercraft plan is a plain round body."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "roles",
+      "used": "anti-infantry",
+      "wanted": "siege",
+      "note": "A burst caster with no weapon cannot meet any artillery requires."
+    },
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "abilities/0/patterns",
+      "used": "none",
+      "wanted": "steer-delayed-blast",
+      "note": "See new_mechanics."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "Size of a Protoss machine that no size example names",
+      "note": "Vocabularies lets a sourced footprint come before transport room; the batch reading for creatures takes the unit box circle, else transport room. For the Disruptor the box has no circle but a patch note gives a radius, and the two routes give medium or large."
+    },
+    {
+      "topic": "Massive walker footprint",
+      "note": "The Colossus is huge by the examples (giant mechs) and the Massive reading, while its circle is about a Siege Tank own. The written reading covers it, but the two measures disagree widely."
+    },
+    {
+      "topic": "Movement without a button",
+      "note": "The settled reading says both trait and passive when a pattern covers it. It is not said whether climb (which needs no pattern) counts the leap pattern ledge-hop variant as covering a cliff walk."
+    },
+    {
+      "topic": "Unarmed damage dealers",
+      "note": "Roles step 2 offers no anti role for a main button that only kills, so such a unit falls to step 6."
+    }
+  ],
+  "new_mechanics": [
+    {
+      "unit": "sc2.protoss.disruptor",
+      "path": "abilities/0",
+      "proposed_id": "steer-delayed-blast",
+      "summary": "On a key the unit releases a ball that the player steers for a couple of seconds before it bursts over a small area, hurting friend and foe on the ground, then waits out a cooldown. The enemy runs or blinks out of its path, spreads out, or attacks from the air, which the burst cannot reach.",
+      "pages": ["https://starcraft.fandom.com/wiki/Disruptor", "https://starcraft.fandom.com/wiki/Solarite_reactor"]
+    }
+  ],
+  "pages_read_not_cited": [
+    "https://starcraft.fandom.com/wiki/Massive (named in uncertain)",
+    "https://starcraft.fandom.com/wiki/Viper (named in uncertain)",
+    "https://starcraft.fandom.com/wiki/Concussive_Shells (named in uncertain)",
+    "https://starcraft.fandom.com/wiki/Stalker (named in uncertain)",
+    "https://starcraft.fandom.com/wiki/Marine_(StarCraft_II) (named in uncertain)",
+    "https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II) (named in uncertain)",
+    "https://news.blizzard.com/en-us/article/24078322/starcraft-ii-5-0-13-patch-notes (named in uncertain)",
+    "https://starcraft.fandom.com/wiki/Solarite_reactor",
+    "https://starcraft.fandom.com/wiki/Force_field",
+    "https://starcraft.fandom.com/wiki/Graviton_Beam",
+    "https://starcraft.fandom.com/wiki/Phoenix",
+    "https://starcraft.fandom.com/wiki/Attributes",
+    "https://starcraft.fandom.com/wiki/Template:SC2PurificationNova",
+    "https://starcraft.fandom.com/wiki/Template:SC2ExtendedThermalLance",
+    "https://starcraft.fandom.com/wiki/Template:CliffWalk",
+    "https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes",
+    "https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes",
+    "https://news.blizzard.com/en-us/article/24289266/starcraft-ii-5-0-16-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24291949/starcraft-ii-5-0-16b-hotfix-patch-notes"
+  ],
+  "source_problems": "Disruptor page: still describes the phantom attack as current although the 5.0.17 notes remove it; its Nova box gives a cooldown of 14.3 against 17 from the 5.0.15 notes; box and prose differ on friendly damage. Massive page: lists only the Force Field effect; the immunity to Graviton Beam that the registry note puts under it was found only on the Ground page. Colossus page: its strong and weak lists are editor prose, and the line-damage and cliff details rest partly on pre-release forum quotes. The cached 5.0.16 notes list no Colossus damage change, although the 5.0.16b notes reverse one (5.0.17 settles the value). No official in-game description could be read for either unit (Liquipedia not requested).",
+  "tool_problems": []
+}

@@ -1,0 +1,349 @@
+{
+  "label": "j20-sc2-protoss",
+  "game": "sc2",
+  "file_written": "data/units/sc2.json",
+  "units": ["sc2.protoss.archon", "sc2.protoss.immortal"],
+  "validator_result": "OK (the Archon prints three ATYPICAL lines, all recorded: nature:organic classes hover, bodies:beast classes hover, bodies:beast allowed.mobility hover; warnings about the planned raise-shield pattern and units not yet researched are expected)",
+  "copy_check_result": "Exit 0, no shared runs: all 10 cited pages checked from cache.",
+  "hesitations": [
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "class",
+      "chosen": "hover",
+      "alternatives": ["infantry", "walker"],
+      "reason": "No class fits a legless living being of large size. The hover class is the only one that goes with hover mobility at this size; the class list's wording (a craft on a cushion that crosses water) does not describe it. The batch's Protoss reading (warrior on foot, machine on legs, small robot) has no case for it."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "mobility/base",
+      "chosen": "hover",
+      "alternatives": ["foot"],
+      "reason": "The background page (https://starcraft.fandom.com/wiki/Archon) says it floats by bending gravity; the game page only calls it a ground unit. Foot would have avoided two of the three rule breaks but is not what it does."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "nature",
+      "chosen": "organic",
+      "alternatives": ["crewed-machine", "uncrewed-machine"],
+      "reason": "It is neither flesh nor machine. The coding rule under crewed machine would make a hover-class unit crewed when the source is silent, but the source is not silent: it is a living psionic being. Organic's EMP immunity is wrong for it."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "body/plan",
+      "chosen": "beast",
+      "alternatives": ["disc", "humanoid"],
+      "reason": "No tie-break. Disc is rule-clean for a hovercraft but means a saucer; humanoid means two feet and small size; beast means a creature of any size and breaks the class and mobility rules (recorded as atypical)."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": ["medium"],
+      "reason": "The settled reading (Massive with 4 slots is large) and the creature circle rule (up to three times the Marine's circle is medium; this one is under three times) disagree. The settled line was followed."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "mobility/handling",
+      "chosen": "drift",
+      "alternatives": ["strafe"],
+      "reason": "Hover's default. The UnitBox shows instant stopping figures, but in a commanded game no listed reason lets drift become strafe."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "roles/primary",
+      "chosen": "assault",
+      "alternatives": ["anti-infantry", "anti-air"],
+      "reason": "Clear by the steps (a bonus against Biological names no target; medium speed). Listed because the batch's prep guessed anti-infantry and the unit is known for killing light packs and air flocks. Official description and help lists could not be read."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry only",
+      "alternatives": ["anti-infantry, anti-air"],
+      "reason": "Splash gives anti-infantry. No written test gives anti-air: no bonus, no label, hits ground too. The wiki calls it one of the best answers to massed fliers, which is praise and not a label, and the 5.0.11 developer comment names only Mutalisks."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "armament/0/family",
+      "chosen": "plasma",
+      "alternatives": ["psionic", "sonic", "tesla"],
+      "reason": "Judged by behaviour: a short blast of energy that wounds bodies, plating and buildings. Psionic cannot list structures and spares crewless machines. The High Templar of job j19 was coded the same way."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "armament/0/damage",
+      "chosen": "energy",
+      "alternatives": ["explosive", "psionic"],
+      "reason": "Step 5's explosive exception (a blast over an area) is not open to plasma, so the family default stands."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "armament/0/delivery",
+      "chosen": "projectile",
+      "alternatives": ["hitscan"],
+      "reason": "The rule is clear; no page read says how the blast travels, so the family default."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "tier/gate",
+      "chosen": "Templar Archives",
+      "alternatives": ["Dark Shrine"],
+      "reason": "A unit with two possible parents; tier.gate takes one tier map line. Both are t3."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "countered_by/0",
+      "chosen": "armour-class:super-heavy",
+      "alternatives": ["class:walker", "unit:sc2.terran.thor and unit:sc2.zerg.ultralisk"],
+      "reason": "The wiki names Thors, Immortals and Ultralisks with no reason. Thor and Ultralisk were grouped by their bulk; the link also covers super-heavy fliers, for which the reason is weaker."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "countered_by/1",
+      "chosen": "pattern:raise-shield",
+      "alternatives": ["unit:sc2.protoss.immortal", "role:anti-armour"],
+      "reason": "Role anti-armour would be false here, since the Archon is not Armored. The Barrier pattern singles out the Immortal in this game."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "counters/1",
+      "chosen": "range:melee",
+      "alternatives": ["class:infantry", "armour-class:<=light"],
+      "reason": "Zealots and Zerglings are named; melee also covers Ultralisks, which beat it."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "combos",
+      "chosen": "pattern:leave-hazard-zone",
+      "alternatives": ["empty", "add unit:sc2.protoss.high-templar"],
+      "reason": "The wiki sentence sets the Archon and the Storm side by side as answers, which is not quite a named pairing."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "strengths/2",
+      "chosen": "armour-class:heavy",
+      "alternatives": ["leave out"],
+      "reason": "Used as the home for having no bonus-damage tag and not being slowed; neither is something the class term itself says."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "on_death/outcomes",
+      "chosen": "respawn",
+      "alternatives": ["bail-out"],
+      "reason": "Follows from nature organic (decision 3C)."
+    },
+    {
+      "unit": "sc2.protoss.immortal",
+      "path": "body/plan",
+      "chosen": "hull-turret",
+      "alternatives": ["spider-frame"],
+      "reason": "No tie-break between a turreted legged gun platform and a body slung between legs. The turret comes from a fix line in the 5.0.13 notes; the number of legs only from an artist's centaur comparison."
+    },
+    {
+      "unit": "sc2.protoss.immortal",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": ["medium"],
+      "reason": "The size list gives both light walkers (medium) and medium to assault mechs (large) and does not say which this is. Same transport room as a Siege Tank and nearly its circle; by the creature circle rule (twice a Marine's) it would be medium."
+    },
+    {
+      "unit": "sc2.protoss.immortal",
+      "path": "armour/class",
+      "chosen": "medium",
+      "alternatives": ["heavy"],
+      "reason": "Clear by the registry's attribute reading (Armored, not Massive). The class list would call an assault mech heavy, and it is tougher than the Siege Tank."
+    },
+    {
+      "unit": "sc2.protoss.immortal",
+      "path": "armament/0/family",
+      "chosen": "plasma",
+      "alternatives": ["cannon"],
+      "reason": "Plasma or cannon tie-break: the shots are described as antimatter bolts sheathed in energy, quoted by the wiki from Blizzard's science profile, not an in-game tooltip. Cannon would make the damage armour-piercing and would add soviet to flavour_affinity (two points)."
+    },
+    {
+      "unit": "sc2.protoss.immortal",
+      "path": "armament/0/mount",
+      "chosen": "slow-turret",
+      "alternatives": ["body-aim", "limited-arc"],
+      "reason": "Only a patch fix line speaks of a turret. The wiki's remark about a limited field of fire reads as not reaching fliers."
+    },
+    {
+      "unit": "sc2.protoss.immortal",
+      "path": "armament/0/delivery",
+      "chosen": "projectile",
+      "alternatives": ["hitscan"],
+      "reason": "Family default; no speed stated."
+    },
+    {
+      "unit": "sc2.protoss.immortal",
+      "path": "abilities/0/kind",
+      "chosen": "triggered",
+      "alternatives": ["passive"],
+      "reason": "The wiki box says passive; the tie-break's one-off effect per event reads as triggered."
+    },
+    {
+      "unit": "sc2.protoss.immortal",
+      "path": "abilities/0/patterns",
+      "chosen": "raise-shield",
+      "alternatives": ["none"],
+      "reason": "The pattern's summary speaks of switching on or projecting a shield; this one fires by itself, so the player has no press and the enemy can bait it out. The brief names the id."
+    },
+    {
+      "unit": "sc2.protoss.immortal",
+      "path": "nature",
+      "chosen": "crewed-machine",
+      "alternatives": ["uncrewed-machine"],
+      "reason": "The game tags it Mechanical and the wiki calls it a robotic exoskeleton, but background text puts a templar inside."
+    },
+    {
+      "unit": "sc2.protoss.immortal",
+      "path": "roles/secondary",
+      "chosen": "assault",
+      "alternatives": ["assault plus raider"],
+      "reason": "Raider needs fast; Warp Prism raids cannot give it."
+    },
+    {
+      "unit": "sc2.protoss.immortal",
+      "path": "countered_by/0",
+      "chosen": "armour-class:<=light",
+      "alternatives": ["unit:sc2.protoss.zealot", "range:melee"],
+      "reason": "The Zealot page names the matchup; the light body is what decides it. The comparator also covers light units the Immortal handles well."
+    },
+    {
+      "unit": "sc2.protoss.immortal",
+      "path": "counters/0",
+      "chosen": "armour-class:>=medium",
+      "alternatives": ["class:vehicle plus class:walker"],
+      "reason": "Armored ground units are named as a kind; the link also covers medium and heavier fliers that its guns cannot reach."
+    },
+    {
+      "unit": "sc2.protoss.immortal",
+      "path": "counters/1",
+      "chosen": "role:siege",
+      "alternatives": ["leave out", "pattern:deploy-siege-mode"],
+      "reason": "Rests on the wiki's design prose about removing enemy artillery, plus its own reading for Tanks and Lurkers."
+    },
+    {
+      "unit": "sc2.protoss.immortal",
+      "path": "combos/0",
+      "chosen": "role:assault",
+      "alternatives": ["unit:sc2.protoss.zealot", "weapon:blades"],
+      "reason": "The design prose says they give fire support to Zealots."
+    },
+    {
+      "unit": "sc2.protoss.immortal",
+      "path": "weaknesses/0",
+      "chosen": "weapon:plasma",
+      "alternatives": ["weapon-family gap split into two entries"],
+      "reason": "Both no anti-air and no splash hang on the one weapon."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "class",
+      "used": "hover",
+      "wanted": "a floating energy being",
+      "note": "Recorded as a fit note."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "nature",
+      "used": "organic",
+      "wanted": "a being of energy",
+      "note": "Recorded as a fit note."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "body/plan",
+      "used": "beast",
+      "wanted": "a floating energy figure",
+      "note": "Recorded as a fit note and three atypical entries with nature."
+    },
+    {
+      "unit": "sc2.protoss.archon",
+      "path": "countered_by/2",
+      "used": "unit:sc2.terran.ghost",
+      "wanted": "a pattern or term for draining shields and energy",
+      "note": "Same gap as on the High Templar and the Ghost."
+    },
+    {
+      "unit": "sc2.protoss.immortal",
+      "path": "weaknesses/0",
+      "used": "weapon:plasma",
+      "wanted": "a way to say single target",
+      "note": "No term for lacking splash."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "Size of Protoss machines and beings",
+      "note": "The batch line says the size list names none of them but the machines and to measure them as creatures; whether a walker like the Immortal is then measured or taken from the mech examples is not clear. Archon: the settled large line and the circle rule give different answers."
+    },
+    {
+      "topic": "Size of walkers",
+      "note": "Light walker (medium) against medium-to-assault mech (large) has no test."
+    },
+    {
+      "topic": "Anti-air without a bonus",
+      "note": "A splash weapon that hits air gives anti-infantry but never anti-air, even for a unit the wiki rates among the best against massed fliers."
+    },
+    {
+      "topic": "Crewed by default against organic",
+      "note": "A floating living being in the hover class meets two rules that pull apart: unknown hover units are crewed, organic is not a hovercraft nature."
+    },
+    {
+      "topic": "Merged units",
+      "note": "The registry says the child names its parent in tier.basis, but a child with two parents at two buildings has no rule for tier.gate."
+    },
+    {
+      "topic": "EMP against Barrier since 5.0.12",
+      "note": "The developer comment describes the old waste of the Barrier but does not say outright what an EMP does now, so it was left out of the Immortal's matchups."
+    }
+  ],
+  "new_mechanics": [],
+  "pages_read_not_cited": [
+    "https://starcraft.fandom.com/wiki/Dark_templar_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Massive",
+    "https://starcraft.fandom.com/wiki/Ground",
+    "https://starcraft.fandom.com/wiki/Air",
+    "https://starcraft.fandom.com/wiki/Attributes",
+    "https://starcraft.fandom.com/wiki/Concussive_Shells",
+    "https://starcraft.fandom.com/wiki/Template:SC2Abduct",
+    "https://starcraft.fandom.com/wiki/Template:SC2NeuralParasite",
+    "https://starcraft.fandom.com/wiki/Thor",
+    "https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Ghost_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Widow_mine",
+    "https://starcraft.fandom.com/wiki/Zealot_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Zergling_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Infestor",
+    "https://starcraft.fandom.com/wiki/Stalker",
+    "https://starcraft.fandom.com/wiki/Marauder",
+    "https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Lurker_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Warp_prism",
+    "https://starcraft.fandom.com/wiki/Roach",
+    "https://starcraft.fandom.com/wiki/Colossus",
+    "https://starcraft.fandom.com/wiki/Disruptor",
+    "https://starcraft.fandom.com/wiki/Ravager",
+    "https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Hellbat",
+    "https://starcraft.fandom.com/wiki/Sentry",
+    "https://starcraft.fandom.com/wiki/Viper",
+    "https://starcraft.fandom.com/wiki/StarCraft_II_Q%26A_batches/49",
+    "https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes",
+    "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes",
+    "https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes",
+    "https://news.blizzard.com/en-us/article/24289266/starcraft-ii-5-0-16-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24291949/starcraft-ii-5-0-16b-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+    "https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes",
+    "https://news.blizzard.com/en-us/article/18483059/starcraft-ii-legacy-of-the-void-beta-patchnotes-1-0",
+    "https://news.blizzard.com/en-us/article/5963107/game-guide-protoss-attacks"
+  ],
+  "source_problems": "The Archon page claims that no ordinary attack gains a bonus against it, yet the Widow mine and Sentry pages give their weapons extra damage against shields. The Marine page's claim that Marines do well against Immortals rests on a source from before Hardened Shields were removed from versus. The Massive page's transport figure does not hold for the Archon (already noted by the registry). The Immortal's role line in the UnitBox is wiki wording, and no official role line could be read for either unit.",
+  "tool_problems": []
+}

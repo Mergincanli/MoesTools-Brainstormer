@@ -1,0 +1,605 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.zerg.hydralisk",
+      "game": "sc2",
+      "faction": "zerg",
+      "name": "Hydralisk",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Hydralisk Den",
+        "basis": "Hatches from a Larva once a Hydralisk Den stands. The den needs a Lair, so it sits at the Zerg second tech step on the tier map."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 250,
+        "basis": "Versus price, minerals plus three times gas. It costs half as much gas as minerals, so the weighted gas is the larger part. The total is just under half the Siege Tank anchor, which puts it below the low threshold. No patch note from 5.0.15 on changes the price."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Off creep it keeps pace with the Marine and with the Siege Tank, the game's standard tank. Muscular Augments, researched at the den once a Lair stands, adds almost a third off creep and still leaves it in the medium band. Creep gives the usual ground bonus, and the augments add a further one there, which 5.0.14 made smaller. A remark in the unit box that creep favours it over most Zerg ground troops is out of date: patch 3.8 put it on the common footing. The researched Lunge (abilities/0) gives it a burst; the stock unit has none, so no movement trait is coded. Handling is the on-foot default, since nothing read shows it failing to turn or stop on the spot. It can dig in with the Burrow research that nearly every Zerg ground unit shares, which is game-wide and left off here."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "medium",
+        "notes": "A spine-spitting creature that also slashes with scything claws. Its collision circle is about one and two thirds as wide as the Marine's, so the creature size rule makes it medium, and it takes twice a Marine's room in a transport."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["self-repair"],
+        "notes": "Step 2 of the armour-class steps decided: its attributes are Light and Biological without Mechanical, which the sc2 registry note codes as unarmoured. Being medium breaks that class's size rule. No armour points at the start; the Carapace levels from the Evolution Chamber add them. Health returns slowly on its own, at the rate Zerg units share."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees exactly as far as the Marine."
+      },
+      "armament": [
+        {
+          "name": "Needle spines",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "summary": "Spines flung at one target, on the ground or in the air, from as far as the Marine's rifle reaches. Each hit is twice a Marine's and comes at about the same pace, with no bonus against any kind of target. The Grooved Spines research at the den adds a little reach."
+        },
+        {
+          "name": "Scythe",
+          "slot": "secondary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A claw slash used on the same attack order against a ground target right beside it, with the same hit and pace as the spines. Because it is not a shot, a Sentry's Guardian Shield does not weaken it."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One creature, one player: the spines do the work at range and the claws take over at touching distance."
+      },
+      "abilities": [
+        {
+          "name": "Lunge",
+          "kind": "active",
+          "source": "upgrade",
+          "summary": "A very short burst that doubles its speed, to close on a target or slip out of a bad spot. It comes from the Nanomuscular Swell research at the Hydralisk Den, which also needs a Hive. Patch 5.0.14 added it and no later note changes it. It is the quick-lunge variant of dash.",
+          "patterns": ["dash", "upgrade-in-field"]
+        },
+        {
+          "name": "Lurker Morph",
+          "kind": "active",
+          "cooldown": "per-life",
+          "source": "innate",
+          "summary": "With a Lurker Den standing, the Hydralisk pays more than its own price again, spends a while helpless in a cocoon and comes out as a Lurker (sc2.zerg.lurker), for good. The morph-up variant of upgrade-in-field.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "An organic unit that is simply gone in versus play."
+      },
+      "strengths": [
+        {
+          "ref": "hits:high-air",
+          "why": "Its spines reach fliers as well as ground units, so one group can answer an enemy switching to air and still fight what walks."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap enough to field in numbers, which is how it overwhelms Phoenixes and Void Rays."
+        },
+        {
+          "ref": "pattern:dash",
+          "why": "With Lunge researched it can dart into reach of a target or out of danger in an instant."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "A fragile body with no armour to start with, so it dies fast under fire."
+        },
+        {
+          "ref": "damage:kinetic",
+          "why": "The spines hit Armored targets no harder than others, so a big armoured force wears a Hydralisk group down."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Area damage catches bunched Hydralisks: Siege Tanks, Colossi, Banelings, Lurkers, Hellions and Hellbats."
+        },
+        {
+          "ref": "unit:sc2.terran.siege-tank",
+          "why": "Both its page and the Hydralisk page give the sieged splash gun as a clear answer to massed Hydralisks."
+        },
+        {
+          "ref": "armour-class:>=medium",
+          "why": "Large numbers of Armored units are a poor trade for it."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "Zealots and Zerglings that get among them win; the wiki pages of both list Hydralisks among what they beat."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "A standard answer to Mutalisks and Banshees, and in numbers to Phoenixes and Void Rays."
+        },
+        {
+          "ref": "unit:sc2.terran.banshee",
+          "why": "The wiki pages of both units name Hydralisks as a ground answer to the Banshee; a cloaked one needs detection first."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:assault",
+          "why": "A tough front line such as Roaches soaks the fire while the Hydralisks deal the damage from behind it."
+        },
+        {
+          "ref": "unit:sc2.zerg.roach",
+          "why": "The wiki pairs the two: Roaches take the hits up front while the Hydralisks do the damage and cover the air."
+        }
+      ],
+      "memorable": "A rearing spine spitter that hits ground and sky alike, and can give itself up to be reborn as the Lurker.",
+      "as_player": "You are a quick-firing spine gunner that hits ground and air, with claws for whoever gets in your face. Stay behind your front line, since splash and melee swarms kill you fast, and once Lunge is researched use it to finish a target or slip away. With a Lurker Den up you can pay to become a Lurker for the rest of this life.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Hydralisk_(StarCraft_II)",
+          "title": "Hydralisk (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void",
+          "note": "Unit box (versus lines), the Overview and Strategy prose, and the Versus upgrade and morph boxes; its delivery hints include campaign text.",
+          "supports": [
+            "faction",
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "countered_by/1",
+            "countered_by/2",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24162754/starcraft-ii-5-0-14-patch-notes",
+          "title": "StarCraft II 5.0.14 Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.14",
+          "note": "Hydralisk lines: the new Lunge research and the smaller creep bonus of Muscular Augments.",
+          "supports": ["abilities/0", "mobility"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes",
+          "title": "StarCraft II 5.0.12 Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.12",
+          "note": "Hydralisk lines: quicker research, with a comment on answering enemy switches to air and backing up ground armies.",
+          "supports": ["strengths/0", "counters/0"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Zealot_(StarCraft_II)",
+          "title": "Zealot (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Matchup prose: Zealots list Hydralisks among what they beat.",
+          "supports": ["countered_by/3"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Zergling_(StarCraft_II)",
+          "title": "Zergling (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Matchup prose: Zerglings list Hydralisks among what they beat.",
+          "supports": ["countered_by/3"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested) and no other official line read names its job, so the role comes from the steps: no reach role, no bonus, medium speed, hence assault. Blizzard's 5.0.12 comment says the Hydralisk answers enemy air switches and helps against ground armies; it names no role and does not call it strong against air, so it was not read as a step 4 statement. Read as one, it would make the primary anti-air."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Left empty. The wiki has it countering fliers, but such wording is no label, the spines have no bonus against air and also hit the ground, and no official strong-against line was read, so no rule step gives anti-air."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "Left empty although the researched Lunge is a short burst on a button: the stock-values convention puts what upgrades change in notes. If an unlocked movement button should carry its trait, add boost."
+        },
+        {
+          "path": "mobility/notes",
+          "sources_disagree": true,
+          "note": "The wiki's Creep page (https://starcraft.fandom.com/wiki/Creep) and the remark in the unit box say creep favours the Hydralisk more than most, while the same box gives it the usual multiplier and the wiki's copy of the 3.8.0 notes (https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_3.8.0) brings it into line with the rest. The notes are followed; no coded value hangs on it."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Small arms, reading flung spines as thrown blades; no family is made for a creature's natural shot."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "Kinetic, the family default. The general Hydralisk page (https://starcraft.fandom.com/wiki/Hydralisk) describes the spines as armour-piercing and poisonous in its background text, but nothing calls the weapon anti-armour, it has no bonus against Armored targets, and no versus box shows a poison."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "Projectile rests on background text: the wiki's general Hydralisk page (https://starcraft.fandom.com/wiki/Hydralisk, not cited) has the spines leave faster than a C-20A rifle's round, and the delivery rule counts a stated shot speed as travel. The campaign upgrade text also calls the spine a projectile, and the versus prose says the claw swipe, unlike the ranged attack, does not set off Point Defense Drone lasers. No page read says how the versus attack is drawn; without these the small-arms default is hitscan."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "No page read gives a cooldown for Lunge: the wiki's ability box shows only the length of the burst where a cost would stand. The field is left out."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The cocoon is shown on the wiki's Lurker cocoon page (https://starcraft.fandom.com/wiki/Lurker_cocoon), which is not cited. The morph's mineral price differs between wiki boxes (see the Lurker's cost_band/raw), so it is only compared loosely here."
+        },
+        {
+          "path": "countered_by",
+          "note": "The entries rest on the wiki's matchup prose, which is not tied to a patch. The Siege Tank's own page (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)), read but not cited, repeats that matchup."
+        },
+        {
+          "path": "counters",
+          "note": "The Banshee's own page (https://starcraft.fandom.com/wiki/AH/G-24_Banshee), read but not cited, repeats the matchup that the Hydralisk page gives."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a11",
+      "fit_notes": [
+        {
+          "path": "roles/secondary",
+          "used": "none",
+          "wanted": "anti-air",
+          "note": "It is the Zerg ground unit that shoots up and is described as beating fliers, yet no route in the role steps gives anti-air to a weapon that also hits the ground and has no bonus or label."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armour/class",
+          "rule": "armour-classes:unarmoured allowed.sizes medium",
+          "note": "A Light, Biological creature bigger than a soldier; the sc2 registry note expects this break."
+        }
+      ]
+    },
+    {
+      "id": "sc2.zerg.lurker",
+      "game": "sc2",
+      "introduced_in": "sc2-legacy-of-the-void",
+      "faction": "zerg",
+      "name": "Lurker",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-armour", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Lurker Den",
+        "basis": "Morphed from a Hydralisk (sc2.zerg.hydralisk) once a Lurker Den stands. The den asks for a Hydralisk Den, and so for a Lair: the second tech step on the tier map."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 650,
+        "basis": "Versus price, minerals plus three times gas, counting the Hydralisk it is made from: the morph costs as many minerals as that Hydralisk and twice its gas. The total is about a quarter above the Siege Tank anchor, inside the medium band. The morph price comes from the unit box; another wiki box gives half the minerals, which would not move the band."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": ["burrow", "deploy-anchor"],
+        "speed": "medium",
+        "speed_raw": 1.31,
+        "notes": "On its legs it is about a third faster than the Marine and than the Siege Tank, the game's standard tank; creep gives the usual ground bonus. It cannot move while burrowed. The Adaptive Talons research once also sped up its walk; 5.0.12 removed that, leaving only the faster digging. Handling keeps the many-legs default, pivot, as nothing read shows it failing to turn or stop on the spot."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "large",
+        "notes": "A spider-like giant, about twice the height of a power-armoured Terran when up on its legs (the general wiki page)."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["self-repair"],
+        "notes": "Step 2 of the armour-class steps decided: it is Armored, not Massive, and far bigger than a soldier. It starts with a point of armour, which the Carapace levels add to. Health returns slowly on its own, at the rate Zerg units share."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The unit box has it seeing a little further than the Marine. The wiki's log of 5.0.14 raises it slightly more, which would still be medium."
+      },
+      "armament": [
+        {
+          "name": "Subterranean Spines",
+          "slot": "alternate",
+          "family": "small-arms",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "pierce"],
+          "condition": "Only while burrowed (abilities/0); above ground it has no weapon.",
+          "summary": "A row of spines that bursts out of the ground toward the target and hurts the enemies on the ground along that line. Each hit is more than three times a Marine's, and half as hard again against Armored targets, but comes less than half as often. It reaches a little over one and a half times as far as the Marine's rifle, and twice as far with Seismic Spines, researched at the den once a Hive stands. Nothing in the air can be hit.",
+          "patterns": ["burrow", "deploy-siege-mode"],
+          "mode": "burrowed"
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One creature, one player, who walks it into place, digs in and fires."
+      },
+      "abilities": [
+        {
+          "name": "Burrow / Unburrow",
+          "kind": "deploy",
+          "source": "innate",
+          "summary": "Digs in, which the Lurker can do without the Burrow research. Only below ground can it fire its spines (armament/0), and it cannot move until it has dug out again. It stays below while it fires, so an enemy needs detection to hit it. Going under takes a moment; Adaptive Talons, researched at the Lurker Den once a Hive stands, nearly halves that. Like other units it can be told to hold its fire, to wait for an ambush. It is the buried-strike variant of burrow, on a unit that has to plant itself to fight.",
+          "patterns": ["burrow", "deploy-siege-mode"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "burrowed",
+          "name": "Burrowed",
+          "via": "burrow",
+          "summary": "Dug in, it cannot move, is hidden from enemies without detection and gains its one weapon, the spine line (armament/0). It stays the same kind of ground target."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "An organic creature that is simply gone in versus play."
+      },
+      "strengths": [
+        {
+          "ref": "weapon-trait:splash",
+          "why": "One volley tears through everything along its line, so clumped foot troops such as Marines fall together."
+        },
+        {
+          "ref": "pattern:burrow",
+          "why": "It fires from hiding, and an enemy without detection cannot shoot back, so it can hold a chokepoint or guard an outlying base."
+        },
+        {
+          "ref": "range:long",
+          "why": "Its spines strike from well beyond the reach of a Marine."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "The extra damage against Armored targets makes it hurt tough units as well as light ones."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mobility-trait:burrow",
+          "why": "It has no attack above ground and cannot move below, so it is exposed while walking or digging and slow to answer a threat elsewhere."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Its one weapon runs along the ground, so nothing it has reaches the air."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "sensor:detector",
+          "why": "A detector takes away its cover while it cannot move. Spore Crawlers, Missile Turrets, Photon Cannons, Scanner Sweep and the Oracle's Revelation uncover it too."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Fliers it cannot touch pick off Lurkers that nothing is covering."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Units built to crack Armored targets take it apart; the wiki names the Immortal among those that break a line of Lurkers."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Ravager bile dropped on a dug-in Lurker lands on a target that cannot step aside; the wiki names Ravagers as a way to pick them off."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "A Viper's Blinding Cloud cuts its reach down to touching distance while it sits inside."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The line of splash wipes out clumped Marines and other foot troops."
+        },
+        {
+          "ref": "armour-class:>=medium",
+          "why": "Its bonus against Armored targets makes it a danger to Roaches, Stalkers and other armoured ground units."
+        },
+        {
+          "ref": "unit:sc2.zerg.hydralisk",
+          "why": "The Hydralisk page names Lurkers among the splash units its spine throwers are weak to."
+        },
+        {
+          "ref": "unit:sc2.zerg.roach",
+          "why": "The Roach page counts Lurkers among the serious threats to Roaches because of the bonus."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "Teammates who shoot up keep fliers off Lurkers, which cannot do it themselves."
+        }
+      ],
+      "memorable": "It vanishes into the ground and sends a line of spikes ripping toward you, deadly while buried and harmless while standing.",
+      "as_player": "You are a trap that walks to where it wants to be. Dig in at a chokepoint and line your spines up through the enemies coming at you; without detection they cannot touch you. You cannot move or hit fliers while you hold, so watch for detectors and aircraft, and dig out to relocate before they close in.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Lurker_(StarCraft_II)",
+          "title": "Lurker (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void",
+          "note": "Unit box (versus lines), the Versus prose and its upgrade and ability boxes.",
+          "supports": [
+            "faction",
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "modes/0",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "countered_by/1",
+            "countered_by/2",
+            "countered_by/3",
+            "countered_by/4",
+            "counters/0",
+            "counters/1",
+            "combos",
+            "introduced_in"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/18483059/starcraft-ii-legacy-of-the-void-beta-patchnotes-1-0",
+          "title": "StarCraft II Legacy of the Void Beta Release Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void beta, 2015",
+          "note": "The new-unit entry gives its job as a siege unit that attacks along a line while burrowed, morphed from the Hydralisk. Its figures are older than 5.0.17 and are not used.",
+          "supports": ["roles/primary", "armament/0", "abilities/0"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Lurker",
+          "title": "Lurker, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "General page: the spider-like shape, the legs it walks on and its height.",
+          "supports": ["mobility/base", "body"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Hydralisk_(StarCraft_II)",
+          "title": "Hydralisk (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void",
+          "note": "The parent unit: its price and the matchup line naming Lurkers.",
+          "supports": ["cost_band", "counters/2"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes",
+          "title": "StarCraft II 5.0.12 Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.12",
+          "note": "Lurker lines: Adaptive Talons lost its movement speed bonus and became cheaper.",
+          "supports": ["mobility", "abilities/0"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested). Step 1 rests on Blizzard's 2015 beta release notes, which call it a siege unit; step 3 gives the same, from a long, area-hitting weapon in a mode it cannot move in."
+        },
+        {
+          "path": "cost_band/raw",
+          "sources_disagree": true,
+          "note": "The Lurker and Lurker cocoon unit boxes price the versus morph at as many minerals as the Hydralisk. The wiki's morph ability box (https://starcraft.fandom.com/wiki/Template:SC2LurkerMorph), also drawn on the Hydralisk page, gives half that. The unit box is used; no patch note read settles it, and both totals are medium."
+        },
+        {
+          "path": "sensors/sight",
+          "sources_disagree": true,
+          "note": "The unit box and the wiki's copy of the 5.0.14 notes (https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_5.0.0) give different sight: the log raises it by a step, and Blizzard's own 5.0.14 article as read does not list that change. Medium either way."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "Burrow and deploy-anchor stand for one button: it goes underground, and it must plant itself there to fire and dig out again to move. Deploy-anchor goes with the deploy-siege-mode link on that button, as on the Siege Tank and the Liberator; the Widow Mine, whose button links lay-mines instead, has burrow alone."
+        },
+        {
+          "path": "body/size",
+          "note": "No page read gives its footprint or its room in a transport. Large because it is a walker that is not Massive, as the batch's creature rules read; the only size hint is the height on the general page."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Small arms, reading the spines as thrown blades like the Hydralisk's; no family fits a line bursting from the ground. Cannon is the other reading, and would bring a soviet affinity."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No shot speed is given. Projectile because Blizzard's 5.0.15 fixes (https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes) speak of following the spikes as they progress."
+        },
+        {
+          "path": "armament/0/slot",
+          "note": "Alternate with the burrowed mode and no primary, as the batch reads a weapon that only a mode gives."
+        },
+        {
+          "path": "countered_by",
+          "note": "The bile entry is reasoned from the wiki naming Ravagers and from the unit being unable to move. Blinding Cloud's effect on Lurkers rests on the wiki's copy of the 4.11.0 notes (https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_4.11.0); the versus box on the Viper page (https://starcraft.fandom.com/wiki/Viper) still has the cloud cut the reach of ground units under it to almost nothing. The Oracle's use against Lurkers is on the Oracle page (https://starcraft.fandom.com/wiki/Oracle)."
+        },
+        {
+          "path": "counters",
+          "note": "The Roach and Stalker matchups rest on those wiki pages (https://starcraft.fandom.com/wiki/Roach, https://starcraft.fandom.com/wiki/Stalker), which are not cited."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned: it hits nothing in the air, and the wiki says unsupported Lurkers fall to air units."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a11",
+      "fit_notes": [
+        {
+          "path": "armament/0/family",
+          "used": "small-arms",
+          "wanted": "a spike line that erupts from the ground",
+          "note": "The attack is neither a hand-held gun nor a shell: spines break out of the earth along a straight line from a creature that stays hidden."
+        }
+      ]
+    }
+  ]
+}

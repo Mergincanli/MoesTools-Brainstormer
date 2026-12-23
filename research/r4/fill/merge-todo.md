@@ -33,3 +33,19 @@ Collected while the jobs of the fill came in. Each line names the unit, the fiel
 - **Massive fliers:** armour class super-heavy through check A on every one (Battlecruiser, Brood Lord, Carrier, Tempest, Mothership).
 - **Brood Lord and Carrier, mount:** auto-target against an aimed launch; both alike.
 - **Ultralisk:** its immunity to control as a passive ability (`shrug-off-control`, proposed) or as strengths only.
+- **Overseer, Infestor, Brood Lord, confidence:** high by the reading settled later (the wiki page that quotes the collection text is cited).
+- **Every slow flier, atypical path:** mobility/base, not mobility/speed (Queen, Overlord, Overseer, Brood Lord, Battlecruiser).
+- **Hydralisk:** whether Blizzard's 5.0.12 comment gives it an anti-air role; the boost trait for the researched Lunge, and its missing cooldown.
+- **Lurker:** the family of its spine line and its size.
+- **Mutalisk and Corruptor, armament/0/family:** small arms (coded) for a glaive and for spores.
+- **Ultralisk, combos or counters:** the `role:raider` link that stands for the Cyclone.
+- **Overseer, countered_by:** Feedback as a unit link that stands alone; the same wording on every energy user.
+- **Swarm Host, cooldown:** medium after the change of the game's clock; look at the other long waits for the same fault.
+
+## StarCraft II, Protoss
+
+- **Disruptor, abilities/0:** a ball the player steers: a new pattern (`steer-delayed-blast`, proposed) or a variant of `fire-power-shot`.
+- **Oracle:** the pattern of a beam that runs on energy (`burn-energy` on the Banshee and others); its main role (anti-infantry, raider or scout).
+- **High Templar and Dark Templar:** the Archon merge must link the same pattern on both and on the Archon's side.
+- **Force Field:** a cooldown as long as the effect, which may be a filled-in duration.
+- **Observer and Overseer:** surveillance mode links `deploy-siege-mode` on both.

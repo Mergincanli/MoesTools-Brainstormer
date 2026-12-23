@@ -1,0 +1,291 @@
+{
+  "label": "j14-sc2-zerg",
+  "game": "sc2",
+  "file_written": "data/units/sc2.json (new file, two units)",
+  "units": ["sc2.zerg.overseer", "sc2.zerg.swarm-host"],
+  "validator_result": "OK. One ATYPICAL line for these units, recorded in atypical: sc2.zerg.overseer, mobility rotor with speed slow. WARN lines only for the planned pattern spawn-decoy and out-of-date source_units.",
+  "copy_check_result": "Exit 0, no shared runs, on all 9 cited pages (9 from cache, none unchecked). A second pass of my own, comparing every prose string of the data file with all 257 cached pages, also found no shared run.",
+  "hesitations": [
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "roles/primary",
+      "chosen": "scout",
+      "alternatives": [],
+      "reason": "The outcome is the same by step 1 or step 2; the doubt is the step. The notes file says this unit has no readable official line, but its wiki page (Observation section) quotes the in-game Collections unit description, which speaks of scouting. I read that as official text for step 1."
+    },
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "roles/secondary",
+      "chosen": "infiltrator",
+      "alternatives": ["disabler", "logistics", "none"],
+      "reason": "Infiltrator covers both buttons by its description (passing as the enemy, shutting down a building). Disabler fails its requires while Contaminate has no pattern. Logistics: the list gives supply as an alias, but its tie-break asks for resources gathered or earned by the unit's own action, which raising the unit cap is not. The Overlord was coded logistics (merge notes), so the merge pass may want the two alike."
+    },
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "mobility/traits",
+      "chosen": "deploy-anchor",
+      "alternatives": ["no trait"],
+      "reason": "The trait asks for a stronger stationary mode; Oversight Mode only sees further. Followed the Siege Tank and Liberator, which carry it with deploy-siege-mode."
+    },
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "armour/class",
+      "chosen": "medium",
+      "alternatives": ["light"],
+      "reason": "Step 2 (Armored, bigger than infantry) gives medium, although the class list names flying machines as light. The step order is clear."
+    },
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "abilities/0/patterns",
+      "chosen": "disguise",
+      "alternatives": ["launch-drones", "produce-unit-in-field", "spawn-decoy"],
+      "reason": "The pattern describes the unit itself wearing the cover; here a spawned body wears it. The task names disguise. The other three are about fighting minions, lasting units or fakes that draw fire."
+    },
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "abilities/1/patterns",
+      "chosen": "empty, with a fit note",
+      "alternatives": ["capture-structure", "block-abilities"],
+      "reason": "Capture-structure needs reaching the building to take it or sabotage it from inside; block-abilities is about units' abilities. Neither gives the same counterplay."
+    },
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "abilities/2/summary",
+      "chosen": "says the switch takes a few seconds",
+      "alternatives": ["leave the time out"],
+      "reason": "The ability box gives an unlabelled cost figure that I read as the switch time; the same figure stands on the Observer's mode box."
+    },
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "sensors/notes",
+      "chosen": "Oversight sight about half again further",
+      "alternatives": ["a quarter further"],
+      "reason": "The current boxes give the larger gain; the wiki's patch 4.0 history gives a smaller one. Either way it reads as long, so no code turns on it."
+    },
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "countered_by",
+      "chosen": "role:anti-air, unit:sc2.protoss.high-templar",
+      "alternatives": ["role:anti-air alone", "add unit:sc2.terran.ghost", "add class:infantry"],
+      "reason": "No page names what beats the Overseer. Both entries are reasoned (the hunters the wiki names for its parent, and energy burning, which the notes file calls matchup material). Ghost left out: EMP takes energy but the rifle has no bonus against it."
+    },
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "counters",
+      "chosen": "cloak, burrow, spawn-decoy, target:structure",
+      "alternatives": ["drop spawn-decoy"],
+      "reason": "The Detector box names hallucinations; spawn-decoy is a planned pattern and no Protoss entry links it yet."
+    },
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "combos",
+      "chosen": "role:anti-air, range:>=long",
+      "alternatives": ["empty list"],
+      "reason": "Both reasoned; no page names a pairing."
+    },
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "confidence",
+      "chosen": "medium",
+      "alternatives": ["high"],
+      "reason": "The vocabulary counts official text read through a copy that says what it copies, which the quoted Collections description is. I followed the batch convention that wiki plus patch notes is medium."
+    },
+    {
+      "unit": "sc2.zerg.swarm-host",
+      "path": "roles/primary",
+      "chosen": "area-denial",
+      "alternatives": ["siege", "assault", "scout"],
+      "reason": "Siege is what the makers meant (development text; the notes file reports the description says so) but fails its requires with no weapon. Area denial meets its requires through launch-drones (summon). Its tie-break wants something that stays on the ground, which short-lived Locusts hardly are, so this is a closest fit (step 2 or step 6, same result). Assault has no requires but describes a brawler."
+    },
+    {
+      "unit": "sc2.zerg.swarm-host",
+      "path": "roles/secondary",
+      "chosen": "none",
+      "alternatives": ["assault"],
+      "reason": "No other role rests on a sourced part of the host."
+    },
+    {
+      "unit": "sc2.zerg.swarm-host",
+      "path": "mobility/traits",
+      "chosen": "burrow",
+      "alternatives": ["no trait"],
+      "reason": "Burrowing needs research, and the stock-values rule speaks of bands, not traits. The notes file heads its burrow bullet with the trait and tells coders to record burrow on this unit."
+    },
+    {
+      "unit": "sc2.zerg.swarm-host",
+      "path": "body/plan",
+      "chosen": "beast",
+      "alternatives": ["spider-frame"],
+      "reason": "Spider frame also fits a body on several legs; beast is the term for a creature, matching the settled class rule for Zerg creatures."
+    },
+    {
+      "unit": "sc2.zerg.swarm-host",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": ["medium"],
+      "reason": "The UnitBox has no size circle, so the settled transport-room rule applies (four slots)."
+    },
+    {
+      "unit": "sc2.zerg.swarm-host",
+      "path": "sensors/sight",
+      "chosen": "medium, basis proposal",
+      "alternatives": [],
+      "reason": "The source is silent: no page read gives a figure. The notes file says it does not see less when burrowed, which gives no number either."
+    },
+    {
+      "unit": "sc2.zerg.swarm-host",
+      "path": "introduced_in",
+      "chosen": "sc2-heart-of-the-swarm",
+      "alternatives": ["sc2-legacy-of-the-void"],
+      "reason": "The unit dates from Heart of the Swarm, while the manual, flying-Locust version coded is Legacy of the Void's."
+    },
+    {
+      "unit": "sc2.zerg.swarm-host",
+      "path": "abilities/0/summary",
+      "chosen": "Locusts must swoop before attacking and are cast by hand",
+      "alternatives": ["mention automatic swooping"],
+      "reason": "The Locust page says the landing is ordered; no page read says whether Swoop can fire by itself."
+    },
+    {
+      "unit": "sc2.zerg.swarm-host",
+      "path": "countered_by",
+      "chosen": "class:aircraft, speed:>=fast, weapon-trait:splash, sensor:detector",
+      "alternatives": ["drop speed and splash as outdated"],
+      "reason": "The wiki's sentence on quick area-damage enemies rests on Blizzard's 2014 unit page, when the host was slower than today. Kept, with uncertain entries."
+    },
+    {
+      "unit": "sc2.zerg.swarm-host",
+      "path": "weaknesses",
+      "chosen": "pattern:launch-drones, pattern:burrow",
+      "alternatives": ["add speed:medium"],
+      "reason": "The wiki calls it lacking in mobility, but its speed equals the Marine's, so the point stands in countered_by instead."
+    },
+    {
+      "unit": "sc2.zerg.swarm-host",
+      "path": "counters/0",
+      "chosen": "target:structure",
+      "alternatives": ["empty list"],
+      "reason": "The wiki only says ignored waves slowly grind down an army; no unit kind is named. Reasoned."
+    },
+    {
+      "unit": "sc2.zerg.swarm-host",
+      "path": "combos/0",
+      "chosen": "role:anti-air",
+      "alternatives": ["empty list"],
+      "reason": "Reasoned from the ground-only Locusts."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "mobility/base",
+      "used": "rotor",
+      "wanted": "a hovering flier that only anti-air weapons reach",
+      "note": "The game has one air layer."
+    },
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "roles",
+      "used": "scout, infiltrator",
+      "wanted": "disabler",
+      "note": "Contaminate has no pattern, trait or damage type to meet the requires."
+    },
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "abilities/1/patterns",
+      "used": "empty",
+      "wanted": "stall-structure",
+      "note": "Timed production shut-down of an enemy building."
+    },
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "abilities/2/patterns",
+      "used": "deploy-siege-mode",
+      "wanted": "a sight-only deploy variant",
+      "note": "No weapon or armour is gained."
+    },
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "abilities/3/patterns",
+      "used": "empty",
+      "wanted": "raise-unit-cap",
+      "note": "Unit that raises its side's unit cap."
+    },
+    {
+      "unit": "sc2.zerg.swarm-host",
+      "path": "roles",
+      "used": "area-denial",
+      "wanted": "siege",
+      "note": "An unarmed unit whose only attack is a released wave cannot claim siege."
+    },
+    {
+      "unit": "sc2.zerg.swarm-host",
+      "path": "sensors/sight",
+      "used": "medium (proposal)",
+      "wanted": "a sourced figure",
+      "note": "UnitBox line is empty."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "Official unit descriptions on the StarCraft Wiki",
+      "note": "The notes file says no sc2 unit outside the Liquipedia list has a readable official line, but the cached wiki pages of the Overseer, Infestor, Brood Lord, Void Ray and Warp Prism quote an in-game unit description from the Collections tab (a Quote box labelled Unit description, inside the page, not the voice-line box at the top). The merge pass should decide for all five whether it counts for role step 1 and for confidence high."
+    },
+    {
+      "topic": "Mobility traits gained only by research",
+      "note": "The stock-values rule covers bands, abilities and passenger seats, not mobility traits such as Zerg burrow."
+    },
+    {
+      "topic": "Roles for a unit whose attack is only an ability",
+      "note": "Requires are read from weapons and patterns, so a released-wave siege unit can never be siege; step 2 and the area-denial tie-break (something must stay on the ground) pull different ways."
+    },
+    {
+      "topic": "Supply and the logistics role",
+      "note": "The logistics alias list includes supply, its tie-break asks for resources earned by action. Decide the same for Overlord and Overseer."
+    }
+  ],
+  "new_mechanics": [
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "abilities/1",
+      "proposed_id": "stall-structure",
+      "summary": "From short range the unit shuts one enemy production or research building for a while, so it trains and researches nothing, without damaging it. The enemy waits it out or uses other buildings, or kills or chases off the fragile caster before it gets close.",
+      "pages": ["https://starcraft.fandom.com/wiki/Overseer"]
+    },
+    {
+      "unit": "sc2.zerg.overseer",
+      "path": "abilities/3",
+      "proposed_id": "raise-unit-cap",
+      "summary": "A living unit raises how many units its side may field while it is alive. Hunting these units lowers the cap and can stop production until they are replaced.",
+      "pages": [
+        "https://starcraft.fandom.com/wiki/Overseer",
+        "https://starcraft.fandom.com/wiki/Overlord_(StarCraft_II)"
+      ]
+    }
+  ],
+  "pages_read_not_cited": [
+    "https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Siege_Tank_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Ranged",
+    "https://starcraft.fandom.com/wiki/Feedback",
+    "https://starcraft.fandom.com/wiki/Overseer/Development",
+    "https://starcraft.fandom.com/wiki/Infestation_pit",
+    "https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_4.0.0",
+    "https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_5.0.0",
+    "https://starcraft.fandom.com/wiki/StarCraft_II_Q%26A_batches/40",
+    "https://starcraft.fandom.com/wiki/Medivac",
+    "https://starcraft.fandom.com/wiki/Viper",
+    "https://starcraft.fandom.com/wiki/Raven",
+    "https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Phoenix",
+    "https://starcraft.fandom.com/wiki/Corruptor",
+    "https://starcraft.fandom.com/wiki/Observer_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Brood_lord",
+    "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+    "https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/5740264/game-guide-zerg-basics",
+    "https://news.blizzard.com/en-us/article/4546772/game-guide-unit-types"
+  ],
+  "source_problems": "Patch check: all cached notes, the six from 5.0.15 to 5.0.17 included, were searched for both units, Changeling, Locust and Overlord; only the 5.0.16 Changeling lines and bug fixes touch them. Stale wiki values: the Overlord box keeps the 5.0.16 base speed, and the Burrow box leaves the Swarm Host out of the units that act while burrowed. The Flying locust page's stat box is a campaign strain (not used). The wiki patch 4.0 history gives a smaller Oversight sight gain than the current boxes. The Swarm Host UnitBox has no sight and no size circle. The Swarm Host page's remark about low mobility is older than its current speed.",
+  "tool_problems": []
+}

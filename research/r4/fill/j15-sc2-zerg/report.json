@@ -1,0 +1,313 @@
+{
+  "label": "j15-sc2-zerg",
+  "game": "sc2",
+  "file_written": "data/units/sc2.json",
+  "units": ["sc2.zerg.mutalisk", "sc2.zerg.corruptor"],
+  "validator_result": "OK (exit clean). One ATYPICAL line for these units, recorded on the Mutalisk (armour-classes:unarmoured allowed.sizes medium). Expected warnings: upgrade-in-field source_units does not yet list the Corruptor; a link to the not yet researched sc2.protoss.colossus is among the unresearched-unit warnings.",
+  "copy_check_result": "Exit 0, no shared runs: all cited pages (10 matched by --only, all from cache), and the unit file also run with --also against 233 cached pages with no shared runs. No PDF cited.",
+  "hesitations": [
+    {
+      "unit": "sc2.zerg.mutalisk",
+      "path": "armament/0/family",
+      "chosen": "small-arms",
+      "alternatives": ["drone-launcher", "cannon", "chemical"],
+      "reason": "No family describes a spat parasite that skips between targets. Small arms is the nearest through thrown blades, though its description says hand-held. The Glaive wurm page calls the parasite semi-sentient, which points a little at drone-launcher (that would add one Empire point to flavour_affinity, so role raider plus family would give empire). This choice decides flavour_affinity. Should match how Hydralisk, Roach and Queen bio-weapons are coded."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "armament/0/family",
+      "chosen": "small-arms",
+      "alternatives": ["chemical", "cannon", "autocannon"],
+      "reason": "Same gap. Chemical is defined by a lingering zone and its family cannot reach fliers (atypical twice). Autocannon means rapid shells and would give explosive damage and Allied 2 points (role anti-air plus family), so flavour_affinity would become allied. The choice decides damage and flavour."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "armament/0/damage",
+      "chosen": "kinetic",
+      "alternatives": ["explosive", "toxic"],
+      "reason": "damage step 5: the family default, since its air-built exception (explosive) is allowed only when the family allows it and small arms does not. A Massive bonus is not an armour bonus."
+    },
+    {
+      "unit": "sc2.zerg.mutalisk",
+      "path": "armament/0/damage",
+      "chosen": "kinetic",
+      "alternatives": ["explosive"],
+      "reason": "Family default. Old lore says the wurm bursts; small arms cannot take explosive."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "armament/0/delivery",
+      "chosen": "projectile",
+      "alternatives": ["hitscan"],
+      "reason": "No page read states a shot speed. The rule counts a launched object as projectile; the Corruptor lore speaks of targets doused with the substance. Small arms default is hitscan."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "armament/0/can_target",
+      "chosen": "low-air, high-air",
+      "alternatives": ["add ground-vehicle and structure"],
+      "reason": "The registry note says an Air mark lists the two air layers, but can_target says list anything hurt even a little, and the page shows it hitting the Colossus and lifted buildings. Followed the note and the Viking entry."
+    },
+    {
+      "unit": "sc2.zerg.mutalisk",
+      "path": "armament/0/range",
+      "chosen": "short",
+      "alternatives": ["medium"],
+      "reason": "Band from the attack reach (0.6 of the Marine's). The longest reach against any target could be read to include the bounce distance, which would make it about 1.2 and medium."
+    },
+    {
+      "unit": "sc2.zerg.mutalisk",
+      "path": "armament/0/traits",
+      "chosen": "chain, anti-air",
+      "alternatives": ["chain, anti-air, splash"],
+      "reason": "Splash left off: versus text shows single hits that skip on."
+    },
+    {
+      "unit": "sc2.zerg.mutalisk",
+      "path": "roles/primary",
+      "chosen": "raider",
+      "alternatives": [],
+      "reason": "Step 5 is clear. Uncertain only because the in-game description could not be read."
+    },
+    {
+      "unit": "sc2.zerg.mutalisk",
+      "path": "roles/secondary",
+      "chosen": "[]",
+      "alternatives": ["anti-air", "anti-infantry", "scout"],
+      "reason": "Glaive has no bonus and no anti-air label. Chain is not named in the anti-infantry criteria as splash is. Scout meets requires by speed, but no official text calls it a scout and sight is medium."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "roles/secondary",
+      "chosen": "[]",
+      "alternatives": ["siege", "assault"],
+      "reason": "Caustic Spray harms only buildings, which has no anti role; siege's coding rule fails (not lobbed, dropped or long); assault is barred for air-only weapons by the settled reading."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "abilities/0/kind",
+      "chosen": "channel",
+      "alternatives": ["active"],
+      "reason": "The wiki box calls it channelled and says the Corruptor cannot move while using it."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "abilities/1/cooldown",
+      "chosen": "per-life",
+      "alternatives": ["none"],
+      "reason": "Settled reading: a one-way morph uses the unit up."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "mobility/speed",
+      "chosen": "medium",
+      "alternatives": ["fast"],
+      "reason": "speed_raw is exactly 1.5, so the band nearer medium."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "body/plan",
+      "chosen": "beast",
+      "alternatives": ["disc"],
+      "reason": "A squid-like creature; beast is the only creature body."
+    },
+    {
+      "unit": "sc2.zerg.mutalisk",
+      "path": "body/size",
+      "chosen": "medium",
+      "alternatives": ["small"],
+      "reason": "Collision circle alone says small (1.33 of the Marine's); the settled reading makes a flier at least medium."
+    },
+    {
+      "unit": "sc2.zerg.mutalisk",
+      "path": "armour/class",
+      "chosen": "unarmoured",
+      "alternatives": ["light"],
+      "reason": "Registry rule for Light biological units; recorded in atypical as the note asks."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "armour/models",
+      "chosen": "damage-reduction, self-repair",
+      "alternatives": ["self-repair"],
+      "reason": "Two points of stock armour pass the quarter test (registry note)."
+    },
+    {
+      "unit": "sc2.zerg.mutalisk",
+      "path": "countered_by",
+      "chosen": "splash, role:anti-air, class:infantry, category:control",
+      "alternatives": ["unit links for Thor, Archon, Infestor"],
+      "reason": "category:control rests on reasoning about Fungal Growth, which has no registered pattern yet, so the link may match nothing until it does."
+    },
+    {
+      "unit": "sc2.zerg.mutalisk",
+      "path": "counters/0",
+      "chosen": "class:aircraft",
+      "alternatives": ["armour-class:medium", "speed:<=medium"],
+      "reason": "The page names Vikings, Void Rays and Brood Lords; no single link covers slow armoured fliers only, and class:aircraft is false for the fighters that beat it (told in the reason)."
+    },
+    {
+      "unit": "sc2.zerg.mutalisk",
+      "path": "counters/1",
+      "chosen": "role:anti-armour",
+      "alternatives": ["class:vehicle"],
+      "reason": "From Blizzard's guide on Marauders retreating; the link also covers units that can shoot up, which the reason excludes."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "counters/0",
+      "chosen": "class:aircraft",
+      "alternatives": ["size:huge", "armour-class:heavy"],
+      "reason": "Massive bonus. size:huge and armour-class:heavy would take in ground giants it cannot hit."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "counters/1",
+      "chosen": "armour-class:<=light",
+      "alternatives": ["role:raider", "speed:>=fast"],
+      "reason": "The page says it may outlast low-armour, low-damage fliers; the link also covers ground units it cannot hit, excluded in the reason."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "countered_by/0",
+      "chosen": "role:anti-armour",
+      "alternatives": ["damage:armour-piercing", "range:long"],
+      "reason": "Assumes the Void Ray will be coded anti-armour (primary or secondary), as the Viking is; its damage type is not coded yet."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "strengths",
+      "chosen": "role:anti-air, armour-model:damage-reduction, pattern:upgrade-in-field, mobility:rotor",
+      "alternatives": ["weapon-trait:anti-air"],
+      "reason": "No link describes extra damage against Massive or damage against buildings, so these hang on the nearest parts."
+    },
+    {
+      "unit": "sc2.zerg.mutalisk",
+      "path": "confidence",
+      "chosen": "medium",
+      "alternatives": ["high"],
+      "reason": "One established site about the unit; Blizzard's guide does not count."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "confidence",
+      "chosen": "medium",
+      "alternatives": ["high"],
+      "reason": "One established site; the hotfix note is not about the unit."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "sc2.zerg.mutalisk",
+      "path": "mobility/base",
+      "used": "rotor",
+      "wanted": "a hovering flier only anti-air weapons reach",
+      "note": "One air layer in this game."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "mobility/base",
+      "used": "rotor",
+      "wanted": "a hovering flier only anti-air weapons reach",
+      "note": "One air layer in this game."
+    },
+    {
+      "unit": "sc2.zerg.mutalisk",
+      "path": "armament/0/family",
+      "used": "small-arms",
+      "wanted": "a family for living or organic projectiles",
+      "note": "Spat parasite that skips between targets."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "armament/0/family",
+      "used": "small-arms",
+      "wanted": "a family for living or organic projectiles",
+      "note": "Spat corrosive spores, no lingering hazard."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "abilities/0/patterns",
+      "used": "",
+      "wanted": "channel-ramping-damage",
+      "note": "Held stream with climbing damage."
+    },
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "roles",
+      "used": "anti-air",
+      "wanted": "siege",
+      "note": "Caustic Spray kills buildings but siege's coding rule fails."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "armament range for bouncing shots",
+      "note": "Range bands take the longest reach against any target; nothing says whether a chain or bounce distance counts. Coded without it (Mutalisk short)."
+    },
+    {
+      "topic": "can_target on air-only weapons that hit a named ground unit",
+      "note": "The r4 note (Air mark lists only air) and can_target's opening sentence (anything hurt, even a little) pull apart for the Colossus. A single answer is needed for Viking, Corruptor, Phoenix and others."
+    },
+    {
+      "topic": "bio-weapon families for Zerg",
+      "note": "Several Zerg units spit or fling living matter; the merge pass should code them alike, since the family drives damage, can_target breaks and flavour_affinity."
+    },
+    {
+      "topic": "anti-infantry from chain weapons",
+      "note": "Splash gives anti-infantry as a secondary; chain is not mentioned, though it is just as much an anti-group weapon."
+    },
+    {
+      "topic": "slow armoured fliers in matchups",
+      "note": "No link kind combines class:aircraft with armour or speed, so matchups such as Mutalisk over Vikings and Void Rays rely on the reason text."
+    }
+  ],
+  "new_mechanics": [
+    {
+      "unit": "sc2.zerg.corruptor",
+      "path": "abilities/0",
+      "proposed_id": "channel-ramping-damage",
+      "summary": "The unit stands still and holds a stream on one target (here only a building) whose damage climbs sharply after a few seconds and keeps climbing only while held. Counterplay is to kill the channeller, force it to move or break the hold before the high stage, which also costs it the cooldown.",
+      "pages": [
+        "https://starcraft.fandom.com/wiki/Corruptor",
+        "https://starcraft.fandom.com/wiki/StarCraft_II:_Legacy_of_the_Void_beta_patch"
+      ]
+    }
+  ],
+  "pages_read_not_cited": [
+    "https://starcraft.fandom.com/wiki/Glaive_wurm",
+    "https://starcraft.fandom.com/wiki/Corruptor/Development",
+    "https://starcraft.fandom.com/wiki/Spire",
+    "https://starcraft.fandom.com/wiki/Hydralisk_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Template:SC2InfestorFungalGrowth",
+    "https://starcraft.fandom.com/wiki/Thor",
+    "https://starcraft.fandom.com/wiki/Archon_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Widow_mine",
+    "https://starcraft.fandom.com/wiki/Infestor",
+    "https://starcraft.fandom.com/wiki/Queen_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Sentry",
+    "https://starcraft.fandom.com/wiki/Ghost_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Tempest",
+    "https://starcraft.fandom.com/wiki/Carrier_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Mothership",
+    "https://starcraft.fandom.com/wiki/Battlecruiser_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/AH/G-24_Banshee",
+    "https://starcraft.fandom.com/wiki/StarCraft_II:_Legacy_of_the_Void_beta_patch",
+    "https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_5.0.0",
+    "https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_4.0.0",
+    "https://starcraft.fandom.com/wiki/Hotkey",
+    "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+    "https://news.blizzard.com/en-us/article/24291949/starcraft-ii-5-0-16b-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24289266/starcraft-ii-5-0-16-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes",
+    "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes",
+    "https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes",
+    "https://news.blizzard.com/en-us/article/5740264/game-guide-zerg-basics",
+    "https://news.blizzard.com/en-us/article/5740263/game-guide-terran-basics",
+    "https://news.blizzard.com/en-us/article/5963107/game-guide-protoss-attacks",
+    "https://news.blizzard.com/en-us/article/5838588/game-guide-zerg-offensive-building"
+  ],
+  "source_problems": "Corruptor page: the tactics paragraph still speaks of Void Rays building up a charge, and the Development and lore text describe the removed Corruption ability. Phoenix page: says the upgraded range is double the Mutalisk's, while the UnitBox figures give more than double (coded in words as more than twice). Liquipedia not requested, so no in-game description or help lists for either unit. The 2012 Blizzard guide pages other than Terran unit combos came through as menus with no Mutalisk or Corruptor tips. Patch notes 5.0.15 to 5.0.17 change no coded figure of either unit (only Mutalisk glaive targeting, reverted in 5.0.17, and Caustic Spray group casting).",
+  "tool_problems": []
+}
