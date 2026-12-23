@@ -6,9 +6,10 @@
 - **The unit list is ready:** 85 units. StarCraft II 49 (every Legacy of the Void multiplayer unit except the three workers, no trim), and 9 each for Halo Wars, Halo Wars 2, Planetary Annihilation: TITANS and MechWarrior/BattleTech. 21 candidates were cut, each with a reason.
 - **The Hellion and the Hellbat are one unit** by the field rules as written (the modes rule), so StarCraft II has 49 units, not 50.
 - **Every site the batch would cite passed the plant test,** except two that cannot be tested this way and three that refuse requests (section 2).
-- **Liquipedia:** the official StarCraft II unit descriptions can be read only there, and its terms do not allow automated reading of its pages. Mustafa has not decided yet how it is read (section 3).
-- **Not put in:** the editors' notes and their 30 registry edits are saved here, but `research/registry-notes/games-r4.md` and `data/games.json` are untouched, as Mustafa asked. No unit was coded.
-- **Eight questions wait for Mustafa** (section 6), with the Liquipedia decision.
+- **Liquipedia:** the official StarCraft II unit descriptions can be read only there, and its terms do not allow automated reading of its pages. On 23 December 2026 he chose to read it slowly (section 8, answer 1).
+- **Not put in:** the editors' notes and their 30 registry edits are saved here, but `research/registry-notes/games-r4.md` and `data/games.json` are untouched, as Mustafa asked. The one change since then is StarCraft II's version line in `data/games.json`, by his answer 2 (section 8). No unit was coded.
+- **Mustafa answered the eight questions and the Liquipedia decision** on 23 December 2026 (section 8). One stays open: Planetary Annihilation's cost anchor. The answers do not start R4: it still waits for his word, after a new token estimate.
+- **Two units change by his answers:** Astraeus and the SXX-1304 Laser Platform go out, Gil-E and Kaiju come in. The count stays 85.
 
 ## What each file holds
 
@@ -166,7 +167,7 @@ The agents reported 46 tool problems apart from their hesitations. They are in [
 
 ## 6. Questions the prep raised for Mustafa
 
-Each is as its editor wrote it, with options and a recommendation. No unit is coded yet, so nothing depends on an answer while R4 is parked.
+Each is as its editor wrote it, with options and a recommendation. No unit is coded yet, so nothing depends on an answer while R4 is parked. His answers are in section 8.
 
 1. (StarCraft II) VR-1, the StarCraft II version line in the games registry. The line you approved on 11 November says the units are described by Liquipedia, the StarCraft Wiki and Blizzard's patch notes in October 2026. Batch R4 reads its pages in November and reads Liquipedia only from the page cache until you decide how Liquipedia may be read. Why it matters: the line should say where the facts come from; no band and no unit changes either way. Options: (A) keep the line until your Liquipedia decision, then adjust it once; (B) change it now to name the StarCraft Wiki, Blizzard's patch notes and the cached Liquipedia pages, read in November 2026. Recommendation: A. Patch 5.0.17 is still the newest, so what the line describes has not changed, and your Liquipedia decision may change the wording again.
 
@@ -188,8 +189,33 @@ Each is as its editor wrote it, with options and a recommendation. No unit is co
 
 Only when Mustafa says so. The procedure is [docs/research-runbook.md](../../../docs/research-runbook.md), section 1 (the prep), from its step 4.
 
-1. **Get his answers** to the eight questions of section 6 and to the Liquipedia decision of section 3. Where he gives none, the runbook says to take the recommended option and record it.
+1. **Take his answers from section 8.** Before the start, give him a new token estimate, ask him which contact may stand in the requests to Liquipedia, and explain the open question (Planetary Annihilation's cost anchor) again in plain words. If he gives no answer there, the runbook says to take the recommended option and record it.
 2. **Check that the prep still holds.** The games change: StarCraft II was at patch 5.0.17, Planetary Annihilation's last patch was of 8 October 2026, and MechWarrior Online is patched every month. Read each game's newest patch notes, and run the plant test again on one page of every site (`npm run plant-test -- <page address>`).
-3. **Put the editors' work in:** `node research/r4/prep/integrate-notes.mjs . research/r4/prep/editors.json --dry` shows what would change; without `--dry` it writes the notes file and the registry. It stops if a line it should remove is no longer in the notes file. Then apply his answers by hand where they differ from the editors' drafts (the Halo Wars entry lists its six leaders as subfactions, for example).
+3. **Put the editors' work in:** `node research/r4/prep/integrate-notes.mjs . research/r4/prep/editors.json --dry` shows what would change; without `--dry` it writes the notes file and the registry. It stops if a line it should remove is no longer in the notes file. Then apply his answers by hand where they differ from the editors' drafts (section 8 says where).
 4. **Run the checks:** `npm run format`, `npm run docs`, `npm run check:merge`, and the copy-check on `research/r4` and the registry notes.
 5. **Commit the prep,** open the batch's pull request, and go on with the fill. Mustafa's fill rule for StarCraft II is in [docs/handoff.md](../../../docs/handoff.md): one race at a time, with a report after the first race.
+
+## 8. Mustafa's answers of 23 December 2026
+
+He numbered them 1 to 9: first the Liquipedia decision of section 3, then the eight questions of section 6 in their order. None of them changes a word list or a field rule. "To do" is for the start of R4, unless it says done.
+
+1. **Liquipedia: read it slowly** ("just read it slowly like a human").
+   - Read as option B of section 3: through its wiki API, within the stated limits, each page once. Opening its pages in a browser under a program's control stays out: its terms forbid automated reading of the pages, and a tool must not pose as a person.
+   - The terms call this use of the API "not supported", so a ban stays possible. He was told so.
+   - To do: ask him which contact may stand in the User-Agent. Until he names one, the tools ask Liquipedia for nothing. Never use his name, his address or the repository's name there without his clear yes.
+2. **StarCraft II's version line (VR-1): B, change it now.** Done on 23 December 2026 in `data/games.json`: it names the StarCraft Wiki, Blizzard's patch notes and the saved Liquipedia pages. If answer 1 brings more Liquipedia pages in, adjust the line once more.
+   - He asked whether there are other sources. The StarCraft Wiki and Blizzard's patch notes are already used. Only the game's own unit descriptions are missing, and a quick search on 23 December found no second place that has them all. Leads to try before Liquipedia is asked: Blizzard's news pages, the old Battle.net unit guide on web.archive.org, and the game's own text files.
+3. **Halo Wars' leaders (HW1-LEADERS): A,** six subfactions, as drafted. To do: the ids of the units that one leader fields move to that leader. A unit that several leaders field stays under its side.
+4. **Halo Wars 2's leaders (HW2-LEADERS): A,** the sixteen leaders become subfactions, by the same rule. To do: write them into the registry entry, since the editors' draft keeps two factions, and move the ids.
+5. **Planetary Annihilation's orbital units (PA-ORBIT): C, leave them out.**
+   - Out: `pa.shared.astraeus` and `pa.shared.sxx-1304-laser-platform`. The third orbital candidate, Helios, was already cut.
+   - In, so that the game keeps nine: `pa.shared.gil-e` and `pa.shared.kaiju`, the judge's own first swaps in `trim.json`. He was told, and can turn it back. Their drafts, with pages, are among the candidates in `prep-pa.json`; the coders' briefs come from there.
+   - The new patterns `strike-from-orbit` and `travel-between-worlds` have no unit left, so they are not written.
+   - The kept Bluehawk still has two launchers that reach orbit. Code those by the interim line in the game notes: a weapon that hits only orbit lists no target kind, and a fit note names the gap.
+   - `trim.json` stays as the judge wrote it.
+6. **Planetary Annihilation's cost anchor (PA-ANCHOR): open.** The question was not clear to him, and he wants to look at it later. Until then the recommended A holds: the Leveler stays the anchor.
+7. **Fast light 'Mechs (MW-1): A,** by the rules as written; the question goes to the rule-fix round after R4.
+8. **Battle armour on OmniMechs (MW-2): B,** against the recommendation: the handholds count as six passenger-cargo seats on every OmniMech that has them. Among the kept units these are the Executioner and the Dire Wolf. To do: change the lines about it in the game notes, which now give the 'Mech no seats. By the roles rule, two or more seats make transport a candidate second role.
+9. **The Master Unit List (MW-3): B, with an agent** of the smaller model family as the reader.
+   - The site refused automated reading on 11 November, and an agent is automated reading too. So it asks once, in the plain way. If the site still refuses, nobody works around it: Mustafa looks up the roles of the nine 'Mechs himself, or A holds (no Master Unit List, an uncertain entry at the main role).
+   - The sources rule wants the page the coder read. So the reader saves the page's text in the page cache, and the coder reads it there before citing it.
