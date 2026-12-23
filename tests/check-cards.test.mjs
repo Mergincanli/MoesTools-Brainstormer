@@ -997,3 +997,98 @@ describe('batches and the command', () => {
     assert.equal(run().status, 2)
   })
 })
+
+// ---------------------------------------------------------------------------------------- section 19, the workshop
+// The parts on fixture a, a Soviet tank with a cannon at spice 1, put together by hand from data/workshop.
+describe('section 19: the parts of the workshop', () => {
+  const S = data.workshop
+  const find = id => [...S.parts.fittings, ...S.parts.guns, ...S.parts.actions, ...S.parts.twists].find(x => x.id === id)
+  const part = (id, kind, where, more = {}) => {
+    const { slot, name, does, drawback, cost = { price: 0, speed: 0 }, draw } = find(id)
+    return { at: slot ?? kind, kind, id, name: name.replace('{gun}', 'machine gun'), where, does, drawback, cost, draw: draw ?? 'cannon', ...more }
+  }
+  const whole = () => ({
+    ...card('a'),
+    build: {
+      noun: 'breakthrough tank',
+      pitch: 'A Soviet breakthrough tank with a cannon and a rear machine gun. One big shell, then a long reload.',
+      parts: [
+        part('heavy-shell', 'action', 'Main gun', { family: 'cannon', fire: 'single' }), part('shell-catcher', 'fitting', 'Roof'), part('side-skirts', 'fitting', 'Sides'),
+        part('rear-turret', 'gun', 'Rear', { family: 'machine-gun' }), part('flywheel', 'fitting', 'Running gear'),
+      ],
+      guns: 2,
+      links: [{ from: 'drive', to: 'action', text: 'The flywheel gets you there before they turn around.' }],
+      fight: [{ step: 'in', text: 'Get close on the flywheel.' }, { step: 'strike', text: 'Make the one shot count.' }, { step: 'out', text: 'Leave before they reload.' }],
+      choice: [part('decoy-sled', 'fitting', 'Rear'), part('blast-bricks', 'fitting', 'Sides')],
+      holes: ['It cannot hit anything in the air.'],
+      cost: { price: 35, speed: 15 },
+      cost_steps: 1,
+      power: 2,
+    },
+  })
+  const asked = { parts: 4 }
+  const found = (change, workshop) => {
+    const c = whole()
+    change(c.build, c)
+    return checkCard(c, data, { workshop })
+  }
+  const breaks = (code, change, workshop) => {
+    const ps = found(change, workshop)
+    assert.ok(ps.some(p => p.code === code), `expected ${code}, got:\n${fmt(ps)}`)
+  }
+  const swap = (b, i, p) => { b.parts[i] = p; b.cost = { price: b.parts.reduce((n, x) => n + x.cost.price, 0), speed: b.parts.reduce((n, x) => n + x.cost.speed, 0) } }
+
+  test('the unit passes, with and without its request, and so does a card without parts', () => {
+    assert.deepEqual(found(() => {}), [])
+    assert.deepEqual(found(() => {}, asked), [])
+    assert.deepEqual(checkCard(card('a'), data), [])
+    assert.deepEqual(validateCards([whole()], data).problems, [[]])
+  })
+  test('W3: each place once, a part of that place, and the number that was asked for', () => {
+    breaks('W3', b => { b.parts[2].at = 'roof' })
+    breaks('W3', b => { b.parts[2].id = 'no-such-part' })
+    breaks('W3', b => { b.choice[1] = b.parts[2] })
+    breaks('W3', () => {}, { parts: 6, guns: 1 })
+    breaks('W3', (b, c) => { delete c.build }, asked)
+    breaks('CS', b => { b.parts[2].at = 'trunk' })
+  })
+  test('W4: the guns, who fires them, and the count of all weapons', () => {
+    breaks('W4', b => { b.guns = 1 })
+    breaks('W4', b => { b.parts[1].hand = true })
+    breaks('W4', () => {}, { parts: 4, guns: 0 })
+    breaks('W4', () => {}, { parts: 4, self: 0 })
+    breaks('W4', b => { swap(b, 3, part('decoy-sled', 'fitting', 'Rear')) }, asked)
+  })
+  test('W5: a pair is two pieces of the unit', () => {
+    breaks('W5', b => { b.links[0].from = 'front' })
+    breaks('W5', b => { b.links[0].from = 'action' })
+  })
+  test('W6: no rule-breaker at spice 1 unless it was picked, and always one at spice 5', () => {
+    const add = b => { b.parts.push(part('walking-turret', 'twist', 'Breaks a rule', { draw: 'walking-turret' })); Object.assign(b, { cost: { price: 55, speed: 15 }, cost_steps: 2, power: 3 }) }
+    breaks('W6', add, asked)
+    assert.deepEqual(found(add, { ...asked, keep: { twist: { id: 'walking-turret' } } }), [])
+    assert.deepEqual(found(add), [], 'without the request nobody knows who chose it')
+    breaks('W6', (b, c) => { c.spice = 5 }, asked)
+  })
+  test('W7: the texts and costs are the data\'s, and the sum is right', () => {
+    breaks('W7', b => { b.parts[1].drawback = 'It has no drawback at all.' })
+    breaks('W7', b => { b.parts[1].cost = { price: 0, speed: 0 } })
+    breaks('W7', b => { b.cost.price = 30 })
+    breaks('W7', b => { b.parts[3].hand = true })
+    const { does, drawback } = find('rear-turret').hand
+    assert.deepEqual(found(b => { Object.assign(b.parts[3], { hand: true, does, drawback }) }, { parts: 4, self: 0 }), [])
+  })
+  test('W8: the cost bands and the power hint', () => {
+    breaks('W8', b => { b.cost_steps = 0 })
+    breaks('W8', b => { b.power = 3 })
+  })
+  test('W10: a part suits the class, the body and the main weapon, and the place has its own name', () => {
+    breaks('W10', b => { swap(b, 1, part('crest-helmet', 'fitting', 'Roof')) })
+    breaks('W10', (b, c) => { b.parts[0].id = S.parts.actions.find(a => !a.families.includes('cannon')).id })
+    breaks('W10', b => { b.parts[3].family = 'laser' })
+    breaks('W10', b => { b.parts[4].where = 'Boots' })
+  })
+  test('W12: no text names a real thing', () => {
+    breaks('W12', b => { b.fight[0].text = 'Roll in like a Mammoth Tank.' })
+  })
+})

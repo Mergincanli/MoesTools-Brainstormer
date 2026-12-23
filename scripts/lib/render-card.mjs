@@ -1,7 +1,8 @@
 // Renders a finished card (schemas/concept-card.schema.json) as plain text that reads as Markdown: the readable card
 // of `npm run roll` and the cards of docs/cards.md. It shows what the card holds, with the word lists' labels for its
 // ids, and for each extra ability what it does: its variant's summary from the patterns, when that summary passes the
-// text check (the card schema has an effect text for the signature only). No rule codes.
+// text check (the card schema has an effect text for the signature only). A card with parts from the workshop (`build`)
+// also shows those, what they cost, and how they play together. No rule codes.
 import { indexOf } from '../../src/core/data.ts'
 import { summaryFor } from '../../src/core/fit.ts'
 import { realNameInLine } from '../../src/core/names.ts'
@@ -47,6 +48,28 @@ function weaponLine(L, w, seatWord = true) {
   return line.join('; ')
 }
 
+/** What a part costs: on the unit's price and of its speed. */
+const costOf = c => [c.price ? `+${c.price}% price` : null, c.speed ? `${c.speed}% slower` : null].filter(Boolean).join(', ') || 'free'
+
+const low = s => s.charAt(0).toLowerCase() + s.slice(1)
+
+function partLine(p) {
+  const fires = p.kind === 'gun' ? (p.hand ? ' (you fire it)' : ' (fires by itself)') : ''
+  return `- ${p.where}: **${p.name}**${fires}. ${p.does} In a fight: ${low(p.drawback)}${p.kind === 'action' ? '' : ` Costs: ${costOf(p.cost)}.`}`
+}
+
+/** The parts the workshop fitted on the card. */
+function buildLines(b, h) {
+  const section = (title, lines) => (lines.length ? [`${h}# ${title}`, '', ...lines, ''] : [])
+  return [
+    ...section('Parts', [...b.parts.map(partLine), ...(b.parts.length ? [`- All parts together: ${costOf(b.cost)}.`] : [])]),
+    ...section('How the parts work together', b.links.map(l => `- ${l.text}`)),
+    ...section('One fight', b.fight.map((f, i) => `${i + 1}. ${f.text}`)),
+    ...section('At the first rank, choose one', b.choice.map(partLine)),
+    ...section('What it cannot do', b.holes.map(x => `- ${x}`)),
+  ]
+}
+
 /** The card as readable lines (Markdown); `level` is the heading level of its name. */
 export function renderCard(card, data, { level = 2 } = {}) {
   const L = labeller(data)
@@ -54,7 +77,8 @@ export function renderCard(card, data, { level = 2 } = {}) {
   const t = card.text
   const out = []
   const h = '#'.repeat(level)
-  out.push(`${h} ${t.name}`, '', `*${t.pitch}*`, '')
+  const build = card.build
+  out.push(`${h} ${t.name}`, '', ...(build ? [build.pitch, ''] : []), `*${t.pitch}*`, '')
   const roles = [L.label('roles', p.roles.primary), ...p.roles.secondary.map(r => `${L.label('roles', r)} (also)`)]
   out.push(`${L.label('classes', p.class)} · ${L.label('tiers', p.tier)} · ${L.label('faction-flavours', p.flavour)} · role: ${roles.join(', ')} · spice ${card.spice} · seed \`${card.seed}\``, '')
   out.push(`${h}# Body`, '')
@@ -74,7 +98,9 @@ export function renderCard(card, data, { level = 2 } = {}) {
   for (const m of p.modes ?? []) {
     out.push(`- Second form: ${L.label('classes', m.class)} on ${L.label('mobility', m.mobility.base)}, ${L.label('speed-bands', m.mobility.speed)} speed; weapon: ${m.armament?.length ? weaponLine(L, m.armament[0], false) : 'none'}`)
   }
-  out.push('', `${h}# Abilities`, '')
+  out.push('')
+  if (build) out.push(...buildLines(build, h))
+  out.push(`${h}# Abilities`, '')
   const keyOf = name => t.how_it_plays.controls.find(c => c.action === name)
   const abilities = [p.signature, ...p.abilities]
   const ix = indexOf(data)
@@ -112,7 +138,9 @@ export function renderCard(card, data, { level = 2 } = {}) {
   out.push('', `${h}# Balance hints`, '')
   const b = card.balance
   const flags = b.flags.length ? `; warnings: ${list(b.flags.map(f => L.label('balance-flags', f)))}` : ''
-  out.push(`Cost ${L.label('cost-bands', b.cost_band)}, power ${b.power} of 10, complexity ${b.complexity} of 10, ${b.keys} key${b.keys === 1 ? '' : 's'}${flags}.`, '')
+  const bands = data.vocab['cost-bands'].terms.map(x => x.id)
+  const cost = build ? bands[Math.min(bands.length - 1, bands.indexOf(b.cost_band) + build.cost_steps)] : b.cost_band
+  out.push(`Cost ${L.label('cost-bands', cost)}, power ${build ? build.power : b.power} of 10, complexity ${b.complexity} of 10, ${b.keys} key${b.keys === 1 ? '' : 's'}${flags}.${build ? ` Without its parts: cost ${L.label('cost-bands', b.cost_band)}, power ${b.power}.` : ''}`, '')
   out.push(`${h}# Counterplay`, '', ...card.matchups.counterplay.map(x => `- ${x}`), '')
   out.push(`${h}# Inspiration`, '', `- Patterns: ${list(card.inspiration.patterns.map(x => `\`${x}\``))}`, `- Source units: ${list(card.inspiration.source_units.map(x => `\`${x}\``))}`, '')
   return out.join('\n')

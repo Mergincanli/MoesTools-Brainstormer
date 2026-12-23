@@ -13,10 +13,11 @@ import { matchLink, parseLink } from './links.ts'
 import { matchupsOf } from './matchups.ts'
 import { blockFor } from './patterns.ts'
 import { inspirationOf, textOf, type CardText } from './text.ts'
+import type { Build } from './workshop.ts'
 import type { AbilityDraft, ConditionalDraft, Draft, DraftParts, Inputs, LockValues, ModeDraft, RollRequest, TraceEntry, WeaponDraft } from './types.ts'
 
 /** The generator's version (generator.version on every card): one constant, raised when the code changes a card. */
-export const GENERATOR_VERSION = '0.1.0'
+export const GENERATOR_VERSION = '0.2.0'
 /** The card schema's version the cards follow (schemas/concept-card.schema.json). */
 export const CARD_SCHEMA_VERSION = '1.0.0'
 
@@ -39,10 +40,12 @@ export interface Card {
   inspiration: { patterns: string[]; source_units: string[] }
   balance: { cost_band: string; power: number; complexity: number; keys: number; flags: string[] }
   created_at?: string
+  /** The parts the workshop fitted on it (withBuild in workshop.ts). */
+  build?: Build
 }
 
 /** A plain-data copy with the keys sorted (for the reproduction key). */
-function canonical(x: unknown): unknown {
+export function canonical(x: unknown): unknown {
   if (Array.isArray(x)) return x.map(canonical)
   if (x && typeof x === 'object') return Object.fromEntries(Object.keys(x).sort().filter(k => (x as Record<string, unknown>)[k] !== undefined).map(k => [k, canonical((x as Record<string, unknown>)[k])]))
   return x

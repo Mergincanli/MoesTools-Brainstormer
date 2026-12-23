@@ -448,6 +448,53 @@ One generated unit concept (Phase 2). Example: [docs/examples/concept-card.examp
 | `balance.complexity` | integer (1-10) | yes |  |  |
 | `balance.keys` | integer (0-) | yes |  | Buttons the card uses, counted against the tier budget. |
 | `balance.flags` | list of terms | yes | `balance-flags` | Terms from *Balance flags*. |
+| `build` | group |  |  | Optional. The parts the workshop fitted on the card (rule sheet, section 19). A card without it is a valid card. An extra gun shoots by itself or along with the fire button, so it is not in armament and takes no key. |
+| `build.noun` | text | yes |  | What the unit is, such as "siege tank". |
+| `build.pitch` | text | yes |  | The unit in two sentences, with its extra guns. |
+| `build.parts[]` | list of groups (max 10) | yes |  | The parts, one for each place. action: how the main weapon fires. twist: the rule-breaker. |
+| `build.parts[].at` | one of `action`, `coax`, `roof`, `front`, `sides`, `rear`, `drive`, `inside`, `inside2`, `twist` | yes |  | The place. |
+| `build.parts[].kind` | one of `action`, `gun`, `fitting`, `twist` | yes |  |  |
+| `build.parts[].id` | text | yes |  |  |
+| `build.parts[].name` | text | yes |  |  |
+| `build.parts[].where` | text | yes |  | The place's name on this class and body, such as "Helmet". |
+| `build.parts[].family` | term |  | `weapon-families` | The weapon family, for a gun and for the main weapon. |
+| `build.parts[].hand` |  |  |  | For a gun: the player fires it, with the fire button. Left out, it shoots by itself. |
+| `build.parts[].does` | text | yes |  |  |
+| `build.parts[].drawback` | text | yes |  | What it costs the player in a fight. |
+| `build.parts[].cost` | group | yes |  | What a part costs outside a fight, in per cent. price: added to the unit's price. speed: taken off its speed. |
+| `build.parts[].cost.price` | integer (0-) | yes |  |  |
+| `build.parts[].cost.speed` | integer (0-100) | yes |  |  |
+| `build.parts[].draw` | text | yes |  | The picture that stands for it. |
+| `build.parts[].fire` | text |  |  | For action: how it shoots on the test range. |
+| `build.guns` | integer (0-) | yes |  | Every weapon on the unit, a pair counted as two. |
+| `build.links[]` | list of groups (max 4) | yes |  | How two parts help each other, one sentence each. |
+| `build.links[].from` | text | yes |  |  |
+| `build.links[].to` | text | yes |  |  |
+| `build.links[].text` | text | yes |  |  |
+| `build.fight[]` | list of groups (min 3, max 4) | yes |  | One fight in three or four steps. |
+| `build.fight[].step` | one of `in`, `strike`, `turn`, `out` | yes |  |  |
+| `build.fight[].text` | text | yes |  |  |
+| `build.choice[]` | list of groups (max 2) | yes |  | Two parts to choose from at the first rank. |
+| `build.choice[].at` | one of `action`, `coax`, `roof`, `front`, `sides`, `rear`, `drive`, `inside`, `inside2`, `twist` | yes |  | The place. |
+| `build.choice[].kind` | one of `action`, `gun`, `fitting`, `twist` | yes |  |  |
+| `build.choice[].id` | text | yes |  |  |
+| `build.choice[].name` | text | yes |  |  |
+| `build.choice[].where` | text | yes |  | The place's name on this class and body, such as "Helmet". |
+| `build.choice[].family` | term |  | `weapon-families` | The weapon family, for a gun and for the main weapon. |
+| `build.choice[].hand` |  |  |  | For a gun: the player fires it, with the fire button. Left out, it shoots by itself. |
+| `build.choice[].does` | text | yes |  |  |
+| `build.choice[].drawback` | text | yes |  | What it costs the player in a fight. |
+| `build.choice[].cost` | group | yes |  | What a part costs outside a fight, in per cent. price: added to the unit's price. speed: taken off its speed. |
+| `build.choice[].cost.price` | integer (0-) | yes |  |  |
+| `build.choice[].cost.speed` | integer (0-100) | yes |  |  |
+| `build.choice[].draw` | text | yes |  | The picture that stands for it. |
+| `build.choice[].fire` | text |  |  | For action: how it shoots on the test range. |
+| `build.holes` | list of texts (max 3) | yes |  | What the unit cannot do. |
+| `build.cost` | group | yes |  | What all the parts cost together. |
+| `build.cost.price` | integer (0-) | yes |  |  |
+| `build.cost.speed` | integer (0-100) | yes |  |  |
+| `build.cost_steps` | integer (0-2) | yes |  | How many cost bands the parts add to balance.cost_band. |
+| `build.power` | integer (1-10) | yes |  | The power hint of the whole unit, parts included. balance.power stays the hint of the card without them. |
 | `created_at` | text |  |  | Not part of the reproduction key. |
 
 ## Board
