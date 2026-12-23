@@ -468,6 +468,7 @@ Texts:
 - **Real names stand in one bracket at the end of a line (T-b, T-c).** The bracket is left out on a card, and the rest of the line must stand on its own. Of the 2,719 lines a card can show, 215 name a real thing: 115 pass without their bracket, and 100 give way to the next line of their list. All of those 100 are counterplay or player-translation lines. No matchup reason is a neutral sentence for this cause any more (before: 8 in 100). The counts in the notes above are from before this round.
 - **Notes about our sources (T-c).** "Reasoned:" at the start of a line and a bracket that starts with "reasoned" say how sure we are of a fact. They stay in the data, and a card leaves them out.
 - **The unit words of T-c** stay in `unit_words` also when no line uses one at the moment.
+- **The pitch leaves out "No key:"** (23 December 2026). Three summaries start with it, and behind the pitch's own colon it read badly ("A large Soviet vehicle: No key: the minion ..."). The pitch starts with the next word. The signature's effect keeps the note, because there it tells the player something.
 
 Locks:
 

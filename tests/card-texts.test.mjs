@@ -128,4 +128,18 @@ describe('the pitch is cut where it still reads', () => {
     assert.equal(cut('A vehicle: Its little helpers fly around it and then expire after a short'), 'A vehicle: Its little helpers fly around it and then expire')
     for (const c of cards) assert.doesNotMatch(c.text.pitch, /(?:[\s,;:([]|\s(?:a|an|the|of|to|from|with|and|or|as|at|in|on|by|after))$/i, c.text.pitch)
   })
+  it('the pitch leaves out "No key:", and the effect keeps it', () => {
+    let seen = 0
+    for (const p of data.patterns) for (const v of p.generator ? p.variants : []) {
+      if (!/^No key:/.test(v.summary)) continue
+      for (let i = 0; i < 12; i++) {
+        const r = roll(data, { seed: `no-key-${i}`, spice: 3, tier: 't3', locks: { signature: { pattern: p.id, variant: v.id, kind: 'passive', cooldown: null } } })
+        if (!r.ok || !/^No key:/.test(r.card.text.signature.effect)) continue
+        assert.doesNotMatch(r.card.text.pitch, /No key/, r.card.text.pitch)
+        assert.match(r.card.text.pitch, /^[^:]+: [A-Z]/, r.card.text.pitch)
+        seen++
+      }
+    }
+    assert.ok(seen > 0)
+  })
 })
