@@ -12,3 +12,15 @@ Collected while the jobs of the fill came in. Each line names the unit, the fiel
 - **Reaper and Hellion, delivery and body:** a flame that hits along a line (splash, pierce or both), and the body plan of a closed buggy.
 - **Ghost, armament/0/family:** small arms (coded) or sniper.
 - **Raven, roles/primary:** scout (coded) or area denial.
+- **Medivac, roles/primary:** support (coded, from the only button) or transport.
+- **Banshee, roles:** assault by the steps, which looks wrong for a cloaked attack flier; raider second, through a speed research. Its rockets: explosive (coded) or armour-piercing.
+- **Viking:** the gatling's family (machine gun or autocannon) and the size of the walker form.
+- **Thor, armament/0/family:** cannon (coded) or plasma.
+- **Battlecruiser, Thor, Siege Tank, `immune:pull-target`:** holds only against one of the two pulls; check it against the Phoenix's and the Viper's entries.
+- **Cyclone:** Lock On has no pattern yet (`tether-to-target`, proposed).
+
+## StarCraft II, Zerg
+
+- **Infestor, roles/primary:** anti-infantry only because Fungal Growth has no pattern yet; disabler when `snare-in-area` is registered under control.
+- **Overlord, roles/primary:** logistics is the closest fit, with a fit note.
+- **Queen, roles:** assault, then support and engineer, which pushes anti-air out.

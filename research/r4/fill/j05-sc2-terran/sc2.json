@@ -1,0 +1,612 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.terran.cyclone",
+      "game": "sc2",
+      "introduced_in": "sc2-legacy-of-the-void",
+      "faction": "terran",
+      "name": "Cyclone",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Factory",
+        "basis": "Built at the Factory once it has a Tech Lab add-on. An add-on is no tier step, so the Factory's own t2 stands."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 450,
+        "basis": "Minerals plus three times gas, at the 5.0.11 price that 5.0.14 brought back: cheaper than a Siege Tank, though only just under the line where the medium band starts."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "Runs on treads, with the default tank handling. The speed is the 5.0.11 one that 5.0.14 restored: about half again as fast as the Marine and the Siege Tank, a hair over the edge of fast before rounding. The wiki's unit box still shows the slower 5.0.12 figure and the engine upgrade that went with it."
+      },
+      "body": {
+        "plan": "launcher-rack",
+        "size": "large",
+        "notes": "A tracked chassis built around twin missile pods, with a single pilot and no passenger space. It takes as much room in a transport as a Siege Tank, so it is sized like a tank."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["flat-pool"],
+        "notes": "Armored and Mechanical, not Massive: step 2 of the armour-class order gives medium. It has only the slightest flat armour, too little for the damage-reduction model."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than a Marine. It has no detection of its own."
+      },
+      "armament": [
+        {
+          "name": "Typhoon Missile Pods",
+          "slot": "primary",
+          "family": "guided-missiles",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "lock-on",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "summary": "Twin pods that send missiles at one target at a time, on the ground or in the air, about as far as a Marine's rifle reaches. No splash and no bonus against any kind of unit. Lock On, a separate button, is what keeps them firing on the move."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The lore gives it one pilot; early versions were robots."
+      },
+      "abilities": [
+        {
+          "name": "Lock On",
+          "kind": "active",
+          "cooldown": "spam",
+          "source": "innate",
+          "summary": "Ties the missile pods to one enemy unit, flier or building. They keep hitting it by themselves while the Cyclone drives anywhere, for a fairly long stretch, until the time runs out or the target gets past the leash (about twice the reach needed to start the lock) or out of sight, cloaked included. The locked hits go straight through armour. Only a brief wait follows. It can be left on autocast, which favours fliers that threaten the Cyclone and skips buildings. The Mag-Field Accelerator research at the Tech Lab makes the lock hit about half again as hard.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "delivery:lock-on",
+          "why": "Once locked, it keeps damaging its target while driving away from it or past it, and armour does not soften the locked hits."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "The same pods and lock reach fliers as well as ground units, so one purchase answers both."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "Quick for an armoured unit, about half again a Marine's pace, so it can lock on and kite."
+        },
+        {
+          "ref": "cost:low",
+          "why": "A fairly cheap Factory unit that can harass early or defend."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:guided-missiles",
+          "why": "The pods take one target at a time, so a swarm of Marines or Zerglings overwhelms it."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Its Armored hull takes bonus damage from anti-armour units such as Immortals."
+        },
+        {
+          "ref": "range:medium",
+          "why": "It has to close to ordinary gun distance to start a lock, so a sieged tank line hits it first."
+        },
+        {
+          "ref": "sight:medium",
+          "why": "The lock drops when the target leaves its sight or the leash, so cliffs, cloak or a quick escape end it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Massed Marines or Zerglings come faster than its single-target pods can thin them."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Immortals and other armour killers can take it down."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Siege Tank lines shell it before it gets close enough to lock."
+        },
+        {
+          "ref": "mobility-trait:teleport",
+          "why": "Blinking Stalkers are a known answer: they jump in to pick it off, or out past the leash."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "Lock On goes for threatening fliers first and follows them while driving, which helps a ground army against Mutalisks and Banshees."
+        },
+        {
+          "ref": "armour-class:>=heavy",
+          "why": "It pours damage into one big target while staying mobile and ignores its armour; hit-and-run Cyclones trouble Ultralisks."
+        },
+        {
+          "ref": "speed:<=slow",
+          "why": "A slow enemy cannot get back out of the leash, so kiting it costs the Cyclone little."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "A splash partner clears the swarms that its one-target pods cannot."
+        },
+        {
+          "ref": "weapon-trait:slow",
+          "why": "A slowed target cannot outrun the Lock On leash."
+        }
+      ],
+      "memorable": "Locks its missiles onto one enemy and keeps shooting it while driving wherever it likes.",
+      "as_player": "You drive a tracked missile carrier and aim its pods freely. Tap Lock On to chain them to one target, then drive while they fire, staying inside the leash and keeping it in view. Great at picking at fliers and big targets; run from swarms.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Cyclone",
+          "title": "Cyclone, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void; the unit box holds the restored 5.0.11 values except for speed, which is still the 5.0.12 one",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility/base",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24162754/starcraft-ii-5-0-14-patch-notes",
+          "title": "StarCraft II 5.0.14 Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.14",
+          "supports": ["cost_band", "tier", "mobility/speed", "armour", "abilities/0"],
+          "note": "Puts the whole Cyclone back to its 5.0.11 form, undoing the 5.0.12 rework."
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes",
+          "title": "StarCraft II 5.0.12 Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.12",
+          "supports": ["cost_band", "tier", "mobility/speed", "armament/0/can_target", "abilities/0"],
+          "note": "Cited for the old values it names as it changes them, which 5.0.14 restored."
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes",
+          "title": "StarCraft II 5.0.11 Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.11",
+          "supports": ["abilities/0", "counters"],
+          "note": "Lock On's air priority and autocast, and the last change to the Mag-Field Accelerator."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Typhoon_blaster",
+          "title": "Typhoon blaster, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["armament/0/family", "armament/0/delivery"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested), so step 1 gives nothing and step 5 gives assault. The wiki's role line, harassment, is the wiki's own wording."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The wiki's unit box still gives the 5.0.12 speed. Blizzard's 5.0.12 notes name the faster old speed, 5.0.14 restores 5.0.11, and the 4.7.1 notes (https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes) and https://starcraft.fandom.com/wiki/Cyclone/Development show when it was set. The ratio to the Marine rounds down onto the edge of medium; unrounded it would be fast, which would let the raider role in.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Guided missiles rests on the sources saying a lock-on system lets the pods fire (the wiki's Typhoon blaster page); no page says in so many words that the missiles steer. If that does not count, they are rockets."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The unit box marks ground and air. Buildings rest on the 5.0.12 notes, which mention the normal attack on them, and on the 4.7.1 notes (https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes), which let Lock On take them."
+        },
+        {
+          "path": "body/size",
+          "note": "No size example names this kind of vehicle. Large rests on its transport room equalling the Siege Tank's (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)); as a light assault car it would be medium."
+        },
+        {
+          "path": "counters",
+          "note": "Banshees come from the wiki's Banshee page (https://starcraft.fandom.com/wiki/AH/G-24_Banshee) and Ultralisks from its Ultralisk page (https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II)). The slow-enemy entry is reasoned from the leash."
+        },
+        {
+          "path": "combos",
+          "note": "Both entries are reasoned: a splash escort for the swarm weakness the wiki names, and a slow to hold targets inside the leash."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a05",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "none",
+          "wanted": "tether-to-target",
+          "note": "Lock On binds the unit's own weapons to one target and fires them by themselves while it moves, until a timer runs out or the target breaks a leash or sight. No registry pattern covers it."
+        },
+        {
+          "path": "roles",
+          "used": "assault",
+          "wanted": "raider",
+          "note": "It plays as a hit-and-run unit, but its speed lands in medium after rounding and raider needs fast."
+        }
+      ]
+    },
+    {
+      "id": "sc2.terran.thor",
+      "game": "sc2",
+      "faction": "terran",
+      "name": "Thor",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-air"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Factory with tech lab and Armory (Thor)",
+        "basis": "Built at a Factory with a Tech Lab once an Armory stands; the tier map gives the Thor its own t3 gate."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 900,
+        "basis": "Minerals plus three times gas: far above the Siege Tank's price, inside the high band and short of very high."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "slow",
+        "speed_raw": 0.83,
+        "notes": "Walks on two legs, a little slower than the Marine and the Siege Tank."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "huge",
+        "notes": "A giant two-legged siege walker with guns on its arms and a pilot's cockpit. It is Massive and needs a whole Medivac to itself, twice the room a Siege Tank takes."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["flat-pool"],
+        "notes": "Armored, Mechanical and Massive. Step 2 gives heavy for a Massive unit; check A raises it to super-heavy because it is huge and t3. It has only the slightest flat armour, too little for the damage-reduction model."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than a Marine, just as far as its longest guns reach. It has no detection of its own."
+      },
+      "armament": [
+        {
+          "name": "Thor's Hammer",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Four guns, two on each arm, that pound one ground target at a time with paired heavy hits. No splash and no bonus damage, reaching somewhat further than a Marine's rifle. They cannot fire at fliers."
+        },
+        {
+          "name": "Javelin Missile Launchers",
+          "slot": "secondary",
+          "family": "rockets",
+          "damage": "explosive",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["splash", "anti-air"],
+          "summary": "The anti-air it starts with: volleys of small fragmentation missiles that burst over a small area and hit light fliers extra hard, about twice as far as a Marine's rifle reaches. Nothing on the ground can be hit."
+        },
+        {
+          "name": "250mm Punisher Cannons",
+          "slot": "alternate",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air"],
+          "condition": "After switching to High Impact Payload; they take the place of the Javelin launchers.",
+          "patterns": ["switch-weapon-mode"],
+          "summary": "Single heavy shells into one flier, with extra damage against Massive ones such as capital ships. They fire more than twice as often as the missile volleys and reach a little further."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The lore gives it one pilot. Which guns fire is settled by the target."
+      },
+      "abilities": [
+        {
+          "name": "High Impact Payload / Explosive Payload",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "Swaps the anti-air between the Javelin missiles and the Punisher cannons. The change takes a couple of seconds; the Smart Servos research (Tech Lab, with an Armory standing) makes it quicker. Left to pick for itself, the Thor shoots fliers before ground targets.",
+          "patterns": ["switch-weapon-mode"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "One of the toughest machines the Terrans field, able to live through a single nuclear strike."
+        },
+        {
+          "ref": "pattern:switch-weapon-mode",
+          "why": "Picks its anti-air for the threat: bursts for swarms of light fliers or heavy shells for big ships."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Javelin volleys burst across bunched light fliers such as Mutalisks."
+        },
+        {
+          "ref": "immune:build-cover",
+          "why": "Being Massive, it smashes a Force Field just by walking into it."
+        },
+        {
+          "ref": "immune:pull-target",
+          "why": "The Phoenix's Graviton Beam cannot lift it, because it is Massive. The Viper's Abduct, a pull as well, still works on it."
+        },
+        {
+          "ref": "size:huge",
+          "why": "Being Massive, it is not slowed by the Marauder's shells."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:cannon",
+          "why": "The arm guns hit one ground target at a time, so massed Marines, Zerglings or Zealots swamp it."
+        },
+        {
+          "ref": "range:medium",
+          "why": "Its ground guns reach far less than a sieged tank's, so it has to walk into fire to use them."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "Faster or longer-reaching enemies choose when to fight it."
+        },
+        {
+          "ref": "size:huge",
+          "why": "Its bulk can't pass narrow gaps and files up ramps one at a time."
+        },
+        {
+          "ref": "cost:high",
+          "why": "Expensive and supply-hungry, so each one lost hurts."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Marauders, Immortals and Void Rays do bonus damage to its Armored hull."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Massed light infantry overwhelm guns that hit one at a time."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "The Infestor's Neural Parasite takes it over for a while and turns it on its own army."
+        },
+        {
+          "ref": "pattern:pull-target",
+          "why": "The Viper's Abduct drags it out of its own lines."
+        },
+        {
+          "ref": "range:long",
+          "why": "Enemies that outreach its ground guns can wear it down before it closes in."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Quick enemies pick when to strike and slip away before the slow walker can follow."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "Javelin bursts tear up light fliers like Mutalisks, and the Punisher cannons bring down Brood Lords, Carriers and Tempests."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Tough enough to push through an artillery barrage, and Siege Tanks lose to it."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It spearheads pushes through fortified positions and into enemy bases."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Hellions clear the light infantry its arm guns cannot keep up with."
+        },
+        {
+          "ref": "weapon:repair-tool",
+          "why": "SCVs repairing it keep this costly walker alive through a push."
+        },
+        {
+          "ref": "role:transport",
+          "why": "A Medivac can carry it, so the slow walker can strike where the enemy does not expect it."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Vikings kill the armoured fliers while the Thor thins the light ones."
+        },
+        {
+          "ref": "unit:sc2.terran.viking",
+          "why": "With Vikings it makes an air defence that is very hard to break."
+        }
+      ],
+      "memorable": "A walking fortress that swaps between splash missiles for swarms and heavy shells for capital ships.",
+      "as_player": "You stomp around as a huge, slow walker, turning your whole body to aim paired arm guns at the ground. Keep the missiles up for swarms, switch to the big cannons for capital ships, and let teammates hold infantry off you.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Thor",
+          "title": "Thor, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void versus values",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Thor/Development",
+          "title": "Thor/Development, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["armament/1", "armament/2", "abilities/0"],
+          "note": "Patch history of the two anti-air modes, the switch time and Smart Servos."
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes",
+          "title": "StarCraft II 4.7.1 Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "4.7.1",
+          "supports": ["armament/1/traits", "armament/2/traits"],
+          "note": "Names the Explosive Payload splash and gives the Punisher cannons their bonus against Massive."
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5740272/game-guide-terran-unit-combos",
+          "title": "Game Guide: Terran Unit Combos, Blizzard",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era",
+          "supports": ["combos"],
+          "note": "Cited only for escorts and repair, which still hold."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Massive",
+          "title": "Massive, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["body/size", "strengths"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested), so step 1 gives nothing and step 5 gives assault."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "The rule that a splash weapon or a bonus against Light gives anti-infantry would reach the Javelin missiles, but they hit only fliers and the wiki says the Thor cannot handle massed ground troops, so the role's description was judged not to fit."
+        },
+        {
+          "path": "body/size",
+          "note": "Huge takes it as a giant mech in the Massive class that fills twice the transport room of a Siege Tank (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)). The unit box calls it an assault mech and gives it a footprint no wider than that tank's, which would make it large, and then heavy."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The wiki calls Thor's Hammer a particle accelerator (https://starcraft.fandom.com/wiki/Thor%27s_Hammer_particle_beam), which is not official text; coded cannon, as heavy discrete shots. Plasma is the other reading."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No page read says how the shot travels, so the cannon default stands."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "Neither the unit page nor the wiki's Javelin page (https://starcraft.fandom.com/wiki/Javelin_missile) says these missiles steer or lock, so they are rockets."
+        },
+        {
+          "path": "armament/2/damage",
+          "note": "Armour-piercing rests on the wiki's Punisher page (https://starcraft.fandom.com/wiki/Punisher_cannon), which has depleted uranium cores punching through heavily armoured aircraft."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The boxes for both payloads on the wiki's Thor page label the figure a cooldown, but Thor/Development gives the same figure as the time the change takes. Read as switch time, so there is no band; as a cooldown it would be spam.",
+          "sources_disagree": true
+        },
+        {
+          "path": "strengths",
+          "note": "The Force Field effect is also on the wiki's Sentry page (https://starcraft.fandom.com/wiki/Sentry) and the missing slow on its Marauder page (https://starcraft.fandom.com/wiki/Marauder). The pull-target immunity rests on the Massive page, which lists Graviton Beam among the abilities that fail on Massive units; it does not cover Abduct, which shares that pattern."
+        },
+        {
+          "path": "countered_by",
+          "note": "The Thor page names range and mobility as counters but no units for them, so how each one works is reasoned from its short-reaching ground guns and its slow pace."
+        },
+        {
+          "path": "counters",
+          "note": "That Siege Tanks lose to the Thor comes from the wiki's Siege tank page (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)), which lists the Thor among the units they are weak against."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a05",
+      "fit_notes": [
+        {
+          "path": "strengths",
+          "used": "size:huge",
+          "wanted": "an immune link that can name a weapon trait such as slow",
+          "note": "Massive units ignore the Marauder's slow, and the immune link takes only damage types, patterns and mobility traits."
+        }
+      ]
+    }
+  ]
+}

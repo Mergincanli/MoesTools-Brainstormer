@@ -1,0 +1,345 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.terran.battlecruiser",
+      "game": "sc2",
+      "faction": "terran",
+      "name": "Battlecruiser",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-air"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Fusion Core",
+        "basis": "The Starport builds it, needing an attached Tech Lab and also a Fusion Core, the gate the registry puts at t3. The Tech Lab is not a tier step."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1300,
+        "basis": "Minerals plus three times gas from the StarCraft Wiki's versus price lines; far above twice the Siege Tank anchor, so very high. The Weapon Refit research that unlocks the Yamato Cannon is paid separately and left out."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": ["teleport"],
+        "speed": "slow",
+        "speed_raw": 0.83,
+        "notes": "A little slower than the Marine and the Siege Tank, and among the slowest fliers of the game: it keeps pace with the Carrier and is clearly slower than the Viking, Medivac or Raven. It also gathers speed slowly. It hovers, can stop in place and fires while it moves, so strafe stays the default handling; the slow start never changes it. Tactical Jump (abilities/0) is its way across the map."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "huge",
+        "notes": "A capital warship that hovers without wings or rotors, so rotorcraft (a VTOL airframe) is only the nearest plan (see fit_notes). It carries the Massive attribute, the highest size class of the game, and is far bigger than a Siege Tank, so huge."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["damage-reduction"],
+        "notes": "Check A of the armour-class order decided: huge and t3 (its attributes alone, Armored, Mechanical and Massive, would give heavy at step 2). Its flat armour takes about half off each hit of a stock Marine's rifle. It has no shields or energy, and its health does not come back on its own, though Terran workers can repair it. Armory plating research, shared by all Terran vehicles and ships, adds further armour."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Its sight figure is about a third longer than the Marine's, which stays within medium. It is not a detector."
+      },
+      "armament": [
+        {
+          "name": "ATS and ATA laser batteries",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "summary": "Rapid, light laser hits from two batteries on one attack order, one against ground targets and one against aircraft, reaching a little further than the Marine's rifle. Each hit against air does noticeably less than one against the ground. It keeps firing while it moves (since patch 4.7.1). Small hits lose much to thick armour. Armory weapon research raises the damage."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "In the fiction a large warship run by many people, which changes nothing here. No player seats in the source. Both batteries are picked by target type rather than aimed apart, so the proposal is solo. No passengers."
+      },
+      "abilities": [
+        {
+          "name": "Tactical Jump",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Warps the ship to a chosen spot anywhere on the map. Before it leaves it is stunned for a brief moment in which it can still be damaged and cannot call the jump off (since patch 4.11); then it vanishes and reappears at the target. Players use it to strike an undefended spot, to reinforce a distant fight or to escape and be repaired. The patch 4.7.1 notes stop a unit slowed by Fungal Growth from jumping. Needs no research.",
+          "patterns": ["teleport"],
+          "source": "innate"
+        },
+        {
+          "name": "Yamato Cannon",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "After the Weapon Refit research at the Fusion Core, a single very heavy plasma shot at one target, worth dozens of hits from its ground lasers, with no splash. It reaches about twice as far as the Marine's rifle, past the ship's own lasers and past defensive structures, and takes a short charge after a target is picked. If the target gets into a transport, cloaks or burrows first, the shot misses and the recharge still starts.",
+          "patterns": ["fire-power-shot", "upgrade-in-field"],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No page read shows anything special when a Battlecruiser is destroyed in multiplayer; the default for a crewed machine applies."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:teleport",
+          "why": "Tactical Jump takes it anywhere on the map, to hit an unguarded spot, to reinforce a far fight or to save an expensive ship that is losing."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "The Yamato Cannon outranges defensive structures and takes out or badly hurts a key target in one shot."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "A very tough Massive hull that can live through a nuclear strike; being Massive, it is also untouched by Concussive Shells and Force Fields."
+        },
+        {
+          "ref": "armour-model:damage-reduction",
+          "why": "Thick plating takes a large part off every light hit, such as about half of a Marine's rifle shot."
+        },
+        {
+          "ref": "weapon-trait:anti-air",
+          "why": "Its lasers answer both ground troops and aircraft, and keep firing while the ship moves."
+        },
+        {
+          "ref": "immune:pull-target",
+          "why": "Being Massive, it cannot be lifted by the Phoenix's Graviton Beam, which is used on ground units in any case. The Viper's Abduct, another pull, still works on it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "cost:very-high",
+          "why": "One of the most expensive units of the game, and it needs late tech, so losing one hurts."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "It crawls compared with other fliers, so once its jump is spent it can hardly get away."
+        },
+        {
+          "ref": "size:huge",
+          "why": "A Massive and Armored target: weapons with a bonus against either kind hit it much harder."
+        },
+        {
+          "ref": "pattern:teleport",
+          "why": "The jump starts with a moment in which it hangs stunned and open to fire, and then takes a long time to recharge."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Dedicated air hunters such as Vikings, Corruptors and Tempests carry extra damage against Armored or Massive fliers and beat it."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Void Rays hit Armored targets much harder, more so with Prismatic Alignment switched on; several Yamato shots can remove some before they get going."
+        },
+        {
+          "ref": "pattern:pull-target",
+          "why": "The Viper's Abduct can drag even a Battlecruiser out of its formation or its escape into the waiting Zerg, and it cannot fire while pulled."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "The Raven's Interference Matrix shuts down a mechanical unit for a time: no lasers, no Yamato and no jump."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "It is not heroic, so the Infestor's Neural Parasite can take it over and turn its guns and abilities on its owner for a while."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:<=light",
+          "why": "Its plating and rapid lasers wear down groups of weaker, lightly armoured units, on the ground or in the air: Marines, Hydralisks, Mutalisks, Phoenixes."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The Yamato Cannon reaches past defensive structures, so it can clear base defences without being shot back by them."
+        },
+        {
+          "ref": "weapon:drone-launcher",
+          "why": "A Carrier's many small interceptor hits lose much to its plating, and Yamato shots cut into the Carrier's hull."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "Several big shots together can delete heavy threats, such as Void Rays, before they act."
+        },
+        {
+          "ref": "unit:sc2.terran.battlecruiser",
+          "why": "The sources call the Yamato Cannon especially useful when Battlecruisers come in numbers, several shots removing several threats at once."
+        },
+        {
+          "ref": "armour-class:<=light",
+          "why": "It soaks fire meant for weaker teammates, who live longer and kill the threat."
+        },
+        {
+          "ref": "role:support",
+          "why": "After jumping out of a losing fight it can be repaired by a teammate and go back in."
+        }
+      ],
+      "memorable": "A slow, very costly flying warship that fires while moving, jumps anywhere on the map and ends a key target with one huge cannon shot.",
+      "as_player": "You fly a huge, tough warship, holding fire on the cursor while you move. One key charges a single enormous shot (once refitted), another jumps you to a picked spot after a short, exposed pause. You are slow and every air hunter wants you, so pick the moment to jump out.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Battlecruiser_(StarCraft_II)",
+          "title": "Battlecruiser (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void versus values; checked against the 5.0.15 to 5.0.17 patch notes",
+          "note": "UnitBox: versus price, build requirement, speed, sight, armour, attributes, the two laser batteries with their targets and range, and that it moves while attacking. Overview: what it is strong and weak against, drawing fire, surviving a nuclear strike, and what each of its two abilities is used for. Versus boxes: cooldowns and range of both abilities and the Weapon Refit research. The notes of 5.0.15 to 5.0.17 change none of these (5.0.16 names it only in a selection order).",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "countered_by/1",
+            "counters",
+            "combos",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Battlecruiser_(StarCraft_II)/Development",
+          "title": "Battlecruiser (StarCraft II)/Development, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Legacy of the Void section: patch 3.8.0 removed its energy and put Yamato Cannon and Tactical Jump on cooldowns; 4.7.1 let it attack while moving; 4.11 added the stunned, vulnerable moment before a jump and made Yamato miss a target that leaves, cloaks or burrows; Neural Parasite and Interference Matrix are named among effects used on it.",
+          "supports": ["abilities/0", "abilities/1", "armament/0", "weaknesses/3", "countered_by/3", "countered_by/4"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes",
+          "title": "StarCraft II 4.7.1 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "Patch 4.7.1",
+          "note": "Battlecruiser lines: it can move while shooting, the random delay between shots is gone, and the air laser and Yamato damage are lowered. A Fungal Growth line stops affected units from using Tactical Jump.",
+          "supports": ["armament/0", "abilities/0", "abilities/1"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Yamato_cannon",
+          "title": "Yamato cannon, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Game Effect section: its long reach serves against static defences and anti-air, firing waits on a short charge after targeting, and only the one target is hurt. The StarCraft II boxes give the Weapon Refit research and the versus range and cooldown.",
+          "supports": ["abilities/1", "strengths/1", "counters/1"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Viper",
+          "title": "Viper, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Background and Abduct box: the tongue can draw in even a battlecruiser; Abduct pulls a non-heroic unit to the Viper, which cannot attack on the way.",
+          "supports": ["countered_by/2"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No official role line could be read: Liquipedia was not requested, and the registry note reports no saved description line for this unit. The wiki's role field (a powerful warship) is the wiki's own wording. Without a damage bonus, step 5 gives assault. Blizzard's 2012 unit combo guide (https://news.blizzard.com/en-us/article/5740272/game-guide-terran-unit-combos) lists it in a sample army with no role word."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-air rests on the wiki's overview, which speaks of the ship's anti-air attack as weaker than its anti-ground one: read as a label of the air battery. The wiki's general page on the ship (https://starcraft.fandom.com/wiki/Battlecruiser) backs the reading: it calls the two kinds of gun air-to-air and air-to-ground. No official text calls air a weak point or a strength. Siege was weighed for the Yamato Cannon and left out, since it is a single shot aimed at a target in view."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No page says how the current laser shots travel, so the laser family's default, beam, is used. The development page speaks of bolts in pre-release builds, which would point to plasma and a projectile."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Proposal. The bug fixes in Blizzard's 4.7.1 notes (a cited source) speak of upper and bottom turrets that track targets, so free aim."
+        },
+        {
+          "path": "body/size",
+          "note": "No page read gives a footprint to set against a tank. Huge is judged from the Massive page (StarCraft Wiki, https://starcraft.fandom.com/wiki/Massive), which calls Massive the highest size class and gives such units twice the transport room of the Siege Tank; the collision radius in the UnitBoxes is less than twice the Siege Tank's (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)), which would give large."
+        },
+        {
+          "path": "armour/class",
+          "note": "Super-heavy follows only from the huge size through check A; if the size were large, the registry note gives heavy."
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page read says whether the jump needs sight of its destination, or whether the ship is exposed on arrival. The stunned moment before the jump comes from the development page and the ability box."
+        },
+        {
+          "path": "abilities/1",
+          "note": "No page read says whether the ship can move while the Yamato Cannon charges."
+        },
+        {
+          "path": "strengths",
+          "note": "The immunities of Massive units (strengths/2 and strengths/5) are from the Massive page (StarCraft Wiki, https://starcraft.fandom.com/wiki/Massive). None of the three effects can reach an air unit anyway, so they add little here. The immune:pull-target link follows the registry note, which keeps it for Graviton Beam although Abduct, the same pattern, does move the ship (countered_by/2)."
+        },
+        {
+          "path": "countered_by",
+          "note": "The first two entries rest on the Battlecruiser overview's list of units it is weak against; the damage bonuses behind them are from the Viking, Corruptor, Tempest and Void Ray pages (StarCraft Wiki, such as https://starcraft.fandom.com/wiki/Tempest). The Interference Matrix entry is reasoned from the box on the Raven page (https://starcraft.fandom.com/wiki/Raven), which disables mechanical units. The Neural Parasite entry is reasoned from the Infestor page (https://starcraft.fandom.com/wiki/Infestor), where only heroic units are immune."
+        },
+        {
+          "path": "counters",
+          "note": "The first and third entries rest on the Battlecruiser overview's lists; the Marine page (StarCraft Wiki, https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)) says small groups of Marines fare badly against it. Large groups may turn the fight, which no page read states outright."
+        },
+        {
+          "path": "combos/3",
+          "note": "Reasoned: the overview names retreating for repairs, and the SCV page (StarCraft Wiki, https://starcraft.fandom.com/wiki/SCV_(StarCraft_II)) says SCVs repair friendly mechanical units."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a08",
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:rotor allowed.speed-bands slow",
+          "note": "A heavy capital ship that hovers but flies slower than the basic rifle infantry runs."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:rotorcraft allowed.sizes huge",
+          "note": "A hovering warship far bigger than the game's only tank; no helicopter-sized airframe."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "body/plan",
+          "used": "rotorcraft",
+          "wanted": "a body plan for a hovering capital warship",
+          "note": "A long spaceship hull with turrets is neither a helicopter or VTOL airframe, an airship envelope nor a disc."
+        },
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "note": "The game's fliers hover, yet only weapons marked for Air reach them, so they do not behave as low fliers that most direct-fire weapons can hit."
+        },
+        {
+          "path": "roles",
+          "used": "assault, anti-air",
+          "wanted": "raider",
+          "note": "Jumping onto unguarded spots and back out is raiding, but raider needs at least fast speed and the ship is slow."
+        }
+      ]
+    }
+  ]
+}
