@@ -12,7 +12,7 @@ export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url
 
 /** The folders whose files make up the data version, in the order they are hashed. After them come the pattern
  *  registry and the real names. */
-export const HASHED_FOLDERS = ['data/vocab', 'data/patterns', 'data/generator']
+export const HASHED_FOLDERS = ['data/vocab', 'data/patterns', 'data/generator', 'data/workshop']
 export const REGISTRY = 'data/pattern-registry.json'
 /** What the real names are read from: only the names count, so a change to a unit's facts keeps the data version. */
 export const REAL_NAMES_FROM = ['data/units', 'data/games.json']
@@ -37,7 +37,7 @@ export function realNamesOf(root = REPO_ROOT) {
 
 /**
  * The data version (G8): a content hash of the data the generator reads: the word lists, the patterns, the generator
- * files, the pattern registry and the real names it checks against.
+ * files, the workshop's files, the pattern registry and the real names it checks against.
  *   canonical JSON of a file = JSON.stringify(JSON.parse(its text)): no spaces and no line breaks, so formatting,
  *     indentation and line endings do not change the hash (the data, including the order of keys, does).
  *   folder hash   = sha256 of, for each .json file of the folder in name order: name + "\n" + canonical JSON + "\n".
@@ -61,10 +61,15 @@ export function dataVersionOf(root = REPO_ROOT) {
   return { data_version: hashOf(Object.entries(parts).map(([part, { sha256 }]) => `${part}\n${sha256}\n`).join('')), parts }
 }
 
+/** The workshop's three files (rule sheet, section 19), in the shape src/core/workshop.ts takes (WorkshopData). */
+export function loadWorkshopData(root = REPO_ROOT) {
+  return Object.fromEntries(['rules', 'parts', 'words'].map(n => [n, readJson(root, `data/workshop/${n}.json`)]))
+}
+
 /**
  * Everything src/core/ reads, as one plain object: the word lists, the patterns (sorted by file name), the pattern
  * registry, the link kinds of schemas/common.schema.json, the three generator files, the real names the name check
- * needs (realNamesOf) and the data version.
+ * needs (realNamesOf) and the data version. The workshop's parts come apart from it (loadWorkshopData).
  */
 export function loadGeneratorData(root = REPO_ROOT) {
   const vocab = {}

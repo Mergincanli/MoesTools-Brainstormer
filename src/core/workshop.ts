@@ -1,4 +1,4 @@
-// The workshop: what is fitted on a rolled card (docs/workshop-rules.md).
+// The workshop: what is fitted on a rolled card (rule sheet, section 19; docs/workshop-rules.md).
 //
 // A card of the rule sheet has at most two weapons and says of each only its family, damage and range. The workshop
 // takes such a card and builds the rest of the unit on it: how the main weapon fires, guns that shoot by themselves (so
@@ -12,8 +12,8 @@
 //
 // Everything is drawn from the same seeded dice as the card, so the same request always gives the same unit. Like the
 // rest of src/core, the module is pure: the caller loads the data.
-import type { Card as AnyCard } from './card.ts'
-import { diceFor, type Dice } from './dice.ts'
+import { canonical, type Card as AnyCard } from './card.ts'
+import { cyrb128, diceFor, type Dice } from './dice.ts'
 import { roll, type RollResult } from './roll.ts'
 import type { GeneratorData, RollRequest } from './types.ts'
 
@@ -242,34 +242,42 @@ export function fitOut(data: GeneratorData, w: WorkshopData, card: AnyCard, requ
   const placed: Placed[] = []
   const add = (p: Placed): void => { placed.push(p); pieces.push(pieceOf(w, { at: p.at, item: p.item, say: p.say, many: p.many, family: p.family })) }
   const taken = new Set<string>()
+  const gunFamily = (g: Gun, at: string): string => {
+    const d = dice(`family.${at}`)
+    return best(d, W.dice, g.families, (f: string) => (favoured.includes(f) ? W.favoured : 0) + (f === main || f === c.parts.armament.secondary?.family || placed.some(p => p.family === f) ? W.twin : 0)) as string
+  }
   for (const [at, k] of Object.entries(keep)) {
     if (at === 'action' || at === 'twist') continue
     taken.add(at)
     const item = k && [...w.parts.fittings, ...w.parts.guns].find(x => x.id === k.id && x.slot === slotOf(at) && suits(c, x))
-    if (item) add({ ...asPlaced(w, at, item, k.family), ...(k.hand === undefined ? {} : { hand: k.hand }) })
+    if (!item) continue
+    const family = isGun(item) ? item.families.find(f => f === k.family) ?? gunFamily(item, at) : undefined
+    add({ ...asPlaced(w, at, item, family), ...(k.hand === undefined ? {} : { hand: k.hand }) })
   }
   const armed = main !== undefined && main !== null
   const from = rules.guns_from[cls] ?? rules.guns_from.default ?? []
   const wanted = asked ?? (armed ? from.filter(n => count >= n).length : 0)
   const slotsOf = (slot: string): string | undefined => (slot === 'inside' ? ['inside', 'inside2'].find(s => !taken.has(s)) : taken.has(slot) ? undefined : slot)
   const candidates = [...w.parts.guns, ...w.parts.fittings].filter(x => suits(c, x) && (armed || !isGun(x) || !x.needs_main))
-  const gunFamily = (g: Gun, at: string): string => {
-    const d = dice(`family.${at}`)
-    return best(d, W.dice, g.families, (f: string) => (favoured.includes(f) ? W.favoured : 0) + (f === main || f === c.parts.armament.secondary?.family || placed.some(p => p.family === f) ? W.twin : 0)) as string
-  }
+  // A place that takes only guns has to get one while there are still guns to give, or it stays empty. And gear leaves
+  // the last places for guns alone while they are needed.
+  const gear = (at: string): boolean => candidates.some(x => !isGun(x) && x.slot === slotOf(at))
+  const free = (forGuns: boolean): string[] => ORDER.filter(at => !taken.has(at) && candidates.filter(x => isGun(x) === forGuns && x.slot === slotOf(at) && !placed.some(p => p.item.id === x.id)).length > (at === 'inside2' && !taken.has('inside') ? 1 : 0))
   const nextPart = (at: string, stay: number, only?: string): Placed | undefined => {
     const d = dice(at)
     const see = looks(d)
     const guns = placed.filter(p => p.kind === 'gun').length
-    const full = !only && asked !== undefined && guns >= asked
+    const full = !only && guns >= wanted
+    const tight = stay > free(false).length
+    const kept = only || wanted <= guns || free(true).length > wanted - guns ? [] : free(true)
     const pool = candidates.flatMap(x => {
-      const free = only ? (slotOf(only) === x.slot && !swap[only]?.includes(x.id) ? only : undefined) : slotsOf(x.slot)
-      return !free || (full && isGun(x)) || placed.some(p => p.item.id === x.id || (p.kind === 'fitting' && !isGun(x) && p.item.draw === x.draw && p.item.slot === x.slot)) ? [] : [asPlaced(w, free, x, isGun(x) ? gunFamily(x, free) : undefined)]
+      const to = only ? (slotOf(only) === x.slot && !swap[only]?.includes(x.id) ? only : undefined) : slotsOf(x.slot)
+      return !to || (isGun(x) ? full : kept.includes(to)) || placed.some(p => p.item.id === x.id || (p.kind === 'fitting' && !isGun(x) && p.item.draw === x.draw && p.item.slot === x.slot)) ? [] : [asPlaced(w, to, x, isGun(x) ? gunFamily(x, to) : undefined)]
     })
     return best(d, W.dice, pool, p => {
       const me = pieceOf(w, { at: p.at, item: p.item, say: p.say, many: p.many, family: p.family })
       const links = see ? Math.min(W.link_cap, pieces.filter(x => linked(w, me, x)).length) : 0
-      return W.link * links + (p.kind === 'gun' ? (guns < wanted && stay > 0 && stay <= wanted - guns ? 1000 : guns < wanted ? W.gun_wanted : W.gun_spare) : 0)
+      return W.link * links + (p.kind === 'gun' ? (guns < wanted && stay > 0 && (stay <= wanted - guns || (tight && !gear(p.at))) ? 1000 : guns < wanted ? W.gun_wanted : W.gun_spare) : 0)
     })
   }
   for (const at of Object.keys(swap)) {
@@ -437,7 +445,8 @@ function holesOf(w: WorkshopData, c: Card, has: (t: string) => boolean, speed: s
   return list.filter(([, on]) => on).slice(0, 3).map(([k]) => w.words.holes[k] ?? k)
 }
 
-export type ForgeResult = { ok: true; card: AnyCard; build: Build; looked: number } | { ok: false; reason: string }
+/** attempts: how many rolls the card took, or how many were made before the answer was no (0: the request itself is wrong). */
+export type ForgeResult = { ok: true; card: AnyCard; build: Build; looked: number; attempts: number } | { ok: false; reason: string; attempts: number }
 
 /** How well a card's own parts belong together (forge). */
 export function fitScore(w: WorkshopData, card: AnyCard): number {
@@ -475,7 +484,7 @@ export function wrongWords(w: WorkshopData, card: AnyCard): Set<string> {
 }
 
 /** The card with a name that suits it. A name that already does stays; otherwise its wrong words are drawn again from
- *  the same lists of the flavour (names.json), and every text that uses the name follows. */
+ *  the same lists of the flavour (names.json), and every text that uses the name follows. A locked name stays. */
 export function suitName(data: GeneratorData, w: WorkshopData, card: AnyCard): AnyCard {
   const c = card as Card, wrong = wrongWords(w, card)
   const lists = Object.values((data.names as unknown as Record<string, { words?: Record<string, (string | number)[]> }>)[c.parts.flavour]?.words ?? {}).map(l => l.map(String))
@@ -489,15 +498,20 @@ export function suitName(data: GeneratorData, w: WorkshopData, card: AnyCard): A
     return next
   })
   let text = JSON.stringify(card)
-  for (const old of [c.text.name, c.text.signature.name]) { const next = better(old); if (next !== old) text = text.split(old).join(next) }
+  for (const old of [...(c.locks.includes('name') ? [] : [c.text.name]), c.text.signature.name]) { const next = better(old); if (next !== old) text = text.split(old).join(next) }
   return JSON.parse(text) as AnyCard
 }
 
-/** Rolls a few cards on one seed, takes the one whose parts belong together best, and fits it out. */
+/** The seed of one of the cards that forge() looks at. */
+const NTH = /~\d+$/
+
+/** Rolls a few cards on one seed, takes the one whose parts belong together best, and fits it out. The card carries the
+ *  seed it was rolled on ("name~2" for the third one), and that seed gives the same unit again. */
 export function forge(data: GeneratorData, w: WorkshopData, request: RollRequest, workshop: WorkshopRequest = {}): ForgeResult {
-  let top: AnyCard | undefined, high = -Infinity, looked = 0
+  let top: AnyCard | undefined, high = -Infinity, looked = 0, attempts = 0
   let failed: Extract<RollResult, { ok: false }> | undefined
-  for (let i = 0; i < w.rules.fit[workshop.fit ?? w.rules.fit.default].cards; i++) {
+  const cards = NTH.test(request.seed) ? 1 : w.rules.fit[workshop.fit ?? w.rules.fit.default].cards
+  for (let i = 0; i < cards; i++) {
     const r = roll(data, { ...request, seed: i ? `${request.seed}~${i}` : request.seed })
     if (!r.ok) {
       failed = r
@@ -506,9 +520,15 @@ export function forge(data: GeneratorData, w: WorkshopData, request: RollRequest
     }
     looked++
     const s = fitScore(w, r.card) * 10 + diceFor(r.card.seed, 'workshop.card', 0).below(30)
-    if (s > high) { high = s; top = r.card }
+    if (s > high) { high = s; top = r.card; attempts = r.attempts }
   }
-  if (!top) return { ok: false, reason: failed?.reason ?? 'no card' }
+  if (!top) return { ok: false, reason: failed?.reason ?? 'no card', attempts: failed?.attempts ?? 0 }
   const card = suitName(data, w, top)
-  return { ok: true, card, build: fitOut(data, w, card, workshop), looked }
+  return { ok: true, card, build: fitOut(data, w, card, workshop), looked, attempts }
+}
+
+/** The whole unit as one card: the parts go in its `build` (concept-card.schema.json). What the player asked of the
+ *  workshop is part of the request (W9), so it counts for the card's id. */
+export function withBuild(card: AnyCard, build: Build, workshop: WorkshopRequest = {}): AnyCard {
+  return { ...card, id: `card-${cyrb128(`${card.id}|${JSON.stringify(canonical(workshop))}`).map(n => n.toString(16).padStart(8, '0')).join('')}`, build }
 }

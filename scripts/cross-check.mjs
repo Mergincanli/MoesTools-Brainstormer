@@ -1,5 +1,5 @@
-// The cross-check (tests T3 and T4 of docs/generator-rules.md, and random locks): cards rolled by the generator
-// (src/core/) are judged by code that is separate from it: the rolled-card checker (scripts/check-cards.mjs) and the
+// The cross-check (tests T3 and T4 of docs/generator-rules.md, and random locks): whole units, cards with the parts of
+// the workshop (section 19), rolled by the generator (src/core/) are judged by code that is separate from it: the rolled-card checker (scripts/check-cards.mjs) and the
 // validator's card rules.
 //
 // Usage: node scripts/cross-check.mjs t3 [--n 10000] [--out <file.json>]
@@ -21,16 +21,20 @@
 // Unavailable by the data: a chosen role whose word-list entry does not allow the chosen class (today role transport
 // with class infantry or drone). Nothing else may be unavailable.
 //
+// Every request also makes choices in the workshop, each one at even odds (how many parts and guns, who fires them, how
+// much they have to match). In t3 the match may be any of the three; t4 and t6 look at one card for each request, so that a
+// combination of inputs that has no card shows.
+//
 // The requests come from this file's own small random generator, not from the generator's dice. Full runs are slow
-// (about 25 ms a roll): t3 with 10,000 rolls takes about five minutes, t4 with 20 seeds about 80 minutes of
+// (about 25 ms a roll): t3 with 10,000 units takes about ten minutes, t4 with 20 seeds about 80 minutes of
 // processor time; in t6 a refused lock can cost some seconds. tests/cross-check.test.mjs runs a small slice of each on
 // every `npm test`.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { loadGeneratorData } from './lib/generator-data.mjs'
+import { loadGeneratorData, loadWorkshopData } from './lib/generator-data.mjs'
 import { loadCheckData, checkCard, validateCards } from './check-cards.mjs'
-import { roll } from '../src/core/roll.ts'
+import { forge, withBuild } from '../src/core/workshop.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SPICES = [1, 2, 3, 4, 5]
@@ -59,26 +63,34 @@ function mulberry32(a) {
   }
 }
 
+/** Random choices in the workshop, each one open or made at even odds. looks: how much the parts have to match. */
+function choices(rnd, looks) {
+  const maybe = n => (rnd() < 0.5 ? undefined : Math.floor(rnd() * n))
+  const out = { parts: maybe(9), guns: maybe(5), self: maybe(4), fit: looks[Math.floor(rnd() * looks.length)] }
+  return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined))
+}
+
 /** n random requests: each input open or chosen at even odds, a random spice, the seed 't3-<i>'. */
-export function* requestsT3(lists, n, from = 20261113) {
-  const rnd = mulberry32(from)
+export function* requestsT3(lists, n, from = 20261113, looks = ['free', 'free', undefined, 'best']) {
+  const rnd = mulberry32(from), shop = mulberry32(from + 1)
   const pick = list => list[Math.floor(rnd() * list.length)]
   const maybe = list => (rnd() < 0.5 ? null : pick(list))
   for (let i = 0; i < n; i++) {
-    yield { seed: `t3-${i}`, spice: pick(SPICES), inputs: { class: maybe(lists.classes), tier: maybe(lists.tiers), flavour: maybe(lists.flavours), role: maybe(lists.roles) } }
+    yield { seed: `t3-${i}`, spice: pick(SPICES), inputs: { class: maybe(lists.classes), tier: maybe(lists.tiers), flavour: maybe(lists.flavours), role: maybe(lists.roles) }, workshop: choices(shop, looks) }
   }
 }
 
 /** Every combination of inputs, each with `seeds` seeds; shard i of n takes every n-th combination. */
 export function* requestsT4(lists, seeds, shard = 0, of = 1) {
   let k = 0
+  const shop = mulberry32(20261223 + shard)
   for (const c of [null, ...lists.classes])
     for (const t of [null, ...lists.tiers])
       for (const f of [null, ...lists.flavours])
         for (const r of [null, ...lists.roles])
           for (const s of SPICES) {
             if (k++ % of !== shard) continue
-            for (let i = 0; i < seeds; i++) yield { seed: `t4-${i}`, spice: s, inputs: { class: c, tier: t, flavour: f, role: r } }
+            for (let i = 0; i < seeds; i++) yield { seed: `t4-${i}`, spice: s, inputs: { class: c, tier: t, flavour: f, role: r }, workshop: choices(shop, ['free']) }
           }
 }
 
@@ -101,7 +113,7 @@ const plain = x => JSON.stringify(x, (k, v) => (k === 'seat' ? undefined : v && 
 export function* requestsT6(lists, n, shard = 0, of = 1, from = 20261222) {
   const rnd = mulberry32(from)
   let i = 0
-  for (const t3 of requestsT3(lists, n, from)) {
+  for (const t3 of requestsT3(lists, n, from, ['free'])) {
     const draws = Array.from({ length: 6 }, rnd) // drawn for every request, so that a shard gives the same locks
     if (i++ % of !== shard) continue
     const q = { ...t3, seed: `t6-${i - 1}` }
@@ -126,6 +138,7 @@ const keyOf = q => (q.locks ? `${q.seed}|${Object.keys(q.locks).join('+')}|` : '
  */
 export function crossCheck(requests, { root = ROOT, examples = 6, batch = 1000, progress } = {}) {
   const data = loadGeneratorData(root)
+  const workshop = loadWorkshopData(root)
   const check = loadCheckData(root)
   const lists = inputLists(root)
   const ruledOut = q => q.inputs.class != null && q.inputs.role != null && lists.roleClasses[q.inputs.role] != null && !lists.roleClasses[q.inputs.role].includes(q.inputs.class)
@@ -154,7 +167,8 @@ export function crossCheck(requests, { root = ROOT, examples = 6, batch = 1000, 
     out.rolls++
     r = undefined
     try {
-      r = roll(data, q)
+      r = forge(data, workshop, q, q.workshop ?? {})
+      if (r.ok) r = { ...r, card: withBuild(r.card, r.build, q.workshop) }
     } catch (e) {
       note('THROW', q, { path: '/', message: String(e?.message ?? e) })
       continue
@@ -175,7 +189,7 @@ export function crossCheck(requests, { root = ROOT, examples = 6, batch = 1000, 
       for (const [name, value] of Object.entries(q.locks)) if (plain(have[name]) !== plain(value)) note('LOCK', q, { path: `/${name}`, message: `the locked ${name} is ${plain(value)}, the card has ${plain(have[name])}` })
       if (plain([...r.card.locks].sort()) !== plain(Object.keys(q.locks).sort())) note('LOCK', q, { path: '/locks', message: `the card lists the locks ${r.card.locks.join(', ')}` })
     }
-    pending.push({ request: q, card: r.card, problems: checkCard(r.card, check) })
+    pending.push({ request: q, card: r.card, problems: checkCard(r.card, check, { workshop: q.workshop ?? {} }) })
     if (pending.length >= batch) flush()
     if (progress && out.rolls % 5000 === 0) progress(out)
   }

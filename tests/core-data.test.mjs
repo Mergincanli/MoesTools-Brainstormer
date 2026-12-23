@@ -57,13 +57,14 @@ describe('G8: the data version', () => {
     return { version: v.data_version, parts: Object.keys(v.parts).filter(k => v.parts[k].sha256 !== now.parts[k].sha256) }
   }
 
-  it('it is made of the word lists, the patterns, the generator files, the registry and the real names (DV A)', () => {
-    assert.deepEqual(Object.keys(now.parts), ['data/vocab', 'data/patterns', 'data/generator', 'data/pattern-registry.json', 'real names'])
+  it('it is made of the word lists, the patterns, the generator files, the workshop, the registry and the real names (DV A, section 19)', () => {
+    assert.deepEqual(Object.keys(now.parts), ['data/vocab', 'data/patterns', 'data/generator', 'data/workshop', 'data/pattern-registry.json', 'real names'])
   })
 
   it('a change to a part changes it, and the hash of that part only', () => {
     const cases = [
       ['data/generator/rules.json', d => { d.attempts += 1 }, 'data/generator'],
+      ['data/workshop/parts.json', d => { d.fittings[0].cost.price += 5 }, 'data/workshop'],
       ['data/pattern-registry.json', d => { d.patterns[0].category = 'other' }, 'data/pattern-registry.json'],
       ['data/units/ra3.json', d => { d.units[0].name += ' II' }, 'real names'],
       ['data/units/ra3.json', d => { d.units.find(u => u.armament?.length).armament[0].name = 'New gun' }, 'real names'],

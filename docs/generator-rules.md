@@ -55,6 +55,7 @@ Each step offers only terms that fit everything already chosen. Each card field 
 | 15 | on death, resource | `on-death`: rarity, classes, excluded; `resources` | implies `resource:` | NEW place |
 | 16 | secondary roles | `roles`: requires; role fit | implies `role:`; strength links `role:` | NEW place |
 | 17 | matchups, balance, text, inspiration | sections 8 to 11 | adds_strengths, adds_weaknesses, counters, countered_by, player_translation, counterplay | P2.3 |
+| 18 | the workshop's parts (`build`) | `data/workshop/` | section 19 | NEW |
 
 General rules for every step:
 
@@ -123,6 +124,7 @@ Counts (`counts.mjs`, `feasibility.mjs`, `signature-counts.mjs`): slot any 54, s
 - **K-e Counting conflict (K1).** The validator adds the trait and the ability as two keys, though they are one button; 14 of the 15 units with such a trait also link the pattern (`keytraits.mjs`). Under that count 52 variants cost 2 keys and fill a T1 card alone, and the 46 of them open at T1 can never be the signature of a T1 two-seat card. Counted once, wherever an ability on the card implies the trait, only one variant costs 2 keys (`keys.mjs`). The generator follows whichever count you approve.
 - **K-f Layout:** LMB primary weapon; RMB secondary weapon; Q signature; R next ability; Space key-bound movement; Shift a fourth key. A signature that is the primary weapon may sit on LMB. A gunner uses LMB for its gun. From: 1B layout, CS (the inputs it lists, Shift among them). In: R.
 - **K-g** `balance.keys` is the count above. From: CS, V. In: code.
+- **K-h** A gun or a piece of gear from the workshop takes no key of its own. It works by itself, by how the unit moves, or along with the fire button. From: section 19 (W1). In: code.
 
 ## 6. Hard control (decision 5B)
 
@@ -511,6 +513,23 @@ Weights and flags:
 - **What is refused.** `primary_fire` on a passive or triggered signature, on an extra ability, or on a card without a primary weapon.
 - **The example card** now has 1 key, and its complexity by section 10 is 3, which is what the card says.
 
+## 19. The workshop
+
+What is fitted on a rolled card, so that a unit is more than a gun on a body. Approved by Mustafa on 23 December 2026, after he had read a first version and asked for choices instead of fixed rules ("makes it more sandboxy and enables creativity"). The numbers are in `data/workshop/rules.json`, the parts in `parts.json` and the sentences in `words.json`; the card keeps the result in `build`. How it works in more detail: [docs/workshop-rules.md](workshop-rules.md).
+
+- **W1** A card has at most two weapons with their own button (`armament`). Guns beyond those come from the workshop. Each one shoots by itself, by the rule in its text, or along with the fire button when the player wants that.
+- **W2** Everything in this section that has a default is a choice of the player. The defaults hold when nobody chooses.
+- **W3** A unit gets 0 to 8 parts, 5 by default. Each place holds one, and the inside two. Any place may stay empty.
+- **W4** The player asks for 0 to 4 extra guns. By default an armed unit gets one from 4 parts, a second from 6 and a third from 8. Infantry gets one from 5 and two from 8. By default all of them shoot by themselves.
+- **W5** How much the parts match: not at all, some of them (default), or as well as they can. A pick that looks at the match goes to the part that helps, or is helped by, most of the unit's other parts, plus luck. In the default half of the picks look, and the generator takes the best of 3 cards on one seed. With "as well as they can" all picks look, and it takes the best of 6 cards.
+- **W6** A rule-breaker comes at spice 3 in 40 of 100 units, at 4 in 70 and at 5 always. The player may pick one at any spice, or take it off.
+- **W7** A part costs three things, each written on it: `price`, the per cent added to the unit's price; `speed`, the per cent taken off its speed; and `drawback`, what goes wrong in a fight. A way to fire has only a drawback. The per cents of all parts are added up.
+- **W8** The cost band goes up by one from 35% on top, and by two from 55%. The power hint of the whole unit is the card's own, plus one for two extra guns, one for every four parts and one for a rule-breaker, at most 10. Starting values.
+- **W9** The same request gives the same unit. Every choice, and every part that was picked, kept, swapped or taken off, is part of the request.
+- **W10** A part suits the unit's class, body and what it moves on. Tracks go on tracks and wings on wings, and a beast gets no boots, hatches or belts.
+- **W11** A name says nothing wrong about its unit. Words that do are drawn again from the approved name lists (`names` in `data/workshop/words.json`).
+- **W12** The texts of the workshop are our own ideas. They name no real thing (T-b) and need no source.
+
 ## What comes next
 
 1. The rules as data (P1), the key count (P2) and the card schema line (P4).
@@ -518,4 +537,5 @@ Weights and flags:
 3. Done on 22 December 2026, after his answers: the card property for K2 A, the list of patterns that are one mechanic under two names (it can name variants), and the wider data version (DV A); and rule T-c, a line fits its card.
 4. Done on 22 December 2026: the two review passes ([research/generator/review.md](../research/generator/review.md)) and their fixes.
 5. Done on 22 December 2026, after his answer on the sample cards: the pattern lines reworded so that they read right on a card about one unit (section 18).
-6. Next, after batch R4 and the rule-fix round (the plan's step 4): these rules are brought up to date with R4's patterns. The lines and questions kept for it are at the end of the review record.
+6. Done on 23 December 2026: the workshop (section 19), with the card schema's `build`.
+7. Next, after batch R4 and the rule-fix round (the plan's step 4): these rules are brought up to date with R4's patterns. The lines and questions kept for it are at the end of the review record.

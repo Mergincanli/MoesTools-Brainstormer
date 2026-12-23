@@ -1,15 +1,14 @@
 // The parts workshop (docs/workshop-rules.md): its data, and the units it builds on rolled cards.
 import assert from 'node:assert/strict'
-import fs from 'node:fs'
 import { describe, it } from 'node:test'
 import { checkCard, loadCheckData } from '../scripts/check-cards.mjs'
-import { loadGeneratorData } from '../scripts/lib/generator-data.mjs'
+import { loadGeneratorData, loadWorkshopData } from '../scripts/lib/generator-data.mjs'
 import { indexOf } from '../src/core/data.ts'
 import { nameProblem, realNameInLine } from '../src/core/names.ts'
-import { fill, fitOut, forge, optionsAt, placesOf, wrongWords } from '../src/core/workshop.ts'
+import { fill, fitOut, forge, optionsAt, placesOf, withBuild, wrongWords } from '../src/core/workshop.ts'
 
 const data = loadGeneratorData()
-const shop = Object.fromEntries(['rules', 'parts', 'words'].map(n => [n, JSON.parse(fs.readFileSync(new URL(`../data/workshop/${n}.json`, import.meta.url), 'utf8'))]))
+const shop = loadWorkshopData()
 const ids = list => data.vocab[list].terms.map(t => t.id)
 const { fittings, guns, actions, twists } = shop.parts
 const CLASSES = ['infantry', 'vehicle', 'walker', 'hover', 'aircraft', 'drone']
@@ -123,6 +122,32 @@ describe('keep, swap and more parts', () => {
   })
 })
 
+describe('one unit, one request', () => {
+  const ask = (u, workshop) => { const i = Number(u.card.seed.match(/^shop-(\d+)/)[1]); return [{ seed: `shop-${i}`, spice: u.spice, inputs: { class: CLASSES[i % 6] } }, workshop] }
+  it('the seed on the card gives the same unit again, also when it was not the first card looked at', () => {
+    const other = units.filter(u => u.card.seed.includes('~')).slice(0, 10)
+    assert.ok(other.length === 10)
+    for (const u of other) {
+      const [q, w] = ask(u, { parts: u.parts, fit: 'best' }), again = forge(data, shop, { ...q, seed: u.card.seed }, w)
+      assert.deepEqual([again.card, again.build, again.looked], [u.card, u.build, 1])
+    }
+  })
+  it('the card\'s id covers the choices in the workshop, and the card without its parts stays as it was', () => {
+    const [u] = units, whole = w => withBuild(u.card, u.build, w)
+    assert.equal(new Set([u.card, whole({}), whole({ parts: 4 }), whole({ parts: 5 }), whole({ parts: 5, fit: 'best' })].map(c => c.id)).size, 5)
+    assert.equal(whole({ parts: 5, fit: 'best' }).id, whole({ fit: 'best', parts: 5, guns: undefined }).id)
+    const { build, id, ...rest } = whole({}), { id: old, ...own } = u.card
+    assert.deepEqual([rest, build], [own, u.build])
+    assert.match(id, /^card-[0-9a-f]{32}$/)
+  })
+  it('a locked name stays, also when it says something wrong about the unit', () => {
+    const r = forge(data, shop, { seed: 'locked-name', spice: 2, inputs: { class: 'vehicle' }, locks: { name: 'Hare', size: 'huge', tier: 't3' } })
+    assert.ok(r.ok, r.reason)
+    assert.ok(wrongWords(shop, r.card).has('Hare'))
+    assert.equal(r.card.text.name, 'Hare')
+  })
+})
+
 describe('the player\'s choices', () => {
   const some = units.filter((u, i) => i % 5 === 0)
   const gunsOf = b => b.parts.filter(p => p.kind === 'gun')
@@ -132,6 +157,20 @@ describe('the player\'s choices', () => {
       assert.equal(bare.parts.filter(p => p.at !== 'action').length, 0, card.seed)
       assert.deepEqual([bare.cost, bare.cost_steps], [{ price: 0, speed: 0 }, 0])
       for (const guns of [0, 1, 2, 3]) assert.equal(gunsOf(fitOut(data, shop, card, { parts: 7, guns })).length, guns, `${card.seed}: ${guns} guns`)
+    }
+  })
+  it('when nobody chooses, the guns follow the number of parts: the table of the rules, no gun more, all by themselves', () => {
+    for (const { card } of some) for (const parts of [3, 4, 5, 6, 7, 8]) {
+      const build = fitOut(data, shop, card, { parts }), armed = card.parts.armament.primary, from = shop.rules.guns_from[card.parts.class] ?? shop.rules.guns_from.default
+      assert.equal(gunsOf(build).length, armed ? from.filter(n => parts >= n).length : 0, `${card.seed}: ${parts} parts`)
+      assert.ok(gunsOf(build).every(p => !p.hand))
+      if (armed) assert.equal(build.parts.filter(p => p.kind === 'gun' || p.kind === 'fitting').length, parts, `${card.seed}: ${parts} parts`)
+    }
+  })
+  it('a gun picked without its weapon gets one', () => {
+    for (const { card } of some.filter(u => ['vehicle', 'hover', 'walker'].includes(u.card.parts.class) && u.card.parts.body.plan !== 'beast')) {
+      const p = fitOut(data, shop, card, { keep: { rear: { id: 'rear-turret' } } }).parts.find(x => x.at === 'rear')
+      assert.ok(guns.find(g => g.id === 'rear-turret').families.includes(p.family), card.seed)
     }
   })
   it('extra guns shoot by themselves or go along with the fire button, as many of each as was asked for', () => {

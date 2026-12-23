@@ -7,30 +7,56 @@ import os from 'node:os'
 import path from 'node:path'
 import { describe, it } from 'node:test'
 import { buildCards, PAGE } from '../scripts/build-cards.mjs'
-import { loadGeneratorData, REPO_ROOT } from '../scripts/lib/generator-data.mjs'
+import { loadGeneratorData, loadWorkshopData, REPO_ROOT } from '../scripts/lib/generator-data.mjs'
 import { run } from '../scripts/roll.mjs'
 import { roll } from '../src/core/roll.ts'
+import { forge, withBuild } from '../src/core/workshop.ts'
 
-const data = loadGeneratorData()
+const data = loadGeneratorData(), shop = loadWorkshopData()
+/** The whole unit of a request, as the command makes it. */
+const unit = (request, workshop = {}) => { const r = forge(data, shop, request, workshop); return withBuild(r.card, r.build, workshop) }
 const cli = args => spawnSync(process.execPath, [path.join(REPO_ROOT, 'scripts', 'roll.mjs'), ...args], { encoding: 'utf8' })
 
 describe('npm run roll', () => {
   it('a readable card by default, with no local path', () => {
     const r = cli(['--seed', 'command-1', '--spice', '3'])
     assert.equal(r.status, 0, r.stderr)
-    const card = roll(data, { seed: 'command-1', spice: 3, inputs: {}, locks: {} }).card
+    const card = unit({ seed: 'command-1', spice: 3, inputs: {}, locks: {} })
     assert.ok(r.stdout.startsWith(`## ${card.text.name}`))
+    for (const p of card.build.parts) assert.ok(r.stdout.includes(`**${p.name}**`), `${p.name} is not on the readable card`)
+    assert.match(r.stdout, /All parts together: \+\d+% price/)
     assert.ok(!r.stdout.includes(REPO_ROOT) && !/\/home\/|\\Users\\|file:\/\//.test(r.stdout))
   })
 
   it('--json prints the card objects, which read back as the same cards; --count uses seeds made from the seed', () => {
     const one = run(['--seed', 'json-1', '--class', 'walker', '--json', '--lock', 'size=large'], data)
     assert.equal(one.code, 0)
-    assert.deepEqual(JSON.parse(one.out), roll(data, { seed: 'json-1', spice: data.rules.defaults.spice, inputs: { class: 'walker' }, locks: { size: 'large' } }).card)
+    assert.deepEqual(JSON.parse(one.out), unit({ seed: 'json-1', spice: data.rules.defaults.spice, inputs: { class: 'walker' }, locks: { size: 'large' } }))
     const many = run(['--seed', 'json', '--count', '3', '--json', '--spice=4'], data)
     const cards = JSON.parse(many.out)
-    assert.deepEqual(cards.map(c => c.seed), ['json-1', 'json-2', 'json-3'])
-    cards.forEach(c => assert.deepEqual(c, roll(data, { seed: c.seed, spice: 4, inputs: {}, locks: {} }).card))
+    assert.deepEqual(cards.map(c => c.seed.replace(/~\d+$/, '')), ['json-1', 'json-2', 'json-3'])
+    cards.forEach(c => assert.deepEqual(c, unit({ seed: c.seed, spice: 4, inputs: {}, locks: {} }), 'the seed on a card gives it again'))
+  })
+
+  it('--plain prints the card alone, as it is rolled', () => {
+    const r = run(['--seed', 'json-1', '--json', '--plain'], data)
+    assert.deepEqual(JSON.parse(r.out), roll(data, { seed: 'json-1', spice: data.rules.defaults.spice, inputs: {}, locks: {} }).card)
+  })
+
+  it('the choices of the workshop: how many parts and guns, who fires them, a part by hand, a place left empty', () => {
+    const args = ['--seed', 'choices', '--class', 'vehicle', '--parts', '6', '--guns', '2', '--self', '0', '--fit', 'best', '--part', 'roof=roof-gun:tesla:hand', '--part', 'rear=none', '--part=twist=none', '--json']
+    const r = run(args, data)
+    assert.equal(r.code, 0, r.err)
+    const { parts } = JSON.parse(r.out).build, own = parts.filter(p => p.kind === 'gun' || p.kind === 'fitting')
+    assert.deepEqual([own.length, own.filter(p => p.kind === 'gun').length, own.filter(p => p.hand).length], [6, 2, 2])
+    assert.deepEqual(own.filter(p => p.at === 'roof').map(p => [p.id, p.family, p.hand]), [['roof-gun', 'tesla', true]])
+    assert.ok(!parts.some(p => p.at === 'rear' || p.at === 'twist'))
+  })
+
+  it('a part that does not suit the unit is told, with exit code 1', () => {
+    const r = run(['--seed', 'choices', '--class', 'infantry', '--part', 'front=bow-gun'], data)
+    assert.equal(r.code, 1)
+    assert.match(r.err, /bow-gun does not suit the unit/)
   })
 
   it('--out writes the output to a file and says how many cards, without the path', () => {
@@ -47,7 +73,7 @@ describe('npm run roll', () => {
   })
 
   it('exit code 2 with one sentence for an unknown option or a bad value', () => {
-    for (const args of [['--colour', 'red'], ['--spice', 'hot'], ['--spice', '9'], ['--class', 'tank'], ['--lock', 'wheels=big'], ['--lock', 'roles={bad'], ['--count', '0'], ['--seed']]) {
+    for (const args of [['--colour', 'red'], ['--spice', 'hot'], ['--spice', '9'], ['--class', 'tank'], ['--lock', 'wheels=big'], ['--lock', 'roles={bad'], ['--count', '0'], ['--seed'], ['--parts', '9'], ['--guns', '5'], ['--fit', 'tight'], ['--part', 'roof'], ['--part', 'roof=flywheel'], ['--part', 'drive=flywheel:hand'], ['--part', 'roof=roof-gun:cannon-ball'], ['--plain', '--parts', '3']]) {
       const r = cli(args)
       assert.equal(r.status, 2, `${args.join(' ')}: ${r.stdout}${r.stderr}`)
       assert.equal(r.stderr.trim().split('\n').length, 1, args.join(' '))
