@@ -140,8 +140,9 @@ Keep both codings, the agreement report and the hesitations in `research/r<N>/op
 - **One research agent per two related units.** Each works in its own copy of the repository, made with `sh research/workflows/mkws.sh <scratchpad>/r<N>/fill/ws-<job>` (it refuses any other kind of path). The copy holds the last commit, without uncommitted edits or git history, with `node_modules` linked and the page cache copied. Note in the state file the commit the copies were made from: mkws.sh prints it after the folder.
 - **The agent's brief** is the trim's one-line brief.
 - **Its prompt** is `code-units.js`. It says what to read first, how to research and paraphrase, and what to check before finishing. It also asks for a report: hesitations, gaps, unclear rules, new mechanics, and pages read but not cited.
+- **A second agent checks every finished job** (since batch R4; Mustafa's wish of 22 December 2026 for about 50% more agents, spent where a second look finds faults). Its prompt is `check-fill.js`: it works in the job's own workspace after the coder is done, corrects what the pages and rules prove wrong, and lists every edit with its evidence. It is never from the model family that coded the job. Save the coder's file and report first, then compare: every difference between the two files must be in the checker's list.
 - **Record each finished job at once.** Once the checks at the top of this section pass:
-  1. Copy its unit file and its report to `research/r<N>/fill/<job>/`.
+  1. Copy its unit file, its report and the second agent's report (`check.json`) to `research/r<N>/fill/<job>/`.
   2. Paraphrase any wording the report copies from a page.
   3. Run section 8, step 4, part 1, on the folder.
   4. Commit and push.
