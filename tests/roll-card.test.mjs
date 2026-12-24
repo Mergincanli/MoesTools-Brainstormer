@@ -150,9 +150,9 @@ describe('the finished card', () => {
     }
   })
 
-  it('N2, N3: a link no card can satisfy never appears in countered by, and the three the sheet names are among those', () => {
+  it('N2, N3: a link no card can satisfy never appears in countered by, and the two the sheet names are among those', () => {
     for (const l of ['weapon-trait:stun', 'immune:stack-to-overload']) assert.equal(satisfiable(ix, l), false, l)
-    if (!data.patterns.some(p => p.id === 'raise-shield')) assert.equal(satisfiable(ix, 'pattern:raise-shield'), false)
+    assert.equal(satisfiable(ix, 'pattern:not-written'), false)
     for (const l of ['weapon:machine-gun', 'class:aircraft', 'role:anti-air', 'hits:high-air']) assert.equal(satisfiable(ix, l), true, l)
     for (const c of sweep) for (const r of c.matchups.countered_by) assert.ok(satisfiable(ix, r.ref), `${c.seed}: ${r.ref}`)
   })
@@ -202,7 +202,7 @@ describe('the finished card', () => {
       return found
     }
     const can = links.filter(l => satisfiable(ix, l))
-    assert.ok(can.length >= 49, `${can.length} links`)
+    assert.deepEqual(links.filter(l => !can.includes(l)).sort(), ['immune:stack-to-overload', 'weapon-trait:stun'], 'the links no card can satisfy')
     for (const link of can) {
       let locks
       const [kind, id] = link.split(':')

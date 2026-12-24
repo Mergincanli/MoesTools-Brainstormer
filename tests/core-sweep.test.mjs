@@ -321,9 +321,13 @@ describe('locks: each set at its own step, the steps before it keep to it (I1, G
       if (again.attempts !== 1) continue
       compared++
       if (card(again.draft.parts) === card(p)) continue
-      // The known gap (section 18): a role's need met at another step changes a weapon's traits first. Nothing else may.
+      // The known gap (section 18): a role's need met at another step changes a weapon's traits first. Nothing else may
+      // change, except the extras when the roles are locked.
       const first = again.draft.trace.find((t, k) => t.how !== 'locked' && JSON.stringify(t.value) !== JSON.stringify(r.draft.trace[k].value))
       assert.ok(['roles', 'abilities'].includes(name) && /^armament\.\w+\.traits$/.test(first?.field), `lock-${i} ${name}: ${first?.field}`)
+      const gun = w => w && { ...w, traits: [] }
+      const rest = x => card({ ...x, abilities: name === 'roles' ? [] : x.abilities, armament: { ...x.armament, primary: gun(x.armament.primary), secondary: gun(x.armament.secondary) } })
+      assert.equal(rest(again.draft.parts), rest(p), `lock-${i} ${name}`)
       assert.deepEqual(check(again.draft), [], `lock-${i} ${name}`)
       apart++
     }

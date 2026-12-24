@@ -326,9 +326,9 @@ describe('the parts and text rulings', () => {
       const text = renderCard(c, data)
       for (const a of c.parts.abilities) {
         const summary = pat(a.pattern).variants.find(v => v.id === a.variant).summary
-        // The card writes its own key where the summary says 'a key' (summaryFor).
-        const shown = [undefined, ...c.text.how_it_plays.controls.map(x => x.input)].map(key => summaryFor(ix, summary, key)).filter(Boolean)
-        if (realNameIn(ix, summary) === undefined) assert.ok(shown.some(s => text.includes(s)), `${c.seed}: ${a.pattern}`)
+        // The card writes the ability's own key where the summary says 'a key' (summaryFor).
+        const shown = summaryFor(ix, summary, c.text.how_it_plays.controls.find(x => x.action === pat(a.pattern).name)?.input)
+        if (realNameIn(ix, summary) === undefined) assert.ok(shown !== undefined && text.includes(shown), `${c.seed}: ${a.pattern}`)
         else assert.ok(!text.includes(summary))
       }
       const seats = new Set(c.text.how_it_plays.controls.map(x => x.seat))

@@ -24,7 +24,7 @@ This file joins three lists of rule problems from batch R4. Two cover StarCraft 
 
 | Item | What is wrong | Your choice |
 | --- | --- | --- |
-| **132. A tag that lands on every weapon that can touch a flier** | Rifles, claws and drain beams are tagged as built to bring down aircraft, because they can touch a flier. 23 R4 units show it. | Tag only weapons made for or strong against aircraft (my advice), or take high air off their target lists, which harms older games. |
+| **132. A tag that lands on every weapon that can touch a flier** | Rifles, claws and drain beams are tagged as built to bring down aircraft, because they can touch a flier. 22 R4 units show it. | Tag only weapons made for or strong against aircraft (my advice), or take high air off their target lists, which harms older games. |
 | **133. No weapon family for a creature's own shots, and the Roach's acid is toxic** | The Roach's acid is coded toxic, which does nothing to robots. Spines and spores have no family. | Widen small arms to a creature's own shots (my advice), or add a new family. |
 | **134. Nanites that eat armour can only be toxic** | The family eats armour but may only do toxic damage, which is weak against vehicles. This reaches new cards. | Allow armour-piercing (my advice), or add a corrosion type. |
 | **135. Units that strike from far behind come out as Frontline assault** | Brood Lord, Tempest, Carrier and Catapult strike from far behind, but come out as the role that leads pushes. | Widen siege by one clause (my advice), or add a fire-support role. |
@@ -46,8 +46,8 @@ The first seven are the high ones. Then come the medium ones: roles first, then 
 **132. A tag that lands on every weapon that can touch a flier** (high)
 
 - *Rule:* Hovering fliers are low air; jets and airships are high air. In a commanded game (played from above, by orders), a weapon that attacks air units lists both. The anti-air trait, a tag that means "Built to bring down aircraft", is set whenever a weapon lists high air.
-- *Problem:* 23 units of this batch carry the tag but have no anti-air role: rifles, claws, drain beams, even a sword. The lists propose fixes that clash. Units: `sc2.terran.marine`, `sc2.zerg.mutalisk`, `sc2.protoss.sentry`, `hw1.arbiter.arbiter`, `hw2.cutter.jerome-092`, `pa.shared.gil-e`, `pa.shared.icarus` and more.
-- *Fix:* Leave fliers and target lists alone. Set the tag only when the weapon hits nothing else, its family is an anti-air one, or a source calls it made for or strong against aircraft. The validator (the checking script) must then accept high air without the tag in such a game. Most of the 23 lose the tag; Stalker, Archon, Hydralisk and Gil-E need a source check. *Alternative:* List low air only. That harms older games with one layer that also have airships or jets: Red Alert 3 weapons would miss the Kirov. About 30 links would change too.
+- *Problem:* 22 units of this batch carry the tag but have no anti-air role: rifles, claws, drain beams, even a sword. The lists propose fixes that clash. Units: `sc2.terran.marine`, `sc2.zerg.mutalisk`, `sc2.protoss.sentry`, `hw1.arbiter.arbiter`, `hw2.cutter.jerome-092`, `pa.shared.gil-e` and more.
+- *Fix:* Leave fliers and target lists alone. Set the tag only when the weapon hits nothing else, its family is an anti-air one, or a source calls it made for or strong against aircraft. The validator (the checking script) must then accept high air without the tag in such a game. Most of the 22 lose the tag; Stalker, Archon, Hydralisk and Gil-E need a source check. *Alternative:* List low air only. That harms older games with one layer that also have airships or jets: Red Alert 3 weapons would miss the Kirov. About 30 links would change too.
 - *Raised by* b02, b06, b08, b14, j03, j06, j07, j08, j13, j14, j15, j16, j21, j23, j24, j25.
 
 **133. No weapon family for a creature's own shots, and the Roach's acid is toxic** (high)
@@ -96,7 +96,7 @@ The first seven are the high ones. Then come the medium ones: roles first, then 
 
 - *Rule:* With more than one bonus, step 4 takes the largest, or else "the one official text names first."
 - *Problem:* The Scarab, a super unit, is graded strong against every kind of ground target. It is coded anti-infantry only because infantry comes first in the list. Units: `hw2.banished.scarab`.
-- *Fix:* For the main role, equal grades on every ground kind are no bonus; go on to step 5. For the second roles each grade still counts. The Scarab's main role goes to assault, and its second roles become exactly [anti-armour, anti-infantry]. Anti-air drops out. *Alternative:* Let the Halo Wars 2 note rank the grades.
+- *Fix:* For the main role, equal grades on every ground kind are no bonus; go on to step 5. For the second roles each grade still counts. The Scarab's main role goes to assault, and its second roles become exactly [anti-armour, anti-infantry]. It loses anti-air. *Alternative:* Let the Halo Wars 2 note rank the grades.
 - *Raised by* b08.
 
 **140. The unit that builds the base loses engineer to list order**
@@ -832,7 +832,7 @@ These change only the game notes, the patterns or the unit data. No rule changes
 **212. The official role list for 'Mechs could not be opened**
 
 - *Rule:* Step 1 reads the official role line. For MechWarrior that is the Master Unit List.
-- *Problem:* The site refused the page reader, so every 'Mech was coded from later steps. Units: `mechwarrior.liao.raven`, `mechwarrior.liao.catapult` and the other 'Mechs.
+- *Problem:* The site refused the page reader on 11 November and again on 24 December 2026, so every 'Mech was coded from later steps. Units: `mechwarrior.liao.raven`, `mechwarrior.liao.catapult` and the other 'Mechs.
 - *Fix:* Someone opens it once in a browser and writes each role into the note. Only Scout and Sniper match one of our role names. The Raven may become a scout.
 - *Raised by* b16, b19.
 
@@ -860,8 +860,8 @@ These change only the game notes, the patterns or the unit data. No rule changes
 **219. Rear armour of the other 'Mechs**
 
 - *Rule:* A 'Mech gets the directional armour model only when a cited page shows its rear as thinner than its front.
-- *Problem:* Mordel.Net shows it for the Phoenix Hawk LAM, so that 'Mech has it. Nobody has looked up the eight others there. Units: `mechwarrior.inner-sphere.phoenix-hawk-lam` and the eight other 'Mechs.
-- *Fix:* Read the eight readouts. Most of them will gain directional armour. (The four outdated lines of the game notes that stood here are corrected.)
+- *Problem:* Mordel.Net shows it for the Phoenix Hawk LAM, so that 'Mech has it. Nobody has looked up the seven others there. Units: `mechwarrior.inner-sphere.phoenix-hawk-lam` and the seven other 'Mechs.
+- *Fix:* Read the seven readouts. Most of them will probably gain directional armour. (The four outdated lines of the game notes that stood here are corrected.)
 - *Raised by* b18, b20.
 
 **220. Do Halo Wars 2 hero upgrades reach a hero already in the field?**

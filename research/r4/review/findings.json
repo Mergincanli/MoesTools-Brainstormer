@@ -1,12 +1,12 @@
 {
   "batch": "r4",
-  "review_run": "Seven reviewers on 24 December 2026: five for the units (three for StarCraft II, one for the two Halo games, one for Planetary Annihilation and MechWarrior) and two for the 27 pattern files. Then one reviewer for the tools, one for the record and one who checked that every fix had landed. A skeptic of another model family tested the findings of each.",
+  "review_run": "Seven reviewers on 24 December 2026: five for the units (three for StarCraft II, one for the two Halo games, one for Planetary Annihilation and MechWarrior) and two for the 27 pattern files. Then one reviewer for the tools, one for the record and one who checked that every fix had landed. A skeptic of another model family tested the findings on the units and the patterns. The integrator, who is of another family than their finders, tested those on the tools and the record.",
   "counts": {
-    "found": 41,
-    "confirmed": 38,
+    "found": 65,
+    "confirmed": 62,
     "refuted": 3,
     "without_verdict": 0,
-    "fixed": 34,
+    "fixed": 58,
     "for_mustafa": 3,
     "open": 1
   },
@@ -740,7 +740,7 @@
       "id": "R4-PATB-13",
       "severity": "minor",
       "file": "data/patterns/drain-team-funds.json, player_translation.as_user[2] and changes_from_rts[5]",
-      "summary": "as_user says that nothing has to fill up and that the power can be used twice in a row. changes_from_rts says that a short recharge belongs here, so that nobody flicks it off and on. The three source units all have a recharge after each use. changes_from_rts speaks of the Prophet's beam only.",
+      "summary": "as_user says that nothing has to fill up and that the power can be used two times running. changes_from_rts says that a short recharge belongs here, so that nobody flicks it off and on. The three source units all have a recharge after each use. changes_from_rts speaks of the Prophet's beam only.",
       "evidence": "data/units/hw1.json: Rage, Vortex and Cleansing all have a medium recharge (15 to 45 seconds) and their summaries say so; research/r4/merge/README-b.md, table of changed values, says that Rage and Vortex got it in the merge, after the pattern was written. Rolled cards give the power a wait of up to that band as well (channel, medium).",
       "fix": "as_user[2], new: \"There is no bar to fill, so after a short wait you can use it again. The second time, the question is only if the team still has the money.\" changes_from_rts[5], first sentence, new: \"All three powers in Halo Wars also have a recharge after each use.\" The rest stays. Then run npm run format, npm run docs and npm run manifest.",
       "verdict": {
@@ -748,6 +748,438 @@
         "reason": "Confirmed but small: the line contradicts the sources, the card's own cooldown and the page's last changes_from_rts entry. It is a reserve line, so it shows on the pattern page and was on no card.",
         "evidence": "data/units/hw1.json: Rage, Vortex and Cleansing are toggles with a medium cooldown (15 to under 45 seconds). 120 locked drain-team-funds workshop cards: none holds the sentence about using it twice in a row.",
         "better_fix": "as_user[2]: \"There is no bar to fill, so as soon as it has recharged you can use it again. The second time, the question is only if the team still has the money.\" (a medium recharge is not a short wait). changes_from_rts[5] first sentence as proposed."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "R4-TOOLING-01",
+      "severity": "major",
+      "file": "docs/generator-rules.md section 18 (line 486, the known gap in T2); tests/core-sweep.test.mjs lines 323-328; src/core/locks.ts lines 8-12",
+      "summary": "Locking a card's own roles can now replace its extra abilities, not only weapon traits. The sheet says only the trait gap happens with roles, and the relaxed test lets any later change pass.",
+      "evidence": "Test seed lock-60 (spice 1, infantry, t3, allied, roles disabler + anti-air, infiltrator), locked to its own roles: second weapon traits chain, anti-air become anti-air, silence, AND the extras suppress-with-fire + lay-smoke become spawn-decoy + bombard-area. Over 1,800 roles locks (lock-0 to lock-1799): 6 of 1,778 cards differ, 3 of them in the extras (lock-808 gains block-abilities where the card had no extra). The same run on main-branch data: 4 of 1,771 differ, none in the extras. The test checks only that the FIRST differing trace field is a weapon's traits (line 325-326); its comment says nothing else may change, which it does not check.",
+      "fix": "1) docs/generator-rules.md line 486: replace the last sentence ('With the roles locked to their own values the same can happen (seen on one card on 24 December 2026, after batch R4's patterns came in).') with 'With the roles locked to their own values it can go further: the traits change and with them the extra abilities (with batch R4's patterns, 6 of 1,778 cards differed, 3 of them in their extras). The card is still valid.' 2) tests/core-sweep.test.mjs: before the check(again.draft) assert add: const gun = w => w && { ...w, traits: [] }; const rest = x => card({ ...x, abilities: name === 'roles' ? [] : x.abilities, armament: { ...x.armament, primary: gun(x.armament.primary), secondary: gun(x.armament.secondary) } }); assert.equal(rest(again.draft.parts), rest(p), `lock-${i} ${name}`); and change the comment to say that only weapon traits, and under a roles lock the extras, may differ (tried: the test passes). 3) src/core/locks.ts comment: add the roles-lock case.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The integrator rolled seeds lock-0 to lock-1799 again, each locked to its own roles.",
+        "evidence": "1,778 cards compared: 6 differ, 3 of them in their extras.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "R4-TOOLING-02",
+      "severity": "major",
+      "file": "src/core/reach.ts line 159; scripts/check-cards.mjs line 1223; pattern lose-match-on-death (implies availability:unique)",
+      "summary": "A lock on lose-match-on-death is refused at spice 1, 2 and 3 (the default spice is 2). Rule G5 (question SP) says spice never makes a combination you asked for unavailable.",
+      "evidence": "docs/generator-rules.md section 2, G5: a part that a chosen pattern implies is set even above the spice gate. All 5 variants locked at spice 1 and 3 give 'cannot set implied availability:unique (G3, A8, G5, G6)'; at spice 4 and 5 they roll. reach.ts domains() applies availability's min_spice in 'forced' mode too, unlike every other part. No pattern on main implied an availability, so R4 data exposes it; on main the only refusals at spice 1 are older, unrelated ones.",
+      "fix": "src/core/reach.ts line 159: old 'a.weight > 0 && spice >= (a.min_spice ?? 1) && tierAtLeast(...)', new 'a.weight > 0 && (mode === 'forced' || spice >= (a.min_spice ?? 1)) && tierAtLeast(...)'. scripts/check-cards.mjs before line 1223 add: const needed = (card.locks || []).some(l => l === 'signature' || l === 'abilities') && links.includes(`availability:${p.availability}`); and add '&& !needed' to the min_spice condition (the tier gate stays). Tried in the workspace: 15 locked cards at spice 1-3 roll as unique and pass the checker; core-roles, check-cards and roll-card tests pass. Add a test that locks this signature at spice 2. If spice 4 is meant to be a hard gate instead, say so in G5 and section 7.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. G5 says that rarity does not apply to a part that a chosen pattern implies, and only availability was treated otherwise. The tier gate stays, because it is a hard rule.",
+        "evidence": "With the change, all five variants locked at spice 1 to 3 roll as unique units and pass the checker (new test in tests/core-locks.test.mjs).",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "R4-TOOLING-03",
+      "severity": "minor",
+      "file": "research/generator/rule-sheet/scripts/hard-control.json (patterns list); docs/generator-rules.md section 6 result line",
+      "summary": "The sheet says hard-control.mjs counted 60 variants (49 stun, 11 latch) on 24 December. The script gives 58 (47, 11): its list lacks the two new entries.",
+      "evidence": "node research/generator/rule-sheet/scripts/hard-control.mjs prints 58 listed (stun 47, latch 11). data/generator/rules.json has drain-health hold-and-drain and ground-slam stun-stomp; hard-control.json has neither.",
+      "fix": "Append to patterns in hard-control.json: { \"pattern\": \"drain-health\", \"class\": \"stun\", \"variants\": [\"hold-and-drain\"], \"escape\": 1 } and { \"pattern\": \"ground-slam\", \"class\": \"stun\", \"variants\": [\"stun-stomp\"], \"escape\": 1 }. Tried: the script then prints 60 (49, 11) with the same rule breakers. No sheet change.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. With the two entries the script counts what the sheet says.",
+        "evidence": "hard-control.mjs prints 60 variants: 49 stun, 11 latch.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "R4-TOOLING-04",
+      "severity": "minor",
+      "file": "docs/generator-rules.md sections 3, 8, 9, 11, 14 and the header line",
+      "summary": "Sections 4, 6, 10 and N3 were recounted for 96 patterns, but counts beside them still give the 69-pattern figures, and M1 now states something false.",
+      "evidence": "The old figures reproduce exactly from main-branch data; the current ones come from counts.mjs, link-kinds.mjs, sw-links.mjs, dead-classes.mjs and check-generator-data.mjs on this state. In section 9, N3 says 71 distinct links while the table right below still totals 275. M1 says every base block has one strength and one weakness; steer-orbital-beam has two weaknesses.",
+      "fix": "Section 3: variants by min_spice 142/188/130/35/6 -> 186/249/174/49/7; 'opens 130 more variants' -> 174. M1: 'Every base block has exactly one of each' -> 'Every base block has one of each, except steer-orbital-beam with two weaknesses'; 77 -> 164 strengths overridden, 115 -> 201 weaknesses. M2: 258/70/9/5 -> 469/87/9/5 (the '21 links' figure was not recounted: mark it as of a592331). Section 9 table, countered_by: '275 links, 18 kinds' -> '471 links, 18 kinds'; role 125, weapon-trait 80, class 51, range 50, speed 44, pattern 40, weapon 24, sensor 19, damage 9, mobility-trait 8, armour-class 8, nature 5, delivery 3, target, armour-model, size, cost, immune 1 each. counters: '125 links, 17 kinds' -> '226 links, 20 kinds'; role 39, class 34, pattern 30, speed 17, target 16, armour-class 16, weapon 13, mobility-trait 12, range 11, category 8, weapon-trait 6, delivery 5, nature 5, sensor 5, crew 3, resource 2, cost, armour-model, damage, sight 1 each. T-a: 761 real names -> 1013, 601 source terms -> 773. Section 14 last line: add that dead-classes.mjs now lists two variants whose kinds hold ultimate at min_tier t2 (draw-fire called-duel, steer-delayed-blast drive-and-detonate; harmless, A3 offers ultimate only at t3). Header: say which sections were recounted on 24 December.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The counts were taken again with counts.mjs, sw-links.mjs, link-kinds.mjs, names.mjs and dead-classes.mjs. The header now says which counts are new and which are still from a592331.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "R4-TOOLING-05",
+      "severity": "minor",
+      "file": "tests/roll-card.test.mjs line 205 (T5) and lines 153-155 (N2, N3)",
+      "summary": "T5's floor of 49 satisfiable links is left from the old 52; there are 69 now, so T5 passes when the module wrongly drops many links. The N2 test still speaks of three links and keeps a branch that never runs.",
+      "evidence": "Planted fault: satisfiable() in src/core/matchups.ts returns false for every pattern: link. 54 links remain and T5 passes, as does the whole of roll-card.test.mjs; only cross-check.test.mjs catches it. T5 does fail when a lock is broken (sensor locks skipped: fails on sensor:detector). raise-shield now has a file, so line 155's if is never true.",
+      "fix": "Line 205: replace assert.ok(can.length >= 49, ...) with assert.deepEqual(links.filter(l => !satisfiable(ix, l)).sort(), ['immune:stack-to-overload', 'weapon-trait:stun']) (matches the module today). Line 153: 'the three the sheet names' -> 'the two the sheet names'. Line 155: replace the if with assert.equal(satisfiable(ix, 'pattern:not-written'), false).",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The test now names the two links that no card can satisfy, so a module that drops more links fails.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "R4-TOOLING-06",
+      "severity": "minor",
+      "file": "tests/roll-fixes.test.mjs lines 330-331 (each extra shows what it does)",
+      "summary": "The changed test accepts an extra ability's summary written with any of the card's keys, so a card that shows another ability's key would pass.",
+      "evidence": "shown is built from every control input of the card plus none. The renderer (scripts/lib/render-card.mjs, abilities block) uses only the input of the control whose action is that ability's name.",
+      "fix": "Replace the two lines with: const shown = summaryFor(ix, summary, c.text.how_it_plays.controls.find(x => x.action === pat(a.pattern).name)?.input); if (realNameIn(ix, summary) === undefined) assert.ok(shown !== undefined && text.includes(shown), `${c.seed}: ${a.pattern}`). Tried: passes.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The test now asks for the summary with the key of that very ability.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-01",
+      "severity": "major",
+      "file": "research/r4/README.md, table MechWarrior (9 units), columns Tier and Price",
+      "summary": "All nine MechWarrior rows print the tier as 'undefined' and the price as '[object Object]'.",
+      "evidence": "Row-by-row comparison of the four tables with data/units: the other 76 rows match; for all nine mechwarrior units tier is null and cost_band is an object whose band is null.",
+      "fix": "In the nine rows (Raven RVN-3L to Atlas AS7-D) change Tier 'undefined' to 'none' and Price '[object Object]' to 'none'. If a script writes the tables, make it read cost_band.band and print 'none' for null.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed in the table of the draft.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-02",
+      "severity": "major",
+      "file": "research/r4/README.md, Coverage gained, bullet 'Still thin'",
+      "summary": "'Your closed lists left them out' is false: no list of Mustafa's excludes ships. 'No game of this batch gave one' also hides that Planetary Annihilation has ships.",
+      "evidence": "research/r4/prep/trim.json, coverage: StarCraft II and Halo Wars build no ships, the PA researcher offered none because its ships repeat other units, and MechWarrior's naval units were left out. research/registry-notes/games-r4.md line 176 lists nine PA naval units. The one closed list in docs/proposal.md (line 85) is StarCraft II's and names no ship.",
+      "fix": "Replace the bullet with: 'Still thin: ships. StarCraft II and the two Halo Wars games build none. Planetary Annihilation has them, but the prep's unit list took none, and MechWarrior's ships were left out too.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed in the prep's record (trim.json, coverage).",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-03",
+      "severity": "major",
+      "file": "research/r4/README.md, Units that break rules, bullets 'Roles (59)' and 'Patterns (16)'",
+      "summary": "Two descriptions of the fit notes are false. Only 17 of the 59 role notes ask for raider, siege, scout or disabler on a unit that came out as assault. No note in the Patterns group is about jamming that works in part.",
+      "evidence": "fit_notes of the 85 units grouped by path: roles 59, of which 34 ask for those four roles and 30 sit on assault units, 17 are both. Patterns 16 (abilities/*/patterns 15, armament/*/patterns 1): capturing is in three (Jackrabbit twice, Commander); the only partial-jamming note is on the MechWarrior Raven at sensors/traits, which is not in this group.",
+      "fix": "Roles bullet: 'more than half ask for raider, siege, scout or disabler (34 of 59). Half of all 59 sit on assault units (30).' Patterns bullet: 'mechanics that have no pattern, or a version that no pattern covers. The most repeated is capturing (3 notes).'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. A count of its own by the integrator gives 59 notes on roles, 33 of them asking for the four roles and 30 on assault units. The text now says it without exact figures.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-04",
+      "severity": "major",
+      "file": "research/r4/README.md, TL;DR 'Rule problems' and section 'Rule problems' line 1; docs/handoff.md section 3 item 3",
+      "summary": "The report says old and new rule problems are in one list that has them all. 47 of R3's 83 open items are not in research/r4/rule-problems.md.",
+      "evidence": "rule-problems.md holds only the 36 R3 items that R4 adds to (section 'R3 items that R4 adds to'); research/r3/rule-problems.md has 83 open items. 83 - 36 = 47. The handoff names only the R4 file as the input of the rule-fix round, so a round run from it would drop them.",
+      "fix": "TL;DR: 'R4's new problems, and the old ones that R4 adds to, are in one list, with a proposed fix for each. The other 47 open items of R3 stay in R3's list.' Section: replace 'rule-problems.md has them all' with 'rule-problems.md has R4's items and the 36 R3 items it adds to; the other 47 are in ../r3/rule-problems.md'. Handoff item 3: 'Its input is research/r4/rule-problems.md and research/r3/rule-problems.md.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: 83 open items in R3's list, 36 of them in R4's.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-05",
+      "severity": "major",
+      "file": "research/r4/README.md, 'Pages that could not be used'; the working files, decision 6",
+      "summary": "Mustafa chose on 23 December that an agent asks the Master Unit List once more. No record shows that it was asked, and neither text says so; both rest on the refusal of 11 November.",
+      "evidence": "prep/README.md section 8, answer 9 and section 9; games-r4.md line 712 (asked once more, in the plain way). The MechWarrior fill reports and notes (b16-b22) say the list was not asked again, some as instructed; tool-problems-b.md line 11 says refusing sites were not asked again. No file has a request dated 23 or 24 December.",
+      "fix": "Either make the one agreed plain request (the integrator, not a reviewer) and write its date and answer into games-r4.md and the README, or add to both texts: 'You asked for one more try on 23 December. It was not made.' Decision 6 then offers that try as an option.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The integrator made the one plain request on 24 December 2026: refused again, HTTP 403. The notes and both texts say so.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-06",
+      "severity": "major",
+      "file": "research/r4/README.md 'Left open'; pr-body.md 'For Mustafa' and decision 6; research/r4/rule-problems.md item 219",
+      "summary": "Wrong 'Mech counts. Rear armour is missing on seven 'Mechs, not eight. Decision 6 says nine 'Mech roles, but one of the nine units is not a 'Mech.",
+      "evidence": "data/units/mechwarrior.json: eight units are 'Mechs (class walker); the Elemental is infantry battle armour with a flat-pool model. Of the eight, the Phoenix Hawk LAM already has directional armour, so seven are left. Item 219 also says only most of them would gain the model, not all.",
+      "fix": "README: 'Rear armour of seven 'Mechs. One site has the figures. Most of them would likely get directional armour.' PR For Mustafa: 'rear armour of seven 'Mechs'. Item 219: 'the seven other 'Mechs', 'Read the seven readouts'. PR decision 6: title 'Look up the MechWarrior roles yourself?' and B: 'send me the role of each of the eight 'Mechs and the Elemental'.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: eight of the nine units are walkers, and one of the eight has directional armour already.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-07",
+      "severity": "major",
+      "file": "research/r4/README.md, How it ran, step 3",
+      "summary": "'A second agent ... settled every point the first one doubted' is false: many points stayed open after that check.",
+      "evidence": "The check.json files of the 45 fill jobs: 123 of 1,251 entries under settled carry the verdict 'open', and still_open lists 228 points. merge/README.md says the merge pass settled points that the coders and second agents left open.",
+      "fix": "Change to: '... then read the whole job again at the sources and gave a ruling on every point the first one doubted. What stayed open went to the merge pass and the rule list.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: the check files hold points marked as open.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-08",
+      "severity": "major",
+      "file": "research/r4/README.md, Rule problems, bullets '14 matter most' and '10 are left for the batch'",
+      "summary": "Six of the 10 batch items need no missing source and no answer of his; they are simply not done. 'Each with my advice' is also not true for item 208.",
+      "evidence": "rule-problems.md, 'Open, for the batch': 210 (pattern texts), 211 (immunity note), 213 (armour note), 214 (decide in the note) 218 (follow the video game) name their fix and wait for nothing, and 219 only needs eight known readouts read (seven, see RECORD-06). Fixes of 211, 213, 218 and 219 would change coded values. The first table's row for 208 says there is no choice yet.",
+      "fix": "Bullet: '10 are left for the batch: notes, pattern texts and unit data, no rule. Six are not done yet (210, 211, 213, 214, 218, 219); the other four wait for a source or for your answer. Nothing is changed for them yet; some would change coded values.' 14 bullet: 'each with my advice, except 208, which waits for a source'. PR decision 3 A: 'the 13 that matter most and have a fix'.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The six items stay open on purpose: some would change units that have been checked, and the rule-fix round checks its units again.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-09",
+      "severity": "minor",
+      "file": "research/r4/rule-problems.md, first table row 132 and entry 132",
+      "summary": "Item 132 says 23 units; the data now has 22, and one unit it names (pa.shared.icarus) does have the anti-air role.",
+      "evidence": "Count of units with an anti-air weapon tag and no anti-air role: 23 at commit 1497483, 22 now (the Elephant gained anti-air second in the second merge). pa.shared.icarus has anti-air as main role in every commit.",
+      "fix": "Row and entry: '23' to '22' in all three places ('23 R4 units', '23 units of this batch', 'Most of the 23'); delete `pa.shared.icarus` from the entry's unit list.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: 22 units have an anti-air weapon tag and no anti-air role.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-10",
+      "severity": "minor",
+      "file": "research/r4/README.md, Units that break rules, bullets Speed, Body and Others",
+      "summary": "The group descriptions do not fit their members.",
+      "evidence": "atypical rules in data/units: of the 12 under Speed one is a class break (Archon, hover), and the Queen, Elemental, Observer and Kaiju are not big fliers or walkers. Of the 11 Body breaks, capital ships and the Kaiju cover 7; the rest are Brood Lord, Archon, Manhattan and Prophet of Regret. 'Three light creatures or heroes' includes the Hunter Captain, whose armour is heavy.",
+      "fix": "Speed (12): 'mostly units slower than their movement type allows, such as ... ; one is the Archon, which floats but counts as a walker.' Body (11): add 'and four odd shapes, such as the Manhattan bomb'. Others: 'three creatures or heroes whose armour class does not fit their size'.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed by the list of recorded rule breaks.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-11",
+      "severity": "minor",
+      "file": "research/r4/README.md, Coverage gained 'What is new' and TL;DR 'Roles'",
+      "summary": "Living units are not new to the library, and the role sentence leaves out the raider exception.",
+      "evidence": "data/units/ra1.json has the Attack Dog (organic, beast body), and R1 and R3 have many organic soldiers. docs/fields.md roles.primary step 5: a fast unit with light or no armour becomes raider, not assault.",
+      "fix": "'living war machines and living fliers (the Zerg)'; 'The rules send there every armed unit that no earlier step claims, unless it is fast and lightly armoured.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: the Attack Dog of batch R1 is a living unit with a beast's body.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-12",
+      "severity": "minor",
+      "file": "research/r4/README.md, Sample check, first paragraph",
+      "summary": "Not every marked field was tested by a skeptic.",
+      "evidence": "checker/result.json, runs: the skeptic gave no verdict on sc2.zerg.queen uncertain/11/note; the integrator read the page and confirmed it.",
+      "fix": "Add: 'For one field (the Queen) the skeptic gave no verdict; I read the page and confirmed it.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed in checker/result.json.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-13",
+      "severity": "minor",
+      "file": "research/r4/README.md, Files table row fill/<job>/ and How it ran step 3",
+      "summary": "The unit files under fill/ are not 'as first coded': they hold the units after the second agent's corrections. The two extra jobs also fixed more than one habit.",
+      "evidence": "190 'now' values of the checkers' change lists stand in the fill unit files and none of the 'was' values (example: j01, Marauder flavour_affinity). merge-todo-b.md lines 10-12: the b21 and b22 files replace those of b06-b10 and b16-b20. b21's changes span uncertain notes, sources, texts and cooldowns.",
+      "fix": "Row: 'Each job's units after its check, its report and the check (for Halo Wars 2 and MechWarrior, b21 and b22 hold the final ones)'. Step 3: 'Two more jobs read all nine units of a game again and made them alike (Halo Wars 2 and MechWarrior).'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed in fill/merge-todo-b.md.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-14",
+      "severity": "minor",
+      "file": "research/r4/README.md, Left open, 'Sentences per variant'",
+      "summary": "The count '2 of about 1,200' was measured on a jamming ability, not on the speed-up ability the sentence talks about.",
+      "evidence": "review/findings.json, R4-PATB-11 verdict: in 1,199 free rolls war-footing (the speed-up) was never the main ability; a team-covering jam variant was on 5 and 2 printed the line. With war-footing locked, 36 of 100 cards printed it.",
+      "fix": "'So a card whose main ability speeds up or hides teammates can still say ... In about 1,200 free rolls, 2 cards did (both a jamming ability). When you lock such an ability in, it happens often.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed in the verdict on R4-PATB-11.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-15",
+      "severity": "minor",
+      "file": "pr-body.md decision 5; research/r4/README.md 'Pages that could not be used', first bullet",
+      "summary": "Only part of the Liquipedia texts turned up elsewhere, and 'asked for nothing' leaves out the prep's requests.",
+      "evidence": "games-r4.md lines 84-89 and 459: the game's lists of what a unit is strong and weak against are on Liquipedia only and were not read; line 497: the Skins page gives only the description text. prep/README.md section 3: on 11 November one page and about 40 API requests went to Liquipedia.",
+      "fix": "PR: 'The unit descriptions that we needed turned up on the StarCraft Wiki. The game's lists of what each unit beats did not.' README: 'Liquipedia was asked for nothing in this run. The prep asked it a few times on 11 November, before its terms were read.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed in the prep's record and the game notes.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-16",
+      "severity": "minor",
+      "file": "research/r4/README.md How it ran step 7 and TL;DR; pr-body.md TL;DR",
+      "summary": "findings.json does not yet hold any tool or record finding, although the report says all are there; and the PR's 'facts hold up' bullet names only the 13 sample faults.",
+      "evidence": "review/findings.json: 41 entries, dimensions data 12 and patterns 29 only. The PR text never mentions the 38 faults of the final review.",
+      "fix": "Before the commit add the tool, record and fix-closure findings to findings.json and update counts and the TL;DR. In the PR add: 'A last review of the units and patterns found 38 more faults. 34 are fixed, 3 are question 2 below, and 1 small one stays open.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The findings of the tools, the record and the closing check are added.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-17",
+      "severity": "minor",
+      "file": "research/r4/prep/README.md line 5; README.md line 15; docs/handoff.md section 3 item 3 and section 7 step 3",
+      "summary": "Records still say R4 is running or not started, and the handoff points the next session to the wrong work.",
+      "evidence": "prep/README.md TL;DR: R4 is running since 23 December. Root README: R4 starts when Mustafa says so. Handoff section 7 step 3 points at item 2 (the finished generator), not item 3; item 3's list of things to do has no status lines, although data/games.json still says in-progress for the five games.",
+      "fix": "prep/README.md: 'R4 ran on 23 and 24 December 2026 (../README.md).' README.md line 15: replace the last clause with 'it ran on 23 and 24 December 2026 and waits in pull request #15.' Handoff section 7: 'item 3; the branch of pull request #15 is claude/project-thread-ntrqkv'. Item 3: add 'After the merge: set data/games.json status to done for the five games and update README.md's status.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The five games are set to done in the last commit before the merge, because the word means that the batch is merged.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-18",
+      "severity": "minor",
+      "file": "pr-body.md, last paragraph of Decisions, decisions 4 and 6; research/r4/README.md TL;DR 'final review'",
+      "summary": "Sentences Mustafa could misread: the seventh question has no options or advice and 'your advice on all' does not cover it; 'every game has' a medium price; 'the Raven' (there are two); 'three wait for you as one question' does not say which.",
+      "evidence": "merge/README-b.md, For Mustafa, advises keeping lose-match-on-death off until the game has such a mode; CLAUDE.md asks each decision to be self-contained with options and a recommendation. data/games.json: MechWarrior has no costs. data/units has a StarCraft II Raven (already a scout) and a MechWarrior Raven.",
+      "fix": "PR: after the other-thread question add 'A: keep it off until your game has that mode (my advice). B: allow it now.' Decision 4: 'Every game with prices has ...'. Decision 6: 'The MechWarrior Raven might become a scout.' README: 'three wait for you as one question (decision 2 of the pull request, rule problem 170)'.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The seventh question keeps its options in its own thread, and the text now gives the advice.",
+        "evidence": "",
+        "better_fix": ""
       },
       "status": "fixed",
       "commit": "b5d68e8"
