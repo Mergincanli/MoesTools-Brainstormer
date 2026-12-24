@@ -10,7 +10,7 @@ and so will the units.
 Roll your own: `npm run roll -- --seed <any text>`. Add `--flavour soviet`, `--tier t2`, `--class walker`, `--role scout`, `--spice 4` or `--parts 8` to steer it,
 and `--count 5` for five at once.
 
-Rolled on data version `63bd09085f075508786e50811998d251be91f33528645b8ce4ca0f13b571d4b2` with generator version 0.2.0.
+Rolled on data version `5c4837bed633b43bbf61d320eecba8dd0894b8a8e3ab93eff90c82bf1bc1400f` with generator version 0.2.0.
 
 Spice runs from 1 (grounded: common parts that fit the flavour) to 5 (wild: rare mixes).
 
