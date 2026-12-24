@@ -2,6 +2,8 @@
 
 The 36 units of Halo Wars, Halo Wars 2, Planetary Annihilation and MechWarrior. The evidence for each line is in the job's `report.json` and `check.json`. The full list of doubts is in `hesitations-b.md`.
 
+**Settled on 24 December 2026.** The check in [../merge/README-b.md](../merge/README-b.md) decided every point below, and [../merge/consistency-b.json](../merge/consistency-b.json) says how. This list is kept as it was written.
+
 ## Which files are final
 
 - **Halo Wars (9):** `b01-hw1` to `b05-hw1`, each `hw1.json`.
