@@ -43,6 +43,10 @@ describe('the workshop\'s data', () => {
     for (const n of Object.values(shop.words.names).flat()) assert.ok(bank.includes(n), `${n} is no name word`)
     for (const f of [...new Set(guns.flatMap(g => g.families))]) assert.ok(shop.words.families[f], `no words for ${f}`)
     for (const p of data.patterns) assert.ok(shop.words.patterns[p.id], `no tags for the pattern ${p.id}`)
+    for (const [id, variants] of Object.entries(shop.words.helps_team)) {
+      const own = data.patterns.find(p => p.id === id)?.variants.map(v => v.id)
+      assert.ok(own && (variants === 'all' || (variants.length && variants.every(v => own.includes(v)))), `helps_team: ${id}`)
+    }
   })
   it('every weapon family a card can have has words and at least three ways to fire', () => {
     const used = new Set(units.map(u => u.card.parts.armament.primary?.family).filter(Boolean))
@@ -82,6 +86,20 @@ describe('the units the workshop builds', () => {
       assert.doesNotMatch(s, /\b(the|a|an|is|are) \1\b/i, `${card.seed}: ${s}`)
       assert.match(s, /[.!?]$/, `${card.seed}: ${s}`)
     }
+  })
+  it('a unit whose ability helps teammates is not said to do nothing for its team', () => {
+    const nothing = shop.words.holes['no-friends'], unlisted = { ...shop, words: { ...shop.words, helps_team: {} } }
+    let before = 0
+    for (const [pattern, variant] of [['mark-target', 'focus-tag'], ['reveal-area', 'pulse-scan'], ['raise-shield', 'ally-barrier']]) {
+      const kind = data.patterns.find(p => p.id === pattern).generator.kinds[0], signature = { pattern, variant, kind, cooldown: 'medium' }
+      for (let i = 0; i < 6; i++) {
+        const request = { seed: `team-${i}`, spice: 3, inputs: {}, locks: { signature } }, r = forge(data, shop, request, { parts: 1 })
+        assert.ok(r.ok, r.reason)
+        assert.ok(!r.build.holes.includes(nothing), `${pattern}: ${r.build.holes.join(' ')}`)
+        if (forge(data, unlisted, request, { parts: 1 }).build.holes.includes(nothing)) before++
+      }
+    }
+    assert.ok(before > 0, 'without the list some of them do say it')
   })
   it('a rule-breaker comes from spice 3 on, and always at spice 5', () => {
     for (const { build, spice, card } of units) {

@@ -45,9 +45,9 @@ describe('check of the generator data', () => {
     assert.equal(r.stdout.trim().split('\n').at(-1), 'PASSED')
   })
 
-  it('A11: the list Mustafa confirmed (answer B): 17 pairs the same mechanic, 18 mostly a repeat', () => {
+  it('A11: the list Mustafa confirmed (17 and 18 pairs on 22 December 2026, 7 and 1 more on 24 December): the same mechanic, mostly a repeat', () => {
     const { same_mechanic: list } = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/generator/rules.json'), 'utf8'))
-    assert.deepEqual(['same', 'repeat'].map(v => list.filter(e => e.verdict === v).length), [17, 18])
+    assert.deepEqual(['same', 'repeat'].map(v => list.filter(e => e.verdict === v).length), [24, 19])
   })
 
   const SHEET = 'docs/generator-rules.md'

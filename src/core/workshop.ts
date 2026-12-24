@@ -61,6 +61,8 @@ export interface WorkshopData {
   words: {
     families: Record<string, FamilyWords>
     patterns: Record<string, Tagged>
+    /** The abilities that do something for teammates though their pattern has no "crew" or "mend" tag: all its variants, or these. */
+    helps_team: Record<string, 'all' | string[]>
     links: { gives: string; wants: string; text: string }[]
     slots: Record<string, Record<string, string>>
     roles: Record<string, string>
@@ -426,6 +428,14 @@ function fightOf(w: WorkshopData, pieces: Piece[], action: Action | undefined, a
   ]
 }
 
+/** Does an ability of the card do something for teammates (words.json, helps_team)? */
+function helpsTeam(w: WorkshopData, c: Card): boolean {
+  return [c.parts.signature, ...c.parts.abilities].some(a => {
+    const variants = w.words.helps_team[a.pattern]
+    return variants === 'all' || (!!a.variant && !!variants?.includes(a.variant))
+  })
+}
+
 /** What the unit cannot do: at most three. */
 function holesOf(w: WorkshopData, c: Card, has: (t: string) => boolean, speed: string, placed: Placed[]): string[] {
   const { primary, secondary, conditional } = c.parts.armament
@@ -440,7 +450,7 @@ function holesOf(w: WorkshopData, c: Card, has: (t: string) => boolean, speed: s
     ['no-air', !air],
     ['no-control', !has('slow') && !has('hold') && !has('area')],
     ['no-eyes', !has('mark') && !has('drones') && c.parts.sensors.sight !== 'long'],
-    ['no-friends', !has('crew') && !has('mend')],
+    ['no-friends', !has('crew') && !has('mend') && !helpsTeam(w, c)],
   ]
   return list.filter(([, on]) => on).slice(0, 3).map(([k]) => w.words.holes[k] ?? k)
 }
