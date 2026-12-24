@@ -10,7 +10,7 @@ R4 is the last research batch of step 3 before the rule-fix round ([docs/proposa
 - **The sample check passed for every game.** It read 1,630 fields again at their sources. 13 were wrong or not backed by a source (0.8%). The limit per game is 15%. All 13 are corrected.
 - **The final review** found 38 real faults in the units and patterns. 34 are corrected. Three are one question for you: which look-alike patterns to keep off the same card (rule problem 170). One is a small gap in the generator's sentences.
 - **Rule problems:** 76 new ones are for you, and R4 adds cases to 36 of R3's. They are in one list, with a proposed fix for each, and 14 of them matter most. The other 47 open ones of R3 stay in R3's list. All wait for the one rule-fix round after this batch, as you decided on 24 October 2026.
-- **Roles:** 40 of the 85 units come out as "assault". Most of them do not lead pushes. The rules send every armed unit there that no earlier step claims, unless it is fast and lightly armoured. This is the biggest thing for the rule-fix round to repair.
+- **Roles:** 40 of the 85 units come out as "assault". Many of them do not lead pushes. The rules send every armed unit there that no earlier step claims, unless it is fast and lightly armoured. This is the biggest thing for the rule-fix round to repair.
 
 ## How it ran
 
@@ -20,7 +20,7 @@ R4 is the last research batch of step 3 before the rule-fix round ([docs/proposa
 4. **Merge pass.** The units were compared with each other, per half, on four subjects: registry and notes, links, conventions and repeated facts. Of 67 findings the skeptics confirmed 58. [merge/README.md](merge/README.md) and [merge/README-b.md](merge/README-b.md) say what changed.
 5. **Patterns.** Nine groups, each with a writer, a skeptic and a fix round. The skeptics confirmed 163 corrections ([patterns/README.md](patterns/README.md)).
 6. **Sample check.** The seed was committed before the draw (f6df542). See [Sample check](#sample-check).
-7. **Final review.** Seven reviewers for the units and patterns that the sample had left out, each followed by a skeptic: 41 findings, 38 confirmed. Then the tools, the record and this report were reviewed too. All findings are in [review/findings.json](review/findings.json).
+7. **Final review.** Seven reviewers for the units and patterns that the sample had left out, each followed by a skeptic: 41 findings, 38 confirmed. Then the tools (6 findings), the record with this report (18) and all the corrections (6) were reviewed too. All 30 held and are corrected. All findings are in [review/findings.json](review/findings.json).
 
 ## The units
 
@@ -229,7 +229,14 @@ One of these faults, a source that stood at an old place after links had been pu
 
 ## Copied wording
 
-@@COPY@@
+The rule: never six or more words in a row from a page.
+
+- **While the batch ran,** each agent compared its own file with the pages it had read.
+- **The full comparison** of 24 December 2026 took all units and patterns, this whole record and the game notes. It read the pages from this machine's page cache, after each of them had been fetched. 2,274 addresses are cited or linked, and 2,181 of them could be read and compared. Two chance matches were left at the end, both in the record. They are reworded.
+- **On the way there** about 45 matches came up, nearly all of them common phrases against pages that the text had not used, such as "for the rest of the battle". They are reworded, in text only. No coded value changed.
+- **93 addresses could not be read.** No new unit and no new pattern cites any of them. 35 are Liquipedia pages, which older patterns and notes name. 10 are on web.archive.org, whose connections fail. 6 are news posts of Halo Waypoint and a rules page whose servers answer with an error (HTTP 500). 3 are Steam pages without a post. The rest are folders, start pages and addresses that no longer exist or refuse a program.
+- **Three PDF files** were compared by hand, because the tool cannot read a PDF: the Halo Wars manual, its tech tree chart and the manual of MechWarrior 5: Clans. Three short matches came up and are reworded.
+- **Known and left alone.** The new units and patterns were also compared with every page in the cache, cited or not. That gives some 55 matches of six or seven common words, such as "in the middle of a fight", against pages that those units do not use. The older batches have the same kind.
 
 ## Pages that could not be used
 
@@ -266,6 +273,6 @@ One of these faults, a source that stood at an old place after links had been pu
 | [patterns/](patterns/README.md) | The pattern phase |
 | [checker/](checker/) | The sample check |
 | [review/findings.json](review/findings.json) | The final review |
-| [rule-problems.md](rule-problems.md) | Every rule problem |
+| [rule-problems.md](rule-problems.md) | R4's rule problems, and what R4 adds to R3's |
 | [tool-problems.md](tool-problems.md), [tool-problems-b.md](tool-problems-b.md) | What went wrong with the tools |
 | [../registry-notes/games-r4.md](../registry-notes/games-r4.md) | The notes of the five games |

@@ -2,11 +2,11 @@
   "batch": "r4",
   "review_run": "Seven reviewers on 24 December 2026: five for the units (three for StarCraft II, one for the two Halo games, one for Planetary Annihilation and MechWarrior) and two for the 27 pattern files. Then one reviewer for the tools, one for the record and one who checked that every fix had landed. A skeptic of another model family tested the findings on the units and the patterns. The integrator, who is of another family than their finders, tested those on the tools and the record.",
   "counts": {
-    "found": 65,
-    "confirmed": 62,
+    "found": 71,
+    "confirmed": 68,
     "refuted": 3,
     "without_verdict": 0,
-    "fixed": 58,
+    "fixed": 64,
     "for_mustafa": 3,
     "open": 1
   },
@@ -432,9 +432,9 @@
       "id": "R4-PATA-12",
       "severity": "minor",
       "file": "data/patterns/fuel-weapon-with-energy.json, player_translation.as_user[0]",
-      "summary": "The line tells the player to stop as soon as the target is down. The whole-bar-shot variant is a single shot that takes the whole bar, so there is nothing to stop.",
+      "summary": "The line tells the player to stop once the target is down. The whole-bar-shot variant is a single shot that takes the whole bar, so there is nothing to stop.",
       "evidence": "All 44 rolled cards with whole-bar-shot as signature and the 26 with it as an extra print the line, for example pata-858 (spice 4), next to the effect line that one shot uses up everything. docs/generator-rules.md section 18: a printed line is true for every variant that can print it.",
-      "fix": "as_user[0]: old \"Your energy attack is paid from the same bar as your other abilities, so stop as soon as the target is down.\", new \"Your energy attack is paid from the same bar as your other abilities, so spend it only where it counts.\" Tested; pattern-lines test passes. Then run npm run format, npm run manifest and npm run cards.",
+      "fix": "as_user[0]: old \"Your energy attack is paid from the same bar as your other abilities, so stop once the target is down.\", new \"Your energy attack is paid from the same bar as your other abilities, so spend it only where it counts.\" Tested; pattern-lines test passes. Then run npm run format, npm run manifest and npm run cards.",
       "verdict": {
         "real": true,
         "reason": "Confirmed. whole-bar-shot is one shot, so there is nothing to stop. The new ending is true for all seven variants.",
@@ -541,7 +541,7 @@
       "severity": "major",
       "file": "data/patterns/ride-on-ally.json, variants[rear-cover].overrides (no requires)",
       "summary": "The variant ends with letting go and clearing the ground around the host, but nothing asks for a weapon. The pattern is in the transport and garrison category, so the unarmed rule can leave the card without any gun. The card then promises a fight that the unit cannot have. The two other variants of this file that shoot (clamp-for-good, take-a-mount) do ask for a weapon.",
-      "evidence": "npm run roll -- --seed lk2 --spice 4 --role support --plain --lock 'signature={\"pattern\":\"ride-on-ally\",\"variant\":\"rear-cover\",\"kind\":\"active\",\"cooldown\":\"medium\"}': the card says Main: none, has no second weapon, and its signature line tells the player to clear the ground around the host. With the signature locked and --plain, 22 of 60 infiltrator cards and 3 of 60 support cards have no weapon at all. (The workshop's own choice steers away from unarmed cards, so without --plain it is rarer.) Same fault as PATA-01.",
+      "evidence": "npm run roll -- --seed lk2 --spice 4 --role support --plain --lock 'signature={\"pattern\":\"ride-on-ally\",\"variant\":\"rear-cover\",\"kind\":\"active\",\"cooldown\":\"medium\"}': the card says Main: none, has no second weapon, and its signature line asks the player to clear the ground around the host. With the signature locked and --plain, 22 of 60 infiltrator cards and 3 of 60 support cards have no weapon at all. (The workshop's own choice steers away from unarmed cards, so without --plain it is rarer.) Same fault as PATA-01.",
       "fix": "variants[rear-cover].overrides: add \"requires\": [[\"damage:kinetic\", \"damage:armour-piercing\", \"damage:explosive\", \"damage:fire\", \"damage:electric\", \"damage:energy\", \"damage:cryo\", \"damage:sonic\", \"damage:toxic\", \"damage:emp\", \"damage:melee\", \"damage:psionic\"]] (old value: absent). Tested in a private copy: 0 of 60 infiltrator and 0 of 60 support cards are unarmed or have only a repair tool, all still roll, and validate.mjs passes. The shorter hits: line of the two sister variants also stops the unarmed cards but lets a repair tool through (PATB-08). Then run npm run format, npm run docs, npm run manifest and npm run cards.",
       "verdict": {
         "real": true,
@@ -768,7 +768,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "tooling",
@@ -786,7 +786,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "tooling",
@@ -804,7 +804,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "tooling",
@@ -822,7 +822,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "tooling",
@@ -840,7 +840,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "tooling",
@@ -858,7 +858,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -876,7 +876,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -894,7 +894,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -912,7 +912,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -930,7 +930,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -948,7 +948,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -966,7 +966,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -984,7 +984,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -1002,7 +1002,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -1020,7 +1020,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -1038,7 +1038,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -1056,7 +1056,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -1074,7 +1074,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -1092,7 +1092,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -1110,7 +1110,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -1128,7 +1128,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -1146,7 +1146,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -1164,7 +1164,7 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
     },
     {
       "dimension": "record",
@@ -1182,7 +1182,119 @@
         "better_fix": ""
       },
       "status": "fixed",
-      "commit": "b5d68e8"
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "closure",
+      "group": "closure",
+      "id": "R4-CLOSURE-01",
+      "severity": "major",
+      "file": "research/r4/README.md, Left open, \"Sentences per variant\"; PR draft, For Mustafa, \"Known small gaps\"; docs/handoff.md section 3 item 3, last bullet",
+      "summary": "The known gap is much wider than the report says. A card prints that the unit does nothing for its team whenever no piece carries the crew or mend tag. That also hits abilities that mark, shield, heal or buff teammates, several of them new in R4. mark-target is the clearest: all six variants help the team, yet its only tag is mark. So one card can say that the team hits the tagged enemy harder and that the unit does nothing for its team. The report speaks only of speeding up or hiding, gives 2 of about 1,200 cards, and the PR calls it rare.",
+      "evidence": "src/core/workshop.ts holesOf: the no-friends line is printed unless a piece gives crew or mend. data/workshop/words.json: mark-target gives [mark], raise-shield [tough], lose-match-on-death [], spread-favoured-ground [area], cloak [hide]. `npm run roll -- --seed free-666 --spice 2` shows both sentences on one card. forge() over seeds free-0 to free-1199 (spice 1 + i%5): 18 cards had a main ability that helps teammates and still printed the line (focus tag 3, shield dome or ally barrier 3, support drone 2, mending ground 2, jam 2, one each of rallying leader, buried chain, cloak field, shroud, support station, shelter ally). With the main ability locked (spice 5, or 3 for the last two): focus tag 9 of 30, ally barrier 7 of 30, rallying leader 7 of 30, mending ground 7 of 30, cloak field 12 of 30, jamming bubble 26 of 60, war footing 28 of 60.",
+      "fix": "Text only, no data change (adding crew to mark-target would print that teammates stay near it, which is false for a mark). (1) README Left open, replace the whole first bullet with: \"- **Sentences about the team.** A card can say that a unit does nothing for its team unless one of its pieces is tagged as keeping teammates close or mending them. So a card whose main ability speeds up, hides, shields, heals or marks for teammates can still say it. 18 of 1,200 freely rolled cards did. With such an ability locked in, about one card in four to one in two does (Mark a target, the ally barrier, the rallying leader, mending ground, the cloak field, the jamming bubble, war footing). It takes a small change in the workshop's code.\" (2) PR For Mustafa, replace the sentence that starts \"In rare cases\" with: \"Some cards say that a unit does nothing for its team although its main power helps teammates: about 1 card in 70 when rolled freely, and 1 in 4 to 1 in 2 when you lock such a power in.\" (3) docs/handoff.md, the last bullet of section 3 item 3, old \"tags for a single variant in `data/workshop/words.json`, so that a card's sentences fit the variant it has\", new \"tags for a single variant in `data/workshop/words.json`, and a tag for helping the team from afar (marks), so that a card's sentences fit what it does\".",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The integrator forged the same 1,200 seeds: 337 cards print the line, and 18 to about 30 of them have a main ability that helps teammates, by how strictly one counts marks and scans. The texts now say about 2 in 100.",
+        "evidence": "src/core/workshop.ts holesOf; seeds free-0 to free-1199.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "fa04c03",
+      "how": "The texts say it as it is. The gap itself stands under Left open in the report, for the workshop's code."
+    },
+    {
+      "dimension": "closure",
+      "group": "closure",
+      "id": "R4-CLOSURE-02",
+      "severity": "minor",
+      "file": "src/core/locks.ts, header comment, lines 8-12",
+      "summary": "R4-TOOLING-01 is marked fixed, but its third part is missing. The comment still tells only of weapon traits under an extras lock. The sheet and the sweep test now say that a roles lock can also change the extra abilities.",
+      "evidence": "git diff 4e223e7..HEAD -- src shows only src/core/reach.ts. locks.ts lines 11-12 end at the 3 of 1,751 cards with other weapon traits. docs/generator-rules.md section 18 has the roles-lock case (6 of 1,778 cards, 3 in their extras).",
+      "fix": "src/core/locks.ts, after \"3 of 1,751 cards had other traits on a weapon.\" add, as comment lines: \"With the roles locked to their own values the extra abilities can differ too: 6 of 1,778 cards differed, 3 of them in their extras.\" No code or test change.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed; the comment is completed.",
+        "evidence": "src/core/locks.ts",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "fa04c03"
+    },
+    {
+      "dimension": "closure",
+      "group": "closure",
+      "id": "R4-CLOSURE-03",
+      "severity": "minor",
+      "file": "research/r4/README.md, Pages that could not be used, first bullet; PR draft, decision 5",
+      "summary": "R4-RECORD-15 is half done: the report still says Liquipedia was asked for nothing and leaves out the requests of the prep. The same bullet and the PR also say that the unit descriptions turned up elsewhere. What turned up is a second game text, the line of each unit's skin. The build-menu descriptions, which the role rules read first, are still unread, as the unit notes say.",
+      "evidence": "research/r4/prep/README.md section 3: requests to Liquipedia on 11 November. research/registry-notes/games-r4.md, sc2 Official role lines: the skin text was found for every unit, the build-menu line is still unread; the later point says it counts for step 1 only until that line can be read, and names a role for few units. data/units/sc2.json: the roles/primary notes say the description could not be read (e.g. sc2.protoss.stalker, sc2.protoss.dark-templar).",
+      "fix": "README, first bullet, new text: \"- **Liquipedia** was asked for nothing in this run. The prep asked it a few times on 11 November, before its terms were read. Its terms want a contact address in every request, and only you can name one. The StarCraft II units' build-menu descriptions are still unread. Another text of the game stood in for them: the line on each unit's skin, which the StarCraft Wiki's page on skins copies. It often names no role. The game's lists of what each unit is good and bad against are only on Liquipedia, and were not read.\" PR decision 5, old \"The unit descriptions that we needed turned up on the StarCraft Wiki. The game's lists of what each unit is good and bad against did not.\", new \"A second game text for every unit, the line on its skin, turned up on the StarCraft Wiki. The build-menu descriptions and the lists of what each unit is good and bad against did not.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed in the prep's record and the game notes.",
+        "evidence": "research/r4/prep/README.md section 3; research/registry-notes/games-r4.md",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "fa04c03"
+    },
+    {
+      "dimension": "closure",
+      "group": "closure",
+      "id": "R4-CLOSURE-04",
+      "severity": "minor",
+      "file": "PR draft, TL;DR, \"The facts hold up\"",
+      "summary": "The PR says the last review covered all units and patterns. It did not: for the two Halo games, Planetary Annihilation and MechWarrior the 12 sampled units were left out of it. The report says it covered what the sample had left out.",
+      "evidence": "Review checked lists: the Halo reviewer read 12 of 18 units and the PA and MechWarrior reviewer 12 of 18; the other 6 and 6 are the sampled ones in checker/result.json. research/r4/README.md How it ran, step 7.",
+      "fix": "PR TL;DR, old \"A last review of all units and patterns then found 38 more faults\", new \"A last review of the units and patterns then found 38 more faults\".",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: the sampled units were left out of the review on purpose.",
+        "evidence": "checker/result.json",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "fa04c03",
+      "how": "Changed in the text of the pull request."
+    },
+    {
+      "dimension": "closure",
+      "group": "closure",
+      "id": "R4-CLOSURE-05",
+      "severity": "minor",
+      "file": "research/r4/README.md, Left open (or research/r4/rule-problems.md item 170)",
+      "summary": "The verdict on R4-PATB-05 wanted one clash kept as a known gap: the paid cloak can stand beside draw-fire, which the cloak pattern forbids. It is written nowhere, so it is lost.",
+      "evidence": "findings.json R4-PATB-05 better fix. No mention of it in rule-problems.md, README or handoff. Rolled with both locked (spice 5): drain-team-funds paid-cloak with draw-fire shot-magnet and with loud-call both give a card; data/patterns/cloak.json conflicts_with holds draw-fire, and per-variant overrides cannot.",
+      "fix": "research/r4/README.md, Left open, add: \"- **The paid cloak and a taunt.** A card can hold the paid cloak of `drain-team-funds` and `draw-fire` together, which `cloak` forbids, because an unseen unit draws no fire. The look-alike list is not the place for it.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed; written under Left open in the report.",
+        "evidence": "data/patterns/cloak.json conflicts_with",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "fa04c03",
+      "how": "Written under Left open in the report."
+    },
+    {
+      "dimension": "closure",
+      "group": "closure",
+      "id": "R4-CLOSURE-06",
+      "severity": "minor",
+      "file": "PR draft, Decisions needed, the paragraph on the other thread",
+      "summary": "R4-RECORD-18 asked for options and advice on the seventh question. It now has advice but still no options, against the house rule for decisions, while For Mustafa counts it among the seven.",
+      "evidence": "PR draft, last paragraph before For Mustafa; CLAUDE.md, Working with Mustafa: each decision with options and a recommendation; findings.json R4-RECORD-18 fix.",
+      "fix": "Replace \"The advice is a switch that is off until your game has one.\" with two list lines: \"A: keep it off until your game has that mode. *(my advice)*\" and \"B: allow it now.\" Keep the \"Answer it there\" link after them.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The question is now item 7 of the pull request, with options and advice.",
+        "evidence": "the draft text",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "fa04c03",
+      "how": "Changed in the text of the pull request."
     }
   ]
 }

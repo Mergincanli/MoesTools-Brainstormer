@@ -74,6 +74,13 @@ The 12 patterns of Halo Wars, Halo Wars 2, Planetary Annihilation and MechWarrio
 - **`steer-orbital-beam` and `steer-delayed-blast`** both stay. You walk out of the path of the first, and you scatter before the second goes off.
 - **`mark-target`** now says that it counters `jam-sensors`, and **`steer-delayed-blast`** names the beam as easy to confuse with it.
 
+### After the final review
+
+The final review found 27 faults in the 27 files and their tags (23 are corrected; [../review/findings.json](../review/findings.json)). Still open:
+- **Eight look-alike pairs** wait for Mustafa: rule problem 170 in [../rule-problems.md](../rule-problems.md).
+- **Tags for one variant.** The words that fill a card's sentences belong to a whole pattern ([../README.md](../README.md), Left open).
+- **`tether-to-target`:** three of its forms need no held key, but the sentence that its tag puts on a card says not to let go. Look at it in the pattern review.
+
 ### New sites
 
 Eighteen sites are cited for the first time. The plant test passed on one page of 15 of them. Three could not be tested, because the test's browser got no page: a blog post on XCOM 2, the Warframe wiki and ea.com. The page reader reads all three in full, and the copy-check compared them.
