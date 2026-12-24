@@ -123,7 +123,7 @@ CI runs four check jobs on every push; it was green on each head it has finished
    - **The merge of pull request #15,** when Mustafa says yes. In the last commit before it, set the five games in `data/games.json` to `done`, and run `npm run manifest` and `npm run cards`. Merge with a merge commit.
    - **After the merge:** build the roll page again, because it holds a copy of the data.
    - **Then the rule-fix round** for R3 and R4 (runbook, section 10). Its input is [research/r4/rule-problems.md](../research/r4/rule-problems.md), which also says what R4 adds to 36 of R3's items, and [research/r3/rule-problems.md](../research/r3/rule-problems.md) for the 47 others. The items that the batch left open go in too. He decides how big it is (pull request #15, item 3).
-   - **For the workshop's code:** tags for a single variant in `data/workshop/words.json`, so that a card's sentences fit the variant it has (the report, "Left open").
+   - **For the workshop's code:** a card must not say that a unit does nothing for its team when its main ability helps teammates. That needs a tag of its own, per variant, in `data/workshop/words.json` and in `holesOf` of `src/core/workshop.ts` (the report, "Left open").
 
 **Known and left alone:** `npm run copy-check -- --offline --also data/units` finds coincidental six-word runs in R1's units (13 on 11 November 2026; the count depends on the cache), against pages that other records cite or name, most of them cited by R1's own pattern files, such as "while it is in the air" (Halopedia's Plasma grenade page, cited by throw-explosive). None is a page those units cite, and none is in R3's units.
 

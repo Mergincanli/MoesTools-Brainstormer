@@ -233,7 +233,7 @@ One of these faults, a source that stood at an old place after links had been pu
 
 ## Pages that could not be used
 
-- **Liquipedia** was asked for nothing in this run. Its terms want a contact address in every request, and only you can name one. The game's own unit descriptions came from another place: the StarCraft Wiki's page on skins copies the text that the game shows for every unit. The game's lists of what each unit is good and bad against are only on Liquipedia, and were not read.
+- **Liquipedia** was asked for nothing in this run. The prep asked it a few times on 11 November, before its terms were read. Its terms want a contact address in every request, and only you can name one. The build-menu descriptions of the StarCraft II units are still unread. Another text of the game stood in for them: the line on each unit's skin, which the StarCraft Wiki copies on its page on skins. It often names no role. The game's lists of what each unit is good and bad against are only on Liquipedia, and were not read.
 - **The Master Unit List** refuses automated reading. It was asked once more on 24 December 2026, in the plain way, as you wished, and refused again (HTTP 403). Nobody worked around it. So the 'Mechs' main roles come from the later role steps.
 - The other sites that refused are in [tool-problems.md](tool-problems.md) and [tool-problems-b.md](tool-problems-b.md).
 
@@ -249,7 +249,8 @@ One of these faults, a source that stood at an old place after links had been pu
 
 ## Left open
 
-- **Sentences per variant.** The words that fill a card's sentences belong to a whole pattern. So a card whose main ability speeds up or hides teammates can still say that the unit does nothing for its team. 2 of about 1,200 cards that were rolled freely did. When you lock such an ability in, it happens more often. The fix is a small change in the workshop's code.
+- **Sentences about the team.** A card says that a unit does nothing for its team unless one of its pieces is tagged as mending teammates or keeping them close. So a card whose main ability speeds up, hides, shields or marks for teammates can still say it. About 2 in 100 freely rolled cards did (18 to 30 of 1,200, by how strictly you count). When you lock such an ability in, it is about one in four to one in two. It takes a small change in the workshop's code.
+- **The paid cloak and a taunt.** A card can hold the paid cloak of `drain-team-funds` together with `draw-fire`. The pattern `cloak` forbids that pair, because an unseen unit draws no fire. A single variant cannot forbid a pattern yet.
 - **Rear armour** of seven 'Mechs. One site has the figures. Most of the seven would probably get directional armour (rule problem 219).
 - **The Methane Wagon** may have a weak plain attack that no page describes. Its main role hangs on that.
 - **PDF manuals.** The copy-check counts them as read, although it cannot read them. They were compared by hand.
