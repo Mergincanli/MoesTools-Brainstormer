@@ -1,0 +1,146 @@
+{
+  "batch": "r4",
+  "seed": "r4-2026-12-24",
+  "seed_note": "Written down and committed before any draw. The batch has two halves. Each is drawn once with this seed when its units and patterns are final: the StarCraft II half first, then the four other games. A game's units are drawn apart from other games' in any case, so only the patterns are drawn in two parts, one in three of each half.",
+  "seed_fixed_at_commit": "f6df542",
+  "drawn_from": "a copy whose data/units holds only the half's units and whose data/patterns holds only the pattern files that half added",
+  "sample": {
+    "units": {
+      "sc2": {
+        "total": 49,
+        "picked": [
+          "sc2.protoss.disruptor",
+          "sc2.protoss.immortal",
+          "sc2.protoss.tempest",
+          "sc2.protoss.void-ray",
+          "sc2.terran.thor",
+          "sc2.zerg.overlord",
+          "sc2.zerg.overseer",
+          "sc2.zerg.queen",
+          "sc2.zerg.ultralisk",
+          "sc2.zerg.viper"
+        ]
+      }
+    },
+    "patterns": [
+      "consume-ally-for-energy",
+      "merge-into-unit",
+      "shrug-off-control",
+      "spread-favoured-ground",
+      "steer-delayed-blast"
+    ],
+    "patterns_total": 15,
+    "rule": "1 in 5 units per game (at least 3) and, in each half, 1 in 3 of its new patterns (at least 3)"
+  },
+  "status": "the first half is done",
+  "runs": {
+    "checks_and_skeptics": [
+      "StarCraft II half, 24 December 2026: seven checkers (five for the ten units, two for the five patterns) and two skeptics of another model family than the checker whose findings they tested. The skeptic gave no verdict on one flagged field (sc2.zerg.queen, uncertain/11/note); the integrator read that page and confirmed it."
+    ]
+  },
+  "rate_rule": "(confirmed wrong + confirmed unsupported + fields no skeptic could check) / fields checked, per game; more than 0.15 means the game is redone",
+  "units_by_game": {
+    "sc2": {
+      "checked": 696,
+      "flagged": 6,
+      "confirmed_wrong": 6,
+      "confirmed_unsupported": 0,
+      "refuted": 0,
+      "no_verdict": 0,
+      "rate": 0.0086,
+      "passes": true
+    }
+  },
+  "patterns": {
+    "checked": 135,
+    "flagged": 4,
+    "confirmed_wrong": 3,
+    "confirmed_unsupported": 1,
+    "refuted": 0,
+    "no_verdict": 0,
+    "rate": 0.0296
+  },
+  "confirmed_fields": [
+    {
+      "record": "sc2.terran.thor",
+      "path": "sources/2/supports",
+      "verdict": "wrong",
+      "status": "fixed",
+      "commit": "5f1fb95"
+    },
+    {
+      "record": "sc2.zerg.queen",
+      "path": "uncertain/11/note",
+      "verdict": "wrong",
+      "status": "fixed",
+      "commit": "5f1fb95"
+    },
+    {
+      "record": "sc2.zerg.overlord",
+      "path": "uncertain (combos/1)",
+      "verdict": "wrong",
+      "status": "fixed",
+      "commit": "5f1fb95"
+    },
+    {
+      "record": "sc2.zerg.viper",
+      "path": "sources/2/supports",
+      "verdict": "wrong",
+      "status": "fixed",
+      "commit": "5f1fb95"
+    },
+    {
+      "record": "sc2.zerg.viper",
+      "path": "sources/3/supports",
+      "verdict": "wrong",
+      "status": "fixed",
+      "commit": "5f1fb95"
+    },
+    {
+      "record": "sc2.zerg.viper",
+      "path": "uncertain",
+      "verdict": "wrong",
+      "status": "fixed",
+      "commit": "5f1fb95"
+    },
+    {
+      "record": "spread-favoured-ground",
+      "path": "shooter_analogues/1/confidence",
+      "verdict": "wrong",
+      "status": "fixed",
+      "commit": "5f1fb95"
+    },
+    {
+      "record": "shrug-off-control",
+      "path": "player_translation/changes_from_rts/0",
+      "verdict": "unsupported",
+      "status": "fixed",
+      "commit": "5f1fb95"
+    },
+    {
+      "record": "shrug-off-control",
+      "path": "player_translation/changes_from_rts/1",
+      "verdict": "wrong",
+      "status": "fixed",
+      "commit": "5f1fb95"
+    },
+    {
+      "record": "steer-delayed-blast",
+      "path": "player_translation/changes_from_rts/4",
+      "verdict": "wrong",
+      "status": "fixed",
+      "commit": "5f1fb95"
+    }
+  ],
+  "also_fixed": [
+    {
+      "commit": "5f1fb95",
+      "what": "The Viper fault was looked for in every StarCraft II unit (113 matchup entries): an entry whose source path or note was missing or stood at an old place. Closed in sc2.terran.raven, sc2.protoss.oracle, sc2.protoss.mothership, sc2.protoss.warp-prism, sc2.zerg.overseer and sc2.zerg.overlord."
+    },
+    {
+      "commit": "5f1fb95",
+      "what": "shrug-off-control open_questions/0 repeated the claim corrected in changes_from_rts/1."
+    }
+  ],
+  "record": "checks.json lists every field checked, with its verdict; for each field marked wrong or unsupported, the coded value, the checker's proposed fix and the skeptic's verdict and fix"
+}
