@@ -1,0 +1,464 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "id": "tether-to-target",
+  "status": "proposed",
+  "name": "Tether your guns to a target",
+  "aliases": ["weapon tether", "leashed lock-on", "lock your guns on", "self-firing lock", "sticky beam"],
+  "source_terms": ["Lock On", "Purge", "Static Link", "Medi Gun beam", "Killer Wail 5.1"],
+  "category": "weapon-behaviour",
+  "summary": "On a key, the unit ties its weapon to one enemy. From then on the weapon hits that enemy by itself, while the player moves and looks wherever they like. The tie holds for a set time, or until its user lets go, and breaks early when the target gets past a leash, usually longer than the reach that started it, and in most versions when it slips out of sight. So the fight is about distance and not about aim: the one with the tether circles or backs off inside the leash, and the victim runs for its end. With the lock-on delivery the player still fires every shot; here one key press is enough. switch-weapon-mode changes the weapon for every target, this only for one. A healing beam that sticks to a teammate in the same way is repair-allies.",
+  "counterplay": [
+    "Open the distance: out of its reach, fire that aims itself can't touch you.",
+    "Go for its user: the fire takes only a few of you at a time, so the others are free to close in.",
+    "Step behind a wall, into smoke or under a cloak: most tethers have to see you (StarCraft II's Lock On does, Razor's Static Link in Dota 2 does not).",
+    "Follow the line back: where it starts at the user's own weapon, a kill ends the fire.",
+    "Keep a jump or a burst of speed back until the tether is on you: one move ends it, and then it has to recharge.",
+    "Answer it with a shield or a heal: it does steady damage, never one big hit."
+  ],
+  "source_units": ["sc2.terran.cyclone"],
+  "other_examples": [
+    {
+      "game": "extra:League of Legends",
+      "franchise": "League of Legends",
+      "unit": "Urgot: Purge",
+      "note": "On a key he brings out a machine gun that shoots the closest enemy by itself while he walks about, more slowly than usual. An enemy champion he has just hit with another ability carries a mark and is shot first, and each shot renews the mark. He faces the way he walks, not the way he shoots. At the top rank the timer goes and the key becomes a switch.",
+      "sources": [
+        {
+          "url": "https://wiki.leagueoflegends.com/en-us/Urgot",
+          "title": "Urgot, League of Legends Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Abilities section, the Purge box and its details."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "game": "extra:Dota 2",
+      "franchise": "Dota",
+      "unit": "Razor: Static Link",
+      "note": "A link to one enemy hero that moves attack damage from the victim to Razor every second. While it is up, each move order also makes Razor attack the linked hero, so chasing or backing off costs no shots, and his team can see the victim. Only a death at either end or stretching the link past its limit, a bit under half as far again as the reach it was cast from, breaks it. A bought upgrade lets the link draw the two together.",
+      "sources": [
+        {
+          "url": "https://dota2.fandom.com/wiki/Razor",
+          "title": "Razor, Dota 2 Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Abilities section, the Static Link box and its notes."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "shooter_analogues": [
+    {
+      "game": "extra:Team Fortress 2",
+      "franchise": "Team Fortress",
+      "unit": "Medic: the Medi Gun beam",
+      "note": "The healing twin of the tether. With the fire button down, the beam sticks to the chosen teammate for as long as they keep within reach, and it lets go a little further out than it takes hold. So the Medic can turn round to watch for flankers, or go on healing somebody who has stepped round a corner. An option keeps the beam on without holding the button.",
+      "sources": [
+        {
+          "url": "https://wiki.teamfortress.com/wiki/Medi_Gun",
+          "title": "Medi Gun, Official Team Fortress Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Opening text on the beam, and the two beam distances in the table of function times."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "game": "extra:Splatoon 3",
+      "franchise": "Splatoon",
+      "unit": "Killer Wail 5.1",
+      "note": "Six floating speakers gather round the player, who looks at enemies one at a time to give each pair of speakers a victim. The pairs open up in turn, stop in the air where they are, and swing after their victims with beams that go through walls, always about half a second late, so somebody who keeps moving stays ahead of them. Meanwhile the player fights on with the ordinary weapons.",
+      "sources": [
+        {
+          "url": "https://splatoonwiki.org/wiki/Killer_Wail_5.1",
+          "title": "Killer Wail 5.1, Inkipedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The description of how it works, and the in-game text at the end."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "player_translation": {
+    "summary": "Put the cursor on an enemy and press the key: a bright line ties your weapon to them and it starts to fire by itself. From now on you only move. Stay inside the leash ring, keep them in view, watch your flanks, and let go when a better target turns up. It ends after several seconds and then recharges.",
+    "as_user": [
+      "Once it has picked an enemy, this fire needs no aim: give your attention to where you stand and what is coming.",
+      "Stay inside the leash but out of the enemy's own reach: circle, back off, and keep them in the open.",
+      "Your eyes are free while it holds, so look behind you and along your flanks, and tell your team what is coming.",
+      "Start it well inside the leash: an enemy near the end of it is gone before the damage adds up.",
+      "Let go early when somebody more dangerous turns up; the weapon obeys you again at once."
+    ],
+    "as_target": [
+      "A bright line shows that fire which aims itself has picked you: move away from it at once, because standing still only feeds it.",
+      "A marker shows the nearest way out of the leash. Run for that, or for the nearest wall when the line has to see you.",
+      "If the way out is too far, fight back: whoever holds it has picked you and is open to everybody else.",
+      "You can't sidestep it, so each hit is small and leaves you time to act."
+    ],
+    "teammates": [
+      "Slow or pin whoever its automatic fire has picked, so that they can't get away, and finish them while they try.",
+      "Stay close and guard it, because fire that aims itself can't deal with everybody at once.",
+      "The tied player's team can shield or heal them, stand in the way, or chase the holder until it has to let go."
+    ],
+    "controls": [
+      "Move with WASD and aim with the mouse; left mouse fires the weapon as usual while no tether is on.",
+      "Q: tie the weapon to the enemy under the cursor, with a little help when the cursor is only close. Q again lets go. One counted key.",
+      "Held form: the tether lasts for as long as Q is down.",
+      "Nearest form: Q starts it with no aiming, and Q again stops it.",
+      "Three-target form: Q calls up the guns; then move the cursor over up to three enemies to hand them out. Left mouse keeps firing meanwhile."
+    ],
+    "feedback": [
+      "A bright line runs from the gun that aims itself to the enemy it has picked, seen by both teams; it thins and flickers as that enemy nears the edge of its reach.",
+      "The leash is drawn as a ring on its player's screen and as an arrow to the nearest way out on the victim's.",
+      "One sound for a tether that snaps and another for one that runs out, so both sides know why the fire stopped.",
+      "A small timer on the key, and the same timer over the victim."
+    ],
+    "changes_from_rts": [
+      "StarCraft II's lock lasts so long that one Cyclone can wear down a big unit alone. A player gets several seconds at most, because the victim can't dodge the shots.",
+      "In an RTS a gun that fires by itself saves the player attention for other units. A shooter player has only one unit, so what the tether gives here is free movement and free eyes, and it has to hurt less than the same weapon aimed well.",
+      "The original can be left to pick targets by itself (autocast). Here the player picks, except in the nearest form, where the gun takes whoever is closest.",
+      "The Cyclone's locked hits ignore armour. A player version keeps the weapon's own damage type, so that heavy armour stays an answer.",
+      "The leash must be drawn. An RTS player judges it from far above; a player in the fight needs the ring, the line and the arrow.",
+      "Lost sight gets a short grace of about half a second, so that a lamp post or a lag spike does not cut the tether."
+    ]
+  },
+  "team_play": {
+    "potential": "medium",
+    "hooks": ["setup-finisher", "counter-pick"],
+    "notes": "By itself it is a solo tool. It pays best when a teammate slows the victim or holds it in the open, and it mostly leaves its user unable to deal with a second enemy, so a partner close by is worth a lot. The enemy team answers it with units that outrun it, jump away or come in groups."
+  },
+  "build_difficulty": {
+    "level": "medium",
+    "notes": [
+      "Picking the target, a timer, a distance check and a sight check are simple, and the damage reuses the weapon's own.",
+      "The weapon has to turn apart from the body, which needs art for units that carry it in their hands or have it fixed to the hull.",
+      "The server decides when the leash or the sight is lost, and both screens must show the same moment.",
+      "Rules are needed for what ends the tie: cloak, stasis, teleports, a target that boards a vehicle, a decoy."
+    ]
+  },
+  "risks": {
+    "balance": {
+      "level": "medium",
+      "notes": [
+        "Harm without aim feels unfair when it is strong: keep it below what good aim gives, and let distance end it.",
+        "Several tethers on one victim add up with no skill in it; a second one could be refused, or share the damage.",
+        "Something that moves slowly may never reach the end of the leash, so cover or a teammate must be able to save it."
+      ]
+    },
+    "readability": {
+      "level": "low",
+      "notes": [
+        "One line and one ring read well from above.",
+        "In a big fight many lines cross: draw the ones that concern you in full and dim the rest."
+      ]
+    }
+  },
+  "variants": [
+    {
+      "id": "timed-lock",
+      "name": "Timed lock",
+      "min_spice": 1,
+      "summary": "Ties its weapon to one enemy for several seconds and keeps firing while it moves; getting out of sight or past the leash ends it early.",
+      "seen_in": "StarCraft II Cyclone (Lock On)",
+      "overrides": {
+        "countered_by": [
+          {
+            "ref": "mobility-trait:teleport",
+            "why": "One jump takes the tied enemy past the leash or out of sight, and the fire stops."
+          },
+          {
+            "ref": "speed:>=fast",
+            "why": "A quick enemy is past the end of the leash before the damage adds up."
+          },
+          {
+            "ref": "pattern:lay-smoke",
+            "why": "Smoke hides the tied enemy, and a tether that cannot see its target lets go."
+          },
+          {
+            "ref": "class:infantry",
+            "why": "Several soldiers at once: while one of them is tied, the others close in."
+          }
+        ]
+      }
+    },
+    {
+      "id": "nearest-first",
+      "name": "Nearest first",
+      "min_spice": 2,
+      "summary": "Its weapon fires by itself at the closest enemy, or sticks to the one it hit last, while it moves on at a slower pace.",
+      "seen_in": "League of Legends Urgot (Purge)",
+      "overrides": {
+        "kinds": ["active", "toggle"],
+        "adds_strengths": [
+          {
+            "ref": "pattern:tether-to-target",
+            "why": "Nobody can creep up on it: the closest enemy is shot at once, without being aimed at."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:tether-to-target",
+            "why": "It moves more slowly while its weapon runs by itself, so anybody who wants to leave can."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "role:raider",
+            "why": "A flanker who jumps on it is shot from the first moment, wherever its player is looking."
+          },
+          {
+            "ref": "range:<=short",
+            "why": "Brawlers have to come close, and whoever is closest gets shot."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "pattern:launch-drones",
+            "why": "It shoots whatever is closest, so small drones sent ahead soak up its fire."
+          },
+          {
+            "ref": "range:>=long",
+            "why": "Long-range fire hits it from beyond the reach of a weapon that aims by itself, and it is slowed meanwhile."
+          },
+          {
+            "ref": "speed:>=fast",
+            "why": "A quick enemy leaves its reach at will while it can only trail after them."
+          }
+        ]
+      }
+    },
+    {
+      "id": "held-tether",
+      "name": "Held tether",
+      "min_spice": 2,
+      "summary": "A held beam sticks to one enemy, round corners too, while its user moves and looks elsewhere; letting go or getting too far away breaks it.",
+      "seen_in": "Team Fortress 2 Medi Gun (as a healing beam)",
+      "overrides": {
+        "kinds": ["channel"]
+      }
+    },
+    {
+      "id": "power-link",
+      "name": "Power link",
+      "min_spice": 3,
+      "summary": "A link to one enemy keeps its weapon on them, shows them to the team and moves their firepower into its own, a little more every second; only distance or a death breaks it.",
+      "seen_in": "Dota 2 Razor (Static Link)",
+      "overrides": {
+        "adds_strengths": [
+          {
+            "ref": "pattern:tether-to-target",
+            "why": "The longer the link holds, the softer the tied enemy hits and the harder it hits back, which turns a duel round."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "role:assault",
+            "why": "A strong brawler loses its punch second by second and still has to close in on it."
+          },
+          {
+            "ref": "speed:<=slow",
+            "why": "A slow enemy can't get out of the leash, so the link drains them for its full time."
+          }
+        ]
+      }
+    },
+    {
+      "id": "closing-link",
+      "name": "Closing link",
+      "min_spice": 4,
+      "summary": "While its weapon is tied to an enemy, the link also draws the two of them together, so running away takes real speed or a jump.",
+      "seen_in": "Dota 2 Razor (Static Link with a bought upgrade)",
+      "overrides": {
+        "adds_strengths": [
+          {
+            "ref": "pattern:tether-to-target",
+            "why": "Its victim cannot simply run: the link reels them in while the weapon keeps firing."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:tether-to-target",
+            "why": "The link pulls it toward its victim as well, and so toward the friends of its victim."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "range:>=long",
+            "why": "Long-range shooters lose the distance they live on."
+          },
+          {
+            "ref": "speed:<=slow",
+            "why": "A slow enemy can't pull free, so the tether runs for its full time."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "role:assault",
+            "why": "It draws a brawler right to where a brawler wants to be."
+          },
+          {
+            "ref": "mobility-trait:teleport",
+            "why": "One jump past the end of the leash breaks the link and wins the distance back."
+          },
+          {
+            "ref": "class:infantry",
+            "why": "Several soldiers at once: it is dragged into the group while its weapon is on one of them."
+          }
+        ]
+      }
+    },
+    {
+      "id": "split-lock",
+      "name": "Split lock",
+      "min_spice": 4,
+      "summary": "Three pairs of floating guns each take an enemy of their own, hang in the air where they are and swing after their victims through walls while its user fights on.",
+      "seen_in": "Killer Wail 5.1 (Splatoon 3)",
+      "overrides": {
+        "kinds": ["ultimate"],
+        "min_tier": "t3",
+        "adds_strengths": [
+          {
+            "ref": "pattern:tether-to-target",
+            "why": "Presses up to three enemies at once, and walls do not save them."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:tether-to-target",
+            "why": "The floating guns stay where they opened up and always turn a little late, so enemies who keep moving stay ahead of them."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "pattern:build-cover",
+            "why": "Enemies dug in behind walls are hit through them."
+          },
+          {
+            "ref": "mobility-trait:deploy-anchor",
+            "why": "An anchored enemy cannot stay ahead of beams that swing after it."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "speed:>=fast",
+            "why": "The beams turn after them a little late, so a quick enemy who keeps moving is hardly touched."
+          },
+          {
+            "ref": "mobility-trait:teleport",
+            "why": "One jump leaves the place that the floating guns can reach."
+          }
+        ]
+      }
+    }
+  ],
+  "generator": {
+    "classes": ["infantry", "vehicle", "walker", "hover", "aircraft", "drone"],
+    "min_tier": "t2",
+    "kinds": ["active"],
+    "slot": "any",
+    "rarity": "uncommon",
+    "flavour_lean": ["allied"],
+    "requires": [
+      [
+        "weapon:guided-missiles",
+        "weapon:rockets",
+        "weapon:laser",
+        "weapon:tesla",
+        "weapon:plasma",
+        "weapon:small-arms",
+        "weapon:machine-gun",
+        "weapon:autocannon",
+        "weapon:cannon"
+      ]
+    ],
+    "adds_strengths": [
+      {
+        "ref": "pattern:tether-to-target",
+        "why": "Keeps hitting one enemy without being aimed, so it can circle or back off while it fires."
+      }
+    ],
+    "adds_weaknesses": [
+      {
+        "ref": "pattern:tether-to-target",
+        "why": "Its weapon is busy with the enemy it is tied to, so a second attacker gets a free run at it."
+      }
+    ],
+    "counters": [
+      {
+        "ref": "speed:<=slow",
+        "why": "A slow enemy can't get out of the leash, so the tether stays on them."
+      },
+      {
+        "ref": "range:<=short",
+        "why": "Brawlers have to close in on it and are shot the whole way while it backs off."
+      }
+    ],
+    "countered_by": [
+      {
+        "ref": "mobility-trait:teleport",
+        "why": "One jump takes the tied enemy past the leash, and the fire stops."
+      },
+      {
+        "ref": "speed:>=fast",
+        "why": "A quick enemy is past the end of the leash before the damage adds up."
+      },
+      {
+        "ref": "class:infantry",
+        "why": "Several soldiers at once: while one of them is tied, the others close in."
+      },
+      {
+        "ref": "range:>=long",
+        "why": "Long-range fire hits it before it gets close enough to start a tether."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "switch-weapon-mode",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "drain-health",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "mark-target",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "channel-ramping-damage",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "repair-allies",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "pull-target",
+      "kind": "combos-with"
+    },
+    {
+      "id": "dash",
+      "kind": "combos-with"
+    }
+  ],
+  "open_questions": [
+    "How much weaker than aimed fire should a tether be? (Recommended: about two thirds of what a good player does by hand, so that it pays for position and not for pressing the key.)",
+    "Should losing sight end it at once, after a short grace, or not at all? (Recommended: after about half a second, with the version that ignores walls kept for a wilder variant.)",
+    "May two players tether the same enemy? (Recommended: yes, but the damage does not add up in full.)"
+  ],
+  "shooter_fit": {
+    "score": 4,
+    "reason": "Sticky beams already work in team shooters (the Medi Gun) and self-firing locks in top-down arena games (Urgot, Razor), and a line with a ring is easy to read from above. It opens combat to players who aim less well. Harm that nobody can dodge must stay modest, though, and the way out must be clear."
+  },
+  "confidence": "medium",
+  "review": {
+    "status": "unchecked"
+  }
+}

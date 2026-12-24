@@ -294,11 +294,11 @@ function patternPoints(p) {
 }
 const SHEET_POINTS = {
   '1/1/1': ['lay-smoke'],
-  '1/2/1': ['fire-power-shot', 'band-together', 'block-abilities', 'dash', 'deploy-siege-mode', 'heal-self', 'join-ally-crew', 'overclock-self', 'resupply-allies', 'reveal-area', 'throw-explosive'],
-  '1/2/2': ['dampen-missile-fire', 'suppress-with-fire', 'bombard-area', 'build-linked-exits', 'carry-passengers', 'convert-on-kill', 'disable-machine', 'drop-in-from-above', 'fortify-on-death', 'leap', 'leave-hazard-zone', 'overload-past-cap', 'pull-target', 'rage-when-wounded', 'rally-allies', 'refill-on-ally-buff', 'repair-allies', 'retaliate-on-hit', 'rewind-self', 'self-destruct', 'shrink-target', 'switch-weapon-mode', 'transform', 'upgrade-in-field'],
-  '1/2/3': ['command-companion', 'confuse-enemies', 'disguise', 'heal-from-debuff', 'lay-mines', 'passenger-sets-weapon', 'reinforce-squad', 'shroud-area', 'teleport'],
+  '1/2/1': ['fire-power-shot', 'band-together', 'block-abilities', 'dash', 'deploy-siege-mode', 'heal-self', 'join-ally-crew', 'overclock-self', 'resupply-allies', 'reveal-area', 'throw-explosive', 'channel-ramping-damage', 'fuel-weapon-with-energy', 'tether-to-target'],
+  '1/2/2': ['dampen-missile-fire', 'suppress-with-fire', 'bombard-area', 'build-linked-exits', 'carry-passengers', 'convert-on-kill', 'disable-machine', 'drop-in-from-above', 'fortify-on-death', 'leap', 'leave-hazard-zone', 'overload-past-cap', 'pull-target', 'rage-when-wounded', 'rally-allies', 'refill-on-ally-buff', 'repair-allies', 'retaliate-on-hit', 'rewind-self', 'self-destruct', 'shrink-target', 'switch-weapon-mode', 'transform', 'upgrade-in-field', 'burn-energy', 'consume-ally-for-energy', 'mark-target', 'merge-into-unit', 'raise-shield', 'shrug-off-control', 'spawn-decoy', 'spread-favoured-ground'],
+  '1/2/3': ['command-companion', 'confuse-enemies', 'disguise', 'heal-from-debuff', 'lay-mines', 'passenger-sets-weapon', 'reinforce-squad', 'shroud-area', 'teleport', 'raise-team-cap'],
   '2/3/1': ['deploy-turret'],
-  '2/3/2': ['become-invulnerable', 'build-cover', 'build-structure', 'capture-structure', 'cloak', 'deal-percent-damage', 'depend-on-relay', 'earn-veterancy', 'execute-target', 'freeze-and-shatter', 'gather-resources', 'generate-income', 'hijack-vehicle', 'host-spawn-point', 'launch-drones', 'leech-weapon-on-kill', 'lock-in-stasis', 'produce-unit-in-field', 'sacrifice-for-allies', 'stack-to-overload'],
+  '2/3/2': ['become-invulnerable', 'build-cover', 'build-structure', 'capture-structure', 'cloak', 'deal-percent-damage', 'depend-on-relay', 'earn-veterancy', 'execute-target', 'freeze-and-shatter', 'gather-resources', 'generate-income', 'hijack-vehicle', 'host-spawn-point', 'launch-drones', 'leech-weapon-on-kill', 'lock-in-stasis', 'produce-unit-in-field', 'sacrifice-for-allies', 'stack-to-overload', 'boost-production', 'snare-in-area', 'steer-delayed-blast'],
   '2/3/3': ['burrow', 'infest-vehicle', 'mind-control'],
 }
 let pointRows = 0

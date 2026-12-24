@@ -1,0 +1,973 @@
+{
+  "batch": "r4",
+  "what": "Merge pass, part 2: the consistency check of the 49 StarCraft II units, with four finders (registry and notes, links, conventions, repeated facts) and a skeptic of the other model family for each",
+  "ran": "The night of 23 to 24 December 2026. The findings refer to the units as of commit 6c45e97.",
+  "counts": {
+    "findings": 36,
+    "confirmed": 32,
+    "not_confirmed": 4,
+    "also_found": 5
+  },
+  "dimensions": [
+    {
+      "dimension": "registry",
+      "checked": [
+        "Read games-r4.md lines 1-78 and the sc2 parts (role lines, game-wide mechanics, research notes and settled bullets), the sc2 entry of data/games.json, merge/README.md and merge-todo.md.",
+        "Speed bands recomputed from speed_raw against the Marine for the 48 units that have one (Adept has none, left open on purpose); raws compared with UnitBox or patch-note figures.",
+        "Cost bands and raws (minerals plus three times gas, parent included for morphs) on all 49 units.",
+        "Tier gates, tier.gate text and parent naming in tier.basis and cost_band.basis against tier_map and the notes on all 49 units.",
+        "Armour class against UnitBox attributes, size, creature class and the Protoss measures on all 49 units.",
+        "Energy resource, Protoss regen-shield, Zerg and Reaper self-repair, detector sensor traits, transport seats, body counts and on-death proposals across the 49 units.",
+        "Weapons (48 entries): can_target against target marks, the two anti role rules, mode-only weapons as alternate with no primary, range bands against box ranges, delivery against the delivery rule.",
+        "Abilities (85 entries): source innate or upgrade, morph and merge entries, active or channel, cooldown bands against box figures, the tiny-cooldown-with-energy note.",
+        "Mobility traits against researched and innate buttons; fit_notes and atypical entries for hovering and slow fliers; climb and cliff-jump notes.",
+        "Flavour affinity recomputed by the field rule for all 49 units: no differences.",
+        "Skin-collection role words against coded roles, and the roles/primary uncertain entries for units with a reported official line.",
+        "Confidence: every unit coded medium compared with its cited wiki pages for copies of its skin-collection text.",
+        "More than fifteen statements of fact in the notes checked against the pages they name (patch values, stale wiki figures, supply cap, creep, Massive and cloaking rules, larva exceptions, Nexus and tower effects, attribute lists)."
+      ],
+      "items": [
+        {
+          "finding": {
+            "id": "REGI-01",
+            "severity": "major",
+            "units": [
+              "sc2.zerg.infestor",
+              "sc2.protoss.high-templar",
+              "sc2.protoss.sentry"
+            ],
+            "path": "research/registry-notes/games-r4.md > Research notes for the r4 agents > StarCraft II > 'Settled while Terran was coded' > Feedback bullet",
+            "summary": "The note says Feedback can no longer kill from full health. That is wrong for three units.",
+            "evidence": "Note: 'Feedback no longer kills from full health'. The 4.7.1 notes (https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes, High Templar section) halve the damage to 0.5 for each drained energy point, so a full bar of 200 still does 100. UnitBoxes: https://starcraft.fandom.com/wiki/Infestor gives 90 health and no shield; https://starcraft.fandom.com/wiki/High_templar_(StarCraft_II) and https://starcraft.fandom.com/wiki/Sentry give 40 health plus 40 shields. All three have a 200 energy cap. sc2.zerg.infestor countered_by/1 already says a full Infestor dies, which contradicts the note. The High templar page's Versus prose goes wrong only in saying this of most casters.",
+            "fix": "In research/registry-notes/games-r4.md replace the whole Feedback bullet with: '**Feedback** takes half of the drained energy as damage since 4.7.1, so a full bar no longer kills most casters. It still kills one whose health and shields add up to 100 or less (Infestor, High Templar, Sentry). The High templar page's claim about most casters is old.' No unit value changes."
+          },
+          "verdict": {
+            "id": "REGI-01",
+            "real": true,
+            "reason": "Confirmed. The note is flat (\"no longer kills from full health\"), and three of the twelve energy users of this game still die to a full bar. The Infestor's own entry already says so, against the note.",
+            "evidence": "Read with page-text.mjs. https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes, High Templar lines: the damage for each point drained goes from 1 to 0.5. The Feedback page (https://starcraft.fandom.com/wiki/Feedback, StarCraft II box) agrees, and no Blizzard note from 5.0.11 to 5.0.17 touches it. UnitBoxes (energy cap 200 on all twelve): Infestor 90 health (versus) and no shield; High Templar 40 health and 40 shield; Sentry 40 and 40. The other nine stand above 100: Ghost 125, Banshee and Raven 140, Medivac and Viper 150, Oracle 160 with its shield, Queen 175, Phoenix 180 with its shield, Overseer 200. Printed every mention of Feedback in sc2.json: no unit text contradicts this; sc2.zerg.infestor countered_by/1 and uncertain/8 are right.",
+            "fix": "research/registry-notes/games-r4.md, StarCraft II, 'Settled while Terran was coded', Feedback bullet. Old: \"**Feedback** no longer kills from full health: Blizzard's 4.7.1 notes halved its damage. The High templar page still says it does.\" New: \"**Feedback** takes half of the drained energy as damage since 4.7.1, so even a full bar no longer kills most casters. It still kills those whose health and shields together come to no more than half a full bar: the Infestor, the High Templar and the Sentry. The High templar page's claim about most casters is old.\" No unit value or text changes."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "REGI-02",
+            "severity": "major",
+            "units": [
+              "sc2.terran.marine",
+              "sc2.terran.marauder"
+            ],
+            "path": "mobility/traits",
+            "summary": "Marine and Marauder lack the boost trait, although research gives both a button that makes them move faster for a short while.",
+            "evidence": "Printed: both have no mobility.traits; both have Stimpack (active, upgrade) and their own mobility.notes say it speeds them up by half. https://starcraft.fandom.com/wiki/Stimpack, StarCraft II section, research box: faster moving and attacking by half for a limited time. Vocabulary: boost is a short burst of speed on a key, usable anywhere. Note: a key trait is recorded when research gives the button. merge/README.md gave the Hydralisk boost for this reason; Zealot, Hydralisk and Medivac carry it, and so does ra3.soviet.kirov-airship, whose button links overclock-self. patterns.md files Stimpack under overclock-self rather than dash, which decides the pattern link and, as the Kirov shows, not the trait.",
+            "fix": "sc2.terran.marine mobility.traits: absent -> [\"boost\"]; sc2.terran.marauder mobility.traits: absent -> [\"boost\"]. Add to each mobility.notes: 'The boost trait stands for the researched Stimpack.' Pattern links stay. Then npm run docs, manifest and cards."
+          },
+          "verdict": {
+            "id": "REGI-02",
+            "real": true,
+            "reason": "Confirmed, but the fix lacks a fit note. The job's coder and second agent (j01) both left boost off for two reasons: Stimpack is researched, and it links overclock-self and not dash. The first reason was overruled later by the settled note (a trait on a key is recorded when research gives the button) and by the merge pass, which gave the Hydralisk boost. The second has a precedent in checked data: the Kirov keeps the trait while its button links overclock-self, and records the mismatch in a fit note. The trait's own limit test is met: the burst costs health and runs out.",
+            "evidence": "Printed mobility.traits for all units: no list on Marine or Marauder; boost on Zealot, Hydralisk and Medivac. Printed every ability of all games that links dash or overclock-self: the only two that speed the unit up and lack the trait are the two Stimpacks (the Void Ray's button slows it). https://starcraft.fandom.com/wiki/Stimpack, StarCraft II part, upgrade box: moving and attacking go up by half. docs/vocabularies.md, Mobility traits, boost. research/r4/fill/j01-sc2-terran/report.json and check.json, entries at mobility/traits. ra3.soviet.kirov-airship fit_notes/0. research/r1/rule-problems.md item 58, still open, proposes the same reading. Tried in a scratch copy: the validator passes with no new line for the trait.",
+            "fix": "data/units/sc2.json, sc2.terran.marine and sc2.terran.marauder: (1) add mobility.traits [\"boost\"], after handling. (2) Add at the end of mobility.notes: \"That button, once researched, gives the boost trait.\" (3) Add to fit_notes (the Marine has no such list yet): {\"path\": \"mobility/traits\", \"used\": \"boost\", \"wanted\": \"a boost trait whose key may link overclock-self when the burst of speed costs the unit health\", \"note\": \"Stimpack is a short burst of speed on a key, which is the boost trait. But the trait's key pattern is dash, while the abilities rule sends a timed boost that does or costs more than speed to overclock-self. The trait is kept, and the ability links overclock-self, not dash.\"}. Pattern links stay. In research/r4/merge/README.md add Marine and Marauder to the Hydralisk's row (gains the boost trait). For the rule-fix round, name both units beside R1 item 58. Then npm run format, docs, manifest and cards."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "REGI-03",
+            "severity": "minor",
+            "units": [
+              "sc2.terran.thor",
+              "sc2.terran.banshee",
+              "sc2.protoss.immortal"
+            ],
+            "path": "confidence",
+            "summary": "Three units are medium although a page each one cites copies the official skin-collection text about it.",
+            "evidence": "Compared with the default-look Description of each unit on https://starcraft.fandom.com/wiki/Skins. https://starcraft.fandom.com/wiki/Thor, Overview > System: a quote box credited to Skins holds the same text (clearest case; the same page also quotes Blizzard's own unit page). https://starcraft.fandom.com/wiki/Immortal, quote box at the top of Overview, credited to War council: same text. https://starcraft.fandom.com/wiki/AH/G-24_Banshee, Overview > Armament, prose referenced to the Collections Tab: repeats nearly all of it (weakest case, prose and no quote box). Note: a unit whose collection text a cited page quotes is high unless the tie-break drops it. No coded term rests on an unsettled contradiction: the Thor's one disagreement (change time or cooldown) leaves no band coded, and the Banshee's is settled by the 4.7.1 notes. merge/README.md raised seven units for this reason and did not list these.",
+            "fix": "confidence: \"medium\" -> \"high\" on sc2.terran.thor, sc2.terran.banshee and sc2.protoss.immortal. In the roles/primary uncertain entry of each, say that the cited unit page itself copies the line."
+          },
+          "verdict": {
+            "id": "REGI-03",
+            "real": true,
+            "reason": "Confirmed for two of the three. The Thor and the Immortal pages hold the unit's collection line whole, in a quote box that names its source, so both are high by the settled note; no disagreement decides a term that either one codes. Not confirmed for the Banshee on the reason given: its page only reworks the line in running text with a footnote and never marks it as a copy, and the settled note asks for a page that quotes it. The cited Observer page does the same with its own line, so this reading would also have to raise the Observer. The Banshee does have another ground: a quote box on its page copies a Blizzard article about it, with the address, which is what makes the Archon high. That is finding CONV-03, which covers eight more units.",
+            "evidence": "Compared the default-look line of every unit on https://starcraft.fandom.com/wiki/Skins with the cited wiki pages about that unit. Whole line present: https://starcraft.fandom.com/wiki/Thor (Overview, System, quote box marked Skins) and https://starcraft.fandom.com/wiki/Immortal (quote box that opens the Overview, marked War council, the campaign screen of the game), beside the units that are already high. Partly present in prose: https://starcraft.fandom.com/wiki/AH/G-24_Banshee (Armament, footnote to the Collections tab) and https://starcraft.fandom.com/wiki/Observer (footnote to the same tab). No other medium unit comes close. sources_disagree entries: Thor abilities/0/cooldown (no band is coded there), Immortal none, Banshee countered_by/4 (settled by the 4.7.1 notes). For the Banshee's other ground I opened https://news.blizzard.com/en-us/starcraft2/16280610/new-terran-tech-schematics: its Banshee paragraph is the text of the quote box.",
+            "fix": "data/units/sc2.json: confidence \"medium\" to \"high\" on sc2.terran.thor (the same change as CONV-01) and sc2.protoss.immortal. In uncertain/0 (roles/primary) of both, change \"copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited)\" to \"copied on the cited unit page and on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited)\". In the Immortal's entry the sentence \"the campaign quote on the page names no role\" speaks of the same box: make it \"the quote that opens its Overview, which is the collection text, names no role\". Source notes, sources/0: Thor (has none) \"The quote box in the System section copies the unit's text from the game's own skin collection (official text; it names no role).\"; Immortal, add \"The quote box that opens the Overview copies the unit's text from the game itself (official text; it names no role).\" In research/registry-notes/games-r4.md, bullet \"Every unit has a readable official line after all\", add the Thor and Immortal pages to those that quote theirs. In research/r4/merge/README.md add Thor and Immortal to the row \"confidence medium to high\". Banshee: leave it out of this fix and give it the answer of CONV-03, together with the other eight units."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "REGI-04",
+            "severity": "minor",
+            "units": [
+              "sc2.terran.ghost"
+            ],
+            "path": "abilities/1/summary",
+            "summary": "Steady Targeting is banded spam and costs energy, but its summary does not say that energy is the real limit.",
+            "evidence": "Printed every spam-band ability: the Queen's two, Psionic Storm and Pulsar Beam say energy is the limit; Steady Targeting says only that it costs energy and has no wait past the aim. Note (settled): a tiny cooldown figure beside an energy cost is banded as the figure says, and the summary says energy is the real limit.",
+            "fix": "In sc2.terran.ghost abilities/1/summary replace 'and needs no wait beyond the aim itself' with 'and the wait between shots is no longer than the aim, so energy is the real limit'. Cooldown stays spam."
+          },
+          "verdict": {
+            "id": "REGI-04",
+            "real": true,
+            "reason": "Confirmed. The settled note asks for the sentence in the summary, and only the uncertain entry at abilities/1/cooldown has it. Every other spam-band button that costs energy says it in its summary.",
+            "evidence": "Printed the spam-band abilities of all 49 units: Spawn Larva, Transfusion, Psionic Storm and Pulsar Beam name energy as the real limit; Lock On costs no energy and Consume gives energy; Steady Targeting only says that it costs energy. https://starcraft.fandom.com/wiki/Ghost_(StarCraft_II), Steady Targeting box: the cooldown figure is the same as the aiming time, with an energy cost beside it.",
+            "fix": "data/units/sc2.json, sc2.terran.ghost abilities/1/summary: replace \"and needs no wait beyond the aim itself\" with \"and the wait between shots is no longer than the aim, so energy is the real limit\". The cooldown stays spam and uncertain/6 stays as it is."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "REGI-05",
+            "severity": "minor",
+            "units": [
+              "sc2.zerg.overlord",
+              "sc2.zerg.overseer",
+              "sc2.protoss.high-templar",
+              "sc2.protoss.dark-templar"
+            ],
+            "path": "research/registry-notes/games-r4.md > Game-wide mechanics > StarCraft II > 'Supply' and 'Morphing and merging'",
+            "summary": "Two notes still describe patterns as missing or borrowed, while the units link the patterns added by the merge pass.",
+            "evidence": "'Supply' asks for no pattern and a fit_note naming the one wanted; Overlord and Overseer link raise-team-cap. 'Morphing and merging' asks the templar merge to link upgrade-in-field with a fit_note; both templars link merge-into-unit only, with no such fit_note. merge/README.md lists both ids as new patterns, so the units are right and the notes are old.",
+            "fix": "Supply bullet: replace 'with no pattern and a fit_note naming the pattern wanted (a unit that raises its side's unit cap)' with 'linking raise-team-cap'. Morphing bullet: replace the text from 'linking `upgrade-in-field` too' to the end of that sentence with 'linking `merge-into-unit` (the merge takes some seconds, per the Archon UnitBox, and has no way back).' No unit value changes."
+          },
+          "verdict": {
+            "id": "REGI-05",
+            "real": true,
+            "reason": "Confirmed. Both notes still order the coding from before the merge pass, and the four units follow the README. It is the same problem as CONV-07, which adds a third old bullet. The fix is incomplete: one link on each templar still follows the old note.",
+            "evidence": "Printed: Overlord abilities/0 and Overseer abilities/3 link raise-team-cap; High Templar abilities/2 and Dark Templar abilities/2 link merge-into-unit alone; none of the four has a fit note about either gap. Both ids are in data/pattern-registry.json and in the README's list of new patterns. But sc2.protoss.high-templar strengths/2 and sc2.protoss.dark-templar strengths/3, which both speak of the merge, still have the ref pattern:upgrade-in-field. Changed in a scratch copy: the validator passes and only warns that the pattern is planned.",
+            "fix": "research/registry-notes/games-r4.md, StarCraft II, Game-wide mechanics. Supply: replace \"with no pattern and a fit_note naming the pattern wanted (a unit that raises its side's unit cap)\" with \"linking `raise-team-cap`\". Morphing and merging: replace \"linking `upgrade-in-field` too (the merge takes some seconds, per the Archon UnitBox, and has no way back), with a fit_note at its patterns naming what that pattern leaves out (two units merge into one stronger unit)\" with \"linking `merge-into-unit` (the merge takes some seconds, per the Archon UnitBox, and has no way back)\". data/units/sc2.json: sc2.protoss.high-templar strengths/2/ref and sc2.protoss.dark-templar strengths/3/ref, \"pattern:upgrade-in-field\" to \"pattern:merge-into-unit\" (also in FACT-05). Apply once together with CONV-07 and FACT-05."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "REGI-06",
+            "severity": "minor",
+            "units": [
+              "sc2.zerg.corruptor",
+              "sc2.zerg.lurker"
+            ],
+            "path": "research/registry-notes/games-r4.md > Research notes for the r4 agents > StarCraft II > 'Delivery of guns'",
+            "summary": "The note names only a stated shot speed before the family default, which is narrower than the field rule and than two coded units.",
+            "evidence": "docs/fields.md armament[].delivery also counts a shot seen travelling, and a thrown or launched object, as projectile. The note goes from 'a speed for the shot' straight to the family default. Corruptor and Lurker are small-arms coded projectile with no stated speed (their uncertain entries say so: thrown spores, spikes followed in flight), which follows the field rule and breaks the note read alone.",
+            "fix": "Append to the bullet: 'So does a page that describes the shot being thrown or seen travelling (the Corruptor's spores, the Lurker's spines); take the default only when no page says how it travels.' No unit value changes."
+          },
+          "verdict": {
+            "id": "REGI-06",
+            "real": true,
+            "reason": "Confirmed as a small gap in the note, not in the units. Read as written, the bullet sends every shot without a stated speed to the family default, and three small-arms units break it while they follow the field rule: the Corruptor, the Lurker and also the Mutalisk. Their uncertain entries say that the default would be hitscan. The batch checker reads this note, so it could mark them wrong. The proposed text only adds a sentence and leaves the second one (\"When no page states one, take the family's default\") in place, which would contradict it.",
+            "evidence": "docs/fields.md, armament[].delivery: a shot seen travelling is projectile, thrown and launched objects count, and the default is for sources that do not say how it travels. Printed delivery and its uncertain entries for every weapon: Corruptor, Lurker and Mutalisk are projectile with no speed stated; Reaper and Viking gatling take hitscan because no page says how the rounds travel, which fits the wider reading. Pages: https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes, bug fixes, speaks of how far the Lurker's spikes have got; https://starcraft.fandom.com/wiki/Glaive_wurm says the wurms are launched by the Mutalisk; https://starcraft.fandom.com/wiki/Corruptor has the spore liquid land on its victims.",
+            "fix": "research/registry-notes/games-r4.md, StarCraft II, 'Settled while Terran was coded', \"Delivery of guns\": keep the first sentence and replace the second, \"When no page states one, take the family's default.\", with \"So does a page, background text and patch notes included, that has the shot thrown, launched or seen on its way (the Corruptor's spores, the Mutalisk's glaive, the Lurker's spikes). Take the family's default only when no page read says how the shot travels.\" No unit value changes."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "REGI-07",
+            "severity": "minor",
+            "units": [],
+            "path": "data/games.json > sc2 > status",
+            "summary": "The game entry still says planned, though 49 units are coded and the batch is running.",
+            "evidence": "Printed status: sc2 planned; the games of merged batches say done. docs/fields.md, Games registry: planned means no batch has coded its units yet, in-progress means its batch is running, done means merged.",
+            "fix": "data/games.json sc2 status: \"planned\" -> \"in-progress\" (\"done\" when batch r4 is merged). Leave it if the run sets this in its closing step."
+          },
+          "verdict": {
+            "id": "REGI-07",
+            "real": true,
+            "reason": "Confirmed. By the field's own text, planned means that no batch has coded the game's units, and 49 are coded. No later step would set it: the runbook never mentions the field, and R3's games only got theirs in a separate pull request after the merge.",
+            "evidence": "Printed id and status for every game: sc2 planned; the six games of R1 and R3 done. docs/fields.md, Game, status. docs/handoff.md: R4 running since 23 December 2026; the status lines came with pull request #7. Searched docs/research-runbook.md for status, games.json and registry: no step sets it. Changed in a scratch copy: validator, docs and cards pass.",
+            "fix": "data/games.json, sc2, status: \"planned\" to \"in-progress\" now, and \"done\" when batch R4 is merged. The other four games of the batch (hw1, hw2, pa, mechwarrior) stay planned until their first units are coded, since that is what the word means. No other file changes with it."
+          },
+          "status": "confirmed"
+        }
+      ],
+      "also_found_by_the_skeptic": [],
+      "tool_problems": []
+    },
+    {
+      "dimension": "links",
+      "checked": [
+        "872 strengths, weaknesses, countered_by, counters and combos entries of 49 units printed side by side and read with link and reason",
+        "all strengths and weaknesses (362) compared with the unit's own coded values and patterns: no mismatch (energy resource and immune entries checked by hand)",
+        "118 unit: links: each points to an existing unit that fits its reason; companion word-list or pattern link checked for those in countered_by, counters and combos",
+        "word-list and pattern links in countered_by, counters and combos (510 entries in those three lists): reach computed over the 49 units and compared with the units each reason names; armour-class, role, range, category and pattern reach also read entry by entry",
+        "matchup links on ranked kinds without <= or >= listed and checked",
+        "units naming each other in counters and countered_by, and the same enemy in both lists of one unit: no direct contradiction found",
+        "immune: entries against the Phoenix, Viper, Sentry and Infestor entries: consistent, the one-pull-only immunities are stated in the reasons or uncertain entries",
+        "586 uncertain paths, 106 fit_notes paths and 1293 supports paths resolve (three uncertain paths name an absent cooldown on purpose); indexed uncertain and supports entries on link lists read against the entry they point at: none points at the wrong one"
+      ],
+      "items": [
+        {
+          "finding": {
+            "id": "LINK-01",
+            "severity": "major",
+            "units": [
+              "sc2.terran.hellion",
+              "sc2.terran.banshee",
+              "sc2.zerg.queen"
+            ],
+            "path": "data/units/sc2.json: hellion countered_by/1/ref, banshee counters/0/ref, queen combos/0/ref",
+            "summary": "armour-class:heavy (no comparator) misses the super-heavy units that all three reasons name.",
+            "evidence": "Coded now: Thor, Ultralisk, Colossus and Brood Lord are super-heavy; armour-class:heavy reaches only the Siege Tank and the Archon. The reasons name the Thor (Hellion), Ultralisks and Colossi (Banshee), Ultralisks and Brood Lords (Queen). https://starcraft.fandom.com/wiki/Hellion (Game Unit, StarCraft II) lists the Thor among the Hellion's weaknesses. https://starcraft.fandom.com/wiki/AH/G-24_Banshee (Game Unit, StarCraft II) says it does well against heavy armour and names Siege Tank, Ultralisk and Colossus. https://news.blizzard.com/en-us/article/5967865/game-guide-zerg-queen-tips (Transfusion) names Brood Lords and Ultralisks as costly patients.",
+            "fix": "hellion countered_by/1/ref: armour-class:heavy -> armour-class:>=heavy. banshee counters/0/ref: armour-class:heavy -> armour-class:>=heavy. queen combos/0/ref: armour-class:heavy -> armour-class:>=heavy."
+          },
+          "verdict": {
+            "id": "LINK-01",
+            "real": true,
+            "reason": "Confirmed. All three reasons name units coded super-heavy, and the bare link stops at heavy. The Colossus (countered_by/1) and the Cyclone (counters/1) already use armour-class:>=heavy for the same group. The Banshee needs one more word: the wider link also reaches the Thor, which its countered_by/1 names as a unit that shoots it down (Matchups rule 6).",
+            "evidence": "Listed the units each link reaches: armour-class:heavy gives the Siege Tank and the Archon only, and no Zerg unit at all for the Queen; >=heavy adds Thor, Battlecruiser, Brood Lord, Ultralisk, Colossus, Mothership, Tempest and Carrier. https://starcraft.fandom.com/wiki/Hellion, Game Unit, StarCraft II: the Thor is one of three units it does badly against. https://starcraft.fandom.com/wiki/AH/G-24_Banshee, Game Unit, StarCraft II: good against heavily armoured ground targets; its three examples are the Colossus, the Ultralisk and the Siege Tank. https://news.blizzard.com/en-us/article/5967865/game-guide-zerg-queen-tips, Transfusion: Brood Lords and Ultralisks are among the patients worth the energy.",
+            "fix": "data/units/sc2.json. hellion countered_by/1/ref: armour-class:heavy -> armour-class:>=heavy. queen combos/0/ref: armour-class:heavy -> armour-class:>=heavy. banshee counters/0/ref: armour-class:heavy -> armour-class:>=heavy, and counters/0/why -> \"Heavy armoured ground units that cannot shoot upward, such as Siege Tanks, Ultralisks and Colossi, go down to its rockets.\" No uncertain entry changes."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-02",
+            "severity": "major",
+            "units": [
+              "sc2.terran.thor"
+            ],
+            "path": "data/units/sc2.json: thor countered_by/4",
+            "summary": "range:long (no comparator) drops every off-screen gun, so the anchored Liberator, the Tempest and the sieged Siege Tank do not count as outreaching the Thor.",
+            "evidence": "range:long reaches Viking, Lurker, Brood Lord and Carrier only. Siege Tank, Liberator and Tempest are coded off-screen. Liberator counters/1 says its anchored shots kill the Thor. https://starcraft.fandom.com/wiki/Thor (Game Unit, StarCraft II) lists reach among what counters it and sets its short ground gun against the sieged tank's cannon. Matchups rule 4 asks for a comparator for a group.",
+            "fix": "countered_by/4/ref: range:long -> range:>=long. countered_by/4/why -> \"Enemies that outreach its ground guns, anchored Liberators above all, wear it down while it is still closing in.\" (counters/1, that Siege Tanks lose to the Thor, stays as it is.)"
+          },
+          "verdict": {
+            "id": "LINK-02",
+            "real": true,
+            "reason": "The link is wrong, but this is minor, and the proposed reason is not good. The bare range:long leaves out the units that outreach the Thor most, and weaknesses/1 of the Thor itself compares it with the sieged tank. But no page read puts Liberators first among them, the Thor's air guns reach far enough to answer a Liberator, and class:aircraft in its counters covers that ship. The wider link also puts the Siege Tank in both lists, so the reason must say which situation it means (rule 6).",
+            "evidence": "range:long reaches Thor, Viking, Lurker, Brood Lord and Carrier; range:>=long adds Siege Tank, Liberator and Tempest. https://starcraft.fandom.com/wiki/Thor, Game Unit, StarCraft II: reach and mobility are given as what counters it, with no unit named for either; a later paragraph says its ground gun falls well short of the sieged tank's; its box gives the air guns a longer reach than the ground guns. https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II), Game Unit: the Thor is among the units the tank does badly against.",
+            "fix": "thor countered_by/4/ref: range:long -> range:>=long. countered_by/4/why -> \"Enemies that outreach its ground guns can wear it down before it closes in; a Siege Tank does so only until the Thor reaches it.\" Do not name Liberators. counters/1 and both uncertain entries (countered_by, counters) stay: the first already says that the range point is reasoned."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-03",
+            "severity": "major",
+            "units": [
+              "sc2.zerg.mutalisk",
+              "sc2.zerg.corruptor",
+              "sc2.zerg.brood-lord"
+            ],
+            "path": "data/units/sc2.json: mutalisk combos/0/ref, corruptor combos/0/ref",
+            "summary": "role:siege stands for the Brood Lord, which is coded assault with no second role, so the link misses the partner it is meant for.",
+            "evidence": "brood-lord roles: assault, none (its uncertain entry at roles/primary says why siege is not reached). role:siege reaches only Siege Tank and Lurker. Both reasons speak of Brood Lords breaking the ground defence. https://starcraft.fandom.com/wiki/Brood_lord (Game Unit, StarCraft II) does describe an escort of Corruptors or Mutalisks, so the pairing holds and only the link is wrong.",
+            "fix": "mutalisk combos/0/ref: role:siege -> weapon:drone-launcher. corruptor combos/0/ref: role:siege -> weapon:drone-launcher. Reasons unchanged."
+          },
+          "verdict": {
+            "id": "LINK-03",
+            "real": true,
+            "reason": "Confirmed. A link describes a unit that has the role, and the Brood Lord is coded assault with no second role. For a Zerg team role:siege gives only the Lurker, which nobody guards in the air. weapon:drone-launcher is what the Brood Lord brings, and the Battlecruiser (counters/2) already uses it for the Carrier.",
+            "evidence": "role:siege reaches Siege Tank and Lurker; weapon:drone-launcher reaches Brood Lord and Carrier, so only the Brood Lord on the Zerg side. https://starcraft.fandom.com/wiki/Brood_lord, Game Unit, StarCraft II: a group with Corruptors or even Mutalisks as air cover is hard to stop. It also sets the unit beside other siege units, but its uncertain entry at roles/primary says why the role is not reached.",
+            "fix": "mutalisk combos/0/ref: role:siege -> weapon:drone-launcher. corruptor combos/0/ref: role:siege -> weapon:drone-launcher. Reasons and uncertain entries unchanged."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-04",
+            "severity": "major",
+            "units": [
+              "sc2.terran.banshee"
+            ],
+            "path": "data/units/sc2.json: banshee countered_by/1",
+            "summary": "role:anti-air misses four of the five units its own reason names (Marine, Cyclone, Hydralisk, Stalker).",
+            "evidence": "None of those four has anti-air among its roles; only the Thor does. https://starcraft.fandom.com/wiki/AH/G-24_Banshee (Game Unit, StarCraft II) names these ground units and High Templar storms as answers from the ground and gives no job name for them; what they share is that they shoot upward.",
+            "fix": "countered_by/1/ref: role:anti-air -> hits:high-air. why -> \"Ground units that can shoot upward, such as Marines, Thors, Cyclones, Hydralisks and Stalkers with Blink, bring it down.\""
+          },
+          "verdict": {
+            "id": "LINK-04",
+            "real": true,
+            "reason": "Confirmed. Four of the five named units have no anti-air role; what they share is a weapon that reaches fliers. The Raven (countered_by/0) and the Viper (countered_by/2) already use hits:high-air for this.",
+            "evidence": "role:anti-air reaches Thor, Viking, Liberator, Battlecruiser, Viper, Corruptor, Phoenix and Tempest; hits:high-air reaches all five named units. https://starcraft.fandom.com/wiki/AH/G-24_Banshee, Game Unit, StarCraft II: the page lists the five as answers from the ground, with the High Templar's storm, and gives no job for them.",
+            "fix": "banshee countered_by/1/ref: role:anti-air -> hits:high-air. countered_by/1/why -> \"Ground units that can shoot upward bring it down: Marines, Hydralisks, Thors, Cyclones and Stalkers with Blink.\" combos/1 (role:anti-air, a Viking escort) stays."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-05",
+            "severity": "major",
+            "units": [
+              "sc2.zerg.mutalisk",
+              "sc2.zerg.infestor"
+            ],
+            "path": "data/units/sc2.json: mutalisk countered_by/3/ref",
+            "summary": "category:control covers many control abilities that do not slow a Mutalisk flock; the reason is Fungal Growth, which has its own pattern.",
+            "evidence": "The link reaches Ghost, Raven, Infestor, Viper, High Templar, Phoenix and Oracle. In the data Graviton Beam lifts ground units only, Stasis Ward is a trap laid on the ground, Interference Matrix needs a Mechanical or Psionic target (the Mutalisk is organic and not Psionic) and EMP and Feedback need energy or shields. Infestor abilities link snare-in-area. https://starcraft.fandom.com/wiki/Infestor (Game Unit, StarCraft II) lists the Mutalisk among what the Infestor does well against. merge/README says matchups naming an Infestor for want of a pattern now use the pattern.",
+            "fix": "countered_by/3/ref: category:control -> pattern:snare-in-area. Reason and the uncertain entry at countered_by/3 unchanged."
+          },
+          "verdict": {
+            "id": "LINK-05",
+            "real": true,
+            "reason": "Confirmed. The merge pass made the pattern for this ability, and the Stalker's countered_by/3 already links it for the same snare. The category link covers seven units, and the reason is true of one.",
+            "evidence": "category:control reaches Ghost, Raven, Infestor, Viper, High Templar, Phoenix and Oracle; pattern:snare-in-area reaches the Infestor. Printed their abilities: only Fungal Growth slows a flock in the air. https://starcraft.fandom.com/wiki/Infestor, Game Unit, StarCraft II: Mutalisks are among what it does well against, and the Fungal Growth box takes most of the speed of everyone caught. https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II), Game Unit, names Infestors among its threats.",
+            "fix": "mutalisk countered_by/3/ref: category:control -> pattern:snare-in-area. The reason and the uncertain entry at countered_by/3 stay."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-06",
+            "severity": "major",
+            "units": [
+              "sc2.protoss.dark-templar",
+              "sc2.protoss.high-templar"
+            ],
+            "path": "data/units/sc2.json: dark-templar combos/3, high-templar combos/0 and combos/1",
+            "summary": "The templar pairings are unit links only, and two say they stand alone because only templar can merge, although merge-into-unit is now registered and linked by both.",
+            "evidence": "Both templar merge abilities link pattern:merge-into-unit (registry: two units of a set kind become one stronger unit). A card never carries a unit: link, so the merge pairing is lost. Matchups rule 3 wants a pattern link beside a unit link, and merge/README says this was done where a pattern had been missing.",
+            "fix": "Append to dark-templar combos and to high-templar combos: {\"ref\":\"pattern:merge-into-unit\",\"why\":\"A second unit that can merge gives the pair a last use: the two become one stronger fighter.\"}. In dark-templar combos/3/why and high-templar combos/0/why delete the sentence \"The unit link stands alone because only templar can merge.\""
+          },
+          "verdict": {
+            "id": "LINK-06",
+            "real": true,
+            "reason": "Confirmed. The sentence that the unit link stands alone is no longer true: merge-into-unit covers exactly the two templar, so rule 3 wants it beside the unit links. FACT-05 of the facts check covers the same leftover in the strengths of both units.",
+            "evidence": "pattern:merge-into-unit reaches Dark Templar and High Templar and nothing else. Its registry text: two units of a set kind give themselves up for one stronger unit. Both Archon Warp abilities link it. https://starcraft.fandom.com/wiki/Archon_(StarCraft_II), Game Unit: any two templar, of one kind or mixed, can form one.",
+            "fix": "dark-templar combos: insert before combos/3 {\"ref\":\"pattern:merge-into-unit\",\"why\":\"A second unit that can merge gives the pair a last use: the two become one stronger fighter.\"}; the unit link becomes combos/4 with the reason \"A High Templar can be the other half of an Archon.\" high-templar combos: append the same pattern entry as combos/3 (last, so that the uncertain entry at combos/2 keeps its path); combos/0/why -> \"A Dark Templar can be the second half of an Archon.\" high-templar sources/0 (the High Templar page) supports: add \"combos/3\". Together with FACT-05: dark-templar strengths/3/ref and high-templar strengths/2/ref upgrade-in-field -> merge-into-unit."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-07",
+            "severity": "minor",
+            "units": [
+              "sc2.terran.marine",
+              "sc2.zerg.infestor"
+            ],
+            "path": "data/units/sc2.json: marine countered_by/0",
+            "summary": "weapon-trait:splash is given a reason that names Infestors, which have no weapon.",
+            "evidence": "infestor armament is empty; Fungal Growth is an ability linking snare-in-area. The splash link reaches Hellion, Widow Mine, Siege Tank, Thor, Liberator, Baneling, Lurker, Ultralisk, Archon and Colossus, not the Infestor. Infestor counters/0 already tells the Marine matchup.",
+            "fix": "countered_by/0/why -> \"Area damage from Colossi or sieged tanks clears clumped Marines very quickly.\" Append {\"ref\":\"pattern:snare-in-area\",\"why\":\"Fungal Growth catches a whole clump of them at once and wears it down where it stands.\"}"
+          },
+          "verdict": {
+            "id": "LINK-07",
+            "real": true,
+            "reason": "Confirmed. The Infestor has no weapon, so a weapon-trait link cannot reach it, and Fungal Growth now has its own pattern. The new entry rests on a page the Marine already cites, so it needs no uncertain entry.",
+            "evidence": "weapon-trait:splash reaches ten units and not the Infestor. https://news.blizzard.com/en-us/article/5740263/game-guide-terran-basics, Marines entry: Infestors, Colossi and tanks are its examples of area damage that Marines cannot stand. https://starcraft.fandom.com/wiki/Infestor, Game Unit, StarCraft II: Marines are among what it does well against.",
+            "fix": "marine countered_by/0/why -> \"Area damage from Colossi or sieged tanks clears clumped Marines very quickly.\" Append countered_by/5 {\"ref\":\"pattern:snare-in-area\",\"why\":\"An Infestor's Fungal Growth catches a whole clump of them at once and wears it down where it stands.\"} It is a sixth entry, which rule 7 allows for a sourced reason that no other entry gives."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-08",
+            "severity": "minor",
+            "units": [
+              "sc2.zerg.ultralisk",
+              "sc2.terran.cyclone"
+            ],
+            "path": "data/units/sc2.json: ultralisk countered_by/4",
+            "summary": "role:raider stands for the Cyclone, which is coded assault, so the link misses the one unit the reason names.",
+            "evidence": "cyclone roles: assault, none; it links pattern:tether-to-target. merge-todo listed this link as open and merge/README does not settle it. https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II) (Overview) lists Cyclones that strike and fall back among its threats.",
+            "fix": "countered_by/4/ref: role:raider -> pattern:tether-to-target. why -> \"Cyclones lock on and keep firing while they fall back before its blades arrive.\""
+          },
+          "verdict": {
+            "id": "LINK-08",
+            "real": true,
+            "reason": "Confirmed. The merge to-do left this link open and the merge README does not settle it. The Cyclone has no raider role, while the units that do (Zergling and Reaper among them) are not what beats an Ultralisk. Lock On is what makes the Cyclone win. The proposed reason joins two pages, so it needs an uncertain entry.",
+            "evidence": "role:raider reaches Reaper, Hellion, Banshee, Zergling, Mutalisk, Phoenix and Oracle; pattern:tether-to-target reaches the Cyclone only. https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II), Overview: Cyclones that strike and pull back are among its threats. https://starcraft.fandom.com/wiki/Cyclone, Versus: a hit-and-run unit, and its lock lets it fire at one enemy while it moves.",
+            "fix": "ultralisk countered_by/4/ref: role:raider -> pattern:tether-to-target. countered_by/4/why -> \"Cyclones lock on and keep firing while they fall back before its blades arrive.\" Add to uncertain {\"path\":\"countered_by/4\",\"note\":\"The page names Cyclones that strike and fall back; that Lock On lets them keep firing meanwhile is from the Cyclone page (https://starcraft.fandom.com/wiki/Cyclone), read, not cited.\"} This closes the Ultralisk line of research/r4/fill/merge-todo.md."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-09",
+            "severity": "minor",
+            "units": [
+              "sc2.terran.liberator",
+              "sc2.zerg.queen"
+            ],
+            "path": "data/units/sc2.json: liberator countered_by/1",
+            "summary": "role:anti-air misses the Queen, the only unit the reason (and its source) names.",
+            "evidence": "queen roles: assault, support, engineer. Its weapon reaches high-air. The uncertain entry at countered_by/1 says the point rests on a patch-note remark about Queens.",
+            "fix": "countered_by/1/ref: role:anti-air -> hits:high-air. why -> \"Units that shoot upward punish the anchored ship, which cannot back away; Blizzard noted that more Zerg Queens had cut the Liberator's use.\""
+          },
+          "verdict": {
+            "id": "LINK-09",
+            "real": true,
+            "reason": "Confirmed. The only unit the source names has no anti-air role. The wider link also reaches ground vehicles that shoot upward (Cyclone, Thor), which counters/1 says die inside the circle, so the reason should say that these shooters stand outside it (rule 6).",
+            "evidence": "Queen roles: assault, support, engineer; its weapon hits high air. role:anti-air misses it, hits:high-air reaches it. https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes, Liberator, developer comment: the ship is seen less since Zerg players make more early Queens.",
+            "fix": "liberator countered_by/1/ref: role:anti-air -> hits:high-air. countered_by/1/why -> \"Units that shoot upward from outside its circle punish the anchored ship, which cannot back away; Blizzard noted that more Zerg Queens had cut the Liberator's use.\" The uncertain entry at countered_by/1 stays true. combos/0 stays."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-10",
+            "severity": "minor",
+            "units": [
+              "sc2.terran.hellion",
+              "sc2.terran.thor"
+            ],
+            "path": "data/units/sc2.json: hellion combos/3",
+            "summary": "role:anti-armour is said to cover the Thor, which does not have that role.",
+            "evidence": "thor roles: assault, anti-air. The role reaches Marauder, Siege Tank, Viking, Lurker, Stalker, Immortal and Void Ray. thor combos/0 already records the Thor and Hellion pairing from the Thor side.",
+            "fix": "combos/3/why -> \"Tanks behind it deal with the armoured units its flame struggles with.\""
+          },
+          "verdict": {
+            "id": "LINK-10",
+            "real": true,
+            "reason": "Confirmed, with one more place to change: the uncertain entry at combos/3 also speaks of the Thor pairing. Nothing is lost, because the Thor's combos/0 records the pair from its side.",
+            "evidence": "Thor roles: assault, anti-air. role:anti-armour reaches Marauder, Siege Tank, Viking, Lurker, Stalker, Immortal and Void Ray. https://news.blizzard.com/en-us/article/5740272/game-guide-terran-unit-combos, Sample Unit Combos: two armies join tanks, Hellions and Thors; the text above them gives the bonus against armour to tanks, Marauders and Vikings, and gives the Thor a bonus against light fliers.",
+            "fix": "hellion combos/3/why -> \"Tanks behind it deal with the armoured units its flame struggles with.\" hellion uncertain, path combos/3: \"The tank and Thor pairing rests on\" -> \"The tank pairing rests on\" (the rest of the note stays)."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-11",
+            "severity": "minor",
+            "units": [
+              "sc2.terran.battlecruiser"
+            ],
+            "path": "data/units/sc2.json: battlecruiser combos/3/ref",
+            "summary": "role:support is used for repairs, but the coded support units cannot repair a Battlecruiser.",
+            "evidence": "role:support reaches Medivac and Queen, whose healing works on biological units; the Battlecruiser is a crewed machine. The uncertain entry at combos/3 rests on SCV repair, and thor combos/1 links weapon:repair-tool for the same SCV repair.",
+            "fix": "combos/3/ref: role:support -> weapon:repair-tool."
+          },
+          "verdict": {
+            "id": "LINK-11",
+            "real": true,
+            "reason": "Confirmed. The reason is false for both units the link reaches: the Medivac and the Queen heal living units, and the Battlecruiser is a crewed machine. weapon:repair-tool reaches no coded unit, because the SCV is not coded, but the Thor's combos/1 uses it for the same repair and the checker accepts it.",
+            "evidence": "role:support reaches Medivac and Queen. https://starcraft.fandom.com/wiki/Medivac_dropship, Heal box: biological patients only. https://starcraft.fandom.com/wiki/Battlecruiser_(StarCraft_II), Overview, list of uses for the jump: it lets a costly ship leave a losing fight and be repaired.",
+            "fix": "battlecruiser combos/3/ref: role:support -> weapon:repair-tool. The reason and the uncertain entry at combos/3 stay."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-12",
+            "severity": "minor",
+            "units": [
+              "sc2.terran.banshee",
+              "sc2.zerg.lurker",
+              "sc2.protoss.oracle"
+            ],
+            "path": "data/units/sc2.json: banshee countered_by/2, lurker countered_by/0",
+            "summary": "sensor:detector reasons also speak of Oracle Revelation, which the link does not reach.",
+            "evidence": "sensor:detector reaches Raven, Overseer and Observer; the Oracle has no detector trait and links pattern:reveal-area. dark-templar gives Revelation its own entry (countered_by/1).",
+            "fix": "banshee countered_by/2/why: cut \"; the Oracle Revelation does the same for a time\". lurker countered_by/0/why: cut \" and the Oracle's Revelation\" (read: \"... Photon Cannons and Scanner Sweep uncover it too.\"). Append to each countered_by list {\"ref\":\"pattern:reveal-area\",\"why\":\"An Oracle's Revelation shows it for a time, so the team can shoot it.\"}"
+          },
+          "verdict": {
+            "id": "LINK-12",
+            "real": true,
+            "reason": "Confirmed. The Oracle carries no detector trait, its Revelation links reveal-area, and the Dark Templar already gives it an entry of its own. The proposed fix leaves out the Banshee's uncertain entry, which has to be split. The Lurker's note hangs on the whole list, so it still fits.",
+            "evidence": "sensor:detector reaches Raven, Overseer and Observer; pattern:reveal-area reaches the Oracle. https://starcraft.fandom.com/wiki/Oracle, Game Unit, StarCraft II: Revelation is called useful against Lurkers and Banshees with the speed research.",
+            "fix": "banshee countered_by/2/why -> \"Ravens, Observers and Overseers, or Missile Turrets, Spore Crawlers, Photon Cannons and Scanner Sweep, strip the advantage of its cloak.\" Append banshee countered_by/5 {\"ref\":\"pattern:reveal-area\",\"why\":\"An Oracle's Revelation shows it for a time, so the team can shoot it.\"} banshee uncertain, path countered_by/2: cut \"; the Oracle page of the StarCraft Wiki (uncited) names Revelation against fast Banshees\". Add {\"path\":\"countered_by/5\",\"note\":\"From the Oracle page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Oracle), read, not cited, which names Revelation against Banshees that have the speed research.\"} lurker countered_by/0/why -> \"A detector takes away its cover while it cannot move. Spore Crawlers, Missile Turrets, Photon Cannons and Scanner Sweep uncover it too.\" Append lurker countered_by/5 {\"ref\":\"pattern:reveal-area\",\"why\":\"An Oracle's Revelation shows it for a time, even dug in, so the team can shoot it.\"} The Lurker's uncertain entry at countered_by stays."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-13",
+            "severity": "minor",
+            "units": [
+              "sc2.terran.reaper",
+              "sc2.zerg.ravager"
+            ],
+            "path": "data/units/sc2.json: reaper countered_by/0/ref, ravager combos/0/ref",
+            "summary": "armour-class:medium (no comparator) leaves heavy and super-heavy units out of reasons that speak of armoured or sturdy units in general.",
+            "evidence": "Reaper reason: Stalkers, Roaches and other armoured units. Ravager reason: sturdy units in front. The link drops Siege Tank, Archon, Thor, Ultralisk and the other heavier units. Matchups rule 4 uses comparators for a group.",
+            "fix": "reaper countered_by/0/ref: armour-class:medium -> armour-class:>=medium. ravager combos/0/ref: armour-class:medium -> armour-class:>=medium."
+          },
+          "verdict": {
+            "id": "LINK-13",
+            "real": true,
+            "reason": "Half confirmed. Reaper: its reason speaks of armoured units in general, and the same is true of heavier ones, so rule 4 wants the comparator, as the Lurker, Marauder and Adept have it. Ravager: rejected. Its source names only the Roach and the Zergling as the screen, armour-class:medium is what the Roach brings (rule 1), and combos/1 names the Roach beside it. The comparator would add the Brood Lord, a flier that screens nobody, and the Ultralisk, which no page puts there.",
+            "evidence": "armour-class:medium leaves out Siege Tank, Archon, Thor, Ultralisk, Colossus and the capital ships. https://starcraft.fandom.com/wiki/Reaper, Game Unit, StarCraft II: small pistol hits with a bonus against light units only. https://starcraft.fandom.com/wiki/Ravager, Game Unit, StarCraft II: it does best with Zerglings and Roaches to screen it.",
+            "fix": "reaper countered_by/0/ref: armour-class:medium -> armour-class:>=medium. reaper uncertain, path countered_by: \"medium armour from the small hits\" -> \"medium or heavier armour from the small hits\" (the rest stays: the light Marauder is still missed). ravager combos/0: no change."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-14",
+            "severity": "minor",
+            "units": [
+              "sc2.terran.raven"
+            ],
+            "path": "data/units/sc2.json: raven counters/2",
+            "summary": "nature:crewed-machine covers only half the machines Interference Matrix can silence.",
+            "evidence": "The Raven ability summary aims it at any Mechanical or Psionic enemy. Sentry, Colossus, Observer, Disruptor and Warp Prism are coded uncrewed-machine. Matchups rule 1 gives the dropped half its own entry.",
+            "fix": "Append to counters {\"ref\":\"nature:uncrewed-machine\",\"why\":\"Machines with nobody aboard, such as Colossi and Sentries, are silenced just the same.\"}"
+          },
+          "verdict": {
+            "id": "LINK-14",
+            "real": true,
+            "reason": "Confirmed as a gap, a small one. The ability takes any Mechanical or Psionic target, and seven of the game's machines are coded uncrewed. The Raven's entry then says less than it can do, and rule 1 gives the dropped half its own entry. No page read names the Colossus or the Sentry as its prey, so the entry is reasoned and must say so.",
+            "evidence": "nature:crewed-machine misses Raven, Widow Mine, Sentry, Observer, Warp Prism, Colossus and Disruptor. https://starcraft.fandom.com/wiki/Raven, Interference Matrix box: it stops the attacks and abilities of one Mechanical or Psionic unit, with no exception listed. https://starcraft.fandom.com/wiki/Colossus and https://starcraft.fandom.com/wiki/Sentry, unit boxes: both Mechanical.",
+            "fix": "raven counters: append counters/4 {\"ref\":\"nature:uncrewed-machine\",\"why\":\"Machines with nobody aboard, such as Colossi and Sentries, are silenced just the same.\"} raven uncertain, path counters: add at the end \"The entry on machines with nobody aboard is reasoned from the Interference Matrix box, which takes any Mechanical or Psionic target; no page read names the Colossus or the Sentry as its prey.\""
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-15",
+            "severity": "minor",
+            "units": [
+              "sc2.protoss.observer",
+              "sc2.terran.ghost"
+            ],
+            "path": "data/units/sc2.json: observer countered_by/2/why",
+            "summary": "The reason says no pattern link covers EMP, but EMP Shot now links pattern:burn-energy.",
+            "evidence": "ghost EMP Shot patterns: burn-energy. The unit link may still stand alone, since the pattern's other user (Feedback) does nothing to an Observer; archon countered_by/2 words it that way.",
+            "fix": "why: \"It is an ability, so no word-list or pattern link covers it.\" -> \"The unit link stands alone: the other ability that burns energy does nothing to an Observer.\""
+          },
+          "verdict": {
+            "id": "LINK-15",
+            "real": true,
+            "reason": "Confirmed. The sentence is out of date since EMP Shot links burn-energy. The unit link may still stand alone, because the pattern's other user, the High Templar, can do nothing to a unit without energy. The Archon's countered_by/2 has the wording for this, so use it here as well.",
+            "evidence": "Printed the abilities: EMP Shot and Feedback both link pattern:burn-energy, and the pattern reaches Ghost and High Templar. The Observer has no energy resource. https://starcraft.fandom.com/wiki/Ghost_(StarCraft_II), Game Unit: the EMP shows cloaked units, with Observers and Dark Templar as examples.",
+            "fix": "observer countered_by/2/why -> \"Its EMP shot shows cloaked units for a moment and strips Protoss shields. The unit link stands alone: the other ability that burns energy does nothing to a unit that has none.\" The uncertain entry at countered_by/2 stays."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-16",
+            "severity": "minor",
+            "units": [
+              "sc2.zerg.ravager",
+              "sc2.protoss.disruptor",
+              "sc2.zerg.roach"
+            ],
+            "path": "data/units/sc2.json: ravager counters/3, disruptor countered_by/1, roach combos/4",
+            "summary": "Three unit links have no word-list or pattern link for the same point and do not say why they stand alone (Matchups rule 3).",
+            "evidence": "ravager counters/3 (Sentry): pattern:build-cover reaches exactly the Sentry, and the reason is true of it. disruptor countered_by/1 (Immortal, coded medium): its companion armour-class:>=heavy does not reach it. roach combos/4 (Zergling): no other entry in that list reaches the Zergling.",
+            "fix": "ravager counters: append {\"ref\":\"pattern:build-cover\",\"why\":\"Force Fields do not last against it: one bile breaks one.\"}. disruptor countered_by/1/why: append \" The unit link stands alone: no health or armour link covers it without many units the burst does kill.\" roach combos: append {\"ref\":\"range:melee\",\"why\":\"A fast melee pack beside the Roaches is very hard for Marines to stop without tanks or bunkers.\"}"
+          },
+          "verdict": {
+            "id": "LINK-16",
+            "real": true,
+            "reason": "Confirmed for the Ravager and the Roach, rejected for the Disruptor. Disruptor: countered_by/0 gives the same reason (deep health lives through the burst) right beside the unit link, which is what rule 3 asks for, and the page names the three units together. The proposed sentence is also false: one burst leaves a healthy Roach, Cyclone, Lurker, Swarm Host or Immortal alive, so a medium link would not mostly cover units that it kills.",
+            "evidence": "Listed unit links whose target no other link in the same list reaches; these three are among them. Zergling, Zealot, Adept, Viking and Corruptor say why theirs stand alone; the Ravager's says so only in part. pattern:build-cover reaches the Sentry only; range:melee reaches the Zergling. https://starcraft.fandom.com/wiki/Sentry, Force Field part, and https://starcraft.fandom.com/wiki/Ravager, Overview: bile breaks the fields. https://starcraft.fandom.com/wiki/Roach, Overview: Marines without tanks or bunkers can hardly stop Roaches that come with Zerglings. https://starcraft.fandom.com/wiki/Disruptor, Game Unit: units with more health, the Immortal first, do well against it; its box gives the damage of the burst, which is less than the health in the unit boxes of the Roach, Cyclone, Lurker, Swarm Host and Immortal.",
+            "fix": "ravager counters: insert before counters/3 {\"ref\":\"pattern:build-cover\",\"why\":\"Force Fields do not last against it: one bile breaks one.\"}; the Sentry unit link becomes counters/4 with its reason unchanged, target:structure becomes counters/5 (its uncertain entries hang on whole lists, so no path moves). roach combos: insert before combos/4 {\"ref\":\"range:melee\",\"why\":\"A fast melee pack beside the Roaches is very hard for Marines to stop without tanks or bunkers.\"}; the Zergling unit link becomes combos/5 with the reason \"The wiki names Zerglings as that fast partner.\" roach uncertain, path combos: \"The flier-shooting and anti-infantry links are\" -> \"The flier-shooting, anti-infantry and melee links are\". disruptor: no change."
+          },
+          "status": "confirmed"
+        }
+      ],
+      "also_found_by_the_skeptic": [
+        {
+          "id": "LINK-V1",
+          "severity": "minor",
+          "units": [
+            "sc2.protoss.sentry"
+          ],
+          "path": "data/units/sc2.json: sentry countered_by/0",
+          "summary": "size:>=huge stands for the units that smash a Force Field. It covers five fliers that never touch one and misses the Archon, which the reason has to add by hand. The exact link exists: immune:build-cover.",
+          "evidence": "size:>=huge reaches Thor, Battlecruiser, Brood Lord, Ultralisk, Colossus, Mothership, Tempest and Carrier. immune:build-cover sits in the strengths of Thor, Ultralisk, Archon and Colossus, exactly the four that the reason names, and Force Field links build-cover. The typed-links rule uses immune: for what a unit shrugs off, and the Infestor's countered_by/3 uses it in this way. https://starcraft.fandom.com/wiki/Sentry, Force Field box: Massive units remove the field. The game notes ask the ground Massive units to link that immunity.",
+          "fix": "sentry countered_by/0/ref: size:>=huge -> immune:build-cover. countered_by/0/why -> \"Massive ground units such as Ultralisks, Thors, Colossi and Archons smash a Force Field by walking through it.\""
+        },
+        {
+          "id": "LINK-V2",
+          "severity": "minor",
+          "units": [
+            "sc2.zerg.brood-lord",
+            "sc2.protoss.stalker"
+          ],
+          "path": "data/units/sc2.json: brood-lord countered_by/0",
+          "summary": "The same fault as LINK-04: role:anti-air is said to cover Stalkers, which do not have that role.",
+          "evidence": "Stalker roles: anti-armour, assault; its weapon hits high air. https://starcraft.fandom.com/wiki/Brood_lord, Game Unit, StarCraft II: apart from the hunters in the air, Stalkers that get below it and pick it out bring it down.",
+          "fix": "brood-lord countered_by/0/why -> \"Air-to-air hunters such as Vikings, Corruptors and Phoenixes destroy it.\" Append countered_by/3 {\"ref\":\"hits:high-air\",\"why\":\"Ground troops that shoot upward, such as Stalkers, bring it down when they get underneath and focus their fire.\"} brood-lord sources/0 (the Brood lord page) supports: add \"countered_by/3\". The uncertain entry at countered_by/2 keeps its path."
+        },
+        {
+          "id": "LINK-V3",
+          "severity": "minor",
+          "units": [
+            "sc2.zerg.overseer"
+          ],
+          "path": "data/units/sc2.json: overseer countered_by/0",
+          "summary": "role:anti-air misses the packs of Terran infantry that its reason names. The Raven and the Viper, unarmed fliers too, use hits:high-air for the same point.",
+          "evidence": "No Terran foot unit has the anti-air role; Marine and Ghost hit high air. raven countered_by/0 and viper countered_by/2 link hits:high-air. The Overlord, whose page the reason rests on, names the infantry by class:infantry (countered_by/4).",
+          "fix": "overseer countered_by/0/ref: role:anti-air -> hits:high-air. countered_by/0/why, first sentence -> \"Slow and unable to shoot back, it falls to anything that can shoot fliers.\" The second sentence and the uncertain entry at countered_by stay."
+        }
+      ],
+      "tool_problems": []
+    },
+    {
+      "dimension": "conventions",
+      "checked": [
+        "flavour_affinity worked out again by its rule for all 49 units: every value matches",
+        "class, nature, body plan and size against the unit boxes' attributes, size circles and transport room, and against the measuring rule in the notes file: 49 units, no difference",
+        "armour class and models against the unit boxes (Light, Armored, Massive, armour points, shields, regeneration): 49 units, no difference; damage-reduction stands exactly on the units with two or more armour points",
+        "speed, sight and range bands against the unit boxes and the later patch notes, with the Marine as reference: 49 units, no difference",
+        "handling, mobility type and hovering-flight fit note: 49 units (20 fliers), no difference; mobility traits against the traits their linked patterns imply: 23 units, no difference beyond the two that explain themselves (Mothership, Colossus)",
+        "weapon family, damage, delivery, mount, range, targets and traits side by side: every weapon entry of the 39 armed units; anti-air trait on every weapon that reaches high air and on no other; bonus lines of the unit boxes against damage types and roles",
+        "delivery of guns: searched the 49 unit pages, the cited weapon pages and nine more weapon pages for a stated shot speed (nine other weapon names I tried have no page of their own); none contradicts a coded delivery",
+        "ability kind, source, cooldown and patterns side by side for every ability; cooldown bands against the figures in the ability boxes: 49 units, no difference",
+        "the seven one-way changes into another unit (five Zerg morphs, the Archon merge on two templar): kind, source, cooldown and pattern agree",
+        "modes, deploy links and anchor traits on the 13 units with a mode, and deploy against toggle",
+        "roles.primary by its six steps and roles.secondary by its five steps for 49 units, with every note at roles/primary and roles/secondary read side by side",
+        "crew, on_death, sensors, availability, tier and cost: 49 units printed side by side, no difference in like cases",
+        "immune links on the nine Massive units and on the Siege Tank: they agree with each other and with the Viper's and Phoenix's entries",
+        "confidence: the quote boxes of all 96 cited wiki pages searched for copies of official text, then compared with the level on every unit; six of the Blizzard articles that the boxes link were opened and agree with them (the old battle.net pages, such as the one behind the Mothership box, were not)",
+        "atypical and fit_notes: paths and used values of all entries compared with the coded values",
+        "validator run on the workspace: no error on this game, only planned patterns and recorded breaks; the role changes proposed in CONV-04 and CONV-06 were tried in a scratch copy and pass",
+        "the changes listed in research/r4/merge/README.md: every one is followed in the unit fields"
+      ],
+      "items": [
+        {
+          "finding": {
+            "id": "CONV-01",
+            "severity": "major",
+            "units": [
+              "sc2.terran.thor"
+            ],
+            "path": "confidence",
+            "summary": "The Thor is medium although its cited page copies the game's skin-collection text, the reason why seven other units are high.",
+            "evidence": "Printed: sc2.terran.thor confidence medium; Overseer, Infestor, Brood Lord, Void Ray, Warp Prism, Carrier and High Templar high. The notes file (games-r4.md, Settled while Terran was coded, the point on confidence for skin-collection text) says such a unit is high unless the tie-break drops it. https://starcraft.fandom.com/wiki/Thor, cited as sources/0, section System: the quote box that opens the section names Skins as its source, the same mark as on the Carrier page. Its text is the line that the Skins page gives for the default Thor (it praises the walker's might and its artillery). The page also quotes Blizzard's own science page on the Thor, at the head of its Technical specifications quote. The tie-break does not drop it: the Thor's one recorded disagreement (uncertain/7, whether a figure is a cooldown or the switch time) decides no coded term. The list of pages that quote their unit's text, in the same notes file, leaves the Thor out, which is how it was missed.",
+            "fix": "data/units/sc2.json, sc2.terran.thor: confidence \"medium\" to \"high\". Give sources/0 the note \"The quote box in the System section copies the unit's text from the game's own skin collection (official text; it names no role).\" In uncertain/0 (roles/primary) change \"copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited)\" to \"copied on the cited Thor page and on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited)\". In research/registry-notes/games-r4.md, the bullet \"Every unit has a readable official line after all\", add the Thor (https://starcraft.fandom.com/wiki/Thor) to the pages that quote theirs. In research/r4/merge/README.md add Thor to the row of units that went from medium to high."
+          },
+          "verdict": {
+            "id": "CONV-01",
+            "real": true,
+            "reason": "Confirmed. The Thor's own cited page copies the game's skin-collection text, which the notes rule and the merge pass treat as official text that makes a unit high. Its one recorded clash (cooldown or switch time) does not drop it, but the reason needs more than the finding gives: read as a cooldown the figure would be a band, so it should be settled by official text, and there is some.",
+            "evidence": "https://starcraft.fandom.com/wiki/Thor, System section: a quote box sourced to Skins, the same as the default Thor's Description row on https://starcraft.fandom.com/wiki/Skins. The same page also has quote boxes from a Blizzard blurb (top) and Blizzard's science page (Design section). Blizzard's 3.14.0 notes (https://news.blizzard.com/en-us/article/20799759/starcraft-ii-legacy-of-the-void-3-14-0-patch-notes, Thor lines) call the figure in the two payload boxes a morph time, so it is no cooldown.",
+            "fix": "data/units/sc2.json, sc2.terran.thor: (1) confidence 'medium' to 'high'. (2) sources/0: add the note 'A quote box in the System section copies the unit's text from the game's own skin collection, which names no role; other boxes copy Blizzard web text on the Thor.' (3) uncertain/0: change 'copied on the Skins page of the StarCraft Wiki' to 'copied on the cited Thor page and on the Skins page of the StarCraft Wiki'. (4) uncertain/7 (abilities/0/cooldown): add at the end 'Blizzard's 3.14.0 patch notes (https://news.blizzard.com/en-us/article/20799759/starcraft-ii-legacy-of-the-void-3-14-0-patch-notes, read, not cited) give it as the time of the change, which settles it.' Also: research/registry-notes/games-r4.md, bullet 'Every unit has a readable official line after all', add https://starcraft.fandom.com/wiki/Thor (and the Immortal, see also_found) to the pages that quote theirs; research/r4/merge/README.md, add Thor to the confidence row that goes medium to high. Then npm run format, docs, manifest, cards."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "CONV-02",
+            "severity": "major",
+            "units": [
+              "sc2.zerg.hydralisk"
+            ],
+            "path": "uncertain/2 (path mobility/traits)",
+            "summary": "The note says the trait list was left empty; the list now holds boost.",
+            "evidence": "Printed: mobility.traits is [\"boost\"], and mobility.notes says that the trait stands for the researched Lunge. uncertain/2 still says that the list was left empty and tells the reader to add boost. The merge README records the change (Hydralisk gains the boost trait, as Blink and Charge do), so the value is right and the note is out of date.",
+            "fix": "Replace the note of uncertain/2 with: \"The boost trait stands for Lunge, which needs a research. A researched button that moves the unit brings its trait, as Blink does on the Stalker and Charge on the Zealot. The stock unit has no burst.\""
+          },
+          "verdict": {
+            "id": "CONV-02",
+            "real": true,
+            "reason": "Confirmed. uncertain/2 says the trait list was left empty and asks for boost to be added, while the list holds boost. mobility.notes and the merge README already give the present reading, so only the note is stale.",
+            "evidence": "node print of sc2.zerg.hydralisk: mobility.traits ['boost']; uncertain/2 (path mobility/traits) still says left empty. research/r4/merge/README.md records the gain. Stalker traits ['teleport'] and Zealot traits ['boost'] bear out the comparison in the new text.",
+            "fix": "data/units/sc2.json, sc2.zerg.hydralisk uncertain/2 note: replace the whole note with 'The boost trait stands for Lunge, which needs a research. A researched button that moves the unit brings its trait, as Blink does on the Stalker and Charge on the Zealot. The stock unit has no burst.' Nothing else changes."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "CONV-03",
+            "severity": "major",
+            "units": [
+              "sc2.terran.siege-tank",
+              "sc2.terran.banshee",
+              "sc2.terran.raven",
+              "sc2.terran.widow-mine",
+              "sc2.zerg.swarm-host",
+              "sc2.zerg.viper",
+              "sc2.protoss.oracle",
+              "sc2.protoss.colossus",
+              "sc2.protoss.mothership"
+            ],
+            "path": "confidence",
+            "summary": "Nine units are medium although a cited page about the unit copies a Blizzard text on it, with its address; the Archon is high for just that reason.",
+            "evidence": "The confidence list gives high when the cited sources hold official text about the unit, read directly or through a page that says what it copies; only patch notes and pages about other units are shut out. The notes file applies it to the Archon: its cited general page quotes Blizzard's own page on it. The same kind of box, with a link to a Blizzard page, stands on these cited pages: https://starcraft.fandom.com/wiki/Siege_tank (Raynor's Raiders blurb: the core of a Terran army's staying power), https://starcraft.fandom.com/wiki/AH/G-24_Banshee (same article: cloak, rockets, hit-and-run), https://starcraft.fandom.com/wiki/Raven (same article: a drone valued for reconnaissance), https://starcraft.fandom.com/wiki/Widow_mine (box at the top: ambushes and guarding a perimeter), https://starcraft.fandom.com/wiki/Swarm_host (box at the top: the maker of Locusts), https://starcraft.fandom.com/wiki/Viper (box at the top: the cloud and the pull), https://starcraft.fandom.com/wiki/Oracle (its beam against unarmoured units), https://starcraft.fandom.com/wiki/Colossus (box at the top: its height and the fear it spreads), https://starcraft.fandom.com/wiki/Mothership (box at the top, from Blizzard's page on the Protoss: its power over space and time). I opened the articles themselves: https://news.blizzard.com/en-us/starcraft2/16280610/new-terran-tech-schematics, https://news.blizzard.com/en-us/starcraft2/15827471/you-aren-t-going-in-alone and https://news.blizzard.com/en-us/starcraft2/17862499/death-from-above-protoss, and https://news.blizzard.com/en-us/starcraft2/17093340 for the Swarm Host; each has the quoted passage (I did not open the old Blizzard page behind the Mothership box). The Viper even cites its article (https://news.blizzard.com/en-us/starcraft2/17635807/the-creme-de-la-zerg) directly. None of the nine has a disagreement that decides a coded term with no official text to settle it: the Raven's (crewed or not) is settled by the article, which calls it a drone, and the Oracle's (beam or bolts) by the Blizzard update named in its uncertain/5. The Widow Mine's uncertain/0 also says that no readable official line was found, which its own cited page contradicts.",
+            "fix": "data/units/sc2.json: confidence \"medium\" to \"high\" on the nine units, with a sentence in the note of the cited page: \"A quote box copies a Blizzard article on the unit and links it.\" In sc2.terran.widow-mine uncertain/0 replace \"and no readable official line was found, so no label decides step 1\" with \"and the Blizzard blurb quoted on the cited page speaks of ambushes and of guarding a perimeter but uses no role label, so step 1 gives nothing\". Add to the notes file's point on the Archon: \"The same goes for any unit whose cited page quotes a Blizzard article about it.\" If the merge pass rules instead that a paragraph in a round-up article is too little, the nine stay medium; then write that limit in the notes file, since the rule as written does not hold it, and still correct the Widow Mine's note."
+          },
+          "verdict": {
+            "id": "CONV-03",
+            "real": true,
+            "reason": "Confirmed by the words of the confidence list: official text about the unit, read through a page that says what it copies. All nine units' cited pages carry a quote box with Blizzard's words on the unit and a Blizzard address, and nothing in the notes, the merge README or the to-do list rules such boxes out for confidence (the note that keeps quote boxes out concerns role text only, and the sentence that other units stay medium is about those whose only official line read is on the uncited Skins page). No clash on the nine drops one. Two caveats. Viper: its armament clash (the unit box gives an acid attack with no mode named, the overview says it cannot attack) reads as a mode mix-up, since the page gives that attack only for campaign and co-op; if the merge pass counts it as a clash that decides a coded term, the Viper stays medium. Mothership: the weakest case, a character's line taken from a race overview page; the old page came back empty, so only the wiki's copy was read. Counting these boxes as official text changes no coded role that I could find (the Banshee line speaks of ground forces in general, which names no role's target).",
+            "evidence": "Quote boxes read in the cached wiki source: Siege_tank (Crucio section; sources/1), AH/G-24_Banshee (Overview), Raven, Widow_mine, Swarm_host, Viper, Colossus and Mothership (top boxes), Oracle (Design section). Opened the Blizzard articles 16280610, 15827471, 17862499, 17093340 and 17635807 (news.blizzard.com/en-us/starcraft2/...): each holds a short paragraph on the unit the box quotes. Clashes checked: the Raven's crew point is met by the article calling it a drone, its turret and Feedback points and the Banshee's Feedback point by patch notes, and its drop distance touches a summary only; the Widow Mine's by the 5.0.13 notes; the Oracle's beam by https://news.blizzard.com/en-us/article/23159844, which lists it among beam attackers; the Mothership's touch summaries only; Siege Tank, Swarm Host and Colossus record none.",
+            "fix": "data/units/sc2.json: confidence 'medium' to 'high' on sc2.terran.siege-tank, banshee, raven, widow-mine, sc2.zerg.swarm-host, viper, sc2.protoss.oracle, colossus, mothership. In the note of the page that holds the box (sources/1 on the Siege Tank, sources/0 on the other eight; the Colossus note is empty now) add 'A quote box copies Blizzard's own words on the unit and links the page.' sc2.terran.widow-mine uncertain/0: change 'and no readable official line was found, so no label decides step 1' to 'and no official line read names a role, so no label decides step 1' (better than the proposed wording, which would bring a blurb into step 1; that step reads only the type line or one-line description). research/registry-notes/games-r4.md, end of the bullet on confidence for skin-collection text: add 'The same goes for any unit whose cited page copies Blizzard's own words on it in a quote box with their address (an article, or a unit or race page). A voice line in a quote box, or a line from a published handbook, is not such a text.' research/r4/merge/README.md: add the nine to the confidence row. Then npm run format, docs, manifest, cards."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "CONV-04",
+            "severity": "major",
+            "units": [
+              "sc2.terran.banshee",
+              "sc2.protoss.dark-templar"
+            ],
+            "path": "roles/secondary",
+            "summary": "A cloak gives the scout role on the Dark Templar and is refused on the Banshee, for a reason that holds for both.",
+            "evidence": "Printed: Dark Templar assault with [scout], cloak passive and innate; uncertain/1 says that scout rests on the cloak alone and that no source calls it a scout. Banshee assault with [raider], cloak toggle from a research; uncertain/1 says that scout was not taken because the unit is there for damage and not to find enemies. The Dark Templar is there for damage too. The Ghost's uncertain/1 reads it the Dark Templar's way: scout would enter with the researched cloak at step 5, if a place were free. The rule: roles.secondary step 4 names stealth as a base for scout, step 5 lets research give a role, and the scout tie-break lists stealth as an information part. Earlier batches read it so: iron-harvest.rusviet.olga-morozova has scout at step 4 from her camouflage. https://starcraft.fandom.com/wiki/Cloaking, lead text, names scouting among the uses of cloaked units in general, so it covers both. The Banshee has a free place. Raider stays first: https://starcraft.fandom.com/wiki/AH/G-24_Banshee quotes a Blizzard article (https://news.blizzard.com/en-us/starcraft2/16280610/new-terran-tech-schematics) that uses hit-and-run, an alias of raider, for the Banshee, which is step 1 support; scout has only step 5.",
+            "fix": "sc2.terran.banshee roles.secondary: [\"raider\"] to [\"raider\", \"scout\"]. Replace uncertain/1 with: \"Raider: a Blizzard article quoted on the cited unit page uses its alias hit-and-run, and the speed it needs comes only with the Hyperflight Rotors research. Scout rests on the researched cloak alone (step 5), as it rests on the permanent cloak on the Dark Templar; no source calls the Banshee a scout.\" The atypical entry at roles/secondary/0 stays right. If the merge pass prefers the Banshee's reading, the other way to make them agree is to take scout off the Dark Templar and out of the Ghost's note; the written steps favour the first."
+          },
+          "verdict": {
+            "id": "CONV-04",
+            "real": false,
+            "reason": "Not confirmed. The raider or scout tie-break opens by giving raider to a unit that is there for damage and scout to one that is there for information. It only has something to choose where both fit: on the Banshee (raider through the speed research, scout through the researched cloak), not on the Dark Templar, which is too slow to be a raider. So the two values follow one reading; the Banshee note's reason is that tie-break, and the second agent confirmed it with the tie-break in view. The finding quotes only the tie-break's last sentence. The second agent on the Dark Templar did flag the difference and asked for one line in the notes. For the merge pass: ra1.soviet.attack-dog holds both scout (from its detector) and raider, so a looser reading has a precedent, but that does not make the Banshee wrong.",
+            "evidence": "docs/vocabularies.md, roles tie-breaks; research/r4/fill/j07-sc2-terran/check.json, settled entry for sc2.terran.banshee roles/secondary; node scan of data/units for raider, scout, cloak and burrow. Burrow is in the mobility category, so it does not meet scout's requires, and no burrowing unit is affected.",
+            "fix": "No value change. Optional, so the difference is visible: add to sc2.terran.banshee uncertain/1 'This is the raider or scout tie-break. It does not arise on the Dark Templar, which cannot be a raider.' A line saying the same in research/registry-notes/games-r4.md would answer that second agent. If the merge pass instead reads the tie-break as not barring a second role, the finding's own fix is complete (the cloak meets scout's requires, so no atypical entry is needed)."
+          },
+          "status": "not confirmed"
+        },
+        {
+          "finding": {
+            "id": "CONV-05",
+            "severity": "minor",
+            "units": [
+              "sc2.terran.raven"
+            ],
+            "path": "uncertain/0 (path roles/primary)",
+            "summary": "The note rests scout on our own reading at step 2, but official text on the cited page names the job, so step 1 gives it.",
+            "evidence": "Printed: roles.primary scout; uncertain/0 says step 2 rests on our reading of its main job and keeps area denial open as the other candidate. https://starcraft.fandom.com/wiki/Raven, cited: the quote box near the top copies a Blizzard article (https://news.blizzard.com/en-us/starcraft2/16280610/new-terran-tech-schematics, paragraph on the Raven) that values it for reconnaissance, which the roles list gives as an alias of scout. The Raven meets scout's requires with its detector. This is the box with the battle.net link, not the miniatures-game one that the notes file rightly shuts out. The value stays; the to-do list's open question (scout or area denial) is answered.",
+            "fix": "In uncertain/0 replace the sentence that starts \"Step 2 then rests on our reading\" and the one on the Auto-Turret with: \"Scout is step 1: a Blizzard article of 2014, quoted on the cited Raven page, values the ship for its reconnaissance, an alias of scout, and the detector meets the role's requires. It is an article and not the build-menu line. Step 2 gives the same from its detection and the marking missile.\""
+          },
+          "verdict": {
+            "id": "CONV-05",
+            "real": false,
+            "reason": "Not confirmed. roles.primary step 1 reads only the type line or the official one-line description (for this game the skin-collection line, or a design note that names the whole unit's job). A paragraph in a round-up article, written in the voice of a mercenary band, is none of these. The note already says that the one-line description fits scout without naming it, and step 2 itself asks for the role that fits the main action, so resting on a reading is what the rule does. The value stays in any case, and the note keeps area denial as the other candidate on purpose.",
+            "evidence": "docs/fields.md, roles.primary steps 1 and 2; research/registry-notes/games-r4.md, Official role lines (sc2) and the Protoss point on design notes; https://news.blizzard.com/en-us/starcraft2/16280610/new-terran-tech-schematics, Raven paragraph, which does praise its reconnaissance among other things.",
+            "fix": "None needed. Optional: add to sc2.terran.raven uncertain/0 that a Blizzard article quoted on the cited page also values its reconnaissance, as support for the step 2 reading, not as step 1."
+          },
+          "status": "not confirmed"
+        },
+        {
+          "finding": {
+            "id": "CONV-06",
+            "severity": "minor",
+            "units": [
+              "sc2.terran.viking",
+              "sc2.terran.hellion"
+            ],
+            "path": "roles/secondary",
+            "summary": "The walker mode gives the Hellion assault; the Viking's walker, which fits the measure better, gives nothing and its note does not say why.",
+            "evidence": "Printed: Hellion raider with [assault, anti-infantry]; its uncertain/1 takes assault at step 2 from the Hellbat mode and adds that its light armour would fail step 4. Viking anti-air with [anti-armour] and a free place; it has the same kind of button (toggle, innate, transform) to a walker with medium armour and a medium-range gun against ground targets. Those are the two things step 4 measures for assault, and the Stalker, Immortal, Void Ray and Colossus have assault from them alone. The notes file bars assault only from a weapon that hits nothing but fliers; the gatling hits nothing but the ground. https://starcraft.fandom.com/wiki/Viking, versus text: on the ground it is like a sturdier Marine and can stand up to Stalkers, though massed Marines beat it. Its uncertain/1 discusses only anti-armour.",
+            "fix": "sc2.terran.viking roles.secondary: [\"anti-armour\"] to [\"assault\", \"anti-armour\"] (step 2 before step 3). Add to uncertain/1: \"Assault rests on the walker mode, which every copy has (step 2): medium armour and a medium-range gun against the ground, as the Hellbat mode gives it to the Hellion.\" If the merge pass finds that the landed Viking does not lead a push, keep the value and write that reason in uncertain/1 instead."
+          },
+          "verdict": {
+            "id": "CONV-06",
+            "real": false,
+            "reason": "Not confirmed. A weapon alone never gives assault (the rules say a role with no requires is not given by a weapon). Step 4 reads the main weapon, which is the long-reaching torpedoes that hit only fliers, not the walker's alternate gun, and the notes bar assault from such a weapon. That leaves step 2, where the mode must fit the role's description of leading pushes and soaking damage. The page shows the landed Viking as a dearer, somewhat tougher Marine used to raid workers and back up infantry, not as a front line. The Hellbat differs: it is tougher than the Hellion and is there to meet charging melee units.",
+            "evidence": "docs/fields.md, roles.secondary; data/units/sc2.json sc2.terran.viking armament; https://starcraft.fandom.com/wiki/Viking, Game Unit prose on the ground mode; https://starcraft.fandom.com/wiki/Hellbat, Game Unit section.",
+            "fix": "None needed. Optional: add to sc2.terran.viking uncertain/1 'Assault is left out: step 4 reads the main weapon, which hits only fliers, and no page read has the walker lead a push.'"
+          },
+          "status": "not confirmed"
+        },
+        {
+          "finding": {
+            "id": "CONV-07",
+            "severity": "minor",
+            "units": [
+              "sc2.zerg.overlord",
+              "sc2.zerg.overseer",
+              "sc2.protoss.dark-templar",
+              "sc2.protoss.high-templar"
+            ],
+            "path": "research/registry-notes/games-r4.md, StarCraft II, under Game-wide mechanics (bullets Supply; Morphing and merging) and under Official role lines (bullet Every other unit has no readable official line)",
+            "summary": "Three bullets still give the coding from before the merge, against the units and against later lines of the same file.",
+            "evidence": "Supply says to record the raised cap on the Overlord and the Overseer with no pattern and a fit_note; both units link raise-team-cap and have no such fit_note. Morphing and merging says the two templar link upgrade-in-field with a fit_note on what it leaves out; both link merge-into-unit alone. The third bullet says that every other unit has no readable official line in this batch; the later point on the Skins page says that every unit has one. The README lists the first two patterns as registered and linked, so the units are right.",
+            "fix": "Supply: change \"with no pattern and a fit_note naming the pattern wanted (a unit that raises its side's unit cap)\" to \"linking `raise-team-cap`\". Morphing and merging: change \"linking `upgrade-in-field` too\" to \"linking `merge-into-unit`\" and delete \", with a fit_note at its patterns naming what that pattern leaves out (two units merge into one stronger unit)\". Third bullet: add at its end \"Since then the skin-collection text was found: see Settled while Terran was coded, at the point on the Skins page.\""
+          },
+          "verdict": {
+            "id": "CONV-07",
+            "real": true,
+            "reason": "Confirmed. All three bullets give the coding from before the merge, against the units and, for the third, against a later bullet of the same file.",
+            "evidence": "research/registry-notes/games-r4.md, bullets Supply and Morphing and merging under Game-wide mechanics, and the bullet on every other unit under Official role lines. node print: Overlord and Overseer supply passives link raise-team-cap with no such fit_note; both templar Archon Warp abilities link merge-into-unit alone with no fit_note.",
+            "fix": "research/registry-notes/games-r4.md: (1) Supply: replace 'with no pattern and a fit_note naming the pattern wanted (a unit that raises its side's unit cap)' with 'linking `raise-team-cap`'. (2) Morphing and merging: replace 'linking `upgrade-in-field` too' with 'linking `merge-into-unit`' and delete ', with a fit_note at its patterns naming what that pattern leaves out (two units merge into one stronger unit)'. (3) Bullet 'Every other unit has no readable official line in this batch': add at its end 'Since then the skin-collection text was found for every unit: see the point on the Skins page under Settled while Terran was coded. The build-menu line is still unread.'"
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "CONV-08",
+            "severity": "minor",
+            "units": [
+              "sc2.zerg.overseer",
+              "sc2.zerg.overlord"
+            ],
+            "path": "sc2.zerg.overseer uncertain/1 (path roles/secondary)",
+            "summary": "The same supply passive makes the Overlord logistics and gives the Overseer nothing, and no note says why.",
+            "evidence": "Printed: Overlord primary logistics from Control (supply), passive, raise-team-cap. Overseer has the same passive and pattern, scout with [infiltrator] and one free place. The to-do list asked for the same answer about logistics on both; neither the README nor a note gives one. By the rule both values stand: roles.primary step 2 takes the main action of an unarmed unit, while no step of roles.secondary ranks a passive (step 2 speaks of a button or a mode). A reader who compares the two cannot see that.",
+            "fix": "Keep the values. Add to sc2.zerg.overseer uncertain/1: \"Logistics is left out although the Overlord has it as main role: there it is the closest fit for the main action of an unarmed unit, while here the supply is a passive on the side, and no step for the other roles ranks a passive.\""
+          },
+          "verdict": {
+            "id": "CONV-08",
+            "real": true,
+            "reason": "Confirmed as minor. Both values stand by the rules, but the to-do list asked for one answer on logistics for the two units, the merge README gives none, and the Overseer has no note on it. The proposed sentence says no step for other roles ranks a passive, which is too broad (step 4 ranks a passive cloak through stealth), so reword it.",
+            "evidence": "research/r4/fill/merge-todo.md, the line on Overlord and Overseer supply; data/units/sc2.json: Overlord primary logistics with its note at roles/primary; Overseer scout and infiltrator with the same supply passive and no word on logistics; docs/vocabularies.md, the engineer, infiltrator and logistics tie-break.",
+            "fix": "Values unchanged. data/units/sc2.json, sc2.zerg.overseer uncertain/1 (roles/secondary): add at the end 'Logistics is left out although the Overlord has it as its main role. There it is the closest fit for the main action of an unarmed unit. Here the supply is a passive, which is neither a button nor a mode at step 2, and the logistics tie-break asks for resources the unit gathers, carries or earns by its own action.'"
+          },
+          "status": "confirmed"
+        }
+      ],
+      "also_found_by_the_skeptic": [
+        {
+          "id": "ALSO-01",
+          "severity": "major",
+          "units": [
+            "sc2.protoss.immortal"
+          ],
+          "path": "confidence",
+          "summary": "The Immortal is medium although its cited page copies the skin-collection text word for word (the same kind as CONV-01).",
+          "evidence": "https://starcraft.fandom.com/wiki/Immortal, Overview section: a quote box labelled War council matches the whole Description of the default Immortal on https://starcraft.fandom.com/wiki/Skins. The entry records no clash between sources.",
+          "fix": "data/units/sc2.json, sc2.protoss.immortal: confidence 'medium' to 'high'; add to the sources/0 note 'A quote box in the Overview, labelled War council, copies the unit's text from the game's skin collection.'; in uncertain/0 change 'copied on the Skins page' to 'copied on the cited Immortal page and on the Skins page'. Add the Immortal to the pages that quote theirs in research/registry-notes/games-r4.md and to the confidence row of research/r4/merge/README.md."
+        },
+        {
+          "id": "ALSO-02",
+          "severity": "minor",
+          "units": [
+            "sc2.zerg.ultralisk"
+          ],
+          "path": "sources and confidence",
+          "summary": "Only if CONV-03 is accepted: a Blizzard article with a paragraph on the Ultralisk was read but not cited, though an official page about the unit should take a source slot first.",
+          "evidence": "https://news.blizzard.com/en-us/starcraft2/17635807/the-creme-de-la-zerg, first unit paragraph, is on the Ultralisk (its blades and its charge through Force Fields). The second agent of job j16 named it and left it open. The Viper cites the same article. The Ultralisk's five slots hold a third wiki page (Infestor), and its entry records no clash.",
+          "fix": "data/units/sc2.json, sc2.zerg.ultralisk: replace sources/3 (the Infestor page) with the article (kind official, accessed as the others, note that it is a short teaser with one paragraph on the Ultralisk, supports strengths); add an uncertain entry at counters/1 naming https://starcraft.fandom.com/wiki/Infestor as read, not cited, and saying that it gives Infestors a poor showing against Ultralisks; confidence 'medium' to 'high'. Add it to the README confidence row."
+        }
+      ],
+      "tool_problems": [
+        {
+          "tool": "Bash (grep, which here is ugrep)",
+          "asked": "print text around the word confidence in two job report JSON files with a long bounded repetition",
+          "happened": "it stopped with an error that the pattern exceeds its complexity limits; a node script did the job instead"
+        },
+        {
+          "tool": "scripts/page-text.mjs",
+          "asked": "read http://sea.battle.net/sc2/en/game/race/protoss/, the source of the Mothership quote box",
+          "happened": "exit code zero but the page text was empty, so the original could not be read"
+        }
+      ]
+    },
+    {
+      "dimension": "facts",
+      "checked": [
+        "Base speed, speed band and every comparison in mobility.notes, worked out again from the UnitBoxes and Blizzard's 5.0.11 to 5.0.17 notes: 49 units, over 100 ratios. All hold.",
+        "Price figure and every comparison in cost_band.basis: 49 units. All hold.",
+        "Health, shield and armour comparisons in armour.notes: 49 units. All hold.",
+        "Sight comparisons in sensors.notes: 49 units. One wrong (FACT-01).",
+        "Comparisons in words in weapon, ability and mode summaries (damage, reach, rate of fire, length, energy) against the versus lines: 49 units, about 150 comparisons. Two units wrong (FACT-01, FACT-03).",
+        "Collision circles and transport slots stated in body.notes, crew.notes and the size entries, against the UnitBoxes: every unit whose box gives them. All hold.",
+        "Coded cooldown and reach bands against the band edges: 37 cooldowns and 48 weapon entries. All hold; the Disruptor's wait follows Blizzard's 5.0.15 figure and the Liberator's cannon reaches past its own sight.",
+        "Matchup figures: Feedback on a full bar (5 units), EMP on shields and energy, the sniper round, the nuke, Widow Mine and Mutalisk hits, about 25 statements. All hold.",
+        "Facts told by several units: Feedback, EMP, Abduct and who it cannot take, Graviton Beam, Concussive Shells, Force Field and what breaks it, Fungal Growth, Neural Parasite, Interference Matrix, Revelation, Stimpack, creep, creep tumours, detector lists, Load Nearby: about 200 texts in 41 units. They agree.",
+        "Which units count as Massive, Armored, Light, Biological, Psionic or heroic, wherever a unit's own text or another unit's text says so: 49 units. One difference about a bonus against Light (FACT-02).",
+        "What anti-air weapons can hit, told by the Colossus and by the units that shoot it: 7 units (FACT-04).",
+        "Claims about what a patch changed, against Blizzard's notes for 4.0, 4.7.1 and 5.0.11 to 5.0.17 with their hotfixes and the wiki's 3.8, 4.1 to 4.12 logs: 86 texts in 40 units. All hold.",
+        "Pairs where each of two units is said to beat the other: 9 pairs found by script and read. None is a real contradiction.",
+        "Uncertain entries, fit notes, rule-break notes, tier.basis and source notes, read for facts that another unit tells otherwise: 49 units. One clash (FACT-01).",
+        "Archon merge: how the High Templar, the Dark Templar and the Archon tell and link it: 3 units (FACT-05)."
+      ],
+      "items": [
+        {
+          "finding": {
+            "id": "FACT-01",
+            "severity": "major",
+            "units": [
+              "sc2.zerg.overseer",
+              "sc2.protoss.observer"
+            ],
+            "path": "sc2.zerg.overseer: sensors.notes, abilities/2/summary, modes/0/summary, strengths/2/why, uncertain (abilities/2)",
+            "summary": "The Overseer's Oversight Mode is said to add about half again to its sight and detection. The figure behind that comes from a co-op box and from the same UnitBox figure that the Observer's entry throws out as old. Blizzard's own figure is a quarter more.",
+            "evidence": "Overseer texts: 'about half again further' in three fields, which is 17 against 11. Its uncertain entry says that the wiki's 4.0 log shows a smaller gain and that the boxes are followed. (1) https://news.blizzard.com/en-us/article/21183638/starcraft-ii-4-0-patch-notes, the Overseer lines and the Observer lines: both new modes stop the unit and add 25% sight, so 11 becomes 13.75. (2) https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes, Protoss part: Surveillance Mode goes from 13.75 to 15. So the 25% was still the live value for the Observer until then, although its UnitBox shows 17, the very figure that the Overseer's UnitBox shows. The Observer's uncertain entry at modes/0/summary calls the 17 old and follows Blizzard; the Overseer's follows the 17. (3) https://starcraft.fandom.com/wiki/Overseer, Versus part, Upgrades and Abilities: the box with the 50% gain is the template CoopOversight (https://starcraft.fandom.com/wiki/Template:CoopOversight), filed under the co-op commanders' boxes. None of the other unit pages read has a co-op box in its Versus part. (4) Later changes: the wiki's logs of 4.2, 4.3 and 4.10 name the mode only for fixes and looks, and Blizzard's notes for 5.0.11 to 5.0.17 do not name it. 13.75 against the Marine's 9 is 1.53, so 'long' still holds, but only just. No coded value changes.",
+            "fix": "sensors.notes, last sentence: 'In Oversight Mode both reach about half again further, which would read as long.' -> 'In Oversight Mode both reach about a quarter further, which would just read as long.' abilities/2/summary: 'about half again further' -> 'about a quarter further'. modes/0/summary: 'about half again further (long)' -> 'about a quarter further (just long)'. strengths/2/why: 'well past the edge' -> 'past the edge'. uncertain abilities/2: replace the sentence on the 4.0 history with 'Blizzard's 4.0 notes (https://news.blizzard.com/en-us/article/21183638/starcraft-ii-4-0-patch-notes, read, not cited) give the mode a quarter more sight, and no later note read changes that. The UnitBox and the Oversight Mode box show half again more, but that box is the co-op one, and the Observer's UnitBox shows the same old figure. Blizzard is followed.' and set sources_disagree to true. In research/registry-notes/games-r4.md, 'Wiki values that lag', add the Overseer UnitBox's 17 beside the Observer's."
+          },
+          "verdict": {
+            "id": "FACT-01",
+            "real": true,
+            "reason": "Confirmed. Blizzard's 4.0 notes gave Oversight Mode a quarter more sight. The half-again figure is in the co-op ability box and in the Overseer's unit box, and the Observer's entry already rejects that same unit-box reach as old. No later note read changes the gain. Against the Marine the result is still just past the long edge, so no coded value changes and confidence stays. The proposed fix missed combos/1, as_player, the source note and the fact that the only Oversight Mode box on the page is the co-op one.",
+            "evidence": "https://news.blizzard.com/en-us/article/21183638/starcraft-ii-4-0-patch-notes, Overseer and Observer lines: each new mode stops the unit and adds a quarter to its vision. https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes: the Observer's parked sight starts from 13.75 before its rise, so the quarter was still live there. https://starcraft.fandom.com/wiki/Overseer: the unit box shows 17 in the mode; the box in the Versus part is the CoopOversight template (https://starcraft.fandom.com/wiki/Template:CoopOversight), which states a half-again gain and is filed with the Allied Commanders boxes. The wiki logs of patches 4.2 to 4.4 and of 4.10 and Blizzard's 5.0.11 to 5.0.17 notes show no change to the gain. https://starcraft.fandom.com/wiki/Template:VersusSurveillanceMode gives the Observer's versus switch the same cost figure as the co-op Oversight box. A node print of the unit shows the three 'half again' texts and five sources.",
+            "fix": "sc2.zerg.overseer: (1) sensors/notes, last sentence: 'In Oversight Mode both reach about half again further, which would read as long.' -> 'In Oversight Mode both reach about a quarter further, which would just read as long.' (2) abilities/2/summary: 'about half again further' -> 'about a quarter further'. (3) modes/0/summary: 'about half again further (long)' -> 'about a quarter further (just long)'. (4) strengths/2/why: 'well past the edge' -> 'past the edge'. (5) combos/1/why: 'reaches far ahead' -> 'reaches further ahead'. (6) as_player: 'to watch much farther' -> 'to watch farther'. (7) uncertain entry at abilities/2: replace the whole note with 'The only Oversight Mode box on the page is the co-op one. Its small cost figure, which has no unit, is read as a few seconds; the versus box for the Observer's mode gives the same. Blizzard's 4.0 notes (https://news.blizzard.com/en-us/article/21183638/starcraft-ii-4-0-patch-notes, read, not cited) give the mode a quarter more sight, and no later note read changes that. The unit box and the co-op box show half again more, and the Observer's unit box still shows that same old reach. Blizzard is followed.' and set sources_disagree to true. (8) sources/0/note: 'Versus boxes: Detector, Contaminate, Spawn Changeling, Oversight Mode.' -> 'Versus boxes: Detector, Contaminate, Spawn Changeling; the Oversight Mode box beside them is the co-op one.' Do not add a source entry for the 4.0 notes: the unit already has the maximum of five, and an uncited official page named in an uncertain entry is allowed. (9) research/registry-notes/games-r4.md, 'Wiki values that lag', after the Observer item: add 'the Overseer UnitBox's 17 in Oversight Mode and the half-again gain in the co-op box on its page (Blizzard's 4.0 notes give a quarter more and no later note changes it: take that);'."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "FACT-02",
+            "severity": "major",
+            "units": [
+              "sc2.terran.marine",
+              "sc2.terran.hellion",
+              "sc2.protoss.zealot"
+            ],
+            "path": "sc2.terran.marine: countered_by/3/why and countered_by/4/why; sc2.protoss.zealot: countered_by/1/why",
+            "summary": "The Marine says that the Hellion has its bonus against Light units in both forms. The Hellion's own entry says that the Hellbat has none until Infernal Pre-Igniter is researched, and the page agrees with the Hellion.",
+            "evidence": "Marine countered_by/3 lists Hellions and Hellbats alike as having extra damage against Light; countered_by/4 says 'In either of its forms it does bonus damage to Light units like the Marine.' Hellion armament/1/summary: the cone has no bonus against light units until the research. Zealot countered_by/0 has it right ('once upgraded'), but its countered_by/1 gives the bonus to both forms again. https://starcraft.fandom.com/wiki/Hellbat, UnitBox, Napalm Spray damage line, versus: 18 flat, and +12 against Light only with Infernal Pre-Igniter. https://starcraft.fandom.com/wiki/Hellion, UnitBox, flamethrower line, versus: 8, +6 against Light from the start.",
+            "fix": "Marine countered_by/3/why -> 'Units with extra damage against Light targets, such as Hellions and, once upgraded, Hellbats, cut Marines down.' Marine countered_by/4/why -> 'Its flame burns a row of Marines at once and does bonus damage to Light units: from the start on wheels, and as a Hellbat once Infernal Pre-Igniter is researched.' Zealot countered_by/1/why -> 'The wiki names it as a bad matchup in both forms: its flame does extra damage to Light units, as a Hellbat only once upgraded, and on wheels it can back away from a melee attacker.'"
+          },
+          "verdict": {
+            "id": "FACT-02",
+            "real": true,
+            "reason": "Confirmed. The Hellbat's flame has no bonus against Light until Infernal Pre-Igniter; the Hellion's flame has one from the start. The Marine's two reasons say otherwise, and the Zealot's countered_by/1 does the same. The Marine page's own matchup prose does credit both forms, so the pages disagree and the Marine needs a note. 'A row of Marines' also fits only the buggy's line of flame, not the Hellbat's cone.",
+            "evidence": "https://starcraft.fandom.com/wiki/Hellbat, unit box weapon line for versus: the anti-Light extra comes only with the research. https://starcraft.fandom.com/wiki/Marine_(StarCraft_II), Game Unit prose: says both forms do heavy harm to Marines through a Light bonus. A node print of the Hellion's armament agrees with the Hellbat page; the Marine's countered_by/3 and /4 and the Zealot's countered_by/1 give both forms the bonus.",
+            "fix": "sc2.terran.marine countered_by/3/why -> 'Units with extra damage against Light targets, such as Hellions and, once upgraded, Hellbats, cut Marines down.' sc2.terran.marine countered_by/4/why -> 'Its flame burns several Marines at once and does bonus damage to Light units: from the start on wheels, and as a Hellbat once Infernal Pre-Igniter is researched.' sc2.protoss.zealot countered_by/1/why -> 'The wiki names it as a bad matchup in both forms: its flame does extra damage to Light units, as a Hellbat only once upgraded, and on wheels it can back away from a melee attacker.' sc2.terran.marine, the existing uncertain entry at countered_by: append 'The Marine page's matchup prose credits the Hellbat with the Light bonus as well; the unit box on the Hellbat page (https://starcraft.fandom.com/wiki/Hellbat, read, not cited) gives it only with Infernal Pre-Igniter and is followed.' and set sources_disagree to true."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "FACT-03",
+            "severity": "minor",
+            "units": [
+              "sc2.terran.raven"
+            ],
+            "path": "sc2.terran.raven: abilities/0/summary and abilities/2/summary (and a new uncertain entry)",
+            "summary": "The length of Interference Matrix is compared on the wrong clock. The wiki's 11 seconds are Normal-speed seconds; at the game's normal multiplayer speed it is 7.9, the same as an Auto-Turret's life. So the matrix does not outlast the turret, and the missile lasts well over twice as long as the matrix, not about twice.",
+            "evidence": "abilities/0: 'for somewhat longer than an Auto-Turret lives' (11 against 7.9). abilities/2: 'for about twice as long as the matrix holds' (21 against 11). https://starcraft.fandom.com/wiki/Raven, Versus boxes: matrix 11, missile 21; the turret's 7.9 is in Blizzard's 5.0.11 notes. The wiki's 4.11 log (https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_4.11.0, Raven lines) raises the matrix from 8 to 11. https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes, bug fixes: the time for which a matrix halts the wait of an Immortal's Barrier is corrected to 7.9, where it was 5.7. Divided by 1.4, 8 gives 5.7 and 11 gives 7.9: the fix brings the pause in line with the raised length, on the Faster clock. 21 / 7.9 = 2.7. This is worked out from the fix line; no page read states 7.9 as the length itself, so it needs an uncertain entry. No coded value changes.",
+            "fix": "abilities/0/summary: 'for somewhat longer than an Auto-Turret lives' -> 'for about as long as an Auto-Turret lives'. abilities/2/summary: 'for about twice as long as the matrix holds' -> 'for well over twice as long as the matrix holds'. Add to uncertain: path 'abilities/0/summary', sources_disagree true, note 'The box gives the length in what look like Normal-speed seconds. A Barrier fix in Blizzard's 5.0.11 notes gives a shorter time that is the same figure on the Faster clock, equal to the Auto-Turret's life; it is followed.'"
+          },
+          "verdict": {
+            "id": "FACT-03",
+            "real": false,
+            "reason": "Not confirmed. The wiki's matrix length is already on the same clock as the Faster figures, so the two comparisons in the Raven's summaries hold. The history runs from a short length in 4.0, to 7.9 in 4.1.4, to a rise from 8 (that 7.9, rounded) to 11 in 4.11, all on one clock. The 4.11 list gives the MULE its Faster-speed life in the same section, so its matrix figures are Faster ones too. The 5.0.11 Barrier fix repeats the old 4.1.4 step and is too thin to overturn that.",
+            "evidence": "https://starcraft.fandom.com/wiki/Raven, history prose: 4.1.4 raised the matrix to 7.9, where it was 5.7, and 4.11 raised it from 8 seconds to 11. https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_4.11.0, M.U.L.E. and Raven lines: the MULE stays at 64 seconds, its Faster-speed life, next to the matrix rise from 8 to 11. The wiki's 4.0 log gives the new ability a length of 6 seconds. https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes, bug fixes: speaks only of the Barrier's pause, not of the matrix length.",
+            "fix": ""
+          },
+          "status": "not confirmed"
+        },
+        {
+          "finding": {
+            "id": "FACT-04",
+            "severity": "minor",
+            "units": [
+              "sc2.terran.thor",
+              "sc2.terran.viking",
+              "sc2.terran.liberator",
+              "sc2.protoss.phoenix",
+              "sc2.protoss.colossus",
+              "sc2.zerg.corruptor"
+            ],
+            "path": "sc2.terran.thor: armament/1/summary; sc2.terran.viking: armament/0/summary; sc2.terran.liberator: weaknesses/1/why; sc2.protoss.phoenix: armament/0/summary and weaknesses/0/why",
+            "summary": "Four units say flatly that their anti-air weapon hits nothing on the ground. The Colossus, a ground unit, says that anti-air weapons hit it and names Vikings and Phoenixes. The Corruptor's weapon text names this exception; these four do not.",
+            "evidence": "Thor armament/1: 'Nothing on the ground can be hit.' Viking armament/0: 'hits only fliers', while its own counters/1 sends the torpedoes at the Colossus. Liberator weaknesses/1: 'it can only shoot fliers'. Phoenix armament/0: 'at fliers only'; weaknesses/0: 'cannot be fired at the ground'. Against them: Colossus weaknesses/0 and countered_by/0 (Vikings, Phoenixes and Corruptors shoot its tall body). https://starcraft.fandom.com/wiki/Air, section Units That Can Attack Air: a note above the list says that every unit on it can turn its air attack on the Colossus too, and the list holds the Viking, the Thor, the Liberator, the Phoenix and the Corruptor. https://starcraft.fandom.com/wiki/Colossus, Game Unit prose: it counts as ground and air for what may hit it, and a Thor picks whichever of its attacks is stronger.",
+            "fix": "Thor armament/1: 'Nothing on the ground can be hit.' -> 'Nothing on the ground can be hit except the tall Colossus.' Viking armament/0: 'that hits only fliers' -> 'that hits only fliers and the tall Colossus'. Liberator weaknesses/1: 'it can only shoot fliers' -> 'it can only shoot fliers and the tall Colossus'. Phoenix armament/0: 'at fliers only' -> 'at fliers (and the tall Colossus) only'; weaknesses/0: 'The cannons cannot be fired at the ground' -> 'The cannons cannot be fired at the ground, the tall Colossus aside'. Leave can_target as it is, as on the Corruptor."
+          },
+          "verdict": {
+            "id": "FACT-04",
+            "real": true,
+            "reason": "Confirmed. Anti-air weapons also hit the Colossus, which the registry note, the Colossus entry and the Corruptor's weapon text all say, while four other air-only units state flatly that nothing on the ground can be hit. The proposed fix missed the Viking's mode button text and the player texts of the Viking, Liberator and Corruptor.",
+            "evidence": "https://starcraft.fandom.com/wiki/Air, section Units That Can Attack Air: the note over the list says every listed unit's air attack also reaches the Colossus; the list has the Viking, Thor, Liberator and Phoenix. research/registry-notes/games-r4.md, StarCraft II, says air-marked weapons hit the Colossus. A node search of all units found the flat wording on the Thor, Viking, Liberator, Phoenix and Corruptor texts named in the fix.",
+            "fix": "Text only; can_target stays as it is on all five. sc2.terran.thor armament/1/summary: 'Nothing on the ground can be hit.' -> 'Nothing on the ground can be hit except the tall Colossus.' sc2.terran.viking armament/0/summary: 'that hits only fliers' -> 'that hits only fliers and the tall Colossus'; abilities/0/summary: 'which fights only fliers' -> 'which fights only fliers and the tall Colossus'; as_player: 'at fliers only' -> 'at fliers and the tall Colossus only'. sc2.terran.liberator weaknesses/1/why: 'it can only shoot fliers' -> 'it can only shoot fliers and the tall Colossus'; as_player: 'at fliers only' -> 'at fliers and the tall Colossus only'. sc2.protoss.phoenix armament/0/summary: 'at fliers only' -> 'at fliers and the tall Colossus only'; weaknesses/0/why: 'cannot be fired at the ground, so' -> 'cannot be fired at the ground, the tall Colossus aside, so'. sc2.zerg.corruptor as_player: 'at anything airborne, hardest at the giants, and nothing on the ground' -> 'at anything airborne and at the tall Colossus, hardest at the giants, and nothing else on the ground'. New uncertain entries, since these three do not cite a page that says it (the Viking already cites the Colossus page): on the Thor at armament/1/summary, the Liberator at weaknesses/1 and the Phoenix at armament/0/summary, each 'That anti-air weapons also reach the Colossus is from the Air page (https://starcraft.fandom.com/wiki/Air), read, not cited. The target list leaves it out, as the Colossus is a ground unit.'"
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "FACT-05",
+            "severity": "minor",
+            "units": [
+              "sc2.protoss.high-templar",
+              "sc2.protoss.dark-templar"
+            ],
+            "path": "sc2.protoss.high-templar: strengths/2/ref; sc2.protoss.dark-templar: strengths/3/ref; research/registry-notes/games-r4.md, StarCraft II, 'Morphing and merging'",
+            "summary": "The merge into an Archon has two different pattern links inside each templar. The ability links the new merge-into-unit; the strength about the same merge still links upgrade-in-field. The registry note still orders the old link too.",
+            "evidence": "abilities/2/patterns is ['merge-into-unit'] on both units; High Templar strengths/2 and Dark Templar strengths/3 have ref 'pattern:upgrade-in-field' with a reason that is only about the merge. That pattern is about spending resources to better the unit you have; both summaries say that the merge costs no resources, and it ends the unit. research/r4/fill/merge-todo.md asks for one and the same pattern for this merge, and research/r4/merge/README.md says that merge-into-unit is in the registry and linked. The registry note's bullet still says that the merge links upgrade-in-field, with a fit note that neither unit has any more. On the Dark Templar no other part links upgrade-in-field for the merge (only Shadow Stride does, as a research).",
+            "fix": "High Templar strengths/2/ref and Dark Templar strengths/3/ref: 'pattern:upgrade-in-field' -> 'pattern:merge-into-unit'. In the registry note's bullet, for the two templar: 'linking `upgrade-in-field` too (...), with a fit_note at its patterns naming what that pattern leaves out (two units merge into one stronger unit)' -> 'linking `merge-into-unit`'."
+          },
+          "verdict": {
+            "id": "FACT-05",
+            "real": true,
+            "reason": "Confirmed. Both templar link merge-into-unit on the Archon Warp ability, but their strength about that same merge still links upgrade-in-field, and the registry note still orders the old link. The merge to-do asks for one pattern and the merge README says the new one is linked, so this was missed, not left open.",
+            "evidence": "Node print: abilities/2/patterns is merge-into-unit on both; High Templar strengths/2 and Dark Templar strengths/3 have ref pattern:upgrade-in-field with reasons only about the merge. research/r4/fill/merge-todo.md (the High and Dark Templar line), research/r4/merge/README.md (the new pattern ids) and research/registry-notes/games-r4.md, 'Morphing and merging'. data/patterns/upgrade-in-field.json describes paying to gain something, and the unit stays itself.",
+            "fix": "sc2.protoss.high-templar strengths/2/ref and sc2.protoss.dark-templar strengths/3/ref: 'pattern:upgrade-in-field' -> 'pattern:merge-into-unit'. research/registry-notes/games-r4.md, 'Morphing and merging', templar sentence: 'linking `upgrade-in-field` too (the merge takes some seconds, per the Archon UnitBox, and has no way back), with a fit_note at its patterns naming what that pattern leaves out (two units merge into one stronger unit)' -> 'linking `merge-into-unit` (the merge takes some seconds, per the Archon UnitBox, and has no way back)'. The first half of that bullet, on the morphs, stays. No source_units change: both units still link upgrade-in-field through a researched ability (Psionic Storm, Shadow Stride)."
+          },
+          "status": "confirmed"
+        }
+      ],
+      "also_found_by_the_skeptic": [],
+      "tool_problems": []
+    }
+  ]
+}

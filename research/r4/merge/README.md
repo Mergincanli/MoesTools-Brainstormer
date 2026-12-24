@@ -24,8 +24,8 @@ The Phoenix also gains the Empire flavour, which follows from its new role and i
 | High Templar                                                    | gains disabler as a second role     | Feedback now has a pattern under control                                         |
 | Reaper                                                          | loses anti-infantry                 | no rifle of this game does little to vehicles                                    |
 | Warp Prism                                                      | loses engineer                      | it builds no structure, like the Vimana                                          |
-| Hydralisk                                                       | gains the boost trait               | a researched button that moves the unit brings its trait, as Blink and Charge do |
-| Overseer, Infestor, Brood Lord, Archon, Hellion, Ghost, Phoenix | confidence medium to high           | a cited page copies official text on the unit                                    |
+| Hydralisk, Marine, Marauder                                     | gains the boost trait               | a researched button that moves the unit brings its trait, as Blink and Charge do |
+| Overseer, Infestor, Brood Lord, Archon, Hellion, Ghost, Phoenix, and by part 2 Thor, Immortal, Siege Tank, Banshee, Raven, Widow Mine, Swarm Host, Viper, Oracle, Colossus, Mothership, Ultralisk | confidence medium to high           | a cited page is or copies official text on the unit                                    |
 | Marine                                                          | confidence high to medium           | the 2012 guide does not count toward high                                        |
 | Queen, Overlord, Zergling, Viper                                | path of a recorded rule break       | the path names the term that holds the rule                                      |
 
@@ -42,3 +42,37 @@ The Phoenix also gains the Empire flavour, which follows from its new role and i
 ## Part 1, second half: the 36 other units
 
 The second half of the batch was filled on a branch of its own and joined here with a merge commit. Its final files ([merge-todo-b.md](../fill/merge-todo-b.md) names them) are joined in `data/units/hw1.json`, `hw2.json`, `pa.json` and `mechwarrior.json`, nine units each, unchanged. What was settled on them after that, and which of the eighteen proposed patterns were made, is in [README-b.md](README-b.md).
+
+## Part 2: the consistency check of the 49 StarCraft II units
+
+Four agents looked at the 49 units side by side, one per subject. A second agent of the other model family then tried to refute each finding. It ran in the night of 23 to 24 December 2026.
+
+| Subject             | Findings | Confirmed | Not confirmed             |
+| ------------------- | -------- | --------- | ------------------------- |
+| Registry and notes  | 7        | 7         | 0                         |
+| Links between units | 16       | 16        | 0                         |
+| Conventions         | 8        | 5         | 3 (CONV-04, 05, 06)       |
+| Repeated facts      | 5        | 4         | 1 (FACT-03)               |
+| Total               | 36       | 32        | 4                         |
+
+Two confirmed findings held in part only (LINK-13 without the Ravager, LINK-16 without the Disruptor). The skeptics found 5 more of the same kind, which are applied too. [consistency.json](consistency.json) holds every finding with its verdict, and [fixes.json](fixes.json) what was changed.
+
+**Coded values that changed:**
+
+- **Boost trait** for the Marine and the Marauder (Stimpack), as the Hydralisk has it (REGI-02).
+- **Confidence high** for 12 more units, because a page they cite copies Blizzard's own words on them (CONV-01, CONV-03, REGI-03 and two found by the skeptic). The notes now say which quote boxes count: an article, a unit page or a race page, not a voice line or a published handbook.
+- **Links that missed the unit they spoke of** (LINK-01 to LINK-16). Most named a role that the partner does not have. They now name what it does have, such as `hits:high-air` for Marines and Stalkers against the Banshee, or `weapon:drone-launcher` for the Brood Lord.
+- **The Overseer's planted sight** reaches a quarter further, not half again (FACT-01). It changes no band.
+
+**Changed in the notes:** Feedback can still kill an Infestor, a High Templar and a Sentry from full health (REGI-01); how a gun's shot is read when no page gives its speed (REGI-06); supply and the templar merge name their new patterns (REGI-05, CONV-07).
+
+**Rejected, and why:**
+
+- **CONV-04:** the Banshee gets no scout role for its cloak. The tie-break between raider and scout decides it, and the Dark Templar, which has the role, cannot be a raider.
+- **CONV-05:** the Raven's scout role stays a reading of step 2. A paragraph in a round-up article is no role label.
+- **CONV-06:** the Viking gets no assault role for its walker. No page has it lead a push.
+- **FACT-03:** the Interference Matrix lasts as long as the units say. The wiki's figure is already on the clock of normal play.
+
+**For the rule-fix round:** Stimpack is a boost that costs health, so the trait's own pattern (dash) and the pattern that the abilities rule gives (overclock-self) do not match. The Marine and the Marauder join the Kirov in that list (R1, item 58).
+
+**The generator follows the data.** 15 new patterns changed what a seed rolls and how many links can meet. The rule sheet's points table and counts are brought up to date. Seven tests that held a count or a seed now test the behaviour itself. No rule of the sheet changed. One known gap (a lock on a card's own roles can change a weapon's traits) was seen once more and is written there.

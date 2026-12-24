@@ -30,9 +30,10 @@
       "mobility": {
         "base": "foot",
         "handling": "strafe",
+        "traits": ["boost"],
         "speed": "medium",
         "speed_raw": 1,
-        "notes": "This is the game's speed reference itself. Stimpack, once researched, makes it move half again as fast for a short while."
+        "notes": "This is the game's speed reference itself. Stimpack, once researched, makes it move half again as fast for a short while. That button, once researched, gives the boost trait."
       },
       "body": {
         "plan": "power-suit",
@@ -113,7 +114,7 @@
       "countered_by": [
         {
           "ref": "weapon-trait:splash",
-          "why": "Area damage from Colossi, Infestors or sieged tanks clears clumped Marines very quickly."
+          "why": "Area damage from Colossi or sieged tanks clears clumped Marines very quickly."
         },
         {
           "ref": "role:siege",
@@ -125,11 +126,15 @@
         },
         {
           "ref": "role:anti-infantry",
-          "why": "Units with extra damage against Light targets, such as Hellions and Hellbats, cut Marines down."
+          "why": "Units with extra damage against Light targets, such as Hellions and, once upgraded, Hellbats, cut Marines down."
         },
         {
           "ref": "unit:sc2.terran.hellion",
-          "why": "In either of its forms it does bonus damage to Light units like the Marine."
+          "why": "Its flame burns several Marines at once and does bonus damage to Light units: from the start on wheels, and as a Hellbat once Infernal Pre-Igniter is researched."
+        },
+        {
+          "ref": "pattern:snare-in-area",
+          "why": "An Infestor's Fungal Growth catches a whole clump of them at once and wears it down where it stands."
         }
       ],
       "counters": [
@@ -227,6 +232,14 @@
           "note": "Marines entry: scaling in numbers, fragility against area damage, Medivac pairing. Used for matchups that still hold, not for figures."
         }
       ],
+      "fit_notes": [
+        {
+          "path": "mobility/traits",
+          "used": "boost",
+          "wanted": "a boost trait whose key may link overclock-self when the burst of speed costs the unit health",
+          "note": "Stimpack is a short burst of speed on a key, which is the boost trait. But the trait's key pattern is dash, while the abilities rule sends a timed boost that does or costs more than speed to overclock-self. The trait is kept, and the ability links overclock-self, not dash."
+        }
+      ],
       "confidence": "medium",
       "uncertain": [
         {
@@ -255,7 +268,8 @@
         },
         {
           "path": "countered_by",
-          "note": "The siege-tank and Hellion unit links sit beside word links for matchups the wiki names."
+          "note": "The siege-tank and Hellion unit links sit beside word links for matchups the wiki names. The Marine page's matchup prose credits the Hellbat with the Light bonus as well; the unit box on the Hellbat page (https://starcraft.fandom.com/wiki/Hellbat, read, not cited) gives it only with Infernal Pre-Igniter and is followed.",
+          "sources_disagree": true
         }
       ],
       "review": {
@@ -289,9 +303,10 @@
       "mobility": {
         "base": "foot",
         "handling": "strafe",
+        "traits": ["boost"],
         "speed": "medium",
         "speed_raw": 1,
-        "notes": "Exactly as fast as the Marine, the speed reference. Stimpack, once researched, makes it move half again as fast for a short while."
+        "notes": "Exactly as fast as the Marine, the speed reference. Stimpack, once researched, makes it move half again as fast for a short while. That button, once researched, gives the boost trait."
       },
       "body": {
         "plan": "power-suit",
@@ -512,6 +527,12 @@
           "used": "cannon",
           "wanted": "grenade launcher",
           "note": "A launcher firing grenades straight at its target: the explosives family names grenades but allows no projectile delivery, and cannon is meant for heavy gun shells."
+        },
+        {
+          "path": "mobility/traits",
+          "used": "boost",
+          "wanted": "a boost trait whose key may link overclock-self when the burst of speed costs the unit health",
+          "note": "Stimpack is a short burst of speed on a key, which is the boost trait. But the trait's key pattern is dash, while the abilities rule sends a timed boost that does or costs more than speed to overclock-self. The trait is kept, and the ability links overclock-self, not dash."
         }
       ],
       "confidence": "medium",
@@ -675,7 +696,7 @@
       ],
       "countered_by": [
         {
-          "ref": "armour-class:medium",
+          "ref": "armour-class:>=medium",
           "why": "Stalkers, Roaches and other armoured units shave part off each small pistol hit and win a straight fight, so it has to keep moving and use the cliffs."
         },
         {
@@ -803,7 +824,7 @@
         },
         {
           "path": "countered_by",
-          "note": "Both entries are reasoned: aircraft from the pistols' lack of air targets; medium armour from the small hits, the lack of a bonus and the modest health. The registry note reports that the in-game weak-against list names the Stalker, Marauder and Roach, which could not be read; the Marauder is light by this game's rules, so the armour link misses it. That Stalkers and Roaches are armoured, with a point of armour, rests on the StarCraft Wiki pages Stalker and Roach."
+          "note": "Both entries are reasoned: aircraft from the pistols' lack of air targets; medium or heavier armour from the small hits, the lack of a bonus and the modest health. The registry note reports that the in-game weak-against list names the Stalker, Marauder and Roach, which could not be read; the Marauder is light by this game's rules, so the armour link misses it. That Stalkers and Roaches are armoured, with a point of armour, rests on the StarCraft Wiki pages Stalker and Roach."
         },
         {
           "path": "counters/1",
@@ -989,7 +1010,7 @@
           "why": "Stalkers and Roaches are armoured, take no extra damage from the flame and beat it."
         },
         {
-          "ref": "armour-class:heavy",
+          "ref": "armour-class:>=heavy",
           "why": "The Thor, big and armoured, soaks up the flame and destroys it."
         },
         {
@@ -1030,7 +1051,7 @@
         },
         {
           "ref": "role:anti-armour",
-          "why": "Tanks and Thors behind it deal with the armoured units its flame struggles with."
+          "why": "Tanks behind it deal with the armoured units its flame struggles with."
         },
         {
           "ref": "unit:sc2.terran.siege-tank",
@@ -1172,7 +1193,7 @@
         },
         {
           "path": "combos/3",
-          "note": "The tank and Thor pairing rests on Blizzard's 2012 guide, written for Wings of Liberty."
+          "note": "The tank pairing rests on Blizzard's 2012 guide, written for Wings of Liberty."
         },
         {
           "path": "combos",
@@ -1283,7 +1304,7 @@
           "kind": "channel",
           "source": "innate",
           "cooldown": "spam",
-          "summary": "Pick one living (Biological) enemy, on the ground or in the air, from about twice the Marine's reach. The Ghost stands and aims for a moment, then fires one heavy round that ignores armour and does about a third more to Psionic targets. Since 5.0.17 any damage to the Ghost while it aims calls the shot off; so does the target running well beyond its reach, or the player's own order. A failed shot gives its energy back. It costs energy, less since 5.0.17 than in 5.0.16, and needs no wait beyond the aim itself. The interruptible-aim variant of fire-power-shot.",
+          "summary": "Pick one living (Biological) enemy, on the ground or in the air, from about twice the Marine's reach. The Ghost stands and aims for a moment, then fires one heavy round that ignores armour and does about a third more to Psionic targets. Since 5.0.17 any damage to the Ghost while it aims calls the shot off; so does the target running well beyond its reach, or the player's own order. A failed shot gives its energy back. It costs energy, less since 5.0.17 than in 5.0.16, and the wait between shots is no longer than the aim, so energy is the real limit. The interruptible-aim variant of fire-power-shot.",
           "patterns": ["fire-power-shot"]
         },
         {
@@ -1726,6 +1747,10 @@
         {
           "ref": "unit:sc2.terran.siege-tank",
           "why": "The same point: the wiki names Siege Tanks as its prey, a machine it can switch off and one that cannot shoot at fliers."
+        },
+        {
+          "ref": "nature:uncrewed-machine",
+          "why": "Machines with nobody aboard, such as Colossi and Sentries, are silenced just the same."
         }
       ],
       "combos": [
@@ -1743,7 +1768,7 @@
           "kind": "wiki",
           "accessed": "2026-12-23",
           "version": "Versus lines at the values of 5.0.11 and later",
-          "note": "Read through the wiki's API. UnitBox: attributes, versus price and speed, sight and detection, energy, health, armour. Overview: an unmanned drone steered from afar, detection of hidden units and hallucinations. Game Unit prose: no attack of its own, and Siege Tanks as prey (the wiki's own words). Versus boxes: Detector, Interference Matrix, Auto-Turret, Anti-Armor Missile. Development: the redesign in 4.0 and the return of the turret in 4.1.4.",
+          "note": "Read through the wiki's API. UnitBox: attributes, versus price and speed, sight and detection, energy, health, armour. Overview: an unmanned drone steered from afar, detection of hidden units and hallucinations. Game Unit prose: no attack of its own, and Siege Tanks as prey (the wiki's own words). Versus boxes: Detector, Interference Matrix, Auto-Turret, Anti-Armor Missile. Development: the redesign in 4.0 and the return of the turret in 4.1.4. A quote box copies Blizzard's own words on the unit and links the page.",
           "supports": [
             "class",
             "nature",
@@ -1813,7 +1838,7 @@
           "supports": ["combos/0"]
         }
       ],
-      "confidence": "medium",
+      "confidence": "high",
       "uncertain": [
         {
           "path": "roles/primary",
@@ -1861,7 +1886,7 @@
         },
         {
           "path": "counters",
-          "note": "The unit names in the cloak and burrow entries are examples of the detection its box states. The registry note reports that the in-game help lists the Dark Templar, the Banshee and the Roach as its prey, which could not be read here; the wiki names only the Siege Tank and gives no reason, so the reason is ours."
+          "note": "The unit names in the cloak and burrow entries are examples of the detection its box states. The registry note reports that the in-game help lists the Dark Templar, the Banshee and the Roach as its prey, which could not be read here; the wiki names only the Siege Tank and gives no reason, so the reason is ours. The entry on machines with nobody aboard is reasoned from the Interference Matrix box, which takes any Mechanical or Psionic target; no page read names the Colossus or the Sentry as its prey."
         },
         {
           "path": "combos/0",
@@ -1889,12 +1914,6 @@
           "used": "disable-machine",
           "wanted": "a version that also locks living casters",
           "note": "The matrix works on Psionic units too, such as Ghosts and High Templar, while the pattern says soldiers are immune."
-        },
-        {
-          "path": "abilities/2/patterns",
-          "used": "mark-target",
-          "wanted": "an armour-stripping variant",
-          "note": "The missile makes the whole side hit a group harder for a time, but it reveals nobody: the sight half of the pattern is missing."
         }
       ]
     },
@@ -2073,7 +2092,7 @@
           "kind": "wiki",
           "accessed": "2026-12-23",
           "version": "Legacy of the Void; its ability boxes partly predate patch 5.0.13",
-          "note": "Unit box (versus lines) and the Versus section with its ability boxes, plus the overview for what the robot is.",
+          "note": "Unit box (versus lines) and the Versus section with its ability boxes, plus the overview for what the robot is. A quote box copies Blizzard's own words on the unit and links the page.",
           "supports": [
             "faction",
             "class",
@@ -2132,11 +2151,11 @@
           "supports": ["armament/0"]
         }
       ],
-      "confidence": "medium",
+      "confidence": "high",
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The in-game description could not be read (Liquipedia not requested), and no readable official line was found, so no label decides step 1. It is armed and reaches only rifle distance with no bonus against a target kind, so the steps end at step 5: medium speed gives assault. The wiki's own role field calls it area denial. Its overview also puts that label in quote marks with Blizzard's old unit page as the reference; if that page can be read and says so, step 1 would give area-denial instead. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
+          "note": "The in-game description could not be read (Liquipedia not requested), and no official line read names a role, so no label decides step 1. It is armed and reaches only rifle distance with no bonus against a target kind, so the steps end at step 5: medium speed gives assault. The wiki's own role field calls it area denial. Its overview also puts that label in quote marks with Blizzard's old unit page as the reference; if that page can be read and says so, step 1 would give area-denial instead. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
         },
         {
           "path": "sensors/sight",
@@ -2426,7 +2445,7 @@
           "title": "Siege tank (series page), StarCraft Wiki",
           "kind": "wiki",
           "accessed": "2026-12-23",
-          "note": "Used for the Crucio facts: tracked drive, outriggers that fold out in siege mode and the lore crew.",
+          "note": "Used for the Crucio facts: tracked drive, outriggers that fold out in siege mode and the lore crew. A quote box copies Blizzard's own words on the unit and links the page.",
           "supports": ["nature", "mobility/base", "body", "crew", "modes/0"]
         },
         {
@@ -2456,7 +2475,7 @@
           "supports": ["abilities/0", "strengths/3"]
         }
       ],
-      "confidence": "medium",
+      "confidence": "high",
       "uncertain": [
         {
           "path": "roles/primary",
@@ -2853,7 +2872,7 @@
           "range": "long",
           "can_target": ["low-air", "high-air"],
           "traits": ["splash", "anti-air"],
-          "summary": "The anti-air it starts with: volleys of small fragmentation missiles that burst over a small area and hit light fliers extra hard, about twice as far as a Marine's rifle reaches. Nothing on the ground can be hit."
+          "summary": "The anti-air it starts with: volleys of small fragmentation missiles that burst over a small area and hit light fliers extra hard, about twice as far as a Marine's rifle reaches. Nothing on the ground can be hit except the tall Colossus."
         },
         {
           "name": "250mm Punisher Cannons",
@@ -2954,8 +2973,8 @@
           "why": "The Viper's Abduct drags it out of its own lines."
         },
         {
-          "ref": "range:long",
-          "why": "Enemies that outreach its ground guns can wear it down before it closes in."
+          "ref": "range:>=long",
+          "why": "Enemies that outreach its ground guns can wear it down before it closes in; a Siege Tank does so only until the Thor reaches it."
         },
         {
           "ref": "speed:>=fast",
@@ -3021,7 +3040,8 @@
             "countered_by",
             "counters",
             "combos"
-          ]
+          ],
+          "note": "A quote box in the System section copies the unit's text from the game's own skin collection (official text; it names no role)."
         },
         {
           "url": "https://starcraft.fandom.com/wiki/Thor/Development",
@@ -3057,11 +3077,11 @@
           "supports": ["body/size", "strengths"]
         }
       ],
-      "confidence": "medium",
+      "confidence": "high",
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The in-game description could not be read (Liquipedia not requested), so step 1 gives nothing and step 5 gives assault. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one speaks of the artillery it carries. That is a word for its guns, not its job, and siege would fail on them."
+          "note": "The in-game description could not be read (Liquipedia not requested), so step 1 gives nothing and step 5 gives assault. The game's skin collection has a line on every unit, copied on the cited Thor page and on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one speaks of the artillery it carries. That is a word for its guns, not its job, and siege would fail on them."
         },
         {
           "path": "roles/secondary",
@@ -3089,7 +3109,7 @@
         },
         {
           "path": "abilities/0/cooldown",
-          "note": "The boxes for both payloads on the wiki's Thor page label the figure a cooldown, but Thor/Development gives the same figure as the time the change takes. Read as switch time, so there is no band; as a cooldown it would be spam.",
+          "note": "The boxes for both payloads on the wiki's Thor page label the figure a cooldown, but Thor/Development gives the same figure as the time the change takes. Read as switch time, so there is no band; as a cooldown it would be spam. Blizzard's 3.14.0 patch notes (https://news.blizzard.com/en-us/article/20799759/starcraft-ii-legacy-of-the-void-3-14-0-patch-notes, read, not cited) give it as the time of the change, which settles it.",
           "sources_disagree": true
         },
         {
@@ -3103,6 +3123,10 @@
         {
           "path": "counters",
           "note": "That Siege Tanks lose to the Thor comes from the wiki's Siege tank page (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)), which lists the Thor among the units they are weak against."
+        },
+        {
+          "path": "armament/1/summary",
+          "note": "That anti-air weapons also reach the Colossus is from the Air page (https://starcraft.fandom.com/wiki/Air), read, not cited. The target list leaves it out, as the Colossus is a ground unit."
         }
       ],
       "review": {
@@ -3176,7 +3200,7 @@
           "range": "long",
           "can_target": ["low-air", "high-air"],
           "traits": ["anti-air"],
-          "summary": "Fighter mode's weapon: a pair of torpedoes with a very long reach that hits only fliers. Armoured targets take extra damage, so capital ships suffer most, while small quick fliers feel them less. Silent once the unit has landed."
+          "summary": "Fighter mode's weapon: a pair of torpedoes with a very long reach that hits only fliers and the tall Colossus. Armoured targets take extra damage, so capital ships suffer most, while small quick fliers feel them less. Silent once the unit has landed."
         },
         {
           "name": "Twin Gatling Cannon",
@@ -3204,7 +3228,7 @@
           "name": "Assault Mode / Fighter Mode",
           "kind": "toggle",
           "source": "innate",
-          "summary": "Switches between the flying fighter, which fights only fliers, and the landed walker, which fights only ground targets. The change takes a few seconds, and anti-air weapons can still hit it during the sequence. The Smart Servos research, bought at a Factory tech lab once an Armory stands, makes the change quicker.",
+          "summary": "Switches between the flying fighter, which fights only fliers and the tall Colossus, and the landed walker, which fights only ground targets. The change takes a few seconds, and anti-air weapons can still hit it during the sequence. The Smart Servos research, bought at a Factory tech lab once an Armory stands, makes the change quicker.",
           "patterns": ["transform"]
         }
       ],
@@ -3297,7 +3321,7 @@
         }
       ],
       "memorable": "A fighter that lands and stands up as a walking gun platform: a long-range sky hunter one moment, a foot soldier's big cousin the next, never both at once.",
-      "as_player": "You fly at first: left click sends a pair of long-reach torpedoes at fliers only, so keep quick ones at arm's length. Press Q to land and walk: twin gatlings chew ground targets, machines most of all, but anti-air can catch you mid-fold and massed infantry will swamp you.",
+      "as_player": "You fly at first: left click sends a pair of long-reach torpedoes at fliers and the tall Colossus only, so keep quick ones at arm's length. Press Q to land and walk: twin gatlings chew ground targets, machines most of all, but anti-air can catch you mid-fold and massed infantry will swamp you.",
       "sources": [
         {
           "url": "https://starcraft.fandom.com/wiki/Viking",
@@ -3365,7 +3389,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Anti-armour rests on the torpedoes' bonus, which only reaches armoured fliers. The walker does hit ground vehicles, but its bonus is against mechanical units, which names none of the role targets."
+          "note": "Anti-armour rests on the torpedoes' bonus, which only reaches armoured fliers. The walker does hit ground vehicles, but its bonus is against mechanical units, which names none of the role targets. Assault is left out: step 4 reads the main weapon, which hits only fliers, and no page read has the walker lead a push."
         },
         {
           "path": "armament/0/family",
@@ -3536,7 +3560,7 @@
         },
         {
           "ref": "weapon:rockets",
-          "why": "While flying it can only shoot fliers, and the rockets do little to armoured ones."
+          "why": "While flying it can only shoot fliers and the tall Colossus, and the rockets do little to armoured ones."
         },
         {
           "ref": "weapon:plasma",
@@ -3549,8 +3573,8 @@
           "why": "Armoured fliers such as Corruptors, Battlecruisers and Carriers shrug off its splash and win the air fight; anchored, it cannot shoot back at any flier."
         },
         {
-          "ref": "role:anti-air",
-          "why": "Anti-air punishes the anchored ship, which cannot back away; Blizzard noted that more Zerg Queens had cut the Liberator's use."
+          "ref": "hits:high-air",
+          "why": "Units that shoot upward from outside its circle punish the anchored ship, which cannot back away; Blizzard noted that more Zerg Queens had cut the Liberator's use."
         },
         {
           "ref": "pattern:bombard-area",
@@ -3578,7 +3602,7 @@
         }
       ],
       "memorable": "A gunship that bolts itself to the sky over a patch of ground and blasts whatever walks in, at the price of being stuck there.",
-      "as_player": "Flying, left click fires splash rockets at fliers only. Press Q to anchor: choose a circle nearby, then heavy single shots hit ground units inside it while you hang still. Put the circle where enemies must cross and keep friends between you and their anti-air.",
+      "as_player": "Flying, left click fires splash rockets at fliers and the tall Colossus only. Press Q to anchor: choose a circle nearby, then heavy single shots hit ground units inside it while you hang still. Put the circle where enemies must cross and keep friends between you and their anti-air.",
       "sources": [
         {
           "url": "https://starcraft.fandom.com/wiki/Liberator",
@@ -3687,6 +3711,10 @@
         {
           "path": "combos",
           "note": "From the StarCraft Wiki's Viking page (https://starcraft.fandom.com/wiki/Viking), which pairs Vikings with Liberators to cover siege lines from the air."
+        },
+        {
+          "path": "weaknesses/1",
+          "note": "That anti-air weapons also reach the Colossus is from the Air page (https://starcraft.fandom.com/wiki/Air), read, not cited. The target list leaves it out, as the Colossus is a ground unit."
         }
       ],
       "fit_notes": [
@@ -4108,12 +4136,12 @@
           "why": "Dedicated air hunters (Void Ray, Phoenix, Mutalisk, Corruptor) attack it while it cannot shoot back."
         },
         {
-          "ref": "role:anti-air",
-          "why": "Ground anti-air such as Marines, Thors, Cyclones, Hydralisks and Stalkers with Blink brings it down."
+          "ref": "hits:high-air",
+          "why": "Ground units that can shoot upward bring it down: Marines, Hydralisks, Thors, Cyclones and Stalkers with Blink."
         },
         {
           "ref": "sensor:detector",
-          "why": "Ravens, Observers and Overseers, or Missile Turrets, Spore Crawlers, Photon Cannons and Scanner Sweep, strip the advantage of its cloak; the Oracle Revelation does the same for a time."
+          "why": "Ravens, Observers and Overseers, or Missile Turrets, Spore Crawlers, Photon Cannons and Scanner Sweep, strip the advantage of its cloak."
         },
         {
           "ref": "pattern:burn-energy",
@@ -4122,12 +4150,16 @@
         {
           "ref": "unit:sc2.protoss.high-templar",
           "why": "Feedback on a full bar costs it well over half of its health, and Psionic Storm hurts it, hidden or not."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "An Oracle's Revelation shows it for a time, so the team can shoot it."
         }
       ],
       "counters": [
         {
-          "ref": "armour-class:heavy",
-          "why": "Heavy armoured ground units such as Siege Tanks, Ultralisks and Colossi go down to its rockets."
+          "ref": "armour-class:>=heavy",
+          "why": "Heavy armoured ground units that cannot shoot upward, such as Siege Tanks, Ultralisks and Colossi, go down to its rockets."
         },
         {
           "ref": "target:structure",
@@ -4156,7 +4188,7 @@
           "title": "AH/G-24 Banshee, StarCraft Wiki",
           "kind": "wiki",
           "accessed": "2026-12-23",
-          "note": "Unit box for the versus figures; the Versus boxes for Hyperflight Rotors and Cloaking Field; the Game Unit text for matchups (which it takes from a 2009 developer podcast and fan interview).",
+          "note": "Unit box for the versus figures; the Versus boxes for Hyperflight Rotors and Cloaking Field; the Game Unit text for matchups (which it takes from a 2009 developer podcast and fan interview). A quote box copies Blizzard's own words on the unit and links the page.",
           "supports": [
             "nature",
             "roles",
@@ -4211,7 +4243,7 @@
           "supports": ["combos/0"]
         }
       ],
-      "confidence": "medium",
+      "confidence": "high",
       "uncertain": [
         {
           "path": "roles/primary",
@@ -4219,7 +4251,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Raider meets its speed requirement only through the Hyperflight Rotors research. Scout was not taken for the cloak: the unit is used for damage, not for finding enemies."
+          "note": "Raider meets its speed requirement only through the Hyperflight Rotors research. Scout was not taken for the cloak: the unit is used for damage, not for finding enemies. This is the raider or scout tie-break. It does not arise on the Dark Templar, which cannot be a raider."
         },
         {
           "path": "armament/0/family",
@@ -4243,7 +4275,7 @@
         },
         {
           "path": "countered_by/2",
-          "note": "Reasoned from the game-wide cloaking and detection rules on the Cloaking field and Detector pages; the Oracle page of the StarCraft Wiki (uncited) names Revelation against fast Banshees."
+          "note": "Reasoned from the game-wide cloaking and detection rules on the Cloaking field and Detector pages."
         },
         {
           "path": "countered_by/4",
@@ -4253,6 +4285,10 @@
         {
           "path": "combos/1",
           "note": "Reasoned from its lack of an anti-air weapon; the wiki says Banshees can work with Vikings, citing a campaign mission."
+        },
+        {
+          "path": "countered_by/5",
+          "note": "From the Oracle page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Oracle), read, not cited, which names Revelation against Banshees that have the speed research."
         }
       ],
       "review": {
@@ -4458,7 +4494,7 @@
           "why": "It soaks fire meant for weaker teammates, who live longer and kill the threat."
         },
         {
-          "ref": "role:support",
+          "ref": "weapon:repair-tool",
           "why": "After jumping out of a losing fight it can be repaired by a teammate and go back in."
         }
       ],
@@ -5382,8 +5418,12 @@
           "why": "Roaches soak the fire so that Banelings reach their targets."
         },
         {
+          "ref": "range:melee",
+          "why": "A fast melee pack beside the Roaches is very hard for Marines to stop without tanks or bunkers."
+        },
+        {
           "ref": "unit:sc2.zerg.zergling",
-          "why": "Fast Zerglings beside the Roaches are said to be very hard to stop for Marines without tanks or bunkers."
+          "why": "The wiki names Zerglings as that fast partner."
         }
       ],
       "memorable": "A squat, armoured acid spitter that ducks underground, shrugs off its wounds and comes back for more.",
@@ -5515,7 +5555,7 @@
         },
         {
           "path": "combos",
-          "note": "The flier-shooting and anti-infantry links are our reading of what the named partners bring. The Zergling pairing is from the page's tactics text, which leans on a novel; its matchup section also speaks of the two used together early."
+          "note": "The flier-shooting, anti-infantry and melee links are our reading of what the named partners bring. The Zergling pairing is from the page's tactics text, which leans on a novel; its matchup section also speaks of the two used together early."
         }
       ],
       "review": {
@@ -5656,6 +5696,10 @@
         {
           "ref": "unit:sc2.terran.liberator",
           "why": "Named beside the Siege Tank; the bile reaches it in the air, where it holds still to shoot."
+        },
+        {
+          "ref": "pattern:build-cover",
+          "why": "Force Fields do not last against it: one bile breaks one."
         },
         {
           "ref": "unit:sc2.protoss.sentry",
@@ -6046,7 +6090,7 @@
         },
         {
           "path": "mobility/traits",
-          "note": "Left empty although the researched Lunge is a short burst on a button: the stock-values convention puts what upgrades change in notes. If an unlocked movement button should carry its trait, add boost."
+          "note": "The boost trait stands for Lunge, which needs a research. A researched button that moves the unit brings its trait, as Blink does on the Stalker and Charge on the Zealot. The stock unit has no burst."
         },
         {
           "path": "mobility/notes",
@@ -6225,7 +6269,7 @@
       "countered_by": [
         {
           "ref": "sensor:detector",
-          "why": "A detector takes away its cover while it cannot move. Spore Crawlers, Missile Turrets, Photon Cannons, Scanner Sweep and the Oracle's Revelation uncover it too."
+          "why": "A detector takes away its cover while it cannot move. Spore Crawlers, Missile Turrets, Photon Cannons and Scanner Sweep uncover it too."
         },
         {
           "ref": "class:aircraft",
@@ -6242,6 +6286,10 @@
         {
           "ref": "pattern:lay-smoke",
           "why": "A Viper's Blinding Cloud cuts its reach down to touching distance while it sits inside."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "An Oracle's Revelation shows it for a time, even dug in, so the team can shoot it."
         }
       ],
       "counters": [
@@ -6576,7 +6624,7 @@
       ],
       "combos": [
         {
-          "ref": "armour-class:heavy",
+          "ref": "armour-class:>=heavy",
           "why": "Transfusion pays off most on expensive giants with large health bars, such as Ultralisks and Brood Lords."
         },
         {
@@ -7643,7 +7691,7 @@
           "kind": "wiki",
           "accessed": "2026-12-23",
           "version": "Versus boxes at the values of 5.0.12 and later",
-          "note": "Read through the API of the wiki. UnitBox: attributes, versus price and speed, sight, energy, health, armour, the Hive gate. Overview: no direct attack, how the tongue, the mist and the draining work (after old Blizzard pages). Versus section: caster of the Hive level, help for short-ranged units at choke points, and the boxes for Abduct, Blinding Cloud, Consume and Parasitic Bomb. It has an attack on air units only in the parts about the second campaign and co-op.",
+          "note": "Read through the API of the wiki. UnitBox: attributes, versus price and speed, sight, energy, health, armour, the Hive gate. Overview: no direct attack, how the tongue, the mist and the draining work (after old Blizzard pages). Versus section: caster of the Hive level, help for short-ranged units at choke points, and the boxes for Abduct, Blinding Cloud, Consume and Parasitic Bomb. It has an attack on air units only in the parts about the second campaign and co-op. A quote box copies Blizzard's own words on the unit and links the page.",
           "supports": [
             "introduced_in",
             "class",
@@ -7704,7 +7752,7 @@
           "supports": ["abilities/0", "weaknesses/0", "counters/2"]
         }
       ],
-      "confidence": "medium",
+      "confidence": "high",
       "uncertain": [
         {
           "path": "roles/primary",
@@ -7844,7 +7892,7 @@
         "sight": "medium",
         "traits": ["detector"],
         "basis": "in-game",
-        "notes": "Sees a little further than the Marine, inside the medium band. Always-on detection reaches as far as its sight and shows cloaked, burrowed and hallucinated enemies. In Oversight Mode both reach about half again further, which would read as long."
+        "notes": "Sees a little further than the Marine, inside the medium band. Always-on detection reaches as far as its sight and shows cloaked, burrowed and hallucinated enemies. In Oversight Mode both reach about a quarter further, which would just read as long."
       },
       "armament": [],
       "crew": {
@@ -7871,7 +7919,7 @@
           "name": "Oversight Mode",
           "kind": "deploy",
           "source": "innate",
-          "summary": "The Overseer stops and hangs in place, unable to move, while its sight and detection reach about half again further; a second button lets it move again. The switch takes a few seconds either way. The sight-only variant of deploy-siege-mode.",
+          "summary": "The Overseer stops and hangs in place, unable to move, while its sight and detection reach about a quarter further; a second button lets it move again. The switch takes a few seconds either way. The sight-only variant of deploy-siege-mode.",
           "patterns": ["deploy-siege-mode"]
         },
         {
@@ -7887,7 +7935,7 @@
           "id": "oversight",
           "name": "Oversight Mode",
           "via": "deploy-siege-mode",
-          "summary": "Holds still and cannot move. Sight and detection reach about half again further (long). Body, armour and air layer stay as they are."
+          "summary": "Holds still and cannot move. Sight and detection reach about a quarter further (just long). Body, armour and air layer stay as they are."
         }
       ],
       "resources": ["energy"],
@@ -7907,7 +7955,7 @@
         },
         {
           "ref": "pattern:deploy-siege-mode",
-          "why": "Planted in Oversight Mode it watches well past the edge of its player's screen for the whole team."
+          "why": "Planted in Oversight Mode it watches past the edge of its player's screen for the whole team."
         },
         {
           "ref": "mobility:rotor",
@@ -7934,8 +7982,8 @@
       ],
       "countered_by": [
         {
-          "ref": "role:anti-air",
-          "why": "Slow and unable to shoot back, it falls to whatever hunts fliers. The wiki names air fighters and packs of Terran infantry as the usual hunters of the Overlord it grows from."
+          "ref": "hits:high-air",
+          "why": "Slow and unable to shoot back, it falls to anything that can shoot fliers. The wiki names air fighters and packs of Terran infantry as the usual hunters of the Overlord it grows from."
         },
         {
           "ref": "pattern:burn-energy",
@@ -7971,11 +8019,11 @@
         },
         {
           "ref": "range:>=long",
-          "why": "Its planted sight reaches far ahead, so long-reaching teammates get targets they could not see alone."
+          "why": "Its planted sight reaches further ahead, so long-reaching teammates get targets they could not see alone."
         }
       ],
       "memorable": "A floating cluster of eyes with no weapon that sees what hides, sends impostors into the enemy base and smears a factory with slime.",
-      "as_player": "You float without a gun as your team's eyes: hidden enemies near you light up for everyone. Spend energy to send a disguised Changeling ahead or to slime a building, and plant yourself to watch much farther. Stay behind your anti-air, because you are slow and anything that can shoot up wants you.",
+      "as_player": "You float without a gun as your team's eyes: hidden enemies near you light up for everyone. Spend energy to send a disguised Changeling ahead or to slime a building, and plant yourself to watch farther. Stay behind your anti-air, because you are slow and anything that can shoot up wants you.",
       "sources": [
         {
           "url": "https://starcraft.fandom.com/wiki/Overseer",
@@ -7983,7 +8031,7 @@
           "kind": "wiki",
           "accessed": "2026-12-23",
           "version": "Versus lines at 5.0.x values",
-          "note": "Read through the wiki's API. UnitBox: attributes, versus price and speed, sight and detection, energy, health, armour, morph from the Overlord and Lair or Hive requirement. Versus boxes: Detector, Contaminate, Spawn Changeling, Oversight Mode. The Observation section quotes the in-game unit description from the Collections tab, which says it turns to scouting and revealing hidden enemies.",
+          "note": "Read through the wiki's API. UnitBox: attributes, versus price and speed, sight and detection, energy, health, armour, morph from the Overlord and Lair or Hive requirement. Versus boxes: Detector, Contaminate, Spawn Changeling; the Oversight Mode box beside them is the co-op one. The Observation section quotes the in-game unit description from the Collections tab, which says it turns to scouting and revealing hidden enemies.",
           "supports": [
             "class",
             "nature",
@@ -8047,7 +8095,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Infiltrator is our reading of its two buttons: a spy that passes as the enemy, and a shut-down of an enemy building."
+          "note": "Infiltrator is our reading of its two buttons: a spy that passes as the enemy, and a shut-down of an enemy building. Logistics is left out although the Overlord has it as its main role. There it is the closest fit for the main action of an unarmed unit. Here the supply is a passive, which is neither a button nor a mode at step 2, and the logistics tie-break asks for resources the unit gathers, carries or earns by its own action."
         },
         {
           "path": "mobility/notes",
@@ -8063,7 +8111,8 @@
         },
         {
           "path": "abilities/2",
-          "note": "The box gives the switch a small cost figure without a unit, read as a few seconds. The wiki's patch 4.0 history gives a smaller sight gain than the current boxes (https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_4.0.0, read, not cited); the current boxes are followed."
+          "note": "The only Oversight Mode box on the page is the co-op one. Its small cost figure, which has no unit, is read as a few seconds; the versus box for the Observer's mode gives the same. Blizzard's 4.0 notes (https://news.blizzard.com/en-us/article/21183638/starcraft-ii-4-0-patch-notes, read, not cited) give the mode a quarter more sight, and no later note read changes that. The unit box and the co-op box show half again more, and the Observer's unit box still shows that same old reach. Blizzard is followed.",
+          "sources_disagree": true
         },
         {
           "path": "strengths/3",
@@ -8252,7 +8301,7 @@
           "kind": "wiki",
           "accessed": "2026-12-23",
           "version": "Legacy of the Void versus lines",
-          "note": "Read through the wiki's API. UnitBox: attributes, versus price, supply, speed, health, armour, transport room, requirement. Overview: the breeding sac, its lack of mobility against quick area-damage units (from Blizzard's old unit page), and the design history. Versus section: no attack of its own, manual Locusts on the move, detection, air and flanking.",
+          "note": "Read through the wiki's API. UnitBox: attributes, versus price, supply, speed, health, armour, transport room, requirement. Overview: the breeding sac, its lack of mobility against quick area-damage units (from Blizzard's old unit page), and the design history. Versus section: no attack of its own, manual Locusts on the move, detection, air and flanking. A quote box copies Blizzard's own words on the unit and links the page.",
           "supports": [
             "class",
             "nature",
@@ -8298,7 +8347,7 @@
           "supports": ["abilities/1", "modes", "mobility/traits"]
         }
       ],
-      "confidence": "medium",
+      "confidence": "high",
       "uncertain": [
         {
           "path": "roles/primary",
@@ -8459,7 +8508,7 @@
           "why": "Massed soldiers that shoot upward, above all Marines, Hydralisks and Ghosts, bring it down quickly."
         },
         {
-          "ref": "category:control",
+          "ref": "pattern:snare-in-area",
           "why": "Infestors' Fungal Growth slows a flock badly, so it cannot slip away."
         }
       ],
@@ -8479,7 +8528,7 @@
       ],
       "combos": [
         {
-          "ref": "role:siege",
+          "ref": "weapon:drone-launcher",
           "why": "Mutalisks can guard slow Brood Lords from the air while the Brood Lords break the ground defence."
         },
         {
@@ -8756,7 +8805,7 @@
       ],
       "combos": [
         {
-          "ref": "role:siege",
+          "ref": "weapon:drone-launcher",
           "why": "Corruptors keep enemy fliers off Brood Lords while the Brood Lords break the ground defence."
         },
         {
@@ -8765,7 +8814,7 @@
         }
       ],
       "memorable": "A floating squid that hunts the biggest ships in the sky, drools buildings away and can ripen into a siege monster.",
-      "as_player": "You fly: left click spits spores at anything airborne, hardest at the giants, and nothing on the ground. Hold Q to hang still and melt a building, faster the longer you dare stay; press E once the sky is safe to turn into a Brood Lord for good.",
+      "as_player": "You fly: left click spits spores at anything airborne and at the tall Colossus, hardest at the giants, and nothing else on the ground. Hold Q to hang still and melt a building, faster the longer you dare stay; press E once the sky is safe to turn into a Brood Lord for good.",
       "sources": [
         {
           "url": "https://starcraft.fandom.com/wiki/Corruptor",
@@ -8990,7 +9039,7 @@
       "countered_by": [
         {
           "ref": "role:anti-air",
-          "why": "Air-to-air hunters such as Vikings, Corruptors and Phoenixes destroy it, and so do anti-air troops such as Stalkers that get underneath and focus their fire."
+          "why": "Air-to-air hunters such as Vikings, Corruptors and Phoenixes destroy it."
         },
         {
           "ref": "class:aircraft",
@@ -8999,6 +9048,10 @@
         {
           "ref": "pattern:pull-target",
           "why": "A Viper's Abduct can drag one out of its flock and over waiting anti-air."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "Ground troops that shoot upward, such as Stalkers, bring it down when they get underneath and focus their fire."
         }
       ],
       "counters": [
@@ -9057,6 +9110,7 @@
             "weaknesses",
             "countered_by/0",
             "countered_by/1",
+            "countered_by/3",
             "counters",
             "combos/0",
             "combos/1"
@@ -9320,8 +9374,8 @@
           "why": "Ghosts aim Steady Targeting at it to take off a large piece of its health from range."
         },
         {
-          "ref": "role:raider",
-          "why": "Hit-and-run attackers such as Cyclones fire and fall back before its blades arrive."
+          "ref": "pattern:tether-to-target",
+          "why": "Cyclones lock on and keep firing while they fall back before its blades arrive."
         }
       ],
       "counters": [
@@ -9389,12 +9443,12 @@
           "supports": ["body/size", "strengths/4", "strengths/5", "strengths/6"]
         },
         {
-          "url": "https://starcraft.fandom.com/wiki/Infestor",
-          "title": "Infestor, StarCraft Wiki",
-          "kind": "wiki",
+          "url": "https://news.blizzard.com/en-us/starcraft2/17635807/the-creme-de-la-zerg",
+          "title": "The Crème de la Zerg, Blizzard News",
+          "kind": "official",
           "accessed": "2026-12-23",
-          "note": "Game Unit prose: Infestors are weak against Ultralisks.",
-          "supports": ["counters/1"]
+          "note": "A short background teaser for three Hive units with one paragraph on the Ultralisk: its blades against Marines, and a charge that breaks Force Fields.",
+          "supports": ["strengths"]
         },
         {
           "url": "https://news.blizzard.com/en-us/article/5967865/game-guide-zerg-queen-tips",
@@ -9406,7 +9460,7 @@
           "supports": ["combos"]
         }
       ],
-      "confidence": "medium",
+      "confidence": "high",
       "uncertain": [
         {
           "path": "roles/primary",
@@ -9439,6 +9493,14 @@
         {
           "path": "weaknesses/5",
           "note": "The unit page says it burrows more slowly than smaller Zerg. Blizzard's 5.0.12 notes then shortened the time, but it still takes longer to surface than the Zergling and the Hydralisk do since the 4.7.1 notes (https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes)."
+        },
+        {
+          "path": "countered_by/4",
+          "note": "The page names Cyclones that strike and fall back; that Lock On lets them keep firing meanwhile is from the Cyclone page (https://starcraft.fandom.com/wiki/Cyclone), read, not cited."
+        },
+        {
+          "path": "counters/1",
+          "note": "The StarCraft Wiki's Infestor page (https://starcraft.fandom.com/wiki/Infestor), read, not cited, gives Infestors a poor showing against Ultralisks."
         }
       ],
       "review": {
@@ -9573,7 +9635,7 @@
         },
         {
           "ref": "unit:sc2.terran.hellion",
-          "why": "The wiki names it as a bad matchup in both forms: its flame does extra damage to Light units, and on wheels it can back away from a melee attacker."
+          "why": "The wiki names it as a bad matchup in both forms: its flame does extra damage to Light units, as a Hellbat only once upgraded, and on wheels it can back away from a melee attacker."
         },
         {
           "ref": "weapon-trait:splash",
@@ -10407,7 +10469,7 @@
           "why": "Shadow Stride closes the last gap to a victim or takes it out of a trap."
         },
         {
-          "ref": "pattern:upgrade-in-field",
+          "ref": "pattern:merge-into-unit",
           "why": "When its surprise is spent, two of them can become a sturdy Archon for the front line."
         }
       ],
@@ -10475,8 +10537,12 @@
           "why": "Mixed into a fighting army, the unseen blades add damage that an enemy without detectors cannot even find."
         },
         {
+          "ref": "pattern:merge-into-unit",
+          "why": "A second unit that can merge gives the pair a last use: the two become one stronger fighter."
+        },
+        {
           "ref": "unit:sc2.protoss.high-templar",
-          "why": "A High Templar can be the other half of an Archon. The unit link stands alone because only templar can merge."
+          "why": "A High Templar can be the other half of an Archon."
         }
       ],
       "memorable": "An assassin nobody can see, who walks into a base and ends a worker with every swing until someone brings a detector.",
@@ -10737,8 +10803,8 @@
       ],
       "countered_by": [
         {
-          "ref": "size:>=huge",
-          "why": "Massive units such as Ultralisks, Thors and Colossi smash a Force Field by walking through it. The Archon, smaller but also Massive, does the same."
+          "ref": "immune:build-cover",
+          "why": "Massive ground units such as Ultralisks, Thors, Colossi and Archons smash a Force Field by walking through it."
         },
         {
           "ref": "unit:sc2.zerg.ravager",
@@ -11050,7 +11116,7 @@
           "why": "Its bar pays for two quite different answers: Storm against crowds, and Feedback, which turns the stored energy of an enemy caster against that caster."
         },
         {
-          "ref": "pattern:upgrade-in-field",
+          "ref": "pattern:merge-into-unit",
           "why": "A pair that has run dry is not wasted: it fuses into an Archon, a tough fighter for the front line."
         }
       ],
@@ -11123,7 +11189,7 @@
       "combos": [
         {
           "ref": "unit:sc2.protoss.dark-templar",
-          "why": "A Dark Templar can be the second half of an Archon. The unit link stands alone because only templar can merge."
+          "why": "A Dark Templar can be the second half of an Archon."
         },
         {
           "ref": "unit:sc2.protoss.high-templar",
@@ -11132,6 +11198,10 @@
         {
           "ref": "pattern:build-cover",
           "why": "Force Fields from a Sentry shut a group in or hold it at a ramp, so it cannot simply walk out of the Storm."
+        },
+        {
+          "ref": "pattern:merge-into-unit",
+          "why": "A second unit that can merge gives the pair a last use: the two become one stronger fighter."
         }
       ],
       "memorable": "A frail, slow mystic who can wipe out an army with one well-placed storm, burn casters with their own energy, and in the end fuse with a comrade into something far bigger.",
@@ -11164,6 +11234,7 @@
             "counters",
             "combos/0",
             "combos/1",
+            "combos/3",
             "memorable"
           ]
         },
@@ -11812,7 +11883,7 @@
           "kind": "wiki",
           "accessed": "2026-12-23",
           "version": "Versus values of the UnitBox and the Barrier box, checked against the patch notes up to 5.0.17",
-          "note": "Read through the API of the wiki. UnitBox: attributes, price, sight, speed, shield, health, armour, collision circle, transport size, weapon row. Versus box on Barrier. Game Unit prose and design section: matchups, raids, an artist's centaur remark, the pilot.",
+          "note": "Read through the API of the wiki. UnitBox: attributes, price, sight, speed, shield, health, armour, collision circle, transport size, weapon row. Versus box on Barrier. Game Unit prose and design section: matchups, raids, an artist's centaur remark, the pilot. The quote box that opens the Overview copies the unit's text from the game's own skin collection (official text; it names no role).",
           "supports": [
             "class",
             "nature",
@@ -11875,11 +11946,11 @@
           "supports": ["armament/0/family", "armament/0/damage"]
         }
       ],
-      "confidence": "medium",
+      "confidence": "high",
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "No official role line could be read: Liquipedia is not read in this batch. The wiki's role field is its own wording, and the campaign quote on the page names no role. The weapon's bonus against Armored decides it. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
+          "note": "No official role line could be read: Liquipedia is not read in this batch. The wiki's role field is its own wording, and the quote that opens its Overview, which is the collection text, names no role. The weapon's bonus against Armored decides it. The game's skin collection has a line on every unit, copied on the cited Immortal page and on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
         },
         {
           "path": "roles/secondary",
@@ -12081,7 +12152,7 @@
         },
         {
           "ref": "unit:sc2.terran.ghost",
-          "why": "Its EMP shot shows cloaked units for a moment and strips Protoss shields. It is an ability, so no word-list or pattern link covers it."
+          "why": "Its EMP shot shows cloaked units for a moment and strips Protoss shields. The unit link stands alone: the other ability that burns energy does nothing to a unit that has none."
         },
         {
           "ref": "weapon-trait:splash",
@@ -12697,7 +12768,8 @@
             "counters",
             "combos"
           ],
-          "version": "Legacy of the Void versus values, checked against the 5.0.15 to 5.0.17 patch notes"
+          "version": "Legacy of the Void versus values, checked against the 5.0.15 to 5.0.17 patch notes",
+          "note": "A quote box copies Blizzard's own words on the unit and links the page."
         },
         {
           "url": "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
@@ -12732,7 +12804,7 @@
           "version": "Legacy of the Void versus values, checked against the 5.0.15 to 5.0.17 patch notes"
         }
       ],
-      "confidence": "medium",
+      "confidence": "high",
       "uncertain": [
         {
           "path": "roles/primary",
@@ -13121,7 +13193,7 @@
           "range": "medium",
           "can_target": ["low-air", "high-air"],
           "traits": ["anti-air"],
-          "summary": "Twin cannons that fire short pulses of charged ions at fliers only, in pairs and in quick succession, with the Phoenix free to keep moving while it shoots. Each hit does about twice as much to Light targets. Reach matches the Marine's rifle; the Anion Pulse-Crystals research at the Fleet Beacon lengthens it by not quite half. Air weapon levels from the Cybernetics Core add damage.",
+          "summary": "Twin cannons that fire short pulses of charged ions at fliers and the tall Colossus only, in pairs and in quick succession, with the Phoenix free to keep moving while it shoots. Each hit does about twice as much to Light targets. Reach matches the Marine's rifle; the Anion Pulse-Crystals research at the Fleet Beacon lengthens it by not quite half. Air weapon levels from the Cybernetics Core add damage.",
           "patterns": []
         }
       ],
@@ -13162,7 +13234,7 @@
       "weaknesses": [
         {
           "ref": "weapon:plasma",
-          "why": "The cannons cannot be fired at the ground, so against a ground army the only tool is the beam, and someone else has to shoot the lifted unit unless a second Phoenix is there."
+          "why": "The cannons cannot be fired at the ground, the tall Colossus aside, so against a ground army the only tool is the beam, and someone else has to shoot the lifted unit unless a second Phoenix is there."
         },
         {
           "ref": "pattern:pull-target",
@@ -13361,6 +13433,10 @@
         {
           "path": "combos",
           "note": "The Void Ray pairing is named on the wiki; the second and third entries are reasoned from it and from the note that anti-air weapons can hit a lifted unit."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "That anti-air weapons also reach the Colossus is from the Air page (https://starcraft.fandom.com/wiki/Air), read, not cited. The target list leaves it out, as the Colossus is a ground unit."
         }
       ],
       "review": {
@@ -13873,7 +13949,7 @@
           "kind": "wiki",
           "accessed": "2026-12-23",
           "version": "Versus values; the ward life in the box is older than patch 5.0.15",
-          "note": "Read through the wiki's API. UnitBox: attributes, versus price, speed, sight, energy, shield, health, and the beam with its Ground mark, reach and bonus. Overview: one pilot, a support vessel. Game Unit and Versus prose: meant for scouting, harassment and hurting the economy; Revelation against Lurkers and quick Banshees. Versus boxes: Revelation, Pulsar Beam, Stasis Ward.",
+          "note": "Read through the wiki's API. UnitBox: attributes, versus price, speed, sight, energy, shield, health, and the beam with its Ground mark, reach and bonus. Overview: one pilot, a support vessel. Game Unit and Versus prose: meant for scouting, harassment and hurting the economy; Revelation against Lurkers and quick Banshees. Versus boxes: Revelation, Pulsar Beam, Stasis Ward. A quote box copies Blizzard's own words on the unit and links the page.",
           "supports": [
             "introduced_in",
             "class",
@@ -13943,7 +14019,7 @@
           "supports": ["abilities/1", "strengths/2", "combos/0", "combos/1"]
         }
       ],
-      "confidence": "medium",
+      "confidence": "high",
       "uncertain": [
         {
           "path": "roles/primary",
@@ -14252,7 +14328,7 @@
           "kind": "wiki",
           "accessed": "2026-12-23",
           "version": "Versus values at 5.0.15 to 5.0.17",
-          "note": "Read through the wiki's API. UnitBox: attributes, versus price, speed, sight, armour, shield, health, no energy, four beams with Ground and Air marks, one per player, Nexus with a Fleet Beacon. Vehicle box and Design: its measures, wings, crew. Versus section: a late support unit, fires on the move, what it suffers from, three units that counter it. Versus boxes: Cloaking Field, Mass Recall, Time Warp.",
+          "note": "Read through the wiki's API. UnitBox: attributes, versus price, speed, sight, armour, shield, health, no energy, four beams with Ground and Air marks, one per player, Nexus with a Fleet Beacon. Vehicle box and Design: its measures, wings, crew. Versus section: a late support unit, fires on the move, what it suffers from, three units that counter it. Versus boxes: Cloaking Field, Mass Recall, Time Warp. A quote box copies Blizzard's own words on the unit and links the page.",
           "supports": [
             "class",
             "nature",
@@ -14311,7 +14387,7 @@
           "supports": ["combos/0", "combos/1"]
         }
       ],
-      "confidence": "medium",
+      "confidence": "high",
       "uncertain": [
         {
           "path": "roles/primary",
