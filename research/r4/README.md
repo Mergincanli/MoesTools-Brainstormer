@@ -233,10 +233,10 @@ The rule: never six or more words in a row from a page.
 
 - **While the batch ran,** each agent compared its own file with the pages it had read.
 - **The full comparison** of 24 December 2026 took all units and patterns, this whole record and the game notes. It read the pages from this machine's page cache, after each of them had been fetched. 2,274 addresses are cited or linked, and 2,181 of them could be read and compared. Two chance matches were left at the end, both in the record. They are reworded.
-- **On the way there** about 45 matches came up, nearly all of them common phrases against pages that the text had not used, such as "for the rest of the battle". They are reworded, in text only. No coded value changed.
+- **On the way there** about 45 matches came up, nearly all of them common phrases against pages that the text had not used. They are reworded, in text only. No coded value changed.
 - **93 addresses could not be read.** No new unit and no new pattern cites any of them. 35 are Liquipedia pages, which older patterns and notes name. 10 are on web.archive.org, whose connections fail. 6 are news posts of Halo Waypoint and a rules page whose servers answer with an error (HTTP 500). 3 are Steam pages without a post. The rest are folders, start pages and addresses that no longer exist or refuse a program.
 - **Three PDF files** were compared by hand, because the tool cannot read a PDF: the Halo Wars manual, its tech tree chart and the manual of MechWarrior 5: Clans. Three short matches came up and are reworded.
-- **Known and left alone.** The new units and patterns were also compared with every page in the cache, cited or not. That gives some 55 matches of six or seven common words, such as "in the middle of a fight", against pages that those units do not use. The older batches have the same kind.
+- **Known and left alone.** The new units and patterns were also compared with every page in the cache, cited or not. That gives some 55 matches of six or seven common words, against pages that those units do not use. The older batches have the same kind.
 
 ## Pages that could not be used
 
