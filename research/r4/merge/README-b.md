@@ -15,7 +15,7 @@ The 36 units asked for eighteen new patterns. Nine are now in the registry and l
 | `earn-while-active` | Commander, Icarus |
 | `lose-match-on-death` | Commander |
 | `bond-with-partner` | Hunter |
-| `intercept-for-allies` | Shroud |
+| `intercept-for-allies` | Shroud, Gil-E |
 | `double-tap-jam` | Dire Wolf |
 
 - `counter-jamming` is a variant of the registered `jam-sensors`, which the Raven now links.

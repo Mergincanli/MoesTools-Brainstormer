@@ -15,7 +15,7 @@
       "availability": "open",
       "roles": {
         "primary": "assault",
-        "secondary": ["engineer", "anti-infantry"]
+        "secondary": ["anti-infantry", "anti-air"]
       },
       "tier": {
         "band": "t1",
@@ -53,7 +53,7 @@
       "armament": [
         {
           "name": "AIE-486H machine gun turrets",
-          "slot": "secondary",
+          "slot": "alternate",
           "mode": "deployed",
           "family": "machine-gun",
           "damage": "kinetic",
@@ -63,7 +63,8 @@
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
           "traits": ["anti-air"],
           "summary": "Three small turrets, one on the cab roof and one at each rear side, that pick targets on their own while the Elephant is deployed. They do extra damage to light foot soldiers and to aircraft, and little to heavy armour and buildings.",
-          "patterns": ["deploy-siege-mode"]
+          "patterns": ["deploy-siege-mode"],
+          "condition": "Only while deployed; on the move the Elephant has no weapon."
         },
         {
           "name": "Defense Turret (light autocannon)",
@@ -144,7 +145,7 @@
       ],
       "countered_by": [
         {
-          "ref": "role:anti-armour",
+          "ref": "damage:armour-piercing",
           "why": "Armour-piercing weapons do about three times normal damage to its heavy armour."
         },
         {
@@ -256,7 +257,7 @@
         },
         {
           "path": "armament/0/slot",
-          "note": "No weapon works in the base form, so there is no primary and the turrets are entered as secondary with the mode. The slot rule speaks of a mode adding a weapon beside a primary, and here there is none."
+          "note": "No weapon works in the base form, so there is no primary. The turrets are a weapon that the deploy mode brings to an unarmed form, entered as alternate with its condition."
         },
         {
           "path": "armament/0/range",
@@ -308,6 +309,10 @@
         {
           "path": "combos",
           "note": "Reasoned. Halopedia's James Cutter gameplay page (https://www.halopedia.org/James_Cutter/Gameplay, read, not cited) has it sent to the enemy base to harass with infantry; the data marks it as something a Cyclops can repair."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry and anti-air come from the machine guns at roles.secondary step 2, as the weapon the deploy mode brings: small arms with a bonus against light foot soldiers, and a larger bonus against aircraft in the damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml, read, not cited). Engineer also qualifies, through the barracks the Elephant becomes, and is cut by the two-role limit."
         }
       ],
       "review": {
@@ -578,7 +583,7 @@
         },
         {
           "path": "lineage",
-          "note": "Halo Wars 2 has a Cyclops too (https://www.halopedia.org/HRUNTING_Mark_III_(S)_Cyclops, read, not cited), but there it is a gun-armed anti-vehicle unit, so the jobs differ."
+          "note": "Halo Wars 2 has a Cyclops too (https://www.halopedia.org/HRUNTING_Mark_III_(S)_Cyclops, read, not cited). That page treats the two as counterparts, so the lineage stands, although the later one is a gun-armed anti-vehicle unit with another job."
         }
       ],
       "review": {
@@ -680,8 +685,9 @@
           "name": "Rage",
           "kind": "toggle",
           "source": "innate",
-          "summary": "His special attack turns him from a unit under orders into one the player steers by hand: the camera fixes on him, the player moves him and points him at one enemy after another, and he lunges at each. While it runs he moves twice as fast, hits about three times as hard and can reach aircraft, but he takes a quarter more damage. It has no cooldown; instead it costs a small sum to start and then drains the player's supplies for every second it runs, faster while he strikes, with an extra charge for each lunge. Three upgrades at the Temple change it: Defiant Rage gives him back some health for each kill, Spiteful Rage makes it cheaper to keep up, and Blinding Rage raises his damage again and, for as long as he rages, makes friendly military units in a wide circle around him, an allied player's UNSC troops included, do about a quarter more damage. In the data each upgrade also makes a raging Arbiter take more damage.",
-          "patterns": ["switch-weapon-mode", "overclock-self", "drain-team-funds"]
+          "summary": "His special attack turns him from a unit under orders into one the player steers by hand: the camera fixes on him, the player moves him and points him at one enemy after another, and he lunges at each. While it runs he moves twice as fast, hits about three times as hard and can reach aircraft, but he takes a quarter more damage. After use it has to recharge; it also costs a small sum to start and then drains the player's supplies for every second it runs, faster while he strikes, with an extra charge for each lunge. Three upgrades at the Temple change it: Defiant Rage gives him back some health for each kill, Spiteful Rage makes it cheaper to keep up, and Blinding Rage raises his damage again and, for as long as he rages, makes friendly military units in a wide circle around him, an allied player's UNSC troops included, do about a quarter more damage. In the data each upgrade also makes a raging Arbiter take more damage.",
+          "patterns": ["switch-weapon-mode", "overclock-self", "drain-team-funds"],
+          "cooldown": "medium"
         },
         {
           "name": "Fiendish Return",
@@ -727,8 +733,8 @@
       ],
       "weaknesses": [
         {
-          "ref": "pattern:overclock-self",
-          "why": "Rage eats the player's supplies every second, more with each blow and lunge, and he takes extra damage while it runs, more still with each Rage upgrade."
+          "ref": "pattern:drain-team-funds",
+          "why": "Rage eats the player's supplies every second, more with each blow and lunge, so it can only last as long as they do."
         },
         {
           "ref": "range:melee",
@@ -741,6 +747,10 @@
         {
           "ref": "speed:medium",
           "why": "On foot he is slower than every battle tank, so vehicles can back away from him unless he pays for Rage."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "While Rage runs he takes extra damage, more still with each Rage upgrade."
         }
       ],
       "countered_by": [
@@ -870,7 +880,7 @@
         },
         {
           "path": "abilities/0",
-          "note": "The doubled pace, the higher cost while striking, the charge for each lunge and the missing cooldown are read from powers.xml, power CovLeaderRage (Definitive Edition game data). Halopedia's Halo Wars Title Updates page records that Title Update 4 made him take a quarter more damage while raging, and the data has the same value, rising with each Rage upgrade. Halo Nation describes a separate fast run on two buttons, which the data does not show."
+          "note": "The doubled pace, the higher cost while striking and the charge for each lunge are read from powers.xml, power CovLeaderRage (Definitive Edition game data). Halopedia's Halo Wars Title Updates page records that Title Update 4 made him take a quarter more damage while raging, and the data has the same value, rising with each Rage upgrade. Halo Nation describes a separate fast run on two buttons, which the data does not show."
         },
         {
           "path": "abilities/0",
@@ -903,6 +913,14 @@
         {
           "path": "armour/class",
           "note": "Step 1 of the armour-class steps makes him light through the registry's armour map, although the game data gives him more health than a Scorpion, the game's heavy battle tank. The class understates how much punishment he takes."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The band rests on the recovery time of the entry CovLeaderRage in abilities.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml, read, not cited), the same figure as the Prophet of Regret's CovLeaderGlassing. The manual says special attacks must charge up again; no page read times Rage itself, or says whether the wait starts when it is switched on or when it ends."
+        },
+        {
+          "path": "weaknesses/4",
+          "note": "Rests on Halopedia's Halo Wars Title Updates page and on powers.xml, both named at abilities/0."
         }
       ],
       "fit_notes": [
@@ -952,7 +970,7 @@
       "availability": "unique",
       "roles": {
         "primary": "assault",
-        "secondary": ["disabler", "area-denial"]
+        "secondary": ["disabler", "anti-infantry"]
       },
       "tier": {
         "band": "t2",
@@ -1026,8 +1044,9 @@
           "name": "Vortex",
           "kind": "toggle",
           "source": "innate",
-          "summary": "He raises a spinning ball of force that the player steers a good way out from him. It tears at whatever is near with bolts and flying wreckage, draws units up into itself, and it is his only way to hurt aircraft. The longer it runs and the more it holds, the more damage it stores; when the player cancels it, it blows up and hurls its catch outward. It has no cooldown but costs a small sum to start and then drains the player's supplies every second, about twice as fast as an attacking Arbiter's Rage. Three upgrades at the Temple, Tsunami, Hurricane and Singularity, let it hold more units, reach wider and hit harder.",
-          "patterns": ["leave-hazard-zone", "pull-target", "drain-team-funds"]
+          "summary": "He raises a spinning ball of force that the player steers a good way out from him. It tears at whatever is near with bolts and flying wreckage, draws units up into itself, and it is his only way to hurt aircraft. The longer it runs and the more it holds, the more damage it stores; when the player cancels it, it blows up and hurls its catch outward. After use it has to recharge; it also costs a small sum to start and then drains the player's supplies every second, about twice as fast as an attacking Arbiter's Rage. Three upgrades at the Temple, Tsunami, Hurricane and Singularity, let it hold more units, reach wider and hit harder.",
+          "patterns": ["leave-hazard-zone", "pull-target", "drain-team-funds"],
+          "cooldown": "medium"
         },
         {
           "name": "Birthright",
@@ -1073,7 +1092,7 @@
       ],
       "weaknesses": [
         {
-          "ref": "pattern:leave-hazard-zone",
+          "ref": "pattern:drain-team-funds",
           "why": "Vortex burns the player's supplies very fast, so it can run only for short spells."
         },
         {
@@ -1214,7 +1233,7 @@
         },
         {
           "path": "abilities/0",
-          "note": "That the player steers the vortex, its reach, the stored damage, how many units it holds, the throw at the end, its running cost and the missing cooldown come from powers.xml, power CovLeaderWave, and the bolts and debris from the pow_proj_wave tactics files (Definitive Edition game data). The pages say it is ended by cancelling it, and none read says that a key is held or that moving or an enemy breaks it off, so it is coded as a toggle and not a channel."
+          "note": "That the player steers the vortex, its reach, the stored damage, how many units it holds, the throw at the end and its running cost come from powers.xml, power CovLeaderWave, and the bolts and debris from the pow_proj_wave tactics files (Definitive Edition game data). The pages say it is ended by cancelling it, and none read says that a key is held or that moving or an enemy breaks it off, so it is coded as a toggle and not a channel."
         },
         {
           "path": "abilities/0/patterns",
@@ -1230,7 +1249,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Disabler rests on Vortex, which holds units in the air, and on the stun of his upgrades; area denial rests on Vortex as a damage field that hurts whatever is near. The field moves and lasts only while it is paid for, so area denial is the weaker of the two."
+          "note": "Disabler rests on Vortex, which holds units in the air, and on the stun of his upgrades. Anti-infantry comes from the last upgrade, Destiny (roles.secondary step 5), which stuns everything around the blow and kills the soldiers it stuns. Area denial is left out: Vortex is a ball the player steers through the air, and nothing stays on the ground once it moves on or ends."
         },
         {
           "path": "mobility/speed",
@@ -1255,12 +1274,16 @@
         {
           "path": "armour/class",
           "note": "Step 1 of the armour-class steps makes him light through the registry's armour map, although the game data gives him far more health than a Scorpion, the game's heavy battle tank. The class understates how much punishment he takes."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The band rests on the recovery time of the entry CovLeaderWave in abilities.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml, read, not cited), the same figure as the Prophet of Regret's CovLeaderGlassing. The manual says special attacks must charge up again; no page read times Vortex itself, or says whether the wait starts when it is switched on or when it ends."
         }
       ],
       "fit_notes": [
         {
           "path": "roles",
-          "used": "assault, disabler, area-denial",
+          "used": "assault, disabler, anti-infantry",
           "wanted": "anti-armour",
           "note": "The in-game text says his hammer destroys heavy vehicles, so anti-armour fits his job, but its requires needs armour-piercing, energy, electric or EMP damage or an infesting weapon, and a hammer's damage is melee."
         },
@@ -1360,7 +1383,7 @@
       "abilities": [
         {
           "name": "Cleansing",
-          "kind": "channel",
+          "kind": "toggle",
           "source": "innate",
           "cooldown": "medium",
           "patterns": ["steer-orbital-beam", "drain-team-funds"],
@@ -1395,7 +1418,7 @@
       },
       "strengths": [
         {
-          "ref": "sight:medium",
+          "ref": "pattern:steer-orbital-beam",
           "why": "Cleansing reaches every spot he can see and burns everything under the beam, on the ground or in the air, without the Prophet moving or needing to line up a shot."
         },
         {
@@ -1417,8 +1440,8 @@
       ],
       "weaknesses": [
         {
-          "ref": "cost:medium",
-          "why": "Buying him back is the small bill: Cleansing burns the player's supplies every second it runs, and his six upgrades cost far more than he does, so a long beam starves the army."
+          "ref": "pattern:drain-team-funds",
+          "why": "Cleansing burns the player's supplies every second it runs; kept up for a short while it already eats as much as buying him back, so a long beam starves the army."
         },
         {
           "ref": "availability:unique",
@@ -1476,7 +1499,7 @@
         }
       ],
       "memorable": "An old prophet on a floating throne who steers a warship's beam across the battlefield by hand, burning friend and foe alike while his treasury drains away.",
-      "as_player": "You float over the field on a shielded throne, outranging infantry with plasma bolts. Your special calls a beam from orbit and you steer it with the cursor anywhere you can see: it burns your own team too and drains the team's money every second, so aim at what cannot move and let go early. Later upgrades bring heavier guns, two guardian drones and at last flight, which opens you to anti-air.",
+      "as_player": "You float over the field on a shielded throne, outranging infantry with plasma bolts. Your special calls a beam from orbit and you steer it with the cursor anywhere you can see: it burns your own team too and drains the team's money every second, so aim at what cannot move and end it early. Later upgrades bring heavier guns, two guardian drones and at last flight, which opens you to anti-air.",
       "sources": [
         {
           "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
@@ -1611,7 +1634,7 @@
         },
         {
           "path": "abilities/0/kind",
-          "note": "Channel because the power runs only while the player keeps steering it and paying, and it ends when it is cut off. The sources say the beam is started with one press and then moved with the stick; none says how the player ends it."
+          "note": "Toggle, as on Rage and Vortex: one press starts the beam, the player then steers it with the stick, and it drains supplies until it is ended or cut off. No page read says that a key is held, that moving breaks it off, or how the player ends it."
         },
         {
           "path": "abilities/0/summary",
@@ -2051,7 +2074,7 @@
       },
       "body": {
         "plan": "rotorcraft",
-        "size": "medium",
+        "size": "large",
         "notes": "A small one-seat anti-gravity flyer that hovers, with its guns fixed to fire forward."
       },
       "armour": {
@@ -2255,7 +2278,7 @@
         },
         {
           "path": "body/size",
-          "note": "No size example names a small one-seat flyer. Medium is coded by its footprint in objects.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml), about half a main tank's; large would follow if it were counted as an attack aircraft like a helicopter or jet."
+          "note": "No size example names a Covenant flier. Large is coded because the attack helicopter and jet examples cover a one-seat attack flyer, as for the Vampire. Its footprint in objects.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml) is about half a main tank's, so it would be medium if it were measured or read as a light scout helicopter."
         },
         {
           "path": "armament/0/summary",

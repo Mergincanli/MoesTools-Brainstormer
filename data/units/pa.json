@@ -196,7 +196,7 @@
       ],
       "weaknesses": [
         {
-          "ref": "availability:unique",
+          "ref": "pattern:lose-match-on-death",
           "why": "There is only one and it cannot be rebuilt: in the default mode losing it loses the match, so every fight risks everything."
         },
         {
@@ -218,7 +218,7 @@
           "why": "Massed air strikes are the known way to snipe it: the July 2026 post calls its anti-air missile rather weak against basic aircraft and speaks of air strikes meant to kill commanders, and says the Wyrm bomber had been used for little besides that and hunting anti-nuke sites."
         },
         {
-          "ref": "weapon:explosives",
+          "ref": "pattern:self-destruct",
           "why": "Suicide bots run at several times its speed and burst on contact, so it can neither outrun nor dodge them; the April 2024 post rates the Boom as great at sniping commanders."
         },
         {
@@ -819,7 +819,15 @@
         "basis": "proposal",
         "notes": "A robot with no crew in the game."
       },
-      "abilities": [],
+      "abilities": [
+        {
+          "name": "Anti-missile beam",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "A second beam fires by itself at enemy tactical missiles that come within its own reach, those headed for nearby teammates too, then needs a few seconds before it can fire again.",
+          "patterns": ["intercept-for-allies"]
+        }
+      ],
       "on_death": {
         "outcomes": ["wreck"],
         "basis": "in-game",
@@ -916,7 +924,8 @@
             "armament",
             "roles",
             "strengths",
-            "counters"
+            "counters",
+            "abilities/0"
           ],
           "note": "The italic line under the name copies the in-game description. The page lists both weapons with their target layers and the missiles the beam shoots down.",
           "version": "TITANS, live page read in December 2026"
@@ -926,7 +935,7 @@
           "title": "bot_sniper_beam_tool_weapon blueprint, PA Lobby",
           "kind": "database",
           "accessed": "2026-12-23",
-          "supports": ["armour/models", "counters"],
+          "supports": ["armour/models", "counters", "abilities/0"],
           "note": "The beam fires only at the listed tactical missiles, on its own."
         },
         {
@@ -988,14 +997,10 @@
         {
           "path": "combos",
           "note": "Both pairings are reasoned from its frailty and long sight."
-        }
-      ],
-      "fit_notes": [
+        },
         {
-          "path": "armour/models/0",
-          "used": "interceptor",
-          "wanted": "anti-missile cover for allies",
-          "note": "The beam also downs tactical missiles aimed at teammates within its reach, which the model does not say."
+          "path": "abilities/0",
+          "note": "That the beam also saves teammates is read from its automatic anti-missile task and its reach in the game file; no page says it in words."
         }
       ],
       "review": {
@@ -1652,7 +1657,7 @@
           "why": "One bolt hurts up to three fliers that are close together, and the developers expect a swarm of them to be very good at keeping the enemy out of a stretch of sky."
         },
         {
-          "ref": "mobility:rotor",
+          "ref": "pattern:earn-while-active",
           "why": "Its energy plant flies with it, so it feeds its side's income all the time it is alive, on the move too, while also guarding the air."
         },
         {
@@ -2162,7 +2167,7 @@
       "counters": [
         {
           "ref": "target:structure",
-          "why": "A player guide recommends it against buildings, which cannot move away from the beam."
+          "why": "A player guide recommends it against buildings, which cannot move away from the beam. Turrets that shoot back are another matter (see countered by)."
         },
         {
           "ref": "speed:<=slow",
@@ -2436,8 +2441,8 @@
           "why": "A player guide says its reach, guns and health let it hold up against basic base defences."
         },
         {
-          "ref": "cost:very-low",
-          "why": "The same guide says it holds up against a force of first-tier units, which on land are all very cheap."
+          "ref": "tier:t1",
+          "why": "The same guide says it holds up against a force of first-tier units."
         }
       ],
       "combos": [
@@ -2518,7 +2523,7 @@
         },
         {
           "path": "armour/class",
-          "note": "Heavy by health; light would follow if the class description's mention of boats were taken to cover a hover warship."
+          "note": "Heavy by health; light would follow if the class description's mention of boats were taken to cover a hover warship. PA Lobby's Unit Types box lists it as both Hover and Naval."
         },
         {
           "path": "combos",
