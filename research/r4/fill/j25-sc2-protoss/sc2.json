@@ -1,0 +1,704 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.protoss.tempest",
+      "game": "sc2",
+      "introduced_in": "sc2-heart-of-the-swarm",
+      "faction": "protoss",
+      "name": "Tempest",
+      "flavour_affinity": ["allied"],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-air"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Fleet Beacon",
+        "basis": "Built at the Stargate, and only once a Fleet Beacon stands. The registry puts that building at t3."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 775,
+        "basis": "Minerals plus three times gas from the versus price lines of the wiki's unit box. That is about one and a half times the Siege Tank anchor, inside the high band. The Tectonic Destabilizers research and Forge or Cybernetics Core levels are paid apart and left out."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1.0,
+        "notes": "Exactly as fast as the Marine on foot and the Siege Tank. Among fliers it is quicker than the Carrier, the Battlecruiser and the Brood Lord but slower than fighters such as the Viking or Corruptor. Patch 5.0.12 let it get up to speed much faster than before. It hovers and can stop and hold, so strafe stays the default handling."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "huge",
+        "notes": "A Protoss capital ship with large thrusters and a claw-shaped bow that holds the weapon, with no wings or rotors, so rotorcraft (a VTOL airframe) is only the nearest plan. It is Massive, the game's highest size class."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["regen-shield", "damage-reduction"],
+        "notes": "Check A of the armour-class order decided: huge and t3 (its attributes alone, Armored, Mechanical and Massive, would give heavy at step 2). Shields lie over the hull and refill after a short spell without damage. The hull's flat armour takes about a third off each hit of a stock Marine's rifle. Protoss air armour and shield levels, bought for the whole side, add to both."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "It sees about a third further than the Marine, still inside medium, and less far than its air weapon reaches. It is not a detector."
+      },
+      "armament": [
+        {
+          "name": "Kinetic Overload and Resonance Coil",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "summary": "One attack order drives two guns fed by the same energy core, each throwing a slow charged ball at a single target after a long wait between shots. Against fliers, Kinetic Overload reaches over two and a half times as far as the Marine's rifle, a little past what the ship itself sees, and hits Massive targets much harder. Against the ground, Resonance Coil reaches twice the Marine's rifle, within its own sight. The Tectonic Destabilizers research at the Fleet Beacon gives the ground shot a large extra bite against buildings, lifted-off ones included (patch 5.0.13); it changes numbers and the shot's colour only."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The fiction gives it a pilot in a shielded cockpit, and there are no player seats in the source. The two guns are picked by target type rather than aimed apart, so the proposal is solo. No passengers."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No page read shows anything special when a Tempest is destroyed in multiplayer; the default for a crewed machine applies."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "No other flier shoots at aircraft from as far, and the air shot even passes its own view, so big ships can be hit before they can answer."
+        },
+        {
+          "ref": "weapon-trait:anti-air",
+          "why": "Hits Massive fliers much harder: two Tempests can quickly take apart a Battlecruiser or a Carrier while staying out of its reach."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "A big hull with shields that come back and plating that trims light hits, so light harassment does it little lasting harm."
+        },
+        {
+          "ref": "immune:pull-target",
+          "why": "Being Massive, it cannot be lifted by the Phoenix's Graviton Beam, though the Viper's Abduct still works on it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:plasma",
+          "why": "One slow shot at a time and little damage for its price, with no blast, so crowds of cheaper enemies wear it down."
+        },
+        {
+          "ref": "size:huge",
+          "why": "A large Massive and Armored target that is sluggish next to fighters; once enemies close the gap and focus it, it dies."
+        },
+        {
+          "ref": "sight:medium",
+          "why": "Its air shot reaches further than it can see, so without someone spotting ahead part of that reach is wasted."
+        },
+        {
+          "ref": "cost:high",
+          "why": "A dear ship behind late tech that does modest damage, so each one lost is a real setback."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Massed Vikings and Corruptors rush it in the air, and a Thor switched to its single-target cannons punishes Massive fliers."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Void Rays do extra damage to its Armored hull, far more with their beam aligned."
+        },
+        {
+          "ref": "pattern:pull-target",
+          "why": "A Viper's Abduct drags it out of its distant firing spot and into waiting anti-air."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "The Raven's Interference Matrix shuts its guns down for a time."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "size:huge",
+          "why": "Its reach and extra damage pick off Massive fliers such as Battlecruisers, Carriers and Brood Lords, often with no reply."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It softens base defences, such as a row of Spore Crawlers, from beyond their reach before an army moves in."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:assault",
+          "why": "A sturdy ground army in front keeps enemies off it while it fires from behind, and its reach forces the other side to come forward into that army."
+        },
+        {
+          "ref": "role:scout",
+          "why": "A spotter shows it targets past its own view, so the full length of the air shot counts."
+        }
+      ],
+      "memorable": "A slow capital ship that shoots other giants from further off than it can see for itself.",
+      "as_player": "You hang far behind your team and send single heavy bolts at big fliers, or at buildings and troops a little closer in. Ask teammates to spot for you, pick each shot with care, and leave early: whatever reaches you will not miss so large a ship.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Tempest",
+          "title": "Tempest, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void versus values; checked against the 5.0.15 to 5.0.17 patch notes",
+          "note": "UnitBox: versus price, Fleet Beacon requirement, speed, sight, shields, health, armour, attributes and the two weapon rows with their targets and reach. Armament section: the slow-moving projectile, fire past the ship's sensors, spotters and fighting behind ground troops. Versus section: Massive bonus, what it is vulnerable to and the Tectonic Destabilizers box.",
+          "supports": [
+            "introduced_in",
+            "class",
+            "nature",
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "crew/notes",
+            "strengths/0",
+            "strengths/1",
+            "strengths/2",
+            "weaknesses",
+            "countered_by/0",
+            "countered_by/1",
+            "counters",
+            "combos",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Massive",
+          "title": "Massive, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Lists the Tempest as Massive, calls Massive the highest size class, and names the spells that cannot affect such units, Graviton Beam among them.",
+          "supports": ["body/size", "strengths/3"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24162754/starcraft-ii-5-0-14-patch-notes",
+          "title": "StarCraft II 5.0.14 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "Patch 5.0.14",
+          "note": "Tempest lines: supply cost lowered and the reach against air shortened by one.",
+          "supports": ["armament/0"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Void_ray",
+          "title": "Void ray, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Versus boxes: extra damage against Armored targets, larger with Prismatic Alignment.",
+          "supports": ["countered_by/1"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Raven",
+          "title": "Raven, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Interference Matrix box: switches off one machine or psionic target for a while, weapons and abilities alike.",
+          "supports": ["countered_by/3"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The build-menu description could not be read: Liquipedia was not requested, and the registry note reports no saved line for this unit. The skin-collection text for its default look, copied on the wiki's Skins page (https://starcraft.fandom.com/wiki/Skins), read, not cited, praises the ship's might and names no role. The wiki's role box calls it a siege artillery warship (wiki wording). The shot is not lobbed or dropped and is no missile, so siege's coding rule fails, and with no bonus that names a role target step 5 gives assault. It plays as long-range artillery, not as a brawler."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-air rests on the wiki's Versus text, which speaks of its long-ranged weapons for anti-air and anti-ground (read as a label), and on the Kinetic Overload row, marked for Air only. The Massive bonus by itself names no role."
+        },
+        {
+          "path": "armament/0",
+          "note": "Family plasma is judged from the wiki's account of a launched ball of charged particles. Artillery was weighed because it can fire past its own sight, but no source calls the gun artillery and that family cannot reach fliers. The two guns share one entry as one family on one attack order."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off-screen follows from the air shot: long by reach and past the ship's sight, with the wiki saying spotters are sometimes needed. The ground shot alone would be long."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "Projectile rests on background text from the field manual, quoted on the wiki page, that the ball is slow-moving. No page gives a shot speed."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Proposal. The wiki places the weapon in the claw-shaped bow and names no turret, so body aim."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The comparisons rest on the versus speed lines of the wiki pages for the Siege Tank, Carrier (https://starcraft.fandom.com/wiki/Carrier_(StarCraft_II)), Battlecruiser (https://starcraft.fandom.com/wiki/Battlecruiser_(StarCraft_II)), Viking (https://starcraft.fandom.com/wiki/Viking), Corruptor (https://starcraft.fandom.com/wiki/Corruptor) and Brood Lord (https://starcraft.fandom.com/wiki/Brood_lord), read, not cited. The faster acceleration is from Blizzard's 5.0.12 notes (https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes), read, not cited."
+        },
+        {
+          "path": "armament/0",
+          "note": "That the building bonus also reaches flying buildings is from Blizzard's 5.0.13 notes (https://news.blizzard.com/en-us/article/24078322/starcraft-ii-5-0-13-patch-notes), read, not cited."
+        },
+        {
+          "path": "abilities",
+          "note": "Left empty on purpose. The wiki page also shows Disintegration, which belongs to the campaign and the co-op missions, and tells of Disruption Blast, a stun that patch 3.7 brought and the next balance update took away. Neither is a button of the present multiplayer unit."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "The wiki page calls its attack single-target only in the campaign section; the versus weapon rows name no splash."
+        },
+        {
+          "path": "body/size",
+          "note": "Huge follows the registry note on Massive units; its collision circle alone, against the Siege Tank's on its wiki page (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II), read, not cited), would give large. Blizzard's 5.0.12 notes (https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes), read, not cited, made the ship a tenth smaller, which leaves that reading as it is."
+        },
+        {
+          "path": "armour/class",
+          "note": "Super-heavy follows only from the huge size through check A; if the size were large, the registry note gives heavy."
+        },
+        {
+          "path": "strengths/0",
+          "note": "That no other flier outranges it against aircraft is from the wiki's Ranged page (https://starcraft.fandom.com/wiki/Ranged, read, not cited), whose list still shows the reach from before patch 5.0.14 and puts the Tempest at the top of the fliers. The Carrier's fighters stand just below it there and would now pass it, if the distance they chase counted; the Carrier launches them from much closer."
+        },
+        {
+          "path": "weaknesses/1",
+          "note": "That it is sluggish next to fighters is our comparison of the speed lines; the wiki only says it can be brought down by focused fire once an enemy gets close."
+        },
+        {
+          "path": "countered_by",
+          "note": "Vikings, Corruptors, Void Rays and Thors are the wiki's own list of threats. The Abduct entry is reasoned from the box on the Viper page (https://starcraft.fandom.com/wiki/Viper, read, not cited), which pulls any non-heroic unit; the Interference Matrix entry is reasoned, since the Tempest is mechanical. That the Thor must switch to a single-target cannon for this is from the Thor page (https://starcraft.fandom.com/wiki/Thor), read, not cited."
+        },
+        {
+          "path": "counters/0",
+          "note": "The link also covers Massive ground units, against which the reason does not hold: the bonus is on the air gun only. It is kept because only Massive fliers take it and no link means Massive flier."
+        },
+        {
+          "path": "counters/1",
+          "note": "The wiki's Versus text names massed Spore Crawlers and its armament text defensive emplacements; that the reach passes theirs is our reading of the reach lines."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned from the wiki's remark that Tempests sometimes need spotters for far targets; no page names a partner unit for it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a25",
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:rotorcraft allowed.sizes huge",
+          "note": "A hovering capital ship far bigger than the game's only tank; no helicopter-sized airframe."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "note": "The game's fliers hover, yet only weapons marked for Air reach them, so they do not behave as low fliers that most direct-fire weapons can hit."
+        },
+        {
+          "path": "body/plan",
+          "used": "rotorcraft",
+          "wanted": "a body plan for a hovering capital warship",
+          "note": "A long starship hull with thrusters is neither a helicopter or VTOL airframe, an airship envelope nor a disc."
+        },
+        {
+          "path": "roles",
+          "used": "assault, anti-air",
+          "wanted": "siege",
+          "note": "It bombards from very far behind the front, which is artillery in play, but siege's coding rule wants a lobbed shot, bombs, a deploy gun or a structure-hunting missile, and its aimed energy ball is none of these."
+        }
+      ]
+    },
+    {
+      "id": "sc2.protoss.carrier",
+      "game": "sc2",
+      "faction": "protoss",
+      "name": "Carrier",
+      "flavour_affinity": ["allied"],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Fleet Beacon",
+        "basis": "Built at the Stargate, and only once a Fleet Beacon stands. The registry puts that building at t3."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1100,
+        "basis": "Minerals plus three times gas from the versus price lines of the wiki's unit box, just over twice the Siege Tank anchor, so very high. The price includes the first four Interceptors; replacements and the other four are paid for one by one later and left out."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "speed": "slow",
+        "speed_raw": 0.83,
+        "notes": "A little slower than the Marine and the Siege Tank and among the slowest fliers: it keeps pace with the Battlecruiser and is clearly slower than the Tempest. It also gathers speed very slowly. It hovers and can stop and hold, so strafe stays the default handling."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "huge",
+        "notes": "A great Protoss capital ship that carries its fighters inside, with no wings or rotors, so rotorcraft (a VTOL airframe) is only the nearest plan. It is Massive, the game's highest size class."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["regen-shield", "damage-reduction"],
+        "notes": "Check A of the armour-class order decided: huge and t3 (its attributes alone, Armored, Mechanical and Massive, would give heavy at step 2). Shields lie over the hull and refill after a short spell without damage. The hull's flat armour takes about a third off each hit of a stock Marine's rifle. Protoss air armour and shield levels, bought for the whole side, add to both."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "It sees about a third further than the Marine, still inside medium. It is not a detector."
+      },
+      "armament": [
+        {
+          "name": "Interceptors",
+          "slot": "primary",
+          "family": "drone-launcher",
+          "damage": "explosive",
+          "mount": "auto-target",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "summary": "The Carrier has no gun of its own. It releases small uncrewed fighters, the Interceptors, one after another at a target somewhat over one and a half times as far off as the Marine's rifle reaches; they swarm it and can go on chasing it well beyond that. Each Interceptor fires pairs of light plasma shots at ground or air, moves very fast, and is a Light machine with a small hull and shield that the enemy can shoot down. The Carrier comes with four and holds up to eight, and all of them are destroyed with it. Since patch 5.0.11 enemies that choose their own targets shoot at other units before the Interceptors. Protoss air weapon levels raise their damage."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The fiction puts a commander on its bridge and engineers in the plant that makes its fighters, which changes nothing here. No player seats in the source. The Interceptors fly and pick their shots themselves, so there is one job and the proposal is solo. No passengers."
+      },
+      "abilities": [
+        {
+          "name": "Build Interceptor",
+          "kind": "active",
+          "summary": "Makes a new Interceptor inside the Carrier to replace a lost one or to fill it up to eight. It is set to autocast from the start. Each one draws a few minerals from the player's stock and takes a while to make, long enough to matter in a fight. The bought-add-on variant of launch-drones: a lost fighter is simply bought again.",
+          "patterns": ["launch-drones"],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No page read shows anything special when a Carrier is destroyed in multiplayer beyond its Interceptors going with it; the default for a crewed machine applies."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:drone-launcher",
+          "why": "Fights through a swarm of small fighters that keep attacking while the ship itself hangs back out of the thick of it."
+        },
+        {
+          "ref": "range:long",
+          "why": "Sends its fighters out from further than most soldiers can shoot, and they follow a fleeing target further still."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "A very tough Massive ship with shields that return and plated hull; it can live through a nuclear strike."
+        },
+        {
+          "ref": "weapon-trait:anti-air",
+          "why": "The same fighters strike aircraft and ground troops, so one ship answers both."
+        },
+        {
+          "ref": "immune:pull-target",
+          "why": "Being Massive, it cannot be lifted by the Phoenix's Graviton Beam, though the Viper's Abduct still works on it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:drone-launcher",
+          "why": "Its whole attack can be shot away: with the fighters down it is nearly toothless until new ones are paid for and built, and thick plating trims their small hits."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "It crawls and starts sluggishly, so once caught it cannot get away."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "One of the dearest Protoss ships even before the running bill for fighters, and it waits on late tech."
+        },
+        {
+          "ref": "size:huge",
+          "why": "A large Massive and Armored target that weapons with a bonus against either hit much harder."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Massed Corruptors, Vikings and Tempests are built to bring down big fliers, and a Thor's single-target cannons reach it too."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Void Rays do extra damage to its Armored hull, far more with their beam aligned."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Its fighters are small, Light and crowd round one target, so area damage that reaches fliers, such as the Thor's Javelin missiles, hurts several at once."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "The Raven's Interference Matrix stops the Carrier attacking and sends its fighters back inside."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "The Infestor's Neural Parasite can take it over for a while, fighters and all."
+        },
+        {
+          "ref": "pattern:pull-target",
+          "why": "A Viper's Abduct drags it away from its own army into waiting fire."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:<=light",
+          "why": "Its stream of fighters wears down lighter units on the ground and in the air, Marines, Mutalisks and Phoenixes among them."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Its fighters take apart base defences while the tough ship stands off, a good way to break into a fortified base."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:cloak",
+          "why": "A Mothership's cloaking field hides the slow ships for a time while their fighters work."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Void Rays flying alongside burn down armoured targets that small hits struggle with."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Phoenixes sometimes come along to take on enemy fighters."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "An Observer finds cloaked attackers that would otherwise hit the fleet unseen."
+        }
+      ],
+      "memorable": "A warship with no gun of its own, whose little fighters pour out, bite, get swatted and are bought again.",
+      "as_player": "You steer a huge, slow hull and point your swarm at targets from a distance while it does the biting. Watch your fighter count, pay to refill it, and pull back before air hunters or splash strip you bare.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Carrier_(StarCraft_II)",
+          "title": "Carrier (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void versus values; checked against the 5.0.15 to 5.0.17 patch notes",
+          "note": "UnitBox: versus price, Fleet Beacon requirement, speed, acceleration, sight, shields, health, armour, attributes and the Interceptor weapon row. Overview: what it is strong and vulnerable against, the nuclear strike and the fighters dying with it. Versus box: Build Interceptor, the four stock and eight most, and the launch reach.",
+          "supports": [
+            "class",
+            "nature",
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "on_death/notes",
+            "strengths/0",
+            "strengths/1",
+            "strengths/2",
+            "strengths/3",
+            "weaknesses",
+            "countered_by/0",
+            "countered_by/1",
+            "counters/0",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Interceptor_(StarCraft_II)",
+          "title": "Interceptor (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void versus values",
+          "note": "UnitBox: price and build time of one Interceptor, speed, small shields and health, Light and Mechanical, plasma cannons against ground and air. Versus section: autocast by default, destroyed with the Carrier.",
+          "supports": ["armament/0", "abilities/0", "weaknesses/0", "countered_by/2"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes",
+          "title": "StarCraft II 5.0.11 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "Patch 5.0.11",
+          "note": "Carrier lines: attackers now pick other units before Interceptors, so armies can go for the Carriers themselves, Vikings and Corruptors named as such hunters.",
+          "supports": ["armament/0", "countered_by/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/4488312/game-guide-air-units",
+          "title": "Game Guide: Air Units, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era",
+          "note": "Capital Ships and Combos sections: tough capital ships used to break base defences, and Carriers flown with Void Rays, sometimes Phoenixes, a Mothership for cloak and an Observer. Used for matchups that still hold.",
+          "supports": ["counters/1", "combos"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Carrier",
+          "title": "Carrier, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The page on the Carrier across the series. Its Overview opens with a box marked as the craft's description, a copy of the official text that StarCraft II shows in its skin collection; it names no job. It also says that Interceptors are its only weapon in ship combat and tells of its commander, its bridge and the engineers aboard.",
+          "supports": ["roles/primary", "nature", "armament/0", "crew/notes"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The build-menu description could not be read (Liquipedia not requested); the registry note reports that the saved line calls it a capital ship, which names no role. The wiki's general Carrier page (https://starcraft.fandom.com/wiki/Carrier), cited, copies the text the game shows in its skin collection, which is not the build-menu line; it too speaks of capital ships and their fighters and names no role. The wiki's role box says the same (wiki wording). No bonus names a target, so step 5 gives assault."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-air was weighed: the fighters hit aircraft and the wiki lists fliers among the units it is strong against, but there is no bonus against air, no official strong-against text and no anti-air label."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "No damage map, and the drone launcher family allows no energy damage, so its explosive default stands, although the Interceptors fire plasma cannons and nothing they do is a blast."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Long is banded from the launch reach in the Build Interceptor box. The wiki's Ranged page (https://starcraft.fandom.com/wiki/Ranged, read, not cited) gives a second, longer figure in brackets, taken here as how far the fighters chase once out; it passes the ship's sight, so counting it as reach would make the band off-screen."
+        },
+        {
+          "path": "strengths/1",
+          "note": "That the fighters follow a target further than the launch reach, here and in the weapon summary, is our reading of the bracketed second figure on the wiki's Ranged page (https://starcraft.fandom.com/wiki/Ranged), read, not cited; the page does not explain the brackets."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The comparisons rest on the versus speed lines of the wiki pages for the Siege Tank, Battlecruiser (https://starcraft.fandom.com/wiki/Battlecruiser_(StarCraft_II)) and Tempest (https://starcraft.fandom.com/wiki/Tempest), read, not cited."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Proposal. Launched drones that act on their own are auto-target by the mount tie-break."
+        },
+        {
+          "path": "abilities",
+          "note": "The Interceptor page still describes a button that throws the fighters out for good to fight at a far spot. Patch 3.8.0 removed it, as the wiki's copy of the notes says (https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_3.8.0), read, not cited, and the Carrier page's Versus boxes no longer show it. The research for faster launches went too: Blizzard's 4.7.1 notes (https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes), read, not cited, took it from the Fleet Beacon.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0",
+          "note": "No cooldown is coded: the pages give the time one Interceptor takes to make, which is a build time and not named a cooldown, and the order is otherwise held back by minerals. Short would be the band if the build time counted."
+        },
+        {
+          "path": "body/size",
+          "note": "Huge follows the registry note on Massive units, through the Massive page (https://starcraft.fandom.com/wiki/Massive, read, not cited); its collision circle alone, against the Siege Tank's (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II), read, not cited), would give large."
+        },
+        {
+          "path": "armour/class",
+          "note": "Super-heavy follows only from the huge size through check A; if the size were large, the registry note gives heavy."
+        },
+        {
+          "path": "strengths/4",
+          "note": "What Massive units shrug off is from the Massive page (https://starcraft.fandom.com/wiki/Massive), read, not cited. Graviton Beam lifts ground units in any case, so it matters little for a flier."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "The Carrier page itself names Void Rays, plus massed Tempests, Vikings and Corruptors, as threats. The Thor's cannons come from the Thor page (https://starcraft.fandom.com/wiki/Thor, read, not cited)."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "That plating trims the fighters' hits is reasoned from their small damage per shot on the Interceptor page and the game's flat armour."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Reasoned: the Interceptor page shows small Light fliers, and the Thor page (https://starcraft.fandom.com/wiki/Thor, read, not cited) gives its Javelin missiles splash and extra damage against Light. No page read says outright that splash clears Interceptors."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "That the Interference Matrix sends the fighters home is from a Raven fix in the wiki's copy of the 5.0 series notes (https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_5.0.0); that it stops a machine from attacking is from the box on the Raven page (https://starcraft.fandom.com/wiki/Raven). Both read, not cited."
+        },
+        {
+          "path": "countered_by/4",
+          "note": "From fix notes about a Carrier's Interceptors under Neural Parasite, in Blizzard's 5.0.16 notes (https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes) and in the wiki's copy of the 5.0 series notes (https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_5.0.0); the Heroic page (https://starcraft.fandom.com/wiki/Heroic) shows that only heroic units are immune, and the Carrier is not one. All read, not cited."
+        },
+        {
+          "path": "countered_by/5",
+          "note": "Reasoned from the Abduct box on the Viper page (https://starcraft.fandom.com/wiki/Viper, read, not cited), which pulls any non-heroic unit."
+        },
+        {
+          "path": "counters",
+          "note": "The first entry rests on the Carrier page's list, which also names Liberators; no single link covers them, so they are left out. The second is the old guide's point about capital ships in general."
+        },
+        {
+          "path": "combos",
+          "note": "All four rest on Blizzard's guide from the Wings of Liberty era; the Mothership's field now lasts only a while, and no newer page read says how usual such fleets still are. The reasons are ours."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a25",
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:rotor allowed.speed-bands slow",
+          "note": "A heavy capital ship that hovers but flies slower than the basic rifle infantry runs."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:rotorcraft allowed.sizes huge",
+          "note": "A hovering warship far bigger than the game's only tank; no helicopter-sized airframe."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "note": "The game's fliers hover, yet only weapons marked for Air reach them, so they do not behave as low fliers that most direct-fire weapons can hit."
+        },
+        {
+          "path": "body/plan",
+          "used": "rotorcraft",
+          "wanted": "a body plan for a hovering capital warship",
+          "note": "A long starship hull with a hangar is neither a helicopter or VTOL airframe, an airship envelope nor a disc."
+        },
+        {
+          "path": "roles",
+          "used": "assault",
+          "note": "Assault is written as a short to medium range brawler; this is a long-reach capital ship that fights through drones, and no role names that job."
+        },
+        {
+          "path": "armament/0/damage",
+          "used": "explosive",
+          "wanted": "energy",
+          "note": "The drones fire plasma, but the drone launcher family allows only explosive, kinetic or EMP."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "used": "launch-drones",
+          "wanted": "a button that rebuilds the lost drones of the unit's own weapon",
+          "note": "launch-drones covers drones bought for a unit and bought again when lost, but it is about sending them out on a key. Here the launch is the plain attack, and the button only fills the stock."
+        }
+      ]
+    }
+  ]
+}

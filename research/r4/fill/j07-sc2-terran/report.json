@@ -1,0 +1,314 @@
+{
+  "label": "j07-sc2-terran",
+  "game": "sc2",
+  "file_written": "data/units/sc2.json (new file with the header; the two units are its only entries)",
+  "units": ["sc2.terran.medivac", "sc2.terran.banshee"],
+  "validator_result": "OK (exit 0). One ATYPICAL line on these units, recorded in the unit's atypical list: sc2.terran.banshee roles:raider requires speed:>=fast. The other sc2 lines are the expected warnings (pattern source_units out of date; planned unit links sc2.terran.marine and sc2.protoss.high-templar).",
+  "copy_check_result": "Exit 0 for all 8 cited URLs after rewording: the first run found 2 shared runs on the Banshee page and the second found 1 more; all were rewritten. No cited PDF. The local-path grep on the unit file found nothing.",
+  "hesitations": [
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "roles/primary",
+      "chosen": "support",
+      "alternatives": ["transport"],
+      "reason": "Step 1 gives nothing (in-game description unreadable). Step 2 says main button or main action: Heal is the main button, carrying may be the main action, and the rule does not say which wins. Universal load keys were not counted as a button. The wiki infobox lists transport-like jobs before medical evacuation."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "roles/secondary",
+      "chosen": "[transport]",
+      "alternatives": ["[]"],
+      "reason": "Passengers enter at step 5 of roles.secondary; scout, raider and assault fail their rules."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "armour/class",
+      "chosen": "medium",
+      "alternatives": ["light"],
+      "reason": "Step 2 (registry note: Armored, bigger than infantry) decides. The step 4 class descriptions would call helicopters and planes light."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": ["medium"],
+      "reason": "Sizes names transport helicopters as large; a light scout helicopter would be medium. No page gives the footprint."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "armour/models",
+      "chosen": "flat-pool",
+      "alternatives": ["damage-reduction"],
+      "reason": "One point of armour takes under a quarter of the Marine hit, so the coding rule keeps it out; the rule was clear."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "crew/passengers/seats",
+      "chosen": "8 (cargo slots)",
+      "alternatives": ["a lower body count of riders"],
+      "reason": "The registry note sets seats to the slot count; riders take 1 to 8 slots, which the field cannot show."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "abilities/0/kind",
+      "chosen": "active",
+      "alternatives": ["passive", "channel", "toggle"],
+      "reason": "It is an autocast cast on one target: a button with a hotkey, so active. No kind term describes autocast."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "abilities/1/cooldown",
+      "chosen": "short",
+      "alternatives": ["medium"],
+      "reason": "The box figure sits just under the short/medium edge and does not state its game speed; taken as Faster."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "abilities/2",
+      "chosen": "name Passenger seats, passive innate, Load Nearby described in its summary",
+      "alternatives": ["a separate load/unload ability"],
+      "reason": "Universal keys stay off; the reverted Load Nearby is not an ability at 5.0.17."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "weaknesses/0/ref",
+      "chosen": "class:aircraft",
+      "alternatives": ["pattern:carry-passengers", "armour-class:medium"],
+      "reason": "Matchups rule 5: a unit with no weapon hangs the lack on the part it carries or else its class. class:aircraft is a loose reading (it describes the unit as a flier)."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "countered_by/1/ref",
+      "chosen": "unit:sc2.protoss.high-templar",
+      "alternatives": ["damage:psionic", "leave it out"],
+      "reason": "Feedback is an ability, and the damage: link kind describes weapons. Used a standalone unit link (Matchups rule 3). Reasoned, since the High templar page does not name the Medivac. Ghost EMP (energy drain) was left out to keep the list short."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "counters/0",
+      "chosen": "delivery:projectile (quick pickup dodges Stalker shots)",
+      "alternatives": ["empty list"],
+      "reason": "Matchups rule 5 allows what it foils by itself; the source is a 2009 pre-release battle report cited by the wiki, and the Stalker weapon delivery is not coded yet."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "combos/2/ref",
+      "chosen": "class:walker",
+      "alternatives": ["class:vehicle"],
+      "reason": "Assumes the Thor will be coded as a walker."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "sources/2/kind",
+      "chosen": "guide",
+      "alternatives": ["official"],
+      "reason": "The registry note sets kind guide for the Blizzard 2012 guide."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "confidence",
+      "chosen": "medium",
+      "alternatives": ["high"],
+      "reason": "Only the wiki has a page about the unit; the Blizzard guide pages mention it but are not its own page or a unit-list entry."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "on_death/outcomes",
+      "chosen": "bail-out (proposal)",
+      "alternatives": ["respawn"],
+      "reason": "Decision 3C for a crewed machine that is not infantry; the lore gives 1 to 2 pilots. Rider fate not written (registry note)."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "flavour_affinity",
+      "chosen": "[] (empty)",
+      "alternatives": ["[\"allied\"]"],
+      "reason": "Allied favours support but nothing else matches, so it scores 1, not 2."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "roles/primary",
+      "chosen": "assault",
+      "alternatives": ["raider", "anti-armour"],
+      "reason": "Rule was clear, source was not: no readable official line, no weapon bonus, stock speed 1.22 is medium, so step 5 gives assault. It plays as a raider, and the wiki says strong against heavy armour (wiki words, so step 4 does not fire). A description line naming a role would overturn this."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "roles/secondary",
+      "chosen": "[raider]",
+      "alternatives": ["[]", "[raider, scout]"],
+      "reason": "Raider meets its speed requirement only through the Hyperflight Rotors research (step 5, upgrades); a number-only upgrade is otherwise kept in notes, so it is unclear whether it can carry a role. Scout via the cloak meets the requires (stealth pattern) but the description (finds and marks) does not fit."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "armament/0/family",
+      "chosen": "rockets",
+      "alternatives": ["guided-missiles"],
+      "reason": "The weapon page calls it a kind of stinger missile and the lore speaks of poor guidance, but no page says it steers or homes."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "armament/0/damage",
+      "chosen": "explosive",
+      "alternatives": ["armour-piercing"],
+      "reason": "The weapon page calls the warhead high explosive and also says it is made to get through the heaviest plating (lore). The armour-piercing exception names anti-tank or anti-armour, built to kill vehicles, or a bonus; whether the plating sentence counts is a judgement. No splash in versus either."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "armament/0/mount",
+      "chosen": "free-aim",
+      "alternatives": ["body-aim"],
+      "reason": "No page says how the launchers are mounted, so the family default; the model art suggests fixed pods, which would be body-aim."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "armament/0/range",
+      "chosen": "medium",
+      "alternatives": [],
+      "reason": "The unit box has no plain versus range: the only figure is on a line marked for a co-op commander. Figure and family default agree."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "cost_band/band",
+      "chosen": "low",
+      "alternatives": ["medium"],
+      "reason": "The rule was clear; the price sits just under the medium threshold."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": ["medium"],
+      "reason": "Sizes names attack helicopters and jets as large; no page gives the footprint."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "abilities/0/kind",
+      "chosen": "toggle",
+      "alternatives": ["active"],
+      "reason": "Separate cloak and decloak keys that undo each other, one entry."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "abilities",
+      "chosen": "Cloaking Field only; Hyperflight Rotors in mobility.notes",
+      "alternatives": ["a passive upgrade entry for the rotors"],
+      "reason": "Research that only changes numbers goes in notes (Paired entries)."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "weaknesses/0/ref",
+      "chosen": "weapon:rockets",
+      "alternatives": ["hits:ground-vehicle", "armour-class:light"],
+      "reason": "Rule 5: the gap (no anti-air) hangs on the weapon that causes it."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "countered_by/3/ref",
+      "chosen": "unit:sc2.protoss.high-templar",
+      "alternatives": ["damage:psionic", "resource:energy"],
+      "reason": "Feedback and Psionic Storm are abilities; no word-list or pattern link covers punishing stored energy."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "counters/2/ref",
+      "chosen": "range:melee",
+      "alternatives": ["weapon:blades", "unit link to the Dark templar"],
+      "reason": "Named for what makes the loser lose (it cannot reach a flier). Partly reasoned: the Dark templar page recommends Banshees."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "lineage",
+      "chosen": "left out",
+      "alternatives": ["banshee"],
+      "reason": "Halo Wars games may have a Covenant Banshee doing a similar attack-flyer job. The rule links same or nearly same name and job, but speaks of the same design and excludes unrelated series only for real-world vehicles."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "confidence",
+      "chosen": "medium",
+      "alternatives": ["high"],
+      "reason": "Only one site has a page about the unit."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "flavour_affinity",
+      "chosen": "[] (empty)",
+      "alternatives": ["[\"soviet\"]"],
+      "reason": "Frontline assault is a Soviet favoured role but rockets are not favoured, so it scores 1."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "mobility/base",
+      "used": "rotor",
+      "wanted": "a hovering flier that only anti-air weapons reach",
+      "note": "This game's fliers hover but only weapons marked for Air reach them. Recorded in fit_notes."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "mobility/base",
+      "used": "rotor",
+      "wanted": "a hovering flier that only anti-air weapons reach",
+      "note": "Same as the Medivac. Recorded in fit_notes."
+    },
+    {
+      "unit": "sc2.terran.medivac",
+      "path": "crew/passengers",
+      "used": "8 passenger-cargo seats",
+      "wanted": "capacity in slots with a slot size per rider, soldiers or vehicles",
+      "note": "Sizes are given in crew.notes only."
+    },
+    {
+      "unit": "sc2.terran.banshee",
+      "path": "countered_by/3",
+      "used": "unit:sc2.protoss.high-templar",
+      "wanted": "a link for an ability that punishes or drains energy",
+      "note": "damage: links describe weapons only; also touches sc2.terran.medivac countered_by/1."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "roles step 2 for a healer-transport",
+      "note": "Main button or main action does not say which wins when the only button heals and the carrying uses universal keys."
+    },
+    {
+      "topic": "roles.secondary step 5 with a speed research",
+      "note": "A role whose requires is met only by a number-only upgrade is allowed by the wording, but the validator flags it; the note to record it in atypical is written only for step 2."
+    },
+    {
+      "topic": "lineage across unrelated franchises",
+      "note": "Same name and job (a Banshee attack flyer) versus same design: the rule does not settle two fictional units from unrelated series."
+    },
+    {
+      "topic": "matchup links for abilities",
+      "note": "No link kind describes an enemy ability such as Feedback or EMP unless it has a pattern; damage: is defined on weapons."
+    },
+    {
+      "topic": "figures in armour notes",
+      "note": "Conventions ban armour values as figures while the sc2 registry note says to mention a point of armour in armour.notes; followed the note, worded as a single point."
+    }
+  ],
+  "new_mechanics": [],
+  "pages_read_not_cited": [
+    "StarCraft Wiki pages below were mostly searched for matching lines, not read whole.",
+    "https://starcraft.fandom.com/wiki/Marine_(StarCraft_II) (slot size, unit box lines)",
+    "https://starcraft.fandom.com/wiki/Marauder (slot size; Medivac pairing)",
+    "https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II) (slot size, speed)",
+    "https://starcraft.fandom.com/wiki/Thor (slot size)",
+    "https://starcraft.fandom.com/wiki/Cloaking_field (detection, splash, firing while cloaked)",
+    "https://starcraft.fandom.com/wiki/Detector (detector list)",
+    "https://starcraft.fandom.com/wiki/Feedback (a few lines)",
+    "https://starcraft.fandom.com/wiki/Ghost_(StarCraft_II) (EMP, matchup line)",
+    "https://starcraft.fandom.com/wiki/Phoenix (names Banshees as targets)",
+    "https://starcraft.fandom.com/wiki/Hydralisk_(StarCraft_II) (names Banshees as targets)",
+    "https://starcraft.fandom.com/wiki/Oracle (Revelation against fast Banshees)",
+    "https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II) (names Banshees as a threat)",
+    "https://starcraft.fandom.com/wiki/Viking, /Raven, /Liberator, /Void_ray, /Corruptor, /Hellion, /Cyclone and /Overlord_(StarCraft_II) (speed and slot lines)",
+    "Blizzard patch notes 5.0.15, 5.0.15 hotfix, 5.0.16, 5.0.16 hotfix, 5.0.17 (searched for both units; 5.0.15 only shortens the Hyperflight Rotors research, 5.0.16 adds Load Nearby to the Medivac)",
+    "https://news.blizzard.com/en-us/article/5740264/game-guide-zerg-basics and https://news.blizzard.com/en-us/article/5963107/game-guide-protoss-attacks (only navigation links mention the units)"
+  ],
+  "source_problems": "The Medivac unit box still lists the Rapid Re-Ignition System speed and its Afterburners box the High Capacity Fuel Tanks duration, both removed upgrades (the page's own history says so). The Afterburners box gives a rounded and an unrounded duration. The Banshee unit box has no plain versus attack range. Much of the matchup text on both pages rests on 2008-2009 pre-release material. The in-game descriptions of both units are unread (Liquipedia not requested).",
+  "tool_problems": []
+}

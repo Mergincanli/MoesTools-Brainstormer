@@ -1,0 +1,283 @@
+{
+  "label": "j05-sc2-terran",
+  "game": "sc2",
+  "file_written": "data/units/sc2.json (new file with the given header; format-json run)",
+  "units": ["sc2.terran.cyclone", "sc2.terran.thor"],
+  "validator_result": "OK (exit 0). No ERROR and no ATYPICAL line for sc2 units. The only sc2-related warnings are the expected switch-weapon-mode source_units ones (the Thor links it; the merge pass syncs) and the unresearched link sc2.terran.viking.",
+  "copy_check_result": "Exit 0, no shared runs, for every cited URL: Cyclone, 5.0.11, 5.0.12, 5.0.14, Typhoon_blaster, Thor and Thor/Development, 4.7.1, the Terran Unit Combos guide, Massive. Pages only named in uncertain entries were checked with a small six-word script (.progress/code/tools/sixwords.py): only URL and page-title overlaps remain.",
+  "hesitations": [
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "class",
+      "chosen": "vehicle (mobility tracks)",
+      "alternatives": ["walker"],
+      "reason": "The wiki's history calls the piloted version a mech, but its infobox and overview give it treads, so it does not move on legs."
+    },
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "mobility/speed",
+      "chosen": "medium (speed_raw 1.5)",
+      "alternatives": ["fast"],
+      "reason": "4.73 / 3.15 is just over 1.5; the fields doc rounds to two decimals and bands the stored value, so it lands on the edge and goes to medium. Unrounded it is fast. This also decides whether raider is allowed."
+    },
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "roles/primary",
+      "chosen": "assault (step 5)",
+      "alternatives": ["raider"],
+      "reason": "Speed medium after rounding and armour medium both rule out raider. The wiki calls it a harasser, which is not official text. No in-game description was readable."
+    },
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "roles/secondary",
+      "chosen": "empty",
+      "alternatives": ["raider", "anti-air", "anti-armour"],
+      "reason": "raider fails requires (fit_note). anti-air: hits air and the 5.0.11 note says Lock On puts threatening fliers first, but there is no bonus, label, strong-against text or air-only weapon. anti-armour: the wiki's anti-armoured wording comes from a 2016 preview of an old version and no current bonus exists."
+    },
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "body/plan",
+      "chosen": "launcher-rack",
+      "alternatives": ["hull-turret"],
+      "reason": "Body tie-break: built around exposed missile pods, no passenger space. No page says whether the pods sit on a turret."
+    },
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": ["medium"],
+      "reason": "No size example names it. Transport room 4 equals the Siege Tank's, which the size rule reads as tank-sized; a light assault car would be medium."
+    },
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "armament/0/family",
+      "chosen": "guided-missiles (so damage armour-piercing by default)",
+      "alternatives": ["rockets (damage explosive, delivery projectile)"],
+      "reason": "Rockets or guided missiles tie-break: the wiki says a lock-on system lets the pods fire, but no page says the missiles steer. In game, the normal attack and Lock On are separate."
+    },
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "armament/0/delivery",
+      "chosen": "lock-on",
+      "alternatives": ["projectile"],
+      "reason": "Follows the family choice; the sources' lock-on system may mean only the Lock On button."
+    },
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "armament/0/mount",
+      "chosen": "free-aim",
+      "alternatives": ["slow-turret"],
+      "reason": "No page says how the pods are mounted and launcher-rack gives no turret, so the family default fills in. If they are read as a turret on a large ground unit, step 5 gives slow-turret."
+    },
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "armament/0/can_target",
+      "chosen": "infantry, ground-vehicle, low-air, high-air, structure",
+      "alternatives": ["without structure"],
+      "reason": "can_target step 2 (lock-on lists only what it locks onto) against step 3: the UnitBox marks ground and air; structures rest on the 5.0.12 and 4.7.1 patch notes."
+    },
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "abilities/0/kind",
+      "chosen": "active",
+      "alternatives": ["channel"],
+      "reason": "It runs by itself once cast; nothing is held."
+    },
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "abilities/0/cooldown",
+      "chosen": "spam",
+      "alternatives": [],
+      "reason": "Band is clear for the wiki box's figure and also for the 5.0.13 figure; only the wiki gives the restored 5.0.11 value."
+    },
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "strengths",
+      "chosen": "hits:high-air for the anti-air point",
+      "alternatives": ["hits:low-air"],
+      "reason": "The game has one air layer and its fliers are coded as hovering (low air), while the weapon lists both."
+    },
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "combos",
+      "chosen": "role:anti-infantry, weapon-trait:slow (both reasoned)",
+      "alternatives": ["empty list"],
+      "reason": "No page names a current Cyclone pairing."
+    },
+    {
+      "unit": "sc2.terran.thor",
+      "path": "roles/secondary",
+      "chosen": "anti-air only",
+      "alternatives": ["anti-air, anti-infantry"],
+      "reason": "IMPORTANT for the merge pass. roles.secondary says a splash weapon (or a bonus, here vs Light) gives anti-infantry, which literally covers the air-only Javelin missiles. I left it out because the description 'clears soldiers and light targets' does not fit a unit that cannot hit soldiers with it. A literal reading adds anti-infantry as the second role."
+    },
+    {
+      "unit": "sc2.terran.thor",
+      "path": "body/size",
+      "chosen": "huge",
+      "alternatives": ["large"],
+      "reason": "Examples clash: 'giant mechs' (huge) against 'medium to assault mechs' (large; the UnitBox role is heavy assault mech). Measures clash too: transport room 8 is twice the Siege Tank's, but the collision figure 0.8125 is under the tank's 0.875."
+    },
+    {
+      "unit": "sc2.terran.thor",
+      "path": "armour/class",
+      "chosen": "super-heavy",
+      "alternatives": ["heavy"],
+      "reason": "Follows size: check A makes a huge t3 unit super-heavy; large would leave it heavy (Massive, step 2)."
+    },
+    {
+      "unit": "sc2.terran.thor",
+      "path": "armament/0/family",
+      "chosen": "cannon",
+      "alternatives": ["plasma", "laser"],
+      "reason": "The wiki calls Thor's Hammer a particle accelerator (UnitBox: particle beam). The plasma-or-cannon tie-break asks for the game's own description, which was not readable."
+    },
+    {
+      "unit": "sc2.terran.thor",
+      "path": "armament/0/delivery",
+      "chosen": "projectile (family default)",
+      "alternatives": ["hitscan", "beam"],
+      "reason": "No page read says how the shot travels; the name 'particle beam' does not count. In the game it appears to hit at once."
+    },
+    {
+      "unit": "sc2.terran.thor",
+      "path": "armament/0/mount",
+      "chosen": "body-aim (all three weapons)",
+      "alternatives": ["slow-turret", "free-aim"],
+      "reason": "Aim tie-break: guns on arms, launchers by the cockpit, no turret and nothing on how far the torso turns, so step 6. One could argue the source says nothing on the mount (family default free-aim) or that a huge walker's torso is its main turret."
+    },
+    {
+      "unit": "sc2.terran.thor",
+      "path": "armament/1/family",
+      "chosen": "rockets (explosive, projectile, anti-air trait)",
+      "alternatives": ["guided-missiles (lock-on)"],
+      "reason": "Tie-break: no page says the Javelins steer or lock; the wiki only calls them IFF fragmentation missiles."
+    },
+    {
+      "unit": "sc2.terran.thor",
+      "path": "armament/2/family",
+      "chosen": "cannon",
+      "alternatives": ["autocannon", "flak"],
+      "reason": "Single 250mm shells, hand-chambered in the lore, but its wait is as short as the Hammer's. Not air-bursting."
+    },
+    {
+      "unit": "sc2.terran.thor",
+      "path": "armament/2/damage",
+      "chosen": "armour-piercing",
+      "alternatives": ["explosive"],
+      "reason": "Step 5: depleted uranium cores punching armoured aircraft read as anti-armour (first exception, and the family default). If that does not count, 'built mainly to bring down aircraft' gives explosive."
+    },
+    {
+      "unit": "sc2.terran.thor",
+      "path": "abilities/0/cooldown",
+      "chosen": "left out",
+      "alternatives": ["spam"],
+      "reason": "The wiki boxes label the figure Cooldown, but Thor/Development shows it is the switch time."
+    },
+    {
+      "unit": "sc2.terran.thor",
+      "path": "abilities/0/kind",
+      "chosen": "toggle",
+      "alternatives": ["deploy"],
+      "reason": "No page says whether the Thor can move during the switch; it moves in both states."
+    },
+    {
+      "unit": "sc2.terran.thor",
+      "path": "strengths",
+      "chosen": "immune:build-cover (Force Field) and size:huge naming the slow and Graviton Beam",
+      "alternatives": ["immune:pull-target for Graviton Beam"],
+      "reason": "The registry note asks for immune: to the pattern the Sentry/Phoenix entries link (not coded yet). Graviton Beam would likely be pull-target, but the Viper's Abduct (also pull-target) works on the Thor and sits in countered_by, so that immunity would be false."
+    },
+    {
+      "unit": "sc2.terran.thor",
+      "path": "countered_by",
+      "chosen": "range:long added for the wiki's 'range and mobility'",
+      "alternatives": ["speed:>=fast"],
+      "reason": "The wiki names both without saying which units."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "abilities/0/patterns",
+      "used": "none",
+      "wanted": "tether-to-target",
+      "note": "No registry pattern covers Lock On."
+    },
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "roles",
+      "used": "assault",
+      "wanted": "raider",
+      "note": "Plays as hit-and-run but bands medium speed; recorded as a fit_note."
+    },
+    {
+      "unit": "sc2.terran.thor",
+      "path": "strengths",
+      "used": "size:huge",
+      "wanted": "an immune: link that names a weapon trait (slow)",
+      "note": "Massive units ignore the Marauder's slow; immune: takes only damage types, patterns and mobility traits."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "Anti-infantry from an air-only weapon",
+      "note": "The splash-weapon and bonus-vs-Light clauses reach anti-air splash weapons (Thor; probably Phoenix and Liberator too). The rules do not say whether the weapon must be able to hit infantry. One ruling is needed for all of them."
+    },
+    {
+      "topic": "Massive immunities",
+      "note": "Graviton Beam and Abduct would probably both link pull-target, but Massive units are immune to one and not the other."
+    },
+    {
+      "topic": "Speed ratio a hair over an edge",
+      "note": "Rounding first turns the Cyclone's ratio into an exact edge, which then goes to medium and removes raider."
+    },
+    {
+      "topic": "Mount of walker arm guns and unturreted pods",
+      "note": "'The source says nothing about how the weapon is mounted' is unclear when a page says where it sits but not how it turns; it decides body-aim against the family default."
+    },
+    {
+      "topic": "Armour values in text",
+      "note": "The registry note says to mention 1 point of armour in armour.notes, while the Conventions forbid armour values as figures. I wrote it in words."
+    }
+  ],
+  "new_mechanics": [
+    {
+      "unit": "sc2.terran.cyclone",
+      "path": "abilities/0",
+      "proposed_id": "tether-to-target",
+      "summary": "A key ties the unit's own weapons to one enemy, and they keep firing by themselves while it drives and looks elsewhere, until a timer ends. The victim escapes by getting past a leash longer than the casting reach, breaking sight or detection, or killing the shooter.",
+      "pages": [
+        "https://starcraft.fandom.com/wiki/Cyclone",
+        "https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes",
+        "https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes"
+      ]
+    }
+  ],
+  "pages_read_not_cited": [
+    "https://starcraft.fandom.com/wiki/Cyclone/Development (named in uncertain)",
+    "https://starcraft.fandom.com/wiki/Typhoon_missile",
+    "https://starcraft.fandom.com/wiki/Javelin_missile (named)",
+    "https://starcraft.fandom.com/wiki/Punisher_cannon (named)",
+    "https://starcraft.fandom.com/wiki/Thor%27s_Hammer_particle_beam (named)",
+    "https://starcraft.fandom.com/wiki/250mm_strike_cannon",
+    "https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II) (named)",
+    "https://starcraft.fandom.com/wiki/Hellion (UnitBox lines only)",
+    "https://starcraft.fandom.com/wiki/Sentry (named)",
+    "https://starcraft.fandom.com/wiki/Marauder (named)",
+    "https://starcraft.fandom.com/wiki/AH/G-24_Banshee (named; matching lines only)",
+    "https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II) (named; matching lines only)",
+    "https://starcraft.fandom.com/wiki/Phoenix (Graviton_Beam redirects to it)",
+    "https://starcraft.fandom.com/wiki/Attributes",
+    "https://starcraft.fandom.com/wiki/Viper",
+    "https://starcraft.fandom.com/wiki/Infestor",
+    "https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes (cited for the Thor, only named for the Cyclone)",
+    "Blizzard patch notes 5.0.13, 5.0.15, 5.0.15 hotfix, 5.0.16, 5.0.16 hotfix, 5.0.16b hotfix and 5.0.17 (searched for both names and Smart Servos: only bug fixes, no value changes for either unit)",
+    "https://news.blizzard.com/en-us/article/5740263/game-guide-terran-basics (also 5740264 and 5963107, searched only)",
+    "Other cached wiki unit pages (Archon, Baneling, Colossus, Disruptor, Hellion, Mutalisk, Viking, Liberator, version history 5.0.0 and others), matching lines only"
+  ],
+  "source_problems": "1) The Cyclone UnitBox lags: speed is the 5.0.12 rework's (with its removed Hurricane Engines upgrade) although 5.0.14 restored 5.0.11; its other lines are the restored values. The registry note's list of lagging wiki values does not have it. Coded the restored speed. 2) The Thor page mixes eras: one paragraph says its anti-air is weak against Battlecruisers, a later one says the Punisher cannons destroy capital ships. 3) The Thor's High Impact Payload box gives one damage figure that only holds against Massive targets, without saying so, and both payload boxes label the switch time as a cooldown. 4) No page read says Graviton Beam cannot lift Massive units; it rests on the registry note alone (flagged in uncertain). 5) No readable in-game description for either unit (Liquipedia not requested).",
+  "tool_problems": [
+    "grep (ugrep): asked for wide context around matches with -o; it refused the pattern as over its complexity limit; used a short Python search instead."
+  ]
+}

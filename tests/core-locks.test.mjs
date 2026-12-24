@@ -129,6 +129,12 @@ describe('a lock that needs a pattern gets one, also above the spice gate', () =
     rollAll('guardian', 5, i => ({ spice: spice(i), inputs: { class: 'vehicle', tier: 't3' }, locks: { signature: ability('become-invulnerable', 'linked-guardian', 'ultimate', 'per-life') } }))
   })
 
+  it('a locked ability that implies a unique unit rolls below the spice gate of unique (G5)', () => {
+    const { variants, generator } = data.patterns.find(p => p.id === 'lose-match-on-death')
+    const list = variants.map(v => ability('lose-match-on-death', v.id, (v.overrides?.kinds ?? generator.kinds)[0]))
+    for (const c of rollAll('leader', list.length * 3, i => ({ spice: 1 + (i % 3), inputs: { tier: 't3' }, locks: { signature: list[i % list.length] } }))) assert.equal(c.parts.availability, 'unique', c.seed)
+  })
+
   it('a locked extra that implies a pattern gets it as the signature', () => {
     const abilities = [ability('carry-passengers', 'tunnel-carrier', 'passive')]
     for (const inputs of [{ class: 'vehicle', tier: 't2' }, { class: 'vehicle', tier: 't3' }, { class: 'walker', tier: 't2' }, { class: 'hover', tier: 't3' }]) {

@@ -1,11 +1,11 @@
 # Handoff: continuing Unit Forge in a new session
 
-Written on 10 November 2026, when the project moved from the session that ran it from 17 October to a new account. Read this first, then [CLAUDE.md](../CLAUDE.md) and the [research runbook](research-runbook.md). Updated on 11 November 2026: the phases that were open then are done, the saved work in progress (`research/handoff/`) has been used and deleted, and Mustafa approved pull request #6 (section 4). Updated on 12 November 2026: pull requests #7 and #8 are merged, batch R4 is parked after its prep, and the next work is a first generator, the plan's step 3b (section 3, "What is left", and section 4). Updated on 13 November 2026: pull request #9 is merged, and Mustafa approved the generator's rule sheet ([docs/generator-rules.md](generator-rules.md)), so the build has started. Updated on 22 December 2026: he let the paused step 3b go on; it is finished and merged with pull request #10 (section 3, "What is left", item 2, and section 4). Updated on 23 December 2026: pull request #11 is merged, and Mustafa answered the questions of R4's prep; R4 stays parked (section 4). The same evening: pull request #12 is merged, and the parts workshop was built on his wish for richer units (section 4, "Decided on 23 December 2026", items 4 and 5).
+Written on 10 November 2026, when the project moved from the session that ran it from 17 October to a new account. Read this first, then [CLAUDE.md](../CLAUDE.md) and the [research runbook](research-runbook.md). Updated on 11 November 2026: the phases that were open then are done, the saved work in progress (`research/handoff/`) has been used and deleted, and Mustafa approved pull request #6 (section 4). Updated on 12 November 2026: pull requests #7 and #8 are merged, batch R4 is parked after its prep, and the next work is a first generator, the plan's step 3b (section 3, "What is left", and section 4). Updated on 13 November 2026: pull request #9 is merged, and Mustafa approved the generator's rule sheet ([docs/generator-rules.md](generator-rules.md)), so the build has started. Updated on 22 December 2026: he let the paused step 3b go on; it is finished and merged with pull request #10 (section 3, "What is left", item 2, and section 4). Updated on 23 December 2026: pull request #11 is merged, and Mustafa answered the questions of R4's prep; R4 stays parked (section 4). The same evening: pull request #12 is merged, and the parts workshop was built on his wish for richer units (section 4, "Decided on 23 December 2026", items 4 and 5). Updated on 24 December 2026: batch R4 is researched, and Mustafa approved its merge with pull request #15 (section 3, "What is left", item 3, and section 4).
 
 ## TL;DR
 
 - **The project:** Unit Forge, a tool for Mustafa that turns a researched database of real RTS and shooter units into original unit concepts for his game, Shamble Frontlines. The brief is [docs/brief.md](brief.md) and the plan is [docs/proposal.md](proposal.md).
-- **Where it stands (23 December 2026):** the first generator, the plan's step 3b, is finished: it rolls complete concept cards by the approved rule sheet ([docs/generator-rules.md](generator-rules.md)), a separate checker judges them, two review passes are done and their fixes are in, and a page of sample cards exists ([docs/cards.md](cards.md)). Pull request #10 brought it to `main`, with Mustafa's approval of 22 December 2026. After that the pattern lines were reworded, so that they read right on a card about one unit (pull request #11, from the same branch, `claude/project-thread-8av437`). Pull requests #12 (his answers for R4), #13 (the parts workshop) and #14 (R4's prep, and the workshop as official rules) followed. **Batch R4 is running since the evening of 23 December 2026,** on his word ("continue with R4 full steam ahead"). Two threads research side by side: one takes StarCraft II, the other the four other games. The record is in [research/r4/prep/](../research/r4/prep/README.md).
+- **Where it stands (24 December 2026):** the first generator, the plan's step 3b, is finished: it rolls complete concept cards by the approved rule sheet ([docs/generator-rules.md](generator-rules.md)), a separate checker judges them, two review passes are done and their fixes are in, and a page of sample cards exists ([docs/cards.md](cards.md)). Pull request #10 brought it to `main`, with Mustafa's approval of 22 December 2026. After that the pattern lines were reworded, so that they read right on a card about one unit (pull request #11, from the same branch, `claude/project-thread-8av437`). Pull requests #12 (his answers for R4), #13 (the parts workshop) and #14 (R4's prep, and the workshop as official rules) followed. **Batch R4 is researched, checked and reviewed (24 December 2026).** It started on his word ("continue with R4 full steam ahead"). Two threads researched side by side. Its 85 units and 27 patterns came with pull request #15, which he approved the same day. The report is [research/r4/README.md](../research/r4/README.md).
 - **Batch R3** (Command & Conquer: Generals with Zero Hour, Tempest Rising, Iron Harvest), in plan step 3, the research run, is done.
   - All 27 R3 units are coded, checked and in `data/units/` (commit 6c817f1).
   - The merge pass, the patterns, the checker, the rule problems, the report, the final review and the claims check followed on 10 and 11 November (section 3). The report is [research/r3/README.md](../research/r3/README.md).
@@ -24,7 +24,7 @@ Written on 10 November 2026, when the project moved from the session that ran it
   |---|---|---|
   | 1 | Foundations: tooling, CI, games registry, pattern registry | done |
   | 2 | Calibration pilot: word lists 1.0 | done |
-  | 3 | Research run: batches R1, R3, R4 | R1 and R3 merged; R4 running since 23 December 2026 |
+  | 3 | Research run: batches R1, R3, R4 | done: R1, R3 and R4 (R4 with pull request #15, 24 December 2026) |
   | 4 | Pattern consolidation: merge duplicates, coverage report, top-30 list | after R4 and its rule-fix round |
   | 3b | A first generator on R1's and R3's data, before R4 (plan change of 12 November 2026) | done on 22 December 2026 (pull request #10) |
   | 5 | Generator (TypeScript, seeded rolls): the first one, extended to all the data | after step 4 |
@@ -119,14 +119,10 @@ CI runs four check jobs on every push; it was green on each head it has finished
      - `t4` again after the fixes: the same counts, none with a problem. The new cross-check of cards with locked parts (`t6`) passes too.
    - **Then stop.** R4 waits for his word.
    4. **The stop rule:** report the tokens after the rule sheet and after the first build job, and stop to ask him above one and a half times the estimate. The estimate given to him on 11 November 2026, in million tokens: the rule sheet with the points 1.5 to 2.5; the check for double patterns 1.5 to 2.5; the module 5.5 to 8, in four build jobs; a separate card checker and the big roll tests 1.5 to 2.5; text templates and name words 1 to 1.5; review in two passes and fixes 2 to 3; the roll command and the sample page 0.3 to 0.5; the session's own work 3 to 5; about 16 to 25 in all. About 4 to 7 of that comes back after R4 and the rule-fix round (rules and points for the new patterns, tests on the bigger data, tuning, a re-check of R4's prep).
-3. **R4** (StarCraft II: Legacy of the Void, Halo Wars, Halo Wars 2, Planetary Annihilation: TITANS, MechWarrior/BattleTech), **running since 23 December 2026, on Mustafa's word**. The prep ran on 11 November 2026. Its record is in [research/r4/prep/](../research/r4/prep/README.md), which also says how to go on. In short:
-   - **The tool work of the prep is merged** (pull request #8): the copy-check reads rendered wiki pages (plant test on the StarCraft Wiki: 5 of 5, as he required), the plant test and a page reader are scripts in the repository, and every agent brief carries his line on evidence and asks for tool problems apart from the hesitations.
-   - **The unit list is ready:** 85 units. StarCraft II 49, with the Hellion and the Hellbat as one unit by the modes rule, and 9 each for the other four games. On 23 December 2026 two orbital units of Planetary Annihilation gave way to two others.
-   - **Put in on 23 December 2026:** the editors' notes, their 30 registry edits and his answers. The fill takes its units from `research/r4/prep/units.json`.
-   - **Two threads** (his wish of 23 December 2026): StarCraft II in one, which also owns the pull request, the merge pass, the patterns and the report; the four other games in the other. One workflow in each.
-   - **His answers of 23 December 2026** to the prep's eight questions and to how Liquipedia is read are in the record, section 8. Open: Planetary Annihilation's cost anchor, and the contact for Liquipedia. The tools ask Liquipedia for nothing until he has named one.
-   - **The site test** passed on every site the batch would cite; the record has the results. Run it again when R4 goes on, and check the games' versions again.
-   - **The fill rule for StarCraft II** (Mustafa, 11 November 2026): code StarCraft II one race at a time. After the first race, report to him the tokens used per unit against the estimate. The estimate is 0.44 million tokens per unit for the fill, from R3's fill (about 11 million for 25 units). Measure it as the fill workflows' own token totals for that race, divided by its units. Above one and a half times the estimate, 0.66 million per unit, stop and ask him. Otherwise go on. For a first race of 16 units that is about 7 million expected, and a stop above about 10.6 million.
+3. **R4** (StarCraft II: Legacy of the Void, Halo Wars, Halo Wars 2, Planetary Annihilation: TITANS, MechWarrior/BattleTech): **done, and merged with pull request #15.** The report, [research/r4/README.md](../research/r4/README.md), has the units, the checks, the decisions and what is left open. Still to do:
+   - **The roll page:** build it again, because it holds a copy of the data.
+   - **Then the rule-fix round** for R3 and R4 (runbook, section 10). Its input is [research/r4/rule-problems.md](../research/r4/rule-problems.md), which also says what R4 adds to 36 of R3's items, and [research/r3/rule-problems.md](../research/r3/rule-problems.md) for the 47 others. He chose its size on 24 December 2026 (section 4): the 14 items that matter most, the ones the batch left open, and the items that only write down what the units already do. The eight look-alike pairs and the switch for the leader pattern go in too.
+   - **For the workshop's code:** a card must not say that a unit does nothing for its team when its main ability helps teammates. That needs a tag of its own, per variant, in `data/workshop/words.json` and in `holesOf` of `src/core/workshop.ts` (the report, "Left open").
 
 **Known and left alone:** `npm run copy-check -- --offline --also data/units` finds coincidental six-word runs in R1's units (13 on 11 November 2026; the count depends on the cache), against pages that other records cite or name, most of them cited by R1's own pattern files, such as "while it is in the air" (Halopedia's Plasma grenade page, cited by throw-explosive). None is a page those units cite, and none is in R3's units.
 
@@ -191,6 +187,16 @@ CI runs four check jobs on every push; it was green on each head it has finished
 7. **R4 starts:** "Anyway, continue with R4 full steam ahead", and a second research thread next to the first.
 8. **The unit rules are official.** He read the exact text for the rule sheet and the card schema and chose "Yes, make them official and merge" (23 December 2026, 21:39 Amsterdam). In: section 19, rule K-h and row 18 of the roll order in [docs/generator-rules.md](generator-rules.md), and `build` with its two definitions in `schemas/concept-card.schema.json` (pull request #14). The word lists and the validator are unchanged. The workshop's files now count for the data version, and the generator's version is 0.2.0, because the same request now gives a whole unit.
 
+**Decided on 24 December 2026** (his answer to pull request #15: "Merge, your advice on all 7 questions"). The advice, question by question:
+
+1. **The merge of pull request #15,** batch R4.
+2. **The eight look-alike pairs** of [rule problem 170](../research/r4/rule-problems.md) go into the list of patterns that never share a card (`same_mechanic` in `data/generator/rules.json`).
+3. **The rule-fix round stays small:** the 14 items that matter most, the ones the batch left open, and the items that only write down what the units already do. He still sees and approves every rule change before it goes in.
+4. **Planetary Annihilation's cost anchor** is the Leveler, as now.
+5. **Liquipedia** is left alone. No contact address is named, so ask it for nothing.
+6. **The Master Unit List** is left alone too. The nine 'Mechs keep their roles.
+7. **`lose-match-on-death`** gets a switch that is off by default. He also chose this on a card of its own ("A switch, off by default"): he turns it on when he wants such units. It needs a small change in the roll command and on the roll page. Until that is built, the pattern can still be rolled.
+
 **Still open:**
 
 1. The five questions from R3's prep (pull request #6, items 3 to 7). He gave no other answer, so the units stay coded by the recommended answers:
@@ -202,7 +208,6 @@ CI runs four check jobs on every push; it was green on each head it has finished
 2. Taken during the batch, each reversible if he asks: night decisions N1 to N4 (above), the consistency check's fixes, three choices about the new patterns, the Vimana's second roles and 18 settled rule problems. The report's "Decisions" lists them.
 3. Left for him at the pattern review (plan step 4): whether to fold `stack-to-overload` into `freeze-and-shatter`.
 4. For the rule-fix round after R4: the card schema's text for `generator.data_version` lists what the data version covers, and the workshop's files are not in that list yet. Also the 83 rule problems in `research/r3/rule-problems.md`, among them the walker body-plan tie-break and the confidence rule (`research/r3/opening/splits.json`).
-5. For R4: the contact for Liquipedia, and Planetary Annihilation's cost anchor (`research/r4/prep/README.md`, section 8).
 
 ## 5. How the work is done
 
@@ -229,7 +234,7 @@ The procedure is [docs/research-runbook.md](research-runbook.md): its sections 1
 
 1. Make sure the Claude GitHub app can reach `Mergincanli/MoesTools-Brainstormer`, with push access.
 2. Run `npm install` (Node.js 22.18 or newer), then `npm run check:merge`. It should pass every test.
-3. Check out the branch of the current work (section 3, "What is left", item 2), or `main` when that work is merged.
+3. Check out the branch of the current work (section 3, "What is left"), or `main` when that work is merged.
 4. Read this file, CLAUDE.md and the runbook.
 5. Go on with section 3, "What is left".
 

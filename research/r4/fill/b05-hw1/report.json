@@ -1,0 +1,307 @@
+{
+  "file_written": "data/units/hw1.json",
+  "units": ["hw1.covenant.hunter", "hw1.covenant.ghost"],
+  "validator_result": "OK. One ATYPICAL line, recorded in the Hunter's atypical list: rule 'weapon-families:laser allowed.damage-types armour-piercing' (Assault beam). Remaining warnings are the expected ones: source_units out of date for dash and upgrade-in-field, and unit links to units not researched yet (hw1.covenant.jackal and hw1.unsc.cobra among them).",
+  "copy_check_result": "Exit 0 on the nine cited URLs (9 checked from cache, no shared runs). The cited manual PDF was also checked by hand with pdftotext and a six-word script, as were the quick reference chart and the other pages read: clean apart from a bare URL, which is not wording.",
+  "hesitations": [
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "roles/secondary",
+      "chosen": "empty",
+      "alternatives": ["anti-infantry", "anti-air"],
+      "reason": "Both guns have the splash trait (a blast radius in the tactics file), which gives anti-infantry under roles.secondary, and the damage table gives the fuel rod type a bonus on air. Both are dropped because in-game tips (strings 24492 and 25766 in the legacy string table) say to counter Hunters with infantry or air power and to keep them from aircraft. That table is a third-party copy of Halo Wars 2 data, and the batch note says it only backs the Halo Wars tables. If it does not count as official text, anti-infantry comes back (the drop rule reads official text only, and Halopedia's calling them poor against infantry would then not drop it). Anti-air stays out either way, because can_target has no high air."
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "armament/0/can_target",
+      "chosen": "infantry, ground-vehicle, structure",
+      "alternatives": ["add low-air and high-air"],
+      "reason": "The damage table gives fuel rod hits well over full damage on air, but the tactics file lists no air target priority, Halopedia says they are useless against aircraft and no page says they can fire at fliers. Sources pull apart."
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "armament/0/family",
+      "chosen": "cannon",
+      "alternatives": ["plasma", "rockets"],
+      "reason": "The plasma-or-cannon tie-break wants the game's own words on plasma bolts or shells; none were found. Cannon also lets the mapped armour-piercing damage through without a rule break."
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "armament/0/delivery",
+      "chosen": "projectile",
+      "alternatives": ["lobbed"],
+      "reason": "Halopedia compares the stock cannon to a mortar; the game data's fuel rod projectile has no gravity flag, unlike the Wraith mortar's. Lobbed with long range would also have opened siege as a secondary role."
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "armament/1/family",
+      "chosen": "laser",
+      "alternatives": ["plasma", "cannon"],
+      "reason": "A held beam is laser by the plasma-or-laser tie-break; the fuel rod damage type then breaks laser's damage list (recorded in atypical)."
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "armament/0/traits",
+      "chosen": "splash",
+      "alternatives": ["no splash"],
+      "reason": "A radius figure in the data counts; no source calls it tiny, but it is small next to other blasts."
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "body/size",
+      "chosen": "small",
+      "alternatives": ["medium"],
+      "reason": "Sizes says examples win over measurements and infantry is a small example; by obstruction radius a Hunter is well over twice a Marine's width. Medium would also break squad's and humanoid's size rules."
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "body/plan",
+      "chosen": "humanoid",
+      "alternatives": ["power-suit", "beast"],
+      "reason": "An in-game string speaks of creatures packed into assault armour, but no source says powered armour or exosuit."
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "armour/class",
+      "chosen": "light",
+      "alternatives": ["heavy"],
+      "reason": "Step 1 (LightArmored in the armour map) is clear; in-game text calls them heavily armoured. The weakness armour-class:light rests on the data's multipliers."
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "armour/models",
+      "chosen": "flat-pool",
+      "alternatives": ["regen-shield", "charge-shield"],
+      "reason": "The Bonded Shield comes with an upgrade and only deflects, adding no shield points; the batch note puts upgrade shields in armour.notes."
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "crew/model",
+      "chosen": "squad",
+      "alternatives": ["solo"],
+      "reason": "Two bodies bought and ordered as one; squad's wording (two or more soldiers as one unit) fits. One entry for the pair, body.count 2."
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "abilities/0",
+      "chosen": "passive upgrade ability, patterns upgrade-in-field",
+      "alternatives": ["armour.notes only"],
+      "reason": "The batch note names the Bonded Shield among upgrade shields for armour.notes; it is also recorded as an ability because deflecting is a mechanic no word-list term covers."
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "abilities/1/patterns",
+      "chosen": "upgrade-in-field only, fit_note bond-with-partner",
+      "alternatives": ["band-together"],
+      "reason": "Band-together's counterplay (thin the group) is close, but it needs a crowd of a set group near each other."
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "mobility/speed",
+      "chosen": "medium",
+      "alternatives": ["fast"],
+      "reason": "Ratio sits exactly on the medium/fast edge (rule: nearer medium); a tip calls them fast."
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "mobility/notes",
+      "chosen": "figures from objects.xml",
+      "alternatives": [],
+      "reason": "Whether squads move at body Velocity in the engine is unchecked (batch note)."
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "lineage",
+      "chosen": "hunter",
+      "alternatives": ["none"],
+      "reason": "Halo Wars 2's Banished field Hunters (Halopedia's Raid Camp table), so the hw1 slug is used per the batch note."
+    },
+    {
+      "unit": "hw1.covenant.ghost",
+      "path": "armour/models",
+      "chosen": "evasive",
+      "alternatives": ["flat-pool"],
+      "reason": "The brief asks for evasive, and abilities[] says to record what an upgrade adds (an ability or a term) and to use a term where one covers it. Against that: the stock Ghost has no dodge (the Strafe upgrade switches the data's Dodge action on), Stock values puts upgrade changes in notes, and the batch note sends upgrade shields to armour.notes for that reason. If stock values apply to armour models, change models to flat-pool and the strength armour-model:evasive to a pattern or notes mention; decide this one in the merge pass."
+    },
+    {
+      "unit": "hw1.covenant.ghost",
+      "path": "abilities",
+      "chosen": "no Strafe or Scout Shield ability entry",
+      "alternatives": ["passive upgrade abilities for Strafe and Scout Shield"],
+      "reason": "Both are covered by armour-model terms (evasive, regen-shield), so the ability rule says use the term; the Scout Shield's term is left out of models by the batch note and lives only in armour.notes (and in the upgrade-in-field strength)."
+    },
+    {
+      "unit": "hw1.covenant.ghost",
+      "path": "abilities/0",
+      "chosen": "ability (dash, upgrade-in-field); no ram weapon entry",
+      "alternatives": ["acquired weapon with delivery ram beside the ability"],
+      "reason": "The brief speaks of a dash with delivery ram. Abilities carry no delivery field, and a ram fired from the special-attack button is an ability, not a weapon (Weapons vs abilities). The tactics file does hold a Ram weapon and a collision action."
+    },
+    {
+      "unit": "hw1.covenant.ghost",
+      "path": "abilities/0/cooldown",
+      "chosen": "short",
+      "alternatives": ["none"],
+      "reason": "Only the data's RecoverTime gives it; read as seconds."
+    },
+    {
+      "unit": "hw1.covenant.ghost",
+      "path": "roles/secondary",
+      "chosen": "raider, anti-infantry",
+      "alternatives": ["raider, anti-armour", "raider, anti-air"],
+      "reason": "The table gives a slight bonus on Medium armour, a larger one on Light infantry and a larger one still on air. By list order anti-armour would precede anti-infantry at step 3; it is left out because its description (kills vehicles) does not fit a gun that does under half damage to tanks and that Halopedia calls poor against most armour. No official text names armour as a weak point, so the drop rule does not settle it."
+    },
+    {
+      "unit": "hw1.covenant.ghost",
+      "path": "armament/0/can_target",
+      "chosen": "infantry, ground-vehicle, low-air, high-air, structure (with anti-air trait)",
+      "alternatives": ["no air"],
+      "reason": "Rests on Halopedia saying it does poorly against air (so it can fire on them) and on the data's aircraft target priority and air bonus. No page plainly says the Ghost shoots aircraft. Air is left out of counters and countered_by because the two disagree on who wins."
+    },
+    {
+      "unit": "hw1.covenant.ghost",
+      "path": "armament/0/family",
+      "chosen": "plasma",
+      "alternatives": ["machine-gun", "autocannon"],
+      "reason": "Plasma bolts, not bullets. The data's AASmallArms type is not in the damage map, so energy is the family default."
+    },
+    {
+      "unit": "hw1.covenant.ghost",
+      "path": "body/plan",
+      "chosen": "casemate",
+      "alternatives": ["open-mount"],
+      "reason": "Nose-fixed guns fit casemate; the exposed rider fits open-mount, whose mount list forbids body-aim."
+    },
+    {
+      "unit": "hw1.covenant.ghost",
+      "path": "body/size",
+      "chosen": "medium",
+      "alternatives": ["small"],
+      "reason": "No size example names a one-seat hover bike; data obstruction radius is several times a Marine's and under the Warthog's."
+    },
+    {
+      "unit": "hw1.covenant.ghost",
+      "path": "class",
+      "chosen": "hover",
+      "alternatives": ["vehicle"],
+      "reason": "Anti-grav skimmer; the data gives it ground movement and no page says it crosses water."
+    },
+    {
+      "unit": "hw1.covenant.ghost",
+      "path": "mobility/handling",
+      "chosen": "drift",
+      "alternatives": ["strafe"],
+      "reason": "Hover default; the Strafe upgrade's sideways jinking is an upgrade and the game is commanded, so no tie-break reason applies."
+    },
+    {
+      "unit": "hw1.covenant.ghost",
+      "path": "mobility/traits",
+      "chosen": "none",
+      "alternatives": ["boost"],
+      "reason": "The ram is aimed at a unit, not a free burst, and comes by upgrade."
+    },
+    {
+      "unit": "hw1.covenant.ghost",
+      "path": "armour/class",
+      "chosen": "light",
+      "alternatives": [],
+      "reason": "Step 2 (official site's armour word) since Shielded is outside the map; step 4 agrees."
+    },
+    {
+      "unit": "hw1.covenant.ghost",
+      "path": "cost_band/raw",
+      "chosen": "100",
+      "alternatives": ["125"],
+      "reason": "Factory table and data against the Ghost page; same band."
+    },
+    {
+      "unit": "hw1.covenant.ghost",
+      "path": "countered_by",
+      "chosen": "Cobra (role:anti-armour and unit link), heavy armour, structures, hijack-vehicle",
+      "alternatives": ["class:aircraft", "pattern:disable-machine"],
+      "reason": "The Spartan entry is reasoned from the data's boarding type; the Gremlin's EMP can touch the Ghost but no page pits them, so it is left out."
+    },
+    {
+      "unit": "hw1.covenant.ghost",
+      "path": "confidence",
+      "chosen": "high",
+      "alternatives": ["medium"],
+      "reason": "Manual entry plus two sites; Halo Nation's Ghost page repeats Halopedia's gameplay text, so it was not counted as independent."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "abilities/0/patterns",
+      "used": "upgrade-in-field",
+      "wanted": "deflect-shots",
+      "note": "A passive that turns aside part of incoming projectiles; no pattern or armour-model term covers it. Jackals' gauntlet is probably the same mechanic."
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "abilities/1/patterns",
+      "used": "upgrade-in-field",
+      "wanted": "bond-with-partner",
+      "note": "A damage boost that holds only while both bonded bodies live."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "Upgrade-given armour models",
+      "note": "Stock values speaks of bands and says upgrade changes go in notes; abilities[] says to record what an upgrade adds, a term included; the hw1 batch note sends upgrade shields to armour.notes. Nothing says which wins for a dodge (the Ghost's Strafe) and it should be decided once for hw1 and hw2."
+    },
+    {
+      "topic": "Small bonuses in roles.secondary",
+      "note": "Any multiplier above full damage counts as a bonus, so a small-arms-like gun with a slight edge on light vehicles and an energy damage type qualifies for anti-armour, and list order then pushes out anti-infantry, its real job. Only the description-fit test prevents it."
+    },
+    {
+      "topic": "Splash on anti-tank guns",
+      "note": "A splash weapon gives anti-infantry even when every source says the unit is poor against infantry, unless official text says so."
+    },
+    {
+      "topic": "Legacy string table",
+      "note": "It holds what look like Halo Wars tips (they name the Elephant, the Prophet and Cobras) that no other page read carries, with clear weak points and pairings. Whether these count as official text for hw1 units should be settled for all r4 hw1 agents; it affects roles, matchups and combos."
+    },
+    {
+      "topic": "Giant infantry",
+      "note": "The size examples put anything counted as infantry in small, although a Hunter is far larger than a soldier and could be taken for medium by measurement."
+    }
+  ],
+  "new_mechanics": [
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "abilities/1",
+      "proposed_id": "bond-with-partner",
+      "summary": "Two bonded bodies bought as one unit deal much more damage only while both are alive. The enemy answers by focusing one of them down, which ends the boost and halves the fire.",
+      "pages": [
+        "https://www.halopedia.org/Covenant_Hall",
+        "https://www.halopedia.org/Mgalekgolo/Gameplay",
+        "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf"
+      ]
+    },
+    {
+      "unit": "hw1.covenant.hunter",
+      "path": "abilities/0",
+      "proposed_id": "deflect-shots",
+      "summary": "A passive shield or gauntlet that turns aside many incoming projectiles without a health pool of its own. The enemy would answer with beams, blasts, rams or numbers (a design suggestion; no page read says which shots get through).",
+      "pages": [
+        "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+        "https://www.halopedia.org/Covenant_Hall",
+        "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/cov_inf_hunter_01.tactics.xml"
+      ]
+    }
+  ],
+  "pages_read_not_cited": [
+    "Pinned game data (coconutbird/ensemble-assets 1e8ced92): objects.xml, squads.xml, techs.xml, abilities.xml, weapontypes.xml (named in uncertain entries where a code rests on them); squads_update.xml and objects_update.xml (nothing for either unit); unsc_inf_marine_01.tactics (to compare actions)",
+    "https://halo.wiki.gallery/images/9/91/HW_TechTree.pdf (reference chart: matches the manual)",
+    "https://halo.fandom.com/wiki/Karo%27etba-Pattern_Scout_Bike (named in an uncertain entry)",
+    "https://www.halopedia.org/Banished_Raid_Camp and https://www.halopedia.org/Banished_Foundry (lineage)",
+    "https://raw.githubusercontent.com/HaloWarsModding/HaloWarsModding.github.io/master/_docs/docs_03_tactics.md (cached modding note on tactics files)",
+    "Halo Nation title searches (opensearch)"
+  ],
+  "source_problems": "The Ghost's Halopedia page prices it higher than the Factory table and data. Halopedia's mortar comparison for the Hunter cannon does not match the straight projectile in the data. The data gives fuel rod shots a bonus on air although nothing shows Hunters firing at aircraft. In-game strings call Hunters heavily armoured while the data files them as lightly armoured infantry. Halo Nation's Ghost gameplay text is the same as Halopedia's, so the two are not independent. The manual PDF mixes columns in pdftotext; entries were matched by word positions.",
+  "tool_problems": [
+    "scripts/copy-check.mjs: given the manual PDF's address, it reports the page as checked from cache, but the cached copy is raw PDF bytes it cannot read; the PDF was checked by hand instead.",
+    "page cache: the cached manual PDF is stored as text and cannot be fed to pdftotext; downloaded the manual and the chart again with curl into new folders under the workspace's .cache."
+  ]
+}

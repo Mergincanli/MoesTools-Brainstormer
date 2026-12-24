@@ -1,0 +1,604 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.terran.viking",
+      "game": "sc2",
+      "faction": "terran",
+      "name": "Viking",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-air",
+        "secondary": ["anti-armour"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Starport",
+        "basis": "Built at the Starport, which in turn needs the Factory. Its infobox names no extra requirement, so no add-on or research is needed for the fighter itself."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 350,
+        "basis": "Minerals plus three times gas, at the price that patch 5.0.15 lowered. That is about two thirds of the Siege Tank's price, so it falls in the low band."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": ["transform"],
+        "speed": "medium",
+        "speed_raw": 1.22,
+        "notes": "In Fighter mode it flies a little faster than the Marine walks; landed, it moves at the Marine's pace, which is also the Siege Tank's. Among the game's aircraft it is on the slow side: the Liberator, Phoenix and Mutalisk are all quicker. The wiki calls it clumsy in flight, though it can stop and hold still like every flier in the game."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A fighter with thrusters for vertical lift that folds into a two-legged walker (see modes). No source gives its dimensions; jets and gunships are large in our size examples. The walker form is not given a size of its own, because the infobox lists one collision size for the unit."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["flat-pool"],
+        "notes": "Step 2 of the armour-class order: armoured and mechanical but not Massive, so medium. It has no stock armour value; the Terran ship and vehicle plating upgrades add to it."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than the Marine. The infobox gives one sight figure for the unit."
+      },
+      "armament": [
+        {
+          "name": "Lanzer Torpedoes",
+          "slot": "primary",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "Fighter mode's weapon: a pair of torpedoes with a very long reach that hits only fliers. Armoured targets take extra damage, so capital ships suffer most, while small quick fliers feel them less. Silent once the unit has landed."
+        },
+        {
+          "name": "Twin Gatling Cannon",
+          "slot": "alternate",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "condition": "In Assault mode, after the fighter has landed and folded into a walker.",
+          "summary": "Paired rotary guns for the walker form. They hit only ground targets, reach slightly further than a Marine's rifle and do extra damage to mechanical units.",
+          "patterns": ["transform"],
+          "mode": "assault"
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The wiki speaks of a pilot, but as an RTS unit it has no player seats. One player flies and walks it."
+      },
+      "abilities": [
+        {
+          "name": "Assault Mode / Fighter Mode",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "Switches between the flying fighter, which fights only fliers, and the landed walker, which fights only ground targets. The change takes a few seconds, and anti-air weapons can still hit it during the sequence. The Smart Servos research, bought at a Factory tech lab once an Armory stands, makes the change quicker.",
+          "patterns": ["transform"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "assault",
+          "name": "Assault Mode",
+          "via": "transform",
+          "class": "walker",
+          "mobility": {
+            "base": "legs-biped",
+            "handling": "pivot",
+            "speed": "medium"
+          },
+          "body": {
+            "plan": "humanoid-mech"
+          },
+          "summary": "Lands and unfolds legs and arms into a walker. Ground weapons can now reach it, it walks at the Marine's pace, and the torpedoes give way to the gatling guns, so it can no longer shoot at anything in the air."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No page read shows anything special when a Viking is destroyed in a match, so the default for a crewed machine applies."
+      },
+      "strengths": [
+        {
+          "ref": "range:long",
+          "why": "Its torpedoes reach much further than most weapons, which lets it hit and run against slow, valuable fliers."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "The torpedoes hit armoured fliers harder, the big capital ships above all."
+        },
+        {
+          "ref": "mobility-trait:transform",
+          "why": "It can hunt in the air, then land and fight on foot, for example to raid workers."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mobility-trait:transform",
+          "why": "Each form is helpless against one layer, and anti-air can catch it in the middle of the change."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "Slower than the light fliers it struggles against, such as the Phoenix and Mutalisk, so its long reach does not keep them off."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "speed:>=fast",
+          "why": "Quick light fliers such as Phoenixes and Mutalisks close through its reach and beat it."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Massed Marines or Hydralisks overrun the walker form, so it should not be landed against them."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "Its long reach and bonus against armour bring down capital fliers such as Battlecruisers, Carriers, Brood Lords, Tempests, Void Rays and Corruptors."
+        },
+        {
+          "ref": "unit:sc2.protoss.colossus",
+          "why": "The Colossus is a ground unit that anti-air weapons can also hit, and it is very weak to the torpedoes. No word-list link covers only it."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Landed, its guns do extra damage to machines and can pick off a Siege Tank that has no escort."
+        },
+        {
+          "ref": "role:logistics",
+          "why": "It can drop beside a mining line and kill the workers."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "It keeps enemy fliers off anchored Siege Tanks and Liberators and spots targets for sieged tanks."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "A Thor clears the light fliers that trouble Vikings while the Vikings bring down the armoured ones."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Its torpedoes remove the Colossi that would otherwise melt a Marine and Marauder force."
+        }
+      ],
+      "memorable": "A fighter that lands and stands up as a walking gun platform: a long-range sky hunter one moment, a foot soldier's big cousin the next, never both at once.",
+      "as_player": "You fly at first: left click sends a pair of long-reach torpedoes at fliers only, so keep quick ones at arm's length. Press Q to land and walk: twin gatlings chew ground targets, machines most of all, but anti-air can catch you mid-fold and massed infantry will swamp you.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Viking",
+          "title": "Viking, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "nature",
+            "armament",
+            "abilities/0",
+            "modes/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos/0",
+            "combos/2"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes",
+          "title": "StarCraft II 5.0.15 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Lowered the Viking's mineral price.",
+          "supports": ["cost_band"],
+          "version": "5.0.15"
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Phoenix",
+          "title": "Phoenix, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Versus section: names the Phoenix as an effective answer to Vikings.",
+          "supports": ["countered_by/0"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Colossus",
+          "title": "Colossus, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Game Unit section: Colossi are very exposed to Vikings.",
+          "supports": ["counters/1"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Thor",
+          "title": "Thor, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Game Unit section: Thors and Vikings share the air targets between them.",
+          "supports": ["combos/1"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested); the merge pass should revisit. Step 4 gives two targets: anti-air (the torpedoes can hit only fliers) and anti-armour (their bonus against armoured targets). A full restriction and a bonus cannot be sized against each other, so anti-air is taken. The only official words read point the same way: a developer comment in the 5.0.11 patch notes (https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes) treats Vikings as a counter to Carriers. The wiki's air superiority description fits too."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour rests on the torpedoes' bonus, which only reaches armoured fliers. The walker does hit ground vehicles, but its bonus is against mechanical units, which names none of the role targets."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Coded as rockets because no page read says the torpedoes steer. The StarCraft Wiki's MT50 lanzer torpedo page (https://starcraft.fandom.com/wiki/MT50_lanzer_torpedo) only calls them air-to-air weapons with armour-piercing warheads; the Viking page also mentions a missile in campaign upgrade text."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "No page read says how the launchers are mounted, so the family's default free aim stands."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "Neither the Viking page nor the StarCraft Wiki's Gatling cannon page (https://starcraft.fandom.com/wiki/Gatling_cannon) says whether the guns fire shells or bullets. A rotary gun counts as an autocannon only with shells, so machine gun. The Gatling cannon page and the 30mm smoothborne autocannon page (https://starcraft.fandom.com/wiki/30mm_smoothborne_autocannon) do present it as the improved form of that autocannon, which hints at shells. As an autocannon it would deal explosive damage with projectile delivery, and allied would join flavour_affinity."
+        },
+        {
+          "path": "armament/1/delivery",
+          "note": "No page read says how the rounds travel; the family default is used."
+        },
+        {
+          "path": "body/plan",
+          "note": "Rotorcraft stands for a VTOL airframe; the fixed-wing plan is for jets that cannot hover."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "The StarCraft Wiki's Mutalisk page (https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II)) also says Mutalisks are strong against Vikings."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "wanted": "a flier that hovers but that only anti-air weapons can reach",
+          "note": "The game has one air layer: its fliers can stop and hover, yet only weapons marked for air reach them."
+        },
+        {
+          "path": "roles",
+          "used": "anti-air, anti-armour",
+          "wanted": "raider",
+          "note": "The wiki describes hit-and-run attacks on slow fliers and raids on worker lines, but raider needs at least fast speed."
+        }
+      ],
+      "researched_by": "batch r4, agent a06",
+      "review": {
+        "status": "unchecked"
+      }
+    },
+    {
+      "id": "sc2.terran.liberator",
+      "game": "sc2",
+      "introduced_in": "sc2-legacy-of-the-void",
+      "faction": "terran",
+      "name": "Liberator",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-air",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Starport",
+        "basis": "Built at the Starport, which in turn needs the Factory. Defender Mode comes with the unit; the Fusion Core research only lengthens its reach."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 525,
+        "basis": "Minerals plus three times gas comes to the same as the Siege Tank, the price anchor, so medium."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": ["deploy-anchor"],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "Half as fast again as the Marine, right at the top of the medium band, and quicker than the Viking among the game's aircraft. In Defender Mode it cannot move at all."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A gunship with two missile launchers. The wiki calls it medium-sized for a gunship; our size examples put attack helicopters and jets at large."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["flat-pool"],
+        "notes": "Step 2 of the armour-class order: armoured and mechanical but not Massive, so medium. It has no stock armour value; the Terran ship and vehicle plating upgrades add to it."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as the Marine since patch 5.0.15 shortened its sight. While anchored it also gains sight of its chosen circle."
+      },
+      "armament": [
+        {
+          "name": "Lexington Rockets",
+          "slot": "primary",
+          "family": "rockets",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air", "splash"],
+          "summary": "Fighter Mode's only weapon: paired rockets that splash over fliers. Good against bunched light aircraft, weak against armoured capital ships. Off while anchored."
+        },
+        {
+          "name": "Concord Cannon",
+          "slot": "alternate",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": [],
+          "condition": "In Defender Mode, while anchored over its circle.",
+          "summary": "Very heavy shots at one ground unit at a time inside the chosen circle, killing most in a few hits. No splash, and it cannot attack buildings or fliers. The Advanced Ballistics research at the Fusion Core lets the circle sit farther out.",
+          "patterns": ["deploy-siege-mode"],
+          "mode": "defender"
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "Background material gives the ships escape pods and pilots, but as an RTS unit it has no player seats."
+      },
+      "abilities": [
+        {
+          "name": "Defender Mode / Fighter Mode",
+          "kind": "deploy",
+          "source": "innate",
+          "summary": "Anchors the ship in the sky over a ground circle chosen a short way off: it cannot move and fires only into that circle. Setting up takes a few seconds and packing up about half as long. Moving the circle means packing up and anchoring again. The Advanced Ballistics research at the Fusion Core lets the circle be placed farther away.",
+          "patterns": ["deploy-siege-mode"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "defender",
+          "name": "Defender Mode",
+          "via": "deploy-siege-mode",
+          "summary": "Anchored over its ground circle and unable to move. The rockets switch off and the cannon fires only at ground units inside the circle. It stays a flying target, so anti-air can still reach it."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "The background gives it escape pods, but no page read shows anything happening when it dies in a match, so the default for a crewed machine applies."
+      },
+      "strengths": [
+        {
+          "ref": "mobility-trait:deploy-anchor",
+          "why": "Anchored, it lands very heavy single shots on ground units in its circle, killing most of them in a few hits."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Its air rockets splash and thin out bunched light fliers."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "The anchored cannon covers ground past the ship's usual sight, so it can hold a spot without sitting right over it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mobility-trait:deploy-anchor",
+          "why": "Anchored, it cannot move or shoot aircraft and only covers its circle; shifting the circle means packing up first."
+        },
+        {
+          "ref": "weapon:rockets",
+          "why": "While flying it can only shoot fliers, and the rockets do little to armoured ones."
+        },
+        {
+          "ref": "weapon:plasma",
+          "why": "The anchored cannon cannot attack buildings."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Armoured fliers such as Corruptors, Battlecruisers and Carriers shrug off its splash and win the air fight; anchored, it cannot shoot back at any flier."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Anti-air punishes the anchored ship, which cannot back away; Blizzard noted that more Zerg Queens had cut the Liberator's use."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "A Ravager lobs Corrosive Bile onto the anchored ship, which cannot get out from under it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "Splash rockets clear massed smaller fliers such as Vikings, Phoenixes and Mutalisks."
+        },
+        {
+          "ref": "target:ground-vehicle",
+          "why": "Vehicles and walkers that stay in the circle die to a few cannon shots, the armoured Thor included."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "Vikings guard the anchored ship and its siege line against the fliers it cannot shoot."
+        },
+        {
+          "ref": "unit:sc2.terran.viking",
+          "why": "The sources pair the two: the Viking covers from the air while the Liberator holds the ground."
+        }
+      ],
+      "memorable": "A gunship that bolts itself to the sky over a patch of ground and blasts whatever walks in, at the price of being stuck there.",
+      "as_player": "Flying, left click fires splash rockets at fliers only. Press Q to anchor: choose a circle nearby, then heavy single shots hit ground units inside it while you hang still. Put the circle where enemies must cross and keep friends between you and their anti-air.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Liberator",
+          "title": "Liberator, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "introduced_in",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities/0",
+            "modes/0",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Concord_cannon",
+          "title": "Concord cannon, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Calls the gun a plasma cannon that only fires while the ship is stationary.",
+          "supports": ["armament/1"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes",
+          "title": "StarCraft II 5.0.15 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Shortened the Liberator's sight.",
+          "supports": ["sensors/sight", "armament/1/range"],
+          "version": "5.0.15"
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes",
+          "title": "StarCraft II 5.0.11 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Lowered the gas price; the developer comment names Zerg Queens as a reason the unit was used less.",
+          "supports": ["cost_band", "countered_by/1"],
+          "version": "5.0.11"
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Ravager",
+          "title": "Ravager, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Game Unit section: Ravagers answer Liberators, and the bile hits air units too.",
+          "supports": ["countered_by/2"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested); the merge pass should revisit. Taken by step 4 because the rockets can hit only fliers."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Left empty. The rockets are the main weapon and hit only fliers, so by the registry note for this game (Settled while Terran was coded) they give neither assault, which medium armour and medium range would allow at step 4, nor anti-infantry, which splash would allow. The anchored cannon strikes single targets and has no bonus, so it gives no siege or anti role either."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Coded as rockets: the sources, the StarCraft Wiki's Lexington rocket page (https://starcraft.fandom.com/wiki/Lexington_rocket) among them, call them missiles but none says they steer."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "No page read says how the launchers turn, so the family's default free aim stands."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "Plasma rests on the StarCraft Wiki calling it a plasma cannon, in the wiki's own words rather than copied game text; no page calls its shots shells. As a cannon the damage would be armour-piercing."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "Off-screen because the reach passes the ship's default sight, although anchoring lights up the chosen circle."
+        },
+        {
+          "path": "armament/1/mount",
+          "note": "It fires only into the chosen circle, coded as a limited arc."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The Liberator page's own text puts a change of mode at about a second, while its ability boxes give a longer set-up and a shorter pack-up.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned: Blizzard's comment links Queens to lower Liberator use without saying how they beat it; anti-air fire on an unmoving flier is our reading."
+        },
+        {
+          "path": "counters/0",
+          "note": "The StarCraft Wiki's Phoenix page (https://starcraft.fandom.com/wiki/Phoenix) and Mutalisk page (https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II)) also say those fliers are weak against Liberators."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "The StarCraft Wiki's Corruptor page (https://starcraft.fandom.com/wiki/Corruptor) and Carrier page (https://starcraft.fandom.com/wiki/Carrier_(StarCraft_II)) also say those fliers are strong against Liberators."
+        },
+        {
+          "path": "combos",
+          "note": "From the StarCraft Wiki's Viking page (https://starcraft.fandom.com/wiki/Viking), which pairs Vikings with Liberators to cover siege lines from the air."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "wanted": "a flier that hovers but that only anti-air weapons can reach",
+          "note": "The game has one air layer: its fliers can stop and hover, yet only weapons marked for air reach them."
+        },
+        {
+          "path": "roles",
+          "used": "anti-air",
+          "wanted": "siege",
+          "note": "Defender Mode is a deployed long-reach gun, but its shots are single-target and buildings are off limits, so the coding rule for siege fails."
+        },
+        {
+          "path": "roles",
+          "used": "anti-air",
+          "wanted": "anti-armour",
+          "note": "The anchored cannon wrecks armoured ground units, but it has no damage bonus, official strong-against text or anti-tank label."
+        }
+      ],
+      "researched_by": "batch r4, agent a06",
+      "review": {
+        "status": "unchecked"
+      }
+    }
+  ]
+}

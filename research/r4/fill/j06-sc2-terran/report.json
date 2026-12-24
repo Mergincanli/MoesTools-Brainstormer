@@ -1,0 +1,268 @@
+{
+  "label": "j06-sc2-terran",
+  "game": "sc2",
+  "file_written": "data/units/sc2.json",
+  "units": ["sc2.terran.viking", "sc2.terran.liberator"],
+  "validator_result": "OK (no errors; no ATYPICAL line on either unit; only the expected warnings that the transform and deploy-siege-mode source_units lists do not yet hold these units)",
+  "copy_check_result": "Exit 0, no shared runs, for each of the nine cited URLs. My own six-word comparison with every cached StarCraft Wiki and Blizzard page flags only page titles. No PDF cited.",
+  "hesitations": [
+    {
+      "unit": "sc2.terran.viking",
+      "path": "roles/primary",
+      "chosen": "anti-air",
+      "alternatives": ["anti-armour"],
+      "reason": "Step 4 names both: the torpedoes hit only air, and they have a bonus against Armored. 'Largest bonus, else first named by official text' cannot settle it: a full restriction has no size and no official description was readable."
+    },
+    {
+      "unit": "sc2.terran.viking",
+      "path": "roles/secondary",
+      "chosen": "['anti-armour']",
+      "alternatives": ["[]"],
+      "reason": "Step 3 gives it through the torpedo bonus, but the role is described as killing vehicles and mechs and the torpedoes cannot reach any. The walker gun kills vehicles, yet its bonus is against Mechanical, which names none of the role targets."
+    },
+    {
+      "unit": "sc2.terran.viking",
+      "path": "body/plan",
+      "chosen": "rotorcraft",
+      "alternatives": ["fixed-wing"],
+      "reason": "A VTOL fighter coded as hovering flight; fixed-wing is listed for jet mobility only."
+    },
+    {
+      "unit": "sc2.terran.viking",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": ["medium"],
+      "reason": "No source gives a size. Taken from the Sizes examples (jets large)."
+    },
+    {
+      "unit": "sc2.terran.viking",
+      "path": "modes/0/body/plan",
+      "chosen": "humanoid-mech",
+      "alternatives": ["chicken-walker"],
+      "reason": "The wiki speaks of arms and legs; no page says which way the knees bend."
+    },
+    {
+      "unit": "sc2.terran.viking",
+      "path": "modes/0/body/size",
+      "chosen": "left out (stays large)",
+      "alternatives": ["medium"],
+      "reason": "A light walker would be medium by the examples, but the infobox gives one collision size for the unit. The fields doc does not say when a mode's size should be set."
+    },
+    {
+      "unit": "sc2.terran.viking",
+      "path": "armament/0/family",
+      "chosen": "rockets",
+      "alternatives": ["guided-missiles"],
+      "reason": "The rule is clear (guided only if a source says it steers or homes) and no page read says so, though they are called torpedoes and missiles."
+    },
+    {
+      "unit": "sc2.terran.viking",
+      "path": "armament/0/mount",
+      "chosen": "free-aim",
+      "alternatives": ["body-aim"],
+      "reason": "Sources say nothing on the launchers' mounting, so the family default fills in; aim tie-break step 6 would give body-aim if wing or nose launchers were stated."
+    },
+    {
+      "unit": "sc2.terran.viking",
+      "path": "armament/1/family",
+      "chosen": "machine-gun",
+      "alternatives": ["autocannon"],
+      "reason": "A Gatling cannon with no word on shells or bullets; a rotary gun counts as autocannon only with shells."
+    },
+    {
+      "unit": "sc2.terran.viking",
+      "path": "armament/1/damage",
+      "chosen": "kinetic",
+      "alternatives": ["armour-piercing"],
+      "reason": "The bonus is against Mechanical, not armoured targets, so neither exception of step 5 applies as written."
+    },
+    {
+      "unit": "sc2.terran.viking",
+      "path": "armament/1/mount",
+      "chosen": "free-aim",
+      "alternatives": ["body-aim"],
+      "reason": "Arm guns on a walker with no mounting statement; family default."
+    },
+    {
+      "unit": "sc2.terran.viking",
+      "path": "counters/0",
+      "chosen": "class:aircraft",
+      "alternatives": ["armour-class:>=medium", "speed:<=slow"],
+      "reason": "The sources mean slow, armoured capital fliers. class:aircraft also covers light fliers, against which the reason is false; the other links would take in ground units the torpedoes cannot hit."
+    },
+    {
+      "unit": "sc2.terran.viking",
+      "path": "countered_by/0",
+      "chosen": "speed:>=fast",
+      "alternatives": ["class:aircraft", "unit:sc2.protoss.phoenix"],
+      "reason": "Matchups rule 1: speed is what the Viking page says beats the reach."
+    },
+    {
+      "unit": "sc2.terran.viking",
+      "path": "counters/1",
+      "chosen": "unit:sc2.protoss.colossus alone",
+      "alternatives": ["class:walker plus the unit link"],
+      "reason": "Allowed alone only if every word-list link would be false for most covered units; judged so for this one AA-reachable walker."
+    },
+    {
+      "unit": "sc2.terran.liberator",
+      "path": "roles/secondary",
+      "chosen": "['assault']",
+      "alternatives": ["[]", "['anti-infantry']", "['assault','anti-infantry']"],
+      "reason": "Step 4 gives assault on medium armour and a medium-range main weapon, though the role is described as leading pushes. The splash clause would give anti-infantry, but these rockets cannot hit any soldier, so the description does not fit."
+    },
+    {
+      "unit": "sc2.terran.liberator",
+      "path": "armament/0/family",
+      "chosen": "rockets",
+      "alternatives": ["guided-missiles"],
+      "reason": "Same as the Viking: called missiles, never said to steer."
+    },
+    {
+      "unit": "sc2.terran.liberator",
+      "path": "armament/0/mount",
+      "chosen": "free-aim",
+      "alternatives": ["body-aim"],
+      "reason": "Twin launchers with no word on how they turn; family default."
+    },
+    {
+      "unit": "sc2.terran.liberator",
+      "path": "armament/1/family",
+      "chosen": "plasma (so damage energy)",
+      "alternatives": ["cannon (damage armour-piercing)"],
+      "reason": "The tie-break asks for the game's own description to say plasma, or shells for cannon. Only the wiki's own prose says plasma cannon (citing Blizzard's unit page); nothing says shells."
+    },
+    {
+      "unit": "sc2.terran.liberator",
+      "path": "armament/1/mount",
+      "chosen": "limited-arc",
+      "alternatives": ["free-aim", "body-aim"],
+      "reason": "It fires only into one chosen circle, which is partial coverage but not the hull or door arc the tie-break describes."
+    },
+    {
+      "unit": "sc2.terran.liberator",
+      "path": "armament/1/range",
+      "chosen": "off-screen",
+      "alternatives": ["long"],
+      "reason": "Long by reach and one step past the stock sight since 5.0.15, so the first off-screen reason holds as written; yet anchoring itself gives sight of the circle."
+    },
+    {
+      "unit": "sc2.terran.liberator",
+      "path": "armament/1/delivery",
+      "chosen": "projectile",
+      "alternatives": ["hitscan", "beam"],
+      "reason": "No page read says how the shot travels; family default."
+    },
+    {
+      "unit": "sc2.terran.liberator",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": ["medium"],
+      "reason": "The wiki calls it a medium-sized gunship; the examples put attack helicopters and jets at large, and examples win."
+    },
+    {
+      "unit": "sc2.terran.liberator",
+      "path": "counters/1",
+      "chosen": "target:ground-vehicle",
+      "alternatives": ["armour-class:>=heavy", "class:vehicle"],
+      "reason": "The sources speak of most ground targets and single out the Thor's armour; one entry for vehicles and walkers was taken and infantry left out as overkill."
+    },
+    {
+      "unit": "sc2.terran.liberator",
+      "path": "countered_by/1",
+      "chosen": "role:anti-air",
+      "alternatives": ["leave out"],
+      "reason": "Blizzard's comment links Queens to lower use without saying how; reasoned, and noted in uncertain."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "sc2.terran.viking",
+      "path": "mobility/base",
+      "used": "rotor",
+      "note": "One air layer: fliers hover and stop, yet only weapons marked for Air reach them.",
+      "wanted": "a hovering flier that only anti-air reaches"
+    },
+    {
+      "unit": "sc2.terran.liberator",
+      "path": "mobility/base",
+      "used": "rotor",
+      "note": "Same as the Viking.",
+      "wanted": "a hovering flier that only anti-air reaches"
+    },
+    {
+      "unit": "sc2.terran.viking",
+      "path": "roles",
+      "used": "anti-air, anti-armour",
+      "note": "The wiki describes hit-and-run and worker raids, but speed is medium, so raider's requires fails.",
+      "wanted": "raider"
+    },
+    {
+      "unit": "sc2.terran.liberator",
+      "path": "roles",
+      "used": "anti-air, assault",
+      "note": "A deployed long-reach gun with single-target shots that cannot attack buildings fails siege's coding rule.",
+      "wanted": "siege"
+    },
+    {
+      "unit": "sc2.terran.liberator",
+      "path": "roles",
+      "used": "anti-air, assault",
+      "note": "The anchored cannon kills armoured ground units, but has no bonus, official strong-against text or anti-tank label.",
+      "wanted": "anti-armour"
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "roles.primary step 4 with two targets",
+      "note": "'Largest bonus' does not say how a weapon that can hit nothing else ranks against a numeric bonus."
+    },
+    {
+      "topic": "roles.secondary splash clause",
+      "note": "'Anti-infantry ... for a splash weapon' does not except splash weapons that can only hit air, while the role's description is about soldiers and light targets."
+    },
+    {
+      "topic": "roles.secondary step 4 assault",
+      "note": "Armour plus range alone makes an air-only anti-air craft a frontline assault candidate."
+    },
+    {
+      "topic": "off-screen and deploy vision",
+      "note": "The sight figure is the default mode's, even for a weapon that exists only in a mode that grants its own sight of the target area."
+    },
+    {
+      "topic": "plasma or cannon",
+      "note": "No instruction for a gun whose shots no official text describes and no source calls shells."
+    },
+    {
+      "topic": "modes[].body.size",
+      "note": "Optional with no rule on when a folded form takes another size."
+    }
+  ],
+  "new_mechanics": [],
+  "pages_read_not_cited": [
+    "https://starcraft.fandom.com/wiki/Lexington_rocket",
+    "https://starcraft.fandom.com/wiki/MT50_lanzer_torpedo",
+    "https://starcraft.fandom.com/wiki/Gatling_cannon",
+    "https://starcraft.fandom.com/wiki/30mm_smoothborne_autocannon",
+    "https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Corruptor",
+    "https://starcraft.fandom.com/wiki/Carrier_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Battlecruiser_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Tempest",
+    "https://starcraft.fandom.com/wiki/Void_ray",
+    "https://starcraft.fandom.com/wiki/Brood_lord",
+    "https://starcraft.fandom.com/wiki/Mothership",
+    "https://starcraft.fandom.com/wiki/Tech_lab",
+    "https://news.blizzard.com/en-us/article/5740272/game-guide-terran-unit-combos",
+    "https://news.blizzard.com/en-us/article/5963107/game-guide-protoss-attacks",
+    "https://news.blizzard.com/en-us/article/5740264/game-guide-zerg-basics",
+    "https://news.blizzard.com/en-us/article/24078322/starcraft-ii-5-0-13-patch-notes",
+    "https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes",
+    "https://news.blizzard.com/en-us/article/24289266/starcraft-ii-5-0-16-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24291949/starcraft-ii-5-0-16b-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes"
+  ],
+  "source_problems": "In-game descriptions and help lists were unreadable (Liquipedia not requested), so roles/primary on both rests on step 4. On the Liberator page, the Game Unit text puts a mode change at about one second while its ability boxes give longer and unequal times; its anti-surface paragraph still gives an upgraded circle figure that looks older than the 5.0.13 cut to Advanced Ballistics. No page read gives the Viking's transform time in versus. Both units were checked in the six 5.0.15 to 5.0.17 notes: only the Viking's mineral price, the Liberator's sight and a Liberator tooltip and order bugs change.",
+  "tool_problems": []
+}

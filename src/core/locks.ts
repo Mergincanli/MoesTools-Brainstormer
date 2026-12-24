@@ -9,7 +9,8 @@
 // One gap is left as it is (section 18): the needs of an input or a lock are forced (G5), and a forced need lets the
 // look-ahead of a later step count parts above the spice gate as possible, so that step's own offer can be wider than
 // on the card rolled without the lock; a lock on a card's own value can then, rarely, change another part. The sweeps
-// have met it with the extras locked to their own values: 3 of 1,751 cards had other traits on a weapon.
+// have met it with the extras locked to their own values: 3 of 1,751 cards had other traits on a weapon. With the
+// roles locked to their own values the extras can differ too: 6 of 1,778 cards differed, 3 of them in their extras.
 import { term, type Index } from './data.ts'
 import type { Dice } from './dice.ts'
 import { lockWaits, locksWaiting, withPendingLocks } from './draft.ts'

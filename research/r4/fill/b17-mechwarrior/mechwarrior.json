@@ -1,0 +1,584 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "mechwarrior",
+  "units": [
+    {
+      "id": "mechwarrior.inner-sphere.firestarter",
+      "game": "mechwarrior",
+      "faction": "inner-sphere",
+      "name": "Firestarter FS9-H",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["area-denial", "assault"]
+      },
+      "tier": {
+        "band": null,
+        "basis": "The games registry records no tech tiers for this game: no tech step unlocks a 'Mech during a fight."
+      },
+      "cost_band": {
+        "band": null,
+        "basis": "A 'Mech is never bought during a fight. The prices the games charge between battles are not cost bands."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["leap"],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "Exactly half again as quick as the Centurion reference, a ratio that sits on the edge and so counts as medium. It clearly outpaces medium 'Mechs, though quicker light 'Mechs such as the Jenner exist. The BattleTechWiki infobox figure was read as the nearest tabletop speed step, and the MechWarrior Online Wiki gives the same speed for the stock engine."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "medium",
+        "notes": "A light two-legged 'Mech with arms."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["zonal"],
+        "notes": "Light 'Mech, so medium by the game's armour map (step 1). It carries less plating than medium 'Mechs such as the Hatchetman or the Centurion. Each torso section has rear armour of its own, but no page read gives how much, so directional armour is left off. A tabletop quirk leaves the arm flamers poorly protected: a hit on an arm can damage them."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No source gives a sight figure; the pilot sees the field directly. The FS9-H has no special sensor gear, while later variants add a probe or ECM."
+      },
+      "armament": [
+        {
+          "name": "Flamers",
+          "slot": "primary",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["zone"],
+          "summary": "Four flamers, one per arm plus a centre-torso pair in which one faces rearward. They vent reactor plasma at very close range, killing soldiers and setting woods and buildings on fire. Against 'Mechs and vehicles they do hardly any harm but push heat into the target. In MechWarrior Online that added heat stops just short of the shutdown point, so the victim only shuts down if its own firing supplies the rest, and holding the trigger builds the Firestarter's own heat faster and faster.",
+          "patterns": ["stack-to-overload"]
+        },
+        {
+          "name": "Medium Lasers",
+          "slot": "secondary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "limited-arc",
+          "delivery": "beam",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
+          "traits": [],
+          "summary": "One in each arm, the tool for vehicles and 'Mechs that the flamers can barely hurt. Each shot is a brief beam that has to stay on the target to do its full damage."
+        },
+        {
+          "name": "Machine Guns",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
+          "traits": ["finite-ammo"],
+          "summary": "One in each side of the torso, fed from a shared ammunition store. With the flamers they cut down infantry fast. MechWarrior Online gives their bullets little bite against armour but a good chance to wreck parts once the armour is stripped."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Jump Jets",
+          "kind": "channel",
+          "summary": "Six jets let it leap over woods, walls and other obstacles, or up to high ground. Jumping adds heat and makes it harder to hit, but spoils its own shooting. In MechWarrior Online the jets push upwards, burn only briefly and then have to refill; MechWarrior 5: Clans lets the pilot steer the thrust, though Inner Sphere 'Mechs are only enemies there.",
+          "patterns": ["leap"],
+          "source": "innate"
+        }
+      ],
+      "resources": ["heat", "limited-ammo"],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "in-game",
+        "notes": "In the piloted games the pilot simply comes back in the next drop or match."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:flamethrower",
+          "why": "Four flamers, one guarding its back, wipe out soldiers and set woods and buildings burning."
+        },
+        {
+          "ref": "pattern:stack-to-overload",
+          "why": "Its flamers heat enemy 'Mechs, pushing a pilot who fires carelessly toward a shutdown."
+        },
+        {
+          "ref": "mobility-trait:leap",
+          "why": "Six jump jets take it over woods and walls, in and out of reach."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "damage:fire",
+          "why": "The flamers hardly damage 'Mechs and vehicles; heat is most of what they give them."
+        },
+        {
+          "ref": "range:short",
+          "why": "Nothing it carries reaches far, so it has to close in before it can hurt anything."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "A light frame with less plating than medium 'Mechs carry: it cannot stand and trade with bigger 'Mechs."
+        },
+        {
+          "ref": "resource:heat",
+          "why": "Flamers and jumps run its own heat up quickly, so it has to let off."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:>=heavy",
+          "why": "Heavy and assault 'Mechs shrug off its small weapons and break its light frame."
+        },
+        {
+          "ref": "range:>=medium",
+          "why": "Guns that shoot from beyond its short reach can wear it down before it gets close."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Flamers and machine guns together clear soldiers out quickly."
+        },
+        {
+          "ref": "resource:heat",
+          "why": "'Mechs that already run hot are pushed close to shutdown when its flamers add more."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It can set buildings alight and burn out enemies who shelter inside them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "In the setting it could head light scout 'Mechs such as Wasps and Stingers on deep raids."
+        },
+        {
+          "ref": "role:assault",
+          "why": "Commanders attached it to an attack force, its fires covering the advance or a withdrawal."
+        }
+      ],
+      "memorable": "The arsonist of light 'Mechs: four flamers, one aimed backwards, that torch the woods and overheat the enemy.",
+      "as_player": "You are a hopping light 'Mech that burns things: jump in, hose infantry and pour heat into enemy 'Mechs with four flamers, one covering your back, then jump out. Use the machine guns on soft targets and the two lasers on armour, and never trade shots with a heavy.",
+      "sources": [
+        {
+          "url": "https://www.sarna.net/wiki/Firestarter_(BattleMech)",
+          "title": "Firestarter (BattleMech), BattleTechWiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "faction",
+            "roles",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "abilities/0",
+            "resources",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "countered_by",
+            "combos",
+            "memorable"
+          ],
+          "note": "The FS9-H's weapons and which way each faces, speed, jets and how it is used.",
+          "version": "Tabletop designs"
+        },
+        {
+          "url": "https://www.sarna.net/wiki/Flamer",
+          "title": "Flamer, BattleTechWiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["armament/0", "roles/primary", "strengths", "weaknesses", "counters"],
+          "note": "Extra damage against infantry, very short reach, little harm to 'Mechs, raises their heat, sets woods and cities alight.",
+          "version": "Tabletop rules"
+        },
+        {
+          "url": "https://mwo.fandom.com/wiki/Flamer",
+          "title": "Flamer, MechWarrior Online Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["armament/0", "strengths", "counters"],
+          "note": "Added heat on the target and its ceiling short of shutdown; an old page of game data.",
+          "version": "MechWarrior Online, undated"
+        },
+        {
+          "url": "https://mwo.fandom.com/wiki/Firestarter_FS9-H",
+          "title": "Firestarter FS9-H, MechWarrior Online Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["mobility", "body", "armament", "abilities/0"],
+          "note": "Stock engine speed, six jump jets, arm and side-torso weapons, and a torso that twists only part of the way round.",
+          "version": "MechWarrior Online, undated"
+        },
+        {
+          "url": "https://mwo.fandom.com/wiki/Jump_Jets",
+          "title": "Jump Jets, MechWarrior Online Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["abilities/0", "weaknesses"],
+          "note": "Upward thrust that lasts a short while, refills, and adds heat.",
+          "version": "MechWarrior Online, undated"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The Master Unit List, which would give the official unit role, could not be read (its new site refuses automated reading), so no designation was used. Anti-infantry comes from the extra damage the flamers do to soldiers."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Area denial rests on the fire-starting of the tabletop design. The Firestarter page says the lasers are what it turns to against vehicles and 'Mechs; that was read as when it uses them, not as an anti-armour label. The same page says later forces used it as a scout, but this model has no sensing or marking part and is not fast enough for that role."
+        },
+        {
+          "path": "armament/0",
+          "note": "The MechWarrior Online Wiki's FS9-H page lists only the two arm flamers among its stock weapons while showing two energy hardpoints in the centre torso. The tabletop design decides what it carries: four.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The lingering fire comes from the tabletop: the Flamer and Firestarter pages describe blazes in woods and buildings that slow, rout or screen. No MechWarrior Online page read mentions fire on the ground."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "The ceiling on the target's heat is from the MechWarrior Online Wiki, an old page. Every patch note in the official list, through patch 3127, was searched for flamer changes and none mentions the ceiling, and a Steam community thread of April 2024 (https://steamcommunity.com/app/342200/discussions/0/4362375816113842694/) still describes it. The rising heat on the user while the trigger is held is in the official patch notes of February and March 2016 (https://mwomercs.com/game/patch-notes/1480 and https://mwomercs.com/game/patch-notes/1498)."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "The MechWarrior Online Wiki calls the flamer's stream a beam, but it also gives a travel speed, and the flamethrower family allows only projectile."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "Short from the tabletop long range set against the Autocannon/10's (BattleTechWiki, Medium laser: https://www.sarna.net/wiki/Medium_Laser)."
+        },
+        {
+          "path": "armament/1/delivery",
+          "note": "Beam from the MechWarrior Online Wiki's Medium Laser page (https://mwo.fandom.com/wiki/Medium_Laser): the shot has to be held on the target for a moment."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "Short from the tabletop long range (BattleTechWiki, Machine Gun: https://www.sarna.net/wiki/Machine_Gun)."
+        },
+        {
+          "path": "armament/2/delivery",
+          "note": "Hitscan from MechWarrior Online's official patch notes of July 2017 (https://mwomercs.com/game/patch-notes/1859) and June 2022 (https://mwomercs.com/game/patch-notes/2636): its machine guns hit at once, and the bullets on screen are only an effect. The MechWarrior Online Wiki's Machine Gun page (https://mwo.fandom.com/wiki/Machine_Gun) gives a travel speed, which the 2017 notes say changes nothing but the look."
+        },
+        {
+          "path": "armament/2/summary",
+          "note": "The wrecking of parts rests on the same Machine Gun page of the MechWarrior Online Wiki, which is old."
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "Channel: the MechWarrior Online Wiki says the thrust lasts a short while and must be switched off to refill; it does not say in so many words that the key is held."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "Harder to hit and worse aim while jumping are from the tabletop (BattleTechWiki, Jump Jet: https://www.sarna.net/wiki/Jump_Jet). The steerable thrust is from the BattleTechWiki's MechWarrior 5: Clans page (https://www.sarna.net/wiki/MechWarrior_5:_Clans), and its BattleMechs page (https://www.sarna.net/wiki/MechWarrior_5:_Clans/BattleMechs) lists this 'Mech only among the enemies."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "No cited page says what follows the 'Mech's loss. Respawn is the games registry's reading of the piloted games; MechWarrior Online's official overview (https://mwomercs.com/game) has players bring four 'Mechs to a Faction Play match and several to some events, so a lost 'Mech is followed by another."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are partly reasoned: the wiki says the design could do little against medium and heavy opponents (narrowed here to heavy and up, since light and medium 'Mechs share an armour class), and the range entry follows from every weapon being short."
+        },
+        {
+          "path": "counters",
+          "note": "The heat entry is reasoned from the flamer's heat on a 'Mech; the other two follow the pages' accounts of soldiers and buildings."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b17",
+      "fit_notes": [
+        {
+          "path": "armament/0/mount",
+          "used": "limited-arc",
+          "wanted": "rear-facing arc",
+          "note": "One centre-torso flamer points backwards; no mount term says which way a fixed weapon faces."
+        }
+      ]
+    },
+    {
+      "id": "mechwarrior.steiner.hatchetman",
+      "game": "mechwarrior",
+      "faction": "steiner",
+      "name": "Hatchetman HCT-3F",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": null,
+        "basis": "The games registry records no tech tiers for this game: no tech step unlocks a 'Mech during a fight."
+      },
+      "cost_band": {
+        "band": null,
+        "basis": "A 'Mech is never bought during a fight. The prices the games charge between battles are not cost bands."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["leap"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Keeps pace with the Centurion reference: an ordinary speed for a medium 'Mech, helped by its jets in built-up areas. The official MechWarrior Online pack page gives the same top speed for the stock engine."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "large",
+        "notes": "A two-legged medium 'Mech with arms and a hatchet in its right hand."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["zonal"],
+        "notes": "Medium 'Mech, so medium by the game's armour map (step 1). Its plating is light for its weight and its legs are thin. Each torso section has rear armour of its own, but no page read gives the split, so directional armour is left off."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No source gives a sight figure. A tabletop quirk and its battle computer help it hit aircraft, which changes only hit chances."
+      },
+      "armament": [
+        {
+          "name": "Autocannon/10",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
+          "traits": ["finite-ammo"],
+          "summary": "The heavy gun in the right side of the torso, with a small stock of shells in the centre. It throws one large shell per shot, which needs a moment to arrive, and serves in both open fights and street fighting."
+        },
+        {
+          "name": "Medium Lasers",
+          "slot": "secondary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "limited-arc",
+          "delivery": "beam",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
+          "traits": [],
+          "summary": "One in each arm: backup beams for close range that use no ammunition."
+        },
+        {
+          "name": "Hatchet",
+          "slot": "secondary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "limited-arc",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": [],
+          "summary": "A 'Mech-sized hatchet swung at touching range. It does more damage than a bare punch and builds no heat. The swing comes from the tabletop rules: MechWarrior Online lists no hatchet in the loadout and treats it as a bolt-on part."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Jump Jets",
+          "kind": "channel",
+          "summary": "Four jets in the legs let it hop over buildings and obstacles, which makes up for its plain walking pace. Jumping adds heat and makes it harder to hit, but spoils its own shooting. In MechWarrior Online the jets push upwards, burn only briefly and then refill; MechWarrior 5: Clans lets pilots steer them, but the Hatchetman is only an enemy there.",
+          "patterns": ["leap"],
+          "source": "innate"
+        }
+      ],
+      "resources": ["heat", "limited-ammo"],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "in-game",
+        "notes": "In the piloted games the player comes back in the next drop or match. The tabletop design adds an escape system: rockets under the head tear the whole assembly off the body as a one-person escape pod. The flight is short; the pilot can steer it but usually lets the computer find friendly forces and set the head down safely. The original system works only while the 'Mech is more or less upright, and damaged life support can trap the pilot. A recovered body can have the head fitted again."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:blades",
+          "why": "The hatchet hits harder than a punch without adding heat, a nasty surprise at arm's length."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "A heavy cannon makes it useful at medium distance, in the open or among buildings."
+        },
+        {
+          "ref": "mobility-trait:leap",
+          "why": "Four jump jets carry it through a city, over walls and into ambush spots."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Light plating for its weight and an ordinary pace leave it frail on open ground."
+        },
+        {
+          "ref": "armour-model:zonal",
+          "why": "Its slender legs give way to well-aimed shots."
+        },
+        {
+          "ref": "resource:limited-ammo",
+          "why": "The cannon carries few shells."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:walker",
+          "why": "Out in the open, other 'Mechs can take its thin armour apart."
+        },
+        {
+          "ref": "range:>=long",
+          "why": "Long-range fire hits it while it is still walking up to where its weapons bite."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:walker",
+          "why": "Waiting hidden in a city, it blasts enemy 'Mechs from very close or chops them down with the hatchet."
+        }
+      ],
+      "combos": [],
+      "memorable": "The 'Mech that brought a giant axe to a gunfight, and whose head blasts off to fly the pilot home.",
+      "as_player": "You are a city ambusher: open up with the heavy cannon, add the arm lasers close in, jump a building to get beside your target and chop. Stay off open ground, and if the 'Mech is lost, pick again.",
+      "sources": [
+        {
+          "url": "https://mwomercs.com/packages/hatchetman",
+          "title": "Hatchetman pack, MechWarrior Online official site",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "supports": ["mobility", "armament", "abilities/0"],
+          "note": "The HCT-3F's stock weapons by location, hardpoint types, four jump jets and top speed; hatchets appear as bolt-on parts. No role line.",
+          "version": "MechWarrior Online"
+        },
+        {
+          "url": "https://www.sarna.net/wiki/Hatchetman",
+          "title": "Hatchetman, BattleTechWiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "faction",
+            "roles",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "abilities/0",
+            "on_death/notes",
+            "resources",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "countered_by",
+            "memorable"
+          ],
+          "note": "The HCT-3F's weapons, jets, thin armour and legs, urban ambush use and head ejection.",
+          "version": "Tabletop designs"
+        },
+        {
+          "url": "https://www.sarna.net/wiki/Full-Head_Ejection_System",
+          "title": "Full-Head Ejection System, BattleTechWiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["on_death/notes"],
+          "note": "The head as an escape pod, its limits and reuse.",
+          "version": "Tabletop rules"
+        },
+        {
+          "url": "https://www.sarna.net/wiki/Hatchet",
+          "title": "Hatchet, BattleTechWiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["armament/2", "strengths"],
+          "note": "A melee weapon that does more than a punch and builds no heat.",
+          "version": "Tabletop rules"
+        },
+        {
+          "url": "https://mwo.fandom.com/wiki/Autocannon_10",
+          "title": "Autocannon 10, MechWarrior Online Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["armament/0"],
+          "note": "One heavy shot at a time with a travel speed; an old page.",
+          "version": "MechWarrior Online, undated"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The Master Unit List, which would give the official unit role, could not be read (its new site refuses automated reading), so no designation was used; with no damage bonus it falls to frontline assault."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "The Anti-Aircraft Targeting quirk helps it hit fliers, but none of its weapons reaches high air, so no anti-air role is claimed."
+        },
+        {
+          "path": "armament/2",
+          "note": "The hatchet is a weapon only in the tabletop design and rules. MechWarrior Online's official page leaves it out of the loadout and sells it among swappable bolt-on parts, and no page read shows 'Mech melee in either piloted game."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "Respawn is the games registry's reading of the piloted games; MechWarrior Online's official overview (https://mwomercs.com/game) has players bring four 'Mechs to a Faction Play match and several to some events. The tabletop's full-head ejection could suggest pilot eject instead, but no page read says it fires by itself when the 'Mech is destroyed (ejecting by hand would not count), the pod does not fight on, and no page of a piloted game shows it."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "Short from the tabletop long range set against the Autocannon/10's (BattleTechWiki, Medium laser: https://www.sarna.net/wiki/Medium_Laser)."
+        },
+        {
+          "path": "armament/1/delivery",
+          "note": "Beam from the MechWarrior Online Wiki's Medium Laser page (https://mwo.fandom.com/wiki/Medium_Laser): the shot has to be held on the target for a moment."
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "Channel: the MechWarrior Online Wiki's Jump Jets page (https://mwo.fandom.com/wiki/Jump_Jets) says the thrust lasts a short while and must be switched off to refill; it does not say in so many words that the key is held."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "Harder to hit and worse aim while jumping are from the tabletop (BattleTechWiki, Jump Jet: https://www.sarna.net/wiki/Jump_Jet). The steerable thrust is from the BattleTechWiki's MechWarrior 5: Clans page (https://www.sarna.net/wiki/MechWarrior_5:_Clans), and its BattleMechs page (https://www.sarna.net/wiki/MechWarrior_5:_Clans/BattleMechs) lists this 'Mech only among the enemies."
+        },
+        {
+          "path": "countered_by",
+          "note": "The open-ground entry is named by the Hatchetman page; the long-range one is reasoned from its short and medium reach and ordinary pace."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b17",
+      "atypical": [
+        {
+          "path": "armament/0/family",
+          "rule": "weapon-families:cannon allowed.damage-types kinetic",
+          "note": "The game's damage map sends ballistic weapons to kinetic, which the cannon family's list leaves out."
+        }
+      ]
+    }
+  ]
+}

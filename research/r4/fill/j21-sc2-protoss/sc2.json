@@ -1,0 +1,581 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.protoss.observer",
+      "game": "sc2",
+      "faction": "protoss",
+      "name": "Observer",
+      "flavour_affinity": ["allied"],
+      "class": "drone",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Robotics Facility",
+        "basis": "Built at the Robotics Facility with nothing more: the unit box names no further building or research, and the Robotics Facility is a second-step building in the tier map."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 250,
+        "basis": "Most of the price is gas. Minerals plus three times gas comes to a little under half the Siege Tank price, just inside the very-low band."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": ["deploy-anchor"],
+        "speed": "slow",
+        "speed_raw": 0.9,
+        "notes": "Flies on an anti-gravity thruster. Somewhat slower than the Siege Tank and the Marine, and slower than the Medivac. The Gravitic Boosters research at the Robotics Bay raises its speed by half, to about a third faster than the Marine. Surveillance Mode holds it still. Handling is the hovering-flight default."
+      },
+      "body": {
+        "plan": "micro-bot",
+        "size": "small",
+        "notes": "A compact flying robot with fins and no legs. The lore page calls it small. Its collision circle in the unit box matches a Zealot and is wider than a Marine by less than half, so it takes one soldier's size rather than tiny."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["regen-shield"],
+        "notes": "Step 2 of the armour-class order decided: it carries the Light and Mechanical attributes, so light. Its shields come back after a short spell without damage. Forge research toughens the shields and Cybernetics Core research adds air armour; it starts with no armour points."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": ["detector"],
+        "basis": "in-game",
+        "notes": "Sees a little further than the Marine and detects as far as it sees. Surveillance Mode stretches both well past the edge of the screen."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The StarCraft Wiki lore page lists it as unmanned. As an RTS unit it has no player seats, so solo is our proposal."
+      },
+      "abilities": [
+        {
+          "name": "Permanent Cloaking",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": ["cloak"],
+          "summary": "Always invisible in its moving form, whether it drifts along or hovers in place. Enemies cannot pick it as a target unless a detector or a scan uncovers it, though area damage still lands on it. Since patch 5.0.15 the one break is Surveillance Mode, which shows it."
+        },
+        {
+          "name": "Surveillance Mode / Observer Mode",
+          "kind": "deploy",
+          "source": "innate",
+          "patterns": ["deploy-siege-mode"],
+          "summary": "Stops in mid-air to see and detect much farther, and gives up its cloak for as long as it stays. Switching back lets it move again and hides it again. The change takes a few seconds and has no wait beyond that."
+        }
+      ],
+      "modes": [
+        {
+          "id": "surveillance",
+          "name": "Surveillance Mode",
+          "via": "deploy-siege-mode",
+          "summary": "Cannot move. Its sight and detection reach about two thirds farther than a Marine sees, past the edge of the screen, and since patch 5.0.15 enemies can see it in this state. It stays a low flier."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Hidden at all times outside Surveillance Mode, so an enemy with no detector nearby cannot shoot it and may not know it is being watched."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Shows its whole team the cloaked and burrowed enemies and the hallucinations near it."
+        },
+        {
+          "ref": "mobility:rotor",
+          "why": "Flies over cliffs and walls, so it can look onto high ground that troops below cannot see."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Parked, it watches a far wider area, beyond what the screen shows, for as long as it stays."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "class:drone",
+          "why": "It has no weapon and can only watch: whatever it finds, someone else has to shoot."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Fragile, with thin health and shields, so once uncovered it dies quickly unless it gets away."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "Slower than the Marine until Gravitic Boosters are researched, so escaping after being spotted is hard."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "In Surveillance Mode it cannot move and the enemy can see it, which makes a parked one an easy shot."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "sensor:detector",
+          "why": "Missile Turrets, Spore Crawlers and Photon Cannons, an enemy Observer, Overseer or Raven, or a Scanner Sweep uncover it for their whole team."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Once it is uncovered, anything built to shoot fliers soon brings its thin frame down."
+        },
+        {
+          "ref": "unit:sc2.terran.ghost",
+          "why": "Its EMP shot shows cloaked units for a moment and strips Protoss shields. It is an ability, so no word-list or pattern link covers it."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Area damage still lands on it while cloaked, so a blast that reaches fliers can hurt it without anyone seeing it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Uncovers cloaked enemies, such as Dark Templar, Banshees and Ghosts, so the team can shoot them."
+        },
+        {
+          "ref": "pattern:burrow",
+          "why": "Shows buried units, such as Lurkers and Widow Mines lying in wait, before the army walks onto them."
+        },
+        {
+          "ref": "pattern:spawn-decoy",
+          "why": "Sees through hallucinations, so the team does not waste fire on fakes."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:teleport",
+          "why": "Blink Stalkers can only jump up to ground their side can see, and an Observer above the cliff opens it to them."
+        },
+        {
+          "ref": "unit:sc2.protoss.stalker",
+          "why": "The makers' old guide pairs a group of Blink Stalkers with an Observer that spots for their jump into the enemy's main base."
+        },
+        {
+          "ref": "pattern:host-spawn-point",
+          "why": "By showing the top of a cliff near the enemy, it lets a teammate warp units up there into the power of a phasing Warp Prism."
+        }
+      ],
+      "memorable": "An unarmed, invisible flying eye that decides fights by showing the team what the enemy hid.",
+      "as_player": "You are the unseen scout: drift over the enemy and show the team what hides there, without ever firing a shot. Park in Surveillance Mode to watch a wide area, knowing that this shows you, and move off before a detector or anti-air finds you.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Observer_(StarCraft_II)",
+          "title": "Observer (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Unit box for price, attributes, sight, detection, speed, collision circle and building; the Versus boxes for Permanent Cloaking, Detector, Surveillance Mode and Gravitic Boosters. The unit box still gives an older, longer sight for the parked mode.",
+          "supports": [
+            "class",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "abilities",
+            "modes",
+            "strengths",
+            "weaknesses/3"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Observer",
+          "title": "Observer, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Lore page: a small unmanned robot, its thruster flight and cloaking field, fragile with little armour, and easy to kill once detected unless it withdraws.",
+          "supports": ["class", "nature", "body", "crew", "mobility", "weaknesses/1", "weaknesses/2", "countered_by/1"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes",
+          "title": "StarCraft II 5.0.15 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.15",
+          "note": "Surveillance Mode now shows the Observer, and its sight in that mode changed.",
+          "supports": ["abilities/1", "modes", "weaknesses/3"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes",
+          "title": "StarCraft II 5.0.11 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.11",
+          "note": "Present base speed and booster gain, and a developer comment that speaks of using Observers for scouting.",
+          "supports": ["roles", "mobility"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5963107/game-guide-protoss-attacks",
+          "title": "Game Guide: Protoss Attacks, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era (2012)",
+          "note": "The makers' old strategy guide: an Observer spotting for Blink Stalkers, and advice to watch for it. Used for matchups and pairings only, never for a role or a figure.",
+          "supports": ["combos/0", "combos/1"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia is not read in this batch). Step 1 rests on a developer comment in the 5.0.11 patch notes that speaks of scouting with Observers. The wiki unit box calls it a spy in its own words, which names no official role."
+        },
+        {
+          "path": "modes/0/summary",
+          "note": "The unit box of the Observer page and the Xel'naga tower page of the StarCraft Wiki (the latter uncited here) still give older figures for the parked sight. The 5.0.15 patch notes give the present one and are followed. That detection reaches as far as sight in both states comes from the unit box.",
+          "sources_disagree": true
+        },
+        {
+          "path": "body/size",
+          "note": "No source gives a footprint. Small rests on the lore page wording and the collision circle. Blizzard enlarged the model in 5.0.11 and again in 5.0.13 (the 5.0.13 notes are uncited here)."
+        },
+        {
+          "path": "counters",
+          "note": "What detection uncovers comes from the Detector page of the StarCraft Wiki (uncited here) and the box on the Observer page. The units given as examples are reasoned."
+        },
+        {
+          "path": "countered_by",
+          "note": "The detector units and buildings are listed on the Detector page of the StarCraft Wiki (uncited here); Scanner Sweep as a way to uncover cloaked units is from the batch registry note. Splash against cloaked units comes from the Cloaking page (uncited here), and applying it to a flier is reasoned. Anti-air is reasoned from the fragility the lore page gives."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "The Ghost page of the StarCraft Wiki (uncited here) names Observers among what its EMP reveals; the shield damage is on the same page."
+        },
+        {
+          "path": "combos/2",
+          "note": "Reasoned: the Gateway page of the StarCraft Wiki (uncited here) says warp-ins can land on a cliff top the side can see, into a Pylon or Warp Prism field."
+        },
+        {
+          "path": "strengths/2",
+          "note": "That fliers, Observers among them, give sight up cliffs comes from a Blizzard answer that the StarCraft Wiki keeps among its question-and-answer pages (batch 40, uncited here)."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a21",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "wanted": "a hovering flier that only anti-air weapons reach",
+          "note": "The fliers of this game hover yet only weapons marked for Air reach them, so hovering flight overstates what ground guns can do to it."
+        },
+        {
+          "path": "modes/0/via",
+          "used": "deploy-siege-mode",
+          "wanted": "a variant of it for planting to see farther at the price of the cloak",
+          "note": "The variants of the pattern cover weapons, armour, structures and fields, none a planted boost to sight. The deployed-array variant of reveal-area is close, but it describes showing hidden enemies, which the always-on detector already does."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:rotor allowed.speed-bands slow",
+          "note": "The Observer flies and can hold still, yet at base speed it is slower than the Marine. Gravitic Boosters lift it into the medium band."
+        }
+      ]
+    },
+    {
+      "id": "sc2.protoss.warp-prism",
+      "game": "sc2",
+      "faction": "protoss",
+      "name": "Warp Prism",
+      "flavour_affinity": ["allied"],
+      "class": "aircraft",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "transport",
+        "secondary": ["engineer"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Robotics Facility",
+        "basis": "Built at the Robotics Facility with nothing more: the unit box names no further building or research, and the Robotics Facility is a second-step building in the tier map."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 250,
+        "basis": "Minerals only. The price is a little under half the Siege Tank price counted with its gas, just inside the very-low band."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": ["deploy-anchor"],
+        "speed": "medium",
+        "speed_raw": 1.31,
+        "notes": "Flies, about a third faster than the Siege Tank and the Marine and a little faster than the Medivac without its boost. The Gravitic Drive research at the Robotics Bay lifts it into the fast band. Phasing Mode holds it still. Handling is the hovering-flight default."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A robotic flying frame around a crystal core, with wings of projected energy. Large, as a flying transport."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["regen-shield"],
+        "notes": "Step 2 of the armour-class order decided: it carries the Armored and Mechanical attributes (Psionic too) and is far bigger than a soldier, so medium. It has more shield than health. Shields come back after a short spell without damage, and an EMP drains them. No armour points to start with; Forge and Cybernetics Core research add some."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than the Marine. It is not a detector."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 8,
+          "kind": "passenger-cargo"
+        },
+        "notes": "Eight cargo slots for ground units, filled by rider size: a Zealot, Stalker, Sentry, Adept or Templar takes 2, an Immortal, Disruptor or Archon 4, and a Colossus all 8. No page shows riders firing out. The unit is run by an artificial mind, so solo is our proposal for a player."
+      },
+      "abilities": [
+        {
+          "name": "Passenger seats",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": ["carry-passengers"],
+          "summary": "Carries ground units in eight slots and can draw them aboard from about as far off as a Marine shoots, so it can lift a teammate out of a fight without touching down on them. Riders step out one at a time, and it does not move out of fire by itself while they do."
+        },
+        {
+          "name": "Phasing Mode / Transport Mode",
+          "kind": "deploy",
+          "source": "innate",
+          "patterns": ["deploy-siege-mode", "host-spawn-point"],
+          "summary": "Stops and opens a power field around itself. The field keeps Protoss buildings running, standing in for a lost Pylon, and once Warp Gate is researched the side's Gateway units can be warped straight into it, far from base. Its Warp Conduit passive makes them take shape there at the quick rate that a Pylon gives only next to a Nexus or a Gateway. It cannot move until it folds back, which takes only a moment. Destroying it ends the field and cancels a warp still under way. The deployed-station variant of host-spawn-point, with newly bought units arriving beside it as in its factory-relay variant."
+        }
+      ],
+      "modes": [
+        {
+          "id": "phasing",
+          "name": "Phasing Mode",
+          "via": "deploy-siege-mode",
+          "summary": "Cannot move, and projects a power field where Gateway units warp in and Protoss buildings draw power. It stays a low flier, so only weapons that reach the air can hit it. Set at the edge of raised ground, the field reaches down to lower levels but not up to higher ones."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:host-spawn-point",
+          "why": "Turns any spot it can reach into a place where fresh warriors arrive, right by the enemy base if it gets there."
+        },
+        {
+          "ref": "passengers:8",
+          "why": "Eight slots hold four of the smaller warriors or one Colossus."
+        },
+        {
+          "ref": "mobility:rotor",
+          "why": "Flies over cliffs and walls, so its riders and its field reach places ground troops cannot walk to."
+        },
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "Its pickup reach lets it snatch a valuable unit out of danger from a little way off."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "class:aircraft",
+          "why": "It carries no weapon, so whatever can shoot at fliers attacks it without reply."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "The game's own description calls it fragile, and as an Armored unit it takes extra damage from weapons made to break armour."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Phasing pins it in place, and losing it there also stops the warps that depend on its field."
+        },
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "Riders step out one by one, and while it sets them down it does not pull away from enemy fire by itself."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Guns and fighters that shoot fliers can catch the unarmed carrier before it has set its riders down."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Units that hit Armored targets harder and can shoot at fliers, such as Stalkers and Vikings, cut through it faster."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "While phasing it cannot step out from under a lobbed shot, and the Ravager's bile is named as good against a deployed Warp Prism."
+        }
+      ],
+      "counters": [],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Gateway warriors warp straight into its field or ride in it instead of walking to the front."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Cloaked warriors warped in beside an enemy base can strike before detection is in place."
+        },
+        {
+          "ref": "unit:sc2.protoss.dark-templar",
+          "why": "The makers' old guide shows them warped in from a phasing Warp Prism right outside the enemy base, then striking it."
+        },
+        {
+          "ref": "class:walker",
+          "why": "It can carry even a machine as big as a Colossus, or fly an Immortal over cliffs it cannot climb, and set it down where it is wanted."
+        },
+        {
+          "ref": "unit:sc2.protoss.immortal",
+          "why": "Immortals set down by it can raid enemy buildings and expansions."
+        }
+      ],
+      "memorable": "A flying doorway: it carries part of the army in, then plants itself and lets more of it arrive.",
+      "as_player": "You fly the team's doorway: lift teammates in and out of fights, then park behind the enemy and let others warp or spawn beside you. You cannot shoot and you are stuck while phasing, so pick the spot well and fold up before anti-air arrives.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Warp_prism",
+          "title": "Warp prism, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Quotes the game's unit description from its skin collection (official text, copied). Unit box for price, attributes, slots, sight, speed and pickup reach; Overview for the artificial mind and the power field; Versus boxes for Phase Mode, Warp Conduit and Gravitic Drive.",
+          "supports": [
+            "class",
+            "nature",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "crew",
+            "abilities",
+            "modes",
+            "strengths",
+            "weaknesses",
+            "combos/3",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Gateway",
+          "title": "Gateway, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Warp Gate section: warp-in into a Warp Prism field, cliff tops in sight, and a warp cancelled when the supporting Warp Prism dies. Parts of it describe older versions.",
+          "supports": ["abilities/1", "strengths/0", "weaknesses/2"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+          "title": "StarCraft II 5.0.17 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.17",
+          "note": "Warp-in time again depends on whether the power field is fast or slow. No Warp Prism line of its own.",
+          "supports": ["abilities/1"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5963107/game-guide-protoss-attacks",
+          "title": "Game Guide: Protoss Attacks, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era (2012)",
+          "note": "The makers' old strategy guide: a Warp Prism switching to phase mode and warping Dark Templar in outside the enemy base. Used for matchups and pairings only, never for a role or a figure.",
+          "supports": ["combos/1", "combos/2"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Ravager",
+          "title": "Ravager, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Names deployed Warp Prisms among the targets the Ravager is good against.",
+          "supports": ["countered_by/2"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The line read is the collection text quoted on the StarCraft Wiki, which calls it a troop transport. The build-menu description could not be read (Liquipedia is not read in this batch). The batch registry note reports that the saved Liquipedia page calls it a flying transport, which gives the same role."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The Gravitic Drive box on the Warp prism page gives speeds that lead to a smaller gain than the unit box of the same page, apparently from an older base speed. The unit box is followed, so the researched speed reads as fast.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Engineer rests on the role list, which counts spawn points as engineer work. The unit builds no structure of its own, so leaving the slot empty is the other reading."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The Warp Conduit box on the Warp prism page gives one warp time that differs from the 5.0.17 notes, which bring back fast and slow power fields, so no time is given. No page says outright that this field is always a fast one. It is read from that box, which sets no condition, while the Pylon page of the StarCraft Wiki (uncited here) grants the same passive only near a Nexus or a Gateway, and from that wiki's Legacy of the Void beta patch page (uncited here), which groups Warp Prisms with the fast Pylons.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1/summary",
+          "note": "The cancelled warp comes from the Gateway page of the StarCraft Wiki, which quotes it from an early forum answer."
+        },
+        {
+          "path": "crew/passengers",
+          "note": "Slot sizes come from the unit boxes of the Zealot, Stalker, Sentry, Adept, High templar, Dark templar, Immortal, Disruptor, Archon and Colossus pages of the StarCraft Wiki (uncited here)."
+        },
+        {
+          "path": "body/size",
+          "note": "Large follows the size list's transport aircraft. Its collision circle is under three times that of a Marine, which by the measure used for creatures would read as medium."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "Reasoned: no page read names anti-air against it. It follows from an unarmed flier that its description calls fragile."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned from the Armored attribute. The bonus of the Stalker and the Viking against Armored is from their unit boxes on the StarCraft Wiki (uncited here)."
+        },
+        {
+          "path": "counters",
+          "note": "Left empty: it harms nothing, and no page read names anything it slips past or foils by itself."
+        },
+        {
+          "path": "combos/4",
+          "note": "The raid pairing comes from the Immortal page of the StarCraft Wiki (uncited here). The Colossus as cargo is from the Warp prism page."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a21",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "wanted": "a hovering flier that only anti-air weapons reach",
+          "note": "The fliers of this game hover yet only weapons marked for Air reach them, so hovering flight overstates what ground guns can do to it."
+        },
+        {
+          "path": "body/plan",
+          "used": "rotorcraft",
+          "wanted": "a body plan for a small hovering spacecraft",
+          "note": "A crystal core with wings of projected energy is only loosely a helicopter or VTOL airframe. The disc is a saucer, and fixed-wing is tied to jets."
+        }
+      ]
+    }
+  ]
+}

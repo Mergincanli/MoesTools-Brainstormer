@@ -1,0 +1,643 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.protoss.archon",
+      "game": "sc2",
+      "faction": "protoss",
+      "name": "Archon",
+      "flavour_affinity": ["allied"],
+      "class": "walker",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Templar Archives",
+        "basis": "Never built on its own: two templar merge into it, High Templar, Dark Templar or one of each. High Templar come from a Gateway once the Templar Archives stand, Dark Templar once the Dark Shrine stands, and the registry puts both buildings at the third step. The merge takes a short while and needs no further building."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 1000,
+        "basis": "Nothing is paid for the merge, so the price is that of the two templar it is made from. Both kinds come to the same sum by the registry formula, though the High Templar is paid mostly in gas. The pair is a little under twice the price of the Siege Tank, the anchor, inside the high band. No patch note from 5.0.15 to 5.0.17 changes either price."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.25,
+        "notes": "Counts as a ground unit. Background text describes a being of almost pure energy that floats over the ground by bending gravity, and legs were dropped from the model during development. It is about a quarter faster than the Marine, the reference, and than the Siege Tank, the standard tank. Drift is the hover default; the acceleration lines of its unit box are not among the listed reasons to change it. No versus research changes its speed."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "large",
+        "notes": "A Massive figure of swirling energy with the shape of a protoss upper body and no legs. It takes as much transport room as a Siege Tank, half of what other Massive units need, and the game gives it a circle well over twice as wide as that of a Marine. Patch 5.0.11 shrank the circle it uses against buildings, so it squeezes through narrow gaps in a base."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["regen-shield"],
+        "notes": "Step 2 decided: the registry note makes a Massive unit heavy. It is neither Light nor Armored, so bonus damage against those passes it by. Its shield is nearly eight times the health of a Marine, while the health under it is less than a quarter of a Marine's. It has no armour points. Shields refill by themselves after a short spell without damage. Forge levels are class-wide and left out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees exactly as far as a Marine, which is about three times as far as it can strike. It detects nothing."
+      },
+      "armament": [
+        {
+          "name": "Psionic Shockwave",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["splash", "anti-air"],
+          "summary": "A blast of the Archon's own psionic energy, thrown a little more than half as far as a rifle shot, at a target on the ground or in the air. Everything close to the hit takes it. One blast does about as much as four Marine bullets, and nearly six against Biological targets, and it comes about half as often. It hurts buildings too. Weapon levels from the Forge add to it."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One being, one player. Two templar give up their separate selves to make it, so in a team game two players could be the pair that merges."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "In versus it is simply gone, so the default for a unit that is not a machine applies."
+      },
+      "strengths": [
+        {
+          "ref": "weapon-trait:splash",
+          "why": "One blast catches everything packed near its target, on the ground or in the air, so a tight flock or swarm takes it together."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "Nearly all its toughness is shield that comes back by itself, so one that steps out of a fight in time can return almost whole."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "A big pool of protection that carries no Light or Armored tag, and the Marauder's slowing shells do not slow it."
+        },
+        {
+          "ref": "immune:build-cover",
+          "why": "Being Massive, it breaks a Force Field just by walking into it, so a sealed ramp does not hold it."
+        },
+        {
+          "ref": "immune:pull-target",
+          "why": "The Phoenix's Graviton Beam cannot lift it. The Viper's Abduct, another pull, still drags it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "range:short",
+          "why": "It has to walk up close, so enemies with longer guns get free shots while it closes in."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "There is very little body under the shield, so whatever drains shields or hits them harder takes most of the unit with it."
+        },
+        {
+          "ref": "cost:high",
+          "why": "It uses up two costly casters or assassins from late tech to make one fighter with a short reach."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "Thors and Ultralisks, both named as its trouble, carry more health than its shield and body together, behind armour, and hit hard enough to win up close."
+        },
+        {
+          "ref": "pattern:raise-shield",
+          "why": "Immortals, also named, shoot from twice as far off, their Barrier swallows the first blasts, and the Archon gets no bonus against them."
+        },
+        {
+          "ref": "unit:sc2.terran.ghost",
+          "why": "An EMP from well outside its reach strips more than a quarter of its shield at once. The unit link stands alone because no word-list term or pattern names this kind of shield drain."
+        },
+        {
+          "ref": "weapon-trait:shield-breaker",
+          "why": "A Widow Mine's missile hits shields harder than health, and one shot takes nearly half of the Archon's shield."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "It is counted among the best answers to massed fliers such as Mutalisks and is strong against Void Rays; its blast reaches up into the flock."
+        },
+        {
+          "ref": "range:melee",
+          "why": "Zealots and Zerglings have to crowd round it to strike, where each blast hits several of them."
+        },
+        {
+          "ref": "nature:organic",
+          "why": "Its blast does extra damage to Biological units, which covers nearly everything the Zerg field and much infantry besides."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "Named beside a High Templar's Psionic Storm as an answer to massed fliers: the storm covers the flock while the Archon blasts into it."
+        }
+      ],
+      "memorable": "Two templar give up their separate selves and become one floating giant, almost all shield, whose blasts sweep ground and sky alike.",
+      "as_player": "You are a big floating brawler born from two templar. Wade into crowds and flocks and let the splash do the work, then pull back while some shield is left, because there is almost nothing under it. Stay clear of Ghosts, Thors and Immortals.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Archon_(StarCraft_II)",
+          "title": "Archon (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus values of the UnitBox, checked against the patch notes up to 5.0.17",
+          "note": "Read through the API of the wiki. UnitBox: attributes, sight, speed, shield, health, armour, collision circle, transport size, supply, merge time, weapon row. Game Unit prose: matchups and the lack of abilities and bonus weaknesses. Development: the legs that were removed.",
+          "supports": [
+            "class",
+            "availability",
+            "roles",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "countered_by/0",
+            "countered_by/1",
+            "counters/0",
+            "counters/1",
+            "combos",
+            "strengths/0",
+            "weaknesses/0",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Archon",
+          "title": "Archon, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Background page. It quotes and cites Blizzard's 2015 science text on the Archon: a creature mostly of energy that floats above the ground, with a faint protoss form that holds the energy together.",
+          "supports": ["class", "nature", "mobility/base", "body/plan"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Psionic_shockwave",
+          "title": "Psionic shockwave, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Background text on the weapon: the Archon directs its own psionic energy in strong blasts that harm living tissue most but also break heavy plating.",
+          "supports": ["armament/0/family", "armament/0/damage"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Plasma_shield",
+          "title": "Plasma shield, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "StarCraft II section: how shields refill, that they take the same bonuses as the unit, and that the Widow Mine and EMP hit them in their own way.",
+          "supports": ["armour/models", "strengths/1", "weaknesses/1", "countered_by/2", "countered_by/3"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/High_templar_(StarCraft_II)",
+          "title": "High templar (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "UnitBox: the price of one High Templar and the Templar Archives. Versus box on Archon Warp: any pair of templar can merge.",
+          "supports": ["tier", "cost_band", "weaknesses/2"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No official role line could be read: Liquipedia is not read in this batch, and the build-menu line was not found elsewhere. The background page quotes Blizzard's science profile, which names no role. The weapon has no bonus against armour, air or infantry, so the steps end at assault. Its extra damage against Biological names none of those targets."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry comes from the splash weapon. Anti-air is left out although the wiki counts it among the best answers to massed fliers: the weapon has no air bonus or label and also hits the ground. A 5.0.11 note (https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes, read, not cited) says a change helps it defend against Mutalisks, which names one unit and calls no strength against air."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "The Dark Templar price is from the Dark templar page (https://starcraft.fandom.com/wiki/Dark_templar_(StarCraft_II)), read, not cited. That two templar are counted, whichever they are, follows the registry's cost note."
+        },
+        {
+          "path": "class",
+          "note": "Walker by the batch reading for creatures on the ground, which makes a large one the giant beast of that class. It has no legs, though, and floats (https://starcraft.fandom.com/wiki/Archon, cited). Hover is the other choice: it fits the way the Archon moves, but it stands for craft that cross water, and a living being there breaks one rule more."
+        },
+        {
+          "path": "tier/gate",
+          "note": "Either parent's building would fit. The Templar Archives line of the tier map is taken, since the High Templar is the first parent the Archon page lists."
+        },
+        {
+          "path": "mobility/base",
+          "note": "Hover rests on the background page, which says it floats; the game page says only that it is a ground unit."
+        },
+        {
+          "path": "body/size",
+          "note": "Large by the registry's reading for a Massive unit with half the usual transport room. By its circle alone, set against the Marine's (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II), read, not cited), it would be medium. The smaller circle against buildings in the notes is from the 5.0.11 patch notes (https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes), read, not cited."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The health, bullet and reach of the Marine used in the comparisons are from the Marine page (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)), read, not cited."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Plasma or psionic. The pages describe blasts of psionic energy that wound bodies, plating and buildings, which the psionic family for mind powers does not cover."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No page read says how fast the blast travels, so the family default applies."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the radius given in the weapon box. No page read says whether the blast hurts friends, so friendly-fire is left off."
+        },
+        {
+          "path": "strengths/2",
+          "note": "That Concussive Shells slow only units that are not Massive is from the Concussive Shells page (https://starcraft.fandom.com/wiki/Concussive_Shells), read, not cited."
+        },
+        {
+          "path": "strengths/3",
+          "note": "From the Massive page (https://starcraft.fandom.com/wiki/Massive), read, not cited."
+        },
+        {
+          "path": "strengths/4",
+          "note": "The Ground page (https://starcraft.fandom.com/wiki/Ground) names Archons among the units Graviton Beam cannot affect. The Abduct box (https://starcraft.fandom.com/wiki/Template:SC2Abduct) shuts out only Heroic units. Both read, not cited."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "The wiki names them without a reason. The reason is ours, from the health, armour and weapons on the Thor page (https://starcraft.fandom.com/wiki/Thor) and the Ultralisk page (https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II)), read, not cited."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The wiki names Immortals without a reason. The reason is ours, from the reach, Barrier and Armored-only bonus on the Immortal page (https://starcraft.fandom.com/wiki/Immortal), read, not cited."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Reasoned from the EMP box on the Ghost page (https://starcraft.fandom.com/wiki/Ghost_(StarCraft_II)), read, not cited, and the size of the Archon's shield."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "Reasoned from the missile figures on the Widow mine page (https://starcraft.fandom.com/wiki/Widow_mine), read, not cited, and the size of the Archon's shield."
+        },
+        {
+          "path": "counters/1",
+          "note": "The Archon page names Zealots; the Zergling page (https://starcraft.fandom.com/wiki/Zergling_(StarCraft_II)), read, not cited, names Archons among what Zerglings are weak against. The reason is ours."
+        },
+        {
+          "path": "counters/2",
+          "note": "Reasoned from the bonus in the weapon box and the Biological attribute. No page read says this about the Zerg as a whole."
+        },
+        {
+          "path": "combos",
+          "note": "The page puts the Archon and the Storm side by side as answers to massed fliers; reading that as a pairing is ours."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a20",
+      "fit_notes": [
+        {
+          "path": "class",
+          "used": "walker",
+          "wanted": "a floating energy being",
+          "note": "A guess. It is a large living being on the ground, so it is classed with the giant beasts, but it floats and has no legs to walk on. Hover means a craft that rides over water, and infantry means a small soldier on foot."
+        },
+        {
+          "path": "nature",
+          "used": "organic",
+          "wanted": "a being of energy",
+          "note": "It is no machine, yet it is neither flesh nor tagged Biological or Mechanical by the game, and unlike flesh it suffers from EMP through its shields."
+        },
+        {
+          "path": "body/plan",
+          "used": "beast",
+          "wanted": "a floating energy figure",
+          "note": "No body plan is a legless living figure. Disc is a saucer, and humanoid stands on two feet and is small."
+        },
+        {
+          "path": "roles",
+          "used": "assault, anti-infantry",
+          "wanted": "anti-air",
+          "note": "The wiki counts it among the best answers to massed fliers, but a weapon that reaches both ground and air with no bonus or label gives no anti-air role."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:hover classes walker",
+          "note": "It floats over the ground as a ground unit, while a living being of its size is classed with the walkers."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:beast allowed.mobility hover",
+          "note": "It floats over the ground, which the creature body plan does not list among its ways of moving."
+        }
+      ]
+    },
+    {
+      "id": "sc2.protoss.immortal",
+      "game": "sc2",
+      "faction": "protoss",
+      "name": "Immortal",
+      "flavour_affinity": ["allied"],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["assault"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Robotics Facility",
+        "basis": "Built at a Robotics Facility with no further requirement, which the registry puts at the second step."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 550,
+        "basis": "The price that patch 5.0.14 set, lowering the minerals a little. Weighted by the registry formula it comes out just above the Siege Tank anchor, inside the medium band. No patch note from 5.0.15 to 5.0.17 changes it."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Keeps exactly the pace of a Marine, the reference, and of a Siege Tank, the standard tank. Pivot is the default for many legs; no page read says it cannot turn on the spot. No versus research changes its speed."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "medium",
+        "notes": "A walker on several legs with a turning upper body that carries a twin gun, which one of the game's artists likens to a mechanical centaur grown from the old spider-like Dragoon. It takes as much transport room as a Siege Tank, and the game gives it a circle twice as wide as that of a Marine, a little narrower than the tank's."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["regen-shield"],
+        "notes": "Step 2 decided: the registry note makes an Armored unit that is not Massive medium, so anti-armour bonuses hit it. Health and shield together come to almost seven times the health of a Marine, about a third of it shield. One point of armour comes off each hit, too little for the damage-reduction test. Forge levels are class-wide and left out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees exactly as far as a Marine, well past the reach of its own guns. It detects nothing."
+      },
+      "armament": [
+        {
+          "name": "Phase Disruptors",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Twin guns that fire bolts of antimatter wrapped in energy at ground targets, a little further off than a Marine shoots. A volley does a bit more than three rifle bullets to an ordinary target and two and a half times that to an Armored one, buildings included, and comes about half as often as a rifle shot. Patch 5.0.14 slowed its rate a little. It cannot aim at fliers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "Background text puts a crippled templar inside, kept alive in fluid, who serves on as the walker. One pilot, one weapon."
+      },
+      "abilities": [
+        {
+          "name": "Barrier",
+          "kind": "triggered",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Springs up by itself when the Immortal takes damage to shield or health. It soaks a little over twice a Marine's health for a couple of seconds, then falls, and needs a long wait before it can come again. Since patch 5.0.12 the hit that sets it off is soaked too, out of the same amount.",
+          "patterns": ["raise-shield"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "In versus it is simply gone, so the default for a crewed machine applies."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:plasma",
+          "why": "Its twin bolts hit Armored units and buildings far harder than anything else, so tanks and big walkers go down fast."
+        },
+        {
+          "ref": "pattern:raise-shield",
+          "why": "The Barrier eats the opening volley, big shot or small, without the pilot having to react."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "Its shield comes back after a short break, so a hurt one that pulls back recovers part of what it lost."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:plasma",
+          "why": "Its only weapon cannot be raised at fliers, and against swarms of small unarmoured targets it wastes its bonus one target at a time."
+        },
+        {
+          "ref": "pattern:raise-shield",
+          "why": "The Barrier lasts a moment and then has a long wait, so steady fire outlasts it, and any stray hit can set it off early."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Its Armored hull takes extra damage from units built to fight armour, such as Marauders and Stalkers."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:<=light",
+          "why": "Zealots are named as strong against it: light bodies carry no Armored tag, so its bonus is wasted and cheap numbers wear it down."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Its guns cannot reach the sky, so any flier that shoots at the ground meets no return fire."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "Infestors are named as strong against it, and Neural Parasite can turn its own guns on its friends for a while."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:>=medium",
+          "why": "On the ground its bonus breaks Armored units: Roaches, Stalkers, Thors and Ultralisks are all named as losing to it."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Dug-in Siege Tanks and Lurkers are prey: it survives the opening shot and hits their Armored bodies hard."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Buildings count as Armored, and Immortals dropped into a base can raid expansions and structures."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:assault",
+          "why": "Zealots in front soak and cut down the light enemies, while the Immortals give the heavy fire from behind."
+        },
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "A Warp Prism can drop it behind the enemy to raid bases and expansions, and carry it out again."
+        }
+      ],
+      "memorable": "A four-legged war walker that snaps a shield up the instant it is hit, then punches holes through the heaviest armour.",
+      "as_player": "You are the armour hunter. Walk at tanks, big walkers and buildings, trusting the Barrier to eat their first volley, and keep friends around you to chase off small fry and fliers. Watch the Barrier: once it has popped you are far softer until it is ready again.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Immortal",
+          "title": "Immortal, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus values of the UnitBox and the Barrier box, checked against the patch notes up to 5.0.17",
+          "note": "Read through the API of the wiki. UnitBox: attributes, price, sight, speed, shield, health, armour, collision circle, transport size, weapon row. Versus box on Barrier. Game Unit prose and design section: matchups, raids, an artist's centaur remark, the pilot.",
+          "supports": [
+            "class",
+            "nature",
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "crew",
+            "abilities/0",
+            "weaknesses/0",
+            "countered_by/1",
+            "counters/0",
+            "counters/1",
+            "counters/2",
+            "combos",
+            "strengths/0",
+            "strengths/1",
+            "weaknesses/1",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24162754/starcraft-ii-5-0-14-patch-notes",
+          "title": "StarCraft II 5.0.14 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.14",
+          "note": "Immortal section: the present price and the slower weapon.",
+          "supports": ["cost_band", "armament/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes",
+          "title": "StarCraft II 5.0.12 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.12",
+          "note": "Immortal section: the Barrier now also blocks the damage that sets it off.",
+          "supports": ["abilities/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24078322/starcraft-ii-5-0-13-patch-notes",
+          "title": "StarCraft II 5.0.13 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.13",
+          "note": "A fix line speaks of the Immortal's turret and how it tracks targets.",
+          "supports": ["armament/0/mount", "body/plan"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Phase_disruptor",
+          "title": "Phase disruptor, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Says the Immortal's twin guns fire bolts of antimatter sheathed in energy, citing Blizzard's science profile of the Immortal.",
+          "supports": ["armament/0/family", "armament/0/damage"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No official role line could be read: Liquipedia is not read in this batch. The wiki's role field is its own wording, and the campaign quote on the page names no role. The weapon's bonus against Armored decides it."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Assault from the armour and reach. Raids after a Warp Prism drop do not give raider, which needs a fast unit."
+        },
+        {
+          "path": "body/plan",
+          "note": "Hull with turret or spider frame. A turret is taken from the patch note and the walker reads as a legged gun platform; how many legs it has is taken from the centaur remark."
+        },
+        {
+          "path": "body/size",
+          "note": "Medium from its circle, two soldier-widths across; the walker examples of the size list do not say which kind it is. By transport room alone, the same as a Siege Tank, it would be large. The circles of the Marine and the tank, and the room the tank takes, are from the Marine page (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)) and the Siege tank page (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)), read, not cited."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The health and bullet of the Marine used in the comparisons are from the Marine page (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)), read, not cited."
+        },
+        {
+          "path": "armour/models",
+          "note": "That shields refill only after a spell without damage is from the Plasma shield page (https://starcraft.fandom.com/wiki/Plasma_shield), read, not cited."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Plasma or cannon. The bolts are described as antimatter in energy, not as shells, so plasma. The armour-piercing that the bonus would give is not open to that family."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No page read says how fast the bolts travel, so the family default applies."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "No page read says how far the turret turns, so it counts as a full turret. The background remark about a limited field of fire is about not reaching fliers."
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "The wiki box calls the use passive. It is coded as triggered, since each activation is a one-off set off by damage."
+        },
+        {
+          "path": "weaknesses/2",
+          "note": "The bonuses are from the Marauder page (https://starcraft.fandom.com/wiki/Marauder) and the Stalker page (https://starcraft.fandom.com/wiki/Stalker), read, not cited."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "From the Zealot page (https://starcraft.fandom.com/wiki/Zealot_(StarCraft_II)), read, not cited. The Marine page also says Marines do well against Immortals, but it rests on a source from the time of the removed Hardened Shields, so it is not used."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "From the Infestor page (https://starcraft.fandom.com/wiki/Infestor), read, not cited, which names the matchup without a reason; the reason is ours, from the Neural Parasite box (https://starcraft.fandom.com/wiki/Template:SC2NeuralParasite), read, not cited."
+        },
+        {
+          "path": "counters/0",
+          "note": "The Immortal page names Roaches and Ultralisks. Stalkers, Thors and others are from their own pages (https://starcraft.fandom.com/wiki/Stalker, https://starcraft.fandom.com/wiki/Thor), read, not cited."
+        },
+        {
+          "path": "counters/1",
+          "note": "The design section says Immortals help by removing enemy artillery and ranged attackers. Tanks and Lurkers are from the Siege tank page (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)) and the Lurker page (https://starcraft.fandom.com/wiki/Lurker_(StarCraft_II)), read, not cited. The reason is ours."
+        },
+        {
+          "path": "combos/0",
+          "note": "The design section says they give fire support to Zealots; how the two share the work is our reading."
+        },
+        {
+          "path": "combos/1",
+          "note": "The wiki names Warp Prism drops; carrying it out again is reasoned from the transport seats on the Warp prism page (https://starcraft.fandom.com/wiki/Warp_prism), read, not cited."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a20",
+      "fit_notes": [],
+      "atypical": []
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "label": "j10-sc2-zerg",
+  "game": "sc2",
+  "file_written": "data/units/sc2.json",
+  "units": ["sc2.zerg.roach", "sc2.zerg.ravager"],
+  "validator_result": "OK (no errors, no ATYPICAL lines for these units; only the expected source_units and unresearched-link warnings)",
+  "copy_check_result": "exit 0, no shared runs; the --only filter for wiki/Sentry also matched other sites' Sentry pages and checked them too",
+  "hesitations": [
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "class",
+      "chosen": "walker",
+      "alternatives": ["infantry"],
+      "reason": "Infantry's description names war animals but says small hitbox, cover and entering buildings, and its mobility is on foot; walker names war beasts only when giant. Walker was chosen so that many legs is not an atypical pairing. No rule settles a medium war creature. Merge pass should hold all Zerg creatures to one reading."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "class",
+      "chosen": "walker",
+      "alternatives": ["infantry"],
+      "reason": "Same gap; walker fits the Ravager better (large)."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "mobility/base",
+      "chosen": "legs-multi",
+      "alternatives": ["foot"],
+      "reason": "No page read states a leg count; many legs is read from the creature as the game shows it (not from a source). Follows with class."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "mobility/base",
+      "chosen": "legs-multi",
+      "alternatives": ["foot"],
+      "reason": "Same."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "mobility/handling",
+      "chosen": "pivot",
+      "alternatives": ["strafe"],
+      "reason": "Default of many legs; the strafe exception is only for tiny or small units. A player version of a scuttling creature might well strafe."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "mobility/handling",
+      "chosen": "pivot",
+      "alternatives": ["strafe"],
+      "reason": "Same."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "mobility/traits",
+      "chosen": "burrow",
+      "alternatives": ["no trait"],
+      "reason": "Burrow and Tunneling Claws are both research; the stock-values rule speaks of bands, not traits. Followed the registry note that records the Stalker's researched Blink as teleport. Ravager gets none (shared burrow only, per the game-wide list)."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "body/size",
+      "chosen": "medium",
+      "alternatives": ["small"],
+      "reason": "No size example covers it. Footprint about 1.67 Marines across (rule: two to three soldier-widths is medium, one is small), so it falls between; transport room 2 equals the Marauder's, which the registry note calls infantry-sized. Decides armour class too. Hydralisk (same footprint and room) must be coded the same way."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": ["medium"],
+      "reason": "No footprint figure in its unit box. The stand-in rule (transport room equals the Siege Tank's) gives large; a tabletop remark compares it with the Stalker, which would likely be medium. Whether that remark counts as a source giving the footprint is open."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "armour/class",
+      "chosen": "medium",
+      "alternatives": ["light"],
+      "reason": "Step 2 with the registry note: Armored, medium unless infantry-sized; hangs on body/size."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "armour/class",
+      "chosen": "light",
+      "alternatives": ["unarmoured", "medium"],
+      "reason": "Neither Light nor Armored. Soldier rule: tougher armour than the basic rifle infantry gives light; here that is one point of flat armour, which may be too little to count (then unarmoured). Step 4 read as a light walker bigger than a soldier would give medium. The soldier rule says it wins over every step."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "armament/0/family",
+      "chosen": "chemical",
+      "alternatives": ["cannon", "plasma", "small-arms"],
+      "reason": "Acid is named only by chemical, whose description is a lingering hazard; this spit hits one target and leaves nothing. Chemical forces toxic damage. Cannon (single heavy shot with a pause) would give armour-piercing. Fit notes added."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "armament/0/range",
+      "chosen": "medium",
+      "alternatives": ["short"],
+      "reason": "Rule is clear (4 to the Marine's 5 is 0.8); noted only because the family default is short."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "armament/1",
+      "chosen": "separate blades entry, secondary",
+      "alternatives": ["no entry, mention in armament/0"],
+      "reason": "The unit box lists Claws as a second gun and the wiki says it does the same damage up close, so one-weapon-per-family gives its own entry. It may be only an attack animation in the game data."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "armament/0/family",
+      "chosen": "plasma",
+      "alternatives": ["chemical", "cannon"],
+      "reason": "Name (Plasma Discharge) and background text say plasma; the family is meant to be judged by behaviour, and no page describes the shot in play. The plasma or cannon tie-break asks for the game's own description, which was not read."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "armament/0/delivery",
+      "chosen": "projectile",
+      "alternatives": ["hitscan"],
+      "reason": "Family default; no page states the shot's travel."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "abilities",
+      "chosen": "one Burrow entry that also links heal-self",
+      "alternatives": ["a second passive entry, Rapid Regeneration, linking heal-self"],
+      "reason": "The patch note and a wiki box name the passive, which could satisfy the passive-entry clause; read instead as part of what burrowing does (burrow variant mend-below)."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "abilities/0/patterns",
+      "chosen": "burrow, heal-self, upgrade-in-field",
+      "alternatives": ["burrow and upgrade-in-field only"],
+      "reason": "heal-self is for a heal on a key; here the key is Burrow and the heal comes with it. The task names heal-self."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "abilities/0/kind",
+      "chosen": "deploy",
+      "alternatives": ["toggle"],
+      "reason": "Stock Burrow cannot move when down (deploy); with Tunneling Claws it can (toggle). Took the state before further upgrades."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "modes",
+      "chosen": "a burrowed mode via burrow",
+      "alternatives": ["no mode"],
+      "reason": "Follows the Widow Mine's burrowed mode; no alternate weapon needs it here. No mobility in the mode, since stock burrow cannot move."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "abilities/1/patterns",
+      "chosen": "upgrade-in-field",
+      "alternatives": ["also heal-self"],
+      "reason": "The morph restores health in practice (5.0.11 comment), but it is not the heal-self interaction."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "roles/secondary",
+      "chosen": "empty",
+      "alternatives": ["scout", "raider"],
+      "reason": "Burrow's pattern carries stealth-and-deception as a second category, which may meet scout's requires, but nothing in the unit finds or marks enemies. The wiki's harassment remark needs speed upgrades; raider requires fast."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "roles/primary",
+      "chosen": "assault",
+      "alternatives": ["siege"],
+      "reason": "Siege fails its requires on the weapon (medium, not lobbed); the lobbed long bile is an ability. The rules were clear enough, the result is odd for an artillery unit."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "roles/secondary",
+      "chosen": "empty",
+      "alternatives": ["siege", "anti-air", "area-denial"],
+      "reason": "Roles step 2 lets a button meet requires only for anti roles, so siege is left out with a fit note. Anti-air: the bile hits air but with a delay on a spot, no official anti-air label or bonus. Area-denial: bombard-area's category is area, which meets requires, but nothing stays on the ground (tie-break)."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "abilities/0/cooldown",
+      "chosen": "short",
+      "alternatives": ["none"],
+      "reason": "Wiki box gives the figure; no patch note read changes it."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "abilities/0/summary",
+      "chosen": "says nothing about hurting friends",
+      "alternatives": ["friendly fire"],
+      "reason": "The box speaks of enemies only; bombard-area says most strikes hurt either side. Not read either way."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "abilities/0/patterns",
+      "chosen": "bombard-area only, with a fit note for breaking barriers",
+      "alternatives": ["a new pattern for destroying barriers"],
+      "reason": "Treated as a property of the strike, not its own mechanic."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "cost_band",
+      "chosen": "raw 400, low",
+      "alternatives": [],
+      "reason": "Rule clear: Roach 75+3x25 plus morph 25+3x75. Listed because the unit box also shows supply, left out."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "countered_by",
+      "chosen": "role:anti-armour plus unit links, aircraft, detector",
+      "alternatives": ["armour-class:heavy or a unit link for the Ultralisk"],
+      "reason": "The Roach page also names Ultralisks, Thors, lurkers; Ultralisks left out of the list since no good word link and the list was already five."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "countered_by",
+      "chosen": "role:anti-armour beside the Immortal and Marauder units",
+      "alternatives": ["unit links alone"],
+      "reason": "Neither gets a bonus on the Ravager, so the role link may mislead for other anti-armour units; used matchups rule 1's fallback to the job the unit is given."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "counters",
+      "chosen": "pattern:deploy-siege-mode, Siege Tank, Liberator, Sentry, structures",
+      "alternatives": ["class:vehicle"],
+      "reason": "The source names units only; the link is our reading of why they are caught. That the Liberator and Warp Prism link deploy-siege-mode depends on how those units are coded."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "sensors/sight",
+      "chosen": "medium, in-game",
+      "alternatives": [],
+      "reason": "Sight 9 as the Marine. That burrowed units see less comes only from the unread saved page, so it is not mentioned."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "confidence",
+      "chosen": "medium",
+      "alternatives": [],
+      "reason": "One wiki plus patch notes."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "armament/0/family",
+      "used": "chemical",
+      "wanted": "direct acid spit",
+      "note": "Chemical describes a lingering hazard."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "armament/0/damage",
+      "used": "toxic",
+      "wanted": "plain corrosive or kinetic",
+      "note": "Toxic's weak-against-crewed-machines hint is wrong for this attack."
+    },
+    {
+      "unit": "sc2.zerg.roach",
+      "path": "class",
+      "used": "walker",
+      "wanted": "medium war creature",
+      "note": "Neither infantry nor walker fits cleanly; applies to most Zerg."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "roles/primary",
+      "used": "assault",
+      "wanted": "siege",
+      "note": "Requires ignores a lobbed long-range ability."
+    },
+    {
+      "unit": "sc2.zerg.ravager",
+      "path": "abilities/0/patterns",
+      "used": "bombard-area",
+      "wanted": "destroys barriers",
+      "note": "Force Field breaking is not in the pattern."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "class of medium and large creatures",
+      "note": "Infantry vs walker for war beasts that are medium or large; drags mobility (foot vs many legs) with it."
+    },
+    {
+      "topic": "mobility traits unlocked by research",
+      "note": "Stock values covers bands, weapons, abilities and seats but does not say whether a researched movement trait is recorded."
+    },
+    {
+      "topic": "soldier rule and small flat armour",
+      "note": "Whether one point of armour over the basic infantry counts as tougher armour (Zerg units without Light or Armored)."
+    },
+    {
+      "topic": "roles from a siege-like button",
+      "note": "Only anti roles may meet requires through a button, so an artillery unit whose artillery is an ability cannot claim siege."
+    },
+    {
+      "topic": "ability kind when research changes it",
+      "note": "Burrow is deploy before Tunneling Claws and toggle after."
+    },
+    {
+      "topic": "tier.gate string",
+      "note": "The validator wants the whole tier_map gate text, including the parenthesis for Roach Warren."
+    }
+  ],
+  "new_mechanics": [],
+  "pages_read_not_cited": [
+    "https://starcraft.fandom.com/wiki/Immortal",
+    "https://starcraft.fandom.com/wiki/Marauder",
+    "https://starcraft.fandom.com/wiki/Hellion",
+    "https://starcraft.fandom.com/wiki/Baneling",
+    "https://starcraft.fandom.com/wiki/Force_field",
+    "https://starcraft.fandom.com/wiki/Roach/Development",
+    "https://starcraft.fandom.com/wiki/Creep",
+    "https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Stalker",
+    "https://starcraft.fandom.com/wiki/Zergling_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Hydralisk_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Liberator",
+    "https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_5.0.0",
+    "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes",
+    "https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24289266/starcraft-ii-5-0-16-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24291949/starcraft-ii-5-0-16b-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24162754/starcraft-ii-5-0-14-patch-notes",
+    "https://news.blizzard.com/en-us/article/24078322/starcraft-ii-5-0-13-patch-notes",
+    "https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes",
+    "https://news.blizzard.com/en-us/article/5740264/game-guide-zerg-basics",
+    "https://news.blizzard.com/en-us/article/5740272/game-guide-terran-unit-combos"
+  ],
+  "source_problems": "The wiki lags on two points: the Ravager page's Corrosive Bile box (and the 5.0.16 hotfix) say a bile halves a Force Field's duration, while 5.0.17 made one bile destroy it; the Roach unit box still shows faster burrowed healing with Tunneling Claws, removed in 4.7.1. The Roach page's boxes also disagree on burrowed movement speed. No page read states the creatures' leg count. In-game description lines could not be read (Liquipedia).",
+  "tool_problems": []
+}

@@ -1,0 +1,702 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "hw1",
+  "units": [
+    {
+      "id": "hw1.arbiter.arbiter",
+      "game": "hw1",
+      "faction": "arbiter",
+      "name": "Arbiter",
+      "lineage": "arbiter",
+      "flavour_affinity": ["empire"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry", "buffer"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Temple (Covenant leader units)",
+        "basis": "He appears by himself when his player finishes the first Temple and is bought again there after a death, so the registry's Temple gate, t2, applies; the Temple table lists him at tech level 0, but the Temple that brings him also lifts the Covenant to level 1. Only one can be out at a time, and he takes no population room."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 400,
+        "basis": "The supplies paid at the Temple to bring him back after a death come to a little under the average price of the two main battle tanks, just inside medium. The first one is free with the Temple. What Rage burns while it runs and what his upgrades cost are left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "The game data gives him half again a Marine's pace, exactly on the edge between medium and fast, which goes to medium. That is about three quarters of the pace of the Scorpion and the Wraith, the game's standard tanks. Rage doubles his pace while it runs, a temporary boost the band leaves out. His Rage lunge goes to a chosen enemy, not over walls to a chosen spot, so he gets no leap trait. Strafe is the on-foot default."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "One tall Elite in plate armour, fighting on foot. The data gives him a footprint wider than a Marine's, but the game counts him as infantry, and one soldier is small."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 1 of the armour-class steps decided: his armour category in the data, CovenantLeader, is light in the registry's armour map. He has one health bar and no shield, but it holds nearly half again as much as a Scorpion's. The damage table has anti-infantry fire do well over double damage to that category and flame double, explosive shells somewhat more than normal, and other leaders' blows half. Each of the three combat upgrades also raises his health, and Fiendish Return throws part of the damage back (see abilities)."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "His sight figure in the game data equals the Marines', the registry's reference. The permanent cloak of his last combat upgrade is coded as an ability, not as the stealth trait."
+      },
+      "armament": [
+        {
+          "name": "Twin energy swords",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "Two plasma blades swung at touching distance, a blow every couple of seconds that cuts everything in a small circle around the target. They hit soldiers and vehicles alike in full, and buildings and shielded units half as hard; left alone he picks soldiers first and buildings last. They cannot touch aircraft. Vicious Blades, the second combat upgrade, makes them hit harder, and in the game data the other two combat upgrades do as well."
+        },
+        {
+          "name": "Twin energy swords in Rage",
+          "slot": "alternate",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["splash", "anti-air"],
+          "condition": "While Rage is switched on.",
+          "summary": "The same blades while he rages: about three times the damage over a wider circle, and the player picks the victim. He lunges at the chosen unit from well outside sword reach and strikes on landing, and in this state alone he can also jump onto aircraft; the game data holds separate attacks for the Hornet, Hawk, Vulture, Banshee and Vampire. Every Rage upgrade raises the damage further.",
+          "patterns": ["switch-weapon-mode", "overclock-self"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player is the Arbiter. The source already does this for a while: during Rage the player steers him directly."
+      },
+      "abilities": [
+        {
+          "name": "Rage",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "His special attack turns him from a unit under orders into one the player steers by hand: the camera fixes on him, the player moves him and points him at one enemy after another, and he lunges at each. While it runs he moves twice as fast, hits about three times as hard and can reach aircraft, but he takes a quarter more damage. It has no cooldown; instead it costs a small sum to start and then drains the player's supplies for every second it runs, faster while he strikes, with an extra charge for each lunge. Three upgrades at the Temple change it: Defiant Rage gives him back some health for each kill, Spiteful Rage makes it cheaper to keep up, and Blinding Rage raises his damage again and, for as long as he rages, makes friendly military units in a wide circle around him, an allied player's UNSC troops included, do about a quarter more damage. In the data each upgrade also makes a raging Arbiter take more damage.",
+          "patterns": ["switch-weapon-mode", "overclock-self"]
+        },
+        {
+          "name": "Fiendish Return",
+          "kind": "triggered",
+          "source": "upgrade",
+          "summary": "The first combat upgrade, bought at the Temple at tech level 1: part of every blow he takes is thrown back at whoever dealt it, with nothing to aim or press. Vicious Blades and Ghastly Vision each raise the share he returns. No source limits it to attackers close by.",
+          "patterns": ["retaliate-on-hit", "upgrade-in-field"]
+        },
+        {
+          "name": "Ghastly Vision",
+          "kind": "passive",
+          "source": "upgrade",
+          "summary": "The last combat upgrade, bought at the Temple at tech level 3, cloaks him for good, with no button and no timer; the game data lets him move while hidden. It also raises the damage he throws back. No page read says what uncovers him, nor whether his own attacks show him for a moment.",
+          "patterns": ["cloak", "upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "He is simply gone, so the infantry default applies. His player can buy him again at the Temple, for a little more than a Wraith costs, and he comes back with the upgrades already researched."
+      },
+      "strengths": [
+        {
+          "ref": "availability:unique",
+          "why": "He comes free with the first Temple and takes no population room, so his player has a hero on the field early in the match."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "In Rage he moves twice as fast, hits about three times as hard, jumps from target to target and reaches even aircraft."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Each swing cuts everyone close to its target, so a squad packed around him falls together."
+        },
+        {
+          "ref": "armour-model:flat-pool",
+          "why": "His one health bar holds nearly half again as much as a Scorpion's, and each combat upgrade adds more."
+        },
+        {
+          "ref": "pattern:retaliate-on-hit",
+          "why": "With Fiendish Return, whoever attacks him pays for it with part of the damage."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:overclock-self",
+          "why": "Rage eats the player's supplies every second, more with each blow and lunge, and he takes extra damage while it runs, more still with each Rage upgrade."
+        },
+        {
+          "ref": "range:melee",
+          "why": "He must touch what he fights, and outside Rage his blades cannot reach aircraft at all."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Anti-infantry weapons do well over double damage to a Covenant leader, and flamethrowers double."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "On foot he is slower than every battle tank, so vehicles can back away from him unless he pays for Rage."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Outside Rage he cannot touch a flier, so aircraft shoot him freely."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Anti-infantry fire does more to a Covenant leader than any other kind; Jackals can start shooting well before he closes in."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Armed vehicles outrun him on foot and can shoot while they back off, which forces him to spend supplies on Rage to catch them."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "His swings hit a circle, do full damage to soldiers and go for them first, so squads that let him close in are cut down together."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "Any unit that can shoot at fliers covers his worst gap, the aircraft he cannot touch outside Rage."
+        },
+        {
+          "ref": "role:assault",
+          "why": "With Blinding Rage, front-line units fighting near him hit harder while he rages, an ally's UNSC troops included."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Engineers heal friendly units near them, and he regains health himself only through kills in an upgraded Rage."
+        }
+      ],
+      "memorable": "A hero you stop commanding and start playing: in Rage you steer him by hand from kill to kill while your war chest drains.",
+      "as_player": "A tough melee duellist who walks into squads and cuts down everyone in reach. Rage is the big button: twice the speed, triple the damage and a lunge at whatever you point at, aircraft included, but your team pays for every second and you take more damage. Pick the moment, chain kills to heal, switch it off. Later he hides for good, and enemies who hit him hurt themselves.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Covenant_Temple",
+          "title": "Covenant Temple, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars table; its Type and Description columns copy the in-game role line and rollover text. The Arbiter's row (Leader; one at a time and outside the population count; his price; the twin plasma swords) and his six upgrades with their tech levels: Fiendish Return, Vicious Blades and Ghastly Vision, then Defiant, Spiteful and Blinding Rage. The text above it says that the leader arrives with the Temple and can be rebuilt.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "cost_band",
+            "availability",
+            "armament/0",
+            "abilities",
+            "strengths/0",
+            "strengths/4"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/The_Arbiter_(leader)",
+          "title": "The Arbiter (leader), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars section: he is deployed with the first Temple and bought again after a death, one at a time; two energy swords that reach aircraft only in Rage; how Rage is steered, its running cost, the lunge and the damage boost for allies, a UNSC ally's units included; both upgrade lines. The Halo Wars 2 section shows the same hero in that game (lineage).",
+          "supports": [
+            "tier",
+            "cost_band",
+            "availability",
+            "armament/0",
+            "armament/1",
+            "abilities",
+            "strengths/1",
+            "weaknesses/0",
+            "weaknesses/1",
+            "countered_by/0",
+            "combos/1",
+            "memorable",
+            "lineage"
+          ]
+        },
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "2009 release manual",
+          "note": "Halopedia's copy of Microsoft's own PDF. PDF page 19: the Arbiter's entry, with his dual energy swords, the Rage special attack and what each of the six upgrades does. PDF page 17 says that Covenant leaders fight as units on the field, that a dead one can be trained again at the Temple, and that their powers cost extra supplies for every second of use. Read with pdftotext; paraphrases checked by hand, since the copy-check cannot read a PDF.",
+          "supports": ["armament/0", "abilities", "weaknesses/0"]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/Ripa_'Moramee",
+          "title": "Ripa 'Moramee, Halo Nation (Halo Wiki on Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Gameplay, Halo Wars: Rage under direct control with a cost for every second, single targets, lunges and a fast run with finishing moves, health for kills with Defiant Rage, the damage boost for allies, and the combat upgrades. It says aircraft come within reach only with the fully upgraded Rage, against Halopedia and the game data (see uncertain).",
+          "supports": ["armament/1", "abilities", "combos/1"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml",
+          "title": "objects.xml, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "The entry cov_inf_arbiter_01: Velocity, LOS, Hitpoints, DamageType CovenantLeader, no Shieldpoints line, object types and veterancy lines, set against the Marine's, the Scorpion's and the Wraith's entries.",
+          "supports": ["mobility", "armour", "sensors", "body", "strengths/3", "weaknesses/2", "weaknesses/3"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "armament/1/can_target",
+          "note": "Halopedia's leader page says he cannot attack aircraft except in Rage, and the stock tactics file (cov_inf_arbiter_01.tactics, Definitive Edition game data) already holds Rage attacks for the Hornet, Hawk, Vulture, Banshee and Vampire that no upgrade in techs.xml switches on. Halo Nation says only the fully upgraded Rage reaches aircraft. The entry follows the data; the game has one kind of flier, so both air layers are listed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1",
+          "note": "That Rage swaps in its own stronger blades, with a wider circle, rests on the tactics file cov_inf_arbiter_01.tactics (Definitive Edition game data): a second sword weapon named for Rage. The lunge's own blast is in pow_gp_rage_impact.tactics. The wikis describe only the lunge and the extra damage."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The splash rests on the tactics file cov_inf_arbiter_01.tactics (Definitive Edition game data), which gives the swords a damage radius a little wider than their reach. No page describes it. The same file gives the order in which he picks targets."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "How hard the swords hit each kind of unit comes from weapontypes.xml (Definitive Edition game data), whose LeaderPower row is full against soldiers, vehicles and aircraft and half against buildings, shielded units and other Covenant leaders. The upgrade effects come from techs.xml in the same data."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry rests on the splash of his swords, read from the tactics file; buffer rests on the Blinding Rage upgrade alone. Scout was left out although his late cloak would meet its needs, because no source has him find or mark enemies, and anti-air because no source says he is strong against aircraft."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The doubled pace, the higher cost while striking, the charge for each lunge and the missing cooldown are read from powers.xml, power CovLeaderRage (Definitive Edition game data). Halopedia's Halo Wars Title Updates page records that Title Update 4 made him take a quarter more damage while raging, and the data has the same value, rising with each Rage upgrade. Halo Nation describes a separate fast run on two buttons, which the data does not show."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The size of Blinding Rage's ally boost, its reach and the limit to military units come from powers.xml (Definitive Edition game data); the pages say only that nearby allies hit harder."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "Whether the engine moves him at exactly the figure in the data was not checked (registry note)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Aircraft restate the gap Halopedia's leader page names. The other two are reasoned: anti-infantry from the CovenantLeader column of weapontypes.xml and the Jackal's weapon type and reach in cov_inf_jackal_01.tactics, fast vehicles from his melee reach and the speed figures in objects.xml."
+        },
+        {
+          "path": "counters/0",
+          "note": "Reasoned from the damage radius and target order in his tactics file and from the damage table; no page names what he beats."
+        },
+        {
+          "path": "combos",
+          "note": "The anti-air partner is reasoned from the gap Halopedia's leader page names: he cannot attack aircraft outside Rage. The Engineer is reasoned from its rollover text on Halopedia's Covenant Summit page (it repairs and heals allied units nearby) and from the lack of any other healing on his own pages."
+        },
+        {
+          "path": "on_death/notes",
+          "note": "That a bought-back Arbiter keeps his upgrades is reasoned: in techs.xml (Definitive Edition game data) each upgrade is a tech applied to the unit type, not to one body."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "The anti-air trait follows from its coding rule, which sets it whenever high air is listed. These are swords that reach a flier by a lunge, built against nothing in the air in particular, and the same trait is barred from melee delivery (see atypical)."
+        },
+        {
+          "path": "armour/class",
+          "note": "Step 1 of the armour-class steps makes him light through the registry's armour map, although the game data gives him more health than a Scorpion, the game's heavy battle tank. The class understates how much punishment he takes."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "switch-weapon-mode, overclock-self",
+          "wanted": "drain-team-funds",
+          "note": "Rage is paid from the player's supplies for every second it runs, so the whole economy is its fuel gauge. Overclock-self covers a boost paid in health, heat or a slump, and the resources list leaves out a shared stock, so nothing codes the drain."
+        },
+        {
+          "path": "armament/1/traits",
+          "used": "splash, anti-air",
+          "wanted": "a trait or pattern for healing on a kill",
+          "note": "Defiant Rage gives him health back for each kill. Heals on hit is about damage dealt and heal-self about a key, so the healing is only in the Rage summary."
+        },
+        {
+          "path": "armament/0/damage",
+          "used": "melee",
+          "wanted": "energy",
+          "note": "The rollover text calls the blades plasma swords. The damage map has no entry for the game's LeaderPower category, so step 5 gives the family default, melee."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armament/1/family",
+          "rule": "weapon-families:blades allowed.target-types low-air",
+          "note": "In Rage he leaps onto fliers and cuts them in the air, so a melee weapon reaches aircraft: the lunge closes the height, not the blade."
+        },
+        {
+          "path": "armament/1/family",
+          "rule": "weapon-families:blades allowed.target-types high-air",
+          "note": "Halo Wars has a single kind of flier, so a weapon that can attack aircraft lists both air layers; the Rage lunge reaches them all alike."
+        },
+        {
+          "path": "armament/1/traits",
+          "rule": "weapon-traits:anti-air excluded.weapon-delivery melee",
+          "note": "The trait is set because the Rage blades can hit high air (its coding rule), although the blow lands at touching distance after a leap. They are not built mainly against aircraft."
+        }
+      ],
+      "researched_by": "batch r4, agent b02",
+      "review": {
+        "status": "unchecked"
+      }
+    },
+    {
+      "id": "hw1.brute-chieftain.brute-chieftain",
+      "game": "hw1",
+      "faction": "brute-chieftain",
+      "name": "Brute Chieftain",
+      "flavour_affinity": ["empire"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["disabler", "area-denial"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Temple (Covenant leader units)",
+        "basis": "He appears by himself when his player finishes the first Temple and is bought again there after a death, so the registry's Temple gate, t2, applies; the Temple table lists him at tech level 0, but the Temple that brings him also lifts the Covenant to level 1. Only one can be out at a time, and he takes no population room."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 400,
+        "basis": "The supplies paid at the Temple to bring him back after a death come to a little under the average price of the two main battle tanks, just inside medium. The first one is free with the Temple. What Vortex burns while it runs and what his upgrades cost are left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "The game data gives him half again a Marine's pace, exactly on the edge between medium and fast, which goes to medium. That is about three quarters of the pace of the Scorpion and the Wraith, the game's standard tanks, and the same as the Arbiter's. Strafe is the on-foot default."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "One hulking Brute in thick red armour, on foot. The data gives him a footprint wider than a Marine's, but the game counts him as infantry, and one soldier is small."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 1 of the armour-class steps decided: his armour category in the data, CovenantLeader, is light in the registry's armour map. He has one health bar and no shield, but it holds about three quarters more than a Scorpion's and a fifth more than the Arbiter's. The damage table has anti-infantry fire do well over double damage to that category and flame double, explosive shells somewhat more than normal, and other leaders' blows half. Each of the three combat upgrades raises his health by a good two fifths."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "His sight figure in the game data equals the Marines', the registry's reference."
+      },
+      "armament": [
+        {
+          "name": "Gravity hammer",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A two-handed war hammer that lands one heavy blow every couple of seconds at touching distance. The in-game text singles out heavy vehicles, and left alone he goes for ground vehicles first, soldiers next and buildings last. It hits soldiers and vehicles in full, and buildings and shielded units half as hard; unlike the Arbiter's blades it strikes one target at a time. It cannot touch aircraft. The rollover text already credits it with a stun, but both upgrade texts and the data add that with Inheritance (see the next entry)."
+        },
+        {
+          "name": "Gravity hammer with Inheritance",
+          "slot": "acquired",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["stun"],
+          "condition": "Swapped in for the stock hammer by Inheritance, the first combat upgrade, bought at the Temple at tech level 1.",
+          "summary": "The same hammer, but every ordinary blow now also stuns what it hits and lands about twice as hard. The next two upgrades build on it: Birthright adds the pull listed under abilities, and Destiny spreads the stun, and in the data the damage too, over a circle around the target.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player is the Chieftain. While Vortex runs, the source has the player steer the vortex instead of ordering him about."
+      },
+      "abilities": [
+        {
+          "name": "Vortex",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "He raises a spinning ball of force that the player steers a good way out from him. It tears at whatever is near with bolts and flying wreckage, draws units up into itself, and it is his only way to hurt aircraft. The longer it runs and the more it holds, the more damage it stores; when the player cancels it, it blows up and hurls its catch outward. It has no cooldown but costs a small sum to start and then drains the player's supplies every second, about twice as fast as an attacking Arbiter's Rage. Three upgrades at the Temple, Tsunami, Hurricane and Singularity, let it hold more units, reach wider and hit harder.",
+          "patterns": ["leave-hazard-zone", "pull-target"]
+        },
+        {
+          "name": "Birthright",
+          "kind": "triggered",
+          "source": "upgrade",
+          "summary": "The second combat upgrade, bought at the Temple at tech level 2: once his hammer has charged up in a fight, he drags enemies to his feet, where his stunning blows follow. It works by itself, with no button. No source gives its reach or how often the hammer charges.",
+          "patterns": ["pull-target", "upgrade-in-field"]
+        },
+        {
+          "name": "Destiny",
+          "kind": "triggered",
+          "source": "upgrade",
+          "summary": "The last combat upgrade, bought at the Temple at tech level 3. His hammer now stuns everything around the spot it strikes, and enemy soldiers who are stunned are killed outright, however much health they have left. No source extends the kill to vehicles, which are stunned and take the ordinary blow.",
+          "patterns": ["execute-target", "upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "He is simply gone, so the infantry default applies. His player can buy him again at the Temple, for a little more than a Wraith costs, and he comes back with the upgrades already researched."
+      },
+      "strengths": [
+        {
+          "ref": "availability:unique",
+          "why": "He comes free with the first Temple and takes no population room, so his player has a hero on the field early in the match."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "The in-game text gives his hammer the power to stun and wreck heavy vehicles, and he goes for vehicles first."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "Vortex gathers up a whole crowd, shreds it and ends in a blast; it is also his one answer to aircraft."
+        },
+        {
+          "ref": "pattern:execute-target",
+          "why": "With Destiny, soldiers caught in his area stun die at once, whatever their health."
+        },
+        {
+          "ref": "armour-model:flat-pool",
+          "why": "His one health bar holds about three quarters more than a Scorpion's, the most of the three Covenant leaders."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "Vortex burns the player's supplies very fast, so it can run only for short spells."
+        },
+        {
+          "ref": "range:melee",
+          "why": "The hammer reaches only what he can touch and never aircraft; without supplies for Vortex he cannot answer fliers."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Anti-infantry weapons do well over double damage to a Covenant leader, and flamethrowers double."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "On foot he is slower than every battle tank, and he starts with no lunge or sprint to catch one that backs away."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "His hammer cannot touch a flier, so aircraft shoot him freely unless he pays for Vortex."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Anti-infantry fire does more to a Covenant leader than any other kind; Jackals can start shooting well before he closes in."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Armed vehicles outrun him and can shoot while they back off, always out of the hammer's reach."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "The in-game text has his hammer stun and wreck heavy vehicles; a tank that lets him close in takes blow after blow."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Vortex draws soldiers in and tears at them, and with Destiny any soldier he stuns dies at once."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "A unit that can shoot at fliers covers his gap, so he need not spend supplies on Vortex to answer aircraft."
+        },
+        {
+          "ref": "role:scout",
+          "why": "His own scout vehicle, the Brute Chopper, takes the Ghost's place in his army; together with him and his Brutes it blunts early rushes and lets his side attack first."
+        },
+        {
+          "ref": "unit:hw1.brute-chieftain.brute-chopper",
+          "why": "The Chopper his side builds instead of the Ghost: sturdier, with no gun at first, and part of the early push that he and his Brutes lead."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Engineers heal friendly units near them, and he has no way to regain health himself."
+        }
+      ],
+      "memorable": "A warlord who hauls enemies to his hammer and winds up a storm that swallows whole squads, then lets it burst.",
+      "as_player": "A heavy wrecker for the middle of a brawl: hammer tanks that let you get close, stun them for your team, later drag people in and finish stunned soldiers in one blow. Vortex is your show-stopper: steer it over a crowd, hold it while the team's money lasts, then end it for the blast. Stay near anti-air cover, because the hammer never reaches the sky.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Covenant_Temple",
+          "title": "Covenant Temple, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars table; its Type and Description columns copy the in-game role line and rollover text. The Chieftain's row (Leader; one at a time and outside the population count; his price; a gravity hammer that stuns and destroys heavy vehicles) and his six upgrades with their tech levels: Inheritance, Birthright and Destiny, then Tsunami, Hurricane and Singularity. The text above it says that the leader arrives with the Temple and can be rebuilt.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "cost_band",
+            "availability",
+            "armament",
+            "abilities",
+            "strengths/0",
+            "strengths/1",
+            "strengths/3",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Avitus",
+          "title": "Avitus, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "In-game information, Halo Wars: he is deployed with the first Temple and bought again after a death, one at a time; his hammer hits no aircraft, only Vortex does; the Chopper in place of the Ghost, Brutes and Brute-led Grunt squads; what Vortex and each upgrade do. It gives the two upgrade lines each other's prices, against the Temple table and the game data.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "availability",
+            "armament/0",
+            "abilities",
+            "weaknesses/1",
+            "countered_by/0",
+            "combos/2",
+            "strengths/2"
+          ]
+        },
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "2009 release manual",
+          "note": "Halopedia's copy of Microsoft's own PDF. PDF page 18: the Brute Chieftain's entry, with the gravity hammer, Vortex as a damage field that can also blow up, his unique units (Brutes and the Brute Chopper) and what each of the six upgrades does. PDF page 17 says that Covenant leaders fight as units on the field, that a dead one can be trained again at the Temple, and that their powers cost extra supplies for every second of use. Read with pdftotext; paraphrases checked by hand, since the copy-check cannot read a PDF.",
+          "supports": ["armament", "abilities", "combos/1"]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/Avitus",
+          "title": "Avitus, Halo Nation (Halo Wiki on Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Gameplay, Halo Wars: one hero unit from the Temple, his gravity hammer, Vortex and the blast when it is ended, both upgrade lines with prices and tech levels, and his unique units, the Brute Chopper replacing the Ghost among them.",
+          "supports": ["tier", "cost_band", "armament", "abilities", "combos/2"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml",
+          "title": "objects.xml, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "The entry cov_inf_bruteChief_01: Velocity, LOS, Hitpoints, DamageType CovenantLeader, no Shieldpoints line, object types and veterancy lines, set against the Marine's, the Scorpion's and the Wraith's entries.",
+          "supports": ["mobility", "armour", "sensors", "body", "strengths/4", "weaknesses/2", "weaknesses/3"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/traits",
+          "note": "The rollover text speaks of a stun on the hammer itself, but the Temple table, the manual and Halo Nation add the stun with Inheritance, and in the game data that upgrade swaps in a separate stunning hammer (cov_inf_bruteChief_01.tactics and techs.xml, Definitive Edition). The stock hammer is therefore coded without it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "The rate of blows, the order in which he picks targets and the single target come from cov_inf_bruteChief_01.tactics, and how hard the hammer hits each kind of unit from the LeaderPower row of weapontypes.xml (both Definitive Edition game data)."
+        },
+        {
+          "path": "armament/1",
+          "note": "No source gives the length of the stun or says which units resist it. The doubled damage is read from techs.xml (Definitive Edition game data); the pages mention only the stun."
+        },
+        {
+          "path": "abilities/0",
+          "note": "That the player steers the vortex, its reach, the stored damage, how many units it holds, the throw at the end, its running cost and the missing cooldown come from powers.xml, power CovLeaderWave, and the bolts and debris from the pow_proj_wave tactics files (Definitive Edition game data). The pages say it is ended by cancelling it, and none read says that a key is held or that moving or an enemy breaks it off, so it is coded as a toggle and not a channel."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "Pull-target usually means one victim at a time, while Vortex sucks up many; it is linked because the units it holds are moved against their will and end up where he wants them. No source says outright that they cannot fire while it holds them."
+        },
+        {
+          "path": "abilities/1",
+          "note": "That the pull waits for the hammer to charge rests on the Temple table and Halo Nation; the manual and Halopedia's Avitus page say only that he can pull enemies in combat. The upgrade also switches on an action named Charge in the game data (techs.xml), which could instead be a rush at the target."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The killing of stunned soldiers is in the Temple table and on Halo Nation only; the manual and Halopedia's Avitus page mention just the area stun."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Disabler rests on Vortex, which holds units in the air, and on the stun of his upgrades; area denial rests on Vortex as a damage field that hurts whatever is near. The field moves and lasts only while it is paid for, so area denial is the weaker of the two."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "Whether the engine moves him at exactly the figure in the data was not checked (registry note)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Aircraft restate the gap Halopedia names. The other two are reasoned: anti-infantry from the CovenantLeader column of weapontypes.xml and the Jackal's weapon type and reach in cov_inf_jackal_01.tactics, fast vehicles from his melee reach and the speed figures in objects.xml."
+        },
+        {
+          "path": "counters/1",
+          "note": "Halo Nation's Halo Wars (Skirmish) page names infantry as what Vortex draws in."
+        },
+        {
+          "path": "combos",
+          "note": "The Chopper pairing is named on Halopedia's HW:Brute Chieftain page, which has him, the Chopper and the Brutes strong together early on. Anti-air is reasoned from the gap his pages name, and the Engineer from its rollover text on Halopedia's Covenant Summit page and the lack of any healing on his own pages."
+        },
+        {
+          "path": "on_death/notes",
+          "note": "That a bought-back Chieftain keeps his upgrades is reasoned: in techs.xml (Definitive Edition game data) each upgrade is a tech applied to the unit type, not to one body."
+        },
+        {
+          "path": "armour/class",
+          "note": "Step 1 of the armour-class steps makes him light through the registry's armour map, although the game data gives him far more health than a Scorpion, the game's heavy battle tank. The class understates how much punishment he takes."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "assault, disabler, area-denial",
+          "wanted": "anti-armour",
+          "note": "The in-game text says his hammer destroys heavy vehicles, so anti-armour fits his job, but its requires needs armour-piercing, energy, electric or EMP damage or an infesting weapon, and a hammer's damage is melee."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "used": "leave-hazard-zone, pull-target",
+          "wanted": "detonate-on-release",
+          "note": "Vortex stores damage while it runs and lets it all go in one blast when he ends it, so the enemy must scatter before the burst. No pattern covers a field whose end is its biggest hit."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "used": "leave-hazard-zone, pull-target",
+          "wanted": "drain-team-funds",
+          "note": "Vortex is paid from the player's supplies for every second it runs, as the Arbiter's Rage is. The resources list leaves out a shared stock, so nothing codes the drain."
+        }
+      ],
+      "researched_by": "batch r4, agent b02",
+      "review": {
+        "status": "unchecked"
+      }
+    }
+  ]
+}

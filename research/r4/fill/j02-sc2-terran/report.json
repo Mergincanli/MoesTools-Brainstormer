@@ -1,0 +1,285 @@
+{
+  "label": "j02-sc2-terran",
+  "game": "sc2",
+  "file_written": "data/units/sc2.json",
+  "units": ["sc2.terran.reaper", "sc2.terran.hellion"],
+  "validator_result": "OK",
+  "copy_check_result": "OK: no shared runs (all 9 cited pages checked from the cache, none unchecked).",
+  "hesitations": [
+    {
+      "unit": "sc2.terran.reaper",
+      "path": "roles/primary",
+      "chosen": "raider",
+      "alternatives": ["anti-infantry"],
+      "reason": "The rule is clear, the sources are not. The wiki prose (https://starcraft.fandom.com/wiki/Reaper, Game Unit section) and the 2012 guide say Reapers hit light units harder; the unit box weapon line marks that bonus for the older campaigns only. With a versus bonus, step 4 would give anti-infantry. Step 1 was unreadable; the registry note reports the in-game line opens with raider."
+    },
+    {
+      "unit": "sc2.terran.reaper",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry",
+      "alternatives": ["none"],
+      "reason": "The small-arms clause needs a weapon that does little to vehicles. No sentence says so about the versus pistols; it is reasoned from the box (small hits, no bonus, ground only). Scout was left out: the wiki's scouting remark is not official text and there is no information part."
+    },
+    {
+      "unit": "sc2.terran.reaper",
+      "path": "abilities/1",
+      "chosen": "Jet Pack as a passive ability with pattern leap, plus mobility trait leap",
+      "alternatives": ["trait only", "ability only"],
+      "reason": "abilities[] says to use a word-list term instead of an ability when it says the same; mobility-traits says a key trait needs its pattern. The page gives the jet pack its own ability box, the leap term is worded as walls or gaps, and the pattern's ledge-hop variant is passive."
+    },
+    {
+      "unit": "sc2.terran.reaper",
+      "path": "abilities/1/kind",
+      "chosen": "passive",
+      "alternatives": ["triggered"],
+      "reason": "Passive or Triggered tie-break: it is always on, though each hop is set off by reaching a cliff edge."
+    },
+    {
+      "unit": "sc2.terran.reaper",
+      "path": "body/plan",
+      "chosen": "humanoid",
+      "alternatives": ["power-suit"],
+      "reason": "The tie-break asks for powered armour, an exosuit or a battlesuit; the page speaks only of self-contained body suits with a jet pack."
+    },
+    {
+      "unit": "sc2.terran.reaper",
+      "path": "armament/0/delivery",
+      "chosen": "hitscan",
+      "alternatives": ["projectile"],
+      "reason": "No page read says how the pistol shots travel, so the family default."
+    },
+    {
+      "unit": "sc2.terran.reaper",
+      "path": "abilities/0/cooldown",
+      "chosen": "short",
+      "alternatives": ["medium"],
+      "reason": "Rule clear (under the medium edge, by very little). It rests on the wiki ability box; the registry says those times are on the Faster scale."
+    },
+    {
+      "unit": "sc2.terran.reaper",
+      "path": "countered_by/0/ref",
+      "chosen": "armour-class:medium",
+      "alternatives": ["armour-class:light", "unit:sc2.protoss.stalker", "leave out"],
+      "reason": "Reasoned matchup: no readable source names what beats the Reaper. The registry note reports the in-game list (Stalker, Marauder, Roach); medium misses the Marauder, which is light here. A Roach is shorter-ranged and slower, so kiting could turn a lone fight; rule 6 judged it at equal cost."
+    },
+    {
+      "unit": "sc2.terran.reaper",
+      "path": "countered_by/1/ref",
+      "chosen": "class:aircraft",
+      "alternatives": ["leave out"],
+      "reason": "Rule 5 puts the enemy that exploits a lack here; whether a flier really beats a fast raider that regenerates is our reading."
+    },
+    {
+      "unit": "sc2.terran.reaper",
+      "path": "counters/0/ref",
+      "chosen": "role:logistics",
+      "alternatives": ["class:infantry"],
+      "reason": "Matchups rule 1 (name by job when the sources name a job): the page names workers."
+    },
+    {
+      "unit": "sc2.terran.reaper",
+      "path": "counters/1/ref",
+      "chosen": "range:melee",
+      "alternatives": ["armour-class:unarmoured", "class:infantry"],
+      "reason": "Rule 1: the page names Zealots and Zerglings, and also calls them light units. What makes them lose was read as being melee against a shooter that steps away."
+    },
+    {
+      "unit": "sc2.terran.reaper",
+      "path": "combos/0",
+      "chosen": "unit:sc2.terran.reaper kept",
+      "alternatives": ["leave out"],
+      "reason": "The wiki's line on threes dates from the second game's alpha and its one-volley example is stale."
+    },
+    {
+      "unit": "sc2.terran.reaper",
+      "path": "combos/2",
+      "chosen": "unit:sc2.terran.hellion with role:raider, from the 2012 guide",
+      "alternatives": ["leave combos to the Reaper itself"],
+      "reason": "The guide is Wings of Liberty era; it suggests one raider, the other or both, which is a weak pairing."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "roles/secondary",
+      "chosen": "[\"assault\", \"raider\"]",
+      "alternatives": ["[\"raider\", \"assault\"]", "[\"raider\"]"],
+      "reason": "roles.secondary step 2 lets a mode give a role and ranks it before step 4. The Hellbat mode is the only support for assault: its armour class stays light, so step 4 would not give it, and the rules say a weapon alone never gives assault. Whether a mode's toughness and short cone count at step 2 is left open."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "armament/0/delivery",
+      "chosen": "projectile",
+      "alternatives": ["hitscan"],
+      "reason": "Sources disagree on one page (https://starcraft.fandom.com/wiki/Hellion, Attacks): one line says the weapon strikes at once, another that the flame takes time to arrive and can be stepped out of. The flamethrower family allows projectile only."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "armament/0/traits",
+      "chosen": "[\"splash\", \"pierce\"]",
+      "alternatives": ["[\"splash\"]", "[\"pierce\"]"],
+      "reason": "The page calls it splash damage in a line that strikes every unit along it. The splash rule speaks of an area around the impact, pierce of passing through to targets behind; a line fits both."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "armament/1/traits",
+      "chosen": "[\"splash\"]",
+      "alternatives": ["[\"splash\", \"pierce\"]", "[\"splash\", \"friendly-fire\"]"],
+      "reason": "A cone is an area, so no pierce. Only lore text on the Hellbat page warns friendly troops to stay clear; no versus line says the cone hurts allies."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "armament/0/mount",
+      "chosen": "free-aim",
+      "alternatives": ["body-aim"],
+      "reason": "Proposal. No page read says how the gun is mounted and the chosen body has no turret, so the family default."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "armament/1/mount",
+      "chosen": "free-aim",
+      "alternatives": ["body-aim"],
+      "reason": "Proposal. Same: nothing said about how the walker carries the cone."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "body/plan",
+      "chosen": "open-mount",
+      "alternatives": ["hull-turret", "casemate"],
+      "reason": "The page gives a light four-wheeled chassis and a driver in a pressurised cab, and names no turret. Open mount's tie-break wants exposed crew, which this is not."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "modes/0/body/plan",
+      "chosen": "humanoid-mech",
+      "alternatives": ["chicken-walker"],
+      "reason": "No page read says whether the Hellbat has arms or backward-bending legs."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "modes/0 (armour)",
+      "chosen": "no mode armour: class stays light",
+      "alternatives": ["armour-class medium in Hellbat mode"],
+      "reason": "Step 2 (Light and Mechanical, so light) wins over step 4, which calls a light walker bigger than a soldier medium. Rule clear, result odd for the tougher form."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "abilities/0/source",
+      "chosen": "innate",
+      "alternatives": ["upgrade"],
+      "reason": "The transform needs an Armory but no research. ability-sources does not say what a building requirement is; followed the batch note on morphs (innate, tech named in the summary). The upgrade choice would also add upgrade-in-field."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "abilities/0/cooldown",
+      "chosen": "left out",
+      "alternatives": ["spam"],
+      "reason": "The ability box lists a few seconds as a cost beside a time icon; read as the change time, not a wait between uses."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "countered_by/0/ref",
+      "chosen": "armour-class:medium",
+      "alternatives": ["unit:sc2.protoss.stalker", "unit:sc2.zerg.roach"],
+      "reason": "The Hellion page names Stalkers and Roaches; rule 1 takes what decides it (armoured, no bonus). Marauders (light here), Ghosts and Queens, also named by sources, are left out."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "countered_by/2/ref",
+      "chosen": "weapon-trait:splash",
+      "alternatives": ["unit:sc2.zerg.baneling", "leave out"],
+      "reason": "The Hellbat page names Archons and Banelings (also Stalkers, Marauders, Ghosts); tying the two to area damage is our reading, and the link covers far more units than the reason."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "counters/0/ref",
+      "chosen": "class:infantry",
+      "alternatives": ["armour-class:unarmoured"],
+      "reason": "The sources say light units; class:infantry also covers armoured soldiers, armour-class:unarmoured misses light machines such as workers."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "combos/3",
+      "chosen": "role:anti-armour and unit:sc2.terran.siege-tank from the 2012 guide",
+      "alternatives": ["leave out", "class:infantry with unit:sc2.terran.marine"],
+      "reason": "The guide lists Siege Tanks, Hellions and Thors together and suggests Hellions beside Marines against Zerglings or Zealots; it is Wings of Liberty era."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "nature",
+      "used": "crewed-machine",
+      "wanted": "a mode that adds or changes nature",
+      "note": "As a Hellbat the unit is Biological as well as Mechanical (Medivacs heal it, anti-Biological bonuses apply); modes cannot carry a nature."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "armament/0/traits",
+      "used": "splash, pierce",
+      "wanted": "a must-stop-to-fire trait",
+      "note": "The buggy has to stand still to use its flame."
+    },
+    {
+      "unit": "sc2.terran.hellion",
+      "path": "body/plan",
+      "used": "open-mount",
+      "wanted": "a light enclosed buggy with a weapon on its frame",
+      "note": "Open mount is meant for exposed crew."
+    },
+    {
+      "unit": "sc2.terran.reaper",
+      "path": "mobility/traits",
+      "used": "leap",
+      "wanted": "a passive hop between ledge levels",
+      "note": "Leap is worded as walls or gaps and counts as a key."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "Passive movement that is also a mobility trait",
+      "note": "abilities[] says use the word-list term instead of an ability; mobility-traits says a key trait needs its pattern. A passive leap (no key) fits neither cleanly."
+    },
+    {
+      "topic": "Roles from a mode",
+      "note": "roles.secondary step 2 does not say what a mode itself must show to give assault (armour, weapon reach, or a description of the form)."
+    },
+    {
+      "topic": "A button gated by a building",
+      "note": "ability-sources covers research and purchases, not a button that appears once a building stands (Hellion transform, Armory)."
+    },
+    {
+      "topic": "Line attacks",
+      "note": "The splash coding rule (area around the impact) and pierce do not say which a line of flame takes, or whether both."
+    },
+    {
+      "topic": "Matchups against named units of a broad group",
+      "note": "When a page names Zealots and Zerglings and calls them light units, rule 1 gives no single link (melee range, unarmoured, infantry)."
+    }
+  ],
+  "new_mechanics": [],
+  "pages_read_not_cited": [
+    "https://starcraft.fandom.com/wiki/Attributes",
+    "https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Stalker",
+    "https://starcraft.fandom.com/wiki/Roach",
+    "https://starcraft.fandom.com/wiki/Thor",
+    "https://starcraft.fandom.com/wiki/Marauder",
+    "https://starcraft.fandom.com/wiki/Baneling",
+    "https://starcraft.fandom.com/wiki/Archon_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Zealot_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Zergling_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Queen_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Sentry",
+    "https://starcraft.fandom.com/wiki/Swarm_host",
+    "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes",
+    "https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24289266/starcraft-ii-5-0-16-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24291949/starcraft-ii-5-0-16b-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+    "https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes",
+    "https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes",
+    "https://news.blizzard.com/en-us/article/5740263/game-guide-terran-basics"
+  ],
+  "source_problems": "All under https://starcraft.fandom.com/wiki/ unless said. Reaper page, Game Unit prose: says the weapon has a bonus against light units, but the box marks that bonus for the older campaigns only (the 2012 combos guide repeats the old state). Same page: its example of three Reapers killing a Drone in one volley dates from a Heart of the Swarm alpha and no longer adds up. Hellion page, Hellbat Transformation paragraph: says a Transformation Servos research is needed; the ability box on the same page asks only for an Armory. Hellion page, Attacks: one line says the flame hits at once, another that it takes time to arrive. The patch notes of 5.0.15 to 5.0.17 change no coded value of either unit (Reaper build time only, plus bug fixes). Of the guides, only the 2012 Wings of Liberty ones name pairings. No Liquipedia page was read, so no in-game description or help list backs any code.",
+  "tool_problems": []
+}

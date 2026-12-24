@@ -1,0 +1,635 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "hw2",
+  "units": [
+    {
+      "id": "hw2.banished.scarab",
+      "game": "hw2",
+      "faction": "banished",
+      "name": "Scarab",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["anti-armour", "anti-air"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tech level 3",
+        "basis": "The Banished super unit, bought at the War Council once the base has reached the last tech level. Every Banished leader has it except Voridus, who buys the Volatile Scarab in its place at the same tech level and price; that version is not coded here. The Scarab of the first Halo Wars (2009) is the older super unit it follows: a side could field two of those at once in standard play, against three here, and it had no shield button."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 4000,
+        "basis": "Supplies plus power, half and half, as the War Council table and the unit's own page both give them; no patch note read changes the price. It costs more than six times as much as the two main battle tanks that anchor the bands. It also takes a third of the highest population cap, so three of them fill an army on their own."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": ["climb"],
+        "speed": "slow",
+        "notes": "A giant on four legs. Its tooltip calls it slow, which the registry reads as the slow band, and says that no ground stops it; the in-game codex adds that it walks up cliffs with ease, where other ground units must go round. The tooltips of the two main battle tanks give no speed word, so how it compares with them is not known; a guide ranks super units as very slow. The unit page also says that its hull is watertight and that it can cross water, and in one campaign mission it comes ashore from the seabed; no page shows this in a skirmish, so it is not coded. Handling stays at the many-legs default."
+      },
+      "body": {
+        "plan": "spider-frame",
+        "size": "huge",
+        "notes": "A thick armoured body slung between four jointed legs with grasping feet, the beam at the front and six missile launchers that fold away into the hull. It is the giant mech of its side and dwarfs a tank. The Volatile Scarab has the same shape with big gel tanks on its flanks."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 2 reads the game's own word: the tooltip gives it very heavy armour. Check A then makes it super-heavy, since it is huge and tier 3. No page gives it weaker sides or a shield that is always on; the plasma shield works only on its button, so it is an ability. A patch in February 2018 made it slightly tougher."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page gives its sight, and the game has no figure for Marines to compare with. It is not on the list of units that detect cloaked enemies."
+      },
+      "armament": [
+        {
+          "name": "Focus cannon",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "One huge excavation beam that burns from the front of the body in an unbroken stream. The codex rates its harm to targets on the ground as enormous, and the unit page grades the Scarab strong against infantry, vehicles and buildings alike. Nothing read has it fire at aircraft. A patch in February 2018 raised its damage so that it would do better against whole armies. The Volatile Scarab's beam also leaves pools of infusion gel where it strikes, which go on hurting whatever stands in them."
+        },
+        {
+          "name": "Thrasher missiles",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "guided-missiles",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "lock-on",
+          "range": "long",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "Six launchers that stay folded inside the hull until they are needed. The missiles rise in a volley and home in on aircraft. They are its only answer to fliers and only a fair one: the unit page grades it no better than okay against aircraft. They launch while the beam is burning something on the ground."
+        },
+        {
+          "name": "Stomp",
+          "slot": "secondary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "It stamps on what comes under its feet. The patch notes of April 2018 name the stomp as an attack that shares its damage type with the rams of the Chopper, the Ghost and the Warthog, and make that type weaker against medium vehicles. No page says how hard it hits or when it is used."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The unit page puts one Banished supervisor in charge of the Lekgolo worm colonies that run the controls; the codex speaks only of the worms. Two seats are proposed because the beam at the front and the missile launchers are separate mounts that fire together, as a screenshot in the unit page's gallery shows. The driver walks, aims the beam by turning, stomps and raises the shield; the gunner fires the missiles, which wait for a second player. The page's room for passengers is background only: no page gives it riders in a skirmish, and boarding it happens only in the campaign story. Colony's Skitterers clamp onto the outside as guns of their own and take no seat (see combos)."
+      },
+      "abilities": [
+        {
+          "name": "Plasma shield",
+          "kind": "active",
+          "source": "innate",
+          "patterns": ["become-invulnerable"],
+          "summary": "On its own button the Scarab wraps itself in a plasma shield, and for a few moments nothing can hurt it. The button was taken out for a time because of a bug that could leave the walker untouchable, and came back fixed in the patch of September 2017. No page read says how long the shield lasts, how long the wait between uses is, or whether the Scarab can fire and walk meanwhile."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No page shows anything special when it falls in a skirmish. Skitterers riding on it are destroyed with it."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:laser",
+          "why": "The beam burns down soldiers, vehicles and buildings alike, so nothing on the ground is safe in front of it."
+        },
+        {
+          "ref": "pattern:become-invulnerable",
+          "why": "At the worst moment of a fight it can switch off all damage for a few moments."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "It carries the heaviest armour its side has and soaks up a great deal of fire."
+        },
+        {
+          "ref": "mobility-trait:climb",
+          "why": "It walks straight over cliffs and broken ground, so it can come at a base from a side the enemy does not watch."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:slow",
+          "why": "It is slow to arrive and slow to leave, and it can be surrounded if it is placed badly."
+        },
+        {
+          "ref": "weapon:guided-missiles",
+          "why": "Its missiles do only a fair job against aircraft, far from what the beam does on the ground."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "It costs several tanks and a large share of the army cap, so losing one is a disaster."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Its size does not save it from specialists: units built to kill vehicles still do extra damage to it."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "They fly over the beam, and only the middling missiles can answer them."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Graded strong against soldiers, and its beam was made stronger so that it could burn through whole armies."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Graded strong against vehicles."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Graded strong against buildings, as fits a digging machine turned into a weapon."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:support",
+          "why": "Engineers floating behind it repair it, so its great pool of health lasts much longer."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Elite Rangers shoot the Cyclopes that would otherwise tear into it."
+        },
+        {
+          "ref": "unit:hw2.colony.skitterer",
+          "why": "Under Colony, up to three Skitterers can clamp onto it, more than on any other host; each adds health and a gun. No word-list link names a unit that rides on its host, so this link stands alone."
+        }
+      ],
+      "memorable": "A four-legged giant that walks up cliffs, burns armies away with one enormous beam and can shrug off everything for a few moments.",
+      "as_player": "You drive the biggest thing on the field: slow, able to climb over any wall of rock, and armed with a beam that points where you face. Save the plasma shield for the moment everyone shoots at you. A gunner in the second seat handles the missiles against aircraft; without one, stay near friends who can shoot upward.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Barukaza_Workshop_Scarab",
+          "title": "Barukaza Workshop Scarab, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars 2 section: tooltip line, tier, price, who can buy it, the shield, the limit of three and the grades against infantry, vehicles, buildings and aircraft. It also draws in the unit's in-game codex entry (Phoenix Log), copied word for word: slow, climbs cliffs, plasma beam for the ground and missiles for air defence. Crew, hull and launchers are in the overview; the gallery shows both weapons firing at once.",
+          "supports": [
+            "class",
+            "nature",
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament/0",
+            "armament/1",
+            "crew",
+            "abilities/0",
+            "strengths",
+            "weaknesses/1",
+            "counters",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Banished_War_Council",
+          "title": "Banished War Council, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Building table with the in-game type and description: the Scarab row (super unit, tech level, price, population, slow, shield button, all terrain) and the row of the Volatile Scarab, which replaces it for Voridus.",
+          "supports": ["tier", "cost_band", "mobility/speed", "mobility/traits", "armour/class", "abilities/0"]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/Barukaza_Workshop_Fortress_Breaker",
+          "title": "Barukaza Workshop Fortress Breaker, Halo Alpha",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "A short page that agrees on the main facts: super unit of every Banished leader but Voridus, large four-legged walker, slow, an excavation cannon at the front, six Thrasher launchers against aircraft. It quotes the opening line of the codex entry.",
+          "supports": ["class", "faction", "mobility/base", "mobility/speed", "body", "armament/0", "armament/1"]
+        },
+        {
+          "url": "https://www.halopedia.org/Thrasher_missile",
+          "title": "Thrasher missile, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The missiles are mainly anti-aircraft weapons that track and home in on fliers; the usage list gives the Scarab six launchers.",
+          "supports": ["armament/1"]
+        },
+        {
+          "url": "https://www.windowscentral.com/beginners-guide-halo-wars-2-pvp",
+          "title": "Halo Wars 2 PvP beginner's guide, Windows Central",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "note": "Super units section: huge price, very slow, easily surrounded, still weak to counter units; anti-vehicle forces hurt a Scarab more. It suggests Elite Rangers against Cyclopes and Engineers for healing.",
+          "supports": ["weaknesses/0", "weaknesses/2", "countered_by/0", "combos/0", "combos/1"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "availability",
+          "note": "The unit page allows up to three at once in standard modes. Three also use up the whole of the highest population cap (Resources page, https://www.halopedia.org/Resources), so the limit may be nothing but the shared cap, which does not count; if the game caps the Scarab itself, this should be limited."
+        },
+        {
+          "path": "tier",
+          "note": "The comparison with the first game's Scarab rests on https://www.halopedia.org/Deutoros-pattern_Scarab, which gives two at a time in Standard mode; the missing shield button there is read from this unit's own page, which counts the shield among the new things."
+        },
+        {
+          "path": "roles/primary",
+          "note": "Its type line names no role. The unit page grades it strong against infantry, vehicles and buildings, and the registry note counts such a grade as official text; infantry comes first, both in the prose and in the order of the game's own icons (https://www.halopedia.org/Halo_Wars_2). No source says that one bonus is larger, so a general assault role would describe it as well."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-air rests on the codex calling the missiles air defence, although the unit as a whole is graded only okay against aircraft."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "Slow is the tooltip's word in the War Council row; the tooltip line on the unit's own page leaves it out for this version and has it for the Volatile Scarab. That the tanks have no speed word was read on https://www.halopedia.org/UNSC_Garage and https://www.halopedia.org/Banished_Foundry."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "Crossing water rests on the design text of the unit page and a campaign scene only, so amphibious is left out. Crush is left out too: the patch notes speak of a stomp, but no page shows it walking over units."
+        },
+        {
+          "path": "armament/0",
+          "note": "The damage and health changes of February 2018 are in the patch notes on https://www.halopedia.org/Season_9_(Halo_Wars_2). That the beam is a continuous stream of plasma is on https://www.halopedia.org/Focus_cannon."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No page grades how far the beam reaches, so it takes the laser default."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The notes of February 2017 (https://www.halopedia.org/Season_0_(Halo_Wars_2)) speak of a minimum range that was changed so that the Scarab deals better with units very close to it. Whether a dead zone is left is not said, so the minimum-range trait is not set."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No page grades the reach of the Scarab's own launchers, so they take the default for guided missiles. The Reaver's pods, which fire the same missile, are called mid-range in its tooltip (https://www.halopedia.org/Banished_Foundry), so medium is possible."
+        },
+        {
+          "path": "armament/1",
+          "note": "The Scarab entry in the February 2018 notes (https://www.halopedia.org/Season_9_(Halo_Wars_2)) also strengthens an anti-air Shade turret. It may be the game's inner name for these launchers; no page shows a Shade turret on the walker, so none is listed."
+        },
+        {
+          "path": "armament/2",
+          "note": "Rests on one line in the patch notes of 2 April 2018 (https://www.halopedia.org/Season_10_(Halo_Wars_2)). Family, reach and targets are read from the word stomp and from the medium vehicles named there; buildings follow the general targeting rule."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The button's return is in the notes of 26 September 2017 (https://www.halopedia.org/Season_7_(Halo_Wars_2)); that it had been removed is read from the word used there."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned: from the grade against aircraft and from a beam the sources tie to targets on the ground. The patch notes also give the basic aircraft a bonus against top-tier tanks (https://www.halopedia.org/Season_10_(Halo_Wars_2)), without naming the Scarab."
+        },
+        {
+          "path": "combos/2",
+          "note": "The number of Skitterers, and what they add, is on their own page (https://www.halopedia.org/Klavrig_Workshop_Skitterer)."
+        },
+        {
+          "path": "on_death",
+          "note": "That attached Skitterers go down with their host is on their own page (https://www.halopedia.org/Klavrig_Workshop_Skitterer)."
+        },
+        {
+          "path": "lineage",
+          "note": "The first game's Scarab, also its side's super unit with a great beam, is on https://www.halopedia.org/Deutoros-pattern_Scarab."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b08",
+      "lineage": "scarab",
+      "fit_notes": [
+        {
+          "path": "armament/0/family",
+          "used": "laser",
+          "wanted": "a held plasma beam",
+          "note": "The codex calls the weapon a plasma beam, but our plasma family only fires bolts that travel. By the tie-break, light or energy held on the target is laser."
+        },
+        {
+          "path": "roles",
+          "used": "anti-infantry, anti-armour, anti-air",
+          "wanted": "an anti-structure role",
+          "note": "It is graded strong against buildings as well, but siege needs a lobbed, dropped or long-range weapon, and no other role covers breaking buildings."
+        }
+      ]
+    },
+    {
+      "id": "hw2.colony.skitterer",
+      "game": "hw2",
+      "faction": "colony",
+      "name": "Skitterer",
+      "flavour_affinity": ["soviet", "allied"],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": ["buffer", "raider"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tech level 1",
+        "basis": "Built at the Banished outpost at tech level 1, by the leader Colony alone, and only once a leader point has been spent on the Skitterer power. No page has it take the place of a standard unit."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 170,
+        "basis": "Supplies plus power, nearly all supplies, as the outpost table and the unit's own page both give them; no patch note read changes the price. It costs about a quarter of a main battle tank."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "fast",
+        "notes": "A quick little walker on four legs. Its tooltip calls it fast, which the registry reads as the fast band. The two main battle tanks have no speed word in theirs, but a fast scout should easily outrun them. Small rocket boosters let it lift off for the hop onto a friendly unit; no page has it jump over obstacles with them. Once attached it moves with its host, at the host's pace, in the air as well if the host flies. Handling stays at the many-legs default, because it is a light walker of medium size and not a small one."
+      },
+      "body": {
+        "plan": "spider-frame",
+        "size": "medium",
+        "notes": "It walks on four legs and carries little rocket boosters and two linked beam guns. Light walkers are medium in the size list, and the game treats it as a vehicle: it gains from vehicle upgrades. It is smaller than the Locust. The dimensions in the 2022 encyclopedia are far larger, and the unit page explains why they are thought to be a mistake."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 2 reads the game's own word: the tooltip gives it very light armour. While attached, its health is added to the host's."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page gives its sight, and the game has no figure for Marines to compare with. It is not on the list of units that detect cloaked enemies."
+      },
+      "armament": [
+        {
+          "name": "Twin beam cannons",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["pierce", "anti-air"],
+          "summary": "Two light beam guns fired as one. The beam hurts everything along its line, not just the first target. Alone, the walker is only fair against soldiers, vehicles and buildings and poor against aircraft; the codex still finds the guns deadly for such a small machine. The guns keep firing while it rides on a host. The Focused Beams upgrade, bought at tech level 2, raises damage and reach and makes it good against infantry."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A small colony of Lekgolo worms pilots it from inside; the Covenant designed it that way because its laws limited thinking machines. It carries nobody."
+      },
+      "abilities": [
+        {
+          "name": "Protector Mode",
+          "kind": "active",
+          "cooldown": "per-life",
+          "source": "innate",
+          "patterns": [],
+          "summary": "Ordered onto a friendly unit, the Skitterer hops up and clamps on for good. It rides along, adds its health to the host's and goes on shooting as an extra turret. Nearly every Banished unit can take at least one, infantry and aircraft included. The host's size sets the number: a Grunt squad, a Chopper or an Engineer holds one; a Wraith, a Hunter pair or the Hunter Captain two; a Scarab three. There is no way to get off again during a match. It is lost when the host dies; very rarely the Skitterer is destroyed before its host, which then goes back to how it was without it. Climbing onto a hurt host used to restore all its health; a patch of August 2017 ended that."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No page shows anything special when it is destroyed on its own. An attached one is destroyed together with its host."
+      },
+      "strengths": [
+        {
+          "ref": "role:buffer",
+          "why": "Clamped onto a friend it adds health and a gun, and it keeps doing so until that friend falls."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "It is quick across the map, so it can look around early and catch up with the unit it wants to join."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "It is cheap enough to build in packs and to lose without regret."
+        },
+        {
+          "ref": "weapon-trait:pierce",
+          "why": "The beam hurts everyone along its line, so enemies in a row all suffer."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Very thin armour: basic infantry guns and turrets do extra damage to scout vehicles."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "On its own the light beam is only so-so against anything on the ground and poor against aircraft."
+        },
+        {
+          "ref": "role:buffer",
+          "why": "The link cannot be undone: once attached it no longer scouts and dies with its host."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Core squads such as Marines and Grunts are meant to beat scouts, and their basic guns do extra damage to scout vehicles."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "The big tanks' damage to scouts was raised by about a third, and a scout's guns do less to other kinds of vehicle."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Its beam reaches fliers but does poorly against them."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Holds for rush infantry such as Jump Pack Brutes, Suicide Grunts and flame troopers, which scouts are meant to beat; core squads turn the tables."
+        },
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "While it rides on a host it shoots at a Spartan who is taking that host over, which no other unit does."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "size:huge",
+          "why": "A Scarab carries three at once, more than any other host, and gains all their health and guns."
+        },
+        {
+          "ref": "unit:hw2.banished.scarab",
+          "why": "The Scarab is that host: three riders make it tougher and give it extra guns."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "Colony's own hero, the Hunter Captain, takes two, and a guide calls that a must for the extra damage."
+        },
+        {
+          "ref": "role:support",
+          "why": "An Engineer with a rider can shoot as well as heal."
+        }
+      ],
+      "memorable": "A cheap little walker run by worms that climbs onto a bigger friend, becomes its armour and its extra gun, and never lets go.",
+      "as_player": "You are quick, fragile and cheap. Look around the map, sting lone soldiers with a beam that cuts through a line, then pick a teammate and clamp on. From then on you are their turret and part of their health: you aim and fire while they drive, and you fall when they do, so choose your ride well.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Klavrig_Workshop_Skitterer",
+          "title": "Klavrig Workshop Skitterer, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars 2 section: tooltip line, tier, price, the upgrade, the grades, how attaching works and the full list of hosts with their numbers. It also draws in the unit's in-game codex entry (Phoenix Log), copied word for word: scout and escort, piloted by Lekgolo, the link that cannot be undone. The trivia covers hijackers, the production notes the size.",
+          "supports": [
+            "class",
+            "nature",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armament/0",
+            "crew",
+            "abilities/0",
+            "on_death",
+            "strengths",
+            "weaknesses/1",
+            "weaknesses/2",
+            "countered_by/2",
+            "counters/1",
+            "combos",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Banished_outpost",
+          "title": "Banished outpost, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Building table with the in-game type and description: scout mech, tech level, price, the leader power it needs, fast, very light armour, a beam that hurts along its path, and the attach boost to health and damage; also the Focused Beams row.",
+          "supports": [
+            "faction",
+            "roles/primary",
+            "roles/secondary",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "armour/class",
+            "armament/0",
+            "abilities/0"
+          ]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/Klavrig_Workshop_Support_Crawler",
+          "title": "Klavrig Workshop Support Crawler, Halo Alpha",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Agrees on the main facts: a fast four-legged scout walker with twin beam cannons, run by a Lekgolo colony, often used to watch over other units, cheap to lose and dangerous for its size.",
+          "supports": ["class", "nature", "roles/primary", "mobility/base", "mobility/speed", "armament/0", "crew"]
+        },
+        {
+          "url": "https://www.halopedia.org/Season_10_(Halo_Wars_2)",
+          "title": "Season 10 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Patch of 2 April 2018",
+          "note": "Copies the official patch notes. The Scouts part says what scouts should beat (rush infantry) and lose to (core infantry), names the rush units, and raises the damage of Skitterers against them.",
+          "supports": ["countered_by/0", "counters/0", "sensors/traits"]
+        },
+        {
+          "url": "https://www.teamrespawn.net/blog/posts/how-to-play-as-colony-halo-wars-2/",
+          "title": "Colony Halo Wars 2 guide, Team Respawn",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "note": "Advice on hosts: two on the Hunter Captain as a must, three on the Scarab, one on an Engineer so that it can also attack.",
+          "supports": ["combos"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "nature",
+          "note": "The codex has Lekgolo pilot the machine, so it counts as crewed, although the crew is a colony of worms wired in as its brain. Store text copied on Halo Alpha's Colony Leader Pack page (https://halo.fandom.com/wiki/Colony_Leader_Pack) likens Skitterers to robots.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer rests on the attach button, which boosts one friend for as long as both live instead of an area for a time. Raider follows only from its speed and light armour; the sources present it as a scout and an escort."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "That the main battle tanks have no speed word was read on https://www.halopedia.org/UNSC_Garage and https://www.halopedia.org/Banished_Foundry; that the Skitterer outruns them is our judgement."
+        },
+        {
+          "path": "body/size",
+          "note": "The concept art shows it about as tall as a Spartan, by the unit page, so small would be the reading by measurement. Vehicle upgrades reaching it are in the notes on https://www.halopedia.org/Season_2_(Halo_Wars_2)."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No page grades the reach of the beams, so they take the laser default."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Pierce rests on the tooltip saying that the beam does damage along its path. Anti-air follows from the unit page grading it against aircraft at all, however poorly."
+        },
+        {
+          "path": "abilities/0/name",
+          "note": "The unit's own pages give the button no name. This one is from its Blitz card (https://www.halopedia.org/List_of_Blitz_cards)."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "No page gives a wait. Per life, because the link lasts until the match ends."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The end of the full heal on attaching is in the notes of 17 August 2017 (https://www.halopedia.org/Season_6_(Halo_Wars_2))."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "The extra damage that scout vehicles take, and the lower damage they do to other vehicles, are in the notes of 7 March 2017 (https://www.halopedia.org/Season_0_(Halo_Wars_2)), written before the Skitterer came out; that they apply to it too is an assumption."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The tank change is in the notes of 8 February 2018 (https://www.halopedia.org/Season_9_(Halo_Wars_2)). It names scouts as a group, not the Skitterer."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Reasoned: from the poor grade against aircraft."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b08",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "(none)",
+          "wanted": "ride-on-ally",
+          "note": "No registered pattern covers clamping onto a friendly unit for good as an extra gun and extra health. join-ally-crew is the nearest, but its rider gives up his own gun, sits inside a vehicle as crew and comes out alive; infest-vehicle needs an enemy."
+        },
+        {
+          "path": "modes",
+          "used": "(none)",
+          "wanted": "an attached mode",
+          "note": "While attached it moves as its host does and cannot act apart from it. A mode must name the pattern that switches to it, and none is registered, so the change is described in the ability."
+        }
+      ]
+    }
+  ]
+}

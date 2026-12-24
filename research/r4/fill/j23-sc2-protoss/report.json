@@ -1,0 +1,246 @@
+{
+  "label": "j23-sc2-protoss",
+  "game": "sc2",
+  "file_written": "data/units/sc2.json",
+  "units": ["sc2.protoss.phoenix", "sc2.protoss.void-ray"],
+  "validator_result": "OK (exit 0). No ATYPICAL lines for either unit. The only sc2 warnings are the expected ones: pull-target and overclock-self do not yet list these units (merge pass), plus unit links to units not yet researched.",
+  "copy_check_result": "Exit 0: 7 cited pages (--only on each cited URL), all from cache, no shared runs, none unchecked. No PDF is cited.",
+  "hesitations": [
+    {
+      "unit": "sc2.protoss.phoenix",
+      "path": "roles/primary",
+      "chosen": "anti-air",
+      "alternatives": ["raider"],
+      "reason": "Main doubt. Blizzard's article Death from Above: Protoss (its Phoenix paragraph) calls it an air harasser, which is raider's alias. roles.primary step 1 names only the type line or one-line description, and the sc2 note adds design notes; this article is neither, and the note lists no saved description line for the Phoenix, so step 1 was taken as empty and step 4 gives anti-air. The Oracle and Observer coders read developer comments at step 1, so a looser reading gives raider first and anti-air second."
+    },
+    {
+      "unit": "sc2.protoss.phoenix",
+      "path": "roles/secondary",
+      "chosen": "raider, disabler",
+      "alternatives": ["raider only", "disabler, anti-air (if raider were primary)"],
+      "reason": "Raider from secondary step 1 (the article's wording), disabler from step 2 (Graviton Beam, a control pattern). The rule was clear once the primary was fixed."
+    },
+    {
+      "unit": "sc2.protoss.phoenix",
+      "path": "flavour_affinity",
+      "chosen": "allied",
+      "alternatives": ["allied, empire"],
+      "reason": "Follows the primary role: empire scores only on the plasma family. With raider as primary it would score 2 and have the tie point for hovering flight, so it would be added."
+    },
+    {
+      "unit": "sc2.protoss.phoenix",
+      "path": "confidence",
+      "chosen": "medium",
+      "alternatives": ["high"],
+      "reason": "The official article has a paragraph of its own on the Phoenix but covers several Stargate ships, so it was not counted as the unit's own page or unit-list entry. The confidence rule does not say how a multi-unit article counts."
+    },
+    {
+      "unit": "sc2.protoss.phoenix",
+      "path": "armament/0/family",
+      "chosen": "plasma",
+      "alternatives": ["laser"],
+      "reason": "Official and wiki text call the shots short-wavelength energy beams of ions; the wiki also says blasters and speaks of each shot's travel distance. Plasma or laser tie-break turns on whether the shot travels, which no source states outright."
+    },
+    {
+      "unit": "sc2.protoss.phoenix",
+      "path": "armament/0/delivery",
+      "chosen": "projectile",
+      "alternatives": ["beam", "hitscan"],
+      "reason": "Same source wording: the word beams is used, but the attack is not held on the target. Projectile is also plasma's default."
+    },
+    {
+      "unit": "sc2.protoss.phoenix",
+      "path": "armament/0/mount",
+      "chosen": "free-aim",
+      "alternatives": ["body-aim"],
+      "reason": "No source says how the cannons are mounted and there is no turret; aim tie-break (6) against its last sentence on the family default. Read as fixed forward guns it would be body-aim."
+    },
+    {
+      "unit": "sc2.protoss.phoenix",
+      "path": "abilities/0/kind",
+      "chosen": "channel",
+      "alternatives": ["active"],
+      "reason": "The Phoenix is pinned while it holds and can end it early, and a 5.0.16 bug fix calls the target channelled; but the lift also runs out by itself, which the settled active-or-channel note reads as active."
+    },
+    {
+      "unit": "sc2.protoss.phoenix",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": ["medium"],
+      "reason": "Settled Protoss rule: a crewed fighter is large. By collision circle alone (two Marine-widths) it would be medium, and the Oracle, with the same circle, is medium."
+    },
+    {
+      "unit": "sc2.protoss.phoenix",
+      "path": "countered_by/2",
+      "chosen": "armour-class:>=medium",
+      "alternatives": ["class:aircraft", "units only (Battlecruiser, Carrier, Liberator)"],
+      "reason": "Matchups rule 1: the wiki says strongly armoured ships. The link also covers ground units that cannot hurt it; the reason limits it to ships."
+    },
+    {
+      "unit": "sc2.protoss.phoenix",
+      "path": "counters/0",
+      "chosen": "class:aircraft",
+      "alternatives": ["target:low-air", "armour-class:<=light"],
+      "reason": "The point holds only for light fliers, which no single link says; armour-class:<=light would cover ground troops it cannot shoot."
+    },
+    {
+      "unit": "sc2.protoss.phoenix",
+      "path": "counters/3",
+      "chosen": "role:logistics",
+      "alternatives": ["class:infantry", "leave out"],
+      "reason": "The wiki speaks of lifting workers; workers are not coded units, so the job was used."
+    },
+    {
+      "unit": "sc2.protoss.phoenix",
+      "path": "weaknesses/0",
+      "chosen": "weapon:plasma",
+      "alternatives": ["pattern:pull-target"],
+      "reason": "Matchups rule 5: the gap (no ground attack) hung on the cannons that cause it."
+    },
+    {
+      "unit": "sc2.protoss.phoenix",
+      "path": "abilities/0/summary",
+      "chosen": "a lifted unit can be shot by the Phoenix's own side",
+      "alternatives": ["say only anti-air weapons"],
+      "reason": "The box gives no reach and no list of who can fire; the wiki's Versus prose says anti-air weapons and other Phoenixes can. No reach is coded or described."
+    },
+    {
+      "unit": "sc2.protoss.void-ray",
+      "path": "confidence",
+      "chosen": "high",
+      "alternatives": ["medium"],
+      "reason": "The wiki page quotes the skin-collection unit description, which the confidence term counts as official text read through a faithful copy (the Warp Prism coder did the same). The settled note that a unit resting on the wiki and patch notes is medium pulls the other way. The charge-up contradiction decides no coded term."
+    },
+    {
+      "unit": "sc2.protoss.void-ray",
+      "path": "armament/0/family",
+      "chosen": "laser",
+      "alternatives": ["prism", "drain"],
+      "reason": "Prism or laser tie-break was clear: the beam does not split or bounce, although the game calls it prismatic."
+    },
+    {
+      "unit": "sc2.protoss.void-ray",
+      "path": "armament/0/damage",
+      "chosen": "energy",
+      "alternatives": ["armour-piercing with an atypical entry"],
+      "reason": "It has a bonus against Armored, but damage step 5 allows the armour-piercing exception only when the family allows the type, and laser does not. Clear rule."
+    },
+    {
+      "unit": "sc2.protoss.void-ray",
+      "path": "armament/0/traits",
+      "chosen": "anti-air",
+      "alternatives": ["anti-air, spin-up"],
+      "reason": "Anti-air is required by its coding rule. The wiki's older prose has arms firing one by one, which is not a rising rate of fire in versus, so no spin-up."
+    },
+    {
+      "unit": "sc2.protoss.void-ray",
+      "path": "armament/0/mount",
+      "chosen": "free-aim",
+      "alternatives": ["body-aim"],
+      "reason": "No source says how the beam is mounted; family default used."
+    },
+    {
+      "unit": "sc2.protoss.void-ray",
+      "path": "roles/secondary",
+      "chosen": "assault",
+      "alternatives": ["none"],
+      "reason": "Step 4: medium armour, medium-range main weapon. The rule was clear; the only doubt is that the unit plays as a support-line damage dealer."
+    },
+    {
+      "unit": "sc2.protoss.void-ray",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": ["huge"],
+      "reason": "Settled rule: a crewed ship doing a gunship's job is large. Its lore length is far larger but lore is not the size data; huge needs two tanks or more."
+    },
+    {
+      "unit": "sc2.protoss.void-ray",
+      "path": "abilities/0/kind",
+      "chosen": "active",
+      "alternatives": ["toggle"],
+      "reason": "No page read says the alignment can be ended early; the registry pattern overclock-self says it can (from a Liquipedia page not readable here). Either way it is a timed boost, so active."
+    },
+    {
+      "unit": "sc2.protoss.void-ray",
+      "path": "countered_by/3",
+      "chosen": "hits:high-air",
+      "alternatives": ["cost:<=low", "role:anti-air only"],
+      "reason": "The wiki names swarms of cheap units; cost:<=low would cover units that cannot shoot up."
+    },
+    {
+      "unit": "sc2.protoss.void-ray",
+      "path": "counters/0",
+      "chosen": "armour-class:>=medium",
+      "alternatives": ["armour-class:>=heavy", "units only"],
+      "reason": "The bonus is against the Armored attribute, which no link says exactly; armour class is the nearest."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "sc2.protoss.phoenix",
+      "path": "mobility/base",
+      "used": "rotor",
+      "wanted": "a hovering flier only anti-air weapons reach",
+      "note": "One air layer; fliers hover but only Air weapons reach them."
+    },
+    {
+      "unit": "sc2.protoss.void-ray",
+      "path": "mobility/base",
+      "used": "rotor",
+      "wanted": "a hovering flier only anti-air weapons reach",
+      "note": "Same."
+    },
+    {
+      "unit": "sc2.protoss.phoenix",
+      "path": "body/plan",
+      "used": "rotorcraft",
+      "wanted": "hovering spacecraft body",
+      "note": "No rotors; fixed-wing is tied to jets."
+    },
+    {
+      "unit": "sc2.protoss.void-ray",
+      "path": "body/plan",
+      "used": "rotorcraft",
+      "wanted": "hovering warship body",
+      "note": "Same."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "roles.primary step 1 and official articles",
+      "note": "Unclear whether a Blizzard article that describes a unit (not its type line, one-line description or a patch note) counts at step 1. It decides the Phoenix between anti-air and raider."
+    },
+    {
+      "topic": "confidence with a collection description",
+      "note": "The confidence term makes a unit with the wiki-copied unit description high, while the settled sc2 line says wiki plus patch notes is medium. Affects the Void Ray."
+    },
+    {
+      "topic": "confidence with a multi-unit official article",
+      "note": "Whether an article with one paragraph per ship is a page about the unit."
+    }
+  ],
+  "new_mechanics": [],
+  "pages_read_not_cited": [
+    "https://starcraft.fandom.com/wiki/Ion_cannon_(protoss)",
+    "https://starcraft.fandom.com/wiki/Fleet_beacon",
+    "https://starcraft.fandom.com/wiki/Stargate",
+    "https://starcraft.fandom.com/wiki/Banshee",
+    "https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Hydralisk_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Cloaking",
+    "https://starcraft.fandom.com/wiki/Attributes",
+    "https://starcraft.fandom.com/wiki/Oracle",
+    "https://starcraft.fandom.com/wiki/Corruptor",
+    "https://starcraft.fandom.com/wiki/Liberator",
+    "https://starcraft.fandom.com/wiki/Viking",
+    "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+    "https://news.blizzard.com/en-us/article/24291949/starcraft-ii-5-0-16b-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24289266/starcraft-ii-5-0-16-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes",
+    "https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes",
+    "https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes"
+  ],
+  "source_problems": "Void Ray page: the Versus prose and the Armament section still describe a beam that charges up, while its own box gives flat damage (older versions); its matchup prose sits in the same old text. The Ion cannon (protoss) page says heavy damage to armoured targets, against the Phoenix box's bonus against Light only. The Graviton_Beam address is only a redirect to the Phoenix page. The Graviton Beam box gives no reach. Neither unit's build-menu line could be read (no Liquipedia).",
+  "tool_problems": []
+}

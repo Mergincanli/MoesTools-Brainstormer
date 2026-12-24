@@ -1,0 +1,297 @@
+{
+  "label": "j03-sc2-terran",
+  "game": "sc2",
+  "file_written": "data/units/sc2.json",
+  "units": ["sc2.terran.ghost", "sc2.terran.raven"],
+  "validator_result": "OK (exit 0, no errors, no ATYPICAL line for either unit; only the expected warnings: source_units out of date, mark-target planned, links to units not researched yet)",
+  "copy_check_result": "exit 0: 9 cited pages checked, all from the cache, no shared runs. A six-word check of my own against the uncited pages I had saved found one run, now reworded.",
+  "hesitations": [
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "roles/primary",
+      "chosen": "anti-infantry",
+      "alternatives": ["marksman", "assault"],
+      "reason": "Step 1 could not be read (Liquipedia). Step 3 fails because the rifle reaches only medium range; step 4 gives anti-infantry through the registry note on bonuses against Light. Rule clear, source for step 1 missing."
+    },
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "roles/secondary",
+      "chosen": "[\"scout\"]",
+      "alternatives": ["[]", "[\"area-denial\"]", "[\"disabler\"]"],
+      "reason": "Scout enters at step 5 because the researched cloak meets its requires and the Cloaking page speaks of scouting for cloaked units in general. Step 5 does not say how closely the role must be tied to this unit. Area-denial would meet its requires through bombard-area (category area), but the nuke leaves nothing on the ground, so its description does not fit. Disabler fits EMP but fails its requires."
+    },
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "armament/0/family",
+      "chosen": "small-arms",
+      "alternatives": ["sniper"],
+      "reason": "The Small arms or Sniper tie-break takes sniper when the sources call the gun a sniper weapon. The C-10 rifle page (background text) says it serves both as an automatic weapon and as a sniper rifle. I followed the list's head rule, how the weapon behaves. With sniper, structures would leave can_target; the role stays the same."
+    },
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "armament/0/delivery",
+      "chosen": "hitscan",
+      "alternatives": ["projectile"],
+      "reason": "No page says how the shot travels, so the family default."
+    },
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "abilities/1/kind",
+      "chosen": "channel",
+      "alternatives": ["active"],
+      "reason": "Active or Channel: a source says damage to the Ghost cancels it, and the wiki speaks of channelling, which points to channel; the same tie-break says that aiming before an effect, and a timed action that ends by itself, are active. fire-power-shot lists only active."
+    },
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "abilities/1/cooldown",
+      "chosen": "spam",
+      "alternatives": ["left out"],
+      "reason": "The box gives a cooldown equal to the aiming time, so it may be no wait of its own. The band rule says to band the figure as given."
+    },
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "abilities/3/kind",
+      "chosen": "channel",
+      "alternatives": ["active"],
+      "reason": "The StarCraft II text only says the Ghost is frozen while aiming; that the strike is lost if it dies or acts is stated for the first game only. The held-designator variant uses channel."
+    },
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "abilities/3/source",
+      "chosen": "innate",
+      "alternatives": ["upgrade"],
+      "reason": "Every Ghost has the button, but each missile must be bought at the Ghost Academy. The Innate or Veterancy tie-break says a cost per use does not change the source; I applied that here."
+    },
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "abilities/3/cooldown",
+      "chosen": "left out",
+      "alternatives": ["per-life"],
+      "reason": "The stock comes from a building purchase, which the cooldown rule treats as another kind of stock; per-life is for refills at a resupply point."
+    },
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "armour/class",
+      "chosen": "unarmoured",
+      "alternatives": ["light"],
+      "reason": "The soldier rule gives light to a soldier with tougher armour data; step 2 with the registry note (Light and Biological) gives unarmoured. Step 2 followed; the health bar is far longer than the Marine's."
+    },
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "countered_by/5",
+      "chosen": "role:anti-armour",
+      "alternatives": ["armour-class:medium", "class:infantry", "leave out"],
+      "reason": "The page names Marauders and Stalkers without a cause. Matchups rule 1 falls back on their job, but the job is not what wins; the reason says the rifle loses its Light bonus."
+    },
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "counters/3",
+      "chosen": "armour-class:<=light",
+      "alternatives": ["class:aircraft", "unit:sc2.zerg.mutalisk"],
+      "reason": "The Light attribute has no link kind of its own. The nearest link also covers Zerglings and Zealots, which sit in countered_by through weapon:blades (another situation)."
+    },
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "counters",
+      "chosen": "pattern:cloak left out",
+      "alternatives": ["pattern:cloak"],
+      "reason": "The Ghost page names Observers and Dark Templar as shown by EMP. I kept that in abilities/2, because pattern:cloak already stands in countered_by for the Banshee."
+    },
+    {
+      "unit": "sc2.terran.raven",
+      "path": "roles/primary",
+      "chosen": "scout",
+      "alternatives": ["area-denial", "disabler", "support"],
+      "reason": "Step 2 asks for the main button or main action. The Raven has several equal buttons and an always-on detector; the rule does not rank them. Support fails its requires; Interference Matrix is research, so disabler does not count for the primary."
+    },
+    {
+      "unit": "sc2.terran.raven",
+      "path": "roles/secondary",
+      "chosen": "[\"area-denial\",\"disabler\"]",
+      "alternatives": ["[\"disabler\"]", "[\"area-denial\"]"],
+      "reason": "Area-denial at step 2 (Auto-Turret on every copy), disabler at step 5 (researched matrix). The turret lives so briefly that it hardly controls ground, though the tie-break names turrets."
+    },
+    {
+      "unit": "sc2.terran.raven",
+      "path": "nature",
+      "chosen": "uncrewed-machine",
+      "alternatives": ["crewed-machine"],
+      "reason": "The page says unmanned and steered from afar, but its vehicle box counts one Terran and one AI as crew."
+    },
+    {
+      "unit": "sc2.terran.raven",
+      "path": "class",
+      "chosen": "aircraft",
+      "alternatives": ["drone"],
+      "reason": "Drone needs a tiny or small body; the size came out medium, so aircraft (which allows a rarely remote-piloted flier)."
+    },
+    {
+      "unit": "sc2.terran.raven",
+      "path": "body/size",
+      "chosen": "medium",
+      "alternatives": ["large", "small"],
+      "reason": "No size example names a surveillance drone of this kind. Measured from the size circles: a little under two Marine-widths, clearly smaller than the Siege Tank."
+    },
+    {
+      "unit": "sc2.terran.raven",
+      "path": "body/plan",
+      "chosen": "rotorcraft",
+      "alternatives": ["disc", "fixed-wing"],
+      "reason": "No source describes rotors; the term also covers VTOL airframes, and fixed-wing needs jet mobility."
+    },
+    {
+      "unit": "sc2.terran.raven",
+      "path": "abilities/2/patterns",
+      "chosen": "[\"mark-target\"]",
+      "alternatives": ["[]"],
+      "reason": "The team-hits-harder half fits, the team-sees-it half does not. The brief names mark-target; a fit_note records the gap."
+    },
+    {
+      "unit": "sc2.terran.raven",
+      "path": "abilities/0/patterns",
+      "chosen": "[\"disable-machine\",\"upgrade-in-field\"]",
+      "alternatives": ["[\"disable-machine\",\"block-abilities\",\"upgrade-in-field\"]"],
+      "reason": "It also stops living Psionic units, which disable-machine excludes; it stops attacks too, so block-abilities does not fit either."
+    },
+    {
+      "unit": "sc2.terran.raven",
+      "path": "countered_by/1",
+      "chosen": "unit:sc2.protoss.high-templar",
+      "alternatives": ["resource:energy", "role:disabler"],
+      "reason": "No link names energy burning, so the unit links stand alone under Matchups rule 3 (the same for countered_by/2, the Ghost)."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "abilities/2/patterns",
+      "used": "none",
+      "wanted": "burn-energy",
+      "note": "Emptying energy and shields in an area has no registered pattern."
+    },
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "roles",
+      "used": "anti-infantry, scout",
+      "wanted": "marksman",
+      "note": "The sniper shot is an ability; the rifle reaches only medium range."
+    },
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "roles",
+      "used": "anti-infantry, scout",
+      "wanted": "disabler",
+      "note": "EMP silences casters by draining them, but nothing coded can meet the requires until burn-energy exists."
+    },
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "roles",
+      "used": "anti-infantry, scout",
+      "wanted": "siege",
+      "note": "The nuke is an ability, so siege's weapon-based requires fail."
+    },
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "roles",
+      "used": "anti-infantry, scout",
+      "wanted": "raider",
+      "note": "Mineral-line harassment is named, but the unit is not fast."
+    },
+    {
+      "unit": "sc2.terran.raven",
+      "path": "mobility/base",
+      "used": "rotor",
+      "note": "Fliers hover, yet only weapons marked for Air reach them."
+    },
+    {
+      "unit": "sc2.terran.raven",
+      "path": "roles",
+      "used": "scout, area-denial, disabler",
+      "wanted": "support",
+      "note": "Described as support, but heals, repairs and resupplies nothing."
+    },
+    {
+      "unit": "sc2.terran.raven",
+      "path": "abilities/0/patterns",
+      "used": "disable-machine",
+      "wanted": "a version that also locks living casters",
+      "note": "The matrix works on Psionic units too."
+    },
+    {
+      "unit": "sc2.terran.raven",
+      "path": "abilities/2/patterns",
+      "used": "mark-target",
+      "wanted": "an armour-stripping variant",
+      "note": "It makes the side hit harder but reveals nobody."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "Active or channel for an aimed shot that damage cancels",
+      "note": "One sentence of the tie-break (stops when interrupted) and another (aiming before the effect is not channel) point in opposite directions."
+    },
+    {
+      "topic": "Main button or main action of an unarmed caster (roles.primary step 2)",
+      "note": "The rule does not say which button counts when a unit has several equal ones, nor whether an always-on sensor can be the main action."
+    },
+    {
+      "topic": "Roles that rest on an ability",
+      "note": "Only the anti roles may meet their requires through a button. A sniper shot, an artillery call or an energy drain on a button can never give marksman, siege or disabler."
+    },
+    {
+      "topic": "A cooldown figure equal to the cast time",
+      "note": "The cooldown rule does not say whether to band it or to leave it out."
+    },
+    {
+      "topic": "A gun a source calls both an automatic and a sniper weapon",
+      "note": "The Small arms or Sniper tie-break does not say which use counts, or whether background text counts as the sources calling it a sniper weapon."
+    }
+  ],
+  "new_mechanics": [
+    {
+      "unit": "sc2.terran.ghost",
+      "path": "abilities/2",
+      "proposed_id": "burn-energy",
+      "summary": "Hits an area (or one enemy) and takes away stored energy and energy shields without hurting health, so casters cannot cast until the bar refills. Counterplay: spread out, spend energy before it lands, stay out of its reach, and shoot or reveal the thrower first; friends in the area are drained too.",
+      "pages": [
+        "https://starcraft.fandom.com/wiki/Ghost_(StarCraft_II)",
+        "https://starcraft.fandom.com/wiki/EMP_Shot",
+        "https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes"
+      ]
+    }
+  ],
+  "pages_read_not_cited": [
+    "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes",
+    "https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes",
+    "https://news.blizzard.com/en-us/article/24289266/starcraft-ii-5-0-16-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24291949/starcraft-ii-5-0-16b-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24078322/starcraft-ii-5-0-13-patch-notes",
+    "https://news.blizzard.com/en-us/article/24162754/starcraft-ii-5-0-14-patch-notes",
+    "https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes",
+    "https://starcraft.fandom.com/wiki/C-10_rifle",
+    "https://starcraft.fandom.com/wiki/EMP_Shot",
+    "https://starcraft.fandom.com/wiki/EMP",
+    "https://starcraft.fandom.com/wiki/Ghost_academy",
+    "https://starcraft.fandom.com/wiki/Hostile_environment_suit",
+    "https://starcraft.fandom.com/wiki/Hi-Sec_Auto_Tracking",
+    "https://starcraft.fandom.com/wiki/Anti-armor_missile",
+    "https://starcraft.fandom.com/wiki/Detector",
+    "https://starcraft.fandom.com/wiki/Attributes",
+    "https://starcraft.fandom.com/wiki/Feedback",
+    "https://starcraft.fandom.com/wiki/High_templar_(StarCraft_II) (searched for the lines on Ghosts, Ravens and Feedback)",
+    "https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II) (searched)",
+    "https://starcraft.fandom.com/wiki/Infestor (searched)",
+    "https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II) (searched)",
+    "https://starcraft.fandom.com/wiki/Marine_(StarCraft_II) (UnitBox)",
+    "https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II) (UnitBox)",
+    "https://starcraft.fandom.com/wiki/AH_G-24_Banshee (UnitBox)",
+    "UnitBox speed lines of the wiki's Viking, Medivac dropship, Liberator and Phoenix pages",
+    "Searched for Ghost and Raven lines, nothing used: Blizzard's game guides 5740263, 5963107, 5740264, 4552960, 4546772 and 7178492"
+  ],
+  "source_problems": "The in-game description lines sit only on Liquipedia, which was not requested, so roles step 1 is open for both units. The Ghost UnitBox speed still shows the 5.0.16 value (5.0.17 used); the Ghost page's versus prose gives the older Steady Targeting damage beside a box with the current one. The Attributes page still lists the Ghost as neither light nor armored. The Nuclear missile page gives two landing times for versus. The Raven page contradicts itself on whether Auto-Turrets are in versus (Blizzard's 5.0.16 note shows they are) and gives two drop distances. The wiki has no page of its own for Steady Targeting or Interference Matrix; their boxes on the unit pages were used. Only one established site could be read, so confidence is medium. Check of the six notes 5.0.15 to 5.0.17: all six name the Ghost (the 5.0.16 hotfix only its tooltips); the Raven appears only in 5.0.16, for selection order, flying height on screen and an Auto-Turret bug, with no value change.",
+  "tool_problems": [
+    "scripts/copy-check.mjs: I ran it once without arguments, looking for its usage text. It has none for that case and began checking every record, fetching six pages of the Age of Empires and Apex Legends wikis into this workspace's page cache before I cut it off. No request went to liquipedia.net or web.archive.org as far as the cache shows. My mistake, not a fault in the script.",
+    "scripts/page-text.mjs --help is refused as neither an address nor an option; it prints a usage line all the same."
+  ]
+}

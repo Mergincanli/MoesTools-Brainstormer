@@ -1220,7 +1220,9 @@ function checkCrew({ data, card, p, abil, P }, add) {
   // Availability gates.
   const av = C.availability?.[p.availability]
   if (av) {
-    if (av.min_spice && card.spice < av.min_spice) add('S7', '/parts/availability', `'${p.availability}' only from spice ${av.min_spice}`)
+    // The spice gate gives way to what a locked ability needs (G5); the tier gate does not.
+    const needed = (card.locks || []).some(l => l === 'signature' || l === 'abilities') && links.includes(`availability:${p.availability}`)
+    if (av.min_spice && card.spice < av.min_spice && !needed) add('S7', '/parts/availability', `'${p.availability}' only from spice ${av.min_spice}`)
     if (av.min_tier && tierRank(data, p.tier) < tierRank(data, av.min_tier)) add('S7', '/parts/availability', `'${p.availability}' only from ${av.min_tier}`)
     if (!(av.weight > 0)) add('S7', '/parts/availability', `'${p.availability}' is never rolled`)
   }

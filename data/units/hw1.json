@@ -1,0 +1,3107 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "hw1",
+  "units": [
+    {
+      "id": "hw1.cutter.elephant",
+      "game": "hw1",
+      "faction": "cutter",
+      "name": "Elephant",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry", "anti-air"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tech level 0",
+        "basis": "Bought at the Firebase with no tech level needed. Only Captain Cutter has it."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 400,
+        "basis": "Priced a little under a Scorpion tank, which puts it among the standard main units."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["deploy-anchor"],
+        "speed": "slow",
+        "speed_raw": 0.9,
+        "notes": "A shade slower than Marines and under half the pace of a Scorpion. It cannot move at all while deployed. The Twin Engine upgrade raises top speed (by half again in the game data) and also adds a little health and damage."
+      },
+      "body": {
+        "plan": "box-carrier",
+        "size": "large",
+        "notes": "A long armoured hull on four track sets, with the same footprint in the data as a Scorpion and a bit more height. It has a troop bay in the fiction but takes no riders in skirmish. The Defense Turrets upgrade adds a turret on the roof."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 1 decided: the data's Heavy type maps to heavy. With the title update's extra health it has about as much as a Scorpion. The Ceramic Armor upgrade adds a lot more health."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game"
+      },
+      "armament": [
+        {
+          "name": "AIE-486H machine gun turrets",
+          "slot": "alternate",
+          "mode": "deployed",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "summary": "Three small turrets, one on the cab roof and one at each rear side, that pick targets on their own while the Elephant is deployed. They do extra damage to light foot soldiers and to aircraft, and little to heavy armour and buildings.",
+          "patterns": ["deploy-siege-mode"],
+          "condition": "Only while deployed; on the move the Elephant has no weapon."
+        },
+        {
+          "name": "Defense Turret (light autocannon)",
+          "slot": "acquired",
+          "mode": "deployed",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "condition": "After the Defense Turrets upgrade is bought, and only while deployed.",
+          "summary": "An extra roof turret that hits much harder than the machine guns, with no damage bonus or penalty against ordinary armour types. In the upgraded data the machine guns lose some reach, so this gun outranges them.",
+          "patterns": ["upgrade-in-field", "deploy-siege-mode"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player drives, deploys and buys troops while the turrets aim for themselves. Halo Nation gives a lore crew of a driver and two gunners, which changes nothing. No passenger seats: the manual and data give none."
+      },
+      "abilities": [
+        {
+          "name": "Deploy",
+          "kind": "deploy",
+          "source": "innate",
+          "summary": "Locks down where it stands: it can no longer drive, its turrets come on and it can train infantry. Using it again packs up.",
+          "patterns": ["deploy-siege-mode"]
+        },
+        {
+          "name": "Train infantry",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Only while deployed: buys Marines (ODSTs once upgraded), Hellbringers or Spartans, who step out beside it, as a Barracks would make them. The side's limit of three Spartans still holds.",
+          "patterns": ["produce-unit-in-field"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "deployed",
+          "name": "Deploy mode",
+          "via": "deploy-siege-mode",
+          "summary": "Planted and unable to move. The machine gun turrets and any Defense Turret are active and infantry can be trained. Armour and target type do not change."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:produce-unit-in-field",
+          "why": "Once planted near the front it turns out Marines, Hellbringers and Spartans there, cutting out the long walk from base."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Thick heavy armour and about a Scorpion's health, so it survives a good while where it is planted."
+        },
+        {
+          "ref": "tier:t1",
+          "why": "Needs no tech level, so it can be sent forward very early."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Three turrets give the deployed vehicle its own cover against soldiers and aircraft."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:slow",
+          "why": "Slower than infantry, so it takes a long while to get into place and can be caught on the way."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Its guns and its training work only when planted; on the move it is a big target that cannot shoot back."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Armour-piercing weapons do about three times normal damage to its heavy armour."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "An EMP, such as the Gremlin's, can shut the vehicle down while attackers close in."
+        },
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "A Spartan on the other side can jack it and turn it against its owner."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its turrets do extra damage to light foot soldiers who attack the deployed vehicle."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "The same turrets do extra damage to aircraft that come within reach while it is planted."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Fresh squads come out beside its turrets and push from there, each covering the other."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "A teammate's repairer, such as a Cyclops with its Repair Kit, keeps it standing while it holds a forward spot."
+        }
+      ],
+      "memorable": "A rolling barracks that crawls to the front, plants itself and starts turning out troops behind its own guns.",
+      "as_player": "Drive it to a covered forward spot and deploy. You guard the area while teammates buy back in beside it and fresh squads walk out. Pack up and pull back when anti-tank fire appears; on the road you cannot shoot, so take an escort.",
+      "sources": [
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Elephant entry with its Deploy mode and three upgrades, Captain Cutter's page and the Firebase's unit list.",
+          "supports": [
+            "tier",
+            "mobility",
+            "armament",
+            "abilities",
+            "modes",
+            "crew",
+            "strengths",
+            "countered_by",
+            "memorable",
+            "uncertain"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Firebase",
+          "title": "Firebase, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars table only; its Type and Description columns copy the in-game role line and rollover text.",
+          "supports": ["availability", "roles", "tier", "cost_band", "abilities", "modes"]
+        },
+        {
+          "url": "https://www.halopedia.org/M312_Elephant",
+          "title": "M312 Elephant, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "body",
+            "armament",
+            "abilities",
+            "modes",
+            "crew",
+            "mobility/notes",
+            "armour/notes",
+            "strengths",
+            "uncertain"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml",
+          "title": "objects.xml, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "supports": [
+            "class",
+            "mobility",
+            "body/size",
+            "armour",
+            "sensors",
+            "armament/0/mount",
+            "armament/1/delivery",
+            "countered_by",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/unsc_veh_elephant_01.tactics.xml",
+          "title": "unsc_veh_elephant_01.tactics, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "supports": ["armament/0", "counters", "uncertain"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/mode",
+          "note": "The manual says deploying brings the turrets into action, so the machine guns are coded for deploy mode. The data does not mark them that way: only the upgraded file's roof cannon sits on a mount named for lockdown (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/unsc_veh_elephant_02.tactics.xml, read, not cited), and the machine guns carry accuracy values for firing on the move. No page read says whether they shoot while driving. If they do, they become the primary weapon and the roles change."
+        },
+        {
+          "path": "armament/0/slot",
+          "note": "No weapon works in the base form, so there is no primary. The turrets are a weapon that the deploy mode brings to an unarmed form, entered as alternate with its condition."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off-screen by the range rule: in the stock data the machine guns reach a little past the Elephant's own sight. The upgraded data file cuts their reach to under it."
+        },
+        {
+          "path": "armament/1",
+          "note": "Target list, reach, shot speed and damage type of the roof cannon rest on the upgraded unit's data: https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/unsc_veh_elephant_02.tactics.xml and the damage table https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml (both read, not cited). Its data damage type is one the damage map leaves out, so the autocannon family's default is used."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "The manual calls the upgrade light autocannons; Halopedia's M312 Elephant page identifies the roof weapon as an M247, which is a general purpose machine gun. The manual is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/primary",
+          "note": "No role line names a role (Halopedia gives Mobile Mini-Base), and the order then reaches the generalist step. Someone who reads the turrets as gunner-seat guns on a vehicle built to train troops would stop at the not-a-fighter step and give engineer."
+        },
+        {
+          "path": "mobility/base",
+          "note": "Of the pages read, only Halo Nation (https://halo.fandom.com/wiki/M312_Heavy_Recovery_Vehicle, read, not cited) says it runs on tracks. Its wording leaves open whether there are four in all or four on each side."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The data (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml, read, not cited) raises top speed by half with Twin Engine; Halopedia and Halo Nation put the gain at about a third.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/notes",
+          "note": "The data raises health by three quarters with Ceramic Armor (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml); Halopedia and Halo Nation put it at about a quarter. The title update's health buff is in https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/techs_update.xml (all read, not cited).",
+          "sources_disagree": true
+        },
+        {
+          "path": "crew",
+          "note": "Halopedia and Halo Nation (https://halo.fandom.com/wiki/M312_Heavy_Recovery_Vehicle, read, not cited; it also gives the lore crew, the turret positions and the track sets) call it an armoured personnel carrier, but the manual gives no seats, the data has no containment entry and no buildable unit in this game carries others, so no passenger seats are recorded."
+        },
+        {
+          "path": "body/plan",
+          "note": "Box-carrier is chosen for the enclosed hull with a troop bay and small turrets, although it carries nobody in skirmish."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned: the armour-piercing bonus comes from the damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml), the EMP weakness from the data's list of what EMP can touch and the manual's EMP rule, and hijacking from the Spartan boarding type the data gives it."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the machine guns' damage type, which the damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml, read, not cited) boosts against light soldiers and aircraft."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned. Halopedia's James Cutter gameplay page (https://www.halopedia.org/James_Cutter/Gameplay, read, not cited) has it sent to the enemy base to harass with infantry; the data marks it as something a Cyclops can repair."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry and anti-air come from the machine guns at roles.secondary step 2, as the weapon the deploy mode brings: small arms with a bonus against light foot soldiers, and a larger bonus against aircraft in the damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml, read, not cited). Engineer also qualifies, through the barracks the Elephant becomes, and is cut by the two-role limit."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b01",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "engineer",
+          "note": "The point of the unit is to be a barracks and spawn point at the front; its guns only guard that job."
+        },
+        {
+          "path": "body/plan",
+          "used": "box-carrier",
+          "note": "It is a mobile troop factory rather than a carrier; no body plan describes a vehicle that unfolds into a building."
+        }
+      ]
+    },
+    {
+      "id": "hw1.forge.cyclops",
+      "game": "hw1",
+      "faction": "forge",
+      "name": "Cyclops",
+      "lineage": "cyclops",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["support"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech level 1",
+        "basis": "Bought at the Firebase once the side has its first tech level. Only Sergeant Forge has it."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 125,
+        "basis": "About a quarter of a Scorpion tank's price."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the Marines' pace, half that of a Scorpion. The High-Torque Joint upgrade raises top speed by half again in the game data."
+      },
+      "body": {
+        "plan": "power-suit",
+        "size": "medium",
+        "notes": "A one-person exoskeleton first built for construction work, far bigger than a soldier: its collision circle is some two and a half times a Marine's, and Halo Nation gives it more than twice a person's height."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["flat-pool"],
+        "notes": "The soldier rule decided: a suit bigger than a soldier is medium, although step 1 would give light from the data's LightArmored type. As bought it has a little more health than a whole Marine squad. The Repair Kit and High-Torque upgrades each add some health."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game"
+      },
+      "armament": [
+        {
+          "name": "Torque gauntlets and pile driver",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "limited-arc",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Heavy punches and wrist-driver blows at touching distance. The data gives it a stronger jackhammer strike against buildings, and both bought upgrades raise its damage."
+        },
+        {
+          "name": "Repair Kit tools",
+          "slot": "acquired",
+          "family": "repair-tool",
+          "damage": "repair",
+          "mount": "limited-arc",
+          "delivery": "beam",
+          "range": "short",
+          "can_target": ["ground-vehicle", "structure"],
+          "affects": "allies",
+          "traits": [],
+          "condition": "After the Repair Kit upgrade is bought at the Firebase.",
+          "summary": "Manipulator arms and arm tools that mend the side's ground vehicles and buildings, or an ally's. It cannot heal soldiers or aircraft.",
+          "patterns": ["upgrade-in-field", "repair-allies"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One operator wears the suit."
+      },
+      "abilities": [
+        {
+          "name": "Throw",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Rips a chunk off a wrecked vehicle or a building, or grabs a beaten soldier, and flings it at one enemy. The throw reaches far past a rifle, lands several times as hard as a punch and also hurts whatever stands right beside the target. Then it has to recharge.",
+          "patterns": ["fire-power-shot"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "weapon:blades",
+          "why": "Made to tear down structures; the manual files it as the answer to buildings."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Very cheap for how hard it hits, so losing one costs little."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "Throw gives a brawler one hard hit at long reach, on an enemy it could not walk up to."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "With the Repair Kit it also keeps vehicles and buildings standing."
+        },
+        {
+          "ref": "immune:emp",
+          "why": "The data counts it among foot soldiers that EMP does not affect, unlike vehicles."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "range:melee",
+          "why": "Apart from its Throw special, which must recharge, it has to walk up to anything it wants to hurt, at no more than a Marine's pace, and its fists reach nothing in flight."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Its fists cannot reach the sky and a thrown chunk is at best one shot per recharge, so aircraft can strafe it almost freely."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Several squads at once are too many for it to punch through before it falls."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "Walks up to enemy buildings and breaks them apart quickly."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Marines alongside deal with the massed squads that would otherwise swarm it."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Warthogs screen it, and with the Repair Kit it patches up tanks and other ground vehicles in return."
+        }
+      ],
+      "memorable": "A cheap construction exosuit that strides up to an enemy base and takes it apart with its fists.",
+      "as_player": "Use cover and friends to reach a wall, then pound it flat. Fling a chunk of wreckage at a target you cannot reach, then wait for the throw to recharge. With the Repair Kit, drop back to mend the team's vehicles between pushes. Keep away from open ground when aircraft or several squads are about.",
+      "sources": [
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Cyclops entry with its upgrades and starting special attack, and Sergeant Forge's page.",
+          "supports": [
+            "faction",
+            "roles",
+            "tier",
+            "mobility",
+            "body",
+            "armament",
+            "abilities",
+            "strengths",
+            "counters",
+            "uncertain"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Firebase",
+          "title": "Firebase, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars table only; its Type and Description columns copy the in-game role line and rollover text.",
+          "supports": ["roles", "tier", "cost_band", "mobility/notes", "armament/1"]
+        },
+        {
+          "url": "https://www.halopedia.org/HRUNTING_Mark_III_(B)_Cyclops",
+          "title": "HRUNTING Mark III [B] Cyclops, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["availability", "body", "armament", "weaknesses", "countered_by", "counters", "uncertain"]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/HRUNTING_Mark_III_(B)_Exoskeleton",
+          "title": "HRUNTING Mark III [B] Exoskeleton, Halo Nation",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["body/size", "crew", "armament", "abilities", "countered_by", "combos", "uncertain"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml",
+          "title": "objects.xml, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "supports": ["mobility", "body/size", "armour", "sensors", "armament/0/mount", "abilities", "strengths"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "abilities/0",
+          "note": "Whether a throw can hit aircraft is disputed: Halo Nation says it can, while Halopedia's Cyclops page gives the unit melee attacks only and says it cannot attack aircraft. The manual names the special and what it throws, and Halopedia's John Forge gameplay page mentions it too (https://www.halopedia.org/John_Forge/Gameplay, read, not cited). Its reach, force and small blast come from https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/unsc_inf_cyclops_01.tactics.xml (read, not cited).",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "Medium rests on the recovery time in https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml (read, not cited), read as seconds. No other page gives the wait."
+        },
+        {
+          "path": "body/size",
+          "note": "No page read compares it with vehicles or names a size. Medium rests on the data's collision radius and Halo Nation's height."
+        },
+        {
+          "path": "armour/class",
+          "note": "Medium comes from the soldier rule, which overrides the armour map's light; it depends on the size being medium."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The data lets the torso turn only partway (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml); the strikes themselves are listed in https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/unsc_inf_cyclops_01.tactics.xml (read, not cited)."
+        },
+        {
+          "path": "armament/1/delivery",
+          "note": "No page says how the repair reaches its target. Beam and short are the repair tool family's defaults; a touching repair would read as melee."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Support rests only on the bought Repair Kit."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The upgrade's speed gain and the upgrades' health and damage gains are read from https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml (read, not cited)."
+        },
+        {
+          "path": "strengths",
+          "note": "The EMP immunity is reasoned: the data's object types leave the Cyclops out of what EMP affects, and the manual lets EMP disable only units other than infantry."
+        },
+        {
+          "path": "countered_by",
+          "note": "The aircraft gap is stated by Halopedia and the weakness to several squads by Halo Nation. Halo Nation adds that wreckage thrown with the special can hit air units, so for it the gap is only between throws."
+        },
+        {
+          "path": "combos",
+          "note": "Halo Nation advises backing it with Warthogs or Marines; the repair return is reasoned from the Repair Kit."
+        },
+        {
+          "path": "lineage",
+          "note": "Halo Wars 2 has a Cyclops too (https://www.halopedia.org/HRUNTING_Mark_III_(S)_Cyclops, read, not cited). That page treats the two as counterparts, so the lineage stands, although the later one is a gun-armed anti-vehicle unit with another job."
+        }
+      ],
+      "review": {
+        "status": "checked",
+        "checked_by": "batch r4 checker",
+        "checked_on": "2026-12-24",
+        "checked_paths": [
+          "faction",
+          "tier/band",
+          "tier/gate",
+          "tier/basis",
+          "cost_band/band",
+          "cost_band/raw",
+          "cost_band/basis",
+          "class",
+          "nature",
+          "availability",
+          "roles/primary",
+          "roles/secondary",
+          "mobility/base",
+          "mobility/speed",
+          "mobility/speed_raw",
+          "mobility/notes",
+          "mobility/traits",
+          "body/plan",
+          "body/size",
+          "body/notes",
+          "armour/class",
+          "armour/models",
+          "armour/notes",
+          "sensors/sight",
+          "sensors/traits",
+          "armament/0/slot",
+          "armament/0/family",
+          "armament/0/damage",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/0/mount",
+          "armament/0/delivery",
+          "armament/0/traits",
+          "armament/0/summary",
+          "armament/1/slot",
+          "armament/1/family",
+          "armament/1/damage",
+          "armament/1/range",
+          "armament/1/can_target",
+          "armament/1/delivery",
+          "armament/1/affects",
+          "armament/1/patterns",
+          "armament/1/condition",
+          "crew/model",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/cooldown",
+          "abilities/0/patterns",
+          "abilities/0/summary",
+          "on_death/outcomes",
+          "strengths",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "lineage",
+          "memorable",
+          "uncertain",
+          "confidence",
+          "sources/0/supports",
+          "sources/1/supports",
+          "sources/2/supports",
+          "sources/3/supports",
+          "sources/4/supports",
+          "fit_notes"
+        ],
+        "wrong_paths": [],
+        "notes": "Sampled by the batch r4 checker (seed r4-2026-12-24) and re-checked field by field against its sources; research/r4/checker/checks.json lists every field and verdict. Nothing was found wrong."
+      },
+      "researched_by": "batch r4, agent b01",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "assault",
+          "wanted": "siege",
+          "note": "It exists to wreck structures, but siege needs a lobbed or dropped weapon or long reach. Its only weapon that harms strikes at touching distance, and the long-reaching Throw is a button, not a weapon."
+        }
+      ]
+    },
+    {
+      "id": "hw1.arbiter.arbiter",
+      "game": "hw1",
+      "faction": "arbiter",
+      "name": "Arbiter",
+      "lineage": "arbiter",
+      "flavour_affinity": ["empire"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry", "buffer"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Temple (Covenant leader units)",
+        "basis": "He appears by himself when his player finishes the first Temple and is bought again there after a death, so the registry's Temple gate, t2, applies; the Temple table lists him at tech level 0, but the Temple that brings him also lifts the Covenant to level 1. Only one can be out at a time, and he takes no population room."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 400,
+        "basis": "The supplies paid at the Temple to bring him back after a death come to a little under the average price of the two main battle tanks, just inside medium. The first one is free with the Temple. What Rage burns while it runs and what his upgrades cost are left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "The game data gives him half again a Marine's pace, exactly on the edge between medium and fast, which goes to medium. That is about three quarters of the pace of the Scorpion and the Wraith, the game's standard tanks. Rage doubles his pace while it runs, a temporary boost the band leaves out. His Rage lunge goes to a chosen enemy, not over walls to a chosen spot, so he gets no leap trait. Strafe is the on-foot default."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "One tall Elite in plate armour, fighting on foot. The data gives him a footprint wider than a Marine's, but the game counts him as infantry, and one soldier is small."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 1 of the armour-class steps decided: his armour category in the data, CovenantLeader, is light in the registry's armour map. He has one health bar and no shield, but it holds nearly half again as much as a Scorpion's. The damage table has anti-infantry fire do well over double damage to that category and flame double, explosive shells somewhat more than normal, and other leaders' blows half. Each of the three combat upgrades also raises his health, and Fiendish Return throws part of the damage back (see abilities)."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "His sight figure in the game data equals the Marines', the registry's reference. The permanent cloak of his last combat upgrade is coded as an ability, not as the stealth trait."
+      },
+      "armament": [
+        {
+          "name": "Twin energy swords",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "Two plasma blades swung at touching distance, a blow every couple of seconds that cuts everything in a small circle around the target. They hit soldiers and vehicles alike in full, and buildings and shielded units half as hard; left alone he picks soldiers first and buildings last. They cannot touch aircraft. Vicious Blades, the second combat upgrade, makes them hit harder, and in the game data the other two combat upgrades do as well."
+        },
+        {
+          "name": "Twin energy swords in Rage",
+          "slot": "alternate",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["splash", "anti-air"],
+          "condition": "While Rage is switched on.",
+          "summary": "The same blades while he rages: about three times the damage over a wider circle, and the player picks the victim. He lunges at the chosen unit from well outside sword reach and strikes on landing, and in this state alone he can also jump onto aircraft; the game data holds separate attacks for the Hornet, Hawk, Vulture, Banshee and Vampire. Every Rage upgrade raises the damage further.",
+          "patterns": ["switch-weapon-mode", "overclock-self"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player is the Arbiter. The source already does this for a while: during Rage the player steers him directly."
+      },
+      "abilities": [
+        {
+          "name": "Rage",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "His special attack turns him from a unit under orders into one the player steers by hand: the camera fixes on him, the player moves him and points him at one enemy after another, and he lunges at each. While it runs he moves twice as fast, hits about three times as hard and can reach aircraft, but he takes a quarter more damage. After use it has to recharge; it also costs a small sum to start and then drains the player's supplies for every second it runs, faster while he strikes, with an extra charge for each lunge. Three upgrades at the Temple change it: Defiant Rage gives him back some health for each kill, Spiteful Rage makes it cheaper to keep up, and Blinding Rage raises his damage again and, for as long as he rages, makes friendly military units in a wide circle around him, an allied player's UNSC troops included, do about a quarter more damage. In the data each upgrade also makes a raging Arbiter take more damage.",
+          "patterns": ["switch-weapon-mode", "overclock-self", "drain-team-funds"],
+          "cooldown": "medium"
+        },
+        {
+          "name": "Fiendish Return",
+          "kind": "triggered",
+          "source": "upgrade",
+          "summary": "The first combat upgrade, bought at the Temple at tech level 1: part of every blow he takes is thrown back at whoever dealt it, with nothing to aim or press. Vicious Blades and Ghastly Vision each raise the share he returns. No source limits it to attackers close by.",
+          "patterns": ["retaliate-on-hit", "upgrade-in-field"]
+        },
+        {
+          "name": "Ghastly Vision",
+          "kind": "passive",
+          "source": "upgrade",
+          "summary": "The last combat upgrade, bought at the Temple at tech level 3, cloaks him for good, with no button and no timer; the game data lets him move while hidden. It also raises the damage he throws back. No page read says what uncovers him, nor whether his own attacks show him for a moment.",
+          "patterns": ["cloak", "upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "He is simply gone, so the infantry default applies. His player can buy him again at the Temple, for a little more than a Wraith costs, and he comes back with the upgrades already researched."
+      },
+      "strengths": [
+        {
+          "ref": "availability:unique",
+          "why": "He comes free with the first Temple and takes no population room, so his player has a hero on the field early in the match."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "In Rage he moves twice as fast, hits about three times as hard, jumps from target to target and reaches even aircraft."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Each swing cuts everyone close to its target, so a squad packed around him falls together."
+        },
+        {
+          "ref": "armour-model:flat-pool",
+          "why": "His one health bar holds nearly half again as much as a Scorpion's, and each combat upgrade adds more."
+        },
+        {
+          "ref": "pattern:retaliate-on-hit",
+          "why": "With Fiendish Return, whoever attacks him pays for it with part of the damage."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:drain-team-funds",
+          "why": "Rage eats the player's supplies every second, more with each blow and lunge, so it can only last as long as they do."
+        },
+        {
+          "ref": "range:melee",
+          "why": "He must touch what he fights, and outside Rage his blades cannot reach aircraft at all."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Anti-infantry weapons do well over double damage to a Covenant leader, and flamethrowers double."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "On foot he is slower than every battle tank, so vehicles can back away from him unless he pays for Rage."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "While Rage runs he takes extra damage, more still with each Rage upgrade."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Outside Rage he cannot touch a flier, so aircraft shoot him freely."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Anti-infantry fire does more to a Covenant leader than any other kind; Jackals can start shooting well before he closes in."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Armed vehicles outrun him on foot and can shoot while they back off, which forces him to spend supplies on Rage to catch them."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "His swings hit a circle, do full damage to soldiers and go for them first, so squads that let him close in are cut down together."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "Any unit that can shoot at fliers covers his worst gap, the aircraft he cannot touch outside Rage."
+        },
+        {
+          "ref": "role:assault",
+          "why": "With Blinding Rage, front-line units fighting near him hit harder while he rages, an ally's UNSC troops included."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Engineers heal friendly units near them, and he regains health himself only through kills in an upgraded Rage."
+        }
+      ],
+      "memorable": "A hero you stop commanding and start playing: in Rage you steer him by hand from kill to kill while your war chest drains.",
+      "as_player": "A tough melee duellist who walks into squads and cuts down everyone in reach. Rage is the big button: twice the speed, triple the damage and a lunge at whatever you point at, aircraft included, but your team pays for every second and you take more damage. Pick the moment, chain kills to heal, switch it off. Later he hides for good, and enemies who hit him hurt themselves.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Covenant_Temple",
+          "title": "Covenant Temple, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars table; its Type and Description columns copy the in-game role line and rollover text. The Arbiter's row (Leader; one at a time and outside the population count; his price; the twin plasma swords) and his six upgrades with their tech levels: Fiendish Return, Vicious Blades and Ghastly Vision, then Defiant, Spiteful and Blinding Rage. The text above it says that the leader arrives with the Temple and can be rebuilt.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "cost_band",
+            "availability",
+            "armament/0",
+            "abilities",
+            "strengths/0",
+            "strengths/4"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/The_Arbiter_(leader)",
+          "title": "The Arbiter (leader), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars section: he is deployed with the first Temple and bought again after a death, one at a time; two energy swords that reach aircraft only in Rage; how Rage is steered, its running cost, the lunge and the damage boost for allies, a UNSC ally's units included; both upgrade lines. The Halo Wars 2 section shows the same hero in that game (lineage).",
+          "supports": [
+            "tier",
+            "cost_band",
+            "availability",
+            "armament/0",
+            "armament/1",
+            "abilities",
+            "strengths/1",
+            "weaknesses/0",
+            "weaknesses/1",
+            "countered_by/0",
+            "combos/1",
+            "memorable",
+            "lineage"
+          ]
+        },
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "2009 release manual",
+          "note": "Halopedia's copy of Microsoft's own PDF. PDF page 19: the Arbiter's entry, with his dual energy swords, the Rage special attack and what each of the six upgrades does. PDF page 17 says that Covenant leaders fight as units on the field, that a dead one can be trained again at the Temple, and that their powers cost extra supplies for every second of use. Read with pdftotext; paraphrases checked by hand, since the copy-check cannot read a PDF.",
+          "supports": ["armament/0", "abilities", "weaknesses/0"]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/Ripa_'Moramee",
+          "title": "Ripa 'Moramee, Halo Nation (Halo Wiki on Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Gameplay, Halo Wars: Rage under direct control with a cost for every second, single targets, lunges and a fast run with finishing moves, health for kills with Defiant Rage, the damage boost for allies, and the combat upgrades. It says aircraft come within reach only with the fully upgraded Rage, against Halopedia and the game data (see uncertain).",
+          "supports": ["armament/1", "abilities", "combos/1"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml",
+          "title": "objects.xml, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "The entry cov_inf_arbiter_01: Velocity, LOS, Hitpoints, DamageType CovenantLeader, no Shieldpoints line, object types and veterancy lines, set against the Marine's, the Scorpion's and the Wraith's entries.",
+          "supports": ["mobility", "armour", "sensors", "body", "strengths/3", "weaknesses/2", "weaknesses/3"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "armament/1/can_target",
+          "note": "Halopedia's leader page says he cannot attack aircraft except in Rage, and the stock tactics file (cov_inf_arbiter_01.tactics, Definitive Edition game data) already holds Rage attacks for the Hornet, Hawk, Vulture, Banshee and Vampire that no upgrade in techs.xml switches on. Halo Nation says only the fully upgraded Rage reaches aircraft. The entry follows the data; the game has one kind of flier, so both air layers are listed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1",
+          "note": "That Rage swaps in its own stronger blades, with a wider circle, rests on the tactics file cov_inf_arbiter_01.tactics (Definitive Edition game data): a second sword weapon named for Rage. The lunge's own blast is in pow_gp_rage_impact.tactics. The wikis describe only the lunge and the extra damage."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The splash rests on the tactics file cov_inf_arbiter_01.tactics (Definitive Edition game data), which gives the swords a damage radius a little wider than their reach. No page describes it. The same file gives the order in which he picks targets."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "How hard the swords hit each kind of unit comes from weapontypes.xml (Definitive Edition game data), whose LeaderPower row is full against soldiers, vehicles and aircraft and half against buildings, shielded units and other Covenant leaders. The upgrade effects come from techs.xml in the same data."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry rests on the splash of his swords, read from the tactics file; buffer rests on the Blinding Rage upgrade alone. Scout was left out although his late cloak would meet its needs, because no source has him find or mark enemies, and anti-air because no source says he is strong against aircraft."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The doubled pace, the higher cost while striking and the charge for each lunge are read from powers.xml, power CovLeaderRage (Definitive Edition game data). Halopedia's Halo Wars Title Updates page records that Title Update 4 made him take a quarter more damage while raging, and the data has the same value, rising with each Rage upgrade. Halo Nation describes a separate fast run on two buttons, which the data does not show."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The size of Blinding Rage's ally boost, its reach and the limit to military units come from powers.xml (Definitive Edition game data); the pages say only that nearby allies hit harder."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "Whether the engine moves him at exactly the figure in the data was not checked (registry note)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Aircraft restate the gap Halopedia's leader page names. The other two are reasoned: anti-infantry from the CovenantLeader column of weapontypes.xml and the Jackal's weapon type and reach in cov_inf_jackal_01.tactics, fast vehicles from his melee reach and the speed figures in objects.xml."
+        },
+        {
+          "path": "counters/0",
+          "note": "Reasoned from the damage radius and target order in his tactics file and from the damage table; no page names what he beats."
+        },
+        {
+          "path": "combos",
+          "note": "The anti-air partner is reasoned from the gap Halopedia's leader page names: he cannot attack aircraft outside Rage. The Engineer is reasoned from its rollover text on Halopedia's Covenant Summit page (it repairs and heals allied units nearby) and from the lack of any other healing on his own pages."
+        },
+        {
+          "path": "on_death/notes",
+          "note": "That a bought-back Arbiter keeps his upgrades is reasoned: in techs.xml (Definitive Edition game data) each upgrade is a tech applied to the unit type, not to one body."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "The anti-air trait follows from its coding rule, which sets it whenever high air is listed. These are swords that reach a flier by a lunge, built against nothing in the air in particular, and the same trait is barred from melee delivery (see atypical)."
+        },
+        {
+          "path": "armour/class",
+          "note": "Step 1 of the armour-class steps makes him light through the registry's armour map, although the game data gives him more health than a Scorpion, the game's heavy battle tank. The class understates how much punishment he takes."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The band rests on the recovery time of the entry CovLeaderRage in abilities.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml, read, not cited), the same figure as the Prophet of Regret's CovLeaderGlassing. The manual says special attacks must charge up again; no page read times Rage itself, or says whether the wait starts when it is switched on or when it ends."
+        },
+        {
+          "path": "weaknesses/4",
+          "note": "Rests on Halopedia's Halo Wars Title Updates page and on powers.xml, both named at abilities/0."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "armament/1/traits",
+          "used": "splash, anti-air",
+          "wanted": "a trait or pattern for healing on a kill",
+          "note": "Defiant Rage gives him health back for each kill. Heals on hit is about damage dealt and heal-self about a key, so the healing is only in the Rage summary."
+        },
+        {
+          "path": "armament/0/damage",
+          "used": "melee",
+          "wanted": "energy",
+          "note": "The rollover text calls the blades plasma swords. The damage map has no entry for the game's LeaderPower category, so step 5 gives the family default, melee."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armament/1/family",
+          "rule": "weapon-families:blades allowed.target-types low-air",
+          "note": "In Rage he leaps onto fliers and cuts them in the air, so a melee weapon reaches aircraft: the lunge closes the height, not the blade."
+        },
+        {
+          "path": "armament/1/family",
+          "rule": "weapon-families:blades allowed.target-types high-air",
+          "note": "Halo Wars has a single kind of flier, so a weapon that can attack aircraft lists both air layers; the Rage lunge reaches them all alike."
+        },
+        {
+          "path": "armament/1/traits",
+          "rule": "weapon-traits:anti-air excluded.weapon-delivery melee",
+          "note": "The trait is set because the Rage blades can hit high air (its coding rule), although the blow lands at touching distance after a leap. They are not built mainly against aircraft."
+        }
+      ],
+      "researched_by": "batch r4, agent b02",
+      "review": {
+        "status": "unchecked"
+      }
+    },
+    {
+      "id": "hw1.brute-chieftain.brute-chieftain",
+      "game": "hw1",
+      "faction": "brute-chieftain",
+      "name": "Brute Chieftain",
+      "flavour_affinity": ["empire"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["disabler", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Temple (Covenant leader units)",
+        "basis": "He appears by himself when his player finishes the first Temple and is bought again there after a death, so the registry's Temple gate, t2, applies; the Temple table lists him at tech level 0, but the Temple that brings him also lifts the Covenant to level 1. Only one can be out at a time, and he takes no population room."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 400,
+        "basis": "The supplies paid at the Temple to bring him back after a death come to a little under the average price of the two main battle tanks, just inside medium. The first one is free with the Temple. What Vortex burns while it runs and what his upgrades cost are left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "The game data gives him half again a Marine's pace, exactly on the edge between medium and fast, which goes to medium. That is about three quarters of the pace of the Scorpion and the Wraith, the game's standard tanks, and the same as the Arbiter's. Strafe is the on-foot default."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "One hulking Brute in thick red armour, on foot. The data gives him a footprint wider than a Marine's, but the game counts him as infantry, and one soldier is small."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 1 of the armour-class steps decided: his armour category in the data, CovenantLeader, is light in the registry's armour map. He has one health bar and no shield, but it holds about three quarters more than a Scorpion's and a fifth more than the Arbiter's. The damage table has anti-infantry fire do well over double damage to that category and flame double, explosive shells somewhat more than normal, and other leaders' blows half. Each of the three combat upgrades raises his health by a good two fifths."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "His sight figure in the game data equals the Marines', the registry's reference."
+      },
+      "armament": [
+        {
+          "name": "Gravity hammer",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A two-handed war hammer that lands one heavy blow every couple of seconds at touching distance. The in-game text singles out heavy vehicles, and left alone he goes for ground vehicles first, soldiers next and buildings last. It hits soldiers and vehicles in full, and buildings and shielded units half as hard; unlike the Arbiter's blades it strikes one target at a time. It cannot touch aircraft. The rollover text already credits it with a stun, but both upgrade texts and the data add that with Inheritance (see the next entry)."
+        },
+        {
+          "name": "Gravity hammer with Inheritance",
+          "slot": "acquired",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["stun"],
+          "condition": "Swapped in for the stock hammer by Inheritance, the first combat upgrade, bought at the Temple at tech level 1.",
+          "summary": "The same hammer, but every ordinary blow now also stuns what it hits and lands about twice as hard. The next two upgrades build on it: Birthright adds the pull listed under abilities, and Destiny spreads the stun, and in the data the damage too, over a circle around the target.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player is the Chieftain. While Vortex runs, the source has the player steer the vortex instead of ordering him about."
+      },
+      "abilities": [
+        {
+          "name": "Vortex",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "He raises a spinning ball of force that the player steers a good way out from him. It tears at whatever is near with bolts and flying wreckage, draws units up into itself, and it is his only way to hurt aircraft. The longer it runs and the more it holds, the more damage it stores; when the player cancels it, it blows up and hurls its catch outward. After use it has to recharge; it also costs a small sum to start and then drains the player's supplies every second, about twice as fast as an attacking Arbiter's Rage. Three upgrades at the Temple, Tsunami, Hurricane and Singularity, let it hold more units, reach wider and hit harder.",
+          "patterns": ["leave-hazard-zone", "pull-target", "drain-team-funds"],
+          "cooldown": "medium"
+        },
+        {
+          "name": "Birthright",
+          "kind": "triggered",
+          "source": "upgrade",
+          "summary": "The second combat upgrade, bought at the Temple at tech level 2: once his hammer has charged up in a fight, he drags enemies to his feet, where his stunning blows follow. It works by itself, with no button. No source gives its reach or how often the hammer charges.",
+          "patterns": ["pull-target", "upgrade-in-field"]
+        },
+        {
+          "name": "Destiny",
+          "kind": "triggered",
+          "source": "upgrade",
+          "summary": "The last combat upgrade, bought at the Temple at tech level 3. His hammer now stuns everything around the spot it strikes, and enemy soldiers who are stunned are killed outright, however much health they have left. No source extends the kill to vehicles, which are stunned and take the ordinary blow.",
+          "patterns": ["execute-target", "upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "He is simply gone, so the infantry default applies. His player can buy him again at the Temple, for a little more than a Wraith costs, and he comes back with the upgrades already researched."
+      },
+      "strengths": [
+        {
+          "ref": "availability:unique",
+          "why": "He comes free with the first Temple and takes no population room, so his player has a hero on the field early in the match."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "The in-game text gives his hammer the power to wreck heavy vehicles, and he goes for vehicles first; once he has Inheritance, each blow stuns as well."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "Vortex gathers up a whole crowd, shreds it and ends in a blast; it is also his one answer to aircraft."
+        },
+        {
+          "ref": "pattern:execute-target",
+          "why": "With Destiny, soldiers caught in his area stun die at once, whatever their health."
+        },
+        {
+          "ref": "armour-model:flat-pool",
+          "why": "His one health bar holds about three quarters more than a Scorpion's, the most of the three Covenant leaders."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:drain-team-funds",
+          "why": "Vortex burns the player's supplies very fast, so it can run only for short spells."
+        },
+        {
+          "ref": "range:melee",
+          "why": "The hammer reaches only what he can touch and never aircraft; without supplies for Vortex he cannot answer fliers."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Anti-infantry weapons do well over double damage to a Covenant leader, and flamethrowers double."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "On foot he is slower than every battle tank, and he starts with no lunge or sprint to catch one that backs away."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "His hammer cannot touch a flier, so aircraft shoot him freely unless he pays for Vortex."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Anti-infantry fire does more to a Covenant leader than any other kind; Jackals can start shooting well before he closes in."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Armed vehicles outrun him and can shoot while they back off, always out of the hammer's reach."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "The in-game text has his hammer wreck heavy vehicles; a tank that lets him close in takes blow after blow, and once he has Inheritance those blows also stun it."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Vortex draws soldiers in and tears at them, and with Destiny any soldier he stuns dies at once."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "A unit that can shoot at fliers covers his gap, so he need not spend supplies on Vortex to answer aircraft."
+        },
+        {
+          "ref": "role:scout",
+          "why": "His own scout vehicle, the Brute Chopper, takes the Ghost's place in his army; together with him and his Brutes it blunts early rushes and lets his side attack first."
+        },
+        {
+          "ref": "unit:hw1.brute-chieftain.brute-chopper",
+          "why": "The Chopper his side builds instead of the Ghost: sturdier, with no gun at first, and part of the early push that he and his Brutes lead."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Engineers heal friendly units near them, and he has no way to regain health himself."
+        }
+      ],
+      "memorable": "A warlord who hauls enemies to his hammer and winds up a storm that swallows whole squads, then lets it burst.",
+      "as_player": "A heavy wrecker for the middle of a brawl: hammer tanks that let you get close, and with upgrades stun them for your team, drag people in and finish stunned soldiers in one blow. Vortex is your show-stopper: steer it over a crowd, hold it while the team's money lasts, then end it for the blast. Stay near anti-air cover, because the hammer never reaches the sky.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Covenant_Temple",
+          "title": "Covenant Temple, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars table; its Type and Description columns copy the in-game role line and rollover text. The Chieftain's row (Leader; one at a time and outside the population count; his price; a gravity hammer that stuns and destroys heavy vehicles) and his six upgrades with their tech levels: Inheritance, Birthright and Destiny, then Tsunami, Hurricane and Singularity. The text above it says that the leader arrives with the Temple and can be rebuilt.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "cost_band",
+            "availability",
+            "armament",
+            "abilities",
+            "strengths/0",
+            "strengths/1",
+            "strengths/3",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Avitus",
+          "title": "Avitus, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "In-game information, Halo Wars: he is deployed with the first Temple and bought again after a death, one at a time; his hammer hits no aircraft, only Vortex does; the Chopper in place of the Ghost, Brutes and Brute-led Grunt squads; what Vortex and each upgrade do. It gives the two upgrade lines each other's prices, against the Temple table and the game data.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "availability",
+            "armament/0",
+            "abilities",
+            "weaknesses/1",
+            "countered_by/0",
+            "combos/2",
+            "strengths/2"
+          ]
+        },
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "2009 release manual",
+          "note": "Halopedia's copy of Microsoft's own PDF. PDF page 18: the Brute Chieftain's entry, with the gravity hammer, Vortex as a damage field that can also blow up, his unique units (Brutes and the Brute Chopper) and what each of the six upgrades does. PDF page 17 says that Covenant leaders fight as units on the field, that a dead one can be trained again at the Temple, and that their powers cost extra supplies for every second of use. Read with pdftotext; paraphrases checked by hand, since the copy-check cannot read a PDF.",
+          "supports": ["armament", "abilities", "combos/1"]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/Avitus",
+          "title": "Avitus, Halo Nation (Halo Wiki on Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Gameplay, Halo Wars: one hero unit from the Temple, his gravity hammer, Vortex and the blast when it is ended, both upgrade lines with prices and tech levels, and his unique units, the Brute Chopper replacing the Ghost among them.",
+          "supports": ["tier", "cost_band", "armament", "abilities", "combos/2"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml",
+          "title": "objects.xml, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "The entry cov_inf_bruteChief_01: Velocity, LOS, Hitpoints, DamageType CovenantLeader, no Shieldpoints line, object types and veterancy lines, set against the Marine's, the Scorpion's and the Wraith's entries.",
+          "supports": ["mobility", "armour", "sensors", "body", "strengths/4", "weaknesses/2", "weaknesses/3"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/traits",
+          "note": "The rollover text speaks of a stun on the hammer itself, but the Temple table, the manual and Halo Nation add the stun with Inheritance, and in the game data that upgrade swaps in a separate stunning hammer (cov_inf_bruteChief_01.tactics and techs.xml, Definitive Edition). The stock hammer is therefore coded without it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "The rate of blows, the order in which he picks targets and the single target come from cov_inf_bruteChief_01.tactics, and how hard the hammer hits each kind of unit from the LeaderPower row of weapontypes.xml (both Definitive Edition game data)."
+        },
+        {
+          "path": "armament/1",
+          "note": "No source gives the length of the stun or says which units resist it. The doubled damage is read from techs.xml (Definitive Edition game data); the pages mention only the stun."
+        },
+        {
+          "path": "abilities/0",
+          "note": "That the player steers the vortex, its reach, the stored damage, how many units it holds, the throw at the end and its running cost come from powers.xml, power CovLeaderWave, and the bolts and debris from the pow_proj_wave tactics files (Definitive Edition game data). The pages say it is ended by cancelling it, and none read says that a key is held or that moving or an enemy breaks it off, so it is coded as a toggle and not a channel."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "Pull-target usually means one victim at a time, while Vortex sucks up many; it is linked because the units it holds are moved against their will and end up where he wants them. No source says outright that they cannot fire while it holds them."
+        },
+        {
+          "path": "abilities/1",
+          "note": "That the pull waits for the hammer to charge rests on the Temple table and Halo Nation; the manual and Halopedia's Avitus page say only that he can pull enemies in combat. The upgrade also switches on an action named Charge in the game data (techs.xml), which could instead be a rush at the target."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The killing of stunned soldiers is in the Temple table and on Halo Nation only; the manual and Halopedia's Avitus page mention just the area stun."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Disabler rests on Vortex, which holds units in the air, and on the stun of his upgrades. Anti-infantry comes from the last upgrade, Destiny (roles.secondary step 5), which stuns everything around the blow and kills the soldiers it stuns. Area denial is left out: Vortex is a ball the player steers through the air, and nothing stays on the ground once it moves on or ends."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "Whether the engine moves him at exactly the figure in the data was not checked (registry note)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Aircraft restate the gap Halopedia names. The other two are reasoned: anti-infantry from the CovenantLeader column of weapontypes.xml and the Jackal's weapon type and reach in cov_inf_jackal_01.tactics, fast vehicles from his melee reach and the speed figures in objects.xml."
+        },
+        {
+          "path": "counters/1",
+          "note": "Halo Nation's Halo Wars (Skirmish) page names infantry as what Vortex draws in."
+        },
+        {
+          "path": "combos",
+          "note": "The Chopper pairing is named on Halopedia's HW:Brute Chieftain page, which has him, the Chopper and the Brutes strong together early on. Anti-air is reasoned from the gap his pages name, and the Engineer from its rollover text on Halopedia's Covenant Summit page and the lack of any healing on his own pages."
+        },
+        {
+          "path": "on_death/notes",
+          "note": "That a bought-back Chieftain keeps his upgrades is reasoned: in techs.xml (Definitive Edition game data) each upgrade is a tech applied to the unit type, not to one body."
+        },
+        {
+          "path": "armour/class",
+          "note": "Step 1 of the armour-class steps makes him light through the registry's armour map, although the game data gives him far more health than a Scorpion, the game's heavy battle tank. The class understates how much punishment he takes."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The band rests on the recovery time of the entry CovLeaderWave in abilities.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml, read, not cited), the same figure as the Prophet of Regret's CovLeaderGlassing. The manual says special attacks must charge up again; no page read times Vortex itself, or says whether the wait starts when it is switched on or when it ends."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "assault, disabler, anti-infantry",
+          "wanted": "anti-armour",
+          "note": "The in-game text says his hammer destroys heavy vehicles, so anti-armour fits his job, but its requires needs armour-piercing, energy, electric or EMP damage or an infesting weapon, and a hammer's damage is melee."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "used": "leave-hazard-zone, pull-target, drain-team-funds",
+          "wanted": "detonate-on-release",
+          "note": "Vortex stores damage while it runs and lets it all go in one blast when he ends it, so the enemy must scatter before the burst. No pattern covers a field whose end is its biggest hit."
+        }
+      ],
+      "researched_by": "batch r4, agent b02",
+      "review": {
+        "status": "unchecked"
+      }
+    },
+    {
+      "id": "hw1.prophet-of-regret.prophet-of-regret",
+      "game": "hw1",
+      "faction": "prophet-of-regret",
+      "name": "Prophet of Regret",
+      "flavour_affinity": ["empire"],
+      "class": "hover",
+      "nature": "crewed-machine",
+      "availability": "unique",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["anti-armour", "assault"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Temple (Covenant leader units)",
+        "basis": "Needs a Temple, which the tier map puts at t2 for the Covenant's leader units. He appears for free when the first Temple is finished and can be bought again there after a death. He has no tech level of his own: the Temple table lists none and his squad entry in the game data asks for none. Only the player who picked Regret as leader fields him, one at a time and outside the population count. The Ages bought at the Temple open his upgrades, not the unit itself."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 400,
+        "basis": "The price of buying him back at the Temple, the same on Halopedia's Temple table and in the game data, a little under the anchor price and so medium. The first copy is free. His upgrades and the supplies Cleansing burns while it runs are left out, as the registry says."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.2,
+        "notes": "Rides an anti-gravity throne that skims the ground; the game data moves him as a land unit, so he goes round cliffs like any ground unit until his last upgrade (modes/0). The data gives him twice the Marines' speed, and a balance tech from the title updates then cuts it in two steps, leaving him about a fifth faster than the Marines and well slower than the Scorpion and the Wraith, which both keep the full double (see uncertain). The title update note says his land speed came down to match the other leaders. Drift is the default for hover."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "One old San'Shyuum sitting in plain view on a floating throne with its cannons built in: an exposed rider on an open vehicle, so open-mount. No size example covers it, so it was measured by the footprint in the game data: about four times a Marine's radius, a little more than a Ghost's and half a Scorpion's, so clearly smaller than the battle tank and medium. The throne grants flight after the last upgrade but keeps its shape."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["regen-shield"],
+        "notes": "Step 5 decided (see uncertain). His damage category in the data is Shielded, which the armour map leaves out, the game has no armour word for him, he is no tank, and no class description names a floating throne. His health and shield together are about a fifth more than the Scorpion's health and two thirds more than the Wraith's, and the Wraith, a heavy cost-anchor tank, is in the same damage category. The two other Covenant leaders have more health than he has. That category takes a little extra from rifles, half as much again from fire and double from beam weapons. He has a shield from the start, a bit under half as big as his health; Covenant shields recharge, faster once the Temple's side-wide Forerunner Shield is bought. Blessed Immolation makes the shield more than twice as big and Ancestral Perversion nearly doubles it again."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The game data lets him see about a quarter further than the Marines, which stays inside the medium band. His sight also sets how far Cleansing reaches. No page or data flag read gives him a sensor trait."
+      },
+      "armament": [
+        {
+          "name": "Plasma cannons",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "patterns": [],
+          "summary": "The throne's stock guns: steady plasma fire at one target at a time. The data files them with small arms, a category that does well over the normal damage to ordinary soldiers and a little extra to armoured infantry, shielded units and the data's medium vehicle category, but less than half to heavy vehicles such as the Scorpion and to buildings, and has them pick infantry first, then turrets. The damage map leaves that category out, so energy is the plasma default. They reach nearly two and a half times as far as the Marines' rifle, a little short of his own sight. Blessed Immolation replaces them for good (armament/1)."
+        },
+        {
+          "name": "Fuel rod cannons (Blessed Immolation)",
+          "slot": "acquired",
+          "family": "cannon",
+          "damage": "explosive",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "patterns": ["upgrade-in-field"],
+          "condition": "Bought upgrade: Blessed Immolation, researched at the Temple at tech level 1, swaps the plasma cannons for these on the Prophet in the field and on every later copy.",
+          "summary": "Slow, heavy fuel rods that burst in a small area, several seconds apart. The upgrade also nearly doubles his damage. The data gives them the leader damage category, which hits soldiers, vehicles and aircraft alike but does half to buildings, shielded units and other Covenant leaders, and has them pick ground vehicles first, then turrets. They reach exactly as far as the plasma cannons and are inaccurate at a distance, more so on the move. The last upgrade adds more than half again to their damage once he flies."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "No player seats in the source, so solo is our proposal: he sits alone on the throne and fires one weapon at a time."
+      },
+      "abilities": [
+        {
+          "name": "Cleansing",
+          "kind": "toggle",
+          "source": "innate",
+          "cooldown": "medium",
+          "patterns": ["steer-orbital-beam", "drain-team-funds"],
+          "summary": "His leader power, on the special-attack button: a warship in orbit fires a burning beam down at the ground, and from then on the player steers the beam by hand to any spot within the Prophet's own sight. It burns every unit it passes over, fliers included, his own army and his allies too, but never the Prophet himself. The beam creeps, a little slower than a Marine walks, so it is deadly to what stands still and easy to walk away from. It costs a little to start and then drains the player's supplies for every second it runs: each second takes about an eighth of what buying him back costs. After use the button has to recharge. In the data the beam does half damage to buildings and shielded units. Three Temple upgrades (Regret's Sentence, Regret's Doom, Regret's Condemnation) make the beam wider and nearly half as strong again each. With all three bought, it also swells much wider once it has run for a few seconds. A Disruption Bomb cuts it off, and a Vampire's stasis stops him calling it once he flies."
+        },
+        {
+          "name": "Ancestral Perversion (two Protector Sentinels)",
+          "kind": "passive",
+          "source": "upgrade",
+          "patterns": ["launch-drones", "upgrade-in-field"],
+          "summary": "A Temple upgrade at tech level 2, after Blessed Immolation, that gives him two small flying Forerunner machines. They hover beside him and shoot whoever attacks him with a laser that reaches somewhat further than the Marines' rifle; there is no button. They are the offensive kind of Protector, which most other units can only get one at a time, on the map Labyrinth (a Spartan in a vehicle can end up with two). In the game data his pair cannot be destroyed, so they last as long as he does. If one of the map's other Protectors was already attached to him, one of the two does not appear."
+        }
+      ],
+      "modes": [
+        {
+          "id": "flight",
+          "name": "Divine Absolution (flying throne)",
+          "via": "upgrade-in-field",
+          "class": "aircraft",
+          "mobility": {
+            "base": "rotor",
+            "handling": "strafe",
+            "speed": "fast"
+          },
+          "summary": "The last of his three combat upgrades, bought at the Temple at tech level 3, turns the throne into a true flying unit for good: there is no button and no way back. He hovers over cliffs and walls, no longer held to the ground, at two and a half times the Marines' speed, as fast as a Banshee but slower than a Hornet or a Vampire. He keeps his fuel rod cannons, which now hit harder, his shield, his two escorts and Cleansing. In exchange he counts as an aircraft: anti-air weapons can fire at him, and a Vampire's stasis holds him still, unable to shoot or to call the beam."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "The source shows nothing special: he is gone until the player buys him back at a Temple. Bail-out is the default for a crewed machine."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:steer-orbital-beam",
+          "why": "Cleansing reaches every spot he can see and burns everything under the beam, on the ground or in the air, without the Prophet moving or needing to line up a shot."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Health and shield together beat either side's battle tank, yet he takes no population and the first copy is free."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "He has a recharging shield from the start, and two of his upgrades make it several times bigger."
+        },
+        {
+          "ref": "range:long",
+          "why": "His cannons reach nearly two and a half times as far as the Marines' rifle, so foot soldiers in the open are under fire well before they can answer."
+        },
+        {
+          "ref": "immune:emp",
+          "why": "The game data leaves him without the mark that lets an EMP switch a machine off, a mark the Ghost, the Wraith and other vehicles carry, so the Gremlin's pulse should pass him by."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:drain-team-funds",
+          "why": "Cleansing burns the player's supplies every second it runs; kept up for a short while it already eats as much as buying him back, so a long beam starves the army."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "There is only ever one, and he carries the side's leader power himself: kill him and the beam is gone until a Temple brings him back."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "The shielded damage category he is in takes double damage from beam weapons and half as much again from fire, and before upgrades the shield is less than half the size of his health."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "After the title update that slowed him he is outrun by most vehicles, tanks included, so he cannot easily leave a fight he is losing until he can fly."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Once his last upgrade lifts him off the ground he counts as an aircraft, so the weapons built to bring down fliers can be turned on him."
+        },
+        {
+          "ref": "unit:hw1.covenant.vampire",
+          "why": "The anti-air aircraft both wikis name: its Stasis holds the flying Prophet in place so he can neither shoot nor call Cleansing, and with its upgrade drains him as well."
+        },
+        {
+          "ref": "pattern:block-abilities",
+          "why": "The Disruption Bomb every UNSC leader can drop ends a running leader power and blocks new ones in a small area for a good while, so Cleansing is lost where it lands."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "The beam creeps slower than a soldier walks, so fast units step out from under it and reach him while his supplies run down."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "His stock cannons do their largest bonus damage to soldiers and pick them out first, from far beyond a rifle's reach."
+        },
+        {
+          "ref": "mobility-trait:deploy-anchor",
+          "why": "Units locked in place, such as a Cobra in lockdown or a deployed Elephant, cannot drive out from under the beam."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Bases and turrets cannot move away either, so the beam can stay on one until the supplies run out, though it does only half damage to buildings."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:blades",
+          "why": "His own guards, the Elite Honor Guard, carry plasma swords: a melee screen that holds off whoever comes close while he fires and burns from behind."
+        },
+        {
+          "ref": "unit:hw1.prophet-of-regret.elite-honor-guard",
+          "why": "The same reason: the game's own text presents them as the troops that guard the Prophet, and only his side can train them."
+        }
+      ],
+      "memorable": "An old prophet on a floating throne who steers a warship's beam across the battlefield by hand, burning friend and foe alike while his treasury drains away.",
+      "as_player": "You float over the field on a shielded throne, outranging infantry with plasma bolts. Your special calls a beam from orbit and you steer it with the cursor anywhere you can see: it burns your own team too and drains the team's money every second, so aim at what cannot move and end it early. Later upgrades bring heavier guns, two guardian drones and at last flight, which opens you to anti-air.",
+      "sources": [
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "Xbox 360 release, 2009",
+          "note": "Read with pdftotext; paraphrases checked by hand, since the copy-check cannot read a PDF. PDF page 18: the Prophet starts with the plasma cannon and Cleansing, a beam from a vessel in orbit, and buys six upgrades at the Temple, the last combat one making him a flying unit. PDF page 17: Covenant leaders fight on the field, can be retrained at a Temple, and pay for their powers by the second. PDF page 6: a special attack has to charge up again after use. PDF page 23: the Vampire's Stasis locks enemy aircraft for a time.",
+          "supports": [
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "modes/0",
+            "availability",
+            "tier",
+            "weaknesses/0",
+            "countered_by/1"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Covenant_Temple",
+          "title": "Covenant Temple, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Halo Wars table",
+          "note": "The table's Type and Description columns copy the in-game role line (Leader) and rollover text. It gives his price, no tech level, the one-at-a-time limit outside the population count, and all six upgrades with their tech levels and effects; the prose says the leader appears when the Temple is built and can be rebuilt after a death.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "availability",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "modes/0",
+            "armour/notes",
+            "strengths/1",
+            "weaknesses/1"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Energy_projector",
+          "title": "Energy projector, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Halo Wars section",
+          "note": "The page of the weapon behind Cleansing. Its Halo Wars section covers the button, steering the beam with the stick inside the Prophet's field of view, harm to the player's own and allied units, the Prophet's own safety from it and the three upgrades.",
+          "supports": ["abilities/0", "strengths/0", "memorable"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml",
+          "title": "objects.xml, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "version": "Definitive Edition",
+          "note": "Entries cov_inf_prophet_01 (as bought) and cov_inf_prophet_02 (after the last upgrade): speed, sight, health, shield, damage category Shielded, footprint, land or air movement and object types, with no EMP or Spartan boarding type and no turret hardpoint. Also the Marine, Scorpion, Wraith, Ghost, Banshee, Hornet, Vampire, Arbiter and Brute Chieftain entries used for comparison, and cov_air_monitor_01, the escort, which is flagged as invulnerable.",
+          "supports": [
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "modes/0",
+            "abilities/1",
+            "strengths/1",
+            "strengths/2",
+            "strengths/4",
+            "weaknesses/3"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/cov_inf_prophet_01.tactics.xml",
+          "title": "cov_inf_prophet_01.tactics, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "version": "Definitive Edition",
+          "note": "His weapons: the plasma cannon (WeaponType SmallArms) and the fuel rod cannon (WeaponType leaderPower, with an area radius), with reach, rate of fire and target priorities, and the action that brings out the escorts.",
+          "supports": ["roles", "armament/0", "armament/1", "abilities/1", "strengths/3", "counters/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "His own speed figure in the cited objects.xml is twice the Marines'. The balance tech covenant_LeaderProphet_balance (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/techs_update.xml, read, not cited) multiplies it by three quarters and again by four fifths; read as two cuts in a row, that gives the stored ratio. The patch note on Halopedia's Halo Wars Title Updates page (https://www.halopedia.org/Halo_Wars_Title_Updates, read, not cited) says only that he was slowed to the other leaders' speed, which fits the first cut alone and would put him exactly on the upper edge of medium. The band is medium either way. The tech does not touch the flying form.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/base",
+          "note": "Hover rests on Halopedia's Anti-gravity chair page (https://www.halopedia.org/Anti-gravity_chair, read, not cited), where a Hierarch's gravity throne is a levitating anti-gravity chair. The game data moves the unit as bought as a land unit, and no page read shows it crossing water or sliding through turns."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The role line, Leader, names no role, and he is no tool user and has no lobbed or sniper weapon, so step 4 decides. The damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml, read, not cited) gives the small-arms category of his stock cannons its largest bonus against infantry."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour rests on roles.secondary step 3 alone: the same damage table gives his plasma cannons a small bonus against the medium vehicle category, and their energy damage meets the role's requires, but they do less than half damage to heavy vehicles such as the Scorpion. Assault rests on step 4: heavy armour and a gun that reaches less far than the Scorpion's and the Wraith's main guns. If the armour class were light (armour/class), assault would fall away."
+        },
+        {
+          "path": "class",
+          "note": "The game data types him as infantry on land and as both infantry and aircraft once he flies. Coded hover because the sources seat him on a floating anti-gravity throne, the class description's anti-gravity ride; no source shows him crossing water. That the throne floats rests on Halopedia's Anti-gravity chair page (https://www.halopedia.org/Anti-gravity_chair, read, not cited), which has the San'Shyuum ride levitating chairs and calls a Hierarch's one a gravity throne."
+        },
+        {
+          "path": "nature",
+          "note": "Coded as a crewed machine because a visible rider sits on a machine that carries the weapons and, later, flies. The game treats him as flesh and blood: the data types him as infantry, gives him a flesh surface and leaves out the EMP mark of the machines."
+        },
+        {
+          "path": "armour/class",
+          "note": "The registry leaves his category, Shielded, out of the armour map and sends such units to steps 2 to 5. Step 5 gives heavy by comparing health and shield with the Scorpion and the Wraith. The map makes the other two Covenant leaders, who have more health, light through a category of their own, and light weapons do hurt him, so light is the other reading."
+        },
+        {
+          "path": "body/plan",
+          "note": "No source describes the throne's guns in Halo Wars beyond calling them his plasma cannons. Halopedia's Anti-gravity chair page (https://www.halopedia.org/Anti-gravity_chair, read, not cited) says a Hierarch's throne carries two built-in cannons and a shield, from Halo 2."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Aircraft are left out because no source read says his guns attack them; none says they cannot. The data gives his guns no priority against fliers but no ban either, and the damage table would let both weapons do full damage to aircraft. The same holds for armament/1."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "The damage map leaves out the data's SmallArms category, so step 5 gives the plasma default. Halo Nation's Prophet of Regret page (https://halo.fandom.com/wiki/Prophet_of_Regret, read, not cited) likens the stock guns to plasma rifles, and their projectile in the tactics file is the plasma rifle's."
+        },
+        {
+          "path": "armament/1",
+          "note": "Halopedia's own Prophet of Regret page (https://www.halopedia.org/Prophet_of_Regret, read, not cited) says in its prose that the plasma cannon is replaced by a gravity cannon, but its upgrade list, the manual, the Temple table and the game data all say fuel rod cannons. The size of the damage increase and the bigger shields come from the upgrade techs in techs.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml, read, not cited).",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The band rests on the recovery time of the entry CovLeaderGlassing in abilities.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml, read, not cited), the field that holds every special attack's recharge there. The manual says special attacks must charge up again; no page read times Cleansing itself, and all three Covenant leader powers carry the same figure."
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "Toggle, as on Rage and Vortex: one press starts the beam, the player then steers it with the stick, and it drains supplies until it is ended or cut off. No page read says that a key is held, that moving breaks it off, or how the player ends it."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The beam's slow travel, its reach, equal to his sight, its cost per moment and its effect on aircraft come from the power's entry in powers.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/powers.xml, read, not cited), and its damage category from pow_proj_cleansing_01.tactics in the same data. Halopedia's Energy projector page says the upgrades also lower the supply cost; the data's upgrade levels change only the beam's size and damage. That the fully upgraded beam swells after a few seconds is from Halopedia's Prophet of Regret page (https://www.halopedia.org/Prophet_of_Regret, read, not cited); no data file read shows it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1",
+          "note": "That the escorts are the game data's cov_air_monitor_01, flagged as invulnerable, is read from the last upgrade, which swaps that object for a second version; its weapon file (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/cov_air_monitor_01.tactics.xml, read, not cited) gives a beam that reaches somewhat further than a rifle. Halopedia's Protector Sentinel (Trove) page (https://www.halopedia.org/Protector_Sentinel_(Trove), read, not cited) names them Offensive Protectors, describes how they repel attackers and the case of a Protector attached earlier, and says an attached Protector can be destroyed, though of those bought on the map."
+        },
+        {
+          "path": "modes/0",
+          "note": "The flying form's speed is the data's figure for cov_inf_prophet_02 and falls exactly on the edge between fast and very fast, which reads as fast. That he hovers low rather than flying high is inferred from the hovering throne; the game does not split its fliers."
+        },
+        {
+          "path": "strengths/4",
+          "note": "Reasoned from the object types in the cited objects.xml: he lacks the EMP type that marks the vehicles an EMP can stop. No page says he shrugs it off."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "Reasoned: the manual and the Temple table make him a full flying unit, and the game's anti-air units attack fliers. In the damage table anti-air weapons get no bonus against his shielded category, only the ability to reach him."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The matchup is named on the Vampire's own page on Halopedia (https://www.halopedia.org/Bkowe'nei-pattern_Vampire) and on Halo Nation (https://halo.fandom.com/wiki/Type-29_Close_Support_Fighter), both read, not cited. The cited manual describes Stasis only against aircraft in general."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "From the UNSC table on Halopedia's Leader power page (https://www.halopedia.org/Leader_power, read, not cited), which covers all leader powers without naming Cleansing."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "Reasoned from the beam's top speed in powers.xml, below that of the Marines and of every other unit of the two armies."
+        },
+        {
+          "path": "counters",
+          "note": "All three are reasoned. Infantry rests on the damage table's largest multiplier and the target priorities in the cited tactics file; the two others on a slow beam that cannot be dodged by what does not move. The halved damage to buildings is in the damage table."
+        },
+        {
+          "path": "combos",
+          "note": "The link between him and his guards is the rollover text of the Elite Honor Guard on Halopedia's Covenant Citadel page (https://www.halopedia.org/Covenant_Citadel, read, not cited). How they work together, blades in front and guns behind, is reasoned from their weapons; the same rollover text names their plasma swords."
+        }
+      ],
+      "review": {
+        "status": "checked",
+        "checked_by": "batch r4 checker",
+        "checked_on": "2026-12-24",
+        "checked_paths": [
+          "tier/band",
+          "tier/gate",
+          "tier/basis",
+          "cost_band/band",
+          "cost_band/raw",
+          "cost_band/basis",
+          "class",
+          "nature",
+          "availability",
+          "roles/primary",
+          "roles/secondary",
+          "mobility/base",
+          "mobility/speed",
+          "mobility/speed_raw",
+          "mobility/notes",
+          "mobility/traits",
+          "body/plan",
+          "body/size",
+          "body/notes",
+          "armour/class",
+          "armour/models",
+          "armour/notes",
+          "sensors/sight",
+          "sensors/traits",
+          "armament/0/slot",
+          "armament/0/family",
+          "armament/0/damage",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/0/mount",
+          "armament/0/delivery",
+          "armament/0/traits",
+          "armament/0/summary",
+          "armament/1/slot",
+          "armament/1/family",
+          "armament/1/damage",
+          "armament/1/range",
+          "armament/1/can_target",
+          "armament/1/delivery",
+          "armament/1/traits",
+          "armament/1/patterns",
+          "armament/1/condition",
+          "armament/1/summary",
+          "crew/model",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/cooldown",
+          "abilities/0/patterns",
+          "abilities/0/summary",
+          "abilities/1/kind",
+          "abilities/1/source",
+          "abilities/1/patterns",
+          "abilities/1/summary",
+          "modes/0/via",
+          "modes/0/class",
+          "modes/0/mobility",
+          "modes/0/summary",
+          "on_death/outcomes",
+          "strengths",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "memorable",
+          "uncertain",
+          "confidence",
+          "sources/0/supports",
+          "sources/1/supports",
+          "sources/2/supports",
+          "sources/3/supports",
+          "sources/4/supports",
+          "fit_notes",
+          "atypical"
+        ],
+        "wrong_paths": ["abilities/1/summary"],
+        "notes": "Sampled by the batch r4 checker (seed r4-2026-12-24) and re-checked field by field against its sources; research/r4/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (b5d68e8)."
+      },
+      "researched_by": "batch r4, agent b03",
+      "fit_notes": [
+        {
+          "path": "nature",
+          "used": "crewed-machine",
+          "wanted": "organic",
+          "note": "A single rider on a hovering throne is half person and half machine. The nature list allows organic only for infantry, walkers and aircraft, while the game treats him as infantry that EMP does not stop."
+        },
+        {
+          "path": "modes/0/via",
+          "used": "upgrade-in-field",
+          "note": "A bought, permanent change of form with no button. transform is a key that switches back and forth, so the upgrade pattern, which allows a whole new form, fits better."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:open-mount allowed.aim-models body-aim",
+          "note": "The cannons are part of the throne: the game data gives him no turret hardpoint, so the whole throne turns to face its target, which is body-aim. The open-mount body lists only free aim and a limited arc."
+        }
+      ]
+    },
+    {
+      "id": "hw1.covenant.vampire",
+      "game": "hw1",
+      "faction": "covenant",
+      "name": "Vampire",
+      "flavour_affinity": ["empire", "allied"],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-air",
+        "secondary": ["disabler", "anti-armour"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech level 2",
+        "basis": "Trained at the Summit once the side has tech level 2; the manual, the Summit table and the game data agree, and the tier map reads that level as t2."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 250,
+        "basis": "Its supply price is about three fifths of the average of the two main tanks, inside the low band."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "very-fast",
+        "speed_raw": 3.5,
+        "notes": "The game data gives it three and a half times the Marines' pace. Among fliers it matches the Hawk, is a little quicker than the Hornet, well ahead of the Banshee and about three times as quick as the Vulture. Halo Nation instead calls it slower than the Banshee (see uncertain)."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A flying craft with a full-turning needle turret on top and two small plasma turrets on its sides."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 1 decided: the data files it under the MediumAir armour category, which the registry's armour map reads as light. It has about twice the Banshee's health, and each bought upgrade adds about a quarter more."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The data gives it the same line of sight as the Marines. No page read gives it a detector."
+      },
+      "armament": [
+        {
+          "name": "Heavy needler turret",
+          "slot": "primary",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["homing", "anti-air"],
+          "summary": "The main gun: a turret on top that turns all the way round and sends a stream of crystal needles which chase their target and burst. It is for aircraft only, and the game's damage table gives it several times its normal damage against them. It reaches about three times as far as the Marines' rifle, further than the Vampire itself sees. It falls silent while the stasis holds a target."
+        },
+        {
+          "name": "Plasma cannons",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "Two side turrets with a limited swing that fire plasma bolts at the same time as the needler. Their reach equals the needler's. In the game's damage table they do extra harm to soldiers and a little extra to medium vehicles, but well under full harm to heavy vehicles and buildings."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The needle turret and the side plasma cannons fire at once from separate mounts, so a second player gets the cannons while the pilot keeps the needler and the stasis. A lone pilot still flies and fires the needler, while the side cannons wait for someone to take their seat. In the background text one pilot flies it, with room for an optional second."
+      },
+      "abilities": [
+        {
+          "name": "Stasis",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "summary": "A special attack aimed at one enemy aircraft. It holds that craft for a time so it can neither move nor shoot, and does no damage by itself; the needle turret stops firing while the hold lasts. It also catches the Prophet of Regret when the Prophet is airborne. With the Stasis Drain upgrade from the Summit, the beam also siphons the held craft's health to mend the Vampire and brings it crashing down. With the later Stasis Bomb upgrade, a craft drained to nothing bursts in the air instead, doing heavy damage across a broad area around it.",
+          "patterns": ["disable-machine", "drain-health"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-air",
+          "why": "The Covenant's specialist against fliers: its homing needles bring an enemy aircraft down quickly, all the more when several Vampires fire together."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "Stasis takes one enemy aircraft out of the fight, unable to fly off or fire back, while the Vampire or its team finishes it."
+        },
+        {
+          "ref": "pattern:drain-health",
+          "why": "With Stasis Drain it repairs itself out of the health of the aircraft it holds."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:autocannon",
+          "why": "The needle turret, its main gun, only engages aircraft, and the side plasma cannons do little to heavy vehicles and buildings."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "While the stasis holds, the needle turret goes quiet, only one craft can be held, and the stasis then has to recharge."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "A light airframe that ground anti-air can shoot down easily."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Anti-air units such as the Wolverine bring it down easily."
+        },
+        {
+          "ref": "weapon:rockets",
+          "why": "Marines who fire their rocket launchers at it can also knock it out of the sky."
+        },
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "A Spartan can jack it like most vehicles and aircraft and turn it against its own side."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "Built to kill fliers: Halo Nation rates it extremely good against Hornets, Hawks and Vultures, and Halopedia says it is a grave threat to Banshees."
+        },
+        {
+          "ref": "unit:hw1.covenant.banshee",
+          "why": "The attack flyer of its own side is badly exposed to it when two Covenant players meet."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:hw1.covenant.vampire",
+          "why": "The official site says it does very well in groups."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "As an escort it clears enemy fighters out of the way of friendly aircraft."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "A partner that kills anti-air vehicles covers its soft spot against fire from the ground."
+        }
+      ],
+      "memorable": "The Covenant's air hunter: it pins an enemy aircraft in mid-air, drinks its health and can blow it up over the heads of its friends.",
+      "as_player": "You fly a quick hovering fighter and keep the needle turret on enemy aircraft; the special key freezes one of them, and with upgrades you feed on it and set it off like a bomb. A second player works the side plasma cannons against whatever else comes near.",
+      "sources": [
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Vampire entry on PDF page 23: built at the Summit at tech level 2, a counter-air unit whose needler turret covers a large area; it starts with Stasis, and its two upgrades add the drain and the bomb. PDF page 15 gives the Spartan's jacking exceptions. Paraphrases checked by hand, since the copy-check cannot read the PDF.",
+          "supports": ["roles/primary", "tier", "armament/0", "abilities/0", "countered_by/2"],
+          "version": "2009 manual (Xbox 360 release)"
+        },
+        {
+          "url": "https://www.halopedia.org/Covenant_Summit",
+          "title": "Covenant Summit, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars table, whose Type and Description columns copy the in-game role line and rollover text: the Vampire's type is Anti-Air, with its price, population, tech level and the two upgrades. Page text above the table says the Summit trains it.",
+          "supports": ["roles/primary", "tier", "cost_band", "armament/0", "abilities/0"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/cov_air_vampire_01.tactics.xml",
+          "title": "cov_air_vampire_01.tactics, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "Weapons: two PlasmaCannon entries of type SmallArms, a HeavyNeedler of type AntiAir, and the Stasis, StasisDrain and StasisBomb weapons, with their MaxRange, Hardpoint, TargetPriority and AOERadius tags.",
+          "supports": ["armament", "abilities/0", "crew/model"],
+          "version": "Definitive Edition game data"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml",
+          "title": "objects.xml, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "Entry cov_air_vampire_01: Velocity, LOS, DamageType MediumAir, Pop, MovementType Air, the turret Hardpoint arcs, the flying Spartan boarding object type and the Tactics file name.",
+          "supports": [
+            "mobility/speed",
+            "sensors/sight",
+            "armour/class",
+            "armament/0/mount",
+            "armament/1/mount",
+            "countered_by/2"
+          ],
+          "version": "Definitive Edition game data"
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/Type-29_Close_Support_Fighter",
+          "title": "Type-29 Close Support Fighter, Halo Nation",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars section: strong against aircraft and weaker against ground units, needle turret and wing plasma cannons engage several targets at once, the needler stops during stasis, the targets and threats it names, the value as an escort, and that Spartans can hijack it.",
+          "supports": [
+            "nature",
+            "armament/1",
+            "abilities/0",
+            "crew/model",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "armament/0/family",
+          "note": "No page calls the needler an autocannon. Autocannon is coded for a turret gun that fires large bursting rounds in a stream at aircraft. Guided missiles is the other close reading, since the needles track their target by themselves; it is not coded because no page calls them missiles or rockets, and with it the delivery would be lock-on and the homing trait would go. The tie-break that leaves exploding rounds to machine guns speaks of bullets and bolts, so machine gun stays possible; flak is for air-bursting shells, which needles are not."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash is left off although the manual and the chart say the turret hits a large area: the data gives this weapon no AOERadius, while it does give one to the drain beam and to the Banshee's fuel rod.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "The homing comes from the Heavy Needler page of Halo Nation (https://halo.fandom.com/wiki/Heavy_Needler), the Needle cannon page of Halopedia (https://www.halopedia.org/Needle_cannon) and the Tracking flag on its projectile in objects.xml. No lock step is mentioned, so it is a projectile with homing."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Only the air layers are listed. The Vampire's own pages, the Summit table and the manual all present it as an anti-air gun, and its TargetPriority in the tactics file names only flying targets. Halo Nation's Heavy Needler page (https://halo.fandom.com/wiki/Heavy_Needler) opens by calling soldiers on the ground the weapon type's first target, but it covers several games there, and its Halo Wars part keeps to the anti-aircraft use."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off-screen comes only from the reach test: in the data the needler reaches long and past the Vampire's own line of sight. No page calls it a very long-range weapon or says it needs a spotter, so long is how it may feel in play. The same holds for the plasma cannons (armament/1/range), whose reach is equal."
+        },
+        {
+          "path": "armament/1",
+          "note": "The Summit table and the manual mention only the needler. The two plasma cannons come from the tactics file, where no upgrade switches them on, and from Halo Nation and Halopedia's Vampire page (https://www.halopedia.org/Bkowe'nei-pattern_Vampire). The needler is taken as the main weapon because the sources list it first or call it the main gun, although the data file lists the cannons first."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "The air targets rest on the tactics file, whose TargetPriority for both cannons ranks flying targets highest; no page says outright that these cannons shoot at aircraft."
+        },
+        {
+          "path": "abilities/0",
+          "note": "Disable a machine is linked because the hold stops moving and firing: Halo Nation's Stasis cannon page (https://halo.fandom.com/wiki/Stasis_cannon) says so, and Halopedia's Vampire page calls it an electromagnetic pulse. Lock in stasis is not linked, because nothing read says the held craft cannot be hurt, and the drain hurts it."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The official site's page, copied at https://www.halopedia.org/Archive:Halowars.com/Covenant, says instead that draining also damages the Vampire and that the bomb freezes ground units. The manual, the Summit table and Halo Nation say the drain mends it and the bomb is a blast, which is coded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The wait comes from the CovStasis entry of the data's abilities.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml). No page read gives it."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "Drain health holds only with the Stasis Drain upgrade; the unupgraded stasis does no damage. The upgrade swaps are in the data's techs.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml)."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour rests only on the small extra damage that the side cannons' weapon type does to medium vehicles in the data's damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml), read with the roles rules. Halopedia and Halo Nation call the Vampire poor against ground targets; no official text does. Anti-infantry and raider also qualify and are cut by the limit of two."
+        },
+        {
+          "path": "mobility/base",
+          "note": "No page read says how the Vampire flies. Hovering flight is coded because the data gives every flier of the game the same Air movement type and no jet class, and because Halo Nation's Banshee page (https://halo.fandom.com/wiki/Type-26_Ground_Support_Aircraft) says that craft hovers in this game."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The data makes it quicker than the Banshee, while Halo Nation's Vampire page says it is slower. The data is followed, as the registry note says.",
+          "sources_disagree": true
+        },
+        {
+          "path": "body/size",
+          "note": "No size example names a Covenant flier. Large is coded for a jet-like fighter; its footprint in the data is a little under a main tank's."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "A Spartan can take it. The manual's Spartan entry excepts only Scarabs and Vultures, and the line on PDF page 23 about a unit that Spartans cannot jack stands in the Scarab's column, not the Vampire's. The data also gives the Vampire the flying boarding type."
+        },
+        {
+          "path": "counters/1",
+          "note": "The pages cited here do not name the Banshee as its prey. That comes from the Banshee pages of Halopedia (https://www.halopedia.org/Type-26_Banshee/Gameplay) and Halo Nation (https://halo.fandom.com/wiki/Type-26_Ground_Support_Aircraft), which both list the Vampire as one of two great dangers to Banshees. The Banshee half of counters/0 rests on them too."
+        },
+        {
+          "path": "combos/0",
+          "note": "This pairing, and the point about several firing together in strengths/0, rest on the official site's page as copied at https://www.halopedia.org/Archive:Halowars.com/Covenant."
+        },
+        {
+          "path": "armament/1/summary",
+          "note": "The damage notes on both guns come from the data's damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml)."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned from Halo Nation calling it a useful escort that clears enemy aircraft away."
+        },
+        {
+          "path": "combos/2",
+          "note": "Reasoned from Halo Nation saying it may need cover of its own against ground-based anti-air."
+        },
+        {
+          "path": "confidence",
+          "note": "Medium comes only from the High or Medium tie-break. Two of the cited sources clash on points that decide coded terms: Halo Nation and the data on whether it outruns the Banshee (the speed band), and the manual and the data on whether the needler hits an area (the splash trait). The rest is backed by the manual, which is official text, and by pages that agree."
+        }
+      ],
+      "review": {
+        "status": "checked",
+        "checked_by": "batch r4 checker",
+        "checked_on": "2026-12-24",
+        "checked_paths": [
+          "tier/band",
+          "tier/gate",
+          "tier/basis",
+          "cost_band/band",
+          "cost_band/raw",
+          "cost_band/basis",
+          "class",
+          "nature",
+          "availability",
+          "roles/primary",
+          "roles/secondary",
+          "mobility/base",
+          "mobility/speed",
+          "mobility/speed_raw",
+          "mobility/notes",
+          "mobility/traits",
+          "body/plan",
+          "body/size",
+          "body/notes",
+          "armour/class",
+          "armour/models",
+          "armour/notes",
+          "sensors/sight",
+          "sensors/traits",
+          "armament/0/slot",
+          "armament/0/family",
+          "armament/0/damage",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/0/mount",
+          "armament/0/delivery",
+          "armament/0/traits",
+          "armament/0/summary",
+          "armament/1/slot",
+          "armament/1/family",
+          "armament/1/damage",
+          "armament/1/range",
+          "armament/1/can_target",
+          "armament/1/mount",
+          "armament/1/delivery",
+          "armament/1/traits",
+          "armament/1/summary",
+          "armament/1/seat",
+          "crew/model",
+          "crew/notes",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/cooldown",
+          "abilities/0/patterns",
+          "abilities/0/summary",
+          "on_death/outcomes",
+          "strengths",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "memorable",
+          "uncertain",
+          "confidence",
+          "sources/0/supports",
+          "sources/1/supports",
+          "sources/2/supports",
+          "sources/3/supports",
+          "sources/4/supports",
+          "fit_notes"
+        ],
+        "wrong_paths": [],
+        "notes": "Sampled by the batch r4 checker (seed r4-2026-12-24) and re-checked field by field against its sources; research/r4/checker/checks.json lists every field and verdict. Nothing was found wrong."
+      },
+      "researched_by": "batch r4, agent b04",
+      "fit_notes": [
+        {
+          "path": "armament/0/family",
+          "used": "autocannon",
+          "wanted": "needle-launcher",
+          "note": "The needler sends out a stream of crystal shards that seek their target, stick in it and burst. No family describes that: autocannons fire shells that fly straight, and guided missiles are single locked shots."
+        }
+      ]
+    },
+    {
+      "id": "hw1.covenant.banshee",
+      "game": "hw1",
+      "faction": "covenant",
+      "name": "Banshee",
+      "flavour_affinity": ["empire"],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "lineage": "banshee",
+      "roles": {
+        "primary": "anti-air",
+        "secondary": ["scout", "raider"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech level 1",
+        "basis": "Trained at the Summit once the side has tech level 1; the manual, the chart, the Summit table and the game data agree, and the tier map reads that level as t2."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 200,
+        "basis": "Its supply price is a little under half the average of the two main tanks, just below the low band."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.5,
+        "notes": "The game data gives it two and a half times the Marines' pace, on the edge that goes to fast. At stock it is slower than the Vampire, Hawk and Hornet and about twice as quick as the Vulture. The Boost upgrade adds a burst at about three times its normal pace, which makes it quicker than anything else in the game; the boost trait is not coded, since it takes an upgrade."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A one-seat anti-gravity flyer that hovers, with its guns fixed to fire forward."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 1 decided: the data files it under the MediumAir armour category, which the registry's armour map reads as light. It has about half the Vampire's health, and each bought upgrade adds about a quarter more. The tactics file gives it a dodge action with no stated chance, so evasive is not coded."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The data gives it the same line of sight as the Marines."
+      },
+      "armament": [
+        {
+          "name": "Plasma cannons",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "A pair of forward guns that spit plasma bolts. They reach a bit less than twice as far as the Marines' rifle, inside the Banshee's own sight. The game's damage table gives them extra harm against aircraft and soldiers and a little against medium vehicles, but well under full harm against heavy vehicles and buildings. The manual says the Repeating Cannon upgrade speeds up the guns, but the game data only raises the fuel rod cannon's damage, by half, and the craft's health."
+        },
+        {
+          "name": "Fuel rod cannon",
+          "slot": "secondary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["splash", "anti-air"],
+          "summary": "A single forward gun that fires heavy explosive rods straight ahead, each bursting over a small area, with the same reach as the plasma guns. It does several times normal damage to tanks, extra to aircraft and somewhat more to buildings, and less to soldiers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One pilot flies it and fires both guns, which point the way the craft faces. The official site speaks of a single pilot."
+      },
+      "abilities": [
+        {
+          "name": "Boost",
+          "kind": "active",
+          "source": "upgrade",
+          "summary": "An upgrade bought at the Summit that gives the special key a burst of speed, about three times the Banshee's normal pace, toward a chosen spot or target. Banshees with it are the quickest things on the map, and use it to close in or get away.",
+          "patterns": ["dash", "upgrade-in-field"]
+        },
+        {
+          "name": "Sacrifice",
+          "kind": "triggered",
+          "cooldown": "per-life",
+          "source": "upgrade",
+          "summary": "The third upgrade, bought at the Summit. A Banshee that is critically hurt or being destroyed flies itself down into a target on the ground, and the crash hurts everything around it with far more force than its guns. The pilot gives no order, and the craft is lost.",
+          "patterns": ["self-destruct", "upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "With the Sacrifice upgrade, bought for every Banshee, a doomed one crashes into the ground and hurts what is near."
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "The fuel rod cannon hits vehicles very hard, heavy tanks most of all."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "A nimble flyer for scouting and hit-and-run; with Boost it outpaces every other unit."
+        },
+        {
+          "ref": "hits:low-air",
+          "why": "Both kinds of gun also reach enemy fliers and do extra damage to them."
+        },
+        {
+          "ref": "pattern:self-destruct",
+          "why": "With Sacrifice, even a shot-down Banshee can still take ground units with it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Little health: dedicated anti-air cuts Banshees to pieces."
+        },
+        {
+          "ref": "weapon:plasma",
+          "why": "The plasma guns do less than half their normal damage to heavy vehicles and buildings, so the fuel rod has to do that work."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Halopedia and Halo Nation say Banshees are extremely exposed to anti-air units, Wolverines and Vampires above all."
+        },
+        {
+          "ref": "unit:hw1.unsc.wolverine",
+          "why": "The UNSC's anti-air vehicle is one of its two named threats."
+        },
+        {
+          "ref": "unit:hw1.covenant.vampire",
+          "why": "The Covenant's own counter-air flyer is the other, in matches between two Covenant sides."
+        },
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "A Spartan can jack it and fly it against its former owner."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Aircraft are the manual's answer to ground vehicles, and Banshees beat most of them, all the more in a large group."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:hw1.covenant.banshee",
+          "why": "A big swarm, around twenty, is a common way to overrun an army, above all one made of vehicles."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "A friendly Vampire clears enemy fighters away, the threat Banshees fear most in the air."
+        }
+      ],
+      "memorable": "The Covenant's cheap attack flyer: fast, swarming, and with the right upgrade it crashes itself into you as it dies.",
+      "as_player": "You fly a light hovering fighter, pointing it to aim both guns: plasma for soldiers and fliers, fuel rod bursts for tanks. Boost gets you in and out, and once Sacrifice is bought your death is one last dive into the enemy.",
+      "sources": [
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "Banshee entry on PDF page 23: Summit at tech level 1, the Covenant's mainline flier, carrying guns of both the plasma and the fuel rod kind, and its three upgrades. PDF page 7 gives the three-way triangle in which aircraft beat vehicles and infantry beats aircraft. Paraphrases checked by hand, since the copy-check cannot read the PDF.",
+          "supports": ["roles", "tier", "armament", "abilities", "counters/0"],
+          "version": "2009 manual (Xbox 360 release)"
+        },
+        {
+          "url": "https://www.halopedia.org/Covenant_Summit",
+          "title": "Covenant Summit, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars table, whose Type and Description columns copy the in-game role line and rollover text: the Banshee's type is Main Air, with price, population, tech level and the Boost, Repeating Cannon and Sacrifice upgrades.",
+          "supports": ["roles/primary", "tier", "cost_band", "armament", "abilities"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/cov_air_banshee_01.tactics.xml",
+          "title": "cov_air_banshee_01.tactics, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "Weapons PlasmaCannon (type AASmallArms) and FuelRodCannon (type BansheeFuelRod, with an AOERadius), the KamikazeDive weapon and KamikazeOnDeath action, and a Dodge action.",
+          "supports": ["armament", "abilities/1", "armour/notes"],
+          "version": "Definitive Edition game data"
+        },
+        {
+          "url": "https://www.halopedia.org/Archive:Halowars.com/Covenant",
+          "title": "Halowars.com Covenant pages, archived on Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Copy of the official site's Banshee entry (halowars.com): a nimble one-pilot aircraft used to scout and to harass; it carries two plasma guns plus a fuel rod gun, is dangerous to targets on land and aloft, and has a burst of speed.",
+          "supports": ["roles/secondary", "nature", "armament", "crew", "strengths"]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/Type-26_Ground_Support_Aircraft",
+          "title": "Type-26 Ground Support Aircraft, Halo Nation",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars section: the three upgrades, hovering, strength against soldiers and the majority of vehicles, fastest only while boosting, the large swarm, and the two anti-air units that threaten it.",
+          "supports": ["mobility/base", "strengths", "weaknesses", "countered_by", "counters", "combos", "abilities/1"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The role line Main Air names no role, so the bonus step decides. The data's damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml) gives the plasma guns more extra damage against aircraft than against soldiers or vehicles, so anti-air wins, although the manual's triangle and both wikis present the Banshee mainly as a vehicle and ground attacker."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout and raider rest on the official site's words for scouting and harassing. Anti-armour, which the manual's triangle and the fuel rod would give, is cut by the limit of two."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "Halopedia's Banshee gameplay page (https://www.halopedia.org/Type-26_Banshee/Gameplay) says no unit of the game is faster, while the data in objects.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml) puts the Warthog, Ghost, Vampire, Hawk, Brute Chopper and Hornet above its stock speed. Halo Nation says it is fastest only while boosting, which fits the data.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/class",
+          "note": "Rests on the DamageType in objects.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml) and the registry's armour map."
+        },
+        {
+          "path": "armour/models",
+          "note": "The tactics file lists a Dodge action for the Banshee that no page describes."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "Rests on the LOS in objects.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml)."
+        },
+        {
+          "path": "body/size",
+          "note": "No size example names a Covenant flier. Large is coded because the attack helicopter and jet examples cover a one-seat attack flyer, as for the Vampire. Its footprint in objects.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml) is about half a main tank's, so it would be medium if it were measured or read as a light scout helicopter."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "The damage notes on both guns come from the data's damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml), and the reach from the tactics file."
+        },
+        {
+          "path": "armament",
+          "note": "The manual and the Summit table say that Repeating Cannon speeds up the guns' fire. The data's techs.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml) has no change to the rate of fire: that upgrade raises the damage of the fuel rod cannon alone, by half, and the craft's health. The data is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/family",
+          "note": "The game's text calls it a cannon or gun and does not say whether its shots are plasma or shells. Halopedia's Fuel rod cannon page (https://www.halopedia.org/Fuel_rod_cannon) describes a solid explosive round, so cannon is coded."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "The official site speaks of the two weapon types together hurting air and ground; the data's damage table gives the fuel rod extra harm against aircraft, though its target priorities name only ground vehicles and buildings."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "Left out. The only figure is a recovery time of a few seconds in the CovBoost entry of the data's abilities.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml), and that entry marks the attack as the thing that recovers, while every other special there with a recovery marks the ability itself. So it reads as how long the guns are held back once a boost starts, not as the wait between boosts. The manual says on PDF page 6 that every special must recharge, without a time."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The speed multiplier and the choice of a spot or target come from the same abilities.xml entry. Dash is linked, not overclock-self, as nothing read says a boost costs health or heat."
+        },
+        {
+          "path": "abilities/1",
+          "note": "When it sets off is told two ways: the manual and the chart say a critically damaged Banshee tries it, while the Summit table and Halo Nation say a destroyed one does. The data ties it to death (KamikazeOnDeath).",
+          "sources_disagree": true
+        },
+        {
+          "path": "counters/0",
+          "note": "The manual's triangle also says infantry beats aircraft, while Halo Nation calls Banshees good against ground troops and Halopedia against some. Soldiers are therefore left out of both counters and countered by.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by/3",
+          "note": "Reasoned: the manual's Spartan entry excepts only Scarabs and Vultures, and the data gives the Banshee the flying boarding type."
+        },
+        {
+          "path": "combos/0",
+          "note": "The number comes from Halopedia's Banshee gameplay page and Halo Nation."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned from Halo Nation's Vampire page (https://halo.fandom.com/wiki/Type-29_Close_Support_Fighter, read, not cited) naming it a useful escort that clears enemy aircraft."
+        },
+        {
+          "path": "on_death",
+          "note": "Stock Banshees show nothing special. The crash belongs to an upgrade bought for every Banshee, which the rules do not count as the unit's own outcome."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b04"
+    },
+    {
+      "id": "hw1.covenant.hunter",
+      "game": "hw1",
+      "faction": "covenant",
+      "name": "Hunter",
+      "lineage": "hunter",
+      "flavour_affinity": ["empire", "soviet"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech level 1",
+        "basis": "Trained at the Covenant Hall once the side has its first tech level, which the Temple gives; all three Covenant leaders field it. The tier map puts tech level 1 in t2."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 250,
+        "basis": "The supplies price on the Covenant Hall table and in the game data for one purchase, which is a pair. Cheaper than the two main battle tanks the bands are anchored on. The three upgrades are bought for every Hunter and are left out, as is the population the pair takes."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "The game data gives a Hunter half as much speed again as a Marine, exactly on the edge between medium and fast, so it takes the band nearer medium. An in-game tip calls them fast."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 2,
+        "notes": "Two giant armoured fighters on two legs, each a colony of Lekgolo worms with a fuel rod gun and a great shield. Bought, ordered and counted as one pair. They are far bigger than a Marine, but the game handles them as infantry."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 1 of the armour-class steps: the data files Hunters under an armour category that the registry's armour map reads as light, although in-game text calls them heavily armoured. In the damage table, anti-infantry weapons hit that category several times harder than full strength, fire and rams about twice as hard and explosive shells somewhat harder, while fuel rod, armour-piercing and missile hits do only full damage. Losing one of the pair is the squad crew model. All three upgrades add health. The first, Bonded Shield, also makes the shield deflect shots: it is recorded as an ability, not as an armour model, since it is not stock."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The game data gives a Hunter the same sight as a Marine."
+      },
+      "armament": [
+        {
+          "name": "Fuel rod cannon",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "Each of the pair fires bursting fuel rod shots that fly straight and burst over a small area, reaching nearly twice as far as the Marine's rifle. They do triple damage to the game's medium and heavy vehicle armour, a little less than full damage to basic infantry and to buildings, and are not aimed at aircraft."
+        },
+        {
+          "name": "Assault beam",
+          "slot": "acquired",
+          "family": "laser",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "condition": "Bought as the third Hunter upgrade at the Hall, after Bonded Shield and Spirit Bond, at the top Covenant tech level; it replaces the fuel rod cannon on every Hunter.",
+          "summary": "The cannons turn into sustained fuel rod beams with much more damage, the same reach and the same kind of hit, so vehicles are still the target.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "In-game squad of two: the pair is bought as one unit and takes one order, although each body has its own health. No passenger seats."
+      },
+      "abilities": [
+        {
+          "name": "Bonded Shield",
+          "kind": "passive",
+          "source": "upgrade",
+          "summary": "First upgrade, bought at the Hall for every Hunter, from the first tech level. The great shields on their arms start to turn aside many incoming shots; the same upgrade adds a lot of health and a little damage.",
+          "patterns": ["upgrade-in-field"]
+        },
+        {
+          "name": "Spirit Bond",
+          "kind": "passive",
+          "source": "upgrade",
+          "summary": "Second upgrade, which needs Bonded Shield and the second tech level. The pair deals much more damage, but only as long as neither Hunter has fallen; it also adds health.",
+          "patterns": ["upgrade-in-field", "bond-with-partner"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "No source shows anything special when a Hunter dies."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Official text gives the pair the job of killing vehicles, tanks included, and the damage table triples its hits on medium and heavy vehicle armour."
+        },
+        {
+          "ref": "range:long",
+          "why": "Its cannons reach nearly twice the Marine's rifle, so it can open on vehicles from well back."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Upgrades bought at the Hall reach Hunters already in the field: shields that deflect shots, a damage boost while both live and a beam in place of the cannon."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:cannon",
+          "why": "The heavy cannon does little against soldiers and nothing to aircraft, which official tips tell the owner to avoid."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "In the game data, anti-infantry weapons, flames and rams all hit Hunters much harder than their raw damage."
+        },
+        {
+          "ref": "crew:squad",
+          "why": "With only two bodies, losing one halves the pair's fire and ends Spirit Bond's boost, and the survivor is much easier to finish off."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Official tips say to keep Hunters away from enemy aircraft and to answer them with air power; their guns cannot reach fliers."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "An official tip answers Hunters with infantry, and the damage table shows anti-infantry weapons and flamethrowers hitting them hard."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Built to kill vehicles: Warthogs, Cobras, Gremlins, Wolverines and the first Scorpion versions fall to it fast, and tanks have reason to fear it."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "An in-game tip pairs Hunters with Jackals, whose job against soldiers covers what the cannons do badly."
+        },
+        {
+          "ref": "unit:hw1.covenant.jackal",
+          "why": "The same tip names Jackals as the Hunters' natural partners, an anti-infantry squad beside an anti-vehicle one."
+        }
+      ],
+      "memorable": "A bonded pair of walking tank killers: two bodies bought as one, who hit much harder for as long as both of them stand.",
+      "as_player": "You move the bonded pair as one squad, aiming their fuel rod guns at vehicles from long range while staying clear of soldiers and anything that flies. Guard the weaker of the two: losing it costs half your fire and the bond bonus.",
+      "sources": [
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "PDF page 21, Covenant infantry, Hunter column: trained at the Hall at tech level 1; calls it a unit that counters vehicles with a fuel rod cannon; lists the three upgrades (shield that deflects shots, damage boost while both live, cannon turned into a beam). Read with pdftotext, entry matched by word positions.",
+          "supports": ["name", "roles/primary", "tier", "armament/0", "armament/1", "abilities/0", "abilities/1"]
+        },
+        {
+          "url": "https://www.halopedia.org/Covenant_Hall",
+          "title": "Covenant Hall, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars table; its Type and Description columns copy the in-game role line and rollover text. Hunter row: anti-vehicle type, population, tech level, price, and the description of the unit as a tank threat; the three upgrade rows follow with their prices and tech levels. The overview names Mgalekgolo pairs.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "cost_band",
+            "body",
+            "crew",
+            "abilities/0",
+            "abilities/1",
+            "armament/1",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Mgalekgolo/Gameplay",
+          "title": "Mgalekgolo/Gameplay, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars section: always two; strong against vehicles and names the UNSC ones it destroys; poor against soldiers and unable to fight aircraft; the second is easy to kill once one dies; likens the cannon to a mortar and lists the upgrades.",
+          "supports": ["body", "crew", "weaknesses", "counters", "countered_by"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/cov_inf_hunter_01.tactics.xml",
+          "title": "cov_inf_hunter_01.tactics, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "The Hunter's two weapons: the fuel rod cannon and the beam that replaces it, both of the fuel rod damage type, with the same reach and blast area; target priorities name ground vehicles, turrets and buildings and no aircraft. Also lists the deflect and bond actions that the upgrades switch on.",
+          "supports": ["armament/0", "armament/1", "abilities/0", "abilities/1"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/eitener/maethrillian/a524687af1d1b8d6baac881ab5cebd6bc0d64358/data/db/text/english/zlegacy.xml",
+          "title": "zlegacy.xml, first-game English strings kept in Halo Wars 2's data (copy in the maethrillian repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "A third-party copy of game text. Strings 24492 and 25766 are Halo Wars tips: Hunters destroy vehicles, are answered with infantry or air power and should be kept from enemy aircraft; 25872 pairs them with Jackals; 504 is the role word the game data gives the unit.",
+          "supports": ["roles/primary", "roles/secondary", "weaknesses", "countered_by", "combos"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The role line also shows on the official site's Hunter entry (Archive:Halowars.com/Covenant, https://www.halopedia.org/Archive:Halowars.com/Covenant), which gives the pair an anti-vehicle role."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Left empty. The splash on both guns would give anti-infantry, but in-game tips (strings 24492 and 25766, zlegacy.xml) call infantry and aircraft weak points, which drops it and anti-air. Those strings come from a third-party copy of Halo Wars 2's legacy string table, which the batch note says only backs the Halo Wars tables."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "No aircraft. The damage table (weapontypes.xml, https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml) gives fuel rod shots a bonus against air, but no page says Hunters can shoot at fliers, Halopedia calls them useless against aircraft and the tactics file names no air target.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Coded as a cannon firing heavy explosive shells. No page says whether the rods count as shells or as plasma; a plasma reading would give a plasma family instead."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "Halopedia likens the stock cannon to a mortar, but the game data gives its projectile (fx_proj_fuelRod_01 in objects.xml, https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml) no gravity, unlike the Wraith's mortar, so it is coded as a straight projectile.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/class",
+          "note": "The armour category comes from the Hunter's entry in objects.xml (game data, as in the delivery note). In-game string 23196 calls Hunters heavily armoured, but the registry's armour map decides at step 1."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The speed figure comes from objects.xml, set against the Marines'. Whether a squad really moves at its bodies' speed was not checked."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The sight figure comes from objects.xml (same value as the Marines')."
+        },
+        {
+          "path": "body/size",
+          "note": "Coded small because the game handles Hunters as infantry. By its footprint in objects.xml each is well over twice as wide as a Marine, which would read as medium."
+        },
+        {
+          "path": "abilities/1",
+          "note": "What happens to the bond if a lost Hunter is revived or replaced is not shown in any visible text, so it is left out."
+        },
+        {
+          "path": "abilities/0",
+          "note": "How much the upgraded shield deflects, and which weapons it works on, is not stated anywhere read; the figures for the health and damage the upgrades add come from techs.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml)."
+        },
+        {
+          "path": "armament/1",
+          "note": "The patch notes of Title Update 4 (Halo Wars Title Updates, Halopedia, https://www.halopedia.org/Halo_Wars_Title_Updates) made the beam focus on its target a good deal sooner. No page read says how that focusing works or how long it still takes, so it is left out of the traits and the summary."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "deflect-shots",
+          "note": "A passive that turns aside part of the incoming fire. No pattern covers it: raise-shield is a shield switched on for a time, and dodging is not the same as deflecting."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armament/1/family",
+          "rule": "weapon-families:laser allowed.damage-types armour-piercing",
+          "note": "The beam keeps the fuel rod damage type of the cannon it replaces, which the registry's damage map reads as armour-piercing, although the laser family allows only energy or fire."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b05"
+    },
+    {
+      "id": "hw1.covenant.ghost",
+      "game": "hw1",
+      "faction": "covenant",
+      "name": "Ghost",
+      "lineage": "ghost",
+      "flavour_affinity": ["empire"],
+      "class": "hover",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": ["raider", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tech level 0",
+        "basis": "Built at the Covenant Factory with no tech step, so t1. Only the Arbiter and the Prophet of Regret field it; the Brute Chieftain builds the Brute Chopper instead."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 100,
+        "basis": "The supplies price on the Covenant Factory table and in the game data: among the cheapest units. Upgrades bought for every Ghost are left out."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "traits": [],
+        "speed": "very-fast",
+        "speed_raw": 4,
+        "notes": "Rides an anti-gravity drive. The game data gives it four times a Marine's speed, about twice that of the Scorpion and Wraith main battle tanks, level with the UNSC Warthog and a little above the Brute Chopper. Drift is the hover default; the Strafe upgrade lets it juke sideways, and the Boosted Ram is a dash at a chosen target rather than a free burst."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "medium",
+        "notes": "A small one-seat hover bike with twin plasma cannons fixed in the nose and the rider exposed on top. By the game data it takes less room than a Warthog and clearly more than a soldier."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 2 of the armour-class steps decided: the data's shielded category is left out of the registry's armour map, and the official site calls it lightly armoured (a bike is a light machine by the class list too). Any attack that lands does great harm. As bought it has one health bar, with no shield and no way to dodge. The second upgrade, Strafe, lets it dodge most grenades and rockets, and the third, Scout Shield, gives it an energy shield that soaks part of each hit; neither is stock, so neither is coded as a model. Each upgrade also adds some damage, health or ammunition."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The game data lets it see somewhat further than a Marine, within the medium band."
+      },
+      "armament": [
+        {
+          "name": "Twin plasma cannons",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "summary": "Two guns fixed forward that fire quick plasma bolts a little further than the Marine's rifle. In the damage table they get their biggest bonus on fliers and a slightly smaller one on basic soldiers, do a little over full damage to light vehicles and to units of the shielded category, and less than half to heavy tank armour and to buildings."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The official site gives it a single driver, an Elite, who steers and shoots."
+      },
+      "abilities": [
+        {
+          "name": "Boosted Ram",
+          "kind": "active",
+          "cooldown": "short",
+          "source": "upgrade",
+          "summary": "First upgrade, bought at the Factory, from the first tech level; it reaches every Ghost. Its special-attack button then makes the Ghost surge into a chosen enemy and ram it. The ram hits soldiers hardest and does much less to UNSC vehicles and to buildings, and the heavier the target, the more it hurts the Ghost in return. The same upgrade adds health and damage.",
+          "patterns": ["dash", "upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No source for Halo Wars shows anything special when a Ghost is destroyed."
+      },
+      "strengths": [
+        {
+          "ref": "speed:very-fast",
+          "why": "Far quicker than the tanks, and even UNSC tanks struggle to hit something so agile."
+        },
+        {
+          "ref": "role:raider",
+          "why": "Excellent at harassing infantry and light vehicles with hit-and-run attacks."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "The cheapest scout on the field, so it is easy to field early."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Three upgrades bought at the Factory give Ghosts already out a ram, a dodge and an energy shield."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Very weak armour: whatever can land a hit destroys it easily."
+        },
+        {
+          "ref": "weapon:plasma",
+          "why": "Its bolts do under half damage to heavy tank armour and to buildings, and an official tip says not to trade blows head on with most enemy units."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "An in-game tip says to use Cobras, the UNSC vehicle killers, against Ghosts."
+        },
+        {
+          "ref": "unit:hw1.unsc.cobra",
+          "why": "The Cobra is the unit the same tip names against Ghosts."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Tanks are a poor target for it: its bolts do under half damage to the heavy armour of the UNSC's, and it does badly against most armoured vehicles."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Its guns do badly against base turrets, which its thin armour cannot stand up to for long."
+        },
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "A Spartan can board and take a Ghost, which the game data marks as a boardable vehicle."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its bolts do well over full damage to basic soldiers, and it is very effective against Marines and Hellbringers."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Hit-and-run attacks work well against light vehicles as well as soldiers."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Fast enough to move where needed and lay covering fire for friendly soldiers."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "It backs up friendly armour as well as soldiers, since it can shift quickly to wherever support is needed."
+        }
+      ],
+      "memorable": "The Covenant's cheap hover bike: it skims in, sprays soldiers and is gone, and with upgrades it rams, dodges and carries a shield.",
+      "as_player": "A fast hit-and-run bike: steer with momentum, point the nose to hose soldiers with twin plasma bolts and leave before tanks or turrets line you up. Upgrades add a ram dash, a dodge against rockets and grenades, and an energy shield.",
+      "sources": [
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "PDF page 22, Covenant vehicles, Ghost column: built at the Factory with no tech level; a scout with two forward guns that can gather supply crates; lists the three upgrades (a ram special attack, better dodging of grenades and rockets, an energy shield). Read with pdftotext, entry matched by word positions.",
+          "supports": ["name", "roles/primary", "tier", "armament/0", "abilities/0", "armour"]
+        },
+        {
+          "url": "https://www.halopedia.org/Covenant_Factory",
+          "title": "Covenant Factory, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars table; its Type and Description columns copy in-game text. Ghost row: scout type, population, tech level, price and the two leaders that field it; upgrade rows for the ram, the dodge and the shield with their prices and tech levels.",
+          "supports": ["roles/primary", "tier", "cost_band", "abilities/0", "armour"]
+        },
+        {
+          "url": "https://www.halopedia.org/Karo%27etba-pattern_Ghost",
+          "title": "Karo'etba-pattern Ghost, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars gameplay section: fast and nimble with thin armour, the three upgrades, good against infantry but weak against most armour, base guns and fliers, suited to hit-and-run and to covering friendly soldiers. Its price there differs from the table.",
+          "supports": [
+            "roles/secondary",
+            "armament/0/can_target",
+            "armour",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Archive:Halowars.com/Covenant",
+          "title": "Archive:Halowars.com/Covenant, Halopedia (copy of the official Halo Wars site)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Copies the official site's Ghost entry: lightly armoured, two plasma cannons, one driver, a scouting role, good at harassing infantry and hard even for tanks to hit, with upgrades for a boost, sideways dodging and a shield.",
+          "supports": ["class", "roles/primary", "roles/secondary", "armour", "armament/0", "crew", "strengths"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/cov_veh_ghost_01.tactics.xml",
+          "title": "cov_veh_ghost_01.tactics, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "The plasma cannon and the ram weapon with their damage types; the cannon's reach and target priorities (infantry and aircraft favoured, buildings avoided) are listed too.",
+          "supports": ["armament/0", "abilities/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "body/plan",
+          "note": "Coded as a fixed-gun hull because its two guns point only where the bike points. Open mount, for its exposed rider, is the other reading, but that body plan does not allow a body-aimed gun."
+        },
+        {
+          "path": "cost_band",
+          "note": "The Ghost's own page gives a higher price than the Covenant Factory table and the game data (squads.xml, https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/squads.xml); the data is followed. Either price gives the same band.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Air is listed because Halopedia says the Ghost does poorly against air units, not that it cannot attack them, and the data gives its cannon a priority for aircraft and a bonus on them (weapontypes.xml, https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml). Those two pull apart on how well it does against fliers, so aircraft are in neither counters nor countered by.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "The cannon's damage type in the data is not in the registry's damage map, so the plasma family's default energy applies; the damage bonuses come from weapontypes.xml."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "The damage table also gives a slight bonus on light-vehicle armour and a larger one on air, which would allow anti-armour or anti-air. Anti-armour is left out because it does badly against tanks and most armoured vehicles; anti-air falls past the two slots."
+        },
+        {
+          "path": "armour/models",
+          "note": "The stock Ghost has no dodge: the tactics file's dodge action is switched on by the second upgrade (techs.xml, https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml). So the model is a single health bar, by the Stock values rule and as the batch note does for upgrade shields. A reading that codes what an upgrade adds as a term would give evasive instead."
+        },
+        {
+          "path": "mobility/base",
+          "note": "The game data gives it ground movement (objects.xml, https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml); no page read says it crosses water."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "Speed figures for the Ghost, Marine, Warthog, Chopper and the two tanks come from objects.xml."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The sight figure comes from objects.xml."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "From the CovGhostRam entry's recovery time in abilities.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml), read as seconds. The same entry aims it at a unit; the ram's damage against each kind, and the harm coming back to the Ghost, are from weapontypes.xml."
+        },
+        {
+          "path": "countered_by",
+          "note": "The Cobra and heavy-vehicle entries, and the head-on warning in weaknesses, rest on in-game tips 25854 and 25775 (zlegacy.xml, a third-party copy of game text at https://raw.githubusercontent.com/eitener/maethrillian/a524687af1d1b8d6baac881ab5cebd6bc0d64358/data/db/text/english/zlegacy.xml) and on the gameplay page. The turret entry is partly reasoned: a second wiki (https://halo.fandom.com/wiki/Karo%27etba-Pattern_Scout_Bike) warns of base turrets. The Spartan entry is reasoned from the data's boarding type (objects.xml). The Gremlin's EMP can also touch it, but no page read sets the two against each other."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "body/plan",
+          "used": "casemate",
+          "wanted": "open bike frame with fixed guns",
+          "note": "A one-seat hover bike whose rider sits exposed while both guns are fixed forward. Casemate covers the fixed guns but not the exposed rider; open mount covers the rider but allows no body-aimed gun."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b05"
+    }
+  ]
+}

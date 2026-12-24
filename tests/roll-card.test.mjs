@@ -109,7 +109,9 @@ describe('the finished card', () => {
   })
 
   it('T-a, T-b: no text field names a real thing; the working name is not a real name', () => {
-    for (const c of sweep) for (const t of textFields(c)) assert.equal(realNameIn(ix, t), undefined, `${c.seed}: ${t}`)
+    // The pitch's summary starts a sentence of its own behind the colon, so the two parts are read apart, as the checker reads them.
+    const parts = (c, t) => (t === c.text.pitch && t.includes(': ') ? [t.slice(0, t.indexOf(': ') + 1), t.slice(t.indexOf(': ') + 2)] : [t])
+    for (const c of sweep) for (const t of textFields(c).flatMap(x => parts(c, x))) assert.equal(realNameIn(ix, t), undefined, `${c.seed}: ${t}`)
   })
 
   it('the pitch is at most 160 characters and ends on a whole word (section 18)', () => {
@@ -148,9 +150,9 @@ describe('the finished card', () => {
     }
   })
 
-  it('N2, N3: a link no card can satisfy never appears in countered by, and the three the sheet names are among those', () => {
+  it('N2, N3: a link no card can satisfy never appears in countered by, and the two the sheet names are among those', () => {
     for (const l of ['weapon-trait:stun', 'immune:stack-to-overload']) assert.equal(satisfiable(ix, l), false, l)
-    if (!data.patterns.some(p => p.id === 'raise-shield')) assert.equal(satisfiable(ix, 'pattern:raise-shield'), false)
+    assert.equal(satisfiable(ix, 'pattern:not-written'), false)
     for (const l of ['weapon:machine-gun', 'class:aircraft', 'role:anti-air', 'hits:high-air']) assert.equal(satisfiable(ix, l), true, l)
     for (const c of sweep) for (const r of c.matchups.countered_by) assert.ok(satisfiable(ix, r.ref), `${c.seed}: ${r.ref}`)
   })
@@ -188,18 +190,30 @@ describe('the finished card', () => {
       return { [part]: part === 'speed' ? p.mobility.speed : part === 'size' ? p.body.size : p[part] }
     }
     const links = [...new Set(data.patterns.flatMap(p => [p.generator, ...p.variants.map(v => v.overrides)]).flatMap(b => b?.countered_by ?? []).map(r => r.ref))]
+    // A rare part can be missing from the sweep, whose cards change with every new pattern: then more cards are rolled.
+    const more = []
+    const firstCard = test => {
+      const found = sweep.find(test) ?? more.find(test)
+      for (let i = more.length; !found && i < 2000; i++) {
+        const r = roll(data, { seed: `t5-more-${i}`, spice: 5 })
+        more.push(r.ok ? r.card : null)
+        if (r.ok && test(r.card)) return r.card
+      }
+      return found
+    }
     const can = links.filter(l => satisfiable(ix, l))
-    assert.ok(can.length >= 49, `${can.length} links`)
+    assert.deepEqual(links.filter(l => !can.includes(l)).sort(), ['immune:stack-to-overload', 'weapon-trait:stun'], 'the links no card can satisfy')
     for (const link of can) {
       let locks
       const [kind, id] = link.split(':')
       if (kind === 'pattern') {
-        const had = sweep.flatMap(c => [['signature', c.parts.signature], ...c.parts.abilities.map(a => ['abilities', a])]).find(([, a]) => a.pattern === id)
-        assert.ok(had, `${link}: no card of the sweep has it`)
+        const own = firstCard(c => c && abilities(c.parts).some(a => a.pattern === id))
+        assert.ok(own, `${link}: no rolled card has it`)
+        const had = [['signature', own.parts.signature], ...own.parts.abilities.map(a => ['abilities', a])].find(([, a]) => a.pattern === id)
         locks = { [had[0]]: had[0] === 'abilities' ? [had[1]] : had[1] }
       } else {
-        const own = sweep.find(c => holds(c, link) && lockOf(c, link))
-        assert.ok(own, `${link}: no card of the sweep has it`)
+        const own = firstCard(c => c && holds(c, link) && lockOf(c, link))
+        assert.ok(own, `${link}: no rolled card has it`)
         locks = lockOf(own, link)
       }
       const r = roll(data, { seed: `t5-${link}`, spice: 5, locks: structuredClone(locks) })

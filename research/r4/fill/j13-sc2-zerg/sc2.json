@@ -1,0 +1,693 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.zerg.infestor",
+      "game": "sc2",
+      "faction": "zerg",
+      "name": "Infestor",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["buffer"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Infestation Pit",
+        "basis": "Hatches from a Larva once an Infestation Pit stands. The pit needs a Lair, and the registry puts both at t2."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 550,
+        "basis": "Its versus price in minerals and gas, weighted by the registry formula, comes out slightly above the Siege Tank anchor and well inside the medium band. No patch note from 5.0.15 to 5.0.17 changes it."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["burrow"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Above ground it crawls at exactly the pace of the Marine, the speed reference, and of the Siege Tank. Burrowed it loses about a tenth of that (see modes), yet it is one of the few Zerg units that can travel below ground at all, and it slips underneath other units there. It cannot pass under buildings or rocks. It gains the usual Zerg share of speed on creep."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "medium",
+        "notes": "A plated creature on sturdy legs, with feelers hanging from its jaw. No size example names such an animal, so it is measured: the circle the game gives it is between one and two Marine-widths across, nearer two, and clearly smaller than that of the Siege Tank. It takes up as much room in a transport as a Marauder."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["self-repair"],
+        "notes": "Step 2 decided: Armored, and bigger than a soldier, which the sc2 registry note codes as medium. It has no armour points, and only about twice the health of a Marine, so the class comes from the attribute and not from real toughness; weapons with a bonus against Armored hurt it more. Health creeps back slowly, at the rate the whole race shares. Carapace levels from the Evolution Chamber are side-wide and left out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than the Marine. Burrowed it sees a little less far than the Marine does (cut in 5.0.13), still inside the medium band. It detects nothing by itself; only Fungal Growth shows hidden enemies."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A lone creature in an RTS has no player seats, so solo is our proposal: one player is the animal."
+      },
+      "abilities": [
+        {
+          "name": "Fungal Growth",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Spits a fast missile at a spot up to twice the reach of a Marine away. Every enemy in the burst, on the ground or in the air, crawls at about a quarter of its speed for a few seconds and loses a little over half of what a Marine has in health over that time. Cloaked and burrowed victims show up while it lasts. Nobody caught in it can Blink, use Tactical Jump, dig in, dig out, or climb into a transport or a building, though no page says that it stops them shooting. The Infestor has to surface to use it. Paid for in energy, with no cooldown given; a fresh Infestor hatches with just enough for one.",
+          "patterns": []
+        },
+        {
+          "name": "Neural Parasite",
+          "kind": "channel",
+          "source": "upgrade",
+          "summary": "Researched at the Infestation Pit. Plants a parasite in one enemy from somewhat beyond the reach of a Marine and commands it, with all its upgrades and abilities, for well over three times as long as Fungal Growth lasts. The hold breaks early if the Infestor dies or the two drift too far apart, a fair way past casting distance. It works from below ground too. Heroic units (the Mothership) and transports with riders aboard are immune, and so is the Ultralisk. A captured SCV that is building stays under control until the building stands. It takes half of a full energy bar, with no cooldown given. The leashed-parasite variant of mind-control.",
+          "patterns": ["mind-control", "upgrade-in-field"]
+        },
+        {
+          "name": "Microbial Shroud",
+          "kind": "active",
+          "source": "upgrade",
+          "summary": "Researched at the Infestation Pit (5.0.17 brought the research back after 5.0.16 had dropped it). Lays a wide cloud on a spot up to nearly twice as far off as a Marine shoots. While it hangs there, about as long as Neural Parasite holds, ranged attacks do only half damage to the ground units under it; melee hits are not cut, and since 5.0.15 the cover ends the moment a unit walks out. It takes half of a full energy bar, with no cooldown given. Close to the placed-blessing variant of rally-allies.",
+          "patterns": ["rally-allies", "upgrade-in-field"]
+        },
+        {
+          "name": "Burrow (Burrowed Movement)",
+          "kind": "toggle",
+          "source": "upgrade",
+          "summary": "Once the side has researched Burrow at a Hatchery, it digs in within moments and comes up again faster still. Most Zerg units must then lie still, but the Infestor keeps moving without any research of its own, hidden from enemies who have no detection, and can cast Neural Parasite from below. A trail gives a moving one away to a sharp eye, and 5.0.13 made it bigger and the climb out slower. The tunnel variant of burrow; see the burrowed mode.",
+          "patterns": ["burrow", "upgrade-in-field"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "burrowed",
+          "name": "Burrowed",
+          "via": "burrow",
+          "mobility": {
+            "base": "foot",
+            "handling": "strafe",
+            "speed": "slow"
+          },
+          "summary": "Under the ground it is hidden from enemies without detection, moves a little slower, sees less far and passes beneath other units, but not beneath buildings. Neural Parasite still works from here; Fungal Growth does not."
+        }
+      ],
+      "resources": ["energy"],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "In the source it is simply gone. Its belly swells and bursts as it dies, but no page says that this hurts anyone. Any unit it holds by Neural Parasite goes back to its owner at once."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Fungal Growth nets a whole clump at once, wears it down and leaves it nearly standing still for the rest of the army."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "Turns the best single unit of the enemy against its own side for a while, upgrades and abilities included."
+        },
+        {
+          "ref": "pattern:burrow",
+          "why": "Travels unseen below ground, even under other units, so it can choose where to come up or cast Neural Parasite without surfacing."
+        },
+        {
+          "ref": "pattern:rally-allies",
+          "why": "Microbial Shroud halves what ranged weapons do to the ground troops standing under it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "resource:energy",
+          "why": "It has no weapon at all, and everything it does comes from one slow bar; once that is spent or drained it can only hide."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Little health for its price and no armour points, while its Armored attribute invites weapons built against tougher targets."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "It must be researched first, holds one victim at a time, and ends as soon as the Infestor is killed or the two get too far apart."
+        },
+        {
+          "ref": "pattern:burrow",
+          "why": "Hiding needs the Burrow research, a moving Infestor leaves a visible trail, and it has to surface for Fungal Growth."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "unit:sc2.protoss.high-templar",
+          "why": "Feedback burns away its energy and hurts it in proportion: an Infestor with a full bar dies on the spot. The unit link stands alone because no word-list term or pattern names energy burning yet, and energy users in general do not beat it."
+        },
+        {
+          "ref": "unit:sc2.terran.ghost",
+          "why": "EMP takes half of a full energy bar in one go, and one aimed sniper shot kills it from as far away as it can cast. The unit link stands alone for the same reason."
+        },
+        {
+          "ref": "immune:mind-control",
+          "why": "The Ultralisk shrugs off the slow of Fungal Growth and cannot be taken over, so it walks straight through both of its best tools and takes only the damage."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "A detector shows it while it is burrowed, and an animal with no weapon is then easy prey."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Marines in a tight group are caught by one Fungal Growth, hurt together and slowed to a crawl."
+        },
+        {
+          "ref": "pattern:teleport",
+          "why": "Under Fungal Growth a Stalker cannot Blink away and a Battlecruiser cannot use Tactical Jump."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Fungal Growth lights up whoever hides, Dark Templar and cloaked Ghosts included, so everyone can shoot them."
+        },
+        {
+          "ref": "cost:>=high",
+          "why": "Neural Parasite borrows one expensive machine for the price of some energy: a late Thor army has it high on its short list of fears. The Ultralisk and the Mothership are the exceptions."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Fungal Growth reaches fliers too: a flock of Mutalisks loses the speed it lives by and is hurt as a group."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "range:melee",
+          "why": "The old Blizzard guide sends masses of Zerglings together with Fungal Growth against Blink Stalkers: slowed and unable to blink, they cannot get away from the claws."
+        },
+        {
+          "ref": "role:assault",
+          "why": "Infestors back up Hydralisks and Roaches: the netted enemy stays inside their fire, and the shroud halves the shots that come back."
+        }
+      ],
+      "memorable": "It never fires a shot: it crawls beneath the battle, nets a whole crowd where it stands and borrows the best machine the enemy has.",
+      "as_player": "You are an unarmed creature that tunnels under the fight and picks its moment. One energy bar feeds everything: surface and net a group so your team can finish it, take over one strong enemy while you keep the link, or lay a cloud that halves ranged fire on your friends. Alone you kill almost nothing, and a detector ends your hiding.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Infestor",
+          "title": "Infestor, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus boxes updated to 5.0.17",
+          "note": "Read through the API of the wiki. UnitBox: attributes, versus price, speeds above and below ground, sight, energy, health, transport size, no gun rows filled; it still names infested terrans. Game Unit prose: no standard attack, the units it does well and badly against (after the old Blizzard unit page), the death animation. Versus boxes: Burrow, Burrowed Movement, Neural Parasite, Fungal Growth, Microbial Shroud.",
+          "supports": [
+            "class",
+            "nature",
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "modes",
+            "resources",
+            "on_death/notes",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "countered_by/1",
+            "countered_by/2",
+            "counters/0",
+            "counters/2",
+            "counters/4",
+            "combos/1",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+          "title": "StarCraft II 5.0.17 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.17",
+          "note": "Infestor section: the weapon that 5.0.16 had added is gone, Microbial Shroud needs its research again and reaches less far. Ghost section: the present damage and energy price of its sniper ability.",
+          "supports": ["armament", "abilities/2", "countered_by/1", "weaknesses/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes",
+          "title": "StarCraft II 5.0.15 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.15",
+          "note": "Microbial Shroud: how much ranged damage it takes off, no more after-effect once a unit has left it, a higher energy price.",
+          "supports": ["abilities/2", "strengths/3"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes",
+          "title": "StarCraft II 4.7.1 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "4.7.1",
+          "note": "The Infestor became smaller and learned to pass under other units while burrowed; Fungal Growth began to stop Blink, Tactical Jump and boarding.",
+          "supports": ["body/size", "mobility/notes", "abilities/0", "abilities/3", "counters/1"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5963107/game-guide-protoss-attacks",
+          "title": "Game Guide: Protoss Attacks, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era (2012)",
+          "note": "The old strategy guide from the makers. Its advice against Blink Stalkers pairs masses of Zerglings with Fungal Growth. Used for that matchup and pairing only, never for a role or a figure.",
+          "supports": ["counters/1", "combos/0"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia is not requested in this batch), so step 1 gives nothing. Step 2 points at disabler for Fungal Growth, its one innate cast, but disabler asks for a control pattern or a weapon trait, and no registered pattern holds an area slow yet. No other step 2 role fits an innate button, so step 6 gave anti-infantry as the closest description whose terms it meets. If the merge pass registers the proposed snare-in-area under control, step 2 gives disabler. The role line of the wiki infobox, in its own words, also names anti-infantry."
+        },
+        {
+          "path": "body/size",
+          "note": "The UnitBox still shows the wider circle from before patch 4.7.1; the smaller one from those notes is used. It is compared with the UnitBox circles of the Marine (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)) and the Siege Tank (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)); the transport room of the Marauder is from https://starcraft.fandom.com/wiki/Marauder. All three read, not cited. On either circle the size reading of this batch (medium up to three Marine circles) gives medium.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities",
+          "note": "The UnitBox and the Burrowed Movement box still speak of spawning infested terrans. Patch 4.11.0 took that ability away (https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_4.11.0, read, not cited), so it is left out.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The box says enemy units without naming fliers. That it reaches them rests on the wiki page on the Air attribute (https://starcraft.fandom.com/wiki/Air), which lists the Infestor with this ability, and on the Mutalisk page; the development page (https://starcraft.fandom.com/wiki/Infestor/Development) records only that patch 1.2 once took fliers out. That page also says that 4.0.2 stopped it from being cast while burrowed, while the batch registry note says the unit casts from below; the Burrowed Movement box names only Neural Parasite. The hatching energy is from the 5.0.12 notes (https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes). All read, not cited.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1/kind",
+          "note": "The versus box does not call it channelled. The page says that the campaign version needs no channelling, which implies that the versus one does, and the development page (https://starcraft.fandom.com/wiki/Infestor/Development, read, not cited) says that it became channelled in the beta. That the Infestor must stand still meanwhile is stated nowhere."
+        },
+        {
+          "path": "abilities/1/summary",
+          "note": "The box gives a slightly shorter casting distance than the development page does for patch 4.11; both are a little beyond the reach of a Marine. That the Ultralisk is immune is from its own page (https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II), Frenzied box, versus), read, not cited.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2/summary",
+          "note": "The prose of the page still says that the shroud covers allies from air attacks, as it first did. The box and the 5.0.15 notes say ranged attacks, so they are followed. That melee is not cut follows from that wording.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/3/source",
+          "note": "The Burrowed Movement box says that moving below is known from the start, but the Burrow box says that burrowing itself is bought at a Hatchery, so the button comes with a research. The bigger trail and the slower climb out are from the 5.0.13 notes (https://news.blizzard.com/en-us/article/24078322/starcraft-ii-5-0-13-patch-notes), read, not cited."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "The Infestor and High Templar pages both name the matchup. The effect is from the Feedback page (https://starcraft.fandom.com/wiki/Feedback) and the High Templar page (https://starcraft.fandom.com/wiki/High_templar_(StarCraft_II)), read, not cited: half of the drained energy comes to slightly more than the health of an Infestor."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The Infestor and Ghost pages both name the matchup. The reason is ours, from the EMP and Steady Targeting boxes on the Ghost page (https://starcraft.fandom.com/wiki/Ghost_(StarCraft_II)), read, not cited. EMP does not show burrowed units."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "The page names the Ultralisk without a reason; the reason is ours, from the Frenzied box on its page (https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II)), read, not cited. The Mothership is immune to the parasite too; no page read says whether the slow reaches it."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "Reasoned from the Burrow box, which says that detectors show burrowed units, and from the lack of a weapon."
+        },
+        {
+          "path": "counters",
+          "note": "The page names Marines, Mutalisks and Immortals as good targets without saying why; the reasons are ours. The Mutalisk page (https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II)) names the Infestor too. The cost entry rests on the Thor page (https://starcraft.fandom.com/wiki/Thor), whose text is older than the present patch; Immortals look like targets for the same ability, but their price falls in the medium band. Both pages read, not cited."
+        },
+        {
+          "path": "combos/1",
+          "note": "The page says, after an old race page by Blizzard, that Infestors support Hydralisks and Roaches; the reason is ours."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a13",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "anti-infantry",
+          "wanted": "disabler",
+          "note": "Its one innate cast is a heavy area slow that also locks escapes, which is what disabler describes. The requires read only weapon traits and control patterns, and no registered pattern holds this ability yet (see abilities/0/patterns)."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "used": "none",
+          "wanted": "snare-in-area",
+          "note": "An area hit that slows a group badly, hurts it, shows hidden units and shuts off their ways out. block-abilities covers only the locked escapes and leaves every other key working, reveal-area only the uncloaking, and leave-hazard-zone needs a zone that stays on the ground, while this sticks to the victims."
+        },
+        {
+          "path": "class",
+          "used": "infantry",
+          "wanted": "a creature bigger than a soldier",
+          "note": "Infantry covers war animals but describes a small body that uses cover; walker is for machines on legs and giant beasts. The Infestor sits between them."
+        }
+      ]
+    },
+    {
+      "id": "sc2.zerg.viper",
+      "game": "sc2",
+      "introduced_in": "sc2-heart-of-the-swarm",
+      "faction": "zerg",
+      "name": "Viper",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "disabler",
+        "secondary": ["anti-air"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Hive",
+        "basis": "Hatches from a Larva once a Hive stands, with no other building asked for in versus. The Hive is the last Zerg tech step, t3 in the registry."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 700,
+        "basis": "Its versus price in minerals and gas, weighted by the registry formula, is about a third above the Siege Tank anchor and just under the edge of the high band. No patch note from 5.0.15 to 5.0.17 changes it."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.31,
+        "notes": "Flies about a third faster than the Marine, exactly as fast as the Raven. Among the other fliers it is a little quicker than the airborne Viking, slower than the Corruptor and clearly slower than the Mutalisk. It can stop and hold still like every flier in the game, so hovering flight. Creep does nothing for it, and no versus research makes it faster."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "medium",
+        "notes": "A winged serpent with a long scorpion-like tail and gripping limbs that are too weak to fight with. No page read gives its footprint and no size example covers a flying creature, so medium is a judgement."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["self-repair"],
+        "notes": "Step 2 decided: Armored but not Massive, and bigger than a soldier, which the sc2 registry note codes as medium. A single point of armour trims the hits of a Marine by about a sixth, too little for the damage-reduction model. It has somewhat less health than a Siege Tank. Health creeps back slowly, at the rate the whole race shares. Flyer Carapace levels from the Spire are side-wide and left out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than the Marine, about as far as its longest cast reaches. It detects nothing."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A lone creature in an RTS has no player seats, so solo is our proposal: one player is the animal."
+      },
+      "abilities": [
+        {
+          "name": "Abduct",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "short",
+          "summary": "Shoots out a long tongue at one unit, friend or foe, from nearly twice the reach of a Marine, and yanks it to the spot under the Viper, up or down cliffs if need be. The victim cannot attack on the way, and one that was burrowed digs in again on arrival. Killing the Viper before the tongue lands cancels the pull. Right after each cast the Viper hangs still for a moment and can do nothing. The Mothership and, at 5.0.17, Siege Tanks cannot be taken. It also costs energy. The ally-rescue variant of pull-target.",
+          "patterns": ["pull-target"]
+        },
+        {
+          "name": "Blinding Cloud",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Spits a small green cloud onto a spot a little over twice as far off as a Marine shoots. For several seconds every ground unit and building under it can hit only what stands right beside it; fliers are not touched. Units can walk out and shoot normally again, most buildings cannot. It does no damage, and no page says that it hides anyone. It takes half of a full energy bar, with no cooldown given. The blinding-cloud variant of lay-smoke.",
+          "patterns": ["lay-smoke"]
+        },
+        {
+          "name": "Parasitic Bomb",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Latches a parasite onto one flier from a little over one and a half times the reach of a Marine. After a short pause a cloud around the host eats at it and at the air units near it for several seconds, in all about as much as a Mutalisk has in health. If the host dies first, the cloud stays for the rest of its time. Two bombs do not add up. Nothing in the sources takes it off; the fliers beside the host can only move away. It is the dearest cast, well over half of a full energy bar, with no cooldown given. The contagion variant of infest-vehicle.",
+          "patterns": ["infest-vehicle"]
+        },
+        {
+          "name": "Consume",
+          "kind": "channel",
+          "source": "innate",
+          "cooldown": "spam",
+          "summary": "Hangs on to a friendly building from a short way off and drains it for more than twice as long as a Blinding Cloud lasts; the building loses health, and the Viper gains a quarter of a full energy bar. It works on no unit and not on creep tumours. It stops by itself when the bar is full or the building is almost dead. The next one can start almost at once, so the long drain is the real wait.",
+          "patterns": []
+        }
+      ],
+      "resources": ["energy"],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "In the source it is simply gone."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:pull-target",
+          "why": "Plucks one key unit out of the enemy army and drops it in front of its own, or pulls a friend out of trouble, whatever cliff lies between."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "One cloud takes nearly all the reach from a gun line or a base defence until the shooters walk out of it."
+        },
+        {
+          "ref": "pattern:infest-vehicle",
+          "why": "A parasite on one flier hurts everything that flies beside it, so a tight fleet has to break up."
+        },
+        {
+          "ref": "resource:energy",
+          "why": "It can fill its bar at any friendly building instead of waiting for it, so it soon returns to the fight."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:pull-target",
+          "why": "It hangs still and can do nothing for a moment after each Abduct, which Blizzard meant to make it easier to kill, and some of the biggest prizes are barred."
+        },
+        {
+          "ref": "resource:energy",
+          "why": "It has no weapon in versus, so an empty bar leaves it harmless, and refilling fast means flying home and hurting its own buildings."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "A dear late-game caster with less health than a Siege Tank and hardly any armour, and Armored on top."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "unit:sc2.terran.ghost",
+          "why": "One aimed sniper shot, which ignores armour, takes all its health; the 5.0.12 notes name the Viper as a target it should keep killing. EMP also takes half of its bar. The unit link stands alone: no word-list link names a sniper shot or an energy drain from a button."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "Any weapon that can fire at air units reaches it, and it has nothing to shoot back with."
+        },
+        {
+          "ref": "unit:sc2.protoss.high-templar",
+          "why": "Feedback burns away all its energy and takes up to about two thirds of its health with it. The unit link stands alone because no word-list term or pattern names energy burning yet."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "range:>=long",
+          "why": "Blinding Cloud makes far-reaching ground guns useless until they move, which opens choke points for the short-ranged swarm. Burrowed Lurkers are named as victims of the Viper too."
+        },
+        {
+          "ref": "cost:>=high",
+          "why": "Abduct drags one expensive unit out of its escort: late Thor armies fear it, and even a Battlecruiser on its way out is hauled back. The Mothership is the exception."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Parasitic Bomb punishes fliers that stay bunched, and Blizzard remarked on how much Vipers get out of a fight with Protoss air fleets."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Base defences caught under Blinding Cloud mostly cannot leave it and reach only what touches them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "range:<=short",
+          "why": "Short-ranged Zerg units get to the enemy line alive: the cloud silences the guns that outreach them, and Abduct brings a victim to them."
+        }
+      ],
+      "memorable": "A gunless flier that hooks a giant out of its own army with its tongue, blinds a gun line with spit and refuels by drinking from its own buildings.",
+      "as_player": "You fly a creature with no gun and four keys. Hook one enemy to the spot below you, or a friend out of danger; blind a firing line so your team can close in; put a parasite on a flier in a crowd; then drop back and drain a friendly building to refill. You need teammates waiting where the hook lands, because alone you finish nobody.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Viper",
+          "title": "Viper, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus boxes at the values of 5.0.12 and later",
+          "note": "Read through the API of the wiki. UnitBox: attributes, versus price and speed, sight, energy, health, armour, the Hive gate. Overview: no direct attack, how the tongue, the mist and the draining work (after old Blizzard pages). Versus section: caster of the Hive level, help for short-ranged units at choke points, and the boxes for Abduct, Blinding Cloud, Consume and Parasitic Bomb. It has an attack on air units only in the parts about the second campaign and co-op.",
+          "supports": [
+            "introduced_in",
+            "class",
+            "nature",
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "resources",
+            "strengths",
+            "weaknesses",
+            "counters/0",
+            "counters/3",
+            "combos/0",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/starcraft2/17635807/the-creme-de-la-zerg",
+          "title": "The Crème de la Zerg, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "Heart of the Swarm era (2015)",
+          "note": "A short background teaser for three Hive units with one paragraph on the Viper: clouds that spoil guns, and fleeing Battlecruisers pulled back. Used for that pairing only.",
+          "supports": ["counters/1", "strengths/0", "strengths/1", "memorable"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+          "title": "StarCraft II 5.0.17 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.17",
+          "note": "Viper section: Siege Tanks are barred as targets of Abduct. Ghost section: the present damage of its sniper ability.",
+          "supports": ["abilities/0", "weaknesses/0", "countered_by/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes",
+          "title": "StarCraft II 5.0.12 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.12",
+          "note": "Consume hurts the building less than before. The council comment on the Ghost names Vipers among the casters its sniper ability should still be able to kill.",
+          "supports": ["abilities/3", "countered_by/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes",
+          "title": "StarCraft II 5.0.11 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.11",
+          "note": "Adds the moment of helplessness after Abduct, with the reason for it, and a comment on the value Vipers bring over time against Protoss air armies.",
+          "supports": ["abilities/0", "weaknesses/0", "counters/2"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia is not requested in this batch), so step 1 gives nothing. Step 2 rests on Abduct, which has a control pattern and is the first innate button on the page. The wiki, after an old Blizzard page, speaks of a support strain, but it heals, repairs and resupplies nobody, so support fails its requires."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-air rests on Parasitic Bomb alone, an innate button that harms only fliers. It has no weapon, so the check on the word list fails (see atypical)."
+        },
+        {
+          "path": "body/size",
+          "note": "The UnitBox leaves the size circle empty and no other page read gives one. Medium is judged from fliers of a similar kind whose circles are known: the Raven, the Corruptor and the Mutalisk all measure two Marine-widths or less (https://starcraft.fandom.com/wiki/Raven, https://starcraft.fandom.com/wiki/Corruptor, https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II), read, not cited). The look is from the development page (https://starcraft.fandom.com/wiki/Viper/Development), read, not cited."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The comparison with other fliers uses the versus speed lines on the wiki pages of the Raven (https://starcraft.fandom.com/wiki/Raven), Viking (https://starcraft.fandom.com/wiki/Viking), Corruptor (https://starcraft.fandom.com/wiki/Corruptor) and Mutalisk (https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II)), read for that line, not cited."
+        },
+        {
+          "path": "armament",
+          "note": "The UnitBox lists an acid spit against air units with no word on where it holds. The Overview says the Viper has no direct attack, and the page describes that attack only for the second game's campaign and for co-op, so it is left out.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "5.0.15 barred Abduct on sieged tanks, 5.0.16 allowed it again (https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes and https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes) and 5.0.17 bars it for Siege Tanks without naming a mode; read as covering at least sieged tanks. The Mothership is from the 5.0.14 notes (https://news.blizzard.com/en-us/article/24162754/starcraft-ii-5-0-14-patch-notes) and fits the box, which spares heroic units. That a kill before the tongue lands cancels the pull is a fix in 5.0.16. All read, not cited."
+        },
+        {
+          "path": "abilities/1/summary",
+          "note": "The box names everything on the ground, buildings included, and does not say whether the side that cast it is spared. That fliers are untouched is from the Air page (https://starcraft.fandom.com/wiki/Air), read, not cited."
+        },
+        {
+          "path": "abilities/2/summary",
+          "note": "The box says any air units around the host and does not say whether the fliers of its own side are spared. That it latches on is the wording of the 2015 beta notes (https://news.blizzard.com/en-us/article/18483059/starcraft-ii-legacy-of-the-void-beta-patchnotes-1-0). The health of the Mutalisk is from its page (https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II)). Both read, not cited."
+        },
+        {
+          "path": "abilities/3/kind",
+          "note": "The box does not say how it is held. The patch 2.1 notes, as the wiki copies them (https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_2.1), speak of Vipers channelling it, and the 5.0.15 hotfix notes (https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes) say when it stops. Both read, not cited. Whether moving breaks it is not stated."
+        },
+        {
+          "path": "abilities/3/cooldown",
+          "note": "The cooldown in the box is tiny, far shorter than the drain itself. The rule bands the cooldown figure alone."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "That the shot still takes all its health at 5.0.17 is worked out from the Steady Targeting box on the Ghost page (https://starcraft.fandom.com/wiki/Ghost_(StarCraft_II)), read, not cited: it hits harder against psionic targets, and the UnitBox of the Viper lists it as psionic. The comment by the council dates from 5.0.12."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned from the lack of a weapon and the single air layer of the game; no page read names an anti-air unit as its enemy."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Reasoned: the High Templar page (https://starcraft.fandom.com/wiki/High_templar_(StarCraft_II)) names energy users in general and not the Viper. The effect is from the Feedback page (https://starcraft.fandom.com/wiki/Feedback). Both read, not cited."
+        },
+        {
+          "path": "counters",
+          "note": "Lurkers are from the Lurker page (https://starcraft.fandom.com/wiki/Lurker_(StarCraft_II)), which gives no reason, and Thors from the Thor page (https://starcraft.fandom.com/wiki/Thor), whose text is older than the present patch; both read, not cited. The part on bunched fliers and the one on base defences are reasoned from the boxes."
+        },
+        {
+          "path": "combos/0",
+          "note": "The page names the help the cloud gives short-ranged units; the part on Abduct is ours."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a13",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "note": "The fliers of this game hover, yet only weapons marked for Air reach them, unlike the low fliers this term describes. The game has one air layer."
+        },
+        {
+          "path": "roles",
+          "used": "disabler, anti-air",
+          "wanted": "area-denial",
+          "note": "Blinding Cloud makes a patch of ground worthless for shooters for several seconds, and the wiki calls the Viper a specialist in controlling terrain. Area denial asks for a lingering zone on a weapon or a pattern filed under area; lay-smoke is filed under stealth and deception first."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "infest-vehicle",
+          "wanted": "a parasite thrown from range onto any flier",
+          "note": "The contagion variant names this ability, but the pattern is about an attacker that latches on itself. Here the caster stays away, living fliers can be hosts too, and nothing removes the parasite."
+        },
+        {
+          "path": "abilities/3/patterns",
+          "used": "none",
+          "wanted": "consume-ally-for-energy",
+          "note": "It draws health from a friendly building to refill its own energy. sacrifice-for-allies has a feed-the-caster variant, but nothing is spent for good here and the pattern is about buffing allies; the planned drain-health was read as a drain on an enemy, though its summary speaks only of a target."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/secondary",
+          "rule": "roles:anti-air requires hits:high-air",
+          "note": "Its only tool against fliers is an ability, Parasitic Bomb, which harms air units alone. It has no weapon for the check to read."
+        }
+      ]
+    }
+  ]
+}

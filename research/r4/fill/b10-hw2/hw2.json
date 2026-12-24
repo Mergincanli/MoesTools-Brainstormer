@@ -1,0 +1,516 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "hw2",
+  "units": [
+    {
+      "id": "hw2.banished.shroud",
+      "game": "hw2",
+      "faction": "banished",
+      "name": "Shroud",
+      "flavour_affinity": ["soviet"],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "buffer",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech level 2",
+        "basis": "Every Banished leader builds it at the Apex; the Apex table and the unit page both put it at tech 2."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 460,
+        "basis": "Supplies plus power at par, from the Apex table and the unit page, which agree. The total falls under the medium threshold set by the two main battle tanks."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "slow",
+        "notes": "A hovering support flier, much slower than the Banshee, the core Banished aircraft. A patch note that raised its speed slightly had called it slow, and the figure it gave sits just under that of the Hunters, which the game calls slow moving."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A beetle-like flier with six mechanical legs trailing under a rounded shell; it takes the word list's helicopter or VTOL airframe. Large: the length on its page is a little more than the Wraith tank's."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["interceptor"],
+        "notes": "Step 4 of the armour-class steps decided: an aircraft of this kind is light, and a patch note calls its durability low. Its point defence guards the Shroud itself as well as allies, which is the interceptor model; it is off while the cloak runs."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No official source gives its sight, and it is not among the detectors."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "Halopedia's box gives one pilot and Halo Alpha's gives four; neither is a player seat. No passengers."
+      },
+      "abilities": [
+        {
+          "name": "Cloaking Field",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "On a key, throws a cloaking field over itself and nearby friendly troops, vehicles and buildings for a limited time, so enemies cannot target them until a detector reveals them. The point defence stops while the field runs, and a long wait follows before the next one. The Shipmaster's Advanced Cloaking leader power, bought with leader points, makes the field wider and longer lasting and the Shroud cheaper.",
+          "patterns": ["cloak"]
+        },
+        {
+          "name": "Point Defense",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "In normal flight it fires by itself at incoming shots that threaten it or its allies, two at a time, and has to recharge between them. Halo Alpha says it stops missiles and shells but lets bullets and energy weapons through. It is switched off while the cloak is up.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No source shows anything special when it is destroyed, so it takes the default for a crewed machine."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Its field hides a whole knot of allies, who cannot be picked as targets until something detects them."
+        },
+        {
+          "ref": "armour-model:interceptor",
+          "why": "In flight it knocks incoming missiles and shells out of the air, whether they are aimed at it or at allies, single heavy shells included."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-model:interceptor",
+          "why": "It handles only two projectiles at once and must recharge, so a volley gets through, and bullets and energy shots are not stopped at all."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "It has no weapon; its two tricks exclude each other, so a cloaking Shroud intercepts nothing and a detector strips the cloak."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "Slow for a flier, which a patch note gave as one reason it was hard to use at the front."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Its low durability means it cannot take much fire once something gets past its defence."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "sensor:detector",
+          "why": "A detector nearby shows everything under the cloak, the Shroud included."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "It is slow, lightly built and unarmed, so massed anti-air fire brings it down faster than it can intercept."
+        },
+        {
+          "ref": "damage:kinetic",
+          "why": "Bullets pass its point defence, so gunfire that can reach a low flier hurts it directly."
+        },
+        {
+          "ref": "damage:energy",
+          "why": "Energy shots slip past its point defence as bullets do, so lasers and the like wear it down unhindered."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "role:siege",
+          "why": "It can shoot down the single big shell of artillery such as the Kodiak before it lands on the army."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Heavy base turrets firing one big shot at a time can have it picked off in the air."
+        },
+        {
+          "ref": "weapon:guided-missiles",
+          "why": "Its point defence takes incoming missiles out before they hit, a couple at a time."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:raider",
+          "why": "The game's codex has it hiding and guarding raiding parties on their way in."
+        },
+        {
+          "ref": "role:siege",
+          "why": "An artillery piece can be hidden by the cloak, or, with the Shroud in flight, shielded from shells fired back at it."
+        }
+      ],
+      "memorable": "The Banished flying umbrella: it can hide an army or swat shells out of the air, but never both at once.",
+      "as_player": "You fly a slow, unarmed craft over your team and swat incoming missiles and shells without pressing anything. Raise the cloak at the right moment to vanish everyone around you for a while, knowing your interceptor is off until it fades.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Klavbrig_Workshop_Shroud",
+          "title": "Klavbrig Workshop Deceiver, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Carries the Shroud's Phoenix Log, a copy of the in-game codex entry, which gives the two modes and the lack of any attack. The design section adds that the field lasts a limited time; the gameplay section gives the tech, price, two-projectile limit and the Shipmaster's upgrade.",
+          "supports": ["tier", "cost_band", "body", "crew", "abilities/0", "abilities/1", "armour/models", "combos"]
+        },
+        {
+          "url": "https://www.halopedia.org/Banished_Apex",
+          "title": "Banished Apex, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The building table copies the in-game type and description: a support unit that intercepts projectiles, cloaks a radius, can be revealed by detectors and does not fight.",
+          "supports": ["tier", "cost_band", "roles", "abilities", "countered_by"]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/Klavrig_Workshop_Deceiver",
+          "title": "Klavrig Workshop Deceiver, Halo Alpha",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Gives the limits of the intercept system: it works on missiles and shellfire, while bullets and energy pass. Calls the cloak temporary; its price block is from the beta.",
+          "supports": ["abilities/1", "weaknesses", "countered_by", "counters"]
+        },
+        {
+          "url": "https://www.halopedia.org/Season_9_(Halo_Wars_2)",
+          "title": "Season 9 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Patch of 8 February 2018",
+          "note": "Copies the official patch notes: the Shroud's speed and health are raised a little because slow speed and low durability made it hard to use.",
+          "supports": ["mobility/speed", "armour", "weaknesses"]
+        },
+        {
+          "url": "https://halowars2.com/shroud.html",
+          "title": "Shroud, HaloWars2.com",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "A fan site's figures from extracted game files: the cloak's wait and duration, and no damage.",
+          "supports": ["abilities/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "cost_band",
+          "note": "The last patch note to price it, on Halopedia's Season 6 page (17 August 2017), sets a total slightly below the one the Apex table and unit page agree on; theirs is kept, as the registry note says.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/speed",
+          "note": "Its description has no speed word; judged from the patch note, whose figure is just under the one the same notes give the Hunters, called slow moving on Halopedia's Banished Raid Camp page. HaloWars2.com gives a higher figure, a little above the one it gives the Marines, which would read as medium; no later patch note records such a change.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "The codex says the field comes on when the Shroud is deployed and speaks of two modes, so a planted mode is the other reading: a deploy ability with a mode and the anchor trait. No page read shows it stopping or unable to move, which that reading needs, and the design text, Halo Alpha and HaloWars2.com all give a field that runs for a limited time."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "Only HaloWars2.com gives the wait. The codex calls the field persistent, while Halopedia's design text and Halo Alpha say it lasts a limited time.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The Shipmaster upgrade is also read on Halopedia's Let 'Volir/Gameplay page and Season 10 page (range and price). It only changes numbers, so it is no ability of its own."
+        },
+        {
+          "path": "abilities/1",
+          "note": "Which weapons it stops rests on Halo Alpha; the codex and the game's description just say projectiles. The recharge is mentioned on Halopedia's Season 4 and Season 8 patch pages."
+        },
+        {
+          "path": "counters",
+          "note": "The two heavy-shell entries rest on Halopedia's Season 8 patch page, which says its firing rate was raised to stop single big projectiles from base turrets and the Kodiak. The missile entry rests on Halo Alpha and the Season 4 patch page."
+        },
+        {
+          "path": "countered_by",
+          "note": "The anti-air entry is reasoned from its slow speed, low durability and lack of a weapon; the bullets and energy entries rest on Halo Alpha alone."
+        },
+        {
+          "path": "combos",
+          "note": "Raiders follow the codex's mention of raiding parties; the artillery pairing is reasoned from the cloak and the point defence."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "no pattern",
+          "wanted": "intercept-for-allies",
+          "note": "An always-on system that shoots incoming projectiles aimed at nearby allies out of the air, a couple at a time, then recharges. The interceptor armour model covers only the carrier."
+        },
+        {
+          "path": "roles/primary",
+          "used": "buffer",
+          "wanted": "a protector role for units that hide or shield allies",
+          "note": "The type line calls it a support unit, but support needs healing or resupply. Buffer is the closest fit, though the Shroud raises no stat."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/speed",
+          "rule": "mobility:rotor allowed.speed-bands slow",
+          "note": "A hovering support flier that its own patch notes call slow, with a speed figure in line with the slow-moving Hunters."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b10"
+    },
+    {
+      "id": "hw2.yapyap.methane-wagon",
+      "game": "hw2",
+      "faction": "yapyap",
+      "name": "Methane Wagon",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "buffer",
+        "secondary": ["area-denial"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tech level 1",
+        "basis": "Yapyap alone trains it at the Banished outpost, after spending a leader point on the Methane Wagon power. The outpost table puts it at tech 1 and its own page at tech 0; both are tier 1."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 420,
+        "basis": "Supplies plus power at par, the same on the outpost table and the unit page. Under the medium threshold."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": [],
+        "speed": "slow",
+        "notes": "Rolls on four big tyres at the front, unlike the floating Shadow troop carrier it was converted from. The codex calls it slow and rickety. A fan database puts it a shade slower than the Wraith tank."
+      },
+      "body": {
+        "plan": "launcher-rack",
+        "size": "medium",
+        "notes": "A Shadow with its guns and troop bay traded for methane launchers, so it is coded as a vehicle built around a launcher. Medium, like the trucks and troop carriers it is kin to."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["flat-pool"],
+        "notes": "Step 4 of the armour-class steps decided: a support vehicle built on a troop carrier goes with the carriers. The Good Stuff upgrade makes it tougher."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No official source gives its sight, and it is not among the detectors."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "Halopedia's box gives one operator. Its trivia says two Grunts stay aboard and go on fighting if a Spartan hijacks the wagon."
+      },
+      "abilities": [
+        {
+          "name": "Methane Aura",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "A stinking cloud of methane hangs around the wagon at all times. Grunts inside it hit harder and are harder to hurt; enemies inside it do less damage and lose armour. The Good Stuff upgrade widens it.",
+          "patterns": ["rally-allies"]
+        },
+        {
+          "name": "Methane Delivery",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Catapults a keg to a spot some way off. The burst hurts what it lands on and leaves a cloud that for a while does what the aura does: it lifts Grunts and weakens enemies standing in it. A long wait follows. The Good Stuff upgrade makes the shell and its cloud stronger.",
+          "patterns": ["leave-hazard-zone", "rally-allies", "throw-explosive"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["death-blast"],
+        "basis": "in-game",
+        "notes": "The infused methane stored aboard goes off when it is wrecked and hurts enemies close by."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:rally-allies",
+          "why": "Grunts around it fight well above their weight, while enemies in the cloud hit softer and fall faster."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "Its kegs drop the same cloud on a fight it has not reached yet."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:rally-allies",
+          "why": "On its own it fights poorly against every kind of target; its worth is the cloud, and the lift goes only to Grunts."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "A slow, rickety contraption that struggles to keep up or to get away."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "After one keg it waits a long time for the next, so a wasted throw hurts."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "range:>=long",
+          "why": "Guns that shoot from outside the cloud keep their full strength and can pick the wagon off."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "It has little to hit back with, so dedicated vehicle killers that reach it take it apart."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "unit:hw2.banished.marauder",
+          "why": "Halopedia says it usually gets the better of a Marauder thanks to its cloud. No wider link holds, since it rates poorly against vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Only Grunts gain from the cloud; Yapyap fields them cheaply and in numbers, and inside it they deal more damage and take less."
+        },
+        {
+          "ref": "unit:hw2.yapyap.cannon-fodder",
+          "why": "Free Cannon Fodder are weak alone but bite hard in numbers with the wagon's boost."
+        }
+      ],
+      "memorable": "A rickety Grunt keg cart that fires up every Grunt nearby, leaves the enemy reeling, and goes up with a bang.",
+      "as_player": "You drive a slow wheeled cart that barely fights: stay among your Grunts so your cloud lifts them and saps the enemy, and lob kegs onto fights you cannot reach. When your time is up, try to blow up among enemy troops.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Methane_Wagon",
+          "title": "Methane Wagon, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Carries the unit's Phoenix Log, a copy of the in-game codex entry: aura, keg ability, upgrade and the violent blast. The gameplay section says it fights poorly, beats the Marauder and explodes on death.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "abilities",
+            "on_death",
+            "mobility/base",
+            "mobility/speed",
+            "crew",
+            "strengths",
+            "weaknesses",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Banished_outpost",
+          "title": "Banished outpost, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The unit table copies the in-game type and description and gives tech and price, with the leader power as a note.",
+          "supports": ["tier", "cost_band", "roles", "abilities/0", "abilities/1"]
+        },
+        {
+          "url": "https://www.halopedia.org/Shadow",
+          "title": "Shadow, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Lists the wagon's base, the Death Wagon, as a Shadow variant with methane launchers in place of the plasma cannons and troop load.",
+          "supports": ["body", "armour/class"]
+        },
+        {
+          "url": "https://halowars2.com/methane-wagon.html",
+          "title": "Methane Wagon, HaloWars2.com",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "A fan site's figures from extracted game files: the keg's wait and damage, the cloud's effects, health, speed and a weak unnamed weapon.",
+          "supports": ["abilities/1"]
+        },
+        {
+          "url": "https://www.halopedia.org/Season_9_(Halo_Wars_2)",
+          "title": "Season 9 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Patch of 8 February 2018",
+          "note": "Copies the official patch notes, which raise the shell damage of the wagon's Y ability, showing that the keg is a button.",
+          "supports": ["abilities/1"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "tier",
+          "note": "The outpost table says tech 1 and the unit page tech 0; both count as tier 1.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/base",
+          "note": "Rests on the pictures: no text says outright how the wagon moves. The renders and the in-game shot on its page show big tyres, and the codex mentions a parking brake and hopes for hubcaps. The Shadow it is converted from has an anti-gravity drive, by the Halo 2 manual on Halopedia."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The word slow comes from the codex, not from the short in-game description. HaloWars2.com gives a figure above the one it gives the Marines, which would read as medium; its unit data file puts the Wraith just above the wagon.",
+          "sources_disagree": true
+        },
+        {
+          "path": "body/size",
+          "note": "The encyclopedia dimensions on its page are larger than the Wraith tank's, which would make it large; medium follows the truck and troop-carrier examples."
+        },
+        {
+          "path": "armament",
+          "note": "It may well have a weak plain attack: the unit page grades it poor, not unable, against every kind of target, and HaloWars2.com lists a small weapon. No page read names or describes it, so no weapon is recorded."
+        },
+        {
+          "path": "abilities/0",
+          "note": "HaloWars2.com also has the cloud slow enemies; the game's description and codex speak only of damage, armour and confusion."
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "Only HaloWars2.com gives the wait."
+        },
+        {
+          "path": "counters",
+          "note": "The Marauder claim is the wiki's own and names no test. Its wording can also be read as saying the wagon is the more useful buy, not the winner of a head-on fight."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned: the cloud weakens only enemies inside it, and the wagon fights poorly for a vehicle."
+        },
+        {
+          "path": "combos",
+          "note": "Cannon Fodder relying on the wagon is read on Halopedia's Halo Wars 2 page (Units) and Cannon Fodder page."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "rally-allies",
+          "wanted": "buff-and-curse-aura",
+          "note": "One cloud both strengthens nearby allies and weakens enemies inside it; rally-allies covers only the first half."
+        },
+        {
+          "path": "armament",
+          "used": "no weapon",
+          "wanted": "the wagon's weak plain attack",
+          "note": "A fan database shows a small weapon with a reach a bit beyond the Marines', but no source names it or says what it fires."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/speed",
+          "rule": "mobility:wheels allowed.speed-bands slow",
+          "note": "A wheeled cart that the codex calls slow and rickety; the word list's wheels start at medium."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b10"
+    }
+  ]
+}

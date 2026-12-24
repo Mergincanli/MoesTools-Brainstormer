@@ -61,6 +61,7 @@ const BATCH = { id: 'r9', scope: 'test games' }
 const SCRIPTS = {
   'checker.js': { readOnly: true, agents: 4, args: { batch: BATCH, seed: 's', repo: '/repo', groups: [{ label: 'u-a', units: ['a.b.c'], patterns: [] }, { label: 'p1', units: [], patterns: ['p'] }] } },
   'code-units.js': { agents: 2, args: { batch: BATCH, mode: 'fill', jobs: ['j1', 'j2'].map(label => ({ label, agent: label, game: 'g', ws: ws(label), units: [{ id: 'g.f.u', brief: 'b' }] })) } },
+  'check-fill.js': { agents: 2, args: { batch: BATCH, jobs: ['j1', 'j2'].map(label => ({ label, agent: label, game: 'g', ws: ws(label), units: ['g.f.u'] })) } },
   'reconcile.js': { agents: 2, args: { batch: BATCH, units: ['u1', 'u2'].map(id => ({ id, game: 'g', ws: ws(id), a: 'a', b: 'b', reportA: 'ra', reportB: 'rb', diff: '' })) } },
   'patterns.js': { agents: 6, args: { batch: BATCH, groups: ['g1', 'g2'].map(label => ({ label, ws: ws(label), patterns: [{ id: 'p', kind: 'new', summary: 's', units: ['u'] }] })) } },
   'final-review.js': { readOnly: true, agents: 4, args: { batch: BATCH, draft: 'd', dimensions: ['data', 'record'] } },
@@ -72,7 +73,7 @@ const SCRIPTS = {
 // The lists a script returns next to its results (research/workflows/README.md, "What comes back"): failed names the
 // items whose agent returned nothing, unverified those whose skeptic returned nothing.
 const LISTS = {
-  'checker.js': ['failed', 'unverified'], 'code-units.js': ['failed'], 'reconcile.js': ['failed'],
+  'checker.js': ['failed', 'unverified'], 'code-units.js': ['failed'], 'check-fill.js': ['failed'], 'reconcile.js': ['failed'],
   'patterns.js': ['failed', 'unverified'], 'final-review.js': ['failed', 'unverified'], 'verify-fixes.js': ['failed', 'unverified'],
   'rule-fix.js': ['failed', 'unverified'],
 }

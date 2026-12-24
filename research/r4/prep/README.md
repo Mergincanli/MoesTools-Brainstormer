@@ -2,7 +2,7 @@
 
 ## TL;DR
 
-- **R4 is running since 23 December 2026, 21:01** ("continue with R4 full steam ahead"). The editors' notes, the registry edits and Mustafa's answers are in the notes file and in `data/games.json`. The unit list with his answers is [`units.json`](units.json). The points below tell how it stood while it was parked.
+- **R4 ran on 23 and 24 December 2026,** on Mustafa's word ("continue with R4 full steam ahead"). Its report is [../README.md](../README.md). The editors' notes, the registry edits and Mustafa's answers are in the notes file and in `data/games.json`. The unit list with his answers is [`units.json`](units.json). The points below tell how it stood while it was parked.
 - **Parked on 12 November 2026.** The prep ran on 11 November 2026, on Mustafa's word. That evening he stopped R4 before the fill, and on 12 November he moved a first generator ahead of it ([proposal, section 2.2](../../../docs/proposal.md#22-the-research-run)). R4 starts from this record, when he says so.
 - **The unit list is ready:** 85 units. StarCraft II 49 (every Legacy of the Void multiplayer unit except the three workers, no trim), and 9 each for Halo Wars, Halo Wars 2, Planetary Annihilation: TITANS and MechWarrior/BattleTech. 21 candidates were cut, each with a reason.
 - **The Hellion and the Hellbat are one unit** by the field rules as written (the modes rule), so StarCraft II has 49 units, not 50.
@@ -127,7 +127,7 @@ Not testable this way, or not citable:
 - Its web pages may not be read by automated tools at all.
 - Its wiki API is meant for people who edit the wiki; other use is "not supported". For using its data it points to a separate data API that needs an approved request.
 - Through the wiki API: at most one request every 2 seconds, and at most one request that renders a page every 30 seconds; a User-Agent that names the project and gives a contact; compressed answers; one IP address; keep what you fetched.
-- Its text is under CC-BY-SA 3.0: say that it comes from Liquipedia.
+- Its licence is CC-BY-SA 3.0: say that the text comes from Liquipedia.
 - Breaking the terms brings automatic temporary bans.
 
 **Why it matters more than expected.** The prep found that the game's own unit description and its "strong against" and "weak against" help lists can be read only on Liquipedia. The StarCraft Wiki does not carry them, Blizzard's site has no unit pages, and the old Battle.net unit guide sits on web.archive.org, which this session cannot reach. Only 8 unit pages of Liquipedia are in the page cache (Baneling, Carrier, Raven, Reaper, Swarm Host, Warp Prism, Ravager, Void Ray). So without Liquipedia, 41 of the 49 units have no readable official role line. The roles rule then goes on to its next steps (what the unit is and does), and each of those units gets a note of doubt at its main role.

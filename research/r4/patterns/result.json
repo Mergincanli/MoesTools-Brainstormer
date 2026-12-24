@@ -1,0 +1,1904 @@
+{
+  "batch": "r4",
+  "what": "The 15 pattern files of the StarCraft II half: five groups, each with a writer, a skeptic of the other model family and a fix round",
+  "counts": {
+    "patterns": 15,
+    "confirmed_corrections": 91,
+    "applied": 94,
+    "not_applied": 4
+  },
+  "groups": [
+    {
+      "group": "energy",
+      "patterns": [
+        {
+          "id": "burn-energy",
+          "kind": "new in this batch, already registered",
+          "units": [
+            "sc2.terran.ghost",
+            "sc2.protoss.high-templar"
+          ]
+        },
+        {
+          "id": "fuel-weapon-with-energy",
+          "kind": "new in this batch, already registered",
+          "units": [
+            "sc2.protoss.oracle"
+          ]
+        },
+        {
+          "id": "consume-ally-for-energy",
+          "kind": "new in this batch, already registered",
+          "units": [
+            "sc2.zerg.viper"
+          ]
+        }
+      ],
+      "write": {
+        "files": [
+          "data/patterns/burn-energy.json",
+          "data/patterns/fuel-weapon-with-energy.json",
+          "data/patterns/consume-ally-for-energy.json",
+          "data/workshop/words.json"
+        ],
+        "registry_entries": [
+          {
+            "id": "consume-ally-for-energy",
+            "name": "Feed on your own side",
+            "category": "conversion",
+            "summary": "Hold a draining link on a friendly building or unit to turn its health into your own ability energy, up to a full bar.",
+            "why": "Only the name changes. A card prints the name of an extra ability as its button label, and three of the six variants feed on a teammate, on any friendly unit or on a helper, so \"Feed on a friendly building\" would be wrong there. The pattern file already has the new name; the registry in the workspace was not edited. To keep the old name, change the name line of the file back."
+          }
+        ],
+        "unit_links": [],
+        "workshop_words": [
+          {
+            "id": "burn-energy",
+            "gives": [
+              "open"
+            ],
+            "wants": [
+              "friends"
+            ]
+          },
+          {
+            "id": "fuel-weapon-with-energy",
+            "gives": [
+              "stream"
+            ],
+            "wants": [
+              "aim"
+            ]
+          },
+          {
+            "id": "consume-ally-for-energy",
+            "gives": [
+              "mend"
+            ],
+            "wants": [
+              "guard",
+              "friends"
+            ]
+          }
+        ],
+        "open_points": [
+          "unit_links is empty on purpose: every ability and weapon in data/units/ that mentions energy or mana was read, and no further one burns energy, runs a weapon on energy or feeds on an ally. The five existing links to the three patterns are right.",
+          "sc2.protoss.oracle, armament/0 and abilities/0: with fuel-weapon-with-energy written, switching the beam on and off is covered there, while switch-weapon-mode is about two modes with different jobs, and the Oracle has no weapon at all when the beam is off. The Paired entries rule of docs/fields.md asks for switch-weapon-mode all the same, so nothing is proposed; the uncertain entry at armament/0/patterns already says it. Dropping the second link would need a change of that field rule, which is Mustafa's.",
+          "consume-ally-for-energy overlaps with the feed-the-caster variant of sacrifice-for-allies (StarCraft Defiler). The line drawn: a link that drains and lets go is this pattern, and a whole life spent in one gulp is sacrifice-for-allies. The Lich of Warcraft III and of Dota 2 is cited here as the nearest relative, and the pattern has no variant for it. feed-on-minion and feed-the-caster come close and may belong on the list of pairs kept off one card (same_mechanic in data/generator/rules.json), which Mustafa confirms.",
+          "burn-energy, burn-around-you of fuel-weapon-with-energy: burn-around-you is close to an aura form of leave-hazard-zone. It stays here because the drain on the shared bar is the point of it.",
+          "Energy is rare on rolled cards: a card has the resource only when one of its patterns implies it. So burn-energy will meet few targets until more patterns or units use a bar. The file asks Mustafa whether a burn should also add time to running cooldowns.",
+          "fuel-weapon-with-energy requires an energy type of weapon (laser, plasma, tesla, prism, cryo, sonic, drain or psionic) and excludes magazines, finite ammo and overheating on the card; the variants boosted-shots, drawn-weapon, burn-around-you and whole-bar-shot lift the exclusion, and drawn-weapon and burn-around-you also the requirement. This is a design choice, not a sourced fact.",
+          "That the Oracle's beam stops on an empty bar is our reading, as its record says; no page read states it. The pattern's confidence is medium for this reason and because the units rest mostly on one wiki. The same holds for the other two patterns.",
+          "No shooter was found in which a player drains a friendly building or ally for energy, so consume-ally-for-energy has no shooter_analogues; its shooter fit is 2.",
+          "Two cousins that take energy instead of health from an own unit (the Destroyer's Absorb Mana in Warcraft III, the warlock's Dark Pact in World of Warcraft Classic) are left out as variants and named as an open question.",
+          "For the merge, three new patterns change counts that the tests hold: the rule sheet's points table and counts say 69 patterns, N3 counts 52 links in countered_by (now 53, pattern:burn-energy), and the signature-candidate ranges move. data/manifest.json, the docs and the sample cards were not rebuilt here. Rolled cards on fixed seeds change with every new pattern: seed shop-48 in tests/workshop.test.mjs now gives an infantry unit that fits 7 parts where 8 are asked. That shortfall is older than these files: without them 29 of 700 infantry units asked for 8 parts got 7."
+        ],
+        "checks": "format-json: all four files formatted. validate.mjs: OK, no errors; the one warning from these files is that the related pattern drain-health is planned and not written yet. tests/pattern-lines.test.mjs: 2 of 2 pass. copy-check --only for each cited address (20 pages): exit 0, no shared runs; a second six-word comparison with every page read, cited or not, found none. 6,000 rolled cards: every one of the 20 variants came up, none failed to roll. Whole test suite: before these files 817 of 819 pass (the two failures need git history, which the workspace lacks); with them the further failures are the stale manifest, the fixed counts and the seed named in open_points. With a rebuilt manifest in a throwaway copy the cross-check and lock tests pass.",
+        "tool_problems": [
+          "scripts/page-text.mjs could not read classic.battle.net (https://classic.battle.net/war3/nightelf/units/demonhunter.shtml and https://classic.battle.net/war3/undead/units/lich.shtml): \"network error: fetch failed\". The Warcraft Wiki and the Hive Workshop mirror were used instead."
+        ]
+      },
+      "verify": {
+        "verdicts": [
+          {
+            "pattern": "burn-energy",
+            "path": "data/workshop/words.json patterns.burn-energy.gives",
+            "real": true,
+            "reason": "The tag \"open\" has sentences that only fit armour being stripped. Every workshop unit with this signature is told to use it and let the team shoot at soft metal, and many are also told it cracks the armour. Burning energy does neither (only the drain-pulse variant touches shields, never armour).",
+            "evidence": "data/workshop/words.json: links gives open / wants soft, and fight.turn.open. fitOut on rolled cards seed verify-0..2999 (.progress/verify/ws.mjs): 48 of 48 burn-energy signature cards got the turn step, 18 also the armour sentence, e.g. verify-335 spice 1 (backlash) and verify-27 spice 3 (lingering-drain).",
+            "correction": "\"burn-energy\": {\"gives\": [], \"wants\": [\"friends\"]}. No existing tag says that abilities are denied; fitOut runs with the empty list and then prints no turn step for it (tried in memory). tests/workshop.test.mjs only asks that the entry exists."
+          },
+          {
+            "pattern": "burn-energy",
+            "path": "player_translation/feedback/0",
+            "real": true,
+            "reason": "A card prints this line for every variant, but burn-on-hit takes a little per hit, drain-pulse a large slice, and lingering-drain and the beam drain bit by bit: the bar does not empty.",
+            "evidence": "Card verify-377 spice 3 (burn-on-hit signature) prints it as \"tells\". Variant summaries in the same file.",
+            "correction": "The energy bar over the victim drops with a flash and a falling whine that both teams notice."
+          },
+          {
+            "pattern": "burn-energy",
+            "path": "variants/burn-on-hit/overrides/countered_by",
+            "real": true,
+            "reason": "The base reason for range:>=long says long guns keep it too far away to drain anyone. With burn-on-hit the reach is that of the unit's own weapon, rolled apart, so on a long-range weapon the card states a counter that is not true (rule sheet 18: a line says nothing about the unit's weapons).",
+            "evidence": "Card verify-377 spice 3: burn-on-hit on a long-range primary (sniper family) lists countered_by range:>=long with that reason.",
+            "correction": "Add to the burn-on-hit overrides: \"countered_by\": [{\"ref\": \"role:assault\", \"why\": \"A brawler who relies on a gun and thick armour has nothing to lose and walks straight in.\"}, {\"ref\": \"weapon-trait:silence\", \"why\": \"Shut out of its own abilities and weapon for a moment, it cannot drain anybody.\"}]"
+          },
+          {
+            "pattern": "burn-energy",
+            "path": "summary",
+            "real": true,
+            "reason": "Two sentences contradict the file. \"A weapon that only drains is the drain family\" rules out the draining-beam variant and its ELF projector, a weapon that only drains; the drain family is defined as pulling health or energy into the attacker. \"An enemy whose bar is empty, or who has none, loses nothing\" is untrue of the drain-pulse, which strips shields too.",
+            "evidence": "docs/vocabularies.md, Weapon families, row drain; variants drain-pulse and draining-beam and shooter_analogues/1 in the same file.",
+            "correction": "Replace the last two sentences with: \"block-abilities locks the keys for a set time; this takes the fuel, so an enemy whose bar is empty, or who has none, loses no abilities to it. A main weapon that pulls health or energy into its user is the drain family.\""
+          },
+          {
+            "pattern": "burn-energy",
+            "path": "counterplay/4",
+            "real": true,
+            "reason": "A counterplay line with real names outside a bracket, and with the speed and armour of the burner as part of the sentence. Rule sheet 18 allows real names only in one bracket at the end, with the rest standing alone, and no claim about armour or speed. It is a fallback line, so the test does not catch it.",
+            "evidence": "docs/generator-rules.md section 18, part \"Settled when the pattern lines were reworded\". The facts themselves match the two unit records.",
+            "correction": "Hunt the burner before it can reach your energy (in StarCraft II the High Templar is slow and frail, and the Ghost wears no armour)."
+          },
+          {
+            "pattern": "burn-energy",
+            "path": "variants/backlash/seen_in",
+            "real": true,
+            "reason": "The variant empties the whole bar; Mana Burn takes a set amount (50, 100 or 150 by level) and often leaves some, as the file's own example says.",
+            "evidence": "https://warcraft.wiki.gg/wiki/Demon_Hunter_(Warcraft_III), Abilities, Mana Burn table: a fixed amount per level.",
+            "correction": "StarCraft II High Templar (Feedback); in a capped form, Warcraft III Demon Hunter (Mana Burn)"
+          },
+          {
+            "pattern": "burn-energy",
+            "path": "shooter_analogues/3/note",
+            "real": true,
+            "reason": "The note says the page is silent on ability energy. It is not: its history says the grenade drained the Medic's ability energy from 2015 until 2017, and still drains a cloak implant and vehicle cloak.",
+            "evidence": "https://planetside.fandom.com/wiki/EMP_Grenade, History: entries Hotfix of 25 February 2015 and Update of 8 June 2017.",
+            "correction": "The shield half of the idea: the pulse sets the shields of all infantry in reach to zero, friends included and even through walls, and scrambles the display of those it hits directly. From 2015 to 2017 it also emptied the energy of the Medic's ability, and it still drains a cloak."
+          },
+          {
+            "pattern": "fuel-weapon-with-energy",
+            "path": "player_translation/as_user/0",
+            "real": true,
+            "reason": "A card prints it for every variant. It is false for boosted-shots (plain shots are free), drawn-weapon, burn-around-you and whole-bar-shot, where the unit's ordinary attacks cost no energy.",
+            "evidence": "Cards verify-155 spice 1 (boosted-shots), verify-707 spice 3 (burn-around-you) and verify-679 spice 5 (whole-bar-shot) all print it; verify-391 spice 2 (drawn-weapon) prints it beside a mortar that needs no energy. Also the Splitter Rifle: https://titanfall-2-handbook.gitbook.io/en/ion/ions-arsenal, Splitter Rifle section: only split fire costs energy.",
+            "correction": "Your energy attack is paid from the same bar as your other abilities, so stop once the target is down."
+          },
+          {
+            "pattern": "fuel-weapon-with-energy",
+            "path": "player_translation/feedback/0",
+            "real": true,
+            "reason": "Says the weapon glows. The burn-around-you variant is an aura, lifts the weapon requirement, and can sit on a unit with no weapon at all.",
+            "evidence": "Card verify-707 spice 3 prints it for burn-around-you; verify-584 spice 5 and verify-778 spice 4 carry that variant with no primary, secondary or conditional weapon.",
+            "correction": "While it draws on its energy the unit glows and hums, and the bar over it shrinks where both teams can see it."
+          },
+          {
+            "pattern": "fuel-weapon-with-energy",
+            "path": "variants/hold-for-more (summary and overrides.kinds)",
+            "real": true,
+            "reason": "The kind is channel, which means the key is held for the ability to run at all, so holding the key cannot also be the harder mode. The source mechanic is switched on by the ability key and boosted by holding the fire button.",
+            "evidence": "data/vocab/ability-kinds.json, channel. https://wiki.warframe.com/w/Damage/Magnetic_Damage, the Danse Macabre ability text on that page: ends on a second press of the ability key, fire button held doubles damage and drain. Card verify-646 spice 2 prints \"holding Q\" on a channel.",
+            "correction": "overrides.kinds: [\"toggle\"]; summary: \"Its energy weapon drains the bar while it runs, and holding the fire button makes it hit harder at twice the drain.\""
+          },
+          {
+            "pattern": "consume-ally-for-energy",
+            "path": "counterplay/0",
+            "real": true,
+            "reason": "The pattern is an extra only, so a card prints just this first counterplay line. The quick-bite variant takes its energy at once, so there is no moment of feeding to strike.",
+            "evidence": "Card verify-1222 spice 3 (quick-bite) lists it in matchups.counterplay; variants/quick-bite in the same file.",
+            "correction": "counterplay[0]: \"Finish what it has fed on: whatever it drained is weaker for it.\" and counterplay[2]: \"Strike as it feeds: for a moment its mind is on the meal and not on you.\""
+          },
+          {
+            "pattern": "consume-ally-for-energy",
+            "path": "player_translation/as_user/0",
+            "real": true,
+            "reason": "Printed for every variant. On quick-bite there is no dropping out of the fight and no choice of how long to feed; the same card says the bite works in the middle of a fight.",
+            "evidence": "Card verify-1222 spice 3 prints it in as_user while its strength line says the bite works even mid-fight.",
+            "correction": "When your bar runs low, feed on your own side instead of waiting for it to refill."
+          },
+          {
+            "pattern": "consume-ally-for-energy",
+            "path": "generator/countered_by/0 (role:raider) why",
+            "real": true,
+            "reason": "The base reason speaks of catching it while it feeds and is used by quick-bite, which has no feeding time.",
+            "evidence": "variants/quick-bite has no countered_by of its own, so it takes generator.countered_by.",
+            "correction": "Flankers can slip behind the line and catch it by the friend or building it feeds on."
+          },
+          {
+            "pattern": "consume-ally-for-energy",
+            "path": "summary",
+            "real": true,
+            "reason": "Says the link lets go before the ally dies, but the feed-on-minion variant can finish the helper off.",
+            "evidence": "variants/feed-on-minion/summary in the same file.",
+            "correction": "Replace \"The link lets go before the ally dies; where the whole life goes in one gulp\" with \"The link lets go before a building or a teammate dies, while a helper can be used up; where a whole life goes in one gulp\"."
+          },
+          {
+            "pattern": "consume-ally-for-energy",
+            "path": "other_examples/2 and other_examples/3 (and source_terms \"Dark Ritual\", \"Sacrifice\")",
+            "real": true,
+            "reason": "By the file's own dividing line these are another mechanic: both Lich abilities kill the unit in one gulp, which the summary assigns to sacrifice-for-allies (feed-the-caster). other_examples lists uses of this pattern and is used to count franchises, so Warcraft and Dota would be counted for a mechanic they do not show here.",
+            "evidence": "https://warcraft.wiki.gg/wiki/Lich_(Warcraft_III), Dark Ritual box; https://dota2.fandom.com/wiki/Lich/Old_Abilities, Sacrifice box and its note on the instant gain. docs/fields.md, other_examples and franchise.",
+            "correction": "Remove the two Lich entries from other_examples and \"Dark Ritual\" and \"Sacrifice\" from source_terms; the names stay in the seen_in of feed-on-minion. The two entries may go to sacrifice-for-allies instead."
+          },
+          {
+            "pattern": "consume-ally-for-energy",
+            "path": "other_examples/2/note (moot if the entry is removed)",
+            "real": true,
+            "reason": "Gives the old conversion figure as the present one (the cited wiki has 33, 55 and 80 per cent by level; only the older guide ends at 100), leaves out that the target must be Undead, and says skeletons cost nothing to replace, which the page does not say (only that they are easy to replace).",
+            "evidence": "https://warcraft.wiki.gg/wiki/Lich_(Warcraft_III), Dark Ritual box, level table and the tip below it; https://classic.hiveworkshop.com/war3/undead/units/lich.shtml, Dark Ritual table.",
+            "correction": "The all-at-once cousin: the Lich kills one of its owner's own Undead units (no heroes) and gains mana from the health it still had: a third at the first level and more at each later one, up to 80% on the current wiki (an older guide gives all of it). Players feed it raised skeletons, which are easy to replace, or units that are about to die anyway."
+          }
+        ],
+        "checked": [
+          "burn-energy sources: Mana Burn, Spell Breaker Feedback, E.M.P., Mana Break, Crysis 3 grenade, ELF projector and Warframe magnetic notes match their pages. Small omission not counted: heroes resist part of the Mana Burn damage.",
+          "burn-energy facts in play lines: patches 5.0.11 and 5.0.12 both did lower the largest EMP radius (patch notes read, though the file cites neither); Feedback damage is half the energy in StarCraft II against all of it before; Ghost has no armour; Invoker leaves about three seconds.",
+          "burn-energy fields, variants, kinds, implies, counters, unit links: match the schema, word lists and the Ghost and High Templar records; no duplicate of block-abilities or drain-health; no rolled burn-on-hit card in 6,000 lacked a weapon altogether.",
+          "fuel-weapon sources: Destroyer, Immolation, Pulse Nova, Ion (three pages), Exalted Blade, Peacemaker and Tribes 2 notes hold. Not counted: the Destroyer can also take mana from own units, which its note leaves out.",
+          "fuel-weapon design: not a duplicate of switch-weapon-mode or overclock-self; Oracle link and figures hold. Not counted: requires can be met by the second weapon, so \"its gun\" may be unclear on a card with a non-energy main gun; workshop tags stream/aim are per pattern and fit whole-bar-shot and the aura poorly (\"do not let go\" on a one-shot).",
+          "consume sources: co-op Viper, Tosh Consumption, Dota Sacrifice notes match; Viper record link holds (buildings only, stops near death or at a full bar).",
+          "consume registry change: the reason holds (the name of an extra is its button label; three of six variants feed on something other than a building).",
+          "consume design: a card with this pattern usually has no other part that names energy (59 of 60 rolls), but the energy word is defined as one pool for weapons, shields and abilities, so not counted. feed-on-minion is close to sacrifice-for-allies/feed-the-caster; the writer's open point already puts the pair to Mustafa.",
+          "unit links: a text scan of data/units found no further ability that burns energy, runs a weapon on energy or feeds on an ally.",
+          "tests/pattern-lines.test.mjs passes; scripts/validate.mjs exits 0; copy-check on all 20 cited addresses: no shared runs."
+        ],
+        "tool_problems": []
+      },
+      "fix": {
+        "applied": [
+          {
+            "pattern": "burn-energy",
+            "path": "data/workshop/words.json patterns.burn-energy.gives",
+            "change": "The list is now empty; wants stays friends.",
+            "evidence": "fitOut on 3,000 rolled cards: none of the 48 cards with this signature gets the soft-metal step or the armour sentence any more."
+          },
+          {
+            "pattern": "burn-energy",
+            "path": "player_translation/feedback/0",
+            "change": "The bar drops instead of emptying, as proposed.",
+            "evidence": "Variant summaries in the file; card verify-377 spice 3 now prints a line that is true for it.",
+            "also_changed": [
+              "generator/adds_strengths/0: 'Can leave an enemy ...' instead of 'Leaves an enemy ...'. It made the same claim of an empty bar and is printed for delayed-drain and lingering-drain, which may leave some."
+            ]
+          },
+          {
+            "pattern": "burn-energy",
+            "path": "variants/burn-on-hit/overrides/countered_by",
+            "change": "Own list with role:assault and weapon-trait:silence, without the long-range counter, as proposed.",
+            "evidence": "src/core/data.ts, makeBlock: a list in the overrides replaces the base list whole."
+          },
+          {
+            "pattern": "burn-energy",
+            "path": "summary",
+            "change": "The last two claims replaced, as proposed.",
+            "evidence": "docs/vocabularies.md, Weapon families, row drain."
+          },
+          {
+            "pattern": "burn-energy",
+            "path": "counterplay/4",
+            "change": "Reworded with the real names in one bracket at the end, as proposed.",
+            "evidence": "docs/generator-rules.md, section 18."
+          },
+          {
+            "pattern": "burn-energy",
+            "path": "variants/backlash/seen_in",
+            "change": "Mana Burn is named as the capped form, as proposed.",
+            "evidence": "https://warcraft.wiki.gg/wiki/Demon_Hunter_(Warcraft_III), Mana Burn box and patch list: a set amount of 50, 100 or 150 by level."
+          },
+          {
+            "pattern": "burn-energy",
+            "path": "shooter_analogues/3/note",
+            "change": "The false sentence about the page is gone; the drain of the Medic's energy between 2015 and 2017 is in. Worded a little more narrowly than proposed: the drain (not emptying) of the Medic's energy, and only the cloaks of an implant and of a vehicle as what is still drained.",
+            "evidence": "https://planetside.fandom.com/wiki/EMP_Grenade, History, hotfix of 25 February 2015 and update of 8 June 2017: the first adds the drain of Medic energy, the second ends it and names the implant cloak and the Sunderer's cloak as exceptions.",
+            "also_changed": [
+              "shooter_analogues/3/sources/0/note now names the History section too."
+            ]
+          },
+          {
+            "pattern": "fuel-weapon-with-energy",
+            "path": "player_translation/as_user/0",
+            "change": "As proposed.",
+            "evidence": "https://titanfall-2-handbook.gitbook.io/en/ion/ions-arsenal, Splitter Rifle section: only the split shots cost energy.",
+            "also_changed": [
+              "player_translation/teammates/1, generator/countered_by/0 (pattern:burn-energy) and counterplay/2 said that an empty bar takes all of the unit's firepower. They now speak of its energy attack and its other abilities. The first two are printed on cards, for example verify-155 spice 1, whose autocannon needs no energy."
+            ]
+          },
+          {
+            "pattern": "fuel-weapon-with-energy",
+            "path": "player_translation/feedback/0",
+            "change": "The unit glows, not the weapon, as proposed.",
+            "evidence": "Card verify-707 spice 3 (burn-around-you)."
+          },
+          {
+            "pattern": "fuel-weapon-with-energy",
+            "path": "variants/hold-for-more (summary and overrides.kinds)",
+            "change": "kinds is toggle, and the summary says that the fire button is held, as proposed.",
+            "evidence": "https://wiki.warframe.com/w/Damage/Magnetic_Damage, Danse Macabre box: a second press of the ability key ends it, and holding fire doubles damage and drain. Card verify-646 spice 2 now rolls it as a toggle and prints the new line."
+          },
+          {
+            "pattern": "consume-ally-for-energy",
+            "path": "counterplay/0 and counterplay/2",
+            "change": "Swapped and reworded, as proposed.",
+            "evidence": "src/core/text.ts: an extra ability prints only the first counterplay line."
+          },
+          {
+            "pattern": "consume-ally-for-energy",
+            "path": "player_translation/as_user/0",
+            "change": "As proposed.",
+            "evidence": "Card verify-1222 spice 3 (quick-bite)."
+          },
+          {
+            "pattern": "consume-ally-for-energy",
+            "path": "generator/countered_by/0 (role:raider) why",
+            "change": "As proposed.",
+            "evidence": "quick-bite has no countered_by of its own."
+          },
+          {
+            "pattern": "consume-ally-for-energy",
+            "path": "summary",
+            "change": "As proposed: a building or teammate is let go in time, a helper can be used up.",
+            "evidence": "variants/feed-on-minion/summary."
+          },
+          {
+            "pattern": "consume-ally-for-energy",
+            "path": "other_examples/2, other_examples/3, source_terms",
+            "change": "Both Lich entries and the terms Dark Ritual and Sacrifice are out, by the integrator's ruling. The names stay in seen_in of feed-on-minion; the last line of changes_from_rts still names the two games.",
+            "evidence": "https://warcraft.wiki.gg/wiki/Lich_(Warcraft_III), Dark Ritual box: the whole unit is spent at once."
+          }
+        ],
+        "not_applied": [
+          {
+            "pattern": "consume-ally-for-energy",
+            "path": "other_examples/2/note",
+            "why": "Falls away with the removed entry, as the integrator ruled."
+          }
+        ],
+        "checks": "format-json: the four files are formatted. validate.mjs: exit 0, OK; the one warning from these files is that the related pattern drain-health is planned and not written yet. tests/pattern-lines.test.mjs: 2 of 2 pass. copy-check --only for each of the 17 cited addresses: exit 0, no shared runs. Extra: tests/workshop.test.mjs gives 22 of 24, with the same two failures before and after these corrections (the manifest is not rebuilt here, and one unit gets 7 parts where 8 are asked). review is unchecked in all three files.",
+        "open_points": [
+          "The two Lich entries, with their pages, are kept in .progress/fix/before/consume-ally-for-energy.json of the workspace, in case they go to sacrifice-for-allies. That file was not touched. If they go there, use the corrected note of the skeptic for Dark Ritual.",
+          "With the Lich entries gone, all examples of consume-ally-for-energy come from one franchise, StarCraft."
+        ],
+        "tool_problems": []
+      }
+    },
+    {
+      "group": "guard",
+      "patterns": [
+        {
+          "id": "raise-shield",
+          "kind": "registered since the start, no file yet",
+          "units": [
+            "sc2.protoss.immortal"
+          ]
+        },
+        {
+          "id": "shrug-off-control",
+          "kind": "new in this batch, already registered",
+          "units": [
+            "sc2.zerg.ultralisk"
+          ]
+        },
+        {
+          "id": "snare-in-area",
+          "kind": "new in this batch, already registered",
+          "units": [
+            "sc2.zerg.infestor"
+          ]
+        }
+      ],
+      "write": {
+        "files": [
+          "data/patterns/raise-shield.json",
+          "data/patterns/shrug-off-control.json",
+          "data/patterns/snare-in-area.json"
+        ],
+        "registry_entries": [
+          {
+            "id": "raise-shield",
+            "name": "A shield that absorbs damage",
+            "category": "defence",
+            "summary": "A shield that soaks up damage for a short time: raised or projected on a key, or set off by itself when damage lands.",
+            "why": "The batch unit's version (the Immortal's Barrier) springs up by itself with no key, which the present wording, switch on or project, does not cover."
+          },
+          {
+            "id": "shrug-off-control",
+            "name": "Shrug off control",
+            "category": "defence",
+            "summary": "A standing passive: slows, snares, stuns and takeovers fail on you or bite far less, so plain damage and distance are the reliable answers.",
+            "why": "Three of the four written variants cover only part of the list (slows and shoves weakened, takeovers only, or abilities of both sides shut out), so the present wording promises more than they give."
+          }
+        ],
+        "unit_links": [],
+        "workshop_words": [
+          {
+            "id": "raise-shield",
+            "gives": [
+              "tough"
+            ],
+            "wants": [
+              "reach"
+            ]
+          },
+          {
+            "id": "shrug-off-control",
+            "gives": [
+              "tough"
+            ],
+            "wants": [
+              "reach"
+            ]
+          },
+          {
+            "id": "snare-in-area",
+            "gives": [
+              "slow",
+              "hold",
+              "area"
+            ],
+            "wants": [
+              "friends",
+              "crowd"
+            ]
+          }
+        ],
+        "open_points": [
+          "No pattern of the three turned out to be a variant of an existing one. Nearest overlaps: snare-in-area's lingering-patch variant sits next to leave-hazard-zone's slow-field (the difference is that the patch also shuts off escape moves); drop the variant if that line is too thin.",
+          "raise-shield, Sentry: Guardian Shield (sc2.protoss.sentry abilities/1) is linked to rally-allies as its ward-aura variant and I did not add a raise-shield link, but the open question in dampen-missile-fire.json says it belongs to raise-shield. The merge pass should settle which home it has and then close that question.",
+          "snare-in-area is not on the hard-control list (data/generator/rules.json). It leaves weapons working but locks every escape. If it goes on the list, use escape index 0 of as_target (an avoid line) with min_tier t2, as written. This is a rules choice; it is also an open question in the file.",
+          "No further unit ability or weapon in data/units/ should link any of the three, and no present link looks wrong. sc2.zerg.ultralisk keeps a fit_note asking for an immune link to slow or stun; pattern:shrug-off-control now exists, and the merge pass may or may not use immune:shrug-off-control there.",
+          "Expected merge-step work, seen by running the tests on a copy with these files (manifest and cards rebuilt): check-generator-data says the sheet's table has 69 patterns and the data 72 (also fails its own tests); tests/core-roles.test.mjs expects at most 28 signature candidates at spice 1 and now gets 29; before the rebuild, manifest and data-version tests fail too.",
+          "Two tests fail on the rebuilt copy for reasons that look like test brittleness, not bad data: tests/roll-fixes.test.mjs (extras summary) compares the raw variant summary although the card writer turns a key phrase such as On a key into the real key (other patterns with such summaries would trip it too; the first hit is now fix-40, raise-shield); tests/roll-card.test.mjs T5 finds no card with pattern:hijack-vehicle in its sweep, because the larger pool changes which patterns the sweep draws. All 290 of the tests run passed without my three files."
+        ],
+        "checks": "format-json: clean. validate.mjs: exit 0, no errors; one warning from these files (raise-shield relates to brace, which is registered but not written). tests/pattern-lines.test.mjs: 2 of 2 pass. copy-check --only for each of the 12 cited pages: exit 0, no shared runs. Cards rolled with every variant were read through. The wider generator and card tests fail only on the points listed in open_points.",
+        "tool_problems": [
+          "scripts/page-text.mjs: asked for warcraft.wiki.gg pages titled Spell_Immunity, Spell_immunity, Spell_Immunity_(Warcraft_III) and Magic_immunity, leagueoflegends.fandom.com/wiki/Grounded, overwatch.fandom.com/wiki/Sub-Role and cnc.fandom.com/wiki/Robot_tank_(Red_Alert_2); the wiki API answered that the page does not exist. These were guessed titles; other pages served."
+        ]
+      },
+      "verify": {
+        "verdicts": [
+          {
+            "pattern": "shrug-off-control",
+            "path": "counterplay/0",
+            "real": true,
+            "reason": "False for two of the four variants that print it. The slot is extra, so this is the one counterplay line a card shows. It tells the enemy to keep stuns, slows and takeovers for its friends, but the steady-feet variant says that stuns and takeovers still work, and the untakeable variant says that slows and stuns still work. The card then advises against the very answers that its own weakness line names.",
+            "evidence": "docs/generator-rules.md, section 18, \"Settled when the pattern lines were reworded\": a printed line must be true for every variant. src/core/text.ts, the counterplay step, takes the first line for an extra. In 2,000 cards rolled from the workspace, the line stood on 23 steady-feet cards and 14 untakeable cards, beside the weakness lines that say the opposite.",
+            "correction": "Read its mark before you spend an ability on it: whatever it shrugs off is wasted there, so keep that for its friends and use what still works."
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "player_translation/as_user/0",
+            "real": true,
+            "reason": "Same fault in the only as-user line a card prints. \"Walk where others would be held\" is wrong for untakeable, which is held like anyone else, and half wrong for steady-feet, which stuns still stop.",
+            "evidence": "src/core/text.ts prints the first sentence of the first no-key line for a passive extra; the rolled cards v-197 (untakeable) and v-198 (steady-feet) show it. The variants' own summaries and weaknesses say what still works.",
+            "correction": "No key: whatever you shrug off fails on you or barely bites, so do not let those effects hold you back, but watch your health, as ordinary damage still gets through."
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "variants/0/overrides/adds_strengths/0/why",
+            "real": true,
+            "reason": "The nothing-holds-it strength says that nothing but damage stops it, while the inherited countered_by link to pull-target says it can still be dragged out of place. Both print on the same card.",
+            "evidence": "Of 7 rolled nothing-holds-it cards, 5 carried both lines. The pattern's own changes_from_rts/2 and the Ultralisk record (data/units/sc2.json, uncertain entry on strengths/6) say that the Viper's pull still works.",
+            "correction": "Slows, snares, stuns and takeovers all fail on it, so it keeps coming where others would be held or turned."
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "variants/3/overrides/countered_by/0/why",
+            "real": true,
+            "reason": "\"It has no answer to distance\" speaks about the rest of the unit (its weapon, speed and other abilities), which is rolled apart. A spell-proof card can also hold a dash, a teleport or a fast body.",
+            "evidence": "docs/generator-rules.md, section 18, \"Settled when the pattern lines were reworded\": a line says nothing about the unit's weapons, armour, speed, size or cost. The line printed on the rolled cards v-224 and v-823.",
+            "correction": "Guns reach it whatever it shrugs off, and from far away they hurt it like any other unit."
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "source_terms/4",
+            "real": true,
+            "reason": "\"Unstoppable\" is not an in-game name for this mechanic. In Overwatch it names the short status that a timed ability gives, and the pattern's own summary rules out immunity switched on for a few seconds. The example note on Stalwart says so too.",
+            "evidence": "https://overwatch.fandom.com/wiki/Status_effect, section Unstoppable: its table lists four abilities, and each gives the status only while a short timed action runs. https://overwatch.fandom.com/wiki/Passive_ability, Stalwart row: only slows and knockback, weakened by two fifths.",
+            "correction": "Remove \"Unstoppable\": [\"Frenzied\", \"Spell Immunity\", \"Fortified\", \"Stalwart\"]. The generic alias \"unstoppable\" may stay."
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "other_examples/1/confidence",
+            "real": true,
+            "reason": "High does not fit the evidence cited. The example rests on one page of one wiki, and that page does not say it copies official text. The other single-wiki examples in this file are medium.",
+            "evidence": "docs/vocabularies.md, Confidence levels: one established site is medium; high needs official text or two sites. https://cnc.fandom.com/wiki/Robot_tank, Background and Game unit sections: the immunity stands there in the wiki's own prose.",
+            "correction": "\"medium\". (The unit record ra2.allied.robot-tank is high because it also cites EA's own page; high would be right here only if that page were read and added as a second source.)"
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "other_examples/1/unit_id",
+            "real": true,
+            "reason": "The Robot Tank is a researched unit, so the example should carry its unit id.",
+            "evidence": "data/units/ra2.json holds ra2.allied.robot-tank. schemas/pattern.schema.json, example.unit_id: the unit id once the unit is in the database; depend-on-relay and repair-allies already do this. Low weight: many older examples lack it.",
+            "correction": "Add \"unit_id\": \"ra2.allied.robot-tank\"."
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "confidence",
+            "real": true,
+            "reason": "High is above what the one linked unit supports: the ability rests on one wiki, and the unit itself is medium.",
+            "evidence": "data/units/sc2.json, sc2.zerg.ultralisk: confidence medium; abilities/0 is supported only by https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II). docs/vocabularies.md, Confidence levels. Low weight: older pattern files differ here (7 high and 9 medium when every linked unit is medium).",
+            "correction": "\"medium\""
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "registry summary (proposed)",
+            "real": true,
+            "reason": "The proposed wording still promises more than two variants give. Untakeable leaves slows, snares and stuns at full strength, and steady-feet leaves stuns and takeovers at full strength, so \"fail on you or bite far less\" is not true of the whole list.",
+            "evidence": "data/patterns/shrug-off-control.json, variants/1 and variants/2: summaries and adds_weaknesses.",
+            "correction": "A standing passive: some or all of the effects that slow, hold or take over a unit fail on you or bite far less, so plain damage and distance are the reliable answers."
+          },
+          {
+            "pattern": "snare-in-area",
+            "path": "player_translation/feedback/0",
+            "real": true,
+            "reason": "Not true for three of the four variants that print it. A net-grenade net has no timer: it stays until the victim pulls it off. The well and the patch put no web or net on anyone, and the patch works on whoever stands in it.",
+            "evidence": "https://valorant.fandom.com/wiki/GravNet, description and stats table: a removal time is given and no duration. https://overwatch.fandom.com/wiki/Zarya, Graviton Surge box: a pull inside a field. The line printed as the tells of rolled net-grenade (v-286), drawing-well (v-173) and lingering-patch (v-487) cards.",
+            "correction": "The area is drawn on the ground in team colour just before it hits, and everyone caught wears a visible mark that stays for as long as the snare holds them."
+          },
+          {
+            "pattern": "snare-in-area",
+            "path": "variants/3/overrides",
+            "real": true,
+            "reason": "The drawing well pulls and does not slow, but it inherits two reasons about slowing: counters speed:>=fast (\"once slowed\") and countered_by shrug-off-control (a unit that shrugs off slows walks through). The second also goes against shrug-off-control, which says a pull is not the kind of control it covers.",
+            "evidence": "variants/3/summary names a drag and locked escapes, no slow; https://overwatch.fandom.com/wiki/Zarya, Graviton Surge box, says the same. Of 8 rolled drawing-well cards, 7 printed the first line and 6 the second.",
+            "correction": "Add to variants/3/overrides: \"counters\": [{\"ref\": \"category:mobility\", \"why\": \"A unit that lives by dashing, jumping or digging away can lose its way out.\"}, {\"ref\": \"speed:>=fast\", \"why\": \"Speed does not save a quick unit that the well has already drawn in.\"}], \"countered_by\": [{\"ref\": \"range:>=long\", \"why\": \"Long-range units can stay outside the throw and shoot the thrower.\"}]"
+          },
+          {
+            "pattern": "snare-in-area",
+            "path": "player_translation/as_user/0",
+            "real": true,
+            "reason": "\"Throw it\" has nothing to refer to when the pattern is an extra: the card prints only this sentence, in a row with the lines of other abilities, and never the extra's summary.",
+            "evidence": "Rolled card v-30: the line follows one about mending yourself, so \"it\" reads as that. \"Throw\" also fits the laid patch poorly.",
+            "correction": "Press the key to snare a spot where enemies are bunched or about to run; what counts is how many you catch and whether your team shoots them while they cannot leave."
+          },
+          {
+            "pattern": "snare-in-area",
+            "path": "registry summary (no change proposed)",
+            "real": true,
+            "reason": "The registry says only \"slowed to a crawl\", while the pattern's own summary says slowed or held, and one variant can hold. The writer proposed changes to the other two entries on the same ground.",
+            "evidence": "data/pattern-registry.json, entry snare-in-area, against data/patterns/snare-in-area.json, summary and variants/2. https://dota2.fandom.com/wiki/Underlord, Pit of Malice box: a root, not a slow. Low weight.",
+            "correction": "On a key, hit an area so that every enemy caught in it is slowed to a crawl or held for a few seconds and cannot use its ways out."
+          },
+          {
+            "pattern": "raise-shield",
+            "path": "player_translation/as_user/0",
+            "real": true,
+            "reason": "The line never names the shield. As an extra it is the only sentence printed, so the player reads \"raised early it is waited out\" without learning what is raised.",
+            "evidence": "Rolled cards v-43 (bursting-barrier) and v-333 (ally-barrier): the line stands between the lines of other abilities, and the card has no other text about the shield for an extra.",
+            "correction": "Press the key to raise the shield just before the big hit lands: too early and it is waited out or shot away, too late and it saves nothing."
+          },
+          {
+            "pattern": "raise-shield",
+            "path": "confidence",
+            "real": true,
+            "reason": "High is above what the one linked unit supports: apart from a patch note, which does not count toward high, the Barrier rests on one wiki, and the unit itself is medium.",
+            "evidence": "data/units/sc2.json, sc2.protoss.immortal: confidence medium; abilities/0 is supported by https://starcraft.fandom.com/wiki/Immortal and the 5.0.12 patch notes. docs/vocabularies.md, Confidence levels. Low weight, as for shrug-off-control.",
+            "correction": "\"medium\""
+          }
+        ],
+        "checked": [
+          "All three: node scripts/validate.mjs ends OK, and node --test tests/pattern-lines.test.mjs passes 2 of 2. With every correction above that touches a pattern file applied to a private copy, both still pass, and 400 cards rolled from it print the new lines correctly.",
+          "All three: copy-check --only on every cited page found no shared run of six words; a second check of my own against the Immortal, Infestor and Ultralisk pages found none either.",
+          "All three: categories, also_in, classes, tiers, kinds, slot, rarity, team-play hooks and minimum spice fit their definitions. No requires, implies or excludes is missing, as far as I could show.",
+          "All three: no other ability or weapon in data/units/ does one of these mechanics without a link, and the three present links are right. No unit link is needed.",
+          "All three: the workshop words use known tags and match the nearest patterns (become-invulnerable, pull-target, lay-mines).",
+          "raise-shield, source unit: the Immortal's Barrier rises by itself on damage, soaks a set amount for a short time and also takes the hit that sets it off.",
+          "raise-shield, examples: Abaddon, the Supreme Commander shields, Zarya's two barriers and Gibraltar's Gun Shield say what the notes say, and medium is right for each.",
+          "raise-shield, registry summary (proposed): true for all six variants.",
+          "raise-shield, hook order: protector comes first and is shown for self-only variants too. become-invulnerable does the same, so I do not count it as a fault.",
+          "raise-shield, charging-barrier: counterplay/1 (break it fast) and the strength (shooting it feeds the unit) pull against each other, but both are true and make a real choice. Not a confirmed fault.",
+          "raise-shield, duplicates: different from become-invulnerable (full immunity), build-cover (a lasting wall) and rally-allies ward-aura (a trimmed hit). Where Guardian Shield belongs stays an open question, as the writer says.",
+          "shrug-off-control, source unit: the wiki's Frenzied box and the unit record give immunity to snares, stuns, slows and takeovers, always on.",
+          "shrug-off-control, examples: Dryad, Robot Tank, Stalwart (two fifths off slows and knockback) and Fortified (gunfire does not slow the player) say what the notes say. Apart from the Robot Tank's confidence, the levels are right.",
+          "shrug-off-control, duplicates: no existing pattern is a standing immunity to control; become-invulnerable is timed and covers damage.",
+          "snare-in-area, source unit: Fungal Growth slows an area and stops Blink, Tactical Jump, burrowing and boarding.",
+          "snare-in-area, examples: Miasma, Pit of Malice, GravNet and Graviton Surge say what the notes say. High for GravNet and Graviton Surge can stand: the first page quotes a labelled in-game description, and the second has an official-description field in its ability box.",
+          "snare-in-area, hard control: leaving it off the list in data/generator/rules.json is right. docs/generator-rules.md, section 6, says that roots and slows are not hard control, which also goes a long way to answering open_questions/0.",
+          "snare-in-area, duplicates: the lingering patch differs from leave-hazard-zone slow-field by locking escapes, and from lay-mines snare-trap by covering an area in plain sight. The first pair is close enough to be looked at for the same_mechanic list in the merge pass."
+        ],
+        "tool_problems": []
+      },
+      "fix": {
+        "applied": [
+          {
+            "pattern": "shrug-off-control",
+            "path": "counterplay/0",
+            "how": "applied with a small change",
+            "note": "Says 'wasted or weakened' where the correction had 'wasted': steady-feet only weakens slows and shoves (https://overwatch.fandom.com/wiki/Passive_ability, Stalwart row: cut by 40%)."
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "player_translation/as_user/0",
+            "how": "applied with a small change",
+            "note": "'fails on you or bites far less' instead of 'or barely bites': a 40% cut still bites, and the file already says 'far less'."
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "variants/0/overrides/adds_strengths/0/why",
+            "how": "as given"
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "variants/3/overrides/countered_by/0/why",
+            "how": "as given"
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "source_terms/4",
+            "how": "as given",
+            "note": "Unstoppable removed. Page read again (https://overwatch.fandom.com/wiki/Status_effect, Unstoppable table): four abilities, all timed. The alias stays."
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "other_examples/1/confidence",
+            "how": "as given",
+            "note": "medium"
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "other_examples/1/unit_id",
+            "how": "as given",
+            "note": "ra2.allied.robot-tank"
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "confidence",
+            "how": "as given",
+            "note": "medium"
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "registry summary",
+            "how": "given under registry_entries"
+          },
+          {
+            "pattern": "snare-in-area",
+            "path": "player_translation/feedback/0",
+            "how": "as given"
+          },
+          {
+            "pattern": "snare-in-area",
+            "path": "variants/3/overrides",
+            "how": "as given",
+            "note": "counters and countered_by added, so the drawing well drops the two reasons about slowing."
+          },
+          {
+            "pattern": "snare-in-area",
+            "path": "player_translation/as_user/0",
+            "how": "as given"
+          },
+          {
+            "pattern": "snare-in-area",
+            "path": "registry summary",
+            "how": "given under registry_entries"
+          },
+          {
+            "pattern": "raise-shield",
+            "path": "player_translation/as_user/0",
+            "how": "as given"
+          },
+          {
+            "pattern": "raise-shield",
+            "path": "confidence",
+            "how": "as given",
+            "note": "medium"
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "variants/0/summary",
+            "how": "same claim elsewhere",
+            "note": "'damage and distance are the sure answers to it' replaces the claim that nothing else is left, which the pull contradicts."
+          },
+          {
+            "pattern": "shrug-off-control",
+            "path": "player_translation/changes_from_rts/1",
+            "how": "same claim elsewhere",
+            "note": "'little but damage' instead of 'only damage'."
+          },
+          {
+            "pattern": "snare-in-area",
+            "path": "player_translation/as_target/1",
+            "how": "same claim elsewhere",
+            "note": "It promised a timer; the net has none (https://valorant.fandom.com/wiki/GravNet, patch history: duration now indefinite). It now speaks of a mark that lasts until the hold ends or you get free."
+          },
+          {
+            "pattern": "snare-in-area",
+            "path": "player_translation/teammates/1",
+            "how": "same claim elsewhere",
+            "note": "Printed on drawing-well cards as 'bunched and slowed'; now 'a bunched group that cannot leave' (https://overwatch.fandom.com/wiki/Zarya, Graviton Surge box: a pull and locked movement, no slow)."
+          },
+          {
+            "pattern": "snare-in-area",
+            "path": "open_questions",
+            "how": "integrator ruling",
+            "note": "The hard-control question is taken out."
+          },
+          {
+            "pattern": "raise-shield",
+            "path": "open_questions",
+            "how": "integrator ruling",
+            "note": "The question about moving Guardian Shield here is taken out, as it is settled."
+          }
+        ],
+        "not_applied": [],
+        "registry_entries": [
+          {
+            "id": "shrug-off-control",
+            "name": "Shrug off control",
+            "category": "defence",
+            "summary": "A standing passive: some or all of the effects that slow, hold or take over a unit fail on you or bite far less, so plain damage and distance are the reliable answers."
+          },
+          {
+            "id": "snare-in-area",
+            "name": "Snare an area",
+            "category": "control",
+            "summary": "On a key, hit an area so that every enemy caught in it is slowed to a crawl or held for a few seconds and cannot use its ways out."
+          }
+        ],
+        "checks": "format-json: the three files already in house style. validate.mjs: exit 0, no errors from these files (one warning: raise-shield relates to 'brace', which is planned). pattern-lines test: 2 of 2 pass. copy-check --only: exit 0, no shared runs, on the 12 pages the patterns cite and the 3 StarCraft II pages of their source units. A 4000-seed roll showed the new lines on cards. Extra run, not asked: node --test gives 756 of 819 passing; the 63 failures are the same list with the original files, so they are not from these edits; check:generator stops on the sheet's table listing 69 patterns while the data has 72. Not changed: the registry, and the word 'throw' in other snare lines (it fits the laid patch loosely). Docs, manifest and cards were not rebuilt.",
+        "tool_problems": []
+      }
+    },
+    {
+      "group": "weapon",
+      "patterns": [
+        {
+          "id": "tether-to-target",
+          "kind": "new in this batch, already registered",
+          "units": [
+            "sc2.terran.cyclone"
+          ]
+        },
+        {
+          "id": "channel-ramping-damage",
+          "kind": "new in this batch, already registered",
+          "units": [
+            "sc2.zerg.corruptor"
+          ]
+        },
+        {
+          "id": "steer-delayed-blast",
+          "kind": "new in this batch, already registered",
+          "units": [
+            "sc2.protoss.disruptor"
+          ]
+        }
+      ],
+      "write": {
+        "files": [
+          "data/patterns/tether-to-target.json",
+          "data/patterns/channel-ramping-damage.json",
+          "data/patterns/steer-delayed-blast.json",
+          "data/workshop/words.json"
+        ],
+        "registry_entries": [],
+        "unit_links": [],
+        "workshop_words": [
+          {
+            "id": "tether-to-target",
+            "gives": [
+              "stream"
+            ],
+            "wants": [
+              "reach"
+            ]
+          },
+          {
+            "id": "channel-ramping-damage",
+            "gives": [
+              "burn",
+              "stream"
+            ],
+            "wants": [
+              "time",
+              "guard"
+            ]
+          },
+          {
+            "id": "steer-delayed-blast",
+            "gives": [
+              "area",
+              "burst"
+            ],
+            "wants": [
+              "crowd",
+              "guard"
+            ]
+          }
+        ],
+        "open_points": [
+          "steer-delayed-blast overlaps with a variant of self-destruct: its remote-bomb variant (seen in the Company of Heroes Goliath and the Demolition Truck) is a bomb steered from a safe spot after which the player returns to their own body, so the unit is not spent. That is this pattern's drive-and-detonate. Recommended: keep self-destruct for units that blow themselves up, and drop or move remote-bomb at the next merge. I changed nothing in self-destruct. The Goliath stands as an example in both files for now, and the note says so; without it the pattern still has examples from PlanetSide, Overwatch and Valorant.",
+          "steer-delayed-blast and fire-power-shot: the prep notes asked whether it is only a variant of that one. I would keep it apart: a power shot is over when it is fired, this one is steered after the release, and it is answered by scattering or by hunting the user. bombard-area strikes a fixed spot. The piloted-drone variant of launch-drones is near too, but that drone scouts and shoots and is kept.",
+          "The prep notes propose steer-orbital-beam for a Halo Wars hero, the Prophet of Regret: a held beam from above, driven by hand. It is not in these files, because it burns for as long as it is held and never bursts. Decide when the Halo Wars units are filled whether it becomes a variant here.",
+          "leap-and-hold (steer-delayed-blast, from Valorant's Thrash) takes a group's weapons and abilities away for a few seconds and slows it to a crawl. By docs/generator-rules.md section 6 roots, silences and slows are not hard control, so I did not treat it as such; I set it to t3 and ultimate only, and player_translation.as_target/4 says what the victim can still do. If the merge pass wants it in the hard-control list of data/generator/rules.json, that line can serve as its escape line.",
+          "channel-ramping-damage: the unit it comes from, the Corruptor, can spray buildings only. The base pattern works on every target, as in the other games; the building-only form is the variant structure-melter. That a broken hold starts the climb over is not said on the Corruptor's page, only that the damage steps up while the channel lasts; the Inferno Tower and Ray of Frost pages do say it. Hence confidence medium. For Symmetra the build-up falls step by step and not at once, and the summary allows for both.",
+          "tether-to-target requires a weapon family that can fire by itself at one target (guided missiles, rockets, laser, tesla, plasma, small arms, machine gun, autocannon, cannon). Left out on purpose: sniper and railgun (aim is their point), artillery and bombs, melee and short sprays. channel-ramping-damage excludes jets, and so do the steer-delayed-blast variants in which the body stands still.",
+          "generator.points is left out in all three, as in most pattern files: section 10 of docs/generator-rules.md derives it from the two risk levels. That gives (cost/power/complexity) 1/2/1 for tether-to-target, 1/2/1 for channel-ramping-damage and 2/3/2 for steer-delayed-blast.",
+          "For the merge pass, things that any new pattern changes and that I left alone: the table SHEET_POINTS in scripts/check-generator-data.mjs and the matching table in section 10 list every pattern by name (69, now more); tests/check-cards.test.mjs counts 52 different links in countered_by, and my files add three that no pattern used before (mobility-trait:teleport, pattern:lay-smoke, pattern:launch-drones), all of which a card can satisfy; the three sample cards in tests/roll-fixes.test.mjs come from fixed seeds and roll differently now; one count of signature candidates in tests/core-roles.test.mjs moves from 36 to 37, and that test stops there; data/manifest.json and docs/cards.md have to be built again.",
+          "No other weapon or ability in data/units/ fits the three patterns, and no present link is wrong. Looked at and left out: the versus Void Ray (its beam does not build up; only the campaign version does), the Cryocopter's beam (it builds up a freeze, which is freeze-and-shatter), the Chrono Legionnaire (a wait before erasing, lock-in-stasis), the Infestor's leashed parasite (mind-control), the Adept's steered shade (teleport) and the Drone Operator's piloted drone (launch-drones).",
+          "All examples rest on one wiki each, so each has confidence medium. The Coldheart page does not say how fast its build-up fades, and the note says so."
+        ],
+        "checks": "format-json: clean on all four files. validate.mjs: OK, no errors; from my files only warnings that drain-health, mark-target, raise-shield and snare-in-area are planned patterns without a file. pattern-lines test: 2 of 2 pass. copy-check: exit 0 for each of the 14 pages cited; a six-word check of the three files against every page I read, the StarCraft II unit pages included, finds nothing. check:generator: one error, the count of patterns in its hand-kept points table (69 against 72 here). sync-patterns:check and typecheck: clean. Rolled at least one card for each of the 19 variants with the pattern locked as the signature; read a part of them. Whole test suite, run once before the last wording and link fixes: 19 of 819 tests failed, 2 of them without my files. After the fixes I ran 12 of the test files again with a manifest built for the purpose (put back since): 6 failures in 320 tests, all from counts or fixed seeds that any new pattern changes (see open_points). tests/core-roles.test.mjs, run again at the end, fails only on its count of signature candidates (37 against 36). The whole suite and the check of docs/cards.md were not run again after the fixes.",
+        "tool_problems": [
+          "npm test: asked for the whole test suite in the workspace. Two tests fail there without any of my files: one in tests/sync-patterns.test.mjs (it expects the Terror Drone in the source_units of infest-vehicle) and one in tests/vocab-diff.test.mjs (it reads the git commit HEAD, and the workspace has no git history).",
+          "npm test: a whole run took about twelve minutes while other jobs were running, longer than the ten minutes a foreground command may take. It went on in the background and finished; later I ran only the test files that the patterns touch."
+        ]
+      },
+      "verify": {
+        "verdicts": [
+          {
+            "pattern": "tether-to-target",
+            "path": "player_translation/as_user/0",
+            "real": true,
+            "reason": "Printed on every variant, but false for two. In nearest-first nobody chooses the victim (the closest enemy, or the marked one, is shot). In split-lock the user goes on firing their own weapon, so the line that the weapon does the shooting is wrong too. Variant overrides cannot hold player-translation or counterplay lines (schemas/pattern.schema.json), so the base line itself must be true for every variant (docs/generator-rules.md, section 18). ",
+            "evidence": "https://wiki.leagueoflegends.com/en-us/Urgot, Abilities, Purge box: the gun picks the nearest enemy itself, a marked champion first. https://splatoonwiki.org/wiki/Killer_Wail_5.1, Splatoon 3 section and in-game text: main and sub weapon stay usable while the speakers fire. node .progress/verify/cards.mjs (rolls locked cards per variant; output in .progress/verify/cards.txt) shows the base line printed on that variant. ",
+            "correction": "Once it has picked an enemy, this fire needs no aim: give your attention to where you stand and what is coming."
+          },
+          {
+            "pattern": "tether-to-target",
+            "path": "player_translation/as_target/0 and player_translation/feedback/0",
+            "real": true,
+            "reason": "Split-lock beams come from floating guns that stay where they opened, not from the enemy's weapon, and neither split-lock nor nearest-first has a leash or a tie cast by hand. Variant overrides cannot hold player-translation or counterplay lines (schemas/pattern.schema.json), so the base line itself must be true for every variant (docs/generator-rules.md, section 18). ",
+            "evidence": "https://splatoonwiki.org/wiki/Killer_Wail_5.1, Splatoon 3 section: once the speakers fire they hang in place and turn after their targets. https://wiki.leagueoflegends.com/en-us/Urgot, Purge box: no link and no leash, only the gun's own reach. node .progress/verify/cards.mjs (rolls locked cards per variant; output in .progress/verify/cards.txt) shows the base line printed on that variant. ",
+            "correction": "as_target/0: \"A bright line shows that fire which aims itself has picked you: move away from it at once, because standing still only feeds it.\" feedback/0: \"A bright line runs from the gun that aims itself to the enemy it has picked, seen by both teams; it thins and flickers as that enemy nears the edge of its reach.\""
+          },
+          {
+            "pattern": "tether-to-target",
+            "path": "player_translation/teammates/0 and /1",
+            "real": true,
+            "reason": "teammates/1 says the unit's weapon is busy with the tether: false for split-lock (its user fights on) and misleading for nearest-first (the gun turns to whoever is closest). teammates/0 speaks of a tie and a leash that nearest-first and split-lock do not have. Variant overrides cannot hold player-translation or counterplay lines (schemas/pattern.schema.json), so the base line itself must be true for every variant (docs/generator-rules.md, section 18). ",
+            "evidence": "https://wiki.leagueoflegends.com/en-us/Urgot, Purge box. https://splatoonwiki.org/wiki/Killer_Wail_5.1, in-game text near the end. Compare the split-lock and nearest-first summaries in data/patterns/tether-to-target.json. node .progress/verify/cards.mjs (rolls locked cards per variant; output in .progress/verify/cards.txt) shows the base line printed on that variant. ",
+            "correction": "teammates/0: \"Slow or pin whoever its automatic fire has picked, so that they can't get away, and finish them while they try.\" teammates/1: \"Stay close and guard it, because fire that aims itself can't deal with everybody at once.\""
+          },
+          {
+            "pattern": "tether-to-target",
+            "path": "counterplay/0 and counterplay/1",
+            "real": true,
+            "reason": "Both are printed on every variant. Nearest-first and split-lock have no tether that snaps. On split-lock no line leads back to the user (the beams start at the floating guns), and no page says the guns stop when the user dies.",
+            "evidence": "https://splatoonwiki.org/wiki/Killer_Wail_5.1, Splatoon 3 section: speakers stay where they started firing and run for their own few seconds; nothing on the owner dying. https://wiki.leagueoflegends.com/en-us/Urgot, Purge box.",
+            "correction": "counterplay/0: \"Open the distance: out of its reach, fire that aims itself can't touch you.\" counterplay/1: \"Go for its user: the fire takes only a few of you at a time, so the others are free to close in.\""
+          },
+          {
+            "pattern": "tether-to-target",
+            "path": "generator/counters/0/why",
+            "real": true,
+            "reason": "The reason says the tether runs its full time. Held-tether has no full time (it lasts while the key or button is held) and it takes this base line, having no counters of its own.",
+            "evidence": "https://wiki.teamfortress.com/wiki/Medi_Gun, opening text: the beam lasts as long as fire is held and the target is in reach; no timer. data/patterns/tether-to-target.json, held-tether overrides only kinds.",
+            "correction": "A slow enemy can't get out of the leash, so the tether stays on them."
+          },
+          {
+            "pattern": "tether-to-target",
+            "path": "summary",
+            "real": true,
+            "reason": "The summary says the tie holds for a set time, which contradicts its own held-tether variant (held, no timer) and nearest-first on a toggle (no timer at the top rank).",
+            "evidence": "https://wiki.leagueoflegends.com/en-us/Urgot, Purge box (no time limit at the top rank). https://wiki.teamfortress.com/wiki/Medi_Gun, opening text.",
+            "correction": "Replace \"The tie holds for a set time and breaks early when\" with \"The tie holds for a set time, or until its user lets go, and breaks early when\"."
+          },
+          {
+            "pattern": "tether-to-target",
+            "path": "player_translation/controls",
+            "real": true,
+            "reason": "No input is given for how nearest-first starts (it is not aimed) or how split-lock hands out three targets, and \"fires the weapon as usual while no tether is on\" contradicts split-lock, whose user keeps firing.",
+            "evidence": "https://splatoonwiki.org/wiki/Killer_Wail_5.1, Splatoon 3 section: targets are taken one at a time by looking at them. https://wiki.leagueoflegends.com/en-us/Urgot, Purge box.",
+            "correction": "Add two lines: \"Nearest form: Q starts it with no aiming, and Q again stops it.\" and \"Three-target form: move the cursor over up to three enemies to hand out the guns; left mouse keeps firing meanwhile.\""
+          },
+          {
+            "pattern": "channel-ramping-damage",
+            "path": "variants[stepped-beam]/overrides (adds_weaknesses, countered_by)",
+            "real": true,
+            "reason": "Stepped-beam loses its build-up one level at a time, but it has no weakness or countered_by of its own, so its card prints that a broken hold throws the build-up away and that under silence the build-up goes with the beam. Both contradict its summary.",
+            "evidence": "https://overwatch.fandom.com/wiki/Symmetra, Photon Projector box: off target the level holds briefly, then falls one step at a time. node .progress/verify/cards.mjs (rolls locked cards per variant; output in .progress/verify/cards.txt) shows the base line printed on that variant. ",
+            "correction": "Add to stepped-beam overrides: \"adds_weaknesses\": [{\"ref\":\"pattern:channel-ramping-damage\",\"why\":\"It has to keep its beam on a target in plain view, and every longer break costs it a level.\"}], \"countered_by\": [{\"ref\":\"speed:>=fast\",\"why\":\"A quick enemy leaves the beam before it has built up.\"},{\"ref\":\"class:infantry\",\"why\":\"Several weak bodies at once: the beam is on one of them, still cold, while the rest shoot back.\"},{\"ref\":\"weapon-trait:silence\",\"why\":\"Silenced, it has to let go, and its levels start to drop.\"},{\"ref\":\"role:raider\",\"why\":\"A flanker reaches it while its beam and its eyes are on somebody else.\"}]"
+          },
+          {
+            "pattern": "channel-ramping-damage",
+            "path": "counterplay/0",
+            "real": true,
+            "reason": "Says a broken stream loses what it has built up. False for stepped-beam, which only steps down; the pattern summary itself says at once or step by step. Variant overrides cannot hold player-translation or counterplay lines (schemas/pattern.schema.json), so the base line itself must be true for every variant (docs/generator-rules.md, section 18). ",
+            "evidence": "https://overwatch.fandom.com/wiki/Symmetra, Photon Projector box. node .progress/verify/cards.mjs (rolls locked cards per variant; output in .progress/verify/cards.txt) shows the base line printed on that variant. ",
+            "correction": "Break the stream early, with a wall, with distance or with a shove at its user: what it has built up is lost, at once or step by step."
+          },
+          {
+            "pattern": "channel-ramping-damage",
+            "path": "counterplay/1",
+            "real": true,
+            "reason": "Says the holder is busy with one target. One-or-many in its many-beam setting holds several targets, and the line is printed on it. Variant overrides cannot hold player-translation or counterplay lines (schemas/pattern.schema.json), so the base line itself must be true for every variant (docs/generator-rules.md, section 18). ",
+            "evidence": "https://clashofclans.fandom.com/wiki/Inferno_Tower, summary: the other mode fires at several attackers at once. data/patterns/channel-ramping-damage.json, one-or-many summary.",
+            "correction": "Go for whoever holds it: the stream keeps them busy and easy to see, and a stun or a kill ends it."
+          },
+          {
+            "pattern": "channel-ramping-damage",
+            "path": "player_translation/as_target/0",
+            "real": true,
+            "reason": "Promises a few seconds before the stream really hurts. On carried-heat the stream reaches the next target already at full strength, so for that victim it is false. Variant overrides cannot hold player-translation or counterplay lines (schemas/pattern.schema.json), so the base line itself must be true for every variant (docs/generator-rules.md, section 18). ",
+            "evidence": "https://starcraft.fandom.com/wiki/Void_ray, Legacy of the Void section: after a kill the boost lasts a few seconds and stays full on the next target. node .progress/verify/cards.mjs (rolls locked cards per variant; output in .progress/verify/cards.txt) shows the base line printed on that variant. ",
+            "correction": "A stream takes hold of you or of something you own: the thicker it grows, the harder it hits, so get clear or drive its user off while you still can."
+          },
+          {
+            "pattern": "channel-ramping-damage",
+            "path": "player_translation/changes_from_rts/3",
+            "real": true,
+            "reason": "States as fact that a Corruptor spray cut short still costs the whole cooldown. No cited page of the pattern or the unit says so, and a search did not turn up one.",
+            "evidence": "https://starcraft.fandom.com/wiki/Corruptor, Caustic Spray box: gives damage steps, that it is channelled, that the ship cannot move, structures only, and a cooldown figure; nothing on a cancelled cast.",
+            "correction": "A hold broken within the first second gives most of its cooldown back, so that one stumble is no punishment."
+          },
+          {
+            "pattern": "channel-ramping-damage",
+            "path": "player_translation/controls",
+            "real": true,
+            "reason": "One-or-many switches between two settings, but no input for the switch is given anywhere, so it cannot be played as written.",
+            "evidence": "data/patterns/channel-ramping-damage.json: controls cover only holding Q and the walking pace; one-or-many summary says it switches.",
+            "correction": "Add a line: \"One beam or many: tap Q to change the setting, hold Q to fire. Still one counted key.\""
+          },
+          {
+            "pattern": "channel-ramping-damage",
+            "path": "data/pattern-registry.json: channel-ramping-damage summary",
+            "real": true,
+            "reason": "The registry summary says breaking the hold starts the build-up over, which contradicts stepped-beam and the pattern summary (at once or step by step).",
+            "evidence": "https://overwatch.fandom.com/wiki/Symmetra, Photon Projector box. data/pattern-registry.json against data/patterns/channel-ramping-damage.json.",
+            "correction": "Hold a stream on one target; its damage climbs the longer you keep it there, and breaking the hold loses what has built up, at once or step by step."
+          },
+          {
+            "pattern": "steer-delayed-blast",
+            "path": "player_translation/as_target/0",
+            "real": true,
+            "reason": "Park-and-wait hides its bomb; a circle on the ground showing where it will burst would give the hiding place away, against the variant's own summary (hidden, only its ticking up close). Variant overrides cannot hold player-translation or counterplay lines (schemas/pattern.schema.json), so the base line itself must be true for every variant (docs/generator-rules.md, section 18). ",
+            "evidence": "https://companyofheroes.fandom.com/wiki/Goliath_Tracked_Mine, Overview: left still in heavy cover the mine camouflages itself. node .progress/verify/cards.mjs (rolls locked cards per variant; output in .progress/verify/cards.txt) shows the base line printed on that variant. ",
+            "correction": "Somebody's hand is on this charge: as soon as you see it or its circle, get well away or behind something solid."
+          },
+          {
+            "pattern": "steer-delayed-blast",
+            "path": "player_translation/feedback/0",
+            "real": true,
+            "reason": "The circle that fills as time runs down does not fit park-and-wait: the parked bomb is hidden and waits with no clock.",
+            "evidence": "https://companyofheroes.fandom.com/wiki/Goliath_Tracked_Mine, Overview and Tactics: it waits, hidden, until its owner sets it off. node .progress/verify/cards.mjs (rolls locked cards per variant; output in .progress/verify/cards.txt) shows the base line printed on that variant. ",
+            "correction": "While the charge is on the move, the circle of its burst moves over the ground with it, and can fill up as its time runs down."
+          },
+          {
+            "pattern": "steer-delayed-blast",
+            "path": "counterplay/0",
+            "real": true,
+            "reason": "Says a circle shows where the burst will come and that the charge needs time to arrive. A parked, hidden bomb has already arrived and shows nothing.",
+            "evidence": "https://companyofheroes.fandom.com/wiki/Goliath_Tracked_Mine, Overview and Tactics. node .progress/verify/cards.mjs (rolls locked cards per variant; output in .progress/verify/cards.txt) shows the base line printed on that variant. ",
+            "correction": "Keep out of its circle, or well away from the charge itself: the burst is small, so a few quick steps can save you."
+          },
+          {
+            "pattern": "steer-delayed-blast",
+            "path": "player_translation/controls",
+            "real": true,
+            "reason": "Speed-for-blast lets the player give the charge a spurt, but no input is given for it (Q again already bursts the charge).",
+            "evidence": "https://overwatch.fandom.com/wiki/Junkrat, Nitro Boost perk box: a separate key during the drive. data/patterns/steer-delayed-blast.json, controls.",
+            "correction": "Add a line: \"Spurt form: a click of the left mouse, which fires nothing while the charge is out, gives it the spurt.\""
+          },
+          {
+            "pattern": "steer-delayed-blast",
+            "path": "variants[drive-and-detonate] against data/patterns/self-destruct.json variants[remote-bomb]",
+            "real": true,
+            "reason": "Confirmed duplicate, as the writer says: self-destruct's remote-bomb (steer an expendable bomb, set it off, return to your own body) is the same mechanic as drive-and-detonate, with the same Goliath example, and it contradicts self-destruct's own summary that the unit is spent. Nothing keeps the two off one card.",
+            "evidence": "data/patterns/self-destruct.json summary and variants; data/generator/rules.json same_mechanic list holds no such pair. https://companyofheroes.fandom.com/wiki/Goliath_Tracked_Mine, Overview: its owner steers it and sets it off.",
+            "correction": "At the merge: remove the remote-bomb variant from data/patterns/self-destruct.json (its buried-trap stays). Until then, add to rules.json same_mechanic a \"same\" pair of steer-delayed-blast [drive-and-detonate, park-and-wait] and self-destruct [remote-bomb]."
+          }
+        ],
+        "checked": [
+          "tether-to-target, sources: Urgot Purge (nearest enemy, marked first and mark renewed by each shot, slower, toggle at top rank), Razor Static Link (break only by death or stretch, drain, move-attack, shard pull), Medi Gun (holds round corners, hold-free option) and Killer Wail 5.1 (six speakers, pairs, through walls, trailing about half a second, own weapons stay usable) hold; one wiki each, so medium is right.",
+          "tether-to-target, unit and fields: sc2.terran.cyclone Lock On does what the pattern says (timer, leash, sight) and the link is right; kinds, tiers, requires families, variant min_spice and related ids raised no error; no existing pattern is the same mechanic (switch-weapon-mode lock-on and fire-power-shot marked-lock differ).",
+          "channel-ramping-damage, sources: Inferno Tower, Ray of Frost, campaign Void Ray (reach grows, boost outlives a kill by about four seconds), Symmetra and Coldheart hold, with medium confidence right for each.",
+          "channel-ramping-damage, unit and fields: sc2.zerg.corruptor Caustic Spray (structures only, ship rooted, damage steps up) fits; jet exclusion, t1, channel kind and the structure-melter overrides are consistent.",
+          "steer-delayed-blast, sources: Goliath, Phoenix (mouse-flown, 12 s, range limit, veers when shot), RIP-Tire (blocked blast, control kept after death, Nitro halves damage), Thrash and the Detain entry hold.",
+          "steer-delayed-blast, unit and design: sc2.protoss.disruptor Purification Nova fits; keeping it apart from fire-power-shot, bombard-area and piloted-drone holds; lay-mines command-trigger differs from park-and-wait because nobody drives it.",
+          "leap-and-hold and hard control: tried to show it needs a hard_control entry; it is a disarm, silence and heavy slow (vocabulary term silence, and section 6 names silences and slows as soft), so no confirmed problem.",
+          "No other ability in data/units/ was found that should link any of the three, and no present link is wrong.",
+          "Team-play hooks: rescue on channel-ramping-damage is not favoured by any flavour, so a card shows setup-finisher first; no wrong label found.",
+          "Workshop words: the three entries use existing tags that have link sentences; nothing wrong found.",
+          "tests/pattern-lines.test.mjs passes (2 of 2); tests/workshop.test.mjs has 1 fail that is only the data version, because data/manifest.json is not rebuilt yet; scripts/validate.mjs shows only planned-id warnings for these files. The proposed replacement lines pass the name, version-talk, id and he/she checks.",
+          "node scripts/copy-check.mjs . --only <each cited address>: 17 pages, no shared runs of six words."
+        ],
+        "tool_problems": [
+          "WebSearch: asked whether a cancelled Caustic Spray still costs its cooldown; it returned only page titles and links, no text that settles it."
+        ]
+      },
+      "fix": {
+        "applied": [
+          {
+            "pattern": "tether-to-target",
+            "path": "player_translation/as_user/0",
+            "change": "As worded in the correction.",
+            "evidence": "https://wiki.leagueoflegends.com/en-us/Urgot, Purge box: the gun goes for whoever is closest, or for the marked champion, so nobody aims it. https://splatoonwiki.org/wiki/Killer_Wail_5.1, Splatoon 3 section and in-game text: the ordinary weapons still work meanwhile. Variants cannot hold these lines (schemas/pattern.schema.json), so the base line has to be true for all of them."
+          },
+          {
+            "pattern": "tether-to-target",
+            "path": "player_translation/as_target/0 and player_translation/feedback/0",
+            "change": "As worded in the correction.",
+            "evidence": "https://splatoonwiki.org/wiki/Killer_Wail_5.1, Splatoon 3 section: a speaker hangs still from its first shot and only turns. https://wiki.leagueoflegends.com/en-us/Urgot, Purge box: only a reach, no link. Variants cannot hold these lines (schemas/pattern.schema.json), so the base line has to be true for all of them."
+          },
+          {
+            "pattern": "tether-to-target",
+            "path": "player_translation/teammates/0 and /1",
+            "change": "As worded in the correction. The same claim in team_play/notes (its user cannot deal with a second enemy) now says \"mostly\".",
+            "evidence": "Same places on https://wiki.leagueoflegends.com/en-us/Urgot and https://splatoonwiki.org/wiki/Killer_Wail_5.1: no leash in either, and the Splatoon user fights on."
+          },
+          {
+            "pattern": "tether-to-target",
+            "path": "counterplay/0 and counterplay/1",
+            "change": "As worded in the correction. The new counterplay/1 says what counterplay/3 (a reserve line) said, and that one also claimed a busy weapon. So counterplay/3 now keeps the true part of the old counterplay/1: \"Follow the line back: where it starts at the user's own weapon, a kill ends the fire.\"",
+            "evidence": "https://splatoonwiki.org/wiki/Killer_Wail_5.1, Splatoon 3 section: each speaker runs for its own few seconds, and nothing is said about the owner dying. https://wiki.leagueoflegends.com/en-us/Urgot, Purge box: a reach, nothing that snaps."
+          },
+          {
+            "pattern": "tether-to-target",
+            "path": "generator/counters/0/why",
+            "change": "As worded in the correction.",
+            "evidence": "https://wiki.teamfortress.com/wiki/Medi_Gun, opening text: the beam holds while the button is down and the patient is in reach; no timer. The same words stay in power-link and closing-link, whose link does run on a timer."
+          },
+          {
+            "pattern": "tether-to-target",
+            "path": "summary",
+            "change": "As worded in the correction.",
+            "evidence": "https://wiki.teamfortress.com/wiki/Medi_Gun, opening text; https://wiki.leagueoflegends.com/en-us/Urgot, Purge box: at the top rank there is no time limit. The summary is still under 800 characters."
+          },
+          {
+            "pattern": "tether-to-target",
+            "path": "player_translation/controls",
+            "change": "Two lines added. The three-target line also says how it starts: \"Three-target form: Q calls up the guns; then move the cursor over up to three enemies to hand them out. Left mouse keeps firing meanwhile.\" The same claim in changes_from_rts/2 (the player always picks) now leaves out the nearest form.",
+            "evidence": "https://wiki.leagueoflegends.com/en-us/Urgot, Purge box: starts without a target, and a second press ends it. https://splatoonwiki.org/wiki/Killer_Wail_5.1, Splatoon 3 section: victims are taken one after another by looking at them."
+          },
+          {
+            "pattern": "channel-ramping-damage",
+            "path": "variants[stepped-beam]/overrides",
+            "change": "adds_weaknesses and countered_by added as worded in the correction.",
+            "evidence": "https://overwatch.fandom.com/wiki/Symmetra, Photon Projector box: a two-second wait off target, then 1.7 seconds for each level lost."
+          },
+          {
+            "pattern": "channel-ramping-damage",
+            "path": "counterplay/0",
+            "change": "As worded in the correction. The same claim is also reworded in player_translation/summary (\"the heat is lost, at once or step by step\") and in as_target/3 (\"Use it to close in, before the stream has built up again.\").",
+            "evidence": "https://overwatch.fandom.com/wiki/Symmetra, Photon Projector box, as above."
+          },
+          {
+            "pattern": "channel-ramping-damage",
+            "path": "counterplay/1",
+            "change": "As worded in the correction. The same claim in counterplay/2 (a reserve line) now speaks of \"a beam that builds up\".",
+            "evidence": "https://clashofclans.fandom.com/wiki/Inferno_Tower, summary: its second mode burns several attackers together, with no build-up."
+          },
+          {
+            "pattern": "channel-ramping-damage",
+            "path": "player_translation/as_target/0",
+            "change": "As worded in the correction.",
+            "evidence": "https://starcraft.fandom.com/wiki/Void_ray, Legacy of the Void section: for about four seconds after a kill the boost is still there, and a quick switch keeps all of it."
+          },
+          {
+            "pattern": "channel-ramping-damage",
+            "path": "player_translation/changes_from_rts/3",
+            "change": "The StarCraft II claim is dropped, not kept as an own reading. The line is worded as in the correction.",
+            "evidence": "https://starcraft.fandom.com/wiki/Corruptor, Caustic Spray box: damage steps, held cast, no moving, buildings only and a cooldown of 32; nothing about a spray that is cut short."
+          },
+          {
+            "pattern": "channel-ramping-damage",
+            "path": "player_translation/controls",
+            "change": "One line added, as worded in the correction.",
+            "evidence": "https://clashofclans.fandom.com/wiki/Inferno_Tower, summary: the tower is set to one mode or the other. The file gave no input for the switch."
+          },
+          {
+            "pattern": "steer-delayed-blast",
+            "path": "player_translation/as_target/0",
+            "change": "As worded in the correction.",
+            "evidence": "https://companyofheroes.fandom.com/wiki/Goliath_Tracked_Mine, Tactics section: parked in heavy cover it conceals itself within seconds, so a circle would betray it. Variants cannot hold these lines (schemas/pattern.schema.json), so the base line has to be true for all of them."
+          },
+          {
+            "pattern": "steer-delayed-blast",
+            "path": "player_translation/feedback/0",
+            "change": "As worded in the correction.",
+            "evidence": "https://companyofheroes.fandom.com/wiki/Goliath_Tracked_Mine, Tactics and Weaknesses sections: it hides until it is moved, and its owner has to set it off by hand; no clock is named."
+          },
+          {
+            "pattern": "steer-delayed-blast",
+            "path": "counterplay/0",
+            "change": "As worded in the correction.",
+            "evidence": "https://companyofheroes.fandom.com/wiki/Goliath_Tracked_Mine, Tactics section, as above."
+          },
+          {
+            "pattern": "steer-delayed-blast",
+            "path": "player_translation/controls",
+            "change": "One line added, as worded in the correction.",
+            "evidence": "https://overwatch.fandom.com/wiki/Junkrat, Nitro Boost perk box: the spurt has a key of its own (Shift) during the drive, and halves the damage."
+          }
+        ],
+        "not_applied": [
+          {
+            "pattern": "channel-ramping-damage",
+            "path": "data/pattern-registry.json: channel-ramping-damage summary",
+            "why": "Confirmed, but the integrator changes the registry. The new entry is under registry_entries."
+          },
+          {
+            "pattern": "steer-delayed-blast",
+            "path": "variants[drive-and-detonate] against data/patterns/self-destruct.json variants[remote-bomb]",
+            "why": "Left alone by the integrator's ruling: self-destruct.json and data/generator/rules.json are not touched, and the overlap is settled in the merge."
+          }
+        ],
+        "registry_entries": [
+          {
+            "id": "channel-ramping-damage",
+            "name": "Hold a beam that builds up",
+            "category": "weapon-behaviour",
+            "summary": "Hold a stream on one target; its damage climbs the longer you keep it there, and breaking the hold loses what has built up, at once or step by step.",
+            "why": "The confirmed correction."
+          },
+          {
+            "id": "tether-to-target",
+            "name": "Tether your guns to a target",
+            "category": "weapon-behaviour",
+            "summary": "On a key, tie your weapon to one enemy: it keeps firing at it by itself while you move and look elsewhere, until you let go, time runs out or the target breaks the leash or your sight of it.",
+            "why": "Optional, not in the list of corrections: the registry leaves out letting go, as the pattern summary did."
+          }
+        ],
+        "open_points": [
+          "If the merge removes remote-bomb from self-destruct, look at the Goliath note in steer-delayed-blast (other_examples/0): it says that self-destruct lists the Goliath as well. That stays true only while self-destruct keeps its own Goliath example.",
+          "Not in the list, so left as it is: on park-and-wait, as_user/0 of steer-delayed-blast tells the player to follow the dodge, but a parked bomb waits. The controls give no input for parking either.",
+          "Not in the list, so left as it is: on carried-heat, the base weakness says a broken hold throws the build-up away, while its own silence reason says the heat drains away. The page speaks only of what happens after a kill.",
+          "Reserve lines of tether-to-target (as_user/1, as_target/1 and others) still speak of a leash. A card takes the first line of these lists, so they were not on the cards rolled here."
+        ],
+        "checks": "format-json: the three files are in shape. validate.mjs: exit 0, no errors; for these files only five warnings about planned patterns. pattern-lines test: 2 of 2 pass. copy-check with --only for all 14 addresses the three files cite: exit 0, no shared runs. Two cards rolled for each of the 19 variants: all roll, and the first card of the variants named in the corrections shows the new lines. review is still {\"status\": \"unchecked\"}.",
+        "tool_problems": []
+      }
+    },
+    {
+      "group": "support",
+      "patterns": [
+        {
+          "id": "spread-favoured-ground",
+          "kind": "new in this batch, already registered",
+          "units": [
+            "sc2.zerg.queen",
+            "sc2.zerg.overlord"
+          ]
+        },
+        {
+          "id": "boost-production",
+          "kind": "new in this batch, already registered",
+          "units": [
+            "sc2.zerg.queen"
+          ]
+        },
+        {
+          "id": "raise-team-cap",
+          "kind": "new in this batch, already registered",
+          "units": [
+            "sc2.zerg.overlord",
+            "sc2.zerg.overseer"
+          ]
+        }
+      ],
+      "write": {
+        "files": [
+          "data/patterns/spread-favoured-ground.json",
+          "data/patterns/boost-production.json",
+          "data/patterns/raise-team-cap.json",
+          "data/workshop/words.json"
+        ],
+        "registry_entries": [],
+        "unit_links": [],
+        "workshop_words": [
+          {
+            "id": "spread-favoured-ground",
+            "gives": [
+              "area",
+              "fast"
+            ],
+            "wants": [
+              "friends"
+            ]
+          },
+          {
+            "id": "boost-production",
+            "gives": [
+              "crew"
+            ],
+            "wants": [
+              "friends",
+              "guard"
+            ]
+          },
+          {
+            "id": "raise-team-cap",
+            "gives": [
+              "crew"
+            ],
+            "wants": [
+              "guard"
+            ]
+          }
+        ],
+        "open_points": [
+          "None of the three is a variant of an existing pattern. The nearest neighbours are named in each summary or under related: leave-hazard-zone harms or slows whoever stands in it, while favoured ground only helps its own side; produce-unit-in-field makes a unit at your own side, while boost-production needs a working friendly point; depend-on-relay switches a unit off, while raise-team-cap only blocks new ones.",
+          "The mending-ground variant of spread-favoured-ground comes near repair-allies (heal aura) and the support-station variant of deploy-turret. It is kept because the healing sits in the ground, stays when its maker leaves, and is seen in two other franchises.",
+          "spread-favoured-ground, registry summary: it says the enemy gains nothing. In StarCraft II that holds against Terran and Protoss only, since creep also speeds up an enemy Zerg player's troops. The pattern file says so and makes the player version one team's alone. The registry text can stay.",
+          "raise-team-cap needs a team cap that Shamble Frontlines may not have. The pattern proposes a cap on heavy units, turrets and AI-run helpers, sets slot extra (never a signature) and a shooter fit of 2. Mustafa should decide whether there is a cap at all (first open question in the file).",
+          "raise-team-cap, evidence limits: the pages read do not say whether the limit falls when a Homeworld: Cataclysm carrier or the Company of Heroes Lieutenant is lost. Both examples say so and have confidence medium. The fall of the cap is sourced for the StarCraft II units, the Deserts of Kharak logistics module and the RimWorld mechanitor.",
+          "Unit links: every weapon and ability in data/units/ was searched for ground, production and cap words. No further link and no wrong link found. Looked at and left out: sc2.protoss.warp-prism abilities/1 (Phasing Mode). Its power field keeps buildings running and lets units warp in, but gives no speed, sight or healing; host-spawn-point and deploy-siege-mode already cover it. Say so if the field should count as ground on which your side builds.",
+          "Generator rules, for step 4 of the plan (not edited): node scripts/check-generator-data.mjs now ends with one error, because the points table of the rule sheet lists 69 patterns and the data here has 72. The three patterns need their rows. role_fit in data/generator/rules.json could also name them: raise-team-cap for logistics (the batch codes the Overlord as logistics), boost-production and spread-favoured-ground for engineer (the Queen is coded engineer for her tumours). I set no implied role, because a role that no list in role_fit serves could not be met by these patterns.",
+          "Tests tied to fixed seeds: with the three patterns in the pool and the manifest rebuilt in a throwaway copy, two tests in tests/roll-fixes.test.mjs fail (the three sample cards; the readable card, seed fix-1, freeze-and-shatter). Without the three patterns the same file passes (22 of 22), so the seeds now give other cards. I did not find a fault in a line of the new files. The merge will need new seeds or expectations once all R4 patterns are in. Several other suites fail in the workspace only because data/manifest.json is stale until npm run manifest is run.",
+          "Design questions for Mustafa stand under open_questions in each file, each with a recommendation where there is one."
+        ],
+        "checks": "format-json: all four files formatted. validate.mjs: exit 0, OK, no error and no warning that names a new file. tests/pattern-lines.test.mjs: 2 of 2 pass. copy-check with --only for each of the 26 cited pages: exit 0, 29 pages checked, no shared runs. A scan of every printable line: no line of the new patterns shows a real name outside its closing bracket, and no line of another pattern changes its real-name result. In a copy with a rebuilt manifest, 145 of 147 tests pass in core-abilities, core-offer, core-sweep, core-locks, core-links, cross-check, workshop and roll-fixes; the two failures are the seed-bound ones under open_points. The whole test suite was not run to a clean end.",
+        "tool_problems": [
+          "node scripts/page-text.mjs https://wiki.teamfortress.com/wiki/Teleporter (and /Teleporters): the site answers with a bot-check page; the reader printed that page as if it were the article and ended 0. Left alone, not cited. The reader had also cached the bot-check text; I deleted those two cache files from this workspace.",
+          "node scripts/page-text.mjs on allthetropes.org, tvtropes.org and giantbomb.com (population cap overviews): HTTP 403. Left alone, not cited.",
+          "node scripts/page-text.mjs https://classic.battle.net/war3/undead/basics.shtml: the fetch failed. The Hive Workshop copy of the same page was read and cited instead.",
+          "node --test on all test files: did not finish within the ten-minute limit of one command while other jobs ran on the machine; its output was cut by my filter, so I ran the relevant files one group at a time."
+        ]
+      },
+      "verify": {
+        "verdicts": [
+          {
+            "pattern": "spread-favoured-ground",
+            "path": "other_examples[0].game and other_examples[0].sources[0].version",
+            "real": true,
+            "reason": "The example is labelled Reign of Chaos, but what it describes and cites belongs to The Frozen Throne: the one-use blight skull is an expansion item, and the cited strategy page also writes about the Obsidian Statue, the Dark Ranger and the Pit Lord, all from the expansion.",
+            "evidence": "https://warcraft.wiki.gg/wiki/Sacrificial_Skull, section Source: the item is found in The Frozen Throne. https://classic.hiveworkshop.com/war3/undead/basics.shtml, the paragraphs after Blight Regeneration and on heroes: names those expansion units.",
+            "correction": "game: \"extra:Warcraft III\" (the form most pattern files use); sources[0].version: \"The Frozen Throne\". The skull page can be added as a source."
+          },
+          {
+            "pattern": "spread-favoured-ground",
+            "path": "variants[buried-chain].summary",
+            "real": true,
+            "reason": "The words \"by itself\" make the card code read the summary as one that names no key, so a card with this active variant prints the literal \"On a key\" and not its key.",
+            "evidence": "src/core/patterns.ts, tellsOfKey (false for any summary holding \"by itself\"); node .progress/verify/check-key.mjs in the workspace shows buried-chain reading \"On a key, ...\" on a card bound to R, while planted-nodes reads \"On R, ...\".",
+            "correction": "On a key, plant a node that digs in out of sight and can later seed one more further on, so your team's fast ground creeps forward on its own. Cut the chain near its start and everything beyond withers."
+          },
+          {
+            "pattern": "spread-favoured-ground",
+            "path": "player_translation.teammates[0]",
+            "real": true,
+            "reason": "Printed line that is false for own-web, whose ground works for its owner alone: the team has no edge on it.",
+            "evidence": "variants[own-web].summary against the line. roll(data, {seed: \"pc-1044\", spice: 3}) gives an own-web card that prints it.",
+            "correction": "Pick your fights near the ground it has spread: there it has the edge and the enemy does not."
+          },
+          {
+            "pattern": "spread-favoured-ground",
+            "path": "player_translation.teammates[1]",
+            "real": true,
+            "reason": "Same fault: for own-web the ground is never ready for the teammates.",
+            "evidence": "variants[own-web].summary; same rolled card (seed pc-1044, spice 3) prints the line.",
+            "correction": "Say early which route or spot the team will use next, so it can have its ground ready there."
+          },
+          {
+            "pattern": "spread-favoured-ground",
+            "path": "data/workshop/words.json, patterns.spread-favoured-ground.gives",
+            "real": true,
+            "reason": "The tag \"fast\" holds for the pattern but not for mending-ground or barred-ground, which give no speed. Tags are per pattern, so those cards print workshop sentences that promise speed.",
+            "evidence": "forge(data, shop, {seed: \"fg-14\", spice: 5}) and seed fg-634 give mending-ground cards whose build links say the ability closes the gap; barred-ground seeds br-1477 (spice 4) and br-1578 (spice 3) print the same, the second one in its pitch too.",
+            "correction": "\"gives\": [\"area\"] (keep \"wants\": [\"friends\"])."
+          },
+          {
+            "pattern": "spread-favoured-ground",
+            "path": "variants[pour-while-still].overrides",
+            "real": true,
+            "reason": "Movement limit: the variant needs the unit to stop and hold its place, yet it rolls on jet aircraft, which the word list says must keep moving.",
+            "evidence": "data/vocab/mobility.json, term jet. roll(data, {seed: \"jt-859\", spice: 5, inputs: {class: \"aircraft\"}}) gives a jet with this variant and a pitch telling it to stop.",
+            "correction": "Add \"excludes\": [\"mobility:jet\"] to the overrides. Tried in memory: no jet card with the three stationary variants in 1,800 aircraft seeds, other aircraft still get them."
+          },
+          {
+            "pattern": "boost-production",
+            "path": "counterplay[0]",
+            "real": true,
+            "reason": "Printed line that is false for better-arrival: one better-equipped teammate arrives, not more enemies than usual.",
+            "evidence": "variants[better-arrival].summary; roll(data, {seed: \"pc-132\", spice: 3}) gives a better-arrival card that prints the line.",
+            "correction": "Watch the point it has boosted: something extra is about to come out of one known place, so be ready there or be gone."
+          },
+          {
+            "pattern": "boost-production",
+            "path": "player_translation.as_target[0]",
+            "real": true,
+            "reason": "Same fault: no extra enemies come out under better-arrival.",
+            "evidence": "variants[better-arrival].summary; seed pc-925, spice 4 prints it.",
+            "correction": "A bright pulse on an enemy spawn point means they are about to get more out of it than usual: leave, or be ready there."
+          },
+          {
+            "pattern": "boost-production",
+            "path": "player_translation.as_user[0]",
+            "real": true,
+            "reason": "Printed line that is false for two variants: better-arrival puts nobody back sooner, and delayed-batch pays out only after a wait, which as_user[4] itself says must be started before the push, not after a lost fight.",
+            "evidence": "variants[better-arrival] and [delayed-batch] summaries, player_translation.as_user[4]. Seeds pc-132 (spice 3) and pc-380 (spice 5) print it.",
+            "correction": "Use it when it counts most: the right spawn point at the right second is worth far more than a boost in a quiet minute."
+          },
+          {
+            "pattern": "boost-production",
+            "path": "generator.adds_strengths[0].why",
+            "real": true,
+            "reason": "Says the side is back sooner or in greater numbers; better-arrival does neither and has no line of its own.",
+            "evidence": "variants[better-arrival] has no overrides.adds_strengths; seed pc-132, spice 3 prints the reason.",
+            "correction": "A spawn point it works on gives its side more than usual, in a shorter wait, extra fighters or a stronger arrival."
+          },
+          {
+            "pattern": "boost-production",
+            "path": "player_translation.feedback[0] (and as_target[1])",
+            "real": true,
+            "reason": "Printed line promising a clock over the point. stand-and-oversee and many-hands last only while the helper stays, so there is no end for a clock to count to.",
+            "evidence": "variants[stand-and-oversee] and [many-hands] summaries; roll(data, {seed: \"pc-25\", spice: 4}) gives a stand-and-oversee signature that prints the clock.",
+            "correction": "feedback[0]: \"The boosted point glows and hums in a rising rhythm, with a sign over it that both teams can read.\" as_target[1]: \"A timed boost shows a clock over the point; after a won fight, use what is left of the lull to break the point rather than to chase.\""
+          },
+          {
+            "pattern": "boost-production",
+            "path": "risks.balance.notes[0]",
+            "real": true,
+            "reason": "Contradicts two variants: it says boosts must not add up (many-hands stacks by design) and that no boost may pass the shortest wait (spend-yourself brings everyone back at once).",
+            "evidence": "variants[many-hands] and [spend-yourself] summaries; open_questions[2] already excepts many-hands.",
+            "correction": "Shorter waits near an objective can make a defence endless, because the defenders come back as fast as they die. Set a shortest wait that no timed boost can pass, and let boosts add up only where helpers work one point together. Spending yourself skips the wait altogether, so give it a long wait of its own before its user comes back."
+          },
+          {
+            "pattern": "boost-production",
+            "path": "variants[stand-and-oversee].overrides",
+            "real": true,
+            "reason": "Movement limit: the unit has to stay beside the point, yet the variant rolls on jet aircraft, which must keep moving.",
+            "evidence": "data/vocab/mobility.json, term jet. roll(data, {seed: \"jt-1609\", spice: 5, inputs: {class: \"aircraft\"}}) gives a jet with this variant.",
+            "correction": "Add \"excludes\": [\"mobility:jet\"] to the overrides."
+          },
+          {
+            "pattern": "raise-team-cap",
+            "path": "counterplay[1]",
+            "real": true,
+            "reason": "Wrong rule: the pattern says only a side at or over the lowered limit is blocked. After a costly fight the team is well under it and can rebuild, just not to the old strength. changes_from_rts[1] says the loss is one step on the counter. The line does not print today (an extra prints only its first counterplay line), but it is wrong in the data.",
+            "evidence": "summary and changes_from_rts[1] of the same file; src/core/text.ts, the counterplay line of textOf.",
+            "correction": "Take the extra room away around a costly fight: with the limit down, they cannot build back to full strength."
+          },
+          {
+            "pattern": "raise-team-cap",
+            "path": "player_translation.as_target[2]",
+            "real": true,
+            "reason": "Same fault: losses can be replaced up to the lowered limit.",
+            "evidence": "summary of the same file.",
+            "correction": "After the kill, press the attack: until the room is back, they cannot build up to their old strength."
+          },
+          {
+            "pattern": "raise-team-cap",
+            "path": "generator.countered_by[1].why",
+            "real": true,
+            "reason": "Says flatly that the team can add nothing new after the death; that is true only of a team at its limit.",
+            "evidence": "summary and player_translation.summary of the same file.",
+            "correction": "Quick raiders slip past the front and catch it alone, and its team, if full, can then add nothing new (reasoned)."
+          },
+          {
+            "pattern": "raise-team-cap",
+            "path": "generator.adds_strengths[0].why",
+            "real": true,
+            "reason": "\"While it lives\" is false for earned-by-rank (only at the highest rank) and muster-point (only while the muster is held); neither has a strength line of its own.",
+            "evidence": "variants[earned-by-rank] and [muster-point] summaries; seeds pc-104 (spice 5) and pc-626 (spice 5) print the line on those variants.",
+            "correction": "Its team can field more heavy units, turrets or helpers than the other side for as long as the room it gives lasts."
+          },
+          {
+            "pattern": "raise-team-cap",
+            "path": "player_translation.changes_from_rts[3]",
+            "real": true,
+            "reason": "Contradicts leash-of-command, where the death of the unit switches off helpers the team already has.",
+            "evidence": "variants[leash-of-command].summary and its adds_weaknesses.",
+            "correction": "Outside the leash version, nobody loses a unit they already bought because someone else died: the cap only blocks new ones, as it does in the source game. The leash should switch off only free helpers that came with the card."
+          },
+          {
+            "pattern": "raise-team-cap",
+            "path": "variants[muster-point].overrides",
+            "real": true,
+            "reason": "Movement limit: \"Hold still and call a muster\" rolls on jet aircraft, which must keep moving.",
+            "evidence": "data/vocab/mobility.json, term jet. roll(data, {seed: \"jt-1729\", spice: 5, inputs: {class: \"aircraft\"}}) gives a jet with this variant.",
+            "correction": "Add \"excludes\": [\"mobility:jet\"] to the overrides."
+          }
+        ],
+        "checked": [
+          "spread-favoured-ground, other_examples and analogues: Age of Mythology Lush, Dota 2 Spin Web, Splatoon ink and Turf War, Natural Selection 2 infestation and cysts match their pages and are the same mechanic; confidences fair. Blight facts match apart from the game label.",
+          "spread-favoured-ground, StarCraft claims: creep tumour buries itself and can seed one more, creep serves any Zerg player: confirmed on the Creep and Creep tumor pages and the unit records.",
+          "boost-production, other_examples and analogue: Imperial Official, Pharaoh, COH2 Captain (wiki and ability guide), Supreme Commander engineers, Chrono Boost and Natural Selection 2 eggs match their pages; same mechanic; confidences fair.",
+          "raise-team-cap, other_examples and analogue: Support Module and Cataclysm Carrier, Coalition Logistics Module, COH Lieutenant (+4 cap, seen as the best rank bonus, unknown on death), Earth Mother Ceremony, RimWorld Mechanitor, three Battlezone pages and the StarCraft Overlord hunters match; the gaps about loss are stated in the notes and the medium confidences fit.",
+          "all three, fields and word lists: node scripts/validate.mjs ends OK; slot, kinds, tiers, class_rarity keys, variant class overrides and typed links are consistent with the schema and docs/fields.md.",
+          "all three, duplicates: none is a copy or variant of an existing pattern; the near ones (leave-hazard-zone, rally-allies, repair-allies, produce-unit-in-field, depend-on-relay, generate-income) differ as the files say.",
+          "all three, unit links: Create Creep Tumor, Generate Creep, Spawn Larva and both supply abilities do what the linked pattern says; a word search of data/units found no further unit for them. Registry changes proposed: none.",
+          "all three, card lines: node --test tests/pattern-lines.test.mjs passes (2 of 2); no real name stands outside a bracket in any line.",
+          "all three, copied wording: node scripts/copy-check.mjs . --offline --only <each cited address> finds no shared run of six words on the cited pages.",
+          "data/workshop/words.json: boost-production and raise-team-cap tags left as they are (no false printed sentence confirmed; raise-team-cap is extra only and extras are not used in the printed links)."
+        ],
+        "tool_problems": []
+      },
+      "fix": {
+        "applied": [
+          {
+            "pattern": "spread-favoured-ground",
+            "path": "other_examples[0].game and other_examples[0].sources[0].version",
+            "what": "game is now \"extra:Warcraft III\" and the version \"The Frozen Throne\". The skull page was not added as a source (see not_applied).",
+            "evidence": "Pages read again. https://warcraft.wiki.gg/wiki/Sacrificial_Skull, section Source: places the item in the expansion. https://classic.hiveworkshop.com/war3/undead/basics.shtml: the part on blight names the skull and the Obsidian Statue, and later parts advise on Destroyers, the Dark Ranger and the Pit Lord, all expansion units."
+          },
+          {
+            "pattern": "spread-favoured-ground",
+            "path": "variants[buried-chain].summary",
+            "what": "Reworded as given; a card bound to R now reads \"On R, plant a node ...\"."
+          },
+          {
+            "pattern": "spread-favoured-ground",
+            "path": "player_translation.teammates[0]",
+            "what": "Reworded as given."
+          },
+          {
+            "pattern": "spread-favoured-ground",
+            "path": "player_translation.teammates[1]",
+            "what": "Reworded as given."
+          },
+          {
+            "pattern": "spread-favoured-ground",
+            "path": "data/workshop/words.json, patterns.spread-favoured-ground.gives",
+            "what": "[\"area\"]; wants is unchanged. In 2,500 forged seeds, none of the 35 cards with this signature has a build link that promises speed from the ability. Seeds fg-14 and br-1578 still print a sentence about closing in, but it comes from their engine or thrusters."
+          },
+          {
+            "pattern": "spread-favoured-ground",
+            "path": "variants[pour-while-still].overrides",
+            "what": "\"excludes\": [\"mobility:jet\"] added."
+          },
+          {
+            "pattern": "boost-production",
+            "path": "counterplay[0]",
+            "what": "Reworded as given. Same claim in counterplay[4] (a reserve line): the players you kill \"can be\" back sooner, no longer \"are\"."
+          },
+          {
+            "pattern": "boost-production",
+            "path": "player_translation.as_target[0]",
+            "what": "Reworded as given."
+          },
+          {
+            "pattern": "boost-production",
+            "path": "player_translation.as_user[0]",
+            "what": "Reworded as given."
+          },
+          {
+            "pattern": "boost-production",
+            "path": "generator.adds_strengths[0].why",
+            "what": "Reworded as given."
+          },
+          {
+            "pattern": "boost-production",
+            "path": "player_translation.feedback[0] and as_target[1]",
+            "what": "Both reworded as given. Same claim in changes_from_rts[3]: \"the glow and the clock\" is now \"the glow and the sign\", and its last words now say \"without warning\" so that \"sign\" is not repeated."
+          },
+          {
+            "pattern": "boost-production",
+            "path": "risks.balance.notes[0]",
+            "what": "Reworded as given; it now agrees with open_questions[2]."
+          },
+          {
+            "pattern": "boost-production",
+            "path": "variants[stand-and-oversee].overrides",
+            "what": "\"excludes\": [\"mobility:jet\"] added."
+          },
+          {
+            "pattern": "raise-team-cap",
+            "path": "counterplay[1]",
+            "what": "Reworded as given."
+          },
+          {
+            "pattern": "raise-team-cap",
+            "path": "player_translation.as_target[2]",
+            "what": "Reworded as given."
+          },
+          {
+            "pattern": "raise-team-cap",
+            "path": "generator.countered_by[1].why",
+            "what": "Reworded as given."
+          },
+          {
+            "pattern": "raise-team-cap",
+            "path": "generator.adds_strengths[0].why",
+            "what": "Reworded as given."
+          },
+          {
+            "pattern": "raise-team-cap",
+            "path": "player_translation.changes_from_rts[3]",
+            "what": "Reworded as given. Same claim in two lines that no card prints: player_translation.summary now says \"(the leash version aside)\", and build_difficulty.notes[1] says \"outside the leash version\"."
+          },
+          {
+            "pattern": "raise-team-cap",
+            "path": "variants[muster-point].overrides",
+            "what": "\"excludes\": [\"mobility:jet\"] added. The pattern stays an extra ability with a shooter fit of 2."
+          }
+        ],
+        "not_applied": [
+          {
+            "pattern": "spread-favoured-ground",
+            "path": "other_examples[0].sources (the optional last sentence of the first correction)",
+            "what": "Adding the Sacrificial Skull page as a source.",
+            "why": "The schema allows three sources per example and there are three already. With a fourth, validate.mjs gave an error, so it was taken out again. The strategy page already cited describes the skull."
+          }
+        ],
+        "open_points": [
+          "Found on the way, not changed because no correction covers it: mending-ground and barred-ground can take the kind deploy, which the word list describes as becoming stationary, and a jet can roll that (seeds jt-951 spice 2 and jt-1229 spice 5, inputs class aircraft). Many older patterns do the same on jets, for example reveal-area, resupply-allies and launch-drones, so it looks like a question for a generator rule (no deploy kind on a jet) and not for these two variants alone."
+        ],
+        "checks": "format-json --check: all four files formatted. validate.mjs: exit 0, no error, and no line names these files. tests/pattern-lines.test.mjs: 2 of 2 pass. copy-check --only with each of the 26 cited addresses: exit 0, 29 pages checked, no shared runs. 1,750 aircraft seeds (675 jets): no jet has pour-while-still, stand-and-oversee or muster-point; other aircraft still get all three (25, 6 and 2 cards). tests/workshop.test.mjs: 23 pass, 1 fails (a name says nothing wrong about its unit) because data/manifest.json in the workspace is stale; it fails in the same way with the files as they were before. It should pass once npm run manifest is run at the merge; that was not tried. review is still unchecked in all three files.",
+        "tool_problems": []
+      }
+    },
+    {
+      "group": "form",
+      "patterns": [
+        {
+          "id": "merge-into-unit",
+          "kind": "new in this batch, already registered",
+          "units": [
+            "sc2.protoss.dark-templar",
+            "sc2.protoss.high-templar"
+          ]
+        },
+        {
+          "id": "spawn-decoy",
+          "kind": "registered since the start, no file yet",
+          "units": [
+            "sc2.protoss.sentry"
+          ]
+        },
+        {
+          "id": "mark-target",
+          "kind": "registered since the start, no file yet",
+          "units": [
+            "sc2.terran.raven"
+          ]
+        }
+      ],
+      "write": {
+        "files": [
+          "data/patterns/merge-into-unit.json",
+          "data/patterns/spawn-decoy.json",
+          "data/patterns/mark-target.json",
+          "data/workshop/words.json"
+        ],
+        "registry_entries": [
+          {
+            "id": "merge-into-unit",
+            "name": "Merge two units into one",
+            "category": "mode-change",
+            "summary": "Two units of a set kind give themselves up and, after a short change, become one stronger unit with a different job; often there is no way back, though some can split again.",
+            "why": "The present summary says there is never a way back. The riders of Warcraft III and the joined corvette of Homeworld: Cataclysm can part again, and the file has a split-again variant."
+          }
+        ],
+        "unit_links": [],
+        "workshop_words": [
+          {
+            "id": "merge-into-unit",
+            "gives": [
+              "tough",
+              "crew"
+            ],
+            "wants": [
+              "friends"
+            ]
+          },
+          {
+            "id": "spawn-decoy",
+            "gives": [
+              "hide"
+            ],
+            "wants": [
+              "reach"
+            ]
+          },
+          {
+            "id": "mark-target",
+            "gives": [
+              "mark",
+              "open"
+            ],
+            "wants": [
+              "friends"
+            ]
+          }
+        ],
+        "open_points": [
+          "Wrong present links: sc2.protoss.dark-templar strengths/3 and sc2.protoss.high-templar strengths/2 name pattern:upgrade-in-field, but their reasons describe the Archon merge. Both should name pattern:merge-into-unit. The validator stays quiet because each unit still links upgrade-in-field through a research ability.",
+          "sc2.terran.raven: the fit_note at abilities/2/patterns (wants an armour-stripping form of mark-target) can be removed. The pattern now has the armour-strip variant. The ability's link stays.",
+          "research/registry-notes/games-r4.md, the bullet on morphing and merging, still tells coders to link upgrade-in-field for the templar merge. The units link merge-into-unit; the note can be brought up to date.",
+          "No further unit ability or weapon should link the three patterns. The Tempest Rising marks (Sentinel, Shieldmaiden, and the Sentinel's marking-rounds toggle) are weapon effects, which the registry rule gives to the weapon trait mark. Aside, not a pattern link: the Tempest Sphere's slam leaves its target taking more damage and carries no mark trait; worth a second look.",
+          "None of the three is a variant of an existing pattern. Closest: join-ally-crew and upgrade-in-field for merge-into-unit, disguise for spawn-decoy, reveal-area and the mark weapon trait for mark-target.",
+          "Card limits for merge-into-unit: the generator cannot require a partner, and a card cannot show the merged unit's body or weapons. The text carries both. The second is put to Mustafa in the file's open_questions.",
+          "For the merge pass, after adding the files these tests want updates: generator-data (the rule sheet's points table lists 69 patterns, the data then has 72; four sub-tests fail); check-cards N3 (54 distinct countered_by links, the sheet counts 52; the two new ones are sensor:stealth and pattern:lay-smoke, from mark-target); workshop 'a name says nothing wrong' (data version, fixed by npm run manifest).",
+          "The workshop test 'number of parts' also fails once the files are added (seed shop-48~5): the seed now gives a beast-bodied infantry with a repair tool, which has only 7 part places while 8 are asked. None of the three patterns is on that card, and the test passes without my files. It looks like a limit of the workshop that any new pattern can expose by shifting seeds.",
+          "Source note: for Warcraft III's Mirror Image the copy of the official page says the copies do no damage, the wiki's strategy text says a small share. The note follows the official page and says both."
+        ],
+        "checks": "format-json: clean. validate.mjs: exit 0, no error or warning from the three files. tests/pattern-lines.test.mjs: 2 of 2 pass. copy-check --only for all 24 cited pages: exit 0, no shared runs (one run found and reworded before). All 18 pattern variant and kind pairs roll on a locked card. Extra, beyond the brief (manifest rebuilt for the run, then restored): card-texts 10/10 and core-data 13/13 pass; generator-data, check-cards and workshop fail as listed in open_points.",
+        "tool_problems": [
+          "page-text.mjs on a forums.ea.com thread: HTTP 403; the page was left alone and wiki pages used instead.",
+          "page-text.mjs on four classic.battle.net Warcraft III unit pages: 'network error: fetch failed'; used the copies of those pages at classic.hiveworkshop.com, cited as copies.",
+          "node --test (whole suite) did not finish within the 590 s limit I set and was terminated; ran the named test and five related test files instead."
+        ]
+      },
+      "verify": {
+        "verdicts": [
+          {
+            "pattern": "merge-into-unit",
+            "path": "other_examples/0/note",
+            "real": true,
+            "reason": "The note lets the pair part without any wait, but a cited page gives a lock of 5 seconds after mounting. The split-again variant, which names this unit in seen_in, already has a short lock, so note and variant disagree.",
+            "evidence": "https://warcraft.wiki.gg/wiki/Hippogryph_Rider, Dismount entry under Abilities: the note there sets a wait of 5 seconds between mounting and the first dismount. The comparison paragraph higher up on the page leaves the wait out.",
+            "correction": "An Archer mounts a Hippogryph, a flyer whose own attack reaches only the air, and the two become one flying archer: the Archer's shot, about three times the health, out of reach of melee, with more sight and speed, but open to anti-air weapons. A few seconds after mounting the pair can part again, each keeping the pair's share of health."
+          },
+          {
+            "pattern": "merge-into-unit",
+            "path": "data/workshop/words.json patterns/merge-into-unit/gives",
+            "real": true,
+            "reason": "The workshop builds the turn step of the fight from the first tag. With tough first, every merge unit is told to use the ability while everyone shoots at it. That is the worst moment: the pattern says the change takes a few seconds in which it can be hurt and cannot fight back, and the same card prints that as its counterplay.",
+            "evidence": "src/core/workshop.ts, fightOf: the turn text follows gives[0]. .progress/verify/tagtest.mjs, 125 units over the 5 variants: all 125 printed the shoot-back sentence. With crew first all 125 printed the sentence about the others going in with you; the pair sentences stayed the same.",
+            "correction": "[\"crew\", \"tough\"]"
+          },
+          {
+            "pattern": "merge-into-unit",
+            "path": "generator/countered_by/0/why",
+            "real": true,
+            "reason": "Says that joining units must first gather. The open-hull variant changes alone first and teammates climb in afterwards, and its cards print this reason too.",
+            "evidence": "docs/generator-rules.md section 18: a line a card prints must be true for every variant that can print it. Rolled every variant with the signature locked (.progress/verify/roll.mjs, output in cards.txt); src/core/text.ts prints as_user/0, as_target/0, teammates/0-1, feedback/0 and counterplay/0-1 of the signature, later lines only as a fallback: both open-hull cards show this line beside a summary that says the unit changes alone.",
+            "correction": "Units that join gather in one spot, so a single blast catches them together."
+          },
+          {
+            "pattern": "merge-into-unit",
+            "path": "counterplay/2",
+            "real": true,
+            "reason": "Says that a unit without its partner stays what it was. Not so for open-hull, which changes by itself. (A fallback line: today a card prints counterplay 0 and 1 first.)",
+            "evidence": "docs/generator-rules.md section 18: a line a card prints must be true for every variant that can print it. variants/4/summary and its adds_strengths say it changes by itself.",
+            "correction": "Cut off the partners on the way: without them it gets little or nothing out of the merge."
+          },
+          {
+            "pattern": "merge-into-unit",
+            "path": "counterplay/4",
+            "real": true,
+            "reason": "Tells the enemy to look for two units of the same kind. The Mount and rider variant joins two different kinds, and so can The pair decides. (A fallback line.)",
+            "evidence": "docs/generator-rules.md section 18: a line a card prints must be true for every variant that can print it. variants/2/summary: a partner of a different kind. The first example (Archer and Hippogryph) is such a pair.",
+            "correction": "Watch for enemies who leave the fight to meet in one spot, and break up the meeting."
+          },
+          {
+            "pattern": "merge-into-unit",
+            "path": "player_translation/as_target/2",
+            "real": true,
+            "reason": "Same fault: a second unit of the same kind is not the sign for Mount and rider. (A fallback line.)",
+            "evidence": "docs/generator-rules.md section 18: a line a card prints must be true for every variant that can print it. variants/2/summary: a partner of a different kind.",
+            "correction": "A second enemy hurrying to its side may mean that a merge is coming."
+          },
+          {
+            "pattern": "spawn-decoy",
+            "path": "data/workshop/words.json patterns/spawn-decoy/gives",
+            "real": true,
+            "reason": "With hide first, every decoy unit is told that the ability takes it off the enemy screens. A decoy does the opposite: more shows on the screen and the real unit stays in view. The pattern summary itself says that the real unit does not change.",
+            "evidence": "src/core/workshop.ts, fightOf: the turn text follows gives[0]. .progress/verify/tagtest.mjs, 150 units over the 6 variants: all 150 printed that sentence. With tough first all 150 say to use it when everyone shoots back, which is what fakes that draw fire are for.",
+            "correction": "[\"tough\", \"hide\"]"
+          },
+          {
+            "pattern": "spawn-decoy",
+            "path": "data/workshop/words.json patterns/spawn-decoy/wants",
+            "real": true,
+            "reason": "The tag reach makes sentences that say the decoy needs you close, or wins up close. Nothing in the pattern needs closeness: the fake is sent to a point under the cursor. What it does gain from is teammates around the fakes (teammates/0, team_play/notes).",
+            "evidence": ".progress/verify/tagtest.mjs: with reach, pair sentences such as a fast part closing the gap that the decoy needs; with friends they say that another part keeps the group standing or brings teammates close, where the decoy works best.",
+            "correction": "[\"friends\"]"
+          },
+          {
+            "pattern": "spawn-decoy",
+            "path": "player_translation/as_user/0",
+            "real": true,
+            "reason": "Tells the player to be somewhere else than the fake. In the mirror-images variant the copies move beside the player, so its card contradicts its own effect line.",
+            "evidence": "docs/generator-rules.md section 18: a line a card prints must be true for every variant that can print it. Rolled every variant with the signature locked (.progress/verify/roll.mjs, output in cards.txt); src/core/text.ts prints as_user/0, as_target/0, teammates/0-1, feedback/0 and counterplay/0-1 of the signature, later lines only as a fallback: both mirror-images cards show this line next to the summary with copies that stay at your side.",
+            "correction": "Make a fake when you need the enemy's eyes off you, and use that moment to flank or get away."
+          },
+          {
+            "pattern": "spawn-decoy",
+            "path": "player_translation/teammates/0",
+            "real": true,
+            "reason": "Tells teammates to move along with the fakes as part of a push. In fake-building and rigged-fake the fake stands still where it was put. The card prints this line as its team-play hook.",
+            "evidence": "docs/generator-rules.md section 18: a line a card prints must be true for every variant that can print it. Rolled every variant with the signature locked (.progress/verify/roll.mjs, output in cards.txt); src/core/text.ts prints as_user/0, as_target/0, teammates/0-1, feedback/0 and counterplay/0-1 of the signature, later lines only as a fallback: all four cards of fake-building and rigged-fake show it.",
+            "correction": "Act as if the fakes were real and fight around them, so that the enemy cannot tell which is which."
+          },
+          {
+            "pattern": "spawn-decoy",
+            "path": "counterplay/0",
+            "real": true,
+            "reason": "Simply telling the enemy to shoot it is bad advice against two variants: the tell-tale fake marks whoever shoots it, and the rigged fake can blow up near the one who checks it. The line is printed on both.",
+            "evidence": "docs/generator-rules.md section 18: a line a card prints must be true for every variant that can print it. Rolled every variant with the signature locked (.progress/verify/roll.mjs, output in cards.txt); src/core/text.ts prints as_user/0, as_target/0, teammates/0-1, feedback/0 and counterplay/0-1 of the signature, later lines only as a fallback: the tell-tale cards print this advice and, as a strength, that a shooter is marked and gives away their place.",
+            "correction": "Test it with a few shots from far off, then move: a fake is frail and never answers like the real thing."
+          },
+          {
+            "pattern": "spawn-decoy",
+            "path": "player_translation/as_target/0",
+            "real": true,
+            "reason": "Same clash with the tell-tale variant, and for the rigged fake it is wrong that it hits back weakly or not at all: it can blow up.",
+            "evidence": "docs/generator-rules.md section 18: a line a card prints must be true for every variant that can print it. Rolled every variant with the signature locked (.progress/verify/roll.mjs, output in cards.txt); src/core/text.ts prints as_user/0, as_target/0, teammates/0-1, feedback/0 and counterplay/0-1 of the signature, later lines only as a fallback. variants/4 (a fake that can be blown up) and variants/5 (marks the shooter).",
+            "correction": "Fire a few shots from cover before you commit, then move: a fake soaks them up and does not fight back like the real thing."
+          },
+          {
+            "pattern": "spawn-decoy",
+            "path": "variants/5/overrides/adds_weaknesses",
+            "real": true,
+            "reason": "The tell-tale variant has no weakness of its own, so its card prints the base one: an enemy who checks the fakes loses little. Its strength on the same card says that the enemy who shoots is marked and gives away their place, so checking does cost something.",
+            "evidence": "Rolled every variant with the signature locked (.progress/verify/roll.mjs, output in cards.txt); src/core/text.ts prints as_user/0, as_target/0, teammates/0-1, feedback/0 and counterplay/0-1 of the signature, later lines only as a fallback: both tell-tale cards print the two lines together.",
+            "correction": "[{\"ref\": \"pattern:spawn-decoy\", \"why\": \"A scan or a detector tells its fakes from real units without a shot, and then nobody gets marked.\"}]"
+          },
+          {
+            "pattern": "spawn-decoy",
+            "path": "player_translation/changes_from_rts/3",
+            "real": true,
+            "reason": "Asks for every fake to reveal or mark whoever hits it, while open_questions/2 recommends that only for the tell-tale variant, and the base form and the other five variants do not do it.",
+            "evidence": "data/patterns/spawn-decoy.json: changes_from_rts/3 against open_questions/2 and variants/5. This field is not printed on a card, so it may name the variant.",
+            "correction": "In the tell-tale version a hit on a fake marks the shooter for a moment, so the trick pays off even when it is found out."
+          },
+          {
+            "pattern": "mark-target",
+            "path": "other_examples/0/note",
+            "real": true,
+            "reason": "Calls the armour loss small. It is 4 points, and both cited pages treat it as strong: good against units whose armour makes them last. The same file uses this spell as the model of a variant in which small guns bite deep.",
+            "evidence": "https://classic.hiveworkshop.com/war3/nightelf/units/druidofthetalon.shtml, Faerie Fire box: armour down by 4 and shared sight; its information text names Grunts and Tauren as good targets for that reason. https://warcraft.wiki.gg/wiki/Druid_of_the_Talon_(Warcraft_III), paragraph on the humanoid form: 4 points, and it praises the pairing with hard hitters.",
+            "correction": "A spell, set to cast by itself if wanted, that takes four points of armour off one enemy on the ground or in the air and lets the caster's side see it for a long while. Dispel magic removes it. Players put it on heroes and tough units so that ranged fighters can finish them together."
+          },
+          {
+            "pattern": "mark-target",
+            "path": "variants/3/seen_in",
+            "real": true,
+            "reason": "The variant says that the tag shows nothing through walls. Faerie Fire gives the caster's side sight of the target wherever it goes, as changes_from_rts/1 in the same file says. It is a model of focus-tag (seen and hit harder), not of this variant.",
+            "evidence": "https://classic.hiveworkshop.com/war3/nightelf/units/druidofthetalon.shtml, Faerie Fire box: the effect line lists shared vision beside the armour loss.",
+            "correction": "StarCraft II Raven's Anti-Armor Missile"
+          },
+          {
+            "pattern": "mark-target",
+            "path": "variants/0/seen_in",
+            "real": true,
+            "reason": "Follows from the correction above: Faerie Fire tags one enemy, shows it to the team and makes hits on it count for more until it runs out, which is this variant.",
+            "evidence": "https://classic.hiveworkshop.com/war3/nightelf/units/druidofthetalon.shtml, Faerie Fire box (one unit, 90 seconds, armour down, vision shared).",
+            "correction": "Company of Heroes 2 Mark Vehicle, Warcraft III Faerie Fire"
+          },
+          {
+            "pattern": "mark-target",
+            "path": "other_examples/2/note",
+            "real": true,
+            "reason": "In a shooter, friendly fire means hitting your own side, so the note can be read as team damage. The page means the damage done by the side that painted the vehicle.",
+            "evidence": "https://battlefield.fandom.com/wiki/SOFLAM, Battlefield 3 and Battlefield 4 sections, second paragraph: once a vehicle is painted, the painting side does more damage to it.",
+            "correction": "A Recon gadget set down as a fixed post that paints enemy vehicles, on its own or under remote control. A painted vehicle takes more damage from the side that painted it, and teammates' guided missiles can lock on to it, even to aircraft that they otherwise could not. The enemy can spot its beam and destroy it with small arms."
+          },
+          {
+            "pattern": "mark-target",
+            "path": "counterplay/3",
+            "real": true,
+            "reason": "Contradicts the pattern's own matchup. It calls the bonus wasted on the toughest unit, but generator/counters/0 names heavy armour as what a tag beats, the armour-strip variant is made for heavy targets, and as_user/2 tells the marker to save the tag for a target that matters. Baiting it onto the toughest unit gives the marker what they want. (A fallback line.)",
+            "evidence": "data/patterns/mark-target.json: counterplay/3 against generator/counters/0/why, variants/3/overrides/adds_strengths and player_translation/as_user/2.",
+            "correction": "Bait the tag onto a unit that can slip away or shield itself, so that the bonus is wasted."
+          },
+          {
+            "pattern": "mark-target",
+            "path": "counterplay/0",
+            "real": true,
+            "reason": "Tells the marked player to wait until the tag runs out. The held-tag variant never runs out while the marker sees the target; it ends when sight is lost.",
+            "evidence": "docs/generator-rules.md section 18: a line a card prints must be true for every variant that can print it. variants/2/summary. Rolled every variant with the signature locked (.progress/verify/roll.mjs, output in cards.txt); src/core/text.ts prints as_user/0, as_target/0, teammates/0-1, feedback/0 and counterplay/0-1 of the signature, later lines only as a fallback: both held-tag cards show this line.",
+            "correction": "Break away and get into cover until the tag is gone, before the whole team can focus you."
+          },
+          {
+            "pattern": "mark-target",
+            "path": "counterplay/4",
+            "real": true,
+            "reason": "Names one version (the designator), which section 18 rules out for a line a card can print, and speaks of a sight that the thrown and the sticky tag do not need once they are on. (A fallback line.)",
+            "evidence": "docs/generator-rules.md section 18: a line a card prints must be true for every variant that can print it and names no version. variants/1 and variants/5 stay on without sight.",
+            "correction": "Use smoke or walls to block the line between the marker and you before the tag lands."
+          },
+          {
+            "pattern": "mark-target",
+            "path": "player_translation/as_user/0",
+            "real": true,
+            "reason": "Says that the mark pays off only when others hit the target. The summary, player_translation/summary and every variant let every hit on it do more, from anyone, so the marker's own hits count too.",
+            "evidence": "data/patterns/mark-target.json: summary (hits from anyone) and player_translation/summary say the same. Rolled every variant with the signature locked (.progress/verify/roll.mjs, output in cards.txt); src/core/text.ts prints as_user/0, as_target/0, teammates/0-1, feedback/0 and counterplay/0-1 of the signature, later lines only as a fallback: printed on every mark-target card, also on cards with a weapon of their own.",
+            "correction": "Tag an enemy your team is about to shoot: the mark pays off most when everyone hits it at once."
+          }
+        ],
+        "checked": [
+          "merge-into-unit, other_examples: Homeworld (two Acolytes join, slower, no missiles, stun burst, can split, can be built directly) and Dark Archon (which pair joins decides the result, no attack) match their pages; confidence medium is right. The Hippogryph facts apart from the wait match, and high is right.",
+          "merge-into-unit, shooter_analogues: Acorn and Oak match the three cited pages (exposed change, up to three riders, tied lives, turning back).",
+          "merge-into-unit, linked units: abilities/2 of the Dark Templar and the High Templar are this mechanic (two give themselves up, several seconds, no way back).",
+          "merge-into-unit, duplicate or variant: tried transform, join-ally-crew and upgrade-in-field (morph-up). None has two players giving up their units for one new body, so it stands on its own. Tried to call open-hull a transform with passengers; the riders' lives are tied to the body and they give up their own unit, so it can stay as a variant once the three lines above are reworded.",
+          "merge-into-unit, generator: classes, min_tier t2, rare, kind active and excludes size:huge fit the units and the word lists. A class_rarity equal to the base rarity changes nothing, but 15 older patterns have it too, so it is no fault. Leaving out naval follows all but two patterns.",
+          "merge-into-unit, registry change: right. The Warcraft III and Homeworld pages both let the pair split, so the present summary is too strict.",
+          "spawn-decoy, examples: Blademaster (three images, double damage taken, broken locks, dispel; the two pages differ on their damage and the note says so), Decoy Army, both kinds of fake structures, Mirage and the Halo hologram match their pages; the confidence values are right.",
+          "spawn-decoy, linked unit: the Sentry's Hallucination is this mechanic (copies that do no damage, break sooner, fade, seen through by a detector).",
+          "spawn-decoy, duplicate or variant: disguise changes the unit itself and says so; launch-drones makes units that really fight. No overlap.",
+          "spawn-decoy, generator: counters role:siege beside countered_by weapon-trait:splash looked like a clash, since siege units mostly have splash. cloak, teleport, shroud-area and drop-in-from-above hold the same pair, so it is not counted as a fault. Taking aircraft out for the two building variants is right.",
+          "mark-target, examples: Mark Vehicle (60 seconds, nearby squads fire on it and do more), Narc (sticks, guides missiles, raises no damage, and the note does not claim it does; its source note says it is the tabletop rules), Jarate and Orb of Discord match their pages; the confidence values are right.",
+          "mark-target, linked unit: the Raven's missile has the hit-harder half of the pattern and shows nobody; the armour-strip variant covers that, so its fit_note can go and confidence medium is right.",
+          "mark-target, duplicate or variant: reveal-area gives sight and no damage bonus, rally-allies helps allies. The mark weapon trait stays the place for weapons that tag what they hit (Sentinel, Shieldmaiden).",
+          "mark-target, generator: common, t1, active and channel (the designator alone uses channel) are right; every variant sets its kinds. All refs in the three files resolve.",
+          "Unit links: searched all unit abilities for decoy, fake, merge, fuse, mark, tag and paint wording. No further ability should link one of the three. Revelation of the Oracle gives sight only and stays reveal-area.",
+          "Open points of the writer confirmed: sc2.protoss.dark-templar strengths/3 and sc2.protoss.high-templar strengths/2 describe the Archon merge but name pattern:upgrade-in-field; both should name pattern:merge-into-unit.",
+          "All three as a design: one player can play each as written, each has an answer, and the merge's need of a partner is put to Mustafa in its open_questions.",
+          "Lines: no pattern ids, no he or his, first two teammates lines speak to the own side. node --test tests/pattern-lines.test.mjs: 2 of 2 pass. node scripts/validate.mjs: OK.",
+          "Copied text: node scripts/copy-check.mjs . --only for each cited address ended with exit 0, also with all 22 corrections applied in a scratch copy. That copy passes validate.mjs and tests/pattern-lines.test.mjs.",
+          "tests/workshop.test.mjs: 2 sub-tests fail (number of parts; a name says nothing wrong) with the files as written and with the corrections, as the writer reported. The corrections neither cause nor cure them."
+        ],
+        "tool_problems": []
+      },
+      "fix": {
+        "applied": [
+          {
+            "pattern": "merge-into-unit",
+            "path": "other_examples/0/note"
+          },
+          {
+            "pattern": "merge-into-unit",
+            "path": "data/workshop/words.json patterns/merge-into-unit/gives"
+          },
+          {
+            "pattern": "merge-into-unit",
+            "path": "generator/countered_by/0/why"
+          },
+          {
+            "pattern": "merge-into-unit",
+            "path": "counterplay/2"
+          },
+          {
+            "pattern": "merge-into-unit",
+            "path": "counterplay/4"
+          },
+          {
+            "pattern": "merge-into-unit",
+            "path": "player_translation/as_target/2"
+          },
+          {
+            "pattern": "spawn-decoy",
+            "path": "data/workshop/words.json patterns/spawn-decoy/gives"
+          },
+          {
+            "pattern": "spawn-decoy",
+            "path": "data/workshop/words.json patterns/spawn-decoy/wants"
+          },
+          {
+            "pattern": "spawn-decoy",
+            "path": "player_translation/as_user/0"
+          },
+          {
+            "pattern": "spawn-decoy",
+            "path": "player_translation/teammates/0"
+          },
+          {
+            "pattern": "spawn-decoy",
+            "path": "counterplay/0"
+          },
+          {
+            "pattern": "spawn-decoy",
+            "path": "player_translation/as_target/0"
+          },
+          {
+            "pattern": "spawn-decoy",
+            "path": "variants/5/overrides/adds_weaknesses"
+          },
+          {
+            "pattern": "spawn-decoy",
+            "path": "player_translation/changes_from_rts/3"
+          },
+          {
+            "pattern": "mark-target",
+            "path": "other_examples/0/note"
+          },
+          {
+            "pattern": "mark-target",
+            "path": "variants/3/seen_in"
+          },
+          {
+            "pattern": "mark-target",
+            "path": "variants/0/seen_in"
+          },
+          {
+            "pattern": "mark-target",
+            "path": "other_examples/2/note"
+          },
+          {
+            "pattern": "mark-target",
+            "path": "counterplay/3"
+          },
+          {
+            "pattern": "mark-target",
+            "path": "counterplay/0"
+          },
+          {
+            "pattern": "mark-target",
+            "path": "counterplay/4"
+          },
+          {
+            "pattern": "mark-target",
+            "path": "player_translation/as_user/0"
+          }
+        ],
+        "not_applied": [],
+        "checks": "format-json: all 4 edited files formatted. validate.mjs: exit 0, no errors from these files. pattern-lines test: 2 of 2 pass. copy-check over the cited pages of the three patterns (23 addresses, 24 pages matched, all cached): exit 0, no shared runs. Full node --test: 799 pass and 20 fail, with the same failing test names before and after the edits (at least some report a stale data/manifest.json; the others were not diagnosed). Rolled units: all 125 merge units and all 150 decoy units now print the intended turn sentence. Each file was searched for the same claims elsewhere; no further line was changed. review stays unchecked. Note for the check record: the classic copy of the Hippogryph Rider page shows a research-cost table under the dismount entry, so parting may need a research in the original game; the corrected note does not mention one.",
+        "tool_problems": []
+      }
+    }
+  ]
+}

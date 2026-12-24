@@ -1,0 +1,2847 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "hw2",
+  "units": [
+    {
+      "id": "hw2.cutter.jerome-092",
+      "game": "hw2",
+      "faction": "cutter",
+      "name": "Jerome-092",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["infiltrator", "anti-armour"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tech level 1",
+        "basis": "Captain Cutter's hero, trained at the UNSC Armory at tech level 1 (the Armory table and his gameplay page agree). Each leader has a single hero slot, so only one Jerome-092 stands at a time. In the first Halo Wars (2009) the matching unit is the plain Spartan, which a side may field three of at once, outside the population limit; that unit is not coded here."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 575,
+        "basis": "Supplies plus power as the Armory table and the gameplay page give them for the unit alone, without any upgrade. A little under the price of the two main battle tanks that anchor the bands, so it sits at the low end of medium."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["leap"],
+        "speed": "medium",
+        "speed_raw": 1.36,
+        "notes": "HaloWars2.com's figure makes him about a third faster than a Marine, which is the medium band. The in-game codex calls the Spartans quick movers and his tooltip gives no speed word, so that stays a word here. The Spartan Slam is his jump across ledges and drops."
+      },
+      "body": {
+        "plan": "power-suit",
+        "size": "small",
+        "notes": "One Spartan in Mark IV powered armour, a single soldier in size."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["regen-shield"],
+        "notes": "The soldier rule decided: a powered suit worn by one soldier of soldier size is light. His energy shield refills on its own once he is out of combat (codex entry); the Red Team page adds that in this game it starts refilling later and fills more slowly than in Halo Wars. Each of the three hero upgrades also raises health and damage."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "HaloWars2.com's page for him gives the same line of sight as the Marines have, so the band is medium. He is not listed as a detector."
+      },
+      "armament": [
+        {
+          "name": "M6C magnums",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "A pair of pistols fired at once, the stock weapon he is bought with. The gameplay page grades this loadout high against soldiers, but middling when the target flies, drives or is a building."
+        },
+        {
+          "name": "M6 Spartan Laser",
+          "slot": "acquired",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air", "splash"],
+          "condition": "Replaces the magnums once the Spartan Laser upgrade is bought at the Armory (tech level 2).",
+          "summary": "A heavy, accurate laser with a long wait between shots (codex). With it he does well against vehicles and aircraft. A patch in April 2018 raised its damage and cut the pause after a shot, and a later season gave it a small area of damage around the hit.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A lone Spartan."
+      },
+      "abilities": [
+        {
+          "name": "Spartan Slam",
+          "kind": "active",
+          "summary": "He leaps high and drives down onto a spot. The jump carries him up or down to ground that normal units cannot reach. The impact hurts enemies close to the landing, most at the centre and less further out, and stuns them for a few seconds; a slam used to take a vehicle stuns the enemies around it. The codex also has him plant an explosive on an enemy building this way. No page read gives its wait between uses. A patch in August 2017 raised its damage and narrowed the zone that takes the full hit; one in April 2018 trimmed its damage and stun.",
+          "patterns": ["leap"],
+          "source": "innate"
+        },
+        {
+          "name": "Hijack",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Bought at the Armory. He drops onto an enemy vehicle or aircraft, an EMP holds it still while he works, and it then fights for his side with him at the controls. Killing him before the takeover ends cancels it. A later Neural Implant upgrade makes the takeover faster. A Spartan inside a taken vehicle can climb further up the veterancy ranks than other units can. Early patches stopped a takeover from raising the rank of the taken unit or stripping its upgrades.",
+          "patterns": ["hijack-vehicle", "upgrade-in-field"],
+          "source": "upgrade"
+        },
+        {
+          "name": "Commandeer",
+          "kind": "active",
+          "summary": "Added by the same Hijack upgrade: he climbs into a friendly vehicle or aircraft and takes its controls to make it stronger. HaloWars2.com has a vehicle he takes over hit nearly a third harder and suffer about a quarter less from each hit, though its text speaks of a stolen one. In Halo Wars the same move raises the vehicle's stats and lets it earn more veterancy, and he comes out unharmed if it is destroyed; the Red Team page says the heroes here behave nearly the same.",
+          "patterns": ["join-ally-crew", "upgrade-in-field"],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "In multiplayer a fallen hero is bought again at the Armory and is never revived; downing and reviving is a campaign rule."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Even the stock pistols are rated strong against infantry."
+        },
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "With the upgrade he turns an enemy vehicle or aircraft into his own side's."
+        },
+        {
+          "ref": "mobility-trait:leap",
+          "why": "The slam takes him to high or low ground that other ground units cannot cross to, and hurts and stuns what he lands beside."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "His shield comes back once he stops being hit, so he can pull out and return."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Until the laser is bought the pistols are only middling against vehicles, aircraft and buildings."
+        },
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "He has to jump into the middle of the enemy and live through the takeover; if he dies part way it is lost."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "There is only one, and after a death the full price is paid again."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:marksman",
+          "why": "A patch in April 2018 raised the damage Snipers do to infantry-type heroes."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Infantry killers near a vehicle can shoot him down during the takeover and save it, and the April 2018 patch made Elite Rangers, one such squad, hit heroes on foot harder."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Rated strong against infantry from the start, and the slam hurts and stuns a huddle of them."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "He can steal one once Hijack is bought, and the laser does well against them."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Hijack also takes aircraft, and the laser does well against them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "He can board a friendly vehicle and make it stronger while he drives it."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "The same boarding move works on a friendly aircraft."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "An escort that clears enemy soldiers keeps him alive long enough to finish a takeover."
+        }
+      ],
+      "memorable": "A lone Spartan who leaps onto an enemy tank or gunship, holds it with an EMP and flies or drives it away for his own side.",
+      "as_player": "You are a shielded Spartan with two pistols: leap up ledges and slam into a group to hurt and stun it. Once you have bought the upgrades, jump on enemy armour and make it yours, or climb into a friendly one to boost it, and swap the pistols for a laser. Pick your moment, since dying part way through a takeover wastes it.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Jerome-092/Gameplay",
+          "title": "Jerome-092/Gameplay, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Price, tech level, one-hero limit, the three upgrades with their tech levels, the stock pistols, the infantry, vehicle, aircraft and building grades before and after the laser, and a strategy tip on stopping a hijack with infantry killers (written for the Omega Team section).",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "cost_band",
+            "availability",
+            "armament/0",
+            "armament/1",
+            "abilities/1",
+            "strengths/0",
+            "weaknesses/0",
+            "countered_by/1",
+            "counters",
+            "roles/secondary"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Red_Team",
+          "title": "Red Team, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars 2 section: the EMP hold, the cancel on death, the slam crossing heights and its stun, hero purchase in multiplayer, the stock pistol and the shield compared with Halo Wars.",
+          "supports": [
+            "mobility/traits",
+            "armour",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "on_death",
+            "weaknesses/1",
+            "strengths/2",
+            "lineage"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Phoenix_Logs",
+          "title": "Phoenix Logs, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Copies the in-game codex word for word; the Jerome-092 entry: powered armour, quick movement, the recharging shield, the leap and slam with its three uses, and the laser's long wait between shots.",
+          "supports": [
+            "class",
+            "nature",
+            "body",
+            "mobility/notes",
+            "armour",
+            "roles/secondary",
+            "armament/1",
+            "abilities/0",
+            "strengths/3",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/UNSC_Armory",
+          "title": "UNSC Armory, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The Armory table: Cutter's hero with its type, price and description, and the Hijack upgrade row (takes enemy vehicles and aircraft, commandeers friendly ones).",
+          "supports": [
+            "faction",
+            "tier",
+            "cost_band",
+            "abilities/1",
+            "abilities/2",
+            "combos/0",
+            "combos/1",
+            "counters/1",
+            "counters/2"
+          ]
+        },
+        {
+          "url": "https://halowars2.com/spartan-jerome-092-hero.html",
+          "title": "Spartan Jerome-092, HaloWars2.com",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "A fan site that shows figures taken from the game's files, used here for speed, sight, reach, the wait on the takeover and what a taken vehicle gains. Its author says they are not confirmed in play.",
+          "supports": [
+            "mobility/speed",
+            "mobility/speed_raw",
+            "sensors/sight",
+            "armament/0/range",
+            "abilities/1/cooldown",
+            "abilities/2"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "The in-game codex calls the Spartans quick, which would point to a faster band. HaloWars2.com's figure gives medium and is taken; it agrees with the one the August 2017 notes set for the three classic Spartan heroes (https://www.halopedia.org/Season_6_(Halo_Wars_2)).",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/primary",
+          "note": "Rests on the gameplay page's grade for the stock hero. The notes of the last balance season (Season 15 page, https://www.halopedia.org/Season_15_(Halo_Wars_2)) say Cutter's hero had trouble with squads and raise his area damage to answer that, so he may do less against groups of soldiers than the grade suggests."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Infiltrator rests on the codex naming a vehicle hijack among what his leap does; the takeover itself needs the bought upgrade. Anti-armour comes from the bought laser, which the gameplay page calls effective against vehicles (roles.secondary step 5). Anti-air from the same laser ranks after it and drops out. Raider is closed to him at medium speed."
+        },
+        {
+          "path": "armament/1",
+          "note": "The April 2018 changes to the laser are on the Season 10 page (https://www.halopedia.org/Season_10_(Halo_Wars_2))."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "HaloWars2.com gives no reach for the laser (it marks the upgraded reach as unchecked) and no page grades it, so the family default is kept. The franchise page on the laser (https://www.halopedia.org/M6_Spartan_Laser) says in a general passage that it can destroy all sorts of targets across great distances. That may not describe its reach in this game."
+        },
+        {
+          "path": "armament/1/delivery",
+          "note": "Hitscan rests on the same franchise page (https://www.halopedia.org/M6_Spartan_Laser), which describes the shot as an extremely brief pulse of light; no Halo Wars 2 page says how it travels, and the family default is beam."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "Splash rests on the Season 14 patch notes (https://www.halopedia.org/Season_14_(Halo_Wars_2)), which add small full and half damage rings around the laser hit; the Season 15 page (https://www.halopedia.org/Season_15_(Halo_Wars_2)) later raises the damage of an impact ring for this hero without saying whether it means the laser or the slam. Anti-air follows from the gameplay page saying the upgraded hero does well against aircraft."
+        },
+        {
+          "path": "armament/1/patterns",
+          "note": "That a bought upgrade reaches the hero already in the field rests on a fix listed for his upgrades while he sits in a vehicle (Season 4 page, https://www.halopedia.org/Season_4_(Halo_Wars_2))."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The Red Team page ties the stun to a slam used on a vehicle, while the Season 10 notes (https://www.halopedia.org/Season_10_(Halo_Wars_2)) speak of a stun on the slam as such; both are recorded. The April 2018 cuts are in the same notes. Only the codex mentions the explosive on buildings, so no separate charge pattern is linked. The August 2017 change rests on the Season 6 page (https://www.halopedia.org/Season_6_(Halo_Wars_2))."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The gameplay page puts the Neural Implant at tech level 3, the Armory table at tech level 1. The veterancy ceiling in a taken vehicle is on the Halo Wars 2 page (https://www.halopedia.org/Halo_Wars_2), and the end of the rank gain and upgrade stripping on the Season 3 page (https://www.halopedia.org/Season_3_(Halo_Wars_2)).",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "How much a boarded vehicle gains is only on HaloWars2.com, in its text on the takeover button, which speaks of a stolen vehicle; that a friendly one gains the same is our reading. What the move does in the first game is on the Red Team page and in that game's Spartan row on the UNSC Barracks page (https://www.halopedia.org/UNSC_Barracks), which also gives the three-at-once limit in tier.basis. HaloWars2.com lists the slam and the takeover as two abilities and none for boarding a friend, and does not say whether that shares the takeover's wait, so no cooldown is set here. The two stay separate because the upgrade row adds them by name."
+        },
+        {
+          "path": "combos/2",
+          "note": "Reasoned: from the cancel on death during a takeover."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned for this hero: the gameplay page's tip about stopping a hijack is written for the Omega Team call-in, which hijacks the same way. The point on Elite Rangers rests on the Season 10 notes named at countered_by/0."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "Rests on the April 2018 patch notes (Season 10 page, https://www.halopedia.org/Season_10_(Halo_Wars_2)), which make Snipers and Elite Rangers a little stronger against infantry-type heroes."
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "Only HaloWars2.com gives the wait. It falls exactly on the edge between medium and long, and the higher band is taken."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "note": "That the bought upgrade reaches a hero already in the field rests on one fix listed on the Season 4 page (https://www.halopedia.org/Season_4_(Halo_Wars_2), read, not cited), about his being upgraded while he rides a vehicle."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "note": "That the bought upgrade reaches a hero already in the field rests on one fix listed on the Season 4 page (https://www.halopedia.org/Season_4_(Halo_Wars_2), read, not cited), about his being upgraded while he rides a vehicle."
+        },
+        {
+          "path": "lineage",
+          "note": "The first game's unit is the plain Spartan, which is not coded here. Halopedia's Red Team page has the heroes of both games play nearly alike, and it lists what changed for Spartans in skirmish as changes to one unit: only one at a time, and trained at the Armory instead of the Barracks."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "atypical": [
+        {
+          "path": "availability",
+          "rule": "availability:unique min_tier t2",
+          "note": "A leader hero sold at tech level 1, which the registry counts as t1; our list starts heroes at t2."
+        }
+      ],
+      "researched_by": "batch r4, agent b06",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "infiltrator, anti-armour",
+          "wanted": "disabler",
+          "note": "The slam's stun is a real disabling part, but disabler needs a stun weapon trait or a control pattern, and the stun sits on a leap ability, so the role is left out."
+        }
+      ],
+      "lineage": "spartan"
+    },
+    {
+      "id": "hw2.kinsano.kinsanos-cyclops",
+      "game": "hw2",
+      "faction": "kinsano",
+      "name": "Kinsano's Cyclops",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "unique",
+      "variant_of": "hw2.unsc.cyclops",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["assault", "area-denial"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tech level 1",
+        "basis": "Kinsano's hero, bought at the UNSC Armory at tech level 1; only one may stand at a time."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 575,
+        "basis": "Supplies plus power for the unit alone as both the Armory table and the gameplay page give them, a little under the price of the two main battle tanks that anchor the bands."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.18,
+        "notes": "Default handling for a two-legged machine of its size. HaloWars2.com's figure puts it a little faster than a Marine and a shade faster than the Scorpion, the UNSC's standard tank, in the medium band. The codex and the unit page stress how fast it moves, which stays a word here. A later upgrade (High-Torque Joint) raises its speed by about half."
+      },
+      "body": {
+        "plan": "power-suit",
+        "size": "medium",
+        "notes": "A one-operator exoskeleton well bigger than a soldier, with large fuel tanks on its back. A powered suit of this size counts as a walker, not as infantry."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["regen-shield"],
+        "notes": "The soldier rule decided: a suit larger than a soldier is medium. An energy shield sits over the health and refills quickly. Each hero upgrade also raises health and damage."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "HaloWars2.com gives it the Marines' line of sight, so the band is medium."
+      },
+      "armament": [
+        {
+          "name": "M7057 flamethrowers",
+          "slot": "primary",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Two arm-mounted flamers that burn hard. HaloWars2.com gives them somewhat more reach than the Marines' rifles, although the codex calls that reach limited. The gameplay page rates the hero well against infantry and buildings and only okay against vehicles. It cannot fire at aircraft."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One operator inside the suit."
+      },
+      "abilities": [
+        {
+          "name": "Flamewall",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Bought at the Armory (the pages also call it Firewall). It lays a fixed wall of flame that badly burns units passing through it. A top-tier Dragon Tanks upgrade carries more fuel, so the wall grows larger. A patch in May 2017 lengthened its cooldown and cut its damage to buildings by more than half.",
+          "patterns": ["leave-hazard-zone"],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "In the game it is simply gone and a new one is bought again. The blast on death belongs to Blitz only. Kinsano's Hellcharge leader power, picked in the match, makes the units it touches explode when they die, and the final season patched that power twice, up and then partly back down."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:flamethrower",
+          "why": "The twin flamers hit hard and are rated well against infantry and buildings."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "The quickly refilling shield lets it return to the fight after a short break."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "With the upgrade it draws a wall of fire that blocks a way through or splits a push."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:flamethrower",
+          "why": "The flamers cannot touch anything in the air, so flyers can attack it freely."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "There is only one, and losing it costs the full price again."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "It has no way to fire back at them."
+        },
+        {
+          "ref": "range:>=long",
+          "why": "Enemies are advised to keep their distance from Kinsano's units, and its flamers cannot answer from afar."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Rated well against infantry, and the wall burns those who walk into it."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Rated well against buildings."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "It needs anti-air friends, Wolverines for one, to deal with flyers it cannot hit."
+        },
+        {
+          "ref": "unit:hw2.unsc.wolverine",
+          "why": "The Wolverine is named as a partner that covers the air it cannot reach."
+        }
+      ],
+      "memorable": "A shielded flamethrower suit that burns soldiers and buildings and can draw a wall of fire across the ground.",
+      "as_player": "You drive a two-legged suit with a flamer on each arm and a shield that fills back up. Rush soldiers and buildings, back off to recharge, and once you have the upgrade lay a wall of fire to cut off a chase or a push. Stay near allies who can shoot down aircraft.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Morgan_Kinsano/Gameplay",
+          "title": "Morgan Kinsano/Gameplay, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The hero section: price, tech level, the flamers and fast shield, the three upgrades, grades against infantry, buildings and vehicles, no anti-air, the Blitz blast and the Hellcharge leader power, and an enemy tip to stay away.",
+          "supports": [
+            "roles/primary",
+            "variant_of",
+            "tier",
+            "cost_band",
+            "availability",
+            "armour/models",
+            "armament/0",
+            "abilities/0",
+            "strengths/0",
+            "weaknesses/0",
+            "countered_by/0",
+            "countered_by/1",
+            "counters",
+            "on_death",
+            "faction"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Phoenix_Logs",
+          "title": "Phoenix Logs, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Copies the in-game codex word for word; the entry for this unit: an armoured exoskeleton with two flamers, limited reach, high damage, speed that holds ground, a quickly recharging shield and the upgrade's wall of flame.",
+          "supports": [
+            "nature",
+            "body",
+            "variant_of",
+            "roles/secondary",
+            "mobility/notes",
+            "armour/models",
+            "abilities/0",
+            "strengths/1",
+            "strengths/2",
+            "class"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Season_2_(Halo_Wars_2)",
+          "title": "Season 2 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Patch of 5 May 2017",
+          "note": "Copies and cites the official patch notes: the wall of fire gets a longer cooldown and much less damage to buildings.",
+          "supports": ["abilities/0/cooldown", "abilities/0"]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/Kinsano's_Cyclops",
+          "title": "Kinsano's Cyclops, Halo Alpha",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Gameplay section: two flamers good against infantry, an energy shield, the wall upgrade, no air attacks, and Wolverines or others needed against aircraft.",
+          "supports": ["armament/0", "weaknesses/0", "combos/0", "combos/1", "countered_by/0"]
+        },
+        {
+          "url": "https://halowars2.com/kinsanos-cyclops-hero.html",
+          "title": "Kinsano's Cyclops, HaloWars2.com",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "A fan site that shows figures taken from the game's files, used here for speed, sight and reach. Its author says they are not confirmed in play.",
+          "supports": ["mobility/speed", "mobility/speed_raw", "sensors/sight", "armament/0/range"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "The codex mentions its speed and the unit page (https://www.halopedia.org/Kinsano's_Cyclops) calls its travel speed high, but neither gives a graded speed word. HaloWars2.com's figure gives medium and is taken. The tank comparison uses the site's Scorpion page (https://halowars2.com/scorpion.html)."
+        },
+        {
+          "path": "armour/class",
+          "note": "No armour word is given for this hero. The standard Cyclops is described as heavily armoured (UNSC Barracks, https://www.halopedia.org/UNSC_Barracks), but that is another unit; the soldier rule for a suit larger than a soldier gives medium."
+        },
+        {
+          "path": "counters",
+          "note": "The unit page (https://www.halopedia.org/Kinsano's_Cyclops) rates it well against vehicles and infantry, while the gameplay page calls it only okay against vehicles; vehicles are left out.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "No page says the flames hit an area or keep burning afterwards, so no trait is set, although a flamer in other games usually does both."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The wall is called Flamewall on the Armory table (https://www.halopedia.org/UNSC_Armory, not among the cited pages) and in patch notes, and Firewall on the gameplay page. Its cooldown comes from the May 2017 notes; no later season page changes it, though HaloWars2.com still shows the wait from before that patch, which falls in the same band. No page shows whether the upgrade reaches a Cyclops already on the field, so upgrade-in-field is not linked."
+        },
+        {
+          "path": "on_death/notes",
+          "note": "The last two Hellcharge patches are on the Season 15 page (https://www.halopedia.org/Season_15_(Halo_Wars_2))."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The enemy tip on the gameplay page is about all Kinsano's units, not this hero alone."
+        },
+        {
+          "path": "variant_of",
+          "note": "The codex calls it an adapted Cyclops suit, the gameplay page compares it with the base Cyclops and the unit page (https://www.halopedia.org/Kinsano's_Cyclops) calls it a one-off variant. The standard unit's page (https://www.halopedia.org/HRUNTING_Mark_III_(S)_Cyclops) lists this hero among its variants and says every UNSC leader can build the standard one from the Barracks, so the link goes to the side's unit. The unit page traces the suit to the Mark III (B) line, the older model that the standard unit was itself rebuilt from."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The codex calls the flamers' reach limited, a loose word that names no band. HaloWars2.com's figure gives medium and is taken."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "atypical": [
+        {
+          "path": "availability",
+          "rule": "availability:unique min_tier t2",
+          "note": "A leader hero sold at tech level 1, which the registry counts as t1; our list starts heroes at t2."
+        }
+      ],
+      "researched_by": "batch r4, agent b06",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "anti-infantry, assault, area-denial",
+          "wanted": "an anti-structure (anti-building) role",
+          "note": "The gameplay page rates the flamers well against buildings, but siege needs a lobbed, dropped or long-range weapon, and no other role covers breaking buildings up close."
+        }
+      ]
+    },
+    {
+      "id": "hw2.unsc.jackrabbit",
+      "game": "hw2",
+      "faction": "unsc",
+      "name": "Jackrabbit",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": ["raider"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tech level 0",
+        "basis": "Every UNSC leader can train it at the Firebase with no tech upgrade; the Firebase table and the unit page give the same tech level."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 212,
+        "basis": "Supplies and power added at par, from the patch of 20 March 2017, the newest note that changes the price. The Firebase table still shows the older price of early March 2017, and the unit page's multiplayer block shows a much higher supply cost that no patch note read lists. The coded price is about a third of the anchor set by the two main battle tanks."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "speed": "very-fast",
+        "speed_raw": 2.55,
+        "notes": "HaloWars2.com's figure is about two and a half times the Marines' speed and well over twice the Scorpion's, which agrees with the game's text grading it very fast moving. The lore has the front split into two wheels when it slows, which changes nothing about control, so it keeps the default wheeled steering."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "A bike-like three-wheeler with one driver in a half-enclosed cockpit and a swivelling weapon mount at the rear. Buggy-sized."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 2 of the armour-class steps decided: the Firebase table gives it light armour. A single health bar. The Support Drone upgrade mends it after a short wait, which is added by an upgrade and so is not coded as self-repair."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The April 2018 patch set its detection range to its base line of sight and gives a figure somewhat further than the Marines see, still in the medium band. The Support Drone upgrade lets it see further and reveals cloaked units; a patch of July 2018 moved the extra sight onto the drone itself. The codex entry speaks of the Jackrabbit detecting cloaked units on its own (see uncertain)."
+      },
+      "armament": [
+        {
+          "name": "Mini-frag launcher",
+          "slot": "primary",
+          "family": "explosives",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "A self-loading grenade launcher on the rear mount that sends out fragmentation grenades one after another. In multiplayer it has been standard kit since late June 2017; before that it was a bought upgrade. The unit page grades the Jackrabbit middling against infantry and vehicles and poor against aircraft and buildings. Later patches raised its damage against rushing infantry and other scouts and made its shots faster so that fewer miss."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The lore gives it a single driver, and it has one weapon, so one player drives and shoots."
+      },
+      "abilities": [
+        {
+          "name": "Support Drone",
+          "kind": "passive",
+          "summary": "A unit upgrade from the Firebase that needs the first tech level: a small flying drone stays with the Jackrabbit, repairs it, widens its view, reveals cloaked enemies and shoots at enemy units (the drone's own page gives it a laser).",
+          "patterns": ["launch-drones"],
+          "source": "upgrade"
+        },
+        {
+          "name": "De-capture",
+          "kind": "passive",
+          "summary": "It can break the enemy's hold on a captured point and turn it neutral again. Taking the point for its own side still needs infantry, or the Raid II power.",
+          "patterns": [],
+          "source": "innate"
+        },
+        {
+          "name": "UNSC Raid II",
+          "kind": "passive",
+          "summary": "Captain Cutter's second Raid leader power lets Jackrabbits capture points, which otherwise only infantry can claim.",
+          "patterns": [],
+          "source": "commander-power"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "In the source the unit is simply gone. Sergeant Johnson's Combat Salvage leader power, a side-wide pick, can bring destroyed non-infantry units back at the home base. The separate Wild Jackrabbit card of the Blitz mode explodes on death."
+      },
+      "strengths": [
+        {
+          "ref": "speed:very-fast",
+          "why": "Very quick across the map: it explores, picks up supply and power crates fast and reaches enemy-held points to turn them neutral."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "One of the cheapest units, so losing one costs little."
+        },
+        {
+          "ref": "tier:t1",
+          "why": "It is on the field from the first minutes, with its launcher already fitted."
+        },
+        {
+          "ref": "pattern:launch-drones",
+          "why": "With the drone bought, it gets repaired, sees further and shows cloaked enemies to the team."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Light armour, and a patch of early March 2017 made scout vehicles take more from turrets, basic infantry guns, grenades, mines and leader powers."
+        },
+        {
+          "ref": "weapon:explosives",
+          "why": "Its grenades are a poor answer to aircraft and buildings, by the unit page's grades."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "The balance team intends core infantry, such as Marines and Grunt squads, to beat scout vehicles in a straight fight."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Aircraft hit scouts harder since February 2018, and the Jackrabbit answers them badly."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "The February 2018 patch raised the damage of the top-tier tanks against scouts."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Base turrets were set to hurt scout vehicles harder in March 2017."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "role:scout",
+          "why": "It carries a damage bonus against other scouts, raised in July 2018."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Against the rushing kind of infantry that goes for buildings: patches meant scouts to beat them and raised the Jackrabbit's damage against them. Core infantry are another matter (see countered by)."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "An anti-air escort covers the aircraft that its launcher handles badly."
+        }
+      ],
+      "memorable": "A dirt-cheap, very fast trike that scouts, grabs crates, strips the enemy's captured points and, with its drone, sniffs out cloaked units.",
+      "as_player": "You race ahead on a fragile trike, snatch crates, turn enemy points neutral and lob grenades into rushing infantry, while steering clear of core infantry, tanks and aircraft. Buy the drone and you become the team's eyes: it mends you and shows what is cloaked.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/M121_Jackrabbit",
+          "title": "M121 Jackrabbit, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The Halo Wars 2 section: the campaign and multiplayer blocks copy in-game description lines, the prose reports the good-to-poor grades, and the codex box copies the in-game Phoenix Log.",
+          "supports": [
+            "name",
+            "tier",
+            "mobility/speed",
+            "body",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "sensors/traits",
+            "weaknesses"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Firebase",
+          "title": "Firebase, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars 2 building table, whose descriptions copy in-game text.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "cost_band/basis",
+            "armour/class",
+            "mobility/speed",
+            "abilities/0",
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Season_1_(Halo_Wars_2)",
+          "title": "Season 1 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Patch of 20 March 2017",
+          "note": "Copies and cites the official patch notes.",
+          "supports": ["cost_band"]
+        },
+        {
+          "url": "https://www.halopedia.org/Season_10_(Halo_Wars_2)",
+          "title": "Season 10 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Patches of 2 April and 14 May 2018",
+          "note": "Copies and cites the official patch notes.",
+          "supports": ["countered_by", "counters", "armament/0/delivery", "sensors/notes", "sensors/sight"]
+        },
+        {
+          "url": "https://halowars2.com/jackrabbit.html",
+          "title": "Jackrabbit, HaloWars2.com",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "A fan site that shows figures taken from the game's files, used here for speed, sight and reach. Its author says they are not confirmed in play.",
+          "supports": ["mobility/speed", "mobility/speed_raw", "sensors/sight", "armament/0/range"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "cost_band/raw",
+          "note": "Three prices are on show: the Firebase table and the page's campaign block keep the early-March 2017 one, the page's multiplayer block has a much higher supply cost that no patch note read lists, and the Season 1 (Halo Wars 2) page's note of 20 March 2017 is lower than both. The note is taken. With the page's multiplayer figure the band would be low.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Raider rests on its speed and light armour. Anti-infantry is left out: no page gives its grenades a blast area, the unit page grades it only middling against infantry, and the 2 April 2018 notes (Season 10) are mixed, with scouts meant to beat rush infantry but to lose to core infantry."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Rests on HaloWars2.com's page alone: a little short of the Marines' rifles, so medium, where the explosives family would default to short."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash is not set: the unit page calls the shells fragmentation grenades, but no page read says that a hit hurts the area around it or gives a blast size."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Both air layers rest on the unit page's grade of poor against aircraft, which on this game's scale still means it can attack them; no page says outright that the grenades hit fliers."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No page describes an arc. The 14 May 2018 notes (Season 10) speak of faster shots that miss less often, so the shot travels and is coded projectile."
+        },
+        {
+          "path": "sensors/traits",
+          "note": "The codex entry on the unit page has the Jackrabbit detect cloaked units, while the current description lines give detection only with the Support Drone. The upgrade reading is coded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page read says the Support Drone upgrade reaches Jackrabbits already in the field, so upgrade-in-field is not linked. The drone's laser rests on the MQ-96 Support Drone page, Halopedia, while HaloWars2.com arms it with a rifle.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by",
+          "note": "Besides the cited Season 10 page: Season 0 (Halo Wars 2), Halopedia (the 7 March 2017 notes make scouts take more from turrets, infantry weapons, grenades, mines and powers) and Season 9 (Halo Wars 2), Halopedia (8 February 2018: aircraft and top-tier tanks do more damage to scouts)."
+        },
+        {
+          "path": "counters",
+          "note": "Season 9 (Halo Wars 2), Halopedia, also raised its damage against rush infantry, and Season 11 (Halo Wars 2), Halopedia (18 July 2018), raised its bonus against scouts and moved the extra sight to the drone."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned: no page pairs it with anti-air cover; the escort follows from the poor grade against aircraft."
+        },
+        {
+          "path": "on_death/notes",
+          "note": "Combat Salvage rests on the Sergeant Johnson (leader) page, Halopedia, whose power list has it return a set number of lost non-infantry units to the home base."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "HaloWars2.com's figure and the game's word agree. The tank comparison uses the site's Scorpion page (https://halowars2.com/scorpion.html)."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The Raid II power is on James Cutter/Gameplay, Halopedia (https://www.halopedia.org/James_Cutter/Gameplay), which is not among the cited pages."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armament/0/family",
+          "rule": "weapon-families:explosives allowed.weapon-delivery projectile",
+          "note": "A grenade launcher sends its grenades out like shots, with no arc, placing or ramming described; the explosives family lists only place, lobbed, attach and ram."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "no pattern",
+          "wanted": "a pattern for neutralising or taking map control points",
+          "note": "Turning an enemy-held point back to neutral is a game-mode capture rule that no registered pattern covers; capture-structure needs an enemy building."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "no pattern",
+          "wanted": "a pattern for neutralising or taking map control points",
+          "note": "The leader power lets this vehicle claim control points, which no registered pattern covers."
+        },
+        {
+          "path": "roles",
+          "used": "scout, raider",
+          "wanted": "anti-armour",
+          "note": "The patch notes give it a damage bonus against other scout vehicles, but its explosive damage does not meet what anti-armour requires, and it is only middling against vehicles as a whole."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b07"
+    },
+    {
+      "id": "hw2.johnson.colossus",
+      "game": "hw2",
+      "faction": "johnson",
+      "name": "Colossus",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tech level 3",
+        "basis": "Sergeant Johnson builds it at the Garage at the top tech level, where it takes the Scorpion's place; the Garage table and the unit page agree."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 870,
+        "basis": "Supplies plus power at par, as the Garage table and the unit page give them; no patch note read changes the price. A bit under one and a half times the anchor set by the two main battle tanks, just short of the high band."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "speed": "slow",
+        "speed_raw": 0.91,
+        "notes": "HaloWars2.com's figure puts it a little below the Marines and further below the Scorpion it replaces. The Garage table grades it slow moving and the codex calls it fairly slow; a patch of April 2018 made it a little quicker. A large two-legged machine keeps the default tank-style turning."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "large",
+        "notes": "A tall two-legged exoskeleton with a single operator. In its usual fit the railgun rides high on the left side, over the arm that holds the autocannon. It stands high, but it covers less ground than a battle tank."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 2 of the armour-class steps decided: the patch notes of August 2017 group it with the heavy top-tier vehicles. Check A does not apply to a large unit. The lore gives it titanium plating and an energy shield kit, but no description line or patch note shows a shield in play."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "HaloWars2.com gives it a line of sight a little further than a Marine's, which is still medium. A patch of November 2017 widened it."
+      },
+      "armament": [
+        {
+          "name": "Heavy Railgun",
+          "slot": "primary",
+          "family": "railgun",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "hitscan",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "A huge electromagnetic gun on the shoulder that throws a heavy slug at ground targets from a very great distance, further than the walker itself can see, with a slow rate of fire. It cannot aim at aircraft. A patch of November 2017 lengthened its reach."
+        },
+        {
+          "name": "Autocannon",
+          "slot": "secondary",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "A rapid-firing shell gun on the left arm that can shoot at anything on the ground or in the air, though the walker as a whole does poorly against aircraft. A patch of November 2017 lengthened its reach."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The lore gives it one operator. The two guns sit on separate hardpoints, but no page read says they fire at the same moment, so by decision 2A they count as firing one at a time and both stay with the driver."
+      },
+      "abilities": [
+        {
+          "name": "Stomp",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "A bought upgrade adds this button: the walker slams its feet down and a shockwave stuns and damages the enemy ground units close around it. Later patches widened its area and made the upgrade cheaper.",
+          "patterns": ["ground-slam"],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "In the source the unit is simply gone. Sergeant Johnson's Combat Salvage leader power, a side-wide pick, can bring destroyed non-infantry units back at the home base."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "The railgun strikes ground targets from further off than the walker itself can see."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Even without upgrades it is graded effective against vehicles."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "It is counted with the heavy tanks, so it can stay in a fight that would break lighter machines."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:railgun",
+          "why": "Its main gun hits only the ground, leaving fliers to the arm gun, and the walker is graded poor against aircraft."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "Slow on its legs, so it is late to reposition and hard to pull out of trouble."
+        },
+        {
+          "ref": "tier:t3",
+          "why": "It needs the top tech level and a large purchase, so it arrives late."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Graded poor against them, and Hornets and Banshees keep a damage bonus against it, trimmed a little in April 2018."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "The August 2017 patch raised the damage that anti-vehicle Cyclops and Hunters do to the heavy top-tier vehicles, naming this one."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Graded effective against vehicles, which the railgun can hit long before they close."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Once Stomp is bought it is graded good against soldiers: those that close in are stunned and hurt."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:support",
+          "why": "Johnson players are advised to field extra Nightingales so that their mechs stay healed."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Anti-air cover takes care of the aircraft it handles badly."
+        }
+      ],
+      "memorable": "A towering two-legged walker that picks off vehicles from very far with a shoulder railgun and, once upgraded, stamps out a stunning shockwave.",
+      "as_player": "You stride slowly behind the front as the team's long gun, lining up vehicles with the railgun, which reaches past your own view when a teammate shows you the target, and using the arm cannon on whatever else comes near. With Stomp bought, anything that rushes your feet gets stunned.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Mark_II_(J)_Colossus",
+          "title": "Mark II (J) Colossus, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The gameplay section copies in-game description lines and reports the good-to-poor grades; the codex box copies the in-game Phoenix Log.",
+          "supports": [
+            "name",
+            "tier",
+            "cost_band",
+            "armament",
+            "abilities/0",
+            "roles",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/UNSC_Garage",
+          "title": "UNSC Garage, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars 2 building table, whose descriptions copy in-game text.",
+          "supports": ["tier", "cost_band", "mobility/speed", "abilities/0"]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/HRUNTING/YGGDRASIL_Mark_II_(J)_Armor_Defense_System",
+          "title": "HRUNTING/YGGDRASIL Mark II (J) Armor Defense System, Halo Alpha",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["mobility/base", "body/plan", "armament/0", "armament/1", "abilities/0"]
+        },
+        {
+          "url": "https://www.halopedia.org/Season_6_(Halo_Wars_2)",
+          "title": "Season 6 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Patch of 17 August 2017",
+          "note": "Copies and cites the official patch notes.",
+          "supports": ["armour/class", "countered_by"]
+        },
+        {
+          "url": "https://halowars2.com/colossus.html",
+          "title": "Colossus, HaloWars2.com",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "A fan site that shows figures taken from the game's files, used here for speed, sight, reach and Stomp's wait. Its author says they are not confirmed in play.",
+          "supports": [
+            "mobility/speed",
+            "mobility/speed_raw",
+            "sensors/sight",
+            "armament/0/range",
+            "abilities/0/cooldown"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "cost_band/band",
+          "note": "With the Wraith's last listed price in the anchor, the thresholds drop just far enough that this price would fall in the high band (see the registry's cost basis)."
+        },
+        {
+          "path": "body/size",
+          "note": "The codex calls it a super-heavy vehicle and the unit page the biggest UNSC combat exoskeleton, so huge, and with it super-heavy armour, is arguable. Large is coded because it covers less ground than a battle tank, by the measurements on the unit page and on the M808S Main Battle Tank page, Halo Alpha."
+        },
+        {
+          "path": "armour/models",
+          "note": "The unit page's design notes give it an energy shielding kit from the lore, and the in-game codex, copied there, mentions shield generators in passing. No description line, patch note or grade shows a shield in play, so only the health bar is coded. If the codex counts as giving it a stock shield, the registry's shield note would make this a recharging shield. HaloWars2.com, which prints a shield figure for units that have one, shows only health for the Colossus."
+        },
+        {
+          "path": "armament/0/slot",
+          "note": "The codex calls the railgun the main weapon and Halo Alpha calls it the main source of power, while the description line names the autocannons first."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "HaloWars2.com gives the walker one reach and does not say which gun it belongs to. It is read as the railgun's, because the game's words tie the huge distances to that gun; were it the autocannon's, the railgun would reach at least as far. The figure is long by the Marines' measure and also beyond the line of sight on the same page, hence off-screen. No page says the gun needs spotters."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No page gives the autocannon a reach figure or word of its own (HaloWars2.com's only figure is read as the railgun's), so it takes the family default, although the Garage table calls the walker as a whole long range."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "Halo Alpha calls the second gun a small machine gun; the unit page, the codex and the M193LP autocannon page, Halopedia, call it an autocannon."
+        },
+        {
+          "path": "crew/model",
+          "note": "Driver plus gunner if the two guns are taken to fire together: they sit on separate hardpoints (the M193LP autocannon page, Halopedia, puts it on the left arm), but no page says they shoot at the same moment."
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page says Stomp reaches walkers already built, so upgrade-in-field is not linked. Season 8 (Halo Wars 2), Halopedia, widened its area, and Season 9 (Halo Wars 2), Halopedia, made the upgrade cheaper; the unit page still shows the older price."
+        },
+        {
+          "path": "countered_by",
+          "note": "The aircraft bonus rests on Season 10 (Halo Wars 2), Halopedia (2 April 2018 notes)."
+        },
+        {
+          "path": "combos",
+          "note": "The Nightingale pairing rests on the strategy notes of the Sergeant Johnson (leader) page, Halopedia. The anti-air escort is reasoned from the poor grade against aircraft."
+        },
+        {
+          "path": "on_death/notes",
+          "note": "Combat Salvage rests on the Sergeant Johnson (leader) page, Halopedia."
+        },
+        {
+          "path": "body/notes",
+          "note": "That the railgun is mounted at left-shoulder height, over the autocannon, comes from the Mark 2555 heavy railgun page (https://www.halopedia.org/Mark_2555_heavy_railgun), which is not among the cited pages."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "Only HaloWars2.com gives the wait."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "HaloWars2.com's figure and the game's word agree. The comparison with the Scorpion uses the site's page for that tank (https://halowars2.com/scorpion.html)."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "anti-armour, anti-infantry",
+          "wanted": "disabler",
+          "note": "Stomp stuns, but disabler needs a stun weapon trait or a control pattern. The stun sits on an ability whose pattern, a slam that hurts everything around, belongs to the weapon patterns."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b07"
+    },
+    {
+      "id": "hw2.banished.scarab",
+      "game": "hw2",
+      "faction": "banished",
+      "name": "Scarab",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["anti-armour", "anti-air"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tech level 3",
+        "basis": "The Banished super unit, bought at the War Council once the base has reached the last tech level. Every Banished leader has it except Voridus, who buys the Volatile Scarab in its place at the same tech level and price; that version is not coded here. The Scarab of the first Halo Wars (2009) is the older super unit it follows: a side could field two of those at once in standard play, against three here, and it had no shield button."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 4000,
+        "basis": "Supplies plus power, half and half, as the War Council table and the unit's own page both give them; no patch note read changes the price. It costs more than six times as much as the two main battle tanks that anchor the bands. It also takes a third of the highest population cap, so three of them fill an army on their own."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": ["climb"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "A giant on four legs. HaloWars2.com's figure puts it exactly level with the Marines, which takes the medium band, yet below both main battle tanks, the Wraith and the Scorpion. Its tooltip calls it slow and a guide ranks super units as very slow; those stay words. The tooltip also says that no ground stops it; the in-game codex adds that it walks up cliffs with ease, where other ground units must go round. The unit page also says that its hull is watertight and that it can cross water, and in one campaign mission it comes ashore from the seabed; no page shows this in a skirmish, so it is not coded. Handling stays at the many-legs default."
+      },
+      "body": {
+        "plan": "spider-frame",
+        "size": "huge",
+        "notes": "A thick armoured body slung between four jointed legs with grasping feet, the beam at the front and six missile launchers that fold away into the hull. It is the giant mech of its side and dwarfs a tank. The Volatile Scarab has the same shape with big gel tanks on its flanks."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 2 reads the game's own word: the tooltip gives it very heavy armour. Check A then makes it super-heavy, since it is huge and tier 3. No page gives it weaker sides or a shield that is always on; the plasma shield works only on its button, so it is an ability. A patch in February 2018 made it slightly tougher."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "HaloWars2.com gives it a line of sight just over one and a half times a Marine's, which falls in the long band. It is not on the list of units that detect cloaked enemies."
+      },
+      "armament": [
+        {
+          "name": "Focus cannon",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "One huge excavation beam that burns from the front of the body in an unbroken stream. The codex rates its harm to targets on the ground as enormous, and the unit page grades the Scarab strong against infantry, vehicles and buildings alike. Nothing read has it fire at aircraft. A patch in February 2018 raised its damage so that it would do better against whole armies. The Volatile Scarab's beam also leaves pools of infusion gel where it strikes, which go on hurting whatever stands in them."
+        },
+        {
+          "name": "Thrasher missiles",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "guided-missiles",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "lock-on",
+          "range": "long",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "Six launchers that stay folded inside the hull until they are needed. The missiles rise in a volley and home in on aircraft. They are its only answer to fliers and only a fair one: the unit page grades it no better than okay against aircraft. They launch while the beam is burning something on the ground."
+        },
+        {
+          "name": "Stomp",
+          "slot": "secondary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "It stamps on what comes under its feet. The patch notes of April 2018 name the stomp as an attack that shares its damage type with the rams of the Chopper, the Ghost and the Warthog, and make that type weaker against medium vehicles. No page says how hard it hits or when it is used."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The unit page puts one Banished supervisor in charge of the Lekgolo worm colonies that run the controls; the codex speaks only of the worms. Two seats are proposed because the beam at the front and the missile launchers are separate mounts that fire together, as a screenshot in the unit page's gallery shows. The driver walks, aims the beam by turning, stomps and raises the shield; the gunner fires the missiles, which wait for a second player. The page's room for passengers is background only: no page gives it riders in a skirmish, and boarding it happens only in the campaign story. Colony's Skitterers clamp onto the outside as guns of their own and take no seat (see combos)."
+      },
+      "abilities": [
+        {
+          "name": "Plasma shield",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "patterns": ["become-invulnerable"],
+          "summary": "On its own button the Scarab wraps itself in a plasma shield, and for a few moments nothing can hurt it. The button was taken out for a time because of a bug that could leave the walker untouchable, and came back fixed in the patch of September 2017. HaloWars2.com has it last for several seconds, with a long wait before the next use. No page read says whether the Scarab can fire and walk meanwhile."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No page shows anything special when it falls in a skirmish. Skitterers riding on it are destroyed with it."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:laser",
+          "why": "The beam burns down soldiers, vehicles and buildings alike, so nothing on the ground is safe in front of it."
+        },
+        {
+          "ref": "pattern:become-invulnerable",
+          "why": "At the worst moment of a fight it can switch off all damage for a few moments."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "It carries the heaviest armour its side has and soaks up a great deal of fire."
+        },
+        {
+          "ref": "mobility-trait:climb",
+          "why": "It walks straight over cliffs and broken ground, so it can come at a base from a side the enemy does not watch."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "size:huge",
+          "why": "It is huge and, beside the army's vehicles, slow to arrive and to leave, so it can be surrounded if it is placed badly."
+        },
+        {
+          "ref": "weapon:guided-missiles",
+          "why": "Its missiles do only a fair job against aircraft, far from what the beam does on the ground."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "It costs several tanks and a large share of the army cap, so losing one is a disaster."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Its size does not save it from specialists: units built to kill vehicles still do extra damage to it."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "They fly over the beam, and only the middling missiles can answer them."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Graded strong against soldiers, and its beam was made stronger so that it could burn through whole armies."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Graded strong against vehicles."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Graded strong against buildings, as fits a digging machine turned into a weapon."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:support",
+          "why": "Engineers floating behind it repair it, so its great pool of health lasts much longer."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Elite Rangers shoot the Cyclopes that would otherwise tear into it."
+        },
+        {
+          "ref": "pattern:ride-on-ally",
+          "why": "Riders that clamp on and stay add their health and guns to it, and it takes more of them than any other host."
+        },
+        {
+          "ref": "unit:hw2.colony.skitterer",
+          "why": "Under Colony, up to three Skitterers can clamp onto it, more than on any other host; each adds health and a gun."
+        }
+      ],
+      "memorable": "A four-legged giant that walks up cliffs, burns armies away with one enormous beam and can shrug off everything for a few moments.",
+      "as_player": "You drive the biggest thing on the field: no quicker than a soldier on foot, able to climb over any wall of rock, and armed with a beam that points where you face. Save the plasma shield for the moment everyone shoots at you. A gunner in the second seat handles the missiles against aircraft; without one, stay near friends who can shoot upward.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Barukaza_Workshop_Scarab",
+          "title": "Barukaza Workshop Scarab, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars 2 section: tooltip line, tier, price, who can buy it, the shield, the limit of three and the grades against infantry, vehicles, buildings and aircraft. It also draws in the unit's in-game codex entry (Phoenix Log), copied word for word: slow, climbs cliffs, plasma beam for the ground and missiles for air defence. Crew, hull and launchers are in the overview; the gallery shows both weapons firing at once.",
+          "supports": [
+            "class",
+            "nature",
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "body",
+            "armour",
+            "armament/0",
+            "armament/1",
+            "crew",
+            "abilities/0",
+            "strengths",
+            "weaknesses/1",
+            "counters",
+            "memorable",
+            "mobility/base",
+            "mobility/traits",
+            "mobility/notes"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Banished_War_Council",
+          "title": "Banished War Council, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Building table with the in-game type and description: the Scarab row (super unit, tech level, price, population, slow, shield button, all terrain) and the row of the Volatile Scarab, which replaces it for Voridus.",
+          "supports": ["tier", "cost_band", "mobility/notes", "mobility/traits", "armour/class", "abilities/0", "faction"]
+        },
+        {
+          "url": "https://www.halopedia.org/Thrasher_missile",
+          "title": "Thrasher missile, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The missiles are mainly anti-aircraft weapons that track and home in on fliers; the usage list gives the Scarab six launchers.",
+          "supports": ["armament/1"]
+        },
+        {
+          "url": "https://www.windowscentral.com/beginners-guide-halo-wars-2-pvp",
+          "title": "Halo Wars 2 PvP beginner's guide, Windows Central",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "note": "Super units section: huge price, very slow, easily surrounded, still weak to counter units; anti-vehicle forces hurt a Scarab more. It suggests Elite Rangers against Cyclopes and Engineers for healing.",
+          "supports": ["weaknesses/0", "weaknesses/2", "countered_by/0", "combos/0", "combos/1"]
+        },
+        {
+          "url": "https://halowars2.com/scarab.html",
+          "title": "Scarab, HaloWars2.com",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "A fan site that shows figures taken from the game's files, used here for speed, sight and the shield's length and wait. Its one figure for reach names no weapon. Its author says they are not confirmed in play.",
+          "supports": ["mobility/speed", "mobility/speed_raw", "sensors/sight", "abilities/0"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "availability",
+          "note": "The unit page allows up to three at once in standard modes. Three also use up the whole of the highest population cap (Resources page, https://www.halopedia.org/Resources), so the limit may be nothing but the shared cap, which does not count; if the game caps the Scarab itself, this should be limited."
+        },
+        {
+          "path": "tier",
+          "note": "The comparison with the first game's Scarab rests on https://www.halopedia.org/Deutoros-pattern_Scarab, which gives two at a time in Standard mode; the missing shield button there is read from this unit's own page, which counts the shield among the new things."
+        },
+        {
+          "path": "roles/primary",
+          "note": "Its type line names no role. The unit page grades it strong against infantry, vehicles and buildings, and the registry note counts such a grade as official text; infantry comes first, both in the prose and in the order of the game's own icons (https://www.halopedia.org/Halo_Wars_2). No source says that one bonus is larger, so a general assault role would describe it as well."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-air rests on the codex calling the missiles air defence, although the unit as a whole is graded only okay against aircraft."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "HaloWars2.com's figure equals the Marines', so it sits on the edge between slow and medium, and the rule takes medium. The tooltip's word, slow, gives another band: it is in the War Council row, while the unit's own page gives it only to the Volatile Scarab. The figure is taken, as the registry note says. The tank figures are on the site's Scorpion and Wraith pages (https://halowars2.com/scorpion.html, https://halowars2.com/wraith.html).",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/traits",
+          "note": "Crossing water rests on the design text of the unit page and a campaign scene only, so amphibious is left out. Crush is left out too: the patch notes speak of a stomp, but no page shows it walking over units."
+        },
+        {
+          "path": "armament/0",
+          "note": "The damage and health changes of February 2018 are in the patch notes on https://www.halopedia.org/Season_9_(Halo_Wars_2). That the beam is a continuous stream of plasma is on https://www.halopedia.org/Focus_cannon."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The notes of February 2017 (https://www.halopedia.org/Season_0_(Halo_Wars_2)) speak of a minimum range that was changed so that the Scarab deals better with units very close to it. Whether a dead zone is left is not said, so the minimum-range trait is not set."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No page names the reach of the Scarab's own launchers, so they take the default for guided missiles. HaloWars2.com gives the Reaver, whose pods fire the same missile, a long reach (https://halowars2.com/reaver.html), equal to the one unnamed reach on the Scarab's page, while the Reaver's tooltip calls its pods mid-range (https://www.halopedia.org/Banished_Foundry).",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1",
+          "note": "The Scarab entry in the February 2018 notes (https://www.halopedia.org/Season_9_(Halo_Wars_2)) also strengthens an anti-air Shade turret. It may be the game's inner name for these launchers; no page shows a Shade turret on the walker, so none is listed."
+        },
+        {
+          "path": "armament/2",
+          "note": "Rests on one line in the patch notes of 2 April 2018 (https://www.halopedia.org/Season_10_(Halo_Wars_2)). Family, reach and targets are read from the word stomp and from the medium vehicles named there; buildings follow the general targeting rule."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The button's return is in the notes of 26 September 2017 (https://www.halopedia.org/Season_7_(Halo_Wars_2)); that it had been removed is read from the word used there."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned: from the grade against aircraft and from a beam the sources tie to targets on the ground. The patch notes also give the basic aircraft a bonus against top-tier tanks (https://www.halopedia.org/Season_10_(Halo_Wars_2)), without naming the Scarab."
+        },
+        {
+          "path": "combos",
+          "note": "Both rider entries (combos/2 and combos/3): the number of Skitterers, and what they add, is on their own page (https://www.halopedia.org/Klavrig_Workshop_Skitterer)."
+        },
+        {
+          "path": "on_death",
+          "note": "That attached Skitterers go down with their host is on their own page (https://www.halopedia.org/Klavrig_Workshop_Skitterer)."
+        },
+        {
+          "path": "lineage",
+          "note": "The first game's Scarab, also its side's super unit with a great beam, is on https://www.halopedia.org/Deutoros-pattern_Scarab."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "HaloWars2.com's Scarab page shows one reach, long by the Marines' measure, without naming the weapon. Its page for the Volatile Scarab (https://halowars2.com/infused-scarab.html) has the same row, yet its text names the beam and gives it a shorter reach, right at the top of medium; so the row looks like the missiles'. The beam is read from that text, and the laser default is medium as well. If the row were the beam's, the band would be long."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "Only HaloWars2.com gives the wait. It falls exactly on the edge between medium and long, and the higher band is taken."
+        },
+        {
+          "path": "confidence",
+          "note": "Medium comes only from the High or Medium tie-break: the in-game tooltip and HaloWars2.com, both cited, point to different speed bands (see mobility/speed). The rest is backed by in-game text and by pages that agree."
+        }
+      ],
+      "review": {
+        "status": "checked",
+        "checked_by": "batch r4 checker",
+        "checked_on": "2026-12-24",
+        "checked_paths": [
+          "tier/band",
+          "tier/gate",
+          "cost_band/band",
+          "cost_band/raw",
+          "class",
+          "nature",
+          "availability",
+          "roles/primary",
+          "roles/secondary",
+          "mobility/base",
+          "mobility/handling",
+          "mobility/traits",
+          "mobility/speed",
+          "mobility/speed_raw",
+          "mobility/notes",
+          "body/plan",
+          "body/size",
+          "armour/class",
+          "armour/models",
+          "armour/notes",
+          "sensors/sight",
+          "sensors/traits",
+          "armament/0/family",
+          "armament/0/damage",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/0/traits",
+          "armament/1/family",
+          "armament/1/damage",
+          "armament/1/range",
+          "armament/1/can_target",
+          "armament/1/traits",
+          "armament/1/delivery",
+          "armament/2/family",
+          "armament/2/damage",
+          "armament/2/range",
+          "armament/2/can_target",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/cooldown",
+          "abilities/0/patterns",
+          "abilities/0/summary",
+          "on_death",
+          "on_death/notes",
+          "crew",
+          "flavour_affinity",
+          "lineage",
+          "strengths",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "confidence"
+        ],
+        "wrong_paths": [],
+        "notes": "Sampled by the batch r4 checker (seed r4-2026-12-24) and re-checked field by field against its sources; research/r4/checker/checks.json lists every field and verdict. Nothing was found wrong."
+      },
+      "researched_by": "batch r4, agent b08",
+      "lineage": "scarab",
+      "fit_notes": [
+        {
+          "path": "armament/0/family",
+          "used": "laser",
+          "wanted": "a held plasma beam",
+          "note": "The codex calls the weapon a plasma beam, but our plasma family only fires bolts that travel. By the tie-break, light or energy held on the target is laser."
+        },
+        {
+          "path": "roles",
+          "used": "anti-infantry, anti-armour, anti-air",
+          "wanted": "an anti-structure role",
+          "note": "It is graded strong against buildings as well, but siege needs a lobbed, dropped or long-range weapon, and no other role covers breaking buildings."
+        }
+      ]
+    },
+    {
+      "id": "hw2.colony.skitterer",
+      "game": "hw2",
+      "faction": "colony",
+      "name": "Skitterer",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["buffer", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tech level 1",
+        "basis": "Built at the Banished outpost at tech level 1, by the leader Colony alone, and only once a leader point has been spent on the Skitterer power. No page has it take the place of a standard unit."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 170,
+        "basis": "Supplies plus power, nearly all supplies, as the outpost table and the unit's own page both give them; no patch note read changes the price. It costs about a quarter of a main battle tank."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.45,
+        "notes": "A little walker on four legs. HaloWars2.com's figure puts it well ahead of a Marine, a shade ahead of the Wraith and well ahead of the Scorpion, yet still in the medium band; its tooltip calls it fast, which stays a word. Small rocket boosters let it lift off for the hop onto a friendly unit; no page has it jump over obstacles with them. Once attached it moves with its host, at the host's pace, in the air as well if the host flies. Handling stays at the many-legs default, because it is a light walker of medium size and not a small one."
+      },
+      "body": {
+        "plan": "spider-frame",
+        "size": "medium",
+        "notes": "It walks on four legs and carries little rocket boosters and two linked beam guns. Light walkers are medium in the size list, and the game treats it as a vehicle: it gains from vehicle upgrades. It is smaller than the Locust. The dimensions in the 2022 encyclopedia are far larger, and the unit page explains why they are thought to be a mistake."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 2 reads the game's own word: the tooltip gives it very light armour. While attached, its health is added to the host's."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "HaloWars2.com gives it a line of sight slightly shorter than a Marine's, which is still medium. It is not on the list of units that detect cloaked enemies."
+      },
+      "armament": [
+        {
+          "name": "Twin beam cannons",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["pierce", "anti-air"],
+          "summary": "Two light beam guns fired as one. The beam hurts everything along its line, not just the first target. Alone, the walker is only fair against soldiers, vehicles and buildings and poor against aircraft; the codex still finds the guns deadly for such a small machine. The guns keep firing while it rides on a host. The Focused Beams upgrade, bought at tech level 2, raises damage and reach and makes it good against infantry."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A small colony of Lekgolo worms pilots it from inside; the Covenant designed it that way because its laws limited thinking machines. It carries nobody."
+      },
+      "abilities": [
+        {
+          "name": "Protector Mode",
+          "kind": "active",
+          "cooldown": "per-life",
+          "source": "innate",
+          "patterns": ["ride-on-ally"],
+          "summary": "Ordered onto a friendly unit, the Skitterer hops up and clamps on for good. It rides along, adds its health to the host's and goes on shooting as an extra turret. Nearly every Banished unit can take at least one, infantry and aircraft included. The host's size sets the number: a Grunt squad, a Chopper or an Engineer holds one; a Wraith, a Hunter pair or the Hunter Captain two; a Scarab three. There is no way to get off again during a match. It is lost when the host dies; very rarely the Skitterer is destroyed before its host, which then goes back to how it was without it. Climbing onto a hurt host used to restore all its health; a patch of August 2017 ended that."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No page shows anything special when it is destroyed on its own. An attached one is destroyed together with its host."
+      },
+      "strengths": [
+        {
+          "ref": "role:buffer",
+          "why": "Clamped onto a friend it adds health and a gun, and it keeps doing so until that friend falls."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "It is cheap enough to build in packs and to lose without regret."
+        },
+        {
+          "ref": "weapon-trait:pierce",
+          "why": "The beam hurts everyone along its line, so enemies in a row all suffer."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Very thin armour: basic infantry guns and turrets do extra damage to scout vehicles."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "On its own the light beam is only so-so against anything on the ground and poor against aircraft."
+        },
+        {
+          "ref": "pattern:ride-on-ally",
+          "why": "The link cannot be undone: once attached it no longer scouts and dies with its host."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Core squads such as Marines and Grunts are meant to beat scouts, and their basic guns do extra damage to scout vehicles."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "The big tanks' damage to scouts was raised by about a third, and a scout's guns do less to other kinds of vehicle."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Its beam reaches fliers but does poorly against them."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Holds for rush infantry such as Jump Pack Brutes, Suicide Grunts and flame troopers, which scouts are meant to beat; core squads turn the tables."
+        },
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "While it rides on a host it shoots at a Spartan who is taking that host over, which no other unit does."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "size:huge",
+          "why": "A Scarab carries three at once, more than any other host, and gains all their health and guns."
+        },
+        {
+          "ref": "unit:hw2.banished.scarab",
+          "why": "The Scarab is that host: three riders make it tougher and give it extra guns."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "Colony's own hero, the Hunter Captain, takes two, and a guide calls that a must for the extra damage."
+        },
+        {
+          "ref": "role:support",
+          "why": "An Engineer with a rider can shoot as well as heal."
+        }
+      ],
+      "memorable": "A cheap little walker run by worms that climbs onto a bigger friend, becomes its armour and its extra gun, and never lets go.",
+      "as_player": "You are fragile and cheap. Look around the map, sting lone soldiers with a beam that cuts through a line, then pick a teammate and clamp on. From then on you are their turret and part of their health: you aim and fire while they drive, and you fall when they do, so choose your ride well.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Klavrig_Workshop_Skitterer",
+          "title": "Klavrig Workshop Skitterer, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars 2 section: tooltip line, tier, price, the upgrade, the grades, how attaching works and the full list of hosts with their numbers. It also draws in the unit's in-game codex entry (Phoenix Log), copied word for word: scout and escort, piloted by Lekgolo, the link that cannot be undone. The trivia covers hijackers, the production notes the size.",
+          "supports": [
+            "class",
+            "nature",
+            "roles/secondary",
+            "tier",
+            "cost_band",
+            "body",
+            "armament/0",
+            "crew",
+            "abilities/0",
+            "on_death",
+            "strengths",
+            "weaknesses/1",
+            "weaknesses/2",
+            "countered_by/2",
+            "counters/1",
+            "combos",
+            "memorable",
+            "mobility/base",
+            "mobility/notes"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Banished_outpost",
+          "title": "Banished outpost, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Building table with the in-game type and description: scout mech, tech level, price, the leader power it needs, fast, very light armour, a beam that hurts along its path, and the attach boost to health and damage; also the Focused Beams row.",
+          "supports": [
+            "faction",
+            "roles/secondary",
+            "tier",
+            "cost_band",
+            "mobility/notes",
+            "armour/class",
+            "armament/0",
+            "abilities/0"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Season_10_(Halo_Wars_2)",
+          "title": "Season 10 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Patch of 2 April 2018",
+          "note": "Copies the official patch notes. The Scouts part says what scouts should beat (rush infantry) and lose to (core infantry), names the rush units, and raises the damage of Skitterers against them.",
+          "supports": ["countered_by/0", "counters/0", "sensors/traits"]
+        },
+        {
+          "url": "https://www.teamrespawn.net/blog/posts/how-to-play-as-colony-halo-wars-2/",
+          "title": "Colony Halo Wars 2 guide, Team Respawn",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "note": "Advice on hosts: two on the Hunter Captain as a must, three on the Scarab, one on an Engineer so that it can also attack.",
+          "supports": ["combos"]
+        },
+        {
+          "url": "https://halowars2.com/skitter.html",
+          "title": "Skitter, HaloWars2.com",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "A fan site that shows figures taken from the game's files, used here for speed, sight and reach. Its row of figures shows no reach for this unit; the stock reach of the beams is read from its upgrade text. Its author says the figures are not confirmed in play.",
+          "supports": ["roles/primary", "mobility/speed", "mobility/speed_raw", "sensors/sight", "armament/0/range"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "nature",
+          "note": "The codex has Lekgolo pilot the machine, so it counts as crewed, although the crew is a colony of worms wired in as its brain. Store text copied on Halo Alpha's Colony Leader Pack page (https://halo.fandom.com/wiki/Colony_Leader_Pack) likens Skitterers to robots.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer rests on the attach button, which boosts one friend for as long as both live instead of an area for a time. Anti-infantry comes from the Focused Beams upgrade, with which the unit page has it do well against soldiers (roles.secondary step 5); as bought it is only okay against them. Scout and raider are both barred by the medium speed."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "HaloWars2.com's figure gives medium, near the top of that band, while the tooltip calls the walker fast (https://www.halopedia.org/Banished_outpost). The figure is taken, as the registry note says; no patch note read changes its speed. The tank figures are on the site's Scorpion and Wraith pages (https://halowars2.com/scorpion.html, https://halowars2.com/wraith.html).",
+          "sources_disagree": true
+        },
+        {
+          "path": "body/size",
+          "note": "The concept art shows it about as tall as a Spartan, by the unit page, so small would be the reading by measurement. Vehicle upgrades reaching it are in the notes on https://www.halopedia.org/Season_2_(Halo_Wars_2)."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Pierce rests on the tooltip saying that the beam does damage along its path. Anti-air follows from the unit page grading it against aircraft at all, however poorly."
+        },
+        {
+          "path": "abilities/0/name",
+          "note": "The unit's own pages give the button no name. This one is from its Blitz card (https://www.halopedia.org/List_of_Blitz_cards)."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "HaloWars2.com's ability table (https://halowars2.com/nerd-stats.html) lists a wait for the button. Per life all the same: the link lasts until the match ends, so each Skitterer can use it only once."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The end of the full heal on attaching is in the notes of 17 August 2017 (https://www.halopedia.org/Season_6_(Halo_Wars_2))."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "The extra damage that scout vehicles take, and the lower damage they do to other vehicles, are in the notes of 7 March 2017 (https://www.halopedia.org/Season_0_(Halo_Wars_2)), written before the Skitterer came out; that they apply to it too is an assumption."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The tank change is in the notes of 8 February 2018 (https://www.halopedia.org/Season_9_(Halo_Wars_2)). It names scouts as a group, not the Skitterer."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Reasoned: from the poor grade against aircraft."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The type line says scout mech, but the scout role asks for fast speed, long sight, a sensor trait, stealth or a marking or revealing ability, and the figures on HaloWars2.com give medium speed and medium sight. So that role is skipped (roles.primary step 1) and the walker falls to assault at step 5, although the sources present it as a scout and an escort."
+        },
+        {
+          "path": "confidence",
+          "note": "Medium comes only from the High or Medium tie-break: the in-game tooltip and HaloWars2.com, both cited, point to different speed bands (see mobility/speed). The rest is backed by in-game text and by pages that agree."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b08",
+      "fit_notes": [
+        {
+          "path": "modes",
+          "used": "(none)",
+          "wanted": "an attached mode",
+          "note": "While attached it moves as its host does and cannot act apart from it. Modes are deploy, siege and transform forms, and riding a teammate is none of these, so the change is described in the ability that links ride-on-ally."
+        },
+        {
+          "path": "roles",
+          "used": "assault, buffer, anti-infantry",
+          "wanted": "scout",
+          "note": "The game types it as a scout mech, but at medium speed and sight it meets nothing the scout role requires, so it falls to assault."
+        }
+      ]
+    },
+    {
+      "id": "hw2.colony.hunter-captain",
+      "game": "hw2",
+      "faction": "colony",
+      "name": "Hunter Captain",
+      "flavour_affinity": ["soviet"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["disabler", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tech level 1",
+        "basis": "Colony's hero, trained at the War Council. The War Council table and the unit's page both put it at tech 1, which the registry maps to t1."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 575,
+        "basis": "Supplies plus power as the War Council table and the unit's page give them. The sum matches the lowest price the 7 July 2017 patch notes allow any hero, and no later note read changes it. A little under the price of the main battle tanks the bands are anchored on."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "slow",
+        "speed_raw": 0.86,
+        "notes": "HaloWars2.com's figure puts it somewhat below the Marines, in the slow band, which agrees with the game's description calling it slow. A May 2017 patch had already raised its pace by about a fifth, and it stayed one of the most sluggish units."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "A colony of Lekgolo worms walking in a Hunter-like armoured suit, taller and more thickly plated than other Hunters, with a large two-part shield on one arm. Much bulkier than a soldier, but the game counts it as hero infantry."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["regen-shield"],
+        "notes": "Step 2 decided: the game's description words its armour as heavy. The in-game log calls it a superheavy hero with a massive shield, but the super-heavy check does not reach a tech 1 unit of this size. The June 2017 patch notes give it an SP value beside its health, read as shield points. Each hero upgrade raises its toughness."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "HaloWars2.com gives it a line of sight a little further than a Marine's, which is still medium. No page read calls it a detector."
+      },
+      "armament": [
+        {
+          "name": "Siphon beam",
+          "slot": "primary",
+          "family": "drain",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air"],
+          "traits": ["slow", "heal-on-hit", "anti-air"],
+          "summary": "A heavy arm cannon that holds a red beam on a target, damaging it and feeding the lost health back to the Captain. It is the only weapon it is bought with, and its damage grows with each hero upgrade. Each hit also slows the target for a moment."
+        },
+        {
+          "name": "Siphon beam with Siphon Overcharge",
+          "slot": "acquired",
+          "family": "drain",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air"],
+          "traits": ["slow", "heal-on-hit", "splash", "anti-air"],
+          "summary": "The overcharged beam hits harder and also strikes an area around what it is aimed at, while still draining health. The game's text says it reaches further too; HaloWars2.com gives it the same reach as the stock beam. Its slow covers the area too.",
+          "condition": "The Siphon Overcharge upgrade, bought for the hero at tech 2."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Taunt",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "A bought upgrade (tech 1). For a short while, enemies close to the Captain are made to fire on it and on nothing else, which spares the allies around it. A further upgrade, Improved Taunt (tech 3), widens the area and makes the taunted enemies hit more softly.",
+          "patterns": ["draw-fire"],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Thick plating and a great shield make it very hard to bring down, so it can stand at the front."
+        },
+        {
+          "ref": "weapon-trait:heal-on-hit",
+          "why": "Its beam takes health from whatever it fires on and adds it to its own, so it recovers in the middle of a fight."
+        },
+        {
+          "ref": "pattern:draw-fire",
+          "why": "Once Taunt is bought, it can pull the shots of surrounding enemies off its allies and onto its own heavy frame."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:slow",
+          "why": "It trudges, so it cannot run a target down, slip away from a losing fight or cross the map in good time."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "A player may field only one, so its death leaves the army without a hero until another is bought."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:marksman",
+          "why": "The April 2018 patch notes make Snipers hit heroes on foot harder, and this Captain is one of those."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "The same patch made Elite Rangers, an anti-infantry squad, hit heroes on foot harder."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "Guns that fire from beyond sight reach past its beam, so they can wear it down while it plods toward them, and it drains nothing until it gets there."
+        },
+        {
+          "ref": "speed:>=medium",
+          "why": "Quicker enemies choose the fight: they can pull away before the beam wears them down and strike where the Captain is not."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its beam drains soldiers, and the bought overcharge adds an area hit that can catch several of them together."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "armour-class:light",
+          "why": "Fragile allies beside it can keep shooting while Taunt makes the enemies nearby spend their fire on the Captain."
+        },
+        {
+          "ref": "role:support",
+          "why": "A healer adds to what the beam gives back and keeps a Captain that is soaking a whole group's fire standing longer."
+        }
+      ],
+      "memorable": "A hulking officer made of worms that feeds on whatever it shoots and then dares everyone nearby to shoot back.",
+      "as_player": "You walk, never run, into the thick of it, hold the beam on whatever is in reach to win back health, and press Taunt once bought to take the heat off your team. The overcharge later lets the same beam punish a bunched group.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Hunter_Captain",
+          "title": "Hunter Captain, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Halo Wars 2, not tied to a patch",
+          "note": "The unit's gameplay page: description line, price, tech level and the three upgrades. Its Blitz part is used only for what the beam can hit and for the shield coming back.",
+          "supports": [
+            "availability",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "armour",
+            "armament/0/can_target",
+            "armament/1",
+            "abilities/0",
+            "weaknesses"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Phoenix_Logs/Banished_Units/Hunter_Captain",
+          "title": "Phoenix Logs, Banished Units, Hunter Captain, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Copies the unit's in-game Phoenix Log entry (official text; https://www.halopedia.org/Phoenix_Logs says the entries are taken from the game as they are). Armour and shield, the draining beam, the taunt and what the overcharge adds.",
+          "supports": ["armour", "armament/0", "armament/1", "abilities/0", "strengths"]
+        },
+        {
+          "url": "https://www.halopedia.org/Banished_War_Council",
+          "title": "Banished War Council, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Building table; its type and description cells read as copies of in-game text. Hero infantry type, tech, price, slow pace, heavy armour, and the Taunt row.",
+          "supports": ["class", "roles/primary", "tier", "cost_band", "mobility/speed", "armour/class", "abilities/0"]
+        },
+        {
+          "url": "https://www.halopedia.org/Season_4_(Halo_Wars_2)",
+          "title": "Season 4 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Patches of 28 and 29 June and 7 July 2017",
+          "note": "Copies and cites the official patch notes: the hero rework that lists shield points for the Captain, and the price floor for all heroes.",
+          "supports": ["cost_band", "armour/models"]
+        },
+        {
+          "url": "https://halowars2.com/hunter-captain.html",
+          "title": "Hunter Captain, HaloWars2.com",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "A fan site that shows figures taken from the game's files, used here for speed, sight, reach, the beam's slow and Taunt's wait. Its author says they are not confirmed in play.",
+          "supports": [
+            "mobility/speed",
+            "mobility/speed_raw",
+            "sensors/sight",
+            "armament/0/range",
+            "armament/1/range",
+            "abilities/0/cooldown",
+            "armament/0/traits",
+            "armament/1/traits",
+            "roles/secondary"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The unit's page grades it in words as good against foot soldiers, ground vehicles and fliers alike, but the sentence closes the paragraph about the Blitz card. Blitz is outside the version researched, so it is not read as a skirmish grade, and the type line names no role. If it counted, step 4 would give anti-infantry (infantry is named first), with anti-armour and anti-air as the secondary roles. HaloWars2.com's damage figures also have the beam hit vehicles slightly harder than the rest, which would give anti-armour at step 4; the registry note counts such a bonus only from the patch notes, so it is not used."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Disabler rests on the beam's slow at roles.secondary step 3, and the slow on the weapon text of HaloWars2.com alone. Anti-infantry rests only on the area attack that the bought overcharge adds, taken as splash (roles.secondary step 5)."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "A draining weapon lists only named kinds. Vehicles and aircraft rest on that Blitz paragraph, read here as a fact about the same cannon. Infantry also rests on https://www.halopedia.org/Season_11_(Halo_Wars_2), which says an earlier patch had fixed the gun so that it could hit infantry. Buildings are left out because no page read says the beam damages them, which is probably a gap in the sources."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The figure and the game's word agree. The earlier raise in the notes is on https://www.halopedia.org/Season_2_(Halo_Wars_2) (patch of 5 May 2017)."
+        },
+        {
+          "path": "body/size",
+          "note": "Coded as one soldier's size because the game counts it as infantry and the size examples name infantry. Its model is clearly much bigger than a Marine, so medium (two to three soldier-widths, with a creature body plan) is arguable and would also remove the atypical armour entry."
+        },
+        {
+          "path": "armour/models",
+          "note": "That the shield comes back by itself is stated only on the Blitz card (the unit's page). The patch notes list an SP value for it, read here as shield points. A late patch also trimmed its base health a little because it was so hard to kill (https://www.halopedia.org/Season_15_(Halo_Wars_2))."
+        },
+        {
+          "path": "armament/1",
+          "note": "Recorded as an upgraded weapon, as the unit's page types the upgrade, although the in-game log words the overcharge as an ability. No upgrade-in-field link: no page read shows this upgrade reaching a Captain already out. The Season 4 notes do show a hero upgrade for Commander Jerome, another leader's hero, taking effect in the middle of a fight."
+        },
+        {
+          "path": "abilities/0",
+          "note": "No upgrade-in-field link, for the same reason as at the overcharge. The War Council table's Taunt row names the Arbiter in its type cell, apparently a copy error, and also credits the upgrade with more health and damage. The June 2017 notes speak of the taunt being broken off, so it may be a held action (channel); no page says it is held or stops at once, so it stays active."
+        },
+        {
+          "path": "countered_by",
+          "note": "The marksman and anti-infantry entries rest on https://www.halopedia.org/Season_10_(Halo_Wars_2) (patch of 2 April 2018), which speaks of all infantry-type heroes and does not name the Captain. The off-screen entry is reasoned from its slow pace and the beam's reach on HaloWars2.com, the speed entry from its slow pace."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the draining beam, the overcharge's area hit and the Season 11 note that the gun proved too strong early once it could hit infantry. The vehicle and aircraft matchups of the Blitz paragraph are not used."
+        },
+        {
+          "path": "combos",
+          "note": "Both entries are reasoned from the taunt and its toughness; no page names a partner."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The Phoenix Log and the unit's description line say the overcharge adds reach, while HaloWars2.com gives it the same reach as the stock beam. The figure is taken. The words alone would not make it off-screen: no source says that the upgraded beam outreaches the Captain's own sight, so the band is long either way.",
+          "sources_disagree": true
+        },
+        {
+          "path": "body/notes",
+          "note": "The taller build, thicker plating and two-part shield in the notes come from Halo Alpha's Hunter Captain page (https://halo.fandom.com/wiki/Hunter_Captain), which is not among the cited pages."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "Only HaloWars2.com gives the wait. It falls exactly on the edge between medium and long, and the higher band is taken."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The slow rests on the weapon text of one fan site (https://halowars2.com/hunter-captain.html); Halopedia's pages do not mention it."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "The slow rests on the weapon text of one fan site (https://halowars2.com/hunter-captain.html); Halopedia's pages do not mention it."
+        }
+      ],
+      "review": {
+        "status": "checked",
+        "checked_by": "batch r4 checker",
+        "checked_on": "2026-12-24",
+        "checked_paths": [
+          "tier/band",
+          "tier/gate",
+          "cost_band/band",
+          "cost_band/raw",
+          "class",
+          "nature",
+          "availability",
+          "roles/primary",
+          "roles/secondary",
+          "mobility/base",
+          "mobility/handling",
+          "mobility/speed",
+          "mobility/speed_raw",
+          "mobility/notes",
+          "body/plan",
+          "body/size",
+          "body/notes",
+          "armour/class",
+          "armour/models",
+          "armour/notes",
+          "sensors/sight",
+          "sensors/traits",
+          "armament/0/family",
+          "armament/0/damage",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/0/traits",
+          "armament/1/family",
+          "armament/1/damage",
+          "armament/1/range",
+          "armament/1/can_target",
+          "armament/1/traits",
+          "armament/1/slot",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/cooldown",
+          "abilities/0/patterns",
+          "abilities/0/summary",
+          "on_death",
+          "crew",
+          "flavour_affinity",
+          "strengths",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "atypical",
+          "confidence"
+        ],
+        "wrong_paths": [],
+        "notes": "Sampled by the batch r4 checker (seed r4-2026-12-24) and re-checked field by field against its sources; research/r4/checker/checks.json lists every field and verdict. Nothing was found wrong."
+      },
+      "researched_by": "batch r4, agent b09",
+      "atypical": [
+        {
+          "path": "availability",
+          "rule": "availability:unique min_tier t2",
+          "note": "A hero with a limit of one that the game sells at tech 1, which the registry maps to t1."
+        },
+        {
+          "path": "armour/class",
+          "rule": "armour-classes:heavy allowed.sizes small",
+          "note": "The game words this hero's armour as heavy, and counts it as infantry, which the size rules make small."
+        }
+      ]
+    },
+    {
+      "id": "hw2.banished.shroud",
+      "game": "hw2",
+      "faction": "banished",
+      "name": "Shroud",
+      "flavour_affinity": ["soviet"],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "buffer",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech level 2",
+        "basis": "Every Banished leader builds it at the Apex; the Apex table and the unit page both put it at tech 2."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 460,
+        "basis": "Supplies plus power at par, from the Apex table and the unit page, which agree. The total falls under the medium threshold set by the two main battle tanks."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.18,
+        "notes": "A hovering support flier, well short of the Banshee, the core Banished aircraft, and a little ahead of the Vulture. HaloWars2.com's figure is a little above a Marine's, in the medium band. A February 2018 patch note that raised its speed slightly had called it slow; the figure it set, level with a Marine's, would be medium too."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A beetle-like flier with six mechanical legs trailing under a rounded shell; it takes the word list's helicopter or VTOL airframe. Large: the length on its page is a little more than the Wraith tank's."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["interceptor"],
+        "notes": "Step 4 of the armour-class steps decided: an aircraft of this kind is light, and a patch note calls its durability low. Its point defence guards the Shroud itself as well as allies, which is the interceptor model; it is off while the cloak runs."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "HaloWars2.com gives it the Marines' line of sight, so the band is medium. It is not among the detectors."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "Halopedia's box gives one pilot and Halo Alpha's gives four; neither is a player seat. No passengers."
+      },
+      "abilities": [
+        {
+          "name": "Cloaking Field",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "On a key, throws a cloaking field over itself and nearby friendly troops, vehicles and buildings for a limited time, so enemies cannot target them until a detector reveals them. The point defence stops while the field runs, and a long wait follows before the next one. The Shipmaster's Advanced Cloaking leader power, bought with leader points, makes the field wider and longer lasting and the Shroud cheaper.",
+          "patterns": ["cloak"]
+        },
+        {
+          "name": "Point Defense",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "In normal flight it fires by itself at incoming shots that threaten it or its allies, two at a time, and has to recharge between them. Halo Alpha says it stops missiles and shells but lets bullets and energy weapons through. It is switched off while the cloak is up.",
+          "patterns": ["intercept-for-allies"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No source shows anything special when it is destroyed, so it takes the default for a crewed machine."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Its field hides a whole knot of allies, who cannot be picked as targets until something detects them."
+        },
+        {
+          "ref": "pattern:intercept-for-allies",
+          "why": "In flight it knocks incoming missiles and shells out of the air, whether they are aimed at it or at allies, single heavy shells included."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-model:interceptor",
+          "why": "It handles only two projectiles at once and must recharge, so a volley gets through, and bullets and energy shots are not stopped at all."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "It has no weapon; its two tricks exclude each other, so a cloaking Shroud intercepts nothing and a detector strips the cloak."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Its low durability means it cannot take much fire once something gets past its defence, and, being well short of the Banshee's pace, it is hard to pull out; a patch note gave both as why it was hard to use at the front."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "sensor:detector",
+          "why": "A detector nearby shows everything under the cloak, the Shroud included."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "It is lightly built and unarmed, so massed anti-air fire brings it down faster than it can intercept."
+        },
+        {
+          "ref": "damage:kinetic",
+          "why": "Bullets pass its point defence, so gunfire that can reach a low flier hurts it directly."
+        },
+        {
+          "ref": "damage:energy",
+          "why": "Energy shots slip past its point defence as bullets do, so lasers and the like wear it down unhindered."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "role:siege",
+          "why": "It can shoot down the single big shell of artillery such as the Kodiak before it lands on the army."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Heavy base turrets firing one big shot at a time can have it picked off in the air."
+        },
+        {
+          "ref": "weapon:guided-missiles",
+          "why": "Its point defence takes incoming missiles out before they hit, a couple at a time."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:raider",
+          "why": "The game's codex has it hiding and guarding raiding parties on their way in."
+        },
+        {
+          "ref": "role:siege",
+          "why": "An artillery piece can be hidden by the cloak, or, with the Shroud in flight, shielded from shells fired back at it."
+        }
+      ],
+      "memorable": "The Banished flying umbrella: it can hide an army or swat shells out of the air, but never both at once.",
+      "as_player": "You fly an unarmed craft over your team and swat incoming missiles and shells without pressing anything. Raise the cloak at the right moment to vanish everyone around you for a while, knowing your interceptor is off until it fades.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Klavbrig_Workshop_Shroud",
+          "title": "Klavbrig Workshop Deceiver, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Carries the Shroud's Phoenix Log, a copy of the in-game codex entry, which gives the two modes and the lack of any attack. The design section adds that the field lasts a limited time; the gameplay section gives the tech, price, two-projectile limit and the Shipmaster's upgrade.",
+          "supports": ["tier", "cost_band", "body", "crew", "abilities/0", "abilities/1", "armour/models", "combos"]
+        },
+        {
+          "url": "https://www.halopedia.org/Banished_Apex",
+          "title": "Banished Apex, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The building table copies the in-game type and description: a support unit that intercepts projectiles, cloaks a radius, can be revealed by detectors and does not fight.",
+          "supports": ["tier", "cost_band", "roles", "abilities", "countered_by"]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/Klavrig_Workshop_Deceiver",
+          "title": "Klavrig Workshop Deceiver, Halo Alpha",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Gives the limits of the intercept system: it works on missiles and shellfire, while bullets and energy pass. Calls the cloak temporary; its price block is from the beta.",
+          "supports": ["abilities/1", "weaknesses", "countered_by", "counters"]
+        },
+        {
+          "url": "https://www.halopedia.org/Season_9_(Halo_Wars_2)",
+          "title": "Season 9 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Patch of 8 February 2018",
+          "note": "Copies the official patch notes: the Shroud's speed and health are raised a little because slow speed and low durability made it hard to use.",
+          "supports": ["mobility/speed", "armour", "weaknesses"]
+        },
+        {
+          "url": "https://halowars2.com/shroud.html",
+          "title": "Shroud, HaloWars2.com",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "A fan site's figures from extracted game files: the cloak's wait and duration, speed, sight and no damage.",
+          "supports": ["abilities/0", "mobility/speed", "mobility/speed_raw", "sensors/sight"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "cost_band",
+          "note": "The last patch note to price it, on Halopedia's Season 6 page (17 August 2017), sets a total slightly below the one the Apex table and unit page agree on; theirs is kept, as the registry note says.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/speed",
+          "note": "HaloWars2.com's figure is above the one the 8 February 2018 patch note set (https://www.halopedia.org/Season_9_(Halo_Wars_2)), and no later patch note records a change. The site's figure is taken, as the registry note says; both fall in the medium band, though that note's own comment called the Shroud slow. The Banshee's and the Vulture's figures are on the site's pages for them (https://halowars2.com/banshee.html, https://halowars2.com/vulture.html).",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "The codex says the field comes on when the Shroud is deployed and speaks of two modes, so a planted mode is the other reading: a deploy ability with a mode and the anchor trait. No page read shows it stopping or unable to move, which that reading needs, and the design text, Halo Alpha and HaloWars2.com all give a field that runs for a limited time."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "Only HaloWars2.com gives the wait. The codex calls the field persistent, while Halopedia's design text and Halo Alpha say it lasts a limited time.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The Shipmaster upgrade is also read on Halopedia's Let 'Volir/Gameplay page and Season 10 page (range and price). It only changes numbers, so it is no ability of its own."
+        },
+        {
+          "path": "abilities/1",
+          "note": "Which weapons it stops rests on Halo Alpha; the codex and the game's description just say projectiles. The recharge is mentioned on Halopedia's Season 4 and Season 8 patch pages."
+        },
+        {
+          "path": "counters",
+          "note": "The two heavy-shell entries rest on Halopedia's Season 8 patch page, which says its firing rate was raised to stop single big projectiles from base turrets and the Kodiak. The missile entry rests on Halo Alpha and the Season 4 patch page."
+        },
+        {
+          "path": "countered_by",
+          "note": "The anti-air entry is reasoned from its low durability and lack of a weapon; the bullets and energy entries rest on Halo Alpha alone."
+        },
+        {
+          "path": "combos",
+          "note": "Raiders follow the codex's mention of raiding parties; the artillery pairing is reasoned from the cloak and the point defence."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "HaloWars2.com (https://halowars2.com/shroud.html) has the field set down on a point the player picks; the codex and the unit page's design text put it around the Shroud, which is followed.",
+          "sources_disagree": true
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "buffer",
+          "wanted": "a protector role for units that hide or shield allies",
+          "note": "The type line calls it a support unit, but support needs healing or resupply. Buffer is the closest fit, though the Shroud raises no stat."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b10"
+    },
+    {
+      "id": "hw2.yapyap.methane-wagon",
+      "game": "hw2",
+      "faction": "yapyap",
+      "name": "Methane Wagon",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "buffer",
+        "secondary": ["area-denial"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tech level 1",
+        "basis": "Yapyap alone trains it at the Banished outpost, after spending a leader point on the Methane Wagon power. The outpost table puts it at tech 1 and its own page at tech 0; both are tier 1."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 420,
+        "basis": "Supplies plus power at par, the same on the outpost table and the unit page. Under the medium threshold."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.27,
+        "notes": "Rolls on four big tyres at the front, unlike the floating Shadow troop carrier it was converted from. HaloWars2.com's figure puts it a little above a Marine and a shade below the Wraith, the standard Banished tank, in the medium band. The codex calls it slow and rickety, which stays a word here."
+      },
+      "body": {
+        "plan": "launcher-rack",
+        "size": "medium",
+        "notes": "A Shadow with its guns and troop bay traded for methane launchers, so it is coded as a vehicle built around a launcher. Medium, like the trucks and troop carriers it is kin to."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["flat-pool"],
+        "notes": "Step 4 of the armour-class steps decided: a support vehicle built on a troop carrier goes with the carriers. The Good Stuff upgrade makes it tougher."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "HaloWars2.com gives it the Marines' line of sight, so the band is medium. It is not among the detectors."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "Halopedia's box gives one operator. Its trivia says two Grunts stay aboard and go on fighting if a Spartan hijacks the wagon."
+      },
+      "abilities": [
+        {
+          "name": "Methane Aura",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "A stinking cloud of methane hangs around the wagon at all times. Grunts inside it hit harder and are harder to hurt; enemies inside it do less damage and lose armour. The Good Stuff upgrade widens it.",
+          "patterns": ["rally-allies"]
+        },
+        {
+          "name": "Methane Delivery",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Catapults a keg to a spot some way off. The burst hurts what it lands on and leaves a cloud that for a while does what the aura does: it lifts Grunts and weakens enemies standing in it. A long wait follows. The Good Stuff upgrade makes the shell and its cloud stronger.",
+          "patterns": ["leave-hazard-zone", "rally-allies", "throw-explosive"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["death-blast"],
+        "basis": "in-game",
+        "notes": "The infused methane stored aboard goes off when it is wrecked and hurts enemies close by."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:rally-allies",
+          "why": "Grunts around it fight well above their weight, while enemies in the cloud hit softer and fall faster."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "Its kegs drop the same cloud on a fight it has not reached yet."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:rally-allies",
+          "why": "On its own it fights poorly against every kind of target; its worth is the cloud, and the lift goes only to Grunts."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "After one keg it waits a long time for the next, so a wasted throw hurts."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "range:>=long",
+          "why": "Guns that shoot from outside the cloud keep their full strength and can pick the wagon off."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "It has little to hit back with, so dedicated vehicle killers that reach it take it apart."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "unit:hw2.banished.marauder",
+          "why": "Halopedia says it usually gets the better of a Marauder thanks to its cloud. No wider link holds, since it rates poorly against vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Only Grunts gain from the cloud; Yapyap fields them cheaply and in numbers, and inside it they deal more damage and take less."
+        },
+        {
+          "ref": "unit:hw2.yapyap.cannon-fodder",
+          "why": "Free Cannon Fodder are weak alone but bite hard in numbers with the wagon's boost."
+        }
+      ],
+      "memorable": "A rickety Grunt keg cart that fires up every Grunt nearby, leaves the enemy reeling, and goes up with a bang.",
+      "as_player": "You drive a rickety wheeled cart that barely fights: stay among your Grunts so your cloud lifts them and saps the enemy, and lob kegs onto fights you cannot reach. When your time is up, try to blow up among enemy troops.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Methane_Wagon",
+          "title": "Methane Wagon, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Carries the unit's Phoenix Log, a copy of the in-game codex entry: aura, keg ability, upgrade and the violent blast. The gameplay section says it fights poorly, beats the Marauder and explodes on death.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "abilities",
+            "on_death",
+            "mobility/base",
+            "mobility/notes",
+            "crew",
+            "strengths",
+            "weaknesses",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Banished_outpost",
+          "title": "Banished outpost, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The unit table copies the in-game type and description and gives tech and price, with the leader power as a note.",
+          "supports": ["tier", "cost_band", "roles", "abilities/0", "abilities/1"]
+        },
+        {
+          "url": "https://www.halopedia.org/Shadow",
+          "title": "Shadow, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Lists the wagon's base, the Death Wagon, as a Shadow variant with methane launchers in place of the plasma cannons and troop load.",
+          "supports": ["body", "armour/class"]
+        },
+        {
+          "url": "https://halowars2.com/methane-wagon.html",
+          "title": "Methane Wagon, HaloWars2.com",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "A fan site's figures from extracted game files: the keg's wait and damage, the cloud's effects, health, speed, sight and a weak unnamed weapon.",
+          "supports": ["abilities/1", "mobility/speed", "mobility/speed_raw", "sensors/sight"]
+        },
+        {
+          "url": "https://www.halopedia.org/Season_9_(Halo_Wars_2)",
+          "title": "Season 9 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Patch of 8 February 2018",
+          "note": "Copies the official patch notes, which raise the shell damage of the wagon's Y ability, showing that the keg is a button.",
+          "supports": ["abilities/1"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "tier",
+          "note": "The outpost table says tech 1 and the unit page tech 0; both count as tier 1.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/base",
+          "note": "Rests on the pictures: no text says outright how the wagon moves. The renders and the in-game shot on its page show big tyres, and the codex mentions a parking brake and hopes for hubcaps. The Shadow it is converted from has an anti-gravity drive, by the Halo 2 manual on Halopedia."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The codex, though not the short in-game description, calls it slow, while HaloWars2.com's figure gives medium. The figure is taken, as the registry note says; no patch note read gives a speed for the wagon. The Wraith's figure is on the site's page for it (https://halowars2.com/wraith.html).",
+          "sources_disagree": true
+        },
+        {
+          "path": "body/size",
+          "note": "The encyclopedia dimensions on its page are larger than the Wraith tank's, which would make it large; medium follows the truck and troop-carrier examples."
+        },
+        {
+          "path": "armament",
+          "note": "It may well have a weak plain attack: the unit page grades it poor, not unable, against every kind of target, and HaloWars2.com lists a small weapon. No page read names or describes it, so no weapon is recorded."
+        },
+        {
+          "path": "abilities/0",
+          "note": "HaloWars2.com also has the cloud slow enemies; the game's description and codex speak only of damage, armour and confusion."
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "Only HaloWars2.com gives the wait."
+        },
+        {
+          "path": "counters",
+          "note": "The Marauder claim is the wiki's own and names no test. Its wording can also be read as saying the wagon is the more useful buy, not the winner of a head-on fight."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned: the cloud weakens only enemies inside it, and the wagon fights poorly for a vehicle."
+        },
+        {
+          "path": "combos",
+          "note": "Cannon Fodder relying on the wagon is read on Halopedia's Halo Wars 2 page (Units) and Cannon Fodder page."
+        },
+        {
+          "path": "confidence",
+          "note": "Medium comes only from the High or Medium tie-break: the in-game codex and HaloWars2.com, both cited, point to different speed bands (see mobility/speed). The rest is backed by in-game text and by pages that agree."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "rally-allies",
+          "wanted": "buff-and-curse-aura",
+          "note": "One cloud both strengthens nearby allies and weakens enemies inside it; rally-allies covers only the first half."
+        },
+        {
+          "path": "armament",
+          "used": "no weapon",
+          "wanted": "the wagon's weak plain attack",
+          "note": "A fan database shows a small weapon with a reach a bit beyond the Marines', but no source names it or says what it fires."
+        }
+      ],
+      "review": {
+        "status": "checked",
+        "checked_by": "batch r4 checker",
+        "checked_on": "2026-12-24",
+        "checked_paths": [
+          "tier/band",
+          "tier/gate",
+          "cost_band/band",
+          "cost_band/raw",
+          "class",
+          "nature",
+          "availability",
+          "roles/primary",
+          "roles/secondary",
+          "mobility/base",
+          "mobility/handling",
+          "mobility/traits",
+          "mobility/speed",
+          "mobility/speed_raw",
+          "mobility/notes",
+          "body/plan",
+          "body/size",
+          "armour/class",
+          "armour/models",
+          "armour/notes",
+          "sensors/sight",
+          "sensors/traits",
+          "armament",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/patterns",
+          "abilities/0/summary",
+          "abilities/1/kind",
+          "abilities/1/source",
+          "abilities/1/cooldown",
+          "abilities/1/patterns",
+          "abilities/1/summary",
+          "on_death",
+          "on_death/notes",
+          "crew",
+          "flavour_affinity",
+          "strengths",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "confidence"
+        ],
+        "wrong_paths": [],
+        "notes": "Sampled by the batch r4 checker (seed r4-2026-12-24) and re-checked field by field against its sources; research/r4/checker/checks.json lists every field and verdict. Nothing was found wrong."
+      },
+      "researched_by": "batch r4, agent b10"
+    }
+  ]
+}

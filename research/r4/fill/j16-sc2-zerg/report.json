@@ -1,0 +1,268 @@
+{
+  "label": "j16-sc2-zerg",
+  "game": "sc2",
+  "file_written": "data/units/sc2.json (new file; the Brood Lord, then the Ultralisk)",
+  "units": ["sc2.zerg.brood-lord", "sc2.zerg.ultralisk"],
+  "validator_result": "OK (exit 0, no errors). The only ATYPICAL lines for sc2 are two on the Brood Lord (rotor with slow speed; beast body with auto-target), both recorded in its atypical list. The WARN list includes the expected links to sc2.zerg.corruptor and sc2.zerg.queen.",
+  "copy_check_result": "Exit 0: 9 cited pages checked from cache, none unchecked, no shared runs. I also ran my own six-word check against pages named only in uncertain entries (Viper, Siege Tank, Immortal, Marauder, general Ultralisk, 5.0.11 and 5.0.14 notes, glossary); the only matches are fragments of page addresses.",
+  "hesitations": [
+    {
+      "unit": "sc2.zerg.brood-lord",
+      "path": "roles/primary",
+      "chosen": "assault",
+      "alternatives": ["siege"],
+      "reason": "The rules are clear but the result reads wrong. The description could not be read, the wiki box role is wiki wording, and the 2012 glossary that uses it as an example of a siege unit is a strategy guide. Step 3 needs lobbed, bombs, deploy or a structure-hunting missile; the shot is a projectile; no bonus; slow, so step 5 gives assault. Recorded in fit_notes (wanted siege)."
+    },
+    {
+      "unit": "sc2.zerg.brood-lord",
+      "path": "roles/secondary",
+      "chosen": "empty",
+      "alternatives": ["siege", "area-denial"],
+      "reason": "roles.secondary lets a weapon give any role whose requires it meets (long range meets siege's), but siege's coding rule also binds and none of its cases applies. Area denial: the Broodlings get in the way only for seconds, and the tie-break asks for something that stays on the ground."
+    },
+    {
+      "unit": "sc2.zerg.brood-lord",
+      "path": "armament/0/delivery",
+      "chosen": "projectile",
+      "alternatives": ["lobbed"],
+      "reason": "The wiki calls each Broodling a projectile at first; no page says it arcs over cover. Lobbed would change the role to siege."
+    },
+    {
+      "unit": "sc2.zerg.brood-lord",
+      "path": "armament/0/damage",
+      "chosen": "explosive",
+      "alternatives": ["armour-piercing"],
+      "reason": "Step 5 family default. The Broodlings then claw in melee, which drone-launcher does not allow; lore prose on the unit page about tearing through vehicle plating was not read as an anti-armour label."
+    },
+    {
+      "unit": "sc2.zerg.brood-lord",
+      "path": "armament/0/mount",
+      "chosen": "auto-target",
+      "alternatives": ["free-aim"],
+      "reason": "Aim tie-break (2) names launched drones that act on their own and comes before (4), a creature carrying it; yet the launch itself is aimed at a target. Proposal field; it causes one atypical entry."
+    },
+    {
+      "unit": "sc2.zerg.brood-lord",
+      "path": "armament/0/patterns",
+      "chosen": "empty",
+      "alternatives": ["launch-drones"],
+      "reason": "launch-drones' summary sends drones that are a unit's always-on gun to the drone-launcher family instead."
+    },
+    {
+      "unit": "sc2.zerg.brood-lord",
+      "path": "armament/0/summary",
+      "chosen": "says the Broodlings get in the way of ground units",
+      "alternatives": ["say nothing about blocking"],
+      "reason": "The task asks for blocking, but no page read says it; reasoned from their being ground units with a collision size. Marked uncertain."
+    },
+    {
+      "unit": "sc2.zerg.brood-lord",
+      "path": "armour/class",
+      "chosen": "super-heavy",
+      "alternatives": ["heavy"],
+      "reason": "Check A: huge and t3. The registry note gives heavy to Massive units at step 2 and says only check A lifts one. The result is odd for a flier with little health."
+    },
+    {
+      "unit": "sc2.zerg.brood-lord",
+      "path": "body/size",
+      "chosen": "huge",
+      "alternatives": ["medium"],
+      "reason": "The registry's creature-size note makes every Massive unit but the Archon huge; its collision-circle measure, in the same note, would give medium."
+    },
+    {
+      "unit": "sc2.zerg.brood-lord",
+      "path": "mobility/speed",
+      "chosen": "slow (speed_raw 0.71)",
+      "alternatives": ["very-slow"],
+      "reason": "Uses the 5.0.15 hotfix figure, not the wiki box, which still shows an older one. The ratio is just above the slow edge."
+    },
+    {
+      "unit": "sc2.zerg.brood-lord",
+      "path": "cost_band/band",
+      "chosen": "very-high",
+      "alternatives": ["high"],
+      "reason": "Corruptor plus morph lands exactly on the very-high threshold, so it takes the higher band."
+    },
+    {
+      "unit": "sc2.zerg.brood-lord",
+      "path": "strengths/3",
+      "chosen": "immune:pull-target",
+      "alternatives": ["leave it out"],
+      "reason": "The registry note says to link Massive immunities, and Terran (Battlecruiser) did for a flier, although Graviton Beam, Force Field and Concussive Shells act on ground units anyway."
+    },
+    {
+      "unit": "sc2.zerg.brood-lord",
+      "path": "countered_by/1",
+      "chosen": "class:aircraft",
+      "alternatives": ["role:anti-armour for Void Rays", "hits:low-air"],
+      "reason": "The wiki names Mutalisks and Void Rays with the dedicated hunters; class:aircraft also covers ground-attack fliers, for which the reason is false (Matchups rule 1 and 3)."
+    },
+    {
+      "unit": "sc2.zerg.brood-lord",
+      "path": "combos",
+      "chosen": "Queen's Transfusion (from the 2012 guide) and Corruptor/Mutalisk escort",
+      "alternatives": ["escort only"],
+      "reason": "The Queen pairing rests on a Wings of Liberty strategy guide, cited for the matchup only."
+    },
+    {
+      "unit": "sc2.zerg.ultralisk",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry",
+      "alternatives": ["anti-infantry plus another"],
+      "reason": "Splash weapon gives anti-infantry. Anti-armour fails its requires (melee damage), and the old bonus against Armored is Wings of Liberty only."
+    },
+    {
+      "unit": "sc2.zerg.ultralisk",
+      "path": "armour/class",
+      "chosen": "super-heavy",
+      "alternatives": ["heavy"],
+      "reason": "Check A (huge, t3) over the step 2 result for Massive."
+    },
+    {
+      "unit": "sc2.zerg.ultralisk",
+      "path": "body/size",
+      "chosen": "huge",
+      "alternatives": ["medium"],
+      "reason": "Massive with the largest transport room is huge; the collision circle would give medium."
+    },
+    {
+      "unit": "sc2.zerg.ultralisk",
+      "path": "armament/0/mount",
+      "chosen": "free-aim",
+      "alternatives": ["slow-turret"],
+      "reason": "Tie-break (4): a creature carries it. The slow-turret wording for huge ground units is under (5), turrets."
+    },
+    {
+      "unit": "sc2.zerg.ultralisk",
+      "path": "armament/0/range",
+      "chosen": "melee",
+      "alternatives": ["short"],
+      "reason": "The box gives a reach above the smallest melee figure but labels it melee."
+    },
+    {
+      "unit": "sc2.zerg.ultralisk",
+      "path": "abilities/0",
+      "chosen": "a passive entry, Frenzied, with no pattern",
+      "alternatives": ["only immune links in strengths"],
+      "reason": "The wiki shows it as a named ability box and no word-list term covers it."
+    },
+    {
+      "unit": "sc2.zerg.ultralisk",
+      "path": "abilities",
+      "chosen": "no Burrow entry; burrow time not recorded as a weakness",
+      "alternatives": ["weakness for slower burrowing"],
+      "reason": "The registry note leaves shared Burrow off. The unit page says it burrows slower than small units, but 5.0.12 shortened the time, so I did not call it worse."
+    },
+    {
+      "unit": "sc2.zerg.ultralisk",
+      "path": "countered_by/4",
+      "chosen": "role:raider",
+      "alternatives": ["speed:>=medium", "speed:>=fast"],
+      "reason": "The wiki names Cyclones that hit and run; the Cyclone itself is coded assault at medium speed, so neither link fits it exactly."
+    },
+    {
+      "unit": "sc2.zerg.ultralisk",
+      "path": "counters",
+      "chosen": "class:infantry and pattern:mind-control",
+      "alternatives": ["add Colossus (its page says weak against Ultralisks)"],
+      "reason": "No word-list link says what makes a Colossus lose without covering units for which it is false, so it was left out."
+    },
+    {
+      "unit": "sc2.zerg.ultralisk",
+      "path": "strengths",
+      "chosen": "seven entries",
+      "alternatives": ["trim to five"],
+      "reason": "The registry note asks for the Massive immunities in strengths; Matchups rule 7 is a guide, not a cap."
+    },
+    {
+      "unit": "sc2.zerg.ultralisk",
+      "path": "mobility/base",
+      "chosen": "legs-multi",
+      "alternatives": ["legs-biped"],
+      "reason": "No unit box counts legs; the general Ultralisk page speaks of hind legs. Marked uncertain."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "sc2.zerg.brood-lord",
+      "path": "roles",
+      "used": "assault",
+      "wanted": "siege",
+      "note": "A long-reach flying bombardier whose shot is not lobbed, dropped or a missile falls outside siege's coding rule."
+    },
+    {
+      "unit": "sc2.zerg.brood-lord",
+      "path": "mobility/base",
+      "used": "rotor",
+      "wanted": "a hovering flight that only anti-air weapons reach",
+      "note": "The game's fliers hover yet only Air weapons hit them."
+    },
+    {
+      "unit": "sc2.zerg.ultralisk",
+      "path": "strengths",
+      "used": "size:huge",
+      "wanted": "an immune link that names a weapon trait (slow, stun, root)",
+      "note": "Same gap as on the Thor."
+    },
+    {
+      "unit": "sc2.zerg.ultralisk",
+      "path": "abilities/0/patterns",
+      "used": "none",
+      "wanted": "a passive immunity to crowd control",
+      "note": "See new_mechanics."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "roles.secondary against siege coding rule",
+      "note": "Step 3 says any role whose requires the weapon meets; siege requires only long range, but its coding rule is narrower. I read the coding rule as binding."
+    },
+    {
+      "topic": "armour check A for Massive t3 fliers",
+      "note": "It makes a fragile Brood Lord super-heavy. Worth confirming for Carrier, Tempest and Mothership so all read alike."
+    },
+    {
+      "topic": "creature size",
+      "note": "The registry note gives both a collision-circle measure and a Massive-is-huge line; they disagree for Ultralisk and Brood Lord. I took the Massive line."
+    },
+    {
+      "topic": "mount for aimed drone launchers",
+      "note": "Tie-break (2) says auto-target for launched drones; the Brood Lord and Carrier launches are aimed by an attack order. The merge pass should code them alike."
+    }
+  ],
+  "new_mechanics": [
+    {
+      "unit": "sc2.zerg.ultralisk",
+      "path": "abilities/0",
+      "proposed_id": "shrug-off-control",
+      "summary": "A standing passive that makes the unit ignore stuns, slows, snares and takeovers, so it cannot be held or turned on the way in. The answer is plain damage, range, blocking its path or a displacement it does not cover.",
+      "pages": ["https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II)"]
+    }
+  ],
+  "pages_read_not_cited": [
+    "https://starcraft.fandom.com/wiki/Viper",
+    "https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Immortal",
+    "https://starcraft.fandom.com/wiki/Marauder",
+    "https://starcraft.fandom.com/wiki/Ultralisk",
+    "https://starcraft.fandom.com/wiki/Colossus",
+    "https://starcraft.fandom.com/wiki/Attributes",
+    "https://starcraft.fandom.com/wiki/Burrow",
+    "https://starcraft.fandom.com/wiki/Queen_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Template:SC2NeuralParasite",
+    "https://starcraft.fandom.com/wiki/Template:SC2InfestorFungalGrowth",
+    "https://starcraft.fandom.com/wiki/Template:SC2Abduct",
+    "https://news.blizzard.com/en-us/article/4552960/game-guide-glossary",
+    "https://news.blizzard.com/en-us/article/5740272/game-guide-terran-unit-combos",
+    "https://news.blizzard.com/en-us/starcraft2/17635807/the-creme-de-la-zerg",
+    "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+    "https://news.blizzard.com/en-us/article/24291949/starcraft-ii-5-0-16b-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24289266/starcraft-ii-5-0-16-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes",
+    "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes",
+    "https://news.blizzard.com/en-us/article/24162754/starcraft-ii-5-0-14-patch-notes",
+    "https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes"
+  ],
+  "source_problems": "The Brood Lord unit box still shows an older speed than the 5.0.15 hotfix set. The Broodling page's prose gives the longer life of Broodlings from destroyed buildings first; its box gives the shorter Brood Lord one. No page read states that Broodlings block movement or counts the Ultralisk's legs. Liquipedia was not requested, so neither unit's in-game description was read.",
+  "tool_problems": []
+}

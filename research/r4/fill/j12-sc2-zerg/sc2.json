@@ -1,0 +1,754 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.zerg.queen",
+      "game": "sc2",
+      "faction": "zerg",
+      "name": "Queen",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["support", "engineer"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Spawning Pool",
+        "basis": "Made straight at a Hatchery, Lair or Hive once a Spawning Pool stands; the tier map counts both as the first step. She does not come from a Larva."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 175,
+        "basis": "Minerals only, no gas. The 5.0.14 price is a third of the Siege Tank anchor, under the low threshold (about half the anchor). No later patch note changes it. The cheaper figure on the wiki is for the campaign and co-op."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "very-slow",
+        "speed_raw": 0.42,
+        "notes": "Off creep she moves at well under half the pace of the Marine and the Siege Tank, slower than any other ground fighter checked. On creep her speed goes up more than two and a half times, far beyond the usual creep bonus of a little under a third, and she then runs slightly faster than a Marine off creep. The band is taken off creep, as the registry note asks. She walks on several crab-like legs (wiki). Burrow is the shared Zerg research and is not recorded here."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "medium",
+        "notes": "A long upright body on a crab-like lower half, about half as tall again as an armoured Terran soldier (wiki). No size example covers her, so she is measured: her footprint circle is a little over two Marines wide, inside the two-to-three-soldier span of medium. She takes twice a Marine's room in a transport."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["self-repair"],
+        "notes": "Neither Light nor Armored in versus, so step 2 gives nothing. Step 4 and the soldier rule decide: a creature whose data gives a point of armour where the Marine has none, so light. That point trims a Marine's hits by about a sixth, too little for damage reduction. Her health equals the Siege Tank's. Self-repair is the slow health regrowth that every Zerg unit shares. Carapace levels from the Evolution Chamber are class-wide and left out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as the Marine. She detects nothing herself; the creep tumours she lays give her side extra sight where they stand."
+      },
+      "armament": [
+        {
+          "name": "Talons and Acid Spines",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "Spines flung from the wing-like limbs on her back, one set for each kind of target on the same attack order. Talons strike the ground: two small hits per attack, up close as a claw blow or out to the Marine's rifle reach as a missile. Acid Spines are for fliers only: one heavier spine that carries nearly half as far again as the rifle. Both attack about as often, and neither has a bonus against any kind of target. The ground attack does only slightly more harm over time than one Marine, and armour bites into each of its small hits."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A living creature with no crew; one player is the Queen. Ground and air attacks fire one at a time, by target."
+      },
+      "abilities": [
+        {
+          "name": "Create Creep Tumor",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [],
+          "summary": "Plants a small living structure on existing creep. After a short build it digs in, which hides it from enemies without detection, and spreads creep around itself while giving its owner sight there. Each finished tumour can seed one more for free after a wait of its own, so the carpet creeps forward without the Queen. Creep speeds up the ground troops of any Zerg player, friend or enemy, and no Terran or Protoss building can go up there. Kill the tumour and creep with no other source shrinks away. Each one costs a small part of her energy bar."
+        },
+        {
+          "name": "Spawn Larva",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "spam",
+          "patterns": [],
+          "summary": "Injects a friendly Hatchery, Lair or Hive, which bursts with three extra Larvae after roughly half a minute, so that base can make more units at once. Several injections can be lined up on one building. While enough Larvae are waiting, the building stops making its own, and there is a cap on how many it can hold. It costs as little energy as a tumour and the button is ready again almost at once, so energy is the real limit: a Queen who keeps one Hatchery injected has nothing left for the rest."
+        },
+        {
+          "name": "Transfusion",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "spam",
+          "patterns": ["repair-allies"],
+          "summary": "Heals one friendly living unit or Zerg building, another Queen included. It gives back more than a Marine's whole health bar at once and about one more over the next few seconds. It works only on creep and costs a quarter of her full energy bar, twice as much as either of her other buttons. The button itself is ready again after a moment, so energy, not the wait, is the real limit."
+        }
+      ],
+      "resources": ["energy"],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "A creature that is simply gone. The creep tumours she laid stay and keep working."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "A single Transfusion can pull a costly unit or a key building back from the edge of death."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "Her spines reach further into the air than along the ground, which makes her the early answer to fliers."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "With neither the Light nor the Armored tag she takes almost no weapon's bonus damage, and she has as much health as a Siege Tank, so she holds a front line well."
+        },
+        {
+          "ref": "role:engineer",
+          "why": "Her tumours spread fast ground and sight over the map for the whole side, and keep doing it without her."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "Off creep she crawls, so she can neither follow an attack nor get away from one."
+        },
+        {
+          "ref": "resource:energy",
+          "why": "Healing, tumours and extra Larvae all draw on one slow-filling bar, so doing one job well means skipping another."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Against ground units she lands small hits with no bonus, so she kills cheap troops too slowly when many come at once."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Cheap foot troops in numbers beat her weak ground attack; the wiki names Marines, Zerglings and Zealots."
+        },
+        {
+          "ref": "unit:sc2.terran.marine",
+          "why": "Named by the wiki: a group of Marines out-shoots her for the price."
+        },
+        {
+          "ref": "unit:sc2.zerg.zergling",
+          "why": "Named by the wiki: a pack surrounds her faster than she can kill it."
+        },
+        {
+          "ref": "unit:sc2.protoss.zealot",
+          "why": "Named by the wiki: it wins the close fight that she cannot outrun."
+        },
+        {
+          "ref": "pattern:pull-target",
+          "why": "The Phoenix's Graviton Beam lifts her off the ground, helpless, while other fliers shoot her."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "Her air spines outreach most early fliers and she can heal through the raid; the wiki names Mutalisks and Void Rays."
+        },
+        {
+          "ref": "unit:sc2.zerg.mutalisk",
+          "why": "Named by the wiki: its light hits wear down her large health bar slowly while her spines answer."
+        },
+        {
+          "ref": "unit:sc2.protoss.void-ray",
+          "why": "Named by the wiki: its bonus is for Armored targets, which she is not."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "Fire that is meant for Light units gets no bonus on her, so a flame raid stalls on a few Queens."
+        },
+        {
+          "ref": "unit:sc2.terran.hellion",
+          "why": "Named by the wiki: the flame buggy that raids workers does poorly against her."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Transfusion pays off most on expensive giants with large health bars, such as Ultralisks and Brood Lords."
+        },
+        {
+          "ref": "unit:sc2.zerg.ultralisk",
+          "why": "Named by Blizzard's guide as a good patient for Transfusion."
+        },
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "An upgraded Overlord carries her where her legs cannot, to plant a tumour on an enemy's expansion or to join a drop."
+        },
+        {
+          "ref": "unit:sc2.zerg.overlord",
+          "why": "It can also drip creep beneath itself, which gives a dropped Queen ground to run and heal on."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Zerg ground troops hold the line and use her fast ground while she heals them and covers the air."
+        }
+      ],
+      "memorable": "A hive guardian who heals flesh and buildings, seeds spreading fast ground and doubles a base's output, yet can barely walk once she leaves that ground.",
+      "as_player": "You guard and grow the base. Patch up teammates and buildings, plant tumours so that everyone on your side runs faster, and speed up what your base turns out, all from one energy bar. Your spines keep fliers away. Stay on your own ground: step off it and you crawl.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Queen_(StarCraft_II)",
+          "title": "Queen (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void versus lines, price as of 5.0.14",
+          "note": "Unit box (versus lines), the game unit text with its strong and weak units, the Versus ability boxes, and the physiology text for the body. Campaign and co-op values ignored.",
+          "supports": [
+            "faction",
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "resources",
+            "strengths/1",
+            "strengths/2",
+            "weaknesses/0",
+            "countered_by/0",
+            "counters/0",
+            "combos/4",
+            "countered_by/1",
+            "countered_by/2",
+            "countered_by/3",
+            "counters/1",
+            "counters/2",
+            "counters/4"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Creep_tumor",
+          "title": "Creep tumor, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void versus lines",
+          "note": "The tumour is a structure that must stand on creep, lies burrowed and hidden, and can seed one more.",
+          "supports": ["roles/secondary", "abilities/0", "strengths/3"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24162754/starcraft-ii-5-0-14-patch-notes",
+          "title": "StarCraft II 5.0.14 Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.14",
+          "note": "Raised her mineral price to the present one.",
+          "supports": ["cost_band"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5967865/game-guide-zerg-queen-tips",
+          "title": "Game Guide: Zerg: Queen Tips, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty, 2012",
+          "note": "The makers' strategy guide: what each ability is for, which patients Transfusion suits, the energy choice, early anti-air, and keeping her on creep. No figure taken from it.",
+          "supports": [
+            "abilities/1",
+            "abilities/2",
+            "strengths/0",
+            "strengths/1",
+            "weaknesses/0",
+            "weaknesses/1",
+            "combos/0",
+            "combos/1"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5838584/game-guide-zerg-creep",
+          "title": "Game Guide: Zerg: Creep, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty, 2012",
+          "note": "What creep and tumours do for the side: speed, sight, blocked building, the need for detection to clear them, and a Queen carried by an Overlord.",
+          "supports": ["abilities/0", "strengths/3", "combos/2", "combos/3"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested), and Blizzard's old unit page that the wiki and the guide point to is out of reach. No readable official line names a role. She is armed, so step 2 is skipped; step 4 finds no bonus; step 5 gives assault. The wiki's own opening line calls her a support unit, which would give support if the official description says so."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Support (Transfusion) and engineer (the tumour is a structure that serves the whole side) both rest on innate buttons, step 2. Anti-air ranks only at step 3, through the label anti-air weapon on the wiki's development page (https://starcraft.fandom.com/wiki/Queen_(StarCraft_II)/Development, read, not cited), so it falls outside the two places although shooting fliers is one of her main jobs."
+        },
+        {
+          "path": "class",
+          "note": "Infantry as a war animal, although her footprint is wider than a soldier's. Walker is the other reading; the word list keeps it for vehicles on legs and giant beasts."
+        },
+        {
+          "path": "mobility/base",
+          "note": "She has several legs, but the many-legs type leaves out infantry; on foot is used, as for the war dogs of other games."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The usual creep bonus, and that creep serves an enemy Zerg too, are from the Creep page (https://starcraft.fandom.com/wiki/Creep), read, not cited. The ground units compared are the Marine, Zergling, Roach, Hydralisk, Marauder and Siege Tank, by the versus lines of their wiki pages."
+        },
+        {
+          "path": "body/size",
+          "note": "Measured from the size circles in the unit boxes of the Queen and the Marine (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II), read, not cited). The Siege Tank's circle is as wide as hers, but the soldier test comes first and gives medium."
+        },
+        {
+          "path": "armour/class",
+          "note": "That she is neither light nor armored is also on the Attributes page (https://starcraft.fandom.com/wiki/Attributes), read, not cited; the wiki marks Armored for the campaign and co-op only. Light rests on one point of armour against the Marine's none."
+        },
+        {
+          "path": "armament/0",
+          "note": "The unit box lists Talons (ground) and Acid Spines (air) as two weapons. Both are read as spines of one family on one attack order, so the weapon entry rules make them one. The box gives Talons a melee and a missile form; the longest reach is coded."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "No family covers a creature's spines. Small arms, which takes in thrown blades and bolts, is the nearest by behaviour."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The ability box gives a wait, but says it belongs to the tumour and its one offshoot. The Queen pays only energy, so no band is given."
+        },
+        {
+          "path": "abilities/1/summary",
+          "note": "The box first says four Larvae, then gives three for Legacy of the Void; three is followed. Blizzard's 5.0.16 notes changed how repeated inject orders are handed out, and the 5.0.16 hotfix (https://news.blizzard.com/en-us/article/24289266/starcraft-ii-5-0-16-hotfix-patch-notes, read, not cited) took that back.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2/summary",
+          "note": "The split into an instant part and a slower part is confirmed by Blizzard's 4.7.1 notes (https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes), read, not cited. The creep condition is only in the wiki's box, which does not say whether the Queen or the patient must stand on it."
+        },
+        {
+          "path": "countered_by",
+          "note": "The wiki names Marines, Zerglings and Zealots without a reason; the reasons are ours, from her attack and speed lines."
+        },
+        {
+          "path": "countered_by/4",
+          "note": "From the Phoenix page (https://starcraft.fandom.com/wiki/Phoenix), read, not cited, which names the Queen as a unit to lift."
+        },
+        {
+          "path": "counters",
+          "note": "The wiki names Hellions, Mutalisks and Void Rays without a reason; the reasons are ours, from the attributes and the reach of her spines."
+        },
+        {
+          "path": "combos/3",
+          "note": "Blizzard's 5.0.12 notes (https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes, read, not cited) sped up creep dripping to help Queen drops; the reason about running and healing on it is ours."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a12",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "support",
+          "note": "Because she carries a real weapon, step 2 never looks at her buttons and step 5 makes her a frontline brawler. Her worth lies in healing, spreading creep and boosting a base."
+        },
+        {
+          "path": "roles",
+          "used": "assault, support, engineer",
+          "wanted": "anti-air",
+          "note": "A third secondary place would hold anti-air: a separate air-only attack that outreaches her ground one."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "used": "(empty)",
+          "wanted": "spread-favoured-ground",
+          "note": "Plants a hidden growth that spreads ground on which its side moves faster and sees, and which enemies must find and clear. No registered pattern covers it."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "used": "(empty)",
+          "wanted": "boost-production",
+          "note": "Targets a friendly production building so that it turns out extra units for a while. No registered pattern covers it."
+        },
+        {
+          "path": "armament/0/family",
+          "used": "small-arms",
+          "wanted": "a family for natural projectiles such as spines and quills",
+          "note": "A creature that flings parts of its own body fits none of the gun families; the Zerg have several."
+        },
+        {
+          "path": "mobility/speed",
+          "used": "very-slow",
+          "wanted": "a speed that depends on the ground",
+          "note": "The band shows only her crawl off creep. On her own side's ground she would be medium, a swing far larger than for other Zerg."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/speed",
+          "rule": "mobility:foot allowed.speed-bands very-slow",
+          "note": "Off creep she is slower than the word list expects of anything on foot; the game means her to stay on her own ground."
+        }
+      ]
+    },
+    {
+      "id": "sc2.zerg.overlord",
+      "game": "sc2",
+      "faction": "zerg",
+      "name": "Overlord",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "logistics",
+        "secondary": ["buffer", "transport"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Hatchery",
+        "basis": "Hatches from a Larva at the starting Hatchery with no other building needed. Its creep, its seats and its morph all wait for a Lair, which is the second step."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 100,
+        "basis": "Minerals only, no gas: under a fifth of the Siege Tank anchor, far below the low threshold. No patch note read changes it. The later purchases on a single Overlord are left out."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "very-slow",
+        "speed_raw": 0.29,
+        "notes": "A living gasbag that floats and can stop anywhere, so hovering flight by the registry note. It drifts at under a third of the pace of the Marine and the Siege Tank and is by far the slowest flier of those checked, less than half as fast as even the Mothership and the Brood Lord. An Overlord that has bought its seats is about two fifths faster, still very slow. The Pneumatized Carapace research at the Hatchery nearly triples its speed, to a little under the Marine's. Fliers gain nothing from creep."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "medium",
+        "notes": "A swollen flying creature held up by gas sacs, with small limbs hanging below. No size example covers a flying beast, so it is measured: its footprint circle is a little over two and a half Marines wide, inside the span of medium, and slightly wider than the Siege Tank's."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["self-repair"],
+        "notes": "Step 2 decided: the registry note makes an Armored unit of this size medium. It has no armour points, and a little more health than a Siege Tank. Self-repair is the slow health regrowth that every Zerg unit shares. Flyer Carapace levels from the Spire are class-wide and left out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about a fifth further than the Marine, and from the air it looks over cliffs. It is no detector; only the Overseer it can turn into is."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 8,
+          "kind": "passenger-cargo"
+        },
+        "notes": "A living creature with no crew; one player is the Overlord. It has no seats as hatched. The eight slots come only when that one Overlord buys Mutate Ventral Sacs, which needs a Lair. Riders fill slots by size: a Marine-sized Zergling takes one, a Queen, Roach or Hydralisk two, the largest ground units all eight. No page shows riders firing out."
+      },
+      "abilities": [
+        {
+          "name": "Control (supply)",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": [],
+          "summary": "Just by being alive, each Overlord raises the number of units its side may field by 8 supply, as much as a Terran Supply Depot, up to the game's shared ceiling. The Zerg need a steady stream of them. When one dies its share is gone at once, and a side left over its limit can add no more units that take supply until it has hatched replacements."
+        },
+        {
+          "name": "Generate Creep",
+          "kind": "deploy",
+          "source": "innate",
+          "patterns": [],
+          "summary": "Once a Lair stands, the Overlord can stop and drip creep onto the ground beneath it; a second button ends it. The patch grows slowly to a modest circle for as long as it holds still, and shrinks away after it stops or dies unless another source feeds it. It speeds up the ground troops of any Zerg player, friend or enemy, Zerg buildings can stand on it, and Terran and Protoss players cannot build there, so one Overlord can block an expansion. It costs nothing to use. Patch 5.0.12 made it start faster."
+        },
+        {
+          "name": "Mutate Ventral Sacs (transport)",
+          "kind": "passive",
+          "source": "upgrade",
+          "patterns": ["carry-passengers", "upgrade-in-field"],
+          "summary": "With a Lair, each Overlord can buy its own transport morph for about its own price again, counting gas by the registry's weight. After a short wait it has eight cargo slots and flies about two fifths faster. It then carries Zerg ground units over cliffs and lets them out where it stops. Earlier versions of the game sold this once for every Overlord; today it is bought one at a time."
+        },
+        {
+          "name": "Overseer Morph",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "per-life",
+          "patterns": ["upgrade-in-field"],
+          "summary": "With a Lair, turns this Overlord for good into an Overseer, a much faster flying detector and caster that still provides supply. It costs about twice the Overlord's own price, counting gas by the registry's weight, and takes a short while in a cocoon. The morph-up variant of upgrade-in-field; the Overseer is its own unit."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "A creature that is simply gone. Its supply goes with it, which can stop its side from making units until more Overlords hatch, and creep that only it was feeding recedes."
+      },
+      "strengths": [
+        {
+          "ref": "role:logistics",
+          "why": "Every living Overlord makes room for more units, so the whole Zerg army stands on them."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap, needed in numbers and there from the first minute, so a few can be spread out as early lookouts."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "It floats over cliffs and can hang above an enemy base early on, until something there can shoot upward."
+        },
+        {
+          "ref": "passengers:8",
+          "why": "Once it has bought its seats, it lifts a small force over walls and cliffs into an undefended base."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "It cannot run from anything, and until the speed research a scouting Overlord that is spotted is usually lost."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "It has no weapon and no armour points, and it counts as Armored, so guns with a bonus against armour hurt it more."
+        },
+        {
+          "ref": "role:logistics",
+          "why": "Its value makes it prey: losing several at once can leave its side unable to make new units."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Quick fliers hunt Overlords one after another, and they cannot flee or fight back; the wiki names the cheaper ones."
+        },
+        {
+          "ref": "unit:sc2.terran.viking",
+          "why": "Named by the wiki and by Blizzard's guide as an Overlord hunter; its long-reaching air missiles do extra damage to Armored fliers."
+        },
+        {
+          "ref": "unit:sc2.protoss.phoenix",
+          "why": "Named by the wiki as an Overlord hunter; many times as fast, it picks when to strike and is built for shooting fliers."
+        },
+        {
+          "ref": "unit:sc2.zerg.mutalisk",
+          "why": "Named by the wiki as an Overlord hunter in a fight between two Zerg sides."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Roaming packs of soldiers whose guns reach the air, Terran ones above all, shoot down strays."
+        }
+      ],
+      "counters": [],
+      "combos": [
+        {
+          "ref": "pattern:self-destruct",
+          "why": "Carried into an enemy base, Banelings land beside the workers and can wipe them out very quickly."
+        },
+        {
+          "ref": "unit:sc2.zerg.baneling",
+          "why": "Named by the wiki as the cargo for raids on workers."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "It ferries slow Queens and drips creep under them, so they can plant a tumour, move and heal where they land."
+        },
+        {
+          "ref": "unit:sc2.zerg.queen",
+          "why": "Blizzard sped up its creep in 5.0.12 to make drops with Queens more active."
+        }
+      ],
+      "memorable": "A drifting, unarmed gasbag that is the Zerg answer to a supply building: shoot enough of them down and the swarm cannot grow.",
+      "as_player": "You are your team's supply: while you live, it can field more units, so the enemy will come for you. You have no weapon and hardly any speed. Hang back over ground they cannot reach, keep watch, or drip fast ground for teammates. Later, buy seats to ferry them, or turn into the Overseer.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Overlord_(StarCraft_II)",
+          "title": "Overlord (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void versus lines; base speed older than 5.0.17",
+          "note": "Unit box (versus lines), overview with its hunters, the Versus ability boxes and the development text. Campaign and co-op values ignored.",
+          "supports": [
+            "faction",
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "crew/passengers",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "weaknesses",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+          "title": "StarCraft II 5.0.17 Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.17",
+          "note": "Sets the present base speed, undoing the 5.0.16 cut.",
+          "supports": ["mobility/speed"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5740264/game-guide-zerg-basics",
+          "title": "Game Guide: Zerg: Basics, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty, 2012",
+          "note": "The makers' strategy guide: a unit that provides supply, early scouting, hiding Overlords, and being unable to build when they die. No figure taken from it; its shared transport upgrade is out of date.",
+          "supports": [
+            "abilities/0",
+            "strengths/0",
+            "strengths/1",
+            "weaknesses/0",
+            "weaknesses/2",
+            "countered_by/1",
+            "on_death/notes"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5838584/game-guide-zerg-creep",
+          "title": "Game Guide: Zerg: Creep, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty, 2012",
+          "note": "An Overlord makes creep only while it stands still; creep speeds units, blocks enemy building, and an Overlord can carry a Queen to an expansion.",
+          "supports": ["abilities/1", "roles/secondary", "combos/2"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes",
+          "title": "StarCraft II 5.0.12 Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.12",
+          "note": "Shorter wait before creep starts, with a comment about stopping to drip and about Queen drops.",
+          "supports": ["abilities/1", "combos/3"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested), and no readable official line names a role. It is unarmed, so step 2 looks for the role of its main action, which is providing supply. Logistics (its aliases include supply) is the nearest, but its tie-break speaks of resources a unit gathers, carries or earns, and here a cap is raised by staying alive. Transport and scout fail their requires on the stock unit. The other reading is buffer: Generate Creep is its one innate button that has a role, and step 2 also allows the main button."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer rests on Generate Creep, a button that every copy gets with a Lair (step 2): ground beneath it that makes nearby allies faster while it lasts. Transport rests on the bought seats (step 5) and meets its requires only through them."
+        },
+        {
+          "path": "mobility/speed_raw",
+          "note": "From the 5.0.17 base speed; the wiki's unit box still shows the 5.0.16 one and a carapace box older still. Both give the same band.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The transport's speed is from Blizzard's 5.0.13 notes (https://news.blizzard.com/en-us/article/24078322/starcraft-ii-5-0-13-patch-notes), read, not cited; the unit box agrees. The other fliers' speeds are the versus lines of their wiki pages (Overseer, Mothership, Brood lord, Carrier, Battlecruiser, Observer), with the Brood Lord's from the 5.0.15 hotfix."
+        },
+        {
+          "path": "body/size",
+          "note": "Measured from the size circles in the unit boxes of the Overlord and the Marine (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II), read, not cited). The soldier test gives medium. Its circle is a little wider than the Siege Tank's, which the size list calls large, and the background text on the general Overlord page (https://starcraft.fandom.com/wiki/Overlord, read, not cited) makes it far bigger, so large is possible; armour class would stay medium."
+        },
+        {
+          "path": "body/plan",
+          "note": "The gas sacs are from the general Overlord page (https://starcraft.fandom.com/wiki/Overlord), read, not cited. A gas envelope is the other reading, but that body is an airship with a gondola."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The comparison with the Supply Depot and the shared ceiling are from the Supply page (https://starcraft.fandom.com/wiki/Supply), read, not cited."
+        },
+        {
+          "path": "abilities/1/kind",
+          "note": "Deploy, because Blizzard's guide says it makes creep while standing still and the 5.0.12 comment speaks of stopping first. Toggle would fit the pair of start and stop buttons. The unit does not change form, so no mode is recorded."
+        },
+        {
+          "path": "abilities/1/summary",
+          "note": "That creep fades without a source, serves any Zerg player and bars other buildings is from the Creep page (https://starcraft.fandom.com/wiki/Creep), read, not cited. The wiki calls the button Excrete Creep in its box title; Blizzard's notes call it Generate Creep."
+        },
+        {
+          "path": "abilities/2/summary",
+          "note": "Blizzard's 5.0.13 notes (https://news.blizzard.com/en-us/article/24078322/starcraft-ii-5-0-13-patch-notes, read, not cited) set the present morph time. Load Nearby, added in 5.0.16, was removed by the 5.0.16b hotfix (https://news.blizzard.com/en-us/article/24291949/starcraft-ii-5-0-16b-hotfix-patch-notes, read, not cited)."
+        },
+        {
+          "path": "abilities/3/summary",
+          "note": "That the Overseer still provides supply and is much faster is from its own page (https://starcraft.fandom.com/wiki/Overseer), read, not cited."
+        },
+        {
+          "path": "abilities/3/cooldown",
+          "note": "Per life because the morph uses up the Overlord and cannot be undone; no source gives a cooldown."
+        },
+        {
+          "path": "countered_by",
+          "note": "The sources name the hunters; the parts of the reasons about the Viking's reach and bonus and the Phoenix's speed and air-only guns are from their wiki pages (https://starcraft.fandom.com/wiki/Viking and https://starcraft.fandom.com/wiki/Phoenix), read, not cited."
+        },
+        {
+          "path": "combos/0",
+          "note": "From the Baneling page (https://starcraft.fandom.com/wiki/Baneling), read, not cited, which recommends dropping them on workers from Overlords."
+        },
+        {
+          "path": "combos/2",
+          "note": "The guide names the pairing for planting a tumour; that she can also run and heal on the dripped creep is ours, from the Queen page's ability box and speed line."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a12",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "logistics",
+          "wanted": "a role for units that hold up the team's unit cap",
+          "note": "It gathers and delivers nothing; its worth is that the side can field more while it lives."
+        },
+        {
+          "path": "roles",
+          "used": "logistics, buffer, transport",
+          "wanted": "scout",
+          "note": "The wiki and Blizzard's guides call it the usual early Zerg scout, but it is very slow, sees a medium distance and has no sensor trait, so scout's requires fail."
+        },
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "wanted": "a floating or gasbag flight type below t3",
+          "note": "The game's fliers hover, yet only weapons marked for Air reach them. This one also floats on gas like an airship, but it is a cheap opening unit, and the registry note asks for hovering flight."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "used": "(empty)",
+          "wanted": "raise-team-cap",
+          "note": "Staying alive raises the side's unit cap; when it dies the side may be unable to add units until it is replaced. No registered pattern covers it."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "used": "(empty)",
+          "wanted": "spread-favoured-ground",
+          "note": "Drips ground that favours its own side and blocks enemy building, for as long as it holds still. No registered pattern covers it."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/speed",
+          "rule": "mobility:rotor allowed.speed-bands very-slow",
+          "note": "A floating creature that hovers but barely moves; the registry note expects this break for the game's slow fliers."
+        }
+      ]
+    }
+  ]
+}

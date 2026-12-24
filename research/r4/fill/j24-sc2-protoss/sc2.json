@@ -1,0 +1,804 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.protoss.oracle",
+      "game": "sc2",
+      "introduced_in": "sc2-heart-of-the-swarm",
+      "faction": "protoss",
+      "name": "Oracle",
+      "flavour_affinity": ["allied"],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["scout", "raider"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Stargate",
+        "basis": "Built at the Stargate, which the registry puts at t2, with no further building asked for in versus."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 600,
+        "basis": "Its versus price in minerals and gas, weighted by the registry formula, is a little above the Siege Tank anchor and well inside the medium band. No patch note from 5.0.15 to 5.0.17 changes it."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 1.78,
+        "notes": "Flies over three quarters faster than the Marine and the Siege Tank, which share one pace. Among fliers only the Phoenix is quicker, by a little; the Mutalisk keeps level with it, and the Corruptor, the Liberator, the Raven, the airborne Viking and the Void Ray are all slower. It can stop and hold still like every flier in the game, so hovering flight. No versus research changes its speed."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "medium",
+        "notes": "A sleek one-pilot spacecraft without rotors; rotorcraft stands for a hovering VTOL airframe (see fit_notes). No size example covers it, so it is measured: the circle the game gives it is two Marine-widths across, the same as the Phoenix and a little smaller than the Siege Tank, so medium."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["regen-shield"],
+        "notes": "Step 2 decided: Armored but not Massive, and bigger than a soldier, which the sc2 registry note codes as medium (the Light tag went away in patch 4.8.0 and is left in co-op only). It has no stock armour. Over a third of its toughness is plasma shield, which refills after a short spell without damage; shield and health together come to slightly less than the health of a Siege Tank. Shield levels from the Forge and air armour levels from the Cybernetics Core are side-wide and left out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees slightly further than the Marine. It is a full-time detector in co-op only; in versus it shows hidden enemies through Revelation (abilities/1), and a planted Stasis Ward (abilities/2) watches the ground around it too."
+      },
+      "armament": [
+        {
+          "name": "Pulsar Beam",
+          "slot": "alternate",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "condition": "Only while the Pulsar Beam ability is switched on and energy is left to feed it; switched off, the Oracle has no weapon at all.",
+          "summary": "A close-range beam that strikes the ground in quick pulses, with a reach slightly under that of the Marine. Each pulse does about half as much again to Light targets, which makes it a killer of workers and light troops, and since late 2017 it counts as spell damage, so armour does not blunt it. It cannot be aimed at fliers. No versus weapon research improves it.",
+          "patterns": ["switch-weapon-mode"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One pilot in the fiction. An RTS flier has no player seats, so solo is our proposal: one player flies it and works every button. No passengers."
+      },
+      "abilities": [
+        {
+          "name": "Pulsar Beam",
+          "kind": "toggle",
+          "source": "innate",
+          "cooldown": "spam",
+          "summary": "Switches the only weapon on and off. Starting it costs an eighth of a full energy bar, and every second it stays on drains more, so it goes quiet once the bar is dry. The Oracle can fly and use its other two buttons in both states. The wait before it can be started again is only a few seconds; energy is the real limit.",
+          "patterns": ["switch-weapon-mode"]
+        },
+        {
+          "name": "Revelation",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "short",
+          "summary": "Tags every enemy unit and building in a circle that can be placed well over twice as far off as a Marine shoots. For about twice the length of its own recharge each tagged enemy gives sight to the Oracle's side wherever it goes, cloaked and burrowed ones included. It does no damage and costs a small slice of energy. The tracking-reveal variant of reveal-area.",
+          "patterns": ["reveal-area"]
+        },
+        {
+          "name": "Stasis Ward",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "short",
+          "summary": "Builds a small cloaked trap on the ground, about as far off as a Marine shoots, in a few seconds and for a quarter of a full energy bar. When an enemy comes near it goes off by itself, never on command, and locks the enemy units close by in stasis for a long moment: they cannot move or attack, and nobody can hurt or help them until it ends. A ward that nobody sets off fades after a while (patch 5.0.15 nearly halved that life). It sees its surroundings, and it is a frail building that a detector exposes. Zerg larvae and eggs are not affected. The stasis-trap variant of lock-in-stasis, laid like a mine.",
+          "patterns": ["lock-in-stasis", "lay-mines"]
+        }
+      ],
+      "resources": ["energy"],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No page read shows anything special when one is destroyed; the default for a crewed machine applies."
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "Outruns nearly everything that flies, so it can pick off a few workers, leave and turn up at another base before defenders arrive."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "While switched on, the beam melts Light targets very quickly, and armour gives them no help."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "One cheap cast shows what an army or a hidden ambush is doing and keeps showing it as the enemies move off."
+        },
+        {
+          "ref": "pattern:lock-in-stasis",
+          "why": "A ward left on a path works while the Oracle is elsewhere and takes a whole clump out of the fight without a shot."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "resource:energy",
+          "why": "Beam, tag and trap all eat from one bar, and the beam keeps eating while it is on; an Oracle that is out of energy can do nothing but fly."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "Its only weapon points at the ground, so it has no answer to anything that flies."
+        },
+        {
+          "ref": "range:medium",
+          "why": "The beam reaches less far than a Marine's rifle, so it has to hover close to its prey and inside the reach of most defenders."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "No stock armour, slightly less staying power than a Siege Tank, and an Armored tag that anti-armour fire hits harder."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "The beam cannot be turned on fliers, so by Blizzard's own account its raids end when one Viking or a small flock of Mutalisks turns up."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Base defences built in the middle of a worker line keep it from doing much harm there."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "Most ground units that can shoot upward outreach the beam: Blizzard watched raiding Oracles get away from Queens with almost no health left. Skilled flying makes it hard for them to catch, though."
+        },
+        {
+          "ref": "unit:sc2.protoss.high-templar",
+          "why": "Feedback burns away the energy that all three of its tools run on and hurts it in proportion. The link stands alone because no word-list term or pattern names energy burning yet."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "A detector shows a waiting ward, which is weak enough to be shot before anyone walks into it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:<=light",
+          "why": "The beam is built for unarmoured and lightly armoured ground units: workers at the minerals first, then small troops caught without cover from the air."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Revelation exposes cloaked enemies for the whole side; Blizzard names Banshees and Dark Templar, and the wiki the fast Banshee."
+        },
+        {
+          "ref": "pattern:burrow",
+          "why": "It also shows what is dug in, such as Lurkers and Widow Mines, so the army can shoot them or go round."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Creep tumours: Revelation finds the hidden ones, and Blizzard made them Light so that Oracles, among others, kill them faster."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Oracles are often flown with a third ship from the Stargate; a Void Ray burns the Armored targets on which the beam gets no bonus."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "A Phoenix is the other usual third ship, and it chases off the fliers that the Oracle cannot shoot."
+        },
+        {
+          "ref": "range:>=long",
+          "why": "Tagged enemies give away their own position, so a teammate whose gun reaches past its own sight, such as a Tempest, can keep firing at them."
+        }
+      ],
+      "memorable": "A quick raider whose beam drinks its energy for as long as it burns, and which leaves invisible time traps behind.",
+      "as_player": "You fly a fast, frail ship with one energy bar and three keys. Switch the beam on, sweep over soft targets, and switch it off before the bar is gone. Tag a group so your team sees it through the fog, or plant a hidden trap on a path you expect enemies to take. Leave as soon as something can shoot up at you.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Oracle",
+          "title": "Oracle, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus values; the ward life in the box is older than patch 5.0.15",
+          "note": "Read through the wiki's API. UnitBox: attributes, versus price, speed, sight, energy, shield, health, and the beam with its Ground mark, reach and bonus. Overview: one pilot, a support vessel. Game Unit and Versus prose: meant for scouting, harassment and hurting the economy; Revelation against Lurkers and quick Banshees. Versus boxes: Revelation, Pulsar Beam, Stasis Ward.",
+          "supports": [
+            "introduced_in",
+            "class",
+            "nature",
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities",
+            "resources",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "counters/1",
+            "counters/2",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Stasis_ward",
+          "title": "Stasis ward, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "At the values of 5.0.15",
+          "note": "UnitBox: a Light building with a small shield and little health, its sight and energy price. Game Effect and boxes: permanently cloaked, how long the stasis and the unsprung ward last, and that neither side can touch the frozen units.",
+          "supports": ["abilities/2", "sensors/notes", "strengths/3", "countered_by/4"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-gb/article/10063004/call-to-action-balance-testing-may-3",
+          "title": "Call to Action: Balance Testing, May 3, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "Heart of the Swarm test of 2013; its Oracle speed is the present one",
+          "note": "The designers explain why the Oracle gets faster. They count it among the units made for harassing, describe it threatening workers, looking at bases and following armies with Revelation, and say what stops it: defences among the workers, a Viking, a few Mutalisks. Used for its job and its matchups, never for a figure.",
+          "supports": [
+            "roles",
+            "strengths/0",
+            "strengths/2",
+            "weaknesses/1",
+            "countered_by/0",
+            "countered_by/1",
+            "countered_by/2",
+            "counters/0"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/23405326/balance-update-april-28-2020",
+          "title": "Balance Update - April 28, 2020, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "Test changes that patch 4.12 brought to the live game",
+          "note": "Revelation becomes cheaper with a longer recharge; the designers' comment links it to hunting creep tumours and to showing Dark Templar, Banshees and buried Widow Mines. Tumours turn from Armored to Light, a change the makers aim at Oracles among others.",
+          "supports": ["abilities/1", "roles/secondary", "strengths/2", "counters/1", "counters/2", "counters/3"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/23495671/balance-update-august-6-2020",
+          "title": "Balance Update - August 6, 2020, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "Preview of the August 2020 update",
+          "note": "Revelation gets its present length, so that armies can be tagged late in a game. The Void Ray comment says that Protoss players who open with a Stargate against Zerg often field a pair of Oracles and one more ship, a Phoenix or, as hoped, a Void Ray.",
+          "supports": ["abilities/1", "strengths/2", "combos/0", "combos/1"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia is not requested in this batch). Step 1 rests on the cited balance note of May 2013, written after release: it counts the Oracle among the harassing units, which names raider, and says it may scout bases, which names scout. Neither role has a target for the beam to have a bonus against, so the step goes on, and step 4 gives anti-infantry by the bonus against Light. If scouting bases is read as one use of the unit and not as a job the note gives it, step 1 names raider alone, which would then be primary. The unit has no primary weapon entry; its only weapon, the alternate one, was taken as the main weapon, as on the Widow Mine."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout and raider both come from step 1. The Stasis Ward would support disabler and area denial at step 2, but both places are taken."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The comparison with other fliers uses the versus speed lines on the wiki pages of the Phoenix (https://starcraft.fandom.com/wiki/Phoenix), Mutalisk (https://starcraft.fandom.com/wiki/Mutalisk_(StarCraft_II)), Corruptor (https://starcraft.fandom.com/wiki/Corruptor), Liberator (https://starcraft.fandom.com/wiki/Liberator), Raven (https://starcraft.fandom.com/wiki/Raven), Viking (https://starcraft.fandom.com/wiki/Viking) and Void Ray (https://starcraft.fandom.com/wiki/Void_ray), read for that line, not cited."
+        },
+        {
+          "path": "body/size",
+          "note": "The UnitBox fills the size field, not the collision field that other pages use, and it was read as the same circle: the figure equals the Phoenix's collision line. The circles of the Marine (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)) and the Siege Tank (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)) were read, not cited. A size example for attack craft would give large."
+        },
+        {
+          "path": "armour/notes",
+          "note": "That the Light tag gave way to Armored is from the patch 4.8.0 notes as the wiki copies them (https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_4.8.0), read, not cited."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The background text on the wiki (also at https://starcraft.fandom.com/wiki/Pulsar_beam, read, not cited) speaks of crystals that shape the energy into bolts, which would point to plasma and a projectile. Blizzard's 2019 balance update (https://news.blizzard.com/en-us/article/23159844), read, not cited, groups the Oracle with the Sentry and the Void Ray as a unit with a beam attack, so laser with a beam.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/patterns",
+          "note": "Linked here and on abilities/0 by the Paired entries rule, which gives this pattern to both halves when a button brings a weapon in without a mode. The summary of the pattern speaks of two weapons or fire modes, and here the other state is no weapon at all."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Proposal. No page says how the beam is mounted, so the default of the family is used."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "Patch 4.0 let armour reduce the beam; the balance update of 27 November 2017 (https://news.blizzard.com/en-us/article/21272911), read, not cited, made it spell damage again and lowered the bonus to the present one. No later note read reverses that, but the wiki does not say it. That it sits outside the weapon levels rests on the UnitBox, whose upgrade line is marked for co-op only."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The box gives the start price and the drain. That the beam stops when the bar is empty, and that the Oracle moves while it is on, is our reading; no page read states either."
+        },
+        {
+          "path": "abilities/1/summary",
+          "note": "The box and the August 2020 update agree on the length. No page about the present game says outright what happens to a tagged enemy that digs in or cloaks afterwards, so the summary says nothing on it. A test note of 2013 (https://news.blizzard.com/en-us/article/11297533), read, not cited, had it show again after coming out, but the preview of the next expansion later folded the old detection button into Revelation (https://news.blizzard.com/en-us/article/16654945, read, not cited), so that line may be out of date."
+        },
+        {
+          "path": "abilities/2/summary",
+          "note": "The box on the Oracle page still gives the old, longer life of an unsprung ward; the Stasis ward page and the 5.0.15 notes (https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes) agree on the shorter one. Larvae and eggs are spared since 4.0 (https://news.blizzard.com/en-us/article/21183638/starcraft-ii-4-0-patch-notes). Both read, not cited. The versus text does not say whether fliers set a ward off or are caught by one; the co-op box speaks of a ground unit as the trigger.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2/cooldown",
+          "note": "The figure sits exactly on the edge between two bands, so the higher one is used. Energy is the real limit."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "A Blizzard question-and-answer transcript of 2013 (https://news.blizzard.com/en-us/article/8983614/reddit-ama-full-transcript), read, not cited, sums it up the same way: it kills quickly but is held back by energy."
+        },
+        {
+          "path": "countered_by",
+          "note": "The first two entries are from the 2013 design note; the ships and defences it names still have their air weapons, but prices and health have changed since."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "The Queen case is from Blizzard's update of 19 May 2020 (https://news.blizzard.com/en-us/article/23429406/balance-update-may-19-2020), and the reach of her air attack from the UnitBox on her page (https://starcraft.fandom.com/wiki/Queen_(StarCraft_II)). Both read, not cited. The Oracles did escape in those games, so such units drive it off more than they kill it. The longer reach is our comparison and not a source naming it; the Archon is an exception, with a shorter reach than the beam (https://starcraft.fandom.com/wiki/Archon_(StarCraft_II), read, not cited)."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "Reasoned: the High Templar page (https://starcraft.fandom.com/wiki/High_templar_(StarCraft_II)) names energy users in general and not the Oracle; the effect is from the Feedback page (https://starcraft.fandom.com/wiki/Feedback). The Ghost's EMP (https://starcraft.fandom.com/wiki/EMP_Shot) would take its whole shield and half of a full bar in the same way. All read, not cited."
+        },
+        {
+          "path": "countered_by/4",
+          "note": "Reasoned from the permanent cloak and the small health on the Stasis ward page."
+        },
+        {
+          "path": "counters/0",
+          "note": "That the beam is meant for targets without armour is also how a Blizzard teaser on the Stargate units puts it (https://news.blizzard.com/en-us/article/17862499/death-from-above-protoss), read, not cited."
+        },
+        {
+          "path": "combos",
+          "note": "The first two pairings are named by the August 2020 update, which gives no reasons; those are ours, from the bonus and target marks on the Void Ray (https://starcraft.fandom.com/wiki/Void_ray) and Phoenix (https://starcraft.fandom.com/wiki/Phoenix) pages. The third is reasoned from the reach and sight lines on the Tempest page (https://starcraft.fandom.com/wiki/Tempest). All read, not cited."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a24",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "wanted": "a hovering flier that only anti-air weapons reach",
+          "note": "The fliers of this game hover, yet only weapons marked for Air reach them, unlike the low fliers this term describes. The game has one air layer."
+        },
+        {
+          "path": "body/plan",
+          "used": "rotorcraft",
+          "wanted": "a body plan for a small hovering spacecraft",
+          "note": "A smooth hull without rotors that floats and strafes is only loosely a helicopter or VTOL airframe, and fixed-wing is tied to jets."
+        },
+        {
+          "path": "armament/0/patterns",
+          "used": "switch-weapon-mode",
+          "wanted": "fuel-weapon-with-energy",
+          "note": "The weapon works only while switched on and drains the shared bar every second. The linked pattern covers the key that brings the weapon in and puts it away, and says nothing of the running cost."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "used": "switch-weapon-mode",
+          "wanted": "fuel-weapon-with-energy",
+          "note": "The toggle of the same pair. The choice it gives is when to stop paying, so that energy is left for the tag and the trap. The linked pattern does not cover that."
+        }
+      ]
+    },
+    {
+      "id": "sc2.protoss.mothership",
+      "game": "sc2",
+      "faction": "protoss",
+      "name": "Mothership",
+      "flavour_affinity": ["allied"],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["area-denial", "buffer"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Fleet Beacon",
+        "basis": "The Nexus, a basic building, warps it in, but only once a Fleet Beacon stands. The Fleet Beacon is a t3 gate in the registry, so it decides. Since patch 4.0 there is no Mothership Core to grow it from."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1600,
+        "basis": "Minerals plus three times gas from the versus price, which patch 5.0.14 raised again: about three times the Siege Tank anchor and far past the edge of the top band."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "slow",
+        "speed_raw": 0.71,
+        "notes": "Moves at about seven tenths of the pace of the Marine and the Siege Tank, which share one speed, just inside the slow band; patch 5.0.15 took a fifth of its speed away. Among fliers only the Overlord without its research is clearly slower; the Brood Lord keeps level with it, and the Carrier and the Battlecruiser are quicker. It hovers, can stop and hold still, and fires on the move. Mass Recall (abilities/1) brings others to it and never moves the ship itself, so no teleport trait."
+      },
+      "body": {
+        "plan": "disc",
+        "size": "huge",
+        "notes": "Three curved wings turn slowly round a bright core; the wiki gives it the same width as length and a third of that in height, which is the outline of a saucer. It carries the Massive attribute, and its circle in the game is over half as wide again as the Siege Tank's; by the registry note every Massive flier is huge."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["damage-reduction", "regen-shield"],
+        "notes": "Check A of the armour-class order decided: huge and t3 (its attributes alone, Armored, Mechanical and Massive, would give heavy at step 2). Its flat armour takes about a third off each hit of a stock Marine's rifle. Half of its toughness is plasma shield, which refills after a short spell without damage, and the two halves together are about four times the health of a Siege Tank. The Ghost's EMP can strip part of the shield. Shield levels from the Forge and air armour levels from the Cybernetics Core are side-wide and left out."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little over half as far again as the Marine, just past the edge of the long band and further than the other big warships. It is not a detector in versus."
+      },
+      "armament": [
+        {
+          "name": "Purifier Beams",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "summary": "Four beams that fire together, each at a target of its own, on the ground or in the air, so a lone enemy takes only a quarter of the full output. Each beam lands a short burst of small hits, which thick armour blunts. It reaches clearly further than the Marine's rifle, though inside the medium band, and fires while the ship moves. Air weapon research adds a little to every hit.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "In the fiction one pilot can fly it, though a full crew runs to thousands; that changes nothing here. No player seats in the source, and all four beams belong to one weapon on one attack order, so solo is our proposal. No passengers."
+      },
+      "abilities": [
+        {
+          "name": "Cloaking Field",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "long",
+          "summary": "Hides friendly units and buildings close to the ship, about as far round it as a Marine shoots, for somewhat under half of its long recharge. The Mothership never hides itself. Until patch 5.0.12 the field was always on. Firing does not break a cloak in this game, so covered units can fight unseen; detectors uncover them and splash still hurts them. The cloak-field variant of cloak.",
+          "patterns": ["cloak"]
+        },
+        {
+          "name": "Mass Recall",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "long",
+          "summary": "Marks a circle, about as wide each way as a Marine shoots, and after a couple of seconds every unit in it that belongs to the same player appears beside the Mothership. It gathers a scattered force, brings an army home to defend or lifts it out of a losing fight. It has the longest recharge of the three buttons, separate from the similar recall of the Nexus. The move-teammates variant of teleport.",
+          "patterns": ["teleport"]
+        },
+        {
+          "name": "Time Warp",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "long",
+          "summary": "Bends time in a circle placed a little less than twice as far off as a Marine shoots. It starts after a short delay and lasts several seconds. Enemy ground units, fliers and buildings inside move and attack clearly slower; nothing is damaged, and whoever leaves the circle is free again. The slow-field variant of leave-hazard-zone.",
+          "patterns": ["leave-hazard-zone"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No page read shows anything special when one is destroyed in multiplayer; the default for a crewed machine applies. Its owner may then build another."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "One press hides a whole army or a base, and the hidden units keep shooting; an enemy without detection cannot aim back."
+        },
+        {
+          "ref": "pattern:teleport",
+          "why": "Can fetch an army from a lost fight or from the far side of the map to where the ship is."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "Time Warp claims a patch of ground: Blizzard gave it the slower attacks to strengthen its zoning."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "One of the toughest things in the game, half of it a shield that comes back, with thick plating against small hits. As a Massive flier it has nothing to fear from Force Fields or Concussive Shells either."
+        },
+        {
+          "ref": "immune:mind-control",
+          "why": "The only heroic unit in versus: the Infestor's Neural Parasite cannot take it."
+        },
+        {
+          "ref": "immune:pull-target",
+          "why": "Since patch 5.0.14 the Viper's Abduct cannot drag it off, and being Massive it cannot be lifted by a Phoenix."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:cloak",
+          "why": "The field never covers the ship, so it hangs in plain sight above the army it hides, for a limited time and with a long wait after."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "Among the slowest fliers of the game: it can neither chase nor run, and Mass Recall does not move it."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "Weak firepower for the price: the four beams spread out, only one works on a lone target, and each small hit loses much to armour."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "A late and very dear investment, limited to one at a time, so losing it to focused fire hurts badly and leaves nothing to take its place."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Vikings strike from beyond its reach and slip away, and Corruptors carry extra damage against Massive fliers."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Void Rays get a bonus on Armored targets, a big one with their beam aligned, and burn it down."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "With a detector close by, the cloaked army under it can be aimed at again, and its best button is wasted."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "The Raven's Interference Matrix works on machines and psionic units and has no exception for heroic ones, so it can silence the beams and all three buttons for a while."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "Time Warp weakens a dug-in base defence without having to destroy it, so the army can break in."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "An Infestor that hopes to steal the biggest ship finds it immune."
+        },
+        {
+          "ref": "pattern:pull-target",
+          "why": "A Viper cannot fish it out of the fleet, which had been a usual answer to it before patch 5.0.14."
+        },
+        {
+          "ref": "armour-class:<=light",
+          "why": "Four beams pick four targets at once, and their small hits lose nothing on thinly armoured units, so a loose crowd of them wears down."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:aircraft",
+          "why": "A fleet of Void Rays and Carriers, sometimes with Phoenixes, takes one Mothership along to hide it; the fliers keep up with the ship and fire unseen."
+        },
+        {
+          "ref": "unit:sc2.protoss.carrier",
+          "why": "The Carrier is the heavy hitter of that fleet: it brings the heavy, far-reaching firepower that the Mothership lacks."
+        },
+        {
+          "ref": "cost:>=high",
+          "why": "An expensive army is worth a Mass Recall: it can push out further, because one press brings it back to defend or out of a trap."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Enemies slowed inside Time Warp are late to leave the spot where area fire lands."
+        }
+      ],
+      "memorable": "A one-of-a-kind saucer that hides everyone around it except itself, calls an army to its side and thickens time under the enemy.",
+      "as_player": "You are the one big ship your team can have. Fly slowly in the middle of the group and pick your moment for three long-recharge keys: hide everyone near you, pull teammates from elsewhere to your side, or drop a slowing circle on the enemy line. Four light beams help on the way. You are always the visible target, so keep fighters close.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Mothership",
+          "title": "Mothership, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Versus values at 5.0.15 to 5.0.17",
+          "note": "Read through the wiki's API. UnitBox: attributes, versus price, speed, sight, armour, shield, health, no energy, four beams with Ground and Air marks, one per player, Nexus with a Fleet Beacon. Vehicle box and Design: its measures, wings, crew. Versus section: a late support unit, fires on the move, what it suffers from, three units that counter it. Versus boxes: Cloaking Field, Mass Recall, Time Warp.",
+          "supports": [
+            "class",
+            "nature",
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "crew/notes",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "countered_by/1",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes",
+          "title": "StarCraft II 5.0.12 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.12",
+          "note": "Mothership lines: no more energy, all three abilities on recharge times, the Cloaking Field becomes a timed cast, a smaller recall circle and a weaker but quicker Time Warp.",
+          "supports": ["abilities", "weaknesses/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24162754/starcraft-ii-5-0-14-patch-notes",
+          "title": "StarCraft II 5.0.14 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.14",
+          "note": "Price and supply go back up, the attack is spread over four targets, and Abduct no longer works on it. The council adds that its larger model may make it easier to focus.",
+          "supports": ["cost_band", "armament/0", "strengths/5", "weaknesses/2", "weaknesses/3", "counters/2"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/22372713/starcraft-ii-balance-revamp-2018",
+          "title": "StarCraft II Balance Revamp 2018, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "Preview of patch 4.7.1",
+          "note": "Time Warp starts to slow attacks as well as movement. The designers' comment: this strengthens it as a zoning tool and works well against static defences.",
+          "supports": ["abilities/2", "roles/secondary", "strengths/2", "counters/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/4488312/game-guide-air-units",
+          "title": "Game Guide: Air Units, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era",
+          "note": "The makers' old strategy guide. Its Protoss air mix is Void Rays with Carriers, Phoenixes at times, a Mothership for its cloak and an Observer to detect. Used for that pairing only, never for a role or a figure.",
+          "supports": ["combos/0", "combos/1"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia is not requested in this batch), so step 1 gives nothing. The wiki calls it a support unit in its own words, and it neither heals nor resupplies anyone. It is armed, has no bonus and is slow, so step 5 gives assault, although it works from behind the front."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Both rest on buttons of every copy. Area denial is Time Warp, whose zoning Blizzard names. Buffer is the Cloaking Field, read as a timed aura that makes nearby friends harder to hit, as the hiding field of the Mobile Gap Generator was read in Red Alert 1; the description of the role lists damage, armour, speed and accuracy, not invisibility. Long sight would also support scout, one step later."
+        },
+        {
+          "path": "mobility/speed_raw",
+          "note": "The speed is from the UnitBox and from the 5.0.15 notes (https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes), read, not cited. The ratio lies just above the edge of the slow band."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The comparison uses the versus speed lines on the wiki pages of the Carrier (https://starcraft.fandom.com/wiki/Carrier_(StarCraft_II)) and the Battlecruiser (https://starcraft.fandom.com/wiki/Battlecruiser_(StarCraft_II)), the Overlord line in the 5.0.17 notes (https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes), and the Brood Lord figure of the 5.0.15 hotfix as the registry note reports it. The first three read, not cited."
+        },
+        {
+          "path": "body/plan",
+          "note": "Disc is judged from the measures in the vehicle box and the wings in the Design text; no page read uses the word saucer. The other candidate is rotorcraft, the term used on the Battlecruiser."
+        },
+        {
+          "path": "body/size",
+          "note": "Huge follows the registry note on Massive units, through the Massive page (https://starcraft.fandom.com/wiki/Massive), read, not cited. Measured by the circles alone, against the Siege Tank page (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)), read, not cited, it stays under twice the tank, which would give large."
+        },
+        {
+          "path": "armour/class",
+          "note": "Super-heavy follows only from the huge size through check A; if the size were large, the registry note gives heavy."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The equal halves of shield and health are in the UnitBox and in the 5.0.17 notes (https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes), which undid the split of the 5.0.16 hotfix. What the EMP does to shields is from the EMP Shot page (https://starcraft.fandom.com/wiki/EMP_Shot). Both read, not cited."
+        },
+        {
+          "path": "nature",
+          "note": "The UnitBox lists it as Psionic too. Blizzard's 5.0.15 notes (https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes), read, not cited, say a surplus Psionic tag was fixed, which can mean a doubled tag or one that should not be there. No code rests on it."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The ratio to the Marine lies just past the edge of the long band. The comparison with other warships uses the sight lines on the Carrier, Tempest (https://starcraft.fandom.com/wiki/Tempest) and Battlecruiser pages, read, not cited."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Laser from the name and from the wiki's words on controlled bursts of crystal energy (also at https://starcraft.fandom.com/wiki/Purifier_beam, read, not cited, whose count of bursts is older than 5.0.14). Prism was weighed, because several targets are hit at once, but these are separate beams and no page says that one splits."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No page says how the shots travel, so the default of the family is used."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Proposal. No page says how the beams are mounted; they pick targets on all sides while the ship moves, so free aim, which is also the family default."
+        },
+        {
+          "path": "abilities",
+          "note": "The Versus prose, which compares it with the old Arbiter, still says it can switch units off for a time. No button of the present unit does that: the vortex that did went with Heart of the Swarm, so only the three boxes are recorded."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "That firing does not break the cloak, and that splash still hurts, is from the Cloaking page (https://starcraft.fandom.com/wiki/Cloaking), read, not cited; it speaks of cloaked units in general. No page read says whether the field travels with the ship during its time or stays with those it first covered."
+        },
+        {
+          "path": "abilities/1/summary",
+          "note": "No page read gives a reach for the circle or says whether arriving units are helpless for a moment. The box on the Recall page (https://starcraft.fandom.com/wiki/Recall), read, not cited, shows the older, wider circle and an energy price; the Mothership page and the 5.0.12 notes agree on the present ones. The uses named are from a 2015 Blizzard comment on the same ability (https://news.blizzard.com/en-us/article/19085494), read, not cited, and from reasoning.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2/summary",
+          "note": "The box contradicts itself on how long the zone lasts: its text gives a shorter time than its duration line. Both are several seconds. The 5.0.15 hotfix notes (https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes), read, not cited, mention a repaired fault in the slow without a new value.",
+          "sources_disagree": true
+        },
+        {
+          "path": "strengths/4",
+          "note": "The Mothership as the only heroic versus unit, and its immunity to Neural Parasite and Abduct, are from the Heroic page (https://starcraft.fandom.com/wiki/Heroic); the box on the Infestor page (https://starcraft.fandom.com/wiki/Infestor) and Blizzard's note of October 2019 (https://news.blizzard.com/en-us/article/23190445) agree. All read, not cited."
+        },
+        {
+          "path": "strengths/3",
+          "note": "What Massive units shrug off is from the Massive page, read, not cited. Force Fields, Concussive Shells and the Phoenix's lift (strengths/5) are aimed at ground units in any case, so they matter little here."
+        },
+        {
+          "path": "countered_by",
+          "note": "The Versus section names Vikings, Corruptors and Void Rays; the reasons are from the Viking (https://starcraft.fandom.com/wiki/Viking), Corruptor (https://starcraft.fandom.com/wiki/Corruptor) and Void Ray (https://starcraft.fandom.com/wiki/Void_ray) pages. The detector entry is reasoned from the Detector page (https://starcraft.fandom.com/wiki/Detector), and the Interference Matrix entry from the box on the Raven page (https://starcraft.fandom.com/wiki/Raven), which does not name the Mothership. All read, not cited."
+        },
+        {
+          "path": "counters/3",
+          "note": "Reasoned from the four-target attack in the 5.0.14 notes and from armour that comes off every hit; no page read names such a matchup."
+        },
+        {
+          "path": "counters/2",
+          "note": "The 5.0.14 council comment says that Abduct no longer counters it."
+        },
+        {
+          "path": "combos",
+          "note": "The first two rest on the old guide, from a time when the field was always on; the cover now lasts only a while, and no newer page read says how usual such fleets still are. That the fliers keep up is from the speed lines, and the part on the firepower of the Carrier is ours. The entries on costly armies and on splash are reasoned; the comment of 2015 named at abilities/1/summary gives defence of several bases and bolder attacks as the point of a cheaper recall."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a24",
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:rotor allowed.speed-bands slow",
+          "note": "A giant ship that hovers but flies slower than the basic rifle infantry runs."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:disc allowed.sizes huge",
+          "note": "A saucer-shaped capital ship far bigger than the game's only tank."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "wanted": "a hovering flier that only anti-air weapons reach",
+          "note": "The fliers of this game hover, yet only weapons marked for Air reach them, unlike the low fliers this term describes. The game has one air layer."
+        },
+        {
+          "path": "body/plan",
+          "used": "disc",
+          "wanted": "a body plan for a hovering capital warship",
+          "note": "The outline is round and flat, but it is an open ring of three wings about a core and not a closed saucer."
+        },
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "a role for support casters whose weapon is a side matter",
+          "note": "The beams do real damage, so step 2 never looks at the three buttons, and step 5 makes a slow ship that works from behind the army a frontline brawler. Area denial or buffer would describe it better."
+        },
+        {
+          "path": "roles",
+          "used": "assault, area-denial, buffer",
+          "wanted": "disabler",
+          "note": "Time Warp slows enemies and their attacks, which disabler describes. Its requires read a slow only from a weapon trait or from a pattern filed under control, and leave-hazard-zone is filed under area first."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "used": "cloak",
+          "wanted": "a field that hides allies but never its carrier",
+          "note": "The cloak-field variant names a device or an anchored mode that cannot move while it runs. This one is a timed cast by a ship that can go on flying and stays visible itself."
+        }
+      ]
+    }
+  ]
+}

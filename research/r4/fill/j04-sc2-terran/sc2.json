@@ -1,0 +1,630 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.terran.widow-mine",
+      "game": "sc2",
+      "introduced_in": "sc2-heart-of-the-swarm",
+      "faction": "terran",
+      "name": "Widow Mine",
+      "flavour_affinity": [],
+      "class": "drone",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry", "area-denial"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Factory",
+        "basis": "Built at the Factory, the second production step on the game's tier map; the unit box asks for no Tech Lab or other building before it."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 150,
+        "basis": "Versus price, minerals plus three times gas: its gas is a third of its minerals, so weighted gas and minerals count the same, and the total is under a third of the Siege Tank anchor, well below the low threshold (half the anchor), so very low. No later patch note changes the price; the cheaper gas-free price on the wiki is for co-op."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "strafe",
+        "traits": ["burrow"],
+        "speed": "medium",
+        "speed_raw": 1.25,
+        "notes": "A four-legged robot (wiki) that walks about a quarter faster than the Marine, and the same margin over the Siege Tank, the game's standard tank, which keeps the Marine's pace. A small unit on legs, so it strafes. It digs in with its own button, not the Zerg Burrow research, and cannot move until it has dug out again."
+      },
+      "body": {
+        "plan": "spider-frame",
+        "size": "small",
+        "notes": "A small four-legged launcher that the wiki puts at a little under half the height of an armoured Terran soldier, with the missile maker in its body. It takes twice a Marine's room in a transport."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 2 of the armour-class steps decided: its attributes are Light and Mechanical, which the sc2 registry note codes as light. No armour points at all. The vehicle plating bought at the Armory adds some; bands use the stock unit."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives its sight, so the band is the medium proposal. No sensor trait: being hidden while dug in is the burrow ability, and it detects nothing."
+      },
+      "armament": [
+        {
+          "name": "Sentinel Missiles",
+          "slot": "alternate",
+          "family": "guided-missiles",
+          "damage": "explosive",
+          "mount": "auto-target",
+          "delivery": "lock-on",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air"],
+          "traits": ["splash", "friendly-fire", "shield-breaker", "anti-air"],
+          "condition": "Only while dug in (Activate Mine); walking, it has no weapon at all.",
+          "summary": "One heavy missile that the dug-in mine launches by itself at a unit that comes within the Marine's rifle reach, on the ground or in the air. It locks on first, shows a targeting line, and bursts over everything close to the target, friendly units included, though never the mine itself or other Widow Mines. It hits shields harder: a little over a quarter more on the target, over half more in the blast around it. It fires at units only, not buildings. Afterwards it needs a long reload, many times the pause between shots of any ordinary gun, during which it shows itself unless Drilling Claws is researched. Firing is automatic.",
+          "patterns": ["burrow", "lay-mines"],
+          "mode": "burrowed"
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "An automated device with an onboard AI (wiki). The lore says it is steered into place from afar, which does not make it a remote-operated unit: no operator stands on the field. One player is the mine."
+      },
+      "abilities": [
+        {
+          "name": "Activate Mine / Deactivate Mine",
+          "kind": "deploy",
+          "source": "innate",
+          "summary": "Digs the robot into the ground, which arms it, and digs it out again; it cannot move while buried, and it only fires from there. Burying and digging out take a few seconds. Buried, it is hidden from any enemy without detection; after it fires it can be seen until it has reloaded. Drilling Claws, researched at a Factory Tech Lab with an Armory standing, makes both changes far quicker and keeps it hidden during the reload (the wiki calls that half Concealment); at 5.0.17 an Armory alone no longer does that (5.0.13). An enemy gets an attack alert when a mine digs in within reach of its units. The autocast missile (armament/0) is what makes it the mine itself, the be-the-mine variant of lay-mines; the digging is its own burrow, not the Zerg research.",
+          "patterns": ["burrow", "lay-mines"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "burrowed",
+          "name": "Burrowed",
+          "via": "burrow",
+          "summary": "Dug in, it cannot move, is hidden from enemies without detection and gains its one weapon, the sentinel missile (armament/0), which fires by itself. It shows itself while reloading unless Drilling Claws is researched. It stays an infantry-sized ground target."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "An uncrewed machine that is simply gone in versus play. A blast on death exists only as a co-op commander upgrade."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Dug in and unseen, it needs no orders: the first enemy to stray within reach takes a heavy missile, which makes it a trap for ambushes and a guard for bases and flanks."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "The blast covers a whole cluster, so bunched low-health units such as Marines or Mutalisks can lose many at once."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "The same missile takes air units, so a buried mine also guards against fliers passing over."
+        },
+        {
+          "ref": "weapon-trait:shield-breaker",
+          "why": "It does extra damage to shields, so it hurts Protoss more than its base hit suggests."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:burrow",
+          "why": "Above ground it has no weapon, and it cannot move once dug in, so it is helpless if caught walking or digging."
+        },
+        {
+          "ref": "weapon:guided-missiles",
+          "why": "One missile, then a long reload in which it does nothing and, without Drilling Claws, can be seen and shot."
+        },
+        {
+          "ref": "weapon-trait:friendly-fire",
+          "why": "The splash hurts its own side too, so a target that walks into friendly ranks takes them with it."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "A light body with no armour points and about half the Siege Tank's health, so focused fire finishes it quickly once it is seen."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "sensor:detector",
+          "why": "A detector shows the buried mine, which cannot move away and can then be shot from beyond its rifle-length reach."
+        },
+        {
+          "ref": "range:>=long",
+          "why": "Once it is seen, or while it shows itself reloading, long-range guns kill it from outside its reach."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its splash wipes out clumped Marines and other low-health foot units."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "It fires upward too, and bunched light fliers such as Mutalisks suffer the blast together."
+        },
+        {
+          "ref": "unit:sc2.zerg.mutalisk",
+          "why": "Named by the wiki as a flock the splash punishes."
+        },
+        {
+          "ref": "role:logistics",
+          "why": "Dropped beside a mineral line, one missile catches the workers bunched there."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "The extra damage to shields bites into Protoss units."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:transport",
+          "why": "A transport can drop mines deep behind enemy lines, above all next to workers."
+        }
+      ],
+      "memorable": "A little robot that digs in and becomes a mine, spits one heavy splash missile at whatever strays close, then waits out a long reload, in plain sight unless upgraded.",
+      "as_player": "You are the mine. Walk to a chokepoint or a mineral line and dig in; your missile launches itself at the first enemy in reach and hurts everything around it, friends too. Then you wait out a long reload, visible unless your team has researched Drilling Claws, or dig out and move on before detectors and long guns find you.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Widow_mine",
+          "title": "Widow mine, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void; its ability boxes partly predate patch 5.0.13",
+          "note": "Unit box (versus lines) and the Versus section with its ability boxes, plus the overview for what the robot is.",
+          "supports": [
+            "faction",
+            "class",
+            "nature",
+            "roles/secondary",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament/0",
+            "abilities/0",
+            "modes/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "crew",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24078322/starcraft-ii-5-0-13-patch-notes",
+          "title": "StarCraft II 5.0.13 Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.13",
+          "note": "Widow Mine lines: hidden reloading now needs Drilling Claws, smaller blast, an attack alert when digging in near enemies, a clearer targeting line; the comment speaks of mine drops on mineral lines.",
+          "supports": ["abilities/0", "armament/0", "weaknesses/1", "counters/3", "combos"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24289266/starcraft-ii-5-0-16-hotfix-patch-notes",
+          "title": "StarCraft II 5.0.16 Hotfix Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.16 hotfix",
+          "note": "Speaks of the mine's lock-on time, which shows the missile locks on before it is launched; 5.0.17 set the delay back.",
+          "supports": ["armament/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes",
+          "title": "StarCraft II 5.0.15 Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.15",
+          "note": "Drilling Claws made the dig faster.",
+          "supports": ["abilities/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+          "title": "StarCraft II 5.0.17 Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.17",
+          "note": "The researched version: the launch delay after lock-on went back up; no other Widow Mine change.",
+          "supports": ["armament/0"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested), and no readable official line was found, so no label decides step 1. It is armed and reaches only rifle distance with no bonus against a target kind, so the steps end at step 5: medium speed gives assault. The wiki's own role field calls it area denial. Its overview also puts that label in quote marks with Blizzard's old unit page as the reference; if that page can be read and says so, step 1 would give area-denial instead."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No sight figure on the unit box or any page read; the medium band is a proposal."
+        },
+        {
+          "path": "armament/0/slot",
+          "note": "Coded alternate with the burrowed mode, as a weapon a button brings in, although the walking form has no weapon for it to replace."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Guided missiles, because a patch note speaks of its lock-on time; the unit is a mine, but what it fires is a missile launched after a lock, not a placed charge. No page read says that the missile steers in flight."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The wiki says the missile attacks units only and never buildings; it does not say whether the blast marks buildings beside the target, so structures are left out."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "The wiki's unit box and ability box disagree on the blast radius; the 5.0.13 patch note backs the smaller one.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The wiki's ability boxes say an Armory is what hides it while reloading (and one says burrowed cloak needs an Armory); its Versus prose and the 5.0.13 patch note say Drilling Claws. The patch note is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned: it is hidden only until detected or until it fires, it cannot move while dug in, and its reach is that of the Marine's rifle."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned from the 5.0.13 note's remark on Widow Mine drops. The note does not name the transport, so the Medivac, the Terran one, has no unit link."
+        },
+        {
+          "path": "body/size",
+          "note": "No page gives its footprint; read as about a soldier's, with twice a Marine's room in a transport, so small. The wiki's height comparison would also allow tiny."
+        },
+        {
+          "path": "mobility/base",
+          "note": "Many legs, from the wiki overview calling it a four-legged device; no movement page was read."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a04",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "area-denial",
+          "note": "The role steps send any armed unit of medium speed with no reach or bonus to assault; this unit is a mine that waits, which fits area denial (kept as a secondary role) far better than frontline assault."
+        }
+      ]
+    },
+    {
+      "id": "sc2.terran.siege-tank",
+      "game": "sc2",
+      "faction": "terran",
+      "name": "Siege Tank",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-armour", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Factory",
+        "basis": "Built at the Factory, the second production step on the tier map; it also needs a Tech Lab add-on, which the map does not count as a step."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 525,
+        "basis": "The game's price anchor itself. Price is minerals plus three times gas; this tank's gas, so weighted, is the larger share, about seven tenths of the total. The medium band runs from nine tenths of the anchor up to a little under one and a half times it, so the anchor sits in medium."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["deploy-anchor"],
+        "speed": "medium",
+        "speed_raw": 1.0,
+        "notes": "Tracked (the wiki's general page), keeping the same pace as the Marine; it is the game's only battle tank and the yardstick for other vehicles. It cannot move at all while in Siege Mode."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A tracked hull with a turret that carries both guns; in Siege Mode, legs fold out from the sides to brace it and the turret gun becomes the long shock cannon."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 2 decided: the sc2 registry note makes the cost anchor heavy (step 3 gives the same). Its Armored attribute lets anti-armour weapons hit it harder. One point of armour; vehicle plating from the Armory adds more."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than the Marine, but not as far as its siege gun reaches."
+      },
+      "armament": [
+        {
+          "name": "90 mm Twin Cannon",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "The light gun of Tank Mode: a pair of cannons that fire at ground targets on the move, a little under one and a half times the Marine's reach. It does about two thirds more damage to Armored targets. It cannot shoot at air units. Silent in Siege Mode."
+        },
+        {
+          "name": "180 mm Shock Cannon",
+          "slot": "alternate",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "slow-turret",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "min-range", "friendly-fire"],
+          "condition": "Only in Siege Mode, when it replaces the twin cannons.",
+          "summary": "The locked-down artillery gun. It reaches about two and a half times as far as the Marine's rifle, further than the tank itself sees, so another unit has to spot for the far targets. Each shell hurts everything near the impact, hardest at the centre, friendly units included. It hits Armored targets much harder, fires far more slowly than the twin cannons, and cannot hit anything close to the tank or anything in the air. Several sieged tanks do not waste shells on a target one shot would already kill.",
+          "patterns": ["deploy-siege-mode"],
+          "mode": "siege"
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "Lore gives the Crucio at least one operator, and the older tank a crew of up to three; neither is a player seat. Both guns share the turret and never fire together, so one player drives and shoots."
+      },
+      "abilities": [
+        {
+          "name": "Siege Mode / Tank Mode",
+          "kind": "deploy",
+          "source": "innate",
+          "summary": "Switches between driving with the twin cannons and standing braced with the shock cannon (armament/1). The tank cannot move while sieged, and both changes take a few seconds, during which it is exposed. In Legacy of the Void no research is needed for it. At 5.0.17 the Viper cannot target a Siege Tank with Abduct, so a sieged tank is not pulled out of its line. The siege-gun variant of deploy-siege-mode.",
+          "patterns": ["deploy-siege-mode"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "siege",
+          "name": "Siege Mode",
+          "via": "deploy-siege-mode",
+          "summary": "Braced on outriggers and unable to move, it replaces the twin cannons with the shock cannon (armament/1): a far longer reach with a dead zone up close, splash that hurts friends too, and a slower rate of fire. Armour and sight stay the same."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "A crewed vehicle that is simply gone in versus play."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Sieged, it shells targets beyond its own sight, so with a spotter it hits an attack long before the enemy can answer."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Each shell tears into a whole group, so bunched light troops such as Marines, Hydralisks and Banelings melt on the way in."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Both guns do extra damage to Armored targets, so armoured ground units and buildings suffer."
+        },
+        {
+          "ref": "immune:pull-target",
+          "why": "At 5.0.17 the Viper's Abduct can no longer drag it out of its siege line. The Phoenix's Graviton Beam, the game's other pull, can still lift it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Sieged, it cannot fire on anything close, so melee units that reach it take it apart."
+        },
+        {
+          "ref": "mobility-trait:deploy-anchor",
+          "why": "It cannot move while sieged and needs a few seconds to change, and it loses its long gun whenever it drives."
+        },
+        {
+          "ref": "weapon-trait:friendly-fire",
+          "why": "Its shells hurt allies, so a fight close to the line makes the tanks hit their own screen."
+        },
+        {
+          "ref": "sight:medium",
+          "why": "It sees less far than the siege gun reaches, so without a spotter much of that reach is wasted."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Neither gun reaches the air, so fliers can attack it freely."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "Fast groups of melee units rush inside its dead zone, hit from several sides or catch it driving."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Units whose guns hit Armored targets harder, the Immortal above all and the Marauder, fare well against it in a straight fight."
+        },
+        {
+          "ref": "unit:sc2.protoss.immortal",
+          "why": "The wiki names the Immortal among the units the Siege Tank is weak against."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "A strike on a spot, such as the Ravager's bile, lands on a sieged tank that cannot step aside."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Sieged shells wipe out clumped Marines, Hydralisks and Banelings far beyond their reach."
+        },
+        {
+          "ref": "armour-class:>=medium",
+          "why": "Its extra damage against Armored targets punishes Roaches, Stalkers and Ultralisks."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The artillery gun cracks clustered fortifications from far off."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "A spotter out in front lets the sieged gun use its whole reach."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Marines and Marauders screen the tanks and keep enemies out of the dead zone."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Anti-air cover shields the line from fliers; Vikings also give the tanks sight."
+        },
+        {
+          "ref": "unit:sc2.terran.viking",
+          "why": "Named by the wiki as a partner that guards siege lines from the air and spots for them."
+        }
+      ],
+      "memorable": "A tank that stops, braces its legs and turns into artillery that shells whole groups from beyond its own sight, but cannot defend itself up close.",
+      "as_player": "You drive a tracked tank and fire its twin cannons at ground targets. Press the siege key to brace: you stop moving, gain a huge-reach shock cannon with splash that needs a teammate's eyes for far targets, and lose the ground close to you. Keep a screen in front and stay ready to pack up.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)",
+          "title": "Siege tank (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void versus lines",
+          "note": "Unit box (versus lines), the game unit, strategy and combined-arms text, and the Siege Tech box; co-op and campaign values ignored.",
+          "supports": [
+            "faction",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "modes/0",
+            "strengths/0",
+            "strengths/1",
+            "strengths/2",
+            "weaknesses",
+            "countered_by/0",
+            "countered_by/1",
+            "countered_by/3",
+            "counters/0",
+            "combos/0",
+            "combos/1"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Siege_tank",
+          "title": "Siege tank (series page), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Used for the Crucio facts: tracked drive, outriggers that fold out in siege mode and the lore crew.",
+          "supports": ["nature", "mobility/base", "body", "crew", "modes/0"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Shock_cannon",
+          "title": "Shock cannon, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The siege gun's own page: a long-range artillery cannon that needs the tank locked down and hurts clustered fortifications.",
+          "supports": ["armament/1", "counters/2"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5740272/game-guide-terran-unit-combos",
+          "title": "Game guide: Terran unit combos, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era (2012)",
+          "note": "Used only for matchups that still hold: the tanks' extra damage to armoured units, their use behind infantry, and counters by fast melee packs, flanks and catching them while driving.",
+          "supports": ["strengths/2", "countered_by/1", "combos/1"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+          "title": "StarCraft II 5.0.17 Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.17",
+          "note": "Viper section: it bars Abduct from Siege Tanks.",
+          "supports": ["abilities/0", "strengths/3"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested); the siege coding rule decides it from the siege-mode gun."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Cannon as a tank's main gun; it fires quickly, about as often as a rifle, which could read as an autocannon. The wiki's series page calls the twin guns plasma cannons, but its reference for that is a fan site's report of an art panel, not the game's own description, so cannon stays."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No page read says how the shells travel, so the family's default projectile is used."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "Artillery: the wiki calls it an artillery cannon and its reach passes the tank's sight, though the shot is aimed at a target rather than onto open ground."
+        },
+        {
+          "path": "armament/1/delivery",
+          "note": "Lobbed follows from artillery and spotting; no page read describes an arc."
+        },
+        {
+          "path": "armament/1/damage",
+          "note": "The shell has a bonus against Armored, which would give armour-piercing, but artillery does not allow it, so the family's explosive is kept."
+        },
+        {
+          "path": "strengths/3",
+          "note": "Patch notes: 5.0.15 barred Abduct on sieged tanks, 5.0.16 allowed it again, and 5.0.17 bars it for Siege Tanks without naming a mode; read as covering at least sieged tanks. The immunity is to Abduct alone: pull-target also holds the Phoenix's Graviton Beam. The Phoenix page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Phoenix) gives no exception for tanks, and the sc2 registry note spares only Massive units, which the tank is not."
+        },
+        {
+          "path": "countered_by",
+          "note": "Immortal and Marauder damage rests on their StarCraft Wiki pages (https://starcraft.fandom.com/wiki/Immortal and https://starcraft.fandom.com/wiki/Marauder: extra damage against armoured), and the bile on the Ravager page (https://starcraft.fandom.com/wiki/Ravager), which calls Ravagers effective against Siege Tanks."
+        },
+        {
+          "path": "counters",
+          "note": "Clumped infantry also rests on the Marine, Hydralisk and Baneling pages of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II), https://starcraft.fandom.com/wiki/Hydralisk_(StarCraft_II), https://starcraft.fandom.com/wiki/Baneling); armoured targets on its Roach and Stalker pages (https://starcraft.fandom.com/wiki/Roach, https://starcraft.fandom.com/wiki/Stalker), which warn of its bonus damage, and Ultralisks on the Ultralisk page (https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II))."
+        },
+        {
+          "path": "combos",
+          "note": "The Viking pairing and sight for sieged tanks rest on the Viking page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Viking)."
+        },
+        {
+          "path": "mobility/base",
+          "note": "Tracks come from the series page of the wiki, not its StarCraft II unit page."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "How long the change takes is shown only as an unlabelled figure in the versus Siege Tech box and in co-op lines; the summary just says a few seconds."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a04",
+      "fit_notes": [
+        {
+          "path": "armament/1/damage",
+          "used": "explosive",
+          "wanted": "armour-piercing",
+          "note": "The siege shell hurts an area and also does extra damage to Armored targets; artillery does not allow armour-piercing."
+        }
+      ]
+    }
+  ]
+}

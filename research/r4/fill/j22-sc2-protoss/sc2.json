@@ -1,0 +1,545 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.protoss.colossus",
+      "game": "sc2",
+      "faction": "protoss",
+      "name": "Colossus",
+      "flavour_affinity": ["allied"],
+      "class": "walker",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["assault"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Robotics Bay",
+        "basis": "Built at the Robotics Facility, and only once a Robotics Bay stands, which is the third tech step."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 900,
+        "basis": "With gas counted three times it costs well above the Siege Tank, inside the high band and short of the very high one."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": ["climb"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Four long legs. It keeps the pace of a Marine, the speed reference, and of a Siege Tank, the standard tank. It goes up or down one cliff level on foot, with no button and no partner, and anything taller stops it. Friendly units smaller than itself do not block its path, though other Colossi and obstacles do. Pivot is the default for many legs, and nothing read shows it cannot turn on the spot."
+      },
+      "body": {
+        "plan": "spider-frame",
+        "size": "huge",
+        "notes": "A very tall machine carried on four thin legs, with a thermal lance on each side. It is Massive and takes up a whole transport by itself, twice the room of a Siege Tank."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["regen-shield"],
+        "notes": "Armored, Mechanical and Massive. Those attributes give heavy at step 2, and check A of the armour-class order raises it to super-heavy, as it is huge and t3. Shields over its health come back quickly after a short spell without damage, as for all Protoss. Its flat armour is only the smallest value, too little for the damage-reduction model. Armour and shield levels from the Forge are side-wide and left off."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than a Marine, the sight reference. Its height also shows it the ground on top of a cliff from below, with no flier or spotter."
+      },
+      "armament": [
+        {
+          "name": "Thermal Lances",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "Twin beams that turn to follow their target, cut a short line crosswise to the aim and hit every ground enemy on it at the same instant, once per lance, harder against Light units. The drawn sweep takes a moment but is only for show. The line runs about a quarter of a Marine's rifle reach to each side of the target, and enemies right beside the legs can still be hit. It fires somewhat further than that rifle, and never at the air. The Extended Thermal Lance research at the Robotics Bay lengthens the reach into the long band. Patch 5.0.17 moved part of the damage from the base hit into the bonus against Light units."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A robot with nobody aboard, so solo is our proposal. The two lances fire together as one weapon, so there is no work for a second gunner."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Each sweep rakes a whole row of enemies at once, harder on Light ones, so packed soldiers melt."
+        },
+        {
+          "ref": "mobility-trait:climb",
+          "why": "It strides up and down a cliff by itself, so it can take high ground to fire from, or cross where others must go round."
+        },
+        {
+          "ref": "immune:build-cover",
+          "why": "Being Massive, it breaks a Force Field just by walking into it, so a sealed ramp does not hold it."
+        },
+        {
+          "ref": "immune:pull-target",
+          "why": "The Phoenix's Graviton Beam cannot lift it. The Viper's Abduct, another pull, still drags it."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "A big Massive machine under a recharging shield, and the Marauder's slowing shells do not slow it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "size:huge",
+          "why": "It stands so tall that weapons made for aircraft can hit it too, on top of everything that shoots at the ground."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "The lances only reach the ground, so nothing in the sky has to fear it."
+        },
+        {
+          "ref": "cost:high",
+          "why": "The wiki calls it weak for the price and in need of ground and air cover."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Anti-air fighters such as Vikings, Phoenixes and Corruptors shoot its tall body while it cannot answer, and anti-air defences reach it as well."
+        },
+        {
+          "ref": "armour-class:>=heavy",
+          "why": "Thors and Ultralisks have the health and armour to take the sweeps and hit back, and neither is Light."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Its frame is armoured, so an anti-armour unit such as the Immortal hits it much harder than it would a soft target."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Its beams cannot reach the sky, so a flier that attacks ground units meets no fire from it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Marines, Zealots, Zerglings and Hydralisks standing close together are caught several at a time by each sweep."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:assault",
+          "why": "Front-line ground troops stop whatever tries to reach it, which a unit this dear needs."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Friendly fliers keep enemy anti-air craft away from its tall body."
+        }
+      ],
+      "memorable": "A towering four-legged robot that strides over cliffs and rakes a line of fire through packed infantry, so tall that anti-air guns can shoot it.",
+      "as_player": "You drive a towering walker: swing the lances round behind your cursor, click to sweep twin beams in a line across the enemy, and walk straight up or down a cliff to find a better spot. Stay behind your front line and watch the sky, because anything that shoots at aircraft can shoot you.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Colossus",
+          "title": "Colossus, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ],
+          "version": "Legacy of the Void versus values, checked against the 5.0.15 to 5.0.17 patch notes"
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+          "title": "StarCraft II 5.0.17 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "supports": ["armament/0"],
+          "version": "Patch 5.0.17"
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Thermal_lance",
+          "title": "Thermal lance, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["armament/0"],
+          "version": "Legacy of the Void versus values, checked against the 5.0.15 to 5.0.17 patch notes"
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Ground",
+          "title": "Ground, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["strengths/2", "strengths/3"],
+          "note": "Says that neither of these two abilities touches Massive ground units."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Immortal",
+          "title": "Immortal, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["countered_by/2"],
+          "version": "Legacy of the Void versus values, checked against the 5.0.15 to 5.0.17 patch notes"
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Anti-infantry by step 4, from the bonus against Light on the versus weapon line. Blizzard's design note of 2017 (https://news.blizzard.com/en-us/starcraft2/20975163, read, not cited) points the same way: it wants the Colossus to be good against light armour, which is none of our role labels. The in-game description could not be read (Liquipedia not requested), so step 1 gives nothing."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Assault rests on armour and medium reach alone (secondary step 4), although the wiki describes a unit that needs others in front of it. The wiki also calls it a siege unit, which is its own wording and fails siege's coding rule."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "Hitscan, because the wiki, quoting a developer post from before release, says the whole line is damaged at once and the sweep is only a picture. The laser family's default would be beam."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Coded laser, a beam that lands at once. The story text on the wiki calls the beams plasma."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "A turret, because the StarCraft Wiki's copy of the 4.7.0 notes (https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_4.7.0, read, not cited) lets the lances track a target by themselves. How far they turn is not said, so they count as a full turret. The Colossus page still ties the line to the way the unit faces, on the word of a post from before release."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "No page read says whether the sweep hurts friendly units, so friendly-fire is left off."
+        },
+        {
+          "path": "body/size",
+          "note": "Huge, as a giant mech by the size list and by the batch reading for a Massive unit that fills a transport. The footprint in its unit box is hardly wider than a Siege Tank's, which alone would give large. The tank's footprint and transport room are from the StarCraft Wiki page Siege tank (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II))."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The wiki names Thors, Immortals and Ultralisks as units it is weak against. That Thors and Ultralisks are Massive, so heavy or more by our armour steps, rests on the StarCraft Wiki page Massive (https://starcraft.fandom.com/wiki/Massive)."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "The link to anti-armour is our reading of why the Immortal wins: its bonus against Armored units."
+        },
+        {
+          "path": "strengths/3",
+          "note": "That the Viper's Abduct still takes it rests on the StarCraft Wiki page Viper (https://starcraft.fandom.com/wiki/Viper), whose box spares only Heroic units."
+        },
+        {
+          "path": "strengths/4",
+          "note": "That the Marauder's slow skips Massive units rests on the StarCraft Wiki page Concussive Shells (https://starcraft.fandom.com/wiki/Concussive_Shells)."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a22",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "legs-multi",
+          "wanted": "a ground unit that anti-air weapons can also hit",
+          "note": "Its height lets weapons that only reach the air hit it, while ground weapons hit it too. No mobility or target type says both."
+        },
+        {
+          "path": "sensors/traits",
+          "used": "none",
+          "wanted": "sees up onto higher ground",
+          "note": "Unlike other ground units it sees the top of a cliff from below, which no sensor trait covers."
+        },
+        {
+          "path": "armament/0/traits",
+          "used": "splash",
+          "wanted": "a line swept across the front",
+          "note": "The damage falls on a line at right angles to the aim, not on a circle around the hit and not through one target into the next."
+        }
+      ]
+    },
+    {
+      "id": "sc2.protoss.disruptor",
+      "game": "sc2",
+      "introduced_in": "sc2-legacy-of-the-void",
+      "faction": "protoss",
+      "name": "Disruptor",
+      "flavour_affinity": ["allied"],
+      "class": "hover",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry"
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Robotics Bay",
+        "basis": "Built at the Robotics Facility, and only once a Robotics Bay stands, which is the third tech step."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 600,
+        "basis": "With gas counted three times it costs a little more than the Siege Tank, inside the medium band."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Floats above the ground and counts as a ground unit. It keeps the pace of a Marine, the speed reference, and of a Siege Tank, the standard tank. Drift is the hover default, and no page read says how it turns or stops."
+      },
+      "body": {
+        "plan": "disc",
+        "size": "medium",
+        "notes": "A machine that floats above the ground and carries no gun. Its footprint is under twice a Marine's, though it needs as much transport room as a Siege Tank."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["regen-shield"],
+        "notes": "Armored and Mechanical, not Massive, and bigger than infantry, so medium by step 2 of the armour-class order. Shields over its health come back quickly after a short spell without damage, as for all Protoss. Its flat armour is only the smallest value. Armour and shield levels from the Forge are side-wide and left off."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as a Marine, the sight reference."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "An artificial intelligence runs it, with nobody aboard, so solo is our proposal."
+      },
+      "abilities": [
+        {
+          "name": "Purification Nova",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "Releases a ball of energy toward a chosen point, which the player steers for a couple of seconds before it bursts. Ground units in a small circle, its radius under a third of a Marine's rifle reach, take heavy damage, twice as much against shields, friends as well as enemies. It cannot touch aircraft. Just after being set down from a transport it is not ready for a moment. This is the Disruptor's only attack at 5.0.17.",
+          "patterns": [],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "One well-steered burst can wipe out a packed group of soldiers or a line of workers."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "body:disc",
+          "why": "The floating body carries no gun: between novas it cannot hurt anything, and it never reaches the air."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Its burst is made for clumps: sturdy units live through it, quick ones get clear, and a badly steered ball kills friends."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:>=heavy",
+          "why": "Big units with deep health, such as Thors and Ultralisks, live through a burst and keep coming."
+        },
+        {
+          "ref": "unit:sc2.protoss.immortal",
+          "why": "An Immortal has the health to take a burst and go on fighting."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "The burst only reaches the ground and it has no gun, so fliers can hunt it without risk."
+        },
+        {
+          "ref": "mobility-trait:teleport",
+          "why": "Stalkers that Blink can jump clear of the ball before it bursts."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Quick units can run out from under the ball in the time it takes to burst."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers who stand close together are wiped out by a single burst."
+        },
+        {
+          "ref": "role:logistics",
+          "why": "A line of workers is packed tight, one of its best targets."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "The burst does twice as much to shields, so shielded Protoss units lose theirs fast."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:transport",
+          "why": "A Warp Prism can fly it to an unguarded spot and set it down, and its nova is ready a moment later."
+        }
+      ],
+      "memorable": "A floating robot with no gun, only a ball of energy that you steer into a crowd and watch burst.",
+      "as_player": "You float about with no gun: press Q to release an energy ball, steer it with the mouse for a couple of seconds, and it bursts on everything in its circle, your own team included. Then stay back among friends until it is ready again.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Disruptor",
+          "title": "Disruptor, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos/0"
+          ],
+          "version": "Legacy of the Void versus values, checked against the 5.0.15 to 5.0.17 patch notes"
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes",
+          "title": "StarCraft II 5.0.15 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "supports": ["abilities/0/cooldown"],
+          "version": "Patch 5.0.15"
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+          "title": "StarCraft II 5.0.17 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "supports": ["armament"],
+          "version": "Patch 5.0.17"
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes",
+          "title": "StarCraft II 5.0.12 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "supports": ["body/size"],
+          "version": "Patch 5.0.12"
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24162754/starcraft-ii-5-0-14-patch-notes",
+          "title": "StarCraft II 5.0.14 Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "supports": ["abilities/0"],
+          "version": "Patch 5.0.14"
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Anti-infantry by step 6, the closest fit for a button that wipes out clumped soldiers and workers. The in-game description could not be read (Liquipedia not requested), so step 1 gives nothing."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The wiki's ability box gives a shorter wait, which would band as short. Blizzard's 5.0.15 notes cut an older, longer wait to a value that is still in the medium band, and no later note read changes it, so medium.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The ability box speaks only of nearby enemies, while the text of the same page says friendly units are hurt too. The second is coded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament",
+          "note": "Unarmed at 5.0.17. The gun in the unit box belongs to Co-op only. The page still speaks of the harmless phantom attack added in 5.0.16, which the 5.0.17 notes take out again.",
+          "sources_disagree": true
+        },
+        {
+          "path": "body/plan",
+          "note": "The pages read say only that it floats; that its body is round is not from a read page."
+        },
+        {
+          "path": "body/size",
+          "note": "Medium from the radius given in the 5.0.12 notes, less than twice a Marine's and smaller than a Siege Tank's. By transport room alone, the same as a Siege Tank, it would be large. The other two footprints are from the StarCraft Wiki pages Marine (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)) and Siege tank (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II))."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "The wiki names Immortals, Thors and Ultralisks as doing well against it. That Thors and Ultralisks are Massive, so heavy or more by our armour steps, rests on the StarCraft Wiki page Massive (https://starcraft.fandom.com/wiki/Massive)."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "The wiki speaks of highly mobile units such as Stalkers. That their mobility is the Blink teleport rests on the StarCraft Wiki page Stalker (https://starcraft.fandom.com/wiki/Stalker)."
+        },
+        {
+          "path": "countered_by/4",
+          "note": "The same remark about mobile units, read as speed for those without a jump."
+        },
+        {
+          "path": "counters/2",
+          "note": "Reasoned from the extra damage to shields in the ability box and the 5.0.14 notes, and from the shields every Protoss unit has. No page read names Protoss units as its prey."
+        },
+        {
+          "path": "combos/0",
+          "note": "Reasoned: the ability box speaks of the wait after a drop from a transport, and Blizzard's 5.0.13 notes (https://news.blizzard.com/en-us/article/24078322/starcraft-ii-5-0-13-patch-notes) speak of Disruptors dropped by a Warp Prism."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a22",
+      "fit_notes": [
+        {
+          "path": "class",
+          "used": "hover",
+          "wanted": "a floating robot bigger than a drone",
+          "note": "A guess. It floats without wheels, tracks or legs and is too big for a drone. Hover lets it skim the ground and be hit like a vehicle, though nothing shows it as a craft that rides over water."
+        },
+        {
+          "path": "body/plan",
+          "used": "disc",
+          "wanted": "a floating sphere",
+          "note": "None of the hovercraft body plans is a round body with no gun."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "used": "none",
+          "wanted": "steer-delayed-blast",
+          "note": "A ball the player releases and steers for a moment, which then bursts on friend and foe. fire-power-shot is a single aimed shot, often with a wind-up, and bombard-area strikes a fixed marked spot."
+        },
+        {
+          "path": "roles",
+          "used": "anti-infantry",
+          "wanted": "siege",
+          "note": "The wiki presents it as heavy artillery, but siege needs a lobbed, dropped or long-reaching weapon, and it has no weapon at all."
+        }
+      ]
+    }
+  ]
+}

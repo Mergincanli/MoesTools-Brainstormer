@@ -1,0 +1,282 @@
+{
+  "label": "j09-sc2-zerg",
+  "game": "sc2",
+  "file_written": "data/units/sc2.json",
+  "units": ["sc2.zerg.zergling", "sc2.zerg.baneling"],
+  "validator_result": "OK (no errors). One ATYPICAL line, recorded in the Zergling's atypical list: roles 'raider' requires one of [speed:>=fast] (rule 'roles:raider requires speed:>=fast'). Unit links to sc2.protoss.zealot, sc2.terran.hellion, sc2.zerg.hydralisk, sc2.zerg.overlord and sc2.zerg.roach are in the usual not-yet-researched warning.",
+  "copy_check_result": "Exit 0 for all six cited URLs (Zergling, Baneling, Burrow, Attributes wiki pages; 5.0.12 and 5.0.15 patch notes), all from cache. One six-word run in a Baneling reason was found and reworded first.",
+  "hesitations": [
+    {
+      "unit": "sc2.zerg.zergling",
+      "path": "roles/primary",
+      "chosen": "assault",
+      "alternatives": ["raider"],
+      "reason": "Step 1 has no readable line. Stock speed is in the medium band, so step 5 gives assault although the unit is known as a harasser. The rule is clear; the in-game description could not be read."
+    },
+    {
+      "unit": "sc2.zerg.zergling",
+      "path": "roles/secondary",
+      "chosen": "raider (in atypical)",
+      "alternatives": ["empty", "raider plus scout"],
+      "reason": "roles.secondary step 5 lets an upgrade give a role and meet its requires; here the part is a speed research (Metabolic Boost), a number-only research that is not an ability, weapon or option. The rule does not say whether that counts. Scout left off: only the wiki calls it a scout, and speed alone needs official text."
+    },
+    {
+      "unit": "sc2.zerg.zergling",
+      "path": "body/size",
+      "chosen": "small",
+      "alternatives": ["tiny"],
+      "reason": "No footprint given; it takes one infantry transport slot, which the sizes rule reads as small."
+    },
+    {
+      "unit": "sc2.zerg.zergling",
+      "path": "body/plan",
+      "chosen": "beast",
+      "alternatives": ["none"],
+      "reason": "Clear for a creature. Mobility is foot because class infantry allows only foot or jetpack, though it runs on four or more legs (legs-multi is for walkers and drones)."
+    },
+    {
+      "unit": "sc2.zerg.zergling",
+      "path": "armament/0/mount",
+      "chosen": "free-aim",
+      "alternatives": ["body-aim"],
+      "reason": "Aim tie-break step 4 (carried by a creature, small body). body-aim would suit claws at the front of a runner."
+    },
+    {
+      "unit": "sc2.zerg.zergling",
+      "path": "abilities/0/cooldown",
+      "chosen": "left out",
+      "alternatives": ["per-life"],
+      "reason": "The morph uses up the Zergling for good, close to an action that uses up the unit; the source gives no cooldown and it only takes time to finish."
+    },
+    {
+      "unit": "sc2.zerg.zergling",
+      "path": "strengths/1",
+      "chosen": "speed:medium",
+      "alternatives": ["mobility:foot", "leave out"],
+      "reason": "The strength is being quick, but stock speed reads medium; the reason leans on the upgrade."
+    },
+    {
+      "unit": "sc2.zerg.zergling",
+      "path": "countered_by/3",
+      "chosen": "standalone unit:sc2.protoss.zealot",
+      "alternatives": ["armour-model:regen-shield", "weapon:blades", "leave out"],
+      "reason": "Rule 3: no word-list link holds for what makes the Zealot win without also covering units the Zergling beats."
+    },
+    {
+      "unit": "sc2.zerg.zergling",
+      "path": "counters/1",
+      "chosen": "standalone unit:sc2.zerg.hydralisk",
+      "alternatives": ["range:medium", "leave out"],
+      "reason": "The wiki names it as a target; no word-list link holds for the reason. It is a same-race mirror matchup. Weakest entry of the unit."
+    },
+    {
+      "unit": "sc2.zerg.zergling",
+      "path": "countered_by",
+      "chosen": "weapon-trait:splash first, Hellion and Baneling as unit links",
+      "alternatives": ["weapon:flamethrower as its own entry"],
+      "reason": "Matchups rules 1 and 3; the flame attacks are covered by splash."
+    },
+    {
+      "unit": "sc2.zerg.zergling",
+      "path": "confidence",
+      "chosen": "medium",
+      "alternatives": ["high"],
+      "reason": "One established wiki; patch notes do not count toward high."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "roles/primary",
+      "chosen": "anti-infantry",
+      "alternatives": ["siege", "assault"],
+      "reason": "Step 4: the game gives extra damage against Light. The larger building bonus names no role target."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "roles/secondary",
+      "chosen": "area-denial (through the Burrow research, step 5)",
+      "alternatives": ["empty with a fit_note", "area-denial not claimed because lay-mines not linked"],
+      "reason": "The role needs an Area pattern, which only the lay-mines link supplies (see abilities/2/patterns). No role covers the anti-building job: siege requires reach."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "armour/class",
+      "chosen": "unarmoured",
+      "alternatives": ["light"],
+      "reason": "Neither Light nor Armored, so the sc2 note sends it to step 4; the soldier rule makes a creature unarmoured unless its game data gives tougher armour than the basic soldier. Whether having no Light attribute (no anti-light bonus taken) counts as tougher armour is not said."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "body/size",
+      "chosen": "small",
+      "alternatives": ["medium"],
+      "reason": "Takes two transport slots, like the Marauder; no footprint given."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "armament/0/family",
+      "chosen": "explosives",
+      "alternatives": ["chemical", "blades"],
+      "reason": "The hit is an acid burst, but chemical is for hazards that linger and this one does not; explosives covers suicide bombs."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "armament/0/damage",
+      "chosen": "explosive",
+      "alternatives": ["toxic"],
+      "reason": "Step 5 default. Acid might suggest toxic, but the family does not allow toxic and no damage category is given."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "armament/0/range",
+      "chosen": "melee",
+      "alternatives": ["short"],
+      "reason": "The attack triggers at a touching reach, the burst spreads much further around the point."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "armament/0/mount",
+      "chosen": "radial",
+      "alternatives": ["free-aim"],
+      "reason": "Aim tie-break step 1 (hits all round at once) taken over step 4 (built into a small body)."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "armament",
+      "chosen": "one entry, with the Attack Buildings line in its summary",
+      "alternatives": ["a second entry for Attack Buildings (alternate with the toggle, both linking switch-weapon-mode)"],
+      "reason": "The UnitBox lists it as a second gun line. Weapon entry rules 1 and 2 merge it (same family, seat and attack), and nothing is silenced while the switch is on."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "armament/0/patterns",
+      "chosen": "self-destruct",
+      "alternatives": ["none"],
+      "reason": "The attack itself is the self-destruct, and so is the Explode button."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "abilities/0",
+      "chosen": "Explode as its own active ability, per-life",
+      "alternatives": ["fold into the weapon"],
+      "reason": "A separate button (also works burrowed), so it gets an entry under abilities."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "abilities/1",
+      "chosen": "toggle with no pattern, kept as its own entry",
+      "alternatives": ["part of the weapon (autocast-style switch, no entry)", "switch-weapon-mode"],
+      "reason": "The registry note says switching an autocast on or off is part of that ability. This is a button of its own with its own box, and it changes what the weapon picks by itself, so it was kept; the task also asks for it."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "abilities/2/kind",
+      "chosen": "deploy",
+      "alternatives": ["toggle"],
+      "reason": "Same reading as the Widow Mine: dug in it cannot move and is a stronger trap."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "abilities/2/patterns",
+      "chosen": "burrow, self-destruct, lay-mines, upgrade-in-field",
+      "alternatives": ["without lay-mines"],
+      "reason": "The task brief names burrow and self-destruct only. lay-mines has a be-the-mine variant (linked by the Widow Mine) that the buried Baneling with automatic unburrow also passes: a hidden thing that waits for contact, answered by detection, and fliers never touch it. Dropping it also drops area-denial (needs an Area pattern) to a fit_note."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "modes",
+      "chosen": "burrowed mode via burrow",
+      "alternatives": ["no mode"],
+      "reason": "Same as the Widow Mine: the unit cannot move in it. It is only from a research."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "on_death/outcomes",
+      "chosen": "death-blast alone",
+      "alternatives": ["death-blast plus respawn"],
+      "reason": "The source shows the blast; the default is never added."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "countered_by/2",
+      "chosen": "armour-class:>=medium",
+      "alternatives": ["role:anti-armour", "unit:sc2.protoss.stalker and unit:sc2.zerg.roach"],
+      "reason": "The wiki names Thors, Stalkers and Roaches; the Roach is probably not medium in our classes, so it is left out of this reason."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "countered_by",
+      "chosen": "six entries",
+      "alternatives": ["drop the aircraft entry"],
+      "reason": "Rule 7 allows a sixth when it adds a reason; the aircraft one is the rule 5 lack. Psionic Storm linked as pattern:leave-hazard-zone (its ranged-storm variant), which should match whatever the High Templar entry links. Force Field left out: no Sentry entry yet to show which pattern it links."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "weaknesses/2",
+      "chosen": "speed:medium",
+      "alternatives": ["leave out"],
+      "reason": "The weakness compares with what it chases and with fire on the approach; stock speed reads medium."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "roles",
+      "used": "anti-infantry, area-denial",
+      "wanted": "a job for breaking buildings at close range",
+      "note": "Buildings take its largest hit and the wiki calls it strong against weak buildings, but siege needs long reach or lobbed or dropped fire. Not added as a fit_note in the file."
+    },
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "abilities/1/patterns",
+      "used": "none",
+      "wanted": "allow-building-targets",
+      "note": "A targeting switch (fit_note in the file)."
+    },
+    {
+      "unit": "sc2.zerg.zergling",
+      "path": "mobility/base",
+      "used": "foot",
+      "wanted": "a many-legged infantry creature",
+      "note": "Infantry allows only foot or jetpack; the code is valid, the fit is loose. No fit_note added."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "Secondary role from a speed-only research",
+      "note": "roles.secondary step 5 names upgrades, but it is unclear whether a research that only raises speed (which elsewhere only goes in notes and never changes bands) can give raider or scout and meet the speed requirement. Should read alike for every unit with a speed research (Zealot Charge, Roach, Hydralisk and so on)."
+    },
+    {
+      "topic": "Armour class of a unit neither Light nor Armored",
+      "note": "The sc2 note sends it to step 4, whose class descriptions name no such creature; the soldier rule decides, but not whether lacking the Light attribute is tougher armour (Baneling, Queen, Ravager)."
+    },
+    {
+      "topic": "Targeting switches as abilities",
+      "note": "The registry note treats autocast on or off as part of an ability; it does not say whether a switch that widens what the basic attack picks (Enable Attack Building) is an entry."
+    },
+    {
+      "topic": "lay-mines for a unit that is itself the mine once",
+      "note": "The pattern summary speaks of planting mines from a stock; the be-the-mine variant covers a reusable unit. A single-use buried bomb sits between it and self-destruct buried-trap. Should be settled with the Widow Mine and any other burrowing bomb."
+    }
+  ],
+  "new_mechanics": [
+    {
+      "unit": "sc2.zerg.baneling",
+      "path": "abilities/1",
+      "proposed_id": "allow-building-targets",
+      "summary": "A switch that lets the unit pick buildings as targets for its one attack on its own, so a group can be left to break structures or kept from wasting itself on them. Counterplay is what stops the attack itself; while the switch is off, a building is hit only on a direct order or a manual blast.",
+      "pages": ["https://starcraft.fandom.com/wiki/Baneling"]
+    }
+  ],
+  "pages_read_not_cited": [
+    "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes (searched for both unit names: no hits)",
+    "https://news.blizzard.com/en-us/article/24291949/starcraft-ii-5-0-16b-hotfix-patch-notes (no hits)",
+    "https://news.blizzard.com/en-us/article/24289266/starcraft-ii-5-0-16-hotfix-patch-notes (no hits)",
+    "https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes (one Baneling audio-cue bug fix)",
+    "https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes (a Centrifugal Hooks tooltip fix)",
+    "https://news.blizzard.com/en-us/article/24078322/starcraft-ii-5-0-13-patch-notes (a Baneling ramp damage bug fix)",
+    "https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes (quicker Zergling unburrow)",
+    "https://news.blizzard.com/en-us/article/5740264/game-guide-zerg-basics (morph list only; no unit tips on this page)"
+  ],
+  "source_problems": "The Baneling page prose is partly Wings of Liberty era (its designed-to-counter list and several matchup claims rest on 2007 to 2010 forum posts); its strong and weak sentences are the wiki's own words, not the in-game help. Its UnitBox gives the building damage as a second gun line called Attack Buildings, and it is not stated whether a killed Baneling's burst equals the attack. The Zergling page strong and weak list is wiki prose too. The in-game descriptions could not be read (Liquipedia not requested).",
+  "tool_problems": []
+}

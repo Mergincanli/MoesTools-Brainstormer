@@ -154,9 +154,10 @@ function domains(ix: Index, parts: DraftParts, spice: number, mode: Mode): Map<s
     if (list === 'handling' || list === 'nature') continue // worked out from the other parts below
     let ids: string[]
     if (list === 'availability') {
-      // Availability has its own fixed weights and gates (rules.json counts.availability, question AV).
+      // Availability has its own fixed weights and gates (rules.json counts.availability, question AV). What an input
+      // or a lock needs may be above the spice gate (G5); the tier gate always holds.
       ids = Object.entries(counts.availability)
-        .filter(([, a]) => a.weight > 0 && spice >= (a.min_spice ?? 1) && tierAtLeast(ix, parts.tier ?? '', a.min_tier))
+        .filter(([, a]) => a.weight > 0 && (mode === 'forced' || spice >= (a.min_spice ?? 1)) && tierAtLeast(ix, parts.tier ?? '', a.min_tier))
         .map(([id]) => id)
         .filter(id => termProblem(ix, parts, list, id) === undefined)
     } else if (list === 'sight-bands') {

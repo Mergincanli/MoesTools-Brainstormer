@@ -67,7 +67,10 @@ describe('the units the workshop builds', () => {
     assert.ok(units.length > 80, `only ${units.length} of 90`)
     for (const { card, build, parts } of units) {
       const own = build.parts.filter(p => p.kind === 'gun' || p.kind === 'fitting')
-      assert.equal(own.length, parts, card.seed)
+      // An unarmed unit has no place beside the main gun, so it holds seven parts at most (docs/workshop-rules.md).
+      const places = placesOf(shop, card).filter(at => at !== 'action' && at !== 'twist').length
+      assert.ok(places >= (card.parts.armament.primary ? 8 : 7), `${card.seed}: ${places} places`)
+      assert.equal(own.length, Math.min(parts, places), card.seed)
       assert.equal(new Set(build.parts.map(p => p.at)).size, build.parts.length, `${card.seed}: two parts on one place`)
       assert.equal(new Set(build.parts.map(p => p.id)).size, build.parts.length, `${card.seed}: one part twice`)
       for (const p of own) assert.ok([...fittings, ...guns].find(x => x.id === p.id).classes.includes(card.parts.class), `${card.seed}: ${p.id}`)

@@ -1,0 +1,573 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.terran.medivac",
+      "game": "sc2",
+      "faction": "terran",
+      "name": "Medivac",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "support",
+        "secondary": ["transport"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Starport",
+        "basis": "Built at the Starport with nothing further: no add-on and no research is needed, and the Starport is a second-step building in the tier map."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 400,
+        "basis": "Minerals plus three times gas comes to about three quarters of the Siege Tank price, which falls in the low band."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": ["boost"],
+        "speed": "medium",
+        "speed_raw": 1.11,
+        "notes": "A VTOL dropship on rotatable engines. At base speed it is a little faster than the Siege Tank and the Marine, and somewhat slower than the Banshee, Viking, Raven and Liberator. Ignite Afterburners raises its speed by more than half for a few seconds. Handling is the hovering-flight default."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A VTOL transport airframe with a medical bay and a loading ramp. Large, as a transport aircraft."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["flat-pool"],
+        "notes": "Step 2 of the armour-class order decided: it carries the Armored and Mechanical attributes and is far bigger than a soldier, so medium. It has a single point of armour, too little to count as damage reduction, and Armory plating adds to it. Weapons with a bonus against Armored hit it harder. No health comes back by itself."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than the Marine. It is not a detector."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 8,
+          "kind": "passenger-cargo"
+        },
+        "notes": "Eight cargo slots shared by ground units, each rider filling slots by size: the Marine takes 1, the Marauder 2, the Siege Tank 4 and the Thor all 8. No page shows riders firing out, so they are cargo. The lore gives it one or two pilots; as an RTS unit it has no player seats, so solo is our proposal."
+      },
+      "abilities": [
+        {
+          "name": "Heal",
+          "kind": "active",
+          "source": "innate",
+          "patterns": ["repair-allies"],
+          "summary": "Mends one nearby friendly biological unit, spending energy for the health it gives back, and can be left on autocast. Machines (except the Hellbat, which counts as biological too) and the riders it is carrying get nothing from it. A patient takes healing from one Medivac at a time. The Caduceus Reactor research at the Fusion Core makes energy refill twice as fast."
+        },
+        {
+          "name": "Ignite Afterburners",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "short",
+          "patterns": ["dash"],
+          "summary": "A burst of speed and acceleration that lasts a few seconds, used to slip in for a drop or to get out again."
+        },
+        {
+          "name": "Passenger seats",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": ["carry-passengers"],
+          "summary": "Carries ground units in eight slots, soldiers and vehicles alike, with a Thor hanging underneath and filling it alone. Loading is near instant, while riders leave one at a time with a short gap between them. Patch 5.0.16 added a button that loaded nearby units, and the 5.0.16b hotfix took it out again."
+        }
+      ],
+      "resources": ["energy"],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Keeps soldiers alive far from base for as long as its energy lasts, so an infantry push can go on fighting."
+        },
+        {
+          "ref": "passengers:8",
+          "why": "Eight slots take a whole team of soldiers, or a Thor by itself, to where the fight is."
+        },
+        {
+          "ref": "mobility:rotor",
+          "why": "Flies over cliffs, walls and ground armies, so it can set riders down behind the lines."
+        },
+        {
+          "ref": "mobility-trait:boost",
+          "why": "Its afterburners give a sudden burst to finish a drop run or to break away from pursuit."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "class:aircraft",
+          "why": "It has no weapon at all, so whatever can shoot fliers can attack it without any reply."
+        },
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "Riders step out one after another, and while it drops them it does not move away from fire on its own."
+        },
+        {
+          "ref": "resource:energy",
+          "why": "Healing stops once the bar is empty, and anything that drains energy switches its medicine off."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "The healing does nothing for purely mechanical units, nor for riders still inside, so a mechanical force gets only a taxi from it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Anti-air shoots down the unarmed carrier with its riders aboard, most easily while it unloads."
+        },
+        {
+          "ref": "unit:sc2.protoss.high-templar",
+          "why": "Feedback empties its energy bar, which stops the healing, and a full bar costs it about two thirds of its health; no word-list or pattern link covers an attack that punishes stored energy."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "delivery:projectile",
+          "why": "Its pickup is quick enough to lift a soldier out from under a shot already in flight, such as a Stalker volley."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Marines and Marauders are the standard partners: it ferries them, then heals them through the fight."
+        },
+        {
+          "ref": "unit:sc2.terran.marine",
+          "why": "Marines with combat shields live through a heavy hit and are then quickly healed back to full."
+        },
+        {
+          "ref": "class:walker",
+          "why": "It can sling a Thor underneath and put that slow heavy gun platform where it is needed."
+        }
+      ],
+      "memorable": "An unarmed flying field hospital that drops soldiers behind the lines and then keeps them alive there.",
+      "as_player": "You fly the lifeline: ferry up to eight slots of teammates, drop them where the enemy is thin, then hover behind them and pick who to heal. You never shoot, so your afterburner and the ground between you and anti-air are your only defence.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Medivac_dropship",
+          "title": "Medivac dropship, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Unit box for the versus figures; the Versus boxes for Healing, Ignite Afterburners and Caduceus Reactor; the Game Unit text for loading, unloading, the Thor and matchups.",
+          "supports": [
+            "nature",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "crew",
+            "abilities",
+            "resources",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24291949/starcraft-ii-5-0-16b-hotfix-patch-notes",
+          "title": "StarCraft II 5.0.16b Hotfix Patch Notes, Blizzard Entertainment",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.16b",
+          "note": "Reverts the Load Nearby transport command.",
+          "supports": ["abilities/2"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5740263/game-guide-terran-basics",
+          "title": "Game Guide: Terran Basics, Blizzard Entertainment",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era",
+          "note": "Healing of biological units on energy, and the carrying capacity by rider size up to the Thor.",
+          "supports": ["abilities/0", "crew/passengers", "combos/0"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5740272/game-guide-terran-unit-combos",
+          "title": "Game Guide: Terran Unit Combos, Blizzard Entertainment",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era",
+          "note": "Names Marines, Marauders and Medivacs as the most common combination.",
+          "supports": ["combos/0"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/High_templar_(StarCraft_II)",
+          "title": "High templar (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Says Feedback kills most units that run on energy, which no longer holds since patch 4.7.1 halved its damage.",
+          "supports": ["countered_by/1"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested), so step 1 gives nothing; the wiki role line is wiki wording. Step 2 takes Heal, its main button (loading is a universal key), so support, with transport second. Reading transport as its main action would swap the two."
+        },
+        {
+          "path": "crew/passengers",
+          "note": "Slot sizes come from the unit boxes of the Marine, Marauder, Siege tank and Thor pages on the StarCraft Wiki (uncited here)."
+        },
+        {
+          "path": "abilities/0",
+          "note": "That the Hellbat can be healed comes from the Hellbat page of the StarCraft Wiki (uncited here), which gives it both the Biological and the Mechanical attribute."
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "The wiki ability box gives the cooldown without saying on which game speed; it is taken as the versus (Faster) figure."
+        },
+        {
+          "path": "weaknesses",
+          "note": "The entries on having no weapon, on energy and on healing only the living are reasoned from the unit box and the ability boxes. Energy drains as a threat also come from the High templar and Ghost pages of the StarCraft Wiki."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned: no page read names what beats the Medivac. Anti-air follows from an unarmed flier that holds its riders; Feedback follows from its energy bar, and the High templar page speaks of most energy users without naming the Medivac."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The High templar page has Feedback kill most energy users outright. Blizzard's 4.7.1 patch notes and the Feedback page of the StarCraft Wiki (both uncited here) set its damage at half of the energy drained, so even a full bar does not kill a healthy Medivac. The patch notes are followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "counters/0",
+          "note": "The dodge against Stalker shots comes from a 2009 pre-release battle report that the wiki cites."
+        },
+        {
+          "path": "abilities/2",
+          "note": "That 5.0.16 added the Load Nearby command comes from the Blizzard 5.0.16 patch notes (uncited here)."
+        },
+        {
+          "path": "combos/2",
+          "note": "The pairing comes from the Thor page of the StarCraft Wiki (uncited here), which describes raids with a Thor carried by a Medivac."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a07",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "wanted": "a hovering flier that only anti-air weapons reach",
+          "note": "The fliers of this game hover yet only weapons marked for Air reach them, so hovering flight overstates what ground guns can do to it."
+        },
+        {
+          "path": "countered_by/1",
+          "used": "unit:sc2.protoss.high-templar",
+          "wanted": "a pattern for draining a target's stored energy and hurting it by what was drained",
+          "note": "No pattern covers an attack that punishes stored energy, so the counter can only be named by the unit that carries it."
+        }
+      ]
+    },
+    {
+      "id": "sc2.terran.banshee",
+      "game": "sc2",
+      "faction": "terran",
+      "name": "Banshee",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["raider"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Starport",
+        "basis": "Built at the Starport with a Tech Lab attached. The Starport is a second-step building in the tier map and the add-on is not a further step."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 450,
+        "basis": "Minerals plus three times gas comes to a little under the Siege Tank price, just short of the medium line, so low."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.22,
+        "notes": "A VTOL gunship. At base speed it is somewhat faster than the Siege Tank and the Medivac, about level with a flying Viking, and slower than the Raven, Liberator and Phoenix. The Hyperflight Rotors research at the Starport Tech Lab makes it much faster, well over half again as fast as the tank. It banks in turns, which does not change the hovering-flight default."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A tactical strike VTOL with twin turbofans and a tail rotor. Large, as an attack aircraft."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 2 of the armour-class order decided: it carries the Light and Mechanical attributes. It has no armour until Armory plating is bought, and no health comes back by itself. Weapons with a bonus against Light hit it harder."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees slightly further than the Marine. It is not a detector."
+      },
+      "armament": [
+        {
+          "name": "Backlash Rockets",
+          "slot": "primary",
+          "family": "rockets",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Fires rockets in pairs from the air, with no bonus against any kind of target. They hurt soldiers, vehicles and buildings and cannot touch anything that flies. Armory ship weapon levels add damage."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The lore puts a pilot in a pressurised cockpit; as an RTS unit it has no player seats, so solo is our proposal."
+      },
+      "abilities": [
+        {
+          "name": "Cloaking Field",
+          "kind": "toggle",
+          "source": "upgrade",
+          "patterns": ["cloak", "upgrade-in-field"],
+          "summary": "Researched at the Starport Tech Lab, then switched on and off by key. Turning it on costs a slice of energy and keeping it on drains the bar faster than it refills, until it drops out. Firing does not break it, so the Banshee keeps attacking unseen. A detector nearby exposes it, and splash damage can still hit it."
+        }
+      ],
+      "resources": ["energy"],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "hits:structure",
+          "why": "Tears down buildings quickly, to the point of pushing through anti-air defences."
+        },
+        {
+          "ref": "hits:ground-vehicle",
+          "why": "A serious threat to thick-skinned ground targets, whether a Colossus, a Siege Tank or an Ultralisk."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Once researched it can attack while invisible, so an enemy without detection cannot answer."
+        },
+        {
+          "ref": "mobility:rotor",
+          "why": "Flies over difficult ground to strike where ground troops cannot go, and melee attackers cannot reach it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:rockets",
+          "why": "The rockets only go downward at ground targets, so it has no reply to any aircraft."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "A thin, unarmoured airframe that does not survive much anti-air fire."
+        },
+        {
+          "ref": "resource:energy",
+          "why": "The cloak runs out with the bar, and a full bar invites energy-punishing attacks."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Dedicated air hunters (Void Ray, Phoenix, Mutalisk, Corruptor) attack it while it cannot shoot back."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Ground anti-air such as Marines, Thors, Cyclones, Hydralisks and Stalkers with Blink brings it down."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Ravens, Observers and Overseers, or Missile Turrets, Spore Crawlers, Photon Cannons and Scanner Sweep, strip the advantage of its cloak; the Oracle Revelation does the same for a time."
+        },
+        {
+          "ref": "unit:sc2.protoss.high-templar",
+          "why": "Feedback empties its energy bar, so it cannot cloak, and a full bar costs it well over half of its health; Psionic Storm hurts it, hidden or not. No word-list or pattern link covers an attack that punishes stored energy."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Heavy armoured ground units such as Siege Tanks, Ultralisks and Colossi go down to its rockets."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It quickly levels buildings, the mark of a base raider."
+        },
+        {
+          "ref": "range:melee",
+          "why": "Melee fighters such as Dark Templar and Ultralisks cannot reach it in the air."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Built as air support for front-line soldiers: it breaks ground targets while infantry such as Marines shoot the fliers it cannot."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "An escort that owns the sky, such as Vikings, covers its one blind spot."
+        }
+      ],
+      "memorable": "A ground-only gunship that can vanish, keep firing, and take a base apart while the enemy looks for a detector.",
+      "as_player": "You pick off vehicles, workers and buildings from the air, cloaking to strike and leaving before your energy runs dry. You cannot fight anything that flies, so watch for detectors and fighters and keep a teammate who can cover the sky.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/AH/G-24_Banshee",
+          "title": "AH/G-24 Banshee, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Unit box for the versus figures; the Versus boxes for Hyperflight Rotors and Cloaking Field; the Game Unit text for matchups (which it takes from a 2009 developer podcast and fan interview).",
+          "supports": [
+            "nature",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "crew",
+            "abilities",
+            "resources",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Backlash_rocket",
+          "title": "Backlash rocket, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The weapon page: an air-to-ground rocket with a high-explosive warhead said to get through heavy plating, and poor guidance.",
+          "supports": ["armament/0"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/High_templar_(StarCraft_II)",
+          "title": "High templar (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Lists Banshees among the energy users Feedback kills, which no longer holds since patch 4.7.1 halved its damage.",
+          "supports": ["weaknesses/2", "countered_by/3"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Dark_templar_(StarCraft_II)",
+          "title": "Dark templar (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Recommends Banshees among the counters to Dark Templar.",
+          "supports": ["counters/2"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5740272/game-guide-terran-unit-combos",
+          "title": "Game Guide: Terran Unit Combos, Blizzard Entertainment",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era",
+          "note": "One sample army pairs the Banshee with Marines, Marauders and Medivacs.",
+          "supports": ["combos/0"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested). Without it: the weapon has no bonus and hits all ground kinds, and the stock speed is only medium, so step 5 gives assault, although the unit plays as a raider. The merge pass should revisit this once the description line can be read."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Raider meets its speed requirement only through the Hyperflight Rotors research. Scout was not taken for the cloak: the unit is used for damage, not for finding enemies."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The wiki calls the munition a kind of missile and speaks of poor guidance in lore, but says nowhere that it steers to its target, so rockets."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "The weapon page says the warhead is made to get through heavy plating and also that it is high explosive. It gives no bonus against armoured targets and no anti-tank label, so the family default is kept; armour-piercing is the alternative."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "No page read says how the launchers are mounted, so the rockets family default."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The unit box gives a range only on a line marked for a co-op commander. That figure and the family default both give medium."
+        },
+        {
+          "path": "counters",
+          "note": "The wiki matchup paragraph rests on 2009 pre-release material. The melee entry is reasoned from a ground-only melee attack and the pages recommending Banshees against Dark Templar; the Ultralisk page of the StarCraft Wiki (uncited) also lists Banshees as a threat to it."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Reasoned from the game-wide cloaking and detection rules on the Cloaking field and Detector pages; the Oracle page of the StarCraft Wiki (uncited) names Revelation against fast Banshees."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "The High templar page has Feedback kill a Banshee with a full bar at once. Blizzard's 4.7.1 patch notes and the Feedback page of the StarCraft Wiki (both uncited here) set its damage at half of the energy drained, so even a full bar leaves a healthy Banshee alive. The patch notes are followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned from its lack of an anti-air weapon; the wiki says Banshees can work with Vikings, citing a campaign mission."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a07",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "wanted": "a hovering flier that only anti-air weapons reach",
+          "note": "The fliers of this game hover yet only weapons marked for Air reach them, so hovering flight overstates what ground guns can do to it."
+        },
+        {
+          "path": "countered_by/3",
+          "used": "unit:sc2.protoss.high-templar",
+          "wanted": "a pattern for draining a target's stored energy and hurting it by what was drained",
+          "note": "No pattern covers an attack that punishes stored energy, so the counter can only be named by the unit that carries it."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/secondary/0",
+          "rule": "roles:raider requires speed:>=fast",
+          "note": "The stock Banshee is medium speed; the Hyperflight Rotors research makes it fast enough, which is how the secondary role enters at step 5."
+        }
+      ]
+    }
+  ]
+}

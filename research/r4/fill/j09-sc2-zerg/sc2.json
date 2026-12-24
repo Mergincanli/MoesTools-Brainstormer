@@ -1,0 +1,579 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.zerg.zergling",
+      "game": "sc2",
+      "faction": "zerg",
+      "name": "Zergling",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["raider"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Spawning Pool",
+        "basis": "Hatched from Larva at a Hatchery as soon as a Spawning Pool stands, the first tech building the Zerg put up; the registry tier map puts the pool at the first tier."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 50,
+        "basis": "The versus price of one purchase, which hatches two Zerglings and asks for no gas. It is about a tenth of the Siege Tank anchor, far under the low threshold. None of the patch notes from 5.0.15 to 5.0.17 changes it."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.31,
+        "notes": "Without research it runs about a third faster than the Marine and the Siege Tank, the standard tank, which share a pace. Metabolic Boost, bought once at the Spawning Pool, makes it about a third faster again, which would put it in the fast band; bands use the stock unit. Creep speeds it up by the usual Zerg amount."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "small",
+        "count": 2,
+        "notes": "A small clawed creature that takes one transport slot, as a Marine does. One purchase gives two, and each moves and fights on its own. It grows small wings once Metabolic Boost is researched."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["self-repair"],
+        "notes": "Step 2 decided: its attributes are Light and Biological, not Mechanical, which the sc2 registry note codes as unarmoured. No armour points. Health comes back slowly at the rate the whole race shares. Carapace levels from the Evolution Chamber add armour; the band uses the stock unit."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little less far than the Marine."
+      },
+      "armament": [
+        {
+          "name": "Claws",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Quick clawing strikes up close against ground units and buildings, weak one by one and dangerous in numbers. No extra damage against any kind of target, and nothing in the air can be reached. Adrenal Glands, a Hive-tier research, makes the strikes come noticeably faster, and melee upgrades add damage."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "Each of the two bodies from one purchase acts on its own, so this is not a squad. One player is one Zergling."
+      },
+      "abilities": [
+        {
+          "name": "Baneling Morph",
+          "kind": "active",
+          "cooldown": "per-life",
+          "source": "innate",
+          "summary": "Turns this Zergling into a Baneling, a walking acid bomb, once the side has a Baneling Nest. It pays minerals and gas worth about four times what this one Zergling cost, then sits for a while in a shell, unable to act, and comes out as a Baneling for good: there is no way back. The morph-up variant of upgrade-in-field.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "An organic unit that is simply gone in versus play."
+      },
+      "strengths": [
+        {
+          "ref": "cost:very-low",
+          "why": "Two bodies for the price of a single Marine, so a side can field a flood of them early that surrounds an enemy from every side."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "Even unresearched it outpaces basic infantry, and Metabolic Boost makes it far quicker, so it closes gaps fast, rushes early and serves as a cheap scout."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Any Zergling already out can be turned into a Baneling when the enemy masses units or defences that claws handle badly."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "range:melee",
+          "why": "It does nothing until it has run up to its target, taking fire the whole way."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Very little health and no armour, so it dies almost at once to anything that hits it hard or hits a whole group."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "Claws never reach a flying enemy, so air units can shoot it without reply."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon-trait:splash",
+          "why": "A packed swarm is what area attacks want: the wiki lists Hellions, Hellbats, Colossi, Archons, Banelings and Ultralisks among the units it loses to."
+        },
+        {
+          "ref": "unit:sc2.terran.hellion",
+          "why": "Its flame burns many Zerglings at once, in either of its two forms."
+        },
+        {
+          "ref": "unit:sc2.zerg.baneling",
+          "why": "One blast clears a cluster of them, which makes the Baneling the mirror-match answer."
+        },
+        {
+          "ref": "unit:sc2.protoss.zealot",
+          "why": "Far tougher and hard-hitting up close, it wins the stand-up fight; no class or weapon term covers this without also covering units the swarm beats."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Anything that flies can strike it and never be touched back."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Marauders and Stalkers, which the wiki names, get nothing from their extra damage against armour and fire too slowly to thin a swarm."
+        },
+        {
+          "ref": "unit:sc2.zerg.hydralisk",
+          "why": "The wiki names it as a good target: a swarm runs up to this ranged creature and pulls it down, though other ranged units with area fire do not lose this way."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Running in together with Banelings splits the enemy fire, so it is hard to pick the bombs out of the swarm before they arrive."
+        },
+        {
+          "ref": "unit:sc2.zerg.baneling",
+          "why": "The partner the wiki pairs it with against ranged armies, for the same reason."
+        }
+      ],
+      "memorable": "The cheap little clawed runner that comes two at a time, floods the map, and can swell into a living bomb.",
+      "as_player": "You are one small, fragile, melee creature that wins by numbers: run with your team, get around the target and claw it. Spend more to become a Baneling for good when the enemy bunches up. Keep away from anything that hits an area, and from fliers you cannot touch.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Zergling_(StarCraft_II)",
+          "title": "Zergling (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void",
+          "note": "Unit box (versus lines), the overview and strategies, and the ability boxes in the Versus section.",
+          "supports": [
+            "nature",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Baneling",
+          "title": "Baneling, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void",
+          "note": "The strategy text on mixing Zerglings with Banelings, and the morphed unit itself.",
+          "supports": ["abilities/0", "combos", "countered_by"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Burrow",
+          "title": "Burrow, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The Zergling has only the shared Zerg burrow, so none is recorded on it.",
+          "supports": ["abilities", "mobility/traits"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5967867/game-guide-zerg-zergling-tips",
+          "title": "Game Guide: Zerg: Zergling Tips, Blizzard",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty (February 2012)",
+          "note": "Blizzard's strategy guide of 2012, not official role text and used for no figure: Zerglings with Metabolic Boost raid bases, slip past defenders and surround groups.",
+          "supports": ["roles/secondary", "strengths/1"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested). No label decides step 1; with no reach or bonus and a stock speed only in the medium band, step 5 gives assault. Blizzard's 2012 strategy guide, which is not official role text, describes base raids by Zerglings with the speed research; its words would point to raider."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Raider enters through Metabolic Boost, the research that lifts the unit into the fast band (roles.secondary step 5); unresearched it fails the speed requirement. The raids are described in Blizzard's 2012 guide, cited here; the wiki page itself speaks only of early rushes and of surrounding enemies. Scout is left off: the wiki calls it an ideal scout, but speed alone needs official text to say so."
+        },
+        {
+          "path": "counters",
+          "note": "The wiki prose lists what it is strong against; why those units lose (slow single shots, being surrounded) is reasoned from how the swarm fights."
+        },
+        {
+          "path": "countered_by",
+          "note": "The aircraft entry is reasoned from the claws being marked for ground only. The reasons given for the named units are reasoned from their attacks."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a09",
+      "atypical": [
+        {
+          "path": "roles/secondary",
+          "rule": "roles:raider requires speed:>=fast",
+          "note": "The stock Zergling is only medium speed; Metabolic Boost, the research that gives the role (roles.secondary step 5), makes it fast."
+        }
+      ]
+    },
+    {
+      "id": "sc2.zerg.baneling",
+      "game": "sc2",
+      "faction": "zerg",
+      "name": "Baneling",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["area-denial"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Baneling Nest (counted as basic: an early step most openings take)",
+        "basis": "Morphed from a Zergling once a Baneling Nest stands; the registry counts the nest as an early step that belongs to the first tier."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 125,
+        "basis": "Price of the parent Zergling (one body, half of a two-Zergling purchase) plus the morph in minerals and gas, weighted by the registry formula: about a quarter of the Siege Tank anchor, under the low threshold. No patch note from 5.0.15 to 5.0.17 changes it."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["burrow"],
+        "speed": "medium",
+        "speed_raw": 1.11,
+        "notes": "Unresearched it walks only a little faster than the Marine and the Siege Tank, the standard tank. Centrifugal Hooks, bought at the Baneling Nest, makes it roll and go noticeably faster, still within the medium band. Creep speeds it up by the usual Zerg amount."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "small",
+        "notes": "A small creature swollen with sacs of acid. Its footprint is no wider than a Marine's, although it takes two transport slots. With Centrifugal Hooks it curls into a ball and rolls."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["self-repair"],
+        "notes": "Its attributes are Biological only, neither Light nor Armored, so step 2 gives nothing; as a creature with no tougher armour than the basic soldier it is unarmoured. Not being Light, it takes no extra damage from anti-light weapons. No armour points; very little health, a little more with Centrifugal Hooks. Health comes back slowly at the shared Zerg rate."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little less far than the Marine."
+      },
+      "armament": [
+        {
+          "name": "Volatile Burst",
+          "slot": "primary",
+          "family": "explosives",
+          "damage": "explosive",
+          "mount": "radial",
+          "delivery": "ram",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "patterns": ["self-destruct"],
+          "summary": "On reaching a target the Baneling bursts in a shower of acid and is gone. Everything on the ground within a radius a little under half the Marine's rifle reach takes the full hit, and friendly units are not hurt. Light targets take a little over twice what others do; buildings take more than twice what Light ones do (the Attack Buildings line of the unit box). It cannot reach fliers. Melee upgrades add damage."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player is one Baneling."
+      },
+      "abilities": [
+        {
+          "name": "Explode",
+          "kind": "active",
+          "cooldown": "per-life",
+          "source": "innate",
+          "summary": "Sets the Baneling off at once where it stands, with no target picked and no delay, even while burrowed. The same acid burst as its attack, and the unit is spent. Useful against cloaked attackers around it, which the blast reaches without seeing them.",
+          "patterns": ["self-destruct"]
+        },
+        {
+          "name": "Enable Attack Building",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "A switch that lets the Baneling pick buildings as targets by itself. Without it, one told to fight units does not wander into a building by mistake. It changes only what it goes for, not the blast.",
+          "patterns": []
+        },
+        {
+          "name": "Burrow",
+          "kind": "deploy",
+          "source": "upgrade",
+          "summary": "With the Zerg Burrow research from the Hatchery, it digs in and waits unseen by anyone without detection. It cannot move while buried, but can still be set off from below, and with unburrow on automatic it comes up by itself when an enemy walks into range and bursts, like a mine. The tripwire-ambush variant of burrow, the buried-trap variant of self-destruct and the be-the-mine variant of lay-mines.",
+          "patterns": ["burrow", "self-destruct", "lay-mines", "upgrade-in-field"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "burrowed",
+          "name": "Burrowed",
+          "via": "burrow",
+          "summary": "Dug in, it cannot move and is hidden from enemies without detection. Its ordinary attack (armament/0) is silent while it is below; it can be exploded from there, or comes up by itself to burst on a passing enemy if set to. It stays an infantry-sized ground target."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["death-blast"],
+        "basis": "in-game",
+        "notes": "A Baneling that is killed still bursts and splashes what is around it."
+      },
+      "strengths": [
+        {
+          "ref": "weapon-trait:splash",
+          "why": "The whole radius takes the full hit and its own side takes none, so one Baneling can wipe out a bunched group, even among friends."
+        },
+        {
+          "ref": "pattern:self-destruct",
+          "why": "It goes off when it arrives, when ordered and when killed, so shooting it down late still splashes whoever is near."
+        },
+        {
+          "ref": "pattern:burrow",
+          "why": "Buried under a path it is an unseen mine that gives the enemy almost no time to react."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap enough to send in numbers, so that even one that gets through can wreck a ranged group."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Very few hit points, so ranged fire kills it before it arrives."
+        },
+        {
+          "ref": "range:melee",
+          "why": "It has to get right up to the target for a chosen hit."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "Until Centrifugal Hooks is researched it waddles, barely quicker than the soldiers it chases, and is easy to focus or walk away from."
+        },
+        {
+          "ref": "pattern:self-destruct",
+          "why": "It works once: every burst, well aimed or not, uses up the unit and what was paid for it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "range:>=medium",
+          "why": "Guns that shoot it on the way in, such as Marines with Stimpack backing away, kill it before the acid matters."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Sieged tanks blow up whole packs well before they reach their mark."
+        },
+        {
+          "ref": "armour-class:>=medium",
+          "why": "Thors, Stalkers and Roaches, which the wiki names, are not Light, so they take only the plain hit, live through several and shoot back."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "A High Templar's Psionic Storm dropped on a tight group of them destroys it."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "A detector shows the buried ones, which cannot move and can then be shot from a safe distance."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Its burst never reaches the air, so fliers pick it off without risk."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Clumped Marines, Zerglings and Hydralisks melt in the blast."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "Melee fighters such as Zealots and Zerglings have to run right into it."
+        },
+        {
+          "ref": "role:logistics",
+          "why": "Workers packed on a mineral line die together, so it is a strong raider of economies, often dropped there."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Buildings take its heaviest hit, so a group can break down a Supply Depot, Bunker or cannon wall, but a Planetary Fortress is the exception and shoots the attackers apart."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "The blast hurts cloaked attackers it cannot see when set off beside them or sent at something they stand around."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:assault",
+          "why": "Roaches soak the fire and Zerglings muddle the targeting, so more Banelings reach the enemy."
+        },
+        {
+          "ref": "unit:sc2.zerg.zergling",
+          "why": "With Zerglings all around, picking a Baneling out before it arrives is difficult."
+        },
+        {
+          "ref": "unit:sc2.zerg.roach",
+          "why": "Tanky Roaches in front take the hits for it, above all against Terran armies."
+        },
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "Carried into the enemy base and dropped on the workers, it skips the defences in front."
+        },
+        {
+          "ref": "unit:sc2.zerg.overlord",
+          "why": "The Zerg flier the wiki names for carrying such a drop."
+        }
+      ],
+      "memorable": "A waddling, then rolling, sack of acid that bursts over a whole cluster of enemies, spares its friends, and can wait underfoot as a living mine.",
+      "as_player": "You are a living bomb: get into the thickest knot of enemies and burst, or bury yourself on a path and blow when someone walks over. You have one blast per life, so pick it well; flip the building switch when the job is a wall or a depot.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Baneling",
+          "title": "Baneling, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void",
+          "note": "Unit box (versus lines), the overview and strategy text, and the ability boxes in the Versus section (Explode, Enable Attack Building, Centrifugal Hooks, Burrow).",
+          "supports": [
+            "nature",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities",
+            "modes/0",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Zergling_(StarCraft_II)",
+          "title": "Zergling (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void",
+          "note": "The parent: its price for two and the Baneling Morph box.",
+          "supports": ["cost_band", "tier"]
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Attributes",
+          "title": "Attributes, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Lists the Baneling as neither Light nor Armored.",
+          "supports": ["armour"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes",
+          "title": "StarCraft II 5.0.12 Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.12",
+          "note": "Baneling lines: cheaper and quicker Centrifugal Hooks and smaller damage upgrades; the hooks health bonus was removed here (and later restored).",
+          "supports": ["armament/0", "mobility"]
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes",
+          "title": "StarCraft II 5.0.15 Patch Notes, Blizzard",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "5.0.15",
+          "note": "Centrifugal Hooks adds Baneling health again.",
+          "supports": ["armour"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested). The registry notes report that it calls the unit a kamikaze unit, which names no role, so step 4 decides: extra damage against Light targets gives anti-infantry."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Area denial rests on the buried mine, which only the Burrow research gives (roles.secondary step 5). The bonus against buildings gives no role: siege asks for reach a melee burst does not have."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Melee because the attack triggers at touching distance, though the burst then reaches further around it."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "The wiki gives the heavier building damage on a second unit-box line named Attack Buildings and in the toggle box; it is read as applying to buildings however the burst is set off."
+        },
+        {
+          "path": "on_death",
+          "note": "The wiki says a killed Baneling still splashes around it but does not say whether that burst is the full attack or whether it damages buildings."
+        },
+        {
+          "path": "countered_by",
+          "note": "The detector and aircraft entries are reasoned: a buried unit is shown by detection and cannot move, and the burst is marked for ground only."
+        },
+        {
+          "path": "combos",
+          "note": "The wiki names the Roach and Zergling pairings and drops by Overlord; the carry-passengers link is reasoned from that drop."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a09",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "anti-infantry, area-denial",
+          "wanted": "raider",
+          "note": "The wiki calls it a strong force for raiding an economy, dropped from Overlords on the workers, but raider needs a fast unit and the Baneling stays in the medium band even with Centrifugal Hooks."
+        },
+        {
+          "path": "roles",
+          "used": "anti-infantry, area-denial",
+          "wanted": "siege",
+          "note": "Buildings take its heaviest hit and the wiki calls it strong against weak ones, but siege needs a lobbed or dropped weapon or long reach. No role covers breaking buildings at touching distance."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "used": "none",
+          "wanted": "allow-building-targets",
+          "note": "A switch that changes which targets the unit picks by itself (here, adds buildings to its suicide attack); no registered pattern covers a targeting toggle."
+        }
+      ]
+    }
+  ]
+}

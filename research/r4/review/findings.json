@@ -1,0 +1,1300 @@
+{
+  "batch": "r4",
+  "review_run": "Seven reviewers on 24 December 2026: five for the units (three for StarCraft II, one for the two Halo games, one for Planetary Annihilation and MechWarrior) and two for the 27 pattern files. Then one reviewer for the tools, one for the record and one who checked that every fix had landed. A skeptic of another model family tested the findings on the units and the patterns. The integrator, who is of another family than their finders, tested those on the tools and the record.",
+  "counts": {
+    "found": 71,
+    "confirmed": 68,
+    "refuted": 3,
+    "without_verdict": 0,
+    "fixed": 64,
+    "for_mustafa": 3,
+    "open": 1
+  },
+  "note": "Local folder names are replaced by plain words. Page text in the evidence is paraphrased, so that the record passes the copy-check.",
+  "findings": [
+    {
+      "dimension": "data",
+      "group": "zerg",
+      "id": "R4-ZERG-01",
+      "severity": "major",
+      "file": "data/units/sc2.json, sc2.zerg.corruptor, countered_by/0",
+      "summary": "role:anti-armour says ground guns built against armour beat the Corruptor, but most of them cannot shoot a flyer at all. In SC2 the Marauder, Siege Tank, Lurker and Immortal carry the role and reach no air target; across data/units 15 of 25 anti-armour units cannot hit high-air. The reason itself speaks only of fliers (Viking, Void Ray). Same kind of fault as LINK-01, 03 and 04.",
+      "evidence": "https://starcraft.fandom.com/wiki/Corruptor, Game Unit section: its targets are fliers and air buildings (plus lifted units and the Colossus); it loses to Vikings and Void Rays, and the advice is to stay away from both because they hit armour harder. https://starcraft.fandom.com/wiki/Viking, Game Unit section: in the air it has a very long reach and picks at slower fliers, this one among them. https://starcraft.fandom.com/wiki/Void_ray, Versus section: it beats this unit. Counted with a script over roles and armament can_target in data/units.",
+      "fix": "countered_by/0/ref: role:anti-armour -> unit:sc2.terran.viking. countered_by/0/why -> \"It outranges the Corruptor and its air weapon hits armour harder. Named alone, because most units a job link for this would cover cannot reach a flyer.\" Append at countered_by/2 (so uncertain countered_by/1 keeps its place): {\"ref\":\"unit:sc2.protoss.void-ray\",\"why\":\"With Prismatic Alignment on, its beam hits armour much harder and beats the Corruptor. Named alone for the same cause as the Viking.\"}. sources/2 (Void ray page) supports: add \"countered_by/2\". sources/3 (Viking page) already supports countered_by/0. Then npm run docs, manifest, cards as usual.",
+      "verdict": {
+        "real": false,
+        "reason": "Settled, and the rule was followed as written. The second agent on this unit weighed this very link and kept it: the page gives extra damage against armour as the cause for both the Viking and the Void Ray, so rule 1 of the matchups (what makes that unit win, its job first) gives role:anti-armour. It did so in the same check in which it removed another link of this unit for being false for most of the units it covers, so the point was in view. It is not the fault of LINK-01, 03 and 04 either: there the named unit did not have the linked role; here both named units have it (Viking second role, Void Ray main role). What is left, that one link cannot say both 'hits armour harder' and 'reaches fliers', is a known limit of the rules: R3 item 12 in the R4 list names the Corruptor for it and waits for Mustafa. The count is right (15 of 25 units with the role reach no flier, 4 of 7 in StarCraft II), but the harm is small: the reason opens by saying that it speaks of fliers, and the card generator does not read unit matchups. The fix would also leave the same link, for the same Void Ray, on the Battlecruiser, Carrier, Tempest and Mothership (countered_by/1 on each) and a like one on the Warp Prism (countered_by/1).",
+        "evidence": "research/r4/fill/j15-sc2-zerg/check.json, settled list, sc2.zerg.corruptor countered_by/0: verdict 'coder right', by rule 1; the changes list of the same file removes the old counters/1. research/r4/rule-problems.md, 'R3 item 12. A link that needs two things at once': the Corruptor is among its units, and its effect line says that flier entries gain a second half. Roles in data/units/sc2.json: Viking anti-air with [anti-armour], Void Ray anti-armour with [assault]. https://starcraft.fandom.com/wiki/Corruptor, Game Unit section, StarCraft II, the paragraph on what to avoid: Void Rays and Vikings are both to be avoided, and the cause given is their bonus on armoured targets.",
+        "better_fix": "No change now. If Mustafa approves R3 item 12, countered_by/0 gets its second half (hits:high-air beside role:anti-armour), and the five other fliers named above should get it in the same step."
+      },
+      "status": "answered",
+      "answer": "The skeptic did not confirm it; the verdict gives the reason. Nothing changed."
+    },
+    {
+      "dimension": "data",
+      "group": "zerg",
+      "id": "R4-ZERG-02",
+      "severity": "minor",
+      "file": "data/units/sc2.json, sc2.zerg.corruptor, weaknesses/2/ref",
+      "summary": "mobility:rotor is the wrong part. Hovering flight does not pin the Corruptor; the held Caustic Spray does, and the reason says so.",
+      "evidence": "https://starcraft.fandom.com/wiki/Corruptor, Caustic Spray box: a channelled ability, with no movement while it runs, aimed only at enemy buildings. data/patterns/channel-ramping-damage is the pattern abilities/0 already links.",
+      "fix": "weaknesses/2/ref: mobility:rotor -> pattern:channel-ramping-damage. The reason and sources stay.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. What holds the Corruptor still is the channel, not the way it flies; when it is not spraying it moves freely. The pattern that names this part now exists and stands in the unit's abilities/0/patterns; it was made after the unit was coded, and only the ability was linked to it. Other units hang the same kind of cost on the ability's pattern: Ghost weaknesses/1 and /2, Viper weaknesses/0, Phoenix weaknesses/1, Hacker weaknesses/2. The pattern's own summary also says that its user is often stuck on the spot. strengths/3 keeps mobility:rotor, because there the flying is the cause.",
+        "evidence": "https://starcraft.fandom.com/wiki/Corruptor, Caustic Spray box: a channel during which the unit has to stay where it is, for use on enemy buildings alone. data/patterns/channel-ramping-damage.json, summary, on the price of holding the stream. validate.mjs run on a scratch copy with this change: same output as before, OK.",
+        "better_fix": "The proposed fix is right and complete: weaknesses/2/ref mobility:rotor -> pattern:channel-ramping-damage. Reason unchanged; sources/0 supports weaknesses as a whole; no uncertain, atypical or fit_notes path points at it."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "data",
+      "group": "zerg",
+      "id": "R4-ZERG-03",
+      "severity": "minor",
+      "file": "data/units/sc2.json, sc2.zerg.brood-lord, combos/0/ref",
+      "summary": "role:anti-air misses the Mutalisk, which the reason names beside the Corruptor: the Mutalisk is coded raider with no anti-air role.",
+      "evidence": "https://starcraft.fandom.com/wiki/Brood_lord, Game Unit section: an escort of anti-air fliers, Corruptors or even plain Mutalisks, makes such a group hard to stop. In data/units both the Corruptor and the Mutalisk hit high-air.",
+      "fix": "combos/0/ref: role:anti-air -> hits:high-air. The reason stays; sources/0 already supports combos/0.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, minor. The reason names two escorts and the link reaches only one of them: the Mutalisk is coded raider with no second role. The merge pass confirmed the same fault on this same unit (LINK-V2: the page counts Stalkers as anti-air, but they lack the role, so they got hits:high-air) and on the Banshee, the Liberator and the Overseer. hits:high-air reaches the Corruptor and the Mutalisk, and the reason stays true for the others it covers on the Zerg side (Hydralisk, Queen), since anything that shoots at fliers covers this gap. combos/1 keeps the Corruptor by name beside it, as rule 3 wants.",
+        "evidence": "https://starcraft.fandom.com/wiki/Brood_lord, Game Unit section, StarCraft II, end of the paragraph that compares it with other siege units: with Corruptors, or just plain Mutalisks, as cover in the air, a group is hard to stop. data/units/sc2.json: Mutalisk roles raider, []; its Glaive Wurm and the Corruptor's Parasite Spores both list high-air. research/r4/merge/consistency.json, LINK-V2. validate.mjs on a scratch copy with this change: same output as before, OK.",
+        "better_fix": "The proposed fix is right and complete: combos/0/ref role:anti-air -> hits:high-air. Reason and sources unchanged; no uncertain entry points at combos/0."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "data",
+      "group": "zerg",
+      "id": "R4-ZERG-04",
+      "severity": "minor",
+      "file": "data/units/sc2.json, sc2.zerg.ultralisk, strengths/4/ref and fit_notes/0/used",
+      "summary": "size:huge is not what stops stuns and snares; the Frenzied passive is. It is recorded at abilities/0 with pattern:shrug-off-control, which strengths/4 should link. Being huge protects no other unit from a stun.",
+      "evidence": "https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II), Frenzied box in the latest expansion part: the passive shuts out slows, stuns, snares and takeovers. data/patterns/shrug-off-control describes the same always-on passive.",
+      "fix": "strengths/4/ref: size:huge -> pattern:shrug-off-control. strengths/4/why: \"A Massive beast with Frenzied: stuns, snares and slows such as Concussive Shells do not hold it back.\" -> \"Frenzied: stuns, snares and slows such as Concussive Shells do not hold it back.\" fit_notes/0/used: size:huge -> pattern:shrug-off-control. sources/0 (unit page) supports strengths already; sources/2 may keep strengths/4.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, minor, with a smaller fix. Frenzied is what stops stuns and snares. Being Massive only keeps off the Marauder's slow (and lifts and Force Fields, which strengths/5 and /6 hold). The link was a stand-in from before the pattern existed: the coder's gap list says so, and the pattern phase left the point open for the merge, which did not take it up. The pattern now stands in abilities/0/patterns, and no rule change is needed to link it. The Thor's strengths/5 rightly keeps size:huge, since it has no such passive. The proposed new reason is not needed: the present one is true, names both causes, and was checked and found right (strengths/4/why is in the review block's checked_paths). Changing it would mean taking it out of that list and saying so in the review's notes.",
+        "evidence": "https://starcraft.fandom.com/wiki/Ultralisk_(StarCraft_II), Versus part, Frenzied box: the passive makes it immune to being slowed, stunned, snared or taken over. https://starcraft.fandom.com/wiki/Massive, list of abilities that do nothing to Massive units: only Force Field, Concussive Shells and Graviton Beam, no stun. research/r4/fill/j16-sc2-zerg/report.json, gaps: size:huge used for want of a better link. research/r4/patterns/result.json, note on this unit's fit note: left to the merge pass. validate.mjs on a scratch copy with the change: same output as before, OK.",
+        "better_fix": "data/units/sc2.json, sc2.zerg.ultralisk: strengths/4/ref size:huge -> pattern:shrug-off-control; fit_notes/0/used size:huge -> pattern:shrug-off-control. Leave strengths/4/why as it is, so the review block needs no edit. sources/2 (Massive page) keeps strengths/4, because the reason still names Massive and Concussive Shells. The fit note's wanted and note stay: R3 item 79 (let immune: name a slow or a stun) is still open. Do not touch weaknesses/2 and /5, which rightly use size:huge."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "data",
+      "group": "protoss",
+      "id": "R4-PROTOSS-01",
+      "severity": "minor",
+      "file": "data/units/sc2.json, sc2.protoss.dark-templar: countered_by/1 and the uncertain entry at countered_by/1",
+      "summary": "The link pattern:reveal-area does not reach two of the four things its reason names. A Ghost's EMP and an Infestor's Fungal Growth also show the Dark Templar, but neither unit carries reveal-area, so nobody who follows the links finds them. This is the kind of mismatch that LINK-01 to LINK-16 mended elsewhere.",
+      "evidence": "Printed from the file: sc2.terran.ghost abilities/2 (EMP Shot) has patterns [burn-energy], sc2.zerg.infestor abilities/0 (Fungal Growth) has [snare-in-area]; reveal-area sits on neither. Both matchups are named by sources: https://starcraft.fandom.com/wiki/Dark_templar_(StarCraft_II), versus section, the paragraph on what to use against it, adds the Ghost's EMP as a way to uncover it; https://starcraft.fandom.com/wiki/Infestor, the remark just after the death animation, says Fungal Growth uncovers hidden units and gives the Dark Templar as an example. The Infestor's own counters/2 already says so from its side. Shield 80 and health 40 are in the Dark Templar's unit box; the 100 shields EMP takes are in the box at https://starcraft.fandom.com/wiki/EMP_Shot.",
+      "fix": "sc2.protoss.dark-templar countered_by/1/why: old end \"wherever it is; a Ghost's EMP or Fungal Growth shows it too.\" -> new end \"wherever it is.\" Append countered_by/5 {\"ref\":\"unit:sc2.terran.ghost\",\"why\":\"Its EMP shot shows a cloaked templar for a moment and strips the shield, which is two thirds of what keeps it alive. The unit link stands alone: the other ability that burns energy does nothing to a unit that has none.\"} Append countered_by/6 {\"ref\":\"pattern:snare-in-area\",\"why\":\"An Infestor's Fungal Growth shows it and slows it to a crawl while it lasts, so the army around can shoot it.\"} In the uncertain entry whose path is countered_by/1 change the path to countered_by, since its note covers all three; its text stays right. sources/0 supports already has countered_by as a whole, so no supports list changes. If seven entries seem too many, only cut the half-sentence and drop the EMP and Fungal Growth part of the uncertain note.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. countered_by/1 links pattern:reveal-area, which among the coded units only the Oracle carries. The same reason also names the Ghost's EMP (its ability links burn-energy) and Fungal Growth (snare-in-area), so the link does not reach either. Matchups rule 1 and the earlier fixes LINK-07 and LINK-12 handle this kind of mismatch, and nothing in research/r4/merge or checker settles this one. The proposed fix takes the list to seven entries, which goes past the guide of rule 7 (two to five, a sixth with a reason). Only the Ghost needs a new entry: the Fungal Growth matchup is already recorded from the other side (sc2.zerg.infestor counters/2 links pattern:cloak and names the Dark Templar).",
+        "evidence": "data/units/sc2.json: reveal-area is on sc2.protoss.oracle only, snare-in-area on the Infestor only, burn-energy on the Ghost and the High Templar. https://starcraft.fandom.com/wiki/Dark_templar_(StarCraft_II), paragraph on recommended counters: the Ghost's EMP also uncovers this unit; unit box: shield 80, health 40. https://starcraft.fandom.com/wiki/Infestor, remark after the death animation and the Fungal Growth box: the ability uncovers cloaked units, with this unit as an example. https://starcraft.fandom.com/wiki/EMP_Shot, intro and effect lines: takes 100 shields and shows cloaked units for a short time.",
+        "better_fix": "In data/units/sc2.json, sc2.protoss.dark-templar. countered_by/1/why: new \"A Scanner Sweep or an Oracle's Revelation lights it up for a time, wherever it is.\" (old: the same, going on with the clause about a Ghost's EMP or Fungal Growth). Append countered_by/5 {\"ref\":\"unit:sc2.terran.ghost\",\"why\":\"Its EMP shot shows a cloaked templar for a moment and strips the shield, which is two thirds of what keeps it alive. The unit link stands alone: the other ability that burns energy does nothing to a unit that has none.\"}. Add no snare-in-area entry. uncertain entry at countered_by/1 (path kept): note new \"Reasoned from the cloak and the reveal: Revelation from the Oracle page (https://starcraft.fandom.com/wiki/Oracle), read, not cited; the Scanner Sweep is in the registry note.\" Add, after the entry at countered_by/4, {\"path\":\"countered_by/5\",\"note\":\"The page names the EMP as a way to show a Dark Templar; the shields it takes are from the EMP Shot page (https://starcraft.fandom.com/wiki/EMP_Shot), read, not cited.\"}. sources/0 supports already lists countered_by. Tested in a private copy: npm run format and validate.mjs pass."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "data",
+      "group": "protoss",
+      "id": "R4-PROTOSS-02",
+      "severity": "minor",
+      "file": "data/units/sc2.json, sc2.protoss.stalker uncertain/0/note and sc2.protoss.dark-templar uncertain/0/note (path roles/primary)",
+      "summary": "Each note contradicts itself: its first sentence says that none of the wiki pages read quotes a skin-collection text, and its last says that the Skins page of the same wiki was read and has one for this unit. The first half dates from before that page was found. No coded value is touched.",
+      "evidence": "Both notes printed from the file. https://starcraft.fandom.com/wiki/Skins has a default-look description for the Stalker and for the Dark Templar, and neither names a role, so the last sentence is the right one. research/registry-notes/games-r4.md, StarCraft II, under Settled while Terran was coded, says the same for every unit. A search of all 49 StarCraft II units finds the clash in these two only.",
+      "fix": "In both notes, first sentence: \"The in-game description could not be read (Liquipedia is not requested in this batch), and no skin-collection text is quoted on the wiki pages read.\" -> \"The build-menu description could not be read (Liquipedia is not requested in this batch).\" The rest of each note stays, and nothing else changes.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Both notes open by saying that no skin-collection text is quoted on the wiki pages read and close by saying that the Skins page of that wiki was read and has a line for the unit. Among the 49 StarCraft II units only these two hold both statements (40 others mention the Skins page without the clash). No coded value changes.",
+        "evidence": "data/units/sc2.json, uncertain/0 of sc2.protoss.stalker and sc2.protoss.dark-templar. https://starcraft.fandom.com/wiki/Skins: the default-look line of each of the two units describes origin and fighting style and gives no job name. research/registry-notes/games-r4.md, StarCraft II, the bullet on units with no readable official line: the skin text has since been found for every unit and only the build-menu line is still unread.",
+        "better_fix": "The proposed text is right: in both notes replace the first sentence with \"The build-menu description could not be read (Liquipedia is not requested in this batch).\" and keep the rest. Tested in a private copy: validate.mjs passes."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "data",
+      "group": "halo",
+      "id": "R4-HALO-01",
+      "severity": "minor",
+      "file": "data/units/hw1.json, hw1.brute-chieftain.brute-chieftain, strengths/1/why and counters/0/why",
+      "summary": "Both reasons give the stock hammer a stun. The entry codes the stock hammer without one (armament/0/traits is empty, uncertain/0 explains why), and the stun arrives with Inheritance.",
+      "evidence": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf, PDF page 18, Combat Upgrades column: Inheritance is what gives normal attacks their passive stun. https://www.halopedia.org/Covenant_Temple, Brute Chieftain block of the table: the Inheritance row likewise adds the stun to the hammer, while only the unit's own description speaks of it from the start. The entry's armament/0/summary and uncertain/0 already say this.",
+      "fix": "data/units/hw1.json. strengths/1/why: old 'The in-game text gives his hammer the power to stun and wreck heavy vehicles, and he goes for vehicles first.' new 'The in-game text gives his hammer the power to wreck heavy vehicles, and he goes for vehicles first.' counters/0/why: old 'The in-game text has his hammer stun and wreck heavy vehicles; a tank that lets him close in takes blow after blow.' new 'The in-game text has his hammer wreck heavy vehicles; a tank that lets him close in takes blow after blow.' Then regenerate docs, manifest and cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Both reasons are true as reports of the rollover text, but they lean on the reading the entry turned down: armament/0 has no stun, and uncertain/0 gives the stun to Inheritance. The consistency check also took the stock stun as settled by the manual. The same claim stands in a third place that the finding misses: as_player has him stun tanks from the start and puts only the pull and the finishing blow later. Minor, since no link or coded value moves.",
+        "evidence": "https://www.halopedia.org/Covenant_Temple, Halo Wars table: his own row credits the hammer with a stun, while the Inheritance row at tech 1 is what adds it. https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf, PDF page 18, Combat Upgrades: Inheritance gives ordinary attacks a passive stun. Game data at the pinned commit: techs.xml, cov_bruteChief_upgrade1, turns the plain hammer action off and the stunning one on; the tactics file cov_inf_brutechief_01 holds the two as separate weapons. Printed the unit: armament/0/traits empty, armament/1/traits stun, and stun in strengths/1/why, counters/0/why and as_player. research/r4/merge/consistency-b.json has the remark on the manual.",
+        "better_fix": "data/units/hw1.json, hw1.brute-chieftain.brute-chieftain. The finder's two new texts are right but drop a sourced point, that the stun does come with the first upgrade. Use instead: strengths/1/why: \"The in-game text gives his hammer the power to wreck heavy vehicles, and he goes for vehicles first; once he has Inheritance, each blow stuns as well.\" counters/0/why: \"The in-game text has his hammer wreck heavy vehicles; a tank that lets him close in takes blow after blow, and once he has Inheritance those blows also stun it.\" And as_player, old \"hammer tanks that let you get close, stun them for your team, later drag people in and finish stunned soldiers in one blow.\" new \"hammer tanks that let you get close, and with upgrades stun them for your team, drag people in and finish stunned soldiers in one blow.\" Nothing else changes: uncertain/0, armament/0/summary and the source note on the Temple table already tell the two readings apart. Then regenerate docs, manifest and cards."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "data",
+      "group": "halo",
+      "id": "R4-HALO-02",
+      "severity": "minor",
+      "file": "data/units/hw1.json, hw1.covenant.banshee, armament/0/summary (last sentence)",
+      "summary": "The plasma guns' summary states that Repeating Cannon makes the guns fire faster. The entry's own uncertain/8 says the game data, which is followed, has no rate change and only raises the fuel rod cannon's damage and the craft's health. Rated minor because no coded value rests on the sentence.",
+      "evidence": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml, tech cov_banshee_upgrade2: its effects change the fuel rod weapon's damage (times 1.5) and hit points (times 1.25); no effect touches a rate of fire or the plasma weapon.",
+      "fix": "data/units/hw1.json, armament/0/summary: old last sentence 'The Repeating Cannon upgrade makes the guns fire faster.' new 'The manual says the Repeating Cannon upgrade speeds up the guns, but the game data only raises the fuel rod cannon's damage, by half, and the craft's health.' Then regenerate docs, manifest and cards.",
+      "verdict": {
+        "real": true,
+        "reason": "The sentence gives the printed text's version as plain fact, while the game data has no such change. The batch note says to follow the data and to put the other version in an uncertain entry. uncertain/8 does record the clash, but it does not say which side is followed, so the summary and the note pull apart. Minor: no coded value rests on it.",
+        "evidence": "techs.xml at the pinned commit (raw field of the cached page), cov_banshee_upgrade2: the upgrade level, FuelRodCannon damage times 1.5 and hit points times 1.25; no rate of fire and nothing for the plasma weapon. root_update.era/data/techs_update.xml does not touch the Banshee. For the other version: the manual, PDF page 23, Banshee, Second Upgrade; the quick reference chart https://halo.wiki.gallery/images/9/91/HW_TechTree.pdf; the Repeating Cannon row on https://www.halopedia.org/Covenant_Summit, all of which speak of faster fire. research/registry-notes/games-r4.md, Research notes, Halo Wars: the data goes first when it and a wiki disagree.",
+        "better_fix": "The proposed text is right. For completeness, end uncertain/8/note (path armament) with: \" The data is followed.\""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "data",
+      "group": "halo",
+      "id": "R4-HALO-03",
+      "severity": "minor",
+      "file": "data/units/hw2.json, hw2.banished.shroud, abilities/0 (summary) and uncertain",
+      "summary": "A cited source disagrees on where the cloak goes and no uncertain entry says so. The entry puts the field around the Shroud itself; HaloWars2.com, listed as support for abilities/0, has it placed on a chosen point.",
+      "evidence": "https://halowars2.com/shroud.html, Abilities part of the gameplay guide, Area Cloak: a bubble of radius 20 for 20 s, set down on a targeted point, 80 s wait. https://www.halopedia.org/Klavbrig_Workshop_Shroud, Design details and Phoenix Log: the field is around the craft and hides allies within its radius.",
+      "fix": "data/units/hw2.json, hw2.banished.shroud: append to uncertain {\"path\": \"abilities/0/summary\", \"note\": \"HaloWars2.com (https://halowars2.com/shroud.html) has the field set down on a point the player picks; the codex and the unit page's design text put it around the Shroud, which is followed.\", \"sources_disagree\": true}. No coded value changes. Then regenerate docs, manifest and cards.",
+      "verdict": {
+        "real": true,
+        "reason": "A cited page that the entry lists as support for abilities/0 has the field set down on a chosen point, and no uncertain entry says so. abilities/0/kind even counts that page among those that agree, though only on the limited time. It matters a little for play, since a field that is placed can cover allies while the craft stays back. The coded reading stands: the codex is official text, and the batch note treats this site's words on abilities like any fan site's.",
+        "evidence": "https://halowars2.com/shroud.html, Area Cloak under the built-in abilities, and again under the raw ability numbers: a bubble at a targeted point, which the site says it traced from the multiplayer tactics files. https://www.halopedia.org/Klavbrig_Workshop_Shroud: the Phoenix Log puts a lasting field around the craft, and the design text covers allies inside its radius; a pilot's quote at the head of the page asks where the cloak should go, which leans a little to the placed reading. https://halo.fandom.com/wiki/Klavrig_Workshop_Deceiver, Special Ability: it hides itself and what is near. https://www.halopedia.org/Banished_Apex, Shroud row: a radius, with no word on aiming. Printed the nine uncertain entries of the unit: none names the point.",
+        "better_fix": "The proposed entry is right. A second entry at the path abilities/0/summary is allowed (13 units already have two at one path), and it should stay apart from the one on the Shipmaster upgrade, because only this one carries sources_disagree. No coded value and no confidence changes."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "data",
+      "group": "halo",
+      "id": "R4-HALO-04",
+      "severity": "minor",
+      "file": "data/units/hw1.json, hw1.covenant.banshee, uncertain/17/note (path combos/1)",
+      "summary": "The Vampire escort combo is said to be reasoned from Halo Nation, but the Halo Nation page this entry cites (the Type-26 one) says nothing of an escort. The statement is on the Vampire's page, which the note does not address.",
+      "evidence": "https://halo.fandom.com/wiki/Type-29_Close_Support_Fighter, the gameplay paragraph that starts by rating it as anti-air: it ends by calling the Vampire a handy escort that sweeps enemy fliers away. https://halo.fandom.com/wiki/Type-26_Ground_Support_Aircraft only lists the Vampire among the things the Banshee is weak to and in its navigation box.",
+      "fix": "data/units/hw1.json, uncertain/17/note: old 'Reasoned from Halo Nation naming the Vampire as a useful escort that clears enemy aircraft.' new 'Reasoned from Halo Nation's Vampire page (https://halo.fandom.com/wiki/Type-29_Close_Support_Fighter) naming it a useful escort that clears enemy aircraft.' Then regenerate docs, manifest and cards.",
+      "verdict": {
+        "real": true,
+        "reason": "The note names only the site, and the one Halo Nation page this unit cites does not say it, so a reader looks in the wrong place. docs/fields.md (sources) wants an uncited page named by title and site or by its address. The pairing itself is well founded.",
+        "evidence": "https://halo.fandom.com/wiki/Type-29_Close_Support_Fighter, Halo Wars section, the long first paragraph, last sentence: the Vampire is a good escort because it sweeps the air of enemy fliers, though it may want protection from anti-air on the ground. https://halo.fandom.com/wiki/Type-26_Ground_Support_Aircraft, Halo Wars section: names the Vampire only as a threat to the Banshee; a search of the whole page finds the name otherwise only in the navigation box, and the word escort nowhere.",
+        "better_fix": "data/units/hw1.json, hw1.covenant.banshee, uncertain/17/note, the finder's text with the batch's usual remark: \"Reasoned from Halo Nation's Vampire page (https://halo.fandom.com/wiki/Type-29_Close_Support_Fighter, read, not cited) naming it a useful escort that clears enemy aircraft.\" The supports of the cited Type-26 page may keep combos, since it backs combos/0 and the threat named in combos/1. Then regenerate docs, manifest and cards."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "data",
+      "group": "pamech",
+      "id": "R4-PAMECH-01",
+      "severity": "major",
+      "file": "data/units/pa.json, pa.shared.manhattan, combos/2 (also as_player and the uncertain entry at combos)",
+      "summary": "The entry says a Pelican can lift the Manhattan to its target and the Astraeus can take it to another planet. Neither transport can carry it. The generator and a reader would get a pairing that does not exist, and as_player builds on it.",
+      "evidence": "1) Steam guide 'PA:Titans: All New Units', https://steamcommunity.com/sharedfiles/filedetails/?id=502728521, the Manhattan part, Info paragraph: it rules out both the Pelican and the Astraeus for this tank, and names water, teleporter gates and the Helios as its ways to travel. The guide is old (its author marks it outdated), so it was checked against today's game files. 2) https://palobby.com/units/json/tank_nuke?version=titans has no 'transportable' block, and neither has the file it inherits, https://palobby.com/units/json/base_vehicle?version=titans (that one has only the teleporter blocks). The files of units that can be lifted do have the block, for example the Leveler, https://palobby.com/units/json/tank_laser_adv?version=titans; so do the Ant, Vanguard, Inferno, Sheller, Drifter, Skitter, Nyx, Dox, Boom, Gil-E, Locusts, Bluehawk, Fabrication Vehicle and the base commander. Of the land units' files read, only the Ares, Atlas, Ward and Kaiju also lack it. 3) The entry's own uncertain note shows the claim was reasoned from the Pelican's filter alone (https://palobby.com/units/json/transport?version=titans), which says what kinds of unit it accepts, not that each of them can be lifted. No Steam post in the feed changes this.",
+      "fix": "In pa.shared.manhattan: (a) delete combos[2] (ref 'pattern:carry-passengers'); combos/0 and combos/1 stay. (b) as_player: old 'Creep into the enemy, ideally dropped off by a teammate, and press fire' -> new 'Creep into the enemy, ideally through a gate a teammate has opened close by, and press fire'; the rest stays. (c) uncertain, path 'combos': keep the first sentence (the Helios pairing); replace everything from 'The transport pairing is reasoned' to the end with 'No transport pairing is listed: a Steam guide (https://steamcommunity.com/sharedfiles/filedetails/?id=502728521, read, not cited, marked outdated by its author) says neither the Pelican nor the Astraeus can carry this unit, and its blueprint (https://palobby.com/units/json/tank_nuke?version=titans) lacks the transport block that liftable units have.' (d) Optional: add to mobility.notes 'No transport can lift it; it can use teleporters and the Helios.' The sources list and its supports stay as they are (the path 'combos' still exists), no pattern file changes, and no other unit repeats the claim. Then run format, docs, manifest and cards.",
+      "verdict": {
+        "real": true,
+        "reason": "The Manhattan cannot be lifted, so combos/2, the drop-off in as_player and the transport half of the uncertain note at combos describe a pairing that does not exist. It is not settled elsewhere: neither the merge notes nor checks.json touch it. The error came from reading only the carriers' type filter.",
+        "evidence": "node scripts/page-text.mjs https://steamcommunity.com/sharedfiles/filedetails/?id=502728521: in the Manhattan part, the guide says neither the Pelican nor the Astraeus can take it, and names water, gates and the Helios as ways to move it. Its author marks it outdated (the page's removal notice is a hidden block, not a real removal). Raw cached blueprints under https://palobby.com/units/json/ (?version=titans): tank_nuke and base_vehicle have no transportable block; tank_laser_adv, tank_light_laser, tank_armor, tank_heavy_armor, assault_bot, bot_tesla, bot_nanoswarm, land_scout and base_commander have one. So do fabrication_aircraft and fabrication_ship, the air and naval units that the orbital_lander file's transporter block lets the Astraeus carry, which shows the block is what a passenger needs. The news feed text, searched for the Manhattan and for transport changes, has only the pushing change of March 2026 for this unit. grep of data/: no other unit claims the Manhattan is carried, and the Commander's Astraeus line is right.",
+        "better_fix": "The proposed fix is right (delete combos/2, reword as_player, rewrite the second part of the uncertain note at combos; the mobility note is optional). Optional addition so it does not come back: in research/registry-notes/games-r4.md, Planetary Annihilation, Transports, say that both carriers take only units whose blueprint has a transportable block, and that the Manhattan has none."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "data",
+      "group": "pamech",
+      "id": "R4-PAMECH-02",
+      "severity": "minor",
+      "file": "data/units/pa.json, pa.shared.manhattan, uncertain entry at countered_by",
+      "summary": "The note says no page names a counter to the Manhattan. One does, and it backs both coded entries, so the note is untrue and makes them look weaker than they are.",
+      "evidence": "Same Steam guide, https://steamcommunity.com/sharedfiles/filedetails/?id=502728521, the Manhattan part, Info paragraph: it lists three easy answers to a Manhattan that has no escort, namely artillery, aircraft and throwaway units such as Dox. The Locusts entry in the same file already cites this guide. Artillery and aircraft are what countered_by/0 (role:siege) and countered_by/1 (class:aircraft) say.",
+      "fix": "In pa.shared.manhattan, uncertain, path 'countered_by': old note 'Reasoned: it has no other weapon and nothing that can be ordered at the air, and the wiki calls it open to attack because it is so slow. No page names a counter.' -> new note 'A Steam guide (https://steamcommunity.com/sharedfiles/filedetails/?id=502728521, read, not cited, marked outdated by its author) names artillery and aircraft as answers when it has no escort, and cheap throwaway units too. The reasons given are ours: it has nothing that can be ordered at the air, and it is very slow.' No coded value has to change. Optional: add countered_by[2], ref 'cost:very-low', why 'A few cheap units sent out early can set it off far from anything that matters, if it comes without an escort.' It does not clash with counters/2, which is about swarms caught in the blast.",
+      "verdict": {
+        "real": true,
+        "reason": "The note's last sentence is untrue: a guide already cited elsewhere in the same file names counters, and they match both coded entries. Minor, and no coded value changes. The proposed new note drops the wiki's point about slowness, which still holds, and the optional third counter overstates what a few cheap units can do.",
+        "evidence": "node scripts/page-text.mjs https://steamcommunity.com/sharedfiles/filedetails/?id=502728521: the Manhattan part names artillery, aircraft and expendable units such as the Dox as easy answers to one without an escort. data/units/pa.json already cites this address for another unit. node scripts/page-text.mjs https://planetaryannihilation.fandom.com/wiki/Manhattan: the description calls it very slow and open to attack. https://palobby.com/units/unit/assault_bot?version=titans: a Dox does 18 damage a second against the Manhattan's 15000 health, so five would need close to three minutes.",
+        "better_fix": "data/units/pa.json, pa.shared.manhattan, uncertain, path 'countered_by', new note: 'A Steam guide (https://steamcommunity.com/sharedfiles/filedetails/?id=502728521, read, not cited, marked outdated by its author) names artillery and aircraft as answers when it has no escort, and cheap throwaway units too. The Fandom wiki calls it open to attack because it is so slow. That it has nothing to fire at fliers is our reasoning.' Do not add the optional countered_by entry as worded; if a third counter is wanted, it needs a crowd of cheap units, not a few."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "pata",
+      "id": "R4-PATA-01",
+      "severity": "major",
+      "file": "data/patterns/burn-energy.json, variants[burn-on-hit].overrides (no requires)",
+      "summary": "The variant works through the hits of the unit's own weapon, but nothing asks for a weapon. burn-energy is in the control category, so the unarmed rule can leave the card without any gun. The signature is then a passive that can never do anything, and the card still says that every hit of its weapon burns energy.",
+      "evidence": "Run `npm run roll -- --seed pata-4283 --spice 4 --plain`: a support drone with 'Main: none', no other weapon and no key for the signature, whose only effect line is about the hits of its weapon. pata-300643 (spice 4) is the same. With the signature locked to burn-on-hit and the role support, 34 of 300 cards had no weapon. docs/generator-rules.md section 7, row 'unarmed', allows it for the control category; stack-to-overload is a control pattern that guards against it with a hits: requirement.",
+      "fix": "Add to variants[burn-on-hit].overrides: \"requires\": [[\"hits:infantry\", \"hits:ground-vehicle\", \"hits:low-air\", \"hits:high-air\", \"hits:structure\", \"hits:naval\"]] (old value: absent). Tested in a private copy: 0 unarmed cards in the same 300 rolls, and all 300 still roll, and validate.mjs, check-generator-data.mjs and the pattern-lines and workshop tests pass. Then run npm run format, npm run manifest and npm run cards. The older block-abilities variant block-on-hit has the same gap (15 of 150 locked support cards had no weapon) and can take the same line.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, and the proposed line works. Extra question 1: yes, block-abilities variant block-on-hit has the same gap (it is a control pattern too and asks for no weapon). With the signature locked and the role support, both variants gave 39 unarmed cards in 300 at spice 4; with no role locked, 9 in 300. Extra question 2: no, the same line there breaks nothing. With it in both files all 300 rolls still succeed with 0 unarmed cards, and the five named test files pass: roll-card with roll-fixes 34/34, core-sweep with core-roles 42/42, check-cards (run together with pattern-lines) 122/122. Before the change they passed as well (34/34, 42/42, check-cards alone 120/120). No fixture card holds either pattern. A search of the variant summaries in the categories that allow an unarmed card found no third variant that works through the unit's own weapon.",
+        "evidence": "npm run roll -- --seed pata-4283 --spice 4 --plain: support drone, main weapon none, no second weapon, passive signature that acts only on the hits of its weapon; pata-300643 the same. data/patterns/burn-energy.json and block-abilities.json: category control, neither on-hit variant has requires. docs/generator-rules.md section 7, row unarmed.",
+        "better_fix": "Add the line to both: data/patterns/burn-energy.json variants[burn-on-hit].overrides and data/patterns/block-abilities.json variants[block-on-hit].overrides, \"requires\": [[\"hits:infantry\",\"hits:ground-vehicle\",\"hits:low-air\",\"hits:high-air\",\"hits:structure\",\"hits:naval\"]] (old: absent). block-abilities is outside the 15 patterns of this group, so name it in the commit. Then npm run format, manifest, cards."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "pata",
+      "id": "R4-PATA-02",
+      "severity": "major",
+      "file": "data/workshop/words.json, patterns.channel-ramping-damage.gives",
+      "summary": "The first tag decides the third step of the workshop's fight. With burn first, every unit with this signature is told to use it and let the ground do the rest. That sentence is for fire left on the ground. This ability is a beam that must be held on one target the whole time, so the advice is the opposite of how it is played.",
+      "evidence": "fightOf in src/core/workshop.ts takes the turn sentence from gives[0]. The workshop sentences of all 494 rolled cards with this signature hold that step, beside the card's own as-user line, which says to stay on the target. To see one: `npm run roll -- --seed pt1 --spice 3 --lock 'signature={\"pattern\":\"channel-ramping-damage\",\"variant\":\"rooted-stream\",\"kind\":\"channel\",\"seat\":\"driver\",\"cooldown\":\"short\"}'`, part 'One fight', step 3. The same kind of tag-order fault was already corrected for merge-into-unit and spawn-decoy.",
+      "fix": "patterns.channel-ramping-damage.gives: old [\"burn\", \"stream\"], new [\"stream\", \"burn\"]. Tested: all 494 cards then get the sentence about not letting go; the pair sentences keep both tags. Then run npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The third fight step comes from the first tag, so every unit with this signature is told to let the ground do the rest, although every variant is a held stream or beam and none leaves anything on the ground. 372 of 372 such cards in 24,000 natural workshop cards print it. The swapped order gives the line about not letting go, which fits all of them. The workshop test passes with it.",
+        "evidence": "src/core/workshop.ts, fightOf (turn uses gives[0]); data/workshop/words.json, fight.turn.burn and .stream; the seed pt1 lock from the finding prints the ground sentence.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "pata",
+      "id": "R4-PATA-03",
+      "severity": "major",
+      "file": "data/workshop/words.json, patterns.tether-to-target.wants",
+      "summary": "The tag reach writes that the tether needs you close, starts at arm's length and wins up close. The pattern says the reverse: its user circles or backs off inside a long leash, stays out of the enemy's reach, and beats short-range brawlers because they have to come to it. One card can print both.",
+      "evidence": "276 of 284 rolled cards with this signature print at least one such sentence in their build: 106 with arm's length, 60 with winning up close, 57 with needing you close, 116 and 129 with getting close or getting there. Example: the build of card pata-722 (spice 3, timed-lock). Against it: generator.counters range:<=short, adds_strengths and player_translation.as_user[1] in data/patterns/tether-to-target.json. The same tag was taken off spawn-decoy for this reason (research/r4/patterns/result.json, form group).",
+      "fix": "patterns.tether-to-target.wants: old [\"reach\"], new []. An empty list is allowed (burn-energy has an empty gives) and no other wanting tag has sentences that are true for all six variants. Tested: no such sentence is left, and the workshop test passes 24 of 24. Then run npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The wanting tag reach writes sentences about starting at arm's length, winning up close or needing the unit close. The pattern tells its user to circle or back off inside a leash. One point speaks for the tag (as_user[3] says to start well inside the leash), but none of the four wordings is written for that, and no other wanting tag is true for all six variants, so an empty list is right. Workshop test passes. Seen on the way, not part of this finding: the same cards say in fight step 3 not to let go (tag stream), although timed-lock, nearest-first and split-lock hold no key and as_user[4] advises letting go early.",
+        "evidence": "npm run roll -- --seed pata-722 --spice 3 with the timed-lock signature lock: the build says that a part hides the last stretch, so the tether starts at arm's length. 147 of 152 tether signature cards in 24,000 natural workshop cards print at least one such sentence.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "pata",
+      "id": "R4-PATA-04",
+      "severity": "major",
+      "file": "data/patterns/fuel-weapon-with-energy.json, variants[whole-bar-shot] against data/patterns/fire-power-shot.json, variants[stored-energy-shot]",
+      "summary": "The same play stands under two ids: one heavy shot on its own key, paid from the stored energy, so the size of the bank decides when it can be fired again. Nothing keeps the two off one card, neither file names the other, and the notes of the pattern phase do not list the pair, so the later work on the look-alikes list would miss it.",
+      "evidence": "The two summaries say the same thing; the only difference is that one takes the whole bar and the other a large lump. https://strategywiki.org/wiki/Tribes_2/Weapons, part Laser Rifle: a shot empties all of the shooter's energy. https://supcom.fandom.com/wiki/Overcharge_Cannon, opening text (the source of stored-energy-shot): a much stronger shot that costs 5000 stored energy. A lock with whole-bar-shot as signature and stored-energy-shot as the extra rolled 25 of 25 times, while the listed pair snare-trap and cold-trap is refused each time by rule A11. No natural card out of 36,000 held both, so it is rare.",
+      "fix": "Put the pair to Mustafa together with the known steer-delayed-blast and self-destruct pair (the list is Mustafa's to decide). On a yes, add to data/generator/rules.json, same_mechanic: {\"a\": {\"pattern\": \"fuel-weapon-with-energy\", \"variants\": [\"whole-bar-shot\"]}, \"b\": {\"pattern\": \"fire-power-shot\", \"variants\": [\"stored-energy-shot\"]}, \"verdict\": \"same\", \"note\": \"Both are one heavy shot on its own key that is paid from stored energy.\"}. Tested: the lock is then refused. Now, without asking: add {\"id\": \"fire-power-shot\", \"kind\": \"often-confused-with\"} to related in fuel-weapon-with-energy.json, and a line about the pair to research/r4/patterns/README.md. Then run npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed as a missed look-alike pair: one heavy shot on a key paid from stored energy, under two ids, and nothing keeps them off one card. It is rare: none of 24,000 natural cards held both, but a player's locks give it every time. The entry in the look-alike list needs Mustafa's yes, as proposed. The proposed fix misses that a test and the rule sheet hold the size of that list, so adding the entry alone turns npm test red.",
+        "evidence": "Lock of whole-bar-shot as signature and stored-energy-shot as extra: 25 of 25 roll with both; the listed pair snare-trap and cold-trap is refused (A11). With the entry added in a private copy the lock is refused. https://strategywiki.org/wiki/Tribes_2/Weapons, part Laser Rifle: firing uses up the shooter's whole energy reserve. https://supcom.fandom.com/wiki/Overcharge_Cannon, opening text: 5000 stored energy buys a far stronger shot.",
+        "better_fix": "As proposed (ask; add the related link now). On a yes also change: tests/generator-data.test.mjs, the A11 test, expected [17, 18] -> [18, 18] for this pair alone ([19, 18] with PATA-05) and the count in its name; docs/generator-rules.md section 4, rule A11, the sentence that says 35 entries, 17 same and 18 repeat."
+      },
+      "status": "for Mustafa",
+      "how": "The two patterns now point at each other as often confused. Adding the pair to the generator's look-alike list is part of rule problem 170."
+    },
+    {
+      "dimension": "patterns",
+      "group": "pata",
+      "id": "R4-PATA-05",
+      "severity": "minor",
+      "file": "data/patterns/mark-target.json, variants[designator] against data/patterns/switch-weapon-mode.json, variants[painter-mode]",
+      "summary": "The same play stands under two ids: a beam that does no damage is held on an enemy so that the whole team hurts it more. One is a held key, the other a second weapon mode. Nothing keeps the two off one card, and the pattern phase notes do not list the pair. switch-weapon-mode names mark-target as related, but not the other way round.",
+      "evidence": "Summaries of both variants. A lock with designator as signature and painter-mode as the extra rolled 25 of 25 times (rule A11 refuses a listed pair each time). 3 of the 36,000 natural cards hold mark-target, in some variant, together with painter-mode: pata-8649 (spice 5), pata-108001 and pata-201766 (both spice 2). https://battlefield.fandom.com/wiki/SOFLAM, Battlefield 3 and 4 parts: the device paints a vehicle for the team.",
+      "fix": "Put the pair to Mustafa with PATA-04. On a yes, add to data/generator/rules.json, same_mechanic: {\"a\": {\"pattern\": \"mark-target\", \"variants\": [\"designator\"]}, \"b\": {\"pattern\": \"switch-weapon-mode\", \"variants\": [\"painter-mode\"]}, \"verdict\": \"same\", \"note\": \"Both hold a harmless beam on an enemy so that the whole team hurts it more.\"}. Now: add {\"id\": \"switch-weapon-mode\", \"kind\": \"often-confused-with\"} to related in mark-target.json. Then run npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Both are a harmless beam held on an enemy so that the team does more to it (designator also lets guided weapons lock on; painter-mode is a weapon mode, designator a held key). Nothing keeps them apart. Rare: no natural card of 24,000 had designator with painter-mode. Same choice for Mustafa as PATA-04, and the same test and sheet must follow a yes.",
+        "evidence": "Lock designator as signature (cooldown short or medium) with painter-mode as extra (short): 25 of 25 roll with both; with the entry added the lock is refused. https://battlefield.fandom.com/wiki/SOFLAM, description and gadget parts: the device paints targets so that allies can lock guided weapons on them.",
+        "better_fix": "As proposed (ask; add the related link now). On a yes also change tests/generator-data.test.mjs (A11 counts, [19, 18] with both new pairs) and the count in docs/generator-rules.md rule A11."
+      },
+      "status": "for Mustafa",
+      "how": "The two patterns now point at each other as often confused. Adding the pair to the generator's look-alike list is part of rule problem 170."
+    },
+    {
+      "dimension": "patterns",
+      "group": "pata",
+      "id": "R4-PATA-06",
+      "severity": "minor",
+      "file": "data/patterns/tether-to-target.json, variants[nearest-first].overrides.countered_by, entry range:>=long",
+      "summary": "The reason says that long-range fire hits the unit from beyond the reach of its self-aiming weapon. In this variant that reach is the reach of the unit's own weapon, which is rolled apart. On a card whose weapon is itself long-range, the counter is not true.",
+      "evidence": "14 of the 57 rolled cards with this signature have only long-range weapons among the families the pattern can use, and all 14 list range:>=long with that reason, for example pata-1267 (spice 3, guided missiles, long range). docs/generator-rules.md section 18: a line says nothing about the unit's weapons. The same fault was corrected for burn-on-hit in burn-energy (research/r4/patterns/result.json, energy group).",
+      "fix": "Remove the entry {\"ref\": \"range:>=long\", ...} from variants[nearest-first].overrides.countered_by; pattern:launch-drones and speed:>=fast stay. Tested: the card then lists those two. Then run npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, but the fix is half. The base block's countered_by has the same entry (long-range fire hits it before it gets close enough to start a tether), and held-tether and power-link use that list. It is just as false on a unit whose tethering weapon is long-range.",
+        "evidence": "Locked signature rolls, spice 3: 41 of 200 cards have only long-range weapons among the tether families (guided missiles), and all 41 list range:>=long, for nearest-first, held-tether and power-link alike. timed-lock, closing-link and split-lock have their own lists without it. docs/generator-rules.md section 18, the rule on how a printed line is written: it says nothing about the unit's weapons.",
+        "better_fix": "data/patterns/tether-to-target.json: remove the range:>=long entry from BOTH generator.countered_by (reason: Long-range fire hits it before it gets close enough to start a tether.) and variants[nearest-first].overrides.countered_by. Three base entries and two nearest-first entries stay. Tested: validate.mjs, check-generator-data.mjs and the pattern-lines, workshop, check-cards, roll and sweep tests pass. Then npm run format, manifest, cards."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "pata",
+      "id": "R4-PATA-07",
+      "severity": "minor",
+      "file": "data/workshop/words.json, patterns.mark-target.gives",
+      "summary": "The tag open writes that the ability cracks the armour and that another gun does full damage from then on. Only the armour-strip variant touches armour; the other five make every hit on the target do more.",
+      "evidence": "168 of 676 rolled cards with this signature get the sentence, and 148 of those are another variant than armour-strip (56 focus-tag, 53 splash-tag, 16 designator, 16 held-tag, 7 sticky-beacon). Example: the build of card pata-25 (spice 1, focus-tag). The tag open was taken off burn-energy for the same reason.",
+      "fix": "patterns.mark-target.gives: old [\"mark\", \"open\"], new [\"mark\"]. Tested: the turn sentence and the mark sentences stay, the armour sentence is gone. Then run npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The armour sentence belongs to armour-strip only. Dropping the tag open also drops it where it is true, which is the right trade: tags are set per pattern, not per variant, and most of the printed sentences are wrong.",
+        "evidence": "24,000 natural workshop cards: 118 of 488 mark-target signature cards print the armour sentence, 104 of them on another variant than armour-strip. src/core/workshop.ts reads words.patterns by pattern id only. Tests pass with gives [\"mark\"].",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "pata",
+      "id": "R4-PATA-08",
+      "severity": "minor",
+      "file": "data/workshop/words.json, patterns.raise-shield.wants",
+      "summary": "The tag reach writes that the shield needs you close, starts at arm's length or wins up close. No variant needs closeness: three cover the unit itself, one a teammate under the cursor, one the unit or a friend, and one a chosen spot.",
+      "evidence": "354 of 421 rolled cards with this signature print at least one such sentence in their build (101 with arm's length, 76 with winning up close, 53 with needing you close). Example: the build of card pata-56 (spice 2, barrier-on-hit) says that smoke tubes hide the last stretch so that the shield begins at arm's length. The tag was copied from become-invulnerable; it was taken off spawn-decoy because nothing there needs closeness.",
+      "fix": "patterns.raise-shield.wants: old [\"reach\"], new []. Do not use friends: it is false for the three variants that cover only the user. Tested: 24 of 24 workshop tests pass, and the shield still speaks through its tag tough. Then run npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Three variants cover the user, one a teammate under the cursor, one the user or a friend, one a chosen spot; none needs its owner close to an enemy. An empty wants list is right.",
+        "evidence": "247 of 296 raise-shield signature cards in 24,000 natural workshop cards print at least one sentence about arm's length, winning up close, needing you close or getting there. Tests pass with wants [].",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "pata",
+      "id": "R4-PATA-09",
+      "severity": "minor",
+      "file": "data/workshop/words.json, patterns.steer-delayed-blast.gives",
+      "summary": "With area first, every unit with this signature is told to use it to make that ground its own. A steered charge bursts once and holds no ground.",
+      "evidence": "All 267 rolled cards with this signature hold that third fight step (fightOf in src/core/workshop.ts reads gives[0]); for example pata-200 (spice 1, steered-orb). throw-explosive, the nearest pattern, has burst first and gets the sentence about the big hit.",
+      "fix": "patterns.steer-delayed-blast.gives: old [\"area\", \"burst\"], new [\"burst\", \"area\"]. Tested: all 267 then get the big-hit sentence. Then run npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: a steered charge bursts once and holds no ground. The swap is right for five of the six variants. One limit to note: leap-and-hold hurts nobody, so the line about the big hit is not true for it either (8 of 208 signature cards, spice 4 and up). Tags are per pattern, so words alone cannot separate it, and the swap is still the better state.",
+        "evidence": "208 of 208 steer-delayed-blast signature cards in 24,000 natural workshop cards say to make that ground yours. Variant leap-and-hold summary and adds_weaknesses in data/patterns/steer-delayed-blast.json.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "pata",
+      "id": "R4-PATA-10",
+      "severity": "minor",
+      "file": "data/patterns/steer-delayed-blast.json, player_translation.as_user[0]",
+      "summary": "Two faults in the one as-user line that cards print. As an extra ability only this sentence is printed, in a row with the lines of other abilities, so 'it' points at the wrong thing. And for park-and-wait, whose bomb hides and waits, following a dodge is not how it is used.",
+      "evidence": "docs/cards.md line 195 (the card Piston): after a sentence about the team's shortcut the player is told to release it and steer. Card pata-102 (spice 3): right after the line about making a fake, so the fake seems to be what is released. 492 rolled cards hold the pattern as an extra, and 75 hold park-and-wait (29 as signature). The same fault was corrected for snare-in-area ('Throw it') and raise-shield. The park-and-wait half is an open point of the fix round that nobody took up.",
+      "fix": "as_user[0]: old \"Release it and then steer: follow the dodge instead of guessing where they will be.\", new \"Press the key to send out a charge that you steer by hand: put it where it will catch them instead of guessing with a throw.\" Tested: prints with the right key on all variants tried, pattern-lines test passes. Then run npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, both faults. As an extra the sentence follows another ability's line, so it points at that thing, and park-and-wait does not chase a dodge. The proposed sentence stands on its own and fits all six variants; it prints with the card's key.",
+        "evidence": "docs/cards.md line 195: it follows the line about the team's shortcut. npm run roll -- --seed pata-102 --spice 3 (park-and-wait as an extra): it follows the line about making a fake. With the new text in a private copy the same card reads Press R to send out a charge.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "pata",
+      "id": "R4-PATA-11",
+      "severity": "minor",
+      "file": "data/patterns/tether-to-target.json, player_translation.as_user[0]",
+      "summary": "As an extra ability this sentence stands alone between the lines of other abilities. 'It' and 'this fire' then point at whatever came before, and the player never learns that a key starts it.",
+      "evidence": "Card pata-95 (spice 1, timed-lock as an extra): it follows the line that tells the player to stay on a target with a beam, so the card seems to say that the held beam needs no aim. 323 rolled cards hold the pattern as an extra. Same fault as the corrected lines of snare-in-area and raise-shield.",
+      "fix": "as_user[0]: old \"Once it has picked an enemy, this fire needs no aim: give your attention to where you stand and what is coming.\", new \"Press the key for fire that aims itself once it has an enemy: give your attention to where you stand and what is coming.\" It stays true for nearest-first and split-lock. Tested on timed forms, held-tether, nearest-first and split-lock; pattern-lines test passes. Then run npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. As an extra, this and it have nothing to point at and no key is named. The proposed sentence reads well for the timed, held, nearest-first and split forms.",
+        "evidence": "npm run roll -- --seed pata-95 --spice 1 --plain: the sentence follows the line about staying on a target with a beam. With the new text it reads Press R for fire that aims itself.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "pata",
+      "id": "R4-PATA-12",
+      "severity": "minor",
+      "file": "data/patterns/fuel-weapon-with-energy.json, player_translation.as_user[0]",
+      "summary": "The line tells the player to stop once the target is down. The whole-bar-shot variant is a single shot that takes the whole bar, so there is nothing to stop.",
+      "evidence": "All 44 rolled cards with whole-bar-shot as signature and the 26 with it as an extra print the line, for example pata-858 (spice 4), next to the effect line that one shot uses up everything. docs/generator-rules.md section 18: a printed line is true for every variant that can print it.",
+      "fix": "as_user[0]: old \"Your energy attack is paid from the same bar as your other abilities, so stop once the target is down.\", new \"Your energy attack is paid from the same bar as your other abilities, so spend it only where it counts.\" Tested; pattern-lines test passes. Then run npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. whole-bar-shot is one shot, so there is nothing to stop. The new ending is true for all seven variants.",
+        "evidence": "npm run roll -- --seed pata-858 --spice 4 --plain: whole-bar-shot signature, one shot empties the bar, and the as-user line still says to stop once the target is down.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "pata",
+      "id": "R4-PATA-13",
+      "severity": "minor",
+      "file": "data/patterns/fuel-weapon-with-energy.json, variants[switch-on-gun].summary and variants[boosted-shots].summary",
+      "summary": "Both speak of 'its gun', as if the unit had one. The energy weapon the pattern asks for can be the second weapon, and then the card says that the gun works only while it is switched on, or that every shot costs energy, while the unit also carries a gun that needs no energy.",
+      "evidence": "80 of 118 rolled switch-on-gun cards and 79 of 119 boosted-shots cards also have a weapon outside the eight energy families, for example pata-3851 (spice 2, cryo and a cannon) and pata-1415 (spice 1, autocannon first, cryo second). hold-for-more and fed-by-hits in the same file already say 'Its energy weapon'.",
+      "fix": "switch-on-gun summary: new \"Its energy weapon works only while it is switched on: starting it costs a slice of energy, and every second after that drains more.\" boosted-shots summary: new \"Its energy weapon always fires, but with the boost on every shot from it costs energy and hits harder or wider.\" (old: the same sentences with 'Its gun' and without 'from it'). Tested. Then run npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The energy weapon can be the second one, so its gun points at the wrong weapon. One more line of the same kind: the boosted-shots weakness ends with without it the gun is only ordinary.",
+        "evidence": "51 of 97 switch-on-gun cards and 62 of 114 boosted-shots cards (24,000 natural workshop cards) also carry a weapon outside the eight energy families. Seeds pata-1415 (--plain, autocannon and cryo) and pata-3851 (spice 2, cryo and cannon).",
+        "better_fix": "The two proposed summaries, and also data/patterns/fuel-weapon-with-energy.json variants[boosted-shots].overrides.adds_weaknesses[0].why: old end \"and without it the gun is only ordinary.\" -> new end \"and without it that weapon is only ordinary.\" Tested with the whole suite. Then npm run format, manifest, cards."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "pata",
+      "id": "R4-PATA-14",
+      "severity": "minor",
+      "file": "data/patterns/fuel-weapon-with-energy.json, variants[drawn-weapon].summary and .overrides.adds_strengths[0].why",
+      "summary": "The variant lifts the need for a weapon, so a unit without any weapon can have it. The card then compares the drawn weapon with a weapon that the unit does not carry.",
+      "evidence": "7 rolled cards have drawn-weapon as an extra and no weapon at all, and print as a strength that it fights with something stronger than what it carries: for example pata-4194 (spice 5) and pata-4716 (spice 2).",
+      "fix": "summary: old \"Draws a weapon of pure energy, far stronger than its own, which fades when it is put away or the bar is empty.\", new \"Draws a weapon of pure energy, far stronger than an ordinary gun, which fades when it is put away or the bar is empty.\" adds_strengths[0].why: old \"For as long as its energy lasts it fights with something far stronger than what it carries.\", new \"For as long as its energy lasts it fights with a weapon far stronger than an ordinary gun.\" Tested. Then run npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, though not common. The variant lifts the weapon requirement, so both comparisons can point at a weapon that is not there. The new wording is true with or without one.",
+        "evidence": "npm run roll -- --seed pata-4194 --spice 5 --plain and --seed pata-4716 --spice 2 --plain: main weapon none, drawn-weapon as an extra, summary and strength compare with its own weapon. 2 of 103 drawn-weapon cards in 24,000 natural workshop cards are unarmed.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "pata",
+      "id": "R4-PATA-15",
+      "severity": "minor",
+      "file": "data/patterns/merge-into-unit.json, generator.excludes; data/patterns/spawn-decoy.json, variants[runner].overrides (none)",
+      "summary": "Both can roll on a jet, which has to keep moving. The merge holds the unit in place for a few seconds, beside its partner, and moving away cancels it. The runner decoy waits at a spot, which no jet does, so the fake gives itself away.",
+      "evidence": "data/vocab/mobility.json, term jet. merge-into-unit: 19 of 441 rolled cards are jets, for example pata-6863 (spice 4), whose card says that the change holds it in place and that it stops to change; controls[0] of the pattern says that moving off cancels it. spawn-decoy runner: 14 of 304 are jets, for example pata-101146 (spice 2). Both are of the kind active, so a rule about deploy abilities on jets (rule problem 137) would not catch them. The same limit was already added to pour-while-still, stand-and-oversee and muster-point.",
+      "fix": "merge-into-unit generator.excludes: old [\"size:huge\"], new [\"size:huge\", \"mobility:jet\"]. spawn-decoy variants[runner]: add \"overrides\": {\"excludes\": [\"mobility:jet\"]}. Tested: no jet in 120 aircraft cards of each, and all still roll. Then run npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. A jet must keep moving, the merge holds the unit in place and is cancelled by moving off, and the runner copy waits at a spot. Rule problem 137 asks only about deploy abilities and these are of kind active, so it does not settle them. Other patterns already exclude jets for the same reason.",
+        "evidence": "data/vocab/mobility.json, term jet. 11 of 383 merge-into-unit cards and 17 of 229 runner cards in 24,000 natural workshop cards are jets; seeds pata-6863 (spice 4) and pata-101146 (spice 2), --plain. With the fix 0 jets in 120 locked aircraft rolls of each, and all roll.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "pata",
+      "id": "R4-PATA-16",
+      "severity": "minor",
+      "file": "data/patterns/channel-ramping-damage.json, variants[carried-heat].overrides.countered_by, entry weapon-trait:silence",
+      "summary": "One card says two different things about a broken hold. Its weakness says that the build-up is thrown away. Its silence counter says that the player watches the heat drain away slowly. The variant keeps its heat only after a target dies, not after a broken hold.",
+      "evidence": "All 42 rolled cards with carried-heat as signature print both, for example pata-88 (spice 4) and pata-497 (spice 3). https://starcraft.fandom.com/wiki/Void_ray, part on Legacy of the Void: the boost outlives a kill by about four seconds; nothing there about an interrupted beam. It is an open point of the fix round that nobody took up.",
+      "fix": "why: old \"Silenced in the middle of its run, it can only watch the heat drain away.\", new \"Silenced, it has to let go, and the build-up goes with it.\" (the base reason of the same file). Tested. Then run npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": false,
+        "reason": "Not a real contradiction. Both lines say the build-up is lost under silence. Draining away does not say that any heat survives, and the reason does not say it goes slowly; the pattern's own summary allows the loss at once or step by step, and stepped-beam's silence line is built on the second. The variant's carry-over is tied to a kill, and no line says otherwise. A matter of taste; the proposed sentence does no harm if the integrator prefers it.",
+        "evidence": "data/patterns/channel-ramping-damage.json: summary, variants[carried-heat] and variants[stepped-beam]. https://starcraft.fandom.com/wiki/Void_ray, the campaign ability text: the boosts outlast a destroyed target by about four seconds, which concerns kills only.",
+        "better_fix": ""
+      },
+      "status": "answered",
+      "answer": "The skeptic did not confirm it; the verdict gives the reason. Nothing changed."
+    },
+    {
+      "dimension": "patterns",
+      "group": "patb",
+      "id": "R4-PATB-01",
+      "severity": "major",
+      "file": "data/patterns/drain-team-funds.json, variants[paid-barrier] against data/patterns/gather-resources.json, variants[spend-the-haul]",
+      "summary": "The same play stands under two ids. In both, a unit burns the building material it carries, second by second, to keep a barrier up, and can switch it at will. Both were written from the same vehicle, the PlanetSide 2 ANT. Nothing keeps the two off one card. drain-team-funds even says that gather-resources combines well with it, gather-resources does not name drain-team-funds at all, and no note lists the pair for Mustafa.",
+      "evidence": "seen_in of both variants names the ANT. https://planetside.fandom.com/wiki/Cortium, section on the ANT's abilities: two switchable powers, a barrier and a turbo, both fed by the cortium on board, second by second. The writer's list of possible look-alikes (research/r4/patterns/result-b.json, open_points) and research/r4/merge/README-b.md do not have this pair. Lock with one as signature and the other as the extra (toggle, short), spice 2 to 4, no role: 60 of 60 roll with both, in either order; for example seed pp0, spice 2.",
+      "fix": "Ask Mustafa for a new entry in data/generator/rules.json, same_mechanic: {\"a\": {\"pattern\": \"drain-team-funds\", \"variants\": [\"paid-barrier\"]}, \"b\": {\"pattern\": \"gather-resources\", \"variants\": [\"spend-the-haul\"]}, \"verdict\": \"same\", \"note\": \"Both burn the carried building material to keep a barrier up; the answer is to wait until the load is gone.\"}. Tested in a private copy: the lock is then refused 60 of 60 times. With the entry, the counts change too: tests/generator-data.test.mjs (the A11 test, its name and its [17, 18]) and docs/generator-rules.md section 4, rule A11 (35 entries, 17 same). Now, without asking: in drain-team-funds.json related, gather-resources: kind combos-with -> often-confused-with; in gather-resources.json related: add {\"id\": \"drain-team-funds\", \"kind\": \"often-confused-with\"}; add the pair to research/r4/rule-problems.md item 170 (see PATB-04). Then run npm run format, npm run docs, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Both variants are the PlanetSide 2 ANT burning its load for a switchable barrier, and nothing keeps them off one card. Neither the writer's list of look-alikes nor the merge record has the pair. It is rare on natural cards (no look-alike pair from this group in 1,199 natural workshop rolls); locks give it every time.",
+        "evidence": "Locked rolls, spice 3 and 4, one variant as signature and the other as the extra: all roll, in both orders. https://planetside.fandom.com/wiki/Cortium is the page both rest on (seen_in of both). rules.json same_mechanic has 35 entries, none for this pair. A trial entry makes the generator refuse the lock in both orders (rule A11).",
+        "better_fix": "Ask Mustafa for the same_mechanic entry as proposed, as part of item 170 (see PATB-04). On a yes, tests/generator-data.test.mjs (A11 counts and test name) and docs/generator-rules.md rule A11 change with it. The related-kind edits are optional and I would not make them: at pattern level a gatherer does feed a paid power, so combos-with is true."
+      },
+      "status": "for Mustafa",
+      "how": "The pair is part of rule problem 170. The related links stay, as the skeptic advised."
+    },
+    {
+      "dimension": "patterns",
+      "group": "patb",
+      "id": "R4-PATB-02",
+      "severity": "major",
+      "file": "data/patterns/ride-on-ally.json, variants[rear-cover].overrides (no requires)",
+      "summary": "The variant ends with letting go and clearing the ground around the host, but nothing asks for a weapon. The pattern is in the transport and garrison category, so the unarmed rule can leave the card without any gun. The card then promises a fight that the unit cannot have. The two other variants of this file that shoot (clamp-for-good, take-a-mount) do ask for a weapon.",
+      "evidence": "npm run roll -- --seed lk2 --spice 4 --role support --plain --lock 'signature={\"pattern\":\"ride-on-ally\",\"variant\":\"rear-cover\",\"kind\":\"active\",\"cooldown\":\"medium\"}': the card says Main: none, has no second weapon, and its signature line asks the player to clear the ground around the host. With the signature locked and --plain, 22 of 60 infiltrator cards and 3 of 60 support cards have no weapon at all. (The workshop's own choice steers away from unarmed cards, so without --plain it is rarer.) Same fault as PATA-01.",
+      "fix": "variants[rear-cover].overrides: add \"requires\": [[\"damage:kinetic\", \"damage:armour-piercing\", \"damage:explosive\", \"damage:fire\", \"damage:electric\", \"damage:energy\", \"damage:cryo\", \"damage:sonic\", \"damage:toxic\", \"damage:emp\", \"damage:melee\", \"damage:psionic\"]] (old value: absent). Tested in a private copy: 0 of 60 infiltrator and 0 of 60 support cards are unarmed or have only a repair tool, all still roll, and validate.mjs passes. The shorter hits: line of the two sister variants also stops the unarmed cards but lets a repair tool through (PATB-08). Then run npm run format, npm run docs, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, and the proposed line works. The card can tell an unarmed unit to clear the ground around its host. Mostly on --plain cards: on workshop cards with the signature locked it was 1 of 60 infiltrator and 0 of 60 support, so it is closer to minor than major.",
+        "evidence": "--plain, spice 4, signature locked: unarmed on 20 of 60 infiltrator and 3 of 60 support cards, plus 2 of each with only a repair tool. Seed lk2, role support, prints Main: none under that signature line. With the damage: group on rear-cover: 0 unarmed, 0 repair-only, all 60 roll. drop-off-ride is often unarmed too, but its text promises no fight, so it needs no requires.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patb",
+      "id": "R4-PATB-03",
+      "severity": "major",
+      "file": "data/workshop/words.json, patterns.intercept-for-allies.gives",
+      "summary": "The tag crew is missing, so the workshop prints that the unit does nothing for its team, on a card whose main ability guards teammates. The card contradicts itself.",
+      "evidence": "holesOf in src/core/workshop.ts prints that line when neither the signature nor a part gives crew or mend. All five variants stop shots around the unit, whoever they were meant for. To see it: npm run roll -- --seed w6 --spice 2 --lock 'signature={\"pattern\":\"intercept-for-allies\",\"variant\":\"two-at-a-time\",\"kind\":\"passive\",\"cooldown\":null}': the part What it cannot do holds the line, and the signature line and the team lines on the same card say that it shields teammates. 29 of 125 cards with the signature locked print it, and 5 of the 19 natural signature cards in 1,500 rolls (seeds pb285, pb568, pb662, pb873, pb1483).",
+      "fix": "patterns.intercept-for-allies.gives: old [\"tough\", \"area\"], new [\"tough\", \"area\", \"crew\"]. The sentences that crew adds (teammates stay near it) are true for all five variants, and the third fight step still comes from tough. Tested: 0 of the same 125 cards print the line. Then run npm run format, npm run docs, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The workshop counts only the signature and the parts for the no-team line, and none of intercept-for-allies' tags is crew or mend, so a card whose main ability guards teammates says it does nothing for them.",
+        "evidence": "src/core/workshop.ts holesOf. 25 workshop cards each for two-at-a-time, missile-screen and burst-window, spice 3: 8 of 25 print the line each. With crew added to gives: 0 of 75, and 0 for limited-charges and guard-drone too. The new link sentences (friends stay near, the other weapon pays them back) hold for all five. The third fight step still comes from tough, and the last step has no crew sentence.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patb",
+      "id": "R4-PATB-04",
+      "severity": "major",
+      "file": "research/r4/rule-problems.md, item 170",
+      "summary": "The list that goes to Mustafa says that two look-alike pairs are missing from the generator's list. The merge record of the second half names two more pairs for the very same decision, and they are not in the item. A yes to item 170 as it stands would leave them open: the steered field of drain-team-funds with steer-orbital-beam, and the stolen strength of drain-health with the power link of tether-to-target.",
+      "evidence": "Item 170 names steer-delayed-blast with self-destruct and consume-ally-for-energy with sacrifice-for-allies only. research/r4/merge/README-b.md, part For the rule-fix round, second bullet, names the other two. Both are real: the open questions of steer-orbital-beam and of drain-health say that no unit or card should have both, but a lock with both rolls 60 of 60 times: hand-steered or fuelled-beam with steered-field, and steal-strength with power-link, in either order (seed pp0, spice 2). The sources agree: Halo Wars' Cleansing beam is behind both fields, and https://dota2.fandom.com/wiki/Razor, Static Link box, is behind both links.",
+      "fix": "research/r4/rule-problems.md item 170: title, old \"Two pairs of look-alike patterns can land on one card\", new \"Five pairs of look-alike patterns can land on one card\"; in Problem, old \"Two pairs are missing.\", new \"Five pairs are missing.\", and add: \"The steered field of drain-team-funds is the beam of steer-orbital-beam, with the team paying. The stolen strength of drain-health is the power link of tether-to-target. The paid barrier of drain-team-funds is the burnt load of gather-resources.\" In Fix, add the three pairs with their variants: drain-team-funds [steered-field] with steer-orbital-beam; drain-health [steal-strength] with tether-to-target [power-link]; drain-team-funds [paid-barrier] with gather-resources [spend-the-haul] (PATB-01). Add the unit hw1.prophet-of-regret.prophet-of-regret, whose beam links both patterns. If PATA-04 and PATA-05 are taken in too, the count goes up by two more. Tested in a private copy: with the three entries every such lock is refused.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Item 170 names two pairs; the second-half merge record asks for two more in the same decision, and the ANT pair of PATB-01 is a third. All three land on one card today. steer-orbital-beam is signature only (rule A6), so that pair happens only with the beam as signature, not in either order.",
+        "evidence": "research/r4/rule-problems.md item 170 (same text in the real repository) against research/r4/merge/README-b.md, part for the rule-fix round. Locked rolls land the beam with steered-field, steal-strength with power-link (both orders) and barrier with haul. With the three trial entries each is refused. steal-strength and power-link both come from https://dota2.fandom.com/wiki/Razor (Static Link box).",
+        "better_fix": "Write item 170 once for everything that is confirmed: the 2 it has, plus steered-field with steer-orbital-beam, steal-strength with tether-to-target [power-link], paid-barrier with spend-the-haul, paid-cloak with cloak (PATB-05, a repeat), and the two confirmed pairs PATA-04 (fuel-weapon-with-energy whole-bar-shot with fire-power-shot stored-energy-shot) and PATA-05 (mark-target designator with switch-weapon-mode painter-mode): eight pairs. Title and Problem line say eight. For the six new ones the A11 test counts move by +5 same and +1 repeat on a yes. Not judged by me: research/r4/patterns/result-b.json open_points also names war-footing with rally-allies, paid-rampage with overclock-self, steered-field with leave-hazard-zone, last-blast with self-destruct and hold-and-drain with disable-machine; I saw no verdict on them."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8",
+      "how": "Item 170 now lists all eight pairs."
+    },
+    {
+      "dimension": "patterns",
+      "group": "patb",
+      "id": "R4-PATB-05",
+      "severity": "minor",
+      "file": "data/patterns/drain-team-funds.json, variants[paid-cloak] (no overrides)",
+      "summary": "The variant is a cloak, but it has none of the limits that the pattern cloak sets. A huge unit or an airship can turn invisible with it, though cloak rules both out. One card can hold two cloaks on two keys. And it can stand beside draw-fire, which cloak forbids because an unseen unit draws no fire.",
+      "evidence": "data/patterns/cloak.json, generator: excludes size:huge and mobility:airship; conflicts_with burrow, shroud-area and draw-fire. With paid-cloak locked as signature, 15 of 300 cards are huge and 7 are airships (some are both), for example seed pc56, spice 2 (a huge airship). Lock tests: cloak-on-key with paid-cloak rolls 20 of 20 times; draw-fire with paid-cloak 20 of 20; draw-fire with cloak-on-key 0 of 20 (rule A7). The writer named paid-cloak with cloak as a possible look-alike (research/r4/patterns/result-b.json, open_points), but it never reached the list for Mustafa.",
+      "fix": "variants[paid-cloak]: add \"overrides\": {\"excludes\": [\"size:huge\", \"mobility:airship\"]}. Tested: 0 huge cards and 0 airships in 300, all still roll. In related, cloak: kind combos-with -> often-confused-with. Ask Mustafa, together with item 170, for a repeat entry: {\"a\": {\"pattern\": \"drain-team-funds\", \"variants\": [\"paid-cloak\"]}, \"b\": {\"pattern\": \"cloak\"}, \"verdict\": \"repeat\"}. Tested: the double cloak is then refused. The clash with draw-fire cannot be written per variant (overrides have no conflicts_with); the same list can take it, or it stays as a known gap. Then run npm run format, npm run docs, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. paid-cloak is the one self-cloak variant outside cloak, and it has neither cloak's limits nor its clashes. One caveat: its sources are big commander units, so leaving out huge is a design choice made for consistency with cloak.",
+        "evidence": "--plain, spice 4, paid-cloak locked: 14 of 200 cards are huge and 3 are airships. cloak-on-key with paid-cloak rolls 20 of 20, draw-fire with paid-cloak 20 of 20, draw-fire with cloak-on-key 0 of 20 (A7). With the excludes: 0 huge, 0 airships, all 200 roll. With a trial repeat entry the double cloak is refused.",
+        "better_fix": "Make the excludes change as proposed. The repeat entry goes into item 170 (Mustafa's list); on a yes the A11 test and docs/generator-rules.md counts change too, which the finding leaves out. Do not put draw-fire on the same_mechanic list: it is not the same mechanic. Leave that clash as a known gap or a rule-problem line. The related-kind change is optional."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8",
+      "how": "The variant now rules out huge units and airships, as the pattern cloak does. The repeat pair is part of rule problem 170."
+    },
+    {
+      "dimension": "patterns",
+      "group": "patb",
+      "id": "R4-PATB-06",
+      "severity": "minor",
+      "file": "data/patterns/steer-orbital-beam.json, related[drain-team-funds].kind; data/patterns/drain-team-funds.json, related[steer-orbital-beam].kind",
+      "summary": "Both files say that the two patterns combine well. The last open question of steer-orbital-beam says the opposite: the steered field is this beam again, and no unit should have both.",
+      "evidence": "related in both files has kind combos-with for the other one. open_questions, last entry, of steer-orbital-beam.json recommends no. The pattern pages in docs print these lists. drain-health and tether-to-target, the other pair of this kind, are marked often-confused-with both ways.",
+      "fix": "In both files: kind, old \"combos-with\", new \"often-confused-with\". The Prophet of Regret links both patterns for one and the same ability, so no unit changes. Then run npm run format, npm run docs, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": false,
+        "reason": "Not a fault. related is kind of pattern to pattern: the team's bill (how a power is paid) and the orbital beam (what it does) really do combine, and the Prophet of Regret links both for one ability. The open question is only about drain-team-funds' own steered-field variant, which is that beam again; the look-alike list (PATB-04) handles that.",
+        "evidence": "open_questions of steer-orbital-beam speaks of the steered field. steer-orbital-beam fuelled-beam's own seen_in says the Prophet pays it from the side's supplies. No code in src/core reads related; only the pattern pages print it.",
+        "better_fix": ""
+      },
+      "status": "answered",
+      "answer": "The skeptic did not confirm it; the verdict gives the reason. Nothing changed."
+    },
+    {
+      "dimension": "patterns",
+      "group": "patb",
+      "id": "R4-PATB-07",
+      "severity": "minor",
+      "file": "data/patterns/double-tap-jam.json, variants[clear-by-hand].overrides; data/patterns/bond-with-partner.json, variants[side-by-side].overrides; data/patterns/earn-while-active.json, variants[walking-generator].overrides.excludes",
+      "summary": "Three variants work only for a unit that can stand still, and a jet cannot. With clear-by-hand a jammed gun on a jet never comes back, because the player must stand still to clear it. The side-by-side bonus works only while standing right next to the partner. The walking generator must stand still for its refit.",
+      "evidence": "data/vocab/mobility.json, term jet: it has to keep moving. With the signature locked and class aircraft, 61 of 120 clear-by-hand cards and 57 of 120 side-by-side cards are jets, for example seed jt0, spice 2, for both. walking-generator is an extra only, on all classes, with no limit either. None is a deploy ability, so the rule proposed in item 137 would not catch them. Same fault as PATA-15; steer-orbital-beam in this group already leaves jets out for this reason.",
+      "fix": "clear-by-hand: add \"overrides\": {\"excludes\": [\"weapon-trait:overheat\", \"weapon-trait:spin-up\", \"weapon-trait:charge-up\", \"mobility:jet\"]} (it has no overrides today; the base list must be repeated, because an override replaces it). side-by-side overrides: add \"excludes\": [\"mobility:jet\"]. walking-generator overrides: add \"excludes\": [\"mobility:jet\"]. Tested: 0 jets in 120 aircraft cards for the first two, all still roll, validate.mjs passes. Then run npm run format, npm run docs, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. A jet cannot stand still, so a jammed gun is never cleared, the side-by-side bonus has no way to apply to a ground partner, and the refit never goes in. None is a deploy ability, so item 137 would not catch them.",
+        "evidence": "data/vocab/mobility.json jet: has to keep moving. Signature or extra locked, class aircraft, spice 4, 60 rolls each: jets on 26 (clear-by-hand), 25 (side-by-side) and 27 (walking-generator). With the three excludes: 0 jets, all roll, validate passes.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patb",
+      "id": "R4-PATB-08",
+      "severity": "minor",
+      "file": "data/patterns/ride-on-ally.json, variants[clamp-for-good] and [take-a-mount].overrides.requires; data/patterns/bond-with-partner.json, generator.requires and variants[two-in-one].overrides.requires; data/patterns/drain-team-funds.json, variants[paid-rampage].overrides.requires",
+      "summary": "These blocks ask for a weapon with hits: links so that the unit can shoot. A repair tool meets such a link too, because its targets are infantry and vehicles, though it mends them. So a card can promise shooting as an extra turret, a mark from its shots or much harder hits, while its only weapon is a repair tool.",
+      "evidence": "data/vocab/weapon-families.json, repair-tool: damage repair only, targets infantry, ground vehicles, low air, structures, naval. Locked signature, role support, --plain: clamp-for-good 4 of 60 (seed lk0, spice 2), take-a-mount 2 of 60, each bond variant but two-in-one 2 of 60 (crossed-hits: seed lk7, spice 5), paid-rampage 1 of 60 (seed lk7, spice 5: Main: Repair tool, and the signature says it hits much harder). Rare on natural cards.",
+      "fix": "Replace the hits: group by a group of the harming damage types, [\"damage:kinetic\", \"damage:armour-piercing\", \"damage:explosive\", \"damage:fire\", \"damage:electric\", \"damage:energy\", \"damage:cryo\", \"damage:sonic\", \"damage:toxic\", \"damage:emp\", \"damage:melee\", \"damage:psionic\"], in clamp-for-good, take-a-mount, bond-with-partner generator.requires and two-in-one (there it stays beside [\"crew:squad\"]); in paid-rampage add it as a second group beside the hits: group. Tested in a private copy: 0 repair-only cards in the same rolls for all of them, every one still rolls 60 of 60, validate.mjs passes. The line proposed in PATA-01 (hits: only) has the same gap. Then run npm run format, npm run docs, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, rare. A repair tool meets the hits: group, so a card can promise shooting, marks or harder hits with nothing that harms. To the extra question: yes, the damage: line should replace the hits-only line in burn-energy burn-on-hit and block-abilities block-on-hit too. Their lines say the weapon's hits do the work, and a repair tool never hits an enemy. Replacing is safe: every weapon family that harms can hit infantry or vehicles.",
+        "evidence": "Locked, --plain. Spice 5, support, repair-only of 60: clamp-for-good 4, take-a-mount 1, sworn-partner 1, crossed-hits 1; paid-rampage 2 of 100 with no role (seeds lk3, lk7). On the two on-hit variants with the real repository's hits line, spice 4: 3 of 100 support and 1 of 100 with no role (seeds lk21, lk50, lk97). With the damage: line: 0 in every case, all cards roll, validate passes.",
+        "better_fix": "As proposed for the four patterns of this group (add it as a second group in paid-rampage, keep crew:squad in two-in-one). Also data/patterns/burn-energy.json variants[burn-on-hit].overrides.requires and data/patterns/block-abilities.json variants[block-on-hit].overrides.requires: old [[the six hits: links]], new [[\"damage:kinetic\",\"damage:armour-piercing\",\"damage:explosive\",\"damage:fire\",\"damage:electric\",\"damage:energy\",\"damage:cryo\",\"damage:sonic\",\"damage:toxic\",\"damage:emp\",\"damage:melee\",\"damage:psionic\"]]. The same line serves PATB-02."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patb",
+      "id": "R4-PATB-09",
+      "severity": "minor",
+      "file": "data/workshop/words.json, patterns.ground-slam.gives",
+      "summary": "With area first, every unit with this signature is told to use the slam to make that ground its own. A slam hits once and holds no ground; only scorched-ring leaves something behind.",
+      "evidence": "fightOf in src/core/workshop.ts takes the third fight step from gives[0]. All 175 cards with the signature locked (25 for each of the 7 variants) hold that sentence, for example seed w0, spice 1, shove-ring. Same fault as PATA-09; throw-explosive has burst first.",
+      "fix": "patterns.ground-slam.gives: old [\"area\"], new [\"burst\", \"area\"]. Tested: all 175 then get the sentence about the big hit. The sentence about leaving it between you and them still comes up on about half the cards, as it does for every pattern with area; it goes too if area is dropped, and then scorched-ring loses a true one. Then run npm run format, npm run docs, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, and the swap is right: five of the seven variants are a single hit. The claim that only scorched-ring holds ground is slightly off: steady-beat keeps pounding while on, and for it the big-hit sentence is weaker. Tags are per pattern, so this is the better state.",
+        "evidence": "fightOf takes the third step from gives[0]. 12 workshop cards per variant, spice 4: 84 of 84 say to make that ground yours; with burst first, 84 of 84 speak of the big hit. The last step about leaving it between you and them stays on 29 of 84. Tests pass.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patb",
+      "id": "R4-PATB-10",
+      "severity": "minor",
+      "file": "data/workshop/words.json, patterns.jam-sensors.wants",
+      "summary": "The tag friends writes that the jammer works best among teammates and pays them back for staying near. For self-jammer this is false: it covers only the player, and its own weakness says so. For blackout, which hits the whole enemy team's minimap, it does not matter where teammates stand.",
+      "evidence": "17 of 25 cards with self-jammer locked and 23 of 25 with blackout locked print such a sentence, for example seed w0, spice 1, self-jammer: a command antenna is said to bring teammates close, where the signature works best. research/r4/merge/README-b.md, part on the sample units, says that a tag must be true for every variant. Same fault as PATA-08.",
+      "fix": "patterns.jam-sensors.wants: old [\"friends\"], new []. gives stays []. Tested: no such sentence about the signature is left. One side effect: with fewer links the workshop picks other parts, and the line that the unit does nothing for its team comes up more often (10 of 25 instead of 4 for jamming-bubble), which is false for the five variants that cover the team. PATB-11 cures both. Then run npm run format, npm run docs, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The friends tag prints that teammates make the jammer work, which is false for self-jammer and blackout. The side effect is real too: more covering cards say the unit does nothing for its team. On balance the change removes far more false lines than it adds.",
+        "evidence": "Workshop cards, spice 4, 25 per variant: a friends sentence about the signature on 23 (self-jammer) and 24 (blackout, ultimate); with wants [] on 0. The no-team line on jamming-bubble, placed-jammer, false-contacts and counter-jamming goes from 2 to 6 of 25. PATB-11 is the full cure.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patb",
+      "id": "R4-PATB-11",
+      "severity": "minor",
+      "file": "data/workshop/words.json, patterns.drain-team-funds and patterns.jam-sensors (tags per pattern, not per variant)",
+      "summary": "war-footing speeds up every teammate near the unit, yet its card can print that the unit does nothing for its team. The tags hold for a whole pattern, and the five other variants of drain-team-funds do nothing for teammates, so no single tag list is right. The same holds for jam-sensors, where one variant covers only the player and five cover the team.",
+      "evidence": "7 of 25 cards with war-footing locked print the line, for example seed w0, spice 4. The tags of both patterns were set to empty lists on purpose (research/r4/merge/README-b.md, part on the sample units). src/core/workshop.ts reads w.words.patterns[pattern] with no look at the variant.",
+      "fix": "Let an entry in words.json carry tags for single variants, and let workshop.ts read them first. drain-team-funds: add \"variants\": {\"war-footing\": {\"gives\": [\"crew\"], \"wants\": [\"friends\"]}}. jam-sensors: gives [\"crew\"], wants [\"friends\"], with \"variants\": {\"self-jammer\": {\"gives\": [], \"wants\": []}, \"blackout\": {\"gives\": [\"crew\"], \"wants\": []}}. This is a small code change in src/core/workshop.ts (where the pieces are built) with a test in tests/workshop.test.mjs; it was not tried here. If it is too much for this batch, write it down as an open point and make only the change of PATB-10.",
+      "verdict": {
+        "real": true,
+        "reason": "The fault is real. It is frequent when the variant is the chosen signature and very rare on natural cards. The code change was not judged.",
+        "evidence": "Workshop cards with the signature locked, spice 4, 100 each: the no-team line on 36 war-footing cards (first seed w0) and 21 cards of each covering jam variant (first seed w7). In 1,199 natural workshop cards war-footing was never the signature, and a covering jam variant was on 5, of which 2 printed the line.",
+        "better_fix": ""
+      },
+      "status": "open",
+      "how": "The words that fill a card's sentences belong to a pattern, not to one variant. A fix needs a small change in the workshop's code. It is listed under what is left open in research/r4/README.md."
+    },
+    {
+      "dimension": "patterns",
+      "group": "patb",
+      "id": "R4-PATB-12",
+      "severity": "minor",
+      "file": "data/patterns/double-tap-jam.json, variants[chance-jam, rising-risk, timed-beat, clear-by-hand, one-barrel-of-two, backfire].summary",
+      "summary": "The lines speak of the gun, as if the unit had one. The pattern needs one of seven weapon families, and the second weapon can be the one that meets this. A card with a flamethrower first and a cannon second does not tell the player that only the cannon can shoot early.",
+      "evidence": "25 of 1,500 natural cards hold the pattern. 22 of them also carry a weapon outside the seven families, and on 13 that other weapon is the main one, for example pb1165 (spice 1, flamethrower and cannon) and pb1356 (spice 2, blades and cannon). With the signature locked, 151 of 280 cards have the fitting gun only as the second weapon. Same fault as PATA-13.",
+      "fix": "New summaries. chance-jam: \"One of your guns can fire again before it is ready, for a second shot at once; each early shot has a small chance to jam it for a few seconds.\" rising-risk: \"One of your guns can take early shots: the first is nearly safe, and each further one in a row is more likely to jam it; a short pause brings the risk back down.\" timed-beat: \"One moment in the cycle of one of your guns is marked: press fire right there for a clean second shot, or press too soon and it jams.\" clear-by-hand: \"Early shots can jam one of your guns, and the jam stays until you stand still for a moment and clear it, so you choose when to be helpless.\" one-barrel-of-two: \"One of your guns has two barrels that fire early and jam apart from each other, so one jam takes only half of its fire away.\" backfire: \"Fire one of your guns early for a second shot at once; when it goes wrong, the shot bursts in the barrel, hurts you and anyone close by, and leaves that gun silent.\" Tested: validate.mjs and the pattern-lines test pass. Then run npm run format, npm run docs, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: the card says the gun even when only the second weapon can fire early. The proposed wording has its own fault: One of your guns implies two guns, and many cards have one.",
+        "evidence": "chance-jam locked, --plain, spice 3, 140 cards: on 62 only the second weapon fits (seed dt2: plasma first, cannon second), and 54 have just one gun. Wording below passes validate and the pattern-lines test.",
+        "better_fix": "Use these summaries in data/patterns/double-tap-jam.json: chance-jam: \"A gun of yours can fire again before it is ready, for a second shot at once; each early shot has a small chance to jam it for a few seconds.\" | rising-risk: \"A gun of yours can take early shots: the first is nearly safe, and each further one in a row is more likely to jam it; a short pause brings the risk back down.\" | timed-beat: \"One moment in the cycle of a gun of yours is marked: press fire right there for a clean second shot, or press too soon and it jams.\" | clear-by-hand: \"Early shots can jam a gun of yours, and the jam stays until you stand still for a moment and clear it, so you choose when to be helpless.\" | one-barrel-of-two: \"A gun of yours has two barrels that fire early and jam apart from each other, so one jam takes only half of its fire away.\" | backfire: \"Fire a gun of yours early for a second shot at once; when it goes wrong, the shot bursts in the barrel, hurts you and anyone close by, and leaves that gun silent.\" Then npm run format, docs, manifest and cards."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patb",
+      "id": "R4-PATB-13",
+      "severity": "minor",
+      "file": "data/patterns/drain-team-funds.json, player_translation.as_user[2] and changes_from_rts[5]",
+      "summary": "as_user says that nothing has to fill up and that the power can be used two times running. changes_from_rts says that a short recharge belongs here, so that nobody flicks it off and on. The three source units all have a recharge after each use. changes_from_rts speaks of the Prophet's beam only.",
+      "evidence": "data/units/hw1.json: Rage, Vortex and Cleansing all have a medium recharge (15 to 45 seconds) and their summaries say so; research/r4/merge/README-b.md, table of changed values, says that Rage and Vortex got it in the merge, after the pattern was written. Rolled cards give the power a wait of up to that band as well (channel, medium).",
+      "fix": "as_user[2], new: \"There is no bar to fill, so after a short wait you can use it again. The second time, the question is only if the team still has the money.\" changes_from_rts[5], first sentence, new: \"All three powers in Halo Wars also have a recharge after each use.\" The rest stays. Then run npm run format, npm run docs and npm run manifest.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed but small: the line contradicts the sources, the card's own cooldown and the page's last changes_from_rts entry. It is a reserve line, so it shows on the pattern page and was on no card.",
+        "evidence": "data/units/hw1.json: Rage, Vortex and Cleansing are toggles with a medium cooldown (15 to under 45 seconds). 120 locked drain-team-funds workshop cards: none holds the sentence about using it twice in a row.",
+        "better_fix": "as_user[2]: \"There is no bar to fill, so as soon as it has recharged you can use it again. The second time, the question is only if the team still has the money.\" (a medium recharge is not a short wait). changes_from_rts[5] first sentence as proposed."
+      },
+      "status": "fixed",
+      "commit": "b5d68e8"
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "R4-TOOLING-01",
+      "severity": "major",
+      "file": "docs/generator-rules.md section 18 (line 486, the known gap in T2); tests/core-sweep.test.mjs lines 323-328; src/core/locks.ts lines 8-12",
+      "summary": "Locking a card's own roles can now replace its extra abilities, not only weapon traits. The sheet says only the trait gap happens with roles, and the relaxed test lets any later change pass.",
+      "evidence": "Test seed lock-60 (spice 1, infantry, t3, allied, roles disabler + anti-air, infiltrator), locked to its own roles: second weapon traits chain, anti-air become anti-air, silence, AND the extras suppress-with-fire + lay-smoke become spawn-decoy + bombard-area. Over 1,800 roles locks (lock-0 to lock-1799): 6 of 1,778 cards differ, 3 of them in the extras (lock-808 gains block-abilities where the card had no extra). The same run on main-branch data: 4 of 1,771 differ, none in the extras. The test checks only that the FIRST differing trace field is a weapon's traits (line 325-326); its comment says nothing else may change, which it does not check.",
+      "fix": "1) docs/generator-rules.md line 486: replace the last sentence ('With the roles locked to their own values the same can happen (seen on one card on 24 December 2026, after batch R4's patterns came in).') with 'With the roles locked to their own values it can go further: the traits change and with them the extra abilities (with batch R4's patterns, 6 of 1,778 cards differed, 3 of them in their extras). The card is still valid.' 2) tests/core-sweep.test.mjs: before the check(again.draft) assert add: const gun = w => w && { ...w, traits: [] }; const rest = x => card({ ...x, abilities: name === 'roles' ? [] : x.abilities, armament: { ...x.armament, primary: gun(x.armament.primary), secondary: gun(x.armament.secondary) } }); assert.equal(rest(again.draft.parts), rest(p), `lock-${i} ${name}`); and change the comment to say that only weapon traits, and under a roles lock the extras, may differ (tried: the test passes). 3) src/core/locks.ts comment: add the roles-lock case.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The integrator rolled seeds lock-0 to lock-1799 again, each locked to its own roles.",
+        "evidence": "1,778 cards compared: 6 differ, 3 of them in their extras.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "R4-TOOLING-02",
+      "severity": "major",
+      "file": "src/core/reach.ts line 159; scripts/check-cards.mjs line 1223; pattern lose-match-on-death (implies availability:unique)",
+      "summary": "A lock on lose-match-on-death is refused at spice 1, 2 and 3 (the default spice is 2). Rule G5 (question SP) says spice never makes a combination you asked for unavailable.",
+      "evidence": "docs/generator-rules.md section 2, G5: a part that a chosen pattern implies is set even above the spice gate. All 5 variants locked at spice 1 and 3 give 'cannot set implied availability:unique (G3, A8, G5, G6)'; at spice 4 and 5 they roll. reach.ts domains() applies availability's min_spice in 'forced' mode too, unlike every other part. No pattern on main implied an availability, so R4 data exposes it; on main the only refusals at spice 1 are older, unrelated ones.",
+      "fix": "src/core/reach.ts line 159: old 'a.weight > 0 && spice >= (a.min_spice ?? 1) && tierAtLeast(...)', new 'a.weight > 0 && (mode === 'forced' || spice >= (a.min_spice ?? 1)) && tierAtLeast(...)'. scripts/check-cards.mjs before line 1223 add: const needed = (card.locks || []).some(l => l === 'signature' || l === 'abilities') && links.includes(`availability:${p.availability}`); and add '&& !needed' to the min_spice condition (the tier gate stays). Tried in the workspace: 15 locked cards at spice 1-3 roll as unique and pass the checker; core-roles, check-cards and roll-card tests pass. Add a test that locks this signature at spice 2. If spice 4 is meant to be a hard gate instead, say so in G5 and section 7.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. G5 says that rarity does not apply to a part that a chosen pattern implies, and only availability was treated otherwise. The tier gate stays, because it is a hard rule.",
+        "evidence": "With the change, all five variants locked at spice 1 to 3 roll as unique units and pass the checker (new test in tests/core-locks.test.mjs).",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "R4-TOOLING-03",
+      "severity": "minor",
+      "file": "research/generator/rule-sheet/scripts/hard-control.json (patterns list); docs/generator-rules.md section 6 result line",
+      "summary": "The sheet says hard-control.mjs counted 60 variants (49 stun, 11 latch) on 24 December. The script gives 58 (47, 11): its list lacks the two new entries.",
+      "evidence": "node research/generator/rule-sheet/scripts/hard-control.mjs prints 58 listed (stun 47, latch 11). data/generator/rules.json has drain-health hold-and-drain and ground-slam stun-stomp; hard-control.json has neither.",
+      "fix": "Append to patterns in hard-control.json: { \"pattern\": \"drain-health\", \"class\": \"stun\", \"variants\": [\"hold-and-drain\"], \"escape\": 1 } and { \"pattern\": \"ground-slam\", \"class\": \"stun\", \"variants\": [\"stun-stomp\"], \"escape\": 1 }. Tried: the script then prints 60 (49, 11) with the same rule breakers. No sheet change.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. With the two entries the script counts what the sheet says.",
+        "evidence": "hard-control.mjs prints 60 variants: 49 stun, 11 latch.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "R4-TOOLING-04",
+      "severity": "minor",
+      "file": "docs/generator-rules.md sections 3, 8, 9, 11, 14 and the header line",
+      "summary": "Sections 4, 6, 10 and N3 were recounted for 96 patterns, but counts beside them still give the 69-pattern figures, and M1 now states something false.",
+      "evidence": "The old figures reproduce exactly from main-branch data; the current ones come from counts.mjs, link-kinds.mjs, sw-links.mjs, dead-classes.mjs and check-generator-data.mjs on this state. In section 9, N3 says 71 distinct links while the table right below still totals 275. M1 says every base block has one strength and one weakness; steer-orbital-beam has two weaknesses.",
+      "fix": "Section 3: variants by min_spice 142/188/130/35/6 -> 186/249/174/49/7; 'opens 130 more variants' -> 174. M1: 'Every base block has exactly one of each' -> 'Every base block has one of each, except steer-orbital-beam with two weaknesses'; 77 -> 164 strengths overridden, 115 -> 201 weaknesses. M2: 258/70/9/5 -> 469/87/9/5 (the '21 links' figure was not recounted: mark it as of a592331). Section 9 table, countered_by: '275 links, 18 kinds' -> '471 links, 18 kinds'; role 125, weapon-trait 80, class 51, range 50, speed 44, pattern 40, weapon 24, sensor 19, damage 9, mobility-trait 8, armour-class 8, nature 5, delivery 3, target, armour-model, size, cost, immune 1 each. counters: '125 links, 17 kinds' -> '226 links, 20 kinds'; role 39, class 34, pattern 30, speed 17, target 16, armour-class 16, weapon 13, mobility-trait 12, range 11, category 8, weapon-trait 6, delivery 5, nature 5, sensor 5, crew 3, resource 2, cost, armour-model, damage, sight 1 each. T-a: 761 real names -> 1013, 601 source terms -> 773. Section 14 last line: add that dead-classes.mjs now lists two variants whose kinds hold ultimate at min_tier t2 (draw-fire called-duel, steer-delayed-blast drive-and-detonate; harmless, A3 offers ultimate only at t3). Header: say which sections were recounted on 24 December.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The counts were taken again with counts.mjs, sw-links.mjs, link-kinds.mjs, names.mjs and dead-classes.mjs. The header now says which counts are new and which are still from a592331.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "R4-TOOLING-05",
+      "severity": "minor",
+      "file": "tests/roll-card.test.mjs line 205 (T5) and lines 153-155 (N2, N3)",
+      "summary": "T5's floor of 49 satisfiable links is left from the old 52; there are 69 now, so T5 passes when the module wrongly drops many links. The N2 test still speaks of three links and keeps a branch that never runs.",
+      "evidence": "Planted fault: satisfiable() in src/core/matchups.ts returns false for every pattern: link. 54 links remain and T5 passes, as does the whole of roll-card.test.mjs; only cross-check.test.mjs catches it. T5 does fail when a lock is broken (sensor locks skipped: fails on sensor:detector). raise-shield now has a file, so line 155's if is never true.",
+      "fix": "Line 205: replace assert.ok(can.length >= 49, ...) with assert.deepEqual(links.filter(l => !satisfiable(ix, l)).sort(), ['immune:stack-to-overload', 'weapon-trait:stun']) (matches the module today). Line 153: 'the three the sheet names' -> 'the two the sheet names'. Line 155: replace the if with assert.equal(satisfiable(ix, 'pattern:not-written'), false).",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The test now names the two links that no card can satisfy, so a module that drops more links fails.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "R4-TOOLING-06",
+      "severity": "minor",
+      "file": "tests/roll-fixes.test.mjs lines 330-331 (each extra shows what it does)",
+      "summary": "The changed test accepts an extra ability's summary written with any of the card's keys, so a card that shows another ability's key would pass.",
+      "evidence": "shown is built from every control input of the card plus none. The renderer (scripts/lib/render-card.mjs, abilities block) uses only the input of the control whose action is that ability's name.",
+      "fix": "Replace the two lines with: const shown = summaryFor(ix, summary, c.text.how_it_plays.controls.find(x => x.action === pat(a.pattern).name)?.input); if (realNameIn(ix, summary) === undefined) assert.ok(shown !== undefined && text.includes(shown), `${c.seed}: ${a.pattern}`). Tried: passes.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The test now asks for the summary with the key of that very ability.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-01",
+      "severity": "major",
+      "file": "research/r4/README.md, table MechWarrior (9 units), columns Tier and Price",
+      "summary": "All nine MechWarrior rows print the tier as 'undefined' and the price as '[object Object]'.",
+      "evidence": "Row-by-row comparison of the four tables with data/units: the other 76 rows match; for all nine mechwarrior units tier is null and cost_band is an object whose band is null.",
+      "fix": "In the nine rows (Raven RVN-3L to Atlas AS7-D) change Tier 'undefined' to 'none' and Price '[object Object]' to 'none'. If a script writes the tables, make it read cost_band.band and print 'none' for null.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed in the table of the draft.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-02",
+      "severity": "major",
+      "file": "research/r4/README.md, Coverage gained, bullet 'Still thin'",
+      "summary": "'Your closed lists left them out' is false: no list of Mustafa's excludes ships. 'No game of this batch gave one' also hides that Planetary Annihilation has ships.",
+      "evidence": "research/r4/prep/trim.json, coverage: StarCraft II and Halo Wars build no ships, the PA researcher offered none because its ships repeat other units, and MechWarrior's naval units were left out. research/registry-notes/games-r4.md line 176 lists nine PA naval units. The one closed list in docs/proposal.md (line 85) is StarCraft II's and names no ship.",
+      "fix": "Replace the bullet with: 'Still thin: ships. StarCraft II and the two Halo Wars games build none. Planetary Annihilation has them, but the prep's unit list took none, and MechWarrior's ships were left out too.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed in the prep's record (trim.json, coverage).",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-03",
+      "severity": "major",
+      "file": "research/r4/README.md, Units that break rules, bullets 'Roles (59)' and 'Patterns (16)'",
+      "summary": "Two descriptions of the fit notes are false. Only 17 of the 59 role notes ask for raider, siege, scout or disabler on a unit that came out as assault. No note in the Patterns group is about jamming that works in part.",
+      "evidence": "fit_notes of the 85 units grouped by path: roles 59, of which 34 ask for those four roles and 30 sit on assault units, 17 are both. Patterns 16 (abilities/*/patterns 15, armament/*/patterns 1): capturing is in three (Jackrabbit twice, Commander); the only partial-jamming note is on the MechWarrior Raven at sensors/traits, which is not in this group.",
+      "fix": "Roles bullet: 'more than half ask for raider, siege, scout or disabler (34 of 59). Half of all 59 sit on assault units (30).' Patterns bullet: 'mechanics that have no pattern, or a version that no pattern covers. The most repeated is capturing (3 notes).'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. A count of its own by the integrator gives 59 notes on roles, 33 of them asking for the four roles and 30 on assault units. The text now says it without exact figures.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-04",
+      "severity": "major",
+      "file": "research/r4/README.md, TL;DR 'Rule problems' and section 'Rule problems' line 1; docs/handoff.md section 3 item 3",
+      "summary": "The report says old and new rule problems are in one list that has them all. 47 of R3's 83 open items are not in research/r4/rule-problems.md.",
+      "evidence": "rule-problems.md holds only the 36 R3 items that R4 adds to (section 'R3 items that R4 adds to'); research/r3/rule-problems.md has 83 open items. 83 - 36 = 47. The handoff names only the R4 file as the input of the rule-fix round, so a round run from it would drop them.",
+      "fix": "TL;DR: 'R4's new problems, and the old ones that R4 adds to, are in one list, with a proposed fix for each. The other 47 open items of R3 stay in R3's list.' Section: replace 'rule-problems.md has them all' with 'rule-problems.md has R4's items and the 36 R3 items it adds to; the other 47 are in ../r3/rule-problems.md'. Handoff item 3: 'Its input is research/r4/rule-problems.md and research/r3/rule-problems.md.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: 83 open items in R3's list, 36 of them in R4's.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-05",
+      "severity": "major",
+      "file": "research/r4/README.md, 'Pages that could not be used'; the working files, decision 6",
+      "summary": "Mustafa chose on 23 December that an agent asks the Master Unit List once more. No record shows that it was asked, and neither text says so; both rest on the refusal of 11 November.",
+      "evidence": "prep/README.md section 8, answer 9 and section 9; games-r4.md line 712 (asked once more, in the plain way). The MechWarrior fill reports and notes (b16-b22) say the list was not asked again, some as instructed; tool-problems-b.md line 11 says refusing sites were not asked again. No file has a request dated 23 or 24 December.",
+      "fix": "Either make the one agreed plain request (the integrator, not a reviewer) and write its date and answer into games-r4.md and the README, or add to both texts: 'You asked for one more try on 23 December. It was not made.' Decision 6 then offers that try as an option.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The integrator made the one plain request on 24 December 2026: refused again, HTTP 403. The notes and both texts say so.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-06",
+      "severity": "major",
+      "file": "research/r4/README.md 'Left open'; pr-body.md 'For Mustafa' and decision 6; research/r4/rule-problems.md item 219",
+      "summary": "Wrong 'Mech counts. Rear armour is missing on seven 'Mechs, not eight. Decision 6 says nine 'Mech roles, but one of the nine units is not a 'Mech.",
+      "evidence": "data/units/mechwarrior.json: eight units are 'Mechs (class walker); the Elemental is infantry battle armour with a flat-pool model. Of the eight, the Phoenix Hawk LAM already has directional armour, so seven are left. Item 219 also says only most of them would gain the model, not all.",
+      "fix": "README: 'Rear armour of seven 'Mechs. One site has the figures. Most of them would likely get directional armour.' PR For Mustafa: 'rear armour of seven 'Mechs'. Item 219: 'the seven other 'Mechs', 'Read the seven readouts'. PR decision 6: title 'Look up the MechWarrior roles yourself?' and B: 'send me the role of each of the eight 'Mechs and the Elemental'.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: eight of the nine units are walkers, and one of the eight has directional armour already.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-07",
+      "severity": "major",
+      "file": "research/r4/README.md, How it ran, step 3",
+      "summary": "'A second agent ... settled every point the first one doubted' is false: many points stayed open after that check.",
+      "evidence": "The check.json files of the 45 fill jobs: 123 of 1,251 entries under settled carry the verdict 'open', and still_open lists 228 points. merge/README.md says the merge pass settled points that the coders and second agents left open.",
+      "fix": "Change to: '... then read the whole job again at the sources and gave a ruling on every point the first one doubted. What stayed open went to the merge pass and the rule list.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: the check files hold points marked as open.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-08",
+      "severity": "major",
+      "file": "research/r4/README.md, Rule problems, bullets '14 matter most' and '10 are left for the batch'",
+      "summary": "Six of the 10 batch items need no missing source and no answer of his; they are simply not done. 'Each with my advice' is also not true for item 208.",
+      "evidence": "rule-problems.md, 'Open, for the batch': 210 (pattern texts), 211 (immunity note), 213 (armour note), 214 (decide in the note) 218 (follow the video game) name their fix and wait for nothing, and 219 only needs eight known readouts read (seven, see RECORD-06). Fixes of 211, 213, 218 and 219 would change coded values. The first table's row for 208 says there is no choice yet.",
+      "fix": "Bullet: '10 are left for the batch: notes, pattern texts and unit data, no rule. Six are not done yet (210, 211, 213, 214, 218, 219); the other four wait for a source or for your answer. Nothing is changed for them yet; some would change coded values.' 14 bullet: 'each with my advice, except 208, which waits for a source'. PR decision 3 A: 'the 13 that matter most and have a fix'.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The six items stay open on purpose: some would change units that have been checked, and the rule-fix round checks its units again.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-09",
+      "severity": "minor",
+      "file": "research/r4/rule-problems.md, first table row 132 and entry 132",
+      "summary": "Item 132 says 23 units; the data now has 22, and one unit it names (pa.shared.icarus) does have the anti-air role.",
+      "evidence": "Count of units with an anti-air weapon tag and no anti-air role: 23 at commit 1497483, 22 now (the Elephant gained anti-air second in the second merge). pa.shared.icarus has anti-air as main role in every commit.",
+      "fix": "Row and entry: '23' to '22' in all three places ('23 R4 units', '23 units of this batch', 'Most of the 23'); delete `pa.shared.icarus` from the entry's unit list.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: 22 units have an anti-air weapon tag and no anti-air role.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-10",
+      "severity": "minor",
+      "file": "research/r4/README.md, Units that break rules, bullets Speed, Body and Others",
+      "summary": "The group descriptions do not fit their members.",
+      "evidence": "atypical rules in data/units: of the 12 under Speed one is a class break (Archon, hover), and the Queen, Elemental, Observer and Kaiju are not big fliers or walkers. Of the 11 Body breaks, capital ships and the Kaiju cover 7; the rest are Brood Lord, Archon, Manhattan and Prophet of Regret. 'Three light creatures or heroes' includes the Hunter Captain, whose armour is heavy.",
+      "fix": "Speed (12): 'mostly units slower than their movement type allows, such as ... ; one is the Archon, which floats but counts as a walker.' Body (11): add 'and four odd shapes, such as the Manhattan bomb'. Others: 'three creatures or heroes whose armour class does not fit their size'.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed by the list of recorded rule breaks.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-11",
+      "severity": "minor",
+      "file": "research/r4/README.md, Coverage gained 'What is new' and TL;DR 'Roles'",
+      "summary": "Living units are not new to the library, and the role sentence leaves out the raider exception.",
+      "evidence": "data/units/ra1.json has the Attack Dog (organic, beast body), and R1 and R3 have many organic soldiers. docs/fields.md roles.primary step 5: a fast unit with light or no armour becomes raider, not assault.",
+      "fix": "'living war machines and living fliers (the Zerg)'; 'The rules send there every armed unit that no earlier step claims, unless it is fast and lightly armoured.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: the Attack Dog of batch R1 is a living unit with a beast's body.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-12",
+      "severity": "minor",
+      "file": "research/r4/README.md, Sample check, first paragraph",
+      "summary": "Not every marked field was tested by a skeptic.",
+      "evidence": "checker/result.json, runs: the skeptic gave no verdict on sc2.zerg.queen uncertain/11/note; the integrator read the page and confirmed it.",
+      "fix": "Add: 'For one field (the Queen) the skeptic gave no verdict; I read the page and confirmed it.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed in checker/result.json.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-13",
+      "severity": "minor",
+      "file": "research/r4/README.md, Files table row fill/<job>/ and How it ran step 3",
+      "summary": "The unit files under fill/ are not 'as first coded': they hold the units after the second agent's corrections. The two extra jobs also fixed more than one habit.",
+      "evidence": "190 'now' values of the checkers' change lists stand in the fill unit files and none of the 'was' values (example: j01, Marauder flavour_affinity). merge-todo-b.md lines 10-12: the b21 and b22 files replace those of b06-b10 and b16-b20. b21's changes span uncertain notes, sources, texts and cooldowns.",
+      "fix": "Row: 'Each job's units after its check, its report and the check (for Halo Wars 2 and MechWarrior, b21 and b22 hold the final ones)'. Step 3: 'Two more jobs read all nine units of a game again and made them alike (Halo Wars 2 and MechWarrior).'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed in fill/merge-todo-b.md.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-14",
+      "severity": "minor",
+      "file": "research/r4/README.md, Left open, 'Sentences per variant'",
+      "summary": "The count '2 of about 1,200' was measured on a jamming ability, not on the speed-up ability the sentence talks about.",
+      "evidence": "review/findings.json, R4-PATB-11 verdict: in 1,199 free rolls war-footing (the speed-up) was never the main ability; a team-covering jam variant was on 5 and 2 printed the line. With war-footing locked, 36 of 100 cards printed it.",
+      "fix": "'So a card whose main ability speeds up or hides teammates can still say ... In about 1,200 free rolls, 2 cards did (both a jamming ability). When you lock such an ability in, it happens often.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed in the verdict on R4-PATB-11.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-15",
+      "severity": "minor",
+      "file": "pr-body.md decision 5; research/r4/README.md 'Pages that could not be used', first bullet",
+      "summary": "Only part of the Liquipedia texts turned up elsewhere, and 'asked for nothing' leaves out the prep's requests.",
+      "evidence": "games-r4.md lines 84-89 and 459: the game's lists of what a unit is strong and weak against are on Liquipedia only and were not read; line 497: the Skins page gives only the description text. prep/README.md section 3: on 11 November one page and about 40 API requests went to Liquipedia.",
+      "fix": "PR: 'The unit descriptions that we needed turned up on the StarCraft Wiki. The game's lists of what each unit beats did not.' README: 'Liquipedia was asked for nothing in this run. The prep asked it a few times on 11 November, before its terms were read.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed in the prep's record and the game notes.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-16",
+      "severity": "minor",
+      "file": "research/r4/README.md How it ran step 7 and TL;DR; pr-body.md TL;DR",
+      "summary": "findings.json does not yet hold any tool or record finding, although the report says all are there; and the PR's 'facts hold up' bullet names only the 13 sample faults.",
+      "evidence": "review/findings.json: 41 entries, dimensions data 12 and patterns 29 only. The PR text never mentions the 38 faults of the final review.",
+      "fix": "Before the commit add the tool, record and fix-closure findings to findings.json and update counts and the TL;DR. In the PR add: 'A last review of the units and patterns found 38 more faults. 34 are fixed, 3 are question 2 below, and 1 small one stays open.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The findings of the tools, the record and the closing check are added.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-17",
+      "severity": "minor",
+      "file": "research/r4/prep/README.md line 5; README.md line 15; docs/handoff.md section 3 item 3 and section 7 step 3",
+      "summary": "Records still say R4 is running or not started, and the handoff points the next session to the wrong work.",
+      "evidence": "prep/README.md TL;DR: R4 is running since 23 December. Root README: R4 starts when Mustafa says so. Handoff section 7 step 3 points at item 2 (the finished generator), not item 3; item 3's list of things to do has no status lines, although data/games.json still says in-progress for the five games.",
+      "fix": "prep/README.md: 'R4 ran on 23 and 24 December 2026 (../README.md).' README.md line 15: replace the last clause with 'it ran on 23 and 24 December 2026 and waits in pull request #15.' Handoff section 7: 'item 3; the branch of pull request #15 is claude/project-thread-ntrqkv'. Item 3: add 'After the merge: set data/games.json status to done for the five games and update README.md's status.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The five games are set to done in the last commit before the merge, because the word means that the batch is merged.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "R4-RECORD-18",
+      "severity": "minor",
+      "file": "pr-body.md, last paragraph of Decisions, decisions 4 and 6; research/r4/README.md TL;DR 'final review'",
+      "summary": "Sentences Mustafa could misread: the seventh question has no options or advice and 'your advice on all' does not cover it; 'every game has' a medium price; 'the Raven' (there are two); 'three wait for you as one question' does not say which.",
+      "evidence": "merge/README-b.md, For Mustafa, advises keeping lose-match-on-death off until the game has such a mode; CLAUDE.md asks each decision to be self-contained with options and a recommendation. data/games.json: MechWarrior has no costs. data/units has a StarCraft II Raven (already a scout) and a MechWarrior Raven.",
+      "fix": "PR: after the other-thread question add 'A: keep it off until your game has that mode (my advice). B: allow it now.' Decision 4: 'Every game with prices has ...'. Decision 6: 'The MechWarrior Raven might become a scout.' README: 'three wait for you as one question (decision 2 of the pull request, rule problem 170)'.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The seventh question keeps its options in its own thread, and the text now gives the advice.",
+        "evidence": "",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "3a72b17"
+    },
+    {
+      "dimension": "closure",
+      "group": "closure",
+      "id": "R4-CLOSURE-01",
+      "severity": "major",
+      "file": "research/r4/README.md, Left open, \"Sentences per variant\"; PR draft, For Mustafa, \"Known small gaps\"; docs/handoff.md section 3 item 3, last bullet",
+      "summary": "The known gap is much wider than the report says. A card prints that the unit does nothing for its team whenever no piece carries the crew or mend tag. That also hits abilities that mark, shield, heal or buff teammates, several of them new in R4. mark-target is the clearest: all six variants help the team, yet its only tag is mark. So one card can say that the team hits the tagged enemy harder and that the unit does nothing for its team. The report speaks only of speeding up or hiding, gives 2 of about 1,200 cards, and the PR calls it rare.",
+      "evidence": "src/core/workshop.ts holesOf: the no-friends line is printed unless a piece gives crew or mend. data/workshop/words.json: mark-target gives [mark], raise-shield [tough], lose-match-on-death [], spread-favoured-ground [area], cloak [hide]. `npm run roll -- --seed free-666 --spice 2` shows both sentences on one card. forge() over seeds free-0 to free-1199 (spice 1 + i%5): 18 cards had a main ability that helps teammates and still printed the line (focus tag 3, shield dome or ally barrier 3, support drone 2, mending ground 2, jam 2, one each of rallying leader, buried chain, cloak field, shroud, support station, shelter ally). With the main ability locked (spice 5, or 3 for the last two): focus tag 9 of 30, ally barrier 7 of 30, rallying leader 7 of 30, mending ground 7 of 30, cloak field 12 of 30, jamming bubble 26 of 60, war footing 28 of 60.",
+      "fix": "Text only, no data change (adding crew to mark-target would print that teammates stay near it, which is false for a mark). (1) README Left open, replace the whole first bullet with: \"- **Sentences about the team.** A card can say that a unit does nothing for its team unless one of its pieces is tagged as keeping teammates close or mending them. So a card whose main ability speeds up, hides, shields, heals or marks for teammates can still say it. 18 of 1,200 freely rolled cards did. With such an ability locked in, about one card in four to one in two does (Mark a target, the ally barrier, the rallying leader, mending ground, the cloak field, the jamming bubble, war footing). It takes a small change in the workshop's code.\" (2) PR For Mustafa, replace the sentence that starts \"In rare cases\" with: \"Some cards say that a unit does nothing for its team although its main power helps teammates: about 1 card in 70 when rolled freely, and 1 in 4 to 1 in 2 when you lock such a power in.\" (3) docs/handoff.md, the last bullet of section 3 item 3, old \"tags for a single variant in `data/workshop/words.json`, so that a card's sentences fit the variant it has\", new \"tags for a single variant in `data/workshop/words.json`, and a tag for helping the team from afar (marks), so that a card's sentences fit what it does\".",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The integrator forged the same 1,200 seeds: 337 cards print the line, and 18 to about 30 of them have a main ability that helps teammates, by how strictly one counts marks and scans. The texts now say about 2 in 100.",
+        "evidence": "src/core/workshop.ts holesOf; seeds free-0 to free-1199.",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "fa04c03",
+      "how": "The texts say it as it is. The gap itself stands under Left open in the report, for the workshop's code."
+    },
+    {
+      "dimension": "closure",
+      "group": "closure",
+      "id": "R4-CLOSURE-02",
+      "severity": "minor",
+      "file": "src/core/locks.ts, header comment, lines 8-12",
+      "summary": "R4-TOOLING-01 is marked fixed, but its third part is missing. The comment still tells only of weapon traits under an extras lock. The sheet and the sweep test now say that a roles lock can also change the extra abilities.",
+      "evidence": "git diff 4e223e7..HEAD -- src shows only src/core/reach.ts. locks.ts lines 11-12 end at the 3 of 1,751 cards with other weapon traits. docs/generator-rules.md section 18 has the roles-lock case (6 of 1,778 cards, 3 in their extras).",
+      "fix": "src/core/locks.ts, after \"3 of 1,751 cards had other traits on a weapon.\" add, as comment lines: \"With the roles locked to their own values the extra abilities can differ too: 6 of 1,778 cards differed, 3 of them in their extras.\" No code or test change.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed; the comment is completed.",
+        "evidence": "src/core/locks.ts",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "fa04c03"
+    },
+    {
+      "dimension": "closure",
+      "group": "closure",
+      "id": "R4-CLOSURE-03",
+      "severity": "minor",
+      "file": "research/r4/README.md, Pages that could not be used, first bullet; PR draft, decision 5",
+      "summary": "R4-RECORD-15 is half done: the report still says Liquipedia was asked for nothing and leaves out the requests of the prep. The same bullet and the PR also say that the unit descriptions turned up elsewhere. What turned up is a second game text, the line of each unit's skin. The build-menu descriptions, which the role rules read first, are still unread, as the unit notes say.",
+      "evidence": "research/r4/prep/README.md section 3: requests to Liquipedia on 11 November. research/registry-notes/games-r4.md, sc2 Official role lines: the skin text was found for every unit, the build-menu line is still unread; the later point says it counts for step 1 only until that line can be read, and names a role for few units. data/units/sc2.json: the roles/primary notes say the description could not be read (e.g. sc2.protoss.stalker, sc2.protoss.dark-templar).",
+      "fix": "README, first bullet, new text: \"- **Liquipedia** was asked for nothing in this run. The prep asked it a few times on 11 November, before its terms were read. Its terms want a contact address in every request, and only you can name one. The StarCraft II units' build-menu descriptions are still unread. Another text of the game stood in for them: the line on each unit's skin, which the StarCraft Wiki's page on skins copies. It often names no role. The game's lists of what each unit is good and bad against are only on Liquipedia, and were not read.\" PR decision 5, old \"The unit descriptions that we needed turned up on the StarCraft Wiki. The game's lists of what each unit is good and bad against did not.\", new \"A second game text for every unit, the line on its skin, turned up on the StarCraft Wiki. The build-menu descriptions and the lists of what each unit is good and bad against did not.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed in the prep's record and the game notes.",
+        "evidence": "research/r4/prep/README.md section 3; research/registry-notes/games-r4.md",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "fa04c03"
+    },
+    {
+      "dimension": "closure",
+      "group": "closure",
+      "id": "R4-CLOSURE-04",
+      "severity": "minor",
+      "file": "PR draft, TL;DR, \"The facts hold up\"",
+      "summary": "The PR says the last review covered all units and patterns. It did not: for the two Halo games, Planetary Annihilation and MechWarrior the 12 sampled units were left out of it. The report says it covered what the sample had left out.",
+      "evidence": "Review checked lists: the Halo reviewer read 12 of 18 units and the PA and MechWarrior reviewer 12 of 18; the other 6 and 6 are the sampled ones in checker/result.json. research/r4/README.md How it ran, step 7.",
+      "fix": "PR TL;DR, old \"A last review of all units and patterns then found 38 more faults\", new \"A last review of the units and patterns then found 38 more faults\".",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: the sampled units were left out of the review on purpose.",
+        "evidence": "checker/result.json",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "fa04c03",
+      "how": "Changed in the text of the pull request."
+    },
+    {
+      "dimension": "closure",
+      "group": "closure",
+      "id": "R4-CLOSURE-05",
+      "severity": "minor",
+      "file": "research/r4/README.md, Left open (or research/r4/rule-problems.md item 170)",
+      "summary": "The verdict on R4-PATB-05 wanted one clash kept as a known gap: the paid cloak can stand beside draw-fire, which the cloak pattern forbids. It is written nowhere, so it is lost.",
+      "evidence": "findings.json R4-PATB-05 better fix. No mention of it in rule-problems.md, README or handoff. Rolled with both locked (spice 5): drain-team-funds paid-cloak with draw-fire shot-magnet and with loud-call both give a card; data/patterns/cloak.json conflicts_with holds draw-fire, and per-variant overrides cannot.",
+      "fix": "research/r4/README.md, Left open, add: \"- **The paid cloak and a taunt.** A card can hold the paid cloak of `drain-team-funds` and `draw-fire` together, which `cloak` forbids, because an unseen unit draws no fire. The look-alike list is not the place for it.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed; written under Left open in the report.",
+        "evidence": "data/patterns/cloak.json conflicts_with",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "fa04c03",
+      "how": "Written under Left open in the report."
+    },
+    {
+      "dimension": "closure",
+      "group": "closure",
+      "id": "R4-CLOSURE-06",
+      "severity": "minor",
+      "file": "PR draft, Decisions needed, the paragraph on the other thread",
+      "summary": "R4-RECORD-18 asked for options and advice on the seventh question. It now has advice but still no options, against the house rule for decisions, while For Mustafa counts it among the seven.",
+      "evidence": "PR draft, last paragraph before For Mustafa; CLAUDE.md, Working with Mustafa: each decision with options and a recommendation; findings.json R4-RECORD-18 fix.",
+      "fix": "Replace \"The advice is a switch that is off until your game has one.\" with two list lines: \"A: keep it off until your game has that mode. *(my advice)*\" and \"B: allow it now.\" Keep the \"Answer it there\" link after them.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The question is now item 7 of the pull request, with options and advice.",
+        "evidence": "the draft text",
+        "better_fix": ""
+      },
+      "status": "fixed",
+      "commit": "fa04c03",
+      "how": "Changed in the text of the pull request."
+    }
+  ]
+}

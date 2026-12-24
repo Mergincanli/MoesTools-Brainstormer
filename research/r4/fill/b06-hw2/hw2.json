@@ -1,0 +1,628 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "hw2",
+  "units": [
+    {
+      "id": "hw2.cutter.jerome-092",
+      "game": "hw2",
+      "faction": "cutter",
+      "name": "Jerome-092",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["infiltrator", "raider"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tech level 1",
+        "basis": "Captain Cutter's hero, trained at the UNSC Armory at tech level 1 (the Armory table and his gameplay page agree). Each leader has a single hero slot, so only one Jerome-092 stands at a time. In the first Halo Wars (2009) the matching unit is the plain Spartan, which a side may field three of at once, outside the population limit; that unit is not coded here."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 575,
+        "basis": "Supplies plus power as the Armory table and the gameplay page give them for the unit alone, without any upgrade. A little under the price of the two main battle tanks that anchor the bands, so it sits at the low end of medium."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["leap"],
+        "speed": "fast",
+        "notes": "The in-game codex entry calls the Spartans quick movers. His tooltip gives no speed word, and no Marine figure exists to divide by. The Spartan Slam is his jump across ledges and drops."
+      },
+      "body": {
+        "plan": "power-suit",
+        "size": "small",
+        "notes": "One Spartan in Mark IV powered armour, a single soldier in size."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["regen-shield"],
+        "notes": "The soldier rule decided: a powered suit worn by one soldier of soldier size is light. His energy shield refills on its own once he is out of combat (codex entry); the Red Team page adds that in this game it starts refilling later and fills more slowly than in Halo Wars. Each of the three hero upgrades also raises health and damage."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page gives his sight, and no Marine figure exists to compare with. He is not listed as a detector."
+      },
+      "armament": [
+        {
+          "name": "M6C magnums",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "A pair of pistols fired at once, the stock weapon he is bought with. The gameplay page grades this loadout high against soldiers, but middling when the target flies, drives or is a building."
+        },
+        {
+          "name": "M6 Spartan Laser",
+          "slot": "acquired",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air", "splash"],
+          "condition": "Replaces the magnums once the Spartan Laser upgrade is bought at the Armory (tech level 2).",
+          "summary": "A heavy, accurate laser with a long wait between shots (codex). With it he does well against vehicles and aircraft. A patch in April 2018 raised its damage and cut the pause after a shot, and a later season gave it a small area of damage around the hit.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A lone Spartan."
+      },
+      "abilities": [
+        {
+          "name": "Spartan Slam",
+          "kind": "active",
+          "summary": "He leaps high and drives down onto a spot. The jump carries him up or down to ground that normal units cannot reach. The impact hurts enemies close to the landing, most at the centre and less further out, and stuns them for a few seconds; a slam used to take a vehicle stuns the enemies around it. The codex also has him plant an explosive on an enemy building this way. No page read gives its wait between uses. A patch in August 2017 raised its damage and narrowed the zone that takes the full hit; one in April 2018 trimmed its damage and stun.",
+          "patterns": ["leap"],
+          "source": "innate"
+        },
+        {
+          "name": "Hijack",
+          "kind": "active",
+          "summary": "Bought at the Armory. He drops onto an enemy vehicle or aircraft, an EMP holds it still while he works, and it then fights for his side with him at the controls. Killing him before the takeover ends cancels it. A later Neural Implant upgrade makes the takeover faster. A Spartan inside a taken vehicle can climb further up the veterancy ranks than other units can. Early patches stopped a takeover from raising the rank of the taken unit or stripping its upgrades.",
+          "patterns": ["hijack-vehicle", "upgrade-in-field"],
+          "source": "upgrade"
+        },
+        {
+          "name": "Commandeer",
+          "kind": "active",
+          "summary": "Added by the same Hijack upgrade: he climbs into a friendly vehicle or aircraft and takes its controls to make it stronger. No page read says how big the gain is in this game. In Halo Wars the same move raises the vehicle's stats and lets it earn more veterancy, and he comes out unharmed if it is destroyed; the Red Team page says the heroes here behave nearly the same.",
+          "patterns": ["join-ally-crew", "upgrade-in-field"],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "In multiplayer a fallen hero is bought again at the Armory and is never revived; downing and reviving is a campaign rule."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Even the stock pistols are rated strong against infantry."
+        },
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "With the upgrade he turns an enemy vehicle or aircraft into his own side's."
+        },
+        {
+          "ref": "mobility-trait:leap",
+          "why": "The slam takes him to high or low ground that other ground units cannot cross to, and hurts and stuns what he lands beside."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "His shield comes back once he stops being hit, so he can pull out and return."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Until the laser is bought the pistols are only middling against vehicles, aircraft and buildings."
+        },
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "He has to jump into the middle of the enemy and live through the takeover; if he dies part way it is lost."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "There is only one, and after a death the full price is paid again."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:sniper",
+          "why": "A patch in April 2018 raised the damage Snipers do to infantry-type heroes."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Infantry killers near a vehicle can shoot him down during the takeover and save it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Rated strong against infantry from the start, and the slam hurts and stuns a huddle of them."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "He can steal one once Hijack is bought, and the laser does well against them."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Hijack also takes aircraft, and the laser does well against them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "He can board a friendly vehicle and make it stronger while he drives it."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "The same boarding move works on a friendly aircraft."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "An escort that clears enemy soldiers keeps him alive long enough to finish a takeover."
+        }
+      ],
+      "memorable": "A lone Spartan who leaps onto an enemy tank or gunship, holds it with an EMP and flies or drives it away for his own side.",
+      "as_player": "You are a fast, shielded Spartan with two pistols: leap up ledges and slam into a group to hurt and stun it. Once you have bought the upgrades, jump on enemy armour and make it yours, or climb into a friendly one to boost it, and swap the pistols for a laser. Pick your moment, since dying part way through a takeover wastes it.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Jerome-092/Gameplay",
+          "title": "Jerome-092/Gameplay, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Price, tech level, one-hero limit, the three upgrades with their tech levels, the stock pistols, the infantry, vehicle, aircraft and building grades before and after the laser, and a strategy tip on stopping a hijack with infantry killers (written for the Omega Team section).",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "cost_band",
+            "availability",
+            "armament/0",
+            "armament/1",
+            "abilities/1",
+            "strengths/0",
+            "weaknesses/0",
+            "countered_by/1",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Red_Team",
+          "title": "Red Team, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars 2 section: the EMP hold, the cancel on death, the slam crossing heights and its stun, hero purchase in multiplayer, the stock pistol and the shield compared with Halo Wars.",
+          "supports": [
+            "mobility/traits",
+            "armour",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "on_death",
+            "weaknesses/1",
+            "strengths/2"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Phoenix_Logs",
+          "title": "Phoenix Logs, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Copies the in-game codex word for word; the Jerome-092 entry: powered armour, quick movement, the recharging shield, the leap and slam with its three uses, and the laser's long wait between shots.",
+          "supports": [
+            "class",
+            "nature",
+            "body",
+            "mobility/speed",
+            "armour",
+            "roles/secondary",
+            "armament/1",
+            "abilities/0",
+            "strengths/3",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/UNSC_Armory",
+          "title": "UNSC Armory, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The Armory table: Cutter's hero with its type, price and description, and the Hijack upgrade row (takes enemy vehicles and aircraft, commandeers friendly ones).",
+          "supports": [
+            "faction",
+            "tier",
+            "cost_band",
+            "abilities/1",
+            "abilities/2",
+            "combos/0",
+            "combos/1",
+            "counters/1",
+            "counters/2"
+          ]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/Jerome-092",
+          "title": "Jerome-092, Halo Alpha",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Gameplay section: this version's skirmish play carries over from the first game, where a special ability lets him take over vehicles; the Blitz table ties him to Captain Cutter.",
+          "supports": ["faction", "abilities/1"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "His tooltip carries no speed word. Fast rests on the codex calling the Spartans quick. A patch-note figure for the three classic Spartan heroes (Season 6 page, https://www.halopedia.org/Season_6_(Halo_Wars_2)) sits between the Hunters, described as slow (Banished Raid Camp, https://www.halopedia.org/Banished_Raid_Camp, and Season 9, https://www.halopedia.org/Season_9_(Halo_Wars_2)), and the Banshee, described as fast (Banished Apex, https://www.halopedia.org/Banished_Apex, and the yardstick in Season 10, https://www.halopedia.org/Season_10_(Halo_Wars_2)), so medium would also be defensible."
+        },
+        {
+          "path": "roles/primary",
+          "note": "Rests on the gameplay page's grade for the stock hero. The notes of the last balance season (Season 15 page, https://www.halopedia.org/Season_15_(Halo_Wars_2)) say Cutter's hero had trouble with squads and raise his area damage to answer that, so he may do less against groups of soldiers than the grade suggests."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Infiltrator rests on the codex naming a vehicle hijack among what his leap does; the takeover itself needs the bought upgrade. Raider follows from the speed and light armour. Anti-armour and anti-air from the bought laser rank lower and drop out."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No page grades the reach of either weapon, so both take their family defaults."
+        },
+        {
+          "path": "armament/1",
+          "note": "The April 2018 changes to the laser are on the Season 10 page (https://www.halopedia.org/Season_10_(Halo_Wars_2))."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The franchise page on the laser (https://www.halopedia.org/M6_Spartan_Laser) says in a general passage that it can destroy all sorts of targets across great distances. That may not describe its reach in this game, so the family default is kept."
+        },
+        {
+          "path": "armament/1/delivery",
+          "note": "Hitscan rests on the same franchise page (https://www.halopedia.org/M6_Spartan_Laser), which describes the shot as an extremely brief pulse of light; no Halo Wars 2 page says how it travels, and the family default is beam."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "Splash rests on the Season 14 patch notes (https://www.halopedia.org/Season_14_(Halo_Wars_2)), which add small full and half damage rings around the laser hit; the Season 15 page (https://www.halopedia.org/Season_15_(Halo_Wars_2)) later raises the damage of an impact ring for this hero without saying whether it means the laser or the slam. Anti-air follows from the gameplay page saying the upgraded hero does well against aircraft."
+        },
+        {
+          "path": "armament/1/patterns",
+          "note": "That a bought upgrade reaches the hero already in the field rests on a fix listed for his upgrades while he sits in a vehicle (Season 4 page, https://www.halopedia.org/Season_4_(Halo_Wars_2))."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The Red Team page ties the stun to a slam used on a vehicle, while the Season 10 notes (https://www.halopedia.org/Season_10_(Halo_Wars_2)) speak of a stun on the slam as such; both are recorded. The April 2018 cuts are in the same notes. Only the codex mentions the explosive on buildings, so no separate charge pattern is linked. The August 2017 change rests on the Season 6 page (https://www.halopedia.org/Season_6_(Halo_Wars_2))."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The gameplay page puts the Neural Implant at tech level 3, the Armory table at tech level 1. The veterancy ceiling in a taken vehicle is on the Halo Wars 2 page (https://www.halopedia.org/Halo_Wars_2), and the end of the rank gain and upgrade stripping on the Season 3 page (https://www.halopedia.org/Season_3_(Halo_Wars_2)).",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "No page says how strong the boost is in this game. What the move does in the first game is on the Red Team page and in that game's Spartan row on the UNSC Barracks page (https://www.halopedia.org/UNSC_Barracks), which also gives the three-at-once limit in tier.basis. Whether hijacking and commandeering share one button with the slam is not stated; they are recorded as separate abilities because the upgrade row adds them by name."
+        },
+        {
+          "path": "combos/2",
+          "note": "Reasoned: from the cancel on death during a takeover."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned for this hero: the gameplay page's tip about stopping a hijack is written for the Omega Team call-in, which hijacks the same way."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "Rests on the April 2018 patch notes (Season 10 page, https://www.halopedia.org/Season_10_(Halo_Wars_2)), which make Snipers and Elite Rangers a little stronger against infantry-type heroes."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "atypical": [
+        {
+          "path": "availability",
+          "rule": "availability:unique min_tier t2",
+          "note": "A leader hero sold at tech level 1, which the registry counts as t1; our list starts heroes at t2."
+        }
+      ],
+      "researched_by": "batch r4, agent b06",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "infiltrator, raider",
+          "wanted": "disabler",
+          "note": "The slam's stun is a real disabling part, but disabler needs a stun weapon trait or a control pattern, and the stun sits on a leap ability, so the role is left out."
+        }
+      ]
+    },
+    {
+      "id": "hw2.kinsano.kinsanos-cyclops",
+      "game": "hw2",
+      "faction": "kinsano",
+      "name": "Kinsano's Cyclops",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "unique",
+      "variant_of": "hw2.unsc.cyclops",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["assault", "area-denial"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tech level 1",
+        "basis": "Kinsano's hero, bought at the UNSC Armory at tech level 1; only one may stand at a time."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 575,
+        "basis": "Supplies plus power for the unit alone as both the Armory table and the gameplay page give them, a little under the price of the two main battle tanks that anchor the bands."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "fast",
+        "notes": "Default handling for a two-legged machine of its size. The codex and the unit page stress how fast it moves, and the standard Cyclops is a quick unit too. A later upgrade (High-Torque Joint) makes it faster. Against the standard tanks it should be the quicker one: the Scorpion has no speed word, and the Grizzly that replaces it for Forge is called slow."
+      },
+      "body": {
+        "plan": "power-suit",
+        "size": "medium",
+        "notes": "A one-operator exoskeleton well bigger than a soldier, with large fuel tanks on its back. A powered suit of this size counts as a walker, not as infantry."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["regen-shield"],
+        "notes": "The soldier rule decided: a suit larger than a soldier is medium. An energy shield sits over the health and refills quickly. Each hero upgrade also raises health and damage."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page gives its sight, and no Marine figure exists to compare with."
+      },
+      "armament": [
+        {
+          "name": "M7057 flamethrowers",
+          "slot": "primary",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Two arm-mounted flamers that burn hard but reach only a short way. The gameplay page rates the hero well against infantry and buildings and only okay against vehicles. It cannot fire at aircraft."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One operator inside the suit."
+      },
+      "abilities": [
+        {
+          "name": "Flamewall",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Bought at the Armory (the pages also call it Firewall). It lays a fixed wall of flame that badly burns units passing through it. A top-tier Dragon Tanks upgrade carries more fuel, so the wall grows larger. A patch in May 2017 lengthened its cooldown and cut its damage to buildings by more than half.",
+          "patterns": ["leave-hazard-zone"],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "In the game it is simply gone and a new one is bought again. The blast on death belongs to Blitz only. Kinsano's Hellcharge leader power, picked in the match, makes the units it touches explode when they die, and the final season patched that power twice, up and then partly back down."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:flamethrower",
+          "why": "The twin flamers hit hard up close and are rated well against infantry and buildings."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "The quickly refilling shield lets it return to the fight after a short break."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Its pace helps it close the distance its short flamers need."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "With the upgrade it draws a wall of fire that blocks a way through or splits a push."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "range:short",
+          "why": "It must get right up to what it wants to burn, inside the reach of most guns."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "The flamers cannot touch anything in the air, so flyers can attack it freely."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "There is only one, and losing it costs the full price again."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "It has no way to fire back at them."
+        },
+        {
+          "ref": "range:long",
+          "why": "Enemies are advised to keep their distance from Kinsano's units, and its flamers cannot answer from afar."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Rated well against infantry, and the wall burns those who walk into it."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Rated well against buildings."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "It needs anti-air friends, Wolverines for one, to deal with flyers it cannot hit."
+        },
+        {
+          "ref": "unit:hw2.unsc.wolverine",
+          "why": "The Wolverine is named as a partner that covers the air it cannot reach."
+        }
+      ],
+      "memorable": "A fast, shielded flamethrower suit that burns soldiers and buildings and can draw a wall of fire across the ground.",
+      "as_player": "You drive a quick two-legged suit with a flamer on each arm and a shield that fills back up. Rush soldiers and buildings, back off to recharge, and once you have the upgrade lay a wall of fire to cut off a chase or a push. Stay near allies who can shoot down aircraft.",
+      "sources": [
+        {
+          "url": "https://www.halopedia.org/Morgan_Kinsano/Gameplay",
+          "title": "Morgan Kinsano/Gameplay, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The hero section: price, tech level, the flamers and fast shield, the three upgrades, grades against infantry, buildings and vehicles, no anti-air, the Blitz blast and the Hellcharge leader power, and an enemy tip to stay away.",
+          "supports": [
+            "roles/primary",
+            "variant_of",
+            "tier",
+            "cost_band",
+            "availability",
+            "armour/models",
+            "armament/0",
+            "abilities/0",
+            "strengths/0",
+            "weaknesses/1",
+            "countered_by/0",
+            "countered_by/1",
+            "counters",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Phoenix_Logs",
+          "title": "Phoenix Logs, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Copies the in-game codex word for word; the entry for this unit: an armoured exoskeleton with two flamers, short reach, high damage, speed that holds ground, a quickly recharging shield and the upgrade's wall of flame.",
+          "supports": [
+            "nature",
+            "body",
+            "variant_of",
+            "roles/secondary",
+            "mobility/speed",
+            "armour/models",
+            "armament/0/range",
+            "abilities/0",
+            "strengths/1",
+            "strengths/2",
+            "strengths/3",
+            "weaknesses/0"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/UNSC_Armory",
+          "title": "UNSC Armory, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The Armory table: the hero row (hero mech type, price, twin flamers) and the Flamewall upgrade row.",
+          "supports": ["faction", "tier", "cost_band", "class", "abilities/0"]
+        },
+        {
+          "url": "https://www.halopedia.org/Season_2_(Halo_Wars_2)",
+          "title": "Season 2 (Halo Wars 2), Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Patch of 5 May 2017",
+          "note": "Copies and cites the official patch notes: the wall of fire gets a longer cooldown and much less damage to buildings.",
+          "supports": ["abilities/0/cooldown", "abilities/0"]
+        },
+        {
+          "url": "https://halo.fandom.com/wiki/Kinsano's_Cyclops",
+          "title": "Kinsano's Cyclops, Halo Alpha",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Gameplay section: two flamers good against infantry, an energy shield, the wall upgrade, no air attacks, and Wolverines or others needed against aircraft.",
+          "supports": ["armament/0", "weaknesses/1", "combos/0", "combos/1", "countered_by/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "Its tooltip has no speed word. Fast rests on the codex's mention of its speed, the unit page calling its travel speed high (https://www.halopedia.org/Kinsano's_Cyclops), and the registry's reading that the standard Cyclops is fast (its page, https://www.halopedia.org/HRUNTING_Mark_III_(S)_Cyclops, credits its legs with better speed). The tank comparison in the notes uses the UNSC Garage table (https://www.halopedia.org/UNSC_Garage)."
+        },
+        {
+          "path": "armour/class",
+          "note": "No armour word is given for this hero. The standard Cyclops is described as heavily armoured (UNSC Barracks, https://www.halopedia.org/UNSC_Barracks), but that is another unit; the soldier rule for a suit larger than a soldier gives medium."
+        },
+        {
+          "path": "counters",
+          "note": "The unit page (https://www.halopedia.org/Kinsano's_Cyclops) rates it well against vehicles and infantry, while the gameplay page calls it only okay against vehicles; vehicles are left out.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "No page says the flames hit an area or keep burning afterwards, so no trait is set, although a flamer in other games usually does both."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The wall is called Flamewall on the Armory table and in patch notes and Firewall on the gameplay page. Its cooldown comes from the May 2017 notes; no later season page changes it. No page shows whether the upgrade reaches a Cyclops already on the field, so upgrade-in-field is not linked."
+        },
+        {
+          "path": "on_death/notes",
+          "note": "The last two Hellcharge patches are on the Season 15 page (https://www.halopedia.org/Season_15_(Halo_Wars_2))."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The enemy tip on the gameplay page is about all Kinsano's units, not this hero alone."
+        },
+        {
+          "path": "variant_of",
+          "note": "The codex calls it an adapted Cyclops suit, the gameplay page compares it with the base Cyclops and the unit page (https://www.halopedia.org/Kinsano's_Cyclops) calls it a one-off variant. The standard unit's page (https://www.halopedia.org/HRUNTING_Mark_III_(S)_Cyclops) lists this hero among its variants and says every UNSC leader can build the standard one from the Barracks, so the link goes to the side's unit. The unit page traces the suit to the Mark III (B) line, the older model that the standard unit was itself rebuilt from."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "atypical": [
+        {
+          "path": "availability",
+          "rule": "availability:unique min_tier t2",
+          "note": "A leader hero sold at tech level 1, which the registry counts as t1; our list starts heroes at t2."
+        }
+      ],
+      "researched_by": "batch r4, agent b06",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "anti-infantry, assault, area-denial",
+          "wanted": "an anti-structure (anti-building) role",
+          "note": "The gameplay page rates the flamers well against buildings, but siege needs a lobbed, dropped or long-range weapon, and no other role covers breaking buildings up close."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "label": "j08-sc2-terran",
+  "game": "sc2",
+  "file_written": "data/units/sc2.json",
+  "units": ["sc2.terran.battlecruiser"],
+  "validator_result": "OK (no errors; two ATYPICAL lines, both recorded in the unit: mobility:rotor allowed.speed-bands slow and bodies:rotorcraft allowed.sizes huge; the only warnings on this unit are out-of-date source_units on teleport, fire-power-shot and upgrade-in-field, which the merge pass syncs)",
+  "copy_check_result": "Exit 0, no shared runs: the five cited pages and the pages named or read for codes (17 by --only from cache, 20 compared through --also), none left unchecked.",
+  "hesitations": [
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "body/size",
+      "chosen": "huge",
+      "alternatives": ["large"],
+      "reason": "No example names a space warship (huge lists giant mechs and airships; large lists jets and helicopters). No footprint figure. Judged from size data: the Massive page calls Massive the highest size class with twice the Siege Tank's transport room, while the UnitBox collision radius is only about 1.4 times the Siege Tank's, which would read as large. This decides armour/class and one atypical entry. The same Massive-equals-twice-the-room reading would also make the ground Massive units (Thor, Ultralisk, Colossus) huge; the merge pass should keep them consistent."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "armour/class",
+      "chosen": "super-heavy",
+      "alternatives": ["heavy"],
+      "reason": "Check A makes huge units at t3 super-heavy; the registry note says other Massive units are heavy unless check A applies, so it hangs wholly on body/size."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "body/plan",
+      "chosen": "rotorcraft",
+      "alternatives": ["envelope", "disc"],
+      "reason": "No plan fits a hovering warship; envelope needs airship mobility, fit_note added."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "mobility/base",
+      "chosen": "rotor",
+      "alternatives": ["airship"],
+      "reason": "The registry note says to code all sc2 fliers as hovering flight; airship would suit the slow looming bulk, but the note settles it."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "roles/primary",
+      "chosen": "assault",
+      "alternatives": ["siege"],
+      "reason": "Official description line not readable (Liquipedia not requested). No damage bonus, so step 5 gives assault. Siege fails step 3: the main weapon is medium range."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "roles/secondary",
+      "chosen": "anti-air",
+      "alternatives": ["(none)", "siege", "anti-infantry", "anti-armour"],
+      "reason": "The rule on labels is clear but the source is thin: only the wiki overview's wording of an anti-air attack labels the air battery, and the weapon entry merges it with the ground one. Siege: Yamato is long range but a single aimed shot, so siege's coding rule is not met (it says a long-range missile or cannon alone is not siege), although the Yamato page calls its reach effective for sieging. Anti-infantry: only 'good against' wording, no splash, lasers are not small arms. Anti-armour: Yamato gives no bonus. Raider recorded as a fit_note because speed fails."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "armament/0/family",
+      "chosen": "laser",
+      "alternatives": ["plasma"],
+      "reason": "Named laser batteries; no page says how the current shots behave. The development page speaks of bolts in pre-release builds, which would point to plasma."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "armament/0/delivery",
+      "chosen": "beam",
+      "alternatives": ["hitscan", "projectile"],
+      "reason": "No travel is described for the released game, so the family default applies."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "armament/0/damage",
+      "chosen": "energy",
+      "alternatives": ["(none)"],
+      "reason": "Family default by step 5; no damage_map and no bonus."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "armament/0",
+      "chosen": "one entry for both batteries",
+      "alternatives": ["two entries (ground and air)"],
+      "reason": "Weapon entries rule 2 merges one family on one attack order; the rule was clear."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "armament/0/can_target",
+      "chosen": "infantry, ground-vehicle, low-air, high-air, structure",
+      "alternatives": ["without structure"],
+      "reason": "Structures follow can_target step 3: the UnitBox marks the battery for ground and the family allows structures."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "armament/0/mount",
+      "chosen": "free-aim",
+      "alternatives": ["body-aim"],
+      "reason": "Proposal. Aim tie-break step 5 (aircraft turret); turrets are only mentioned in the 4.11 bug fixes."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "crew/model",
+      "chosen": "solo",
+      "alternatives": ["driver-gunner"],
+      "reason": "The two batteries are picked by target type, so the driver-gunner coding rule excludes them."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "abilities/1/patterns",
+      "chosen": "fire-power-shot, upgrade-in-field",
+      "alternatives": ["fire-power-shot"],
+      "reason": "Upgrade-in-field because the Fusion Core research reaches ships already built; the registry note states this for per-type research in general, and no page read says it for Weapon Refit by name."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "abilities/1/kind",
+      "chosen": "active",
+      "alternatives": ["channel"],
+      "reason": "The charge is a timed action that completes on its own; no page read says whether moving or a stop order cancels it (the box only gives a use time)."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "abilities/0",
+      "chosen": "no separate passive for moving while attacking",
+      "alternatives": ["passive ability"],
+      "reason": "It is part of how the weapon works (Weapons vs abilities), so it sits in the weapon summary and mobility notes."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "strengths/2",
+      "chosen": "armour-class:super-heavy, Massive immunities named in the reason",
+      "alternatives": ["immune:<pattern>"],
+      "reason": "The registry asks to record Massive immunities; none of Concussive Shells, Force Field or Graviton Beam can reach a flier anyway, and no immune: link would be true (Abduct, a pull, does work on it)."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "countered_by/4",
+      "chosen": "pattern:mind-control",
+      "alternatives": ["leave out"],
+      "reason": "Reasoned: the Infestor page makes only heroic units immune, and the development page says Neural Parasite no longer interrupts Yamato."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "countered_by/3",
+      "chosen": "pattern:disable-machine",
+      "alternatives": ["pattern:block-abilities"],
+      "reason": "Interference Matrix stops both attacks and abilities of a mechanical unit; disable-machine names electric or EMP shutdowns, block-abilities leaves attacks free, so the former is closer."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "countered_by/0",
+      "chosen": "role:anti-air without unit: links",
+      "alternatives": ["add unit:sc2.zerg.corruptor, unit:sc2.protoss.tempest, unit:sc2.terran.viking"],
+      "reason": "The sources name units; rule 3 allows unit links beside the job link but the list was kept short."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "counters/0",
+      "chosen": "armour-class:<=light",
+      "alternatives": ["class:infantry plus a second entry for light fliers", "weapon:small-arms"],
+      "reason": "The overview names targets on the ground and in the air, and also groups of weak, low-armour units; one entry covers them. Sentries, one of the named units, may not be coded light or lower."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "mobility/traits",
+      "chosen": "teleport",
+      "alternatives": ["(none)"],
+      "reason": "Tactical Jump; rule clear."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "sensors/sight",
+      "chosen": "medium",
+      "alternatives": ["long"],
+      "reason": "Ratio about 1.33, clearly medium; listed only because it sees further than the reference."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "confidence",
+      "chosen": "medium",
+      "alternatives": ["high"],
+      "reason": "Only one site (the StarCraft Wiki) has pages about the unit; patch notes do not count toward high."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "body/plan",
+      "used": "rotorcraft",
+      "wanted": "hovering capital warship hull",
+      "note": "No body plan for a spaceship."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "mobility/base",
+      "used": "rotor",
+      "wanted": "a flier that hovers but is reached only by anti-air weapons",
+      "note": "sc2 has one air layer that only air-marked weapons reach."
+    },
+    {
+      "unit": "sc2.terran.battlecruiser",
+      "path": "roles",
+      "used": "assault, anti-air",
+      "wanted": "raider",
+      "note": "Raiding by jump, but raider requires fast speed."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "Size of Massive units",
+      "note": "Whether the Massive attribute (highest size class, 8 transport slots against the tank's 4, the Massive page) counts as game size data for huge. It flips armour class through check A."
+    },
+    {
+      "topic": "Registry note on Massive immunities",
+      "note": "It asks to record them in strengths, but for flying Massive units the three effects could never reach them."
+    },
+    {
+      "topic": "Label for a merged weapon",
+      "note": "Whether wording that labels only one gun of a merged entry (the air battery's anti-air attack) gives the role at roles.secondary step 3. It was taken to."
+    }
+  ],
+  "new_mechanics": [],
+  "pages_read_not_cited": [
+    "https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_4.11.0",
+    "https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_5.0.0",
+    "https://starcraft.fandom.com/wiki/Massive",
+    "https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Fusion_core",
+    "https://starcraft.fandom.com/wiki/Template:SC2YamatoCannon",
+    "https://starcraft.fandom.com/wiki/Template:SC2BattlecruiserJump",
+    "https://starcraft.fandom.com/wiki/Template:SC2Yamato",
+    "https://starcraft.fandom.com/wiki/Raven",
+    "https://starcraft.fandom.com/wiki/Infestor",
+    "https://starcraft.fandom.com/wiki/Tempest",
+    "https://starcraft.fandom.com/wiki/Corruptor",
+    "https://starcraft.fandom.com/wiki/Void_ray",
+    "https://starcraft.fandom.com/wiki/Viking",
+    "https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/SCV_(StarCraft_II)",
+    "https://starcraft.fandom.com/wiki/Phoenix",
+    "https://starcraft.fandom.com/wiki/Liberator",
+    "https://starcraft.fandom.com/wiki/Thor",
+    "https://news.blizzard.com/en-us/article/5740272/game-guide-terran-unit-combos",
+    "https://news.blizzard.com/en-us/article/24309308/starcraft-ii-5-0-17-patch-notes",
+    "https://news.blizzard.com/en-us/article/24291949/starcraft-ii-5-0-16b-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24289266/starcraft-ii-5-0-16-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24259080/starcraft-ii-5-0-16-patch-notes",
+    "https://news.blizzard.com/en-us/article/24240447/starcraft-ii-5-0-15-hotfix-patch-notes",
+    "https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes",
+    "https://news.blizzard.com/en-us/article/24009150/starcraft-ii-5-0-12-patch-notes"
+  ],
+  "source_problems": "The wiki's ability boxes render their use time under a Cost label (Yamato and Tactical Jump), so the rendered page looks as if the abilities cost something; the template source shows it is a time. No page read contradicts another on a coded value. The 5.0.15 to 5.0.17 notes change no Battlecruiser value (5.0.16 names it only in a selection-priority line).",
+  "tool_problems": []
+}

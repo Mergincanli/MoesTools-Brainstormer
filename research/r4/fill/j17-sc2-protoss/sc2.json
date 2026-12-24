@@ -1,0 +1,542 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "sc2",
+  "units": [
+    {
+      "id": "sc2.protoss.zealot",
+      "game": "sc2",
+      "faction": "protoss",
+      "name": "Zealot",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Gateway",
+        "basis": "Trained at a Gateway, or warped in once it has become a Warp Gate, with no further tech building (unit box)."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 100,
+        "basis": "Minerals only, under a fifth of the Siege Tank's weighted price and far below the low threshold. Charge research is not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["boost"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Stock walking speed matches the Marine, the speed reference. Charge research, bought once at the Twilight Council, raises the ordinary walking speed by about half for good, on top of the burst it adds. The boost trait stands for that researched burst."
+      },
+      "body": {
+        "plan": "power-suit",
+        "size": "small",
+        "notes": "A Protoss warrior in an armoured suit, with a blade projector on the forearms. It takes two transport slots, twice what a Marine takes, and its collision circle is about a third wider."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["regen-shield"],
+        "notes": "Step 2 gives unarmoured (Light and Biological), and the soldier rule then lifts it: the game data gives it a point of armour where the Marine has none, so light. Plasma shields sit over the health and take damage first; they fill up again quickly after a short spell unhurt. Shields and health together come to more than three times a Marine's health. The single point of armour only trims hits, too little for the damage-reduction model. Ground armour and shield levels from the Forge are side-wide. Health itself does not come back."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as the Marine."
+      },
+      "armament": [
+        {
+          "name": "Psi blades",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Two energy blades that strike at touching distance, landing as two separate hits each attack. It has no bonus against any kind of target, and because each hit is trimmed by armour on its own, an armoured target blunts it twice. It cannot reach fliers. Ground weapon levels from the Forge raise its damage."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One warrior under its own orders. It can ride in a Warp Prism."
+      },
+      "abilities": [
+        {
+          "name": "Charge",
+          "kind": "active",
+          "cooldown": "short",
+          "source": "upgrade",
+          "patterns": ["dash", "upgrade-in-field"],
+          "summary": "Researched at the Twilight Council for every Zealot. The Zealot rushes at a chosen enemy unit or building from a short way off, moving far faster for a couple of seconds, and it needs a clear path over the ground to get there. It fires by itself unless the player turns that off. Since patch 4.11 the rush adds no damage of its own: it only closes the gap. The same research also raises the Zealot's ordinary walking speed."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "A sturdy front-line body for its price: shields soak the first damage and refill between fights."
+        },
+        {
+          "ref": "pattern:dash",
+          "why": "Once Charge is researched it snaps onto a target and spends much less time walking through ranged fire."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "Hits hard once it is in contact, and wins against Zerglings, Hydralisks and Immortals."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap enough to field in numbers, with no gas needed."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "range:melee",
+          "why": "Must reach its target before it can do anything, so enemies who keep their distance hit it for free."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "The blades cannot touch anything that flies."
+        },
+        {
+          "ref": "damage:melee",
+          "why": "Each of the two hits loses the full armour value of the target, so armour and armour upgrades count double against it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Weapons with extra damage against Light targets, such as those of Hellions and, once upgraded, Hellbats, cut it down."
+        },
+        {
+          "ref": "unit:sc2.terran.hellion",
+          "why": "The wiki names it as a bad matchup in both forms: its flame does extra damage to Light units, and on wheels it can back away from a melee attacker."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Area attacks such as those of Banelings and Colossi hit a whole pack of Zealots as it crowds in."
+        },
+        {
+          "ref": "unit:sc2.zerg.roach",
+          "why": "Named as a unit that beats it; no class or weapon term covers this without also covering units the Zealot wins against."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "It has no way to strike upward, so fliers attack it in safety."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Heavy hitters built against armour, such as Immortals and siege tanks, waste their bonus on a Light warrior that gets in close."
+        },
+        {
+          "ref": "unit:sc2.protoss.immortal",
+          "why": "Named as a unit Zealots are strong against: its bonus against Armored targets does not apply to them."
+        },
+        {
+          "ref": "unit:sc2.zerg.zergling",
+          "why": "Far tougher one for one, it wins the close fight with the swarm; no term covers only this."
+        },
+        {
+          "ref": "unit:sc2.zerg.hydralisk",
+          "why": "Named as a unit Zealots are strong against: a fragile shooter that cannot take the blades once they reach it; no term covers only this."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Adepts add ranged fire against light units while the sturdier Zealots stand in front."
+        },
+        {
+          "ref": "unit:sc2.protoss.adept",
+          "why": "Both cost about the same kind of money; one brings the durability and the other the stronger ranged attack."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "A partner who shoots fliers covers the gap the blades leave."
+        }
+      ],
+      "memorable": "The cheap blade-armed shield wall that, after one research, lunges straight into your line.",
+      "as_player": "A twin-stick brawler who soaks damage, pulls back to let shields refill and, once Charge is bought, jumps the gap to a shooter. Buy it to lead a push; bring someone who can shoot upward.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Zealot_(StarCraft_II)",
+          "title": "Zealot (StarCraft II), StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body/size",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters"
+          ],
+          "note": "Unit box (versus figures, not Co-op ones), Game Unit prose for matchups and autocast, Charge ability box, patch history for the removal of the impact damage. The matchup prose is the wiki's own."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Psionic_blade",
+          "title": "Psionic blade, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["body/plan", "armament/0/family"],
+          "note": "Overview: forearm blade projectors, carried on the power suits Zealots wear. Background text."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Plasma_shield",
+          "title": "Plasma shield, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["armour/models"],
+          "note": "StarCraft II section: shields refill after a spell out of combat, and bonus damage applies to them as it does to the unit beneath."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Adept",
+          "title": "Adept, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["combos"],
+          "note": "Versus section: the Adept pairs well with the Zealot, which is the sturdier of the two."
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/5740272/game-guide-terran-unit-combos",
+          "title": "Game Guide: Terran Unit Combos, Blizzard News",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "version": "Wings of Liberty era",
+          "supports": ["countered_by"],
+          "note": "Hellions and Reapers do extra damage to Light units, Zealots among them. Used for a matchup that still holds, not for figures."
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested), and no official line naming a job for the Zealot was found. Assault comes from step 5."
+        },
+        {
+          "path": "body/plan",
+          "note": "Power suit rests on background text on the Psionic blade page, not on anything specific to multiplayer."
+        },
+        {
+          "path": "armour/class",
+          "note": "The soldier rule turns on the Marine having no stock point of armour. That, and the health, circle and transport room of the Marine used for comparison in the notes, are from the StarCraft Wiki's Marine page (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)), read, not cited."
+        },
+        {
+          "path": "strengths",
+          "note": "That Charge shortens the time spent under ranged fire is also said on the StarCraft Wiki's Psionic speed page (https://starcraft.fandom.com/wiki/Psionic_speed), which is mostly lore."
+        },
+        {
+          "path": "counters",
+          "note": "The anti-armour link and its reason are reasoned from the unit boxes: the wiki names the Immortal on the Zealot page and the Zealot as a bad matchup on the Siege tank (StarCraft II) page, StarCraft Wiki."
+        },
+        {
+          "path": "countered_by",
+          "note": "Details of why each enemy wins rest on other StarCraft Wiki pages: the Hellion page (https://starcraft.fandom.com/wiki/Hellion) on hit and run against melee units, and the Colossus (https://starcraft.fandom.com/wiki/Colossus) and Baneling (https://starcraft.fandom.com/wiki/Baneling) pages on their area damage."
+        },
+        {
+          "path": "counters",
+          "note": "The Armored mark on the Immortal, the ranged attack of the Hydralisk and the low health of the Zergling rest on the Immortal (https://starcraft.fandom.com/wiki/Immortal), Hydralisk (https://starcraft.fandom.com/wiki/Hydralisk_(StarCraft_II)) and Zergling (https://starcraft.fandom.com/wiki/Zergling_(StarCraft_II)) pages of the StarCraft Wiki."
+        },
+        {
+          "path": "combos",
+          "note": "The anti-air partner is reasoned from the ground-only mark on the blades."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a17"
+    },
+    {
+      "id": "sc2.protoss.adept",
+      "game": "sc2",
+      "introduced_in": "sc2-legacy-of-the-void",
+      "faction": "protoss",
+      "name": "Adept",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Cybernetics Core (counted as basic: every opening builds it)",
+        "basis": "Trained at a Gateway or warped in from a Warp Gate, and needs a Cybernetics Core, which the registry counts as basic."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 175,
+        "basis": "Minerals plus three times its small gas price comes to a third of the Siege Tank's, below the low threshold. Research is not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["teleport"],
+        "speed": "medium",
+        "notes": "The wiki calls its pace slow and normal in the same sentence; Blizzard's beta notes called it slow-moving. No usable speed figure was found, so the band is a judgement. Psionic Transfer takes it past defences it could not walk through."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "A lightly armoured Protoss soldier with a glaive cannon. It takes two transport slots, twice what a Marine takes, the same as a Zealot."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["regen-shield"],
+        "notes": "Step 2 gives unarmoured (Light and Biological), and the soldier rule then lifts it: the game data gives it a point of armour where the Marine has none, so light. Plasma shields, as large as its health pool, take damage first and fill up again after a short spell unhurt. The two together come to about three times a Marine's health. The single point of armour only trims hits. Ground armour and shield levels from the Forge are side-wide."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as the Marine. Its shade sees less than half as far."
+      },
+      "armament": [
+        {
+          "name": "Glaive Cannon",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Fires discs of psionic energy at one ground target, a little short of the Marine rifle's reach, with a slow rhythm. Light targets take a little over twice the damage. It cannot fire at aircraft. Resonating Glaives, researched at the Twilight Council, makes it attack clearly faster; ground weapon levels from the Forge raise its damage."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One soldier under its own orders. It can ride in a Warp Prism."
+      },
+      "abilities": [
+        {
+          "name": "Psionic Transfer",
+          "kind": "active",
+          "cooldown": "short",
+          "source": "innate",
+          "patterns": ["teleport"],
+          "summary": "Sends out a shade that cannot be hurt, walks where it is steered and cannot attack, while the Adept goes on acting on its own. After a few seconds the Adept jumps to wherever the shade stands, unless the player calls the jump off first. Used to scout, to get past defences into a base and to get away. A Nexus recall also cancels it."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Its large bonus against Light targets makes short work of basic troops and workers."
+        },
+        {
+          "ref": "pattern:teleport",
+          "why": "The shade scouts ahead and lets it slip past defences to hit a mineral line, or leave a fight."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "Half of its staying power is shield, which comes back after it breaks off."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap early fighter that needs only a little gas."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:plasma",
+          "why": "The glaive cannon only reaches the ground, so it has no answer to fliers."
+        },
+        {
+          "ref": "damage:energy",
+          "why": "Against anything that is not Light it loses the bonus and hits weakly, with long gaps between shots."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Built for speed over protection, and a little less durable than a Zealot."
+        },
+        {
+          "ref": "pattern:teleport",
+          "why": "The jump comes only after a delay, and the enemy can see the shade and wait where it is heading."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:>=medium",
+          "why": "Tough Armored ground units, Stalkers and Roaches among them, take no bonus damage and win the exchange."
+        },
+        {
+          "ref": "unit:sc2.zerg.roach",
+          "why": "Named as a counter: it is Armored, so the Adept only does its weak base damage."
+        },
+        {
+          "ref": "unit:sc2.protoss.stalker",
+          "why": "Named as a counter for the same reason: a ranged Armored unit that shrugs off the bonus."
+        },
+        {
+          "ref": "unit:sc2.terran.marauder",
+          "why": "Named as a counter: Armored, so the bonus is lost on it. No link covers the Armored mark on a soldier-sized unit without also covering units the Adept beats."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "It cannot shoot up, so fliers can pick it off."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Light troops and workers, such as Marines, Zerglings and a base's gatherers, take the full bonus."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:assault",
+          "why": "A sturdier melee line takes the hits while the Adept fires from behind it."
+        },
+        {
+          "ref": "unit:sc2.protoss.zealot",
+          "why": "Named as a good partner: similar in price, with the durability the Adept lacks."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "A partner who shoots fliers covers what the glaive cannon cannot."
+        }
+      ],
+      "memorable": "It throws its own ghost ahead and makes you guess whether it will really follow.",
+      "as_player": "A ranged skirmisher who is deadly to light targets. Send the shade round a corner or into the back line, watch how the enemy reacts, then jump or call it off.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Adept",
+          "title": "Adept, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": [
+            "roles",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ],
+          "note": "Unit box (versus figures, not campaign or Co-op ones), Versus prose and ability and upgrade boxes. The matchup prose is the wiki's own."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Psionic_transfer",
+          "title": "Psionic transfer, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["abilities/0", "mobility/traits"],
+          "note": "Ability box: the shade, the delayed jump, cancelling, its cooldown and short sight."
+        },
+        {
+          "url": "https://news.blizzard.com/en-us/article/18483059/starcraft-ii-legacy-of-the-void-beta-patchnotes-1-0",
+          "title": "StarCraft II Legacy of the Void Beta Release Patch Notes, Blizzard News",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "version": "Legacy of the Void beta",
+          "supports": ["mobility/notes", "abilities/0", "fit_notes/0"],
+          "note": "New unit entry: calls the Adept a slow harassment unit from the Gateway with Psionic Transfer. Beta text, used for role and pace words only."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Cybernetics_core",
+          "title": "Cybernetics core, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["tier"],
+          "note": "StarCraft II unit box: the versus list of what it unlocks includes the Adept, and it needs a Gateway."
+        },
+        {
+          "url": "https://starcraft.fandom.com/wiki/Glaive_cannon",
+          "title": "Glaive cannon, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "supports": ["armament/0/family", "armament/0/delivery"],
+          "note": "The weapon fires discs of psionic energy. Background text."
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The in-game description could not be read (Liquipedia not requested). The one official job word found, harassment, stands in beta notes from before release, so it does not count for step 1; it would name raider, whose speed requirement the Adept fails anyway. The step 4 bonus against Light decides."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The wiki's unit box gives the unmarked speed as a figure that looks converted the wrong way: it equals the campaign figure divided by the game-speed factor instead of multiplied, so it is not on the same scale as the Marine's and is left out. Read literally it would give very-slow. The same page calls the pace both normal and slow. Medium is a judgement.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/class",
+          "note": "The soldier rule turns on the Marine having no stock point of armour. That, and the health and transport room of the Marine used for comparison in the notes, are from the StarCraft Wiki's Marine page (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)), read, not cited."
+        },
+        {
+          "path": "armour/models",
+          "note": "That the shields refill after a spell unhurt rests on the StarCraft Wiki's Plasma shield page (https://starcraft.fandom.com/wiki/Plasma_shield)."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "That a recall ends the transfer is from Blizzard's 5.0.13 patch notes (https://news.blizzard.com/en-us/article/24078322/starcraft-ii-5-0-13-patch-notes), read, not cited."
+        },
+        {
+          "path": "weaknesses/3",
+          "note": "Reasoned: the delay is in the ability box, but no page says outright that the enemy sees the shade. The wiki's 4.12.0 patch page (https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_4.12.0), read, not cited, mentions a fix so that an enemy shade no longer shows through the fog of war."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the bonus against Light; the wiki says only that the Adept is strong against light units and good against resource lines. The Light mark of the examples rests on the Marine (https://starcraft.fandom.com/wiki/Marine_(StarCraft_II)) and Zergling (https://starcraft.fandom.com/wiki/Zergling_(StarCraft_II)) pages of the StarCraft Wiki."
+        },
+        {
+          "path": "combos",
+          "note": "The anti-air partner is reasoned from the ground-only mark on the weapon."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent a17",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "anti-infantry only",
+          "wanted": "raider",
+          "note": "Official beta notes and the wiki call it a harassment unit, but raider needs fast speed and the Adept walks at infantry pace; its hit and run comes from a teleport."
+        },
+        {
+          "path": "roles",
+          "used": "anti-infantry only",
+          "wanted": "scout",
+          "note": "The wiki says the shade is useful for scouting, but scout needs speed or an information part, and a short teleport image is neither."
+        }
+      ]
+    }
+  ]
+}

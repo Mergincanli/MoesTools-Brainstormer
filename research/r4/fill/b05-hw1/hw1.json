@@ -1,0 +1,565 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "game": "hw1",
+  "units": [
+    {
+      "id": "hw1.covenant.hunter",
+      "game": "hw1",
+      "faction": "covenant",
+      "name": "Hunter",
+      "lineage": "hunter",
+      "flavour_affinity": ["empire", "soviet"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech level 1",
+        "basis": "Trained at the Covenant Hall once the side has its first tech level, which the Temple gives; all three Covenant leaders field it. The tier map puts tech level 1 in t2."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 250,
+        "basis": "The supplies price on the Covenant Hall table and in the game data for one purchase, which is a pair. Cheaper than the two main battle tanks the bands are anchored on. The three upgrades are bought for every Hunter and are left out, as is the population the pair takes."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "The game data gives a Hunter half as much speed again as a Marine, exactly on the edge between medium and fast, so it takes the band nearer medium. An in-game tip calls them fast."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 2,
+        "notes": "Two giant armoured fighters on two legs, each a colony of Lekgolo worms with a fuel rod gun and a great shield. Bought, ordered and counted as one pair. They are far bigger than a Marine, but the game handles them as infantry."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 1 of the armour-class steps: the data files Hunters under an armour category that the registry's armour map reads as light, although in-game text calls them heavily armoured. In the damage table, anti-infantry weapons hit that category several times harder than full strength, fire and rams about twice as hard and explosive shells somewhat harder, while fuel rod, armour-piercing and missile hits do only full damage. Losing one of the pair is the squad crew model. All three upgrades add health. The first, Bonded Shield, also makes the shield deflect shots: it is recorded as an ability, not as an armour model, since it is not stock."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The game data gives a Hunter the same sight as a Marine."
+      },
+      "armament": [
+        {
+          "name": "Fuel rod cannon",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "Each of the pair fires bursting fuel rod shots that fly straight and burst over a small area, reaching nearly twice as far as the Marine's rifle. They do triple damage to the game's medium and heavy vehicle armour, a little less than full damage to basic infantry and to buildings, and are not aimed at aircraft."
+        },
+        {
+          "name": "Assault beam",
+          "slot": "acquired",
+          "family": "laser",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "condition": "Bought as the third Hunter upgrade at the Hall, after Bonded Shield and Spirit Bond, at the top Covenant tech level; it replaces the fuel rod cannon on every Hunter.",
+          "summary": "The cannons turn into sustained fuel rod beams with much more damage, the same reach and the same kind of hit, so vehicles are still the target.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "In-game squad of two: the pair is bought as one unit and takes one order, although each body has its own health. No passenger seats."
+      },
+      "abilities": [
+        {
+          "name": "Bonded Shield",
+          "kind": "passive",
+          "source": "upgrade",
+          "summary": "First upgrade, bought at the Hall for every Hunter, from the first tech level. The great shields on their arms start to turn aside many incoming shots; the same upgrade adds a lot of health and a little damage.",
+          "patterns": ["upgrade-in-field"]
+        },
+        {
+          "name": "Spirit Bond",
+          "kind": "passive",
+          "source": "upgrade",
+          "summary": "Second upgrade, which needs Bonded Shield and the second tech level. The pair deals much more damage, but only as long as neither Hunter has fallen; it also adds health.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "No source shows anything special when a Hunter dies."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Official text gives the pair the job of killing vehicles, tanks included, and the damage table triples its hits on medium and heavy vehicle armour."
+        },
+        {
+          "ref": "range:long",
+          "why": "Its cannons reach nearly twice the Marine's rifle, so it can open on vehicles from well back."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Upgrades bought at the Hall reach Hunters already in the field: shields that deflect shots, a damage boost while both live and a beam in place of the cannon."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:cannon",
+          "why": "The heavy cannon does little against soldiers and nothing to aircraft, which official tips tell the owner to avoid."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "In the game data, anti-infantry weapons, flames and rams all hit Hunters much harder than their raw damage."
+        },
+        {
+          "ref": "crew:squad",
+          "why": "With only two bodies, losing one halves the pair's fire and ends Spirit Bond's boost, and the survivor is much easier to finish off."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Official tips say to keep Hunters away from enemy aircraft and to answer them with air power; their guns cannot reach fliers."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "An official tip answers Hunters with infantry, and the damage table shows anti-infantry weapons and flamethrowers hitting them hard."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Built to kill vehicles: Warthogs, Cobras, Gremlins, Wolverines and the first Scorpion versions fall to it fast, and tanks have reason to fear it."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "An in-game tip pairs Hunters with Jackals, whose job against soldiers covers what the cannons do badly."
+        },
+        {
+          "ref": "unit:hw1.covenant.jackal",
+          "why": "The same tip names Jackals as the Hunters' natural partners, an anti-infantry squad beside an anti-vehicle one."
+        }
+      ],
+      "memorable": "A bonded pair of walking tank killers: two bodies bought as one, who hit much harder for as long as both of them stand.",
+      "as_player": "You move the bonded pair as one squad, aiming their fuel rod guns at vehicles from long range while staying clear of soldiers and anything that flies. Guard the weaker of the two: losing it costs half your fire and the bond bonus.",
+      "sources": [
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "PDF page 21, Covenant infantry, Hunter column: trained at the Hall at tech level 1; calls it a unit that counters vehicles with a fuel rod cannon; lists the three upgrades (shield that deflects shots, damage boost while both live, cannon turned into a beam). Read with pdftotext, entry matched by word positions.",
+          "supports": ["name", "roles/primary", "tier", "armament/0", "armament/1", "abilities/0", "abilities/1"]
+        },
+        {
+          "url": "https://www.halopedia.org/Covenant_Hall",
+          "title": "Covenant Hall, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars table; its Type and Description columns copy the in-game role line and rollover text. Hunter row: anti-vehicle type, population, tech level, price, and the description of the unit as a tank threat; the three upgrade rows follow with their prices and tech levels. The overview names Mgalekgolo pairs.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "cost_band",
+            "body",
+            "crew",
+            "abilities/0",
+            "abilities/1",
+            "armament/1",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Mgalekgolo/Gameplay",
+          "title": "Mgalekgolo/Gameplay, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars section: always two; strong against vehicles and names the UNSC ones it destroys; poor against soldiers and unable to fight aircraft; the second is easy to kill once one dies; likens the cannon to a mortar and lists the upgrades.",
+          "supports": ["body", "crew", "weaknesses", "counters", "countered_by"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/cov_inf_hunter_01.tactics.xml",
+          "title": "cov_inf_hunter_01.tactics, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "The Hunter's two weapons: the fuel rod cannon and the beam that replaces it, both of the fuel rod damage type, with the same reach and blast area; target priorities name ground vehicles, turrets and buildings and no aircraft. Also lists the deflect and bond actions that the upgrades switch on.",
+          "supports": ["armament/0", "armament/1", "abilities/0", "abilities/1"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/eitener/maethrillian/a524687af1d1b8d6baac881ab5cebd6bc0d64358/data/db/text/english/zlegacy.xml",
+          "title": "zlegacy.xml, first-game English strings kept in Halo Wars 2's data (copy in the maethrillian repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "A third-party copy of game text. Strings 24492 and 25766 are Halo Wars tips: Hunters destroy vehicles, are answered with infantry or air power and should be kept from enemy aircraft; 25872 pairs them with Jackals; 504 is the role word the game data gives the unit.",
+          "supports": ["roles/primary", "roles/secondary", "weaknesses", "countered_by", "combos"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The role line also shows on the official site's Hunter entry (Archive:Halowars.com/Covenant, https://www.halopedia.org/Archive:Halowars.com/Covenant), which gives the pair an anti-vehicle role."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Left empty. The splash on both guns would give anti-infantry, but in-game tips (strings 24492 and 25766, zlegacy.xml) call infantry and aircraft weak points, which drops it and anti-air. Those strings come from a third-party copy of Halo Wars 2's legacy string table, which the batch note says only backs the Halo Wars tables."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "No aircraft. The damage table (weapontypes.xml, https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml) gives fuel rod shots a bonus against air, but no page says Hunters can shoot at fliers, Halopedia calls them useless against aircraft and the tactics file names no air target.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Coded as a cannon firing heavy explosive shells. No page says whether the rods count as shells or as plasma; a plasma reading would give a plasma family instead."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "Halopedia likens the stock cannon to a mortar, but the game data gives its projectile (fx_proj_fuelRod_01 in objects.xml, https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml) no gravity, unlike the Wraith's mortar, so it is coded as a straight projectile.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/class",
+          "note": "The armour category comes from the Hunter's entry in objects.xml (game data, as in the delivery note). In-game string 23196 calls Hunters heavily armoured, but the registry's armour map decides at step 1."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The speed figure comes from objects.xml, set against the Marines'. Whether a squad really moves at its bodies' speed was not checked."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The sight figure comes from objects.xml (same value as the Marines')."
+        },
+        {
+          "path": "body/size",
+          "note": "Coded small because the game handles Hunters as infantry. By its footprint in objects.xml each is well over twice as wide as a Marine, which would read as medium."
+        },
+        {
+          "path": "abilities/1",
+          "note": "What happens to the bond if a lost Hunter is revived or replaced is not shown in any visible text, so it is left out."
+        },
+        {
+          "path": "abilities/0",
+          "note": "How much the upgraded shield deflects, and which weapons it works on, is not stated anywhere read; the figures for the health and damage the upgrades add come from techs.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml)."
+        },
+        {
+          "path": "armament/1",
+          "note": "The patch notes of Title Update 4 (Halo Wars Title Updates, Halopedia, https://www.halopedia.org/Halo_Wars_Title_Updates) made the beam focus on its target a good deal sooner. No page read says how that focusing works or how long it still takes, so it is left out of the traits and the summary."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "deflect-shots",
+          "note": "A passive that turns aside part of the incoming fire. No pattern covers it: raise-shield is a shield switched on for a time, and dodging is not the same as deflecting."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "bond-with-partner",
+          "note": "A damage boost that lasts only while both bonded bodies live. Band-together needs a crowd of a set group close by, not one partner, so it was not linked."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armament/1/family",
+          "rule": "weapon-families:laser allowed.damage-types armour-piercing",
+          "note": "The beam keeps the fuel rod damage type of the cannon it replaces, which the registry's damage map reads as armour-piercing, although the laser family allows only energy or fire."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b05"
+    },
+    {
+      "id": "hw1.covenant.ghost",
+      "game": "hw1",
+      "faction": "covenant",
+      "name": "Ghost",
+      "lineage": "ghost",
+      "flavour_affinity": ["empire"],
+      "class": "hover",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": ["raider", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tech level 0",
+        "basis": "Built at the Covenant Factory with no tech step, so t1. Only the Arbiter and the Prophet of Regret field it; the Brute Chieftain builds the Brute Chopper instead."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 100,
+        "basis": "The supplies price on the Covenant Factory table and in the game data: among the cheapest units. Upgrades bought for every Ghost are left out."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "traits": [],
+        "speed": "very-fast",
+        "speed_raw": 4,
+        "notes": "Rides an anti-gravity drive. The game data gives it four times a Marine's speed, about twice that of the Scorpion and Wraith main battle tanks, level with the UNSC Warthog and a little above the Brute Chopper. Drift is the hover default; the Strafe upgrade lets it juke sideways, and the Boosted Ram is a dash at a chosen target rather than a free burst."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "medium",
+        "notes": "A small one-seat hover bike with twin plasma cannons fixed in the nose and the rider exposed on top. By the game data it takes less room than a Warthog and clearly more than a soldier."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 2 of the armour-class steps decided: the data's shielded category is left out of the registry's armour map, and the official site calls it lightly armoured (a bike is a light machine by the class list too). Any attack that lands does great harm. As bought it has one health bar, with no shield and no way to dodge. The second upgrade, Strafe, lets it dodge most grenades and rockets, and the third, Scout Shield, gives it an energy shield that soaks part of each hit; neither is stock, so neither is coded as a model. Each upgrade also adds some damage, health or ammunition."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The game data lets it see somewhat further than a Marine, within the medium band."
+      },
+      "armament": [
+        {
+          "name": "Twin plasma cannons",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "summary": "Two guns fixed forward that fire quick plasma bolts a little further than the Marine's rifle. In the damage table they get their biggest bonus on fliers and a slightly smaller one on basic soldiers, do a little over full damage to light vehicles and to units of the shielded category, and less than half to heavy tank armour and to buildings."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The official site gives it a single driver, an Elite, who steers and shoots."
+      },
+      "abilities": [
+        {
+          "name": "Boosted Ram",
+          "kind": "active",
+          "cooldown": "short",
+          "source": "upgrade",
+          "summary": "First upgrade, bought at the Factory, from the first tech level; it reaches every Ghost. Its special-attack button then makes the Ghost surge into a chosen enemy and ram it. The ram hits soldiers hardest and does much less to UNSC vehicles and to buildings, and the heavier the target, the more it hurts the Ghost in return. The same upgrade adds health and damage.",
+          "patterns": ["dash", "upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No source for Halo Wars shows anything special when a Ghost is destroyed."
+      },
+      "strengths": [
+        {
+          "ref": "speed:very-fast",
+          "why": "Far quicker than the tanks, and even UNSC tanks struggle to hit something so agile."
+        },
+        {
+          "ref": "role:raider",
+          "why": "Excellent at harassing infantry and light vehicles with hit-and-run attacks."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "The cheapest scout on the field, so it is easy to field early."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Three upgrades bought at the Factory give Ghosts already out a ram, a dodge and an energy shield."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Very weak armour: whatever can land a hit destroys it easily."
+        },
+        {
+          "ref": "weapon:plasma",
+          "why": "Its bolts do under half damage to heavy tank armour and to buildings, and an official tip says not to trade blows head on with most enemy units."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "An in-game tip says to use Cobras, the UNSC vehicle killers, against Ghosts."
+        },
+        {
+          "ref": "unit:hw1.unsc.cobra",
+          "why": "The Cobra is the unit the same tip names against Ghosts."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Tanks are a poor target for it: its bolts do under half damage to the heavy armour of the UNSC's, and it does badly against most armoured vehicles."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Its guns do badly against base turrets, which its thin armour cannot stand up to for long."
+        },
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "A Spartan can board and take a Ghost, which the game data marks as a boardable vehicle."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its bolts do well over full damage to basic soldiers, and it is very effective against Marines and Hellbringers."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Hit-and-run attacks work well against light vehicles as well as soldiers."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Fast enough to move where needed and lay covering fire for friendly soldiers."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "It backs up friendly armour as well as soldiers, since it can shift quickly to wherever support is needed."
+        }
+      ],
+      "memorable": "The Covenant's cheap hover bike: it skims in, sprays soldiers and is gone, and with upgrades it rams, dodges and carries a shield.",
+      "as_player": "A fast hit-and-run bike: steer with momentum, point the nose to hose soldiers with twin plasma bolts and leave before tanks or turrets line you up. Upgrades add a ram dash, a dodge against rockets and grenades, and an energy shield.",
+      "sources": [
+        {
+          "url": "https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf",
+          "title": "Halo Wars manual (Microsoft, 2009), PDF hosted by Halopedia",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "PDF page 22, Covenant vehicles, Ghost column: built at the Factory with no tech level; a scout with two forward guns that can gather supply crates; lists the three upgrades (a ram special attack, better dodging of grenades and rockets, an energy shield). Read with pdftotext, entry matched by word positions.",
+          "supports": ["name", "roles/primary", "tier", "armament/0", "abilities/0", "armour"]
+        },
+        {
+          "url": "https://www.halopedia.org/Covenant_Factory",
+          "title": "Covenant Factory, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars table; its Type and Description columns copy in-game text. Ghost row: scout type, population, tech level, price and the two leaders that field it; upgrade rows for the ram, the dodge and the shield with their prices and tech levels.",
+          "supports": ["roles/primary", "tier", "cost_band", "abilities/0", "armour"]
+        },
+        {
+          "url": "https://www.halopedia.org/Karo%27etba-pattern_Ghost",
+          "title": "Karo'etba-pattern Ghost, Halopedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Halo Wars gameplay section: fast and nimble with thin armour, the three upgrades, good against infantry but weak against most armour, base guns and fliers, suited to hit-and-run and to covering friendly soldiers. Its price there differs from the table.",
+          "supports": [
+            "roles/secondary",
+            "armament/0/can_target",
+            "armour",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.halopedia.org/Archive:Halowars.com/Covenant",
+          "title": "Archive:Halowars.com/Covenant, Halopedia (copy of the official Halo Wars site)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Copies the official site's Ghost entry: lightly armoured, two plasma cannons, one driver, a scouting role, good at harassing infantry and hard even for tanks to hit, with upgrades for a boost, sideways dodging and a shield.",
+          "supports": ["class", "roles/primary", "roles/secondary", "armour", "armament/0", "crew", "strengths"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/tactics/cov_veh_ghost_01.tactics.xml",
+          "title": "cov_veh_ghost_01.tactics, Halo Wars: Definitive Edition game data (copy in the ensemble-assets repository)",
+          "kind": "database",
+          "accessed": "2026-12-23",
+          "note": "The plasma cannon and the ram weapon with their damage types; the cannon's reach and target priorities (infantry and aircraft favoured, buildings avoided) are listed too.",
+          "supports": ["armament/0", "abilities/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "body/plan",
+          "note": "Coded as a fixed-gun hull because its two guns point only where the bike points. Open mount, for its exposed rider, is the other reading, but that body plan does not allow a body-aimed gun."
+        },
+        {
+          "path": "cost_band",
+          "note": "The Ghost's own page gives a higher price than the Covenant Factory table and the game data (squads.xml, https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/squads.xml); the data is followed. Either price gives the same band.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Air is listed because Halopedia says the Ghost does poorly against air units, not that it cannot attack them, and the data gives its cannon a priority for aircraft and a bonus on them (weapontypes.xml, https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml). Those two pull apart on how well it does against fliers, so aircraft are in neither counters nor countered by.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "The cannon's damage type in the data is not in the registry's damage map, so the plasma family's default energy applies; the damage bonuses come from weapontypes.xml."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "The damage table also gives a slight bonus on light-vehicle armour and a larger one on air, which would allow anti-armour or anti-air. Anti-armour is left out because it does badly against tanks and most armoured vehicles; anti-air falls past the two slots."
+        },
+        {
+          "path": "armour/models",
+          "note": "The stock Ghost has no dodge: the tactics file's dodge action is switched on by the second upgrade (techs.xml, https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml). So the model is a single health bar, by the Stock values rule and as the batch note does for upgrade shields. A reading that codes what an upgrade adds as a term would give evasive instead."
+        },
+        {
+          "path": "mobility/base",
+          "note": "The game data gives it ground movement (objects.xml, https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml); no page read says it crosses water."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "Speed figures for the Ghost, Marine, Warthog, Chopper and the two tanks come from objects.xml."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The sight figure comes from objects.xml."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "From the CovGhostRam entry's recovery time in abilities.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml), read as seconds. The same entry aims it at a unit; the ram's damage against each kind, and the harm coming back to the Ghost, are from weapontypes.xml."
+        },
+        {
+          "path": "countered_by",
+          "note": "The Cobra and heavy-vehicle entries, and the head-on warning in weaknesses, rest on in-game tips 25854 and 25775 (zlegacy.xml, a third-party copy of game text at https://raw.githubusercontent.com/eitener/maethrillian/a524687af1d1b8d6baac881ab5cebd6bc0d64358/data/db/text/english/zlegacy.xml) and on the gameplay page. The turret entry is partly reasoned: a second wiki (https://halo.fandom.com/wiki/Karo%27etba-Pattern_Scout_Bike) warns of base turrets. The Spartan entry is reasoned from the data's boarding type (objects.xml). The Gremlin's EMP can also touch it, but no page read sets the two against each other."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "body/plan",
+          "used": "casemate",
+          "wanted": "open bike frame with fixed guns",
+          "note": "A one-seat hover bike whose rider sits exposed while both guns are fixed forward. Casemate covers the fixed guns but not the exposed rider; open mount covers the rider but allows no body-aimed gun."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r4, agent b05"
+    }
+  ]
+}

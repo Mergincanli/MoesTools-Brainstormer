@@ -335,7 +335,7 @@ Contents: [Terror Drone](#ra3-soviet-terror-drone) · [Hammer Tank](#ra3-soviet-
 - Abandon the host: hold X to bail out and deny the kill (in the RTS originals, owners even destroyed their own infested vehicle to stop a chain jump).
 - Spread vehicles out so a chain jump or contagion can't spread through a group.
 
-**Source units in the database:** Terror Drone
+**Source units in the database:** Elemental, Terror Drone, Viper
 
 **Other examples found (to be entered as source units during the research run)**
 
@@ -608,7 +608,7 @@ The pattern itself is uncommon, so on a rolled card these variants appear from s
 - Countered by: It can rarely reach aircraft or their wrecks, so fliers seldom feed it. *[Aircraft (class)]*
 - Countered by: Fast targets get away before they die near it, leaving nothing to claim. *[at least Fast (speed)]*
 - Countered by: Punishes it while it is busy claiming. *[Anti-armour (role)]*
-- Related: Drain health (planned; combos with), Hijack a vehicle (often confused with), Infest a vehicle (combos with), Switch weapon mode (combos with).
+- Related: Drain health (combos with), Hijack a vehicle (often confused with), Infest a vehicle (combos with), Switch weapon mode (combos with).
 
 **Open design questions**
 
