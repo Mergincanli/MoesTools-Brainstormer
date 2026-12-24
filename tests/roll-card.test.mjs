@@ -190,18 +190,30 @@ describe('the finished card', () => {
       return { [part]: part === 'speed' ? p.mobility.speed : part === 'size' ? p.body.size : p[part] }
     }
     const links = [...new Set(data.patterns.flatMap(p => [p.generator, ...p.variants.map(v => v.overrides)]).flatMap(b => b?.countered_by ?? []).map(r => r.ref))]
+    // A rare part can be missing from the sweep, whose cards change with every new pattern: then more cards are rolled.
+    const more = []
+    const firstCard = test => {
+      const found = sweep.find(test) ?? more.find(test)
+      for (let i = more.length; !found && i < 2000; i++) {
+        const r = roll(data, { seed: `t5-more-${i}`, spice: 5 })
+        more.push(r.ok ? r.card : null)
+        if (r.ok && test(r.card)) return r.card
+      }
+      return found
+    }
     const can = links.filter(l => satisfiable(ix, l))
     assert.ok(can.length >= 49, `${can.length} links`)
     for (const link of can) {
       let locks
       const [kind, id] = link.split(':')
       if (kind === 'pattern') {
-        const had = sweep.flatMap(c => [['signature', c.parts.signature], ...c.parts.abilities.map(a => ['abilities', a])]).find(([, a]) => a.pattern === id)
-        assert.ok(had, `${link}: no card of the sweep has it`)
+        const own = firstCard(c => c && abilities(c.parts).some(a => a.pattern === id))
+        assert.ok(own, `${link}: no rolled card has it`)
+        const had = [['signature', own.parts.signature], ...own.parts.abilities.map(a => ['abilities', a])].find(([, a]) => a.pattern === id)
         locks = { [had[0]]: had[0] === 'abilities' ? [had[1]] : had[1] }
       } else {
-        const own = sweep.find(c => holds(c, link) && lockOf(c, link))
-        assert.ok(own, `${link}: no card of the sweep has it`)
+        const own = firstCard(c => c && holds(c, link) && lockOf(c, link))
+        assert.ok(own, `${link}: no rolled card has it`)
         locks = lockOf(own, link)
       }
       const r = roll(data, { seed: `t5-${link}`, spice: 5, locks: structuredClone(locks) })

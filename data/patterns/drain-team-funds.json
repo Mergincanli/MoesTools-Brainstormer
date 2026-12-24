@@ -144,7 +144,7 @@
     "as_user": [
       "Press the key when the moment is worth the price: the team's money runs down for as long as your power is on, so end it as soon as the work is done.",
       "You watch two things at once: how the fight goes and how much money is left. A won fight that ate the next two units was a bad deal.",
-      "Nothing has to fill up first, so you can use it twice in a row. The second time, the question is only if the team still has the money.",
+      "There is no bar to fill, so as soon as it has recharged you can use it again. The second time, the question is only if the team still has the money.",
       "Say what you are about to do. A teammate who is saving for something big needs to know.",
       "At the floor the power stops by itself and leaves you standing there without it, so be on your way out before that."
     ],
@@ -177,7 +177,7 @@
       "RTS income flows; a shooter team is paid in lumps, for kills and objectives. Set the price against a kill: one good use should pay for itself, two idle seconds should hurt.",
       "Total Annihilation and Beyond All Reason ask far more from a cloaked unit that walks than from one that stands. That is worth keeping: charge for what the power does, not only for time.",
       "Must Obey covers every creature in the dungeon from a menu. The player version comes from one unit, reaches teammates near it and ends when that unit dies.",
-      "The Prophet's beam also has a recharge after each use. A short one belongs here too, so that nobody flicks the power off and on between blows to save the running cost."
+      "All three powers in Halo Wars also have a recharge after each use. A short one belongs here too, so that nobody flicks the power off and on between blows to save the running cost."
     ]
   },
   "team_play": {
@@ -220,7 +220,23 @@
       "min_spice": 2,
       "seen_in": "Halo Wars Arbiter (Rage)",
       "overrides": {
-        "requires": [["hits:infantry", "hits:ground-vehicle", "hits:structure"]],
+        "requires": [
+          ["hits:infantry", "hits:ground-vehicle", "hits:structure"],
+          [
+            "damage:kinetic",
+            "damage:armour-piercing",
+            "damage:explosive",
+            "damage:fire",
+            "damage:electric",
+            "damage:energy",
+            "damage:cryo",
+            "damage:sonic",
+            "damage:toxic",
+            "damage:emp",
+            "damage:melee",
+            "damage:psionic"
+          ]
+        ],
         "adds_strengths": [
           {
             "ref": "pattern:drain-team-funds",
@@ -354,7 +370,8 @@
             "ref": "weapon-trait:splash",
             "why": "Area fire at a likely spot hits it without having to see it."
           }
-        ]
+        ],
+        "excludes": ["size:huge", "mobility:airship"]
       }
     },
     {

@@ -7,8 +7,8 @@ This file joins three lists of rule problems from batch R4. Two cover StarCraft 
 | The ones that matter most (they are also in the sections below) | 14 |
 | Open, for Mustafa: new in R4 (items 132 to 207) | 76 |
 | Open, for Mustafa: R3 items that R4 adds to | 36 |
-| Open, for the batch (items 208 to 223) | 16 |
-| Settled during the batch (items 224 to 227) | 4 |
+| Open, for the batch (items 208 to 222, without the settled ones) | 10 |
+| Settled during the batch (items 209, 215 to 217, 221 and 223 to 227) | 10 |
 | Left out | 11 |
 
 **How to read it**
@@ -37,7 +37,7 @@ This file joins three lists of rule problems from batch R4. Two cover StarCraft 
 | **R3 item 27. Which roles a weapon gives when it hits only fliers, or hits an area** | A missile that hits only fliers can give anti-armour (the Viking) or anti-infantry. | Such a weapon gives anti-air only (my advice), or armoured fliers count as armour. |
 | **R3 item 44. Second roles that rest on one figure** | Long sight makes scouts of titans, and armour makes assault of units that hide behind others. | Tie each of the three roles to what the unit can really do (my advice), or read second roles as loose tags. |
 | **R3 item 70. Siege from a button** | Swarm Host and Ravager strike from afar with a button, and siege does not see it. | Let such buttons count for siege (my advice), or keep the fit notes. |
-| **208. Long-range missile racks cannot hit soldiers, buildings or helicopters** (for the batch) | The missile racks of Catapult, Dire Wolf and Atlas list no soldiers, buildings or helicopters. | None yet. The batch looks for a source first. If it finds none, a rule change comes to you. |
+| **208. Long-range missile racks cannot hit soldiers, buildings or helicopters** (for the batch) | The missile racks of the Catapult and the Atlas list no soldiers, buildings or helicopters. | None yet. The batch looks for a source first. If it finds none, a rule change comes to you. |
 
 ## Open, for Mustafa: new in R4
 
@@ -309,12 +309,20 @@ The first seven are the high ones. Then come the medium ones: roles first, then 
 - *Fix:* Use the job only when that job's strength works on this unit. Otherwise name the units. The Ravager drops the entry. The Ghost's entry names its units; the list's own idea (medium armour or more) is wrong, as the Marauder is coded light. *Alternative:* Keep the fallback as a simple rule with some noise.
 - *Raised by* j10.
 
-**170. Two pairs of look-alike patterns can land on one card**
+**170. Eight pairs of look-alike patterns can land on one card**
 
-- *Rule:* The generator keeps a list of look-alike pattern pairs that one card may not hold together. It has 35 pairs.
-- *Problem:* Two pairs are missing. The Disruptor's steered bomb plays like the remote bomb in self-destruct. The Viper's drain is close to feeding an ally to the caster. Units: `sc2.protoss.disruptor`, `sc2.zerg.viper`.
-- *Fix:* Add `steer-delayed-blast` with `self-destruct`, and `consume-ally-for-energy` with `sacrifice-for-allies`. No unit changes. Some rolled cards change. *Alternative:* Drop the remote bomb from self-destruct.
-- *Raised by* the pattern phase.
+- *Rule:* The generator keeps a list of look-alike pairs that one card may not hold together. It has 35 pairs. You confirm what goes on it.
+- *Problem:* Eight pairs are missing. In each, two patterns hold the same play under two names:
+  - the bomb you steer (`steer-delayed-blast`, drive-and-detonate) and the remote bomb of `self-destruct`;
+  - feeding on your own side (`consume-ally-for-energy`, feed-on-minion) and feeding the caster (`sacrifice-for-allies`, feed-the-caster);
+  - one heavy shot paid from stored energy: `fuel-weapon-with-energy` (whole-bar-shot) and `fire-power-shot` (stored-energy-shot);
+  - a harmless beam held on an enemy so that the team hurts it more: `mark-target` (designator) and `switch-weapon-mode` (painter-mode);
+  - a barrier that burns the building material you carry: `drain-team-funds` (paid-barrier) and `gather-resources` (spend-the-haul);
+  - a beam from orbit that you steer: `drain-team-funds` (steered-field) and `steer-orbital-beam`;
+  - strength taken from an enemy on a line: `drain-health` (steal-strength) and `tether-to-target` (power-link);
+  - a cloak: `drain-team-funds` (paid-cloak) and `cloak`. This one is a repeat, the seven others are the same play.
+- *Fix:* Add all eight. No unit changes. They seldom meet by chance, but a player who locks parts can get each of them today. *Alternative:* Add only the ones you see as the same play.
+- *Raised by* the pattern phase, the final review.
 
 ### Low: short items
 
@@ -770,9 +778,9 @@ You have not decided these yet. Each entry says what R4 adds, and whether the fi
 
 **R3 item 71. A unit that has no weapon until it deploys**
 
-- *R4 adds:* Four units have no main weapon, though the role steps read one. The three lists give three answers. Units: `sc2.terran.widow-mine`, `sc2.zerg.lurker`, `sc2.protoss.oracle`, `hw1.cutter.elephant`.
-- *R3's fix:* It does not fit. Keep the slots as coded and say that the role steps then read the weapon of the fighting mode as the main weapon.
-- *Effect:* No coded value changes. *Alternative:* make that weapon primary, marked with its mode.
+- *R4 adds:* Four units have no main weapon, though the role steps read one. The batch reads this in two ways. The Oracle and the Widow Mine take the weapon of their other mode as the main one; the Elephant takes none. (For the Lurker both readings give siege.) Units: `sc2.terran.widow-mine`, `sc2.zerg.lurker`, `sc2.protoss.oracle`, `hw1.cutter.elephant`.
+- *R3's fix:* It does not fit. Keep the slots as coded, and choose one reading for all.
+- *Effect:* If the role steps read the weapon of the fighting mode, only the Elephant changes: from assault to anti-air, by a data bonus (item 138 bears on that). If they read none, only the Oracle changes: it loses the step that made it anti-infantry. I advise the first. *Alternative:* make that weapon primary, marked with its mode.
 - *Raised by* b01, j04, j24, the merge.
 
 **R3 item 72. Same name in unrelated games**
@@ -803,16 +811,9 @@ These change only the game notes, the patterns or the unit data. No rule changes
 **208. Long-range missile racks cannot hit soldiers, buildings or helicopters** (high)
 
 - *Rule:* A lock-on weapon lists only what it can lock onto, unless a source says that it also fires without a lock.
-- *Problem:* The racks of three 'Mechs list only vehicles and ships. For the Catapult this is the main weapon. Units: `mechwarrior.liao.catapult`, `mechwarrior.clan.dire-wolf`, `mechwarrior.inner-sphere.atlas`.
-- *Fix:* Find one source that says these racks fire without a lock, and put it in the MechWarrior note. The three entries then gain infantry, structures and low air. All three coders looked and found none, so this may stay open. (No older 'Mechs exist; the list thought so.) *Alternative:* a rule change for you: a lock-on weapon that can also be aimed by hand lists targets by its family.
+- *Problem:* The racks of two 'Mechs list only vehicles and ships. For the Catapult this is the main weapon. The Dire Wolf had the same gap until the merge: the manual of MechWarrior 5: Clans ties a lock to any enemy, so its rack now also lists soldiers and low fliers. The two others are not in that game. Units: `mechwarrior.liao.catapult`, `mechwarrior.inner-sphere.atlas`.
+- *Fix:* Find one source for MechWarrior Online that says these racks fire without a lock, or lock onto more than 'Mechs and vehicles. Nobody has found one yet. *Alternative:* a rule change for you: a lock-on weapon that can also be aimed by hand lists targets by its family.
 - *Raised by* b16, b19, b20.
-
-**209. About twelve mechanics have no pattern**
-
-- *Rule:* If no pattern fits an ability, its list stays empty and a fit note says what was wanted.
-- *Problem:* Eighteen units of the second half have such notes. None of the proposed patterns is in the registry yet. Units: `hw2.colony.skitterer`, `pa.shared.atlas`, `mechwarrior.clan.elemental` and others.
-- *Fix:* Make these first: ground slam, ride on an ally, drain team funds, earn while active, intercept for allies, counter-jamming, double-tap jam, bond with a partner. Whether "lose the match when it dies" is a pattern or a game rule is your call. The rest can wait. Only links are added.
-- *Raised by* b02, b03, b04, b05, b07, b08, b09, b10, b11, b13, b14, b16, b18, b19.
 
 **210. Pattern texts to mend at the next pattern pass**
 
@@ -849,27 +850,6 @@ These change only the game notes, the patterns or the unit data. No rule changes
 - *Fix:* Decide it once in the note. If the tips do not count, the Hunter gains anti-infantry by its splash, unless R3 item 27 stops that. I would keep it as coded.
 - *Raised by* b05.
 
-**215. What the Halo Wars 2 site says about a weapon**
-
-- *Rule:* Traits and bonuses read official text. The note does not say how to read the site's weapon text.
-- *Problem:* The site says that the Hunter Captain's weapon slows and does more to vehicles. Neither is coded. Units: `hw2.colony.hunter-captain`.
-- *Fix:* Count words for an effect, such as slows, but not words for a bonus. The weapon gains slow, and the second roles become [disabler, anti-infantry].
-- *Raised by* b21.
-
-**216. A target order in the data is not a bonus**
-
-- *Rule:* Siege asks for a missile that names structures as its first or only target.
-- *Problem:* Two units look for buildings first, by the data. Units: `pa.shared.bluehawk`, `pa.shared.gil-e`.
-- *Fix:* Say in the Planetary Annihilation note that a target order only supports other words. No coded value changes.
-- *Raised by* b12.
-
-**217. The Commander's gun: machine gun or cannon?**
-
-- *Rule:* The game notes map the data's ammunition to families.
-- *Problem:* The game calls it a cannon, but the data gives it bullets. Units: `pa.shared.commander`, `pa.shared.kaiju`.
-- *Fix:* Write down that bullets mean machine gun and shells mean cannon, as coded.
-- *Raised by* b11.
-
 **218. Flamers that set the ground on fire only in the tabletop game**
 
 - *Rule:* How a 'Mech plays comes from the video games. What it carries comes from the tabletop.
@@ -877,12 +857,12 @@ These change only the game notes, the patterns or the unit data. No rule changes
 - *Fix:* Follow the video game: no lingering fire. The Firestarter loses the zone trait and area denial. With R3 item 44 it then has no second role.
 - *Raised by* b17.
 
-**219. Game notes that are out of date**
+**219. Rear armour of the other 'Mechs**
 
-- *Rule:* Coders follow the notes.
-- *Problem:* Wrong today: two Bluehawk launchers that reach orbit; TAG and the Narc beacon doing no damage; no page giving rear armour; the Jackrabbit's price line. Also missing: some torpedoes cannot hit hover units. Units: `pa.shared.bluehawk`, `mechwarrior.liao.raven`, `hw2.unsc.jackrabbit`, `mechwarrior.inner-sphere.phoenix-hawk-lam`.
-- *Fix:* Update the notes. A check of rear armour may add directional armour to other 'Mechs.
-- *Raised by* b07, b12, b13, b15, b16, b18.
+- *Rule:* A 'Mech gets the directional armour model only when a cited page shows its rear as thinner than its front.
+- *Problem:* Mordel.Net shows it for the Phoenix Hawk LAM, so that 'Mech has it. Nobody has looked up the eight others there. Units: `mechwarrior.inner-sphere.phoenix-hawk-lam` and the eight other 'Mechs.
+- *Fix:* Read the eight readouts. Most of them will gain directional armour. (The four outdated lines of the game notes that stood here are corrected.)
+- *Raised by* b18, b20.
 
 **220. Do Halo Wars 2 hero upgrades reach a hero already in the field?**
 
@@ -891,30 +871,42 @@ These change only the game notes, the patterns or the unit data. No rule changes
 - *Fix:* Keep it as coded until a page shows the others. (The list would link all three on Jerome's page alone.)
 - *Raised by* b09.
 
-**221. Grades that appear only for Blitz**
-
-- *Rule:* Step 4 reads official "strong against" text.
-- *Problem:* Blitz is another way to play the game. Units: `hw2.colony.hunter-captain`.
-- *Fix:* Write down that Blitz grades do not count for roles, as coded.
-- *Raised by* b09.
-
-**222. Which way a 'Mech's knees bend**
+**222. Which way the Executioner's knees bend**
 
 - *Rule:* The body list splits human-like legs from backward ones.
-- *Problem:* Pages seldom say it. Units: `mechwarrior.clan.dire-wolf`, `mechwarrior.clan.executioner`.
-- *Fix:* Put one list of leg shapes in the MechWarrior note. At most a body plan is corrected.
+- *Problem:* No page read says it. Units: `mechwarrior.clan.executioner`.
+- *Fix:* Keep it as a human-like 'Mech until a page says otherwise. (The Dire Wolf is settled: its torso and arms decide.)
 - *Raised by* b19.
-
-**223. Six small readings to write into the notes**
-
-- *Rule:* The notes hold what no general rule needs to say.
-- *Problem:* Each touches one unit. Five are coded that way already; the Phoenix Hawk is not. Units: `sc2.protoss.colossus`, `sc2.protoss.archon`, `hw2.banished.scarab`, `hw1.prophet-of-regret.prophet-of-regret`, `pa.shared.locusts`, `mechwarrior.inner-sphere.phoenix-hawk-lam`.
-- *Fix:* The Colossus's view up cliffs stays a fit note. The Archon records one parent's building and names the other. The Scarab's stomp is a melee entry. The Prophet's throne is a crewed hover machine. The Locusts are one unit, not a squad. The Phoenix Hawk is in no piloted game, so it follows the 'Mechs that are: its death goes from bail-out to respawn, and its jets gain a short wait.
-- *Raised by* b03, b08, b15, b18, b22, j20, j22.
 
 ## Settled during the batch
 
-From the record of the merge (`research/r4/merge/README.md`). Nothing to decide here.
+From the records of the merge ([README.md](merge/README.md) and [README-b.md](merge/README-b.md)). Nothing to decide here.
+
+**209. Mechanics of the second half that had no pattern**
+
+- *Settled:* Nine new patterns, and three that were planned before, are written and linked: `ground-slam`, `ride-on-ally`, `drain-team-funds`, `earn-while-active`, `intercept-for-allies`, `double-tap-jam`, `bond-with-partner`, `steer-orbital-beam`, `lose-match-on-death`, `jam-sensors`, `drain-health` and `draw-fire`. Seven more proposals were turned down; [merge/README-b.md](merge/README-b.md) names them.
+- *Effect:* Links only. Whether `lose-match-on-death` may be rolled now is a question for you in the pull request.
+
+**215. What the Halo Wars 2 site says about a weapon**
+
+- *Settled:* Words for an effect count, words for a bonus do not. Halopedia names the slow too.
+- *Effect:* The Hunter Captain's beams gain slow, and disabler becomes a second role.
+
+**216. A target order in the data is not a bonus**
+
+- *Settled:* Written into the Planetary Annihilation notes. The Bluehawk stays assault, and the Gil-E lists no buildings.
+
+**217. The Commander's gun: machine gun or cannon?**
+
+- *Settled:* Bullets mean machine gun and shells mean cannon, as coded. It is in the notes now.
+
+**221. Grades that appear only for Blitz**
+
+- *Settled:* They do not count for roles, as coded. It is in the notes now.
+
+**223. Six small readings**
+
+- *Settled:* All stay as coded. The Colossus's view up cliffs is a fit note. The Archon records one parent's building and names the other. The Scarab's stomp is a melee weapon. The Prophet's throne is a crewed hover machine. The Locusts are one unit, not a squad. The Phoenix Hawk LAM is in neither game that a player pilots, so its pilot bails out and its jets have no wait.
 
 **224. Which StarCraft II lines are official text**
 

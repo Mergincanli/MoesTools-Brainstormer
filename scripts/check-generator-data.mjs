@@ -12,7 +12,7 @@
 // 2. Ids: every pattern, variant, word-list term and typed link the files name exists (x-vocab terms are already
 //    checked by the schema; this adds patterns, variants, links and map keys).
 // 3. Cross-checks against the data and the sheet: sets that must equal a word list, the sheet's own counts
-//    (hard-control list 58 = 47 stun + 11 latch, 849 working names, 3,016 signature names, 110 bank words), the
+//    (hard-control list 60 = 49 stun + 11 latch, 849 working names, 3,016 signature names, 110 bank words), the
 //    pattern points table of section 10 and the example card's scores. The Soviet, Allied and Empire words stand in the
 //    order of section 11; a sheet without those lists fails.
 // 4. Texts: every template's card fields exist in the card schema, every placeholder has a fill, every derived link
@@ -242,8 +242,8 @@ for (const [i, e] of HC.entries.entries()) {
   hcVariants.push(...vs.map(v => ({ p, v, e })))
 }
 const nListed = listed.stun + listed.latch
-if (nListed !== 58 || listed.stun !== 47 || listed.latch !== 11) err(`rules hard_control: ${nListed} variants listed (${listed.stun} stun, ${listed.latch} latch); the sheet counts 58 (47 stun, 11 latch)`)
-else say('rules hard_control: 58 variants listed, 47 stun and 11 latch, as the sheet counts (hard-control.mjs)')
+if (nListed !== 60 || listed.stun !== 49 || listed.latch !== 11) err(`rules hard_control: ${nListed} variants listed (${listed.stun} stun, ${listed.latch} latch); the sheet counts 60 (49 stun, 11 latch)`)
+else say('rules hard_control: 60 variants listed, 49 stun and 11 latch, as the sheet counts (hard-control.mjs)')
 if (!eqSet(noEscape, ['confuse-enemies/curse-one-ally', 'passenger-sets-weapon/tool-seat', 'dash/pin-charge'])) err(`rules hard_control: variants with no escape ${noEscape.join(', ')}; the sheet names curse-one-ally, tool-seat and pin-charge`)
 // the sheet: 4 variants are kept off cards (3 with no escape, and mind-control auto-capture-field, which takes only passive kinds)
 const usesKey = k => terms['ability-kinds'][k].uses_key
@@ -294,11 +294,11 @@ function patternPoints(p) {
 }
 const SHEET_POINTS = {
   '1/1/1': ['lay-smoke'],
-  '1/2/1': ['fire-power-shot', 'band-together', 'block-abilities', 'dash', 'deploy-siege-mode', 'heal-self', 'join-ally-crew', 'overclock-self', 'resupply-allies', 'reveal-area', 'throw-explosive', 'channel-ramping-damage', 'fuel-weapon-with-energy', 'tether-to-target'],
-  '1/2/2': ['dampen-missile-fire', 'suppress-with-fire', 'bombard-area', 'build-linked-exits', 'carry-passengers', 'convert-on-kill', 'disable-machine', 'drop-in-from-above', 'fortify-on-death', 'leap', 'leave-hazard-zone', 'overload-past-cap', 'pull-target', 'rage-when-wounded', 'rally-allies', 'refill-on-ally-buff', 'repair-allies', 'retaliate-on-hit', 'rewind-self', 'self-destruct', 'shrink-target', 'switch-weapon-mode', 'transform', 'upgrade-in-field', 'burn-energy', 'consume-ally-for-energy', 'mark-target', 'merge-into-unit', 'raise-shield', 'shrug-off-control', 'spawn-decoy', 'spread-favoured-ground'],
+  '1/2/1': ['fire-power-shot', 'band-together', 'block-abilities', 'dash', 'deploy-siege-mode', 'heal-self', 'join-ally-crew', 'overclock-self', 'resupply-allies', 'reveal-area', 'throw-explosive', 'channel-ramping-damage', 'fuel-weapon-with-energy', 'tether-to-target', 'bond-with-partner', 'double-tap-jam', 'drain-health', 'ground-slam'],
+  '1/2/2': ['dampen-missile-fire', 'suppress-with-fire', 'bombard-area', 'build-linked-exits', 'carry-passengers', 'convert-on-kill', 'disable-machine', 'drop-in-from-above', 'fortify-on-death', 'leap', 'leave-hazard-zone', 'overload-past-cap', 'pull-target', 'rage-when-wounded', 'rally-allies', 'refill-on-ally-buff', 'repair-allies', 'retaliate-on-hit', 'rewind-self', 'self-destruct', 'shrink-target', 'switch-weapon-mode', 'transform', 'upgrade-in-field', 'burn-energy', 'consume-ally-for-energy', 'mark-target', 'merge-into-unit', 'raise-shield', 'shrug-off-control', 'spawn-decoy', 'spread-favoured-ground', 'draw-fire', 'intercept-for-allies', 'jam-sensors', 'ride-on-ally', 'steer-orbital-beam'],
   '1/2/3': ['command-companion', 'confuse-enemies', 'disguise', 'heal-from-debuff', 'lay-mines', 'passenger-sets-weapon', 'reinforce-squad', 'shroud-area', 'teleport', 'raise-team-cap'],
-  '2/3/1': ['deploy-turret'],
-  '2/3/2': ['become-invulnerable', 'build-cover', 'build-structure', 'capture-structure', 'cloak', 'deal-percent-damage', 'depend-on-relay', 'earn-veterancy', 'execute-target', 'freeze-and-shatter', 'gather-resources', 'generate-income', 'hijack-vehicle', 'host-spawn-point', 'launch-drones', 'leech-weapon-on-kill', 'lock-in-stasis', 'produce-unit-in-field', 'sacrifice-for-allies', 'stack-to-overload', 'boost-production', 'snare-in-area', 'steer-delayed-blast'],
+  '2/3/1': ['deploy-turret', 'lose-match-on-death'],
+  '2/3/2': ['become-invulnerable', 'build-cover', 'build-structure', 'capture-structure', 'cloak', 'deal-percent-damage', 'depend-on-relay', 'earn-veterancy', 'execute-target', 'freeze-and-shatter', 'gather-resources', 'generate-income', 'hijack-vehicle', 'host-spawn-point', 'launch-drones', 'leech-weapon-on-kill', 'lock-in-stasis', 'produce-unit-in-field', 'sacrifice-for-allies', 'stack-to-overload', 'boost-production', 'snare-in-area', 'steer-delayed-blast', 'drain-team-funds', 'earn-while-active'],
   '2/3/3': ['burrow', 'infest-vehicle', 'mind-control'],
 }
 let pointRows = 0
