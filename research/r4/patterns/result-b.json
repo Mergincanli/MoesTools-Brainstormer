@@ -1,0 +1,1501 @@
+{
+  "batch": "r4",
+  "what": "The 12 pattern files of the second half (Halo Wars, Halo Wars 2, Planetary Annihilation, MechWarrior): four groups, each with a writer, a skeptic of the other model family and a fix round",
+  "counts": {
+    "patterns": 12,
+    "confirmed_corrections": 72,
+    "applied": 77,
+    "not_applied": 1
+  },
+  "groups": [
+    {
+      "group": "money and the match",
+      "patterns": [
+        {
+          "id": "drain-team-funds",
+          "kind": "new in this batch, already registered",
+          "units": [
+            "hw1.arbiter.arbiter",
+            "hw1.brute-chieftain.brute-chieftain",
+            "hw1.prophet-of-regret.prophet-of-regret"
+          ]
+        },
+        {
+          "id": "earn-while-active",
+          "kind": "new in this batch, already registered",
+          "units": ["pa.shared.commander", "pa.shared.icarus"]
+        },
+        {
+          "id": "lose-match-on-death",
+          "kind": "new in this batch, already registered",
+          "units": ["pa.shared.commander"]
+        }
+      ],
+      "write": {
+        "files": [
+          "data/patterns/drain-team-funds.json",
+          "data/patterns/earn-while-active.json",
+          "data/patterns/lose-match-on-death.json",
+          "data/workshop/words.json"
+        ],
+        "registry_entries": [],
+        "unit_links": [
+          {
+            "unit": "pa.shared.commander",
+            "path": "abilities/7",
+            "pattern": "drain-team-funds",
+            "remove_fit_note": ""
+          }
+        ],
+        "workshop_words": [
+          {
+            "id": "drain-team-funds",
+            "gives": ["burst"],
+            "wants": ["scrap"]
+          },
+          {
+            "id": "earn-while-active",
+            "gives": ["crew"],
+            "wants": ["time"]
+          },
+          {
+            "id": "lose-match-on-death",
+            "gives": ["crew"],
+            "wants": ["guard"]
+          }
+        ],
+        "open_points": [
+          "drain-team-funds, category: nothing in the category order fits well, because the pattern is about how a power is paid for, not about what it does. Mode change comes earlier in the order and fits the Arbiter's Rage (a state switched on and off), but not the Prophet's beam. Kept as weapon-behaviour (like the planned fuel-weapon-with-energy), with mode-change under also_in.",
+          "lose-match-on-death, category: it is a rule of the match and no category covers that. Support is the nearest and is kept.",
+          "unit_links, pa.shared.commander abilities/7 (Capture): a judgement call. For it: the developers' post of 17 December 2026 gives an energy use per second while the beam runs, paid from the side's shared energy, with no gauge and no cooldown. Against it: research/registry-notes/games-r4.md leaves Planetary Annihilation's streaming building costs off, and a capture ends by itself when the bar is full. If it is added, run npm run sync-patterns, because source_units here lists only the three Halo Wars units.",
+          "Checked and not proposed for drain-team-funds: Planetary Annihilation costs per shot (Uber Cannon, Icarus recharge), the Nyx's fixed upkeep (no switch), the StarCraft II Oracle's Pulsar Beam (its own energy bar, so fuel-weapon-with-energy) and the Iron Harvest Engineer's repair (no source says it is charged by the second). No present link of the three patterns is wrong. The Prophet's Cleansing also has a medium recharge; the link still holds, because the bill is what limits it.",
+          "earn-while-active overlaps with the walking-generator variant of generate-income (Supreme Commander's Resource Allocation System): it earns while moving and fighting, which is this pattern. The variant is written here under the same id. Proposed for the merge pass: take it out of generate-income, together with that file's second as_user line (the one with no key to press) and its Supreme Commander example. Until then, one mechanic stands under two names; earn-while-active lists generate-income in conflicts_with, so no card holds both.",
+          "earn-while-active cannot imply role:logistics: rule G13 and data/generator/rules.json (role_fit) let only gather-resources and generate-income carry that role. If an earner that also fights should count as logistics, that list needs the pattern; it is a rule file, so it was left alone.",
+          "earn-while-active has slot extra and not signature, because a passive gives the player no decision of its own. To confirm in the merge pass.",
+          "lose-match-on-death needs a mode or a round rule. The generator has no field for that, so every variant's summary starts with the mode it needs (Only for a mode with ...), and the pattern is rare, signature only, from T2 and implies availability:unique, so on the generator's own rolls it appears only at spice 4 and 5. Decision for Mustafa: keep it on rolled cards like this, or keep it off them until the game has such a mode (then the generator block comes out). The file recommends the milder costly-loss version to start with.",
+          "Balance points: the formula of generator-rules section 10 reads power from risks.balance.level, so lose-match-on-death gets power 3 although it makes a unit no stronger (its risk is about the mode). A stored points value of 1/1/1 would be fairer; none was added.",
+          "Candidates for the same_mechanic list in rules.json (rule A11), as mostly a repeat: drain-team-funds paid-rampage with overclock-self, paid-cloak with cloak, steered-field with leave-hazard-zone and steer-orbital-beam, war-footing with rally-allies; lose-match-on-death last-blast with self-destruct.",
+          "The Brute Chieftain's Vortex also pulls units in. The variants leave the pull out on purpose: pull-target counts as hard control in every variant, and a pull here would need an escape line and a place in the hard-control list.",
+          "For the merge pass, whole test suite (node --test, 819 tests): 9 fail in this workspace without the three files (stale manifest and cards page, no git history) and 18 with the final files. The 9 more: counts that grow with new patterns (tests/check-cards.test.mjs expects 52 countered_by links, now 55; tests/core-roles.test.mjs expects at most 62 signature candidates, now 64), four in tests/generator-data.test.mjs because the points table of docs/generator-rules.md section 10 has 69 patterns and the data 72, and three on fixed seeds that now roll other cards (next point).",
+          "Three of those fixed-seed tests show weak spots that were there before: the pitch of hijack-vehicle can begin with the word Reach, which the name check reads as the game Halo: Reach (it does so without the new files too); tests/roll-fixes.test.mjs expects an extra's summary word for word, though a summary with 'On a key' is printed with the card's key (seen with reinforce-squad); and tests/workshop.test.mjs asks for 8 parts on a hovercraft that can take only 7.",
+          "Evidence that is thinner: the Hotwire and Capture the Leader wiki pages are stubs (Hotwire is backed by a second page that repeats the designer's tips). No shooter was found that charges the team's money itself by the second; the PlanetSide 2 ANT, which burns building material, is the nearest.",
+          "Related ids that are still planned and give warnings until they are written: fuel-weapon-with-energy, steer-orbital-beam, raise-team-cap."
+        ],
+        "checks": "format-json --check: all four files formatted. validate.mjs: OK, 0 errors; 4 warnings on the three files, all for related patterns that are planned. pattern-lines.test.mjs: 2 of 2 pass. copy-check --only on all 25 cited addresses: exit 0, no shared runs, 26 pages read from the cache. sync-patterns --check: up to date. Extra: 40 cards rolled with each of the 15 variants locked; every variant can be offered (walking-generator only at T3, as set) and the separate card checker found nothing except the stale data version. Whole suite on the final files: 801 of 819 pass; the 18 failures are explained in open_points.",
+        "tool_problems": [
+          "scripts/page-text.mjs: https://www.thanatosrealms.com/dk/spells answered HTTP 500; the Dungeon Keeper Wiki was used instead.",
+          "scripts/page-text.mjs: https://www.gamespot.com/reviews/battlefield-hardline-review/1900-6416066/ answered HTTP 403 and was left alone; https://www.ea.com/en-gb/news/battlefield-hardline-hotwire-multiplayer-gameplay-trailer and https://www.beyondallreason.info/guide/commander answered HTTP 404. MP1st and other pages of the same guide were used instead.",
+          "The whole test suite run twice in one call (with and without the new files) took longer than the ten-minute limit of a foreground command; it finished in the background and the files were put back."
+        ]
+      },
+      "verify": {
+        "verdicts": [
+          {
+            "pattern": "drain-team-funds",
+            "path": "category",
+            "real": true,
+            "reason": "By the order in docs/vocabularies.md the first fitting category wins. The file itself lists mode-change under also_in, so it says that fits, and mode-change comes before weapon-behaviour. overclock-self, the nearest switched power, is mode-change. Weapon behaviour (how a weapon works) fits none of the rampage, barrier, cloak or war-footing twists. It shows on cards: the signature noun comes from the category, so a paid cloak is named like a shot.",
+            "evidence": "docs/vocabularies.md, Pattern categories; data/patterns/overclock-self.json; rolls at spice 4 with seeds probe-422 and probe-658 (.progress/verify/find.mjs) name the invisibility power 'Boiler Breaker' and 'Koi Volley'; data/generator/names.json gives mode-change the nouns Stance, Shift, Fold, Brace.",
+            "correction": "category: \"mode-change\"; also_in: [\"weapon-behaviour\"] (or drop also_in). Change the category of drain-team-funds in data/pattern-registry.json to match."
+          },
+          {
+            "pattern": "drain-team-funds",
+            "path": "player_translation/feedback/0",
+            "real": true,
+            "reason": "Printed as the card's tells for every variant. For paid-cloak it has coins streaming off an invisible unit, which contradicts the variant summary (it turns invisible).",
+            "evidence": "Rolled cards probe-422 and probe-658 (spice 4) print the invisibility summary and this line together.",
+            "correction": "While it runs, both teams hear coins running, and its own team's money counts down in red."
+          },
+          {
+            "pattern": "drain-team-funds",
+            "path": "variants/4/summary",
+            "real": true,
+            "reason": "The line names what uncovers the unit and leaves attacking out, so as written it fires while invisible. That is the cloak pattern's fire-from-cloak twist (spice 4). The file's own Beyond All Reason note says firing breaks the cover.",
+            "evidence": "https://www.beyondallreason.info/guide/important-knowledge-on-advanced-mechanics, section Cloak: shooting and building end the cloak; data/patterns/cloak.json, summary of fire-from-cloak and of cloak-on-key.",
+            "correction": "It turns invisible for as long as its team pays. Standing still is cheap and moving costs several times as much. Attacking, coming close to an enemy, or an empty pot uncovers it."
+          },
+          {
+            "pattern": "drain-team-funds",
+            "path": "generator/countered_by/0/why",
+            "real": true,
+            "reason": "Not true for paid-barrier, which keeps this line: long-range units that keep shooting are being softened by the barrier, so the money is not burnt for nothing.",
+            "evidence": "data/patterns/drain-team-funds.json: variants/1 has no countered_by override, so it prints the base line.",
+            "correction": "Long-range units can give ground and wait until the power is off, so its team pays for nothing."
+          },
+          {
+            "pattern": "drain-team-funds",
+            "path": "counterplay/1",
+            "real": true,
+            "reason": "'can't be started again' reads as for good. The income comes back, and the pattern's own user line says it can be used twice in a row. It is one of the two counterplay lines a signature prints.",
+            "evidence": "data/patterns/drain-team-funds.json: counterplay/1 against player_translation/as_user/2 and teammates/1.",
+            "correction": "Raid the income behind it: when the money runs out, the power goes off and stays off until more comes in."
+          },
+          {
+            "pattern": "drain-team-funds",
+            "path": "player_translation/changes_from_rts/5",
+            "real": true,
+            "reason": "The reason is backwards: every new start pays the starting sum, so switching off and on cannot dodge it. What flicking could save is the running cost.",
+            "evidence": "data/patterns/drain-team-funds.json: summary (a small sum starts it) against changes_from_rts/5.",
+            "correction": "The Prophet's beam also has a recharge after each use. A short one belongs here too, so that nobody flicks the power off and on between blows to save the running cost."
+          },
+          {
+            "pattern": "drain-team-funds",
+            "path": "variants/0/overrides/requires",
+            "real": true,
+            "reason": "paid-rampage rolls as an extra on a card with no weapon at all, which then reads that it hits much harder, more with each blow, and beats targets it could not kill otherwise.",
+            "evidence": "roll, seed probe-13515, spice 5: infantry engineer, primary and secondary null, drain-team-funds/paid-rampage (.progress/verify/show2.mjs). With the requirement below set in memory the variant still rolls and no card was unarmed (.progress/verify/fixtest.mjs, 9,000 seeds).",
+            "correction": "Add to variants/0/overrides: \"requires\": [[\"hits:infantry\", \"hits:ground-vehicle\", \"hits:structure\"]]"
+          },
+          {
+            "pattern": "drain-team-funds",
+            "path": "other_examples/2/note",
+            "real": true,
+            "reason": "The Cybran commander has a single income refit, so 'biggest' is not on the page.",
+            "evidence": "https://supcom.fandom.com/wiki/Cybran_Armored_Command_Unit, Upgrades: one resource upgrade is listed, in the same Back slot as the cloak.",
+            "correction": "Replace 'with its biggest income refit' by 'with its income refit'."
+          },
+          {
+            "pattern": "earn-while-active",
+            "path": "player_translation/as_user/0",
+            "real": true,
+            "reason": "This is the one as-user line an extra prints. 'you bring in money ... while you play on' is false for paid-while-fighting (only in a fight) and paid-on-the-move (only at speed).",
+            "evidence": "Rolled cards probe-1494 and probe-2842 (spice 4) carry paid-on-the-move and print this line; variants/1 and variants/2 summaries; src/core/text.ts takes the no-key line first.",
+            "correction": "There is no key to press: your unit can bring in money for your whole team while you play on, and the pay stops when you die."
+          },
+          {
+            "pattern": "earn-while-active",
+            "path": "variants/2/overrides/classes",
+            "real": true,
+            "reason": "paid-on-the-move keeps aircraft and drone. Those cards say it earns on every stretch of open road, that its path can be blocked, and that mines on its way catch it, none of which is true for an aircraft or a flying drone.",
+            "evidence": "roll, seed probe-2842 (aircraft, jet, spice 4): countered by pattern:lay-mines with the open-ground reason; no lay-mines variant catches an aircraft. With the classes below set in memory the variant still rolls and never on aircraft or drone (.progress/verify/fixtest.mjs).",
+            "correction": "Add to variants/2/overrides: \"classes\": [\"infantry\", \"vehicle\", \"walker\", \"hover\"] (drone goes too, since most drones fly)."
+          },
+          {
+            "pattern": "earn-while-active",
+            "path": "player_translation/as_user/4",
+            "real": true,
+            "reason": "'Your pay is small' contradicts walking-generator, which earns well after its refit. A reserve line: no card prints it today.",
+            "evidence": "data/patterns/earn-while-active.json: as_user/4 against variants/3/summary.",
+            "correction": "If all you do is stay alive in a corner, a teammate with a gun would have been worth more."
+          },
+          {
+            "pattern": "earn-while-active",
+            "path": "player_translation/as_user/1",
+            "real": true,
+            "reason": "Moving or holding a point pays nothing under paid-while-fighting, and holding a point pays nothing under paid-on-the-move. A reserve line: no card prints it today.",
+            "evidence": "data/patterns/earn-while-active.json: as_user/1 against variants/1 and variants/2 summaries.",
+            "correction": "You never have to stop and set up to earn: the pay comes in beside whatever else you can do."
+          },
+          {
+            "pattern": "earn-while-active",
+            "path": "player_translation/as_target/1",
+            "real": true,
+            "reason": "Chasing it off a fight stops paid-while-fighting, and slowing it stops paid-on-the-move, so the pay can be interrupted. A signature line on a pattern that is only an extra, so no card prints it today.",
+            "evidence": "data/patterns/earn-while-active.json: as_target/1 against variants/1 and variants/2 summaries.",
+            "correction": "Chasing it off may only move the income somewhere else, so finish the job."
+          },
+          {
+            "pattern": "earn-while-active",
+            "path": "other_examples/1/note",
+            "real": true,
+            "reason": "'The forerunner of both' has nothing to point back to inside this example.",
+            "evidence": "data/patterns/earn-while-active.json, other_examples/1/note.",
+            "correction": "Replace 'The forerunner of both: the Commander' by 'A forerunner of the other games' commanders here: the Commander'."
+          },
+          {
+            "pattern": "earn-while-active",
+            "path": "shooter_analogues/0/note",
+            "real": true,
+            "reason": "Neither cited page says that a passenger uses the repair tool; the wiki only says a repair tool is the thing to have against damage.",
+            "evidence": "https://battlefield.fandom.com/wiki/Hotwire, text above Marked Vehicles; https://mp1st.com/news/play-battlefield-hardlines-new-hotwire-game-mode, the tip on crew speaks of breaching charges, not repairs.",
+            "correction": "Replace 'A passenger with a repair tool keeps the car going.' by 'A repair tool helps to keep the car going.'"
+          },
+          {
+            "pattern": "lose-match-on-death",
+            "path": "variants/2/summary and variants/2/overrides/adds_weaknesses/0/why",
+            "real": true,
+            "reason": "The two lines contradict: the crown passes to another player after a fall, yet 'each time it falls' and 'hunted all match long' say this unit keeps being the leader.",
+            "evidence": "data/patterns/lose-match-on-death.json, variants/2.",
+            "correction": "summary: 'Only for a mode with a marked leader: when it falls, its side pays with points or time, not with the whole round, and the crown passes to another player.' why: 'While it wears the crown, its fall is worth far more to the enemy than any other kill, so they hunt it.'"
+          },
+          {
+            "pattern": "lose-match-on-death",
+            "path": "variants/1/overrides/countered_by/0",
+            "real": true,
+            "reason": "escorted-guest keeps every class, so an aircraft or drone card says mines on the last stretch wait for it.",
+            "evidence": "roll, seeds lm-2722 (airship) and lm-6797 (jet), spice 5, flavour soviet, tier t3: pattern:lay-mines in countered by.",
+            "correction": "Remove the pattern:lay-mines entry; role:area-denial and role:marksman remain."
+          },
+          {
+            "pattern": "lose-match-on-death",
+            "path": "team_play/hooks",
+            "real": true,
+            "reason": "The word list defines protector as a unit that shields, heals or repairs others on an ongoing basis. Here the team protects this unit; only rallying-leader does anything of that for others.",
+            "evidence": "data/vocab/team-play-hooks.json, protector; the variants of the pattern.",
+            "correction": "[\"escort-dependency\", \"bait-and-trap\"]"
+          },
+          {
+            "pattern": "lose-match-on-death",
+            "path": "shooter_analogues/0/note",
+            "real": true,
+            "reason": "Not all later games dropped the mode: Condition Zero, which came after, still has it.",
+            "evidence": "https://counterstrike.fandom.com/wiki/Assassination, Overview and Gameplay sections: the mode is absent from Source and what followed, but playable in Condition Zero.",
+            "correction": "Replace 'and later games left it out' by 'and Counter-Strike: Source and later games left it out'."
+          },
+          {
+            "pattern": "lose-match-on-death",
+            "path": "other_examples/0/note",
+            "real": true,
+            "reason": "The page says this of fights between commanders early in a match, not in general (upgraded commanders differ a lot).",
+            "evidence": "https://supcom.fandom.com/wiki/Command_unit, Factional differences, second paragraph.",
+            "correction": "Replace 'so two commanders who fight each other usually both die' by 'so when two commanders fight early in a match, usually both die'."
+          },
+          {
+            "pattern": "lose-match-on-death",
+            "path": "shooter_analogues/4/note",
+            "real": true,
+            "reason": "The page hedges this: a death usually takes time off the clock, and it also speaks of the last stretch being run in one life.",
+            "evidence": "https://wiki.tf2classic.com/wiki/VIP, opening paragraph under the quotation.",
+            "correction": "Replace 'Their death doesn't end the round: it takes time off the clock' by 'Their death usually doesn't end the round: it takes time off the clock'."
+          },
+          {
+            "pattern": "lose-match-on-death",
+            "path": "player_translation/changes_from_rts/1",
+            "real": true,
+            "reason": "Gears of War does not pick the best players: the winners are led by whoever killed the enemy leader, the losers by their top scorer. The file's own example note says so.",
+            "evidence": "https://gearsofwar.fandom.com/wiki/Assassination, Rules and Regulations, second paragraph.",
+            "correction": "Replace 'Gears of War takes the best players of the last one' by 'Gears of War takes the killer and the top scorer of the last one'."
+          }
+        ],
+        "checked": [
+          "drain-team-funds, facts: TA Commander cloak figures (8 times its own plant standing, 5 times that walking), BAR Cortex Commander costs and break conditions, SupCom cloak drain against the income refit, the power-stall effects, Must Obey and Call to Arms (both games), ANT barrier and turbo per-second costs and ranks, Cortium use: all on the cited pages; confidence levels fit. Disruption Bomb ending a running leader power: halopedia.org/Leader_power agrees.",
+          "drain-team-funds, links and design: the three source units pay supplies by the second; not a duplicate of overclock-self (pays health) or cloak (own timer or energy). Overlaps with cloak, steer-orbital-beam and rally-allies are already in the writer's open points.",
+          "Unit link pa.shared.commander abilities/7 (Capture): the 17 December 2026 post gives the commander an energy use per second while the beam runs, with no gauge or cooldown, so the ability does spend the side's stock as the pattern says. It stays a judgement call (the capture ends by itself when the bar is full, and research/registry-notes/games-r4.md leaves streaming building costs off): not confirmed as wrong or as right. If added: npm run sync-patterns, and the unit's fit note at abilities/7/patterns names only the two present patterns.",
+          "earn-while-active, facts: SupCom command units and the refit, TA inbuilt plant, Hersir favor trickle and Hammer of Thunder, Keshik gold (time striking, not buildings), Hotwire driving rule, Oddball carrier rules: on the cited pages. Oddball is only a loose relative (a carried object that takes weapons away), which its note already says; the guard is marked as the writer's reading in the source note.",
+          "earn-while-active, design: line against generate-income is clear; walking-generator stands in both files (writer's open point). Borderline, not raised: hook escort-dependency against the note that this one can look after itself; feedback/3 names 'the version' but only a signature prints feedback.",
+          "lose-match-on-death, facts: PA capture counting as a loss (December 2026 post), SupCom Assassination, AoE2 King, Regicide and Treason (delete confirmation included), TA commander tactics, Counter-Strike VIP armour, pistol, cash and fine, the VIP mode of Black Ops Cold War, both Gears of War modes, Halo VIP set-ups, TF2 Classic defence boost and umbrella: found, apart from the points in verdicts.",
+          "lose-match-on-death, design and fields: not a duplicate of depend-on-relay or raise-team-cap; the need for a mode is said in every variant summary, under risks and in open points. The rare, signature, triggered, unique rules validate.",
+          "All three: node --test tests/pattern-lines.test.mjs 2/2; npm run validate OK; sync-patterns:check OK (the source_units lists match); copy-check OK for every cited site (--only per site).",
+          "Workshop words: tags are per pattern, so drain-team-funds 'burst' gives 'for the big hit' on a paid cloak or barrier, and 'scrap' gives 'lives off them' for wrecks (true only in that kills pay the team, as upgrade-in-field also assumes). No tag fits all six twists, so not raised as a fault; worth a look in the merge pass."
+        ],
+        "tool_problems": []
+      },
+      "fix": {
+        "applied": [
+          {
+            "pattern": "drain-team-funds",
+            "path": "category, also_in",
+            "note": "mode-change and weapon-behaviour, as settled; agrees with the registry entry. Clears the validator error."
+          },
+          {
+            "pattern": "drain-team-funds",
+            "path": "player_translation/feedback/0",
+            "note": "as given."
+          },
+          {
+            "pattern": "drain-team-funds",
+            "path": "variants/4/summary",
+            "note": "as given. Read again: Advanced mechanics guide of Beyond All Reason, Cloak section: attacking and building end the cloak."
+          },
+          {
+            "pattern": "drain-team-funds",
+            "path": "generator/countered_by/0/why",
+            "note": "as given."
+          },
+          {
+            "pattern": "drain-team-funds",
+            "path": "counterplay/1",
+            "note": "as given."
+          },
+          {
+            "pattern": "drain-team-funds",
+            "path": "player_translation/changes_from_rts/5",
+            "note": "as given."
+          },
+          {
+            "pattern": "drain-team-funds",
+            "path": "variants/0/overrides/requires",
+            "note": "as given. In 6,000 rolled cards the variant still came up 9 times, never unarmed."
+          },
+          {
+            "pattern": "drain-team-funds",
+            "path": "other_examples/2/note",
+            "note": "as given. Read again: the upgrade tables of the Cybran commander page hold one income refit."
+          },
+          {
+            "pattern": "earn-while-active",
+            "path": "player_translation/as_user/0",
+            "note": "as given."
+          },
+          {
+            "pattern": "earn-while-active",
+            "path": "variants/2/overrides/classes",
+            "note": "as given. In 6,000 rolled cards the variant still came up 8 times, never on an aircraft or drone."
+          },
+          {
+            "pattern": "earn-while-active",
+            "path": "player_translation/as_user/4",
+            "note": "as given."
+          },
+          {
+            "pattern": "earn-while-active",
+            "path": "player_translation/as_user/1",
+            "note": "as given."
+          },
+          {
+            "pattern": "earn-while-active",
+            "path": "player_translation/as_target/1",
+            "note": "as given."
+          },
+          {
+            "pattern": "earn-while-active",
+            "path": "other_examples/1/note",
+            "note": "as given."
+          },
+          {
+            "pattern": "earn-while-active",
+            "path": "shooter_analogues/0/note",
+            "note": "as given. Read again: the Hotwire wiki page only recommends a repair tool, and the tips page does not mention repairs."
+          },
+          {
+            "pattern": "lose-match-on-death",
+            "path": "variants/2/summary and variants/2/overrides/adds_weaknesses/0/why",
+            "note": "as given."
+          },
+          {
+            "pattern": "lose-match-on-death",
+            "path": "variants/1/overrides/countered_by/0",
+            "note": "mine entry removed; two entries remain."
+          },
+          {
+            "pattern": "lose-match-on-death",
+            "path": "team_play/hooks",
+            "note": "as given."
+          },
+          {
+            "pattern": "lose-match-on-death",
+            "path": "shooter_analogues/0/note",
+            "note": "as given. Read again: Counter-Strike wiki, Assassination, Gameplay section."
+          },
+          {
+            "pattern": "lose-match-on-death",
+            "path": "other_examples/0/note",
+            "note": "as given. Read again: Command unit page, Factional differences, second paragraph."
+          },
+          {
+            "pattern": "lose-match-on-death",
+            "path": "shooter_analogues/4/note",
+            "note": "as given. Read again: opening paragraph of the TF2 Classic VIP page."
+          },
+          {
+            "pattern": "lose-match-on-death",
+            "path": "player_translation/changes_from_rts/1",
+            "note": "as given. Read again: Gears of War wiki, Assassination, Rules and Regulations, second paragraph."
+          },
+          {
+            "pattern": "drain-team-funds",
+            "path": "player_translation/feedback/3",
+            "note": "Same claim as feedback/0: a lit-up state does not fit the invisible unit. Now the power starts and ends with a clear sign. Reserve line.",
+            "beyond_the_list": true
+          },
+          {
+            "pattern": "drain-team-funds",
+            "path": "related",
+            "note": "Added raise-shield (new file; overlaps with paid-barrier) and rally-allies (overlaps with war-footing), both combos-with, as cloak and steer-orbital-beam already stand there.",
+            "beyond_the_list": true
+          },
+          {
+            "pattern": "earn-while-active",
+            "path": "player_translation/teammates/0",
+            "note": "Same claim as as_user/0: a minute alive pays nothing by itself in paid-while-fighting and paid-on-the-move. Now: the longer it lives, the more money it can bring in.",
+            "beyond_the_list": true
+          },
+          {
+            "pattern": "earn-while-active",
+            "path": "open_questions/4",
+            "note": "The file had no line about the walking-generator variant that also stands in generate-income (it was only in the writer's open points). Added, with the recommendation to keep it here and take it out there later. generate-income is untouched.",
+            "beyond_the_list": true
+          },
+          {
+            "pattern": "lose-match-on-death",
+            "path": "risks/balance/notes/4",
+            "note": "Same claim as shooter_analogues/0: it said that Counter-Strike dropped the mode. Now it says that Counter-Strike: Source left it out.",
+            "beyond_the_list": true
+          },
+          {
+            "pattern": "lose-match-on-death",
+            "path": "open_questions/0",
+            "note": "Now asks in plain words if the pattern may stay on rolled cards before the game has such a mode, says that it can turn up today, and recommends keeping it off until then. The generator block is unchanged.",
+            "beyond_the_list": true
+          }
+        ],
+        "not_applied": [],
+        "checks": "format-json: all three files formatted. validate: exit 0, no errors, and no warning names these three files. tests/pattern-lines.test.mjs: 2 of 2 pass. copy-check --only for all 25 cited addresses (24 runs): exit 0 each, no shared runs. sync-patterns: run at the end; source_units of the three files unchanged. Own probe (.progress/fix/probe.mjs, 6,000 seeds at spice 3 to 5): all variants of the three patterns still roll, and lose-match-on-death came up 10 times, only at spice 4 and 5. The whole test suite was not run.",
+        "tool_problems": []
+      },
+      "tags_after_reading_the_unit_page": [
+        {
+          "id": "drain-team-funds",
+          "gives": [],
+          "wants": []
+        },
+        {
+          "id": "earn-while-active",
+          "gives": ["crew"],
+          "wants": ["time"]
+        },
+        {
+          "id": "lose-match-on-death",
+          "gives": [],
+          "wants": ["friends"]
+        }
+      ]
+    },
+    {
+      "group": "partners",
+      "patterns": [
+        {
+          "id": "ride-on-ally",
+          "kind": "new in this batch, already registered",
+          "units": ["hw2.colony.skitterer", "mechwarrior.clan.elemental"]
+        },
+        {
+          "id": "bond-with-partner",
+          "kind": "new in this batch, already registered",
+          "units": ["hw1.covenant.hunter"]
+        },
+        {
+          "id": "intercept-for-allies",
+          "kind": "new in this batch, already registered",
+          "units": ["hw2.banished.shroud", "pa.shared.gil-e"]
+        }
+      ],
+      "write": {
+        "files": [
+          "data/patterns/ride-on-ally.json",
+          "data/patterns/bond-with-partner.json",
+          "data/patterns/intercept-for-allies.json",
+          "data/workshop/words.json"
+        ],
+        "registry_entries": [],
+        "unit_links": [],
+        "workshop_words": [
+          {
+            "id": "ride-on-ally",
+            "gives": ["fast", "crew"],
+            "wants": ["friends"]
+          },
+          {
+            "id": "bond-with-partner",
+            "gives": ["crew", "burst"],
+            "wants": ["friends"]
+          },
+          {
+            "id": "intercept-for-allies",
+            "gives": ["tough", "area"],
+            "wants": ["friends"]
+          }
+        ],
+        "open_points": [
+          "pa.shared.gil-e should link intercept-for-allies, but it has no ability or weapon entry to put the link on: its anti-missile beam is coded only as the interceptor armour model. The Shroud has the same case coded as model plus passive ability. Proposal: give the Gil-E a passive, innate ability 'Anti-missile beam' (summary from its armour.notes and its fit_note), link intercept-for-allies there, add pa.shared.gil-e to the pattern's source_units, and drop the fit_note at armour/models/0, whose wanted text the pattern now covers. That adds an ability to a unit, so it is left to the merge.",
+          "generals.usa-air-force.combat-chinook has a point-defence laser as its interceptor model. The Command & Conquer wiki's Point Defense Laser page says only of the Avenger that it covers allies, so no link is proposed for the Chinook. The Avenger (not researched yet) should link intercept-for-allies when it is entered.",
+          "join-ally-crew overlaps ride-on-ally: its variants outside-rider (Titanfall) and host-hopper (League of Legends) also ride on a teammate's unit and keep acting from there. The two patterns conflict on a card (conflicts_with), and the question whether the two variants should move here is in open_questions of ride-on-ally. join-ally-crew.json is not edited; it could name ride-on-ally under related.",
+          "The carry-passengers links of mechwarrior.clan.executioner and mechwarrior.clan.dire-wolf (battle armor handholds) are kept: they describe the host's side, and ride-on-ally sits on the rider's card. The carry-passengers summary speaks of protected riders, which these are not.",
+          "ride-on-ally lets riders be up to medium size, because the Skitterer is coded medium. Whether the host is bigger is a rule of the game, not of the card: no typed link compares two units.",
+          "The Skitterer's cooldown per-life can't be set on a card: per-life is refused for an active ability of this pattern (rule A4), so a rolled clamp-for-good gets an ordinary cooldown although its text says that it happens once.",
+          "intercept-for-allies excludes the interceptor armour model on a card, because the pattern already covers its carrier, although its source unit is coded with both. The other way (imply the model) would tie an uncommon pattern to a rare part. The question is in open_questions.",
+          "Two variants of intercept-for-allies put the cover on a device (limited-charges, guard-drone) and so touch deploy-turret; they are kept here because the device stops shots and never fights.",
+          "bond-with-partner rests on one source unit; the versions between two players come from the other examples (XCOM 2, League of Legends, Fire Emblem).",
+          "All countered_by reasons marked '(reasoned)' follow from how the mechanic works; no page names those matchups.",
+          "For the merge: the three new files change counts and pages that are kept by hand or by a build. Failing now: check-generator-data (the points table in docs/generator-rules.md lists 69 patterns, the data has 72), the counts in tests/check-cards (countered_by links 52, now 53) and tests/core-roles (signature candidates 28, now 29), the seeds in 'the three sample cards' of tests/roll-fixes, and data/manifest.json and docs/cards.md, which were already out of date before these files.",
+          "Two more tests fail only because the new patterns change what the test seeds roll; the cause is in files that are not mine. tests/roll-card: hijack-vehicle's variant board-and-take starts with the word Reach, which the name check takes for the real name when the pitch puts it behind a colon ('Get to a crewed enemy vehicle ...' would avoid it; it is the only variant in the data with this fault). tests/roll-fixes 'the readable card': the test looks for a summary word for word, but 'On a key' is replaced by the real key on the card, so any extra with such a summary (here dampen-missile-fire, fixed-jammer) fails it."
+        ],
+        "checks": "format-json: clean on the three patterns and words.json. validate.mjs: exit 0, no errors; two warnings on intercept-for-allies because fire-countermeasures and raise-shield are planned and not written yet. tests/pattern-lines.test.mjs: 2 of 2 pass. copy-check --only for all 17 cited pages: exit 0, no shared runs. Sample cards with the new patterns as signature were rolled and read. Generator, roll and workshop tests: 386 pass, 14 fail; 5 of the 14 also fail without the new files (stale manifest and cards page), the others are explained in open_points.",
+        "tool_problems": [
+          "scripts/page-text.mjs: community.battlefront.com (a Combat Mission forum topic on tank riders) refused with HTTP 403; left alone, not used.",
+          "scripts/page-text.mjs: www.gamespew.com (Company of Heroes 3 tips) refused with HTTP 403; left alone, not used.",
+          "scripts/page-text.mjs: videogames.si.com (Company of Heroes 3 beginner tips) answered HTTP 410, page gone; not used."
+        ]
+      },
+      "verify": {
+        "verdicts": [
+          {
+            "pattern": "bond-with-partner",
+            "path": "variants[two-in-one] (name, summary) and the pattern lines that say pair, two or both",
+            "real": true,
+            "reason": "A squad on a card has 2 to 5 bodies, not 2. The variant requires only crew:squad, so most of its cards say pair and both bodies for a squad of three, four or five. The other lines it prints (counterplay, teammates, as_target, feedback, reasons) say two or pair as well.",
+            "evidence": "node: 200 rolls with the signature locked to two-in-one (spice 5) gave body count 2 on 46 cards, 3 on 59, 4 on 45, 5 on 50; e.g. a drone card with count 4 reads that it is a pair. data/generator/rules.json counts.body_count.squad gives 2 to 5 equal weight (generator-rules.md section 7, body count); no variant override or typed link sets a count.",
+            "correction": "Merge step (rule change, not a pattern field): hold body.count at 2 when the card takes bond-with-partner two-in-one, and keep the text. If the count stays free, instead set name to \"Bonded squad\" and summary to \"You are a bonded squad: while every one of its bodies lives, each of them hits much harder. Lose one, and the rest fight on without the bonus.\", and reword every printed line that says two, pair or both so that it also holds for five bodies."
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "variants[call-the-partner].summary",
+            "real": true,
+            "reason": "This variant's text gives no bonus while both live, which is the whole pattern. Its card still prints that you are worth much more while your partner lives, that a kill takes the bonus from both, and that the bonus goes when the partner falls; the card has nothing that is that bonus.",
+            "evidence": "node: locked rolls of call-the-partner. The signature effect is only the pull and the leap, while as_user, as_target and the weakness line all speak of a bonus. https://leagueoflegends.fandom.com/wiki/Kalista/LoL (abilities): the pull is the ultimate of a champion whose passive is what the two get from being bound.",
+            "correction": "\"While you and your chosen partner both live, you both fight better, and you can pull them out of trouble: nothing can hurt them on the way to you, and when they arrive they leap at a spot they pick and throw back the enemies there.\""
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "variants[call-the-partner].summary (knock down) / player_translation.as_target",
+            "real": true,
+            "reason": "Knocking enemies down is counted as a stun in this project, so it needs a stated escape on the card. The pattern has no escape line, rules.json has no hard_control entry for it, and the writer named neither, so the card is offered with a lockdown and no way out (HC4).",
+            "evidence": "docs/generator-rules.md section 6: knockdown-barrage and summoned-brute (knocks enemies down) are listed as stun; knockback is not hard control. data/generator/rules.json hard_control.entries has nothing for bond-with-partner. node: the locked roll's as_target holds only the line about the shared mark.",
+            "correction": "Replace \"knock down the enemies there\" with \"throw back the enemies there\" (as in the summary correction above). If the knock-up is to stay: add to as_target \"Watch the leap: move off the spot where the partner is coming down before they land.\" and add to rules.json hard_control.entries {\"pattern\":\"bond-with-partner\",\"class\":\"stun\",\"variants\":[\"call-the-partner\"],\"escape\":<index of that line>,\"escape_avoids\":true}."
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "player_translation.controls[1] (and build_difficulty.notes[1])",
+            "real": true,
+            "reason": "The partner cannot accept with the same key: Q on the partner's card is their own signature. It also contradicts the recommendation in open_questions that no answer is needed.",
+            "evidence": "data/patterns/bond-with-partner.json: controls[1] against open_questions[2]; docs/generator-rules.md K-f: Q is the signature key on every card.",
+            "correction": "controls[1]: \"Between two players: Q on a teammate picks them as your partner, and they need to do nothing. It holds until one of you falls; then a long cooldown runs before you can pick again.\" build_difficulty.notes[1]: \"Between players: a pick, a cooldown and a rule for who can be chosen.\""
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "variants[sworn-partner].summary",
+            "real": true,
+            "reason": "The cooldown is rolled apart (short, medium or long), so a card with a short cooldown still says it takes a long time before you can choose again.",
+            "evidence": "node: free rolls gave sworn-partner cards with cooldown short (2), medium (5) and long (3). docs/generator-rules.md section 18: a line says nothing about parts that are rolled apart.",
+            "correction": "\"Choose one teammate: while both of you live, you both hit harder. When either of you falls, the bonus is gone until you can choose again.\""
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "player_translation.as_user[0]",
+            "real": true,
+            "reason": "Printed on every variant, but on side-by-side the partner can be alive and you are worth nothing extra, because the bonus sleeps a few steps apart.",
+            "evidence": "node: the side-by-side card prints this line next to a signature effect that says the bonus sleeps a few steps apart.",
+            "correction": "\"While your partner lives the two of you can be worth much more, so watch their health as closely as your own.\""
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "player_translation.as_user[1]",
+            "real": true,
+            "reason": "Contradicts side-by-side (bonus off a few steps apart) and the Kalista form of crossed-hits (marks only while near): a partner across the map does not keep the bonus alive there. A reserve line, not printed first.",
+            "evidence": "data/patterns/bond-with-partner.json variants side-by-side; https://leagueoflegends.fandom.com/wiki/Kalista/LoL, passive entry: the marks need the two to be tethered, within a set radius.",
+            "correction": "\"Fight at the same time and at the same place. A partner on the other side of the map can't save you, and the bond may sleep at that range.\""
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "variants[hand-over] (name, summary)",
+            "real": true,
+            "reason": "A real-time shooter has no turns, so 'give them your turn' names nothing the player has or loses. It is the turn-based source's wording. (Whether a full reset of a partner's abilities, ultimates included, is too much is a separate balance call.)",
+            "evidence": "node: the locked hand-over card's pitch and effect. https://vigaroeentertainment.blogspot.com/2020/04/xcom-2-analysis-soldier-bonds.html, Level 1: what is passed across is an action point in a turn-based game.",
+            "correction": "name \"Hand over a fresh start\"; summary \"While you and one chosen teammate both live, you can give them a fresh start: their gun is full and their abilities are ready again at once. The two of you share one such gift until you have both rested.\""
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "other_examples[Fire Emblem].note",
+            "real": true,
+            "reason": "'Neighbouring squares' are one step apart, so 'one step apart, nothing happens' says the opposite of what is meant. In the games the note names, most listed pairs get only one of the two bonuses, not both.",
+            "evidence": "https://fireemblem.fandom.com/wiki/Bond_Support: the introduction ties the bonus to direct adjacency; the Path of Radiance section lists critical-hit pairs and critical-evade pairs separately, with only a few pairs in both lists.",
+            "correction": "\"Certain pairs of characters, mostly family or close friends, are linked from the start without the player doing anything. While the two stand on neighbouring squares, both get a small bonus to landing critical hits or to avoiding them, depending on the pair; a square further apart, they lose it. Enemy pairs can have such a link too, but it works only while both fight on the same side.\""
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "other_examples[League of Legends].note",
+            "real": true,
+            "reason": "The knock-up does not come from reaching the chosen spot: it happens only when the leap runs into an enemy champion.",
+            "evidence": "https://leagueoflegends.fandom.com/wiki/Kalista/LoL, Fate's Call description: the leap ends on contact with an enemy champion, and that contact throws nearby enemies up.",
+            "correction": "Replace the last sentence with: \"With the ultimate the archer pulls the partner in, untouchable on the way, and the partner then chooses where to leap; running into an enemy champion ends the leap and knocks up the enemies around.\""
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "aliases (\"bond brothers\")",
+            "real": true,
+            "reason": "Aliases are generic synonyms; this one is the Halo fiction's own term for a Hunter pair.",
+            "evidence": "schemas/pattern.schema.json aliases; https://www.halopedia.org/Mgalekgolo/Gameplay, Halo 2 and Halo 3 sections use the term for the two Hunters.",
+            "correction": "Remove \"bond brothers\" from aliases and add it to source_terms."
+          },
+          {
+            "pattern": "ride-on-ally",
+            "path": "variants[clamp-for-good].overrides.countered_by[1]; variants[drop-off-ride].overrides.countered_by[1].why",
+            "real": true,
+            "reason": "Both reasons speak of the rider as a small or light target. Size and armour are rolled apart: the pattern allows medium riders, the source unit (Skitterer) is medium, and walker cards with medium armour print these lines.",
+            "evidence": "node: locked drop-off-ride card is a medium walker with medium armour and prints the light-targets reason; data/units/hw2.json hw2.colony.skitterer body.size medium; docs/generator-rules.md section 18 (nothing about the rest of the unit).",
+            "correction": "clamp-for-good countered_by[1]: {\"ref\":\"role:raider\",\"why\":\"Fast attackers can catch it before it reaches a host, while it is still on its own (reasoned).\"}. drop-off-ride countered_by[1].why: \"Rapid fire can sweep it off the outside, or catch it as it lands (reasoned).\""
+          },
+          {
+            "pattern": "ride-on-ally",
+            "path": "variants[outside-seat].summary",
+            "real": true,
+            "reason": "The line speaks of your main weapon, but weapons are rolled apart and this pattern's category allows an unarmed card; such cards are told their main weapon has to wait. The unit-word filter does not read variant summaries.",
+            "evidence": "node: 3 of 60 locked outside-seat rolls have no primary and no secondary weapon and still print the sentence; docs/generator-rules.md section 7 (unarmed) and section 18 (unit words are read in as-user lines only).",
+            "correction": "\"Sit on the outside of a teammate's unit with one hand free: you can do small one-handed jobs on the way, but everything else has to wait until you climb down.\""
+          },
+          {
+            "pattern": "ride-on-ally",
+            "path": "player_translation.teammates[1]",
+            "real": true,
+            "reason": "Printed on every variant. On take-a-mount and clamp-for-good the riders are turrets that must see the enemy, so telling the driver to keep the loaded side away from the enemy works against them; with several mounted riders there is no one loaded side.",
+            "evidence": "data/patterns/ride-on-ally.json variants take-a-mount (fire from a mount, cover what the host can't hit) and clamp-for-good (shoot as an extra turret) against teammates[1].",
+            "correction": "\"Drive for two while someone hangs on you: stay out of blasts and don't take them into fire they can't survive.\""
+          },
+          {
+            "pattern": "ride-on-ally",
+            "path": "summary; player_translation.summary (\"A small unit\")",
+            "real": true,
+            "reason": "Riders need not be small: the generator allows up to medium size and, on take-a-mount, vehicles; the Skitterer itself is coded medium.",
+            "evidence": "data/units/hw2.json hw2.colony.skitterer body.size medium; data/patterns/ride-on-ally.json generator.excludes size:>=large and take-a-mount classes.",
+            "correction": "In both fields replace \"A small unit\" with \"A smaller unit\"."
+          },
+          {
+            "pattern": "ride-on-ally",
+            "path": "counterplay[2]",
+            "real": true,
+            "reason": "It says a hanging rider has no hull in front of them, which contradicts rear-cover, whose point is that the hull is in front. A reserve line.",
+            "evidence": "data/patterns/ride-on-ally.json variants[rear-cover].summary; https://www.ea.com/games/battlefield/battlefield-6/news/five-tips-for-bf-veterans, tip 2: hanging on the back uses the vehicle's body as cover to the front.",
+            "correction": "\"Sweep the outside with machine guns or blasts: a rider who hangs there is open on at least one side and can be shot off without breaking the armour below.\""
+          },
+          {
+            "pattern": "intercept-for-allies",
+            "path": "player_translation.feedback[0]",
+            "real": true,
+            "reason": "Printed as the card's tell on all five variants, but missile-screen, burst-window and guard-drone have no counted charges (a steady beam, a time window, a pool of power).",
+            "evidence": "node: locked rolls of missile-screen, burst-window and guard-drone all print one pip per remaining charge.",
+            "correction": "\"A thin ring on the ground shows the reach to both teams, and it turns grey when the cover can't catch any more.\""
+          },
+          {
+            "pattern": "intercept-for-allies",
+            "path": "counterplay[0]; variants[missile-screen].overrides.adds_weaknesses",
+            "real": true,
+            "reason": "Printed on every variant. The limited-charges device breaks after two and never recharges, and the missile-screen text is a beam that works one shot after another with no recharge. Missile-screen also inherits the base weakness that speaks of recharging.",
+            "evidence": "node: the limited-charges and missile-screen cards print 'recharge' in counterplay; https://callofduty.fandom.com/wiki/Trophy_System (Black Ops II section: the device destroys itself after its two catches).",
+            "correction": "counterplay[0]: \"Fire several shots at once, or from two sides: it can catch only so many at a time, and the rest get through.\" Add to missile-screen overrides: \"adds_weaknesses\": [{\"ref\":\"pattern:intercept-for-allies\",\"why\":\"It takes shots one after another, so a big enough volley swamps it, and bullets always get through.\"}]"
+          },
+          {
+            "pattern": "intercept-for-allies",
+            "path": "variants[limited-charges].overrides (adds_strengths, counters); variants[guard-drone].overrides (counters)",
+            "real": true,
+            "reason": "These variants leave the cover on a device at one spot, but their cards inherit lines saying shots burst before they reach the unit or the teammates beside it, which is not so once the owner walks on.",
+            "evidence": "node: the limited-charges card prints the base strength and both device cards print the base guided-missiles counter; the variants' own summaries say the device stays where it was set down.",
+            "correction": "limited-charges add \"adds_strengths\": [{\"ref\":\"pattern:intercept-for-allies\",\"why\":\"Its device bursts the next grenades or rockets that come near, so a doorway or a capture point is safe for a moment.\"}]; limited-charges and guard-drone add \"counters\": [{\"ref\":\"weapon:guided-missiles\",\"why\":\"Its device picks missiles out of the air around the spot where it was left.\"},{\"ref\":\"weapon:rockets\",\"why\":\"A lone rocket that comes near the device bursts in the air.\"}]"
+          },
+          {
+            "pattern": "intercept-for-allies",
+            "path": "shooter_analogues[Irish].note",
+            "real": true,
+            "reason": "The change did not start in May 2023. That is when the note about it was posted; it says the change ships with Season 5, which was still to come.",
+            "evidence": "https://www.ea.com/games/battlefield/battlefield-2042/news/dev-notes-improving-dozer-and-irish: dated 17 May 2023, introduces the changes as part of the coming Season 5.",
+            "correction": "Replace \"Since May 2023\" with \"Since its Season 5 change in 2023\"."
+          },
+          {
+            "pattern": "intercept-for-allies",
+            "path": "shooter_analogues[Trophy System].note",
+            "real": true,
+            "reason": "Not all the later games give three or four: Modern Warfare III, one of the later ones, is back to two.",
+            "evidence": "https://callofduty.fandom.com/wiki/Trophy_System: the in-game descriptions give three for Modern Warfare, Vanguard, Modern Warfare II and 4, the Cold War section gives four, and Modern Warfare III gives two.",
+            "correction": "Replace \"three or four in later ones\" with \"three or four in several later ones\"."
+          }
+        ],
+        "checked": [
+          "ride-on-ally, other examples: Foxhole Scorpion (2 outside seats, first tank with them) and Sarissa (4), secondary slot usable, no switching to inside seats: as the pages say (the secondary slot does hold sidearms).",
+          "ride-on-ally, Grey Goo Hand of Ruk: six hard points, any unit that can man a Beta wall pillar rides and defends it, anti-air only with anti-air riders: Tips section says so; confidence medium fits.",
+          "ride-on-ally, Battlefield 6: a soldier can cling behind a heavy vehicle and jump down, the main battle tank has two such spots, lying on top keeps the loadout but leaves you exposed: both EA pages say so.",
+          "ride-on-ally, source units: Skitterer (clamps for good, health added, keeps shooting, host size sets the number, full heal ended by a patch) and Elemental (handholds, signal lock, drops off) agree with the unit records; both are variants.",
+          "ride-on-ally, fields: status, category, also_in, hooks seat-synergy and carry ('carry' is loose for a rider but is never picked as a card hook), min_tier t1, rarity uncommon, classes, requires hits on clamp-for-good and take-a-mount (no unarmed card in locked rolls), conflicts_with join-ally-crew. The lines to carry-passengers, passenger-sets-weapon and join-ally-crew hold.",
+          "bond-with-partner, other examples: XCOM 2 bond levels, one partner only, sure berserk of a survivor on a shared mission, new bond afterwards (gamepressure table and Vigaroe text); Kalista's partner choice, two marks, tether, untouchable pull (wiki); Halo 2 and Halo 5 survivor behaviour and the Spirit Bond listing (Halopedia).",
+          "bond-with-partner, fields and line between patterns: not a duplicate of band-together or command-companion; min_tier t2 matches the Hunter's upgrade; requires hits; two-in-one passive; call-the-partner ultimate at t3 (cooldown and kind rules hold).",
+          "intercept-for-allies, other examples: Point Defense Laser (Avenger covers allies, Paladin slower and burns infantry, guided missiles only), Point Defense Drone (energy per shot, listed attackers, removed in 4.1.4, still in co-op), MWO AMS (covers all friends nearby, stacks, ammo, one or two short-range missiles): as the pages say.",
+          "intercept-for-allies, fields: min_tier t2 matches the Shroud; excludes interceptor model and conflicts_with dampen-missile-fire validate; not a duplicate of dampen-missile-fire, fire-countermeasures or deploy-turret.",
+          "Proposed unit links and registry changes: none proposed; the four existing links (Skitterer, Elemental, Hunter, Shroud) match what those abilities do in the unit records. The Gil-E open point matches its armour note and fit_note.",
+          "node --test tests/pattern-lines.test.mjs: 2 of 2 pass; node scripts/validate.mjs: OK.",
+          "node scripts/copy-check.mjs with --only on all 17 cited pages: all from cache, no shared runs of six words.",
+          "Workshop words for the three ids: tags exist and the link sentences read true enough; no confirmed problem."
+        ],
+        "tool_problems": []
+      },
+      "fix": {
+        "applied": [
+          {
+            "pattern": "bond-with-partner",
+            "path": "variants[two-in-one] and the lines that say pair, two or both",
+            "how": "Second form, as the integrator settled: name 'Bonded squad' and the given summary (the id two-in-one stays). Every counterplay, as_user, as_target, teammates and feedback line now holds for two to five bodies and for two players; the base strength and weakness speak of one partner, so this variant got its own adds_strengths and adds_weaknesses, and its two countered_by reasons are reworded. The same wording went into the summary, the player summary, controls[0], team_play.notes, two build notes, two risk notes and open_questions[0]."
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "variants[call-the-partner].summary",
+            "how": "As given, but split into two sentences so that the pitch is not cut in the middle."
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "variants[call-the-partner] knock down",
+            "how": "'throw back', no knockdown and no hard-control entry, as settled."
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "player_translation.controls[1], build_difficulty.notes[1]",
+            "how": "As given."
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "variants[sworn-partner].summary",
+            "how": "As given."
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "player_translation.as_user[0]",
+            "how": "Meaning as given ('can be worth much more'), worded so that it also holds for a squad: no one in your bond has fallen, watch a partner's health."
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "player_translation.as_user[1]",
+            "how": "As given."
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "variants[hand-over] name and summary",
+            "how": "As given."
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "other_examples[Fire Emblem].note",
+            "how": "As given, except the end: 'once they step apart, they lose it' in place of 'a square further apart'. The page's introduction ties the bonus to standing directly next to each other, but its Trivia line gives a reach of three squares for Radiant Dawn. The source note names the lists."
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "other_examples[League of Legends].note",
+            "how": "As given."
+          },
+          {
+            "pattern": "bond-with-partner",
+            "path": "aliases: bond brothers",
+            "how": "Moved to source_terms."
+          },
+          {
+            "pattern": "ride-on-ally",
+            "path": "clamp-for-good countered_by[1]; drop-off-ride countered_by[1].why",
+            "how": "As given."
+          },
+          {
+            "pattern": "ride-on-ally",
+            "path": "variants[outside-seat].summary",
+            "how": "As given."
+          },
+          {
+            "pattern": "ride-on-ally",
+            "path": "player_translation.teammates[1]",
+            "how": "As given."
+          },
+          {
+            "pattern": "ride-on-ally",
+            "path": "summary; player_translation.summary",
+            "how": "'A smaller unit' in both."
+          },
+          {
+            "pattern": "ride-on-ally",
+            "path": "counterplay[2]",
+            "how": "As given."
+          },
+          {
+            "pattern": "intercept-for-allies",
+            "path": "player_translation.feedback[0]",
+            "how": "As given. The claim of counted charges stood in more lines, so the player summary, as_user[1], as_target[1], controls[2] and feedback[2] are reworded too."
+          },
+          {
+            "pattern": "intercept-for-allies",
+            "path": "counterplay[0]; missile-screen adds_weaknesses",
+            "how": "The weakness as given. counterplay[0] is worded differently from the correction: 'the rest get through' is not true of burst-window, which stops a whole volley, so the line now says that a cheap shot can use the cover up and that several at once can swamp it. For the same reason burst-window got its own counters (the base reason says that several rockets at once get past)."
+          },
+          {
+            "pattern": "intercept-for-allies",
+            "path": "limited-charges and guard-drone overrides",
+            "how": "As given, with 'drone' in place of 'device' in the guard-drone lines."
+          },
+          {
+            "pattern": "intercept-for-allies",
+            "path": "shooter_analogues[Irish].note",
+            "how": "As given ('the first catch' to avoid a double 'its')."
+          },
+          {
+            "pattern": "intercept-for-allies",
+            "path": "shooter_analogues[Trophy System].note",
+            "how": "As given."
+          }
+        ],
+        "not_applied": [],
+        "changed_beyond_the_list": [
+          "intercept-for-allies: the Gil-E is the second source unit (source_units by sync-patterns), named in seen_in of missile-screen; three changes_from_rts lines and open_questions[3] now speak of two source units. No example repeats the Gil-E.",
+          "bond-with-partner: related now names mark-target (often-confused-with), because crossed-hits also works with a mark on the enemy.",
+          "ride-on-ally: related now names merge-into-unit (often-confused-with), because clamp-for-good also joins two units into one health bar for good. The open question about join-ally-crew is kept."
+        ],
+        "open_points": [
+          "bond-with-partner, hand-over: whether a full reset of a partner's abilities, ultimates included, is too strong is a balance question that the skeptic left open; the text still gives the full reset.",
+          "ride-on-ally: as_target[1] (clear the outside first) and the new counterplay[2] (the rider can be shot off without breaking the armour) do not really fit clamp-for-good, where both share one health bar. Both are reserve lines that a card prints only when an earlier line does not fit."
+        ],
+        "checks": "format-json: the three files clean. validate.mjs: one error, the category of drain-team-funds (group 1's); none from these files; one warning, intercept-for-allies names the planned fire-countermeasures. tests/pattern-lines.test.mjs: 2 of 2 pass. copy-check --only for each of the 17 cited pages: exit 0, no shared runs. sync-patterns run, check clean. 25 cards rolled for each of the 17 variants as signature, one of each read in full.",
+        "tool_problems": []
+      },
+      "tags_after_reading_the_unit_page": [
+        {
+          "id": "ride-on-ally",
+          "gives": ["crew", "fast"],
+          "wants": ["friends"]
+        },
+        {
+          "id": "bond-with-partner",
+          "gives": ["crew"],
+          "wants": ["friends"]
+        },
+        {
+          "id": "intercept-for-allies",
+          "gives": ["tough", "area"],
+          "wants": ["friends"]
+        }
+      ]
+    },
+    {
+      "group": "weapons",
+      "patterns": [
+        {
+          "id": "ground-slam",
+          "kind": "new in this batch, already registered",
+          "units": ["hw2.johnson.colossus", "pa.shared.atlas"]
+        },
+        {
+          "id": "steer-orbital-beam",
+          "kind": "new in this batch, already registered",
+          "units": ["hw1.prophet-of-regret.prophet-of-regret"]
+        },
+        {
+          "id": "double-tap-jam",
+          "kind": "new in this batch, already registered",
+          "units": ["mechwarrior.clan.dire-wolf"]
+        }
+      ],
+      "write": {
+        "files": [
+          "data/patterns/ground-slam.json",
+          "data/patterns/steer-orbital-beam.json",
+          "data/patterns/double-tap-jam.json",
+          "data/workshop/words.json"
+        ],
+        "registry_entries": [],
+        "unit_links": [],
+        "workshop_words": [
+          {
+            "id": "ground-slam",
+            "gives": ["area", "push"],
+            "wants": ["reach"]
+          },
+          {
+            "id": "steer-orbital-beam",
+            "gives": ["area", "burn"],
+            "wants": ["crowd"]
+          },
+          {
+            "id": "double-tap-jam",
+            "gives": ["burst"],
+            "wants": ["aim"]
+          }
+        ],
+        "open_points": [
+          "Jerome-092 (hw2.cutter.jerome-092, abilities/0, Spartan Slam) should keep leap alone. The player picks a landing spot and the warning is the flight, so the answer is to leave that spot or shoot the jumper; a slam starts where the unit stands, and the answer is to stay out of the ring. The harm on landing is leap's landing-strike variant. That variant shoves and hurts but does not stun, and the Spartan Slam does stun: a stunning landing could be added to leap in the merge pass.",
+          "Hard control: ground-slam's stun-stomp variant stuns. It already has min_tier t2 and a key kind, but data/generator/rules.json needs an entry in hard_control.entries, which I did not touch: {\"pattern\": \"ground-slam\", \"class\": \"stun\", \"variants\": [\"stun-stomp\"], \"escape\": 1}. Line 1 of as_target is the escape. Until it is there, a card does not print the escape and is not held to a medium or longer cooldown.",
+          "Pinned numbers: three more patterns make tests fail that count patterns or read fixed seeds. New failures in the full npm test: check-cards N3 (53 satisfiable countered_by links instead of 52), core-roles (30 signature candidates at spice 1 instead of 28), generator-data (the points table of the rule sheet has 69 patterns, the data 72; four subtests), and two roll-fixes tests, one with set sample cards and one on seed fix-45 (rally-allies), whose rolls changed. The merge pass has to refresh the sheet and these tests once all patterns of the batch are in. The nine failures from before my files are the same ones as before, and where I compared the messages they name only the stale data version (G8).",
+          "steer-orbital-beam against steer-delayed-blast (research/r4/merge/README-b.md asks whether to merge): I would keep both. The beam hurts from its first moment and lasts, and you walk out of its path; the charge hurts nobody until it bursts, and you scatter before that. One summary would have to describe two different answers.",
+          "steer-orbital-beam's drawn-path variant is the one nearest to bombard-area (its creeping-barrage variant also sweeps a strip). It stays here because the player shapes the path and one beam burns all the way along it.",
+          "Units I looked at and did not link. ra1.soviet.mad-tank abilities/0: its pulse also hits aircraft in flight and uses up the tank, so self-destruct and deal-percent-damage are right. hw2.banished.scarab armament/2: it stamps on what is under its feet, and no page shows a ring. hw1.brute-chieftain abilities/0 (Vortex): steered by hand too, but it comes from him and draws units in, so walking out of its path is not the answer; its present links fit. I found no present link that is wrong.",
+          "ground-slam's steady-beat variant (the Atlas) takes the kind toggle, next to a gun. The Atlas itself has the slam as its only weapon, on the attack order. A card can say that only with primary_fire, which needs a key kind and, as I read src/core, comes only from a lock. Whether such a unit is wanted is an open question in the file.",
+          "double-tap-jam has the kind passive, because it sits on the fire button and costs no key. So it takes the one passive place of a card, and it cannot be marked primary_fire. If you would rather have it on a key, add active to kinds.",
+          "ground-slam stays in weapon-behaviour as registered, with control in also_in. The coder's note on the Colossus said the disabler role would open up if the slam were a control pattern: decide in the merge pass whether also_in is enough for that. I changed no unit.",
+          "double-tap-jam's confidence is medium: the jam chance and length come from an older MechWarrior Online wiki page about the Inner Sphere gun, as the Dire Wolf's own uncertain note says. Two variants are partly our own ideas and say so in seen_in: rising-risk, and the harder shot and teammate's help in jam-for-good.",
+          "Sites that no file in data/patterns or data/units cited before: wiki.warframe.com, www.destinypedia.com, www.gamesradar.com, www.rulespal.com and gearsofwar.fandom.com. The runbook wants a plant test on one page of each before the batch is committed; I did not run it, because it works in a folder outside this workspace. RulesPal is a third party that hosts the Space Hulk rules, so it is filed as a guide; the publisher's own rulebook would be the better source.",
+          "I left generator.points out of all three, as most patterns do, so the generator works them out from the risk levels. I did not run npm run docs, manifest or cards, and did not touch the role and fight lists further down in data/workshop/words.json."
+        ],
+        "checks": "format-json: clean on the three pattern files and words.json. validate.mjs: exit 0, no errors; four warnings on my files, all for planned patterns (mark-target, raise-shield twice, steer-delayed-blast). tests/pattern-lines.test.mjs: exit 0, 2 of 2 pass. copy-check --only for each of the 19 cited pages: exit 0, no shared runs (three found on the first run were reworded). Extra: with the signature locked, 25 cards rolled for each of the 21 variants, and every one came out; I read one card of most variants for sense. Full npm test: 802 of 819 pass and 17 fail; before my files 810 passed and 9 failed (see open_points for the difference).",
+        "tool_problems": [
+          "scripts/page-text.mjs, asked for the Tauren Chieftain page of the old Warcraft III site (classic.battle.net): network error, fetch failed. I used the Warcraft Wiki instead.",
+          "scripts/page-text.mjs, asked for one page each of www.gamerevolution.com, boardgamegeek.com, giantbomb.com and www.touchtapplay.com: HTTP 403. I left them alone and used other sites.",
+          "scripts/page-text.mjs, asked for wiki.warthunder.com/mechanics/machine_guns_overheating: it printed the site's list of articles and not an article, so War Thunder is not used."
+        ]
+      },
+      "verify": {
+        "verdicts": [
+          {
+            "pattern": "steer-orbital-beam",
+            "path": "player_translation.changes_from_rts/1",
+            "real": true,
+            "reason": "The line says the Prophet of Regret's beam is tied to what the caller or the team can see. The Prophet's beam reaches only what the Prophet can see, not what the team sees.",
+            "evidence": "https://www.halopedia.org/Energy_projector, Halo Wars section: the player steers the beam with the left stick, kept inside the Prophet's own view; team sight is not mentioned. data/units/hw1.json, Prophet of Regret abilities/0, says the same (own sight only).",
+            "correction": "The Particle Cannon strikes at any distance from its building. Here the beam is tied to what the caller can see, as the Prophet of Regret's is, so that enemies can find the caller and stop it."
+          },
+          {
+            "pattern": "steer-orbital-beam",
+            "path": "player_translation.controls/2",
+            "real": true,
+            "reason": "Lets the beam go where a teammate has sight. counterplay/4 (it goes only where they, the caller, can see) and as_target/1 (the caller has to see the ground the beam is on) say the opposite. summary and adds_strengths also speak of ground the unit itself sees.",
+            "evidence": "data/patterns/steer-orbital-beam.json, read side by side: controls/2 against counterplay/4 and as_target/1. The source unit's beam uses its own sight only (https://www.halopedia.org/Energy_projector, Halo Wars section).",
+            "correction": "The beam goes only where the caller has sight, up to about two screens away."
+          },
+          {
+            "pattern": "steer-orbital-beam",
+            "path": "generator.excludes",
+            "real": true,
+            "reason": "classes include aircraft and nothing is excluded, so a jet can roll this. A jet must keep moving, yet the hand-held variants and the base weakness say the unit holds still while the beam burns.",
+            "evidence": "docs/vocabularies.md, mobility types: a jet is fixed-wing and has to stay in motion. roll() with seed air-3, spice 3, inputs class aircraft, signature locked to steer-orbital-beam hand-steered (channel, medium) gives a jet card whose effect ends on holding still, with the weakness about holding still. 90 of 200 such aircraft rolls were jets.",
+            "correction": "Add \"excludes\": [\"mobility:jet\"] to generator, and \"excludes\": [] to the overrides of drawn-path and ground-uplink (the caller need not stop for those, and a variant's excludes replaces the base list)."
+          },
+          {
+            "pattern": "double-tap-jam",
+            "path": "generator.countered_by/0/why",
+            "real": true,
+            "reason": "Says the gun has to go on firing until it jams. It never has to: waiting for the gun is always safe (summary, as_user/2, controls/1). The line is false for every variant and is printed on cards.",
+            "evidence": "data/patterns/double-tap-jam.json: summary, as_user/2 and controls/1 against this line. forge() seed v3-117, spice 3, prints it under countered by.",
+            "correction": "Thick armour outlasts the double shot, so the fight runs long and every further early shot can jam its gun."
+          },
+          {
+            "pattern": "double-tap-jam",
+            "path": "counterplay/0",
+            "real": true,
+            "reason": "Says a jam leaves the gun silent. For one-barrel-of-two a jam takes only half of the gun's fire away, and this first counterplay line is printed on that variant's card.",
+            "evidence": "forge() seed v3-91, spice 2: one card shows the effect (one jam takes only half of the fire away) next to this line. The same card's weakness also speaks of the gun left silent.",
+            "correction": "Push the moment it jams: smoke at the barrel and a dead click tell you that it has less to shoot back with. Also give one-barrel-of-two its own overrides.adds_weaknesses: [{\"ref\": \"pattern:double-tap-jam\", \"why\": \"An early shot can jam one barrel and take half of that gun's fire away in the middle of a fight.\"}]."
+          },
+          {
+            "pattern": "ground-slam",
+            "path": "variants[carried-wind-up].summary",
+            "real": true,
+            "reason": "Rear up and keep walking is printed on vehicle and drone cards too (both are in classes). A tank or a drone does not rear up or walk, and a card line has to be true for every unit that can print it (generator rules, section 18).",
+            "evidence": "roll() with seed veh-0, spice 3, inputs class vehicle, signature locked to ground-slam carried-wind-up (active, medium): the pitch starts 'A large Empire vehicle' and goes on to these words.",
+            "correction": "Wind up and keep moving; half a second later the slam lands wherever you have got to and hurts every enemy around you. You cannot shoot until it does."
+          },
+          {
+            "pattern": "ground-slam",
+            "path": "data/workshop/words.json patterns.ground-slam.gives",
+            "real": true,
+            "reason": "The tag push is true only for shove-ring, one of seven variants. The workshop then tells the player that a slam which moves nobody shoves enemies together.",
+            "evidence": "forge() seed v3-639, spice 5: the signature is ground-slam scorched-ring (named Sleet Lance), and the first workshop sentence says Sleet Lance shoves them together. The scorched ring only hurts and leaves dangerous ground.",
+            "correction": "{\"id\": \"ground-slam\", \"gives\": [\"area\"], \"wants\": [\"reach\"]}"
+          }
+        ],
+        "checked": [
+          "ground-slam other_examples: Emperor's Fist (energy cost, knockback, 5 s infantry stun, 40 s wait, default ability, 2.6.0) and War Stomp (living ground targets, shorter on heroes, the page's two pieces of advice) match their pages; medium is right for both.",
+          "ground-slam shooter_analogues: Hoof Stomp (half-second wind-up, moves but cannot attack, cancel cases, Blink line), Rhino Stomp (two hits, obstacles, tumble, mid-air drop) and Fist of Havoc (upgrade patch, Destiny 2 repeat) match their pages.",
+          "ground-slam units: Colossus fits stun-stomp and Atlas fits steady-beat. Jerome-092 should keep leap alone: the player picks a landing spot and the answer is leap's, as the ground-slam summary says. That leap's landing-strike has no stun is a matter for leap.",
+          "ground-slam duplicates and category: not a variant of leap, self-destruct, disable-machine or fire-power-shot close-blast. weapon-behaviour with control in also_in stands, since only some variants are control.",
+          "ground-slam hard control: escape index 1 is the right line for stun-stomp. The entry is still missing from data/generator/rules.json, as the writer says, and the merge pass has to add it.",
+          "ground-slam teammates/0 (off balance for non-stun variants): not counted, since feedback says everyone hit staggers.",
+          "steer-orbital-beam other_examples: Particle Cannon (dragged while firing, narrow, fire trail, power loss), Purifier Beam (15 s, double against armoured, self-creeping, speed 1.5 to 4.5, 5 s longer) and Novax (moved by hand, ground only, shields, lost with the center) match their pages; medium is right.",
+          "steer-orbital-beam shooter_analogues: Hammer of Dawn (open sky, settling time, dragging, unlimited in the first two games, reload in the third, ink in the sky) and Orbital Laser (drawn line, goes by itself, under roofs, blue and red) match their pages.",
+          "steer-orbital-beam against bombard-area and steer-delayed-blast (Disruptor link read in sc2.json): different answers for the target, so no duplicate. The Prophet's channel kind and the pattern link fit.",
+          "double-tap-jam other_examples and analogues: Space Hulk (double jams even on a kill, one action to clear, gone at turn end), Active Reload, MWO Ultra AC/5 (15 percent, 5 s, about a fifth more damage, Inner Sphere page) and Sarna (stuck round in the story) match; medium is right.",
+          "double-tap-jam Beggar's Bazooka: the facts match, but its misfire is certain, not a risk. It is the weakest analogue and its note says it is a fixed limit, so not counted as an error.",
+          "double-tap-jam unit link and design: the Dire Wolf's Ultra AC/5 does this; requires and excludes agree with the word lists; not a duplicate of overclock-self, fire-power-shot or switch-weapon-mode.",
+          "All three: copy-check on the 20 cited pages found no shared runs; tests/pattern-lines.test.mjs passes (2 of 2); validate.mjs ends OK (only planned-pattern warnings for these).",
+          "Workshop words for steer-orbital-beam and double-tap-jam: no false sentence found. No unit links or registry changes were proposed; a word search of the units showed no missing link."
+        ],
+        "tool_problems": []
+      },
+      "fix": {
+        "applied": [
+          {
+            "pattern": "steer-orbital-beam",
+            "path": "player_translation.changes_from_rts/1",
+            "what": "The line now ties the beam to what the caller can see. The Halo Wars section of the Halopedia page was read again: the stick moves the beam inside the Prophet's own view, and team sight is not mentioned."
+          },
+          {
+            "pattern": "steer-orbital-beam",
+            "path": "player_translation.controls/2",
+            "what": "The line now names only the caller's sight. No other line in the file lets a teammate's sight steer the beam."
+          },
+          {
+            "pattern": "steer-orbital-beam",
+            "path": "generator.excludes",
+            "what": "excludes mobility:jet is in generator, and an empty excludes stands in the overrides of drawn-path and ground-uplink. Rolled 60 aircraft cards per variant with the signature locked: no jet for the five variants that hold still, 29 and 24 jets for the two others."
+          },
+          {
+            "pattern": "double-tap-jam",
+            "path": "generator.countered_by/0/why",
+            "what": "Replaced as proposed."
+          },
+          {
+            "pattern": "double-tap-jam",
+            "path": "counterplay/0",
+            "what": "Line replaced and one-barrel-of-two given its own adds_weaknesses, both as proposed. Same claim elsewhere: teammates/1, which cards print, now says to cover the unit until the jam is cleared (before: until the gun works again, false when only one barrel is out); counterplay/2 now speaks of the risk of a jam."
+          },
+          {
+            "pattern": "ground-slam",
+            "path": "variants[carried-wind-up].summary",
+            "what": "Replaced as proposed; read on a rolled vehicle card. Same fault elsewhere: the base weakness, printed on vehicle and drone cards, said the ring starts at its own feet; it now says right under it."
+          }
+        ],
+        "not_applied": [
+          {
+            "pattern": "ground-slam",
+            "path": "data/workshop/words.json patterns.ground-slam.gives",
+            "why": "Nothing left to do: the integrator had already taken the tag push out of data/workshop/words.json, and the entry in this workspace reads gives area, wants reach."
+          }
+        ],
+        "checks": "format-json: clean on the three files. validate.mjs: one error, the category of drain-team-funds, which was there at the start and belongs to group 1; no error or warning from these three files. tests/pattern-lines.test.mjs: 2 of 2 pass. copy-check --only for the 19 cited addresses and the Halopedia page: exit 0, no shared runs. sync-patterns run at the end: source_units of the three files unchanged. review left unchecked.",
+        "tool_problems": [],
+        "other_changes": [
+          {
+            "pattern": "steer-orbital-beam",
+            "what": "related: added channel-ramping-damage (often-confused-with), snare-in-area and drain-team-funds (combos-with); the summary has a short clause that sets it apart from channel-ramping-damage. A new open question covers the overlap with drain-team-funds steered-field. steer-delayed-blast was already under related, and the summary says how the two differ."
+          },
+          {
+            "pattern": "ground-slam",
+            "what": "related: added snare-in-area (often-confused-with), with a short clause in the summary. as_target/1, the escape line of stun-stomp, is unchanged and in its place: the stun ends by itself after about a second, and the victim then leaves the ring before the next blow."
+          },
+          {
+            "pattern": "double-tap-jam",
+            "what": "No change to related: mark-target is there already and its file now exists. RulesPal stays as the Space Hulk source: two web searches, one of them limited to the publisher's own sites, showed no rulebook from the publisher that can be read."
+          }
+        ],
+        "open_points": [
+          "data/patterns/steer-delayed-blast.json does not name steer-orbital-beam under related. I left it, because it is not my file: add it there as often-confused-with.",
+          "drain-team-funds steered-field and steer-orbital-beam are written from the same beam (Halo Wars, Cleansing). The same_mechanic list in data/generator/rules.json could keep the two off one card. That is the integrator's choice; the question is in open_questions."
+        ]
+      },
+      "tags_after_reading_the_unit_page": [
+        {
+          "id": "ground-slam",
+          "gives": ["area"],
+          "wants": ["reach"]
+        },
+        {
+          "id": "steer-orbital-beam",
+          "gives": ["area", "burn"],
+          "wants": ["crowd", "guard"]
+        },
+        {
+          "id": "double-tap-jam",
+          "gives": ["burst"],
+          "wants": ["aim"]
+        }
+      ]
+    },
+    {
+      "group": "planned ids",
+      "patterns": [
+        {
+          "id": "drain-health",
+          "kind": "planned, had no file",
+          "units": ["hw1.covenant.vampire"]
+        },
+        {
+          "id": "draw-fire",
+          "kind": "planned, had no file",
+          "units": ["hw2.colony.hunter-captain"]
+        },
+        {
+          "id": "jam-sensors",
+          "kind": "planned, had no file",
+          "units": ["mechwarrior.liao.raven"]
+        }
+      ],
+      "write": {
+        "files": [
+          "data/patterns/drain-health.json",
+          "data/patterns/draw-fire.json",
+          "data/patterns/jam-sensors.json",
+          "data/workshop/words.json"
+        ],
+        "registry_entries": [
+          {
+            "id": "drain-health",
+            "name": "Drain health",
+            "category": "conversion",
+            "summary": "On a key, pull health, shield or energy out of a target in reach and into yourself, through a draining link or a single hit.",
+            "why": "The registered summary only knows a link that is held. Titanfall 2 does it with one shot, Dota 2 with a link that runs by itself, and shields are drained as well as health."
+          },
+          {
+            "id": "draw-fire",
+            "name": "Draw fire",
+            "category": "defence",
+            "summary": "For a short time, pull enemy fire meant for nearby allies onto yourself, or make it count for less against anyone but you.",
+            "why": "Against players the working rule is a damage cut (Star Wars: The Old Republic), not a pull; the registered summary covers only shots that really move to the user."
+          },
+          {
+            "id": "jam-sensors",
+            "name": "Jam sensors",
+            "category": "stealth-deception",
+            "summary": "On a key, block enemy radar, minimap pings and lock-ons around you, so enemies must see you to target you, or turn your jammer against an enemy jammer close by.",
+            "why": "The key of the Raven, the one unit that links it, raises no bubble: it turns an always-on field into one that cancels an enemy jammer. The new wording covers that key and placed devices."
+          }
+        ],
+        "unit_links": [],
+        "workshop_words": [
+          {
+            "id": "drain-health",
+            "gives": ["mend", "burn"],
+            "wants": ["reach"]
+          },
+          {
+            "id": "draw-fire",
+            "gives": ["tough", "crew"],
+            "wants": ["friends"]
+          },
+          {
+            "id": "jam-sensors",
+            "gives": ["hide"],
+            "wants": ["friends"]
+          }
+        ],
+        "open_points": [
+          "Hard control (data/generator/rules.json, hard_control.entries, and the table in section 6 of docs/generator-rules.md): drain-health hold-and-drain stops a machine from moving and firing, so it belongs there as {\"pattern\": \"drain-health\", \"class\": \"stun\", \"variants\": [\"hold-and-drain\"], \"escape\": 1}. The escape is as_target line 1 (hold F, or bail out). With that entry added in memory, the variant rolls at T2 and T3 and prints the escape. Not added to the file, because the rules file is not mine.",
+          "The three existing links are right (hw1.covenant.vampire, hw2.colony.hunter-captain, mechwarrior.liao.raven). A search of every ability, weapon and sensor in data/units found no further one: the Hunter Captain's and Hammer Tank's drain beams are weapons (heals on hit, drain family), the Nyx has the always-on jammer trait, and the Viper's Consume has consume-ally-for-energy.",
+          "Fit notes that these patterns now answer: the Vampire's fit note at abilities/0/patterns wants a pattern for blowing up a drained victim, which is drain-health burst-when-empty; the Hunter Captain's wants a weakening effect, which is draw-fire soften-them-all. The merge can drop or reword both.",
+          "None of the three is a variant of an existing pattern. Two overlaps to judge: drain-health hold-and-drain repeats the held stop of disable-machine (a possible pair for the same_mechanic list), and draw-fire guard-link protects one friend instead of calling enemies (asked in its open questions).",
+          "draw-fire: no shooter was found that pulls a player's aim softly. SMITE and Heroes of the Storm force the attack outright, so tug-their-aim is our softer reading of them, and its seen_in says so. The damage cut (blunt-their-fire) is the sourced answer for players and is the first variant.",
+          "jam-sensors: the generator sets sensor:jammer for counter-jamming through implies, and the base excludes that trait. It is the first pattern to imply a sensor trait; the variant rolls on every class at T2 and T3.",
+          "jam-sensors: that a detector and a mark see through the jamming comes from MechWarrior Online. Whether our detector trait should do so is an open question in the file, because its word-list text speaks only of stealth, cloak, burrow and disguise.",
+          "drain-health confidence is medium: a copy of the official site says that draining harms the Vampire, against the manual, the Summit table and two wikis (the unit has the same note).",
+          "Deadlock (drain-health) rests on one line of a PC Gamer list, because the Deadlock wiki refused the reader; confidence medium. The two press pages (PC Gamer, Engadget) are coded guide, since no source kind fits news.",
+          "Related patterns without a file in this workspace, so the validator warns: consume-ally-for-energy, spawn-decoy, raise-shield, brace, fire-countermeasures, mark-target.",
+          "Generator points were left out of the three files, as in most patterns; the formula from the risk levels applies.",
+          "The merge has to refresh what counts patterns: npm run manifest, docs and cards; the points table of docs/generator-rules.md (69 rows, now 72); the fixed counts in tests/check-cards.test.mjs (52 countered_by links, 58 with these three) and tests/core-roles.test.mjs (28 signature candidates at spice 1, now 29); and the names of the three sample cards in tests/roll-fixes.test.mjs, which shift with the dice.",
+          "One test looks fragile whatever is added: tests/roll-fixes.test.mjs, \"the readable card\", expects an extra's summary word for word, but a card prints the real key (\"Press R\" for \"Press the key\"). It fails now on seed fix-103 with rally-allies timed-call, an old pattern that the new dice bring up."
+        ],
+        "checks": "format-json: all four files formatted. validate: OK, 0 errors; from these files only warnings about related patterns not written yet. tests/pattern-lines.test.mjs: 2 of 2 pass. copy-check on the 28 cited pages: exit 0, no shared runs (three runs were found first and reworded). Every variant was also rolled as a locked signature: all 22 are offered at the tiers their rules allow. Whole test suite: not green. Without these files the workspace already fails on its stale manifest and card page, the tests that read the manifest, and one test that needs git history; with them the counts, tables and sample pages named in open_points fail too, until the merge refreshes them.",
+        "tool_problems": [
+          "page-text on deadlock.wiki, mobalytics.gg, warcraft3.fandom.com and planetside-archive.fandom.com: each answered HTTP 403. Not asked again; other sites were used.",
+          "page-text on classic.battle.net (three Warcraft III pages): network error, fetch failed. The Warcraft Wiki was used instead."
+        ]
+      },
+      "verify": {
+        "verdicts": [
+          {
+            "pattern": "drain-health",
+            "path": "player_translation/as_user/0",
+            "real": true,
+            "reason": "Printed for every variant, but drain-all-around is not aimed at an enemy: it starts around the unit and ties every enemy close by (variants/3/summary; player_translation/controls/2).",
+            "evidence": "Rolled cards with each variant locked as signature (src/core/roll.ts; script .progress/verify/roll.mjs): the drain-all-around card tells the player to press Q on an enemy.",
+            "correction": "Press the key with an enemy in reach: what they lose comes to you."
+          },
+          {
+            "pattern": "drain-health",
+            "path": "player_translation/as_target/0",
+            "real": true,
+            "reason": "Speaks of a standing stream and is printed for siphon-shot, which is one shot with no link (variants/1/summary).",
+            "evidence": "Rolled cards with each variant locked as signature (src/core/roll.ts; script .progress/verify/roll.mjs): the siphon-shot card shows this line as its 'as target' text. https://titanfall.fandom.com/wiki/Energy_Siphon describes a single hit, no held link.",
+            "correction": "Light running or flashing from you to another unit shows who is draining you: get out of its reach, or shoot back if you still can."
+          },
+          {
+            "pattern": "drain-health",
+            "path": "player_translation/teammates/0",
+            "real": true,
+            "reason": "The team-play hook on every variant. Siphon-shot leaves no stream to follow, and when two-way-stream is pointed at a friend, the unit at the far end is a teammate, whom the line says to finish.",
+            "evidence": "Rolled cards with each variant locked as signature (src/core/roll.ts; script .progress/verify/roll.mjs): both variants show this line as the hook text.",
+            "correction": "Watch where the light goes: the enemy being drained is weakened and easy to spot, so finish them."
+          },
+          {
+            "pattern": "drain-health",
+            "path": "player_translation/feedback/0",
+            "real": true,
+            "reason": "The card's tell for every variant. Siphon-shot has no thick running stream.",
+            "evidence": "Rolled cards with each variant locked as signature (src/core/roll.ts; script .progress/verify/roll.mjs): the siphon-shot card shows this line under 'tells'.",
+            "correction": "Light in the drainer's team colour streams or flashes from the victim to the drainer, clear from above."
+          },
+          {
+            "pattern": "drain-health",
+            "path": "generator/countered_by/2/why",
+            "real": true,
+            "reason": "Minor. Moving-leash inherits it, yet its summary says the link snaps only when the two get too far apart, so a silence after the hook does not stop that drain 'at all'.",
+            "evidence": "variants/2/summary, which has no countered_by override. https://dota2.fandom.com/wiki/Death_Prophet (Spirit Siphon notes): the cited source of this form ends the link only by distance or death.",
+            "correction": "A silence keeps it from starting a drain."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "player_translation/as_target/0",
+            "real": true,
+            "reason": "Printed for all eight variants. Guard-link draws nobody's fire (it moves half of one friend's damage), soften-them-all pulls no player's fire, and for shot-magnet 'together' from the front only feeds the blast.",
+            "evidence": "Rolled cards with each variant locked as signature (src/core/roll.ts; script .progress/verify/roll.mjs): all eight show this line, guard-link included.",
+            "correction": "A line points to the unit that has stepped in against you: take it on together from several sides, or step back and wait it out."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "player_translation/teammates/0",
+            "real": true,
+            "reason": "The hook on every card. Guard-link and called-duel have no call that wastes the enemy team's fire: one only halves a single friend's damage, the other ties up one enemy.",
+            "evidence": "Rolled cards with each variant locked as signature (src/core/roll.ts; script .progress/verify/roll.mjs): the guard-link and called-duel cards show this hook text.",
+            "correction": "Use the time it buys: cross the open, revive or push while it keeps some of the enemy's fire off your team."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "player_translation/teammates/1",
+            "real": true,
+            "reason": "The 'teammates' line on every card. Guard-link has no call and covers a single friend.",
+            "evidence": "Rolled cards with each variant locked as signature (src/core/roll.ts; script .progress/verify/roll.mjs): the guard-link card shows this line.",
+            "correction": "Keep it alive: a heal or a shield on it while this lasts protects whoever it is covering."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "player_translation/feedback/0",
+            "real": true,
+            "reason": "The tell on every card. A guard link does not draw fire, so telling both teams that it does is wrong for guard-link.",
+            "evidence": "Rolled cards with each variant locked as signature (src/core/roll.ts; script .progress/verify/roll.mjs): the guard-link card shows this line.",
+            "correction": "A loud cue and a bright glow on the unit tell both teams that it is protecting its own, and the glow fades as the time runs out."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "counterplay/1",
+            "real": true,
+            "reason": "Printed for shot-magnet, where shots from the front are swallowed and make the returning blast bigger (variants/6/summary). Everyone firing at once from the front is the wrong answer there.",
+            "evidence": "Rolled cards with each variant locked as signature (src/core/roll.ts; script .progress/verify/roll.mjs): the shot-magnet card shows this line. https://splatoonwiki.org/wiki/Ink_Vac: absorbed ink grows the blast, and the user stays open from behind.",
+            "correction": "Answer it together: hit the unit from several sides at once, so that soaking up fire becomes a way to die."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "variants/3/overrides/adds_strengths/0/why",
+            "real": true,
+            "reason": "Says everyone is made to shoot at it. Players cannot be made to (the pattern summary says so), and brace-and-call only cuts their damage to others.",
+            "evidence": "variants/3/summary; the line prints as a strength on brace-and-call cards (.progress/verify/one.mjs draw-fire brace-and-call aircraft).",
+            "correction": "It is hardest to kill at the very moment when shooting anyone else is worth little."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "variants/3/summary",
+            "real": true,
+            "reason": "Aircraft and drones can roll brace-and-call (no classes override), and neither can dig in. 'Dig in' also suggests it cannot move, which no weakness or other line says.",
+            "evidence": "node .progress/verify/one.mjs draw-fire brace-and-call aircraft (and drone): the card reads that an aircraft digs in.",
+            "correction": "On a key, you steel yourself and call enemies out: for a few seconds you take much less damage yourself, and they do less to anyone else."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "variants/6/overrides/countered_by",
+            "real": true,
+            "reason": "Instant hits never fly, so the magnet cannot bend them. Beam and melee are listed for that reason but hitscan is not, although it is the default delivery of small arms, machine guns, shotguns and sniper rifles.",
+            "evidence": "docs/vocabularies.md, Weapon delivery and Weapon families; the file says in build_difficulty/notes/3 that bending works only for shots that travel.",
+            "correction": "Add {\"ref\":\"delivery:hitscan\",\"why\":\"An instant hit is never in flight, so the magnet has nothing to bend.\"}"
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "variants/6/overrides/adds_strengths/0/why",
+            "real": true,
+            "reason": "Says shots meant for the teammates behind never arrive; instant hits do (see the countered_by item).",
+            "evidence": "docs/vocabularies.md, Weapon delivery (hitscan); variants/6/summary speaks only of shots that fly.",
+            "correction": "Shots flying at the teammates behind it never arrive, and it sends them back as one blast."
+          },
+          {
+            "pattern": "jam-sensors",
+            "path": "player_translation/as_target/0",
+            "real": true,
+            "reason": "Printed for all six variants. With self-jammer the victim gets no static (only no lock and no blip), with counter-jamming their own jammer is cancelled, and false-contacts shows blips, not static.",
+            "evidence": "Rolled cards with each variant locked as signature (src/core/roll.ts; script .progress/verify/roll.mjs): every variant shows the static line.",
+            "correction": "Your electronics may be failing you: do not trust your minimap, your missile lock or your own jammer, and use your eyes."
+          },
+          {
+            "pattern": "jam-sensors",
+            "path": "player_translation/teammates/0",
+            "real": true,
+            "reason": "The hook on every card. Self-jammer covers only the unit, so telling its team that the enemy's electronics are down is false; counter-jamming takes down only an enemy jammer.",
+            "evidence": "Rolled cards with each variant locked as signature (src/core/roll.ts; script .progress/verify/roll.mjs): the self-jammer card shows this hook; variants/1/overrides/adds_weaknesses says it covers nobody else.",
+            "correction": "Time your move to it: while it works, the enemy can rely less on their electronics, and that is your opening."
+          },
+          {
+            "pattern": "jam-sensors",
+            "path": "player_translation/teammates/1",
+            "real": true,
+            "reason": "The 'teammates' line on every card. After a self-jammer goes down, no enemy electronics come 'back': the team never had them down.",
+            "evidence": "Rolled cards with each variant locked as signature (src/core/roll.ts; script .progress/verify/roll.mjs): the self-jammer card shows this line.",
+            "correction": "Protect the jammer: when it or its device goes down, what it does to the enemy's electronics stops."
+          },
+          {
+            "pattern": "jam-sensors",
+            "path": "generator/adds_strengths/0/why",
+            "real": true,
+            "reason": "Used by jamming-bubble, which covers the unit and teammates close by, not 'its side'.",
+            "evidence": "variants/0/summary (no adds_strengths override). https://planetside.fandom.com/wiki/Smoke_Screen: only allied vehicles within a short radius are covered.",
+            "correction": "While it jams, it and the teammates close by show on no enemy minimap and cannot be locked onto, so enemies have to aim by eye."
+          },
+          {
+            "pattern": "jam-sensors",
+            "path": "variants/2/overrides/counters/1/why",
+            "real": true,
+            "reason": "Says lock-on weapons only struggle against its field. The variant implies the jammer sensor trait, whose word-list text allows targeting by sight only, and the base counters line says they get no lock.",
+            "evidence": "docs/vocabularies.md, Sensor traits, jammer; generator/counters/0/why. The partial effect is how MechWarrior Online does it, not the word list.",
+            "correction": "While its own field is up, lock-on weapons get no lock on anyone it covers."
+          },
+          {
+            "pattern": "jam-sensors",
+            "path": "related/5",
+            "real": true,
+            "reason": "Says jam-sensors counters mark-target, but the file's own generator says the reverse: countered_by has weapon-trait:mark, a mark that shows the unit despite the jamming. mark-target is the ability form of that trait.",
+            "evidence": "generator/countered_by/1; other files use related 'counters' for 'this one beats that one' (reveal-area counters cloak).",
+            "correction": "Delete {\"id\":\"mark-target\",\"kind\":\"counters\"} (no related kind means countered by)."
+          },
+          {
+            "pattern": "jam-sensors",
+            "path": "registry change: summary",
+            "real": true,
+            "reason": "The proposed summary blocks only 'around you', while its 'why' says the wording covers placed devices. The placed-jammer form jams around the device, not around the player.",
+            "evidence": "variants/3/summary against the proposed registry summary. https://callofduty.fandom.com/wiki/Jammer (Black Ops and Cold War): the device jams where it is set down.",
+            "correction": "On a key, block enemy radar, minimap pings and lock-ons around you or around a device you set down, so enemies must see you to target you, or turn your jammer against an enemy jammer close by."
+          },
+          {
+            "pattern": "jam-sensors",
+            "path": "shooter_analogues/3/note",
+            "real": true,
+            "reason": "Minor. The note says the fake dots never stop; the page only says they almost never do.",
+            "evidence": "https://www.halopedia.org/Radar_jammer, Halo 3 part: fake dots hardly ever halt and move more smoothly and quickly than real players.",
+            "correction": "Replace the last sentence with: A calm player can still pick out the real enemies, because the fakes hardly ever stop and move more smoothly than a person."
+          }
+        ],
+        "checked": [
+          "drain-health examples: Pugna, Death Prophet, Razor, Dark Ranger and Fiddlesticks notes match their pages; confidence high is right for each.",
+          "drain-health analogues: Energy Siphon (both Titanfall pages), Deadlock Abrams (one line in the PC Gamer list, medium is right) and Warframe Pillage match. The other in-game name Siphon Life for Abrams has no cited page; not checked further.",
+          "drain-health vs hw1.covenant.vampire: Stasis with Stasis Drain and Stasis Bomb does what hold-and-drain and burst-when-empty say. The open point on the hard-control list is right: with the entry added in memory, hold-and-drain rolls and prints escape line as_target/1.",
+          "drain-health design: every variant rolls from its tier; excludes weapon:drain follows the Conventions; no existing pattern is the same mechanic (hold-and-drain repeats the held stop of disable-machine, already raised as an open point).",
+          "draw-fire examples and analogues: Mountain Giant, Axe, Legion Commander, SWTOR (wiki and Engadget), Varian, Knight's Vow, Athena (box, patch notes, crowd-control page) and Ink Vac all match their pages.",
+          "draw-fire vs hw2.colony.hunter-captain: the Taunt ability does force nearby enemies onto the unit, and the upgrade softens their hits. Tier t1, conflicts_with cloak (cloak lists it too) and links in counters are right.",
+          "draw-fire: no existing pattern does the same as guard-link; shot-magnet is near retaliate-on-hit reflect-window and heal-from-debuff absorb-shots (a possible pair for same_mechanic, not a fault). Called-duel as_user/0 is only loosely true; left as it is. player_translation/summary (mouse never taken) is strained by tug-their-aim but is not printed on a card.",
+          "jam-sensors examples and analogues: Thunderhead and Radar Jammer (Supreme Commander), Red Alert jammer, Smoke Screen, Battlefield ECM Jammer, Call of Duty Jammer and Scrambler, Titanfall Radar Jammer match their pages, apart from the Halopedia detail above.",
+          "jam-sensors vs mechwarrior.liao.raven: the ECM mode toggle is what counter-jamming describes; implies sensor:jammer with excludes emptied is consistent; boundary to cloak, fire-countermeasures and shroud-area agrees with the Conventions and the registry note.",
+          "jam-sensors countered_by sensor:detector: rests on the Raven unit's sensor note (an active probe gets past ECM), but the detector word-list text does not mention jamming; already an open question in the file, so not counted as a fault.",
+          "Unit links: none proposed. A search of all abilities, weapons and sensor traits in data/units found no further unit for the three patterns.",
+          "node --test tests/pattern-lines.test.mjs: 2 of 2 pass. scripts/validate.mjs: only planned-pattern warnings for these files.",
+          "node scripts/copy-check.mjs . --offline --only <the 28 cited addresses>: 28 of 28 checked from cache, no shared runs.",
+          "Workshop words: the tags of the three exist and have link sentences; drain-health and draw-fire read sensibly; jam-sensors giving hide is loose (it hides from minimap only) but is a judgment call."
+        ],
+        "tool_problems": []
+      },
+      "fix": {
+        "applied": [
+          {
+            "pattern": "drain-health",
+            "path": "player_translation/as_user/0",
+            "how": "As proposed."
+          },
+          {
+            "pattern": "drain-health",
+            "path": "player_translation/as_target/0",
+            "how": "As proposed."
+          },
+          {
+            "pattern": "drain-health",
+            "path": "player_translation/teammates/0",
+            "how": "As proposed."
+          },
+          {
+            "pattern": "drain-health",
+            "path": "player_translation/feedback/0",
+            "how": "As proposed."
+          },
+          {
+            "pattern": "drain-health",
+            "path": "generator/countered_by/2/why",
+            "how": "As proposed. Read again: https://dota2.fandom.com/wiki/Death_Prophet, the Spirit Siphon notes."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "player_translation/as_target/0",
+            "how": "As proposed."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "player_translation/teammates/0",
+            "how": "As proposed."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "player_translation/teammates/1",
+            "how": "As proposed."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "player_translation/feedback/0",
+            "how": "As proposed."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "counterplay/1",
+            "how": "As proposed."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "variants/3/overrides/adds_strengths/0/why",
+            "how": "As proposed."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "variants/3/summary",
+            "how": "As proposed."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "variants/6/overrides/countered_by",
+            "how": "delivery:hitscan added with the proposed reason, before the beam entry."
+          },
+          {
+            "pattern": "draw-fire",
+            "path": "variants/6/overrides/adds_strengths/0/why",
+            "how": "As proposed."
+          },
+          {
+            "pattern": "jam-sensors",
+            "path": "player_translation/as_target/0",
+            "how": "As proposed."
+          },
+          {
+            "pattern": "jam-sensors",
+            "path": "player_translation/teammates/0",
+            "how": "Applied with one change: \"Time your move to the jamming\" in place of \"Time your move to it\", because the line is printed alone on a card and \"it\" had nothing to point to."
+          },
+          {
+            "pattern": "jam-sensors",
+            "path": "player_translation/teammates/1",
+            "how": "Applied with one change: \"when it goes down\" in place of \"when it or its device goes down\". Five of the six variants set no device down, and nothing says that a placed device stops when its owner dies. \"The jammer\" is the unit or the device, so the shorter line is true for all six."
+          },
+          {
+            "pattern": "jam-sensors",
+            "path": "generator/adds_strengths/0/why",
+            "how": "As proposed."
+          },
+          {
+            "pattern": "jam-sensors",
+            "path": "variants/2/overrides/counters/1/why",
+            "how": "As proposed."
+          },
+          {
+            "pattern": "jam-sensors",
+            "path": "related/5",
+            "how": "mark-target / counters deleted."
+          },
+          {
+            "pattern": "jam-sensors",
+            "path": "registry change: summary",
+            "how": "Already in data/pattern-registry.json. The file summary names the placed device and the counter mode, so it agrees and needed no edit. The registry entries of the other two were compared too: name, category and meaning agree."
+          },
+          {
+            "pattern": "jam-sensors",
+            "path": "shooter_analogues/3/note",
+            "how": "As proposed. Read again: https://www.halopedia.org/Radar_jammer, the Halo 3 part."
+          }
+        ],
+        "not_applied": [],
+        "added": [
+          "drain-health related: tether-to-target, channel-ramping-damage and burn-energy, all often-confused-with. The first two already name drain-health in their own files; burn-energy also takes energy from an enemy.",
+          "drain-health open_questions, one line: stealing firepower through a link stands in two patterns, steal-strength here and power-link in tether-to-target, both after Razor's Static Link."
+        ],
+        "points": [
+          "Vampire (hw1.covenant.vampire), fit note at abilities/0/patterns: YES, it can go. burst-when-empty says what the note asks for: an enemy who dies on the drain bursts and hurts everyone close to them, and it was written from the Stasis Bomb upgrade. The upgrade row on https://www.halopedia.org/Covenant_Summit says the same: a target drained to the end blows up with area damage. The hold itself is covered by the unit's other link, disable-machine. The Vampire's second fit note (needle launcher) stays.",
+          "Hunter Captain (hw2.colony.hunter-captain), fit note at abilities/0/patterns: YES, it can go. soften-them-all is the weakening effect it asks for: a wider ring in which enemies hit more softly, with automatic guns turning on the caller. The upgrade entry on https://www.halopedia.org/Hunter_Captain gives the same two effects for Improved Taunt: a larger area and less damage from those caught.",
+          "Hard control, drain-health hold-and-drain: as_target line 1 is unchanged and in its place. It is a real way out: F is the shake-off every unit has, and the crew can bail out. All 40 cards rolled with this variant at T2 and T3 print it.",
+          "For the integrator: tether-to-target power-link and drain-health steal-strength rest on the same source ability. A possible pair for same_mechanic in data/generator/rules.json; not added, the rules file is not mine.",
+          "For the integrator: if a link between marking and jamming is wanted, it belongs in mark-target.json as counters / jam-sensors (a mark shows the jammer in spite of the jamming). Not added, that file belongs to another group."
+        ],
+        "checks": "format-json: the three files are formatted. validate: no error from these files; the one error left is the category of drain-team-funds, which was there at the start (group 1); two warnings from these files, for related patterns still planned (brace, fire-countermeasures). tests/pattern-lines.test.mjs: 2 of 2 pass. copy-check on the 28 cited addresses: exit 0, all from cache, no shared runs. Every variant was rolled as a locked signature (60 tries each): all 22 are offered at the tiers their rules allow, and the new lines print. sync-patterns: no change to these three files. The whole test suite was not run.",
+        "tool_problems": []
+      },
+      "tags_after_reading_the_unit_page": [
+        {
+          "id": "drain-health",
+          "gives": ["mend", "burn"],
+          "wants": ["reach"]
+        },
+        {
+          "id": "draw-fire",
+          "gives": ["crew"],
+          "wants": ["friends"]
+        },
+        {
+          "id": "jam-sensors",
+          "gives": [],
+          "wants": ["friends"]
+        }
+      ]
+    }
+  ]
+}

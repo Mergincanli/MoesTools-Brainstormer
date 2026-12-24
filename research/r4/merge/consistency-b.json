@@ -1,0 +1,1609 @@
+{
+  "batch": "r4",
+  "what": "Merge pass, the consistency check of the 36 units of Halo Wars, Halo Wars 2, Planetary Annihilation and MechWarrior, with four finders (registry and notes, links, conventions, repeated facts) and a skeptic of the other model family for each. Each finder also settled the open points of its subject in fill/merge-todo-b.md, and the skeptic checked those decisions.",
+  "ran": "The night of 23 to 24 December 2026. The findings refer to the units as of commit 1060d03.",
+  "counts": {
+    "findings": 31,
+    "confirmed": 26,
+    "not_confirmed": 5,
+    "also_found": 8,
+    "settled_points": 50,
+    "settled_overturned": 5
+  },
+  "dimensions": [
+    {
+      "dimension": "registry",
+      "checked": [
+        "hw1 notes against 9 units: objects.xml speed, sight, shields and boarding lines for 10 objects (speed_raw matches all 9; the Prophet's 1.2 has an uncertain entry), role lines, flavour and faction, lineage, upgrade-in-field on upgrade abilities, no veterancy, crush or passenger seats, on_death by decision 3C, shield upgrades in armour notes: all pass",
+        "hw2 notes against 9 units: halowars2.com speed and sight rows (all match), cost thresholds, speed sources_disagree (Jerome fails, REGI-05), detector notes, regen-shield entries, hero atypical entries, upgrade-in-field notes (Jerome fails, REGI-04)",
+        "pa notes against 9 units: unit pages for speed, sight, amphibious and hover, death blasts, radar and jamming; wrecks, friendly fire, interceptors, the commander's build list, manual Uber Cannon, pa-titans as introduced_in: all pass",
+        "pa notes against the Steam news feed (capture, Nyx and ally jamming, Icarus, Bluehawk, Locusts, wrecks, Pelican riders): only the Pelican statement fails (REGI-01)",
+        "mechwarrior notes against 9 units: hitscan machine guns, jump jet recharge, heat, ammo and repair bays, Arrow IV range, minimum range, handholds and seats, speed multiples, armour classes, zonal and directional armour, heat resource, respawn and bail-out, non-playable table: all pass; newest-patch lines clash (REGI-06)",
+        "data/games.json entries of the four games and the registry patterns the points touch (RS-03, REGI-02, REGI-03)",
+        "more than twenty statements of fact in the notes checked against the pages they name",
+        "the 16 points RS-01 to RS-16; the fixes for the changed points and findings were tried in a temporary copy, where the validator passed"
+      ],
+      "items": [
+        {
+          "finding": {
+            "id": "REGI-01",
+            "severity": "major",
+            "units": [],
+            "path": "research/registry-notes/games-r4.md, pa, Game-wide mechanics, Transports",
+            "summary": "The note on Pelican riders is out of date: it lets only a Dox act from inside, and two later patches add the Stinger and the Stitch.",
+            "evidence": "The note (line 398) says no rider but a Dox can fire. The Steam news feed for app 386070 (https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=386070&count=40&maxlength=0&format=json): the post of 15 November 2026, Balance Changes, Air, Pelican, lets a carried Stinger shoot as well and has a Pelican loaded with Dox or Stingers take attack orders like a gunship; the post of 17 December 2026, Pelican entry, lets a carried Stitch go on repairing and capturing. No batch unit is a Pelican, Dox, Stinger or Stitch.",
+            "fix": "Replace the bullet's first two sentences with: 'A Dox riding in a Pelican can fire from it (July 2026), and since 15 November 2026 so can a Stinger (those posts and the transporter block). Since 17 December 2026 a Stitch aboard can also repair and capture. No other rider is named. Code the Pelican's seat as passenger-firing, linking passenger-sets-weapon, and say in crew.notes which riders can act from it.' Keep the sentence on the Astraeus."
+          },
+          "verdict": {
+            "id": "REGI-01",
+            "real": true,
+            "reason": "The note is out of date in the words 'no other rider can' and 'only a Dox fires'. No batch unit is touched, so this is a repair of the notes for later batches.",
+            "evidence": "Read the Steam feed for app 386070 (https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=386070&count=40&maxlength=0&format=json). Post of 26 July 2026: Dox shoot from inside. Post of 15 November 2026, Pelican lines: Stingers do so too, and a Pelican with either aboard takes attack orders like a gunship. Post of 17 December 2026, Pelican line: a Stitch aboard can mend and capture. Line 398 of research/registry-notes/games-r4.md still names the Dox alone.",
+            "fix": "As proposed: replace the first two sentences of the Transports bullet on line 398 and keep the sentence on the Astraeus. Searched the rest of the file and data/units/pa.json: nothing else repeats the claim, so nothing else changes."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "REGI-02",
+            "severity": "minor",
+            "units": ["hw1.prophet-of-regret.prophet-of-regret", "hw1.brute-chieftain.brute-chieftain"],
+            "path": "roles/secondary",
+            "summary": "The Prophet's steered beam was never weighed for area denial, while the Brute Chieftain's steered vortex gives that role. This hangs on CS-08 of the conventions check.",
+            "evidence": "Chieftain: ['disabler','area-denial'], area denial from Vortex (a moving, paid field). Prophet: ['anti-armour','assault']; abilities/0 now links steer-orbital-beam (category area), so area denial's requires is met, and as a button every copy has it ranks at roles.secondary step 2, ahead of anti-armour (step 3). The pattern was added after the unit was coded and the uncertain roles/secondary note does not mention the role.",
+            "fix": "If CS-08 lets a moving field count: roles/secondary ['anti-armour','assault'] -> ['area-denial','anti-armour'], and replace the uncertain roles/secondary note with: 'Area denial rests on roles.secondary step 2: the Cleansing button, which every copy has, burns ground the player steers it over; the beam moves and lasts only while paid for, so this is a weak form of the role. Anti-armour rests on step 3 alone: the damage table gives his plasma cannons a small bonus against the medium vehicle category, and their energy damage meets the requires, though they do less than half damage to heavy vehicles such as the Scorpion. Assault also qualifies at step 4 and is cut by the two-role limit.' If CS-08 asks for something that stays put, leave the Prophet as it is."
+          },
+          "verdict": {
+            "id": "REGI-02",
+            "real": false,
+            "reason": "The Prophet stays as he is. The roles tie-break between area denial and siege asks for something that stays on the ground (mines, a lingering zone, turrets, fortifications). His beam leaves nothing behind: it burns only where it is at that moment, creeps on as the player steers it, and what can move walks out of it. Meeting the requires is not enough, because a candidate's description must fit too. The batch before read it the same way: the Nakovalnya's Bombardment button links an area pattern and area denial was left out by this tie-break. The finding itself makes the change hang on CS-08, which had no result yet.",
+            "evidence": "docs/vocabularies.md line 144 (the tie-break); docs/fields.md, roles.secondary (requires met and description fits); hw1.prophet-of-regret.prophet-of-regret abilities/0 summary; iron-harvest.rusviet.nakovalnya uncertain roles/secondary. Printed both leaders' roles: Chieftain ['disabler','area-denial'], Prophet ['anti-armour','assault'].",
+            "fix": "None for the Prophet. The mismatch the finder saw lies on the other side: by the same reading the Brute Chieftain's moving Vortex would lose area-denial. That is CS-08's question; decide it there. Only if CS-08 rules that a moving field counts does the finder's fix for the Prophet apply as written."
+          },
+          "status": "not confirmed"
+        },
+        {
+          "finding": {
+            "id": "REGI-03",
+            "severity": "minor",
+            "units": ["pa.shared.commander"],
+            "path": "abilities/7/patterns",
+            "summary": "Capture spends the side's energy for as long as it runs but does not link drain-team-funds, which the three hw1 leaders with such powers do.",
+            "evidence": "abilities/7 patterns ['mind-control','capture-structure']; its summary says it uses up energy faster than the commander makes it, has no gauge or wait, and runs while the beam is held. The pattern is for a power that spends shared money for every second it is on; it is linked by the Arbiter, the Brute Chieftain and the Prophet of Regret. The pattern was made after the pa jobs ran.",
+            "fix": "pa.shared.commander: abilities/7/patterns ['mind-control','capture-structure'] -> ['mind-control','capture-structure','drain-team-funds']."
+          },
+          "verdict": {
+            "id": "REGI-03",
+            "real": false,
+            "reason": "No link is missing. The pattern is for a power the player chooses to keep on while it eats the side's money, where enemies can wait for the money to run out. Capture is a job with an end: a bar on the target fills and the beam stops, and the enemy's answer is to break the beam or shoot the commander. In this game every build beam also spends the side's stock by the second; the commander's own build abilities do so and are not linked, so linking Capture alone would make the unit disagree with itself. The game's notes say how to record such a cost: in the summary, where it already stands.",
+            "evidence": "research/registry-notes/games-r4.md, pa section: the streaming-economy bullet (no pattern, leave it off) and the bullet on costs paid from the side's stock (say it in the summary). pa.shared.commander: abilities/7/summary names the energy drain; abilities/1 to abilities/4 build with the same kind of drain and have no drain-team-funds. research/r4/merge/README-b.md lists the pattern for the three hw1 leaders only.",
+            "fix": ""
+          },
+          "status": "not confirmed"
+        },
+        {
+          "finding": {
+            "id": "REGI-04",
+            "severity": "minor",
+            "units": ["hw2.cutter.jerome-092"],
+            "path": "abilities/1/patterns, abilities/2/patterns",
+            "summary": "Two abilities link upgrade-in-field on a page that is neither cited nor named for them.",
+            "evidence": "abilities/1 and abilities/2 link upgrade-in-field. The proof is the Season 4 page, which is not among the five sources, and only armament/1/patterns has an uncertain note about it.",
+            "fix": "Add uncertain entries at abilities/1/patterns and at abilities/2/patterns, each with the note: 'That the bought upgrade reaches a hero already in the field rests on fixes listed on the Season 4 page (https://www.halopedia.org/Season_4_(Halo_Wars_2), read, not cited).'"
+          },
+          "verdict": {
+            "id": "REGI-04",
+            "real": true,
+            "reason": "The sources[] rule wants a code that rests on an uncited page to say so at its own path. Only armament/1/patterns does. The proposed note says 'fixes', but the page has one fix about this hero, so the wording is corrected.",
+            "evidence": "Printed hw2.cutter.jerome-092: upgrade-in-field at armament/1, abilities/1 and abilities/2; five sources, none of them the Season 4 page. https://www.halopedia.org/Season_4_(Halo_Wars_2), general fix list: Cutter's Jerome used to jam in a vehicle when his upgrade landed there. He can only sit in a vehicle once he is on the field, so the upgrade reached him there.",
+            "fix": "hw2.cutter.jerome-092: add two uncertain entries, at abilities/1/patterns and at abilities/2/patterns, each with the note: 'That the bought upgrade reaches a hero already in the field rests on one fix listed on the Season 4 page (https://www.halopedia.org/Season_4_(Halo_Wars_2), read, not cited), about his being upgraded while he rides a vehicle.' The entry at armament/1/patterns stays."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "REGI-05",
+            "severity": "minor",
+            "units": ["hw2.cutter.jerome-092"],
+            "path": "uncertain mobility/speed",
+            "summary": "A word-against-figure clash on speed is not marked as sources disagreeing, against the hw2 speed note.",
+            "evidence": "The entry says the in-game codex calls Spartans quick while the halowars2.com figure gives medium, with no sources_disagree. The hw2 speed note asks for the mark, and the Scarab, Skitterer, Shroud and Methane Wagon carry it.",
+            "fix": "Add sources_disagree: true to the uncertain entry at mobility/speed. Confidence then follows whatever the merge pass decides for CS-01."
+          },
+          "verdict": {
+            "id": "REGI-05",
+            "real": true,
+            "reason": "The hw2 speed note asks for the mark when the game's word and the figure point to different bands, and this entry describes exactly that.",
+            "evidence": "https://www.halopedia.org/Phoenix_Logs, Jerome's entry, gives Spartans the graded speed word of the hw2 note; HaloWars2.com's figure of 1.36 gives medium. Printed the uncertain mobility/speed entries of the nine hw2 units: Scarab, Skitterer, Shroud and Methane Wagon carry sources_disagree for the same kind of clash, Jerome-092 does not. Kinsano's Cyclops needs no mark: its log uses no graded word.",
+            "fix": "hw2.cutter.jerome-092: add \"sources_disagree\": true to the uncertain entry at mobility/speed; its note stays. The unit's confidence ('high') follows what the merge pass decides under CS-01; the August 2017 official notes back the figure (https://www.halopedia.org/Season_6_(Halo_Wars_2)), which the note already says."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "REGI-06",
+            "severity": "minor",
+            "units": [],
+            "path": "research/registry-notes/games-r4.md, mechwarrior, Official role lines, Patch notes and news posts",
+            "summary": "Two notes give different newest MechWarrior Online patches.",
+            "evidence": "Line 214 names 3116 (20 October 2026) as the newest; line 651 names 3127 (posted 20 November 2026, live 1 December 2026), as data/games.json does. https://mwomercs.com/game/patch-notes/3127 shows the posting date of 20 November 2026.",
+            "fix": "In the role-lines bullet replace 'https://mwomercs.com/game/patch-notes/3116 (20 October 2026)' with 'https://mwomercs.com/game/patch-notes/3127 (live on 1 December 2026)'."
+          },
+          "verdict": {
+            "id": "REGI-06",
+            "real": true,
+            "reason": "The two bullets contradict each other on the newest patch, and 3127 is the newer one.",
+            "evidence": "research/registry-notes/games-r4.md line 214 names 3116, line 651 names 3127; data/games.json gives 1 December 2026 for MechWarrior Online. The patch list on https://mwomercs.com/game/patch-notes/3127 puts the November-December post above the one of 20 October 2026.",
+            "fix": "As proposed, on line 214: 'https://mwomercs.com/game/patch-notes/3116 (20 October 2026)' becomes 'https://mwomercs.com/game/patch-notes/3127 (live on 1 December 2026)'. Lines 428, 650 and 655 name 3116 for other reasons and stay."
+          },
+          "status": "confirmed"
+        }
+      ],
+      "settled": [
+        {
+          "point": {
+            "point": "RS-01",
+            "decision": "change",
+            "rule": "armament[].slot; games-r4.md, Settled while Terran was coded: a weapon that only a mode gives to an unarmed base form is alternate and the unit has no primary. roles.secondary step 2 counts the alternate weapon a button switches to.",
+            "evidence": "Halo Wars manual (https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf, PDF page 16, Elephant entry): the deploy mode is what switches the turrets on and lets troops be trained. The stock tactics file has accuracy figures for moving fire, but no page read shows the guns firing on the move, so mode stays deployed. Of the units with no primary and a mode weapon, only the Elephant uses slot secondary (widow-mine, lurker and nakovalnya use alternate).",
+            "fix": "hw1.cutter.elephant: armament/0/slot 'secondary' -> 'alternate'; add armament/0/condition 'Only while deployed; on the move the Elephant has no weapon.'; roles/secondary ['engineer','anti-infantry'] -> ['anti-infantry','anti-air'] (both rank at step 2 with the deploy button, for small arms and for the bonus against aircraft, and stand ahead of engineer in the roles list). Replace the note of uncertain armament/0/slot with: 'No weapon works in the base form, so there is no primary. The turrets are a weapon that the deploy mode brings to an unarmed form, entered as alternate with its condition.' Add uncertain at roles/secondary: 'Anti-infantry and anti-air come from the machine guns at roles.secondary step 2, as the weapon the deploy mode brings: small arms, and a bonus against aircraft in the damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml, read, not cited). Engineer also qualifies, through the barracks the Elephant becomes, and is cut by the two-role limit.' flavour_affinity and matchups stay."
+          },
+          "verdict": {
+            "id": "RS-01",
+            "real": true,
+            "reason": "The change is right. No page shows the turrets firing on the move, and StarCraft II settled that a weapon only a mode gives to an unarmed form is alternate, with no primary. At roles.secondary step 2 the deploy button then brings a small-arms weapon with bonuses against foot soldiers and aircraft; both roles stand ahead of engineer in the list. Anti-armour is out, as kinetic machine guns fail its requires. The proposed roles note leaves out the bonus against foot soldiers, so it is corrected.",
+            "evidence": "Manual (https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf, PDF page 16, Elephant): deploying switches the turrets on and opens training. https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml, AASmallArms row: 1.6 against Light, 1.8 against MediumAir, 1.2 against Medium, 0.4 against Heavy and Building. The unit's tactics file has accuracy values for a moving shooter, but so has every weapon there, so they prove nothing. sc2.terran.widow-mine and sc2.zerg.lurker use the same slot. Tried in a throwaway copy: scripts/validate.mjs ends OK.",
+            "fix": "hw1.cutter.elephant: armament/0/slot 'secondary' -> 'alternate'; add armament/0/condition 'Only while deployed; on the move the Elephant has no weapon.'; roles/secondary ['engineer','anti-infantry'] -> ['anti-infantry','anti-air']. Uncertain armament/0/slot, new note: 'No weapon works in the base form, so there is no primary. The turrets are a weapon that the deploy mode brings to an unarmed form, entered as alternate with its condition.' New uncertain roles/secondary: 'Anti-infantry and anti-air come from the machine guns at roles.secondary step 2, as the weapon the deploy mode brings: small arms with a bonus against light foot soldiers, and a larger bonus against aircraft in the damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml, read, not cited). Engineer also qualifies, through the barracks the Elephant becomes, and is cut by the two-role limit.' The uncertain armament/0/mode note, the fit_notes, flavour_affinity and the matchups stay."
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "RS-02",
+            "decision": "keep",
+            "rule": "roles.primary steps 2, 4 and 5; Conventions: the main weapon is the one primary entry.",
+            "evidence": "Step 2 is not met: the Elephant is not unarmed, its turrets pick targets themselves and there is no gunner seat. With the guns as alternate there is no primary, so step 4 has no main weapon, and step 5 gives assault (heavy and slow). The fit_note already says engineer is wanted. For the merge pass: sc2.protoss.oracle took its only alternate weapon as main weapon for step 4; if that habit were made general, step 4 would make the Elephant anti-air, so it should not be applied here without a decision on the Conventions line.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "RS-02",
+            "real": true,
+            "reason": "Keep assault. The main weapon is the one primary entry, and the Elephant has none, so step 4 has nothing to rank. Step 2 (not a fighter) is not met, since armed turrets that aim themselves are not gunner seats. Step 5 gives assault. One thing for the merge pass to know: the Oracle and Widow Mine records of an earlier batch took their only, alternate weapon as the main weapon. If that habit were made general, step 4 would give the Elephant anti-air, its largest bonus. The rule as written does not say so, so nothing changes here.",
+            "evidence": "docs/fields.md, Conventions, Main weapon (line 15), and roles.primary steps 1 to 6; sc2.protoss.oracle uncertain roles/primary; the unit's armament and mobility printed.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "RS-03",
+            "decision": "keep",
+            "rule": "Registry summaries: produce-unit-in-field brings a full, lasting unit into play away from any factory; host-spawn-point lets teammates respawn at or inside you.",
+            "evidence": "data/games.json, hw1 teaches_patterns reads hijack-vehicle, join-ally-crew, deploy-siege-mode, produce-unit-in-field, disable-machine. host-spawn-point is not listed, so the open point is already out of date. The Elephant's ability trains troops, which is produce-unit-in-field.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "RS-03",
+            "real": true,
+            "reason": "Keep produce-unit-in-field without host-spawn-point. The Elephant builds and pays for new infantry; it is not a place where dead players come back.",
+            "evidence": "data/games.json, hw1 teaches_patterns: hijack-vehicle, join-ally-crew, deploy-siege-mode, produce-unit-in-field, disable-machine; host-spawn-point is not there. The pattern file of produce-unit-in-field already lists hw1.cutter.elephant.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "RS-04",
+            "decision": "keep",
+            "rule": "roles.primary step 4: the main weapon's largest bonus, from the damage data.",
+            "evidence": "The tactics file cov_air_banshee_01 gives the plasma cannons the AASmallArms category; in weapontypes.xml it does best against medium air (1.8), ahead of light infantry (1.6) and medium vehicles (1.2). The official texts are the manual's unit-type triangle (PDF page 7: aircraft as a class beat vehicles) and the official site's entry kept at https://www.halopedia.org/Archive:Halowars.com/Covenant (strong against targets on the ground and in the air, no single kind). Neither names the main gun, and step 4 takes the largest bonus.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "RS-04",
+            "real": true,
+            "reason": "Keep anti-air for the Banshee. Step 4 takes the largest bonus of the main weapon, and that is the plasma cannons' bonus against aircraft. The fuel rod's bonus against vehicles belongs to the second weapon. The manual's triangle is about whole classes and gives no size, so it does not outrank the table.",
+            "evidence": "cov_air_banshee_01 tactics file: the plasma cannon is AASmallArms; https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml gives that row 1.8 against MediumAir, 1.6 against Light, 1.2 against Medium. Manual (https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf, PDF page 7, unit types). https://www.halopedia.org/Archive:Halowars.com/Covenant names both guns together, for ground and air alike.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "RS-05",
+            "decision": "keep",
+            "rule": "Weapon family goes by what the weapon fires and how it behaves; a rule with no clear answer leaves the coded value.",
+            "evidence": "No page read calls the needles missiles or rockets. They seek, which the homing trait records. The uncertain entry and fit_note already give guided missiles as the other reading.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "RS-05",
+            "real": true,
+            "reason": "Keep the needle gun out of guided missiles. The pages call the shots needles that home and burst; none calls them missiles or rockets, and the family is described by missiles. The homing trait and the fit_note already record what is missing.",
+            "evidence": "https://www.halopedia.org/Needle_cannon and Halo Nation's Heavy Needler page; docs/vocabularies.md, guided-missiles row; the unit's traits and fit_notes printed.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "RS-06",
+            "decision": "keep",
+            "rule": "can_target: a kind stays listed when the weapon is only weak against it.",
+            "evidence": "https://www.halopedia.org/Karo%27etba-pattern_Ghost grades it as poor against aircraft, not as unable. The game data gives the Ghost (cov_veh_ghost_01) a figure against medium air and a target priority that takes in aircraft.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "RS-06",
+            "real": true,
+            "reason": "Keep aircraft in the Ghost's target list. The page grades it as weak against them, which still means it can hit them.",
+            "evidence": "https://www.halopedia.org/Karo'etba-pattern_Ghost, Halo Wars part: poor against most armour, turrets and aircraft. cov_veh_ghost_01 tactics file: the cannon is AASmallArms and has a target priority for aircraft.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "RS-07",
+            "decision": "keep",
+            "rule": "Abilities have no can_target; a disagreement is recorded in uncertain and the rule gives no winner.",
+            "evidence": "https://halo.fandom.com/wiki/HRUNTING_Mark_III_(B)_Exoskeleton, combat text, lets thrown wreckage strike aircraft. https://www.halopedia.org/HRUNTING_Mark_III_(B)_Cyclops, Halo Wars gameplay part, gives it close combat only and no way to reach the air. uncertain abilities/0 records the clash and aircraft stay in countered_by.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "RS-07",
+            "real": true,
+            "reason": "Keep. The two wikis disagree on whether the Cyclops can reach aircraft, and the throw is an ability, which has no can_target field. The uncertain entry marked sources_disagree is the right place.",
+            "evidence": "Halo Nation's Exoskeleton page: thrown wreckage can hit air units. Halopedia's Cyclops page: close fighting only, no attack on aircraft. The unit's uncertain entry printed.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "RS-08",
+            "decision": "change",
+            "rule": "hw2 registry note: ability and weapon text on halowars2.com counts as any fan site's; damage bonuses count only from patch notes. disabler requires the slow trait; roles.secondary step 3 ranks a primary weapon ahead of step 5.",
+            "evidence": "https://halowars2.com/hunter-captain.html, part on the base kit and built-in abilities: the stock beam also slows its target for about a second (to 70% speed) and the overcharge turns this into an area slow. Halopedia's unit page and the Phoenix Log are silent, and nothing contradicts it. The site's small damage edge against vehicles does not count, so anti-armour stays out and assault stays primary.",
+            "fix": "hw2.colony.hunter-captain: armament/0/traits ['heal-on-hit','anti-air'] -> ['slow','heal-on-hit','anti-air']; armament/1/traits ['heal-on-hit','splash','anti-air'] -> ['slow','heal-on-hit','splash','anti-air']; roles/secondary ['anti-infantry'] -> ['disabler','anti-infantry']. armament/0/summary: add 'Each hit also slows the target for a moment.' armament/1/summary: add 'Its slow covers the area.' Add armament/0/traits, armament/1/traits and roles/secondary to the supports of the halowars2.com source. Add uncertain at armament/0/traits: 'The slow rests on the weapon text of one fan site (https://halowars2.com/hunter-captain.html); Halopedia's pages do not mention it. Disabler rests on this slow at roles.secondary step 3.' flavour_affinity stays."
+          },
+          "verdict": {
+            "id": "RS-08",
+            "real": true,
+            "reason": "The change is right: the stock beam slows what it hits, so slow belongs on both beams, and a slow meets the disabler's requires at step 3, ahead of anti-infantry at step 5. Two parts of the fix were incomplete: the standing roles/secondary note must cover both roles, and the source's own note must name the slow. The hit against vehicles is slightly harder in the figures, but the hw2 notes count such a bonus only from patch notes, so anti-armour stays out.",
+            "evidence": "https://halowars2.com/hunter-captain.html, stock kit: the beam slows its target to 70% speed for a second; overcharge entry: the slow covers an area. Halopedia's unit page and https://www.halopedia.org/Phoenix_Logs say nothing of it and do not contradict it. Tried in a throwaway copy: scripts/validate.mjs ends OK; armament/1 then holds four traits, the most allowed.",
+            "fix": "hw2.colony.hunter-captain: armament/0/traits ['heal-on-hit','anti-air'] -> ['slow','heal-on-hit','anti-air']; armament/1/traits ['heal-on-hit','splash','anti-air'] -> ['slow','heal-on-hit','splash','anti-air']; roles/secondary ['anti-infantry'] -> ['disabler','anti-infantry']. armament/0/summary: add 'Each hit also slows the target for a moment.' armament/1/summary: add 'Its slow covers the area too.' Replace the note of uncertain roles/secondary with: 'Disabler rests on the beam's slow at roles.secondary step 3, and the slow on the weapon text of HaloWars2.com alone. Anti-infantry rests only on the area attack that the bought overcharge adds, taken as splash (roles.secondary step 5).' Add uncertain at armament/0/traits and at armament/1/traits: 'The slow rests on the weapon text of one fan site (https://halowars2.com/hunter-captain.html); Halopedia's pages do not mention it.' halowars2.com source: add armament/0/traits, armament/1/traits and roles/secondary to supports, and replace its note with: 'A fan site that shows figures taken from the game's files, used here for speed, sight, reach, the beam's slow and Taunt's wait. Its author says they are not confirmed in play.' flavour_affinity stays."
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "RS-09",
+            "decision": "keep",
+            "rule": "A weapon entry needs a family; a rule that gives none leaves the coded value.",
+            "evidence": "https://halowars2.com/methane-wagon.html, figures box, shows a small damage rate (30) and a range (55) with no weapon name or kind. https://www.halopedia.org/Methane_Wagon grades it poor against everything, and its mention of methane shells is about the delivery ability. No family can be coded; the uncertain entry records the figure.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "RS-09",
+            "real": true,
+            "reason": "Keep. No page names the Methane Wagon's gun or its kind, so no family can be coded better than now, and the uncertain entry says so.",
+            "evidence": "https://halowars2.com/methane-wagon.html: damage and a range of 55, no weapon name. Halopedia's page grades it as poor against everything and names no gun.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "RS-10",
+            "decision": "keep",
+            "rule": "roles.primary step 1 skips a role whose requires the stock unit fails; step 5.",
+            "evidence": "scout needs one of fast speed, stealth, a mark, long sight or a sensor. The Skitterer has medium speed (1.45), medium sight (60) and none of the rest. Step 5 gives assault at medium speed; the fit_note records the game's scout type.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "RS-10",
+            "real": true,
+            "reason": "Keep assault for the Skitterer and leave scout out. It is not fast, sees no further than the reference unit and has no stealth or detector part, so scout's requires fail; its type line names scout, and step 1 skips a role whose requires fail. The fit_note records it.",
+            "evidence": "halowars2.com figures as recorded: speed 1.45 (medium), sight 60 against the reference's 65 (medium). docs/vocabularies.md, scout row. The unit's roles, sensors and fit_notes printed.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "RS-11",
+            "decision": "keep",
+            "rule": "hw2 registry note: a reach row on halowars2.com counts only when it is tied to a weapon; patch notes are official.",
+            "evidence": "The range row of 70 on https://halowars2.com/scarab.html is tied to no weapon. https://halowars2.com/infused-scarab.html has the same row, while its own text puts the beam at 6 to 60, which is medium; the laser default is medium too. The stomp stands: https://www.halopedia.org/Season_10_(Halo_Wars_2) (2 April 2018) names the Scarab's stomp next to the rams when it gives their shared damage type, and the registry note does the same.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "RS-11",
+            "real": true,
+            "reason": "Keep. The beam's reach is in the ability text, the row with 70 is tied to no weapon, and either way the band stays medium. The stomp is a real Scarab weapon by the official notes.",
+            "evidence": "HaloWars2.com's infused Scarab page: the beam reaches 6 to 60, and 60 against the reference's 40 is medium. https://www.halopedia.org/Season_10_(Halo_Wars_2), Global part: the Scarab's stomp is listed with the ramming units under one damage type.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "RS-12",
+            "decision": "keep",
+            "rule": "hw2 registry note: link upgrade-in-field only where a cited or read page shows the upgrade reaching a unit already out; otherwise say so in uncertain.",
+            "evidence": "Jerome-092 is shown: https://www.halopedia.org/Season_4_(Halo_Wars_2) lists fixes for an upgrade that lands while the hero rides a vehicle and for one that finishes mid-fight. Nothing of the kind was found for the Cyclops's Flamewall, the Hunter Captain's Taunt and overcharge, the Colossus stomp or the Jackrabbit's support drone; each is unlinked and has its uncertain note.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "RS-12",
+            "real": true,
+            "reason": "Keep all the links as they are, but the finder's evidence is half wrong. Season 4 has one fix about Jerome-092, the one about being upgraded in a vehicle, and that is enough for his links. The upgrade that lands in the middle of a fight belongs to Commander Jerome, another leader's hero. The other hw2 units have no such page and rightly carry only a note.",
+            "evidence": "https://www.halopedia.org/Season_4_(Halo_Wars_2), general fix list: one line on Cutter's Jerome and vehicles. Later on the page, under Commander Jerome's Mantis, a worked example about the summon's wait has the Mantis upgrade finish while he is fighting. Searched the season pages 0 to 15 for Kinsano's Cyclops, the Hunter Captain, the Colossus's stomp and the Jackrabbit's drone: nothing on units already out.",
+            "fix": "No change to the links. See also_found for the Hunter Captain's note, which has the same mix-up."
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "RS-13",
+            "decision": "change",
+            "rule": "can_target step 2; games-r4.md, Which title decides: MechWarrior 5: Clans decides play where its pages cover the 'Mech, else MechWarrior Online; kinds of target come from all counted titles.",
+            "evidence": "The Dire Wolf is playable in MechWarrior 5: Clans (https://www.sarna.net/wiki/MechWarrior_5:_Clans/BattleMechs). Its manual (https://mw5clans.com/downloads/Mechwarrior5-CLANS-game-manual.pdf, page 7, HUD, item 12) shows the lock mark for a lock weapon, with LRMs as its example, on whatever enemy unit is targeted. That game's enemies include tanks, VTOLs and battle armour (https://www.sarna.net/wiki/MechWarrior_5:_Clans/Vehicles). The Catapult and Atlas keep ground-vehicle and naval: MechWarrior Online decides for them, its targets are 'Mechs, and no page read shows LRMs fired without a lock.",
+            "fix": "mechwarrior.clan.dire-wolf: armament/2/can_target ['ground-vehicle','naval'] -> ['infantry','ground-vehicle','low-air','naval']. Replace the note of uncertain armament/2/can_target with: 'A lock-on weapon lists what it locks onto. MechWarrior 5: Clans decides how this design plays, and its manual (https://mw5clans.com/downloads/Mechwarrior5-CLANS-game-manual.pdf, page 7, HUD, item 12, read, not cited) ties the lock mark to any targeted enemy, naming the LRM as a lock weapon. That game has tanks, VTOLs and battle armour (https://www.sarna.net/wiki/MechWarrior_5:_Clans/Vehicles, read, not cited), so low air and infantry are listed, though no page read spells out each kind. Naval follows from the tabletop's ships.' Roles and matchups stay."
+          },
+          "verdict": {
+            "id": "RS-13",
+            "real": true,
+            "reason": "The change is right for the Dire Wolf only. MechWarrior 5: Clans decides how this design plays; its manual ties the lock to any enemy unit the player targets and names LRMs as the example, and that game has tanks, VTOLs and battle armour. The Catapult and the Atlas follow MechWarrior Online, whose targets are 'Mechs, and no page read shows LRMs fired without a lock there. The new note also puts right the page number (7, not 6).",
+            "evidence": "Clans manual (https://mw5clans.com/downloads/Mechwarrior5-CLANS-game-manual.pdf, PDF page 7, HUD, item 12), read with pdftotext. https://www.sarna.net/wiki/MechWarrior_5:_Clans/Vehicles: tanks, VTOLs, Elementals. MechWarrior Online Wiki pages Weapons, LRM racks of 10, 15 and 20 tubes, C-LRM_10 and Missiles: no fire without a lock described. Tried in a throwaway copy: scripts/validate.mjs ends OK.",
+            "fix": "mechwarrior.clan.dire-wolf: armament/2/can_target ['ground-vehicle','naval'] -> ['infantry','ground-vehicle','low-air','naval']. Replace the note of uncertain armament/2/can_target with: 'A lock-on weapon lists what it locks onto. MechWarrior 5: Clans decides how this design plays, and its manual (https://mw5clans.com/downloads/Mechwarrior5-CLANS-game-manual.pdf, page 7, HUD, item 12, read, not cited) ties the lock mark to any targeted enemy, naming the LRM as a lock weapon. That game has tanks, VTOLs and battle armour (https://www.sarna.net/wiki/MechWarrior_5:_Clans/Vehicles, read, not cited), so low air and infantry are listed, though no page read spells out each kind. Naval follows from the tabletop's ships.' Roles and matchups stay; the Catapult and the Atlas stay."
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "RS-14",
+            "decision": "keep",
+            "rule": "The min-range trait marks a dead zone in which the weapon does nothing.",
+            "evidence": "https://mwo.fandom.com/wiki/Weapons, LRM rows: Inner Sphere racks do no damage inside 180 m, while Clan racks only lose strength the closer the target is. https://www.sarna.net/wiki/LRM_10 gives the Clan rack no minimum range and the Inner Sphere one 6 hexes. The February 2026 notes speak of a minimum for MechWarrior 5: Clans LRMs without saying what happens inside it.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "RS-14",
+            "real": true,
+            "reason": "Keep min-range off the Clan racks and on the Inner Sphere ones. Only the Inner Sphere racks have a zone in which they do nothing; the Clan racks just get weaker close in.",
+            "evidence": "https://mwo.fandom.com/wiki/Weapons, LRM rows, and the C-LRM_10 page: no damage under 180 m for Inner Sphere racks, falling damage for Clan ones. https://www.sarna.net/wiki/LRM_10: minimum range 6 for the Inner Sphere, none for the Clans. The Clans notes of February 2026 give a 180 m minimum without saying what happens inside it.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "RS-15",
+            "decision": "change",
+            "rule": "games-r4.md, Design quirks: a MechWarrior Online per-variant quirk that adds a mechanic is recorded as a passive.",
+            "evidence": "https://mwomercs.com/game/patch-notes/2560, 'Mech quirks, Raven RVN-3L: gives it a built-in 100 m seismic sensor; https://mwomercs.com/game/patch-notes/2712 widens it to 200 m; no later patch read takes it away. https://mwo.fandom.com/wiki/Seismic_Sensor: enemy 'Mechs that move show on the minimap. This is a new mechanic, not a number change. The unit has it only in sensors.notes.",
+            "fix": "mechwarrior.liao.raven: add abilities/1 {name: 'Seismic sensor', kind: 'passive', source: 'innate', summary: 'Enemy \\'Mechs on the move nearby show up on the pilot\\'s own minimap.', patterns: []}. Add fit_notes {path: 'abilities/1/patterns', used: 'no pattern', wanted: 'a pattern for sensing moving enemies nearby', note: 'The registry has no pattern for a short-range sense of movement.'}. In the uncertain sensors/notes note replace the last sentence with: 'Because the quirk adds a mechanic, the registry note on design quirks makes it a passive ability, although the tabletop design has no such sensor.' Add uncertain at abilities/1: 'Rests on the patches of 19 October 2021 and 24 January 2023 and the wiki page named under sensors/notes, all read and not cited because the source list is full.' sensors/traits stays."
+          },
+          "verdict": {
+            "id": "RS-15",
+            "real": true,
+            "reason": "The change is right. The quirk gives this one variant a new mechanic, and the notes on design quirks record that as a passive. The radar trait does not fit, because it shows only moving 'Mechs, close by, on the pilot's own map. No other coded variant has such a quirk in the patch notes read.",
+            "evidence": "https://mwomercs.com/game/patch-notes/2560: the RVN-3L gets a built-in seismic sensor of 100 m; https://mwomercs.com/game/patch-notes/2712 widens it to 200 m. Later notes on the Raven (2747, 2894, 2914, 3058) do not take it away. https://mwo.fandom.com/wiki/Seismic_Sensor: moving enemy 'Mechs appear as dots on the small map. Searched the saved patch notes for the variants of the other mechwarrior units: no hit. Tried in a throwaway copy: scripts/validate.mjs ends OK.",
+            "fix": "As proposed. mechwarrior.liao.raven: add abilities/1 {\"name\": \"Seismic sensor\", \"kind\": \"passive\", \"source\": \"innate\", \"summary\": \"Enemy 'Mechs on the move nearby show up on the pilot's own minimap.\", \"patterns\": []}. Add to fit_notes {\"path\": \"abilities/1/patterns\", \"used\": \"no pattern\", \"wanted\": \"a pattern for sensing moving enemies nearby\", \"note\": \"The registry has no pattern for a short-range sense of movement.\"}. In the note of uncertain sensors/notes replace the last sentence ('It stays in notes because the tabletop design, which decides what a 'Mech carries, has none.') with: 'Because the quirk adds a mechanic, the registry note on design quirks makes it a passive ability, although the tabletop design has no such sensor.' Add uncertain at abilities/1: 'Rests on the patches of 19 October 2021 and 24 January 2023 and the wiki page named under sensors/notes, all read and not cited because the source list is full.' sensors/traits and roles stay."
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "RS-16",
+            "decision": "keep",
+            "rule": "Family follows what the weapon fires over what it is called (vocabularies, machine gun, autocannon, cannon).",
+            "evidence": "PA Lobby unit data: the commander's main gun fires base_commander_ammo_bullet, which builds on base_commander_ammo and then base_bullet, at a rate of 2.0; the Kaiju's side guns also rest on base_bullet and are coded machine-gun too. The shell weapons of the batch build on base_shell. No page read says the commander fires shells. These two are the batch's only weapons on base_bullet, so they agree.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "RS-16",
+            "real": true,
+            "reason": "Keep machine-gun. The commander's stock gun is built on the game's plain bullet, fires twice a second and has no blast. The batch's shell guns are built on another base, and the one other weapon on the bullet base, the Kaiju's side guns, is coded machine-gun too.",
+            "evidence": "PA Lobby unit data (palobby.com blueprints): base_commander_ammo_bullet rests on base_commander_ammo, and that on base_bullet; the Kaiju's side-gun ammunition also rests on base_bullet. The Leveler, the Ant, the Kaiju's main gun and Gil-E rest on base_shell.",
+            "fix": ""
+          },
+          "status": "upheld"
+        }
+      ],
+      "also_found_by_the_skeptic": [
+        {
+          "units": ["mechwarrior.clan.executioner", "mechwarrior.clan.dire-wolf"],
+          "path": "uncertain abilities/0, abilities/1 and on_death (Executioner), on_death (Dire Wolf); research/registry-notes/games-r4.md line 428",
+          "summary": "Five page numbers given for the MechWarrior 5: Clans manual are off by one or more, so a reader does not find the fact. The PDF page and the printed page number are the same in this file.",
+          "evidence": "Read https://mw5clans.com/downloads/Mechwarrior5-CLANS-game-manual.pdf page by page with pdftotext -f N -l N. Page 3 is the contents list, and the MASC keys are in the keyboard list on page 4. The jump-jet fuel gauge, the heat gauge, the override and the cooling zone are all on page 7 (HUD). Page 8 is weapon groups; the command wheel is page 9. Page 11 is scan mode and has no heat rule. The notes' references to pages 12, 13 and 15 are right.",
+          "fix": "Executioner: uncertain abilities/0 'page 3' -> 'page 4'; uncertain abilities/1 'page 6' -> 'page 7'; uncertain on_death 'page 8' -> 'page 9'. Dire Wolf: uncertain on_death 'page 8' -> 'page 9' (its armament/2/can_target note is put right by RS-13). games-r4.md line 428, Heat: '(manual, page 11)' -> '(manual, page 7)'."
+        },
+        {
+          "units": ["hw2.colony.hunter-captain"],
+          "path": "uncertain armament/1",
+          "summary": "The note credits the upgrade that lands in the middle of a fight to 'Jerome'. It is about Commander Jerome, another leader's hero, while the database's own unit is Jerome-092, so the note points at the wrong unit.",
+          "evidence": "https://www.halopedia.org/Season_4_(Halo_Wars_2), the worked example on the Mantis summon's wait stands in the part on Commander Jerome's Mantis; the one line on Jerome-092 (Cutter), in the general fix list, is about vehicles.",
+          "fix": "hw2.colony.hunter-captain, uncertain armament/1, last sentence: 'The Season 4 notes do show a hero upgrade for Jerome taking effect in the middle of a fight.' -> 'The Season 4 notes do show a hero upgrade for Commander Jerome, another leader's hero, taking effect in the middle of a fight.'"
+        }
+      ],
+      "tool_problems": [
+        "scripts/page-text.mjs, asked to read the Halo Wars manual and the MechWarrior 5: Clans manual (PDF files): it printed no text, and the cached copies were damaged as binary files, so both were downloaded again with curl into the notes folder and read with pdftotext.",
+        "scripts/page-text.mjs, asked for the Halo Wars game-data XML files on raw.githubusercontent.com: it printed the values without their tag names, so one figure could not be told from another. The same files were read with curl instead.",
+        "scripts/page-text.mjs, asked for the Halo Wars manual and the MechWarrior 5: Clans manual (PDF files): it does not print PDFs and says pdftotext is needed. The files were read with pdftotext."
+      ]
+    },
+    {
+      "dimension": "links",
+      "checked": [
+        "Read every strengths, weaknesses, counters, countered_by and combos entry with its reason: 36 units, 137 + 112 + 77 + 103 + 81 = 510 statements.",
+        "Script: the link in every strengths and weaknesses entry (249) is the unit's own coded value (role, class, speed, armour, pattern and so on); the two immune: entries were read by hand. No comparator stands in either list.",
+        "30 unit: links in matchups and combos: each names the intended unit or the id it would get; all but hw2 Scarab combos/2 and Methane Wagon counters/0 sit beside a word-list or pattern link, and Methane Wagon says why it stands alone.",
+        "Pairs that name each other (Vampire/Banshee/Prophet, Gil-E/Bluehawk, Commander/Atlas, Scarab/Skitterer, Raven/Catapult, Elemental/Executioner/Dire Wolf) and same-situation links across units (quicker enemies, longer reach, heavy and assault armour, one patch note used twice).",
+        "Pattern links in matchups against the patterns the named units link; the nine new patterns and jam-sensors against all 510 statements.",
+        "Script: all uncertain (515) and fit_notes (55) paths and all sources' supports paths (1084) resolve, apart from two deliberate ones for an absent field or list; matchup-path uncertain notes and supports were read against the entry at that index.",
+        "Fixes below and in settled applied to a throwaway copy: scripts/validate.mjs ends OK with no error."
+      ],
+      "items": [
+        {
+          "finding": {
+            "id": "LINK-01",
+            "severity": "major",
+            "units": ["hw1.prophet-of-regret.prophet-of-regret"],
+            "path": "weaknesses/0",
+            "summary": "The weakness is linked as cost:medium, while its own reason says the price is the small bill and the real weakness is that the beam drains the team's supplies.",
+            "evidence": "Printed entry: cost:medium, reason opens by calling the buy-back small and turns to Cleansing burning supplies every second. drain-team-funds was registered in the merge pass and abilities/0 links it. Rule: a link describes the part its reason speaks of. https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf (cited in supports for this entry), PDF page 17, the note on Covenant leaders: their powers are paid for by the second.",
+            "fix": "data/units/hw1.json, weaknesses/0: ref 'cost:medium' -> 'pattern:drain-team-funds'; why -> 'Cleansing burns the player's supplies every second it runs, and his six upgrades cost far more than buying him back, so a long beam starves the army.'"
+          },
+          "verdict": {
+            "id": "LINK-01",
+            "real": true,
+            "reason": "The link names the price of buying him back, which the reason itself calls the small part. The weakness is the supply drain, and drain-team-funds is registered for exactly that and linked by abilities/0. The proposed new text still carries the price of the upgrades, which is not part of the drain, so a tighter text is given.",
+            "evidence": "Printed weaknesses/0 (cost:medium) and abilities/0 (steer-orbital-beam, drain-team-funds). data/pattern-registry.json, drain-team-funds: a power that spends the side's money for as long as it runs. Manual PDF page 17, the note on Covenant leaders (read with pdftotext): their powers cost extra supplies while in use. abilities/0/summary already says that each second takes about an eighth of the buy-back price.",
+            "fix": "data/units/hw1.json, hw1.prophet-of-regret.prophet-of-regret weaknesses/0: ref 'cost:medium' -> 'pattern:drain-team-funds'; why -> \"Cleansing burns the player's supplies every second it runs; kept up for a short while it already eats as much as buying him back, so a long beam starves the army.\" The manual's supports entry 'weaknesses/0' stays right. Nothing else changes."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-02",
+            "severity": "major",
+            "units": ["pa.shared.icarus"],
+            "path": "strengths/1",
+            "summary": "The strength about feeding the side's energy income while alive is linked as mobility:rotor, so a generator would read flight itself as the strength.",
+            "evidence": "Printed entry: mobility:rotor with a reason about its energy plant paying in even on the move. earn-while-active was registered in the merge pass and the Icarus's abilities/0 (Energy production) links it; its registry summary is exactly this. https://palobby.com/units/unit/solar_drone?version=titans (cited), the description line and the Economy box, shows that it produces energy all the time.",
+            "fix": "data/units/pa.json, pa.shared.icarus strengths/1: ref 'mobility:rotor' -> 'pattern:earn-while-active' (reason unchanged)."
+          },
+          "verdict": {
+            "id": "LINK-02",
+            "real": true,
+            "reason": "The reason is about income that flows while the unit lives and moves. Hovering flight is not what earns it, and the ability that does links earn-while-active.",
+            "evidence": "Printed strengths/1 (mobility:rotor) and abilities/0 Energy production (earn-while-active). Registry summary of earn-while-active: income for the side without pause, on the move too, ended only by destroying the unit. https://palobby.com/units/unit/solar_drone?version=titans, the description line and the energy production line of the economy box: it makes energy and is mobile.",
+            "fix": "data/units/pa.json, pa.shared.icarus strengths/1: ref 'mobility:rotor' -> 'pattern:earn-while-active'; reason unchanged. No uncertain entry or supports path names strengths/1."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-03",
+            "severity": "major",
+            "units": ["hw2.colony.skitterer"],
+            "path": "weaknesses/2",
+            "summary": "'Buffer' is listed as a weakness; the reason is about the ride that cannot be undone and ends with the host, which is the ride-on-ally ability.",
+            "evidence": "Printed entry: role:buffer, reason about the link being permanent, the unit no longer scouting and dying with its host. abilities/0 (Protector Mode) links pattern ride-on-ally, registered in the merge pass, whose summary speaks of riders that stay to the end. https://www.halopedia.org/Klavrig_Workshop_Skitterer, Halo Wars 2 part, Protector Mode. strengths/0 on role:buffer is right and can stay.",
+            "fix": "data/units/hw2.json, hw2.colony.skitterer weaknesses/2: ref 'role:buffer' -> 'pattern:ride-on-ally' (reason unchanged)."
+          },
+          "verdict": {
+            "id": "LINK-03",
+            "real": true,
+            "reason": "The reason speaks only of the ride that cannot be undone and of dying with the host, which is the ability, not the buffer job. ride-on-ally's summary holds the same point (some riders stay to the end).",
+            "evidence": "Printed weaknesses/2 (role:buffer) and abilities/0 Protector Mode (ride-on-ally). https://www.halopedia.org/Klavrig_Workshop_Skitterer, the Halo Wars 2 part and the copied codex text: the link is permanent for the match and the rider falls with its host.",
+            "fix": "data/units/hw2.json, hw2.colony.skitterer weaknesses/2: ref 'role:buffer' -> 'pattern:ride-on-ally'; reason unchanged. strengths/0 (role:buffer) stays. The page's supports entry 'weaknesses/2' stays right."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-04",
+            "severity": "minor",
+            "units": ["pa.shared.locusts"],
+            "path": "counters/0 and countered_by/1",
+            "summary": "target:structure is both beaten and beating, and the counters reason covers all buildings, so the two reasons do not name different situations.",
+            "evidence": "counters/0: a guide recommends it against buildings, which cannot move off the beam. countered_by/1: a forum reply holds that simple base turrets stop it. Rule 6: the same enemy may sit in both only when the reasons name different situations. https://steamcommunity.com/sharedfiles/filedetails/?id=502728521, Locusts Info, advises using it on slow single targets or buildings; https://steamcommunity.com/app/386070/discussions/0/142260895146397972/, a January 2017 reply, says basic defences are enough against it.",
+            "fix": "data/units/pa.json, pa.shared.locusts counters/0 why -> 'A player guide recommends it against buildings, which cannot move away from the beam; armed base defences are the exception (see countered by).'"
+          },
+          "verdict": {
+            "id": "LINK-04",
+            "real": true,
+            "reason": "Matchups rule 6 lets target:structure sit in both lists only when the reasons name different situations, and rule 2 asks a point that holds for some buildings to name them by job. The countered-by reason does that (base turrets); the counters reason takes in every building, turrets too.",
+            "evidence": "Printed counters/0 and countered_by/1. https://steamcommunity.com/sharedfiles/filedetails/?id=502728521, Locusts, Info: suggests them for buildings and for slow units that shoot one target at a time. https://steamcommunity.com/app/386070/discussions/0/142260895146397972/, the January 2017 reply on Locusts: basic defences stop them. The Jackrabbit's counters/1 already uses the same pointer to countered by.",
+            "fix": "data/units/pa.json, pa.shared.locusts counters/0: ref unchanged; why -> 'A player guide recommends it against buildings, which cannot move away from the beam. Turrets that shoot back are another matter (see countered by).' countered_by/1 and the uncertain entries at counters and countered_by/1 stay."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-05",
+            "severity": "minor",
+            "units": ["hw2.colony.hunter-captain"],
+            "path": "countered_by/2",
+            "summary": "'Quicker enemies' than a slow hero is coded speed:>=fast, which drops every medium-speed enemy.",
+            "evidence": "mobility.speed is slow; the reason says quicker enemies choose the fight and the uncertain entry rests it on the Captain's slow pace. The other slow units with the same point use speed:>=medium (Dire Wolf countered_by/0, mechwarrior Atlas countered_by/1); speed:>=fast stands on medium-speed units (Arbiter, Brute Chieftain, Executioner).",
+            "fix": "data/units/hw2.json, hw2.colony.hunter-captain countered_by/2: ref 'speed:>=fast' -> 'speed:>=medium'."
+          },
+          "verdict": {
+            "id": "LINK-05",
+            "real": true,
+            "reason": "The reason says quicker enemies, measured against a slow unit, so the group starts at medium speed. The uncertain entry also rests it on the Captain's slow pace alone. The Dire Wolf and the Atlas, slow too, make the same point with >=medium. (StarCraft II's Thor, slow, keeps >=fast, but its reason says quick enemies, not quicker ones, so it is no counter-example.)",
+            "evidence": "Printed mobility.speed of the nine hw2 units: the Captain is below the Marines (slow), every medium unit is level with them or faster. Printed every speed: link in countered_by for slow and very-slow units of all games.",
+            "fix": "data/units/hw2.json, hw2.colony.hunter-captain, the countered_by entry with ref 'speed:>=fast' (index 2 now, index 3 once LINK-06 has inserted an entry): ref -> 'speed:>=medium'; reason and the uncertain entry at countered_by unchanged."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-06",
+            "severity": "minor",
+            "units": ["hw2.cutter.jerome-092", "hw2.colony.hunter-captain"],
+            "path": "countered_by",
+            "summary": "One patch line (Snipers and Elite Rangers hurt heroes on foot more) is coded two ways: Jerome as weapon:sniper with the Rangers dropped, the Captain as role:marksman, which does not cover the Rangers its reason names.",
+            "evidence": "https://www.halopedia.org/Season_10_(Halo_Wars_2), the change headed Snipers and Rangers vs. Heroes: both get 7.5% more against infantry-type heroes. Elite Rangers are an anti-infantry unit (Season 11 page, Rangers paragraph; Scarab combos/1 links them as role:anti-infantry). Rule 1: name the unit by the job the sources give it, and give a dropped half its own entry.",
+            "fix": "data/units/hw2.json. Jerome countered_by/0: ref 'weapon:sniper' -> 'role:marksman' (reason unchanged). Jerome countered_by/1 why -> 'Infantry killers near a vehicle can shoot him down during the takeover and save it, and the April 2018 patch made Elite Rangers, one such squad, hit heroes on foot harder.'; add to the uncertain entry at countered_by/1: 'The Elite Rangers clause rests on the Season 10 notes named at countered_by/0.' Hunter Captain countered_by/0 why -> 'The April 2018 patch notes make Snipers hit heroes on foot harder, and this Captain is one of those.'; insert as countered_by/1: {ref:'role:anti-infantry', why:'The same patch made Elite Rangers, an anti-infantry squad, hit heroes on foot harder.'}; in its uncertain entry at countered_by, 'The marksman entry rests on' -> 'The marksman and anti-infantry entries rest on'. Neither list has a numbered uncertain or supports path that the insert would move."
+          },
+          "verdict": {
+            "id": "LINK-06",
+            "real": true,
+            "reason": "One patch line is coded two ways, and Jerome's entry leaves out half of it. The job comes before the weapon in rule 1, so Snipers are role:marksman on both. Elite Rangers carry carbines (small arms), so marksman's coding rule keeps that role from them; the game's table types them as anti-infantry. One wiki list does call them marksmen in its own prose, which does not change how they would be coded.",
+            "evidence": "https://www.halopedia.org/Season_10_(Halo_Wars_2), the change on Snipers and Rangers against heroes: both do somewhat more to heroes on foot. https://www.halopedia.org/Banished_Raid_Camp, units table: Elite Rangers have the type Anti-Infantry. https://www.halopedia.org/Season_11_(Halo_Wars_2), Rangers: called an anti-infantry unit of the second tier. https://www.halopedia.org/Phoenix_Logs, Elite Rangers: armed with carbines. https://www.halopedia.org/Jerome-092/Gameplay, enemy tips: names Elite Rangers among the infantry killers to stop a hijack with.",
+            "fix": "data/units/hw2.json. (1) hw2.cutter.jerome-092 countered_by/0: ref 'weapon:sniper' -> 'role:marksman', reason unchanged; countered_by/1 why -> 'Infantry killers near a vehicle can shoot him down during the takeover and save it, and the April 2018 patch made Elite Rangers, one such squad, hit heroes on foot harder.'; to the uncertain note at countered_by/1 add 'The point on Elite Rangers rests on the Season 10 notes named at countered_by/0.' (2) hw2.colony.hunter-captain countered_by/0: ref unchanged, why -> 'The April 2018 patch notes make Snipers hit heroes on foot harder, and this Captain is one of those.'; insert as countered_by/1 {ref:'role:anti-infantry', why:'The same patch made Elite Rangers, an anti-infantry squad, hit heroes on foot harder.'}; in its uncertain note at countered_by, 'The marksman entry rests on' -> 'The marksman and anti-infantry entries rest on'. The insert moves range:off-screen to index 2 and the speed entry to index 3, which matters for LINK-05; no uncertain or supports path uses those numbers."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-07",
+            "severity": "minor",
+            "units": ["hw2.kinsano.kinsanos-cyclops"],
+            "path": "countered_by/1",
+            "summary": "range:long leaves out off-screen guns, which outreach its flamers even further.",
+            "evidence": "The reason: enemies should keep their distance and the flamers cannot answer from afar. https://www.halopedia.org/Morgan_Kinsano/Gameplay, Enemies tips: advises against getting close to Kinsano's units. Rule 4: countered by uses a comparator for a group; Methane Wagon countered_by/0, the same point, is range:>=long.",
+            "fix": "data/units/hw2.json, hw2.kinsano.kinsanos-cyclops countered_by/1: ref 'range:long' -> 'range:>=long'."
+          },
+          "verdict": {
+            "id": "LINK-07",
+            "real": true,
+            "reason": "The point (stay out of the flamers' reach) holds for every gun from long upward, and off-screen is a band of its own above long, so range:long drops artillery. Rule 4 asks for a comparator for such a group, and the Methane Wagon, Catapult, Hatchetman and Atlas use one.",
+            "evidence": "Printed the hero's armament/0 (range medium) and every range: link in countered_by for all games. https://www.halopedia.org/Morgan_Kinsano/Gameplay, tips for enemies: warns against fighting Kinsano's units at close quarters. docs/vocabularies.md, range bands: long and off-screen are separate.",
+            "fix": "data/units/hw2.json, hw2.kinsano.kinsanos-cyclops countered_by/1: ref 'range:long' -> 'range:>=long'; reason and the uncertain entry at countered_by/1 unchanged."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-08",
+            "severity": "minor",
+            "units": ["mechwarrior.inner-sphere.phoenix-hawk-lam"],
+            "path": "countered_by/0",
+            "summary": "'Heavy and assault' 'Mechs are linked as armour-class:heavy, and as >=heavy on the Firestarter.",
+            "evidence": "PHX countered_by/0 is armour-class:heavy with a reason naming heavy and assault 'Mechs and fighters; Firestarter countered_by/0 is armour-class:>=heavy for heavy and assault 'Mechs. Superheavy 'Mechs map to super-heavy and are just as much heavier than a LAM.",
+            "fix": "data/units/mechwarrior.json, phoenix-hawk-lam countered_by/0: ref 'armour-class:heavy' -> 'armour-class:>=heavy'."
+          },
+          "verdict": {
+            "id": "LINK-08",
+            "real": false,
+            "reason": "The link is exact. The source names heavy and assault weight only, and the game's armour map sends just those two to heavy; superheavy 'Mechs map to super-heavy and the source does not mention them. The Firestarter's >=heavy rests on another page and on its coder's own note (heavy and up), so the two need not match. No unit is misread as it stands.",
+            "evidence": "https://www.sarna.net/wiki/Land-Air_BattleMech, the section on combat abilities: the weight limit hurts them against 'Mechs and fighters of the heavy and assault classes. data/games.json, mechwarrior armour_map: Heavy and Assault -> heavy, Superheavy -> super-heavy. Uncertain entry at countered_by of the Firestarter.",
+            "fix": ""
+          },
+          "status": "not confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-09",
+            "severity": "minor",
+            "units": ["hw1.cutter.elephant"],
+            "path": "countered_by/0",
+            "summary": "The reason names a kind of harm (armour-piercing weapons), but the link names a job, which misses the Banshee's armour-piercing rod and takes in anti-vehicle units that fire something else.",
+            "evidence": "Printed: role:anti-armour, reason about armour-piercing weapons doing about triple damage to heavy armour. The evidence is the damage table (weapontypes.xml, ArmorPiercing row against Heavy), which names a weapon type, not a job. Rule 1: by the kind of harm when that is what is named.",
+            "fix": "data/units/hw1.json, hw1.cutter.elephant countered_by/0: ref 'role:anti-armour' -> 'damage:armour-piercing'."
+          },
+          "verdict": {
+            "id": "LINK-09",
+            "real": true,
+            "reason": "The reason and its evidence name a kind of harm, and rule 1 links that as damage:. The job link is also wrong for part of its group: the Prophet and the Vampire hold the anti-armour role with plasma that does well under full damage to heavy armour, while the Banshee, whose rod does about triple, does not hold the role.",
+            "evidence": "Damage table (weapontypes.xml at the address in the unit's uncertain entry; read from the cached raw file): the armour-piercing, fuel-rod and Banshee fuel-rod rows do about triple to Heavy and the missile row a little less, while the small-arms row does under half. data/games.json, hw1 damage_map: those four rows all map to armour-piercing. Printed roles and armament damage of the nine hw1 units.",
+            "fix": "data/units/hw1.json, hw1.cutter.elephant countered_by/0: ref 'role:anti-armour' -> 'damage:armour-piercing'; reason and the uncertain entry at countered_by unchanged."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-10",
+            "severity": "minor",
+            "units": ["hw1.prophet-of-regret.prophet-of-regret"],
+            "path": "strengths/0",
+            "summary": "A medium sight band is listed as a strength; the reason is about the beam called down anywhere he can see, which now has a pattern.",
+            "evidence": "Printed: sight:medium, reason about Cleansing reaching every spot in view with no need to move or aim. abilities/0 links steer-orbital-beam, registered in the merge pass.",
+            "fix": "data/units/hw1.json, strengths/0: ref 'sight:medium' -> 'pattern:steer-orbital-beam' (reason unchanged)."
+          },
+          "verdict": {
+            "id": "LINK-10",
+            "real": true,
+            "reason": "The strength is the steered beam, not a medium view. steer-orbital-beam says the same (a beam from above, steered over any ground you can see) and abilities/0 links it.",
+            "evidence": "Printed strengths/0 (sight:medium) and abilities/0. https://www.halopedia.org/Energy_projector, Halo Wars part: the player steers the beam with the stick within the Prophet's view, and it harms every unit but him.",
+            "fix": "data/units/hw1.json, hw1.prophet-of-regret.prophet-of-regret strengths/0: ref 'sight:medium' -> 'pattern:steer-orbital-beam'; reason unchanged. The page's supports entry 'strengths/0' stays right."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-11",
+            "severity": "minor",
+            "units": ["hw1.brute-chieftain.brute-chieftain", "hw1.arbiter.arbiter"],
+            "path": "weaknesses/0",
+            "summary": "The leaders' supply drain still hangs on the other half of their power, though drain-team-funds was registered for it and both link it.",
+            "evidence": "Chieftain weaknesses/0: pattern:leave-hazard-zone, reason only about supplies burning fast, and the zone pattern carries no cost. Arbiter weaknesses/0: pattern:overclock-self, reason mainly about supplies, then extra damage taken. Both abilities/0 link drain-team-funds. Same change as LINK-01, so the three leaders agree.",
+            "fix": "data/units/hw1.json: Brute Chieftain weaknesses/0 ref 'pattern:leave-hazard-zone' -> 'pattern:drain-team-funds'; Arbiter weaknesses/0 ref 'pattern:overclock-self' -> 'pattern:drain-team-funds' (reasons unchanged)."
+          },
+          "verdict": {
+            "id": "LINK-11",
+            "real": true,
+            "reason": "Right for the Chieftain: his reason is only about supplies. For the Arbiter the fix is incomplete, because his reason has two halves: the supplies (drain-team-funds) and the extra damage he takes while raging, which belongs to overclock-self (its summary names a price paid by the unit itself). Moving the whole reason would leave the second half under the wrong link.",
+            "evidence": "Printed weaknesses/0 and abilities/0 of both. https://www.halopedia.org/The_Arbiter_(leader), Rage paragraph: it uses up resources for as long as it runs. https://www.halopedia.org/Halo_Wars_Title_Updates, the line on the Arbiter: he takes more damage in Rage. Printed supports: the leader page and the manual back weaknesses/0, the leader page also weaknesses/1, objects.xml weaknesses/2 and 3.",
+            "fix": "data/units/hw1.json. Brute Chieftain weaknesses/0: ref 'pattern:leave-hazard-zone' -> 'pattern:drain-team-funds', reason unchanged. Arbiter weaknesses/0: ref 'pattern:overclock-self' -> 'pattern:drain-team-funds', why -> \"Rage eats the player's supplies every second, more with each blow and lunge, so it can only last as long as they do.\"; append at the end, as weaknesses/4, so that no numbered supports path moves: {ref:'pattern:overclock-self', why:'While Rage runs he takes extra damage, more still with each Rage upgrade.'}; add an uncertain entry at weaknesses/4: \"Rests on Halopedia's Halo Wars Title Updates page and on powers.xml, both named at abilities/0.\""
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-12",
+            "severity": "minor",
+            "units": ["hw2.banished.shroud"],
+            "path": "strengths/1",
+            "summary": "The strength of shooting down shots aimed at allies is linked to the interceptor armour model, which covers only the carrier.",
+            "evidence": "Printed: armour-model:interceptor, reason about missiles and shells aimed at it or at allies. research/r4/fill/merge-todo-b.md, the proposed-patterns table: the armour model covers only the carrier, and intercept-for-allies (registered, README-b.md) was made for the rest; abilities/1 (Point Defense) links it.",
+            "fix": "data/units/hw2.json, hw2.banished.shroud strengths/1: ref 'armour-model:interceptor' -> 'pattern:intercept-for-allies' (reason unchanged; weaknesses/0 may stay)."
+          },
+          "verdict": {
+            "id": "LINK-12",
+            "real": true,
+            "reason": "The half that makes the Shroud worth having is cover for teammates. The armour model describes only the carrier's own protection; intercept-for-allies was registered for the rest, its summary covers shots at the unit and at teammates, and abilities/1 links it. The pattern is not in the Granularity list of mirroring patterns, so linking it is allowed.",
+            "evidence": "Printed strengths/1, weaknesses/0 and abilities/1 Point Defense. docs/vocabularies.md, interceptor. research/r4/fill/merge-todo-b.md, the row for intercept-for-allies. docs/fields.md, Granularity.",
+            "fix": "data/units/hw2.json, hw2.banished.shroud strengths/1: ref 'armour-model:interceptor' -> 'pattern:intercept-for-allies'; reason unchanged. weaknesses/0 may keep the armour model: its limits hold for the unit's own protection too."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "LINK-13",
+            "severity": "minor",
+            "units": ["mechwarrior.clan.dire-wolf"],
+            "path": "strengths/1 and weaknesses/2",
+            "summary": "Double rate and the jam it risks are linked as the autocannon family, so a generator would read autocannons as a weakness.",
+            "evidence": "Printed: both weapon:autocannon, reasons about doubling the rate and the gun jamming. armament/1 (Ultra AC/5) links double-tap-jam, registered in the merge pass, whose summary is this gamble. https://mwo.fandom.com/wiki/Ultra_Autocannon_5 (cited), the double-fire and jam mechanic.",
+            "fix": "data/units/mechwarrior.json, dire-wolf strengths/1 and weaknesses/2: ref 'weapon:autocannon' -> 'pattern:double-tap-jam' (reasons unchanged)."
+          },
+          "verdict": {
+            "id": "LINK-13",
+            "real": true,
+            "reason": "Both reasons speak of one mode of the gun, the second shot and its jam. double-tap-jam is that gamble, and armament/1 links it. As coded, autocannons as such read as both a strength and a weakness.",
+            "evidence": "Printed strengths/1, weaknesses/2 and armament/1 (Ultra AC/5, double-tap-jam). https://mwo.fandom.com/wiki/Ultra_Autocannon_5, the introduction and the Jamming section: firing again early doubles the output at some risk that the gun jams for a few seconds.",
+            "fix": "data/units/mechwarrior.json, mechwarrior.clan.dire-wolf strengths/1 and weaknesses/2: ref 'weapon:autocannon' -> 'pattern:double-tap-jam'; reasons unchanged. The page's supports entry 'weaknesses/2' stays right."
+          },
+          "status": "confirmed"
+        }
+      ],
+      "settled": [
+        {
+          "point": {
+            "point": "LS-01",
+            "decision": "change",
+            "rule": "Conventions, Matchups rule 3: prefer word-list and pattern links; a unit: link stands alone only when every word-list and pattern link would be false for most of the units it covers. README-b: ride-on-ally was registered in the merge pass and Skitterer links it.",
+            "evidence": "Of the 30 unit: links, only one stands alone for want of a pattern: hw2.banished.scarab combos/2 (unit:hw2.colony.skitterer), whose reason says no link names a rider. pattern:ride-on-ally now does, and Skitterer abilities/0 links it (Protector Mode; https://www.halopedia.org/Klavrig_Workshop_Skitterer, the Halo Wars 2 part). Methane Wagon counters/0 (Marauder) also stands alone, but for a weak rating against vehicles that no new pattern or jam-sensors changes. No matchup names a unit alone where jam-sensors would fit: the Raven's always-on ECM stays the sensor:jammer term.",
+            "fix": "data/units/hw2.json, hw2.banished.scarab combos/2: ref 'unit:hw2.colony.skitterer' -> 'pattern:ride-on-ally'; why -> 'Riders that clamp on and stay add their health and guns to it, and it takes more of them than any other host.' Insert right after it, as combos/3: {ref:'unit:hw2.colony.skitterer', why:'Under Colony, up to three Skitterers can clamp onto it, more than on any other host; each adds health and a gun.'} (the sentence about no link naming a rider goes). The uncertain entry at combos/2 stays where it is."
+          },
+          "verdict": {
+            "id": "LS-01",
+            "real": true,
+            "reason": "Of the 30 unit: links, only the Scarab's stands alone for want of a pattern, and ride-on-ally now says it. The Methane Wagon's stands alone because of its poor grade against vehicles, which no new pattern changes. The others sit beside a word-list or pattern link or are links to the unit itself. No unit stands alone where jam-sensors would fit. One small addition: the count of riders now sits in the second entry, so the uncertain note should cover both.",
+            "evidence": "Printed all 30 unit: links with their neighbours, and the patterns each unit links (in hw2 only the Skitterer has ride-on-ally). https://www.halopedia.org/Klavrig_Workshop_Skitterer, the list of hosts: the Scarab takes three, the largest number.",
+            "fix": "data/units/hw2.json, hw2.banished.scarab combos/2: ref 'unit:hw2.colony.skitterer' -> 'pattern:ride-on-ally'; why -> 'Riders that clamp on and stay add their health and guns to it, and it takes more of them than any other host.' Insert as combos/3: {ref:'unit:hw2.colony.skitterer', why:'Under Colony, up to three Skitterers can clamp onto it, more than on any other host; each adds health and a gun.'}. Uncertain entry: path 'combos/2' -> 'combos', note -> \"Both rider entries (combos/2 and combos/3): the number of Skitterers, and what they add, is on their own page (https://www.halopedia.org/Klavrig_Workshop_Skitterer).\""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "LS-02",
+            "decision": "keep",
+            "rule": "Matchups rule 1 (name the teammate by its job when the sources name a job; in one phrase, the job comes before the unit) and rule 3 (the unit: link sits next to the word-list link for the same reason).",
+            "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=502511698, Atlas section, Role and Trivia: it asks for anti-air help and for artillery behind the titan, and gives sniper bots as the example. Artillery is the siege alias, so role:siege is the job named; combos/2 unit:pa.shared.gil-e carries the sniper bot itself. The uncertain entry at combos already says so.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "LS-02",
+            "real": true,
+            "reason": "The guide names a job, artillery, and gives sniper bots only as its example. Rule 1 takes the job first, artillery is an alias of siege, and the unit: link beside it carries the sniper bot. role:marksman would name the example and drop the job.",
+            "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=502511698, Atlas, Role and Trivia: asks for anti-air help and, as an option, artillery behind it, with sniper bots as the example. Printed combos/1, combos/2 and the uncertain entry at combos, which already explains the choice. Gil-E is coded marksman, so the unit: link is needed.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "LS-03",
+            "decision": "keep",
+            "rule": "Conventions, Typed links: price has its own kind (cost:), and tier: is kept for reasons about the tech a unit needs.",
+            "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=502728521, Kaiju Info: it says the ship holds up against first-tier forces or basic base defences. The point is the strength of an early, cheap force, not tech needed. https://palobby.com/units/table/mobile?version=titans: every first-tier land and hover unit costs well under the very-low ceiling (Dox 45 up to Inferno 225, Drifter 210), so cost:very-low reaches the group meant. No counters, countered_by or combos entry of any game uses tier:.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "LS-03",
+            "real": false,
+            "reason": "tier:t1 is the better link; this is a judgement call of low weight. The guide names the enemy by tech tier and says nothing of price. The Conventions keep tier: for reasons about the tech a unit needs, and this is one; cost: is for reasons about price. That rule was made to stop tier:t1 standing in for cheap, and here cost:very-low stands in for first tier. It also misses part of the group: the first-tier frigate, submarine and larger warships fall in the low band, and they are what a ship meets most. That no matchup uses tier: yet is no rule against it.",
+            "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=502728521, Kaiju, Info: rates it able to hold against a group of T1 units or basic defences. https://palobby.com/units/table/mobile?version=titans: Narwhal, Barracuda and Orca are T1 and cost more than the very-low band allows. data/games.json, pa cost_thresholds basis: T1 naval units run from very low to low. research/r4/fill/b15-pa/check.json, still_open: the checker also notes that the link misses the dearer first-tier ships. research/r1/rule-fix/items.json, matchup-links item 1: why cost: was split from tier:.",
+            "fix": "data/units/pa.json, pa.shared.kaiju counters/1: ref 'cost:very-low' -> 'tier:t1'; why -> 'The same guide says it holds up against a force of first-tier units.' The uncertain entry at counters stays. The Commander's counters/1 keeps cost:very-low: its reason is about cheap units in a pack."
+          },
+          "status": "overturned"
+        },
+        {
+          "point": {
+            "point": "LS-04",
+            "decision": "keep",
+            "rule": "Matchups rule 7 (lists are short, most important first) and rule 4 (a strength gives the unit's own value); no rule makes every hover unit repeat a shared trait, so the coded value stays.",
+            "evidence": "https://palobby.com/units/unit/bot_nanoswarm?version=titans: Locusts have the Hover unit type and hover over land, water and lava. https://palobby.com/units/json/attack_sub_tool_weapon?version=titans: the submarine torpedo leaves hover types out of its targets. So the point would be true of Locusts too, but they are a land bot whose cited pages say nothing of torpedoes; for the Kaiju, a ship from the naval yard, it decides naval fights. Kaiju strengths/3 and countered_by/2 (Slammer) agree with each other.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "LS-04",
+            "real": true,
+            "reason": "No rule asks every hover unit to repeat a shared trait, and rule 7 keeps the lists short. The point decides naval fights for the Kaiju; for the Locusts no source brings up torpedoes.",
+            "evidence": "https://palobby.com/units/json/attack_sub_tool_weapon?version=titans: the submarine's weapon file bars hover types from its targets. https://palobby.com/units/unit/bot_nanoswarm?version=titans, unit types: Locusts are hover, so the fact holds for them too, but it is not needed. Printed Kaiju strengths/3 and countered_by/2, which agree.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "LS-05",
+            "decision": "keep",
+            "rule": "Matchups rule 1 and 3: a combos link describes the teammate, by the closest word-list link when the source names no job or kind.",
+            "evidence": "https://www.halopedia.org/The_Arbiter_(leader), Halo Wars part, the Rage paragraph and the Blinding Rage upgrade line: the last Rage upgrade makes nearby allied units, UNSC allies included, hit harder. It names no job or kind, and no word-list link means any unit. role:assault is the teammate that fights beside a melee hero, and the reason says front-line units near him.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "LS-05",
+            "real": true,
+            "reason": "The sources name no job or kind of ally, and no word-list link means any unit. The reason speaks of front-line units near him, which is assault, so link and reason agree.",
+            "evidence": "https://www.halopedia.org/The_Arbiter_(leader), Halo Wars part, the Rage paragraph and the Blinding Rage line: the last upgrade lifts the damage of allied units around him, UNSC allies included. Printed combos/1 and its supports (the leader page and Halo Nation).",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "LS-06",
+            "decision": "keep",
+            "rule": "Matchups rule 1 (link by what it fires when the sources name a weapon); weapon-families: plasma is for bolts of charged energy, tesla for arcs, laser for beams; games-r4.md, MechWarrior damage step 4: PPCs are Energy weapons.",
+            "evidence": "No unit file codes a PPC (searched names and summaries in every data/units file), and the only PPC line in research/registry-notes is the damage one in games-r4.md, which names no family. Plasma is the one family whose description fits a travelling bolt of charged particles. The uncertain entry at countered_by/4 already says the family is expected, not yet coded.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "LS-06",
+            "real": true,
+            "reason": "The page names a weapon, so weapon: is the right kind, and plasma is the family for travelling bolts of charged energy with energy damage, which fits a PPC and its Energy type. Older work agrees: in round 2 of the pilot two coders linked a teammate's PPC on the Atlas as weapon:plasma, one of them noting that bolts that travel are plasma.",
+            "evidence": "grep for PPC over data, docs and research: no unit file codes a PPC as a weapon; games-r4.md (MechWarrior damage, step 4) calls PPCs Energy weapons; research/pilot/round-2/hesitations.md, the two Atlas lines of coders A and B. docs/vocabularies.md, plasma, tesla and laser. https://mwo.fandom.com/wiki/Electronic_Countermeasure_(ECM), PPC section: a hit from any such weapon switches the suite off for a while.",
+            "fix": ""
+          },
+          "status": "upheld"
+        }
+      ],
+      "also_found_by_the_skeptic": [
+        {
+          "severity": "minor",
+          "units": ["mechwarrior.clan.dire-wolf", "mechwarrior.clan.executioner"],
+          "path": "combos/1 (Dire Wolf), combos/0 (Executioner)",
+          "summary": "The troopers who ride the handholds are linked as class:infantry, but only battle armour can ride them, so the link is false for ordinary foot soldiers. The new ride-on-ally names the riders, as in LS-01.",
+          "evidence": "Printed both entries: each reason speaks only of battle armour on the handholds, and the handhold ability of both 'Mechs says only friendly suits can use them. mechwarrior.clan.elemental abilities/3 links ride-on-ally. https://www.sarna.net/wiki/OmniMech, the paragraph on carrying battle armour: names classes of battle armour as the riders and says they add a little protection.",
+          "fix": "data/units/mechwarrior.json, dire-wolf combos/1 and executioner combos/0: ref 'class:infantry' -> 'pattern:ride-on-ally'; reasons and uncertain entries unchanged."
+        },
+        {
+          "severity": "minor",
+          "units": ["pa.shared.commander"],
+          "path": "weaknesses/0",
+          "summary": "The weakness is that losing it loses the match, but the link says only that there is one of it. lose-match-on-death was registered for this and abilities/9 links it.",
+          "evidence": "Printed weaknesses/0 (availability:unique), whose reason ends on the lost match and the risk in every fight. Registry summary of lose-match-on-death. https://en.wikipedia.org/wiki/Planetary_Annihilation, gameplay part (cited, supports weaknesses/0): the match is over for a player whose last commander falls.",
+          "fix": "data/units/pa.json, pa.shared.commander weaknesses/0: ref 'availability:unique' -> 'pattern:lose-match-on-death'; reason unchanged. The supports entry stays right."
+        },
+        {
+          "severity": "minor",
+          "units": ["pa.shared.commander"],
+          "path": "countered_by/1",
+          "summary": "Suicide bots are linked as weapon:explosives, which also covers grenade launchers that neither run up nor burst on contact. What wins is that they blow themselves up, which is the registered pattern self-destruct.",
+          "evidence": "Printed countered_by/1 and countered_by/2 (the Boom). The Manhattan (pa) and the Baneling (sc2) link self-destruct for the same act, and sc2.zerg.overlord combos/0 names Banelings by that pattern. Steam news feed, post of 11 April 2024, the Boombot part: rates it highly for killing commanders and has it go off on touching a unit.",
+          "fix": "data/units/pa.json, pa.shared.commander countered_by/1: ref 'weapon:explosives' -> 'pattern:self-destruct'; reason and the uncertain entry at countered_by/1 unchanged."
+        }
+      ],
+      "tool_problems": [
+        "scripts/page-text.mjs: Print the Halo Wars damage table (weapontypes.xml, an XML file in the page cache) for LINK-09.: It printed the numbers without the attributes that name each column (the armour type), so the rows could not be read. The cached raw file was read with node instead; the result is complete."
+      ]
+    },
+    {
+      "dimension": "conventions",
+      "checked": [
+        "Coded fields printed side by side for all 36 units (class, nature, availability, roles, body, mobility and traits, armour and models, sensors, crew, on_death, confidence, lineage, atypical).",
+        "flavour_affinity worked out again by script for 36 units from the rule and the flavour lists: all 36 match.",
+        "anti-air trait against high-air targets, and family limits on targets, delivery and damage against atypical entries, on 69 weapon entries: no gap; node scripts/validate.mjs ends OK.",
+        "Kind, cooldown, source and pattern links compared across 58 abilities.",
+        "Notes that speak of a missing pattern compared with the pattern registry (all 36 units).",
+        "hw2 upgrade buttons without upgrade-in-field (Kinsano, Colossus, Jackrabbit, Hunter Captain) follow the registry note (link only where a page shows it, and say so): no finding; the batch line on this is still unset.",
+        "CS-01 to CS-24 settled, one entry each."
+      ],
+      "items": [
+        {
+          "finding": {
+            "id": "CONV-01",
+            "severity": "major",
+            "units": ["pa.shared.gil-e", "hw2.banished.shroud"],
+            "path": "data/units/pa.json pa.shared.gil-e: abilities, fit_notes (path armour/models/0), uncertain, sources[].supports",
+            "summary": "Gil-E and Shroud both shoot down shots aimed at teammates by themselves, but only the Shroud links intercept-for-allies; the Gil-E still carries a fit note asking for exactly that.",
+            "evidence": "Printed values: Shroud armour/models interceptor plus a passive linking intercept-for-allies; Gil-E interceptor, abilities empty, fit note wanting anti-missile cover for allies. The pa note sent ally cover to a fit note before the pattern existed; the pattern is now registered and its summary covers allies close by. https://palobby.com/units/unit/bot_sniper?version=titans, Anti Entity Targets box, lists four tactical missiles; https://palobby.com/units/json/bot_sniper_beam_tool_weapon?version=titans gives the beam an automatic anti-entity task and its own reach, with no limit to shots at itself. The armour model covers only the carrier (research/r4/fill/merge-todo-b.md).",
+            "fix": "abilities: [] to [{\"name\":\"Anti-missile beam\",\"kind\":\"passive\",\"source\":\"innate\",\"patterns\":[\"intercept-for-allies\"],\"summary\":\"A second beam fires by itself at enemy tactical missiles that come within its own reach, those headed for nearby teammates too, then needs a few seconds before it can fire again.\"}]. Remove the fit_notes entry at armour/models/0. Add \"abilities/0\" to the supports of those two sources. Add uncertain {\"path\":\"abilities/0\",\"note\":\"That the beam also saves teammates is read from its automatic anti-missile task and reach in the game file; no page says it in words.\"}. Keep the interceptor model."
+          },
+          "verdict": {
+            "id": "CONV-01",
+            "real": true,
+            "reason": "The Gil-E and the Shroud do the same thing and only one links the pattern. The Gil-E's own fit note asks for ally cover, and the pattern for it is now registered. README-b.md says the fit notes that asked for the new patterns are gone, so this one was missed.",
+            "evidence": "Printed both units: Shroud interceptor plus a passive with intercept-for-allies; Gil-E interceptor, abilities empty, fit note at armour/models/0. Read https://palobby.com/units/unit/bot_sniper?version=titans: the second weapon has its own reach, a wait of a few seconds and an Anti Entity Targets box with four tactical missiles. Read https://palobby.com/units/json/bot_sniper_beam_tool_weapon?version=titans: it attacks by itself, its task type is anti-entity, and nothing limits it to shots at its owner. The fix was tried on a temporary copy: scripts/validate.mjs says OK.",
+            "fix": "data/units/pa.json pa.shared.gil-e: abilities [] to [{\"name\":\"Anti-missile beam\",\"kind\":\"passive\",\"source\":\"innate\",\"summary\":\"A second beam fires by itself at enemy tactical missiles that come within its own reach, those headed for nearby teammates too, then needs a few seconds before it can fire again.\",\"patterns\":[\"intercept-for-allies\"]}]. Remove the fit_notes entry at armour/models/0 (it is the only one, so drop the key). Add \"abilities/0\" to the supports of the sources bot_sniper and bot_sniper_beam_tool_weapon. Add uncertain {\"path\":\"abilities/0\",\"note\":\"That the beam also saves teammates is read from its automatic anti-missile task and its reach in the game file; no page says it in words.\"}. Keep the interceptor model. Also change: research/r4/merge/README-b.md line 18, 'Shroud' to 'Shroud, Gil-E'; research/registry-notes/games-r4.md line 413 (Shooting down missiles and pods), where guarding allies goes in a fit_note, to: guarding allies links intercept-for-allies, and downing pods goes in a fit_note. The pattern is only in data/pattern-registry.json, so no pattern file needs a sync."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "CONV-02",
+            "severity": "major",
+            "units": [
+              "hw1.prophet-of-regret.prophet-of-regret",
+              "hw1.brute-chieftain.brute-chieftain",
+              "hw1.arbiter.arbiter"
+            ],
+            "path": "data/units/hw1.json prophet-of-regret: abilities/0/kind",
+            "summary": "The three Covenant leader powers work the same way, but Cleansing is channel while Vortex and Rage are toggle.",
+            "evidence": "Printed: Rage toggle, Vortex toggle, Cleansing channel. All three start on one press and drain supplies while they run. Vortex was recoded to toggle because nothing says a key is held or that moving breaks it off; the same is true of Cleansing (https://www.halopedia.org/Energy_projector, Halo Wars part: press the button, then steer with the stick). The Disruption Bomb stops all leader powers, so it does not separate them.",
+            "fix": "abilities/0/kind: \"channel\" to \"toggle\". uncertain (path abilities/0/kind) note to: \"Toggle: one press starts it, the player steers it without holding a key, and it drains supplies until it is ended or cut off, as Rage and Vortex do. No page read says how the player ends it.\" as_player: change \"let go early\" to \"end it early\". Cooldown stays."
+          },
+          "verdict": {
+            "id": "CONV-02",
+            "real": true,
+            "reason": "The three Covenant leader powers have the same start, the same recharge and the same drain, so they need one kind. Channel needs a held key or an end on release, moving or interruption, and no source shows any of these for Cleansing alone.",
+            "evidence": "Read https://www.halopedia.org/Energy_projector, Halo Wars section: one button press, then the stick moves the beam. abilities.xml gives the three powers identical entries; powers.xml gives Cleansing and Vortex the same start cost and the same drain. Printed kinds: Rage toggle, Vortex toggle, Cleansing channel. Other paid drains are toggles too (the SC2 Oracle's Pulsar Beam, the SC2 cloaks). The Disruption Bomb stops all three alike.",
+            "fix": "data/units/hw1.json hw1.prophet-of-regret.prophet-of-regret: abilities/0/kind \"channel\" to \"toggle\". uncertain (path abilities/0/kind) note to \"Toggle, as on Rage and Vortex: one press starts the beam, the player then steers it with the stick, and it drains supplies until it is ended or cut off. No page read says that a key is held, that moving breaks it off, or how the player ends it.\" (this wording is safer than the finder's, which states as a fact that no key is held). as_player: \"let go early\" to \"end it early\". The cooldown stays medium; FACT-01 of the facts check gives Rage and Vortex the same band."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "CONV-03",
+            "severity": "major",
+            "units": ["mechwarrior.clan.dire-wolf", "pa.shared.gil-e"],
+            "path": "data/units/mechwarrior.json dire-wolf: body/plan",
+            "summary": "Two mechs with a torso, arms and backward legs are coded by opposite readings: Gil-E humanoid mech (upper body decides), Dire Wolf reverse-joint walker (legs decide).",
+            "evidence": "Printed: Dire Wolf chicken-walker, body notes with a weapon pair on each arm and a twisting torso; Gil-E humanoid-mech, whose note says the legs bend backward but the plan goes by the upper body. The body-plan list is about upper-body shape and leaves legs to mobility. https://mechwiki.fandom.com/wiki/BattleMech names the Dire Wolf reverse-joint (legs only). https://www.sarna.net/wiki/Dire_Wolf_(Daishi), Design Quirks, has no minimal-arms entry, unlike the Raven and Catapult pages.",
+            "fix": "body/plan: \"chicken-walker\" to \"humanoid-mech\". uncertain (path body/plan) note to: \"Humanoid mech by the upper body: a twisting torso with a weapon arm on each side, and no minimal-arms quirk. Its legs bend backward (https://mechwiki.fandom.com/wiki/BattleMech, read, not cited), which the body-plan list leaves to mobility; if legs were to decide, reverse-joint walker would fit.\" Flavour stays empty (recomputed)."
+          },
+          "verdict": {
+            "id": "CONV-03",
+            "real": true,
+            "reason": "The body list describes the upper body and leaves legs to mobility. A torso with two weapon arms is the humanoid mech's description; a cockpit or gun pod on backward legs is the other plan's. The Gil-E is coded by that reading, so the Dire Wolf must be too.",
+            "evidence": "Printed: Dire Wolf chicken-walker with weapons on both arms and a twisting torso; Gil-E humanoid-mech with backward legs. Read https://mechwiki.fandom.com/wiki/BattleMech: it names the Dire Wolf among reverse-joint designs, which is about legs only. Read https://www.sarna.net/wiki/Dire_Wolf_(Daishi), Design Quirks: two quirks, neither about arms, while the Raven and Catapult pages list the minimal-arms quirk. Tried on a temporary copy: validate OK, no new atypical break, flavour still empty.",
+            "fix": "data/units/mechwarrior.json mechwarrior.clan.dire-wolf: body/plan \"chicken-walker\" to \"humanoid-mech\"; uncertain (path body/plan) note to \"Humanoid mech by the upper body: a twisting torso with a weapon arm on each side, and no minimal-arms quirk among its design quirks on the BattleTechWiki. Its legs bend backward (https://mechwiki.fandom.com/wiki/BattleMech, read, not cited), which the body-plan list leaves to mobility; if legs were to decide, reverse-joint walker would fit.\". flavour_affinity stays []. Also change mechwarrior.clan.executioner, uncertain (path body/plan), whose note still lets legs decide, to \"No page read describes the legs. Humanoid mech follows from the upper body, a torso with weapon arms; backward-bending legs would not change that, since the body-plan list leaves legs to mobility.\". Raven and Catapult stay."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "CONV-04",
+            "severity": "major",
+            "units": ["hw1.covenant.banshee", "hw1.covenant.vampire", "pa.shared.icarus"],
+            "path": "data/units/hw1.json banshee: body/size",
+            "summary": "The Banshee, an attack flyer, is sized by footprint although the large examples (attack helicopters, jets) cover it.",
+            "evidence": "Printed: Banshee rotorcraft medium; Vampire rotorcraft large; Icarus rotorcraft large. Sizes rule: examples win over measurements. The entry itself calls it an attack flyer and a light fighter; https://halo.fandom.com/wiki/Type-26_Ground_Support_Aircraft names it a ground support aircraft. The b04 check left it open. A judgement call: the light scout helicopter example is the case for medium.",
+            "fix": "body/size: \"medium\" to \"large\". uncertain (path body/size) note to: \"No size example names a Covenant flier. Large is coded because the attack helicopter and jet examples cover a one-seat attack flyer, as for the Vampire. Its footprint in objects.xml is about half a main tank's, so it would be medium if measured or read as a light scout helicopter.\" Armour class (light) and class are unchanged."
+          },
+          "verdict": {
+            "id": "CONV-04",
+            "real": true,
+            "reason": "Examples win over measurements. A crewed one-seat attack flyer is covered by the jet and attack helicopter examples. The SC2 half already settled this kind of case the same way. It stays a judgement call, because the light scout helicopter is a medium example.",
+            "evidence": "Printed: Banshee medium, Vampire large, Icarus large. research/registry-notes/games-r4.md line 499: a crewed ship that does a fighter's or gunship's job is large; the SC2 Phoenix is large on that ground although its circle alone gives medium. Read https://halo.fandom.com/wiki/Type-26_Ground_Support_Aircraft: the infobox roles are fighter, ground support and reconnaissance. Tried on a temporary copy: validate OK.",
+            "fix": "data/units/hw1.json hw1.covenant.banshee: body/size \"medium\" to \"large\"; uncertain (path body/size) note to \"No size example names a Covenant flier. Large is coded because the attack helicopter and jet examples cover a one-seat attack flyer, as for the Vampire. Its footprint in objects.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/objects.xml) is about half a main tank's, so it would be medium if it were measured or read as a light scout helicopter.\". Class, body plan, armour class and flavour do not change."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "CONV-05",
+            "severity": "major",
+            "units": ["hw2.colony.skitterer"],
+            "path": "data/units/hw2.json skitterer: fit_notes (path modes)/note",
+            "summary": "The fit note says no pattern is registered for attaching, but the unit links ride-on-ally.",
+            "evidence": "Printed: abilities/0 patterns ride-on-ally (category transport-garrison in data/pattern-registry.json). Fit note at modes gives the missing pattern as the reason for having no mode.",
+            "fix": "note: old \"While attached it moves as its host does and cannot act apart from it. A mode must name the pattern that switches to it, and none is registered, so the change is described in the ability.\" new \"While attached it moves as its host does and cannot act apart from it. Modes are deploy, siege and transform forms, and riding a teammate is none of these, so the change is described in the ability that links ride-on-ally.\""
+          },
+          "verdict": {
+            "id": "CONV-05",
+            "real": true,
+            "reason": "The fit note's reason is out of date: the unit now links ride-on-ally. The missing mode itself is right.",
+            "evidence": "Printed: abilities/0 patterns [ride-on-ally]; the fit note at modes says no such pattern is registered. The only other rider in the data, the Elemental, has no mode either.",
+            "fix": "data/units/hw2.json hw2.colony.skitterer, fit_notes (path modes) note to \"While attached it moves as its host does and cannot act apart from it. Modes are deploy, siege and transform forms, and riding a teammate is none of these, so the change is described in the ability that links ride-on-ally.\""
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "CONV-06",
+            "severity": "minor",
+            "units": ["mechwarrior.clan.elemental"],
+            "path": "data/units/mechwarrior.json elemental: armament/2, 4, 5, 6 traits",
+            "summary": "The suit has the limited-ammo resource, yet only the missiles carry finite-ammo; its machine guns, flamer and Gauss rifle also use fixed loads, unlike its lasers.",
+            "evidence": "Printed: rockets finite-ammo; machine gun (2), machine gun (4), flamethrower (5), railgun (6) none. The Firestarter, LAM and Executioner machine guns carry it. Trait rule: mark the weapons that draw on the stock while others do not. https://www.sarna.net/wiki/Flamer_(Battle_Armor), https://www.sarna.net/wiki/Machine_Gun_(Battle_Armor), https://www.sarna.net/wiki/Heavy_Machine_Gun_(Battle_Armor) and https://www.sarna.net/wiki/Anti-Personnel_Gauss_Rifle_(Battle_Armor), infoboxes, give a fixed load (10, 50, 50 and 20 shots). b22 left it off because no page shows them running dry; the trait does not ask for that.",
+            "fix": "armament/2/traits, 4, 5 and 6: [] to [\"finite-ammo\"]. Add to the uncertain entry at armament: \"The finite loads are from the infoboxes of the battle armour weapon pages (read, not cited); in play they are unlikely to run dry.\""
+          },
+          "verdict": {
+            "id": "CONV-06",
+            "real": false,
+            "reason": "The evidence does not hold. The finding sets the guns apart from the lasers by the load per reload in the infoboxes, but the battle armour laser pages give such a load too. By that figure the small laser would need the trait as well. What sets the missiles apart is that the sources show them running out, and that is how the unit is coded. The trait stays on the missiles alone.",
+            "evidence": "Read https://www.sarna.net/wiki/Small_Laser_(Battle_Armor), https://www.sarna.net/wiki/ER_Micro_Laser_(Battle_Armor) and https://www.sarna.net/wiki/Micro_Pulse_Laser_(Battle_Armor): loads per reload of 30, 30 and 17, beside 10 for the flamer, 50 for the machine guns and 20 for the Gauss rifle. The unit's own page speaks of ammunition only for the missiles. The coder gave the same reason (hesitations-b.md line 1009).",
+            "fix": "No value changes. Optional, to stop the question coming back: add to the uncertain entry at armament of mechwarrior.clan.elemental: \"Each weapon page gives a load per reload, the lasers' pages included, so that figure does not set the guns apart from the lasers; only the missiles are shown running out, so only they carry finite-ammo.\""
+          },
+          "status": "not confirmed"
+        },
+        {
+          "finding": {
+            "id": "CONV-07",
+            "severity": "minor",
+            "units": ["hw2.cutter.jerome-092"],
+            "path": "data/units/hw2.json jerome-092: lineage",
+            "summary": "Jerome-092 has no lineage although the pages present this hero as the Halo Wars Spartan again.",
+            "evidence": "Printed: lineage absent; other carried-over hw2 designs take the hw1 slug. https://www.halopedia.org/Red_Team, Halo Wars 2 part, and https://www.halopedia.org/Jerome-092/Gameplay, opening tips, present the hero as playing much as in the first game. The hw1 Spartan is not coded yet, so the id rules make the slug.",
+            "fix": "add \"lineage\": \"spartan\". The same id then fits hw1's Spartan when it is coded."
+          },
+          "verdict": {
+            "id": "CONV-07",
+            "real": true,
+            "reason": "A source presents the two as one unit, which is the second ground of the lineage rule. The project's own preparation notes also call them one line. The slug follows the id rules for the first game's Spartan.",
+            "evidence": "Read https://www.halopedia.org/Red_Team (cited by the unit): the Halo Wars 2 section has the heroes play almost like their first-game selves, and the list of changes treats the skirmish Spartan as one unit that is now fielded singly and trained at the Armory instead of the Barracks. research/r4/prep/README.md line 57 calls the first game's Spartan the same line as Jerome-092. Printed: lineage absent, while tier/basis already names the plain Spartan as the matching unit.",
+            "fix": "data/units/hw2.json hw2.cutter.jerome-092: add \"lineage\": \"spartan\". Add \"lineage\" to the supports of its Red Team source. Add uncertain {\"path\":\"lineage\",\"note\":\"The first game's unit is the plain Spartan, which is not coded here. Halopedia's Red Team page has the heroes of both games play nearly alike, and it lists what changed for Spartans in skirmish as changes to one unit: only one at a time, and trained at the Armory instead of the Barracks.\"}, because the names differ."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "CONV-08",
+            "severity": "minor",
+            "units": ["hw1.forge.cyclops"],
+            "path": "data/units/hw1.json cyclops: uncertain (path lineage)/note",
+            "summary": "The note gives only the reason against the lineage it sits on.",
+            "evidence": "Printed: lineage cyclops; note ends that the jobs differ. https://www.halopedia.org/HRUNTING_Mark_III_(S)_Cyclops, Halo Wars 2 section, sets the two games' machines side by side as one another's counterparts, which is the second ground of the lineage rule.",
+            "fix": "note to: \"Halo Wars 2 has a Cyclops too (https://www.halopedia.org/HRUNTING_Mark_III_(S)_Cyclops, read, not cited). That page treats the two as counterparts, so the lineage stands, although the later one is a gun-armed anti-vehicle unit with another job.\""
+          },
+          "verdict": {
+            "id": "CONV-08",
+            "real": true,
+            "reason": "Minor. The note at lineage gives only the reason against the value it explains, so a reader would take the value for a mistake.",
+            "evidence": "Printed: lineage cyclops, and a note that ends with the jobs differing. Read https://www.halopedia.org/HRUNTING_Mark_III_(S)_Cyclops, Halo Wars 2 section: it calls the first game's machine this one's counterpart while telling how the job changed. games-r4.md line 551 gives a design that Halo Wars 2 also has its hw1 slug.",
+            "fix": "data/units/hw1.json hw1.forge.cyclops, uncertain (path lineage) note to \"Halo Wars 2 has a Cyclops too (https://www.halopedia.org/HRUNTING_Mark_III_(S)_Cyclops, read, not cited). That page treats the two as counterparts, so the lineage stands, although the later one is a gun-armed anti-vehicle unit with another job.\""
+          },
+          "status": "confirmed"
+        }
+      ],
+      "settled": [
+        {
+          "point": {
+            "point": "CS-01",
+            "decision": "keep",
+            "rule": "Confidence levels and their tie-break (docs/vocabularies.md), judged on the cited pages (night decision N4, docs/handoff.md); a data and wiki clash counts as a contradiction; a unit drops to medium only when a contradicted point decides a coded term and no official text settles it; a speed or reach word beside a printed figure is not band data (hw2 notes).",
+            "evidence": "Read every sources_disagree entry of the four games under that one habit. hw1: Arbiter and Vampire stay medium; Elephant, Cyclops, Brute Chieftain (the manual settles the stock stun), Prophet, Banshee, Hunter and Ghost stay high, because each clash decides no term or is settled. hw2: the clashes of Jerome-092, Kinsano's Cyclops, Scarab, Skitterer, Methane Wagon, Shroud and Hunter Captain are loose words beside figures, lore wording or same-band numbers. pa: the developers' posts or the current PA Lobby line settle them. mechwarrior: official notes settle them or the odd figure is on an uncited page. All other levels stand.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-01",
+            "real": false,
+            "reason": "Right for most units, wrong for three of Halo Wars 2. The hw2 note (games-r4.md line 595) says itself that a speed word and a figure can give different bands, and that such an entry is marked sources_disagree. So the word is not loose, as the finder reads it: it names another band. The tie-break then drops a unit to medium when the contradicted point decides a band and no official text settles it. For these three the official text (tooltip or codex) speaks against the coded band, so it cannot settle the point in its favour. A note that says which source to take is no official text: hw1 has the same kind of note, and the Arbiter and the Vampire still stand at medium. One habit for all gives medium here. The other flagged units stay as they are.",
+            "evidence": "Printed every flagged entry and read the cited pages. Scarab: the row on https://www.halopedia.org/Banished_War_Council calls it slow, https://halowars2.com/scarab.html gives 11, which is medium. Skitterer: the row on https://www.halopedia.org/Banished_outpost calls it fast, https://halowars2.com/skitter.html gives 16, medium. Methane Wagon: the codex text on its cited page calls it slow, https://halowars2.com/methane-wagon.html gives 14, medium. The Season 0 to 15 pages give no speed for the three. Stay high: Jerome-092 (the official Season 6 note gives the site's own figure), Kinsano's Cyclops (the codex only says limited, which names no band), Hunter Captain (long either way), Shroud (speed and price bands the same either way; the wait figure is uncontested), Jackrabbit (an official note settles the price), the Colossus (nothing flagged), hw1 Hunter (the contrary data page is not cited, night decision N4; the closest call), Ghost (same band), Banshee (the contrary page is not cited), Elephant, Cyclops, Chieftain and Prophet (official text, or no term hangs on it), all pa units (developer posts, or the same band) and the flagged mechwarrior entries (no term, or an uncited page). Arbiter and Vampire stay medium.",
+            "fix": "data/units/hw2.json: confidence \"high\" to \"medium\" on hw2.banished.scarab, hw2.colony.skitterer and hw2.yapyap.methane-wagon, each with a new uncertain entry at path confidence, as the Vampire has. Scarab and Skitterer: \"Medium comes only from the High or Medium tie-break: the in-game tooltip and HaloWars2.com, both cited, point to different speed bands (see mobility/speed). The rest is backed by in-game text and by pages that agree.\" Methane Wagon: \"Medium comes only from the High or Medium tie-break: the in-game codex and HaloWars2.com, both cited, point to different speed bands (see mobility/speed). The rest is backed by in-game text and by pages that agree.\" No band changes. The Jerome-092 flag that REGI-05 adds does not lower that unit."
+          },
+          "status": "overturned"
+        },
+        {
+          "point": {
+            "point": "CS-02",
+            "decision": "keep",
+            "rule": "Confidence: two wikis are independent unless one names the other as its source; only cited pages count.",
+            "evidence": "The cited MechWarrior Online Wiki variant and chassis pages of the nine units name no other wiki. Two cited equipment pages (ECM and NARC, for the Raven) list a BattleTechWiki link under References, but the Raven's own variant page does not. The chassis pages of the Firestarter and Executioner that do name it are not cited. All nine stay high.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-02",
+            "real": false,
+            "reason": "The reading of independence is right, but not all nine units have two established sites. The Phoenix Hawk LAM does not use the MechWarrior Online Wiki at all. It rests on the BattleTechWiki and one Mordel.Net forum topic. A forum is source kind community, low on its own, and so not a second established site. No official text on the model was read. That is the description of medium.",
+            "evidence": "Printed the hosts and kinds of all sources: LAM wiki www.sarna.net (four pages) and community mordel.net (one topic). In all the data it is the only high unit with one established site and no official text, apart from the SC2 Archon, which has a rule of its own for official text (games-r4.md line 506). The coder doubted it too (hesitations-b.md line 983). The other eight hold: the cited MechWarrior Online Wiki pages about the units name no other wiki, and the Raven, Hatchetman, Elemental and Executioner have official pages as well.",
+            "fix": "data/units/mechwarrior.json mechwarrior.inner-sphere.phoenix-hawk-lam: confidence \"high\" to \"medium\"; add uncertain {\"path\":\"confidence\",\"note\":\"Medium because everything rests on one established site, the BattleTechWiki. The readout on Mordel.Net agrees with it, but it is a forum topic, a source kind that does not make a second established site, and no official text on this model was read.\"}. The other eight stay high."
+          },
+          "status": "overturned"
+        },
+        {
+          "point": {
+            "point": "CS-03",
+            "decision": "change",
+            "rule": "Lineage (docs/fields.md): the same name and job, or a source presenting the unit as the same one in another game; the id is the slug from the earliest registry game.",
+            "evidence": "https://www.halopedia.org/Red_Team, section on Halo Wars 2, presents the Red Team heroes as near copies of their Halo Wars selves; https://www.halopedia.org/Jerome-092/Gameplay says the Cutter version plays much like the campaign one, which matches the first game. So Jerome-092 needs the id from the first game. The other lineages of the 36 stand: hw1 cyclops (the Cyclops (S) page pairs the two games' machines), arbiter, banshee, ghost, hunter; hw2 scarab; Hunter Captain, Kinsano's Cyclops and both Atlases rightly have none.",
+            "fix": "data/units/hw2.json hw2.cutter.jerome-092: add \"lineage\": \"spartan\" (CONV-07). Extend the hw1 Cyclops note (CONV-08)."
+          },
+          "verdict": {
+            "id": "CS-03",
+            "real": true,
+            "reason": "Right. Jerome-092 needs the id, and every other lineage of the 36 stands.",
+            "evidence": "Printed all lineages in the data. Red Team page as under CONV-07. The Atlas of pa and the Atlas of mechwarrior share a name but no design, and the field is for the same design; the same holds for the two Colossus units and the two Banshee units of Halo and StarCraft II. No page read presents Kinsano's Cyclops or the Hunter Captain as a unit of the first game.",
+            "fix": "As CONV-07 and CONV-08."
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-04",
+            "decision": "keep",
+            "rule": "Sizes: infantry is small. Armour-class steps in order: step 1 (armour map) for hw1, step 2 (the game's armour word) for hw2.",
+            "evidence": "The hw1 data category reads as light at step 1; HaloWars2.com calls the Captain heavily protected and step 2 takes that word. The difference comes from the written order, and the small plus heavy break is recorded in atypical.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-04",
+            "real": true,
+            "reason": "Keep. The two games reach the class by different steps, and both steps are applied as written.",
+            "evidence": "games.json: hw1 has an armour map, and the Hunter's data category reads as light at step 1. hw2 has no map, so step 2 takes the game's word, heavy, for the Captain. The size break (small with heavy) is in atypical. Both are infantry, so small.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-05",
+            "decision": "keep",
+            "rule": "Sizes and classes: a power suit at soldier size is infantry, medium or bigger is a walker; armour-class step for suits bigger than a soldier.",
+            "evidence": "The hw1 Cyclops is measured well over a Marine in the game data, so walker, medium, power-suit and medium armour, the same reading as Kinsano's Cyclops.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-05",
+            "real": true,
+            "reason": "Keep. A suit bigger than a soldier is a walker with medium armour, by the power-suit row and the soldier rule.",
+            "evidence": "Printed: collision circle about two and a half times a Marine's, so medium by measurement; the same reading as Kinsano's Cyclops of hw2.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-06",
+            "decision": "keep",
+            "rule": "Class and nature lists: an anti-gravity ground skimmer is hover; organic is not allowed on the hover class; open mount for an exposed rider.",
+            "evidence": "The Prophet rides a throne and is not on foot. The fit note on nature and the atypical entry on the mount already record the strain, and the measured size and step 5 health give medium and heavy.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-06",
+            "real": true,
+            "reason": "Keep. The rider is not on foot and the throne hovers, so infantry does not fit. Organic is not allowed on the hover class. Step 5 gives heavy, because the map leaves the category out and no other step decides.",
+            "evidence": "Read the class, nature, body and armour-class rows in docs/vocabularies.md and printed the entry. Every strain is recorded (fit note on nature, atypical entry on the mount, uncertain entries on class, nature and armour class). On the body plan see also_found 3.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-07",
+            "decision": "change",
+            "rule": "Ability kinds, tie-break Active or Channel: channel needs a held key or an end on release, movement or interruption; modes[].via names the pattern that switches.",
+            "evidence": "The via stays upgrade-in-field (a bought, permanent new form). The kind does not: one press starts Cleansing, no key is held, and it drains supplies while it runs (https://www.halopedia.org/Energy_projector, Halo Wars part; manual leader entry). That is how Vortex and Rage work, both coded toggle. The Disruption Bomb stops all leader powers alike, so it cannot set Cleansing apart.",
+            "fix": "data/units/hw1.json prophet: abilities/0/kind channel to toggle, with the note changes in CONV-02."
+          },
+          "verdict": {
+            "id": "CS-07",
+            "real": true,
+            "reason": "Right on both halves. upgrade-in-field covers a bought, permanent new form, and the kind becomes toggle.",
+            "evidence": "See CONV-02. In data/units, transform is used only for forms that switch back and forth.",
+            "fix": "As CONV-02."
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-08",
+            "decision": "keep",
+            "rule": "Area denial needs a Lingering zone trait or an Area or Summon pattern, and something that stays on the ground.",
+            "evidence": "The manual's Brute Chieftain entry calls Vortex a damaging field, and it links leave-hazard-zone, a zone that lasts while it is fed. The Prophet's beam links the steered-beam pattern and is read as a strike that leaves nothing behind. The written rule does not settle a steered field more closely, so both stay as coded.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-08",
+            "real": false,
+            "reason": "The keep is wrong. The tie-break between area denial and siege asks for something that stays on the ground: mines, a lingering zone, turrets or fortifications. Vortex is a ball the player steers through the air at a pace above a soldier's. Nothing is left where it was. Meeting the role's requires through leave-hazard-zone is not enough, because the description must fit as well. The written rule does settle this: the registry check used the same tie-break to keep the Prophet out (REGI-02) and named the Chieftain as the odd one. So neither has the role. The pattern link itself may stay.",
+            "evidence": "powers.xml, CovLeaderWave: the ball travels up to 55 from him, 4 to 25 high, at 15 to 30 a second, while a Marine moves at 10; it ends with a blast. The manual (PDF page 18) calls it a damage field that can blow up, with nothing about ground it holds. All other area-denial units in data/units rest on something fixed: mines, turrets, a storm or cloud left in place, a wall of fire, set fires. The Iron Harvest Nakovalnya was refused the role on the same ground. Coder and checker both doubted it (hesitations-b.md lines 98, 117 and 124). For the free slot: https://www.halopedia.org/Covenant_Temple, Destiny row, gives an area stun that kills stunned soldiers, which is a step 5 basis for anti-infantry. Tried on a temporary copy: validate OK, flavour unchanged.",
+            "fix": "data/units/hw1.json hw1.brute-chieftain.brute-chieftain: roles/secondary [\"disabler\",\"area-denial\"] to [\"disabler\",\"anti-infantry\"]; if the merge does not want an upgrade to fill the slot, [\"disabler\"] alone. fit_notes (path roles) used: \"assault, disabler, area-denial\" to \"assault, disabler, anti-infantry\". uncertain (path roles/secondary) note to \"Disabler rests on Vortex, which holds units in the air, and on the stun of his upgrades. Anti-infantry comes from the last upgrade, Destiny (roles.secondary step 5), which stuns everything around the blow and kills the soldiers it stuns. Area denial is left out: Vortex is a ball the player steers through the air, and nothing stays on the ground once it moves on or ends.\" The Prophet of Regret stays without area denial."
+          },
+          "status": "overturned"
+        },
+        {
+          "point": {
+            "point": "CS-09",
+            "decision": "keep",
+            "rule": "Abilities rule: a passive entry is allowed when a source names an upgrade that adds a mechanic no word-list term covers; Stock values: upgrade shields go in armour.notes.",
+            "evidence": "Bonded Shield turns shots aside and adds no shield points, and no armour model says that. The entry has both the passive and the armour.notes line. The Ghost's bought shield and dodge are covered by armour-model terms, so no ability there is consistent.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-09",
+            "real": true,
+            "reason": "Keep. The upgrade makes the shield turn shots aside, which is a mechanic and not just a number, and no armour model says it, so a passive is allowed. The line in armour.notes follows the Stock values rule. The two places do different jobs.",
+            "evidence": "Read all fifteen armour models in docs/vocabularies.md: none covers deflecting shots. deflect-shots is on the list of patterns that were not made (README-b.md).",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-10",
+            "decision": "keep",
+            "rule": "Body plans: casemate is a chassis with forward-fixed guns and no turret; open mount needs exposed riders and allows only free aim or limited arc.",
+            "evidence": "The Ghost has an exposed rider and guns fixed forward in the hull. Each plan fits one half; casemate breaks no mount rule and the fit note says what is missing. The rule gives no better answer.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-10",
+            "real": true,
+            "reason": "Keep. Casemate breaks no rule on a hover bike with guns fixed in the nose, and open mount does not allow body aim. The fit note names what is missing.",
+            "evidence": "Read the two body rows and their tie-breaks. The Prophet has the same two features (an exposed rider, built-in forward guns) and is coded open mount with an atypical entry; see also_found 3.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-11",
+            "decision": "change",
+            "rule": "Sizes: examples win over measurements; measure only a unit that no example covers. Large names attack helicopters and jets.",
+            "evidence": "The Banshee is the Covenant attack flyer: its own entry calls it an attack flyer and a fighter, and https://halo.fandom.com/wiki/Type-26_Ground_Support_Aircraft names it an aircraft for ground support. The jet and attack helicopter examples cover that, so the footprint should not decide. The Vampire (large, by likeness to a jet) and the pa Icarus are read this way. The one counter-argument is the light scout helicopter example, as the official site also gives it scouting.",
+            "fix": "data/units/hw1.json banshee: body/size medium to large (CONV-04)."
+          },
+          "verdict": {
+            "id": "CS-11",
+            "real": true,
+            "reason": "Right: large, by the attack flyer examples.",
+            "evidence": "See CONV-04.",
+            "fix": "As CONV-04."
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-12",
+            "decision": "change",
+            "rule": "modes[]: deploy, siege and transform forms, each named by the pattern that switches to it.",
+            "evidence": "Riding a teammate is a transport and garrison link, not one of those forms, and the Elemental's ride is coded without a mode too. So no mode. The fit note that says no pattern is registered is out of date: abilities/0 of the same unit links ride-on-ally.",
+            "fix": "Correct the fit note at modes (CONV-05)."
+          },
+          "verdict": {
+            "id": "CS-12",
+            "real": true,
+            "reason": "Right: no mode, and the fit note needs correcting.",
+            "evidence": "docs/fields.md line 111 limits modes to deploy, siege and transform forms. The one other rider, the Elemental, has no mode.",
+            "fix": "As CONV-05."
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-13",
+            "decision": "keep",
+            "rule": "hw2 shields note: regen-shield when the unit's own sources give it a stock shield.",
+            "evidence": "https://www.halopedia.org/Mark_II_(J)_Colossus: the design section (from a lore book) lists a shield kit; the Phoenix Log remark about shield generators is a joking line on the machines' mysterious source, not a plain statement about their armour. No description line or patch note shows a shield in play. flat-pool stays, with the existing uncertain entry.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-13",
+            "real": true,
+            "reason": "Keep flat-pool. The shield kit is lore, and game figures now speak against a shield in play.",
+            "evidence": "New evidence: https://halowars2.com/colossus.html, already cited, shows only health (17,500), while the same site prints a shield row for units that have one: the Wraith (4,244), Jerome-092 (7,000), Kinsano's Cyclops and the Hunter Captain (8,500 each). The Season 4 notes raise only the health of the Colossus. The codex line speaks of the hidden source of the machines, not of their armour.",
+            "fix": "No value changes. Optional addition to its uncertain entry at armour/models: \"HaloWars2.com, which prints a shield figure for units that have one, shows only health for the Colossus.\""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-14",
+            "decision": "keep",
+            "rule": "Siege coding rule: a long-range missile counts only when sources say it is built mainly to destroy structures; Sizes by examples, then soldier widths.",
+            "evidence": "https://palobby.com/units/unit/bot_tactical_missile?version=titans, Target Priorities of the first launcher: defence structures lead, then commanders and mobile units, then other buildings. A targeting order is not a statement of purpose, and the developers present it as a skirmisher. Assault stays. About two Dox widths gives medium.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-14",
+            "real": true,
+            "reason": "Keep assault and medium. Siege needs sources that say the missile is built mainly against structures. The priority list puts defences first, but ordinary buildings come after mobile units, and the developers describe other jobs.",
+            "evidence": "Read https://palobby.com/units/unit/bot_tactical_missile?version=titans, Target Priorities: defences, commander, mobile units, then other structures. The Steam feed says the unit long served against vehicles and orbital units and was moved toward a heavy skirmisher; the post of 16 March 2026 calls it a mid-range skirmisher. About two Dox widths is medium.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-15",
+            "decision": "keep",
+            "rule": "can_target: a family that leaves out structures lists them only when sources say the weapon damages buildings.",
+            "evidence": "https://palobby.com/units/unit/bot_sniper?version=titans, Target Priorities of the first weapon, names buildings, but no page says it damages them, and the pa note gives structures only where the family allows.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-15",
+            "real": true,
+            "reason": "Keep. The sniper family leaves structures out, and the rule wants a source that says the weapon damages buildings. A list of what it aims at first is not that.",
+            "evidence": "docs/fields.md line 81, structures clause. Read https://palobby.com/units/unit/bot_sniper?version=titans: structures appear only under Target Priorities. The pa note gives structures only where the family allows them. The sniper units that do list structures have damage figures for buildings (Jarmen Kell, Anna Kos).",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-16",
+            "decision": "keep",
+            "rule": "Sizes: examples first, huge is two tanks or more. Body plans: launcher rack for a vehicle built around an exposed payload; casemate needs a fixed gun.",
+            "evidence": "The Manhattan is under twice the Leveler in length and width, and the rules do not say whether area counts. It has tracks, no turret and no gun, so casemate fits no better. Both codes stay with their uncertain entries.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-16",
+            "real": true,
+            "reason": "Keep large and launcher rack. Under twice a tank's length and width is not twice a tank as the SC2 half reads that rule, by width and not by area. Neither body plan allows a blast on every side, so casemate would gain nothing.",
+            "evidence": "The SC2 notes read the rule by width: the Mothership's circle is over half as wide again as the Siege Tank's, and its note says it would be large by measurement. Printed: the Manhattan's bounds are nearly twice the Leveler's each way, its collision radius only a little larger. The uncertain entry already gives the area reading.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-17",
+            "decision": "keep",
+            "rule": "Sizes by aircraft examples; roles.secondary step 4 gives raider to a fast, light unit with a real weapon.",
+            "evidence": "The Icarus is large like the other aircraft. Raider meets its speed requirement, and the SC2 Phoenix, also air-only, holds it too.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-17",
+            "real": true,
+            "reason": "Keep both. An aircraft is large by the examples, and the rotorcraft plan does not go up to huge. Raider follows from step 4: fast, light, with a real weapon.",
+            "evidence": "Printed: speed ratio 2.25, fast; armour light. The rules drop a role only when official text calls its target a weak point, and raider has no target.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-18",
+            "decision": "keep",
+            "rule": "Squad crew: two or more soldiers or tiny drones moved as one, losing members as they go.",
+            "evidence": "The Locusts are one bot with one health bar and no members, and are coded small, not tiny. Solo stays.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-18",
+            "real": true,
+            "reason": "Keep solo. Squad needs two or more bodies moved as one that are lost one by one.",
+            "evidence": "Printed: one unit, one health bar, a footprint about as wide as the Dox. docs/vocabularies.md, squad row.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-19",
+            "decision": "keep",
+            "rule": "Armour-class step 4 names planes and boats as light; a kind named nowhere goes to step 5.",
+            "evidence": "Nothing says a hover destroyer is a boat. Step 5 by health against the Leveler gives heavy, with the uncertain entry.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-19",
+            "real": true,
+            "reason": "Keep heavy. The light row names boats, and the lists call sea-going units ships, so a hover destroyer is not clearly a named kind. It is coded hover, and step 5 decides by health. It is a closer call than the finder says, because the page does tie it to the navy.",
+            "evidence": "Read https://palobby.com/units/unit/hover_ship?version=titans: the description line says hover destroyer, the Unit Types box lists both Hover and Naval, and it is built at the Advanced Naval Factory; 2,000 health is above the Leveler's.",
+            "fix": "No value changes. Optional addition to its uncertain entry at armour/class: \"PA Lobby's Unit Types box lists it as both Hover and Naval.\""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-20",
+            "decision": "keep",
+            "rule": "mechwarrior note: respawn and the short jet cooldown rest on the piloted titles; otherwise the default.",
+            "evidence": "The LAM is a tabletop design with no piloted title, so bail-out as a proposal and no cooldown are right.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-20",
+            "real": true,
+            "reason": "Keep both. Respawn and the short jet cooldown are written for 'Mechs of the two piloted titles, and this model is in neither.",
+            "evidence": "games-r4.md, mechwarrior notes: the on-death line and the jump jet cooldown line both name the piloted titles. Printed: the other seven 'Mechs respawn in-game; the Elemental's respawn is a proposal too, so the point's count of eight in-game is one too many.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-21",
+            "decision": "change",
+            "rule": "Body plans (docs/vocabularies.md): the plan is the upper-body shape, legs live in mobility; humanoid mech is two legs with a torso and arms; reverse-joint walker is a cockpit or gun pod on backward-bending legs.",
+            "evidence": "https://mechwiki.fandom.com/wiki/BattleMech, Configuration, names the Dire Wolf among reverse-joint designs; no page read says how the Executioner's legs bend. But the Dire Wolf has a torso and two weapon arms, and https://www.sarna.net/wiki/Dire_Wolf_(Daishi) lists no minimal-arms quirk (the Raven and Catapult do have it). The pa Gil-E, with backward legs, a torso and arms, is coded humanoid mech for that reason. Executioner stays.",
+            "fix": "data/units/mechwarrior.json dire-wolf: body/plan chicken-walker to humanoid-mech (CONV-03)."
+          },
+          "verdict": {
+            "id": "CS-21",
+            "real": true,
+            "reason": "Right: the Dire Wolf changes and the Executioner stays.",
+            "evidence": "See CONV-03. No page read says how the Executioner's legs bend, and under this reading it does not matter.",
+            "fix": "As CONV-03, with the note of the Executioner."
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-22",
+            "decision": "keep",
+            "rule": "roles.secondary: requires met and the description must fit; disabler stops enemies from acting.",
+            "evidence": "The flamer's heat pattern is control, which meets the requirement, but the heat alone does not shut a 'Mech down, so the description does not fit. Zone stays: the BattleTechWiki Flamer and Firestarter pages describe fires set to slow or block pursuers. The battle armour flamer page says nothing of fires, so no zone on the Elemental is consistent.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-22",
+            "real": true,
+            "reason": "Keep. The added heat stops short of a shutdown by itself, so it does not stop the enemy from acting. The set fires do fit area denial.",
+            "evidence": "Read https://www.sarna.net/wiki/Flamer: flamers are used to set woods or towns alight to slow the enemy. The only other unit with stack-to-overload, the Voltaic Tank, has disabler from its silence trait and its tooltip, not from that pattern.",
+            "fix": ""
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "CS-23",
+            "decision": "change",
+            "rule": "Availability: limited covers a set number per match. Trait finite-ammo: with the limited-ammo resource, on every weapon that draws on a fixed stock while others do not.",
+            "evidence": "Availability stays limited (one Point per mission in MechWarrior 5: Clans can be read as a set number). The traits do not: the battle armour weapon pages give the machine guns, flamer and Gauss rifle a fixed load per reload, the unit's own text says the flamer has its own fuel tank, and 'Mech machine guns carry the trait.",
+            "fix": "Add finite-ammo to armament/2, 4, 5 and 6 (CONV-06)."
+          },
+          "verdict": {
+            "id": "CS-23",
+            "real": false,
+            "reason": "Half right. Availability stays limited, as decided. The trait change is wrong: the load per reload is on the laser pages as well, so it does not separate the guns from the lasers.",
+            "evidence": "See CONV-06 (three laser pages read). docs/vocabularies.md, availability: a cap of a few at a time per side is limited, and the uncertain entry says one Point per mission.",
+            "fix": "Keep armament/2, 4, 5 and 6 traits at []. Optional note as under CONV-06."
+          },
+          "status": "overturned"
+        },
+        {
+          "point": {
+            "point": "CS-24",
+            "decision": "keep",
+            "rule": "mechwarrior note: a melee weapon the design carries is a weapon of the melee family.",
+            "evidence": "The Hatchetman carries the hatchet as part of the design; secondary slot, blades, melee delivery and range all follow.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "CS-24",
+            "real": true,
+            "reason": "Keep. The registry note says it in words: a melee weapon the design carries is a weapon of the melee family.",
+            "evidence": "games-r4.md, Physical attacks bullet, names a hatchet as the example. Printed: secondary slot, blades, melee damage, delivery and range, and an uncertain entry that says it exists only on the tabletop.",
+            "fix": ""
+          },
+          "status": "upheld"
+        }
+      ],
+      "also_found_by_the_skeptic": [
+        {
+          "severity": "minor",
+          "units": ["hw2.kinsano.kinsanos-cyclops"],
+          "path": "data/units/hw2.json kinsanos-cyclops: uncertain (path armament/0/range)",
+          "summary": "The note says the codex calls the flamers' reach short. The codex says limited, which names no band, so there is no clash and no flag is due.",
+          "evidence": "Read https://www.halopedia.org/Phoenix_Logs, Flame Cyclops entry: the word is limited. games-r4.md line 595 lists the reach words that count; this is not one of them.",
+          "fix": "note to \"The codex calls the flamers' reach limited, a loose word that names no band. HaloWars2.com's figure gives medium and is taken.\" and remove \"sources_disagree\": true from that entry."
+        },
+        {
+          "severity": "minor",
+          "units": ["hw2.colony.hunter-captain"],
+          "path": "data/units/hw2.json hunter-captain: uncertain (path armament/1/range)",
+          "summary": "The note's last sentence says the words would make the upgraded beam off-screen. The off-screen rule says a reach known only from words passes the sight figure only when a source says so, and none does.",
+          "evidence": "Read https://halowars2.com/hunter-captain.html (reach 75, line of sight 75) and the Phoenix Log entry, which only says that the upgrade adds range.",
+          "fix": "note to \"The Phoenix Log and the unit's description line say the overcharge adds reach, while HaloWars2.com gives it the same reach as the stock beam. The figure is taken. The words alone would not make it off-screen: no source says that the upgraded beam outreaches the Captain's own sight, so the band is long either way.\" Keep the flag; confidence stays high."
+        },
+        {
+          "severity": "minor",
+          "units": ["hw1.prophet-of-regret.prophet-of-regret", "hw1.covenant.ghost"],
+          "path": "data/units/hw1.json body/plan of both",
+          "summary": "Two hover rides with an exposed rider and guns fixed forward are coded two ways: open mount on the Prophet, casemate on the Ghost. No written rule picks one, and each unit records what its plan misses, so no value is wrong.",
+          "evidence": "Printed both entries, the two body rows and their tie-breaks: open mount is tied to an exposed rider but allows only free aim or a limited arc; casemate is tied to fixed guns.",
+          "fix": "No value changes now. Put it on the list for the rule-fix round: which plan an open ride with fixed guns takes."
+        }
+      ],
+      "tool_problems": [
+        "scripts/page-text.mjs: asked for https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf, it cannot print a PDF. Used the text another job had already extracted under .progress/consist-registry/pdf/."
+      ]
+    },
+    {
+      "dimension": "facts",
+      "checked": [
+        "HW2 (9 units): every speed, sight and reach comparison in words against the HaloWars2.com rows (Marines 11, 65, 40), plus price and upgrade comparisons; all hold.",
+        "HW2 (9 units): patch claims against the Season 0, 2, 6, 9, 10, 14 and 15 pages; shields, taunt, stun, stomp and their cooldown bands.",
+        "HW1 (9 units): speed, sight, reach, health, price, damage-table, upgrade and EMP claims against the cached game data (speed, sight, reach and health for some 20 objects).",
+        "HW1 (9 units): leader powers (cost per second, cooldown), stasis, boarding and hijack claims across units; one contradiction (FACT-01).",
+        "PA (9 units): PA Lobby figures behind the comparisons in words (speed, sight, range, health, damage, energy, build and capture figures).",
+        "PA (9 units): what the posts of July, 15 November and 17 December 2026 changed, and whether every unit names it the same way (Commander, Icarus, Nyx, Bluehawk, Locusts).",
+        "MechWarrior (9 units): heat, ammunition, jump jets (refill figures from two patch notes), LRM and SRM behaviour, ECM, probe, TAG and Narc, handholds, aircraft targeting.",
+        "MechWarrior (9 units): speed, reach, jump distance, AirMech speed and armour comparisons against the BattleTechWiki, MechWarrior Online and Mordel.Net figures.",
+        "Comparisons in words worked out again: more than 100 across the four games.",
+        "The changed values of FACT-01 and FACT-02 tried in a scratch copy: scripts/validate.mjs passes, with no new warning."
+      ],
+      "items": [
+        {
+          "finding": {
+            "id": "FACT-01",
+            "severity": "major",
+            "units": ["hw1.arbiter.arbiter", "hw1.brute-chieftain.brute-chieftain"],
+            "path": "abilities/0/cooldown, abilities/0/summary, uncertain",
+            "summary": "Rage and Vortex are told as having no cooldown and have no band, but the game data gives them the same 20 second recovery that the Prophet's Cleansing is banded medium from.",
+            "evidence": "abilities.xml at the pinned commit (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml): entries CovLeaderGlassing, CovLeaderRage and CovLeaderWave are alike, each with RecoverTime 20, RecoverType Ability, RecoverStart Attack. The Prophet's abilities/0 has cooldown medium and its uncertain entry says all three Covenant leader powers share the figure. The other two units say the opposite and cite powers.xml, which holds running costs, not the recovery. The manual (https://halo.wiki.gallery/images/4/4d/HW_Manual.pdf, Special Attacks box) has a fired special charge up first; it names Rage as the Arbiter's special (it calls Vortex an ability). The job that coded these two shows no reading of abilities.xml. 20 seconds falls in medium (15 to under 45).",
+            "fix": "Both units, abilities/0: add \"cooldown\": \"medium\". Arbiter abilities/0/summary: replace the sentence that begins 'It has no cooldown; instead' with: 'After use it has to recharge; it also costs a small sum to start and then drains the player's supplies for every second it runs, faster while he strikes, with an extra charge for each lunge.' Chieftain abilities/0/summary: replace the sentence that begins 'It has no cooldown but' with: 'After use it has to recharge; it also costs a small sum to start and then drains the player's supplies every second, about twice as fast as an attacking Arbiter's Rage.' Arbiter uncertain/5: 'The doubled pace, the higher cost while striking and the charge for each lunge are read from powers.xml' (rest unchanged). Chieftain uncertain/3: end the list '... the throw at the end and its running cost come from powers.xml' (drop the missing cooldown; rest unchanged). Add to each an uncertain entry, path abilities/0/cooldown: 'The band rests on the recovery time of the entry CovLeaderRage [Chieftain: CovLeaderWave] in abilities.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml, read, not cited), the same figure as the Prophet's CovLeaderGlassing. No page read times this power itself.'"
+          },
+          "verdict": {
+            "id": "FACT-01",
+            "real": true,
+            "reason": "Rage and Vortex carry the same recharge entry in the game data as the Prophet's Cleansing, which is banded medium, so the two texts that say there is no cooldown are wrong. The silence of powers.xml, on which both units rest, holds for Cleansing as well. No page read denies the wait, and the coding job for these two units did not read abilities.xml.",
+            "evidence": "abilities.xml at the pinned commit: CovLeaderGlassing, CovLeaderRage and CovLeaderWave all have RecoverTime 20, RecoverType Ability, RecoverStart Attack. powers.xml: none of the three has an AutoRecharge line. The root_update.era copies of abilities.xml and powers.xml do not exist (404), so nothing overrides them. HW_Manual.pdf, PDF page 6: a fired special attack needs to charge up before its next use; page 19 calls Rage the Arbiter's special attack. Halopedia (The Arbiter (leader), Avitus) and Halo Nation (Avitus, Ripa 'Moramee) say nothing for or against a wait. 20 s falls in the medium band. The drain-team-funds pattern still fits, as the Prophet links it with a medium band. All edits below were applied in a temporary copy: validate.mjs ends OK, check-generator-data.mjs passes.",
+            "fix": "The finder's fix is right; exact form. data/units/hw1.json: (1) hw1.arbiter.arbiter abilities/0: add \"cooldown\": \"medium\" (none today). (2) hw1.brute-chieftain.brute-chieftain abilities/0: add \"cooldown\": \"medium\" (none today). (3) Arbiter abilities/0/summary: \"It has no cooldown; instead it costs a small sum to start\" becomes \"After use it has to recharge; it also costs a small sum to start\", the rest unchanged. (4) Chieftain abilities/0/summary: \"It has no cooldown but costs a small sum to start\" becomes \"After use it has to recharge; it also costs a small sum to start\", the rest unchanged. (5) Arbiter uncertain/5/note: \"the higher cost while striking, the charge for each lunge and the missing cooldown are read from powers.xml\" becomes \"the higher cost while striking and the charge for each lunge are read from powers.xml\". (6) Chieftain uncertain/3/note: \"the throw at the end, its running cost and the missing cooldown come from powers.xml\" becomes \"the throw at the end and its running cost come from powers.xml\". (7) Arbiter, new uncertain entry, path \"abilities/0/cooldown\", note \"The band rests on the recovery time of the entry CovLeaderRage in abilities.xml (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/abilities.xml, read, not cited), the same figure as the Prophet of Regret's CovLeaderGlassing. The manual says special attacks must charge up again; no page read times Rage itself, or says whether the wait starts when it is switched on or when it ends.\" (8) Chieftain, the same new entry with CovLeaderWave for CovLeaderRage and Vortex for Rage. Then format, docs, manifest and cards. No other text on either unit mentions a missing cooldown."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "FACT-02",
+            "severity": "major",
+            "units": ["hw2.colony.hunter-captain"],
+            "path": "armament/0/traits, armament/1/traits, roles/secondary",
+            "summary": "The unit's own cited HaloWars2.com page says the siphon beam slows what it hits; no slow trait is coded and no uncertain entry says why, so disabler is missing too. Already listed as an open question in merge-todo-b.",
+            "evidence": "https://halowars2.com/hunter-captain.html, the gameplay breakdown under Abilities & research reference: every hit of the stock beam leaves the target at 70% speed for one second, and Siphon Overcharge spreads that over an area, buildings included (also in the War Council research notes). No Halopedia page or patch note read says otherwise. Registry note games-r4 (HW2) gives the site's text about abilities the weight of any fan site (it names abilities, not weapon effects). The slow weapon trait is defined as slowing the target; the disabler role needs it, and a stock weapon ranks at roles.secondary step 3, ahead of anti-infantry, which rests on an upgrade's splash at step 5. validate.mjs passes with the change.",
+            "fix": "armament/0/traits: [\"heal-on-hit\",\"anti-air\"] to [\"heal-on-hit\",\"anti-air\",\"slow\"]. armament/1/traits: [\"heal-on-hit\",\"splash\",\"anti-air\"] to [\"heal-on-hit\",\"splash\",\"anti-air\",\"slow\"]. roles.secondary: [\"anti-infantry\"] to [\"disabler\",\"anti-infantry\"]. Append to armament/0/summary: 'Each hit also slows the target for a moment.' Append to armament/1/summary: 'The slow then covers that area as well.' Add uncertain, path armament/0/traits: 'The slow rests only on HaloWars2.com (https://halowars2.com/hunter-captain.html); no other page or patch note read mentions it.' uncertain roles/secondary: begin with 'Disabler rests on that slow (step 3).' and keep the anti-infantry sentence. If the merge leaves the question to Mustafa instead, add only the armament/0/traits uncertain entry, saying the slow is not yet coded."
+          },
+          "verdict": {
+            "id": "FACT-02",
+            "real": true,
+            "reason": "The site page that the unit already cites, and uses for speed, sight, reach and Taunt, also gives the stock beam a short slow and gives the overcharged beam that slow over an area. The unit is silent on it, so by the traits list the slow trait is missing, and step 3 of roles.secondary then gives disabler. The registry note gives this site the weight of any fan site, so its word counts but needs an uncertain entry. The finder's fix leaves out the source row.",
+            "evidence": "https://halowars2.com/hunter-captain.html (Base kit, Ordered upgrades, Raw ability numbers): the beam cuts the target's speed to 70% for one second; Overcharge spreads the slow over an area, buildings included. Its weapon fields were checked against the retail files on 12 November 2026. nerd-stats.html on the same site agrees. Halopedia's and Halo Alpha's Hunter Captain pages and the Season 2 to 15 pages neither confirm nor deny it. research/r4/fill/merge-todo-b.md lists it as open, not settled. All edits below were applied in a temporary copy: validate.mjs ends OK, with no new warning for this unit.",
+            "fix": "data/units/hw2.json, hw2.colony.hunter-captain. (1) armament/0/traits: [\"heal-on-hit\",\"anti-air\"] becomes [\"heal-on-hit\",\"anti-air\",\"slow\"]. (2) armament/1/traits: [\"heal-on-hit\",\"splash\",\"anti-air\"] becomes [\"heal-on-hit\",\"splash\",\"anti-air\",\"slow\"]. (3) roles/secondary: [\"anti-infantry\"] becomes [\"disabler\",\"anti-infantry\"] (step 3 ranks before step 5). (4) armament/0/summary, add at the end: \"Each hit also slows the target for a moment.\" (5) armament/1/summary, add at the end: \"The slow then covers that area as well.\" (6) uncertain/1/note, put in front: \"Disabler rests on the slow of the stock beam (roles.secondary step 3), which only HaloWars2.com gives.\" (7) New uncertain entry, path \"armament/0/traits\", note \"The slow rests only on HaloWars2.com (https://halowars2.com/hunter-captain.html); no other page or patch note read mentions it. The same holds for the wider slow at armament/1/traits.\" MISSING FROM THE FINDER'S FIX: (8) sources/4/note: \"used here for speed, sight, reach and Taunt's wait\" becomes \"used here for speed, sight, reach, the beam's slow and Taunt's wait\". (9) sources/4/supports: add \"armament/0/traits\", \"armament/1/traits\" and \"roles/secondary\". Then format, docs, manifest and cards. If the slow is to stay uncoded because one fan site alone gives it, item 7 must still be added, reworded to say it is not coded."
+          },
+          "status": "confirmed"
+        },
+        {
+          "finding": {
+            "id": "FACT-03",
+            "severity": "minor",
+            "units": ["mechwarrior.liao.catapult"],
+            "path": "countered_by/0/why",
+            "summary": "The Catapult says targets under ECM take much longer to lock; the Raven's entries say the slowdown was halved and speak only of a longer lock.",
+            "evidence": "Printed Catapult countered_by/0 and Raven sensors/notes, strengths/0 and counters/0. https://mwomercs.com/game/patch-notes/2854 (equipment adjustments, ECM) cuts the lock penalty from four times the normal lock time to two. The 'much' matches the figure from before that patch.",
+            "fix": "countered_by/0/why, new text: 'Targets inside an enemy ECM bubble take longer to lock, and a suite disrupting the Catapult itself stops its locks altogether.'"
+          },
+          "verdict": {
+            "id": "FACT-03",
+            "real": false,
+            "reason": "The Catapult's sentence is true as it stands. Since April 2024 a lock on a covered 'Mech takes twice the normal time, and a doubled time is fairly called much longer. It does not contradict the Raven's plain \"longer\". That the word came from the older, fourfold figure is a guess. No coded value depends on it.",
+            "evidence": "https://mwomercs.com/game/patch-notes/2854 (23 April 2024): the lock time on a covered 'Mech went from four times to twice normal. The MechWarrior Online Wiki's ECM page also says twice. Patches 2984, 3039, 3063, 3087, 3116 and 3127 do not change it.",
+            "fix": "None needed. Optional wording only, if the two units should match: \"Targets inside an enemy ECM bubble take about twice as long to lock, and a suite disrupting the Catapult itself stops its locks altogether.\""
+          },
+          "status": "not confirmed"
+        },
+        {
+          "finding": {
+            "id": "FACT-04",
+            "severity": "minor",
+            "units": [],
+            "path": "research/registry-notes/games-r4.md, Planetary Annihilation, Transports (the July 2026 sub-bullet)",
+            "summary": "The note says only a riding Dox can shoot from a Pelican; since 15 November 2026 a Stinger can too. No R4 unit is affected, but later coding reads this note.",
+            "evidence": "Steam feed https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=386070&count=40&maxlength=0&format=json, Community Announcements post of 15 November 2026, the Pelican block under the air changes: a Stinger now shoots from its transport as well.",
+            "fix": "Replace the first two sentences of that sub-bullet with: 'Since July 2026 a Dox riding in a Pelican can fire from it, and since 15 November 2026 a Stinger can too; no other rider can (transporter block; the posts of July and 15 November 2026). Code the Pelican's seat as passenger-firing, linking passenger-sets-weapon, and say in crew.notes that only a Dox or a Stinger fires.'"
+          },
+          "verdict": {
+            "id": "FACT-04",
+            "real": true,
+            "reason": "The registry note's line that only a Dox can fire from a Pelican is out of date since the post of 15 November 2026. The finder's fix misses a second change: the post of 17 December 2026 lets a Stitch work from inside a Pelican too. No unit file repeats the stale line.",
+            "evidence": "Steam news feed, appid 386070. Post of 15 November 2026, Balance Changes, Air, Pelican: Stingers can fire from inside, and a Pelican holding Dox or Stingers takes attack orders. Post of 17 December 2026 (The World Builders Update), Air, Pelican: a Stitch can repair and capture from inside, marked as experimental. A search for Pelican in data/units/pa.json finds only that it carries units. The stale line is only at research/registry-notes/games-r4.md line 398.",
+            "fix": "research/registry-notes/games-r4.md, line 398, the sub-bullet that starts \"Since July 2026 a Dox riding in a Pelican\": replace its first two sentences with \"Since July 2026 a Dox riding in a Pelican can fire from it, and since 15 November 2026 a Stinger can too; no other rider can fire (transporter block; the posts of July and 15 November 2026). Since 17 December 2026 a Stitch can also repair and capture from inside one. Code the Pelican's seat as passenger-firing, linking passenger-sets-weapon, and say in crew.notes that only a Dox or a Stinger fires and that a Stitch keeps its repair and capture tools.\" Keep the last sentence, on the Astraeus's seat. No unit value changes."
+          },
+          "status": "confirmed"
+        }
+      ],
+      "settled": [
+        {
+          "point": {
+            "point": "FS-01",
+            "decision": "keep",
+            "rule": "Bands with numbers (fields.md Conventions) with the HW2 reference figures of the registry note: speed_raw is Speed / 11, sight and reach against 65 and 40.",
+            "evidence": "The rows on the units' HaloWars2.com pages (range, speed, LOS near the top of each page) give every coded speed_raw and bear out each comparison in words on the nine units; where a unit has a beam or a second gun, the text ties the figure to the right weapon.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "FS-01",
+            "real": true,
+            "reason": "Keep. Every band, raw speed and word comparison that the nine Halo Wars 2 units take from HaloWars2.com matches the site's rows.",
+            "evidence": "Site rows compared with all nine units (range/speed/sight): Marine 40/11/65, Jerome 45/15/65, Kinsano's Cyclops 55/13/65, Jackrabbit 35/28/80, Colossus 100/10/75, Scarab 70/11/100, Skitterer speed 16 and sight 60, Hunter Captain 75/9.5/75, Shroud speed 13 and sight 65, Methane Wagon 55/14/65, Scorpion 50/12/65, Wraith 60/15/70, Banshee 45/20.5/65. The nine speed_raw figures (1.36, 1.18, 2.55, 0.91, 1, 1.45, 0.86, 1.18, 1.27) are the site's speeds divided by the Marine's 11.",
+            "fix": "None."
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "FS-02",
+            "decision": "keep",
+            "rule": "HW1 research note: where the game data and a wiki differ, follow the data and mark the uncertain entry sources_disagree.",
+            "evidence": "Velocity, line of sight, hit points and weapon reach in the pinned game data (objects, squads, weapon types, techs, powers) match every comparison the nine units draw with the Marines and with each other.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "FS-02",
+            "real": true,
+            "reason": "Keep. The speeds, reaches, sight, health, prices, damage rows and upgrade factors behind the nine Halo Wars units match the game data, and where the data and the wikis differ the unit says so. The one fault found in these texts is the missing cooldown, which is FACT-01.",
+            "evidence": "objects.xml, squads.xml, weapontypes.xml, the tactics files, techs.xml and techs_update.xml read with my own scripts. Examples: Marine speed 10 and sight 55; health Scorpion 11807, Wraith 8550, Arbiter 17000, Chieftain 20550, Prophet 10000 plus 4250 shield, Vampire 6137, Banshee 3258; reach Marine rifle 25, Elephant 60, Vampire 75, Ghost 30, Prophet 60; prices Scorpion 500, Wraith 350, leaders 400, Cyclops 125, Banshee 200. The conflicts on the Vampire's, Banshee's and Prophet's speed and on the Ghost's price carry sources_disagree.",
+            "fix": "None beyond FACT-01."
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "FS-03",
+            "decision": "keep",
+            "rule": "MechWarrior research notes: heat, ammunition and jump jets under Game-wide mechanics; Which title decides; Readings that keep the 'Mechs alike.",
+            "evidence": "Each 'Mech with ammunition codes limited-ammo and marks only the weapons that draw on it. Jumping 'Mechs of the piloted titles code short (patch notes 2535 and 2739 give about seven seconds to refill the three heavier classes); the LAM, a tabletop design, has no band. The three LRM carriers lock and fire indirectly; minimum range is coded on the two Inner Sphere racks and not on the Clan one, as the MechWarrior Online Wiki's Weapons page (LRM note) tells them apart. SRMs are unguided rockets on all. ECM, probe, TAG and Narc read the same across units; one wording point is FACT-03.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "FS-03",
+            "real": true,
+            "reason": "Keep. The MechWarrior facts shared between units are told alike and match the patches. One correction to the settled point's evidence: limited-ammo is not on every 'Mech that carries ammunition. The Phoenix Hawk LAM codes heat and fuel, which fills its list of two, and its fit_notes/3 says that finite-ammo shows the machine guns' rounds instead. The coding is sound.",
+            "evidence": "data/units/mechwarrior.json, resources, traits and fit_notes of all nine units. Jump jets: patch 2535 (July 2021) burn and refill for heavy, medium and light classes 4.3/0.64, 4.4/0.64 and 4.9/0.71, and patch 2739 (April 2023) light 5.65/0.82, all about seven seconds to refill, so short. LRMs on the Catapult, Atlas and Dire Wolf share lock-on, indirect fire, off-screen reach and targets; min-range is on the two Inner Sphere racks only, and the Dire Wolf's uncertain/14 explains why. ECM reach and slowdown match patches 2814 and 2854 on the Raven and Atlas.",
+            "fix": "None to the data."
+          },
+          "status": "upheld"
+        },
+        {
+          "point": {
+            "point": "FS-04",
+            "decision": "keep",
+            "rule": "PA research note: read the unit's PA Lobby page, then put the posts of 15 November and 17 December 2026 on top and code the post's value.",
+            "evidence": "In the Steam feed (app 386070) the 15 November post holds the Bluehawk's removed drop-pod weapon and the Nyx's Unit Cannon launch; the 17 December post holds unit capture, the Commander's advanced extractor, the Icarus price, speed, ammunition and chain cuts, and the Nyx hiding allies. Each unit dates its change to the right post.",
+            "fix": ""
+          },
+          "verdict": {
+            "id": "FS-04",
+            "real": true,
+            "reason": "Keep. Each Planetary Annihilation unit dates its November or December 2026 change to the right post, and the units that say nothing of the two posts are not named in them.",
+            "evidence": "Steam feed posts of 15 November and 17 December 2026 read against the nine units. 15 November: the Bluehawk loses its weapon against drop pods, and the Unit Cannon can launch the Nyx. 17 December: capture for the commander, Colonel, Stitch, Mend and Barnacle; the commander's advanced metal extractor; Icarus price 150 to 175, speed 50 to 45, chain reach 30 to 25, jumps 3 to 2, and a longer recharge; the Nyx hides allies. Speeds and health used for word comparisons (Hummingbird 90, Pelican 70, Dox 20, Leveler health 1300) hold in the unit database.",
+            "fix": "None."
+          },
+          "status": "upheld"
+        }
+      ],
+      "also_found_by_the_skeptic": [],
+      "tool_problems": [
+        "Page reader cache: asked for the text of the Halo Wars manual PDF; the cached copy of the PDF is damaged as a file and pdftotext returned nothing from it. A fresh download with curl into an empty folder could be read."
+      ]
+    }
+  ]
+}

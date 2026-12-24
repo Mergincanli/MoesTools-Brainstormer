@@ -147,12 +147,12 @@
       ],
       "countered_by": [
         {
-          "ref": "weapon:sniper",
+          "ref": "role:marksman",
           "why": "A patch in April 2018 raised the damage Snipers do to infantry-type heroes."
         },
         {
           "ref": "role:anti-infantry",
-          "why": "Infantry killers near a vehicle can shoot him down during the takeover and save it."
+          "why": "Infantry killers near a vehicle can shoot him down during the takeover and save it, and the April 2018 patch made Elite Rangers, one such squad, hit heroes on foot harder."
         }
       ],
       "counters": [
@@ -222,7 +222,8 @@
             "abilities/2",
             "on_death",
             "weaknesses/1",
-            "strengths/2"
+            "strengths/2",
+            "lineage"
           ]
         },
         {
@@ -282,7 +283,8 @@
       "uncertain": [
         {
           "path": "mobility/speed",
-          "note": "The in-game codex calls the Spartans quick, which would point to a faster band. HaloWars2.com's figure gives medium and is taken; it agrees with the one the August 2017 notes set for the three classic Spartan heroes (https://www.halopedia.org/Season_6_(Halo_Wars_2))."
+          "note": "The in-game codex calls the Spartans quick, which would point to a faster band. HaloWars2.com's figure gives medium and is taken; it agrees with the one the August 2017 notes set for the three classic Spartan heroes (https://www.halopedia.org/Season_6_(Halo_Wars_2)).",
+          "sources_disagree": true
         },
         {
           "path": "roles/primary",
@@ -331,7 +333,7 @@
         },
         {
           "path": "countered_by/1",
-          "note": "Reasoned for this hero: the gameplay page's tip about stopping a hijack is written for the Omega Team call-in, which hijacks the same way."
+          "note": "Reasoned for this hero: the gameplay page's tip about stopping a hijack is written for the Omega Team call-in, which hijacks the same way. The point on Elite Rangers rests on the Season 10 notes named at countered_by/0."
         },
         {
           "path": "countered_by/0",
@@ -340,6 +342,18 @@
         {
           "path": "abilities/1/cooldown",
           "note": "Only HaloWars2.com gives the wait. It falls exactly on the edge between medium and long, and the higher band is taken."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "note": "That the bought upgrade reaches a hero already in the field rests on one fix listed on the Season 4 page (https://www.halopedia.org/Season_4_(Halo_Wars_2), read, not cited), about his being upgraded while he rides a vehicle."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "note": "That the bought upgrade reaches a hero already in the field rests on one fix listed on the Season 4 page (https://www.halopedia.org/Season_4_(Halo_Wars_2), read, not cited), about his being upgraded while he rides a vehicle."
+        },
+        {
+          "path": "lineage",
+          "note": "The first game's unit is the plain Spartan, which is not coded here. Halopedia's Red Team page has the heroes of both games play nearly alike, and it lists what changed for Spartans in skirmish as changes to one unit: only one at a time, and trained at the Armory instead of the Barracks."
         }
       ],
       "review": {
@@ -360,7 +374,8 @@
           "wanted": "disabler",
           "note": "The slam's stun is a real disabling part, but disabler needs a stun weapon trait or a control pattern, and the stun sits on a leap ability, so the role is left out."
         }
-      ]
+      ],
+      "lineage": "spartan"
     },
     {
       "id": "hw2.kinsano.kinsanos-cyclops",
@@ -421,7 +436,7 @@
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "structure"],
           "traits": [],
-          "summary": "Two arm-mounted flamers that burn hard. HaloWars2.com gives them somewhat more reach than the Marines' rifles, although the codex calls that reach short. The gameplay page rates the hero well against infantry and buildings and only okay against vehicles. It cannot fire at aircraft."
+          "summary": "Two arm-mounted flamers that burn hard. HaloWars2.com gives them somewhat more reach than the Marines' rifles, although the codex calls that reach limited. The gameplay page rates the hero well against infantry and buildings and only okay against vehicles. It cannot fire at aircraft."
         }
       ],
       "crew": {
@@ -474,7 +489,7 @@
           "why": "It has no way to fire back at them."
         },
         {
-          "ref": "range:long",
+          "ref": "range:>=long",
           "why": "Enemies are advised to keep their distance from Kinsano's units, and its flamers cannot answer from afar."
         }
       ],
@@ -530,7 +545,7 @@
           "title": "Phoenix Logs, Halopedia",
           "kind": "wiki",
           "accessed": "2026-12-23",
-          "note": "Copies the in-game codex word for word; the entry for this unit: an armoured exoskeleton with two flamers, short reach, high damage, speed that holds ground, a quickly recharging shield and the upgrade's wall of flame.",
+          "note": "Copies the in-game codex word for word; the entry for this unit: an armoured exoskeleton with two flamers, limited reach, high damage, speed that holds ground, a quickly recharging shield and the upgrade's wall of flame.",
           "supports": [
             "nature",
             "body",
@@ -607,8 +622,7 @@
         },
         {
           "path": "armament/0/range",
-          "note": "The codex calls the flamers' reach short, while HaloWars2.com's figure gives medium; the figure is taken, as the registry note says.",
-          "sources_disagree": true
+          "note": "The codex calls the flamers' reach limited, a loose word that names no band. HaloWars2.com's figure gives medium and is taken."
         }
       ],
       "review": {
@@ -1026,7 +1040,7 @@
           "kind": "active",
           "cooldown": "medium",
           "summary": "A bought upgrade adds this button: the walker slams its feet down and a shockwave stuns and damages the enemy ground units close around it. Later patches widened its area and made the upgrade cheaper.",
-          "patterns": [],
+          "patterns": ["ground-slam"],
           "source": "upgrade"
         }
       ],
@@ -1166,7 +1180,7 @@
         },
         {
           "path": "armour/models",
-          "note": "The unit page's design notes give it an energy shielding kit from the lore, and the in-game codex, copied there, mentions shield generators in passing. No description line, patch note or grade shows a shield in play, so only the health bar is coded. If the codex counts as giving it a stock shield, the registry's shield note would make this a recharging shield."
+          "note": "The unit page's design notes give it an energy shielding kit from the lore, and the in-game codex, copied there, mentions shield generators in passing. No description line, patch note or grade shows a shield in play, so only the health bar is coded. If the codex counts as giving it a stock shield, the registry's shield note would make this a recharging shield. HaloWars2.com, which prints a shield figure for units that have one, shows only health for the Colossus."
         },
         {
           "path": "armament/0/slot",
@@ -1219,16 +1233,10 @@
       ],
       "fit_notes": [
         {
-          "path": "abilities/0/patterns",
-          "used": "no pattern",
-          "wanted": "ground-slam",
-          "note": "A blast sent out from the walker's feet: it hurts foes on the ground nearby and briefly stops them acting. No registered pattern covers it."
-        },
-        {
           "path": "roles",
           "used": "anti-armour, anti-infantry",
           "wanted": "disabler",
-          "note": "Stomp stuns, but disabler needs a stun weapon trait or a control pattern, and the stun sits on an ability with no registered pattern."
+          "note": "Stomp stuns, but disabler needs a stun weapon trait or a control pattern. The stun sits on an ability whose pattern, a slam that hurts everything around, belongs to the weapon patterns."
         }
       ],
       "review": {
@@ -1409,8 +1417,12 @@
           "why": "Elite Rangers shoot the Cyclopes that would otherwise tear into it."
         },
         {
+          "ref": "pattern:ride-on-ally",
+          "why": "Riders that clamp on and stay add their health and guns to it, and it takes more of them than any other host."
+        },
+        {
           "ref": "unit:hw2.colony.skitterer",
-          "why": "Under Colony, up to three Skitterers can clamp onto it, more than on any other host; each adds health and a gun. No word-list link names a unit that rides on its host, so this link stands alone."
+          "why": "Under Colony, up to three Skitterers can clamp onto it, more than on any other host; each adds health and a gun."
         }
       ],
       "memorable": "A four-legged giant that walks up cliffs, burns armies away with one enormous beam and can shrug off everything for a few moments.",
@@ -1477,7 +1489,7 @@
           "supports": ["mobility/speed", "mobility/speed_raw", "sensors/sight", "abilities/0"]
         }
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "uncertain": [
         {
           "path": "availability",
@@ -1534,8 +1546,8 @@
           "note": "Reasoned: from the grade against aircraft and from a beam the sources tie to targets on the ground. The patch notes also give the basic aircraft a bonus against top-tier tanks (https://www.halopedia.org/Season_10_(Halo_Wars_2)), without naming the Scarab."
         },
         {
-          "path": "combos/2",
-          "note": "The number of Skitterers, and what they add, is on their own page (https://www.halopedia.org/Klavrig_Workshop_Skitterer)."
+          "path": "combos",
+          "note": "Both rider entries (combos/2 and combos/3): the number of Skitterers, and what they add, is on their own page (https://www.halopedia.org/Klavrig_Workshop_Skitterer)."
         },
         {
           "path": "on_death",
@@ -1552,6 +1564,10 @@
         {
           "path": "abilities/0/cooldown",
           "note": "Only HaloWars2.com gives the wait. It falls exactly on the edge between medium and long, and the higher band is taken."
+        },
+        {
+          "path": "confidence",
+          "note": "Medium comes only from the High or Medium tie-break: the in-game tooltip and HaloWars2.com, both cited, point to different speed bands (see mobility/speed). The rest is backed by in-game text and by pages that agree."
         }
       ],
       "review": {
@@ -1646,7 +1662,7 @@
           "kind": "active",
           "cooldown": "per-life",
           "source": "innate",
-          "patterns": [],
+          "patterns": ["ride-on-ally"],
           "summary": "Ordered onto a friendly unit, the Skitterer hops up and clamps on for good. It rides along, adds its health to the host's and goes on shooting as an extra turret. Nearly every Banished unit can take at least one, infantry and aircraft included. The host's size sets the number: a Grunt squad, a Chopper or an Engineer holds one; a Wraith, a Hunter pair or the Hunter Captain two; a Scarab three. There is no way to get off again during a match. It is lost when the host dies; very rarely the Skitterer is destroyed before its host, which then goes back to how it was without it. Climbing onto a hurt host used to restore all its health; a patch of August 2017 ended that."
         }
       ],
@@ -1679,7 +1695,7 @@
           "why": "On its own the light beam is only so-so against anything on the ground and poor against aircraft."
         },
         {
-          "ref": "role:buffer",
+          "ref": "pattern:ride-on-ally",
           "why": "The link cannot be undone: once attached it no longer scouts and dies with its host."
         }
       ],
@@ -1799,7 +1815,7 @@
           "supports": ["roles/primary", "mobility/speed", "mobility/speed_raw", "sensors/sight", "armament/0/range"]
         }
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "uncertain": [
         {
           "path": "nature",
@@ -1850,6 +1866,10 @@
         {
           "path": "roles/primary",
           "note": "The type line says scout mech, but the scout role asks for fast speed, long sight, a sensor trait, stealth or a marking or revealing ability, and the figures on HaloWars2.com give medium speed and medium sight. So that role is skipped (roles.primary step 1) and the walker falls to assault at step 5, although the sources present it as a scout and an escort."
+        },
+        {
+          "path": "confidence",
+          "note": "Medium comes only from the High or Medium tie-break: the in-game tooltip and HaloWars2.com, both cited, point to different speed bands (see mobility/speed). The rest is backed by in-game text and by pages that agree."
         }
       ],
       "review": {
@@ -1858,16 +1878,10 @@
       "researched_by": "batch r4, agent b08",
       "fit_notes": [
         {
-          "path": "abilities/0/patterns",
-          "used": "(none)",
-          "wanted": "ride-on-ally",
-          "note": "No registered pattern covers clamping onto a friendly unit for good as an extra gun and extra health. join-ally-crew is the nearest, but its rider gives up his own gun, sits inside a vehicle as crew and comes out alive; infest-vehicle needs an enemy."
-        },
-        {
           "path": "modes",
           "used": "(none)",
           "wanted": "an attached mode",
-          "note": "While attached it moves as its host does and cannot act apart from it. A mode must name the pattern that switches to it, and none is registered, so the change is described in the ability."
+          "note": "While attached it moves as its host does and cannot act apart from it. Modes are deploy, siege and transform forms, and riding a teammate is none of these, so the change is described in the ability that links ride-on-ally."
         },
         {
           "path": "roles",
@@ -1888,7 +1902,7 @@
       "availability": "unique",
       "roles": {
         "primary": "assault",
-        "secondary": ["anti-infantry"]
+        "secondary": ["disabler", "anti-infantry"]
       },
       "tier": {
         "band": "t1",
@@ -1933,8 +1947,8 @@
           "delivery": "beam",
           "range": "long",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air"],
-          "traits": ["heal-on-hit", "anti-air"],
-          "summary": "A heavy arm cannon that holds a red beam on a target, damaging it and feeding the lost health back to the Captain. It is the only weapon it is bought with, and its damage grows with each hero upgrade."
+          "traits": ["slow", "heal-on-hit", "anti-air"],
+          "summary": "A heavy arm cannon that holds a red beam on a target, damaging it and feeding the lost health back to the Captain. It is the only weapon it is bought with, and its damage grows with each hero upgrade. Each hit also slows the target for a moment."
         },
         {
           "name": "Siphon beam with Siphon Overcharge",
@@ -1945,8 +1959,8 @@
           "delivery": "beam",
           "range": "long",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air"],
-          "traits": ["heal-on-hit", "splash", "anti-air"],
-          "summary": "The overcharged beam hits harder and also strikes an area around what it is aimed at, while still draining health. The game's text says it reaches further too; HaloWars2.com gives it the same reach as the stock beam.",
+          "traits": ["slow", "heal-on-hit", "splash", "anti-air"],
+          "summary": "The overcharged beam hits harder and also strikes an area around what it is aimed at, while still draining health. The game's text says it reaches further too; HaloWars2.com gives it the same reach as the stock beam. Its slow covers the area too.",
           "condition": "The Siphon Overcharge upgrade, bought for the hero at tech 2."
         }
       ],
@@ -1995,14 +2009,18 @@
       "countered_by": [
         {
           "ref": "role:marksman",
-          "why": "The April 2018 patch notes single out Snipers and Elite Rangers and make both of them hurt heroes on foot more, and this Captain is one of those."
+          "why": "The April 2018 patch notes make Snipers hit heroes on foot harder, and this Captain is one of those."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "The same patch made Elite Rangers, an anti-infantry squad, hit heroes on foot harder."
         },
         {
           "ref": "range:off-screen",
           "why": "Guns that fire from beyond sight reach past its beam, so they can wear it down while it plods toward them, and it drains nothing until it gets there."
         },
         {
-          "ref": "speed:>=fast",
+          "ref": "speed:>=medium",
           "why": "Quicker enemies choose the fight: they can pull away before the beam wears them down and strike where the Captain is not."
         }
       ],
@@ -2074,14 +2092,17 @@
           "title": "Hunter Captain, HaloWars2.com",
           "kind": "database",
           "accessed": "2026-12-23",
-          "note": "A fan site that shows figures taken from the game's files, used here for speed, sight, reach and Taunt's wait. Its author says they are not confirmed in play.",
+          "note": "A fan site that shows figures taken from the game's files, used here for speed, sight, reach, the beam's slow and Taunt's wait. Its author says they are not confirmed in play.",
           "supports": [
             "mobility/speed",
             "mobility/speed_raw",
             "sensors/sight",
             "armament/0/range",
             "armament/1/range",
-            "abilities/0/cooldown"
+            "abilities/0/cooldown",
+            "armament/0/traits",
+            "armament/1/traits",
+            "roles/secondary"
           ]
         }
       ],
@@ -2093,7 +2114,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Anti-infantry rests only on the area attack that the bought overcharge adds, taken as splash (roles.secondary step 5)."
+          "note": "Disabler rests on the beam's slow at roles.secondary step 3, and the slow on the weapon text of HaloWars2.com alone. Anti-infantry rests only on the area attack that the bought overcharge adds, taken as splash (roles.secondary step 5)."
         },
         {
           "path": "armament/0/can_target",
@@ -2113,7 +2134,7 @@
         },
         {
           "path": "armament/1",
-          "note": "Recorded as an upgraded weapon, as the unit's page types the upgrade, although the in-game log words the overcharge as an ability. No upgrade-in-field link: no page read shows this upgrade reaching a Captain already out. The Season 4 notes do show a hero upgrade for Jerome taking effect in the middle of a fight."
+          "note": "Recorded as an upgraded weapon, as the unit's page types the upgrade, although the in-game log words the overcharge as an ability. No upgrade-in-field link: no page read shows this upgrade reaching a Captain already out. The Season 4 notes do show a hero upgrade for Commander Jerome, another leader's hero, taking effect in the middle of a fight."
         },
         {
           "path": "abilities/0",
@@ -2121,7 +2142,7 @@
         },
         {
           "path": "countered_by",
-          "note": "The marksman entry rests on https://www.halopedia.org/Season_10_(Halo_Wars_2) (patch of 2 April 2018), which speaks of all infantry-type heroes and does not name the Captain. The off-screen entry is reasoned from its slow pace and the beam's reach on HaloWars2.com, the speed entry from its slow pace."
+          "note": "The marksman and anti-infantry entries rest on https://www.halopedia.org/Season_10_(Halo_Wars_2) (patch of 2 April 2018), which speaks of all infantry-type heroes and does not name the Captain. The off-screen entry is reasoned from its slow pace and the beam's reach on HaloWars2.com, the speed entry from its slow pace."
         },
         {
           "path": "counters",
@@ -2133,7 +2154,7 @@
         },
         {
           "path": "armament/1/range",
-          "note": "The Phoenix Log and the unit's description line say the overcharge adds reach, while HaloWars2.com gives it the same reach as the stock beam. The figure is taken. If the words were right, the upgraded beam would pass the Captain's own line of sight, which would make it off-screen.",
+          "note": "The Phoenix Log and the unit's description line say the overcharge adds reach, while HaloWars2.com gives it the same reach as the stock beam. The figure is taken. The words alone would not make it off-screen: no source says that the upgraded beam outreaches the Captain's own sight, so the band is long either way.",
           "sources_disagree": true
         },
         {
@@ -2143,20 +2164,20 @@
         {
           "path": "abilities/0/cooldown",
           "note": "Only HaloWars2.com gives the wait. It falls exactly on the edge between medium and long, and the higher band is taken."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The slow rests on the weapon text of one fan site (https://halowars2.com/hunter-captain.html); Halopedia's pages do not mention it."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "The slow rests on the weapon text of one fan site (https://halowars2.com/hunter-captain.html); Halopedia's pages do not mention it."
         }
       ],
       "review": {
         "status": "unchecked"
       },
       "researched_by": "batch r4, agent b09",
-      "fit_notes": [
-        {
-          "path": "abilities/0/patterns",
-          "used": "draw-fire",
-          "wanted": "a weakening effect on enemies",
-          "note": "Improved Taunt also lowers the damage the taunted enemies deal. No weapon trait or registered pattern covers weakening an enemy's output; it is described in the ability's summary."
-        }
-      ],
       "atypical": [
         {
           "path": "availability",
@@ -2237,7 +2258,7 @@
           "kind": "passive",
           "source": "innate",
           "summary": "In normal flight it fires by itself at incoming shots that threaten it or its allies, two at a time, and has to recharge between them. Halo Alpha says it stops missiles and shells but lets bullets and energy weapons through. It is switched off while the cloak is up.",
-          "patterns": []
+          "patterns": ["intercept-for-allies"]
         }
       ],
       "on_death": {
@@ -2251,7 +2272,7 @@
           "why": "Its field hides a whole knot of allies, who cannot be picked as targets until something detects them."
         },
         {
-          "ref": "armour-model:interceptor",
+          "ref": "pattern:intercept-for-allies",
           "why": "In flight it knocks incoming missiles and shells out of the air, whether they are aimed at it or at allies, single heavy shells included."
         }
       ],
@@ -2399,12 +2420,6 @@
         }
       ],
       "fit_notes": [
-        {
-          "path": "abilities/1/patterns",
-          "used": "no pattern",
-          "wanted": "intercept-for-allies",
-          "note": "An always-on system that shoots incoming projectiles aimed at nearby allies out of the air, a couple at a time, then recharges. The interceptor armour model covers only the carrier."
-        },
         {
           "path": "roles/primary",
           "used": "buffer",
@@ -2594,7 +2609,7 @@
           "supports": ["abilities/1"]
         }
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "uncertain": [
         {
           "path": "tier",
@@ -2637,6 +2652,10 @@
         {
           "path": "combos",
           "note": "Cannon Fodder relying on the wagon is read on Halopedia's Halo Wars 2 page (Units) and Cannon Fodder page."
+        },
+        {
+          "path": "confidence",
+          "note": "Medium comes only from the High or Medium tie-break: the in-game codex and HaloWars2.com, both cited, point to different speed bands (see mobility/speed). The rest is backed by in-game text and by pages that agree."
         }
       ],
       "fit_notes": [
