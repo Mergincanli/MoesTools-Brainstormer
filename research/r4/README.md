@@ -252,7 +252,7 @@ The rule: never six or more words in a row from a page.
 3. Planetary Annihilation's prices are measured against the Leveler until you pick another unit.
 4. `raise-team-cap` can be an extra ability on a card, never a main one, because it works only in a game with a team cap.
 
-**Left for you:** they are the "Decisions needed" of pull request 15.
+**Left for you:** they are the "Decisions needed" of pull request 15. You answered them on 24 December 2026, all as advised. [The handoff](../../docs/handoff.md), section 4, has the list.
 
 ## Left open
 
