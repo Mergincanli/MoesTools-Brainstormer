@@ -70,15 +70,15 @@ describe('the data and the fixtures', () => {
     problems.forEach((ps, i) => assert.deepEqual(ps, [], `fixture ${Object.keys(FILES)[i]}:\n${fmt(ps)}`))
   })
 
-  test('N3: the satisfiable links are worked out from the data (the sheet counts 52 in countered_by, 3 never satisfiable)', () => {
+  test('N3: the satisfiable links are worked out from the data (the sheet counts 63 in countered_by, 2 never satisfiable)', () => {
     const links = new Set()
     for (const p of Object.values(data.patterns)) {
       for (const r of p.generator?.countered_by || []) links.add(r.ref)
       for (const v of p.variants) for (const r of v.overrides?.countered_by || []) links.add(r.ref)
     }
     const never = [...links].filter(l => !data.isSatisfiable(l)).sort()
-    assert.equal(links.size, 52)
-    assert.deepEqual(never, ['immune:stack-to-overload', 'pattern:raise-shield', 'weapon-trait:stun'])
+    assert.equal(links.size, 63)
+    assert.deepEqual(never, ['immune:stack-to-overload', 'weapon-trait:stun'])
     // the links the parts add (N4) can all be satisfied
     for (const l of ['damage:emp', 'damage:melee', 'hits:low-air', 'hits:high-air', 'class:aircraft']) assert.ok(data.isSatisfiable(l), l)
     // a range no family has by default and no pattern implies can't be held (G11)
@@ -377,11 +377,8 @@ describe('hard control (section 6)', () => {
 
 describe('counters and matchups (sections 8 and 9)', () => {
   test('N2: a link no card can satisfy is dropped', () => {
-    const a = card('a')
-    // fire-power-shot's own first countered_by link names a pattern that is not written
-    a.matchups.countered_by.unshift({ ref: 'pattern:raise-shield', why: data.texts.neutral.countered_by })
-    a.matchups.countered_by.pop()
-    has(a, 'N2')
+    // fire-power-shot's own first countered_by link, read on data in which that pattern is not written
+    has(card('a'), 'N2', withData({ isSatisfiable: l => l !== 'pattern:raise-shield' && data.isSatisfiable(l) }))
     const b = card('b')
     b.matchups.countered_by[4] = { ref: 'weapon-trait:stun', why: 'Stunned.' }
     has(b, 'N2')
@@ -391,7 +388,7 @@ describe('counters and matchups (sections 8 and 9)', () => {
   })
   test('N4: the derived countered_by and counters lists', () => {
     const a = card('a')
-    a.matchups.countered_by.pop() // damage:emp, which its crewed nature gives
+    a.matchups.countered_by.pop() // damage:energy, which its armour gives
     only(a, 'N4')
     const b = card('b')
     b.matchups.counters[4] = { ref: 'class:infantry', why: 'It shoots soldiers.' }
@@ -399,7 +396,7 @@ describe('counters and matchups (sections 8 and 9)', () => {
   })
   test('N4: the links in their order: the abilities first, then the parts, the primary weapon before the secondary', () => {
     const swap = (c, list, i, j) => { const l = c.matchups[list]; [l[i], l[j]] = [l[j], l[i]]; return c }
-    only(swap(card('a'), 'countered_by', 1, 2), 'N4') // two derived links
+    only(swap(card('a'), 'countered_by', 2, 3), 'N4') // two derived links
     only(swap(card('c'), 'counters', 1, 2), 'N4') // the EMP gun's
     const c = card('c')
     c.matchups.counters[4] = { ref: 'armour-class:heavy', why: data.texts.derived_reasons['armour-class'] } // the missiles', past the first five

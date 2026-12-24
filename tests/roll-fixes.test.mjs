@@ -8,7 +8,7 @@ import { loadCheckData, shownLine } from '../scripts/check-cards.mjs'
 import { loadGeneratorData } from '../scripts/lib/generator-data.mjs'
 import { renderCard } from '../scripts/lib/render-card.mjs'
 import { indexOf } from '../src/core/data.ts'
-import { userLineFor, withoutNotes } from '../src/core/fit.ts'
+import { summaryFor, userLineFor, withoutNotes } from '../src/core/fit.ts'
 import { realNameIn, realNameInLine } from '../src/core/names.ts'
 import { roll } from '../src/core/roll.ts'
 import { cutAtWord } from '../src/core/text.ts'
@@ -82,9 +82,17 @@ describe('T-c: a line goes on a card only when it fits the card', () => {
   })
 
   it('the three sample cards Mustafa asked about read right', () => {
-    const [icefall, lucent, hare] = [['allied-t1-6', 2, 'allied', 't1'], ['allied-t3-29', 3, 'allied', 't3'], ['empire-t3-3', 3, 'empire', 't3']]
-      .map(([seed, spice, flavour, tier]) => roll(data, { seed, spice, inputs: { flavour, tier } }).card.text)
-    assert.deepEqual([icefall.name, lucent.name, hare.name], ['Icefall A5', 'Lucent E6', 'Hare Current'])
+    // Icefall A5, Lucent E6 and Hare Current (research/generator/open-decisions.md). What a seed rolls changes with every
+    // new pattern, so each card is asked for by the signature that its text went wrong on.
+    const [icefall, lucent, hare] = [
+      ['t1', 'allied', { pattern: 'repair-allies', variant: 'repair-beam', kind: 'channel', cooldown: 'medium' }],
+      ['t3', 'allied', { pattern: 'passenger-sets-weapon', variant: 'class-swap', kind: 'passive', cooldown: null }],
+      ['t3', 'empire', { pattern: 'disguise', variant: 'look-like-their-own', kind: 'passive', cooldown: null }],
+    ].map(([tier, flavour, signature]) => {
+      const r = roll(data, { seed: `sample-${signature.pattern}`, spice: 3, inputs: { flavour, tier }, locks: { signature } })
+      assert.ok(r.ok, r.reason)
+      return r.card.text
+    })
     assert.match(icefall.signature.effect, /^Hold a beam or tool on one ally/)
     assert.doesNotMatch(lucent.how_it_plays.as_user, /cheap, fast chassis/)
     assert.doesNotMatch(hare.how_it_plays.as_user, /[Pp]ress Q/, 'its disguise is always on')
@@ -318,7 +326,9 @@ describe('the parts and text rulings', () => {
       const text = renderCard(c, data)
       for (const a of c.parts.abilities) {
         const summary = pat(a.pattern).variants.find(v => v.id === a.variant).summary
-        if (realNameIn(ix, summary) === undefined) assert.ok(text.includes(summary), `${c.seed}: ${a.pattern}`)
+        // The card writes its own key where the summary says 'a key' (summaryFor).
+        const shown = [undefined, ...c.text.how_it_plays.controls.map(x => x.input)].map(key => summaryFor(ix, summary, key)).filter(Boolean)
+        if (realNameIn(ix, summary) === undefined) assert.ok(shown.some(s => text.includes(s)), `${c.seed}: ${a.pattern}`)
         else assert.ok(!text.includes(summary))
       }
       const seats = new Set(c.text.how_it_plays.controls.map(x => x.seat))

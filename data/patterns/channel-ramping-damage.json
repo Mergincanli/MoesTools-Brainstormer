@@ -1,0 +1,476 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "id": "channel-ramping-damage",
+  "status": "proposed",
+  "name": "Hold a beam that builds up",
+  "aliases": ["ramping beam", "melting beam", "beam that heats up", "climbing stream", "focus ray"],
+  "source_terms": ["Caustic Spray", "Single-Target Mode", "Ray of Frost", "Photon Projector", "Cold Fusion", "Prismatic Beam"],
+  "category": "weapon-behaviour",
+  "summary": "On a key, the unit holds a stream or a beam on one target. It does little at first; the longer it stays on, the harder it hits, up to several times the opening damage, and once the hold is broken the build-up is lost, at once or step by step. That makes it a tool against what is big, slow or fixed: such a target lives long enough to feel the top heat and can't step out of it. Small, quick targets die or slip away before it matters. The price is time: the user stays close, in plain view and often on the spot. The charge-up trait stores power before one shot and spin-up raises the rate of fire; here the damage climbs while the stream is already burning. A link that feeds its user is drain-health.",
+  "counterplay": [
+    "Break the stream early, with a wall, with distance or with a shove at its user: what it has built up is lost, at once or step by step.",
+    "Go for whoever holds it: the stream keeps them busy and easy to see, and a stun or a kill ends it.",
+    "Come in numbers: a beam that builds up burns one target at a time, and its first seconds are weak.",
+    "Trade places: when the stream grows bright, somebody healthy steps in and the hurt one steps out.",
+    "Don't hold a barrier in front of it: some beams build up on that as well (Overwatch's Symmetra).",
+    "Answer the alarm: a building falls quickly only after the first few seconds, so one defender who turns up in time saves it (StarCraft II's Corruptor)."
+  ],
+  "source_units": ["sc2.zerg.corruptor"],
+  "other_examples": [
+    {
+      "game": "extra:Clash of Clans",
+      "franchise": "Clash",
+      "unit": "Inferno Tower: single-target mode",
+      "note": "A defensive tower whose flame sticks to one attacker. For a second and a half it is weak, then it climbs, and a little over five seconds after the start it is at full heat and melts even the sturdiest troops; the beam thickens and its sound rises on the way. A new target means a cold start, so crowds of weak troops swamp it. Freezing or shocking the tower, or making its victim invisible, throws it back as well. Its owner can also set it to several steady beams that never climb.",
+      "sources": [
+        {
+          "url": "https://clashofclans.fandom.com/wiki/Inferno_Tower",
+          "title": "Inferno Tower, Clash of Clans Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Summary, strategy and offensive strategy sections; the history gives the time to full heat."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "game": "extra:Diablo III",
+      "franchise": "Diablo",
+      "unit": "Wizard: Ray of Frost",
+      "note": "A held ice beam in a top-down action game. It strikes the first enemy in line and those right beside it, and slows them. Holding on makes it stronger each second until, after about two, it does nearly three times its opening damage; letting go throws that away. The wizard stands still throughout. The build-up came with patch 2.1; before that the beam was steady.",
+      "sources": [
+        {
+          "url": "https://diablo.fandom.com/wiki/Ray_of_Frost",
+          "title": "Ray of Frost, Diablo Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "version": "Diablo III from patch 2.1"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "game": "sc2",
+      "franchise": "StarCraft",
+      "unit": "Void Ray in the campaign: Prismatic Beam",
+      "note": "The campaign of Legacy of the Void gives the ship its older beam back: the longer it burns one target, the more it hurts, and its reach grows along with the damage. The top charge outlives a kill by about four seconds, so a group that moves on to its next target quickly keeps it. The versus ship is built differently: there a button gives extra damage against armoured targets for a while.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Void_ray",
+          "title": "Void ray, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The single-player section on Legacy of the Void.",
+          "version": "Legacy of the Void campaign"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "shooter_analogues": [
+    {
+      "game": "extra:Overwatch 2",
+      "franchise": "Overwatch",
+      "unit": "Symmetra: Photon Projector",
+      "note": "Her short beam has three levels of damage, the top one three times the bottom one. Just under a second on an enemy hero, or on something they have put down, raises it by a level. When it touches nothing, the level holds for two seconds and then drops one step at a time. Enemy barriers raise it too, so she warms up on the shield and then turns on the players behind it.",
+      "sources": [
+        {
+          "url": "https://overwatch.fandom.com/wiki/Symmetra",
+          "title": "Symmetra, Overwatch Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The Photon Projector box and the strategy section."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "game": "extra:Destiny 2",
+      "franchise": "Destiny",
+      "unit": "Coldheart (trace rifle)",
+      "note": "A beam rifle that hurts more the longer it rests on one target, made for enemies with a lot of health and a weak point that holds still. At full heat it also gives its user sparks of ability energy. The page does not say how soon the build-up fades.",
+      "sources": [
+        {
+          "url": "https://www.destinypedia.com/Coldheart",
+          "title": "Coldheart, Destinypedia",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Gameplay and Weapon Traits sections."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "player_translation": {
+    "summary": "Hold the key with an enemy under the cursor and a thin stream starts, barely warm. Keep it there and it thickens, brightens and hums higher until it melts what it touches. Let go, lose the target or get knocked about, and the heat is lost, at once or step by step. Everybody can see it, so it takes a quiet angle or a team in front of you.",
+    "as_user": [
+      "Pick a target that can't leave and stay on it: the beam is weak at first and deadly after a few seconds.",
+      "The hard choice is when to let go: the next second is worth more than the ones before it, and the enemy team is already turning towards you.",
+      "Start it from the flank or behind your own front line; in the open you are the easiest target on the field.",
+      "Don't spend it on small targets that are gone before it is warm."
+    ],
+    "as_target": [
+      "A stream takes hold of you or of something you own: the thicker it grows, the harder it hits, so get clear or drive its user off while you still can.",
+      "Watch its width and listen to its pitch: they tell you how far it has built up.",
+      "If you can't get out of its reach, put something solid in between or go for the one who holds it.",
+      "Once it breaks you have a breather. Use it to close in, before the stream has built up again."
+    ],
+    "teammates": [
+      "Buy it time: slow or pin what it burns, or keep the enemy away, until the beam is hot.",
+      "Stand in front of it, because it can do nothing else while it holds the beam.",
+      "The victim's team trades places with them, puts a stun on the one who holds it, or repairs through the weak first seconds."
+    ],
+    "controls": [
+      "Move with WASD and aim with the mouse; left mouse fires the ordinary weapon.",
+      "Q: hold to keep the stream on the target near the cursor. It sticks a little, so a small slip doesn't break it. Let go to stop. One counted key.",
+      "While Q is held you walk at half your pace; the rooted form does not let you walk at all.",
+      "One beam or many: tap Q to change the setting, hold Q to fire. Still one counted key."
+    ],
+    "feedback": [
+      "The beam shows its heat: thin and dim at first, then thicker, brighter and higher in pitch, in clear steps that both teams can read.",
+      "A small gauge at the cursor fills with the build-up and flashes at full heat.",
+      "What it burns glows along its outline, and a building under it sends its own team an alarm.",
+      "When the hold breaks, the beam goes out with a hiss, so everybody knows that it is safe to move."
+    ],
+    "changes_from_rts": [
+      "The Corruptor's spray works on buildings only. A shooter has few buildings, so the player version burns vehicles and soldiers too, and the building-only form stays as a variant.",
+      "A building stands still and a player does not, so the beam needs a light stick to its target and a shorter climb: about two seconds to full heat instead of the four and more of the original.",
+      "The Corruptor hangs still while it sprays. Rooting a player that long is harsh, so walking slowly is the default and standing still is a variant.",
+      "A hold broken within the first second gives most of its cooldown back, so that one stumble is no punishment.",
+      "A health bar that melts faster and faster is hard to read from above, so the beam itself has to show the climb."
+    ]
+  },
+  "team_play": {
+    "potential": "medium",
+    "hooks": ["setup-finisher", "rescue"],
+    "notes": "One player can use it alone on a building or a stranded heavy. In a fight it needs somebody to hold the target in place and somebody to take the fire meanwhile. The other side saves the victim by knocking the user about, by blocking the line or by swapping who stands in it."
+  },
+  "build_difficulty": {
+    "level": "low",
+    "notes": [
+      "A held beam with a timer that multiplies its damage; the rest is an ordinary beam weapon.",
+      "The rule for a lost target needs care: a short grace for slips, then the heat drops at once or by steps.",
+      "Beam width, colour and pitch all hang on the same number, so the signs cost little."
+    ]
+  },
+  "risks": {
+    "balance": {
+      "level": "medium",
+      "notes": [
+        "At full heat it melts anything, so the climb, the reach and the walking pace are what keep it fair.",
+        "Two or three such beams on one target leave it no time; each beam should build its own heat and never share it.",
+        "If a barrier feeds the beam, the shield unit's answer turns against it: choose that on purpose."
+      ]
+    },
+    "readability": {
+      "level": "low",
+      "notes": [
+        "A beam that thickens and brightens is one of the easiest warnings to read from above.",
+        "Steps read better than a smooth climb; three are enough."
+      ]
+    }
+  },
+  "variants": [
+    {
+      "id": "rooted-stream",
+      "name": "Rooted stream",
+      "min_spice": 1,
+      "summary": "Stands still and holds a stream on one target: it opens weakly, then burns several times as hard for as long as it is kept up.",
+      "seen_in": "StarCraft II Corruptor (Caustic Spray); Diablo III Wizard (Ray of Frost)"
+    },
+    {
+      "id": "structure-melter",
+      "name": "Structure melter",
+      "min_spice": 1,
+      "summary": "Holds a stream that works only on buildings and placed devices: a slow start, and then one comes down in seconds if nobody saves it.",
+      "seen_in": "StarCraft II Corruptor (Caustic Spray)",
+      "overrides": {
+        "adds_strengths": [
+          {
+            "ref": "pattern:channel-ramping-damage",
+            "why": "Left alone for a few seconds, it takes a building or a placed device apart."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:channel-ramping-damage",
+            "why": "The stream does nothing to units, so a single defender who turns up can end it."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "target:structure",
+            "why": "A building that nobody guards is gone soon after the stream is hot."
+          },
+          {
+            "ref": "pattern:deploy-turret",
+            "why": "A placed turret counts as a device and burns down like a building."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "speed:>=fast",
+            "why": "A quick defender answers the alarm before the stream is hot."
+          },
+          {
+            "ref": "class:infantry",
+            "why": "Soldiers who spawn near the building shoot it while it is busy, and the stream cannot touch them."
+          },
+          {
+            "ref": "weapon-trait:silence",
+            "why": "Silenced, it has to let go, and the build-up goes with it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stepped-beam",
+      "name": "Stepped beam",
+      "min_spice": 2,
+      "summary": "Holds a short beam that climbs through three levels while it touches an enemy or a barrier; a pause only lets it fall back one level at a time.",
+      "seen_in": "Overwatch 2 Symmetra (Photon Projector)",
+      "overrides": {
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:channel-ramping-damage",
+            "why": "It has to keep its beam on a target in plain view, and every longer break costs it a level."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "pattern:raise-shield",
+            "why": "A barrier feeds the beam instead of stopping it, so it comes through hot."
+          },
+          {
+            "ref": "armour-class:>=heavy",
+            "why": "A big health pool gives the beam the time it needs to reach its top level."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "speed:>=fast",
+            "why": "A quick enemy leaves the beam before it has built up."
+          },
+          {
+            "ref": "class:infantry",
+            "why": "Several weak bodies at once: the beam is on one of them, still cold, while the rest shoot back."
+          },
+          {
+            "ref": "weapon-trait:silence",
+            "why": "Silenced, it has to let go, and its levels start to drop."
+          },
+          {
+            "ref": "role:raider",
+            "why": "A flanker reaches it while its beam and its eyes are on somebody else."
+          }
+        ]
+      }
+    },
+    {
+      "id": "spill-over",
+      "name": "Spill-over",
+      "min_spice": 2,
+      "summary": "Holds a beam that also hurts and slows whatever stands right beside its target, and grows stronger every second it is held.",
+      "seen_in": "Diablo III Wizard (Ray of Frost)",
+      "overrides": {
+        "adds_strengths": [
+          {
+            "ref": "pattern:channel-ramping-damage",
+            "why": "Its beam slows what it burns, so the target finds it harder to leave before the heat is up."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "mobility-trait:teleport",
+            "why": "A jump out of the beam beats the slow, and the build-up is lost."
+          },
+          {
+            "ref": "weapon-trait:silence",
+            "why": "Silenced, it has to let go, and the build-up goes with it."
+          },
+          {
+            "ref": "range:>=long",
+            "why": "Enemies who keep far away and apart are never slowed and shoot it while it is busy."
+          }
+        ]
+      }
+    },
+    {
+      "id": "carried-heat",
+      "name": "Carried heat",
+      "min_spice": 3,
+      "summary": "Its beam keeps its heat for a few seconds after a target dies, so one that finds its next target quickly goes on at full strength.",
+      "seen_in": "StarCraft II campaign Void Ray (Prismatic Beam)",
+      "overrides": {
+        "adds_strengths": [
+          {
+            "ref": "pattern:channel-ramping-damage",
+            "why": "Once hot, the beam can go from one kill to the next without starting over."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "speed:>=fast",
+            "why": "A quick enemy leaves the beam before it has built up, and it never gets its first kill."
+          },
+          {
+            "ref": "weapon-trait:silence",
+            "why": "Silenced in the middle of its run, it can only watch the heat drain away."
+          },
+          {
+            "ref": "role:raider",
+            "why": "A flanker reaches it while its beam and its eyes are on somebody else."
+          }
+        ]
+      }
+    },
+    {
+      "id": "growing-reach",
+      "name": "Growing reach",
+      "min_spice": 3,
+      "summary": "Its beam stretches as it builds up: at full heat it hurts most and reaches well beyond where it began, so backing off comes too late.",
+      "seen_in": "StarCraft II campaign Void Ray (Prismatic Beam)",
+      "overrides": {
+        "counters": [
+          {
+            "ref": "target:structure",
+            "why": "Once hot, the beam reaches a building from further off than where it had to start."
+          },
+          {
+            "ref": "speed:<=slow",
+            "why": "A slow enemy who starts to back off late is still inside the longer beam."
+          }
+        ]
+      }
+    },
+    {
+      "id": "one-or-many",
+      "name": "One beam or many",
+      "min_spice": 3,
+      "summary": "Switches between one beam that builds up and several steady ones that never do, so it can melt a giant or hold off a crowd.",
+      "seen_in": "Clash of Clans Inferno Tower (single and multi-target modes)",
+      "overrides": {
+        "adds_strengths": [
+          {
+            "ref": "pattern:channel-ramping-damage",
+            "why": "Has an answer to a giant and one to a crowd, as long as it is set the right way."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:channel-ramping-damage",
+            "why": "Caught in the wrong setting it wastes its first seconds, and the enemy can see which one it is in."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "speed:>=fast",
+            "why": "A quick enemy leaves the single beam before it is hot and barely feels one of the steady ones."
+          },
+          {
+            "ref": "weapon-trait:silence",
+            "why": "Silenced, it has to let go, and the build-up goes with it."
+          },
+          {
+            "ref": "role:raider",
+            "why": "A flanker reaches it while its beam and its eyes are on somebody else."
+          }
+        ]
+      }
+    }
+  ],
+  "generator": {
+    "classes": ["infantry", "vehicle", "walker", "hover", "aircraft", "drone"],
+    "min_tier": "t1",
+    "kinds": ["channel"],
+    "slot": "any",
+    "rarity": "uncommon",
+    "flavour_lean": ["allied"],
+    "excludes": ["mobility:jet"],
+    "adds_strengths": [
+      {
+        "ref": "pattern:channel-ramping-damage",
+        "why": "Given a few seconds on one target, its beam melts what ordinary fire only scratches."
+      }
+    ],
+    "adds_weaknesses": [
+      {
+        "ref": "pattern:channel-ramping-damage",
+        "why": "It has to stay on one target in plain view, and a broken hold throws the build-up away."
+      }
+    ],
+    "counters": [
+      {
+        "ref": "armour-class:>=heavy",
+        "why": "A big health pool gives the beam the time it needs to reach full heat."
+      },
+      {
+        "ref": "target:structure",
+        "why": "A building can't step out of the beam."
+      },
+      {
+        "ref": "mobility-trait:deploy-anchor",
+        "why": "An anchored enemy has to pack up before it can get away, and the beam is hot by then."
+      }
+    ],
+    "countered_by": [
+      {
+        "ref": "speed:>=fast",
+        "why": "A quick enemy leaves the beam before it has built up."
+      },
+      {
+        "ref": "class:infantry",
+        "why": "Several weak bodies at once: the beam is on one of them, still cold, while the rest shoot back."
+      },
+      {
+        "ref": "weapon-trait:silence",
+        "why": "Silenced, it has to let go, and the build-up goes with it."
+      },
+      {
+        "ref": "role:raider",
+        "why": "A flanker reaches it while its beam and its eyes are on somebody else."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "drain-health",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "fire-power-shot",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "tether-to-target",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "freeze-and-shatter",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "pull-target",
+      "kind": "combos-with"
+    },
+    {
+      "id": "disable-machine",
+      "kind": "combos-with"
+    }
+  ],
+  "open_questions": [
+    "Should the beam work on everything, or only on vehicles and buildings? (Recommended: on everything, because soldiers can usually leave it in time.)",
+    "Should the user stand still or walk slowly while holding it? (Recommended: walk slowly, with the rooted form as a stronger variant.)",
+    "Should enemy barriers feed the beam, stop it, or simply take its damage? (Recommended: take its damage; feeding stays with one variant.)"
+  ],
+  "shooter_fit": {
+    "score": 4,
+    "reason": "Beams that heat up are proven in a hero shooter (Symmetra) and in top-down action (Ray of Frost). One key, a choice every second about when to let go, and a warning that anybody can read from above. Holding a cursor on one player among many is harder than on a building, so it needs a light stick to its target."
+  },
+  "confidence": "medium",
+  "review": {
+    "status": "unchecked"
+  }
+}

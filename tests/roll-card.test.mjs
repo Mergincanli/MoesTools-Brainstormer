@@ -109,7 +109,9 @@ describe('the finished card', () => {
   })
 
   it('T-a, T-b: no text field names a real thing; the working name is not a real name', () => {
-    for (const c of sweep) for (const t of textFields(c)) assert.equal(realNameIn(ix, t), undefined, `${c.seed}: ${t}`)
+    // The pitch's summary starts a sentence of its own behind the colon, so the two parts are read apart, as the checker reads them.
+    const parts = (c, t) => (t === c.text.pitch && t.includes(': ') ? [t.slice(0, t.indexOf(': ') + 1), t.slice(t.indexOf(': ') + 2)] : [t])
+    for (const c of sweep) for (const t of textFields(c).flatMap(x => parts(c, x))) assert.equal(realNameIn(ix, t), undefined, `${c.seed}: ${t}`)
   })
 
   it('the pitch is at most 160 characters and ends on a whole word (section 18)', () => {

@@ -1,0 +1,335 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.1.0",
+  "id": "consume-ally-for-energy",
+  "status": "proposed",
+  "name": "Feed on your own side",
+  "aliases": ["consume", "drain an ally for energy", "health for energy", "feeding link"],
+  "source_terms": ["Consume", "Consumption"],
+  "category": "conversion",
+  "summary": "The unit opens a link to a friendly building, or to a friend who allows it, and turns the health of that ally into its own ability energy until the bar is full, the ally is nearly spent or the link breaks. It is a refill on demand for a unit that lives on its energy: instead of waiting, it pays with something its side has to mend. The link lets go before a building or a teammate dies, while a helper can be used up; where a whole life goes in one gulp, it is sacrifice-for-allies (feed-the-caster). The levers are what can be drained, how fast and how low, what the unit can do meanwhile, and who repairs the damage.",
+  "counterplay": [
+    "Finish what it has fed on: whatever it drained is weaker for it.",
+    "Cut it off from its own side: with nothing friendly in reach, it has to wait for its bar to refill.",
+    "Strike as it feeds: for a moment its mind is on the meal and not on you.",
+    "Push when it has gone off to feed, because its team is short of its abilities until it returns.",
+    "Drain its bar right after a meal, so that its side has paid for nothing."
+  ],
+  "source_units": ["sc2.zerg.viper"],
+  "other_examples": [
+    {
+      "game": "sc2",
+      "franchise": "StarCraft",
+      "unit": "Viper of co-op commander Abathur: Consume (Zerg)",
+      "note": "The version for co-op missions feeds on friendly units instead of buildings: it takes up to a fixed amount of health from one of them and pays two points of energy for each point of health. It has a cooldown.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Viper",
+          "title": "Viper, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The Consume box of the co-op Viper."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "game": "sc2",
+      "franchise": "StarCraft",
+      "unit": "Gabriel Tosh: Consumption (campaign hero)",
+      "note": "Takes half the health of an allied unit and gives the hero twice as much energy, so bigger allies are worth more.",
+      "sources": [
+        {
+          "url": "https://starcraft.fandom.com/wiki/Consumption",
+          "title": "Consumption, StarCraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "player_translation": {
+    "summary": "A caster that refills itself from its own side. When the bar is low, the player drops back, holds a link on a wall, a turret or a willing friend, watches health turn into energy, and returns. The team pays for it, so the player has to be worth the meal.",
+    "as_user": [
+      "When your bar runs low, feed on your own side instead of waiting for it to refill.",
+      "Every meal leaves damage behind, so feed where somebody can mend it, and never on something the enemy is shooting at.",
+      "Take from what your team can spare: a wall at the back before a turret at the front.",
+      "A friend has to agree first; ask with a ping and stop when they pull away."
+    ],
+    "as_target": [
+      "A thick link and a bar that fills show you that it is feeding: get to it before it is done.",
+      "What it has drained is weak now, so shoot that next.",
+      "Once the link is gone it comes back with energy to spend, so expect its abilities at once."
+    ],
+    "teammates": [
+      "Mend what it has drained: your repairs become its energy.",
+      "Stand guard when it drops back to feed: it has its back to the fight until it is done.",
+      "If the link is on you, you see a request first; hold F or walk away to end it.",
+      "The enemy team watches for it behind your line and sends a flanker."
+    ],
+    "controls": [
+      "Hold Q on a friendly building or ally close by; release to stop with what you have.",
+      "A drained teammate holds F to shake the link off.",
+      "You can walk slowly inside the length of the link; going further breaks it, and so does a stun.",
+      "One counted key."
+    ],
+    "feedback": [
+      "A thick pulsing link runs from the ally into the unit, whose energy bar fills while the health of the ally falls.",
+      "The link has a colour of its own, so nobody takes it for a heal or for an enemy drain.",
+      "A mark on the health bar of the ally shows how low the drain can take it.",
+      "The drained building cracks and dims, and it calls for repairs on the minimap."
+    ],
+    "changes_from_rts": [
+      "In StarCraft II one commander owns the caster and the building. Here the building belongs to the team and a friend is a person, so the drain needs limits: a floor well above death, and a yes from the player who is drained.",
+      "The drain of the Viper takes longer than most fights in a shooter. A few seconds for a useful part of the bar is enough, and the player should be able to move a little meanwhile.",
+      "The versus Viper feeds only on buildings. A map may have few of them near the front, so walls, turrets and parked vehicles should count as food too.",
+      "An RTS base takes the damage unnoticed. In a team shooter it must be shown and repairable, or the unit slowly ruins its own side.",
+      "The all-at-once meals of Warcraft III and Dota 2 fit minions, never players."
+    ]
+  },
+  "team_play": {
+    "potential": "medium",
+    "hooks": ["resupply", "escort-dependency"],
+    "notes": "It moves strength from the team into one caster, so it pays only when a mender puts the health back and the caster spends the energy on the team. A selfish player makes it a burden."
+  },
+  "build_difficulty": {
+    "level": "medium",
+    "notes": [
+      "A held link with a length and a line of sight, health down on one side and energy up on the other.",
+      "Rules for what can be drained and how low, for consent, and for two units feeding on the same ally.",
+      "It needs an energy bar shared by the other abilities of the unit, and buildings or structures with health near the front."
+    ]
+  },
+  "risks": {
+    "balance": {
+      "level": "medium",
+      "notes": [
+        "Next to a repairer the energy never ends; let each ally give only so much before it has to rest.",
+        "It can be used to hurt the own team; the floor and the consent rule keep that out.",
+        "On a map without friendly structures at the front the ability is dead weight."
+      ]
+    },
+    "readability": {
+      "level": "medium",
+      "notes": [
+        "A link between two friends looks like a heal at first sight; colour and direction must say that it takes.",
+        "The team has to see why a building is losing health with no enemy near."
+      ]
+    }
+  },
+  "variants": [
+    {
+      "id": "feed-on-building",
+      "name": "Feed on a building",
+      "summary": "A draining link turns the health of a friendly building into energy, and it lets go before the building falls.",
+      "min_spice": 1,
+      "seen_in": "StarCraft II Viper (Consume)",
+      "overrides": {
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:consume-ally-for-energy",
+            "why": "It has to go back to a friendly building for every refill, and each one leaves that building weaker."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "role:raider",
+            "why": "Flankers can slip behind the line and catch it at the building it feeds on."
+          },
+          {
+            "ref": "role:siege",
+            "why": "Shelling brings down the buildings it feeds on, all the sooner because every meal has weakened them."
+          },
+          {
+            "ref": "pattern:burn-energy",
+            "why": "A burn after the meal wipes out energy that its side has just paid for."
+          }
+        ]
+      }
+    },
+    {
+      "id": "feed-on-teammate",
+      "name": "Feed on a teammate",
+      "summary": "A draining link turns part of the health of a willing teammate into energy, and it stops long before it could kill them.",
+      "min_spice": 3,
+      "seen_in": "StarCraft II co-op Viper (Consume)",
+      "overrides": {
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:consume-ally-for-energy",
+            "why": "Every refill leaves a teammate hurt, so it needs a healer near or friends with health to spare."
+          }
+        ]
+      }
+    },
+    {
+      "id": "quick-bite",
+      "name": "Quick bite",
+      "summary": "One bite takes up to half the health of a friendly unit or structure and turns it into energy at once.",
+      "min_spice": 3,
+      "seen_in": "StarCraft II campaign, Gabriel Tosh (Consumption)",
+      "overrides": {
+        "kinds": ["active"],
+        "adds_strengths": [
+          {
+            "ref": "resource:energy",
+            "why": "Fills a good part of its bar in an instant, even in the middle of a fight."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:consume-ally-for-energy",
+            "why": "The bite takes a big piece out of its own side at once, and enemies can finish what is left."
+          }
+        ]
+      }
+    },
+    {
+      "id": "feed-on-minion",
+      "name": "Feed on a minion",
+      "summary": "A draining link eats away the health of one of its own helpers for energy; it can let go in time or finish the helper off.",
+      "min_spice": 2,
+      "seen_in": "An original twist on Warcraft III's Lich (Dark Ritual) and Dota 2's Lich (Sacrifice), which swallow the unit in one gulp",
+      "overrides": {
+        "requires": [["pattern:launch-drones", "crew:squad"]],
+        "adds_strengths": [
+          {
+            "ref": "resource:energy",
+            "why": "Carries its own reserve of energy along in the shape of its helpers."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:consume-ally-for-energy",
+            "why": "Every refill weakens or costs a helper, and with none left it has to wait for its bar."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "weapon-trait:splash",
+            "why": "Area damage kills the helpers before it can feed on them."
+          },
+          {
+            "ref": "role:anti-infantry",
+            "why": "Weapons made for light targets clear away the helpers it means to feed on."
+          },
+          {
+            "ref": "pattern:burn-energy",
+            "why": "A burn after the meal wipes out energy that it has just paid for."
+          }
+        ]
+      }
+    },
+    {
+      "id": "pay-it-back",
+      "name": "Pay it back",
+      "summary": "Drains a friendly building for energy, and can turn the link round later to repair the building with energy it has to spare.",
+      "min_spice": 3,
+      "seen_in": "An original twist",
+      "overrides": {
+        "adds_strengths": [
+          {
+            "ref": "resource:energy",
+            "why": "Uses a friendly building as a battery: takes energy out in a fight and puts it back in as repairs afterwards."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:consume-ally-for-energy",
+            "why": "Until it has paid the health back the building stands there weakened, and paying back costs time and energy."
+          }
+        ]
+      }
+    },
+    {
+      "id": "share-the-meal",
+      "name": "Share the meal",
+      "summary": "Drains a friendly building and passes half of the energy on to the teammates close by.",
+      "min_spice": 3,
+      "seen_in": "An original twist",
+      "overrides": {
+        "adds_strengths": [
+          {
+            "ref": "resource:energy",
+            "why": "Turns the health of one building into energy for itself and for the group around it."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:consume-ally-for-energy",
+            "why": "The building pays for everyone at once, and the group has to stand close together while it feeds."
+          }
+        ]
+      }
+    }
+  ],
+  "generator": {
+    "classes": ["infantry", "vehicle", "walker", "hover", "aircraft", "drone"],
+    "min_tier": "t2",
+    "kinds": ["channel"],
+    "slot": "extra",
+    "rarity": "uncommon",
+    "flavour_lean": ["soviet"],
+    "implies": ["resource:energy"],
+    "adds_strengths": [
+      {
+        "ref": "resource:energy",
+        "why": "Fills its bar when it needs to instead of waiting for it, so its abilities come round sooner."
+      }
+    ],
+    "adds_weaknesses": [
+      {
+        "ref": "pattern:consume-ally-for-energy",
+        "why": "Every refill costs its own side health, and while it feeds it is out of the fight."
+      }
+    ],
+    "countered_by": [
+      {
+        "ref": "role:raider",
+        "why": "Flankers can slip behind the line and catch it by the friend or building it feeds on."
+      },
+      {
+        "ref": "pattern:burn-energy",
+        "why": "A burn after the meal wipes out energy that its side has just paid for."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "sacrifice-for-allies",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "drain-health",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "repair-allies",
+      "kind": "combos-with"
+    },
+    {
+      "id": "build-structure",
+      "kind": "combos-with"
+    },
+    {
+      "id": "fuel-weapon-with-energy",
+      "kind": "combos-with"
+    }
+  ],
+  "open_questions": [
+    "Which friendly things count as food: only buildings, or also walls, turrets, parked vehicles and living teammates?",
+    "Does a teammate have to agree before the link starts, or is it enough that they can shake it off?",
+    "How low may the drain take an ally: half of its health, a quarter?",
+    "Should a sister version take energy from a willing teammate instead of health, as the Destroyer of Warcraft III does with its own units? It would be a different trade, so it is not a variant here."
+  ],
+  "confidence": "medium",
+  "review": {
+    "status": "unchecked"
+  },
+  "shooter_fit": {
+    "score": 2,
+    "reason": "A clear trade and a clear picture, but it needs friendly structures near the front, an energy bar and someone who repairs, and most of its fun is a trip away from the fight. No shooter that does this was found. Best as a side ability of a caster, never as the main idea of a unit."
+  }
+}
