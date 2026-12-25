@@ -208,7 +208,7 @@ CI runs four check jobs on every push; it was green on each head it has finished
 **Decided later on 25 December 2026,** on two decision cards:
 
 1. **The pattern cleanup** (pull request #18): "Yes, all of it, and merge". That includes the fold of `stack-to-overload` into `freeze-and-shatter`, and one word taken out of a description in `schemas/generator.schema.json` (rope-drop, a version that is gone).
-2. **Three small rules for cards:** "Yes, build all three". "Ground and air" always has one form that flies; no card is strong against and countered by the same thing; only the driver has the keys that move the unit. They are built after the merge, in a pull request of their own, and he sees the exact words for the rule sheet before they go in. The fourth question (a unit that steals weapons may start with only the stolen one) stays as it is.
+2. **Three small rules for cards:** "Yes, build all three". "Ground and air" always has one form that flies; no card is strong against and countered by the same thing; only the driver has the keys that move the unit. They are built, in a pull request of their own: rules A5, A9 and N5 of the rule sheet, generator version 0.4.0. He read the exact words for the rule sheet and the schema first, and answered "Yes, these words, and merge" (21:36 Amsterdam). The fourth question (a unit that steals weapons may start with only the stolen one) stays as it is.
 
 **Still open:**
 

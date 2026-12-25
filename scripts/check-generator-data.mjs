@@ -164,6 +164,10 @@ if (!eqSet(Object.keys(D.input_odds.flavour), ids('faction-flavours'))) err(`rul
 const crewSeats = [...new Set(ids('crew-models').flatMap(c => terms['crew-models'][c].seats || []))].filter(s => s !== 'driver')
 if (!eqSet(D.seats.operating, crewSeats)) err(`rules defaults.seats.operating: ${diff(D.seats.operating, crewSeats)}`)
 for (const id of D.second_form.via) checkPattern('rules defaults.second_form.via', id)
+for (const { pattern, variant } of D.second_form.one_flies) {
+  if (!D.second_form.via.includes(pattern)) err(`rules defaults.second_form.one_flies: ${pattern} gives no second form`)
+  if (checkPattern('rules defaults.second_form.one_flies', pattern) && !P[pattern].variants.some(v => v.id === variant)) err(`rules defaults.second_form.one_flies: ${pattern} has no variant ${variant}`)
+}
 if (D.second_form.via.includes('deploy-siege-mode')) err('rules defaults.second_form.via: deploy-siege-mode gives no second form in step 3b (A9)')
 for (const [pid, kind] of Object.entries(D.adaptive.when_links)) {
   if (!checkPattern('rules defaults.adaptive.when_links', pid)) continue

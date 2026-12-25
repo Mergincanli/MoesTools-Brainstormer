@@ -10,7 +10,7 @@ and so will the units.
 Roll your own: `npm run roll -- --seed <any text>`. Add `--flavour soviet`, `--tier t2`, `--class walker`, `--role scout`, `--spice 4` or `--parts 8` to steer it,
 and `--count 5` for five at once.
 
-Rolled on data version `c1b021ed0a7fa161059d94aee68777b07915049668a087f005a2bde489ce19f2` with generator version 0.3.0.
+Rolled on data version `be36f4fc32763b78f7f64f87555a296eab1fa1a0b917533c6c09cba4bcb1dc8c` with generator version 0.4.0.
 
 Spice runs from 1 (grounded: common parts that fit the flavour) to 5 (wild: rare mixes).
 
@@ -200,11 +200,11 @@ Resupply: Teammates on finite ammo stay close to the supply or call for it with 
 
 #### Strong against
 
-- Marksman / overwatch (role): Gets up and over the ledges and cover that snipers rely on.
 - Unarmoured (armour): Its weapons deal damage that is strong against this armour.
 - Light (armour): Its weapons deal damage that is strong against this armour.
 - Structures (target): Its weapons deal damage that is strong against this kind of target.
 - Medium (armour): Its weapons deal damage that is strong against this armour.
+- Heavy (armour): Its weapons deal damage that is strong against this armour.
 
 #### Countered by
 
@@ -319,10 +319,10 @@ Setup and finisher: Shout the catch so everyone fires on the snared at once: the
 #### Strong against
 
 - Mobility (ability type): A unit that lives by dashing, jumping or digging away can lose its way out.
-- Fast or more (speed): Quick units that count on speed to dodge are hit hardest once slowed.
 - Artillery / siege (role): Artillery hiding behind its front line is dragged into brawling range.
 - Marksman / overwatch (role): Snipers holding a far sightline are pulled off it.
 - Tank / ground vehicle (class): Lone vehicles are pulled out of the fight, away from their escort.
+- Squad (crew): Soldiers who move as a group stand inside one ring together, and all of them are hit.
 
 #### Countered by
 
@@ -1246,7 +1246,7 @@ Setup and finisher: Allies keep enemies inside: a stun, a pull or suppression ri
 - Short or less (range): Melee and short-range attackers have to come close to it, where attacking it can backfire.
 - Organic (nature): Its weapons deal damage that works well on this kind of unit.
 - Medium (armour): Its weapons deal damage that is strong against this armour.
-- Heavy (armour): Its weapons deal damage that is strong against this armour.
+- Super-heavy (armour): Its weapons deal damage that is strong against this armour.
 
 #### Countered by
 

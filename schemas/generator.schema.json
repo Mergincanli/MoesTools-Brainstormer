@@ -475,10 +475,10 @@
           }
         },
         "seats": {
-          "description": "A5 and C4: seats are given out at step 12, once the crew is known. The driver owns every weapon and ability that no other seat owns. operating: the operating seats beyond the driver; each one the card has owns at least one weapon or ability (C4, the idle-seat flag), and each counts toward complexity (points). gunner and commander: what such a seat owns, in order of choice: the secondary weapon (secondary-weapon); one ability: the last extra ability (last-extra), or the signature when there is no extra (signature).",
+          "description": "A5 and C4: seats are given out at step 12, once the crew is known. The driver owns every weapon and ability that no other seat owns. operating: the operating seats beyond the driver; each one the card has owns at least one weapon or ability (C4, the idle-seat flag), and each counts toward complexity (points). gunner and commander: what such a seat owns, in order of choice: the secondary weapon (secondary-weapon); one ability: the last extra ability (last-extra), or the signature when there is no extra (signature). With driver_keeps_movement, an ability that brings a movement key (it implies a mobility trait that uses a key) always stays with the driver, and the commander takes the last extra without one.",
           "type": "object",
           "additionalProperties": false,
-          "required": ["operating", "gunner", "commander"],
+          "required": ["operating", "gunner", "commander", "driver_keeps_movement"],
           "properties": {
             "operating": {
               "type": "array",
@@ -502,6 +502,9 @@
               "items": {
                 "enum": ["secondary-weapon", "last-extra", "signature"]
               }
+            },
+            "driver_keeps_movement": {
+              "type": "boolean"
             }
           }
         },
@@ -510,10 +513,10 @@
           "type": "boolean"
         },
         "second_form": {
-          "description": "A9 (question MD answer A): only the patterns in via give a second form (parts.modes, one entry): a class the pattern allows other than the card's own, a mobility rolled for that class by the rules of step 5 but without the body rule (uses_body_rule false: cards record no second body), and a number of weapons rolled by step 13 (counts.second_form_weapons). Deploy-siege-mode adds no second form in step 3b: a card's mode needs a mobility, and a deployed unit cannot move; its own text describes the deployed state.",
+          "description": "A9 (question MD answer A): only the patterns in via give a second form (parts.modes, one entry): a class the pattern allows other than the card's own, a mobility rolled for that class by the rules of step 5 but without the body rule (uses_body_rule false: cards record no second body), and a number of weapons rolled by step 13 (counts.second_form_weapons). Deploy-siege-mode adds no second form in step 3b: a card's mode needs a mobility, and a deployed unit cannot move; its own text describes the deployed state. one_flies: versions that promise a form on the ground and one in the air; on such a card exactly one of the two forms flies.",
           "type": "object",
           "additionalProperties": false,
-          "required": ["via", "uses_body_rule"],
+          "required": ["via", "uses_body_rule", "one_flies"],
           "properties": {
             "via": {
               "type": "array",
@@ -525,6 +528,23 @@
             },
             "uses_body_rule": {
               "type": "boolean"
+            },
+            "one_flies": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["pattern", "variant"],
+                "properties": {
+                  "pattern": {
+                    "$ref": "#/$defs/patternId"
+                  },
+                  "variant": {
+                    "$ref": "common.schema.json#/$defs/slug"
+                  }
+                }
+              }
             }
           }
         },
@@ -826,10 +846,10 @@
           "type": "boolean"
         },
         "matchup_lists": {
-          "description": "M4: each of these lists keeps at most max entries; with signature_first, the signature's entries come first.",
+          "description": "M4: each of these lists keeps at most max entries; with signature_first, the signature's entries come first. never_both: a link leaves the drop list when the keep list on the card names the same thing, or a range that shares a step with it (heavy, and heavy or more), so a card never says that it is strong against a thing and countered by it.",
           "type": "object",
           "additionalProperties": false,
-          "required": ["lists", "max", "signature_first"],
+          "required": ["lists", "max", "signature_first", "never_both"],
           "properties": {
             "lists": {
               "type": "array",
@@ -845,6 +865,19 @@
             },
             "signature_first": {
               "type": "boolean"
+            },
+            "never_both": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["keep", "drop"],
+              "properties": {
+                "keep": {
+                  "const": "countered_by"
+                },
+                "drop": {
+                  "const": "counters"
+                }
+              }
             },
             "note": {
               "$ref": "#/$defs/note"

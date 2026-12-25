@@ -1,7 +1,7 @@
 // Typed-link matching against a card draft (rule N1). It mirrors `matches` in scripts/validate.mjs, kind by kind,
 // and adds a third answer for a draft that is only partly filled: 'open' means the parts that decide the link are
 // not chosen yet, so a later step can still make it hold or fail. A finished card only ever gets 'yes' or 'no'.
-import { categoryOf, cmpRank, rank, term, type Index } from './data.ts'
+import { categoryOf, cmpRank, rank, term, termsOf, type Index } from './data.ts'
 import type { DraftParts, Link, WeaponDraft } from './types.ts'
 
 export type Tri = 'yes' | 'no' | 'open'
@@ -23,6 +23,19 @@ export function parseLink(link: Link): ParsedLink {
     id = id.slice(2)
   }
   return { kind, cmp, id }
+}
+
+/** The kinds whose terms have an order, so that a link can name a range of them (armour-class:>=heavy). */
+const RANKED: Record<string, string> = { tier: 'tiers', cost: 'cost-bands', 'armour-class': 'armour-classes', size: 'sizes', speed: 'speed-bands', range: 'range-bands', sight: 'sight-bands' }
+
+/** Do two links name the same thing: the same term, or ranges that share one (armour-class:heavy, armour-class:>=heavy)? */
+export function linksMeet(ix: Index, a: Link, b: Link): boolean {
+  const x = parseLink(a)
+  const y = parseLink(b)
+  if (x.kind !== y.kind) return false
+  const list = RANKED[x.kind]
+  if (list === undefined || (x.cmp === null && y.cmp === null)) return x.id === y.id
+  return termsOf(ix, list).some(t => !t.source_only && cmpRank(ix, list, t.id, x.cmp, x.id) && cmpRank(ix, list, t.id, y.cmp, y.id))
 }
 
 const tri = (b: boolean): Tri => (b ? 'yes' : 'no')

@@ -292,8 +292,8 @@ describe('the parts and text rulings', () => {
   })
 
   it("HC4: a second form's weapon with a latch delivery owes the shake-off line", () => {
-    const sig = pat('transform'), v = sig.variants[0]
-    const signature = { pattern: sig.id, variant: v.id, kind: sig.generator.kinds[0], cooldown: 'short' }
+    const sig = pat('transform'), v = sig.variants.find(x => x.id === 'fast-and-tough') // a vehicle and a walker: neither flies
+    const signature = { pattern: sig.id, variant: v.id, kind: (v.overrides?.kinds ?? sig.generator.kinds)[0], cooldown: 'short' }
     const mine = { family: 'explosives', damage: 'explosive', mount: 'free-aim', delivery: 'attach', range: 'short', can_target: ['infantry', 'ground-vehicle', 'low-air', 'structure'], traits: [], seat: 'driver' }
     const form = armament => [{ via: sig.id, class: 'walker', mobility: { base: 'legs-biped', handling: 'pivot', speed: 'medium' }, armament }]
     const latch = data.texts.escapes.latch
