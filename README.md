@@ -20,6 +20,7 @@ Batch R3 (27 units and 33 new pattern files) was merged on 11 November 2026 ([re
 - [Samples](docs/samples.md): three researched units (RA3 Terror Drone, Hammer Tank, Multigunner IFV), three mechanic patterns and an example concept card.
 - [Vocabularies](docs/vocabularies.md): the fixed word lists every record uses (version 1.2.0, approved), with each term's coding rule and each list's tie-breaks.
 - [Fields](docs/fields.md): every field of every record type.
+- [Coverage report](docs/research/coverage.md): what the research covers, counted from the data: games by class, patterns by category and by franchise, rule breaks and vocabulary gaps.
 - [Research runbook](docs/research-runbook.md): how a research batch runs step by step, its quality checks, and the night shift.
 
 ## Layout
@@ -54,6 +55,7 @@ You need Node.js 22.18 or newer; `npm install` refuses older versions. Install o
 | `node scripts/check-cards.mjs <card.json>` | Checks rolled concept cards against the generator's rule sheet ([docs/generator-rules.md](docs/generator-rules.md)): a checker written apart from the generator, from the same rules. |
 | `npm run roll -- --seed <text>` | Rolls a whole unit, a concept card with the parts of the [workshop](docs/workshop-rules.md) on it, and prints it as text. Steer it with `--class`, `--tier`, `--flavour`, `--role`, `--spice <1 to 5>` and `--lock <part>=<value>`. `--leader` also allows units whose loss costs their team the match (off by default; rare, from spice 4). In the workshop you choose with `--parts <0 to 8>`, `--guns <0 to 4>`, `--self <n>` (how many of the guns shoot by themselves), `--fit <free, mixed or best>` and `--part <place>=<id>` (or `=none`); `--plain` leaves it out. `--count <n>` rolls several, `--json` prints the card objects, `--out <file>` saves them. The same seed and choices always give the same unit on the same data. |
 | `npm run cards` | Rebuilds [docs/cards.md](docs/cards.md), the page of sample cards, from its fixed seeds. Run it after any change to the word lists, the patterns, the generator's rules or the workshop. `npm run cards:check` fails when the page is out of date. |
+| `npm run coverage` | Rebuilds [docs/research/coverage.md](docs/research/coverage.md), the coverage report, from the units, the patterns, the word lists and the games registry. Merged and rejected patterns are not counted. Run it after any change to those. `npm run coverage:check` fails when the page is out of date. |
 | `npm run cross-check -- t3` | Rolls 10,000 random units and judges each with the separate checker and the validator's card rules (about ten minutes). `npm run cross-check -- t4` does the same for every combination of inputs (slow: split it with `--shard <i>/<n>`), and `npm run cross-check -- t6` for cards with some parts locked. The tests run a small slice of each. |
 | `npm run typecheck` | Type-checks the generator module (`src/core/`). Node 22.18 or newer runs its TypeScript files directly; there is no build step. |
 | `npm test` | Runs the tests in `tests/`. |
@@ -65,10 +67,10 @@ You need Node.js 22.18 or newer; `npm install` refuses older versions. Install o
 | `npm run vocab-diff -- <old> [<new>]` | Lists what changed in the word lists between two versions: each version is a folder of word lists or a git commit (its `data/vocab/`); `<new>` defaults to `data/vocab`. |
 | `npm run sync-patterns` | Fills in each pattern file's `source_units` from the units that link it (through abilities, weapons and modes). Research agents never run it and never edit an existing pattern file: they run `npm run validate`, which warns while a list is out of date (a new pattern they write gets its first list by hand). The merge pass runs it once, then `npm run docs`, then `npm run check:merge`. |
 | `npm run sync-patterns:check` | Lists the pattern files whose `source_units` are out of date, without changing them, and fails if there is one. |
-| `npm run check` | Format check, validator, the generator data check, the manifest check, the sample-cards check, docs check, type check and tests, in that order. This is what CI runs. |
+| `npm run check` | Format check, validator, the generator data check, the manifest check, the sample-cards check, docs check, the coverage check, type check and tests, in that order. This is what CI runs. |
 | `npm run check:merge` | The pattern sync check, then `npm run check`. For the merge pass: a research pull request may leave pattern lists out of date, so CI does not run it. |
 
-Edit the JSON directly; the word lists in `data/vocab/*.json` are the source of truth. After any JSON edit run `npm run format`; after any change under `data/`, `schemas/` or `docs/examples/` run `npm run docs`, `npm run manifest` and `npm run cards`, and commit the rebuilt pages with it.
+Edit the JSON directly; the word lists in `data/vocab/*.json` are the source of truth. After any JSON edit run `npm run format`; after any change under `data/`, `schemas/` or `docs/examples/` run `npm run docs`, `npm run manifest`, `npm run cards` and `npm run coverage`, and commit the rebuilt pages with it.
 
 **CI** (`.github/workflows/ci.yml`) runs `npm ci` and `npm run check` on every push to `main` and every pull request, on Linux and Windows with Node.js 22 and 24. Git checks every text file out with LF line endings (`.gitattributes`), so the checks give the same result on Windows.
 
