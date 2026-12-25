@@ -25,7 +25,7 @@ Written on 10 November 2026, when the project moved from the session that ran it
   | 1 | Foundations: tooling, CI, games registry, pattern registry | done |
   | 2 | Calibration pilot: word lists 1.0 | done |
   | 3 | Research run: batches R1, R3, R4 | done: R1, R3 and R4 (R4 with pull request #15, 24 December 2026) |
-  | 4 | Pattern consolidation: merge duplicates, coverage report, top-30 list | next, when Mustafa says so |
+  | 4 | Pattern consolidation: merge duplicates, coverage report, top-30 list | built on 25 December 2026, waits for Mustafa's approval ([research/consolidation/README.md](../research/consolidation/README.md)) |
   | 3b | A first generator on R1's and R3's data, before R4 (plan change of 12 November 2026) | done on 22 December 2026 (pull request #10) |
   | 5 | Generator (TypeScript, seeded rolls): the first one, extended to all the data | after step 4 |
   | 6 | App (GitHub Pages) | not started |
@@ -126,7 +126,7 @@ CI runs four check jobs on every push; it was green on each head it has finished
    - **The roll page** holds R4's units and patterns since 24 December 2026, and the new rules since the rule-fix round. Its control "Team leader" turns the switch of rule A13 on and locks the leader ability, so each roll is a leader.
    - **The rule-fix round** for R3 and R4 (runbook, section 10). Its input was [research/r4/rule-problems.md](../research/r4/rule-problems.md), which also says what R4 adds to 36 of R3's items, and [research/r3/rule-problems.md](../research/r3/rule-problems.md) for the 47 others. He chose its size on 24 December 2026 (section 4): the 14 items that matter most, the ones the batch left open, and the items that only write down what the units already do. The eight look-alike pairs and the switch for the leader pattern go in too.
    - **The rule-fix round is done** (25 December 2026, pull request #16). Mustafa approved all 93 changes ("Yes, all 93, and merge"). The word lists are at 1.2.0 and the generator is at 0.3.0. The record is [research/r4/rule-fix/README.md](../research/r4/rule-fix/README.md); the items that stayed out, with reasons, are in [left-out.md](../research/r4/rule-fix/left-out.md).
-   - **Next: plan step 4, the pattern consolidation** ([docs/proposal.md](proposal.md), section 2.1), when he says so. It merges double patterns, brings the generator's rules and points up to date with R4's 27 patterns, and writes the coverage report and the top-30 list.
+   - **Plan step 4, the pattern consolidation** ([docs/proposal.md](proposal.md), section 2.1), started on his word of 25 December 2026 and is built, in a draft pull request that waits for him. 58 possible doubles are judged: 25 versions go, 12 move, 3 patterns are merged into another and 18 stay. All patterns are rated again, side by side. The [coverage report](research/coverage.md) and the [top 30](research/top-30-patterns.md) are pages that the data builds. The record, the list for him and his open decisions: [research/consolidation/README.md](../research/consolidation/README.md). A merged pattern keeps its file, with `status: "merged"` and `merged_into`; the generator, the pages and the counts leave it out.
    - **Done on 24 December 2026,** in the pull request of the rule-fix round: the eight look-alike pairs, and the sentence about the team. A card no longer says that a unit does nothing for its team when one of its abilities helps teammates (`helps_team` in `data/workshop/words.json`).
 
 **Known and left alone:** `npm run copy-check -- --offline --also data/units` finds coincidental six-word runs in R1's units (13 on 11 November 2026; the count depends on the cache), against pages that other records cite or name, most of them cited by R1's own pattern files, such as "while it is in the air" (Halopedia's Plasma grenade page, cited by throw-explosive). None is a page those units cite, and none is in R3's units.
@@ -213,7 +213,7 @@ CI runs four check jobs on every push; it was green on each head it has finished
    - Tempest Rising's "air control" and "zone control" (A: they name no role; C is done too, it is in the word list since 1.2.0);
    - Iron Harvest's "mech hunter" (B, done: it is in anti-armour since 1.2.0).
 2. Taken during the batch, each reversible if he asks: night decisions N1 to N4 (above), the consistency check's fixes, three choices about the new patterns, the Vimana's second roles and 18 settled rule problems. The report's "Decisions" lists them.
-3. Left for him at the pattern review (plan step 4): whether to fold `stack-to-overload` into `freeze-and-shatter`.
+3. Plan step 4, the pattern cleanup: his approval of the list, the fold of `stack-to-overload` into `freeze-and-shatter` (built as advised), and four small rules for cards. All three are in [research/consolidation/README.md](../research/consolidation/README.md), "Decisions needed".
 4. The rule problems of R3 and R4 that stayed out of the rule-fix round: [research/r4/rule-fix/left-out.md](../research/r4/rule-fix/left-out.md).
 
 ## 5. How the work is done
