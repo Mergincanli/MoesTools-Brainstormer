@@ -6,7 +6,7 @@ import { abilitiesOf, budgetProblem, crewProblem, crewSeats, primarySeat, seatPl
 import { matchLink, parseLink } from './links.ts'
 import { drawKeeping, keptTrace, leastRareOf, lockProblem } from './locks.ts'
 import { needAnswer, ownersOf } from './needs.ts'
-import { offerTerms, poolOf, termProblem, UNIT_PARTS, WEAPON_PARTS, type Candidate, type Pool } from './offer.ts'
+import { offerTerms, poolOf, termProblem, UNIT_PARTS, WEAPON_PARTS, type Candidate, type Mode, type Pool } from './offer.ts'
 import { termOdds } from './odds.ts'
 import { fail, ok } from './parts.ts'
 import { blockFor, neverOnCardWeapon } from './patterns.ts'
@@ -29,6 +29,23 @@ function secondFormPattern(ix: Index, parts: DraftParts): { pattern: string; var
   return a?.pattern !== undefined ? { pattern: a.pattern, variant: a.variant ?? null } : undefined
 }
 
+/** A9: does the card's version promise a form on the ground and one in the air (rules.json second_form.one_flies)? */
+const oneFlies = (ix: Index, via: { pattern: string; variant: string | null }): boolean => ix.data.rules.defaults.second_form.one_flies.some(x => x.pattern === via.pattern && x.variant === via.variant)
+
+/** Does a unit that moves this way fly (its target type is one that anti-air weapons hit)? */
+const flies = (ix: Index, mobility: string | undefined): boolean => Object.hasOwn(ix.data.rules.defaults.derived_links.flier_hits, term(ix, 'mobility', mobility ?? '')?.target_type ?? '')
+
+/** Why a second form breaks one_flies (A9), or undefined. While the card's own mobility is open (a lock is judged before
+ *  anything is rolled), a problem only when no mobility of the card's class would do. */
+export function flightProblem(ix: Index, parts: DraftParts, m: ModeDraft): string | undefined {
+  const via = secondFormPattern(ix, parts)
+  if (!via || !oneFlies(ix, via) || m.mobility?.base === undefined) return undefined
+  const own = parts.mobility.base !== undefined ? [parts.mobility.base]
+    : termsOf(ix, 'mobility').filter(t => !t.source_only && (!t.classes || t.classes.includes(parts.class ?? ''))).map(t => t.id)
+  if (own.some(b => flies(ix, b) !== flies(ix, m.mobility?.base))) return undefined
+  return `${via.pattern} ${via.variant} has one form that flies and one that does not (A9)`
+}
+
 /** The parts of the second form as the term rules read them: its class and mobility, the card's tier and flavour, and
  *  no body (A9: cards record no second body, so the body rule does not apply). */
 function formParts(parts: DraftParts, m: ModeDraft): DraftParts {
@@ -45,7 +62,7 @@ function formProblem(ix: Index, parts: DraftParts, m: ModeDraft): string | undef
   if (!via || m.via !== via.pattern) return `a second form comes only from ${ix.data.rules.defaults.second_form.via.join(' or ')} on the card (A9)`
   const classes = blockFor(ix, via.pattern, via.variant).classes
   if (m.class === undefined || m.class === parts.class || !classes.includes(m.class)) return `its class must be one ${via.pattern} allows other than the card's own (A9)`
-  return formRulesProblem(ix, parts, m)
+  return flightProblem(ix, parts, m) ?? formRulesProblem(ix, parts, m)
 }
 
 /** Why the parts of a second form do not go together (step 5, 8 and 13 rules on the form's own parts), or undefined. */
@@ -66,7 +83,8 @@ export function formRulesProblem(ix: Index, parts: DraftParts, m: ModeDraft): st
 
 /** A9: the second form of a card with a transform pattern: a class the pattern allows other than the card's own (by
  *  the classes list's odds), a mobility for that class with its default handling and a speed (step 5 and step 8 rules,
- *  without the body rule), and 0 or 1 weapon rolled by step 13's rules. None without such a pattern. */
+ *  without the body rule), and 0 or 1 weapon rolled by step 13's rules. None without such a pattern. A version that
+ *  promises a form in the air takes only a class and a mobility that make exactly one of the two forms fly. */
 export function stepSecondForm(ix: Index, d: Draft): StepResult {
   const via = secondFormPattern(ix, d.parts)
   if (d.parts.modes !== undefined) {
@@ -91,12 +109,20 @@ export function stepSecondForm(ix: Index, d: Draft): StepResult {
   const forced = d.locks.includes('signature') || d.locks.includes('abilities') || d.locks.includes('modes')
   const ctx = { class: d.parts.class, flavour: d.parts.flavour, spice: d.spice }
   const allowed = blockFor(ix, via.pattern, via.variant).classes
-  const classes = termsOf(ix, 'classes').filter(t => !t.source_only && t.id !== d.parts.class && allowed.includes(t.id)).map(t => ({ id: t.id, odds: termOdds(ix, 'classes', t.id, ctx) }))
+  const mobilities = (id: string): Candidate[] => {
+    const all = offerTerms(ix, formParts(d.parts, { via: via.pattern, class: id, mobility: {} }), d.spice, 'mobility').candidates
+    return oneFlies(ix, via) ? all.filter(c => flies(ix, c.id) !== flies(ix, d.parts.mobility.base)) : all
+  }
+  // With one_flies, a class counts only when one of its mobilities fits: within the gate, or above it when none does.
+  const others = termsOf(ix, 'classes').filter(t => !t.source_only && t.id !== d.parts.class && allowed.includes(t.id))
+  const fitting = (mode: Mode) => others.filter(t => poolOf(ix, mobilities(t.id), mode, d.spice).items.length > 0)
+  const inGate = oneFlies(ix, via) ? fitting('gate') : others
+  const classes = (inGate.length || !forced ? inGate : fitting('forced')).map(t => ({ id: t.id, odds: termOdds(ix, 'classes', t.id, ctx) }))
   const cls = drawKeeping(ix, d, diceFor(d.seed, 'modes.0.class', d.attempt), pickPool(ix, d, classes, forced), () => undefined)
   if (!cls) return fail(`${via.pattern} needs a second class, and none fits (A9)`)
   let m: ModeDraft = { via: via.pattern, class: cls.id, mobility: {} }
   d.trace.push({ field: 'modes.0.class', value: cls.id, how: 'needed', by, rule: 'A9, S1', ...keptTrace(cls) })
-  const mob = offerTerms(ix, formParts(d.parts, m), d.spice, 'mobility').candidates
+  const mob = mobilities(cls.id)
   const base = drawKeeping(ix, d, diceFor(d.seed, 'modes.0.mobility.base', d.attempt), pickPool(ix, d, mob, forced), () => undefined)
   const handling = base ? term(ix, 'mobility', base.id)?.default_handling : undefined
   if (!base || !handling) return fail(`no mobility fits a second form of class ${cls.id} (A9)`)

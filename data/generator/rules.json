@@ -39,12 +39,19 @@
     "seats": {
       "operating": ["gunner", "commander"],
       "gunner": ["secondary-weapon"],
-      "commander": ["last-extra", "signature"]
+      "commander": ["last-extra", "signature"],
+      "driver_keeps_movement": true
     },
     "implied_pattern_as_extra": true,
     "second_form": {
       "via": ["transform"],
-      "uses_body_rule": false
+      "uses_body_rule": false,
+      "one_flies": [
+        {
+          "pattern": "transform",
+          "variant": "ground-and-air"
+        }
+      ]
     },
     "adaptive": {
       "slot": "primary",
@@ -144,6 +151,10 @@
       "lists": ["strengths", "weaknesses", "counters", "countered_by"],
       "max": 5,
       "signature_first": true,
+      "never_both": {
+        "keep": "countered_by",
+        "drop": "counters"
+      },
       "note": "Reading: M4 sits under strengths and weaknesses, but it cites the field rules' Matchups rule 7, which covers counters and countered by as well, so all four lists are capped."
     },
     "counter_check": {

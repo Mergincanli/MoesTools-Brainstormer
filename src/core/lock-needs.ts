@@ -17,7 +17,7 @@ import { allNeedsProblem, naturesLeft, natureProblem, needAnswer, needsOfAbility
 import { offerTerms, UNIT_PARTS, withPart } from './offer.ts'
 import { adaptiveSlot, blockFor, kindsAtTier, hardControlOf, mayJoin, passengerKind, seatsBrought } from './patterns.ts'
 import { reachOf, reachWithAbilities, roleProblem, variantProblem, type Reach } from './reach.ts'
-import { formRulesProblem, onDeathProblem } from './step-late.ts'
+import { flightProblem, formRulesProblem, onDeathProblem } from './step-late.ts'
 import { unarmedProblem } from './step-weapons.ts'
 import { roleNeeds } from './steps.ts'
 import type { AbilityDraft, Draft, DraftParts, LockName, LockValues, Need, WeaponDraft } from './types.ts'
@@ -330,7 +330,7 @@ function holdAt(ix: Index, d: Draft, cls: string, tier: string): Hold | undefine
   const flavour = L.flavour ?? d.inputs.flavour ?? ix.lists.get('faction-flavours')?.[0]?.id
   const plain: DraftParts = { ...emptyParts(), class: cls, tier, flavour, roles: d.inputs.role !== null ? { primary: d.inputs.role } : {} }
   const all = withLocks(d, plain)
-  const parts = lockedPartsProblem(ix, L, all) ?? (L.modes?.[0] ? prefixed('the locked second form does not fit: ', formRulesProblem(ix, all, L.modes[0])) : undefined) ?? ruledOutProblem(ix, L, all)
+  const parts = lockedPartsProblem(ix, L, all) ?? (L.modes?.[0] ? prefixed('the locked second form does not fit: ', flightProblem(ix, all, L.modes[0]) ?? formRulesProblem(ix, all, L.modes[0])) : undefined) ?? ruledOutProblem(ix, L, all)
   if (parts) return { stage: 1, why: parts }
   const roles = [all.roles.primary, ...(all.roles.secondary ?? [])].filter((r): r is string => r !== undefined)
   const abilities = abilitiesOf(all)

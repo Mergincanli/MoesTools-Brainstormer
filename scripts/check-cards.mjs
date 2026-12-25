@@ -48,7 +48,8 @@
 //   A12   no ability has a kind that never goes with a link the card has (rules.defaults.kind_never_with)
 //   A13   every switch the card names exists (rules.switches), and no ability is a pattern of a switch it does not name
 //   A9    a second form only from transform (rules.defaults.second_form), one entry, another class the transform
-//         pattern allows, a mobility of that class with its default handling and an allowed speed, 0 or 1 weapon
+//         pattern allows, a mobility of that class with its default handling and an allowed speed, exactly one form that
+//         flies when the version says so (defaults.second_form.one_flies), 0 or 1 weapon
 //         (counts.second_form_weapons) of a family that class can use
 //   A10   an adaptive weapon only with an ability that implies it; it has 2 to 4 conditional weapons
 //         (counts.conditional_weapons) whose 'when' kind is the one the implying pattern names
@@ -60,7 +61,8 @@
 //   K-d   a key-bound mobility trait only where an ability on the card implies it
 //   K-g   balance.keys is the key count
 //   A5    every weapon and ability sits on a seat the card has; the driver owns every ability but the commander's one
-//         (the last extra, else the signature); the gunner owns the secondary weapon; the primary weapon's seat follows
+//         (the last extra that brings no movement key, defaults.seats.driver_keeps_movement, else the signature on the
+//         same terms); the gunner owns the secondary weapon; the primary weapon's seat follows
 //         the solo fallback (defaults.primary_weapon_seat); partial for conditional and second-form weapons (the sheet
 //         names no owner: only that the seat exists); every body-aim weapon sits on the driver's seat
 //   C4    every operating seat (defaults.seats.operating) owns a weapon or an ability
@@ -79,6 +81,8 @@
 //         hits air; no damage link the card's nature is immune to; in counters the strong_vs of the weapons' damage
 //         types, the primary weapon's first, conditional weapons at the place of their adaptive weapon, none for a
 //         second form's weapon); no repeats, in that order, the first 5
+//   N5    no link in counters names what a link in countered_by on the card names, the same term or a range that shares a
+//         rank with it (defaults.matchup_lists.never_both); the next counter takes its place
 //   M1    every strength and weakness comes from an ability's block (a variant's overrides replace it), all of them are
 //         there when they are 5 or fewer, and no entry stands twice
 //   M3    a strength pairs with a weakness of the same ability: in order, a further strength with the last weakness
@@ -985,13 +989,16 @@ function checkSeats({ data, p, abil, weapons }, add) {
     if (w.mount === 'body-aim' && w.seat !== 'driver') add('A5', `${at}/mount`, `a body-aim weapon sits on the driver's seat, not '${w.seat}'`)
   }
   // The driver owns every ability and weapon but what defaults.seats gives an operating seat: the commander one ability
-  // (the last extra, or the signature when there is no extra), the gunner the secondary weapon (A5, C4).
+  // (the last extra, or the signature when there is no extra), the gunner the secondary weapon (A5, C4). An ability that
+  // brings a movement key is the driver's: the commander takes the last extra that brings none.
+  const moves = x => D.seats?.driver_keeps_movement && (x.block?.implies || []).some(l => parseRef(l).kind === 'mobility-trait' && data.terms['mobility-traits'][parseRef(l).id]?.uses_key)
+  const lastFree = abil.filter(x => x.i > 0 && !moves(x)).at(-1)
   const owner = new Map() // ability index or 'secondary-weapon' -> seat
   for (const s of seats.filter(x => (D.seats?.operating || []).includes(x))) {
     for (const slot of D.seats?.[s] || []) {
       if (slot === 'secondary-weapon') { owner.set(slot, s); break }
-      if (slot === 'last-extra' && abil.length > 1) { owner.set(abil.length - 1, s); break }
-      if (slot === 'signature' && !onPrimaryFire(p)) { owner.set(0, s); break }
+      if (slot === 'last-extra' && lastFree) { owner.set(lastFree.i, s); break }
+      if (slot === 'signature' && !onPrimaryFire(p) && !abil.some(x => x.i === 0 && moves(x))) { owner.set(0, s); break }
     }
   }
   if (onPrimaryFire(p)) owner.set(0, p.armament.primary.seat) // K2: it is the primary weapon, so it sits where that sits
@@ -1049,6 +1056,20 @@ function checkHardControl({ data, card, p, abil, weapons, tier }, add) {
   }
 }
 
+/** N5: the ranks a link covers, as [lowest, highest]; null for a link of a kind without an order. */
+const SCALE = { tier: 'tiers', cost: 'cost-bands', 'armour-class': 'armour-classes', size: 'sizes', speed: 'speed-bands', range: 'range-bands', sight: 'sight-bands' }
+function span(data, ref) {
+  const { kind, cmp, id } = parseRef(ref)
+  const r = SCALE[kind] && rank(data, SCALE[kind], id)
+  return r === undefined ? null : [cmp === '<=' ? -Infinity : r, cmp === '>=' ? Infinity : r]
+}
+function sameThing(data, a, b) {
+  if (a === b) return true
+  if (parseRef(a).kind !== parseRef(b).kind) return false
+  const x = span(data, a), y = span(data, b)
+  return !!x && !!y && Math.max(x[0], y[0]) <= Math.min(x[1], y[1])
+}
+
 // N2 and N4: the counter lists. Returns nothing; S11 for the reasons is checked here as well.
 function expectedCounterLists(ctx) {
   const { data, p, abil, P, weapons } = ctx
@@ -1077,6 +1098,7 @@ function expectedCounterLists(ctx) {
     if (!keptBy.some(k => k.ref === e.ref)) keptBy.push(e)
   }
   const counters = []
+  const droppedCounters = []
   for (const x of abil) for (const rel of x.block?.counters || []) counters.push({ ref: rel.ref, why: why(rel, 'counters'), src: x.i })
   if (D.derived_links?.counters_from_damage) {
     // The primary weapon, then the secondary; conditional weapons in their order, at the place of the adaptive weapon
@@ -1085,9 +1107,15 @@ function expectedCounterLists(ctx) {
     const inOrder = ['primary', 'secondary'].flatMap(slot => of(slot).flatMap(w => (w.family === 'adaptive' ? of('conditional') : [w])))
     for (const w of inOrder) for (const l of T['damage-types'][w.damage]?.strong_vs || []) counters.push({ ref: l, why: X.derived_reasons?.[parseRef(l).kind], src: 'parts' })
   }
+  // N5: a link that stands under countered by on the card is not under counters too, nor one whose range shares a rank.
+  const never = D.matchup_lists?.never_both
+  const taken = never ? keptBy.slice(0, D.matchup_lists.max) : []
   const keptCounters = []
-  for (const e of counters) if (!keptCounters.some(k => k.ref === e.ref)) keptCounters.push(e)
-  return { countered_by: keptBy, counters: keptCounters, dropped }
+  for (const e of counters) {
+    if (taken.some(k => sameThing(data, k.ref, e.ref))) { if (!droppedCounters.some(k => k.ref === e.ref)) droppedCounters.push(e) }
+    else if (!keptCounters.some(k => k.ref === e.ref)) keptCounters.push(e)
+  }
+  return { countered_by: keptBy, counters: keptCounters, dropped, droppedCounters }
 }
 // Checks one derived list against what the card holds (N4, M4), and each reason (S11): the same links in the same order,
 // the first `max` of them. Links in `skip` are reported by the caller.
@@ -1136,8 +1164,14 @@ function checkCounters(ctx, add) {
     const i = card.matchups.countered_by.findIndex(e => e.ref === d.ref)
     if (i >= 0) add('N4', `/matchups/countered_by/${i}`, `${d.ref} must be dropped: ${d.reason}`)
   }
+  const twice = new Set()
+  card.matchups.counters.forEach((e, i) => {
+    if (!exp.droppedCounters.some(d => d.ref === e.ref)) return
+    twice.add(e.ref)
+    add('N5', `/matchups/counters/${i}`, `${e.ref} is under countered by as well (${exp.countered_by.find(k => sameThing(data, k.ref, e.ref)).ref}): a card is never strong against what counters it`)
+  })
   compareList(card, 'countered_by', exp.countered_by, max, add, dropped)
-  compareList(card, 'counters', exp.counters, max, add)
+  compareList(card, 'counters', exp.counters, max, add, twice)
   if (!card.matchups.countered_by.some(e => data.isSatisfiable(e.ref))) add('N2', '/matchups/countered_by', 'no counter that some card can satisfy (no-counter)')
 }
 
@@ -1341,6 +1375,12 @@ function checkModes({ data, p, abil, tier, P }, add) {
     if (!x) { add('A9', `${at}/via`, `'${m.via}' is not an ability on the card`); return }
     if (m.class === p.class || !(x.block?.classes || []).includes(m.class) || T.classes[m.class]?.source_only) add('A9', `${at}/class`, `the second form's class is another class '${m.via}' allows, not '${m.class}'`)
     const mob = T.mobility[m.mobility.base]
+    // A version that promises a form on the ground and one in the air has exactly one of them that flies.
+    const hits = data.rules.defaults.derived_links?.flier_hits || {}
+    const air = id => Object.hasOwn(hits, T.mobility[id]?.target_type || '')
+    if ((data.rules.defaults.second_form?.one_flies || []).some(v => v.pattern === m.via && v.variant === x.a.variant) && air(m.mobility.base) === air(p.mobility.base)) {
+      add('A9', `${at}/mobility/base`, `'${x.a.variant}' has one form that flies and one that does not; '${p.mobility.base}' and '${m.mobility.base}' both ${air(p.mobility.base) ? 'fly' : 'stay on the ground'}`)
+    }
     if (!mob || mob.source_only || !(mob.classes || []).includes(m.class) || (mob.min_tier && tier < tierRank(data, mob.min_tier))) add('A9', `${at}/mobility/base`, `mobility '${m.mobility.base}' is not one a ${m.class} can roll at ${p.tier}`)
     else {
       if (mob.default_handling && m.mobility.handling !== mob.default_handling) add('G10', `${at}/mobility/handling`, `handling is the ${m.mobility.base} default '${mob.default_handling}', not '${m.mobility.handling}'`)

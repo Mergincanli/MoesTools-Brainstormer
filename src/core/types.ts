@@ -155,9 +155,9 @@ export interface RuleDefaults {
   always_variant: boolean
   kind_odds: 'equal'
   kind_never_with: Record<string, Link[]>
-  seats: { operating: string[]; gunner: string[]; commander: string[] }
+  seats: { operating: string[]; gunner: string[]; commander: string[]; driver_keeps_movement: boolean }
   implied_pattern_as_extra: boolean
-  second_form: { via: string[]; uses_body_rule: boolean }
+  second_form: { via: string[]; uses_body_rule: boolean; one_flies: Array<{ pattern: string; variant: string }> }
   adaptive: { slot: 'primary' | 'secondary'; slot_when_family_required: 'primary' | 'secondary'; when_links: Record<string, string> }
   same_mechanic_check: { related: string[]; likeness: number; likeness_of: string[]; shared_unit_entries: number }
   key_traits_only_when_implied: boolean
@@ -183,7 +183,7 @@ export interface RuleDefaults {
   resource: string | null
   set_unguaranteed_links: boolean
   pair_within_ability: boolean
-  matchup_lists: { lists: string[]; max: number; signature_first: boolean; note?: string }
+  matchup_lists: { lists: string[]; max: number; signature_first: boolean; never_both: { keep: 'countered_by'; drop: 'counters' }; note?: string }
   counter_check: { list: 'countered_by'; drop_unsatisfiable: boolean }
   derived_links: {
     damage_vs: string[]

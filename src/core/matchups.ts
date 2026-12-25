@@ -9,7 +9,7 @@
 import { blockFor } from './patterns.ts'
 import { indexOf, term, termsOf, usablePattern, type Index } from './data.ts'
 import { abilitiesOf } from './keys.ts'
-import { parseLink, targetOf } from './links.ts'
+import { linksMeet, parseLink, targetOf } from './links.ts'
 import { neverOnCardWeapon } from './patterns.ts'
 import { ADAPTIVE } from './weapons.ts'
 import { maxSpice } from './odds.ts'
@@ -158,7 +158,8 @@ export function matchupsOf(ix: Index, p: DraftParts): Matchups | { flag?: string
       for (const l of dt?.strong_vs ?? []) counters.push({ ref: l, why: (reason as Record<string, string>)[parseLink(l).kind] ?? '', list: 'counters' })
     }
   }
-  const beats = capped(counters.filter(l => parseLink(l.ref).kind !== 'unit'), max)
-  if (!beats.length) return { problem: 'the card counters nothing (its abilities and weapons name no unit it beats)' }
+  // N5: what stands under countered by on the card is never under counters too, nor a range that shares a term with it.
+  const beats = capped(counters.filter(l => parseLink(l.ref).kind !== 'unit' && !countered.some(c => linksMeet(ix, c.ref, l.ref))), max)
+  if (!beats.length) return { problem: 'the card counters nothing (its abilities and weapons name no unit it beats, or only what counters it, N5)' }
   return { strengths: S, weaknesses: W, countered_by: countered, counters: beats }
 }

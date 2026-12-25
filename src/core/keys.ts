@@ -75,17 +75,20 @@ export interface SeatPlan {
 /**
  * A5: who owns what. The driver owns every weapon and ability no other seat owns. Each operating seat the crew has
  * takes, in its order of choice (rules.json defaults.seats), the first thing the card has that no seat took yet: the
- * secondary weapon (a gunner), the last extra ability or, with no extra, the signature (a commander). A signature that
- * is the primary weapon (K2) sits on the seat that fires that weapon.
+ * secondary weapon (a gunner), the last extra ability or, with no extra, the signature (a commander). An ability that
+ * brings a movement key stays with the driver, so a commander takes the last extra without one (or the signature, when
+ * it has none either). A signature that is the primary weapon (K2) sits on the seat that fires that weapon.
  */
 export function seatPlan(ix: Index, parts: DraftParts): SeatPlan {
   const rules = ix.data.rules.defaults.seats
   const crew = crewSeats(ix, parts)
   const extras = [...(parts.abilities ?? []), ...(parts.pending ?? [])]
+  const drivers = (a: AbilityDraft): boolean => rules.driver_keeps_movement && impliedKeyTraits(ix, a).length > 0
+  const last = extras.findLastIndex(a => !drivers(a))
   const has: Record<string, boolean> = {
     'secondary-weapon': !!parts.armament.secondary,
-    'last-extra': extras.length > 0,
-    signature: parts.signature !== undefined && !signatureIsPrimaryFire(parts),
+    'last-extra': last >= 0,
+    signature: parts.signature !== undefined && !signatureIsPrimaryFire(parts) && !drivers(parts.signature),
   }
   const owner: Record<string, string> = {}
   const operating = rules.operating.filter(s => crew.includes(s))
@@ -95,7 +98,7 @@ export function seatPlan(ix: Index, parts: DraftParts): SeatPlan {
     if (take) owner[take] = seat
   }
   const signature = signatureIsPrimaryFire(parts) ? parts.armament.primary?.seat : owner.signature
-  const abilities = [signature ?? 'driver', ...extras.map((_, i) => (i === extras.length - 1 ? owner['last-extra'] ?? 'driver' : 'driver'))]
+  const abilities = [signature ?? 'driver', ...extras.map((_, i) => (i === last ? owner['last-extra'] ?? 'driver' : 'driver'))]
   return { abilities, secondary: parts.armament.secondary ? owner['secondary-weapon'] ?? 'driver' : undefined, operating }
 }
 

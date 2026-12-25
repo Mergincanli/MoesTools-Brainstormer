@@ -83,8 +83,9 @@ function makeChecker(data) {
     const cseats = crew.seats || ['driver']
     if (cseats.includes('gunner') && p.armament.secondary?.seat !== 'gunner') out.push('a gunner seat without its secondary weapon (A5, C4)')
     if (cseats.includes('commander')) {
-      const owner = (p.abilities || []).length ? p.abilities.at(-1) : p.signature
-      if (owner.seat !== 'commander') out.push('the commander does not own the last extra or the signature (A5)')
+      const moves = i => blocks[i].implies.some(l => l.startsWith('mobility-trait:') && term('mobility-traits', l.slice(15))?.uses_key)
+      const free = abil.map((a, i) => i).filter(i => i > 0 && !moves(i)).at(-1) ?? 0
+      if (abil[free].seat !== 'commander' || abil.some((a, i) => a.seat === 'commander' && moves(i))) out.push('the commander does not own the last extra without a movement key, or the signature (A5)')
     }
     for (const a of abil) if (a.seat !== 'driver' && !cseats.includes(a.seat)) out.push(`an ability on seat ${a.seat}, which the crew lacks`)
     if (p.crew.model === 'squad' ? !(p.body.count >= 2 && p.body.count <= 5) : p.body.count !== 1) out.push(`body count ${p.body.count} with crew ${p.crew.model}`)
@@ -197,6 +198,8 @@ function makeChecker(data) {
     for (const m of p.modes || []) {
       if (m.class === p.class || !block(transform.pattern, transform.variant).classes.includes(m.class)) out.push(`second form class ${m.class} (A9)`)
       const mt = term('mobility', m.mobility.base)
+      const air = base => Object.hasOwn(R.defaults.derived_links.flier_hits, term('mobility', base).target_type)
+      if (transform.variant === 'ground-and-air' && air(m.mobility.base) === air(p.mobility.base)) out.push(`ground and air: ${p.mobility.base} and ${m.mobility.base} (A9)`)
       if (mt.classes && !mt.classes.includes(m.class)) out.push(`second form mobility ${m.mobility.base} not for ${m.class} (A9)`)
       if (m.mobility.handling !== mt.default_handling) out.push('second form handling (G10)')
       if (!m.mobility.speed) out.push('second form without a speed')
