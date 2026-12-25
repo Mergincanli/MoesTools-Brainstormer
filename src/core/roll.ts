@@ -15,11 +15,11 @@
 // What a caller needs: the data as one plain object (GeneratorData: the word lists, the patterns, the generator files,
 // the real names and the data version); loading it is the caller's job, in Node through scripts/lib/generator-data.mjs
 // (loadGeneratorData). A request is a seed, a spice, optional inputs (class, tier, flavour, role), optional locks (the
-// card schema's lockable parts, with their values) and an optional created_at (the module has no clock). The module is
-// pure: no files, no clock, no randomness of its own.
+// card schema's lockable parts, with their values), optional switches (the names of those that are on, A13) and an
+// optional created_at (the module has no clock). The module is pure: no files, no clock, no randomness of its own.
 import { blockOf, indexOf, type Index } from './data.ts'
 import { finishCard, type Card } from './card.ts'
-import { applyStepLocks, lockedOf, newDraft, requestProblem } from './draft.ts'
+import { applyStepLocks, lockedOf, newDraft, requestProblem, switchesOf } from './draft.ts'
 import { needAnswer, ownersOf } from './needs.ts'
 import { patternOdds } from './odds.ts'
 import { stepCrew } from './step-crew.ts'
@@ -89,7 +89,7 @@ function aboveGate(ix: Index, d: Draft): string[] {
 /** Rolls a card for a request: the finished card and its trace, or the reason it is unavailable. The same data and
  *  request always give the same result. */
 export function roll(data: GeneratorData, request: RollRequest): RollResult {
-  const ix = indexOf(data)
+  const ix = indexOf(data, switchesOf(request))
   const bad = requestProblem(ix, request)
   if (bad) return { ok: false, reason: bad, attempts: 0 }
   const max = data.rules.attempts

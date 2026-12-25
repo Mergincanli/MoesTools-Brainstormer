@@ -9,7 +9,8 @@ import { emptyParts } from '../src/core/draft.ts'
 import { patternOdds } from '../src/core/odds.ts'
 import { canMeet, reachOf, roleProblem, variantProblem } from '../src/core/reach.ts'
 
-const ix = indexOf(loadGeneratorData())
+const data = loadGeneratorData()
+const ix = indexOf(data, Object.keys(data.rules.switches)) // the sheet's figures are with every switch on (A13)
 const CLASSES = ['infantry', 'vehicle', 'walker', 'hover', 'aircraft', 'drone']
 const TIERS = ['t1', 't2', 't3']
 const FLAVOURS = ['soviet', 'allied', 'empire']

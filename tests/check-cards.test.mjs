@@ -243,6 +243,25 @@ describe('patterns on a card (section 4)', () => {
   test('A10: an adaptive weapon only with an ability that implies it', () => {
     only(card('d'), 'A10', withPattern('passenger-sets-weapon', { implies: ['passengers:>=1'] }))
   })
+  test('A12: a kind never goes with a part the rules name: no deploy ability on a unit that only flies forward', () => {
+    const c = card('a')
+    c.parts.signature.kind = 'deploy'
+    assert.ok(!codes(c).includes('A12'))
+    c.parts.mobility.handling = 'forward-only'
+    has(c, 'A12')
+    const never = links => withRules({ defaults: { ...data.rules.defaults, kind_never_with: { active: links } } })
+    only(card('a'), 'A12', never(['class:vehicle']))
+    assert.deepEqual(codes(card('a'), never(['class:walker'])), [])
+  })
+  test('A13: a pattern behind a switch only on a card that names the switch', () => {
+    const c = card('a')
+    const d = withRules({ switches: { one: [c.parts.signature.pattern], two: ['dash'] } })
+    only(c, 'A13', d)
+    assert.deepEqual(codes({ ...c, switches: ['one'] }, d), [])
+    only({ ...c, switches: ['two'] }, 'A13', d)
+    only({ ...c, switches: ['one', 'no-such-switch'] }, 'A13', d)
+    only({ ...c, switches: [] }, 'CS', d)
+  })
 })
 
 describe('keys (section 5)', () => {

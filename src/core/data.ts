@@ -2,7 +2,7 @@
 // with a variant's overrides applied the way scripts/validate.mjs reads them.
 import type { GeneratorBlock, GeneratorData, Link, Pattern, Relation, RegistryEntry, Term, Variant } from './types.ts'
 
-/** The data with its lookup tables. Built once per data object (indexOf) and never changed after. */
+/** The data with its lookup tables. Built once per data object and set of switches (indexOf) and never changed after. */
 export interface Index {
   readonly data: GeneratorData
   /** Terms of each word list, in file order: the order every weighted draw uses. */
@@ -12,6 +12,8 @@ export interface Index {
   readonly patterns: readonly Pattern[]
   readonly patternById: ReadonlyMap<string, Pattern>
   readonly registryById: ReadonlyMap<string, RegistryEntry>
+  /** A13: the patterns no card takes now, each with the switch that is off. */
+  readonly off: ReadonlyMap<string, string>
   /** Values worked out from the data (the reach of a card, see reach.ts), by key. Same data, same values. Kept to a
    *  bound size: the oldest go first. */
   readonly cache: Map<string, unknown>
@@ -19,7 +21,7 @@ export interface Index {
   readonly derived: Map<string, unknown>
 }
 
-const INDEXES = new WeakMap<GeneratorData, Index>()
+const INDEXES = new WeakMap<GeneratorData, Map<string, Index>>()
 
 const byId = (a: { id: string }, b: { id: string }): number => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
 
@@ -50,9 +52,13 @@ function assertSupported(data: GeneratorData): void {
   if (bad.length) throw new Error(`rules.json has values this generator does not implement: ${bad.join('; ')}`)
 }
 
-/** The index of a data object; made on first use and kept while the data object lives. */
-export function indexOf(data: GeneratorData): Index {
-  const known = INDEXES.get(data)
+/** The index of a data object with these switches on (A13); made on first use and kept while the data object lives. */
+export function indexOf(data: GeneratorData, on: readonly string[] = []): Index {
+  const off = new Map(Object.entries(data.rules.switches).filter(([name]) => !on.includes(name)).flatMap(([name, ids]) => ids.map(id => [id, name] as const)))
+  const key = [...off.keys()].sort().join('|')
+  let kept = INDEXES.get(data)
+  if (!kept) INDEXES.set(data, (kept = new Map()))
+  const known = kept.get(key)
   if (known) return known
   assertSupported(data)
   const lists = new Map<string, readonly Term[]>()
@@ -69,10 +75,11 @@ export function indexOf(data: GeneratorData): Index {
     patterns,
     patternById: new Map(patterns.map(p => [p.id, p])),
     registryById: new Map(data.registry.map(r => [r.id, r])),
+    off,
     cache: new Map(),
     derived: new Map(),
   }
-  INDEXES.set(data, ix)
+  kept.set(key, ix)
   return ix
 }
 
@@ -185,7 +192,8 @@ function makeBlock(p: Pattern, variantId: string | null): Block {
   }
 }
 
-/** Can a card use this pattern at all? It must be written with a generator block, and not merged or rejected. */
-export function usablePattern(p: Pattern): boolean {
-  return p.generator !== undefined && p.status !== 'merged' && p.status !== 'rejected'
+/** Can a card use this pattern at all? It must be written with a generator block, not merged or rejected, and not behind a
+ *  switch that is off (A13). */
+export function usablePattern(ix: Index, p: Pattern): boolean {
+  return p.generator !== undefined && p.status !== 'merged' && p.status !== 'rejected' && !ix.off.has(p.id)
 }

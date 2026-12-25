@@ -136,6 +136,18 @@ export function inputsOf(request: RollRequest): Inputs {
   return { class: i.class ?? null, tier: i.tier ?? null, flavour: i.flavour ?? null, role: i.role ?? null }
 }
 
+/** The switches a request turns on (A13), each once, in one order. */
+export const switchesOf = (request: RollRequest): string[] => (Array.isArray(request.switches) ? [...new Set(request.switches)].sort() : [])
+
+/** Why the switches of a request are not a list of switches there are, or undefined. */
+function switchProblem(ix: Index, switches: unknown): string | undefined {
+  if (switches === undefined || switches === null) return undefined
+  const names = Object.keys(ix.data.rules.switches)
+  if (!Array.isArray(switches)) return `the switches must be a list with names from ${names.join(', ')}`
+  const other = switches.find(s => !names.includes(s))
+  return other === undefined ? undefined : `there is no switch '${String(other)}'; there is ${names.join(', ')}`
+}
+
 /** A fresh draft for one attempt: the inputs set, the locks waiting for their steps, nothing rolled yet. The attempts of
  *  one request share its locks, so what is worked out from them is worked out once. */
 export function newDraft(request: RollRequest, attempt: number, locks: Partial<LockValues> = lockedOf(request)): Draft {
@@ -173,9 +185,9 @@ export function trace(d: Draft, entry: TraceEntry): void {
   d.trace.push(entry)
 }
 
-/** Why a request cannot be rolled at all (a value that is not a term, a spice out of range, a lock in another shape than
- *  the card's part or one that breaks a rule by itself, an input and a lock that disagree), or undefined when it can be
- *  tried. */
+/** Why a request cannot be rolled at all (a value that is not a term, a spice out of range, a switch there is not, a lock
+ *  in another shape than the card's part or one that breaks a rule by itself, an input and a lock that disagree), or
+ *  undefined when it can be tried. */
 export function requestProblem(ix: Index, request: RollRequest): string | undefined {
   if (typeof request.seed !== 'string' || request.seed.length === 0) return 'the seed must be a text of one character or more'
   if (request.created_at !== undefined && (typeof request.created_at !== 'string' || !DATE_TIME.test(request.created_at))) return 'created_at must be a date and time such as 2026-11-13T10:00:00Z (the card schema\'s date-time)'
@@ -188,7 +200,7 @@ export function requestProblem(ix: Index, request: RollRequest): string | undefi
     const v = inputs[k]
     if (v !== null && !termOk(list, v)) return `input ${k} '${String(v)}' is not a term of ${list} that a card can use`
   }
-  return lockShapeProblem(ix, request.locks) ?? lockInputProblem(inputs, request.locks ?? {}) ?? lockRuleProblem(ix, lockedOf(request), inputs)
+  return switchProblem(ix, request.switches) ?? lockShapeProblem(ix, request.locks) ?? lockInputProblem(inputs, request.locks ?? {}) ?? lockRuleProblem(ix, lockedOf(request), inputs)
 }
 
 /** Why an input and a lock disagree, or undefined. */

@@ -171,6 +171,7 @@ for (const [pid, kind] of Object.entries(D.adaptive.when_links)) {
   const imp = [...(P[pid].generator.implies || []), ...P[pid].variants.flatMap(v => v.overrides?.implies || [])]
   if (!imp.includes('weapon:adaptive')) err(`rules defaults.adaptive.when_links: ${pid} never implies weapon:adaptive`)
 }
+for (const [kind, links] of Object.entries(D.kind_never_with)) for (const l of links) checkRef(`rules defaults.kind_never_with ${kind}`, l)
 const fallbacks = Object.keys(D.primary_weapon_seat).filter(k => k !== 'note')
 if (!eqSet(fallbacks, ids('solo-fallback'))) err(`rules defaults.primary_weapon_seat: ${diff(fallbacks, ids('solo-fallback'))}`)
 if (!eqSet(Object.keys(D.passengers.caps), ids('sizes'))) err(`rules defaults.passengers.caps: ${diff(Object.keys(D.passengers.caps), ids('sizes'))}`)
@@ -210,6 +211,10 @@ for (const t of ids('tiers')) if (C.abilities[t].length - 1 > 4) err(`rules coun
 const cdKinds = Object.keys(R.cooldowns).filter(k => k !== 'note' && !k.startsWith('hard_control'))
 if (!eqSet(cdKinds, keyKinds)) err(`rules cooldowns: kinds ${diff(cdKinds, keyKinds)} (every key kind needs weights; passive and triggered get none)`)
 for (const k of ids('ability-kinds').filter(k => !terms['ability-kinds'][k].uses_key)) if (R.cooldowns[k]) err(`rules cooldowns: ${k} takes no cooldown`)
+// switches
+const switched = Object.values(R.switches).flat()
+for (const id of switched) checkPattern('rules switches', id)
+if (new Set(switched).size !== switched.length) err('rules switches: a pattern has one switch at most')
 // role fit
 for (const [role, f] of Object.entries(R.role_fit)) {
   for (const id of f.patterns || []) checkPattern(`rules role_fit.${role}.patterns`, id)

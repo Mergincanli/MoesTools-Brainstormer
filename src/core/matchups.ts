@@ -7,7 +7,7 @@
 // order (N4). Links no card can satisfy are dropped from countered by (N2); which links can be satisfied is worked out
 // once per data version from the rules (N3). Each list keeps at most `max` entries (M4, rules.json matchup_lists).
 import { blockFor } from './patterns.ts'
-import { term, termsOf, usablePattern, type Index } from './data.ts'
+import { indexOf, term, termsOf, usablePattern, type Index } from './data.ts'
 import { abilitiesOf } from './keys.ts'
 import { parseLink, targetOf } from './links.ts'
 import { neverOnCardWeapon } from './patterns.ts'
@@ -38,9 +38,11 @@ export interface Matchups {
 
 const weaponsOn = (p: DraftParts): WeaponDraft[] => [p.armament.primary, p.armament.secondary, ...(p.armament.conditional ?? []).map(c => c.weapon)].filter((w): w is WeaponDraft => !!w)
 
-/** N3: can some card the generator can roll satisfy this link, at any class, tier, flavour and spice? Worked out from
- *  the rules (the reach of every combination at the highest spice, least rare parts allowed), once per link. */
+/** N3: can some card the generator can roll satisfy this link, at any class, tier, flavour and spice, with any switch on?
+ *  Worked out from the rules (the reach of every combination at the highest spice, least rare parts allowed), once per
+ *  link. */
 export function satisfiable(ix: Index, link: Link): boolean {
+  if (ix.off.size) return satisfiable(indexOf(ix.data, Object.keys(ix.data.rules.switches)), link)
   const key = `satisfiable|${link}`
   const known = ix.derived.get(key) as boolean | undefined
   if (known !== undefined) return known
@@ -59,9 +61,9 @@ export function satisfiable(ix: Index, link: Link): boolean {
           const R = reachOf(ix, { class: cls.id, tier: tier.id, flavour: flavour.id, roles: {}, mobility: {}, body: {}, armament: {}, armour: {}, sensors: {}, crew: {} }, spice, 'forced')
           if (kind === 'pattern') {
             const p = ix.patternById.get(id)
-            out = !!p && usablePattern(p) && p.variants.some(v => variantProblem(ix, R, id, v.id) === undefined)
+            out = !!p && usablePattern(ix, p) && p.variants.some(v => variantProblem(ix, R, id, v.id) === undefined)
           } else if (kind === 'category') {
-            out = ix.patterns.some(p => p.category === id && usablePattern(p) && p.variants.some(v => variantProblem(ix, R, p.id, v.id) === undefined))
+            out = ix.patterns.some(p => p.category === id && usablePattern(ix, p) && p.variants.some(v => variantProblem(ix, R, p.id, v.id) === undefined))
           } else if (kind === 'role') out = canHoldRole(ix, R, id)
           else out = canMeet(ix, R, link)
           if (out) break

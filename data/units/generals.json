@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.1.0",
+  "vocab_version": "1.2.0",
   "game": "generals",
   "units": [
     {
@@ -318,7 +318,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Scout and infiltrator both rank at roles.secondary step 1 (the Purpose entry), kept in the roles list's order. Two lower candidates are left out: anti-armour from the Sniper Attack button, which harms only vehicles (step 2), and anti-infantry from the rifle, which the tooltip calls strong against infantry (step 3). Infiltrator rests on Base Infiltration, on his hidden garrisoning and on the vehicle theft the snipe sets up; the roles tie-break keeps infiltrator for theft from inside, and Kell works from outside the vehicle while another soldier finishes the theft by climbing in, so that part of the fit is loose. The tooltip's weak line names scouts, but scout has no target and the registry's target words match scouts to no anti role, so the drop rule leaves it."
+          "note": "Scout and infiltrator both rank at roles.secondary step 1 (the Purpose entry), kept in the roles list's order. Two lower candidates are left out: anti-armour from the Sniper Attack button, which harms only vehicles (step 2), and anti-infantry from the rifle, which the tooltip calls strong against infantry (step 3). Infiltrator rests on Base Infiltration, on his hidden garrisoning and on the vehicle theft the snipe sets up, which the role's description covers: he shoots the crew from hiding and another soldier takes the vehicle. The tooltip's weak line names scouts, but scout has no target and the registry's target words match scouts to no anti role, so the drop rule leaves it."
         },
         {
           "path": "tier",
@@ -829,11 +829,6 @@
       ],
       "atypical": [
         {
-          "path": "mobility/traits",
-          "rule": "mobility-traits:crush allowed.sizes medium",
-          "note": "Every Generals ground vehicle whose crusher level is above zero runs over soldiers, as the registry's game-wide note asks to code, and this one is medium, the size of trucks and APCs."
-        },
-        {
           "path": "roles/secondary",
           "rule": "roles:anti-armour requires damage:armour-piercing|damage:energy|damage:electric|damage:emp|pattern:infest-vehicle",
           "note": "Anti-armour enters at roles.secondary step 5 through its riders: RPG Troopers firing their rockets from the windows meet the role's need for armour-piercing damage, which step 5 allows, but riders who fire their own guns give the bus no weapon entry, so the validator cannot see them."
@@ -1162,11 +1157,6 @@
       "researched_by": "batch r3, agent J02-GENERALS",
       "atypical": [
         {
-          "path": "mobility/traits",
-          "rule": "mobility-traits:crush allowed.sizes medium",
-          "note": "The registry's crushing rule gives crush to every ground vehicle whose crusher level is above zero, so the medium-sized Technical has it too; it flattens soldiers, not vehicles."
-        },
-        {
           "path": "armament/1/family",
           "rule": "weapon-families:cannon allowed.damage-types kinetic",
           "note": "Damage step 4 binds: the game files the salvaged cannon's hits under a bullet category (Comanche Vulcan on the wiki, GATTLING in Weapon.ini), and both map to kinetic, while its single shells with a pause between them make it a cannon by the families tie-break."
@@ -1184,7 +1174,7 @@
       "availability": "open",
       "roles": {
         "primary": "anti-armour",
-        "secondary": ["scout", "support"]
+        "secondary": ["support", "transport"]
       },
       "tier": {
         "band": "t3",
@@ -1469,7 +1459,7 @@
       "uncertain": [
         {
           "path": "roles/secondary",
-          "note": "No step before step 5 gives a secondary role: assault fails step 4 because the cannons outreach the main battle tanks' guns (the Crusader tank page, https://cnc.fandom.com/wiki/Crusader_tank, and Weapon.ini of the unedited 1.04 files give those guns a shorter reach), and the tooltip's weak line drops anti-infantry and anti-air. At step 5 each add-on gives roles once: the Gattling scout (through its detector), the Propaganda Tower support and buffer, the Battle Bunker transport. With all tied, the roles list's order picks scout and support. Scout meets its requires only through the add-on's detector, which the validator does not read; a reader who gives the detector no role would get support and transport."
+          "note": "No step before step 5 gives a secondary role: assault fails step 4 because the cannons outreach the main battle tanks' guns (the Crusader tank page, https://cnc.fandom.com/wiki/Crusader_tank, and Weapon.ini of the unedited 1.04 files give those guns a shorter reach), and the tooltip's weak line drops anti-infantry and anti-air. At step 5 each add-on gives roles once: the Propaganda Tower support and buffer, the Battle Bunker transport. With all tied, the roles list's order picks support and transport. The Gattling's detector gives no scout, since the tank is super-heavy."
         },
         {
           "path": "body/size",
@@ -1572,13 +1562,7 @@
         "notes": "Sampled by the batch r3 checker (seed r3-2026-11-11) and re-checked field by field against its sources; research/r3/checker/checks.json lists every field and verdict. Nothing was found wrong."
       },
       "researched_by": "batch r3, agent J02-GENERALS",
-      "atypical": [
-        {
-          "path": "roles/secondary",
-          "rule": "roles:scout requires speed:>=fast|category:stealth-deception|weapon-trait:mark|sight:>=long|sensor:radar|sensor:detector|sensor:lingering-sight|sensor:stealth|pattern:reveal-area|pattern:mark-target",
-          "note": "Scout enters at roles.secondary step 5 through the Gattling Cannon add-on, which makes the tank a detector. A sensor from an upgrade goes in sensors.notes, which the validator does not read, so the requires shows as unmet."
-        }
-      ]
+      "atypical": []
     },
     {
       "id": "generals.china.red-guard",
@@ -2217,7 +2201,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Infiltrator ranks at roles.secondary step 2 on the Disable Building button, which every version has: the role's description names shutting down buildings. The engineer, infiltrator and logistics tie-break asks for sabotage from inside; he works from a short distance rather than going in, planting a computer virus in the building's systems (tooltip), which is read here as sabotage from inside those systems. Disabler is no candidate: no weapon trait, damage type or control pattern meets its requires, and its tie-break makes it a role for acting on units. Engineer would need buildings he takes over and keeps, which he never does. The tooltip's weak line (infantry, vehicles) rules out anti-infantry and anti-armour in any case."
+          "note": "Infiltrator ranks at roles.secondary step 2 on the Disable Building button, which every version has: the role's description names shutting down buildings. He works from a short distance, planting a computer virus in the building's systems (tooltip), which is the hacking from close by that the description names. Disabler is no candidate: no weapon trait, damage type or control pattern meets its requires, and its tie-break makes it a role for acting on units. Engineer would need buildings he takes over and keeps, which he never does. The tooltip's weak line (infantry, vehicles) rules out anti-infantry and anti-armour in any case."
         },
         {
           "path": "tier",
@@ -2321,7 +2305,7 @@
       "availability": "open",
       "roles": {
         "primary": "siege",
-        "secondary": ["anti-infantry", "raider"]
+        "secondary": []
       },
       "tier": {
         "band": "t3",
@@ -2575,7 +2559,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Anti-infantry ranks at roles.secondary step 3 only because the bomb's blast covers an area, which makes it a splash weapon; no official text names soldiers among its targets, and the wiki aims it at buildings and vehicles. Raider ranks at step 4 (very fast, light armour) and fits loosely: it makes one bombing run and flies home rather than harassing. The tooltip's weak line names fighters and anti-air units, which would drop anti-air, a role it could not claim anyway."
+          "note": "Left empty. The bomb's blast covers an area, but official text aims it at buildings, the wiki at buildings and vehicles, and no source names soldiers, so it gives no anti-infantry. Very fast with light armour would give raider at step 4, but it is a bomber that makes one run and flies home. The tooltip's weak line names fighters and anti-air units, which would drop anti-air, a role it could not claim anyway."
         },
         {
           "path": "armament/0/range",
@@ -2666,7 +2650,7 @@
         "traits": [],
         "speed": "very-fast",
         "speed_raw": 3,
-        "notes": "Its land speed in the wiki infobox and its 1.04 locomotor is three times the Ranger's, so very fast: the same as the Humvee's and twice the Crusader's, the USA main battle tank, and the wiki stresses how quick it is. It runs on treads (its 1.04 object leaves track debris, and the wiki compares it to an enlarged TALON robot), so tracks, a mobility whose speed list stops at fast; the validator records the break as atypical. The wiki notes a short delay before it obeys move orders: like the Nuke Cannon and the Listening Outpost it unpacks before its gun can fire and packs up before it can move, about a second each way in the 1.04 file, while attack orders within its reach are carried out at once. Badly damaged it slows a little, a game-wide rule. It crushes nothing (wiki; crusher level zero in the 1.04 file). The tracks' default handling stands."
+        "notes": "Its land speed in the wiki infobox and its 1.04 locomotor is three times the Ranger's, so very fast: the same as the Humvee's and twice the Crusader's, the USA main battle tank, and the wiki stresses how quick it is. It runs on treads (its 1.04 object leaves track debris, and the wiki compares it to an enlarged TALON robot), so tracks. The wiki notes a short delay before it obeys move orders: like the Nuke Cannon and the Listening Outpost it unpacks before its gun can fire and packs up before it can move, about a second each way in the 1.04 file, while attack orders within its reach are carried out at once. Badly damaged it slows a little, a game-wide rule. It crushes nothing (wiki; crusher level zero in the 1.04 file). The tracks' default handling stands."
       },
       "body": {
         "plan": "micro-bot",
@@ -2976,13 +2960,7 @@
           "note": "deploy-anchor needs a key and a stronger stationary mode; the Sentry Drone's unpacking happens by itself on every attack and only delays its next move order, which the wiki counts as its biggest drawback."
         }
       ],
-      "atypical": [
-        {
-          "path": "mobility/base",
-          "rule": "mobility:tracks allowed.speed-bands very-fast",
-          "note": "A small tracked robot that the wiki infobox and its 1.04 locomotor give three times the Ranger's land speed, as fast as the Humvee on its wheels; our tracks type stops at fast, but its locomotor runs on treads, so tracks stays and the band follows the figure."
-        }
-      ],
+      "atypical": [],
       "review": {
         "status": "unchecked"
       },

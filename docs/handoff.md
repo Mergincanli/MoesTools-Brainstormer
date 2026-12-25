@@ -5,7 +5,7 @@ Written on 10 November 2026, when the project moved from the session that ran it
 ## TL;DR
 
 - **The project:** Unit Forge, a tool for Mustafa that turns a researched database of real RTS and shooter units into original unit concepts for his game, Shamble Frontlines. The brief is [docs/brief.md](brief.md) and the plan is [docs/proposal.md](proposal.md).
-- **Where it stands (24 December 2026):** the first generator, the plan's step 3b, is finished: it rolls complete concept cards by the approved rule sheet ([docs/generator-rules.md](generator-rules.md)), a separate checker judges them, two review passes are done and their fixes are in, and a page of sample cards exists ([docs/cards.md](cards.md)). Pull request #10 brought it to `main`, with Mustafa's approval of 22 December 2026. After that the pattern lines were reworded, so that they read right on a card about one unit (pull request #11, from the same branch, `claude/project-thread-8av437`). Pull requests #12 (his answers for R4), #13 (the parts workshop) and #14 (R4's prep, and the workshop as official rules) followed. **Batch R4 is researched, checked and reviewed (24 December 2026).** It started on his word ("continue with R4 full steam ahead"). Two threads researched side by side. Its 85 units and 27 patterns came with pull request #15, which he approved the same day. The report is [research/r4/README.md](../research/r4/README.md).
+- **Where it stands (25 December 2026):** the first generator, the plan's step 3b, is finished: it rolls complete concept cards by the approved rule sheet ([docs/generator-rules.md](generator-rules.md)), a separate checker judges them, two review passes are done and their fixes are in, and a page of sample cards exists ([docs/cards.md](cards.md)). Pull request #10 brought it to `main`, with Mustafa's approval of 22 December 2026. After that the pattern lines were reworded, so that they read right on a card about one unit (pull request #11, from the same branch, `claude/project-thread-8av437`). Pull requests #12 (his answers for R4), #13 (the parts workshop) and #14 (R4's prep, and the workshop as official rules) followed. **Batch R4 is researched, checked and reviewed (24 December 2026).** It started on his word ("continue with R4 full steam ahead"). Two threads researched side by side. Its 85 units and 27 patterns came with pull request #15, which he approved the same day. The report is [research/r4/README.md](../research/r4/README.md). **The rule-fix round for R3 and R4 is in** (pull request #16, approved on 25 December 2026): word lists 1.2.0. Next is plan step 4.
 - **Batch R3** (Command & Conquer: Generals with Zero Hour, Tempest Rising, Iron Harvest), in plan step 3, the research run, is done.
   - All 27 R3 units are coded, checked and in `data/units/` (commit 6c817f1).
   - The merge pass, the patterns, the checker, the rule problems, the report, the final review and the claims check followed on 10 and 11 November (section 3). The report is [research/r3/README.md](../research/r3/README.md).
@@ -25,7 +25,7 @@ Written on 10 November 2026, when the project moved from the session that ran it
   | 1 | Foundations: tooling, CI, games registry, pattern registry | done |
   | 2 | Calibration pilot: word lists 1.0 | done |
   | 3 | Research run: batches R1, R3, R4 | done: R1, R3 and R4 (R4 with pull request #15, 24 December 2026) |
-  | 4 | Pattern consolidation: merge duplicates, coverage report, top-30 list | after R4 and its rule-fix round |
+  | 4 | Pattern consolidation: merge duplicates, coverage report, top-30 list | next, when Mustafa says so |
   | 3b | A first generator on R1's and R3's data, before R4 (plan change of 12 November 2026) | done on 22 December 2026 (pull request #10) |
   | 5 | Generator (TypeScript, seeded rolls): the first one, extended to all the data | after step 4 |
   | 6 | App (GitHub Pages) | not started |
@@ -41,7 +41,10 @@ Written on 10 November 2026, when the project moved from the session that ran it
   - batch R1 (Red Alert 1, 2 and 3; pull request #4);
   - the rule-fix round after R1, which made word lists 1.1.0 (pull request #5);
   - batch R3, with the plan change of 24 October 2026 (pull request #6);
-  - the status lines after R3's merge, the games registry's status and the StarCraft II plan change of 11 November 2026 (pull request #7).
+  - the status lines after R3's merge, the games registry's status and the StarCraft II plan change of 11 November 2026 (pull request #7);
+  - the first generator, the parts workshop and R4's prep (pull requests #10 to #14);
+  - batch R4 (pull request #15);
+  - the rule-fix round after R4, which made word lists 1.2.0 (pull request #16).
 
 ## 2. The commits on pull request #6
 
@@ -88,7 +91,7 @@ CI runs four check jobs on every push; it was green on each head it has finished
 **Night decisions taken on 27 October**, which are notes only and reversible, in `research/registry-notes/games-r3.md`:
 - **N1:** an Iron Harvest "(Ability)" slot that a mode adds as a standing weapon is coded as a weapon (the Kaiser's rockets).
 - **N2:** the extra or missing buttons of a Generals general's version go in `tier.basis`.
-- **N3:** until the rule-fix round, a walker on many legs with a fixed main gun is `spider-frame` (the Kaiser, the Mocny, the Stark).
+- **N3:** a walker on many legs with a fixed main gun is `spider-frame` (the Kaiser, the Mocny, the Stark). It is a tie-break in the word list since 1.2.0.
 - **N4:** confidence keeps the current practice, and every contradiction between pages is logged.
 
 **Done since the handoff, in runbook order:**
@@ -120,9 +123,11 @@ CI runs four check jobs on every push; it was green on each head it has finished
    - **Then stop.** R4 waits for his word.
    4. **The stop rule:** report the tokens after the rule sheet and after the first build job, and stop to ask him above one and a half times the estimate. The estimate given to him on 11 November 2026, in million tokens: the rule sheet with the points 1.5 to 2.5; the check for double patterns 1.5 to 2.5; the module 5.5 to 8, in four build jobs; a separate card checker and the big roll tests 1.5 to 2.5; text templates and name words 1 to 1.5; review in two passes and fixes 2 to 3; the roll command and the sample page 0.3 to 0.5; the session's own work 3 to 5; about 16 to 25 in all. About 4 to 7 of that comes back after R4 and the rule-fix round (rules and points for the new patterns, tests on the bigger data, tuning, a re-check of R4's prep).
 3. **R4** (StarCraft II: Legacy of the Void, Halo Wars, Halo Wars 2, Planetary Annihilation: TITANS, MechWarrior/BattleTech): **done, and merged with pull request #15.** The report, [research/r4/README.md](../research/r4/README.md), has the units, the checks, the decisions and what is left open. Still to do:
-   - **The roll page:** build it again, because it holds a copy of the data.
-   - **Then the rule-fix round** for R3 and R4 (runbook, section 10). Its input is [research/r4/rule-problems.md](../research/r4/rule-problems.md), which also says what R4 adds to 36 of R3's items, and [research/r3/rule-problems.md](../research/r3/rule-problems.md) for the 47 others. He chose its size on 24 December 2026 (section 4): the 14 items that matter most, the ones the batch left open, and the items that only write down what the units already do. The eight look-alike pairs and the switch for the leader pattern go in too.
-   - **For the workshop's code:** a card must not say that a unit does nothing for its team when its main ability helps teammates. That needs a tag of its own, per variant, in `data/workshop/words.json` and in `holesOf` of `src/core/workshop.ts` (the report, "Left open").
+   - **The roll page** holds R4's units and patterns since 24 December 2026, and the new rules since the rule-fix round. Its control "Team leader" turns the switch of rule A13 on and locks the leader ability, so each roll is a leader.
+   - **The rule-fix round** for R3 and R4 (runbook, section 10). Its input was [research/r4/rule-problems.md](../research/r4/rule-problems.md), which also says what R4 adds to 36 of R3's items, and [research/r3/rule-problems.md](../research/r3/rule-problems.md) for the 47 others. He chose its size on 24 December 2026 (section 4): the 14 items that matter most, the ones the batch left open, and the items that only write down what the units already do. The eight look-alike pairs and the switch for the leader pattern go in too.
+   - **The rule-fix round is done** (25 December 2026, pull request #16). Mustafa approved all 93 changes ("Yes, all 93, and merge"). The word lists are at 1.2.0 and the generator is at 0.3.0. The record is [research/r4/rule-fix/README.md](../research/r4/rule-fix/README.md); the items that stayed out, with reasons, are in [left-out.md](../research/r4/rule-fix/left-out.md).
+   - **Next: plan step 4, the pattern consolidation** ([docs/proposal.md](proposal.md), section 2.1), when he says so. It merges double patterns, brings the generator's rules and points up to date with R4's 27 patterns, and writes the coverage report and the top-30 list.
+   - **Done on 24 December 2026,** in the pull request of the rule-fix round: the eight look-alike pairs, and the sentence about the team. A card no longer says that a unit does nothing for its team when one of its abilities helps teammates (`helps_team` in `data/workshop/words.json`).
 
 **Known and left alone:** `npm run copy-check -- --offline --also data/units` finds coincidental six-word runs in R1's units (13 on 11 November 2026; the count depends on the cache), against pages that other records cite or name, most of them cited by R1's own pattern files, such as "while it is in the air" (Halopedia's Plasma grenade page, cited by throw-explosive). None is a page those units cite, and none is in R3's units.
 
@@ -195,7 +200,9 @@ CI runs four check jobs on every push; it was green on each head it has finished
 4. **Planetary Annihilation's cost anchor** is the Leveler, as now.
 5. **Liquipedia** is left alone. No contact address is named, so ask it for nothing.
 6. **The Master Unit List** is left alone too. The nine 'Mechs keep their roles.
-7. **`lose-match-on-death`** gets a switch that is off by default. He also chose this on a card of its own ("A switch, off by default"): he turns it on when he wants such units. It needs a small change in the roll command and on the roll page. Until that is built, the pattern can still be rolled.
+7. **`lose-match-on-death`** gets a switch that is off by default. He also chose this on a card of its own ("A switch, off by default"): he turns it on when he wants such units. It needs a small change in the roll command and on the roll page. The roll command has it (`--leader`), and so has the roll page.
+
+**Decided on 25 December 2026** (his answer to pull request #16, on a decision card: "Yes, all 93, and merge"): the 93 rule changes of [research/r4/rule-fix/README.md](../research/r4/rule-fix/README.md) go in as word lists 1.2.0, with the four choices built in as advised: medium vehicles may crush, a unit's button may outrank its gun, the anti-air tag is strict, and the leader control on the roll page gives a leader each time.
 
 **Still open:**
 
@@ -203,11 +210,11 @@ CI runs four check jobs on every push; it was green on each head it has finished
    - the Generals tier map (A, keep it);
    - Generals lasers (A, follow the game's damage types);
    - Purpose lines for generals' versions (A);
-   - Tempest Rising's "air control" and "zone control" (A now: they name no role; then C: write that into the word list at the rule-fix round);
-   - Iron Harvest's "mech hunter" (B, add to anti-armour at the rule-fix round).
+   - Tempest Rising's "air control" and "zone control" (A: they name no role; C is done too, it is in the word list since 1.2.0);
+   - Iron Harvest's "mech hunter" (B, done: it is in anti-armour since 1.2.0).
 2. Taken during the batch, each reversible if he asks: night decisions N1 to N4 (above), the consistency check's fixes, three choices about the new patterns, the Vimana's second roles and 18 settled rule problems. The report's "Decisions" lists them.
 3. Left for him at the pattern review (plan step 4): whether to fold `stack-to-overload` into `freeze-and-shatter`.
-4. For the rule-fix round after R4: the card schema's text for `generator.data_version` lists what the data version covers, and the workshop's files are not in that list yet. Also the 83 rule problems in `research/r3/rule-problems.md`, among them the walker body-plan tie-break and the confidence rule (`research/r3/opening/splits.json`).
+4. The rule problems of R3 and R4 that stayed out of the rule-fix round: [research/r4/rule-fix/left-out.md](../research/r4/rule-fix/left-out.md).
 
 ## 5. How the work is done
 

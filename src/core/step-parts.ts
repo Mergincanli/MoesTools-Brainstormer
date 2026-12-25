@@ -4,14 +4,19 @@
 // need this step owns last is met (G3, G5).
 import { term, type Index } from './data.ts'
 import { fixedOdds, fail, ok, rollMulti, rollSingle } from './parts.ts'
-import { allNeedsProblem } from './needs.ts'
+import { allNeedsProblem, needAnswer } from './needs.ts'
 import type { StepResult } from './steps.ts'
-import type { Draft } from './types.ts'
+import type { Draft, DraftParts } from './types.ts'
 
 /** Step 5: the mobility base, and its handling, which is always the mobility's default_handling (G10). */
 export function stepMobility(ix: Index, d: Draft): StepResult {
   const locked = d.locks.includes('mobility')
-  const r = rollSingle(ix, d, { step: 'mobility', field: 'mobility.base', list: 'mobility', get: p => p.mobility.base, locked, rule: 'G1, S1' })
+  // A need on the handling (A12) is met by the mobility whose handling meets it: this step sets both.
+  const both = (p: DraftParts): DraftParts => ({ ...p, mobility: { ...p.mobility, handling: term(ix, 'mobility', p.mobility.base ?? '')?.default_handling } })
+  const r = rollSingle(ix, d, {
+    step: 'mobility', field: 'mobility.base', list: 'mobility', get: p => p.mobility.base, locked, rule: 'G1, S1',
+    meets: (p, n) => needAnswer(ix, both(p), n) === 'yes',
+  })
   if (!r.ok) return r
   if (d.parts.mobility.handling !== undefined) {
     d.trace.push({ field: 'mobility.handling', value: d.parts.mobility.handling, how: 'locked', rule: 'I1', candidates: 0 })

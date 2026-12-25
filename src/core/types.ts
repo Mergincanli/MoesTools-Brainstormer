@@ -154,6 +154,7 @@ export interface RuleDefaults {
   variant_odds: 'equal'
   always_variant: boolean
   kind_odds: 'equal'
+  kind_never_with: Record<string, Link[]>
   seats: { operating: string[]; gunner: string[]; commander: string[] }
   implied_pattern_as_extra: boolean
   second_form: { via: string[]; uses_body_rule: boolean }
@@ -275,6 +276,8 @@ export interface RulesFile {
   role_fit: Record<string, RoleFit>
   hard_control: HardControl
   same_mechanic: SameMechanicEntry[]
+  /** A13: the patterns of each switch that a request can turn on, by its name. */
+  switches: Record<string, string[]>
   points: PointsRules
   layout: Record<string, string>
   attempts: number
@@ -346,7 +349,7 @@ export interface RealNames {
 
 /** Everything the generator reads, as one plain object. */
 export interface GeneratorData {
-  /** Content hash of the word lists, patterns and generator files (data/manifest.json, rule G8). */
+  /** Content hash of all the data the generator reads (data/manifest.json, rule G8). */
   dataVersion: string
   vocab: Record<string, WordList>
   patterns: Pattern[]
@@ -465,6 +468,8 @@ export interface RollRequest {
   spice: number
   inputs?: Partial<Inputs>
   locks?: Partial<LockValues>
+  /** The switches that are on (names of rules.json switches, A13); left out: every switch is off. */
+  switches?: readonly string[]
   /** When the card was made (the card's created_at; not part of the reproduction key). The module has no clock. */
   created_at?: string
 }

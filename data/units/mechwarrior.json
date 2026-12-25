@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.1.0",
+  "vocab_version": "1.2.0",
   "game": "mechwarrior",
   "units": [
     {
@@ -9,13 +9,13 @@
       "game": "mechwarrior",
       "faction": "liao",
       "name": "Raven RVN-3L",
-      "flavour_affinity": [],
+      "flavour_affinity": ["allied"],
       "class": "walker",
       "nature": "crewed-machine",
       "availability": "open",
       "roles": {
-        "primary": "assault",
-        "secondary": ["scout"]
+        "primary": "scout",
+        "secondary": []
       },
       "tier": {
         "band": null,
@@ -247,7 +247,7 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The Master Unit List role could not be read (the site had refused the page reader and was not asked), so step 1 finds nothing and the unit falls to assault at step 5 although its sources treat it as an electronic-warfare scout."
+          "note": "The Master Unit List role could not be read (the site had refused the page reader and was not asked), so step 1 finds nothing. Step 2 gives scout although it is armed, because its sources give its job through its electronic-warfare and spotting gear and not through its guns."
         },
         {
           "path": "body/plan",
@@ -328,27 +328,10 @@
       "researched_by": "batch r4, agent b16",
       "fit_notes": [
         {
-          "path": "sensors/traits",
-          "used": "jammer",
-          "wanted": "partial jammer",
-          "note": "Current MechWarrior Online ECM shortens enemy detection and slows locks instead of removing the unit from minimaps and lock-ons."
-        },
-        {
           "path": "armament/1/family",
           "used": "laser",
           "wanted": "a designator that is not counted as one of the lasers",
           "note": "The fire-group rule merges TAG with the damage lasers, which gives the group TAG's longer reach and spreads its mark trait over lasers that do not mark."
-        },
-        {
-          "path": "armament/0/traits",
-          "used": "mark",
-          "note": "Narc and TAG make friendly missiles lock and home better rather than adding damage to every hit on the target."
-        },
-        {
-          "path": "roles/primary",
-          "used": "assault",
-          "wanted": "scout",
-          "note": "The sources treat this as a recon and electronic-warfare machine that avoids fights, the opposite of a role that leads pushes. The step order gives assault only because no official role line could be read."
         },
         {
           "path": "abilities/1/patterns",
@@ -368,7 +351,7 @@
       "nature": "crewed-machine",
       "availability": "open",
       "roles": {
-        "primary": "assault",
+        "primary": "siege",
         "secondary": []
       },
       "tier": {
@@ -394,8 +377,8 @@
       },
       "armour": {
         "class": "heavy",
-        "models": ["zonal"],
-        "notes": "Step 1 of the armour-class order: the armour map makes a heavy 'Mech heavy. Armour and structure are split by location. It has weak head armour (a tabletop quirk), and MechWarrior Online players find its head and centre torso easy to hit. Each torso section has rear armour of its own, but no page read gives its value, so no directional armour. The stock loadout has no anti-missile system."
+        "models": ["zonal", "directional"],
+        "notes": "Step 1 of the armour-class order: the armour map makes a heavy 'Mech heavy. Armour and structure are split by location. It has weak head armour (a tabletop quirk), and MechWarrior Online players find its head and centre torso easy to hit. The rear of each torso section has a little under half the front's armour (Technical Readout 3025), so it is directional too. The stock loadout has no anti-missile system."
       },
       "sensors": {
         "sight": "medium",
@@ -412,9 +395,9 @@
           "mount": "limited-arc",
           "delivery": "lock-on",
           "range": "off-screen",
-          "can_target": ["ground-vehicle", "naval"],
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "naval"],
           "traits": ["min-range", "finite-ammo"],
-          "summary": "Two racks of fifteen long-range missiles in the arm pods. They lock on to a 'Mech and then home, and can arc over cover at a target a teammate has spotted or locked, even one the pilot cannot see. Recent patches made indirect volleys scatter more and made the missiles peak sooner, so they clear obstacles near the launcher better but cover near the target stops more of them. Too close and they do almost nothing. Ammunition is scarce."
+          "summary": "Two racks of fifteen long-range missiles in the arm pods. They lock on to a 'Mech and then home, and can arc over cover at a target a teammate has spotted or locked, even one the pilot cannot see. Fired without a lock, they come down where the crosshair points. Recent patches made indirect volleys scatter more and made the missiles peak sooner, so they clear obstacles near the launcher better but cover near the target stops more of them. Too close and they do almost nothing. Ammunition is scarce."
         },
         {
           "name": "Medium Lasers",
@@ -570,7 +553,7 @@
           "kind": "wiki",
           "accessed": "2026-12-23",
           "note": "Indirect fire, the minimum range that drops damage to almost nothing, ammunition shortages, and how ECM affects locks. Older page; later patch notes were checked for changes.",
-          "supports": ["armament/0/range", "armament/0/traits", "weaknesses/0", "countered_by/0"]
+          "supports": ["armament/0/range", "armament/0/traits", "weaknesses/0", "countered_by/0", "strengths/0"]
         },
         {
           "url": "https://mwo.fandom.com/wiki/Playing_With_Friends,_Groups,_and_Teams:_Know_Your_Role",
@@ -581,19 +564,19 @@
           "supports": ["countered_by/1", "countered_by/2", "counters/0", "combos/0", "combos/3"]
         },
         {
-          "url": "https://mwo.fandom.com/wiki/Catapult",
-          "title": "Catapult, MechWarrior Online Wiki",
-          "kind": "wiki",
-          "accessed": "2026-12-23",
-          "note": "The chassis page: built for indirect fire on enemies the pilot cannot see, strongest with a scout spotting for it and hard to answer at range, with jump jets and medium lasers for close work.",
-          "supports": ["armament/0/range", "strengths/0", "combos/0"]
+          "url": "https://www.gamingreality.com/2013/05/mechwarrior-online-lrm-tips.html",
+          "title": "MechWarrior Online LRM Tips, Gaming Reality",
+          "kind": "guide",
+          "accessed": "2026-12-24",
+          "note": "A player's tips of May 2013: the long-range racks can also be fired without a lock, and the missiles then arc down where the crosshair points.",
+          "supports": ["armament/0/can_target", "armament/0/summary"]
         }
       ],
       "confidence": "high",
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The Master Unit List role could not be read (the site had refused the page reader and was not asked), so step 1 finds nothing. Lock-on missiles give no siege at step 3, so it falls to assault at step 5 although its sources call it fire support."
+          "note": "The Master Unit List role could not be read (the site had refused the page reader and was not asked), so step 1 finds nothing. Step 3 gives siege: its missiles lock on and are not lobbed, but they reach far enough, and its sources have it stand behind the others and fire at targets they spot, an artillery piece's job."
         },
         {
           "path": "body/plan",
@@ -601,7 +584,7 @@
         },
         {
           "path": "armament/0/range",
-          "note": "Off-screen because the missiles fire indirectly at targets a teammate spots or locks: see the chassis page cited and the MechWarrior Online Wiki's Spotting Assist page (https://mwo.fandom.com/wiki/Spotting_Assist). By reach alone the tabletop LRM 15 (https://www.sarna.net/wiki/LRM_15) would be medium against the reference autocannon."
+          "note": "Off-screen because the missiles fire indirectly at targets a teammate spots or locks: see the MechWarrior Online Wiki's Catapult page (https://mwo.fandom.com/wiki/Catapult, read, not cited) and its Spotting Assist page (https://mwo.fandom.com/wiki/Spotting_Assist). By reach alone the tabletop LRM 15 (https://www.sarna.net/wiki/LRM_15) would be medium against the reference autocannon."
         },
         {
           "path": "armament/0/summary",
@@ -609,7 +592,7 @@
         },
         {
           "path": "armament/0/can_target",
-          "note": "Coded as what it locks onto in MechWarrior Online ('Mechs, plus ships by the naval rule). No page read says outright that an LRM can be fired without a lock: the patch of 23 June 2026 (https://mwomercs.com/game/patch-notes/3087) mentions unlocked fire only in its ATM changes. If a source confirms it for LRMs, infantry, structures and low air would be added."
+          "note": "Each rack can fire with no lock, so it lists what a missile aimed by hand can hit. A 2013 player guide (cited) has it come down where the crosshair points, a Steam discussion of December 2015 advises it (https://steamcommunity.com/app/342200/discussions/0/494632506570832510/, read, not cited), and the patch of 23 June 2026 (https://mwomercs.com/game/patch-notes/3087) shows unlocked fire still in the game, in its ATM changes. Infantry and low fliers come from the tabletop: MechWarrior Online has neither."
         },
         {
           "path": "armament/1/range",
@@ -658,20 +641,17 @@
         {
           "path": "combos/4",
           "note": "The MechWarrior Online Wiki's Raven page (https://mwo.fandom.com/wiki/Raven) names the Catapult as a partner the Raven spots for. The BattleTechWiki's Catapult page pairs Ravens with the artillery model, the CPLT-C3, not with this one."
+        },
+        {
+          "path": "armour/models",
+          "note": "Directional rests on the Technical Readout 3025 statistics for this design, as a stat database retells them (http://www.ci-n.com/~jcampbel/rpgs/battletech/FASA/3025/CPLT-C1-Catapult-stats.html, read, not cited: the site serves no https). https://www.romanorum.net/battletech/catapult.html gives the same split."
         }
       ],
       "review": {
         "status": "unchecked"
       },
       "researched_by": "batch r4, agent b16",
-      "fit_notes": [
-        {
-          "path": "roles/primary",
-          "used": "assault",
-          "wanted": "siege",
-          "note": "The sources describe a back-line fire-support carrier. Its indirect fire is lock-on, not lobbed, and it is not built mainly against structures, so the coding rule for siege leaves it out and the generalist step gives a front-line role."
-        }
-      ]
+      "fit_notes": []
     },
     {
       "id": "mechwarrior.inner-sphere.firestarter",
@@ -684,7 +664,7 @@
       "availability": "open",
       "roles": {
         "primary": "anti-infantry",
-        "secondary": ["area-denial", "assault"]
+        "secondary": []
       },
       "tier": {
         "band": null,
@@ -709,8 +689,8 @@
       },
       "armour": {
         "class": "medium",
-        "models": ["zonal"],
-        "notes": "Light 'Mech, so medium by the game's armour map (step 1). It carries less plating than medium 'Mechs such as the Hatchetman or the Centurion. Each torso section has rear armour of its own, but no page read gives how much, so directional armour is left off. A tabletop quirk leaves the arm flamers poorly protected: a hit on an arm can damage them."
+        "models": ["zonal", "directional"],
+        "notes": "Light 'Mech, so medium by the game's armour map (step 1). It carries less plating than medium 'Mechs such as the Hatchetman or the Centurion. The rear of each torso section has about half the front's armour (Technical Readout 3025), so it is directional too. A tabletop quirk leaves the arm flamers poorly protected: a hit on an arm can damage them."
       },
       "sensors": {
         "sight": "medium",
@@ -728,8 +708,8 @@
           "delivery": "projectile",
           "range": "short",
           "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
-          "traits": ["zone"],
-          "summary": "Four flamers, one per arm plus a centre-torso pair in which one faces rearward. They vent reactor plasma at very close range, killing soldiers and setting woods and buildings on fire. Against 'Mechs and vehicles they do hardly any harm but push heat into the target. In MechWarrior Online that added heat stops just short of the shutdown point, so the victim only shuts down if its own firing supplies the rest, and holding the trigger builds the Firestarter's own heat faster and faster.",
+          "traits": [],
+          "summary": "Four flamers, one per arm plus a centre-torso pair in which one faces rearward. They vent reactor plasma at very close range, killing soldiers; on the tabletop they also set woods and buildings on fire. Against 'Mechs and vehicles they do hardly any harm but push heat into the target. In MechWarrior Online that added heat stops just short of the shutdown point, so the victim only shuts down if its own firing supplies the rest, and holding the trigger builds the Firestarter's own heat faster and faster.",
           "patterns": ["stack-to-overload"]
         },
         {
@@ -780,7 +760,7 @@
       "strengths": [
         {
           "ref": "weapon:flamethrower",
-          "why": "Four flamers, one guarding its back, wipe out soldiers and set woods and buildings burning."
+          "why": "Four flamers, one guarding its back, wipe out soldiers."
         },
         {
           "ref": "pattern:stack-to-overload",
@@ -830,7 +810,7 @@
         },
         {
           "ref": "target:structure",
-          "why": "It can set buildings alight and burn out enemies who shelter inside them."
+          "why": "On the tabletop it sets buildings alight and burns out enemies who shelter inside."
         }
       ],
       "combos": [
@@ -843,7 +823,7 @@
           "why": "Commanders attached it to an attack force, its fires covering the advance or a withdrawal."
         }
       ],
-      "memorable": "The arsonist of light 'Mechs: four flamers, one aimed backwards, that torch the woods and overheat the enemy.",
+      "memorable": "The arsonist of light 'Mechs: four flamers, one aimed backwards, that burn soldiers and overheat the enemy.",
       "as_player": "You are a hopping light 'Mech that burns things: jump in, hose infantry and pour heat into enemy 'Mechs with four flamers, one covering your back, then jump out. Use the machine guns on soft targets and the two lasers on armour, and never trade shots with a heavy.",
       "sources": [
         {
@@ -915,7 +895,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Area denial rests on the fire-starting of the tabletop design. The Firestarter page says the lasers are what it turns to against vehicles and 'Mechs; that was read as when it uses them, not as an anti-armour label. The same page says later forces used it as a scout, but this model has no sensing or marking part and is not fast enough for that role."
+          "note": "Assault is left out at step 4: its page tells of a later variant that gave up the flamers to serve on the front line, so this one is no front-line fighter. The Firestarter page says the lasers are what it turns to against vehicles and 'Mechs; that was read as when it uses them, not as an anti-armour label. The same page says later forces used it as a scout, but this model has no sensing or marking part and is not fast enough for that role."
         },
         {
           "path": "armament/0",
@@ -923,7 +903,7 @@
         },
         {
           "path": "armament/0/traits",
-          "note": "The lingering fire comes from the tabletop: the Flamer and Firestarter pages describe blazes in woods and buildings that slow, rout or screen. No MechWarrior Online page read mentions fire on the ground."
+          "note": "No zone trait: only the tabletop's flamers leave fires behind (the Flamer and Firestarter pages). MechWarrior Online decides how this design plays, and no page read on it, its official flamer changes of 2016 among them (https://mwomercs.com/game/patch-notes/1480), shows fire left on the ground."
         },
         {
           "path": "armament/0/summary",
@@ -976,6 +956,10 @@
         {
           "path": "counters",
           "note": "The heat entry is reasoned from the flamer's heat on a 'Mech; the other two follow the pages' accounts of soldiers and buildings."
+        },
+        {
+          "path": "armour/models",
+          "note": "Directional rests on the Technical Readout 3025 statistics for this design, as a stat database retells them (http://www.ci-n.com/~jcampbel/rpgs/battletech/FASA/3025/FS9-H-Firestarter-stats.html, read, not cited: the site serves no https)."
         }
       ],
       "review": {
@@ -1057,7 +1041,7 @@
         },
         {
           "path": "roles",
-          "used": "anti-infantry, area-denial, assault",
+          "used": "anti-infantry",
           "wanted": "scout",
           "note": "The BattleTechWiki says it proved a good scout in later wars, but scout needs at least fast speed or an information part, and the FS9-H has neither."
         }
@@ -1099,8 +1083,8 @@
       },
       "armour": {
         "class": "medium",
-        "models": ["zonal"],
-        "notes": "Medium 'Mech, so medium by the game's armour map (step 1). Its plating is light for its weight and its legs are thin. Each torso section has rear armour of its own, but no page read gives the split, so directional armour is left off."
+        "models": ["zonal", "directional"],
+        "notes": "Medium 'Mech, so medium by the game's armour map (step 1). Its plating is light for its weight and its legs are thin. The rear of each torso section has less than a third of the front's armour (Technical Readout 3025), so it is directional too."
       },
       "sensors": {
         "sight": "medium",
@@ -1316,6 +1300,10 @@
         {
           "path": "countered_by",
           "note": "The open-ground entry is named by the Hatchetman page; the long-range one is reasoned from its short and medium reach and ordinary pace."
+        },
+        {
+          "path": "armour/models",
+          "note": "Directional rests on the Technical Readout 3025 statistics for this design, as a stat database retells them (http://www.ci-n.com/~jcampbel/rpgs/battletech/FASA/3025/HCT-3F-Hatchetman-stats.html, read, not cited: the site serves no https)."
         }
       ],
       "review": {
@@ -1738,7 +1726,7 @@
           "path": "roles",
           "used": "assault, anti-infantry",
           "wanted": "raider",
-          "note": "The sources describe fast strikes and raids on supply lines, but raider needs at least fast speed and the base form is medium; only the flying forms are fast. The wiki also calls it a recon machine, which without an official label or a sensor part gives no scout."
+          "note": "The sources describe fast strikes and raids on supply lines, but speed and armour are read from the base form, which walks at medium speed in medium armour; only the flying forms are fast. The wiki also calls it a recon machine, which without an official label or a sensor part gives no scout."
         },
         {
           "path": "resources",
@@ -3015,8 +3003,8 @@
       },
       "armour": {
         "class": "heavy",
-        "models": ["zonal"],
-        "notes": "The armour map puts assault 'Mechs in heavy (step 1). It carries more armour than nearly any other 'Mech, thickest on the front of the chest and the legs. Head, torso sections, arms and legs are armoured separately; losing a location takes its weapons with it. The torso sections also have rear armour of their own, whose value no cited page gives, so directional armour is not coded."
+        "models": ["zonal", "directional"],
+        "notes": "The armour map puts assault 'Mechs in heavy (step 1). It carries more armour than nearly any other 'Mech, thickest on the front of the chest and the legs. Head, torso sections, arms and legs are armoured separately; losing a location takes its weapons with it. The rear of each torso section has only about a third of the front's armour (Technical Readout 3025), so it is directional too."
       },
       "sensors": {
         "sight": "medium",
@@ -3045,9 +3033,9 @@
           "mount": "limited-arc",
           "delivery": "lock-on",
           "range": "off-screen",
-          "can_target": ["ground-vehicle", "naval"],
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
           "traits": ["min-range", "finite-ammo"],
-          "summary": "A rack of twenty long-range missiles in the left torso. It locks on and flies to the target, and can also fire indirectly over cover at an enemy that a teammate keeps marked, for instance with a TAG laser. Very close targets are inside its dead zone."
+          "summary": "A rack of twenty long-range missiles in the left torso. It locks on and flies to the target, and can also fire indirectly over cover at an enemy that a teammate keeps marked, for instance with a TAG laser. Fired without a lock, it comes down where the crosshair points. Very close targets are inside its dead zone."
         },
         {
           "name": "SRM 6",
@@ -3209,12 +3197,12 @@
           "supports": ["armament/1", "strengths/3", "combos/0"]
         },
         {
-          "url": "https://mwo.fandom.com/wiki/Short_Range_Missile_6",
-          "title": "Short Range Missile 6, MechWarrior Online Wiki",
-          "kind": "wiki",
-          "accessed": "2026-12-23",
-          "note": "Infobox and Overview: non-locking volley of six that spreads and loses hits with distance. Page last edited in 2014.",
-          "supports": ["armament/2/family", "armament/2/delivery", "armament/2/damage", "armament/2/range"]
+          "url": "https://www.gamingreality.com/2013/05/mechwarrior-online-lrm-tips.html",
+          "title": "MechWarrior Online LRM Tips, Gaming Reality",
+          "kind": "guide",
+          "accessed": "2026-12-24",
+          "note": "A player's tips of May 2013: the long-range racks can also be fired without a lock, and the missiles then arc down where the crosshair points.",
+          "supports": ["armament/1/can_target", "armament/1/summary"]
         },
         {
           "url": "https://www.sarna.net/wiki/Autocannon%E2%88%9520",
@@ -3245,11 +3233,11 @@
         },
         {
           "path": "armament/1/can_target",
-          "note": "Lists only 'Mechs (and naval by the naval rule), which is what the pages read show MechWarrior Online locking onto. None of them says whether the rack can be fired without a lock, which would widen the list."
+          "note": "The rack can fire with no lock, so it lists what a missile aimed by hand can hit. A 2013 player guide (cited) has it come down where the crosshair points, a Steam discussion of December 2015 advises it (https://steamcommunity.com/app/342200/discussions/0/494632506570832510/, read, not cited), and the patch of 23 June 2026 (https://mwomercs.com/game/patch-notes/3087) shows unlocked fire still in the game, in its ATM changes. Infantry and low fliers come from the tabletop: MechWarrior Online has neither."
         },
         {
           "path": "armament/2/family",
-          "note": "Rockets because MechWarrior Online, which decides how an Inner Sphere design plays, has these missiles not lock. The BattleTechWiki's Short-Range Missile page (https://www.sarna.net/wiki/Short-Range_Missile) calls them self-guided; its SRM 6 page says they lack advanced guidance."
+          "note": "Rockets because MechWarrior Online, which decides how an Inner Sphere design plays, has these missiles not lock; its SRM 6 page (https://mwo.fandom.com/wiki/Short_Range_Missile_6, read, not cited) also gives them a spread and calls them good only at short range. The BattleTechWiki's Short-Range Missile page (https://www.sarna.net/wiki/Short-Range_Missile) calls them self-guided; its SRM 6 page says they lack advanced guidance."
         },
         {
           "path": "armament/2/range",
@@ -3273,7 +3261,7 @@
         },
         {
           "path": "armour/models",
-          "note": "Directional armour is left off: no cited page gives the rear torso value."
+          "note": "Directional rests on the Technical Readout 3025 statistics for this design, as a stat database retells them (http://www.ci-n.com/~jcampbel/rpgs/battletech/FASA/3025/AS7-D-Atlas-stats.html, read, not cited: the site serves no https)."
         },
         {
           "path": "crew/notes",

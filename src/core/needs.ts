@@ -6,12 +6,12 @@
 // per field for needs that name the same part), and a step meets a need itself when it is the need's last owner still
 // to run (lastChance). A step that is not written yet never counts as run, so its needs wait for it.
 import { blockOf, cmpRank, term, termsOf, type Block, type Index } from './data.ts'
-import { abilitiesOf } from './keys.ts'
+import { abilitiesOf, neverWith } from './keys.ts'
 import { anyOf, matchLink, parseLink, targetOf, type Tri } from './links.ts'
 import { offerTerms, onOwnRolls, termProblem, UNIT_PARTS, type Mode } from './offer.ts'
 import { seatsBrought } from './patterns.ts'
 import { weaponOptions, type WeaponReach } from './reach.ts'
-import type { Draft, DraftParts, Link, Need, Pattern } from './types.ts'
+import type { AbilityDraft, Draft, DraftParts, Link, Need, Pattern } from './types.ts'
 
 /** The roll steps (rules.json roll_order ids) that set the parts a link kind names: section 2's table. */
 export const OWNERS: Readonly<Record<string, readonly string[]>> = {
@@ -58,6 +58,13 @@ export function needsOfBlock(block: Block, by: string, forced: boolean): Need[] 
   for (const l of block.excludes) out.push({ links: [l], by, rule: 'A7', forced, avoid: true })
   for (const r of [...block.adds_strengths, ...block.adds_weaknesses]) out.push({ links: [r.ref], by, rule: 'M2', forced })
   return out
+}
+
+/** The needs an ability on the card passes on: its block's, and what its kind never goes with (A12). */
+export function needsOfAbility(ix: Index, a: AbilityDraft, forced: boolean): Need[] {
+  const by = `pattern:${a.pattern}`
+  const never = neverWith(ix, a.kind).map(l => ({ links: [l], by, rule: 'A12', forced, avoid: true }))
+  return [...needsOfBlock(blockOf(ix.patternById.get(a.pattern as string) as Pattern, a.variant ?? null), by, forced), ...never]
 }
 
 /** One link of a need on the draft; a link read on the main weapon only (G13, assault) sees the primary weapon alone. */

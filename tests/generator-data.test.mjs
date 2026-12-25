@@ -45,9 +45,9 @@ describe('check of the generator data', () => {
     assert.equal(r.stdout.trim().split('\n').at(-1), 'PASSED')
   })
 
-  it('A11: the list Mustafa confirmed (answer B): 17 pairs the same mechanic, 18 mostly a repeat', () => {
+  it('A11: the list Mustafa confirmed (17 and 18 pairs on 22 December 2026, 7 and 1 more on 24 December): the same mechanic, mostly a repeat', () => {
     const { same_mechanic: list } = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/generator/rules.json'), 'utf8'))
-    assert.deepEqual(['same', 'repeat'].map(v => list.filter(e => e.verdict === v).length), [17, 18])
+    assert.deepEqual(['same', 'repeat'].map(v => list.filter(e => e.verdict === v).length), [24, 19])
   })
 
   const SHEET = 'docs/generator-rules.md'
@@ -98,6 +98,9 @@ describe('check of the generator data', () => {
     ['a same-mechanic side with a variant that does not exist', 'data/generator/rules.json', d => { d.same_mechanic.push(pair({ pattern: 'dash', variants: ['no-such-variant'] }, { pattern: 'leap' })) }, /'no-such-variant' is not a variant of dash/],
     ['a same-mechanic pair listed twice, the sides swapped', 'data/generator/rules.json', d => { d.same_mechanic.push(pair({ pattern: 'dash' }, { pattern: 'leap' }), pair({ pattern: 'leap' }, { pattern: 'dash' })) }, /the pair .* is listed twice/],
     ['a same-mechanic pair where one side implies the other', 'data/generator/rules.json', d => { d.same_mechanic.push(pair({ pattern: 'carry-passengers', variants: ['tunnel-carrier'] }, { pattern: 'burrow' })) }, /tunnel-carrier implies burrow/],
+    ['a kind that is never with a part that does not exist (A12)', 'data/generator/rules.json', d => { d.defaults.kind_never_with.deploy.push('handling:no-such-handling') }, /'no-such-handling' is not a term of handling/],
+    ['a switch with a pattern that does not exist (A13)', 'data/generator/rules.json', d => { d.switches.leader.push('no-such-pattern') }, /switches: pattern 'no-such-pattern' is not in data\/patterns/],
+    ['a pattern behind two switches (A13)', 'data/generator/rules.json', d => { d.switches.other = ['lose-match-on-death'] }, /a pattern has one switch at most/],
     ['a name word that is a real unit\'s name', 'data/generator/names.json', d => { d.soviet.words.noun.push('Kirov') }, /T-a name check fails: words of real names \[Kirov\]/],
     ['a card sentence that names a real game', 'data/generator/texts.json', d => { d.neutral.pitch = 'A unit in the style of Red Alert.' }, /real-name check: neutral\.pitch: 'red alert'/],
     ['a unit word that no pattern line uses', 'data/generator/texts.json', d => { d.unit_words.gigantic = ['size:huge'] }, /'gigantic' is in no pattern line/],

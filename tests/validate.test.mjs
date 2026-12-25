@@ -52,13 +52,15 @@ function plainAntiAir(dir) {
     v.terms = v.terms.filter(t => t.id !== 'anti-air')
     v.terms.push({ id: 'anti-air', label: 'Anti-air', description: 'Test copy: reaches high air whatever its family.' })
   })
-  // A unit may record a break of the trait's own rules (Halo Wars' Arbiter leaps at aircraft with his swords): with the rules gone, so is the break.
+  // A unit may record a break of the trait's own rules (a sword that leaps at aircraft): with the rules gone, so is the break.
   for (const f of fs.readdirSync(path.join(dir, 'data/units')).filter(f => f.endsWith('.json')).map(f => `data/units/${f}`)) {
     if (!load(dir, f).units.some(u => (u.atypical || []).some(a => a.rule.startsWith('weapon-traits:anti-air ')))) continue
     edit(dir, f, d => { for (const u of d.units) if (u.atypical) u.atypical = u.atypical.filter(a => !a.rule.startsWith('weapon-traits:anti-air ')) })
   }
 }
 const allowedTargets = (dir, family) => term(load(dir, VOCAB('weapon-families')), family).allowed['target-types']
+// Makes a copy's game a piloted one, where only the anti-air trait lifts a weapon to high air.
+const piloted = (dir, game) => edit(dir, GAMES, d => { d.games.find(g => g.id === game).control = 'piloted' })
 // The IFV weapon (and its index) whose break an atypical entry records, found by the start of the entry's rule.
 function recordedWeapon(u, rulePrefix) {
   const a = u.atypical.find(x => x.rule.startsWith(rulePrefix)) ?? assert.fail(`no atypical entry starting '${rulePrefix}'`)
@@ -291,9 +293,19 @@ const cases = [
     dump(dir, CARD, c)
   }],
 
-  // Only an anti-air weapon reaches high air outside the anti-air families (decision 6C, review fix).
-  ['unit: high air on a family without it needs an atypical entry', "but 'atypical' has no entry with rule 'weapon-families:rockets allowed.target-types high-air'", 'error', dir => {
+  // Only an anti-air weapon reaches high air outside the anti-air families (decision 6C, review fix), except in a commanded game (R4 item 132).
+  ['unit: in a commanded game a weapon reaches high air without the trait', '', 'ok', dir => {
+    assert.ok(!allowedTargets(dir, 'rockets').includes('high-air'))
+    const d = load(dir, UNITS); const w = unit(d, 'multigunner-ifv').armament[0]; assert.equal(w.family, 'rockets'); assert.ok(w.can_target.includes('high-air'))
+    w.traits = (w.traits || []).filter(t => t !== 'anti-air'); dump(dir, UNITS, d)
+  }],
+  ['unit: a commanded game does not lift a ground-only family', "has no entry with rule 'weapon-families:sonic allowed.target-types high-air'", 'error', dir => {
+    assert.ok(!allowedTargets(dir, 'sonic').includes('low-air'))
+    const d = load(dir, UNITS); unit(d, 'multigunner-ifv').armament.find(w => w.family === 'sonic').can_target.push('high-air'); dump(dir, UNITS, d)
+  }],
+  ['unit: high air on a family without it needs an atypical entry in a piloted game', "but 'atypical' has no entry with rule 'weapon-families:rockets allowed.target-types high-air'", 'error', dir => {
     // The IFV's missiles reach every aircraft; without the anti-air trait, the rockets family's target list is broken.
+    piloted(dir, 'ra3')
     assert.ok(!allowedTargets(dir, 'rockets').includes('high-air'))
     const d = load(dir, UNITS); const u = unit(d, 'multigunner-ifv'); const w = u.armament[0]; assert.equal(w.family, 'rockets')
     w.traits = (w.traits || []).filter(t => t !== 'anti-air')
@@ -401,7 +413,8 @@ const cases = [
 
   // Atypical entries match the whole rule string, not just '<list>:<term>' (review fix).
   ['unit: an entry covers only its own rule, not every break of the term', "has no entry with rule 'weapon-families:laser allowed.target-types high-air'", 'error', dir => {
-    // The Imperial Warrior laser records a damage break; reaching high air is a second, unrecorded break.
+    // The Imperial Warrior laser records a damage break; reaching high air is a second, unrecorded break in a piloted game.
+    piloted(dir, 'ra3')
     assert.ok(!allowedTargets(dir, 'laser').includes('high-air'))
     const d = load(dir, UNITS); const { w } = recordedWeapon(unit(d, 'multigunner-ifv'), 'weapon-families:laser ')
     assert.ok(!(w.traits || []).includes('anti-air')); w.can_target.push('high-air'); dump(dir, UNITS, d)

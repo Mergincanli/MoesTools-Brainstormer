@@ -60,7 +60,7 @@ A usage limit can cut you off part way, and you would then be started again with
 Pages fetched before are cached in ${root}/.cache/sources/<site>/ (one JSON file per page, named after its path; the raw field holds the page text or, for a wiki page, its source, and the rendered field holds the rendered wiki page): look there before fetching a page. Read long files and pages in parts, by searching for the section you need.`
 
 function prompt(j) {
-  return `You are checker ${j.agent} in batch ${B.id.toUpperCase()} of Unit Forge's research run (step 3 of the plan). Unit Forge is a research database of real RTS and shooter units, coded with fixed word lists (version 1.1.0, approved), that feeds a generator of original unit concepts for Shamble Frontlines, a top-down team shooter where each player buys and becomes one unit. Another agent coded the units below. You did not write them, and your job is to prove them wrong where they are wrong.
+  return `You are checker ${j.agent} in batch ${B.id.toUpperCase()} of Unit Forge's research run (step 3 of the plan). Unit Forge is a research database of real RTS and shooter units, coded with fixed word lists (version 1.2.0, approved), that feeds a generator of original unit concepts for Shamble Frontlines, a top-down team shooter where each player buys and becomes one unit. Another agent coded the units below. You did not write them, and your job is to prove them wrong where they are wrong.
 
 ## Your workspace
 ${j.ws}, a copy of the Unit Forge repository (no git history). Run every command from it. Work only inside it; do not open, list or search /home/user/MoesTools-Brainstormer or any other workspace. You may edit one file: data/units/${j.game}.json, and in it only these units.

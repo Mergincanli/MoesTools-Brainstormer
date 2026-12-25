@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.1.0",
+  "vocab_version": "1.2.0",
   "game": "ra3",
   "units": [
     {
@@ -748,7 +748,7 @@
           "delivery": "beam",
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure", "naval"],
-          "traits": ["anti-air", "slow", "root", "silence"],
+          "traits": ["slow", "root", "silence"],
           "condition": "An Allied Cryo Legionnaire rides inside (Uprising only).",
           "summary": "A single freezing beam that can also freeze aircraft, which then fall and shatter. It reaches further than the Cryo Legionnaire on foot or the Cryocopter.",
           "patterns": ["passenger-sets-weapon"]
@@ -1548,12 +1548,6 @@
           "used": "jet",
           "wanted": "a fixed-wing flight type that can also hover in place (a VTOL fighter)",
           "note": "Jet means it must keep moving and attacks in passes; hovering flight means a rotor or VTOL craft flying low. Red Alert 3's fighters, the Jet Tengu among them, are VTOL jets that fly high and still hover to attack."
-        },
-        {
-          "path": "armament/0/traits",
-          "used": "none",
-          "wanted": "a trait for a weapon the unit must stop to fire",
-          "note": "The profile says the hover form has to steady itself before it fires; no weapon trait says the unit cannot fire while moving."
         }
       ],
       "atypical": [
@@ -2235,7 +2229,7 @@
       "availability": "open",
       "roles": {
         "primary": "siege",
-        "secondary": ["anti-infantry", "assault"]
+        "secondary": []
       },
       "tier": {
         "band": "t3",
@@ -2491,14 +2485,8 @@
       ],
       "fit_notes": [
         {
-          "path": "mobility/traits",
-          "used": "boost",
-          "wanted": "a boost trait whose key may link overclock-self when the burst of speed costs the unit health",
-          "note": "Gastroburners are a burst of speed on a key, usable anywhere, which is the boost trait. But the trait's key pattern is dash, while the abilities rule sends a timed boost that costs anything besides speed to overclock-self, and the burners burn the airship's own hull. The trait is kept, and the ability links overclock-self, not dash."
-        },
-        {
           "path": "roles",
-          "used": "siege, anti-infantry, assault",
+          "used": "siege",
           "wanted": "anti-armour",
           "note": "The profile says one Kirov can ruin a whole armour division and calls its bombs armour-piercing, and the wiki calls it deadly against slow surface units. Its bombs carry the Explosive damage category, which the map reads as explosive, so anti-armour's requires fail and the role is left out."
         }
@@ -2781,7 +2769,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Only anti-armour, from her charges. Infiltrator was considered for the buildings she blows up, but the roles tie-break keeps infiltrator for spying, theft and sabotage from inside, and her charges are set on the target from outside; no other role has both its requires and a sourced part behind it."
+          "note": "Only anti-armour, from her charges. Infiltrator was considered for the buildings she blows up, but charges count for infiltrator only when a hidden agent sets them, and she has no cloak or disguise; no other role has both its requires and a sourced part behind it."
         }
       ],
       "researched_by": "batch r1, agent J11-RA3",

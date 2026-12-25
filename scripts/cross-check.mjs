@@ -21,6 +21,8 @@
 // Unavailable by the data: a chosen role whose word-list entry does not allow the chosen class (today role transport
 // with class infantry or drone). Nothing else may be unavailable.
 //
+// Every request turns each switch (rule A13) on at even odds, and the card must name the ones that are on.
+//
 // Every request also makes choices in the workshop, each one at even odds (how many parts and guns, who fires them, how
 // much they have to match). In t3 the match may be any of the three; t4 and t6 look at one card for each request, so that a
 // combination of inputs that has no card shows.
@@ -50,6 +52,7 @@ export function inputLists(root = ROOT) {
     flavours: usable('faction-flavours').map(t => t.id),
     roles: roles.map(t => t.id),
     roleClasses: Object.fromEntries(roles.map(t => [t.id, t.classes ?? null])),
+    switches: Object.keys(JSON.parse(fs.readFileSync(path.join(root, 'data/generator/rules.json'), 'utf8')).switches),
   }
 }
 
@@ -70,27 +73,30 @@ function choices(rnd, looks) {
   return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined))
 }
 
+/** Each switch, on at even odds. */
+const switchesOn = (rnd, lists) => lists.switches.filter(() => rnd() < 0.5)
+
 /** n random requests: each input open or chosen at even odds, a random spice, the seed 't3-<i>'. */
 export function* requestsT3(lists, n, from = 20261113, looks = ['free', 'free', undefined, 'best']) {
-  const rnd = mulberry32(from), shop = mulberry32(from + 1)
+  const rnd = mulberry32(from), shop = mulberry32(from + 1), modes = mulberry32(from + 2)
   const pick = list => list[Math.floor(rnd() * list.length)]
   const maybe = list => (rnd() < 0.5 ? null : pick(list))
   for (let i = 0; i < n; i++) {
-    yield { seed: `t3-${i}`, spice: pick(SPICES), inputs: { class: maybe(lists.classes), tier: maybe(lists.tiers), flavour: maybe(lists.flavours), role: maybe(lists.roles) }, workshop: choices(shop, looks) }
+    yield { seed: `t3-${i}`, spice: pick(SPICES), inputs: { class: maybe(lists.classes), tier: maybe(lists.tiers), flavour: maybe(lists.flavours), role: maybe(lists.roles) }, switches: switchesOn(modes, lists), workshop: choices(shop, looks) }
   }
 }
 
 /** Every combination of inputs, each with `seeds` seeds; shard i of n takes every n-th combination. */
 export function* requestsT4(lists, seeds, shard = 0, of = 1) {
   let k = 0
-  const shop = mulberry32(20261223 + shard)
+  const shop = mulberry32(20261223 + shard), modes = mulberry32(20261333 + shard)
   for (const c of [null, ...lists.classes])
     for (const t of [null, ...lists.tiers])
       for (const f of [null, ...lists.flavours])
         for (const r of [null, ...lists.roles])
           for (const s of SPICES) {
             if (k++ % of !== shard) continue
-            for (let i = 0; i < seeds; i++) yield { seed: `t4-${i}`, spice: s, inputs: { class: c, tier: t, flavour: f, role: r }, workshop: choices(shop, ['free']) }
+            for (let i = 0; i < seeds; i++) yield { seed: `t4-${i}`, spice: s, inputs: { class: c, tier: t, flavour: f, role: r }, switches: switchesOn(modes, lists), workshop: choices(shop, ['free']) }
           }
 }
 
@@ -129,7 +135,7 @@ export function* requestsT6(lists, n, shard = 0, of = 1, from = 20261222) {
   }
 }
 
-const keyOf = q => (q.locks ? `${q.seed}|${Object.keys(q.locks).join('+')}|` : '') + `${q.inputs.class ?? '*'}|${q.inputs.tier ?? '*'}|${q.inputs.flavour ?? '*'}|${q.inputs.role ?? '*'}|${q.spice}`
+const keyOf = q => (q.locks ? `${q.seed}|${Object.keys(q.locks).join('+')}|` : '') + `${q.inputs.class ?? '*'}|${q.inputs.tier ?? '*'}|${q.inputs.flavour ?? '*'}|${q.inputs.role ?? '*'}|${q.spice}${(q.switches ?? []).map(s => `|${s}`).join('')}`
 
 /**
  * Rolls every request and checks every card. A request generator gets each roll's result back (requestsT6 locks its
@@ -183,6 +189,7 @@ export function crossCheck(requests, { root = ROOT, examples = 6, batch = 1000, 
     }
     if (ruledOut(q)) note('T4', q, { path: '/', message: 'a card came out for inputs the word lists rule out' })
     out.cards++
+    if (plain([...(r.card.switches ?? [])].sort()) !== plain([...(q.switches ?? [])].sort())) note('SWITCH', q, { path: '/switches', message: `the card names ${r.card.switches?.join(', ') ?? 'no switch'}` })
     if (q.locks) {
       out.lockedCards++
       const have = lockableParts(r.card)
@@ -194,7 +201,7 @@ export function crossCheck(requests, { root = ROOT, examples = 6, batch = 1000, 
     if (progress && out.rolls % 5000 === 0) progress(out)
   }
   flush()
-  out.ok = out.cards > 0 && out.cardsWithProblems === 0 && out.unexpectedUnavailable === 0 && !out.byCode.THROW && !out.byCode.T4 && !out.byCode.LOCK && out.dataProblems.length === 0
+  out.ok = out.cards > 0 && out.cardsWithProblems === 0 && out.unexpectedUnavailable === 0 && !out.byCode.THROW && !out.byCode.T4 && !out.byCode.LOCK && !out.byCode.SWITCH && out.dataProblems.length === 0
   return out
 }
 

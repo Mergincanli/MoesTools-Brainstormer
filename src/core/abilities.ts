@@ -18,7 +18,7 @@ import { abilitiesOf, budgetOf, impliedKeyTraits, isKeyKind } from './keys.ts'
 import { matchLink, parseLink } from './links.ts'
 import { wantItem, wantsOpen } from './lock-needs.ts'
 import { drawKeeping, keptTrace, lockProblem } from './locks.ts'
-import { jointProblem, needProblem, needsOfBlock, newMemo, type Memo } from './needs.ts'
+import { jointProblem, needProblem, needsOfAbility, needsOfBlock, newMemo, type Memo } from './needs.ts'
 import { patternOdds, type Odds } from './odds.ts'
 import { poolOf, type Candidate, type Mode, type Pool } from './offer.ts'
 import { blockFor, cooldownWeights, hardControlOf, kindsAtTier, mayJoin, roleNeedsTool, seatsBrought, servesRole, variantPool, type Placed } from './patterns.ts'
@@ -424,7 +424,7 @@ export function placeItem(ix: Index, d: Draft, rs: Reaches, item: Item): string 
   const got = drawAbility(ix, d, d.parts, `abilities.${index}`, 'extra', choices, item.forced, rs, { how: 'needed', by: item.by, rule: item.rule })
   if (typeof got === 'string') return `${item.by} needs an extra ability (${item.rule}): ${got}`
   d.parts = placed(d.parts, got.ability, 'extra')
-  d.needs.push(...needsOfBlock(got.block, `pattern:${got.ability.pattern}`, item.forced || got.mode === 'forced'))
+  d.needs.push(...needsOfAbility(ix, got.ability, item.forced || got.mode === 'forced'))
   d.trace.push(...got.trace)
   return undefined
 }

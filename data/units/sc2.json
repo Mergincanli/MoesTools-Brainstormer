@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.1.0",
+  "vocab_version": "1.2.0",
   "game": "sc2",
   "units": [
     {
@@ -61,7 +61,7 @@
           "delivery": "projectile",
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
-          "traits": ["anti-air"],
+          "traits": [],
           "summary": "A gauss-assisted rifle that fires quick bursts at ground and air targets alike, with no extra damage against any kind of target. It is the game's range reference. Stimpack makes it fire half again as fast for a short while. Infantry weapon levels, bought for the whole side, raise its damage."
         }
       ],
@@ -232,14 +232,7 @@
           "note": "Marines entry: scaling in numbers, fragility against area damage, Medivac pairing. Used for matchups that still hold, not for figures."
         }
       ],
-      "fit_notes": [
-        {
-          "path": "mobility/traits",
-          "used": "boost",
-          "wanted": "a boost trait whose key may link overclock-self when the burst of speed costs the unit health",
-          "note": "Stimpack is a short burst of speed on a key, which is the boost trait. But the trait's key pattern is dash, while the abilities rule sends a timed boost that does or costs more than speed to overclock-self. The trait is kept, and the ability links overclock-self, not dash."
-        }
-      ],
+      "fit_notes": [],
       "confidence": "medium",
       "uncertain": [
         {
@@ -521,20 +514,7 @@
           "note": "Ground-only bonus against Armored, weakness to light melee swarms and fliers, the Marine, Marauder and Medivac mix. Used for matchups that still hold, not for figures."
         }
       ],
-      "fit_notes": [
-        {
-          "path": "armament/0/family",
-          "used": "cannon",
-          "wanted": "grenade launcher",
-          "note": "A launcher firing grenades straight at its target: the explosives family names grenades but allows no projectile delivery, and cannon is meant for heavy gun shells."
-        },
-        {
-          "path": "mobility/traits",
-          "used": "boost",
-          "wanted": "a boost trait whose key may link overclock-self when the burst of speed costs the unit health",
-          "note": "Stimpack is a short burst of speed on a key, which is the boost trait. But the trait's key pattern is dash, while the abilities rule sends a timed boost that does or costs more than speed to overclock-self. The trait is kept, and the ability links overclock-self, not dash."
-        }
-      ],
+      "fit_notes": [],
       "confidence": "medium",
       "uncertain": [
         {
@@ -555,7 +535,7 @@
         },
         {
           "path": "armament/0/family",
-          "note": "Cannon, judged by how it fires: single heavy rounds straight at the target with a pause between them. The explosives family names grenades but does not allow projectile delivery and is about placed or thrown charges."
+          "note": "Cannon, judged by how it fires: single heavy rounds straight at the target with a pause between them."
         },
         {
           "path": "armament/1",
@@ -851,14 +831,7 @@
         "status": "unchecked"
       },
       "researched_by": "batch r4, agent a02",
-      "fit_notes": [
-        {
-          "path": "mobility/traits",
-          "used": "leap",
-          "wanted": "a passive hop between ledge levels",
-          "note": "Leap is worded as jumping over walls or gaps and counts as a key; the Reaper only goes up or down a cliff by itself and clears no wall or barrier."
-        }
-      ]
+      "fit_notes": []
     },
     {
       "id": "sc2.terran.hellion",
@@ -1212,12 +1185,6 @@
           "note": "As a Hellbat the unit is Biological as well as Mechanical: Medivacs heal it and bonuses against Biological units apply. Modes cannot change nature."
         },
         {
-          "path": "armament/0/traits",
-          "used": "splash, pierce",
-          "wanted": "a trait for a weapon the unit must stop to fire",
-          "note": "The buggy has to stand still to use its flame, which no weapon trait says."
-        },
-        {
           "path": "body/plan",
           "used": "open-mount",
           "wanted": "a light enclosed buggy with a weapon on its frame",
@@ -1235,8 +1202,8 @@
       "nature": "organic",
       "availability": "open",
       "roles": {
-        "primary": "infiltrator",
-        "secondary": ["disabler", "anti-infantry"]
+        "primary": "anti-infantry",
+        "secondary": ["disabler", "raider"]
       },
       "tier": {
         "band": "t2",
@@ -1282,7 +1249,7 @@
           "delivery": "hitscan",
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
-          "traits": ["anti-air"],
+          "traits": [],
           "summary": "A canister rifle that fires single shots at a slower beat than the Marine's gun, at ground and air alike, and reaches only slightly further. Each shot counts double against Light units and does modest damage to everything else, which is the 5.0.17 version; 5.0.16 had tried one flat value with a longer reach. The slow, precise sniper round is a separate button (abilities/1). Hitscan is the family default; no page says how the shots travel."
         }
       ],
@@ -1507,11 +1474,11 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "Infiltrator by step 1: the line on the Ghost in the game's skin collection, copied on the cited Skins page, praises its skill at getting in unseen and killing, and calls it a covert agent. It is the collection text, not the build-menu line, which could not be read (Liquipedia is not requested in this batch). Without it, step 4 would give anti-infantry, from the rifle's bonus against Light. The wiki's own role label is Sniper, which is not official text."
+          "note": "Anti-infantry by step 4, from the rifle's bonus against Light. Step 1 gives nothing: the line on the Ghost in the game's skin collection, copied on the cited Skins page, praises its skill at getting in unseen and killing, and calls it a covert agent, but a killer who slips in unseen does not spy, steal or sabotage, so infiltrator's description does not fit. It is the collection text, not the build-menu line, which could not be read (Liquipedia is not requested in this batch). The wiki's own role label is Sniper, which is not official text."
         },
         {
           "path": "roles/secondary",
-          "note": "Disabler comes from EMP Shot, a button every copy has, which leaves casters unable to cast (step 2). Anti-infantry comes from the rifle's bonus against Light (step 3). Scout would enter only with the researched cloak (step 5), and both places are taken."
+          "note": "Disabler comes from EMP Shot, a button every copy has, which leaves casters unable to cast (step 2). Raider enters with the researched cloak (step 5): the Ghost has no armour, and the wiki has it harass mineral lines. The same cloak gives no scout, because the unit is used for damage and not for finding enemies (the raider or scout tie-break, read as on the Banshee)."
         },
         {
           "path": "mobility/speed",
@@ -1577,21 +1544,15 @@
       "fit_notes": [
         {
           "path": "roles",
-          "used": "infiltrator, disabler, anti-infantry",
+          "used": "anti-infantry, disabler, raider",
           "wanted": "marksman",
           "note": "Steady Targeting is a long-reaching sniper shot, but it is an ability; the rifle itself reaches only medium range, so the role's requires and coding rule fail."
         },
         {
           "path": "roles",
-          "used": "infiltrator, disabler, anti-infantry",
+          "used": "anti-infantry, disabler, raider",
           "wanted": "siege",
-          "note": "The Tactical Nuke breaks bases from beyond its own sight, but siege needs a lobbed, dropped or long-reaching weapon and the nuke is an ability."
-        },
-        {
-          "path": "roles",
-          "used": "infiltrator, disabler, anti-infantry",
-          "wanted": "raider",
-          "note": "The wiki says Ghosts can harass mineral lines, but it is not fast enough for raider's requires."
+          "note": "The Tactical Nuke breaks bases from beyond its own sight, but each missile is bought for one call, and siege's coding rule leaves out a strike bought for each use."
         }
       ]
     },
@@ -1742,7 +1703,7 @@
         },
         {
           "ref": "nature:crewed-machine",
-          "why": "Interference Matrix silences one machine at a time. Blizzard put it behind a research because a lone early Raven could shut down the key units of a Protoss defence."
+          "why": "Interference Matrix silences one Mechanical unit at a time. Blizzard put it behind a research because a lone early Raven could shut down the key units of a Protoss defence."
         },
         {
           "ref": "unit:sc2.terran.siege-tank",
@@ -1750,7 +1711,7 @@
         },
         {
           "ref": "nature:uncrewed-machine",
-          "why": "Machines with nobody aboard, such as Colossi and Sentries, are silenced just the same."
+          "why": "Mechanical units with nobody aboard, such as Colossi and Sentries, are silenced just the same."
         }
       ],
       "combos": [
@@ -1912,12 +1873,6 @@
           "used": "scout, area-denial, disabler",
           "wanted": "support",
           "note": "The makers rebuilt it as a supporting caster in 4.0, and the registry note reports aerial support in its description, but the role asks for healing, repair or resupply, which it lacks."
-        },
-        {
-          "path": "abilities/0/patterns",
-          "used": "disable-machine",
-          "wanted": "a version that also locks living casters",
-          "note": "The matrix works on Psionic units too, such as Ghosts and High Templar, while the pattern says soldiers are immune."
         }
       ]
     },
@@ -1932,8 +1887,8 @@
       "nature": "uncrewed-machine",
       "availability": "open",
       "roles": {
-        "primary": "assault",
-        "secondary": ["anti-infantry", "area-denial"]
+        "primary": "area-denial",
+        "secondary": ["anti-infantry"]
       },
       "tier": {
         "band": "t2",
@@ -2159,7 +2114,7 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The in-game description could not be read (Liquipedia not requested), and no official line read names a role, so no label decides step 1. It is armed and reaches only rifle distance with no bonus against a target kind, so the steps end at step 5: medium speed gives assault. The wiki's own role field calls it area denial. Its overview also puts that label in quote marks with Blizzard's old unit page as the reference; if that page can be read and says so, step 1 would give area-denial instead. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
+          "note": "The in-game description could not be read (Liquipedia not requested), and no official line read names a role, so no label decides step 1. Step 2 gives area denial, because the unit is itself a mine. The wiki's own role field calls it area denial. Its overview also puts that label in quote marks with Blizzard's old unit page as the reference, which nobody can open, so that word does not count at step 1. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
         },
         {
           "path": "sensors/sight",
@@ -2208,14 +2163,7 @@
         "status": "unchecked"
       },
       "researched_by": "batch r4, agent a04",
-      "fit_notes": [
-        {
-          "path": "roles/primary",
-          "used": "assault",
-          "wanted": "area-denial",
-          "note": "The role steps send any armed unit of medium speed with no reach or bonus to assault; this unit is a mine that waits, which fits area denial (kept as a secondary role) far better than frontline assault."
-        }
-      ]
+      "fit_notes": []
     },
     {
       "id": "sc2.terran.siege-tank",
@@ -2323,7 +2271,7 @@
       "strengths": [
         {
           "ref": "range:off-screen",
-          "why": "Sieged, it shells targets beyond its own sight, so with a spotter it hits an attack long before the enemy can answer."
+          "why": "Sieged, it shells targets beyond its own sight, so with a spotter it hits an attack long before the enemy can answer. Since 5.0.17 the Viper's Abduct cannot drag it out of its siege line, though a Phoenix can still lift it."
         },
         {
           "ref": "weapon-trait:splash",
@@ -2332,10 +2280,6 @@
         {
           "ref": "damage:armour-piercing",
           "why": "Both guns do extra damage to Armored targets, so armoured ground units and buildings suffer."
-        },
-        {
-          "ref": "immune:pull-target",
-          "why": "At 5.0.17 the Viper's Abduct can no longer drag it out of its siege line. The Phoenix's Graviton Beam, the game's other pull, can still lift it."
         }
       ],
       "weaknesses": [
@@ -2476,7 +2420,7 @@
           "accessed": "2026-12-23",
           "version": "5.0.17",
           "note": "Viper section: it bars Abduct from Siege Tanks.",
-          "supports": ["abilities/0", "strengths/3"]
+          "supports": ["abilities/0", "strengths/0"]
         }
       ],
       "confidence": "high",
@@ -2506,8 +2450,8 @@
           "note": "The shell has a bonus against Armored, which would give armour-piercing, but artillery does not allow it, so the family's explosive is kept."
         },
         {
-          "path": "strengths/3",
-          "note": "Patch notes: 5.0.15 barred Abduct on sieged tanks, 5.0.16 allowed it again, and 5.0.17 bars it for Siege Tanks without naming a mode; read as covering at least sieged tanks. The immunity is to Abduct alone: pull-target also holds the Phoenix's Graviton Beam. The Phoenix page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Phoenix) gives no exception for tanks, and the sc2 registry note spares only Massive units, which the tank is not."
+          "path": "strengths/0",
+          "note": "Patch notes: 5.0.15 barred Abduct on sieged tanks, 5.0.16 allowed it again, and 5.0.17 bars it for Siege Tanks without naming a mode; read as covering at least sieged tanks. The bar is on Abduct alone: the Phoenix's Graviton Beam still lifts the tank, so no immunity link is set. The Phoenix page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Phoenix) gives no exception for tanks, and the sc2 registry note spares only Massive units, which the tank is not."
         },
         {
           "path": "countered_by",
@@ -2929,12 +2873,8 @@
           "why": "Being Massive, it smashes a Force Field just by walking into it."
         },
         {
-          "ref": "immune:pull-target",
-          "why": "The Phoenix's Graviton Beam cannot lift it, because it is Massive. The Viper's Abduct, a pull as well, still works on it."
-        },
-        {
           "ref": "size:huge",
-          "why": "Being Massive, it is not slowed by the Marauder's shells."
+          "why": "Being Massive, it is not slowed by the Marauder's shells, and a Phoenix cannot lift it, though a Viper can still drag it."
         }
       ],
       "weaknesses": [
@@ -3118,7 +3058,7 @@
         },
         {
           "path": "strengths",
-          "note": "The Force Field effect is also on the wiki's Sentry page (https://starcraft.fandom.com/wiki/Sentry) and the missing slow on its Marauder page (https://starcraft.fandom.com/wiki/Marauder). The pull-target immunity rests on the Massive page, which lists Graviton Beam among the abilities that fail on Massive units; it does not cover Abduct, which shares that pattern."
+          "note": "The Force Field effect is also on the wiki's Sentry page (https://starcraft.fandom.com/wiki/Sentry) and the missing slow on its Marauder page (https://starcraft.fandom.com/wiki/Marauder). That the Phoenix cannot lift it rests on the Massive page, which lists Graviton Beam among the abilities that fail on Massive units; it does not cover Abduct."
         },
         {
           "path": "countered_by",
@@ -3252,7 +3192,7 @@
       "availability": "open",
       "roles": {
         "primary": "anti-air",
-        "secondary": ["anti-armour"]
+        "secondary": []
       },
       "tier": {
         "band": "t2",
@@ -3484,11 +3424,11 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The in-game description could not be read (Liquipedia not requested). Step 4 gives two targets: anti-air (the torpedoes can hit only fliers) and anti-armour (their bonus against armoured targets). A full restriction and a bonus cannot be sized against each other, so anti-air is taken. The only official words read point the same way: a developer comment in the 5.0.11 patch notes (https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes) treats Vikings as a counter to Carriers. The wiki's air superiority description fits too. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one ties the ship to its side's anti-air forces, so step 1 gives the same role."
+          "note": "The in-game description could not be read (Liquipedia not requested). Step 4 gives anti-air: the torpedoes can hit only fliers, which counts for more than their bonus against armoured targets. The only official words read point the same way: a developer comment in the 5.0.11 patch notes (https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes) treats Vikings as a counter to Carriers. The wiki's air superiority description fits too. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one ties the ship to its side's anti-air forces, so step 1 gives the same role."
         },
         {
           "path": "roles/secondary",
-          "note": "Anti-armour rests on the torpedoes' bonus, which only reaches armoured fliers. The walker does hit ground vehicles, but its bonus is against mechanical units, which names none of the role targets. Assault is left out: step 4 reads the main weapon, which hits only fliers, and no page read has the walker lead a push."
+          "note": "Left empty. The torpedoes hit only fliers, so their bonus against armoured fliers gives no anti-armour. The walker does hit ground vehicles, but its bonus is against mechanical units, which names none of the role targets. Assault is left out: it is a flier whose main weapon hits only fliers, and no page read has the walker lead a push."
         },
         {
           "path": "armament/0/family",
@@ -3524,9 +3464,9 @@
         },
         {
           "path": "roles",
-          "used": "anti-air, anti-armour",
+          "used": "anti-air",
           "wanted": "raider",
-          "note": "The wiki describes hit-and-run attacks on slow fliers and raids on worker lines, but raider needs at least fast speed."
+          "note": "The wiki describes hit-and-run attacks on slow fliers and raids on worker lines, but no official text gives it that job, and without one raider asks for light or no armour."
         }
       ],
       "researched_by": "batch r4, agent a06",
@@ -4127,8 +4067,8 @@
       "nature": "crewed-machine",
       "availability": "open",
       "roles": {
-        "primary": "assault",
-        "secondary": ["raider"]
+        "primary": "raider",
+        "secondary": []
       },
       "tier": {
         "band": "t2",
@@ -4346,11 +4286,11 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The in-game description could not be read (Liquipedia not requested). Without it: the weapon has no bonus and hits all ground kinds, and the stock speed is only medium, so step 5 gives assault, although the unit plays as a raider. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
+          "note": "The in-game description could not be read (Liquipedia not requested). Without it: the weapon has no bonus and hits all ground kinds, so step 5 decides: light armour and a flier that can attack only the ground give raider, although the stock speed is only medium. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
         },
         {
           "path": "roles/secondary",
-          "note": "Raider meets its speed requirement only through the Hyperflight Rotors research. Scout was not taken for the cloak: the unit is used for damage, not for finding enemies. This is the raider or scout tie-break. It does not arise on the Dark Templar, which cannot be a raider."
+          "note": "Left empty. Scout was not taken for the researched cloak: the unit is used for damage, not for finding enemies. This is the raider or scout tie-break."
         },
         {
           "path": "armament/0/family",
@@ -4402,13 +4342,7 @@
           "note": "The fliers of this game hover yet only weapons marked for Air reach them, so hovering flight overstates what ground guns can do to it."
         }
       ],
-      "atypical": [
-        {
-          "path": "roles/secondary/0",
-          "rule": "roles:raider requires speed:>=fast",
-          "note": "The stock Banshee is medium speed; the Hyperflight Rotors research makes it fast enough, which is how the secondary role enters at step 5."
-        }
-      ]
+      "atypical": []
     },
     {
       "id": "sc2.terran.battlecruiser",
@@ -4510,7 +4444,7 @@
         },
         {
           "ref": "armour-class:super-heavy",
-          "why": "A very tough Massive hull that can live through a nuclear strike; being Massive, it is also untouched by Concussive Shells and Force Fields."
+          "why": "A very tough Massive hull that can live through a nuclear strike."
         },
         {
           "ref": "armour-model:damage-reduction",
@@ -4519,10 +4453,6 @@
         {
           "ref": "weapon-trait:anti-air",
           "why": "Its lasers answer both ground troops and aircraft, and keep firing while the ship moves."
-        },
-        {
-          "ref": "immune:pull-target",
-          "why": "Being Massive, it cannot be lifted by the Phoenix's Graviton Beam, which is used on ground units in any case. The Viper's Abduct, another pull, still works on it."
         }
       ],
       "weaknesses": [
@@ -4695,10 +4625,6 @@
           "note": "No page read says whether the ship can move while the Yamato Cannon charges."
         },
         {
-          "path": "strengths",
-          "note": "The immunities of Massive units (strengths/2 and strengths/5) are from the Massive page (StarCraft Wiki, https://starcraft.fandom.com/wiki/Massive). None of the three effects can reach an air unit anyway, so they add little here. The immune:pull-target link follows the registry note, which keeps it for Graviton Beam although Abduct, the same pattern, does move the ship (countered_by/2)."
-        },
-        {
           "path": "countered_by",
           "note": "The first two entries rest on the Battlecruiser overview's list of units it is weak against; the damage bonuses behind them are from the Viking, Corruptor, Tempest and Void Ray pages (StarCraft Wiki, such as https://starcraft.fandom.com/wiki/Tempest). The Interference Matrix entry is reasoned from the box on the Raven page (https://starcraft.fandom.com/wiki/Raven), which disables mechanical units. The Neural Parasite entry is reasoned from the Infestor page (https://starcraft.fandom.com/wiki/Infestor), where only heroic units are immune."
         },
@@ -4716,11 +4642,6 @@
       },
       "researched_by": "batch r4, agent a08",
       "atypical": [
-        {
-          "path": "mobility/base",
-          "rule": "mobility:rotor allowed.speed-bands slow",
-          "note": "A heavy capital ship that hovers but flies slower than the basic rifle infantry runs."
-        },
         {
           "path": "body/plan",
           "rule": "bodies:rotorcraft allowed.sizes huge",
@@ -4743,7 +4664,7 @@
           "path": "roles",
           "used": "assault, anti-air",
           "wanted": "raider",
-          "note": "Jumping onto unguarded spots and back out is raiding, but raider needs at least fast speed and the ship is slow."
+          "note": "Jumping onto unguarded spots and back out is raiding, but no official text gives it that job, and without one raider asks for light or no armour."
         }
       ]
     },
@@ -4980,7 +4901,7 @@
       "atypical": [
         {
           "path": "roles/secondary/0",
-          "rule": "roles:raider requires speed:>=fast",
+          "rule": "roles:raider requires speed:>=fast|pattern:cloak|pattern:teleport|target:low-air|target:high-air",
           "note": "The stock Zergling is only medium speed; Metabolic Boost, the research that gives the role (roles.secondary step 5), makes it fast."
         }
       ]
@@ -5369,8 +5290,8 @@
         {
           "name": "Acid Saliva",
           "slot": "primary",
-          "family": "chemical",
-          "damage": "toxic",
+          "family": "small-arms",
+          "damage": "kinetic",
           "mount": "free-aim",
           "delivery": "projectile",
           "range": "medium",
@@ -5443,7 +5364,7 @@
       ],
       "weaknesses": [
         {
-          "ref": "weapon:chemical",
+          "ref": "weapon:small-arms",
           "why": "The acid only reaches the ground, so it has no answer to anything flying."
         },
         {
@@ -5589,18 +5510,6 @@
       ],
       "fit_notes": [
         {
-          "path": "armament/0/family",
-          "used": "chemical",
-          "wanted": "spat acid as a direct single shot",
-          "note": "Chemical is the only family that covers acid, but it is described as leaving a lingering hazard and as short-ranged by default; this spit hits one target, leaves nothing behind and reaches rifle distance."
-        },
-        {
-          "path": "armament/0/damage",
-          "used": "toxic",
-          "wanted": "kinetic or a plain corrosive type",
-          "note": "Toxic is the family's only damage type, yet its matchup hints (weak against crewed machines) are not true of this attack, which hurts armour and vehicles as much as anything."
-        },
-        {
           "path": "class",
           "used": "infantry",
           "wanted": "a medium-sized war creature",
@@ -5674,7 +5583,7 @@
       "availability": "open",
       "roles": {
         "primary": "assault",
-        "secondary": []
+        "secondary": ["siege"]
       },
       "tier": {
         "band": "t1",
@@ -5883,26 +5792,14 @@
           "path": "roles/primary",
           "used": "assault",
           "wanted": "siege",
-          "note": "The wiki and background text treat it as an artillery unit, but siege's requires is read from weapons and its gun is a medium-range direct shot; the long lob is an ability."
-        },
-        {
-          "path": "roles/secondary",
-          "used": "none",
-          "wanted": "siege",
-          "note": "Corrosive Bile is a lobbed long-reach button that every Ravager has; the rules let a button meet a role's requires only for the anti roles."
-        },
-        {
-          "path": "abilities/0/patterns",
-          "used": "bombard-area",
-          "wanted": "a strike that also destroys enemy barriers",
-          "note": "The pattern covers the delayed strike on a spot; breaking Force Fields is not part of it."
+          "note": "The wiki and background text treat it as an artillery unit. Its lobbed button gives siege as a second role, but it also fights with a medium-range gun, so the main role stays with that gun."
         }
       ],
       "confidence": "medium",
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The in-game description could not be read (Liquipedia not requested). The batch's registry note reports that its saved line calls the Ravager ranged artillery; that would name siege, which the stock weapon still fails. So the steps end at assault. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
+          "note": "The in-game description could not be read (Liquipedia not requested). The batch's registry note reports that its saved line calls the Ravager ranged artillery; that names siege, and its bile button meets siege's requires, so the main role would be siege if the line were cited. Without it the steps end at assault. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
         },
         {
           "path": "class",
@@ -5945,7 +5842,14 @@
       "review": {
         "status": "unchecked"
       },
-      "researched_by": "batch r4, agent a10"
+      "researched_by": "batch r4, agent a10",
+      "atypical": [
+        {
+          "path": "roles/secondary/0",
+          "rule": "roles:siege requires delivery:lobbed|delivery:drop|range:>=long",
+          "note": "Siege comes from Corrosive Bile, an innate button that lobs onto a spot at long reach. Siege's coding rule lets such a button meet the requires, but the validator reads only weapons and patterns."
+        }
+      ]
     },
     {
       "id": "sc2.zerg.hydralisk",
@@ -6004,7 +5908,7 @@
           "delivery": "projectile",
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
-          "traits": ["anti-air"],
+          "traits": [],
           "summary": "Spines flung at one target, on the ground or in the air, from as far as the Marine's rifle reaches. Each hit is twice a Marine's and comes at about the same pace, with no bonus against any kind of target. The Grooved Spines research at the den adds a little reach."
         },
         {
@@ -6195,10 +6099,6 @@
           "path": "mobility/notes",
           "sources_disagree": true,
           "note": "The wiki's Creep page (https://starcraft.fandom.com/wiki/Creep) and the remark in the unit box say creep favours the Hydralisk more than most, while the same box gives it the usual multiplier and the wiki's copy of the 3.8.0 notes (https://starcraft.fandom.com/wiki/StarCraft_II_version_history/Patch_3.8.0) brings it into line with the rest. The notes are followed; no coded value hangs on it."
-        },
-        {
-          "path": "armament/0/family",
-          "note": "Small arms, reading flung spines as thrown blades; no family is made for a creature's natural shot."
         },
         {
           "path": "armament/0/damage",
@@ -6511,10 +6411,6 @@
           "note": "No page read gives its footprint or its room in a transport. Large because it is a walker that is not Massive, as the batch's creature rules read; the only size hint is the height on the general page."
         },
         {
-          "path": "armament/0/family",
-          "note": "Small arms, reading the spines as thrown blades like the Hydralisk's; no family fits a line bursting from the ground. Cannon is the other reading, and would bring a soviet affinity."
-        },
-        {
           "path": "armament/0/delivery",
           "note": "No shot speed is given. Projectile because Blizzard's 5.0.15 fixes (https://news.blizzard.com/en-us/article/24225313/starcraft-ii-5-0-15-patch-notes) speak of following the spikes as they progress."
         },
@@ -6558,8 +6454,8 @@
       "nature": "organic",
       "availability": "open",
       "roles": {
-        "primary": "assault",
-        "secondary": ["support", "engineer"]
+        "primary": "support",
+        "secondary": ["engineer", "anti-air"]
       },
       "tier": {
         "band": "t1",
@@ -6832,11 +6728,11 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The in-game description could not be read (Liquipedia not requested), and Blizzard's old unit page that the wiki and the guide point to is out of reach. No readable official line names a role. She is armed, so step 2 is skipped; step 4 finds no bonus; step 5 gives assault. The wiki's own opening line calls her a support unit, which would give support if the official description says so. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
+          "note": "The in-game description could not be read (Liquipedia not requested), and Blizzard's old unit page that the wiki and the guide point to is out of reach. No readable official line names a role. Step 2 gives support although she is armed, because the sources bring her for what her buttons do, healing, laying creep and boosting a hatchery, more than for her guns; the wiki's own opening line calls her a support unit. If her guns are read as her job, step 5 gives assault. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
         },
         {
           "path": "roles/secondary",
-          "note": "Support (Transfusion) and engineer (the tumour is a structure that serves the whole side) both rest on innate buttons, step 2. Anti-air ranks only at step 3, through the label anti-air weapon on the wiki's development page (https://starcraft.fandom.com/wiki/Queen_(StarCraft_II)/Development, read, not cited), so it falls outside the two places although shooting fliers is one of her main jobs."
+          "note": "Engineer (the tumour is a structure that serves the whole side) rests on an innate button, step 2. Anti-air ranks at step 3, through the label anti-air weapon on the wiki's development page (https://starcraft.fandom.com/wiki/Queen_(StarCraft_II)/Development, read, not cited)."
         },
         {
           "path": "class",
@@ -6861,10 +6757,6 @@
         {
           "path": "armament/0",
           "note": "The unit box lists Talons (ground) and Acid Spines (air) as two weapons. Both are read as spines of one family on one attack order, so the weapon entry rules make them one. The box gives Talons a melee and a missile form; the longest reach is coded."
-        },
-        {
-          "path": "armament/0/family",
-          "note": "No family covers a creature's spines. Small arms, which takes in thrown blades and bolts, is the nearest by behaviour."
         },
         {
           "path": "abilities/0/cooldown",
@@ -6989,24 +6881,6 @@
       },
       "researched_by": "batch r4, agent a12",
       "fit_notes": [
-        {
-          "path": "roles/primary",
-          "used": "assault",
-          "wanted": "support",
-          "note": "Because she carries a real weapon, step 2 never looks at her buttons and step 5 makes her a frontline brawler. Her worth lies in healing, spreading creep and boosting a base."
-        },
-        {
-          "path": "roles",
-          "used": "assault, support, engineer",
-          "wanted": "anti-air",
-          "note": "A third secondary place would hold anti-air: a separate air-only attack that outreaches her ground one."
-        },
-        {
-          "path": "armament/0/family",
-          "used": "small-arms",
-          "wanted": "a family for natural projectiles such as spines and quills",
-          "note": "A creature that flings parts of its own body fits none of the gun families; the Zerg have several."
-        },
         {
           "path": "mobility/speed",
           "used": "very-slow",
@@ -7433,13 +7307,7 @@
           "note": "The game's fliers hover, yet only weapons marked for Air reach them. This one also floats on gas like an airship, but it is a cheap opening unit, and the registry note asks for hovering flight."
         }
       ],
-      "atypical": [
-        {
-          "path": "mobility/base",
-          "rule": "mobility:rotor allowed.speed-bands very-slow",
-          "note": "A floating creature that hovers but barely moves; the registry note expects this break for the game's slow fliers."
-        }
-      ]
+      "atypical": []
     },
     {
       "id": "sc2.zerg.infestor",
@@ -8185,12 +8053,6 @@
           "used": "disabler, anti-air",
           "wanted": "area-denial",
           "note": "Blinding Cloud makes a patch of ground worthless for shooters for several seconds, and the wiki calls the Viper a specialist in controlling terrain. Area denial asks for a lingering zone on a weapon or a pattern filed under area; lay-smoke is filed under stealth and deception first."
-        },
-        {
-          "path": "abilities/2/patterns",
-          "used": "infest-vehicle",
-          "wanted": "a parasite thrown from range onto any flier",
-          "note": "The contagion variant names this ability, but the pattern is about an attacker that latches on itself. Here the caster stays away, living fliers can be hosts too, and nothing removes the parasite."
         }
       ],
       "atypical": [
@@ -8579,13 +8441,7 @@
           "note": "Planting here gives only wider sight and detection, with no weapon or armour."
         }
       ],
-      "atypical": [
-        {
-          "path": "mobility/base",
-          "rule": "mobility:rotor allowed.speed-bands slow",
-          "note": "A floating creature that hovers but moves more slowly than the basic rifle infantry runs."
-        }
-      ]
+      "atypical": []
     },
     {
       "id": "sc2.zerg.swarm-host",
@@ -8598,7 +8454,7 @@
       "nature": "organic",
       "availability": "open",
       "roles": {
-        "primary": "area-denial",
+        "primary": "siege",
         "secondary": []
       },
       "tier": {
@@ -8780,7 +8636,7 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The in-game description could not be read (Liquipedia is not requested in this batch); the registry note reports that it calls the Swarm Host a siege unit. Siege fails its requires, since the host has no weapon, so area denial, which its drone-style ability meets, is the closest fit. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
+          "note": "The in-game description could not be read (Liquipedia is not requested in this batch); the registry note reports that it calls the Swarm Host a siege unit. Without that line, step 2 gives siege through its one attack, Spawn Locusts; that the Locusts strike far off rests on their speed and lifetime, not on a stated reach. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
         },
         {
           "path": "armour/models",
@@ -8815,12 +8671,12 @@
         "status": "unchecked"
       },
       "researched_by": "batch r4, agent a14",
-      "fit_notes": [
+      "fit_notes": [],
+      "atypical": [
         {
-          "path": "roles",
-          "used": "area-denial",
-          "wanted": "siege",
-          "note": "A long-range harasser that the makers present as a siege unit, but siege needs a lobbed, dropped or long-reaching weapon and it has none."
+          "path": "roles/primary",
+          "rule": "roles:siege requires delivery:lobbed|delivery:drop|range:>=long",
+          "note": "Siege comes from Spawn Locusts, an innate button whose attackers strike from far off. Siege's coding rule lets such a button meet the requires, but the validator reads only weapons and patterns."
         }
       ]
     },
@@ -8880,7 +8736,7 @@
           "delivery": "projectile",
           "range": "short",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
-          "traits": ["chain", "anti-air"],
+          "traits": ["chain"],
           "summary": "Flings a living parasite at ground or air targets. After the first hit it skips on to the nearest further enemy, and then to one more, each skip doing only about a third of the damage of the one before. It reaches a little over half as far as the Marine's rifle, and the skips carry about as far again."
         }
       ],
@@ -9030,10 +8886,6 @@
           "note": "The build-menu description could not be read (Liquipedia not requested). Raider comes from step 5 (fast, unarmoured, no bonus damage against any role target); the wiki's own infobox role, harassment, agrees. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
         },
         {
-          "path": "armament/0/family",
-          "note": "No family fits a thrown living parasite that skips between targets. Small arms is taken as the nearest, by way of its thrown blades; drone launcher is the other candidate, since the parasite is described as semi-sentient (StarCraft Wiki, Glaive wurm page, https://starcraft.fandom.com/wiki/Glaive_wurm)."
-        },
-        {
           "path": "armament/0/delivery",
           "note": "Projectile rests on the StarCraft Wiki's Glaive wurm page (https://starcraft.fandom.com/wiki/Glaive_wurm), which is not cited: its lore text has the parasite shot out hard and flying on through the air to its victims. The unit's own page tells only of the skips, and the family default would be hitscan."
         },
@@ -9072,12 +8924,6 @@
           "used": "rotor",
           "wanted": "a flier that hovers but that only anti-air weapons can reach",
           "note": "The game has one air layer: its fliers can stop and hover, yet only weapons marked for air reach them."
-        },
-        {
-          "path": "armament/0/family",
-          "used": "small-arms",
-          "wanted": "a family for living or organic projectiles",
-          "note": "The weapon is a parasite spat by a creature that skips between targets; no family describes a bio-weapon that leaves no hazard behind."
         }
       ],
       "atypical": [
@@ -9211,7 +9057,11 @@
       "countered_by": [
         {
           "ref": "role:anti-armour",
-          "why": "Fliers that hit armour harder, the Viking from very far off and the Void Ray with Prismatic Alignment on, beat it."
+          "why": "Fliers that hit armour harder beat it, such as the Void Ray with Prismatic Alignment on."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "The Viking, whose torpedoes hit armoured fliers harder, strikes it from very far off."
         },
         {
           "ref": "class:infantry",
@@ -9308,10 +9158,6 @@
           "note": "The build-menu description could not be read (Liquipedia not requested). Anti-air comes from step 4: the main weapon can hit nothing but fliers. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
         },
         {
-          "path": "armament/0/family",
-          "note": "No family fits spores spat by a creature. Small arms is taken for a single shot at one target; chemical is meant for lingering hazards and cannot reach fliers, and no page calls the spores shells."
-        },
-        {
           "path": "armament/0/delivery",
           "note": "No page read states a shot speed. Projectile rests on the spores being a substance thrown onto the target, as the lore text on the Corruptor page describes; the family default would be hitscan."
         },
@@ -9320,7 +9166,7 @@
           "note": "The weapon row is marked for air only. The page adds that it reaches lifted buildings and the Colossus; those are left out of the list and told in the summary."
         },
         {
-          "path": "countered_by/1",
+          "path": "countered_by/2",
           "note": "Reasoned: the page shows the weapon is air-only, so ground troops that shoot upward go unanswered."
         },
         {
@@ -9340,12 +9186,6 @@
           "note": "The game has one air layer: its fliers can stop and hover, yet only weapons marked for air reach them."
         },
         {
-          "path": "armament/0/family",
-          "used": "small-arms",
-          "wanted": "a family for living or organic projectiles",
-          "note": "The weapon is a spat clot of corrosive spores that leaves no hazard; no family describes it."
-        },
-        {
           "path": "roles",
           "used": "anti-air",
           "wanted": "siege",
@@ -9363,7 +9203,7 @@
       "nature": "organic",
       "availability": "open",
       "roles": {
-        "primary": "assault",
+        "primary": "siege",
         "secondary": []
       },
       "tier": {
@@ -9437,10 +9277,6 @@
         {
           "ref": "mobility:rotor",
           "why": "Flies over cliffs, lava and chasms to strike bases from odd angles, and weapons that only hit the ground cannot touch it."
-        },
-        {
-          "ref": "immune:pull-target",
-          "why": "Being Massive, it cannot be lifted by the Phoenix's Graviton Beam and is left alone by Force Fields and Concussive Shells, though all of those act on ground units anyway. The Viper's Abduct, another pull, still works on it."
         }
       ],
       "weaknesses": [
@@ -9584,7 +9420,7 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The official text that could be read names no role: the skin collection's line, copied in a quote box on the wiki's Brood lord page, has the creature throw Broodlings at its enemies, and a Blizzard news post (https://news.blizzard.com/en-us/starcraft2/17635807/the-creme-de-la-zerg) only calls it deadly to whatever stands on the ground. The build-menu description could not be read (Liquipedia not requested). So step 1 gives nothing and step 5 gives assault. The unit reads as siege: the wiki's box calls it a heavy siege flyer (wiki wording), and Blizzard's 2012 game guide glossary (https://news.blizzard.com/en-us/article/4552960/game-guide-glossary) gives it as an example of a siege unit, but a strategy guide is not official text for roles."
+          "note": "The official text that could be read names no role: the skin collection's line, copied in a quote box on the wiki's Brood lord page, has the creature throw Broodlings at its enemies, and a Blizzard news post (https://news.blizzard.com/en-us/starcraft2/17635807/the-creme-de-la-zerg) only calls it deadly to whatever stands on the ground. The build-menu description could not be read (Liquipedia not requested). So step 1 gives nothing. Step 3 gives siege: its main weapon reaches long, and the sources give it an artillery piece's job. The wiki's box calls it a heavy siege flyer (wiki wording), and Blizzard's 2012 game guide glossary (https://news.blizzard.com/en-us/article/4552960/game-guide-glossary) gives it as an example of a siege unit."
         },
         {
           "path": "body/size",
@@ -9607,10 +9443,6 @@
           "note": "That Broodlings block enemy movement is reasoned from their being ground units with a body (Broodling unit box); no page read says it in those words."
         },
         {
-          "path": "strengths/3",
-          "note": "The Massive immunities rest on the wiki's Massive page (https://starcraft.fandom.com/wiki/Massive), which lists Force Field, Concussive Shells and Graviton Beam as unable to affect Massive units."
-        },
-        {
           "path": "countered_by/2",
           "note": "Reasoned: the Abduct box on the wiki (https://starcraft.fandom.com/wiki/Viper) pulls any non-heroic unit to the Viper, and the Brood Lord page says it is helpless against anti-air."
         },
@@ -9625,11 +9457,6 @@
       "researched_by": "batch r4, agent a16",
       "atypical": [
         {
-          "path": "mobility/base",
-          "rule": "mobility:rotor allowed.speed-bands slow",
-          "note": "A heavy flying beast that hovers but crawls, slower than the basic rifle infantry runs."
-        },
-        {
           "path": "body/plan",
           "rule": "bodies:beast allowed.aim-models auto-target",
           "note": "A creature whose attack is launching small living drones that then act on their own."
@@ -9640,12 +9467,6 @@
           "path": "mobility/base",
           "used": "rotor",
           "note": "The game's fliers hover, yet only weapons marked for Air reach them, so they do not behave as low fliers that most direct-fire weapons can hit."
-        },
-        {
-          "path": "roles",
-          "used": "assault",
-          "wanted": "siege",
-          "note": "A slow flyer that bombards the ground from very far is artillery in play, but siege's coding rule wants a lobbed shot, bombs, a deploy gun or a structure-hunting missile, and a launcher of living projectiles is none of these."
         }
       ]
     },
@@ -9748,15 +9569,11 @@
         },
         {
           "ref": "pattern:shrug-off-control",
-          "why": "A Massive beast with Frenzied: stuns, snares and slows such as Concussive Shells do not hold it back."
+          "why": "A Massive beast with Frenzied: stuns, snares and slows such as Concussive Shells do not hold it back. A Phoenix cannot lift it either, though a Viper's Abduct still takes it."
         },
         {
           "ref": "immune:build-cover",
           "why": "Being Massive, it smashes a Force Field simply by walking through it."
-        },
-        {
-          "ref": "immune:pull-target",
-          "why": "Being Massive, it cannot be lifted by the Phoenix's Graviton Beam. The Viper's Abduct, another pull, still works on it."
         }
       ],
       "weaknesses": [
@@ -9869,7 +9686,7 @@
           "kind": "wiki",
           "accessed": "2026-12-23",
           "note": "Lead and list of unaffected abilities: Massive units break Force Fields, take the most transport room and are untouched by Force Field, Concussive Shells and Graviton Beam.",
-          "supports": ["body/size", "strengths/4", "strengths/5", "strengths/6"]
+          "supports": ["body/size", "strengths/4", "strengths/5"]
         },
         {
           "url": "https://news.blizzard.com/en-us/starcraft2/17635807/the-creme-de-la-zerg",
@@ -9900,7 +9717,7 @@
           "note": "Huge follows the rule that Massive ground beasts filling the most transport room are huge; the collision circle in the unit box, set against the Marine's, would only give medium."
         },
         {
-          "path": "strengths/6",
+          "path": "strengths/4",
           "note": "The Massive page covers only Graviton Beam. That Abduct still works rests on the ability's box on the wiki's Viper page (https://starcraft.fandom.com/wiki/Viper), which leaves out only heroic units."
         },
         {
@@ -10298,7 +10115,7 @@
       "availability": "open",
       "roles": {
         "primary": "anti-infantry",
-        "secondary": []
+        "secondary": ["raider"]
       },
       "tier": {
         "band": "t1",
@@ -10506,7 +10323,7 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The in-game description could not be read (Liquipedia not requested). The one official job word found, harassment, stands in beta notes from before release, so it does not count for step 1; it would name raider, whose speed requirement the Adept fails anyway. The step 4 bonus against Light decides. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
+          "note": "The in-game description could not be read (Liquipedia not requested). The one official job word found, harassment, stands in beta notes from before release, so it does not count for step 1; it would name raider, which is now its second role. The step 4 bonus against Light decides. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
         },
         {
           "path": "mobility/speed",
@@ -10545,13 +10362,7 @@
       "fit_notes": [
         {
           "path": "roles",
-          "used": "anti-infantry only",
-          "wanted": "raider",
-          "note": "Official beta notes and the wiki call it a harassment unit, but raider needs fast speed and the Adept walks at infantry pace; its hit and run comes from a teleport."
-        },
-        {
-          "path": "roles",
-          "used": "anti-infantry only",
+          "used": "anti-infantry, raider",
           "wanted": "scout",
           "note": "The wiki says the shade is useful for scouting, but scout needs speed or an information part, and a short teleport image is neither."
         }
@@ -10614,7 +10425,7 @@
           "delivery": "projectile",
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
-          "traits": ["anti-air"],
+          "traits": [],
           "summary": "Fires blasts of Void energy at one target on the ground or in the air, from slightly further than a Marine shoots, with a long pause between shots. Armored targets take a little over a third more damage; against everything else each hit is only about twice a rifle bullet. Forge weapon levels raise its damage."
         }
       ],
@@ -10804,11 +10615,11 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The build-menu description could not be read (Liquipedia is not requested in this batch). So step 1 gives nothing and the step 4 bonus against Armored decides. Blizzard's Zergling guide of 2012 (https://news.blizzard.com/en-us/article/5967867/game-guide-zerg-zergling-tips, read, not cited) lists Stalkers with Hellions and Reapers as quick harassers, which would point to raider; a strategy guide is not official role text, and raider would fail on walking speed. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
+          "note": "The build-menu description could not be read (Liquipedia is not requested in this batch). So step 1 gives nothing and the step 4 bonus against Armored decides. Blizzard's Zergling guide of 2012 (https://news.blizzard.com/en-us/article/5967867/game-guide-zerg-zergling-tips, read, not cited) lists Stalkers with Hellions and Reapers as quick harassers, which would point to raider; a strategy guide is not official role text, and no stock part meets what raider requires. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
         },
         {
           "path": "roles/secondary",
-          "note": "Anti-air is left out although it shoots fliers and the wiki says massed Stalkers beat most of them: the gun has no bonus against air, and words about what it is good at are not a label. Assault rests on medium armour and a medium-range gun. The wiki calls it a raider of economies, but its speed is below the fast band."
+          "note": "Anti-air is left out although it shoots fliers and the wiki says massed Stalkers beat most of them: the gun has no bonus against air, and words about what it is good at are not a label. Assault rests on medium armour and a medium-range gun. The wiki calls it a raider of economies, but it has medium armour."
         },
         {
           "path": "body/size",
@@ -10862,7 +10673,7 @@
           "path": "roles",
           "used": "anti-armour, assault",
           "wanted": "raider",
-          "note": "The wiki calls it a fine raider of economies and Blink gives it that play, but raider needs fast walking speed, and a teleport does not count."
+          "note": "The wiki calls it a fine raider of economies and Blink gives it that play, but Blink has to be researched, and raider asks for light or no armour, which the Stalker lacks."
         }
       ]
     },
@@ -10871,12 +10682,12 @@
       "game": "sc2",
       "faction": "protoss",
       "name": "Dark Templar",
-      "flavour_affinity": ["allied"],
+      "flavour_affinity": ["allied", "empire"],
       "class": "infantry",
       "nature": "organic",
       "availability": "open",
       "roles": {
-        "primary": "assault",
+        "primary": "raider",
         "secondary": ["scout"]
       },
       "tier": {
@@ -11122,7 +10933,7 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The build-menu description could not be read (Liquipedia is not requested in this batch). The wiki's own role field calls it a stealthy harassment warrior, which is not official text, and raider would fail anyway on walking speed. With no bonus on the blade, step 5 gives assault. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
+          "note": "The build-menu description could not be read (Liquipedia is not requested in this batch). The wiki's own role field calls it a stealthy harassment warrior, which is not official text. With no bonus on the blade, step 5 decides: light armour and a cloak that every copy has give raider, although it only walks. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
         },
         {
           "path": "roles/secondary",
@@ -11173,14 +10984,7 @@
         "status": "unchecked"
       },
       "researched_by": "batch r4, agent a18",
-      "fit_notes": [
-        {
-          "path": "roles",
-          "used": "assault, scout",
-          "wanted": "raider",
-          "note": "A cloaked assassin that hunts workers is a raider in all but speed, which is only medium."
-        }
-      ]
+      "fit_notes": []
     },
     {
       "id": "sc2.protoss.sentry",
@@ -11192,8 +10996,8 @@
       "nature": "uncrewed-machine",
       "availability": "open",
       "roles": {
-        "primary": "assault",
-        "secondary": ["area-denial", "buffer"]
+        "primary": "area-denial",
+        "secondary": ["buffer"]
       },
       "tier": {
         "band": "t1",
@@ -11239,7 +11043,7 @@
           "delivery": "beam",
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
-          "traits": ["shield-breaker", "anti-air"],
+          "traits": ["shield-breaker"],
           "summary": "A thin beam held on one target, on the ground or in the air, exactly as far off as a Marine shoots. Each tick hurts as much as one rifle bullet and comes a little less often, so it kills slowly. Since patch 5.0.13 it does about two thirds more to plasma shields, which only Protoss units and buildings have."
         }
       ],
@@ -11434,11 +11238,11 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The in-game description could not be read (Liquipedia is not requested in this batch), so step 1 gives nothing. It carries a real weapon, so step 2 is skipped; its only bonus is against shields, which is none of the three targets; step 5 gives assault. The wiki calls it a support unit in its own words. A comment by the makers in the 5.0.11 notes (https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes, read, not cited) says that a quicker Sentry allows an earlier scout by Hallucination; that is read as something one button allows and not as the job of the unit. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one says the drones were made to support and protect warriors. Support asks for a repair, heal or resupply part, which the Sentry lacks, so step 1 skips it."
+          "note": "The in-game description could not be read (Liquipedia is not requested in this batch), so step 1 gives nothing. Step 2 gives area denial although its beam does damage, because the sources bring it for its buttons, the Force Field above all. The wiki calls it a support unit in its own words. A comment by the makers in the 5.0.11 notes (https://news.blizzard.com/en-us/article/23893118/starcraft-ii-5-0-11-patch-notes, read, not cited) says that a quicker Sentry allows an earlier scout by Hallucination; that is read as something one button allows and not as the job of the unit. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one says the drones were made to support and protect warriors. Support asks for a repair, heal or resupply part, which the Sentry lacks, so step 1 skips it."
         },
         {
           "path": "roles/secondary",
-          "note": "Force Field gives area denial and Guardian Shield gives buffer, both step 2. Scout would also stand at step 2, and push buffer out, if a false copy sent ahead counts as an information part. The tie-break lists long sight, a sensor trait, stealth, a mark or a reveal, so it is left out."
+          "note": "Guardian Shield gives buffer, step 2. Scout would also stand at step 2, and push buffer out, if a false copy sent ahead counts as an information part. The tie-break lists long sight, a sensor trait, stealth, a mark or a reveal, so it is left out."
         },
         {
           "path": "nature",
@@ -11505,14 +11309,8 @@
       "researched_by": "batch r4, agent a19",
       "fit_notes": [
         {
-          "path": "roles/primary",
-          "used": "assault",
-          "wanted": "a role for casters that carry a token weapon",
-          "note": "Because the beam does real damage, step 2 never looks at the buttons, and step 5 makes it a frontline brawler, which is the opposite of how it is played. Buffer or area denial would describe it."
-        },
-        {
           "path": "roles",
-          "used": "assault, area-denial, buffer",
+          "used": "area-denial, buffer",
           "wanted": "scout",
           "note": "Sending a false Phoenix to look at the enemy base is a well-known use, named by the makers, but the scout tie-break has no place for information gathered by a decoy."
         },
@@ -11529,13 +11327,13 @@
       "game": "sc2",
       "faction": "protoss",
       "name": "High Templar",
-      "flavour_affinity": ["allied"],
+      "flavour_affinity": ["allied", "empire"],
       "class": "infantry",
       "nature": "organic",
       "availability": "open",
       "roles": {
-        "primary": "assault",
-        "secondary": ["disabler", "area-denial"]
+        "primary": "disabler",
+        "secondary": ["area-denial"]
       },
       "tier": {
         "band": "t3",
@@ -11792,11 +11590,11 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The build-menu description could not be read (Liquipedia is not requested in this batch). The general High templar page of the wiki (https://starcraft.fandom.com/wiki/High_templar), cited, quotes the description the game shows in its skin collection, which is the collection text and not the build-menu line; it speaks of experience and honed minds and names no role, so step 1 gives nothing. It carries a weapon that does damage, so step 2 is skipped; the weapon has no bonus, and step 5 gives assault."
+          "note": "The build-menu description could not be read (Liquipedia is not requested in this batch). The general High templar page of the wiki (https://starcraft.fandom.com/wiki/High_templar), cited, quotes the description the game shows in its skin collection, which is the collection text and not the build-menu line; it speaks of experience and honed minds and names no role, so step 1 gives nothing. Step 2 gives disabler although Psi Blast does a little damage, because the sources bring it for its spells. Feedback, which leaves a caster unable to cast, is the one that harms and that every copy has; the Storm it is best known for needs a research, so it does not count here."
         },
         {
           "path": "roles/secondary",
-          "note": "Disabler rests on Feedback, a button every copy has, which leaves a caster unable to cast (step 2). Area denial rests on Psionic Storm, which needs a research, so it enters at step 5. Anti-infantry is left out: the Storm hurts every kind of target alike, which gives a button no anti role, although the wiki lists mostly soldiers among its victims."
+          "note": "Area denial rests on Psionic Storm, which needs a research, so it enters at step 5. Anti-infantry is left out: the Storm hurts every kind of target alike, which gives a button no anti role, although the wiki lists mostly soldiers among its victims."
         },
         {
           "path": "mobility/speed",
@@ -11884,22 +11682,10 @@
       "researched_by": "batch r4, agent a19",
       "fit_notes": [
         {
-          "path": "roles/primary",
-          "used": "assault",
-          "wanted": "a role for casters that carry a token weapon",
-          "note": "Because Psi Blast does a little damage, step 2 never looks at the buttons, and step 5 makes a frail caster that stays at the back a frontline brawler."
-        },
-        {
           "path": "roles",
-          "used": "assault, disabler, area-denial",
+          "used": "disabler, area-denial",
           "wanted": "anti-infantry",
           "note": "Killing packed soldiers is what the Storm is known for, but it hurts everything alike, so by the button rule it supports no anti role."
-        },
-        {
-          "path": "armament/0/family",
-          "used": "plasma",
-          "wanted": "psychic energy that wounds bodies",
-          "note": "The psionic family is for control, fear and telekinesis, cannot hit buildings and does nothing to machines without a crew. None of that is true of this attack."
         }
       ]
     },
@@ -11960,7 +11746,7 @@
           "delivery": "projectile",
           "range": "short",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
-          "traits": ["splash", "anti-air"],
+          "traits": ["splash"],
           "summary": "A blast of the Archon's own psionic energy, thrown a little more than half as far as a rifle shot, at a target on the ground or in the air. Everything close to the hit takes it. One blast does about as much as four Marine bullets, and nearly six against Biological targets, and it comes about half as often. It hurts buildings too. Weapon levels from the Forge add to it."
         }
       ],
@@ -11986,15 +11772,11 @@
         },
         {
           "ref": "armour-class:heavy",
-          "why": "A big pool of protection that carries no Light or Armored tag, and the Marauder's slowing shells do not slow it."
+          "why": "A big pool of protection that carries no Light or Armored tag, and the Marauder's slowing shells do not slow it. A Phoenix cannot lift it, though a Viper still drags it."
         },
         {
           "ref": "immune:build-cover",
           "why": "Being Massive, it breaks a Force Field just by walking into it, so a sealed ramp does not hold it."
-        },
-        {
-          "ref": "immune:pull-target",
-          "why": "The Phoenix's Graviton Beam cannot lift it. The Viper's Abduct, another pull, still drags it."
         }
       ],
       "weaknesses": [
@@ -12167,7 +11949,7 @@
           "note": "From the Massive page (https://starcraft.fandom.com/wiki/Massive), read, not cited."
         },
         {
-          "path": "strengths/4",
+          "path": "strengths/2",
           "note": "The Ground page (https://starcraft.fandom.com/wiki/Ground) names Archons among the units Graviton Beam cannot affect. The Abduct box (https://starcraft.fandom.com/wiki/Template:SC2Abduct) shuts out only Heroic units. Both read, not cited."
         },
         {
@@ -12869,13 +12651,7 @@
           "note": "The variants of the pattern cover weapons, armour, structures and fields, none a planted boost to sight. The deployed-array variant of reveal-area is close, but it describes showing hidden enemies, which the always-on detector already does."
         }
       ],
-      "atypical": [
-        {
-          "path": "mobility/base",
-          "rule": "mobility:rotor allowed.speed-bands slow",
-          "note": "The Observer flies and can hold still, yet at base speed it is slower than the Marine. Gravitic Boosters lift it into the medium band."
-        }
-      ]
+      "atypical": []
     },
     {
       "id": "sc2.protoss.warp-prism",
@@ -13005,7 +12781,7 @@
         },
         {
           "ref": "role:anti-armour",
-          "why": "Units that hit Armored targets harder and can shoot at fliers, such as Stalkers and Vikings, cut through it faster."
+          "why": "Units that hit Armored targets harder and can shoot at fliers, such as Stalkers, cut through it faster."
         },
         {
           "ref": "pattern:bombard-area",
@@ -13136,7 +12912,7 @@
         },
         {
           "path": "countered_by/1",
-          "note": "Reasoned from the Armored attribute. The bonus of the Stalker and the Viking against Armored is from their unit boxes on the StarCraft Wiki (uncited here)."
+          "note": "Reasoned from the Armored attribute. The bonus of the Stalker against Armored is from its unit box on the StarCraft Wiki (uncited here)."
         },
         {
           "path": "counters",
@@ -13183,7 +12959,7 @@
       "availability": "open",
       "roles": {
         "primary": "anti-infantry",
-        "secondary": ["assault"]
+        "secondary": []
       },
       "tier": {
         "band": "t3",
@@ -13257,12 +13033,8 @@
           "why": "Being Massive, it breaks a Force Field just by walking into it, so a sealed ramp does not hold it."
         },
         {
-          "ref": "immune:pull-target",
-          "why": "The Phoenix's Graviton Beam cannot lift it. The Viper's Abduct, another pull, still drags it."
-        },
-        {
           "ref": "armour-class:super-heavy",
-          "why": "A big Massive machine under a recharging shield, and the Marauder's slowing shells do not slow it."
+          "why": "A big Massive machine under a recharging shield, and the Marauder's slowing shells do not slow it. A Phoenix cannot lift it, though a Viper still drags it."
         }
       ],
       "weaknesses": [
@@ -13381,7 +13153,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Assault rests on armour and medium reach alone (secondary step 4), although the wiki describes a unit that needs others in front of it. The wiki also calls it a siege unit, which is its own wording and fails siege's coding rule."
+          "note": "Left empty. Armour and medium reach would give assault at step 4, but the wiki describes a unit that needs others in front of it. The wiki also calls it a siege unit, which is its own wording and fails siege's coding rule."
         },
         {
           "path": "armament/0/delivery",
@@ -13416,7 +13188,7 @@
           "note": "That the Viper's Abduct still takes it rests on the StarCraft Wiki page Viper (https://starcraft.fandom.com/wiki/Viper), whose box spares only Heroic units."
         },
         {
-          "path": "strengths/4",
+          "path": "strengths/3",
           "note": "That the Marauder's slow skips Massive units rests on the StarCraft Wiki page Concussive Shells (https://starcraft.fandom.com/wiki/Concussive_Shells)."
         }
       ],
@@ -13747,7 +13519,7 @@
           "path": "roles",
           "used": "anti-infantry",
           "wanted": "siege",
-          "note": "The wiki presents it as heavy artillery, but siege needs a lobbed, dropped or long-reaching weapon, and it has no weapon at all."
+          "note": "The wiki presents it as heavy artillery, but it has no weapon, and siege counts a button only at long reach and against buildings too, which no source gives for the Nova."
         }
       ]
     },
@@ -14085,7 +13857,7 @@
       "availability": "open",
       "roles": {
         "primary": "anti-armour",
-        "secondary": ["assault"]
+        "secondary": []
       },
       "tier": {
         "band": "t2",
@@ -14131,7 +13903,7 @@
           "delivery": "beam",
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
-          "traits": ["anti-air"],
+          "traits": [],
           "summary": "A rapidly ticking beam that the ship keeps on one target, on the ground or in the air, and can hold while it closes in. Each tick does about two thirds more to Armored targets, and Prismatic Alignment raises that a great deal further. Reach is a little over the Marine's rifle. Air weapon levels from the Cybernetics Core add damage.",
           "patterns": []
         }
@@ -14298,7 +14070,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Assault rests on step 4: medium armour and a medium-range main weapon. The wiki infobox's role line calls it an assault warship in its own words."
+          "note": "Left empty. Medium armour and a medium-range main weapon give no assault at step 4 to a flier. The wiki infobox's role line calls it an assault warship in its own words."
         },
         {
           "path": "cost_band",
@@ -14446,8 +14218,8 @@
       "nature": "crewed-machine",
       "availability": "open",
       "roles": {
-        "primary": "anti-infantry",
-        "secondary": ["scout", "raider"]
+        "primary": "raider",
+        "secondary": ["scout", "disabler"]
       },
       "tier": {
         "band": "t2",
@@ -14713,11 +14485,11 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The in-game description could not be read (Liquipedia is not requested in this batch). Step 1 rests on the cited balance note of May 2013, written after release: it counts the Oracle among the harassing units, which names raider, and says it may scout bases, which names scout. Neither role has a target for the beam to have a bonus against, so the step goes on, and step 4 gives anti-infantry by the bonus against Light. If scouting bases is read as one use of the unit and not as a job the note gives it, step 1 names raider alone, which would then be primary. The unit has no primary weapon entry; its only weapon, the alternate one, was taken as the main weapon, as on the Widow Mine. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
+          "note": "The in-game description could not be read (Liquipedia is not requested in this batch). Step 1 rests on the cited balance note of May 2013, written after release: it counts the Oracle among the harassing units, which names raider, and says it may scout bases, which names scout. Neither role has a target for the beam to have a bonus against, and steps 2 and 3 give no role, so the first role the note names counts. If scouting bases is read as one use of the unit and not as a job, the note names raider alone, with the same result. The unit has no primary weapon entry; its only weapon, the alternate one, is its main weapon. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
         },
         {
           "path": "roles/secondary",
-          "note": "Scout and raider both come from step 1. The Stasis Ward would support disabler and area denial at step 2, but both places are taken."
+          "note": "Scout comes from step 1, the same note. The Stasis Ward supports disabler and area denial at step 2; disabler comes first in the roles list. Anti-infantry, from the beam's bonus against Light, ranks at step 3."
         },
         {
           "path": "mobility/notes",
@@ -14827,8 +14599,8 @@
       "nature": "crewed-machine",
       "availability": "limited",
       "roles": {
-        "primary": "assault",
-        "secondary": ["area-denial", "buffer"]
+        "primary": "buffer",
+        "secondary": ["area-denial"]
       },
       "tier": {
         "band": "t3",
@@ -14874,7 +14646,7 @@
           "delivery": "beam",
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
-          "traits": ["anti-air"],
+          "traits": [],
           "summary": "Four beams that fire together, each at a target of its own, on the ground or in the air, so a lone enemy takes only a quarter of the full output. Each beam lands a short burst of small hits, which thick armour blunts. It reaches clearly further than the Marine's rifle, though inside the medium band, and fires while the ship moves. Air weapon research adds a little to every hit.",
           "patterns": []
         }
@@ -14930,7 +14702,7 @@
         },
         {
           "ref": "armour-class:super-heavy",
-          "why": "One of the toughest things in the game, half of it a shield that comes back, with thick plating against small hits. As a Massive flier it has nothing to fear from Force Fields or Concussive Shells either."
+          "why": "One of the toughest things in the game, half of it a shield that comes back, with thick plating against small hits."
         },
         {
           "ref": "immune:mind-control",
@@ -15085,11 +14857,11 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The in-game description could not be read (Liquipedia is not requested in this batch), so step 1 gives nothing. The wiki calls it a support unit in its own words, and it neither heals nor resupplies anyone. It is armed, has no bonus and is slow, so step 5 gives assault, although it works from behind the front. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
+          "note": "The in-game description could not be read (Liquipedia is not requested in this batch), so step 1 gives nothing. The wiki calls it a support unit in its own words, and it neither heals nor resupplies anyone. Step 2 gives buffer although it is armed, because the sources bring it for its buttons and have it work from behind the front. The Cloaking Field, its own mark, is read as a timed aura that makes nearby friends harder to hit, as the hiding field of the Mobile Gap Generator was read in Red Alert 1; the description of the role lists damage, armour, speed and accuracy, not invisibility. If Time Warp is read as the main button, area denial and buffer change places. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
         },
         {
           "path": "roles/secondary",
-          "note": "Both rest on buttons of every copy. Area denial is Time Warp, whose zoning Blizzard names. Buffer is the Cloaking Field, read as a timed aura that makes nearby friends harder to hit, as the hiding field of the Mobile Gap Generator was read in Red Alert 1; the description of the role lists damage, armour, speed and accuracy, not invisibility. Long sight would also support scout, one step later."
+          "note": "Area denial is Time Warp, a button of every copy, whose zoning Blizzard names (step 2). Long sight gives no scout at step 4: the ship is super-heavy, and no source has it find enemies."
         },
         {
           "path": "mobility/speed_raw",
@@ -15158,8 +14930,8 @@
           "note": "The Mothership as the only heroic versus unit, and its immunity to Neural Parasite and Abduct, are from the Heroic page (https://starcraft.fandom.com/wiki/Heroic); the box on the Infestor page (https://starcraft.fandom.com/wiki/Infestor) and Blizzard's note of October 2019 (https://news.blizzard.com/en-us/article/23190445) agree. All read, not cited."
         },
         {
-          "path": "strengths/3",
-          "note": "What Massive units shrug off is from the Massive page, read, not cited. Force Fields, Concussive Shells and the Phoenix's lift (strengths/5) are aimed at ground units in any case, so they matter little here."
+          "path": "strengths/5",
+          "note": "That a Phoenix cannot lift it is from the Massive page, read, not cited. The lift is aimed at ground units in any case, so it matters little here."
         },
         {
           "path": "countered_by",
@@ -15188,11 +14960,6 @@
       "researched_by": "batch r4, agent a24",
       "atypical": [
         {
-          "path": "mobility/base",
-          "rule": "mobility:rotor allowed.speed-bands slow",
-          "note": "A giant ship that hovers but flies slower than the basic rifle infantry runs."
-        },
-        {
           "path": "body/plan",
           "rule": "bodies:disc allowed.sizes huge",
           "note": "A saucer-shaped capital ship far bigger than the game's only tank."
@@ -15212,22 +14979,10 @@
           "note": "The outline is round and flat, but it is an open ring of three wings about a core and not a closed saucer."
         },
         {
-          "path": "roles/primary",
-          "used": "assault",
-          "wanted": "a role for support casters whose weapon is a side matter",
-          "note": "The beams do real damage, so step 2 never looks at the three buttons, and step 5 makes a slow ship that works from behind the army a frontline brawler. Area denial or buffer would describe it better."
-        },
-        {
           "path": "roles",
-          "used": "assault, area-denial, buffer",
+          "used": "buffer, area-denial",
           "wanted": "disabler",
           "note": "Time Warp slows enemies and their attacks, which disabler describes. Its requires read a slow only from a weapon trait or from a pattern filed under control, and leave-hazard-zone is filed under area first."
-        },
-        {
-          "path": "abilities/0/patterns",
-          "used": "cloak",
-          "wanted": "a field that hides allies but never its carrier",
-          "note": "The cloak-field variant names a device or an anchored mode that cannot move while it runs. This one is a timed cast by a ship that can go on flying and stays visible itself."
         }
       ]
     },
@@ -15242,7 +14997,7 @@
       "nature": "crewed-machine",
       "availability": "open",
       "roles": {
-        "primary": "assault",
+        "primary": "siege",
         "secondary": ["anti-air"]
       },
       "tier": {
@@ -15315,10 +15070,6 @@
         {
           "ref": "armour-class:super-heavy",
           "why": "A big hull with shields that come back and plating that trims light hits, so light harassment does it little lasting harm."
-        },
-        {
-          "ref": "immune:pull-target",
-          "why": "Being Massive, it cannot be lifted by the Phoenix's Graviton Beam, though the Viper's Abduct still works on it."
         }
       ],
       "weaknesses": [
@@ -15418,7 +15169,7 @@
           "kind": "wiki",
           "accessed": "2026-12-23",
           "note": "Lists the Tempest as Massive, calls Massive the highest size class, and names the spells that cannot affect such units, Graviton Beam among them.",
-          "supports": ["body/size", "strengths/3"]
+          "supports": ["body/size"]
         },
         {
           "url": "https://news.blizzard.com/en-us/article/24162754/starcraft-ii-5-0-14-patch-notes",
@@ -15450,7 +15201,7 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The build-menu description could not be read: Liquipedia was not requested, and the registry note reports no saved line for this unit. The skin-collection text for its default look, copied on the wiki's Skins page (https://starcraft.fandom.com/wiki/Skins), read, not cited, praises the ship's might and names no role. The wiki's role box calls it a siege artillery warship (wiki wording). The shot is not lobbed or dropped and is no missile, so siege's coding rule fails, and with no bonus that names a role target step 5 gives assault. It plays as long-range artillery, not as a brawler."
+          "note": "The build-menu description could not be read: Liquipedia was not requested, and the registry note reports no saved line for this unit. The skin-collection text for its default look, copied on the wiki's Skins page (https://starcraft.fandom.com/wiki/Skins), read, not cited, praises the ship's might and names no role. The wiki's role box calls it a siege artillery warship (wiki wording). Step 3 gives siege: the shot is not lobbed or dropped, but it reaches long against the ground, and the sources give the ship an artillery piece's job."
         },
         {
           "path": "roles/secondary",
@@ -15614,12 +15365,6 @@
           "used": "rotorcraft",
           "wanted": "a body plan for a hovering capital warship",
           "note": "A long starship hull with thrusters is neither a helicopter or VTOL airframe, an airship envelope nor a disc."
-        },
-        {
-          "path": "roles",
-          "used": "assault, anti-air",
-          "wanted": "siege",
-          "note": "It bombards from very far behind the front, which is artillery in play, but siege's coding rule wants a lobbed shot, bombs, a deploy gun or a structure-hunting missile, and its aimed energy ball is none of these."
         }
       ]
     },
@@ -15679,7 +15424,7 @@
           "delivery": "projectile",
           "range": "long",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
-          "traits": ["anti-air"],
+          "traits": [],
           "summary": "The Carrier has no gun of its own. It releases small uncrewed fighters, the Interceptors, one after another at a target somewhat over one and a half times as far off as the Marine's rifle reaches; they swarm it and can go on chasing it well beyond that. Each Interceptor fires pairs of light plasma shots at ground or air, moves very fast, and is a Light machine with a small hull and shield that the enemy can shoot down. The Carrier comes with four and holds up to eight, and all of them are destroyed with it. Since patch 5.0.11 enemies that choose their own targets shoot at other units before the Interceptors. Protoss air weapon levels raise their damage."
         }
       ],
@@ -15716,12 +15461,8 @@
           "why": "A very tough Massive ship with shields that return and plated hull; it can live through a nuclear strike."
         },
         {
-          "ref": "weapon-trait:anti-air",
+          "ref": "hits:high-air",
           "why": "The same fighters strike aircraft and ground troops, so one ship answers both."
-        },
-        {
-          "ref": "immune:pull-target",
-          "why": "Being Massive, it cannot be lifted by the Phoenix's Graviton Beam, though the Viper's Abduct still works on it."
         }
       ],
       "weaknesses": [
@@ -15871,7 +15612,7 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The build-menu description could not be read (Liquipedia not requested); the registry note reports that the saved line calls it a capital ship, which names no role. The wiki's general Carrier page (https://starcraft.fandom.com/wiki/Carrier), cited, copies the text the game shows in its skin collection, which is not the build-menu line; it too speaks of capital ships and their fighters and names no role. The wiki's role box says the same (wiki wording). No bonus names a target, so step 5 gives assault."
+          "note": "The build-menu description could not be read (Liquipedia not requested); the registry note reports that the saved line calls it a capital ship, which names no role. The wiki's general Carrier page (https://starcraft.fandom.com/wiki/Carrier), cited, copies the text the game shows in its skin collection, which is not the build-menu line; it too speaks of capital ships and their fighters and names no role. The wiki's role box says the same (wiki wording). No source calls it siege or artillery or has it strike from behind others or at targets that others spot, so step 3 gives nothing; no bonus names a target, so step 5 gives assault."
         },
         {
           "path": "roles/secondary",
@@ -15915,10 +15656,6 @@
           "note": "Super-heavy follows only from the huge size through check A; if the size were large, the registry note gives heavy."
         },
         {
-          "path": "strengths/4",
-          "note": "What Massive units shrug off is from the Massive page (https://starcraft.fandom.com/wiki/Massive), read, not cited. Graviton Beam lifts ground units in any case, so it matters little for a flier."
-        },
-        {
           "path": "countered_by/0",
           "note": "The Carrier page itself names Void Rays, plus massed Tempests, Vikings and Corruptors, as threats. The Thor's cannons come from the Thor page (https://starcraft.fandom.com/wiki/Thor, read, not cited)."
         },
@@ -15957,11 +15694,6 @@
       "researched_by": "batch r4, agent a25",
       "atypical": [
         {
-          "path": "mobility/base",
-          "rule": "mobility:rotor allowed.speed-bands slow",
-          "note": "A heavy capital ship that hovers but flies slower than the basic rifle infantry runs."
-        },
-        {
           "path": "body/plan",
           "rule": "bodies:rotorcraft allowed.sizes huge",
           "note": "A hovering warship far bigger than the game's only tank; no helicopter-sized airframe."
@@ -15989,12 +15721,6 @@
           "used": "explosive",
           "wanted": "energy",
           "note": "The drones fire plasma, but the drone launcher family allows only explosive, kinetic or EMP."
-        },
-        {
-          "path": "abilities/0/patterns",
-          "used": "launch-drones",
-          "wanted": "a button that rebuilds the lost drones of the unit's own weapon",
-          "note": "launch-drones covers drones bought for a unit and bought again when lost, but it is about sending them out on a key. Here the launch is the plain attack, and the button only fills the stock."
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.1.0",
+  "vocab_version": "1.2.0",
   "game": "tempest-rising",
   "units": [
     {
@@ -14,8 +14,8 @@
       "nature": "organic",
       "availability": "open",
       "roles": {
-        "primary": "assault",
-        "secondary": ["anti-armour", "anti-air"]
+        "primary": "anti-armour",
+        "secondary": ["anti-air"]
       },
       "tier": {
         "band": "t1",
@@ -61,7 +61,7 @@
           "delivery": "hitscan",
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
-          "traits": ["anti-air"],
+          "traits": [],
           "summary": "His own sidearm, listed first on his page: an anti-tank pistol that his Codex entry presents as a backup handgun for when the drone is knocked out. It fires single shots of Cannon damage, armour-piercing by the damage map, at a steady pace and reaches a little past the Field Scout's rifle, at ground targets and at aircraft alike. Soldiers resist most of its damage, so vehicles are its targets. Hotfix Update #8 (patch 1.6.0) made it hit a third harder, a change to his own damage rather than the drone's. Hitscan is the family default; no source says how its shots travel."
         },
         {
@@ -300,11 +300,11 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "Assault comes from the generalist step. His build tooltip, copied on the GDF Barracks page of the Tempest Rising Wiki (https://tempestrising.wiki.gg/wiki/GDF_Barracks), says he flies a combat drone at aircraft and vehicles but uses no role label, so step 1 names nothing. His pistol, listed first, is the main weapon and has no game bonus (no damage type does more than full damage in this game), and the tooltip ties his job to the drone, another weapon. The makers' notes call him early anti-tank infantry, which counts only for secondary roles. Anti-armour would be the natural primary (fit_notes)."
+          "note": "Anti-armour comes from step 5, by the makers' notes that call him early anti-tank infantry. Steps 1 to 4 give nothing. His build tooltip, copied on the GDF Barracks page of the Tempest Rising Wiki (https://tempestrising.wiki.gg/wiki/GDF_Barracks), says he flies a combat drone at aircraft and vehicles but uses no role label, so step 1 names nothing. His pistol, listed first, is the main weapon and has no game bonus (no damage type does more than full damage in this game), and the tooltip ties his job to the drone, another weapon."
         },
         {
           "path": "roles/secondary",
-          "note": "Anti-armour enters at step 1 through the makers' anti-tank infantry wording (cited 20 May 2025 notes); anti-air at step 3 through the drone's label for air targets on the Combat Drone page and the tooltip naming air units as what the drone is flown against. The wiki's GDF Arsenal line (https://tempestrising.wiki.gg/wiki/GDF_Arsenal), which describes him as a flexible trooper against vehicles and aircraft who also spots, is carried by no official post found in the makers' Steam news back to 2022, so it does not count."
+          "note": "Anti-air enters at step 3 through the drone's label for air targets on the Combat Drone page and the tooltip naming air units as what the drone is flown against. The wiki's GDF Arsenal line (https://tempestrising.wiki.gg/wiki/GDF_Arsenal), which describes him as a flexible trooper against vehicles and aircraft who also spots, is carried by no official post found in the makers' Steam news back to 2022, so it does not count."
         },
         {
           "path": "abilities/0",
@@ -330,7 +330,7 @@
         },
         {
           "path": "armament/0/can_target",
-          "note": "Infantry and structures come from the pistol's own wording on his page (it may hit both aircraft and ground units) beside its anti-tank label; soldiers take only a small share of its Cannon damage. Air is listed because the infobox gives it an Air target line, which in this game reaches every flier (registry note), so the anti-air trait follows."
+          "note": "Infantry and structures come from the pistol's own wording on his page (it may hit both aircraft and ground units) beside its anti-tank label; soldiers take only a small share of its Cannon damage. Air is listed because the infobox gives it an Air target line, which in this game reaches every flier (registry note)."
         },
         {
           "path": "mobility/speed",
@@ -373,16 +373,10 @@
       ],
       "fit_notes": [
         {
-          "path": "roles/primary",
-          "used": "assault",
-          "wanted": "anti-armour",
-          "note": "The makers call him anti-tank infantry and both his weapons are built for vehicles, but the role steps reach the generalist fallback: his tooltip uses no role label, his main weapon (the pistol, listed first) has no game bonus, and the tooltip ties his job to the drone."
-        },
-        {
           "path": "roles",
-          "used": "assault, anti-armour, anti-air",
+          "used": "anti-armour, anti-air",
           "wanted": "scout",
-          "note": "His hand-flown drone scouts over cliffs and rivers and uncovers high ground, but no stock part meets scout's requires (fast speed, long sight, a sensor trait, stealth, a mark or a reveal), so scout is left out; it would rank behind the two roles kept anyway."
+          "note": "His hand-flown drone scouts over cliffs and rivers and uncovers high ground, but no stock part meets scout's requires (fast speed, long sight, a sensor trait, stealth, a mark or a reveal), so scout is left out."
         }
       ],
       "review": {
@@ -471,7 +465,7 @@
           "delivery": "hitscan",
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
-          "traits": ["mark", "splash", "anti-air"],
+          "traits": ["mark", "splash"],
           "summary": "The minigun's alternate fire: small-bore scanner rounds fired about half as often as the minigun and reaching a little further, at ground and air targets. Each hit Marks every enemy within a short radius of the target, a little more than one build square, and deals a trifle of Omni damage, the game's type that ignores all resistances. The makers cut that damage in patch 1.1.1 because massed Sentinels were using the rounds as area fire against infantry, to make them the utility tool they were meant to be. Omni has no damage type of its own in our list (fit_notes).",
           "condition": "Only after the Marking Projectiles button; it replaces the minigun's anti-personnel fire until Anti-Personnel Projectiles switches back.",
           "patterns": ["switch-weapon-mode"]
@@ -1103,12 +1097,6 @@
           "used": "acquired",
           "wanted": "a way to mark a weapon change that a commander power (a doctrine) adds",
           "note": "The acquired slot speaks of bought upgrades, research and ranks, and only abilities have a source field that can say commander-power, so the doctrine is named in condition."
-        },
-        {
-          "path": "armament/1/traits",
-          "used": "mark",
-          "wanted": "a mark that pays out resources when the marked target dies",
-          "note": "In Tempest Rising a Marked target gives the GDF Intel on death and takes more from Networked weapons, and the pages describe no reveal for the team, which the mark trait includes."
         }
       ]
     },
@@ -1122,8 +1110,8 @@
       "nature": "organic",
       "availability": "limited",
       "roles": {
-        "primary": "assault",
-        "secondary": ["buffer", "anti-infantry"]
+        "primary": "buffer",
+        "secondary": ["anti-infantry"]
       },
       "tier": {
         "band": "t2",
@@ -1330,7 +1318,7 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "No official text read says what he is strong or weak against: the tooltip names no role (combat support means firepower, and boost is no alias of buffer), and the older official Dynasty site the wiki cites (https://tempestrising.com/factions/tempest-dynasty, now gone) could not be read from an archive in this session. The wiki's weapon text calls the pistol devastating against infantry, which would give anti-infantry at step 4 if it were official; as it is not, the primary falls to assault at step 5."
+          "note": "No official text read says what he is strong or weak against: the tooltip names no role (combat support means firepower, and boost is no alias of buffer), and the older official Dynasty site the wiki cites (https://tempestrising.com/factions/tempest-dynasty, now gone) could not be read from an archive in this session. The wiki's weapon text calls the pistol devastating against infantry, but that is not official and the gun is not his job: step 2 gives buffer, because the sources give his job through the abilities that boost others."
         },
         {
           "path": "availability",
@@ -1395,7 +1383,7 @@
       "availability": "open",
       "roles": {
         "primary": "anti-armour",
-        "secondary": ["disabler", "anti-infantry"]
+        "secondary": ["disabler", "assault"]
       },
       "tier": {
         "band": "t3",
@@ -1666,7 +1654,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Disabler ranks first because the tooltip's word disables is a form of the disabler label: the batch registry note's list of role words in the GDF and Dynasty tooltips names it for the Voltaic Tank's attack on buildings, as the Generals note reads disable, if its stock parts meet disabler's requires, which the cannon's silence trait does. Without that word, both roles would rank at step 3 and anti-infantry would come first. Disabler rests on the building shutdown alone. Anti-infantry comes only from the splash rule: no official text calls the tank good against infantry, and the wiki's Unit page says infantry resist Cannon damage."
+          "note": "Disabler ranks first because the tooltip's word disables is a form of the disabler label: the batch registry note's list of role words in the GDF and Dynasty tooltips names it for the Voltaic Tank's attack on buildings, as the Generals note reads disable, if its stock parts meet disabler's requires, which the cannon's silence trait does. Disabler rests on the building shutdown alone. Anti-infantry is left out although the blast hurts an area: the wiki's Unit page says infantry resist Cannon damage, and no official text calls the tank good against infantry. Assault ranks at step 4, on heavy armour and a medium-range cannon."
         },
         {
           "path": "body/plan",
@@ -2007,12 +1995,6 @@
           "note": "Mark is closest, but it also reveals the target to the whole team; Vulnerability only raises the damage the target takes, from anyone."
         },
         {
-          "path": "on_death/outcomes",
-          "used": "bail-out",
-          "wanted": "an outcome in which the dying vehicle leaves a full combat unit",
-          "note": "Bail-out speaks of crew getting out as basic infantry with low health; the Sphere instead leaves a Demolitionist, a tier 3 heavy infantry unit with two weapons of its own."
-        },
-        {
           "path": "roles",
           "used": "anti-infantry, assault",
           "wanted": "anti-armour",
@@ -2091,8 +2073,8 @@
       "nature": "organic",
       "availability": "open",
       "roles": {
-        "primary": "assault",
-        "secondary": ["support", "buffer"]
+        "primary": "buffer",
+        "secondary": ["support", "anti-infantry"]
       },
       "tier": {
         "band": "t1",
@@ -2108,7 +2090,7 @@
         "handling": "strafe",
         "traits": [],
         "speed": "medium",
-        "speed_raw": 1.0,
+        "speed_raw": 1,
         "notes": "Exactly the movement figure of the GDF Field Scout, the speed reference, on the wiki's scale. The wiki's prose still calls Enlightened weak and slow; the figure sets the band. The Refined Enlightenment doctrine makes them faster, and the Consecration a Sacrifice gives speeds up its receivers, never the thrall that is spent (both left off)."
       },
       "body": {
@@ -2337,8 +2319,8 @@
       "confidence": "high",
       "uncertain": [
         {
-          "path": "roles/secondary",
-          "note": "Support rests on the 2.0.0 Veti notes, which move Enlightened into the game's Support category instead of the army units (for the All Army hotkey): read here as official text calling the unit by the role label, though it is a selection category. Buffer rests on the beta's build guide calling them a buff unit, with buff read as a word form of buffer; 2.0.0 does not change that job."
+          "path": "roles",
+          "note": "Step 2 gives buffer although their fists do damage, because the sources give their job through the Sacrifice button: the beta's build guide calls them a buff unit, and 2.0.0 does not change that job. Support rests on the 2.0.0 Veti notes, which move Enlightened into the game's Support category instead of the army units (for the All Army hotkey): read here as official text calling the unit by the role label, though it is a selection category. Anti-infantry takes the second slot at step 5, through the Phantom Caster, a splash weapon that the doctrine gives."
         },
         {
           "path": "mobility/speed",
@@ -2371,7 +2353,7 @@
         },
         {
           "path": "armament/1/delivery",
-          "note": "Projectile, as a thrown object: the Seeker's Codex has the grenades hurled into enemy ranks, and the Seeker page (https://tempestrising.wiki.gg/wiki/Seeker) calls them grenade-like projectiles, but no source says they arc onto a point, which lobbed would need. The explosives family lists no projectile delivery (see atypical)."
+          "note": "Projectile, as a thrown object: the Seeker's Codex has the grenades hurled into enemy ranks, and the Seeker page (https://tempestrising.wiki.gg/wiki/Seeker) calls them grenade-like projectiles, but no source says they arc onto a point, which lobbed would need."
         },
         {
           "path": "armament/1/patterns",
@@ -2424,12 +2406,6 @@
           "note": "No Enlightened is ever bought: buildings spawn them for nothing, and captures and Subjugated kills give more. The band allows null only in games without purchases and the validator rejects null here, so very-low, the cheapest band, stands in; raw is left out because there is no price."
         },
         {
-          "path": "roles/primary",
-          "used": "assault",
-          "wanted": "buffer or support, from its Sacrifice button",
-          "note": "Its designation names no role, and because its weak fists do damage, step 2 (unarmed or tool-only units, read by their main button) never looks at Sacrifice; step 5 then makes it a generalist at medium speed. Assault (leads pushes, soaks damage) fits a frail thrall whose job is to be spent poorly."
-        },
-        {
           "path": "resources",
           "used": "none",
           "wanted": "a way to record that the unit is itself its side's second resource",
@@ -2441,11 +2417,6 @@
           "path": "armament/0/family",
           "rule": "weapon-families:blades allowed.damage-types kinetic",
           "note": "The infobox gives the fists the game's Rifle damage type, which the registry's damage map sends to kinetic (damage step 4); the melee-weapon family lists only melee, electric and energy damage."
-        },
-        {
-          "path": "armament/1/family",
-          "rule": "weapon-families:explosives allowed.weapon-delivery projectile",
-          "note": "The Phantom Caster's grenades are hurled at the target, a thrown object with no arc or placing described, which the delivery rule makes projectile; the explosives family lists only place, lobbed, attach and ram."
         }
       ]
     },
@@ -2811,8 +2782,8 @@
       "nature": "crewed-machine",
       "availability": "limited",
       "roles": {
-        "primary": "assault",
-        "secondary": ["support", "buffer"]
+        "primary": "buffer",
+        "secondary": ["support", "anti-infantry"]
       },
       "tier": {
         "band": "t3",
@@ -2830,7 +2801,7 @@
         "traits": ["teleport"],
         "speed": "slow",
         "speed_raw": 0.73,
-        "notes": "Its page's speed is about three quarters of the Field Scout's. Among aircraft it is a little slower than the Caretaker and less than half as fast as the Thunderhead. It floats like the other Veti craft, so hovering flight, a low flier here; in the source only weapons that can attack air units reach it. Hovering flight's speed rule leaves out slow, which is recorded as atypical. Relocate, its jump to any point in its owner's build area, gives the teleport trait. Strafe is the default handling."
+        "notes": "Its page's speed is about three quarters of the Field Scout's. Among aircraft it is a little slower than the Caretaker and less than half as fast as the Thunderhead. It floats like the other Veti craft, so hovering flight, a low flier here; in the source only weapons that can attack air units reach it. Relocate, its jump to any point in its owner's build area, gives the teleport trait. Strafe is the default handling."
       },
       "body": {
         "plan": "disc",
@@ -2858,7 +2829,7 @@
           "delivery": "beam",
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
-          "traits": ["splash", "magazine", "anti-air"],
+          "traits": ["splash", "magazine"],
           "summary": "A golden energy weapon that strikes ground and air targets alike with heavy Omni damage, which ignores every resistance, and hurts everything in a moderate area around the hit. It fires one shot every few seconds and holds four; Auto Restock brings spent shots back by themselves, slowly, and Consecrated Restocking refills them at once. It reaches about a fifth further than the Field Scout's rifle, exactly as far as the Vimana sees. The Tempest Empowerment doctrine gives it Tempest Affinity, extra damage against targets carrying Tempest Charge."
         }
       ],
@@ -3172,8 +3143,8 @@
           "note": "Limited rests on the Celestial Gate page and the Vimana Limit perk in its infobox (its perk box is hidden on the page); an achievement for having ten living Vimanas shows the cap is per Gate, not per player."
         },
         {
-          "path": "roles/secondary",
-          "note": "Support and buffer both rest on the Sacrificial Benediction button at step 2: its Consecration is a timed boost, and receivers with Consecrated Restocking get their ammunition back; inside a step the roles list puts support first. Anti-infantry, from the splash trait that only the weapon box gives (see armament/0/traits), ranks third at step 3 and is left out. Scout, from its Detection perk, ranks lower at step 4 and is left out; the 2.0.0 note that the summoned Servitors can scout hedges, so it is not read as a step 2 role."
+          "path": "roles",
+          "note": "Step 2 gives buffer although it is armed, because its official line speaks of the troops it calls, its aura and its blessing and not of its gun; if the gun is read as its job, step 5 gives assault. The Consecration of the Sacrificial Benediction button is a timed boost. Support rests on the same button: receivers with Consecrated Restocking get their ammunition back. Anti-infantry, from the splash trait that only the weapon box gives (see armament/0/traits), ranks next, at step 3. Scout, from its Detection perk, ranks lower at step 4 and is left out; the 2.0.0 note that the summoned Servitors can scout hedges, so it is not read as a step 2 role."
         },
         {
           "path": "counters",
@@ -3220,11 +3191,6 @@
         }
       ],
       "atypical": [
-        {
-          "path": "mobility/base",
-          "rule": "mobility:rotor allowed.speed-bands slow",
-          "note": "A slow hovering fortress: its page's speed is under the Field Scout's, below the speeds hovering flight allows."
-        },
         {
           "path": "body/plan",
           "rule": "bodies:disc allowed.sizes huge",

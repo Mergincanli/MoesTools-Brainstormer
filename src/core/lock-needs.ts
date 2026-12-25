@@ -13,7 +13,7 @@ import { abilitiesOf, budgetOf, crewLeftProblem, isKeyKind } from './keys.ts'
 import { matchLink, parseLink } from './links.ts'
 import { lockedNeedProblem, lockedPartsProblem, theLocks } from './lock-rules.ts'
 import { lockProblem } from './locks.ts'
-import { allNeedsProblem, naturesLeft, natureProblem, needAnswer, needsOfBlock, newMemo, valuesLeft, type Memo } from './needs.ts'
+import { allNeedsProblem, naturesLeft, natureProblem, needAnswer, needsOfAbility, needsOfBlock, newMemo, valuesLeft, type Memo } from './needs.ts'
 import { offerTerms, UNIT_PARTS, withPart } from './offer.ts'
 import { adaptiveSlot, blockFor, kindsAtTier, hardControlOf, mayJoin, passengerKind, seatsBrought } from './patterns.ts'
 import { reachOf, reachWithAbilities, roleProblem, variantProblem, type Reach } from './reach.ts'
@@ -116,7 +116,7 @@ const BRINGERS = new WeakMap<LockWant, Array<{ pattern: string; variant: string;
 function bringersOf(ix: Index, w: LockWant): Array<{ pattern: string; variant: string; slot: string }> {
   let out = BRINGERS.get(w)
   if (!out) {
-    out = ix.patterns.filter(p => usablePattern(p)).flatMap(p => p.variants.filter(v => w.brings(blockFor(ix, p.id, v.id))).map(v => ({ pattern: p.id, variant: v.id, slot: p.generator?.slot ?? 'any' })))
+    out = ix.patterns.filter(p => usablePattern(ix, p)).flatMap(p => p.variants.filter(v => w.brings(blockFor(ix, p.id, v.id))).map(v => ({ pattern: p.id, variant: v.id, slot: p.generator?.slot ?? 'any' })))
     BRINGERS.set(w, out)
   }
   return out
@@ -252,10 +252,10 @@ export function lockedSeatsProblem(ix: Index, d: Draft, parts: DraftParts): stri
   return sizes.some(s => (caps[s] ?? 0) >= seats) ? undefined : `the locked crew has ${seats} passenger seats, and a ${sizes.join(' or ')} unit holds fewer (section 7)`
 }
 
-/** The needs of the abilities on these parts (G3, G4, A7, M2), as a lock's or a candidate's: above the gate if they must
- *  be (G5). */
+/** The needs of the abilities on these parts (G3, G4, A7, M2, A12), as a lock's or a candidate's: above the gate if they
+ *  must be (G5). */
 export function abilityNeeds(ix: Index, parts: DraftParts): Need[] {
-  return blocksOf(ix, parts).flatMap(b => needsOfBlock(b, `pattern:${b.pattern}`, true))
+  return abilitiesOf(parts).filter(a => a.pattern !== undefined).flatMap(a => needsOfAbility(ix, a, true))
 }
 
 /** Why a need can no longer hold while abilities may still come (steps 1 to 4), or undefined. Passenger seats wait for the
@@ -293,6 +293,7 @@ function valuesProblem(ix: Index, parts: DraftParts, spice: number, needs: reado
     return values.some(c => {
       if (++looks > LOOKS) return true
       const q = withPart(p, next.list, c.id)
+      if (next.list === 'mobility') q.mobility.handling = term(ix, 'mobility', c.id)?.default_handling // G10: A12 is a need on the handling
       return needs.every(n => needAnswer(ix, q, n) !== 'no') && fits(q, i + 1)
     })
   }

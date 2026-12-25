@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.1.0",
+  "vocab_version": "1.2.0",
   "game": "hw1",
   "units": [
     {
@@ -9,12 +9,12 @@
       "game": "hw1",
       "faction": "cutter",
       "name": "Elephant",
-      "flavour_affinity": ["soviet"],
+      "flavour_affinity": [],
       "class": "vehicle",
       "nature": "crewed-machine",
       "availability": "open",
       "roles": {
-        "primary": "assault",
+        "primary": "engineer",
         "secondary": ["anti-infantry", "anti-air"]
       },
       "tier": {
@@ -274,7 +274,7 @@
         },
         {
           "path": "roles/primary",
-          "note": "No role line names a role (Halopedia gives Mobile Mini-Base), and the order then reaches the generalist step. Someone who reads the turrets as gunner-seat guns on a vehicle built to train troops would stop at the not-a-fighter step and give engineer."
+          "note": "No role line names a role (Halopedia gives Mobile Mini-Base), so step 1 gives nothing. Step 2 gives engineer although it is armed, because the sources give its job through its buttons, opening a barracks and training soldiers in the field, and not through its guns."
         },
         {
           "path": "mobility/base",
@@ -312,7 +312,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Anti-infantry and anti-air come from the machine guns at roles.secondary step 2, as the weapon the deploy mode brings: small arms with a bonus against light foot soldiers, and a larger bonus against aircraft in the damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml, read, not cited). Engineer also qualifies, through the barracks the Elephant becomes, and is cut by the two-role limit."
+          "note": "Anti-infantry and anti-air come from the machine guns at roles.secondary step 2, as the weapon the deploy mode brings: small arms with a bonus against light foot soldiers, and a larger bonus against aircraft in the damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml, read, not cited)."
         }
       ],
       "review": {
@@ -320,12 +320,6 @@
       },
       "researched_by": "batch r4, agent b01",
       "fit_notes": [
-        {
-          "path": "roles/primary",
-          "used": "assault",
-          "wanted": "engineer",
-          "note": "The point of the unit is to be a barracks and spawn point at the front; its guns only guard that job."
-        },
         {
           "path": "body/plan",
           "used": "box-carrier",
@@ -666,7 +660,7 @@
           "path": "roles",
           "used": "assault",
           "wanted": "siege",
-          "note": "It exists to wreck structures, but siege needs a lobbed or dropped weapon or long reach. Its only weapon that harms strikes at touching distance, and the long-reaching Throw is a button, not a weapon."
+          "note": "It exists to wreck structures, but siege needs a lobbed or dropped weapon or long reach. Its only weapon that harms strikes at touching distance, and the long-reaching Throw is a button hurled at one enemy, with no source read that has it break buildings."
         }
       ]
     },
@@ -708,9 +702,9 @@
         "notes": "One tall Elite in plate armour, fighting on foot. The data gives him a footprint wider than a Marine's, but the game counts him as infantry, and one soldier is small."
       },
       "armour": {
-        "class": "light",
+        "class": "medium",
         "models": ["flat-pool"],
-        "notes": "Step 1 of the armour-class steps decided: his armour category in the data, CovenantLeader, is light in the registry's armour map. He has one health bar and no shield, but it holds nearly half again as much as a Scorpion's. The damage table has anti-infantry fire do well over double damage to that category and flame double, explosive shells somewhat more than normal, and other leaders' blows half. Each of the three combat upgrades also raises his health, and Fiendish Return throws part of the damage back (see abilities)."
+        "notes": "Step 1 of the armour-class steps decided: his armour category in the data, CovenantLeader, is light in the registry's armour map, and the registry notes step the Covenant leaders up to medium. He has one health bar and no shield, but it holds nearly half again as much as a Scorpion's. The damage table has anti-infantry fire do well over double damage to that category and flame double, explosive shells somewhat more than normal, and other leaders' blows half. Each of the three combat upgrades also raises his health, and Fiendish Return throws part of the damage back (see abilities)."
       },
       "sensors": {
         "sight": "medium",
@@ -740,7 +734,7 @@
           "delivery": "melee",
           "range": "melee",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
-          "traits": ["splash", "anti-air"],
+          "traits": ["splash"],
           "condition": "While Rage is switched on.",
           "summary": "The same blades while he rages: about three times the damage over a wider circle, and the player picks the victim. He lunges at the chosen unit from well outside sword reach and strikes on landing, and in this state alone he can also jump onto aircraft; the game data holds separate attacks for the Hornet, Hawk, Vulture, Banshee and Vampire. Every Rage upgrade raises the damage further.",
           "patterns": ["switch-weapon-mode", "overclock-self"]
@@ -812,8 +806,8 @@
           "why": "He must touch what he fights, and outside Rage his blades cannot reach aircraft at all."
         },
         {
-          "ref": "armour-class:light",
-          "why": "Anti-infantry weapons do well over double damage to a Covenant leader, and flamethrowers double."
+          "ref": "armour-class:medium",
+          "why": "The game's damage table treats a Covenant leader as lightly armoured: anti-infantry weapons do well over double damage, and flamethrowers double."
         },
         {
           "ref": "speed:medium",
@@ -978,12 +972,8 @@
           "note": "That a bought-back Arbiter keeps his upgrades is reasoned: in techs.xml (Definitive Edition game data) each upgrade is a tech applied to the unit type, not to one body."
         },
         {
-          "path": "armament/1/traits",
-          "note": "The anti-air trait follows from its coding rule, which sets it whenever high air is listed. These are swords that reach a flier by a lunge, built against nothing in the air in particular, and the same trait is barred from melee delivery (see atypical)."
-        },
-        {
           "path": "armour/class",
-          "note": "Step 1 of the armour-class steps makes him light through the registry's armour map, although the game data gives him more health than a Scorpion, the game's heavy battle tank. The class understates how much punishment he takes."
+          "note": "The registry's armour map reads his category as light; the registry notes step him up to medium, because the game data gives him more health than a Scorpion, the game's heavy battle tank. Anti-infantry fire still treats him as lightly armoured."
         },
         {
           "path": "abilities/0/cooldown",
@@ -997,7 +987,7 @@
       "fit_notes": [
         {
           "path": "armament/1/traits",
-          "used": "splash, anti-air",
+          "used": "splash",
           "wanted": "a trait or pattern for healing on a kill",
           "note": "Defiant Rage gives him health back for each kill. Heals on hit is about damage dealt and heal-self about a key, so the healing is only in the Rage summary."
         },
@@ -1018,11 +1008,6 @@
           "path": "armament/1/family",
           "rule": "weapon-families:blades allowed.target-types high-air",
           "note": "Halo Wars has a single kind of flier, so a weapon that can attack aircraft lists both air layers; the Rage lunge reaches them all alike."
-        },
-        {
-          "path": "armament/1/traits",
-          "rule": "weapon-traits:anti-air excluded.weapon-delivery melee",
-          "note": "The trait is set because the Rage blades can hit high air (its coding rule), although the blow lands at touching distance after a leap. They are not built mainly against aircraft."
         }
       ],
       "researched_by": "batch r4, agent b02",
@@ -1067,9 +1052,9 @@
         "notes": "One hulking Brute in thick red armour, on foot. The data gives him a footprint wider than a Marine's, but the game counts him as infantry, and one soldier is small."
       },
       "armour": {
-        "class": "light",
+        "class": "medium",
         "models": ["flat-pool"],
-        "notes": "Step 1 of the armour-class steps decided: his armour category in the data, CovenantLeader, is light in the registry's armour map. He has one health bar and no shield, but it holds about three quarters more than a Scorpion's and a fifth more than the Arbiter's. The damage table has anti-infantry fire do well over double damage to that category and flame double, explosive shells somewhat more than normal, and other leaders' blows half. Each of the three combat upgrades raises his health by a good two fifths."
+        "notes": "Step 1 of the armour-class steps decided: his armour category in the data, CovenantLeader, is light in the registry's armour map, and the registry notes step the Covenant leaders up to medium. He has one health bar and no shield, but it holds about three quarters more than a Scorpion's and a fifth more than the Arbiter's. The damage table has anti-infantry fire do well over double damage to that category and flame double, explosive shells somewhat more than normal, and other leaders' blows half. Each of the three combat upgrades raises his health by a good two fifths."
       },
       "sensors": {
         "sight": "medium",
@@ -1171,8 +1156,8 @@
           "why": "The hammer reaches only what he can touch and never aircraft; without supplies for Vortex he cannot answer fliers."
         },
         {
-          "ref": "armour-class:light",
-          "why": "Anti-infantry weapons do well over double damage to a Covenant leader, and flamethrowers double."
+          "ref": "armour-class:medium",
+          "why": "The game's damage table treats a Covenant leader as lightly armoured: anti-infantry weapons do well over double damage, and flamethrowers double."
         },
         {
           "ref": "speed:medium",
@@ -1344,7 +1329,7 @@
         },
         {
           "path": "armour/class",
-          "note": "Step 1 of the armour-class steps makes him light through the registry's armour map, although the game data gives him far more health than a Scorpion, the game's heavy battle tank. The class understates how much punishment he takes."
+          "note": "The registry's armour map reads his category as light; the registry notes step him up to medium, because the game data gives him far more health than a Scorpion, the game's heavy battle tank. Anti-infantry fire still treats him as lightly armoured."
         },
         {
           "path": "abilities/0/cooldown",
@@ -1381,7 +1366,7 @@
       "availability": "unique",
       "roles": {
         "primary": "anti-infantry",
-        "secondary": ["anti-armour", "assault"]
+        "secondary": ["assault"]
       },
       "tier": {
         "band": "t2",
@@ -1407,9 +1392,9 @@
         "notes": "One old San'Shyuum sitting in plain view on a floating throne with its cannons built in: an exposed rider on an open vehicle, so open-mount. No size example covers it, so it was measured by the footprint in the game data: about four times a Marine's radius, a little more than a Ghost's and half a Scorpion's, so clearly smaller than the battle tank and medium. The throne grants flight after the last upgrade but keeps its shape."
       },
       "armour": {
-        "class": "heavy",
+        "class": "medium",
         "models": ["regen-shield"],
-        "notes": "Step 5 decided (see uncertain). His damage category in the data is Shielded, which the armour map leaves out, the game has no armour word for him, he is no tank, and no class description names a floating throne. His health and shield together are about a fifth more than the Scorpion's health and two thirds more than the Wraith's, and the Wraith, a heavy cost-anchor tank, is in the same damage category. The two other Covenant leaders have more health than he has. That category takes a little extra from rifles, half as much again from fire and double from beam weapons. He has a shield from the start, a bit under half as big as his health; Covenant shields recharge, faster once the Temple's side-wide Forerunner Shield is bought. Blessed Immolation makes the shield more than twice as big and Ancestral Perversion nearly doubles it again."
+        "notes": "Step 1 decided: the registry notes make the three Covenant leaders medium (see uncertain). His damage category in the data is Shielded, which the armour map leaves out. His health and shield together are about a fifth more than the Scorpion's health and two thirds more than the Wraith's, and the Wraith, a heavy cost-anchor tank, is in the same damage category. The two other Covenant leaders have more health than he has. That category takes a little extra from rifles, half as much again from fire and double from beam weapons. He has a shield from the start, a bit under half as big as his health; Covenant shields recharge, faster once the Temple's side-wide Forerunner Shield is bought. Blessed Immolation makes the shield more than twice as big and Ancestral Perversion nearly doubles it again."
       },
       "sensors": {
         "sight": "medium",
@@ -1493,7 +1478,7 @@
           "why": "Cleansing reaches every spot he can see and burns everything under the beam, on the ground or in the air, without the Prophet moving or needing to line up a shot."
         },
         {
-          "ref": "armour-class:heavy",
+          "ref": "armour-class:medium",
           "why": "Health and shield together beat either side's battle tank, yet he takes no population and the first copy is free."
         },
         {
@@ -1668,7 +1653,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Anti-armour rests on roles.secondary step 3 alone: the same damage table gives his plasma cannons a small bonus against the medium vehicle category, and their energy damage meets the role's requires, but they do less than half damage to heavy vehicles such as the Scorpion. Assault rests on step 4: heavy armour and a gun that reaches less far than the Scorpion's and the Wraith's main guns. If the armour class were light (armour/class), assault would fall away."
+          "note": "Anti-armour is left out: the same damage table gives his plasma cannons only a small extra against the medium vehicle category, too little to count as a bonus, and less than half damage to heavy vehicles such as the Scorpion. Assault rests on step 4: medium armour and a gun that reaches less far than the Scorpion's and the Wraith's main guns. If the armour class were light (armour/class), assault would fall away."
         },
         {
           "path": "class",
@@ -1680,7 +1665,7 @@
         },
         {
           "path": "armour/class",
-          "note": "The registry leaves his category, Shielded, out of the armour map and sends such units to steps 2 to 5. Step 5 gives heavy by comparing health and shield with the Scorpion and the Wraith. The map makes the other two Covenant leaders, who have more health, light through a category of their own, and light weapons do hurt him, so light is the other reading."
+          "note": "The registry leaves his category, Shielded, out of the armour map. By health and shield set against the Scorpion and the Wraith (step 5) he would be heavy, but the registry notes make all three Covenant leaders medium, and the other two have more health than he has."
         },
         {
           "path": "body/plan",
@@ -1864,7 +1849,7 @@
       "availability": "open",
       "roles": {
         "primary": "anti-air",
-        "secondary": ["disabler", "anti-armour"]
+        "secondary": ["disabler", "anti-infantry"]
       },
       "tier": {
         "band": "t2",
@@ -1923,7 +1908,7 @@
           "delivery": "projectile",
           "range": "off-screen",
           "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
-          "traits": ["anti-air"],
+          "traits": [],
           "summary": "Two side turrets with a limited swing that fire plasma bolts at the same time as the needler. Their reach equals the needler's. In the game's damage table they do extra harm to soldiers and a little extra to medium vehicles, but well under full harm to heavy vehicles and buildings."
         }
       ],
@@ -2127,7 +2112,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Anti-armour rests only on the small extra damage that the side cannons' weapon type does to medium vehicles in the data's damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml), read with the roles rules. Halopedia and Halo Nation call the Vampire poor against ground targets; no official text does. Anti-infantry and raider also qualify and are cut by the limit of two."
+          "note": "Anti-infantry rests on the side cannons, whose weapon type does well over full damage to light foot soldiers in the data's damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml). Its extra damage to medium vehicles is too small to count as a bonus, so anti-armour is left out. Halopedia and Halo Nation call the Vampire poor against ground targets; no official text does."
         },
         {
           "path": "mobility/base",
@@ -2260,13 +2245,13 @@
       "game": "hw1",
       "faction": "covenant",
       "name": "Banshee",
-      "flavour_affinity": ["empire"],
+      "flavour_affinity": ["empire", "soviet"],
       "class": "aircraft",
       "nature": "crewed-machine",
       "availability": "open",
       "lineage": "banshee",
       "roles": {
-        "primary": "anti-air",
+        "primary": "anti-armour",
         "secondary": ["scout", "raider"]
       },
       "tier": {
@@ -2468,11 +2453,11 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The role line Main Air names no role, so the bonus step decides. The data's damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml) gives the plasma guns more extra damage against aircraft than against soldiers or vehicles, so anti-air wins, although the manual's triangle and both wikis present the Banshee mainly as a vehicle and ground attacker."
+          "note": "The role line Main Air names no role, so the bonus step decides. The manual's triangle makes aircraft strong against vehicles, and both wikis agree; the plasma guns' energy damage meets what anti-armour requires. The data's damage table (https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root_update.era/data/weapontypes.xml) gives the guns a larger bonus against aircraft, but a target that official text names comes before one that only the data shows."
         },
         {
           "path": "roles/secondary",
-          "note": "Scout and raider rest on the official site's words for scouting and harassing. Anti-armour, which the manual's triangle and the fuel rod would give, is cut by the limit of two."
+          "note": "Scout and raider rest on the official site's words for scouting and harassing. Anti-air and anti-infantry, from the data's bonuses, rank lower and are cut by the limit of two."
         },
         {
           "path": "mobility/speed",
@@ -2771,7 +2756,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Left empty. The splash on both guns would give anti-infantry, but in-game tips (strings 24492 and 25766, zlegacy.xml) call infantry and aircraft weak points, which drops it and anti-air. Those strings come from a third-party copy of Halo Wars 2's legacy string table, which the batch note says only backs the Halo Wars tables."
+          "note": "Left empty. The splash on both guns would give anti-infantry, but in-game tips (strings 24492 and 25766, zlegacy.xml) call infantry and aircraft weak points, which drops it and anti-air. They come from a third-party copy of Halo Wars 2's legacy string table; by the batch note its tips count for a weak point they name."
         },
         {
           "path": "armament/0/can_target",
@@ -3063,7 +3048,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "The damage table also gives a slight bonus on light-vehicle armour and a larger one on air, which would allow anti-armour or anti-air. Anti-armour is left out because it does badly against tanks and most armoured vehicles; anti-air falls past the two slots."
+          "note": "The damage table also gives a larger bonus on air, which would allow anti-air; it falls past the two slots. The slight extra on light-vehicle armour is under a quarter and counts as no bonus, and the Ghost does badly against tanks and most armoured vehicles, so anti-armour is no candidate."
         },
         {
           "path": "armour/models",
