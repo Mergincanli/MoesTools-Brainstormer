@@ -10,7 +10,7 @@ and so will the units.
 Roll your own: `npm run roll -- --seed <any text>`. Add `--flavour soviet`, `--tier t2`, `--class walker`, `--role scout`, `--spice 4` or `--parts 8` to steer it,
 and `--count 5` for five at once.
 
-Rolled on data version `e0408e7535529ca1310d123b6a4dccd3959c0a6d1ef03fe32b86275a40b34d09` with generator version 0.3.0.
+Rolled on data version `c1b021ed0a7fa161059d94aee68777b07915049668a087f005a2bde489ce19f2` with generator version 0.3.0.
 
 Spice runs from 1 (grounded: common parts that fit the flavour) to 5 (wild: rare mixes).
 
@@ -867,7 +867,7 @@ Walker / mech · T2 · Empire · role: Area denial, Frontline assault (also) · 
 
 #### Abilities
 
-- **Cedar Bind** (signature): Active, Medium cooldown, key Q. Hits from it and its team fill a stagger gauge on an enemy vehicle. When the gauge is full the vehicle is helpless for a moment and every hit on it does bonus damage, so the team saves its heavy shots for that window.
+- **Cedar Bind** (signature): Active, Medium cooldown, key Q. Hits from it and its team fill a stagger gauge on an enemy vehicle. A full gauge leaves the vehicle helpless for a moment, and every hit on it does bonus damage, so the team saves its heavy shots for that window.
 - **Reinforce a squad**: Passive. Works as a reinforcement point, so squads near it, teammates' included, top up their losses without walking back.
 
 #### Team play

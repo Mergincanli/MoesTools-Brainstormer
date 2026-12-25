@@ -75,7 +75,7 @@ A second reader, from the other model family, judged the 42 new lines: 17 to sha
 
 - **Still open:** player-translation lines per variant, as the matchup reasons have them in `overrides`. That changes the schema, so it needs Mustafa's approval.
 
-**Questions of rule, not faults.**
+**Questions of rule, not faults.** Mustafa answered them on 25 December 2026: the first stays as it is; for the other three, "Yes, build all three".
 
 - leech-weapon-on-kill requires a gun, and the weapon it steals can count as that gun. Should it need one of its own?
 - May the commander hold the movement key? Today the ability that brings it can sit on the commander's seat.

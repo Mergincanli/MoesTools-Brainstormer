@@ -1,6 +1,6 @@
 # Pattern cleanup (plan step 4)
 
-A pattern is one ability idea, such as "Lay mines", with its versions ("Snare trap", "Clinging mine"). After four research batches there were 96 of them, with 665 versions, and some said the same thing twice. This folder is the cleanup of 25 December 2026. **It waits for your approval:** it is on a branch, and nothing of it is on `main`.
+A pattern is one ability idea, such as "Lay mines", with its versions ("Snare trap", "Clinging mine"). After four research batches there were 96 of them, with 665 versions, and some said the same thing twice. This folder is the cleanup of 25 December 2026. **You approved it the same day** ("Yes, all of it, and merge").
 
 ## TL;DR
 
@@ -10,7 +10,7 @@ A pattern is one ability idea, such as "Lay mines", with its versions ("Snare tr
 - **The [top 30](../../docs/research/top-30-patterns.md)** and the [coverage report](../../docs/research/coverage.md) are written.
 - **Every change was checked twice.** A second reader went over all 40 changes on the finished files, found none that should be undone, and found 72 smaller faults in the texts. 70 are fixed. The other two are under "Decisions needed", 1, and "Good to know".
 
-## Decisions needed
+## Decisions needed (answered on 25 December 2026: 1 A, 2 one ability, 3 yes to a, b and c)
 
 **1. Shall this list go in?** It holds the doubles below, the new scores and the top 30.
    - **A. Yes, all of it.** It is merged, and the roll page gets it.
@@ -24,7 +24,7 @@ A pattern is one ability idea, such as "Lay mines", with its versions ("Snare tr
    - **Against:** the new ability has 16 versions, the most of all, and a card with ice on it comes up less often, because ice now shares its place with charge.
    - **My advice: one ability,** with the new name "Set up the big hit". The list above has it this way.
 
-**3. Four small rules for cards.** They came up in the review of the generator. Nothing is built yet.
+**3. Four small rules for cards.** They came up in the review of the generator. You chose "Yes, build all three" (a, b and c); d stays as it is. They come in a pull request of their own.
    - **a. "Ground and air" needs a form that flies.** The version promises a form on the ground and one in the air, but the second form is picked freely now: when I asked for it 120 times, 53 units had no flying form at all. **Advice: yes,** one form flies and the other does not.
    - **b. A card never says "strong against" and "countered by" about the same thing.** On about 9 of every 100 cards it does, for example siege units on both lists. **Advice: yes, never both.** The card keeps "countered by" and drops the other, so there is always an honest weak spot.
    - **c. The driver keeps the keys that move the unit.** Now a dash or a dig-in key can land on the commander's seat, so that somebody else jerks your vehicle about. It is rare (1 card in 3,000). **Advice: yes, driver only.**
