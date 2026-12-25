@@ -6,7 +6,7 @@
   "status": "proposed",
   "name": "A weapon that changes with the passenger",
   "aliases": ["passenger-defined armament", "multigunner", "fire ports"],
-  "source_terms": ["Multigunner", "Battle Bunker", "rumble seat", "man-cannon"],
+  "source_terms": ["Multigunner", "Battle Bunker", "rumble seat"],
   "category": "transport-garrison",
   "also_in": ["weapon-behaviour"],
   "summary": "A vehicle whose weapon, or whole job, comes from whoever is inside. Empty, it has a modest default weapon or none at all. When someone boards, either the vehicle swaps its weapon for a vehicle-sized version of the passenger's specialty (a gun, a launcher or a tool such as a repair beam), or the passengers fight out of firing ports with their own weapons. One chassis becomes anti-air, anti-armour, anti-infantry or support depending on who rides it, so the composition choice moves from the factory to the battlefield. The design levers: how many seats count, whether the passenger weapon replaces or adds to the default, who aims it, whose upgrades apply, whether the vehicle must deploy first, how long a swap takes, and what happens to passengers when the vehicle dies.",
@@ -150,21 +150,6 @@
         }
       ],
       "confidence": "medium"
-    },
-    {
-      "game": "ra3",
-      "franchise": "Command & Conquer",
-      "unit": "Bullfrog (Soviets)",
-      "note": "The passengers are the ammunition: its only exit is a man-cannon that fires them over obstacles, and they parachute down, exposed to anti-air.",
-      "sources": [
-        {
-          "url": "https://cnc.fandom.com/wiki/Bullfrog",
-          "title": "Bullfrog, Command & Conquer Wiki",
-          "kind": "wiki",
-          "accessed": "2026-10-17"
-        }
-      ],
-      "confidence": "medium"
     }
   ],
   "shooter_analogues": [
@@ -253,7 +238,7 @@
       "Universal keys, the same on every unit and outside the tier budget: E enters the nearest free seat or leaves it at once; 1-3 switch seats; hold X bails out from any seat; hold F shakes off anything attached; middle mouse pings ('request ride', 'request specialist').",
       "Driver: WASD to move; the mouse aims and left mouse fires the default weapon, which works only while the specialist seat is empty. G evicts the passenger, on a short cooldown. Locking the seat is a toggle in the vehicle menu, not a key.",
       "Passenger: the mouse aims the roof weapon at the point under the cursor; left mouse fires it, or works the tool on a tool seat (for example the repair beam); right mouse fires the class's vehicle-sized secondary weapon, if it has one (for example a slowing shot).",
-      "The base pattern is passive and spends no budgeted key. Variants that need one put it on Q: deploying to fire, or launching the passengers."
+      "The base pattern is passive and spends no budgeted key. The variant that deploys to fire puts it on Q."
     ],
     "feedback": [
       "Colour-coded shots and a loadout icon on its nameplate show what it can do, readable from above.",
@@ -278,7 +263,7 @@
     "notes": "The vehicle's value depends on which teammate boards it, and the passenger gets speed, armour and a bigger weapon in return."
   },
   "build_difficulty": {
-    "level": "medium",
+    "level": "high",
     "notes": [
       "Needs a general multi-seat system (enter, leave, switch seats, several players on one networked vehicle), which the crew models need anyway.",
       "The driver's movement and the passenger's aim from a moving platform must both be predicted and reconciled in the browser.",
@@ -333,16 +318,6 @@
       }
     },
     {
-      "id": "modular-bay",
-      "name": "Modular bay",
-      "summary": "A one-time purchase fits its bay as a passenger bunker, whose riders fire their own weapons out of it.",
-      "min_spice": 2,
-      "seen_in": "Overlord and Helix add-ons",
-      "overrides": {
-        "implies": ["passengers:>=1"]
-      }
-    },
-    {
       "id": "anchor-to-fire",
       "name": "Anchor to fire",
       "summary": "Passengers can only shoot once the vehicle deploys into a static bunker, trading mobility for firepower.",
@@ -354,28 +329,6 @@
         },
         "kinds": ["deploy"],
         "implies": ["passengers:>=1"]
-      }
-    },
-    {
-      "id": "wreck-bunker",
-      "name": "Wreck bunker",
-      "summary": "When the vehicle dies, its wreck stays behind as hard cover until it is destroyed. Everyone inside is thrown out hurt and can fight from it.",
-      "min_spice": 3,
-      "seen_in": "Zero Hour Battle Bus",
-      "overrides": {
-        "class_rarity": {
-          "aircraft": "uncommon"
-        }
-      }
-    },
-    {
-      "id": "human-ammunition",
-      "name": "Human ammunition",
-      "summary": "The passengers are the payload: the vehicle launches them over obstacles into the fight, briefly exposed in the air.",
-      "min_spice": 4,
-      "seen_in": "RA3 Bullfrog",
-      "overrides": {
-        "kinds": ["active"]
       }
     },
     {
@@ -456,8 +409,8 @@
     "Whose upgrades power the weapon: the vehicle's, the passenger's, or both?"
   ],
   "shooter_fit": {
-    "score": 5,
-    "reason": "A built-in two-player combo that uses the seat systems team shooters already have (Battlefield, PlanetSide, Halo) and gives cheap infantry a job all game."
+    "score": 4,
+    "reason": "Battlefield, PlanetSide and Halo have the seat systems for this, and who boards changes the vehicle's job while the passenger aims a real gun. It is a strong pair idea, but without a partner it is only half a unit."
   },
   "confidence": "high",
   "review": {

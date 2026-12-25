@@ -22,11 +22,12 @@
     "Immortality Field",
     "Meteor Strike",
     "Wraith Form",
-    "Into the Void"
+    "Into the Void",
+    "Borrowed Time"
   ],
   "category": "defence",
   "also_in": ["support"],
-  "summary": "For a few moments the unit, or a teammate it protects, cannot be hurt: hits miss, pass through or do nothing. Something always pays for it: while protected the unit can't fire, move or hold objectives; it is slowed, unpowered or exposed afterwards; or it waits out a long recharge. Versions shield the user, one partner through a link, or allies in an area; some only stop the target from dying; and in one form the protection comes with the attack itself, so the unit is untouchable for each attack run or flurry, and the run leaves it slowed and exposed. The answer is always to wait it out, keep clear of what it can still do and punish the end. A barrier that soaks a set amount is raise-shield, taking less damage is brace, and locking a target out of the fight is lock-in-stasis.",
+  "summary": "For a few moments the unit, or a teammate it protects, cannot be hurt: hits miss, pass through, do nothing or even heal. Something always pays for it: while protected the unit can't fire, move or hold objectives; it is slowed, unpowered or exposed afterwards; or it waits out a long recharge. Versions shield the user, one partner through a link, or allies in an area; some only stop the target from dying; and in one form the protection comes with the attack itself, so the unit is untouchable for each attack run or flurry, and the run leaves it slowed and exposed. The answer is always to wait it out, keep clear of what it can still do and punish the end. A barrier that soaks a set amount is raise-shield, taking less damage is brace, and locking a target out of the fight is lock-in-stasis.",
   "counterplay": [
     "Stop wasting fire and wait it out: back off, reposition and save your burst for the moment it ends.",
     "Stop it before it starts: a silence, a stun or a quick kill comes too late once the protection is up.",
@@ -136,6 +137,21 @@
           "kind": "wiki",
           "accessed": "2026-11-10",
           "note": "Shallow Grave ability box and notes."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "game": "extra:Dota 2",
+      "franchise": "Dota",
+      "unit": "Borrowed Time (Abaddon)",
+      "note": "His ultimate makes every hit he takes heal him instead of hurting him for a few seconds, and strips most debuffs as it starts. If it is off cooldown it also starts by itself when his health drops low, though not when one hit takes more than the health he has left, nor against instant kills, and Break stops the automatic start. Anti-heal effects can still shrink the healing.",
+      "sources": [
+        {
+          "url": "https://dota2.fandom.com/wiki/Abaddon",
+          "title": "Abaddon, Dota 2 Wiki",
+          "kind": "wiki",
+          "accessed": "2026-11-10"
         }
       ],
       "confidence": "medium"
@@ -330,12 +346,12 @@
     ]
   },
   "team_play": {
-    "potential": "high",
+    "potential": "medium",
     "hooks": ["protector", "counter-pick", "escort-dependency"],
     "notes": "The ally versions put a support player in charge of a push (the Über), the protected unit soaks the enemy's attention, and the enemy team must keep a silence, a stun or a knockback for the start or the end of the window; an attack-run bomber needs fighters to cover its slow way home."
   },
   "build_difficulty": {
-    "level": "medium",
+    "level": "low",
     "notes": [
       "Every damage source must check one protected flag, damage over time included (paused or dropped), along with environmental kills and fall damage.",
       "One rule table for what still works on a protected unit: knockback, pulls, holds, mind control, objectives.",
@@ -351,7 +367,8 @@
         "Invulnerability removes counterplay: on a short recharge or with a long window it makes a unit nearly unkillable.",
         "Protection that still lets the unit attack (Omnislash, the Aurora's run, the Über's patient) is the strongest form; keep it short and costly.",
         "Objective games break if protected units can capture or carry.",
-        "Stacking with healing (Mei heals inside her ice) or with other protection gives far more effective health than the price allows."
+        "Stacking with healing (Mei heals inside her ice) or with other protection gives far more effective health than the price allows.",
+        "The borrowed-time variant is a strong panic button; it needs a long cooldown and a way to beat the automatic start."
       ]
     },
     "readability": {
@@ -508,6 +525,45 @@
           }
         ]
       }
+    },
+    {
+      "id": "borrowed-time",
+      "name": "Borrowed time",
+      "summary": "For a few seconds every hit heals it instead of hurting it; it starts on a key or by itself when health drops low, then has to recharge.",
+      "min_spice": 4,
+      "seen_in": "Dota 2 Abaddon (Borrowed Time)",
+      "overrides": {
+        "min_tier": "t3",
+        "kinds": ["ultimate", "triggered"],
+        "adds_strengths": [
+          {
+            "ref": "pattern:become-invulnerable",
+            "why": "For a few seconds every hit heals it, and the window can start by itself to save it at low health."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:become-invulnerable",
+            "why": "Outside its short window it has no protection, and one blow that takes it from healthy to dead beats the automatic start."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "weapon-trait:charge-up",
+            "why": "One big charged shot can take it from healthy to dead before the automatic start fires."
+          },
+          {
+            "ref": "weapon-trait:silence",
+            "why": "Silenced before it starts, it can't open the window on the key."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "weapon:machine-gun",
+            "why": "A stream of small hits heals it with every one of them while its window is open."
+          }
+        ]
+      }
     }
   ],
   "generator": {
@@ -593,7 +649,7 @@
     "status": "unchecked"
   },
   "shooter_fit": {
-    "score": 4,
-    "reason": "Shooters already use it well (Team Fortress 2's Über, Overwatch's Cryo-Freeze, Halo's Armor Lock) and a shiny shell reads well from above; but every protected second takes away the enemy's agency, so it must stay short, costed, objective-proof and still pushable."
+    "score": 5,
+    "reason": "Team Fortress 2, Overwatch and Halo show this works: the user must pick which burst to beat, and the enemy holds fire and punishes the end. A shiny shell reads well from above, as long as it stays short, has a price and can still be pushed."
   }
 }

@@ -19,7 +19,8 @@
     "Lead by Example",
     "Buff Banner",
     "Crossfade",
-    "Kitsune Rush"
+    "Kitsune Rush",
+    "Must Obey"
   ],
   "category": "support",
   "summary": "A unit makes the teammates around it fight better for a while: they fire faster, hit harder, move faster or take less damage. It comes as an always-on aura around the carrier, as a timed call on a key that covers everyone near the caller, or as a buff placed on a chosen area. The buffer itself is usually a modest fighter, or pays for the effect with a cooldown, money, a charge earned in combat or even a spent minion. It has to stay close to the units it lifts, so it is the first thing the enemy wants dead. The levers are which stat is raised, the radius, how long it lasts, whether the buffer gets the boost too and whether several buffs add up.",
@@ -132,6 +133,28 @@
         }
       ],
       "confidence": "medium"
+    },
+    {
+      "game": "extra:Dungeon Keeper",
+      "franchise": "Dungeon Keeper",
+      "unit": "Must Obey and Call to Arms (Keeper spells)",
+      "note": "Two spells that are paid in gold from the treasury for as long as they stay on. Must Obey drives every creature to move, fight and work faster and keeps the angry ones at their jobs; over a full pay period it usually costs more than all their wages. Call to Arms plants a banner that gathers the army; on the player's own land it is free, elsewhere it empties the treasury fast. It ends when the player calls it off or the gold is gone.",
+      "sources": [
+        {
+          "url": "https://dungeonkeeper.fandom.com/wiki/Must_Obey",
+          "title": "Must Obey, Dungeon Keeper Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23"
+        },
+        {
+          "url": "https://dungeonkeeper.fandom.com/wiki/Call_to_Arms",
+          "title": "Call to Arms, Dungeon Keeper Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The Dungeon Keeper section. In the second game the spell has a single price up front instead."
+        }
+      ],
+      "confidence": "high"
     }
   ],
   "shooter_analogues": [
@@ -303,9 +326,9 @@
     {
       "id": "placed-blessing",
       "name": "Placed blessing",
-      "summary": "The buff is put on a chosen area at range and covers whoever stands there, not the caster; each use costs team money or another price and then has to recharge.",
+      "summary": "The buff is put on a chosen area at range and covers whoever stands there, not the caster. Each use costs team money and then has to recharge.",
       "min_spice": 2,
-      "seen_in": "Tempest Rising Vimana (Sacrificial Benediction, paid in credits) and Enlightened (Sacrifice, paid with the unit)",
+      "seen_in": "Tempest Rising Vimana (Sacrificial Benediction, paid in credits) and Enlightened (Sacrifice, paid with the unit); Tempest Rising Luminary (Illuminated Sacrifice, paid with a carried minion)",
       "overrides": {
         "kinds": ["active"]
       }
@@ -349,6 +372,43 @@
       "overrides": {
         "kinds": ["ultimate"],
         "min_tier": "t3"
+      }
+    },
+    {
+      "id": "war-footing",
+      "name": "War footing",
+      "summary": "While it keeps this power on, every teammate near it moves, shoots and works faster, and the shared money drains away. It ends when the team stops paying, or when this unit falls.",
+      "min_spice": 4,
+      "seen_in": "Dungeon Keeper (the Must Obey spell, there for every creature of the dungeon)",
+      "overrides": {
+        "min_tier": "t2",
+        "kinds": ["toggle"],
+        "adds_strengths": [
+          {
+            "ref": "pattern:rally-allies",
+            "why": "Turns saved money into speed for a whole push, so a rich team can win one fight that decides the match."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:rally-allies",
+            "why": "The boost and the bill both hang on one unit: when it falls the push slows down, and the money is gone."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "role:marksman",
+            "why": "One shot at the unit that keeps the power on ends the boost for everyone."
+          },
+          {
+            "ref": "role:raider",
+            "why": "Raiders cut off the income that pays for it, and without money it goes off."
+          },
+          {
+            "ref": "pattern:block-abilities",
+            "why": "An effect that blocks abilities ends it at once, and the money already spent is lost."
+          }
+        ]
       }
     }
   ],
@@ -427,8 +487,8 @@
     "The word lists make any call charged by a meter an ultimate, which starts at t3, so the earned call can't appear on a cheap unit, although Team Fortress 2 hands its Buff Banner to an ordinary class. Should a meter-fed call be allowed below t3? That would be a change to the word lists."
   ],
   "shooter_fit": {
-    "score": 4,
-    "reason": "Proven in team shooters (the Buff Banner, Lúcio's aura), and a ring on the ground reads well from above. It gives the team a reason to group up and the enemy a target, but a purely passive aura is dull to play, so the timed call should lead."
+    "score": 3,
+    "reason": "The Buff Banner and Lúcio's aura show that a ring can give a team a reason to group up and push on a timed call. But it is mostly one press and staying close, and the payoff is other players doing a bit better."
   },
   "confidence": "high",
   "review": {

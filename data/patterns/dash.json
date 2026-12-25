@@ -270,7 +270,7 @@
     ]
   },
   "team_play": {
-    "potential": "medium",
+    "potential": "low",
     "hooks": ["setup-finisher", "bait-and-trap"],
     "notes": "The plain dash is a personal tool, but it lets a unit open fights and bait enemies forward, and the charge variants knock enemies out of position for teammates or, in the wall-breaker variant, open routes the whole team uses; the other team answers it together with roots, slows and stuns."
   },
@@ -286,7 +286,7 @@
   },
   "risks": {
     "balance": {
-      "level": "medium",
+      "level": "low",
       "notes": [
         "Escape on demand: on a short recharge it makes a unit very hard to pin down, so tune the recharge against the length of a typical fight.",
         "A gap-closer next to a burst weapon kills before the target can react; the tell and the line are the counterweight.",
@@ -417,11 +417,23 @@
     {
       "id": "untouchable-dash",
       "name": "Untouchable dash",
-      "summary": "Nothing can hurt the unit during the dash, so it slips through a volley; the dash is short and its recharge long.",
+      "summary": "Nothing can hurt the unit during the dash, so it slips through a volley, and it also heals back the damage it took just before. The dash is short and its recharge long.",
       "min_spice": 3,
-      "seen_in": "Dota 2 Faceless Void's Time Walk (invulnerable on the way)",
+      "seen_in": "Dota 2 Faceless Void's Time Walk (invulnerable on the way, and it heals back recent damage)",
       "overrides": {
-        "min_tier": "t2"
+        "min_tier": "t2",
+        "adds_strengths": [
+          {
+            "ref": "mobility-trait:boost",
+            "why": "Nothing can hurt it during the dash, which also heals back the damage it took in the last moment."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "mobility-trait:boost",
+            "why": "Only the damage of the last moment heals back, so older wounds stay, and once the dash is spent it has to wait for a long time."
+          }
+        ]
       }
     }
   ],
@@ -503,7 +515,7 @@
     "status": "unchecked"
   },
   "shooter_fit": {
-    "score": 5,
-    "reason": "The most common movement verb in action and top-down shooters (Overwatch, Valorant, Brawl Stars); a straight streak with a tell reads well from above, it costs little to build, and the charge variants add team play. As a generic pattern it fills out cards more often than it defines them."
+    "score": 4,
+    "reason": "Overwatch, Valorant and Brawl Stars show the appeal: spend it to get in or keep it to get out, and it reads well from above. It is so common that it rarely gives one unit its identity."
   }
 }

@@ -23,7 +23,7 @@
   "summary": "A builder lays out a building from a build menu, such as a headquarters, a barracks, a workshop or a forward base, inside a zone where building is allowed, and pays for it from the team's resources. The building rises over a build time while the builder works on it, faster with more builders, and the site is fragile until finished. Once standing it serves the whole team: it trains or unlocks new units, opens a tech step, or gives a forward point to buy, refit or respawn at. Enemies can shoot the site, kill the unarmed builder, and destroy or capture the finished building.",
   "counterplay": [
     "Kill the builder first: a raider who catches it stops the whole project (Generals dozers and Workers, Supreme Commander engineers).",
-    "Hit the site before it finishes: a build site is fragile and whatever went into it is lost when it falls (Foxhole).",
+    "Hit the building while it is still going up: it is fragile then, and whatever went into it is lost when it falls (Foxhole).",
     "Destroy or capture the building: a forward base that is knocked down or taken over can cost the builders their foothold and the stock inside it (Foxhole bunker bases change hands when the other side rebuilds the ruin).",
     "Deny the ground: building is barred near enemy bases and in contested places (Foxhole), so holding the ground blocks expansion.",
     "Steal the builder where the game allows it: a captured Generals dozer lets the thief build the other faction's buildings."
@@ -122,13 +122,13 @@
       "You repair your buildings with the same tool, and you are the one the enemy hunts, so you play carefully."
     ],
     "as_target": [
-      "You see the outline and scaffolding from far away, with a progress bar over it and a map icon for your team once it is spotted.",
+      "You see the building go up from far away, with a progress bar over it and a map icon for your team once it is spotted.",
       "Right now you can shoot the builder or hit the site while it is fragile; anything poured into an unfinished site is lost when it falls.",
       "A finished building is a big target: bring siege units, explosives or a saboteur to bring it down or take it over, and the reward the enemy team got from it goes away.",
       "If you hold the ground around it, the enemy can't build there in the first place."
     ],
     "teammates": [
-      "The builder's team escorts the builder, helps build to finish faster, and defends the new building; a turret or cover builder makes the site safer.",
+      "Escort the builder, help it finish sooner if you can, and defend the new building; a turret or a cover builder makes the site safer.",
       "Everyone benefits when it finishes, which makes the building a shared goal and a reason to group up.",
       "The enemy team sends raiders after builders and fresh sites, and siege units or saboteurs after finished buildings.",
       "A forward base changes the front: its team respawns nearer the fight, so the enemy must push it out."
@@ -220,7 +220,27 @@
       "seen_in": "Red Alert 3 Sputnik",
       "overrides": {
         "classes": ["vehicle", "hover", "walker"],
-        "kinds": ["deploy"]
+        "kinds": ["deploy"],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:build-structure",
+            "why": "It can't get away while it unpacks, and once it is a building it stays where it is, a big target the enemy wants."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "role:raider",
+            "why": "Fast raiders catch it on the way to its spot, or while it unpacks, away from the team."
+          },
+          {
+            "ref": "role:siege",
+            "why": "Artillery and siege units bring down finished buildings from beyond the defenders' reach."
+          },
+          {
+            "ref": "role:infiltrator",
+            "why": "Saboteurs and capturers take over or shut down the building it has become."
+          }
+        ]
       }
     },
     {
@@ -306,8 +326,8 @@
     "Should a captured builder build its old side's buildings for the thief, as in Generals?"
   ],
   "shooter_fit": {
-    "score": 3,
-    "reason": "Gives a team shooter a lasting shared objective and a builder role (Foxhole does it at scale), but a team economy, build zones and big runtime objects are costly, and it can turn a builder into a non-shooter; best kept to a few forward buildings."
+    "score": 1,
+    "reason": "Foxhole shows that building can give a team a lasting shared goal. But it needs a team purse, build zones and a base plan, and one player ends up with menus and timers while the fight happens elsewhere."
   },
   "confidence": "medium",
   "review": {

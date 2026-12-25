@@ -12,11 +12,13 @@
     "mechanized battle armor",
     "exterior seats",
     "hitching a ride",
-    "turret hard points"
+    "turret hard points",
+    "You and Me!",
+    "friendly rodeo"
   ],
   "category": "transport-garrison",
   "also_in": ["mobility", "support"],
-  "summary": "A smaller unit climbs onto the outside of a teammate's unit and is carried along in the open. The rider gets the host's pace; the host gets what the rider can still do up there: an extra gun, a pair of eyes, part of its toughness. Some riders drop off to fight on foot, others clamp on for good and share the host's fate. The levers: can the rider shoot, can it let go, how many fit, and is its health added to the host's. The power sits on the rider's card. Protected seats inside a carrier are carry-passengers; a rider who sets a vehicle's weapon is passenger-sets-weapon; an officer who gives up their gun to lift a crew's rank is join-ally-crew.",
+  "summary": "A smaller unit climbs onto the outside of a teammate's unit and is carried along in the open. The rider gets the host's pace; the host gets what the rider can still do up there: an extra gun, a pair of eyes, part of its toughness. Some riders drop off to fight on foot, others clamp on for good and share the host's fate. The levers: can the rider shoot, can it let go, can it be shot while it rides, how many fit, and is its health added to the host's. The power sits on the rider's card. Protected seats inside a carrier are carry-passengers; a rider who sets a vehicle's weapon is passenger-sets-weapon; an officer who gives up their gun to lift a crew's rank is join-ally-crew.",
   "counterplay": [
     "Go for the host: once it is destroyed the ride is over, and the rider is lost with it or left standing among your guns.",
     "Catch the rider early: they have to reach a teammate and climb up in the open before any of this helps them.",
@@ -89,6 +91,36 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "game": "extra:League of Legends",
+      "franchise": "League of Legends",
+      "unit": "Yuumi, You and Me!",
+      "note": "A player-controlled support who jumps onto an allied champion and rides along. While attached she can't be targeted by anything except towers and shots already in flight, uses her own abilities from the host's position with extra effects, and can hop to another ally or off again. She is cut loose when the host dies or goes back to base, and being pinned locks her out of attaching for a few seconds. The enemy always sees her when they see the host.",
+      "sources": [
+        {
+          "url": "https://leagueoflegends.fandom.com/wiki/Template:Data_Yuumi/W",
+          "title": "Template:Data Yuumi/W (You and Me!), League of Legends Wiki",
+          "kind": "wiki",
+          "accessed": "2026-11-10"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "game": "extra:Titanfall / Titanfall 2",
+      "franchise": "Titanfall",
+      "unit": "Riding a friendly Titan (friendly rodeo)",
+      "note": "A pilot on foot can climb onto a teammate's Titan and stay there. In the first game this stops enemy pilots from climbing on and covers the rider with the Titan's shields, though the view and the aim from up there are poor. In the second game a rider who carries a Battery plugs it in, which recharges the Titan's shield, adds to its Core meter and heals it a little.",
+      "sources": [
+        {
+          "url": "https://titanfall.fandom.com/wiki/Rodeo",
+          "title": "Rodeo, Titanfall Wiki",
+          "kind": "wiki",
+          "accessed": "2026-11-10"
+        }
+      ],
+      "confidence": "medium"
     }
   ],
   "player_translation": {
@@ -107,7 +139,7 @@
     ],
     "teammates": [
       "Wait for them to climb on before you roll out: you bring the pace, they bring a second pair of eyes.",
-      "Drive for two while someone hangs on you: stay out of blasts and don't take them into fire they can't survive.",
+      "Drive for two while someone hangs on you: if you go down, the ride is over for both of you.",
       "If you don't want a rider, lock your grips or shake them off; a rider who can never let go should ask first.",
       "The enemy team splits the work: one player shoots at the host, another at whoever hangs outside."
     ],
@@ -338,6 +370,81 @@
           }
         ]
       }
+    },
+    {
+      "id": "host-hopper",
+      "name": "Untouchable passenger",
+      "summary": "Attach to any teammate: nobody can target you while you ride, you use your own abilities from where they are, and you can hop on to the next one. A pin keeps you from attaching for a few seconds, and when your host dies you are thrown off.",
+      "min_spice": 4,
+      "seen_in": "League of Legends Yuumi",
+      "overrides": {
+        "classes": ["infantry", "drone"],
+        "class_rarity": {
+          "drone": "rare"
+        },
+        "min_tier": "t2",
+        "adds_strengths": [
+          {
+            "ref": "pattern:ride-on-ally",
+            "why": "Can't be shot at while riding an ally, and keeps using its own abilities from the host's position."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:ride-on-ally",
+            "why": "Left in the open among enemies the moment its host dies."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "role:anti-armour",
+            "why": "Destroying its host leaves it alone in front of the guns that did it."
+          },
+          {
+            "ref": "role:anti-infantry",
+            "why": "Catches it on the way to a teammate, or when its host has just died."
+          }
+        ]
+      }
+    },
+    {
+      "id": "outside-rider",
+      "name": "Guard and recharge",
+      "summary": "Climb onto the outside of a teammate's big unit: if it has a shield, that covers you too, no enemy can climb on while you are there, and you can plug in a power cell that you carry to recharge it.",
+      "min_spice": 3,
+      "seen_in": "Titanfall and Titanfall 2 friendly rodeo",
+      "overrides": {
+        "classes": ["infantry"],
+        "min_tier": "t2",
+        "adds_strengths": [
+          {
+            "ref": "pattern:ride-on-ally",
+            "why": "Keeps boarders off its host, and a power cell it carries gives the host fresh strength."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:ride-on-ally",
+            "why": "Its only cover is the host's shield: on a host without one, or once it is gone, it hangs there in plain view."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "pattern:hijack-vehicle",
+            "why": "Nobody can climb onto its host to take it over while it sits there."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "role:anti-armour",
+            "why": "Once its host is destroyed it stands alone in front of the guns that did it."
+          },
+          {
+            "ref": "role:anti-infantry",
+            "why": "Once the host's shield is down, rapid fire can sweep it off the outside (reasoned)."
+          }
+        ]
+      }
     }
   ],
   "generator": {
@@ -408,12 +515,11 @@
   "open_questions": [
     "Should the kind that clamps on for good have one emergency release, or is staying until the end the point of it? (Recommended: one release per life, which costs half of the rider's health.)",
     "Does every unit of the right size have room for a rider, or only some, as the OmniMechs do? (Recommended: every unit, with the number set by its size, so the card never depends on what the team bought.)",
-    "May flying units be hosts? The source lets its rider clamp onto aircraft, which puts a ground gun in the air.",
-    "Two variants of join-ally-crew, outside-rider and host-hopper, also ride on a teammate's unit and keep acting from there. Should they move here, so that join-ally-crew stays with the officer who boosts a crew from inside?"
+    "May flying units be hosts? The source lets its rider clamp onto aircraft, which puts a ground gun in the air."
   ],
   "shooter_fit": {
-    "score": 4,
-    "reason": "Players hitch rides on tanks in shooters already, it needs one key and it makes two strangers a team at once. The rider has to keep something to do on the way, and a rider who can never let go depends on somebody else's driving."
+    "score": 3,
+    "reason": "Players already hitch rides on tanks, and picking a host and the moment to hop off gives some play. But the driver chooses most of the fights, and it needs a willing or useful teammate to carry you."
   },
   "confidence": "high",
   "review": {

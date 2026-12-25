@@ -177,7 +177,7 @@
     ]
   },
   "team_play": {
-    "potential": "medium",
+    "potential": "low",
     "hooks": ["setup-finisher", "counter-pick"],
     "notes": "The power shot is strongest when a teammate holds the target still or lines enemies up, and it softens heavies for others to finish. It is mostly a personal tool, so the enemy answers it with shields, mobility and pressure during the wind-up."
   },
@@ -227,9 +227,36 @@
     {
       "id": "stored-energy-shot",
       "name": "Stored-energy shot",
-      "summary": "A heavy shot drains a large lump of stored energy, so how much you bank decides how often you can fire.",
+      "summary": "One heavy shot drains a large part of its stored energy, up to the whole bar. What it has banked decides how often it can fire and what is left for its other abilities.",
       "min_spice": 2,
-      "seen_in": "Supreme Commander commander Overcharge; StarCraft II Ghost Steady Targeting (energy)"
+      "seen_in": "Supreme Commander commander Overcharge; StarCraft II Ghost Steady Targeting (energy); Tribes 2 laser rifle",
+      "overrides": {
+        "implies": ["resource:energy"],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:fire-power-shot",
+            "why": "The wind-up warns the target and leaves the shooter exposed, and after the shot the cooldown leaves a window to push."
+          },
+          {
+            "ref": "resource:energy",
+            "why": "The shot eats the energy that its other abilities need, so after it there may be nothing left to get out of trouble with."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "pattern:raise-shield",
+            "why": "Shields can absorb or catch the shot (Titanfall 2's sword block and vortex shield both answer Legion's Power Shot)."
+          },
+          {
+            "ref": "role:raider",
+            "why": "Reasoned: a fast attacker that reaches the shooter during the wind-up can stop the shot (StarCraft II's Ghost loses it when damaged during the aim)."
+          },
+          {
+            "ref": "pattern:burn-energy",
+            "why": "Burning its energy takes the shot away before it is fired."
+          }
+        ]
+      }
     },
     {
       "id": "interruptible-aim",

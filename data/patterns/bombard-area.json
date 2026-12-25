@@ -23,7 +23,6 @@
     "Watch for the warning and leave the marked area before impact.",
     "Keep moving and spread out; strikes punish stationary and clumped targets.",
     "Shoot the delivery down: anti-air downs called-in jets, and point defence can stop incoming missiles.",
-    "Disarm a planted beacon before its countdown ends.",
     "Kill or interrupt the designator: a held strike is called off when its caster dies or the beam breaks (Boris, the StarCraft II Ghost's nuke).",
     "Deny the caster sight of its target with smoke, cloak or a shroud field, and hunt it while it is busy aiming."
   ],
@@ -147,7 +146,7 @@
     "teammates": [
       "A teammate's stun, slow or pull keeps enemies in the circle until impact.",
       "Spotters matter: a scout or a reveal finds targets beyond the caster's own sight.",
-      "The enemy team coordinates its answer: anti-air or point defence to intercept, a fast unit to hunt the designator, an engineer to disarm a planted beacon.",
+      "The enemy team coordinates its answer: anti-air or point defence to intercept, and a fast unit to hunt the designator.",
       "Versions that hurt allies make teammates clear the circle too."
     ],
     "controls": [
@@ -172,12 +171,12 @@
     ]
   },
   "team_play": {
-    "potential": "high",
+    "potential": "medium",
     "hooks": ["setup-finisher", "escort-dependency", "counter-pick"],
     "notes": "Teammates hold enemies in the circle and spot targets beyond sight; a designator needs bodyguards while it lases; the enemy team needs anti-air, point defence or a hunter to stop the strike."
   },
   "build_difficulty": {
-    "level": "medium",
+    "level": "low",
     "notes": [
       "A delayed area hit is simple; the work is in the targeting interface (circle, range limit, map view) and in a warning both teams see in time.",
       "Called-in aircraft or missiles that can be shot down need their own flight paths, health and interception rules.",
@@ -195,7 +194,7 @@
       ]
     },
     "readability": {
-      "level": "medium",
+      "level": "low",
       "notes": [
         "The target must see the warning early enough to react, or the strike feels unfair.",
         "Several overlapping markers in a big fight need team colours and a countdown on each.",
@@ -271,30 +270,6 @@
       "summary": "Rows of blasts land in a line that advances away from the marker, sweeping a strip of ground instead of one spot.",
       "min_spice": 2,
       "seen_in": "Apex Legends Bangalore's Rolling Thunder; the Red Alert 1 parabomb run drops its bombs in a line"
-    },
-    {
-      "id": "planted-beacon",
-      "name": "Planted beacon",
-      "summary": "Plant a beacon at the spot; after a long countdown a devastating strike lands unless an enemy reaches the beacon and disarms it, so your team must guard it.",
-      "min_spice": 3,
-      "seen_in": "C&C Renegade ion cannon and nuclear strike beacons",
-      "overrides": {
-        "kinds": ["active"],
-        "countered_by": [
-          {
-            "ref": "speed:>=fast",
-            "why": "Fast units are out of the circle long before impact and can close on the caster."
-          },
-          {
-            "ref": "role:raider",
-            "why": "Flankers catch the planter while it is busy setting the beacon down at the target."
-          },
-          {
-            "ref": "role:engineer",
-            "why": "Engineers reach the planted beacon and disarm it before the countdown ends."
-          }
-        ]
-      }
     },
     {
       "id": "earned-charge",
@@ -437,14 +412,13 @@
       "summary",
       "counterplay/1",
       "counterplay/2",
-      "counterplay/3",
       "variants/3/seen_in",
       "variants/4/seen_in",
-      "variants/6/seen_in",
+      "variants/5/seen_in",
       "player_translation/changes_from_rts",
       "confidence"
     ],
     "wrong_paths": ["other_examples/0/confidence", "shooter_analogues/2/confidence"],
-    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (cbe6de8). source_units is left out of checked_paths: the checker saw ra1.allied.spy, ra2.soviet.boris, and batch R3's sync-patterns later added iron-harvest.rusviet.nakovalnya; batch R4's added sc2.terran.ghost, sc2.zerg.ravager."
+    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (cbe6de8). source_units is left out of checked_paths: the checker saw ra1.allied.spy, ra2.soviet.boris, and batch R3's sync-patterns later added iron-harvest.rusviet.nakovalnya; batch R4's added sc2.terran.ghost, sc2.zerg.ravager. The pattern cleanup of 25 December 2026 changed or moved parts of this entry after the check, so 1 checked path is left out here (in counterplay)."
   }
 }

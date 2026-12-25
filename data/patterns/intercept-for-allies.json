@@ -16,11 +16,11 @@
   ],
   "category": "defence",
   "also_in": ["support"],
-  "summary": "The unit carries a small automatic gun or beam that fires at enemy shots, not at enemies. Missiles and shells on their way to it or to a teammate close by are destroyed in the air. It handles only a few at a time and then has to recharge, so a single heavy shot is wasted on it while a volley gets through, and some fire, bullets above all, it cannot stop. The levers: which shots count, how many at once, how long the recharge, how wide the cover, and whether it sits on the unit or on a device left behind. The interceptor armour model is the same gun guarding only its carrier. dampen-missile-fire slows launchers but stops no shot, fire-countermeasures is a key press that saves its user, and raise-shield soaks up everything until it breaks.",
+  "summary": "The unit carries a small automatic gun or beam that fires at enemy shots, not at enemies. Missiles and shells on their way to it or to a teammate close by are destroyed in the air or turned aside. Most versions handle only a few at a time and then have to recharge, so a single heavy shot is wasted on it while a volley gets through, and some fire, bullets above all, it cannot stop. The levers: which shots count, how many at once, how long the recharge, how wide the cover, and whether it sits on the unit or on a device left behind. The interceptor armour model is the same gun guarding only its carrier. dampen-missile-fire slows launchers but stops no shot, fire-countermeasures is a key press that saves its user, and raise-shield soaks up everything until it breaks.",
   "counterplay": [
-    "Don't send your one big shot first: a cheap one can use the cover up, and several at once, or from two sides, can swamp it.",
+    "Don't send your one big shot first: test the cover with a cheap one, and keep the big one for the moment the cover is down or busy.",
     "Use guns. Bullets go straight past it, so the whole group can be shot as if it had no cover at all.",
-    "Spend a cheap shot first and count: when the cover goes dark, send the expensive one.",
+    "Fire several at once, or from two sides: most covers catch only a few and let the rest through.",
     "Hit whoever stands outside the ring. The cover reaches only a short way, and a group on the move strings out.",
     "Knock out the source itself: with it gone, every launcher on your side works again."
   ],
@@ -128,7 +128,7 @@
       "Against guns the cover does nothing. Then you help like anyone else, with what you carry."
     ],
     "as_target": [
-      "Your rocket bursts in the air with a flash before it lands, and a ring on the ground shows how far that cover reaches.",
+      "Your rocket bursts in the air or flies off to the side before it lands, and a ring on the ground shows how far that cover reaches.",
       "Count what it stops. It can run dry after a few catches, and that is when your next shot lands.",
       "Switch to a gun, or shoot at someone outside the ring."
     ],
@@ -144,7 +144,7 @@
       "The universal ping on the ring tells the team how much the cover can still catch."
     ],
     "feedback": [
-      "A thin ring on the ground shows the reach to both teams, and it turns grey when the cover can't catch any more.",
+      "A thin ring on the ground shows the reach to both teams, and it turns grey while the cover is down.",
       "Each catch is a bright line from the source to the shot, a small burst in the air and a sharp crack.",
       "A falling tone plays when the cover is spent, and a rising tone when it is ready again.",
       "The owner sees a small counter of the hits that teammates were spared, and gets credit for them."
@@ -353,6 +353,53 @@
           }
         ]
       }
+    },
+    {
+      "id": "deflect-missiles",
+      "name": "Deflect missiles",
+      "summary": "No key: enemy missiles and rockets that come near the unit veer off and miss, however many there are. The strays still explode where they land, and the field is off while the unit uses its other main tool.",
+      "min_spice": 2,
+      "seen_in": "Generals Zero Hour ECM Tank",
+      "overrides": {
+        "class_rarity": {
+          "infantry": "uncommon",
+          "aircraft": "rare",
+          "drone": "rare"
+        },
+        "excludes": ["armour-model:interceptor", "mobility:jet"],
+        "adds_strengths": [
+          {
+            "ref": "pattern:intercept-for-allies",
+            "why": "Missiles and rockets lose their way before they reach it or the teammates beside it, and a volley fares no better."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:intercept-for-allies",
+            "why": "The strays still burst where they fall, bullets and shells ignore it, and its other tool switches the field off."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "weapon:guided-missiles",
+            "why": "Missiles that enter its field turn away and miss."
+          },
+          {
+            "ref": "weapon:rockets",
+            "why": "Rockets that enter its field fly off to the side, one or many."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "weapon:cannon",
+            "why": "Shells fly straight through the field, so a cannon hits the group as if there were no cover."
+          },
+          {
+            "ref": "weapon:machine-gun",
+            "why": "Bullets pass it untouched, so sustained gunfire hurts it and everyone around it."
+          }
+        ]
+      }
     }
   ],
   "generator": {
@@ -434,8 +481,8 @@
     "A card can't have this pattern and the interceptor armour model at once, because the pattern already covers its carrier. Is that right for you, although the Shroud and the Gil-E are coded with both?"
   ],
   "shooter_fit": {
-    "score": 4,
-    "reason": "Shooters already have it as a gadget and players know the picture: a flash, and the rocket is gone. It gives a support player a clear job against launchers. The pause must be easy to read, or it locks launcher cards out."
+    "score": 3,
+    "reason": "A flash and the rocket is gone: a clear support job against launchers, and where you stand matters. But it works by itself, only matters when enemies bring launchers, and must pause often enough not to lock them out."
   },
   "confidence": "medium",
   "review": {
@@ -445,7 +492,6 @@
     "checked_paths": [
       "category",
       "also_in",
-      "summary",
       "source_units/0",
       "source_units/1",
       "other_examples/0",
@@ -460,7 +506,6 @@
       "variants/4",
       "player_translation/summary",
       "player_translation/as_user",
-      "player_translation/as_target",
       "player_translation/teammates",
       "player_translation/controls",
       "player_translation/feedback",
@@ -469,7 +514,6 @@
       "player_translation/changes_from_rts/2",
       "player_translation/changes_from_rts/3",
       "player_translation/changes_from_rts/4",
-      "counterplay",
       "team_play",
       "related",
       "open_questions",
@@ -479,6 +523,6 @@
       "generator/counters"
     ],
     "wrong_paths": [],
-    "notes": "Sampled by the batch r4 checker (seed r4-2026-12-24) and re-checked field by field against its sources; research/r4/checker/checks.json lists every field and verdict. Nothing was found wrong."
+    "notes": "Sampled by the batch r4 checker (seed r4-2026-12-24) and re-checked field by field against its sources; research/r4/checker/checks.json lists every field and verdict. Nothing was found wrong. The pattern cleanup of 25 December 2026 changed or moved parts of this entry after the check, so 3 checked paths are left out here (in summary, player_translation, counterplay)."
   }
 }

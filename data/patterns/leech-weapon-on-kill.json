@@ -9,7 +9,7 @@
   "source_terms": ["Leech Beam", "salvage crate", "commandeer", "battery rodeo"],
   "category": "conversion",
   "also_in": ["weapon-behaviour"],
-  "summary": "A unit turns enemy losses into its own power. It first claims a donor: a tether held on the target, a finishing blow, or touching the wreck or a dropped item. When the donor dies, something moves to the claimer: a copy of its weapon (so the reward depends on what was killed), an upgrade step, a new loadout or materials. The only living donor is a teammate who chooses to give (the willing-donor variant); taking a living enemy's vehicle or battery belongs to other patterns (hijack a vehicle; infest's grab-and-run). The usual limits are one slot or a short upgrade ladder, a short window to claim, and a vulnerable claiming state. Players pick targets by what they will get, and damaged players learn to back off before they become loot.",
+  "summary": "A unit turns enemy losses into its own power. It first claims a donor: a tether held on the target, a finishing blow, or touching the wreck or a dropped item. When the donor dies, something moves to the claimer: a copy of its weapon (so the reward depends on what was killed), an upgrade step or a new loadout; money or materials from wrecks are gather-resources. The only living donor is a teammate who chooses to give (the willing-donor variant); taking a living enemy's vehicle or battery belongs to other patterns (hijack a vehicle; infest's grab-and-run). The usual limits are one slot or a short upgrade ladder, a short window to claim, and a vulnerable claiming state. Players pick targets by what they will get, and damaged players learn to back off before they become loot.",
   "counterplay": [
     "Starve it: it gains only from what it claims, so don't die near it, and destroy wrecks and drops first.",
     "Attack it early, before its claims pay off.",
@@ -150,7 +150,7 @@
       "game": "extra:Supreme Commander",
       "franchise": "Supreme Commander",
       "unit": "Reclaim",
-      "note": "Wrecks are broken down into the economy's mass by builders and a few combat units: the loot-as-currency version.",
+      "note": "For contrast (belongs to gather-resources, salvage-wrecks): builders and a few combat units break wrecks down into the economy's mass.",
       "sources": [
         {
           "url": "https://supcom.fandom.com/wiki/Reclaim",
@@ -218,7 +218,7 @@
       "game": "extra:ARC Raiders",
       "franchise": "ARC Raiders",
       "unit": "Salvaging machines",
-      "note": "Destroyed machines drop power cells, which recharge shields mid-fight or go into crafting, and parts such as a damaged Hornet driver that are recycled into crafting materials: kills pay out in resources.",
+      "note": "For contrast (belongs to gather-resources, salvage-wrecks): destroyed machines drop power cells, which recharge shields mid-fight or go into crafting, and parts such as a damaged Hornet driver that are recycled into crafting materials: kills pay out in resources.",
       "sources": [
         {
           "url": "https://arc-raiders.fandom.com/wiki/ARC",
@@ -303,12 +303,12 @@
     ]
   },
   "team_play": {
-    "potential": "high",
+    "potential": "medium",
     "hooks": ["setup-finisher", "share-spoils", "escort-dependency", "counter-pick"],
     "notes": "The claim-at-death rule rewards coordination directly: one player claims, others finish. The enemy has to coordinate its retreats and deny wrecks."
   },
   "build_difficulty": {
-    "level": "medium",
+    "level": "high",
     "notes": [
       "A generic upgrade ladder is cheap: one upgrade track per eligible unit and a pickup.",
       "The donor-specific version needs a donor-to-weapon table plus sockets, models and effects for every stolen weapon on every leecher; content grows with donors times leechers.",
@@ -329,7 +329,7 @@
       ]
     },
     "readability": {
-      "level": "medium",
+      "level": "high",
       "notes": [
         "Players may not see which stolen weapon an enemy carries unless each class has a distinct, oversized silhouette.",
         "A tank firing another faction's weapon effects can make players misjudge it and pick the wrong counter.",
@@ -439,29 +439,6 @@
       }
     },
     {
-      "id": "loot-currency",
-      "name": "Loot as currency",
-      "summary": "Wrecks pay out in resources or crafting material rather than direct power.",
-      "min_spice": 2,
-      "seen_in": "Supreme Commander reclaim, ARC Raiders salvage",
-      "overrides": {
-        "kinds": ["triggered"],
-        "implies": [],
-        "adds_strengths": [
-          {
-            "ref": "pattern:leech-weapon-on-kill",
-            "why": "Every wreck it salvages pays out resources or materials for later purchases."
-          }
-        ],
-        "adds_weaknesses": [
-          {
-            "ref": "pattern:leech-weapon-on-kill",
-            "why": "Salvage adds no power in the current fight, and wrecks must be reached before they decay or the enemy denies them."
-          }
-        ]
-      }
-    },
-    {
       "id": "limited-copy",
       "name": "Limited-ammo copy",
       "summary": "Gains a copy of a destroyed enemy's weapon that runs on limited energy or ammo. When it runs dry it stays mounted but can't fire until refilled.",
@@ -542,7 +519,7 @@
     "counters": [
       {
         "ref": "class:vehicle",
-        "why": "Every vehicle it helps kill can make it stronger or richer."
+        "why": "Every vehicle it helps kill can make it stronger."
       }
     ],
     "countered_by": [
@@ -586,8 +563,8 @@
     "In a multi-seat vehicle, who controls the stolen weapon and the tether?"
   ],
   "shooter_fit": {
-    "score": 4,
-    "reason": "Turns every kill into a loadout decision and rewards 'soften and claim' team play, but needs firm rules (tier scaling, no farming teammates) to avoid snowballing."
+    "score": 3,
+    "reason": "Taking a gun from what you destroy makes each target a shopping choice and can make lives feel different. But it depends on the right enemy falling to you, the claim can be fiddly, and it needs firm limits."
   },
   "confidence": "high",
   "review": {

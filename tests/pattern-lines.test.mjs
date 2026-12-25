@@ -8,6 +8,7 @@ import { loadGeneratorData } from '../scripts/lib/generator-data.mjs'
 import { indexOf } from '../src/core/data.ts'
 import { withoutNotes } from '../src/core/fit.ts'
 import { realNameInLine } from '../src/core/names.ts'
+import { blockFor } from '../src/core/patterns.ts'
 import { roll } from '../src/core/roll.ts'
 
 const data = loadGeneratorData()
@@ -58,5 +59,30 @@ describe('the lines a card prints speak about one unit', () => {
     }
     assert.ok(n > 500, `${n} cards`)
     assert.deepEqual(found, [])
+  })
+})
+
+// What wording alone could not solve (research/generator/review.md, "For step 4"): one twist of a pattern for which the
+// pattern's shared line was wrong. Each has a line, a kind or an exclusion of its own now.
+describe('a twist that the shared lines do not fit has its own', () => {
+  const pattern = id => data.patterns.find(p => p.id === id)
+  const own = { 'command-companion': ['helper-drone'], 'build-structure': ['deploy-into-structure'], 'reveal-area': ['global-class-ping'], 'block-abilities': ['break-passives'], 'heal-from-debuff': ['home-field', 'own-fire', 'thrive-on-poison', 'absorb-shots'] }
+
+  it('its matchup reasons are not those of the other twists', () => {
+    for (const [id, variants] of Object.entries(own)) {
+      const shared = pattern(id).generator
+      for (const v of variants) {
+        const b = blockFor(ix, id, v)
+        const same = k => JSON.stringify(b[k]) === JSON.stringify(shared[k])
+        // The twists of heal-from-debuff that feed on something else take either list from the pattern no longer.
+        assert.ok(!same('counters') || !same('countered_by'), `${id} ${v}`)
+      }
+    }
+    const block = blockFor(ix, 'heal-from-debuff', 'home-field')
+    assert.ok(![...block.counters, ...block.countered_by].some(r => r.ref === 'weapon-trait:slow'), 'a hazard field, not a slowing weapon')
+  })
+
+  it('a field that moves with the unit is never one it unpacks for', () => {
+    assert.deepEqual(blockFor(ix, 'dampen-missile-fire', 'moving-field').kinds, ['passive'])
   })
 })

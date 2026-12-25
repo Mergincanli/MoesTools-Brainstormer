@@ -45,9 +45,9 @@ describe('check of the generator data', () => {
     assert.equal(r.stdout.trim().split('\n').at(-1), 'PASSED')
   })
 
-  it('A11: the list Mustafa confirmed (17 and 18 pairs on 22 December 2026, 7 and 1 more on 24 December): the same mechanic, mostly a repeat', () => {
+  it('A11: the pairs that never share a card, after the pattern cleanup of step 4: the same mechanic, mostly a repeat', () => {
     const { same_mechanic: list } = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/generator/rules.json'), 'utf8'))
-    assert.deepEqual(['same', 'repeat'].map(v => list.filter(e => e.verdict === v).length), [24, 19])
+    assert.deepEqual(['same', 'repeat'].map(v => list.filter(e => e.verdict === v).length), [5, 23])
   })
 
   const SHEET = 'docs/generator-rules.md'
@@ -83,10 +83,10 @@ describe('check of the generator data', () => {
     fails(['--sheets', SHEET], /--sheets is unknown or has no file/)
   })
 
-  it('counts no key for a signature that is fired with primary fire (K2), so the example card has complexity 3', () => {
-    assert.match(run().stdout, /example card Rime Burr: power 4, complexity 3, cost 4 \(low\), 1 key/)
+  it('counts no key for a signature that is fired with primary fire (K2), so the example card has complexity 2', () => {
+    assert.match(run().stdout, /example card Rime Burr: power 4, complexity 2, cost 4 \(low\), 1 key/)
     const dir = copyWith('docs/examples/concept-card.example.json', c => { delete c.parts.signature.primary_fire })
-    fails([dir], /example card: power 4, complexity 4, .* 2 key/)
+    fails([dir], /example card: power 4, complexity 3, .* 2 key/)
   })
 
   const pair = (a, b) => ({ a, b, verdict: 'same', note: 'a test entry' })

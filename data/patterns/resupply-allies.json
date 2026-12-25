@@ -23,7 +23,7 @@
   "summary": "A unit gives teammates back what they have used up: ammunition, fuel, energy or ability charges. It drops a crate or pack that refills everyone standing near it, parks a supply vehicle beside them, hands a pouch to one ally, or lands a buff that reloads whoever it touches. The supplier works from a limited stock of its own, or pays with a cooldown, money or a spent minion. It only matters where supplies are scarce: units on a finite stock, slow-reloading heavy weapons, grenades and gadgets. The supplier is soft, tends to sit still while it works and is a prime target; in some games its crate serves enemies too, or the whole vehicle can be captured.",
   "counterplay": [
     "Kill the supplier or cut off its supplies, and the teammates it feeds soon run dry.",
-    "Splash the queue: its teammates crowd together when they come for supplies.",
+    "Splash the queue: where teammates crowd around a crate or a truck for supplies, one blast catches several.",
     "Cut the route: a supplier with a limited stock has to go back to a base to restock, so raid the road or the base behind it.",
     "Make them spend: draw out rockets, shells and grenades with feints and cover, then push while they wait at the crate.",
     "Destroy the crate, or use it yourself where it serves anyone who stands near it (PlanetSide 2's ammo pack, Battlefield 2142's ammo hub).",
@@ -72,6 +72,29 @@
         }
       ],
       "confidence": "medium"
+    },
+    {
+      "game": "extra:XCOM 2: War of the Chosen",
+      "franchise": "XCOM",
+      "unit": "Soldier bonds (bondmates)",
+      "note": "Two soldiers who have served together can become a fixed pair, and nobody can have more than one such partner. The bond grows through three levels. First, either can hand the other an extra action once per mission. Later they aim better at whatever the partner has already shot at, better still when side by side, and standing next to each other clears fear and confusion. At the top level both can fire at one target for the price of one. If one dies on a mission they share, the survivor always loses control and goes berserk, though it may find a new partner afterwards.",
+      "sources": [
+        {
+          "url": "https://www.gamepressure.com/xcom2/soldier-relations/z9a107",
+          "title": "Soldier relations, XCOM 2: War of the Chosen guide, gamepressure",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "note": "Table of bonuses by bond level."
+        },
+        {
+          "url": "https://vigaroeentertainment.blogspot.com/2020/04/xcom-2-analysis-soldier-bonds.html",
+          "title": "XCOM 2 Analysis: Soldier Bonds, Vigaroe",
+          "kind": "guide",
+          "accessed": "2026-12-23",
+          "note": "Opening paragraphs on one bond per soldier and the berserk survivor; sections on each level."
+        }
+      ],
+      "confidence": "high"
     }
   ],
   "shooter_analogues": [
@@ -179,7 +202,7 @@
     ],
     "controls": [
       "Move with WASD and aim with the mouse; press Q to drop the crate at your feet, or hold Q to place it at the cursor within a short range.",
-      "For the hand-off version, aim at one teammate and tap Q to throw them a pouch.",
+      "To supply one teammate only, aim at them and tap Q: the hand-off throws them a pouch, and the fresh start fills their gun and readies their abilities at once.",
       "A supply vehicle deploys with Q: parked, it serves everyone in its ring, and it can't supply while moving.",
       "Middle mouse, the universal ping: teammates call for ammo and the supplier marks where the crate is."
     ],
@@ -198,23 +221,23 @@
     ]
   },
   "team_play": {
-    "potential": "medium",
+    "potential": "high",
     "hooks": ["resupply", "forward-spawn"],
     "notes": "The supplier lets teammates on scarce ammo stay at the front, and its crate or truck becomes a small base the team gathers at and the enemy raids. How much it matters depends on how scarce ammo is in the game: where nothing runs dry, nobody needs it."
   },
   "build_difficulty": {
-    "level": "low",
+    "level": "medium",
     "notes": [
       "It presumes an ammo economy: some weapons, gadgets or abilities must run on a stock that can run out.",
       "A crate entity with health, a ring, a lifetime and a refill tick per weapon type; slower rates for explosives.",
       "Stock rules for the supplier: a cooldown, or carried crates restocked at base.",
       "Score for refills, low-ammo icons for suppliers and the ping pair.",
-      "Variants add a deployable vehicle mode, a built station or a pad that aircraft dock on."
+      "Variants add a deployable vehicle mode or a pad that aircraft dock on."
     ]
   },
   "risks": {
     "balance": {
-      "level": "medium",
+      "level": "low",
       "notes": [
         "Free ammo removes the limit that keeps rockets, grenades and artillery in check; refill explosives slowly and cap the crate's stock.",
         "If nothing in the game runs short of ammo, the pick is dead weight; if everything does, the supplier becomes a must-pick.",
@@ -263,16 +286,6 @@
       }
     },
     {
-      "id": "built-station",
-      "name": "Built station",
-      "summary": "Put up a fixed dispenser that supplies without end while it stands; it takes time to build, can't defend itself and gathers the team around one spot.",
-      "min_spice": 2,
-      "seen_in": "Team Fortress 2 Dispenser",
-      "overrides": {
-        "kinds": ["active"]
-      }
-    },
-    {
       "id": "docking-pad",
       "name": "Docking pad",
       "summary": "The unit is a pad: aircraft or drones land on it to refuel and rearm at once, a few at a time, and it can bring that pad to the front.",
@@ -302,6 +315,39 @@
       "seen_in": "PlanetSide 2 Ammunition Package; Battlefield 2142 Ammo Hub",
       "overrides": {
         "kinds": ["active"]
+      }
+    },
+    {
+      "id": "hand-over",
+      "name": "Hand over a fresh start",
+      "summary": "Give one teammate close by a fresh start: their gun is full and their abilities are ready again at once. After that you have to wait a long time before you can do it again.",
+      "min_spice": 3,
+      "seen_in": "XCOM 2: War of the Chosen (Teamwork)",
+      "overrides": {
+        "kinds": ["active"],
+        "min_tier": "t2",
+        "adds_strengths": [
+          {
+            "ref": "pattern:resupply-allies",
+            "why": "Can make one teammate ready to fire everything a second time, at the moment it counts."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:resupply-allies",
+            "why": "It helps one teammate once, and then you wait a long time for the next gift."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "role:raider",
+            "why": "Fast flankers reach the giver before the gift is handed over (reasoned)."
+          },
+          {
+            "ref": "role:marksman",
+            "why": "Picks off the teammate who got the gift before they can use it (reasoned)."
+          }
+        ]
       }
     }
   ],
@@ -381,8 +427,8 @@
     "Is ammo support its own pick, or one more tool on the unit that repairs and heals?"
   ],
   "shooter_fit": {
-    "score": 4,
-    "reason": "A staple support job in team shooters (Battlefield's ammo box, PlanetSide 2's ammo pack, the TF2 Dispenser), and a crate with a ring reads well from above. It earns its place only if some weapons in the game can run dry."
+    "score": 3,
+    "reason": "Battlefield's ammo box and the TF2 Dispenser show that a well-placed crate with a ring is a clear support job. It is quickly done and only matters where weapons can actually run dry."
   },
   "confidence": "high",
   "review": {

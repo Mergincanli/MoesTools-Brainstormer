@@ -218,12 +218,12 @@
     ]
   },
   "team_play": {
-    "potential": "high",
+    "potential": "low",
     "hooks": ["spotter", "carry", "counter-pick"],
     "notes": "The disguised player mostly sets things up for others: a scout who shadows the enemy army, a carrier that delivers a squad, a saboteur who opens a base for the push. The other team needs a detector pick or a scan, and players who check and call out suspects."
   },
   "build_difficulty": {
-    "level": "medium",
+    "level": "high",
     "notes": [
       "Each client must receive only what its team should see: the server sends the disguise's model, colour, name and minimap marker to the enemy team and the real data to the owner's team, so a modified client can't read the truth.",
       "All automatic targeting (turrets, drones, bots, aim assist) must respect the disguise, and detectors and scans must override it.",
@@ -303,16 +303,6 @@
       "summary": "A kill from behind gives you the victim's look at once, with no change-over smoke, so you can keep moving through their lines.",
       "min_spice": 3,
       "seen_in": "Team Fortress 2 Spy (one knife unlock)"
-    },
-    {
-      "id": "wolf-in-the-column",
-      "name": "Wolf in the column",
-      "summary": "Slip into the enemy group in disguise, then blow yourself up.",
-      "min_spice": 3,
-      "seen_in": "Generals bomb truck",
-      "overrides": {
-        "requires": [["pattern:self-destruct"]]
-      }
     }
   ],
   "generator": {
@@ -394,8 +384,8 @@
     "Can a disguised unit capture objectives? Team Fortress 2 bars a Spy disguised as an enemy from capturing points; the proposal is to follow that."
   ],
   "shooter_fit": {
-    "score": 4,
-    "reason": "Team Fortress 2's Spy shows it works in a team shooter, and a top-down view makes tells such as speed and routes easy to read. It needs honest tells and cheap checks, or it frustrates."
+    "score": 3,
+    "reason": "Team Fortress 2's Spy shows that acting the part can be a fun mind game. But from above the tells are thin, players shoot anything suspect and one check ends the cover, which makes it hard to tune."
   },
   "confidence": "high",
   "review": {
@@ -446,10 +436,9 @@
       "variants/1/seen_in",
       "variants/2/seen_in",
       "variants/3/seen_in",
-      "variants/4/seen_in",
-      "variants/5/seen_in"
+      "variants/4/seen_in"
     ],
     "wrong_paths": [],
-    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. Nothing was found wrong. source_units is left out of checked_paths: the checker saw ra1.allied.spy, ra3.empire.sudden-transport, and batch R4's sync-patterns later added sc2.zerg.overseer."
+    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. Nothing was found wrong. source_units is left out of checked_paths: the checker saw ra1.allied.spy, ra3.empire.sudden-transport, and batch R4's sync-patterns later added sc2.zerg.overseer. The pattern cleanup of 25 December 2026 changed or moved parts of this entry after the check, so 1 checked path is left out here (in variants)."
   }
 }

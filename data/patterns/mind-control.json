@@ -5,8 +5,17 @@
   "id": "mind-control",
   "status": "proposed",
   "name": "Take control",
-  "aliases": ["mind control", "puppet an enemy", "convert an enemy", "hack an enemy machine"],
-  "source_terms": ["Mind control", "Neural Parasite", "Holy Persuasion", "Enthrall", "Pest", "Data Knife hack", "Conversion"],
+  "aliases": ["mind control", "puppet an enemy", "convert an enemy", "hack an enemy machine", "overload-past-cap"],
+  "source_terms": [
+    "Mind control",
+    "Neural Parasite",
+    "Holy Persuasion",
+    "Enthrall",
+    "Pest",
+    "Data Knife hack",
+    "Conversion",
+    "Brainwave overload"
+  ],
   "category": "conversion",
   "also_in": ["control"],
   "summary": "A unit takes over an enemy so that it fights for the other side. The takeover comes from a psychic shot, a held link, a planted parasite or a hack, and hands over the whole victim. Many hold one victim at a time. Most keep their captives until the controller dies; some convert them for good, even past the controller's death, and a few are timed or snap when the victim strays too far; some seize a whole group for a short while. Controllers are usually poor fighters themselves, and whole kinds of target are immune: crewless machines against the psychic kind, living units against the hacking kind, and often heroes and aircraft. Stealing a vehicle by removing its crew is hijack a vehicle; making enemies attack each other without commanding them is confuse enemies.",
@@ -16,7 +25,8 @@
     "Field units it cannot take: crewless robots and drones against psychic control, soldiers against a hacker, and aircraft or heroes where the game makes them immune.",
     "Send cheap units in first and keep valuable ones back: a controller that holds one victim at a time is used up on the first unit it takes.",
     "Spread out, so a captured unit has no friends within reach, and keep a teammate ready to disable or finish the captive.",
-    "Outrange it: most links reach only medium range, so long-range fire kills the controller before it can lock on."
+    "Outrange it: most links reach only medium range, so long-range fire kills the controller before it can lock on.",
+    "Feed a field that cannot refuse: a rush of cheap units makes it take more than it can bear, so it burns itself out."
   ],
   "source_units": ["pa.shared.commander", "ra2.yuri.mastermind", "sc2.zerg.infestor"],
   "other_examples": [
@@ -220,11 +230,11 @@
     "as_target": [
       "Get out of the controller's reach, or burst it down before it takes you.",
       "Once taken you keep your movement and lose your gun: the HUD says 'weapon hijacked', a ring in the enemy's colour circles your unit and an arrow points at the controller. Turn so your muzzle points away from your teammates.",
-      "Hold F to struggle free; the bar fills faster while your team hurts the controller. In a vehicle you can also hold X to bail out and deny the gun.",
+      "Hold F to struggle free; the bar fills faster while your team hurts the controller. If your unit has a crew, you can also hold X to bail out and deny the gun.",
       "When it ends you are immune to control for a short time, so nobody can chain-control you."
     ],
     "teammates": [
-      "Escort the controller and set up targets for it: pull or stun enemies so it can take them.",
+      "Escort the controller: pull or stun the enemy that it wants, and keep the rest of the crowd off it.",
       "Attack while a captive fights for you: the enemy then has one of its own guns turned against it.",
       "A hijacked weapon hurts its own team, the one exception to the usual friendly-fire rules, so both teams must be able to see it."
     ],
@@ -251,7 +261,7 @@
     ]
   },
   "team_play": {
-    "potential": "high",
+    "potential": "medium",
     "hooks": ["setup-finisher", "escort-dependency", "counter-pick", "rescue"],
     "notes": "The controller needs an escort and a setup (a pull or a stun); the victim's team needs immune picks, spacing and someone to break the link by shooting the controller."
   },
@@ -275,7 +285,7 @@
       ]
     },
     "readability": {
-      "level": "high",
+      "level": "medium",
       "notes": [
         "Everyone must tell a hijacked ally from an enemy at a glance.",
         "In a crowded fight it must stay clear who is linked to whom.",
@@ -296,7 +306,8 @@
       "name": "Lasting link",
       "min_spice": 2,
       "summary": "Control lasts until the controller dies, one victim at a time, and taking a new one frees the old. On players it wears off after a few seconds; the lasting hold is only for things no player drives.",
-      "seen_in": "Red Alert 2 Yuri Clone, Tiberium Wars Mastermind, Kane's Wrath Cultists"
+      "seen_in": "Red Alert 2 Yuri Clone, Tiberium Wars Mastermind, Kane's Wrath Cultists",
+      "overrides": {}
     },
     {
       "id": "hack-machine",
@@ -320,6 +331,12 @@
             "ref": "damage:emp",
             "why": "EMP knocks out the hacking device and the machines it has taken."
           }
+        ],
+        "adds_strengths": [
+          {
+            "ref": "pattern:mind-control",
+            "why": "Turns the enemy's own drones, turrets and robots against its team."
+          }
         ]
       }
     },
@@ -338,11 +355,37 @@
       "id": "auto-capture-field",
       "name": "Auto-capture field",
       "min_spice": 3,
-      "summary": "Passive: enemies are taken one after another as they enter range, with no order needed and no way to hold back.",
-      "seen_in": "Red Alert 2 Mastermind and Psychic Tower",
+      "summary": "Takes the gun of every enemy who walks into its field, one after another, and cannot refuse. A few are safe; each one past that burns its health faster, and a big crowd finishes it. Q spends a captive to cool down.",
+      "seen_in": "Red Alert 2 Mastermind",
       "overrides": {
         "min_tier": "t3",
-        "kinds": ["passive"]
+        "kinds": ["active"],
+        "adds_strengths": [
+          {
+            "ref": "pattern:mind-control",
+            "why": "No fixed limit: it keeps taking enemies for as long as it can stand the overload."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:mind-control",
+            "why": "Past its safe number each extra captive burns its health faster, and it can't stop itself from taking more."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "cost:<=low",
+            "why": "A rush of cheap, expendable units makes it take more than it can hold, so it burns itself out."
+          },
+          {
+            "ref": "nature:uncrewed-machine",
+            "why": "Crewless machines can't be taken, so they hit it without feeding it."
+          },
+          {
+            "ref": "class:aircraft",
+            "why": "Fliers stay out of its field and attack it freely."
+          }
+        ]
       }
     },
     {
@@ -432,10 +475,6 @@
       "kind": "often-confused-with"
     },
     {
-      "id": "overload-past-cap",
-      "kind": "combos-with"
-    },
-    {
       "id": "pull-target",
       "kind": "combos-with"
     }
@@ -491,7 +530,6 @@
       "variants/1/seen_in",
       "variants/2/seen_in",
       "variants/3/seen_in",
-      "variants/4/seen_in",
       "variants/5/seen_in",
       "variants/6/seen_in",
       "variants/7/seen_in",
@@ -501,6 +539,6 @@
       "build_difficulty/notes/2"
     ],
     "wrong_paths": ["other_examples/2/confidence", "other_examples/4/confidence", "shooter_analogues/0/confidence"],
-    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (cbe6de8). Checked, then changed after the check, so left out of checked_paths: other_examples/3/game (the final review unified the StarCraft title). source_units is left out of checked_paths: the checker saw ra2.yuri.mastermind, and batch R4's sync-patterns later added pa.shared.commander, sc2.zerg.infestor."
+    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (cbe6de8). Checked, then changed after the check, so left out of checked_paths: other_examples/3/game (the final review unified the StarCraft title). source_units is left out of checked_paths: the checker saw ra2.yuri.mastermind, and batch R4's sync-patterns later added pa.shared.commander, sc2.zerg.infestor. The pattern cleanup of 25 December 2026 changed or moved parts of this entry after the check, so 1 checked path is left out here (in variants)."
   }
 }

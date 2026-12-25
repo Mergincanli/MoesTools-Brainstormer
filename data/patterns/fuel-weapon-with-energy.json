@@ -18,7 +18,7 @@
   ],
   "category": "weapon-behaviour",
   "also_in": ["mode-change"],
-  "summary": "The weapon has no ammo: it runs on the energy bar that also pays for the unit's other abilities. A key switches it on, often for a slice of energy, and every second it stays on drains more, until the player switches it off or the bar is empty and it goes quiet. In a milder form the gun always fires and only its strong shots cost energy; in a harsher one a single shot takes the whole bar. The question is always whether to shoot now or keep the energy for something else. The overheat trait fills a gauge of its own; this empties a shared one. switch-weapon-mode picks between two jobs; here the player picks how long to pay.",
+  "summary": "The weapon has no ammo: it runs on the energy bar that also pays for the unit's other abilities. A key switches it on, often for a slice of energy, and every second it stays on drains more, until the player switches it off or the bar is empty and it goes quiet. In a milder form the gun always fires and only its strong shots cost energy; one heavy shot paid from the bar is fire-power-shot. The question is always whether to shoot now or keep the energy for something else. The overheat trait fills a gauge of its own; this empties a shared one. switch-weapon-mode picks between two jobs; here the player picks how long to pay.",
   "counterplay": [
     "Watch its energy bar and wait it out: once the bar is empty its strongest attack is gone, and so are its other abilities.",
     "Make it waste energy: stay out of reach or behind cover, because it pays whether it hits or not.",
@@ -162,7 +162,6 @@
     "controls": [
       "Q switches the weapon on and off; left mouse fires it while it is on.",
       "Boosted version: Q arms the strong shots, or hold it for as long as you want them; left mouse fires as usual.",
-      "Single-shot version: Q spends the whole bar on one aimed shot.",
       "One counted key; the bar sits next to the crosshair, where the eye already is."
     ],
     "feedback": [
@@ -179,7 +178,7 @@
     ]
   },
   "team_play": {
-    "potential": "medium",
+    "potential": "low",
     "hooks": ["resupply", "escort-dependency"],
     "notes": "Mostly a solo decision about one bar. Teamwork comes from allies who hand out energy, which here is ammo and abilities in one, and from friends who cover the unit when it is empty."
   },
@@ -193,7 +192,7 @@
   },
   "risks": {
     "balance": {
-      "level": "medium",
+      "level": "low",
       "notes": [
         "The weapon must be better than an ordinary gun to be worth the bar, so a full bar can wipe out a soft target before it reacts.",
         "With an ally who keeps refilling it, the limit disappears; cap the energy it can receive while firing.",
@@ -299,29 +298,6 @@
       }
     },
     {
-      "id": "whole-bar-shot",
-      "name": "The whole bar in one shot",
-      "summary": "One heavy shot uses up all the energy it has, so nothing is left for its other abilities until the bar refills.",
-      "min_spice": 3,
-      "seen_in": "Tribes 2 laser rifle",
-      "overrides": {
-        "kinds": ["active"],
-        "excludes": [],
-        "adds_strengths": [
-          {
-            "ref": "resource:energy",
-            "why": "Puts a whole bar of energy into a single hit."
-          }
-        ],
-        "adds_weaknesses": [
-          {
-            "ref": "resource:energy",
-            "why": "After the shot the bar is empty: no second one, and no other ability to get out of trouble."
-          }
-        ]
-      }
-    },
-    {
       "id": "fed-by-hits",
       "name": "Fed by its hits",
       "summary": "Its energy weapon drains the bar while it is on, but every hit gives a little back, so good aim keeps it going.",
@@ -424,7 +400,7 @@
     "status": "unchecked"
   },
   "shooter_fit": {
-    "score": 4,
-    "reason": "Players know it from Titanfall 2's Ion and from Warframe's drawn weapons: one bar, one clear choice, and a glow that shows from above when the weapon is live. It needs a unit with other uses for the same energy, or the choice disappears, and something to do when the bar is empty."
+    "score": 3,
+    "reason": "Titanfall 2's Ion shows that one bar for gun and escape makes a steady, clear choice. It is more a resource rule than an action of its own, and the choice vanishes unless the unit has other uses for the energy."
   }
 }

@@ -207,12 +207,12 @@
     ]
   },
   "team_play": {
-    "potential": "medium",
+    "potential": "low",
     "hooks": ["setup-finisher", "escort-dependency"],
     "notes": "The link points the whole team at one weakened enemy and keeps the drainer busy, so both sides have a reason to join in: friends finish the victim or hold them in reach, enemies knock the drainer off. The form that sends the drainer's own health to a teammate turns it into a front-line healer."
   },
   "build_difficulty": {
-    "level": "medium",
+    "level": "low",
     "notes": [
       "A link between two moving units, with reach and line-of-sight checks on the server many times a second and a little slack so that it does not flicker.",
       "Damage and healing in one step, with a rule for victims behind shields: what the shield soaks up should not heal the drainer.",
@@ -355,7 +355,7 @@
       "id": "steal-strength",
       "name": "Steal strength",
       "min_spice": 3,
-      "summary": "The link takes firepower instead of health: the longer it holds, the softer the enemy hits and the harder you do, and you keep the gain for a while.",
+      "summary": "The link takes firepower instead of health: the longer it holds, the softer the enemy hits and the harder you do, and you keep the gain for a while. Your team sees who is on the link.",
       "seen_in": "Dota 2 Razor (Static Link)",
       "overrides": {
         "min_tier": "t2",
@@ -375,6 +375,10 @@
           {
             "ref": "role:assault",
             "why": "An enemy who counts on firepower loses the most when it is taken away."
+          },
+          {
+            "ref": "speed:<=slow",
+            "why": "A slow enemy can't get out of its reach, so the link takes from them for its full time."
           }
         ]
       }
@@ -531,8 +535,7 @@
     "Should cover break the link? The source games mostly check only distance. Recommended: yes, because cover is what a player on the ground can use at once.",
     "May a drainer heal from shields and from drones, or only from real health? Recommended: only from health, so that nobody feeds on cheap drones.",
     "Holding a machine and draining it at once is nearly a kill for one player. Is T2 with a long wait and a shake-off enough, or should it be kept for T3?",
-    "Should the healing shrink when several drainers feed on one victim, or may a team stack them?",
-    "Stealing firepower through a link is told twice: here as steal strength and in tether-to-target as the power link, both after Razor's Static Link. Which pattern keeps it? Recommended: both for now, because here the key only steals, while there the link also fires the weapon by itself; never both on one card."
+    "Should the healing shrink when several drainers feed on one victim, or may a team stack them?"
   ],
   "shooter_fit": {
     "score": 4,

@@ -9,9 +9,9 @@
   "source_terms": ["Missile Interference Aura", "Missile Interference", "Missile Jammer", "ECM"],
   "category": "control",
   "also_in": ["defence", "support"],
-  "summary": "While the unit stands still, a wide, always-on field around it hampers every enemy rocket and missile weapon inside it: those launchers, on units and defences alike, fire much more slowly, while guns, shells and other weapons are untouched. It stops no shot outright; it blunts rocket-heavy attacks, so allies near the unit take far less of that fire. Moving switches it off. A deflect version makes missiles in the field veer off and miss instead, though strays still explode where they land. Unlike fire-countermeasures, it is passive and covers allies, not a self-only release on a key; unlike leave-hazard-zone, nothing is laid on the ground and it hampers one kind of weapon only; unlike the interceptor armour model, it shoots nothing down.",
+  "summary": "While the unit stands still, a wide, always-on field around it hampers every enemy rocket and missile weapon inside it: those launchers, on units and defences alike, fire much more slowly, while guns, shells and other weapons are untouched. It stops no shot outright; it blunts rocket-heavy attacks, so allies near the unit take far less of that fire. Moving switches it off. Unlike fire-countermeasures, it is passive and covers allies, not a self-only release on a key; unlike leave-hazard-zone, nothing is laid on the ground and it hampers one kind of weapon only; unlike the interceptor armour model, it shoots nothing down.",
   "counterplay": [
-    "Bring guns, cannons or artillery and fire from outside the field, where nothing slows them or turns their shots aside.",
+    "Bring guns, cannons or artillery and fire from outside the field, where nothing slows them.",
     "Disable or destroy the source of the field: once it is gone, the field goes with it.",
     "Fire missiles from outside the field's edge at targets outside it, or kill the field unit first with weapons it does not affect.",
     "Disable or destroy the source; it is usually a support unit or device that needs an escort."
@@ -68,7 +68,7 @@
       "game": "generals",
       "franchise": "Command & Conquer",
       "unit": "ECM Tank (Zero Hour, China): missile jammer",
-      "note": "This unarmed support vehicle carries a passive jammer that makes guided missiles and rockets in a small radius around it go off course and miss, protecting a tank column or base defences from rocket attack. The strays are still live and can hit nearby units, shells are not affected, and the jammer goes off while the tank uses its vehicle-disabling beam. It cannot fight back against aircraft and needs an escort. The deflect variant of the pattern.",
+      "note": "This unarmed support vehicle carries a passive jammer that makes guided missiles and rockets in a small radius around it go off course and miss, protecting a tank column or base defences from rocket attack. The strays are still live and can hit nearby units, shells are not affected, and the jammer goes off while the tank uses its vehicle-disabling beam. It cannot fight back against aircraft and needs an escort. That missiles miss outright is the deflect-missiles variant of intercept-for-allies.",
       "sources": [
         {
           "url": "https://cnc.fandom.com/wiki/ECM_tank",
@@ -102,7 +102,7 @@
   "player_translation": {
     "summary": "A support unit that plants itself and throws a wide jamming field around it: enemy rocket and missile launchers inside fire much more slowly, so the team holding that ground can shrug off rocket-heavy attackers. Moving switches the field off.",
     "as_user": [
-      "Stop beside the team's hold point or a vehicle push and your field covers it by itself; there is no key to press.",
+      "Go where your team holds ground or pushes, and your field covers them by itself; there is no key to press.",
       "You read the enemy line-up: your field blunts rocket troops, missile vehicles and launcher defences, so you pick your fights.",
       "Every time you move to stay alive the field drops, so you choose between safety and protection.",
       "Plant near enemy missile defences while your team assaults them, and their fire slows to a trickle."
@@ -119,38 +119,35 @@
     ],
     "controls": [
       "No key: the field is passive and comes up whenever the unit has stood still for a moment, so it spends none of the tier's key budget.",
-      "Optional variant key (Q): toggle the field off to move without the warm-up, or switch to the deflect mode."
+      "Optional variant key (Q): toggle the field off to move without the warm-up."
     ],
     "feedback": [
       "From above, a faint shimmering ring at the field's edge, team-coloured for allies and red for enemies, visible only while it is up.",
       "Enemy rocket weapons inside show an interference icon, and their own HUD shows it too.",
-      "A low electronic whine while the field runs that cuts out when the unit moves.",
-      "Deflect variant: missiles inside visibly wobble and veer off course."
+      "A low electronic whine while the field runs that cuts out when the unit moves."
     ],
     "changes_from_rts": [
       "Tempest Rising's field works on every enemy unit and defence with a Rocket-type weapon; a shooter needs every weapon tagged clearly as missile or rocket so players know which of their guns the field slows.",
       "In the RTS the field is wide enough to cover a base; for a team shooter keep it to a squad-sized area, or it removes rocket units from whole fights.",
-      "The player must see when the field is up; the wiki pages describe nothing beyond the debuff icon, so a clear ring and a warm-up after stopping are proposed.",
-      "Generals' deflect version lets stray missiles land elsewhere; for players that randomness should be readable (missiles visibly veer) and fair."
+      "The player must see when the field is up; the wiki pages describe nothing beyond the debuff icon, so a clear ring and a warm-up after stopping are proposed."
     ]
   },
   "team_play": {
-    "potential": "high",
+    "potential": "medium",
     "hooks": ["protector", "escort-dependency", "counter-pick"],
     "notes": "The field protects the teammates around it, not the carrier alone, and its value depends on the enemy bringing rockets; the stationary carrier needs an escort, and the enemy must answer by changing weapons or forcing it to move."
   },
   "build_difficulty": {
-    "level": "medium",
+    "level": "low",
     "notes": [
       "Needs a weapon tag for rockets and missiles and a fire-rate modifier applied on the server to every enemy weapon with that tag inside a radius.",
       "A still-for-a-moment test to raise and drop the field, with a short warm-up so it does not flicker.",
-      "Rules for overlap: several fields do not stack (as with Shiva's Guard), and defences are affected like units.",
-      "The deflect variant needs missile steering noise and stray-impact handling."
+      "Rules for overlap: several fields do not stack (as with Shiva's Guard), and defences are affected like units."
     ]
   },
   "risks": {
     "balance": {
-      "level": "medium",
+      "level": "low",
       "notes": [
         "Against a rocket-heavy faction it can hard-counter whole units; keep the slow partial and the field squad-sized.",
         "Several carriers at once must not stack, or rocket weapons become useless in that area.",
@@ -158,7 +155,7 @@
       ]
     },
     "readability": {
-      "level": "medium",
+      "level": "high",
       "notes": [
         "A slower fire rate is easy to miss; the victim must see an interference icon and a visible edge to know why their launcher stutters.",
         "Players must know which of their weapons count as rockets or missiles."
@@ -181,16 +178,9 @@
       "name": "Moving field",
       "summary": "A small field that stays up on the move and slows enemy rocket and missile fire, so it can escort a push.",
       "min_spice": 2,
-      "seen_in": "Generals Zero Hour ECM Tank (the passive jammer works around the moving tank)"
-    },
-    {
-      "id": "deflect-missiles",
-      "name": "Deflect missiles",
-      "summary": "A field around the unit makes enemy missiles and rockets inside it veer off and miss. The strays still explode where they land, and the field is off while the unit uses its other main tool.",
-      "min_spice": 2,
-      "seen_in": "Generals Zero Hour ECM Tank",
+      "seen_in": "Generals Zero Hour ECM Tank (the passive jammer works around the moving tank)",
       "overrides": {
-        "excludes": ["mobility:jet"]
+        "kinds": ["passive"]
       }
     },
     {
@@ -266,8 +256,8 @@
     ],
     "points": {
       "cost": 1,
-      "power": 2,
-      "complexity": 2
+      "power": 1,
+      "complexity": 3
     }
   },
   "related": [
@@ -303,13 +293,12 @@
   "open_questions": [
     "Should the pattern stay limited to rockets and missiles, or widen to any one enemy weapon kind (the fill agent's wording, dampen-enemy-fire-aura), with rockets and missiles as the default? (Recommended: keep missiles as the base and the all-attacks version as a spicy variant.)",
     "Should a field that only works while still need a short warm-up after stopping, so it cannot flicker on between steps?",
-    "Should the deflect variant's stray missiles be able to hit the field unit's own allies, as the Generals page says they can hit nearby units?",
     "Tempest Rising counts Comms Officer and Haywire Turret carriers too; should a fixed defence version be a separate structure pattern later?",
     "Two look-alikes were left out of this pattern: a timed shield projected around a unit that trims ranged hits on allies (the StarCraft II Sentry's Guardian Shield) belongs to rally-allies, as its ward-aura variant, and a placed device that shoots down grenades and missiles about to land near it (Apex Legends' Wattson pylon) intercepts rather than slows. Where should that interception device go: a deploy-turret variant or a pattern of its own?"
   ],
   "shooter_fit": {
-    "score": 3,
-    "reason": "An always-on support field is simple to play and creates clear escort and counter-pick choices, but a slower enemy fire rate is subtle to read from above and only matters when the enemy brings rockets, so it needs strong feedback."
+    "score": 2,
+    "reason": "A support field is simple to play and gives a reason to escort its owner. But it works by itself, does nothing unless the enemy brings rockets, and a slower rate of fire is hard to notice from above."
   },
   "confidence": "high",
   "review": {

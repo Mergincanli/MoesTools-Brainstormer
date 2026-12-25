@@ -199,6 +199,21 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "game": "renegade",
+      "franchise": "Command & Conquer",
+      "unit": "GS-2 ion cannon beacon (and the Nod nuclear strike beacon)",
+      "note": "A soldier sets the beacon down; after a long countdown an ion cannon strike hits that spot. The defending team can stop it by getting to the beacon and disarming it, engineers being trained for that, so the planting team has to guard it. In multiplayer, a beacon on the enemy base's pedestal wins the match.",
+      "sources": [
+        {
+          "url": "https://cnc.fandom.com/wiki/GS-2_beacon",
+          "title": "GS-2 beacon, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-10-21"
+        }
+      ],
+      "confidence": "medium"
     }
   ],
   "player_translation": {
@@ -245,7 +260,7 @@
     ]
   },
   "team_play": {
-    "potential": "medium",
+    "potential": "low",
     "hooks": ["setup-finisher", "escort-dependency", "resupply"],
     "notes": "Grenades flush enemies for teammates' guns, and planted charges let one infantry player kill a vehicle if the team covers the approach. Charges run out, which gives resupply classes a job; on defence, engineers defuse and repair."
   },
@@ -260,7 +275,7 @@
   },
   "risks": {
     "balance": {
-      "level": "medium",
+      "level": "low",
       "notes": [
         "Grenade spam on chokepoints; limit it with cooldowns or a small stock.",
         "One-touch vehicle kills from cheap infantry make vehicles pointless; cap what one charge does to a vehicle.",
@@ -307,9 +322,39 @@
     {
       "id": "demolition-charge",
       "name": "Demolition charge",
-      "summary": "A charge that is slow to set and on a long fuse, but enough to bring down a structure; the enemy can see it and defuse it in time.",
+      "summary": "A big charge that is slow to set and runs on a long countdown everyone can see and hear. It brings down a structure and hurts everyone close to it. An enemy who reaches it in time can defuse it, so your team has to guard it.",
       "min_spice": 2,
-      "seen_in": "Generals Colonel Burton timed charge, Renegade timed C4"
+      "seen_in": "Generals Colonel Burton timed charge, Renegade timed C4; C&C Renegade ion cannon and nuclear strike beacons",
+      "overrides": {
+        "counters": [
+          {
+            "ref": "target:structure",
+            "why": "A building or a turret cannot walk away from the countdown."
+          },
+          {
+            "ref": "mobility-trait:deploy-anchor",
+            "why": "Units anchored in place can't step out of the blast before it goes off."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "role:engineer",
+            "why": "Engineers reach the charge and defuse it before the countdown ends."
+          },
+          {
+            "ref": "role:raider",
+            "why": "Flankers catch the planter while it is busy setting the charge."
+          },
+          {
+            "ref": "range:>=long",
+            "why": "Long-range fire can kill it before it gets close enough to use a charge."
+          },
+          {
+            "ref": "speed:>=fast",
+            "why": "Fast targets can get out of the blast before the charge goes off."
+          }
+        ]
+      }
     },
     {
       "id": "concussion-charge",
@@ -395,8 +440,8 @@
     "Do explosives hurt teammates?"
   ],
   "shooter_fit": {
-    "score": 5,
-    "reason": "Grenades and sticky charges are a staple of team shooters (Battlefield, Halo, PlanetSide 2) and read well from above with arcs, blinking charges and blast circles."
+    "score": 4,
+    "reason": "Battlefield, Halo and PlanetSide 2 show that arcs and fuses give honest aim, flush out cover and leave the victim time to react. It is very reliable, but usually a unit's second tool and not the reason to pick it."
   },
   "confidence": "high",
   "review": {
@@ -456,7 +501,6 @@
       "variants/1/seen_in",
       "variants/2/seen_in",
       "variants/3/seen_in",
-      "variants/4/seen_in",
       "variants/5/seen_in",
       "player_translation/changes_from_rts/0",
       "player_translation/changes_from_rts/1",
@@ -466,6 +510,6 @@
       "generator"
     ],
     "wrong_paths": ["shooter_analogues/0/sources/0/title"],
-    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (dcc4080). source_units is left out of checked_paths: the checker saw ra3.allied.tanya, and batch R3's sync-patterns later added iron-harvest.rusviet.olga-morozova; batch R4's added hw2.yapyap.methane-wagon, sc2.terran.reaper."
+    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (dcc4080). source_units is left out of checked_paths: the checker saw ra3.allied.tanya, and batch R3's sync-patterns later added iron-harvest.rusviet.olga-morozova; batch R4's added hw2.yapyap.methane-wagon, sc2.terran.reaper. The pattern cleanup of 25 December 2026 changed or moved parts of this entry after the check, so 1 checked path is left out here (in variants)."
   }
 }

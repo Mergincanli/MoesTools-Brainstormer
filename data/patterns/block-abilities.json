@@ -186,12 +186,12 @@
     ]
   },
   "team_play": {
-    "potential": "high",
+    "potential": "medium",
     "hooks": ["setup-finisher", "counter-pick", "rescue"],
     "notes": "The block is worth what the team does inside the window, so it pairs a blocker with damage dealers. Ability-heavy enemies must answer it with spacing, cleanses or someone who hunts the blocker."
   },
   "build_difficulty": {
-    "level": "low",
+    "level": "medium",
     "notes": [
       "A status flag that every ability checks before it fires, and that passives check while they run.",
       "Each ability needs a rule for what the block does to it while it is running: cut it, freeze it or leave it alone.",
@@ -208,7 +208,7 @@
       ]
     },
     "readability": {
-      "level": "low",
+      "level": "medium",
       "notes": [
         "A lock icon and greyed keys read easily; the risk is a pile of overlapping status icons in big fights."
       ]
@@ -290,7 +290,33 @@
       "min_spice": 3,
       "seen_in": "Dota 2 break",
       "overrides": {
-        "kinds": ["active"]
+        "kinds": ["active"],
+        "adds_strengths": [
+          {
+            "ref": "pattern:block-abilities",
+            "why": "Switches off what enemies do without a key, such as auras, self-repair and stealth, so the team can finish the target."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:block-abilities",
+            "why": "Leaves enemy weapons and ability keys alone, so a unit without passive abilities loses nothing."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "role:buffer",
+            "why": "A unit with a passive aura stops helping its team for a while."
+          },
+          {
+            "ref": "armour-model:self-repair",
+            "why": "A unit that repairs itself stops mending for a while, so its damage stays."
+          },
+          {
+            "ref": "sensor:stealth",
+            "why": "Stealth that works by itself switches off, and the unit stands in the open."
+          }
+        ]
       }
     }
   ],
@@ -316,15 +342,15 @@
     "counters": [
       {
         "ref": "category:mobility",
-        "why": "A unit that leans on an ability to get away can be left without it and stuck in the fight (which is how Dota 2 players use silence in a gank)."
+        "why": "A unit that gets away with an ability on a key finds that key locked and is stuck in the fight (which is how Dota 2 players use silence in a gank)."
       },
       {
         "ref": "category:defence",
-        "why": "A unit that leans on an ability to stay alive can be left without it for a while."
+        "why": "A unit that stays alive with an ability on a key can't use it for a while."
       },
       {
         "ref": "role:support",
-        "why": "For a while, healers and casters can lose the abilities that keep their team going (which is how Warcraft III players use silence on spellcasters)."
+        "why": "For a while, healers and casters can't use the keys that keep their team going (which is how Warcraft III players use silence on spellcasters)."
       }
     ],
     "countered_by": [
@@ -380,8 +406,8 @@
     "Tempest Rising's pages never say whether a silenced unit can still attack; this pattern reads the silence as ability-only, which the Sentinel's own entry also notes as uncertain."
   ],
   "shooter_fit": {
-    "score": 4,
-    "reason": "Hero shooters already use it: Overwatch's hack, Valorant's suppression and Apex Legends' old Silence all lock abilities while guns keep working, and a lock icon reads well from above. It frustrates if it lasts long, so it must stay short and well telegraphed."
+    "score": 3,
+    "reason": "Overwatch's hack and Valorant's suppression show that a short, clear ability lock works while guns keep firing. It is a timed button before a team push: it kills nothing by itself and does little against units with few abilities."
   },
   "confidence": "medium",
   "review": {

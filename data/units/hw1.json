@@ -751,7 +751,7 @@
           "kind": "toggle",
           "source": "innate",
           "summary": "His special attack turns him from a unit under orders into one the player steers by hand: the camera fixes on him, the player moves him and points him at one enemy after another, and he lunges at each. While it runs he moves twice as fast, hits about three times as hard and can reach aircraft, but he takes a quarter more damage. After use it has to recharge; it also costs a small sum to start and then drains the player's supplies for every second it runs, faster while he strikes, with an extra charge for each lunge. Three upgrades at the Temple change it: Defiant Rage gives him back some health for each kill, Spiteful Rage makes it cheaper to keep up, and Blinding Rage raises his damage again and, for as long as he rages, makes friendly military units in a wide circle around him, an allied player's UNSC troops included, do about a quarter more damage. In the data each upgrade also makes a raging Arbiter take more damage.",
-          "patterns": ["switch-weapon-mode", "overclock-self", "drain-team-funds"],
+          "patterns": ["switch-weapon-mode", "overclock-self"],
           "cooldown": "medium"
         },
         {
@@ -798,7 +798,7 @@
       ],
       "weaknesses": [
         {
-          "ref": "pattern:drain-team-funds",
+          "ref": "pattern:overclock-self",
           "why": "Rage eats the player's supplies every second, more with each blow and lunge, so it can only last as long as they do."
         },
         {
@@ -1101,7 +1101,7 @@
           "kind": "toggle",
           "source": "innate",
           "summary": "He raises a spinning ball of force that the player steers a good way out from him. It tears at whatever is near with bolts and flying wreckage, draws units up into itself, and it is his only way to hurt aircraft. The longer it runs and the more it holds, the more damage it stores; when the player cancels it, it blows up and hurls its catch outward. After use it has to recharge; it also costs a small sum to start and then drains the player's supplies every second, about twice as fast as an attacking Arbiter's Rage. Three upgrades at the Temple, Tsunami, Hurricane and Singularity, let it hold more units, reach wider and hit harder.",
-          "patterns": ["leave-hazard-zone", "pull-target", "drain-team-funds"],
+          "patterns": ["leave-hazard-zone", "pull-target", "steer-delayed-blast"],
           "cooldown": "medium"
         },
         {
@@ -1148,7 +1148,7 @@
       ],
       "weaknesses": [
         {
-          "ref": "pattern:drain-team-funds",
+          "ref": "pattern:steer-delayed-blast",
           "why": "Vortex burns the player's supplies very fast, so it can run only for short spells."
         },
         {
@@ -1342,12 +1342,6 @@
           "used": "assault, disabler, anti-infantry",
           "wanted": "anti-armour",
           "note": "The in-game text says his hammer destroys heavy vehicles, so anti-armour fits his job, but its requires needs armour-piercing, energy, electric or EMP damage or an infesting weapon, and a hammer's damage is melee."
-        },
-        {
-          "path": "abilities/0/patterns",
-          "used": "leave-hazard-zone, pull-target, drain-team-funds",
-          "wanted": "detonate-on-release",
-          "note": "Vortex stores damage while it runs and lets it all go in one blast when he ends it, so the enemy must scatter before the burst. No pattern covers a field whose end is its biggest hit."
         }
       ],
       "researched_by": "batch r4, agent b02",
@@ -1442,7 +1436,7 @@
           "kind": "toggle",
           "source": "innate",
           "cooldown": "medium",
-          "patterns": ["steer-orbital-beam", "drain-team-funds"],
+          "patterns": ["steer-orbital-beam"],
           "summary": "His leader power, on the special-attack button: a warship in orbit fires a burning beam down at the ground, and from then on the player steers the beam by hand to any spot within the Prophet's own sight. It burns every unit it passes over, fliers included, his own army and his allies too, but never the Prophet himself. The beam creeps, a little slower than a Marine walks, so it is deadly to what stands still and easy to walk away from. It costs a little to start and then drains the player's supplies for every second it runs: each second takes about an eighth of what buying him back costs. After use the button has to recharge. In the data the beam does half damage to buildings and shielded units. Three Temple upgrades (Regret's Sentence, Regret's Doom, Regret's Condemnation) make the beam wider and nearly half as strong again each. With all three bought, it also swells much wider once it has run for a few seconds. A Disruption Bomb cuts it off, and a Vampire's stasis stops him calling it once he flies."
         },
         {
@@ -1496,7 +1490,7 @@
       ],
       "weaknesses": [
         {
-          "ref": "pattern:drain-team-funds",
+          "ref": "pattern:steer-orbital-beam",
           "why": "Cleansing burns the player's supplies every second it runs; kept up for a short while it already eats as much as buying him back, so a long beam starves the army."
         },
         {
@@ -1786,7 +1780,6 @@
           "abilities/0/kind",
           "abilities/0/source",
           "abilities/0/cooldown",
-          "abilities/0/patterns",
           "abilities/0/summary",
           "abilities/1/kind",
           "abilities/1/source",
@@ -1798,7 +1791,6 @@
           "modes/0/summary",
           "on_death/outcomes",
           "strengths",
-          "weaknesses",
           "countered_by",
           "counters",
           "combos",
@@ -1814,7 +1806,7 @@
           "atypical"
         ],
         "wrong_paths": ["abilities/1/summary"],
-        "notes": "Sampled by the batch r4 checker (seed r4-2026-12-24) and re-checked field by field against its sources; research/r4/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (b5d68e8)."
+        "notes": "Sampled by the batch r4 checker (seed r4-2026-12-24) and re-checked field by field against its sources; research/r4/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (b5d68e8). The pattern cleanup of 25 December 2026 changed or moved parts of this entry after the check, so 2 checked paths are left out here (in abilities, weaknesses)."
       },
       "researched_by": "batch r4, agent b03",
       "fit_notes": [

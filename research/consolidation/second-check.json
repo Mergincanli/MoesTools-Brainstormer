@@ -1,0 +1,852 @@
+{
+  "note": "A second reader checked each of the 40 changes on the finished files, next to the files as they were. None was judged wrong. done: what happened with each finding; the fix may be worded a little differently in the file.",
+  "checks": [
+    {
+      "id": "F01",
+      "decision": "agree",
+      "why": "The only real source burns the load it carries, which is exactly the surviving twist, and a unit that gathers nothing still has the barrier on a key in raise-shield.",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/gather-resources.json",
+          "where": "variants[spend-the-haul].overrides",
+          "problem": "The dropped twist had its own strength and weakness about the barrier; the staying one prints only the general money lines, so the card's matchups never mention the barrier or the speed.",
+          "fix": "Add to overrides: \"adds_strengths\": [{\"ref\":\"role:logistics\",\"why\":\"Earns money for the whole team, and can burn part of its load to get through a raid on the way home.\"}], \"adds_weaknesses\": [{\"ref\":\"role:logistics\",\"why\":\"Every second of barrier or speed burns money that it was bringing home, and the barrier only softens hits.\"}]",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "decision": "agree",
+      "why": "The interaction and the answer are the same (set one enemy up, then a hit cashes it in; break contact or hunt whoever sets you up), the old pattern called itself a variant of this one, and the real differences survive in the overrides. For someone who rolls cards it is better only once the shared lines are repaired: they were rewritten around \"a full meter\", and that made them wrong for six of the 16 versions, three of which read right before.",
+      "findings": [
+        {
+          "severity": "high",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "player_translation.as_target[0]",
+          "problem": "Printed on every card of this idea: it names a filling meter and a finishing blow, but overload-shot and stand-still-hex have no meter, and on ignite-burst \"get back to your team\" is harmful because the burst hurts everyone near the victim. \"Frost or sparks\" is also a guess on a card about one unit.",
+          "fix": "Frost, sparks or another mark on your unit means that you are being set up: break contact and get into cover before it pays off for them.",
+          "done": "fixed"
+        },
+        {
+          "severity": "high",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "player_translation.as_user[1]",
+          "problem": "This is the line that prints (line 0 names a real unit). \"You play one half of a combo\" is false for charge-and-cash-in, which does both halves, and for ignite-burst, which needs no finisher; \"a full meter\" is false for overload-shot, stand-still-hex, shatter-threshold and brittle-chill (the old wording, \"cold catches a target\", was true for the cold ones).",
+          "fix": "It takes two steps: first an enemy is set up, then a hit cashes it in. Time the second step with your team so that no set-up is wasted.",
+          "done": "fixed"
+        },
+        {
+          "severity": "high",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "counterplay[0]",
+          "problem": "First counterplay line on every card, but ignite-burst has no finishing hit (standing by the victim to cover them gets you caught in the burst), and overload-shot, stand-still-hex and shatter-threshold have no meter that gets full. The best answer of the old pattern, break contact early, is no longer in the list.",
+          "fix": "Put this line first: \"Break contact early: in cover or out of reach, nothing more builds up on you.\" Keep the old line further down (third or later) as: \"Watch for the finishing hit: once a teammate is set up, cover them before the big blow lands.\"",
+          "done": "fixed"
+        },
+        {
+          "severity": "medium",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "counterplay[1]",
+          "problem": "\"Fills the meter\" and \"the finisher's heavy hit is an ordinary one\" do not fit the versions without a meter (overload-shot, stand-still-hex) or without a finisher (ignite-burst).",
+          "fix": "Stop whoever sets your team up: without the set-up, the big hit never comes.",
+          "done": "fixed"
+        },
+        {
+          "severity": "medium",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "player_translation.teammates[0]",
+          "problem": "Printed as the team-play line; for ignite-burst no heavy hit is needed, for curse-rallies-attackers it is many quick hits that pay, and several versions have no meter.",
+          "fix": "Call out who is set up and hit that target together: a set-up that nobody follows up soon wears off.",
+          "done": "fixed"
+        },
+        {
+          "severity": "medium",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "player_translation.teammates[1]",
+          "problem": "Same fault: \"fills the meter\" and \"as soon as it is full\" are false for overload-shot, stand-still-hex and shatter-threshold.",
+          "fix": "Cover whoever sets the enemy up, and be ready to strike before it wears off.",
+          "done": "fixed"
+        },
+        {
+          "severity": "medium",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "player_translation.feedback[0]",
+          "problem": "Printed as what others see: \"as its meter fills\" is false for the versions without a meter, and a card about one unit says \"frost or sparks\" without knowing which.",
+          "fix": "The set-up shows on the target, such as frost that spreads or sparks that grow, and the moment it pays off comes with a loud crack.",
+          "done": "fixed"
+        },
+        {
+          "severity": "medium",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "name",
+          "problem": "The name is printed beside the key. \"Build up and break\" is vaguer than \"Freeze and shatter\", and it is wrong for overload-shot (its own text says \"with no build-up\"), stand-still-hex and the two finishers (shatter-strike, outright-execution), which build nothing up.",
+          "fix": "Set up the big hit (change it in data/pattern-registry.json as well)",
+          "done": "fixed"
+        },
+        {
+          "severity": "medium",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "variants[overload-shot].summary",
+          "problem": "\"Overloads a vehicle\" is explained only in shared-charge, so a player who rolls this card never learns what the shot does.",
+          "fix": "A single heavy shot overloads a vehicle at once, with no build-up. For a few seconds it burns, crawls and can't use its abilities, and any finisher on the team can hit it for heavy bonus damage.",
+          "done": "fixed"
+        },
+        {
+          "severity": "medium",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "variants[outright-execution].summary",
+          "problem": "It speaks of \"a finisher hit\" and \"an overloaded vehicle\" without saying whose hit it is or that a teammate has to overload the vehicle first.",
+          "fix": "Its finisher hit destroys a vehicle outright, whatever its health or armour, once a teammate's weapon has overloaded it.",
+          "done": "fixed"
+        },
+        {
+          "severity": "medium",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "variants[stagger-window].summary",
+          "problem": "It never says that only vehicles can be staggered, while its countered-by line says that soldiers are immune; and \"any weapon\" describes the game, not this unit.",
+          "fix": "Hits from it and its team fill a stagger gauge on an enemy vehicle. A full gauge leaves the vehicle helpless for a moment, and every hit on it does bonus damage, so the team saves its heavy shots for that window.",
+          "done": "fixed"
+        },
+        {
+          "severity": "medium",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "variants[charge-field].overrides.adds_weaknesses[0].why",
+          "problem": "\"It has to drive in\" is wrong for the soldiers and aircraft that may also roll this version.",
+          "fix": "It has to get in among the vehicles it wants to charge, and soldiers and buildings feel nothing.",
+          "done": "fixed"
+        },
+        {
+          "severity": "medium",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "variants[ignite-burst].overrides.counters",
+          "problem": "Both reasons are copied from the finisher versions (\"set up to be punished\", \"set up for the kill\"), but this meter ends in a burst by itself and sets nothing up.",
+          "fix": "class:vehicle: \"Vehicles that keep close together suffer most, because the burst of one hurts the others.\" armour-class:>=heavy: \"The meter fills on heavy armour as well as light, so even the biggest tanks burst.\"",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "variants[stagger-window], [curse-rallies-attackers], [outright-execution] .overrides counters and countered_by",
+          "problem": "The copied reasons talk of a \"charge\", a word that these three cards never use.",
+          "fix": "countered_by class:infantry: stagger-window \"Soldiers can't be staggered at all, so an infantry-heavy enemy leaves it with only its base damage.\"; curse-rallies-attackers \"Soldiers can't be cursed at all, so an infantry-heavy enemy leaves it with only its base damage.\"; outright-execution \"Soldiers can't be overloaded at all, so an infantry-heavy enemy leaves it with only its base damage.\" counters armour-class:>=heavy: stagger-window \"The gauge fills on heavy armour as well as light, so big tanks can be set up for the kill.\"; curse-rallies-attackers \"The curse takes hold through heavy armour as well as light, so the whole team can pile onto a big tank.\"; outright-execution \"No amount of armour saves an overloaded vehicle from its finisher hit.\"",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "variants[shared-charge].overrides.kinds",
+          "problem": "The text now says that its normal shots do the charging, so on a card where the ability is active the key has nothing to do.",
+          "fix": "Set \"kinds\": [\"passive\"]",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "player_translation.summary",
+          "problem": "The pattern page still describes only the cold beam, although half of the versions are now charge weapons.",
+          "fix": "One player sets an enemy up and the next big hit cashes it in. A cold beam fills a frost meter until the target freezes; a charging gun loads an enemy vehicle until it overloads. The victim sees it coming and can break contact, gets free after a short moment, and can't be set up again straight away.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "source_terms",
+          "problem": "The source terms of the versions that moved in were left in the merged file, so the live pattern no longer lists them.",
+          "fix": "Add \"Tempest Charge\", \"Tempest Overflow\", \"Voltaic Reaction\", \"Curse of Avernus\", \"Scorch\", \"Ignition\", \"ACS overload\", \"Stagger\", \"Blastblight\" (and \"Heat\" to disable-machine).",
+          "done": "fixed"
+        },
+        {
+          "severity": "medium",
+          "file": "data/patterns/disable-machine.json",
+          "where": "player_translation.as_target[0]",
+          "problem": "Printed on the heat trap's card (heat-to-shutdown moved here): nothing is off while it heats up, so there is no banner that says what is off and no timer ring.",
+          "fix": "Your machine visibly sparks or smokes, and a banner says what is wrong, with a marker pointing at the source.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/disable-machine.json",
+          "where": "player_translation.as_user[0]",
+          "problem": "\"Time your disable\" does not fit the heat trap: the victim's own firing decides when it shuts down.",
+          "fix": "Be in place with your team for the moment the enemy machine stops: that is when you can catch it or kill it.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "decision": "agree",
+      "why": "join-ally-crew is an officer who gives up the gun to lift a vehicle's rank; this one rides along and keeps its own abilities, so the riders' lines fit it better. That it can't be shot is handled in its own countered-by list.",
+      "findings": [
+        {
+          "severity": "medium",
+          "file": "data/patterns/ride-on-ally.json",
+          "where": "player_translation.teammates[1]",
+          "problem": "Printed on its card: \"stay out of blasts and don't take them into fire they can't survive\" is false for a passenger that nothing can target while it rides.",
+          "fix": "Drive for two while someone hangs on you: if you go down, the ride is over for both of you.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/join-ally-crew.json",
+          "where": "source_terms",
+          "problem": "\"You and Me!\" is the source term of the moved rider and was left behind.",
+          "fix": "Move \"You and Me!\" to source_terms of ride-on-ally.json.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "decision": "agree",
+      "why": "Climbing on outside, being carried and falling with the host is the riders' button; the guard against boarders and the power cell are its own job, so it earns its place as a version.",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/ride-on-ally.json",
+          "where": "variants[outside-rider].summary",
+          "problem": "It promises \"its shield covers you\", but the card can't know that the teammate's unit has a shield.",
+          "fix": "Climb onto the outside of a teammate's big unit: if it has a shield, that covers you too, no enemy can climb on while you are there, and you can plug in a power cell that you carry to recharge it.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/join-ally-crew.json",
+          "where": "source_terms",
+          "problem": "\"friendly rodeo\" is the source term of the moved rider and was left behind.",
+          "fix": "Move \"friendly rodeo\" to source_terms of ride-on-ally.json.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "decision": "agree",
+      "why": "To the player on the other side the rocket does not arrive and guns do the job, which is this pattern and not a slower rate of fire. Its own matchup lines correctly say that a volley fails as well.",
+      "findings": [
+        {
+          "severity": "medium",
+          "file": "data/patterns/intercept-for-allies.json",
+          "where": "counterplay[0]",
+          "problem": "First counterplay line on its card, and false for it: a cheap shot does not use the field up, it never goes dark from catching shots. In its old home the first line (bring guns or cannons) was true.",
+          "fix": "Don't send your one big shot first: test the cover with a cheap one, and keep the big one for the moment the cover is down or busy.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/intercept-for-allies.json",
+          "where": "player_translation.feedback[0]",
+          "problem": "\"When the cover can't catch any more\" does not fit a field that has no limit and only goes off while the unit uses its other tool.",
+          "fix": "A thin ring on the ground shows the reach to both teams, and it turns grey while the cover is down.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/dampen-missile-fire.json",
+          "where": "other_examples[2].note",
+          "problem": "The last sentence is a note about our own clean-up (\"is now a variant of\"), not about the unit.",
+          "fix": "Replace the last sentence with: \"That missiles miss outright is the deflect-missiles variant of intercept-for-allies.\"",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "decision": "agree",
+      "why": "It is the same beam from the same source, steered the same way and answered the same way. Only the raid on the income is lost, and that answer lives on in four other versions.",
+      "findings": []
+    },
+    {
+      "id": "F07",
+      "decision": "agree",
+      "why": "The overload needed a unit that takes captives and could never stand alone, and the field alone could never be rolled; together they are one clear idea with its own answer (flood it with cheap units).",
+      "findings": [
+        {
+          "severity": "medium",
+          "file": "data/patterns/mind-control.json",
+          "where": "player_translation.teammates[0]",
+          "problem": "Printed as the team-play line: \"pull or stun enemies so it can take them\" is bad advice for the field, which burns up when it takes too many. The old card said the opposite (keep swarms off it).",
+          "fix": "Escort the controller: pull or stun the enemy that it wants, and keep the rest of the crowd off it.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/mind-control.json",
+          "where": "source_terms",
+          "problem": "The source's name for the overload was left in the merged file.",
+          "fix": "Add \"Brainwave overload\".",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "decision": "agree",
+      "why": "Vanish on a key, strike, be found by detectors: the same button and the same answers as cloak. That moving costs far more than waiting, with no timer, is a real change in how you play, so it is right to keep it as a version.",
+      "findings": [
+        {
+          "severity": "medium",
+          "file": "data/patterns/cloak.json",
+          "where": "other_examples",
+          "problem": "The three sourced examples behind this version stayed in the merged drain-team-funds file. cloak has no source for it, and the coverage report now counts Total Annihilation, Beyond All Reason and Supreme Commander as games that show overclock-self (12 known franchises, 4 of them wrong) and leaves them out of cloak (9 instead of 12).",
+          "fix": "Move other_examples[0], [1] and [2] of drain-team-funds.json to other_examples of cloak.json, add \"Personal Cloaking Generator\" to its source_terms, then run the coverage report again.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "decision": "agree",
+      "why": "Send it out, steer it, choose the moment it bursts; the enemy leaves the circle or goes for the one who steers. The growing bill is a real extra choice inside that idea.",
+      "findings": [
+        {
+          "severity": "high",
+          "file": "data/patterns/steer-delayed-blast.json",
+          "where": "counterplay[0]",
+          "problem": "First counterplay line on its card: \"the burst is small, so a few quick steps can save you\". The same card calls it \"one huge blast\" that grows with every second, so the advice gets a player killed.",
+          "fix": "Keep out of its circle, or well away from the charge itself: the circle shows how far the burst reaches, so be outside it before it goes off.",
+          "done": "fixed"
+        },
+        {
+          "severity": "high",
+          "file": "data/patterns/steer-delayed-blast.json",
+          "where": "counterplay[1]",
+          "problem": "Second counterplay line on its card: \"a small burst\" is false here for the same reason.",
+          "fix": "Scatter: one burst can't catch people who run different ways.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "decision": "agree",
+      "why": "You stay with the team, everybody near you gets faster and the enemy goes for you: every printed line of rally-allies is true for it, and the bill is in its own text and in what beats it.",
+      "findings": [
+        {
+          "severity": "medium",
+          "file": "data/patterns/rally-allies.json",
+          "where": "other_examples",
+          "problem": "The sourced Dungeon Keeper example behind this version stayed in the merged drain-team-funds file, so rally-allies has no source for it and the coverage report counts Dungeon Keeper for overclock-self.",
+          "fix": "Move other_examples[3] of drain-team-funds.json to other_examples of rally-allies.json, and add \"Must Obey\" to its source_terms.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "decision": "agree",
+      "why": "Better and not only tidier: the old name told a player the price and not what the key does, and each version now stands beside the ones that are played the same way, with lines that explain it. The bill is not lost, because each of the four versions that stay names it in its text, its weakness and in what beats it (raiders).",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/overclock-self.json",
+          "where": "generator.slot",
+          "problem": "A real loss that the owner should know about: overclock-self is only ever an extra ability, so the paid rampage (what its source hero is all about) can never again be the main ability of a card. A version can't override the slot without a schema change.",
+          "fix": "No text fix. List it with the other choices for Mustafa: accept it, or allow a slot override for a version later.",
+          "done": "told to Mustafa: no change"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/overclock-self.json",
+          "where": "summary",
+          "problem": "The list of what a boost costs does not know the new version's price, the team's money.",
+          "fix": "In the third sentence, after \"damage for every second it runs,\" add \"the team's money for every second,\"",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/earn-while-active.json",
+          "where": "related[3]",
+          "problem": "The link was changed by id only: earning money combined with a power that costs money, but it does not combine with overclocking in general.",
+          "fix": "Remove {\"id\":\"overclock-self\",\"kind\":\"combos-with\"}.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/overclock-self.json",
+          "where": "source_terms",
+          "problem": "The leader powers' names were left in the merged file.",
+          "fix": "Add \"Rage\" here and \"Vortex\" to steer-delayed-blast.json.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "decision": "agree",
+      "why": "Both only add damage and never stop the target, and a weapon that marks what it hits is still there as a weapon trait and in mark-target.",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "variants[brittle-chill].seen_in",
+          "problem": "Tempest Affinity is neither cold nor set off by one heavy hit: it adds damage to every hit for as long as the charge lasts, so it is a false example of a chill that a heavy hit detonates.",
+          "fix": "brittle-chill: \"Overwatch 2 Mei's Deep Chill passive (June to October 2023), World of Warcraft's reworked Shatter\". Name it in shared-charge instead: \"Tempest Rising Tempest Charge, Tempest Affinity, Tempest Overflow and Voltaic Reaction\"",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "L12",
+      "decision": "agree",
+      "why": "Both tie one buffer to one squad, walk with it and are answered by killing or separating the buffer; no vehicle and no crew is involved, and rally-allies has its own entry for the same source.",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/join-ally-crew.json",
+          "where": "source_terms",
+          "problem": "\"attach\" is the source word of the dropped squad version (and of the moved rider); nothing left in this pattern uses it.",
+          "fix": "Remove \"attach\".",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "L01",
+      "decision": "agree",
+      "why": "Both are placed by hand, run a long visible countdown and are answered by reaching and defusing them; the bigger blast is size. The beacon example and its source were copied over and the beacon line left bombard-area.",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/throw-explosive.json",
+          "where": "variants/4/summary",
+          "problem": "'It brings down a structure and hurts everyone close to it, so your team has to guard it' gives the blast as the reason for guarding, when the reason is that it can be defused.",
+          "fix": "A big charge that is slow to set and runs on a long countdown everyone can see and hear. It brings down a structure and hurts everyone close to it. An enemy who reaches it in time can defuse it, so your team has to guard it.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "decision": "agree",
+      "why": "Same source (M.A.D. Tank), same key, countdown and answers; only the damage sum differed, and climbing out survives in eject-and-blow.",
+      "findings": [
+        {
+          "severity": "medium",
+          "file": "data/patterns/self-destruct.json",
+          "where": "variants/0/overrides/adds_weaknesses",
+          "problem": "The card promises a big share and 'heavy damage' but no longer says anywhere that a healthy target survives the blast (the dropped variant said it needs teammates to finish), which changes how you must use it.",
+          "fix": "Add to the variant's overrides: \"adds_weaknesses\":[{\"ref\":\"pattern:self-destruct\",\"why\":\"The blast uses up the unit, so it must reach its target alive and gets one try per life.\"},{\"ref\":\"pattern:self-destruct\",\"why\":\"It takes only a share of health, so healthy targets survive unless teammates finish them.\"}]",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "decision": "agree",
+      "why": "Lay a field, leave it quickly: that is the hazard-zone interaction, and the reversed armour matchup justifies keeping it as its own variant. The variant's overrides are right, but the new home's prose still sends heavy armour into it.",
+      "findings": [
+        {
+          "severity": "medium",
+          "file": "data/patterns/leave-hazard-zone.json",
+          "where": "counterplay/3",
+          "problem": "'Send what the zone barely hurts: ... heavy armour that wears down only slowly' is false for the draining zone, where the biggest hull bleeds fastest (not printed by the current card builder, which takes lines 0 and 1).",
+          "fix": "Send what the zone barely hurts: aircraft above it, machines immune to its damage type, or heavy armour that wears down only slowly (but never into a draining field, which bleeds big hulls fastest).",
+          "done": "fixed"
+        },
+        {
+          "severity": "medium",
+          "file": "data/patterns/leave-hazard-zone.json",
+          "where": "player_translation/as_target/2",
+          "problem": "It tells the victim to send heavy armour as 'something the zone barely touches', which is the opposite of true against the draining zone.",
+          "fix": "Look for the caster: a planted one cannot move, so out-range it, flank it, or send something the zone barely touches (aircraft, immune machines, or heavy armour unless the field drains a share of health).",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/leave-hazard-zone.json",
+          "where": "player_translation/teammates/3",
+          "problem": "'armour or machines the zone barely hurts' is false for the draining zone.",
+          "fix": "The enemy team answers with counter-picks: units the zone barely hurts, long-range fire on a planted caster, or a scout that spots the caster before the field goes up.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/leave-hazard-zone.json",
+          "where": "variants/7/summary",
+          "problem": "'a small share of the health its victims have left' no longer says that only enemies are drained (the old text said 'each enemy inside').",
+          "fix": "Lays a field on a spot within reach that takes, every second, a small share of the health each enemy inside has left. The biggest machines bleed fastest and cannot just roll through, but the field never kills on its own.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "decision": "agree",
+      "why": "The two are the same disguised suicide run from the same source unit; the walk into the enemy group is now in the staying text, and no line or link is left pointing at the dropped variant.",
+      "findings": []
+    },
+    {
+      "id": "L08",
+      "decision": "agree",
+      "why": "Hide it, leave, the first enemy is held, find or shoot it: one button and one answer. The lost shoot-it-yourself burst is a minor half idea, and the brittle follow-up is carried over.",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/lay-mines.json",
+          "where": "variants/2/summary",
+          "problem": "'(only from T2 up)' is a rule note printed on a unit's card, and it says nothing there because the whole snare trap is already gated to T2 in hard_control (lay-mines snare-trap, min_tier t2).",
+          "fix": "Replace 'It can freeze its victim instead (only from T2 up), and then' with 'It can freeze its victim instead, and then'; the T2 gate stays in data/generator/rules.json.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "L11",
+      "decision": "agree",
+      "why": "A planted mine you walk away from belongs with the mines, and shaking it off is a real difference worth its own variant. Moving it dropped it from the hard-control list, so its escape no longer reaches the card.",
+      "findings": [
+        {
+          "severity": "high",
+          "file": "data/generator/rules.json",
+          "where": "hard_control/entries",
+          "problem": "The clinging mine is an attach effect (it was listed as a latch under infest-vehicle), but no lay-mines latch entry exists, so the new as_target line is never printed and a card with it as an extra ability states no way to shake it off anywhere.",
+          "fix": "Add {\"pattern\":\"lay-mines\",\"class\":\"latch\",\"variants\":[\"mine-latch\"],\"escape\":4}; set the counts to 59 listed (48 stun, 11 latch) in scripts/check-generator-data.mjs (lines 15, 250, 251) and in docs/generator-rules.md section 6 (add the row 'lay-mines: mine-latch, latch, /4' and fix the Result sentence); then rebuild the cards and manifest.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/lay-mines.json",
+          "where": "variants/7/overrides/counters/0/why",
+          "problem": "'slow and visible until somebody helps it' contradicts the summary, where the crew can shake the mine off by itself.",
+          "fix": "A vehicle that picks one up is slowed and shown to your team until its crew gets the mine off.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "L16",
+      "decision": "agree",
+      "why": "Put down a fragile supply device, the team gathers, the enemy shoots it or the crowd: the same button and answer, and the staying text now covers ammo.",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/resupply-allies.json",
+          "where": "build_difficulty/notes/4",
+          "problem": "The note still says resupply-allies variants add 'a built station', which was dropped.",
+          "fix": "Variants add a deployable vehicle mode or a pad that aircraft dock on.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "L20",
+      "decision": "agree",
+      "why": "Drive a bomb from a safe place, set it off, keep your own unit: word for word the same play, with the Goliath already on the staying variant. No text or link still needs the dropped copy.",
+      "findings": []
+    },
+    {
+      "id": "L23",
+      "decision": "agree",
+      "why": "Digging in and waiting is burrowing, and firing from below then reloading keeps it distinct. The burrow home's printed lines are written for something that moves below and comes up, which this never does to attack.",
+      "findings": [
+        {
+          "severity": "medium",
+          "file": "data/patterns/burrow.json",
+          "where": "player_translation/as_target/0",
+          "problem": "This line is printed on the card and warns of a ripple trail and of cracking ground before it comes up, neither of which happens with a dug-in mine that fires from below.",
+          "fix": "A buried enemy is hidden without a detector: watch for a ripple or dust trail when it moves and cracking ground before it comes up, and hit at once anything that shows itself after a shot from below.",
+          "done": "fixed"
+        },
+        {
+          "severity": "medium",
+          "file": "data/patterns/burrow.json",
+          "where": "player_translation/teammates/0",
+          "problem": "The team-play hook text says it 'erupts as they push', but be-the-mine never comes up to attack.",
+          "fix": "A burrower waits at a choke while teammates lure enemies over it, then strikes as they push: a built-in ambush.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/burrow.json",
+          "where": "player_translation/teammates/1",
+          "problem": "'follow up the moment it comes up' does not fit a mine that stays down and fires.",
+          "fix": "Its own team sees its outline below and its planned exit ping, so they can follow up the moment it strikes.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/burrow.json",
+          "where": "player_translation/feedback/0",
+          "problem": "The printed tell is only about a burrower that moves, which a dug-in mine cannot do.",
+          "fix": "A ripple or dust trail on the ground where a burrower moves, seen by everyone and stronger at speed; one that lies still gives no sign until it shoots or comes up.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "N01",
+      "decision": "agree",
+      "why": "A squad passive that ends as bodies fall, answered by shooting bodies; the threshold and the stat it raises are tunable, and the example, source and source term moved along.",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/bond-with-partner.json",
+          "where": "other_examples/3/note",
+          "problem": "'Here the pack is the unit's own regiment' is band-together wording left over in the moved note.",
+          "fix": "Replace 'Here the pack is the unit's own regiment, so casualties that halve it switch the bonus off.' with 'Here it counts only the unit's own regiment, so casualties that halve it switch the bonus off.'",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "decision": "agree",
+      "why": "Giving one teammate their ammo and abilities back is resupplying, and the answer is still to get the giver or the receiver. The new home's printed counterplay and the old bond wording need touching.",
+      "findings": [
+        {
+          "severity": "medium",
+          "file": "data/patterns/resupply-allies.json",
+          "where": "counterplay/1",
+          "problem": "'Splash the queue: its teammates crowd together when they come for supplies.' is printed on the hand-over card, which has no queue and helps one teammate once.",
+          "fix": "Splash the queue: where teammates crowd around a crate or a truck for supplies, one blast catches several.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/resupply-allies.json",
+          "where": "variants/6/summary",
+          "problem": "'both of you have to wait a long time for the next one' is left over from the shared gift of the bond and is unclear on a card about one unit.",
+          "fix": "Give one teammate close by a fresh start: their gun is full and their abilities are ready again at once. After that you have to wait a long time before you can do it again. (If the receiver is meant to be locked out too, say so: 'and neither of you can use another for a long time'.) Match variants/6/overrides/adds_weaknesses/0/why: It helps one teammate once, and then you wait a long time for the next gift.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/resupply-allies.json",
+          "where": "other_examples",
+          "problem": "The variant's seen_in names XCOM 2 (Teamwork) but the example and its sources stayed only in bond-with-partner, unlike the other moves.",
+          "fix": "Copy bond-with-partner other_examples[0] with its sources into resupply-allies other_examples.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "decision": "agree",
+      "why": "The same walking money maker twice; the staying text covers the dropped one and the no-key line, example, source term and open question were cleared.",
+      "findings": []
+    },
+    {
+      "id": "N04",
+      "decision": "agree",
+      "why": "Riders thrown out over a spot is unloading, and no passenger changes the weapon; keeping it ground-only separates it from the hot drop. Example and source term moved.",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/carry-passengers.json",
+          "where": "variants/8/overrides/countered_by/2/why",
+          "problem": "'catches several of them at once' contradicts the summary, which says they come down spread out.",
+          "fix": "A blast where the riders come down can catch more than one before they move.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/carry-passengers.json",
+          "where": "player_translation/as_target/0",
+          "problem": "The printed line 'it is bringing teammates there' misleads for this variant, which stops short and fires the riders further on.",
+          "fix": "Watch where it is heading: it is bringing teammates that way, so you know what is coming.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "N05",
+      "decision": "agree",
+      "why": "One rare key takes the whole enemy team's map and is answered by eyes and scouts; the wipe is now said in the staying text, and nothing in shroud-area still talks of it.",
+      "findings": []
+    },
+    {
+      "id": "N10",
+      "decision": "agree",
+      "why": "Lay a patch, get caught slowed, walk out or wait: the slow field already is that, and ground that stays versus one throw is a clean line. The lost lock-in is the only difference and is stated.",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/leave-hazard-zone.json",
+          "where": "variants/2/summary",
+          "problem": "'slows all that enemies do inside it' overclaims (reloading and abilities are not slowed by anything the text lists).",
+          "fix": "Lays a zone that hurts no one but slows enemies inside it: they walk and shoot slower, and even their dashes and jumps fall short. So the team can catch or out-shoot them.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "N14",
+      "decision": "agree",
+      "why": "A short window in which shooting it is useless is played and answered like invulnerability; overrides, example, source term and balance note moved, and the printed shared lines hold.",
+      "findings": []
+    },
+    {
+      "id": "L04",
+      "decision": "agree",
+      "why": "Both variants are the same deploy key on the Slave Miner with the same answers, and other entries cover the forward base and the factory. No unit or data link still names become-structure.",
+      "findings": []
+    },
+    {
+      "id": "L06",
+      "decision": "agree",
+      "why": "Same link, same firepower theft and same way out by range; the self-firing gun is still offered by other tether variants. The takeover text is wrong on the card, though.",
+      "findings": [
+        {
+          "severity": "high",
+          "file": "data/patterns/drain-health.json",
+          "where": "variants[5].summary",
+          "problem": "Rolled cards print 'only distance or a death breaks it' next to the pattern's counterplay line 'Keep your distance or put cover between you'; the variant can also roll as a channel, which ends on release or interruption.",
+          "fix": "The link takes firepower instead of health: the longer it holds, the softer the enemy hits and the harder you do, and you keep the gain for a while. Your team sees who is on the link.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "decision": "agree",
+      "why": "Both let riders out over a spot without landing and are answered by shooting the carrier and splashing the arrivals. Taking an empty building survives in storm-a-garrison, which the Combat Chinook's drop-in-from-above link still reaches.",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/carry-passengers.json",
+          "where": "variants[2].summary",
+          "problem": "The card pitch is cut to '...over a spot or a roof with a slowed' (the old text was cut the same way).",
+          "fix": "On Q, every rider is let out over a spot or a roof and floats down safely. They land spread out and briefly exposed, and the carrier never has to touch down.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/drop-in-from-above.json",
+          "where": "player_translation.controls[3]; team_play.notes",
+          "problem": "Both still describe the dropped rope drop: ropes 'over a spot or a building' and a squad delivered 'onto a roof or a flank', while the only rope variant left goes onto buildings.",
+          "fix": "In controls[3] change 'over a spot or a building' to 'over a building'; in team_play.notes change 'onto a roof or a flank' to 'onto a roof'.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "schemas/generator.schema.json",
+          "where": "the passengers description (line 622)",
+          "problem": "It still names rope-drop as a variant that needs passenger seats.",
+          "fix": "Delete 'rope-drop, ' from the description; this is in schemas/, so it needs Mustafa's approval in the commit message.",
+          "done": "waits for Mustafa: the file is a schema"
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "decision": "agree",
+      "why": "One key, one heavy shot paid with energy, dodged or drained the same way; how much of the bar it takes is only the price. The new overrides print correctly on rolled cards and the Tribes 2 reference moved with the idea.",
+      "findings": []
+    },
+    {
+      "id": "L13",
+      "decision": "agree",
+      "why": "Both pay out from wrecks and are denied by destroying or taking them first; channel or touch is only the delivery. No unit link needed to move.",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/leech-weapon-on-kill.json",
+          "where": "generator.counters[0].why",
+          "problem": "'stronger or richer' is left over from loot-currency; only the upgrade ladder's top still pays cash, yet every variant without its own counters prints this.",
+          "fix": "Every vehicle it helps kill can make it stronger.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/gather-resources.json",
+          "where": "variants[4].summary",
+          "problem": "The card pitch is cut to '...hold the tool on a wreck, or on rocks and trees where the map has them', so it never says that this earns money.",
+          "fix": "Hold the tool on a wreck, or on rocks and trees where the map has them, and it breaks down into money for the team. Any wreck will do, whoever made the kill, so every fight leaves salvage, and players can deny it by destroying wrecks first.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "L14",
+      "decision": "agree",
+      "why": "Buying the bunker is the same one-time pick as exclusive-bay, and riders firing out is still offered by fire-ports. The Overlord keeps both links.",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/upgrade-in-field.json",
+          "where": "variants[0]",
+          "problem": "The variant is open to infantry and drones, so rolled cards give a small soldier 'a bunker whose riders fire out of it' (the old words 'passenger bunker' had the same fault).",
+          "fix": "Add \"overrides\": {\"classes\": [\"vehicle\", \"walker\", \"hover\", \"aircraft\"]} to the variant, then check the counts the tests fix.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "L15",
+      "decision": "agree",
+      "why": "Nothing is pressed in either and both leave a dead hull as cover after throwing everyone out hurt; the only loss is that it starts at T2 instead of T1. The Battle Bus links fortify-on-death already.",
+      "findings": []
+    },
+    {
+      "id": "L17",
+      "decision": "agree",
+      "why": "Both are a short untouchable dash answered by baiting it and striking during the recharge, and the heal-back that made rewind-dash different is carried over.",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/dash.json",
+          "where": "variants[9].summary",
+          "problem": "'the damage it took in the last moment before it heals back' reads as 'before it heals back' and leaves the sentence looking unfinished, on the pitch too.",
+          "fix": "Nothing can hurt the unit during the dash, so it slips through a volley, and it also heals back the damage it took just before. The dash is short and its recharge long.",
+          "done": "fixed"
+        },
+        {
+          "severity": "low",
+          "file": "data/patterns/rewind-self.json",
+          "where": "other_examples[2].note",
+          "problem": "The Faceless Void Time Walk example still stands in rewind-self unmarked, although the health-only dash now belongs to dash.",
+          "fix": "Start the note with 'For contrast (belongs to dash, untouchable-dash): ' and keep the rest.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "L18",
+      "decision": "agree",
+      "why": "Using up your own helper for energy is what feed-on-minion already does, with the same answer of killing the helpers first; quick-bite keeps the instant refill.",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/sacrifice-for-allies.json",
+          "where": "source_terms[8]",
+          "problem": "'Consume' is still a source term here although the feeding twist is gone and consume-ally-for-energy already lists it.",
+          "fix": "Remove 'Consume' from source_terms.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "L19",
+      "decision": "agree",
+      "why": "Both pay a price to drop a short boost on a distant spot and are answered by backing off; the source of the minion price stays in seen_in.",
+      "findings": [
+        {
+          "severity": "medium",
+          "file": "data/patterns/rally-allies.json",
+          "where": "variants[4].summary",
+          "problem": "The card does not say what this unit pays, and units with no minions at all print 'one of the few minions it carries' (seen on rolled cards).",
+          "fix": "The buff is put on a chosen area at range and covers whoever stands there, not the caster. Each use costs team money and then has to recharge.",
+          "done": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "L21",
+      "decision": "agree",
+      "why": "Both hold a harmless beam on one enemy so the team hurts it more, at the price of not shooting; holding and letting go of the key still flips between gun and beam.",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "data/patterns/switch-weapon-mode.json",
+          "where": "open_questions[2]; source_terms[6]; other_examples[5].note",
+          "problem": "The pattern still offers 'a painter' as a second mode and lists 'Target Painter' and the Guardian tank painter as its own, although that variant moved to mark-target.",
+          "fix": "Change '(a repair beam, a painter)' to '(such as a repair beam)', remove 'Target Painter' from source_terms (add it to mark-target's), and start the Guardian note with 'For contrast (belongs to mark-target, designator): '.",
+          "done": "fixed"
+        }
+      ]
+    }
+  ]
+}

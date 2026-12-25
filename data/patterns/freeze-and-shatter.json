@@ -4,8 +4,17 @@
   "vocab_version": "1.2.0",
   "id": "freeze-and-shatter",
   "status": "proposed",
-  "name": "Freeze and shatter",
-  "aliases": ["freeze ray", "flash freeze", "brittle", "cryo setup"],
+  "name": "Set up the big hit",
+  "aliases": [
+    "freeze ray",
+    "flash freeze",
+    "brittle",
+    "cryo setup",
+    "stack-to-overload",
+    "charge stacking",
+    "build-up to overload",
+    "stack and detonate"
+  ],
   "source_terms": [
     "Custom Cryobeam",
     "Cryo",
@@ -21,22 +30,33 @@
     "Endothermic Blaster",
     "Blizzard",
     "Deep Freeze",
-    "Stasis"
+    "Stasis",
+    "Tempest Charge",
+    "Tempest Affinity",
+    "Tempest Overflow",
+    "Voltaic Reaction",
+    "Curse of Avernus",
+    "Scorch",
+    "Ignition",
+    "ACS overload",
+    "Stagger",
+    "Blastblight"
   ],
   "category": "control",
   "also_in": ["weapon-behaviour"],
-  "summary": "A cold weapon or power does little or no damage by itself. Held on a target, it slows it more and more, and once enough cold has built up the target freezes solid: it can't move, fire or use abilities, and a frozen building stops working. A frozen target is brittle, so the next hits do heavy bonus damage or break it outright (the shatter); some games keep that bonus for a dedicated finisher. If nobody follows up, the ice thaws by itself, and the build-up fades once the beam stops. Big targets take longer to freeze, and several freezers stack. It is a setup tool: the freezer holds a target and a teammate cashes it in, which gives the victim a window to escape and their team a window to rescue.",
+  "summary": "Hits or a held beam fill a meter on one enemy, which slows it more and more. When the meter is full the target is crippled for a moment: frozen solid, so that it can't move, fire or use abilities, or overloaded, so that it burns, crawls and loses its abilities but can still shoot. The next heavy hit then does big bonus damage and ends it; some versions keep that bonus for a special finisher. If nobody follows up it wears off by itself, and the meter drains once the hits stop. The cold version gives up its own damage for the full stop. The charge version rides on an ordinary gun and works on vehicles only. Either way it is a setup tool: one player fills the meter and a teammate cashes it in, which gives the victim a moment to escape and their team a moment to help.",
   "counterplay": [
-    "Watch for the finishing hit: once the cold has caught a teammate, cover them before the heavy blow lands.",
-    "Kill or chase off the freezer first: its beam does little damage, and the Red Alert 3 Cryocopter can't even aim at aircraft.",
-    "Spread out, so one cold combo can't catch your whole team.",
+    "Break contact early: in cover or out of reach, nothing more builds up on you.",
+    "Stop whoever sets your team up: without the set-up, the big hit never comes.",
+    "Watch for the finishing hit: once a teammate is set up, cover them before the big blow lands.",
+    "Spread out, so one combo can't catch your whole team.",
     "Stay near your team: a frozen unit beside its allies can be shielded or thawed, while a frozen loner is free damage.",
     "Thaw or protect frozen allies: in Red Alert 3 the Iron Curtain's invulnerability ends a freeze at once, and repair keeps working on frozen units.",
     "Step out of area freezes: a storm such as Overwatch's Blizzard needs a few seconds to freeze whoever stays inside it.",
     "Lead with big targets: heavy vehicles take much longer to freeze than soldiers, which keeps the freezer exposed for longer.",
     "Spread out against area freezes and shatter bursts, so one combo can't catch the whole team."
   ],
-  "source_units": ["ra3.allied.cryocopter"],
+  "source_units": ["ra3.allied.cryocopter", "tempest-rising.dynasty.voltaic-tank"],
   "other_examples": [
     {
       "game": "ra3",
@@ -164,34 +184,34 @@
     }
   ],
   "player_translation": {
-    "summary": "A T2 support or disabler with a short cold beam that does almost no damage. Held on an enemy it fills a frost meter that slows them more and more; when it fills, they freeze for a short, fixed moment, and the first heavy hit on the ice shatters it for bonus damage and ends the freeze. The victim sees the meter coming and can break it, a frozen player can thaw faster or be rescued, and nobody can be frozen again straight away.",
+    "summary": "One player sets an enemy up and the next big hit cashes it in. A cold beam fills a frost meter until the target freezes; a charging gun loads an enemy vehicle until it overloads. The victim sees it coming and can break contact, gets free after a short moment, and can't be set up again straight away.",
     "as_user": [
       "You buy a fragile, fast support, such as a helicopter in the Cryocopter's spirit or a cryo trooper. Your gun is a cold beam: hold it on a target to fill its frost meter. You deal almost no damage; your job is to freeze the right target at the right moment.",
-      "You play one half of a combo: cold catches a target, then a heavy hit on it does bonus damage. Time it with your team so no cold is wasted.",
-      "A frozen target is helpless for a moment and brittle: ping it so a teammate with a heavy weapon shatters it. If nobody follows up it thaws, and the setup is wasted.",
-      "After a freeze the target is briefly immune, so switch targets instead of locking one player down again and again.",
-      "Pick fights near your teammates, and keep away from anti-air and long guns that kill you before your beam lands."
+      "It takes two steps: first an enemy is set up, then a hit cashes it in. Time the second step with your team so that no set-up is wasted.",
+      "A target with a full meter is open for a moment: ping it so a teammate with a heavy weapon finishes it. If nobody follows up it recovers, and the setup is wasted.",
+      "Afterwards the target is immune for a moment, so switch targets instead of locking one player down again and again.",
+      "Pick fights near your teammates, and keep away from anti-air and long guns that kill you before the meter is full."
     ],
     "as_target": [
-      "Frost on your unit warns that a finishing blow may follow: get out of the cold and back to cover or your team.",
-      "Frozen, you can't move, fire or use abilities for a short, fixed time (shortest for soldiers, a little longer for vehicles), shown as a crack ring. Hold F, the universal shake-off, to thaw faster.",
-      "The ice breaks on the first heavy hit, which does bonus damage; a teammate's heal or repair tool on you also thaws you.",
-      "Once thawed you can't be frozen again for a few seconds, which a white outline shows."
+      "Frost, sparks or another mark on your unit means that you are being set up: break contact and get into cover before it pays off for them.",
+      "If a full meter freezes or staggers you, you can do nothing for a short, fixed time (shortest for soldiers, a little longer for vehicles), shown as a ring that runs down. Hold F, the universal shake-off, to get free faster.",
+      "The first heavy hit does bonus damage and ends it; a teammate's heal or repair tool on you sets you free as well.",
+      "Once you are free, your meter can't fill again for a few seconds, which a white outline shows."
     ],
     "teammates": [
-      "Heavy single hits (cannons, snipers, a slam) turn the cold into kills, so whoever chills a target and whoever finishes it should call to each other.",
-      "Cover whoever brings the cold, and be ready to hit as soon as it catches a target, before the cold wears off.",
+      "Call out who is set up and hit that target together: a set-up that nobody follows up soon wears off.",
+      "Cover whoever sets the enemy up, and be ready to strike before it wears off.",
       "Area freezes are team combos: one player freezes a group and the rest unload on it, the advice the Halo Wars 2 wiki gives for Serina.",
       "Several freezers on one target stack, which rewards a group of cheap cryo units."
     ],
     "controls": [
       "Move with WASD and aim with the mouse. Hold left mouse: the cold beam (the unit's primary weapon), with a medium reach; release it and the target's meter drains.",
-      "The base pattern needs no extra key. Variants put a cold snap (area freeze), a cold trap or a shatter strike on Q, one counted key within the T2 budget.",
+      "The base pattern needs no extra key. Variants put a cold snap (area freeze) or a shatter strike on Q, one counted key within the T2 budget.",
       "Middle mouse, the universal ping, on a frozen target: 'frozen, break it'.",
       "Victim: hold F to thaw faster; it works while frozen and is the stated escape. Teammates thaw you with the main fire of a repair or heal tool."
     ],
     "feedback": [
-      "Frost shows on a target the cold has caught, and the finishing hit lands with a loud crack and flying ice.",
+      "The set-up shows on the target, such as frost that spreads or sparks that grow, and the moment it pays off comes with a loud crack.",
       "Frozen: a large ice block over the model, readable from above, with a crack ring counting down; the frozen player's screen frosts at the edges.",
       "Shatter: a loud crack, flying ice shards, a large damage number and a shatter icon in the kill feed.",
       "Thaw and immunity: the ice melts with a dripping sound, and a white outline marks the immunity window.",
@@ -317,29 +337,6 @@
       }
     },
     {
-      "id": "cold-trap",
-      "name": "Cold trap",
-      "summary": "Sets a cold trap that freezes whoever touches it, or whoever stands near when it breaks.",
-      "min_spice": 2,
-      "seen_in": "Halo Wars 2 Cryogenic Generator and Ice Barrier, Destiny 2 Stasis crystals",
-      "overrides": {
-        "kinds": ["active"],
-        "implies": [],
-        "adds_strengths": [
-          {
-            "ref": "pattern:freeze-and-shatter",
-            "why": "Freezes the first enemy who trips it while you are elsewhere, ready for a teammate to shatter."
-          }
-        ],
-        "adds_weaknesses": [
-          {
-            "ref": "pattern:freeze-and-shatter",
-            "why": "Does nothing until someone trips it, and a revealed trap can be avoided or broken from a distance."
-          }
-        ]
-      }
-    },
-    {
       "id": "stand-still-hex",
       "name": "Stand-still hex",
       "summary": "Marks a target with cold that freezes it after a few seconds only if it is still near the spot where the mark landed; moving away breaks it, so the escape is built in.",
@@ -428,6 +425,327 @@
           }
         ]
       }
+    },
+    {
+      "id": "shared-charge",
+      "name": "Shared charge",
+      "summary": "Its normal shots charge an enemy vehicle. When the charge is full the vehicle overloads for a few seconds: it burns, crawls and loses its abilities but can still shoot, and finisher weapons deal it heavy bonus damage.",
+      "min_spice": 1,
+      "seen_in": "Tempest Rising Tempest Charge, Tempest Affinity, Tempest Overflow and Voltaic Reaction",
+      "overrides": {
+        "kinds": ["passive"],
+        "implies": [],
+        "requires": [["hits:ground-vehicle", "hits:low-air", "hits:high-air"]],
+        "adds_strengths": [
+          {
+            "ref": "pattern:freeze-and-shatter",
+            "why": "Its ordinary shots charge up enemy vehicles, setting them up for the team to hit much harder."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:freeze-and-shatter",
+            "why": "The charge does nothing to soldiers or buildings, and pays off best when teammates hit the charged vehicle."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "class:vehicle",
+            "why": "Charged enemy vehicles are set up to be punished, so the whole team can focus them down."
+          },
+          {
+            "ref": "armour-class:>=heavy",
+            "why": "The charge builds on heavy armour as well as light, so big tanks can be set up for the kill."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "class:infantry",
+            "why": "Soldiers can't be charged at all, so an infantry-heavy enemy leaves it with only its base damage."
+          }
+        ]
+      }
+    },
+    {
+      "id": "charge-and-cash-in",
+      "name": "Charge and cash in",
+      "summary": "Its main weapon charges an enemy vehicle, and a slower finisher shot on a key cashes in the overload, so one player can do both, slowly.",
+      "min_spice": 2,
+      "seen_in": "Tempest Rising Machinist (Searchlight Sensor builds Charge, Tempest Arc has Voltaic Reaction)",
+      "overrides": {
+        "kinds": ["active", "passive"],
+        "implies": [],
+        "requires": [["hits:ground-vehicle", "hits:low-air", "hits:high-air"]],
+        "adds_strengths": [
+          {
+            "ref": "pattern:freeze-and-shatter",
+            "why": "It can charge a vehicle and finish it by itself, without waiting for a teammate."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:freeze-and-shatter",
+            "why": "Doing both jobs alone is slow, and the charge does nothing to soldiers or buildings."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "class:vehicle",
+            "why": "Charged enemy vehicles are set up to be punished, so the whole team can focus them down."
+          },
+          {
+            "ref": "armour-class:>=heavy",
+            "why": "The charge builds on heavy armour as well as light, so big tanks can be set up for the kill."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "class:infantry",
+            "why": "Soldiers can't be charged at all, so an infantry-heavy enemy leaves it with only its base damage."
+          }
+        ],
+        "min_tier": "t3"
+      }
+    },
+    {
+      "id": "overload-shot",
+      "name": "Overload shot",
+      "summary": "A single heavy shot overloads a vehicle at once, with no build-up. For a few seconds it burns, crawls and can't use its abilities, and any finisher on the team can hit it for heavy bonus damage.",
+      "min_spice": 2,
+      "seen_in": "Tempest Rising GDF Sniper's shot from stealth and the Tempest Instability Missile",
+      "overrides": {
+        "kinds": ["active"],
+        "implies": [],
+        "requires": [["hits:ground-vehicle", "hits:low-air", "hits:high-air"]],
+        "adds_strengths": [
+          {
+            "ref": "pattern:freeze-and-shatter",
+            "why": "One heavy shot overloads a vehicle at once and opens it for every finisher on the team."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:freeze-and-shatter",
+            "why": "It has one shot and then has to wait, and the shot does nothing special to soldiers or buildings."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "class:vehicle",
+            "why": "An overloaded vehicle burns, crawls and has no abilities, so the whole team can focus it down."
+          },
+          {
+            "ref": "armour-class:>=heavy",
+            "why": "The shot overloads heavy armour as well as light, so big tanks can be set up for the kill."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "class:infantry",
+            "why": "Soldiers can't be overloaded at all, so an infantry-heavy enemy leaves it with only its base damage."
+          }
+        ]
+      }
+    },
+    {
+      "id": "charge-field",
+      "name": "Charge field",
+      "summary": "A pulse or field around the unit charges every enemy vehicle inside it, so it sets up a whole column without aiming.",
+      "min_spice": 2,
+      "seen_in": "Tempest Rising Tempest Pulse (Cultivator) and Tempest fields",
+      "overrides": {
+        "kinds": ["passive", "active"],
+        "implies": [],
+        "requires": [],
+        "adds_strengths": [
+          {
+            "ref": "pattern:freeze-and-shatter",
+            "why": "Charges a whole column of vehicles at once, without aiming at any of them."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:freeze-and-shatter",
+            "why": "It has to get in among the vehicles it wants to charge, and soldiers and buildings feel nothing."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "class:vehicle",
+            "why": "Charged enemy vehicles are set up to be punished, so the whole team can focus them down."
+          },
+          {
+            "ref": "armour-class:>=heavy",
+            "why": "The charge builds on heavy armour as well as light, so big tanks can be set up for the kill."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "class:infantry",
+            "why": "Soldiers can't be charged at all, so an infantry-heavy enemy leaves it with only its base damage."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ignite-burst",
+      "name": "Ignite burst",
+      "summary": "Its hits fill a meter on an enemy vehicle. When the meter is full the vehicle bursts, which hurts it and everything near it, and the meter starts again.",
+      "min_spice": 2,
+      "seen_in": "Destiny 2 Scorch and Ignition, Monster Hunter blastblight",
+      "overrides": {
+        "kinds": ["passive", "active"],
+        "implies": [],
+        "requires": [["hits:ground-vehicle", "hits:low-air", "hits:high-air"]],
+        "adds_strengths": [
+          {
+            "ref": "pattern:freeze-and-shatter",
+            "why": "When the meter is full the target bursts by itself and hurts everything near it, so no finisher is needed."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:freeze-and-shatter",
+            "why": "The burst comes only after many hits on one target, and one that gets away in time takes none of it."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "class:vehicle",
+            "why": "Vehicles that keep close together suffer most, because the burst of one hurts the others."
+          },
+          {
+            "ref": "armour-class:>=heavy",
+            "why": "The meter fills on heavy armour as well as light, so even the biggest tanks burst."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "class:infantry",
+            "why": "Soldiers never burst, so an infantry-heavy enemy leaves it with only its base damage."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stagger-window",
+      "name": "Stagger window",
+      "summary": "Hits from it and its team fill a stagger gauge on an enemy vehicle. A full gauge leaves the vehicle helpless for a moment, and every hit on it does bonus damage, so the team saves its heavy shots for that window.",
+      "min_spice": 3,
+      "seen_in": "Armored Core VI ACS overload and Direct Hit damage",
+      "overrides": {
+        "kinds": ["passive", "active"],
+        "implies": [],
+        "requires": [["hits:ground-vehicle", "hits:low-air", "hits:high-air"]],
+        "adds_strengths": [
+          {
+            "ref": "pattern:freeze-and-shatter",
+            "why": "Any weapon on its team helps to fill the gauge, and then every hit on the helpless target does more."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:freeze-and-shatter",
+            "why": "The window is short: a team that has already fired its heavy shots gets nothing out of it."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "class:vehicle",
+            "why": "A staggered vehicle is helpless for a moment, so the whole team can focus it down."
+          },
+          {
+            "ref": "armour-class:>=heavy",
+            "why": "The gauge fills on heavy armour as well as light, so big tanks can be set up for the kill."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "class:infantry",
+            "why": "Soldiers can't be staggered at all, so an infantry-heavy enemy leaves it with only its base damage."
+          }
+        ]
+      }
+    },
+    {
+      "id": "curse-rallies-attackers",
+      "name": "Curse rallies attackers",
+      "summary": "Its hits build up a curse. When it is full the target is silenced and slowed, and every ally who hits it attacks faster while the curse lasts, so the whole team piles on.",
+      "min_spice": 3,
+      "seen_in": "Dota 2 Abaddon's Curse of Avernus (patches 7.20 to 7.35)",
+      "overrides": {
+        "kinds": ["passive", "active"],
+        "implies": [],
+        "requires": [["hits:ground-vehicle", "hits:low-air", "hits:high-air"]],
+        "adds_strengths": [
+          {
+            "ref": "pattern:freeze-and-shatter",
+            "why": "A full curse takes the target's abilities away and speeds up every teammate who shoots at it."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:freeze-and-shatter",
+            "why": "The curse pays off only when teammates join in, and soldiers and buildings can't be cursed."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "class:vehicle",
+            "why": "A cursed vehicle loses its abilities and draws the fire of the whole team."
+          },
+          {
+            "ref": "armour-class:>=heavy",
+            "why": "The curse takes hold through heavy armour as well as light, so the whole team can pile onto a big tank."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "class:infantry",
+            "why": "Soldiers can't be cursed at all, so an infantry-heavy enemy leaves it with only its base damage."
+          }
+        ]
+      }
+    },
+    {
+      "id": "outright-execution",
+      "name": "Outright execution",
+      "summary": "Its finisher hit destroys a vehicle outright, whatever its health or armour, once a teammate's weapon has overloaded it.",
+      "min_spice": 4,
+      "seen_in": "Tempest Rising Voltaic Reaction (Voltaic Tank, Operative, Machinist)",
+      "overrides": {
+        "kinds": ["passive", "active"],
+        "implies": [],
+        "requires": [["hits:ground-vehicle", "hits:low-air", "hits:high-air"]],
+        "adds_strengths": [
+          {
+            "ref": "pattern:freeze-and-shatter",
+            "why": "Its finisher hit destroys any overloaded vehicle outright, whatever its health or armour."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:freeze-and-shatter",
+            "why": "Without a teammate who overloads the target first, its finisher hit is an ordinary one."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "class:vehicle",
+            "why": "Once a teammate has overloaded a vehicle, one finisher hit ends it."
+          },
+          {
+            "ref": "armour-class:>=heavy",
+            "why": "No amount of armour saves an overloaded vehicle from its finisher hit."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "class:infantry",
+            "why": "Soldiers can't be overloaded at all, so an infantry-heavy enemy leaves it with only its base damage."
+          }
+        ]
+      }
     }
   ],
   "generator": {
@@ -506,11 +824,8 @@
     "checked_by": "batch r1 checker",
     "checked_on": "2026-10-22",
     "checked_paths": [
-      "source_units",
       "confidence",
       "category",
-      "summary",
-      "counterplay",
       "player_translation/changes_from_rts",
       "other_examples/0/game",
       "other_examples/0/note",
@@ -542,16 +857,14 @@
       "shooter_analogues/1/sources",
       "shooter_analogues/1/confidence",
       "variants/0/seen_in",
-      "variants/1/seen_in",
       "variants/2/seen_in",
       "variants/3/seen_in",
       "variants/4/seen_in",
       "variants/5/seen_in",
       "variants/6/seen_in",
-      "variants/7/seen_in",
-      "variants/8/seen_in"
+      "variants/7/seen_in"
     ],
     "wrong_paths": ["other_examples/1/sources/1/title"],
-    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (cbe6de8)."
+    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (cbe6de8). The pattern cleanup of 25 December 2026 changed or moved parts of this entry after the check, so 5 checked paths are left out here (in source_units, summary, counterplay, variants)."
   }
 }

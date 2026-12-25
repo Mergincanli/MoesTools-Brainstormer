@@ -1,0 +1,517 @@
+<!-- Generated from the JSON in data/ by scripts/build-coverage.mjs. Edit the JSON, not this file. -->
+
+# Coverage report
+
+What the research covers so far, and where it is thin. Every number is counted from the data by `npm run coverage`.
+
+## TL;DR
+
+- **Units:** 140 from 11 games of 7 franchises. 18 games on the list have no units yet.
+- **Patterns:** 93, without the 3 that were merged or rejected. 76 of them are known from five or more franchises, and 1 from one only.
+- **Thinnest classes:** Naval (research only) (1 unit), Drone / support (7 units) and Hovercraft (8 units).
+- **No tier:** 9 units. **No price:** 9 units.
+- **Rule breaks:** 62, on 45 units. These are real units that do something our rules call unusual.
+- **Vocabulary gaps:** 193 notes on 105 units. The most are on roles (60), body plans (27) and mobility types (27). In 139 of them the word lists have no such term; in the other 54 they have it, and the field rules chose another.
+
+## 1. Games by class
+
+How many units of each class were researched in each game.
+
+| Game | Infantry | Tank / ground vehicle | Walker / mech | Hovercraft | Aircraft | Drone / support | Naval (research only) | All |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Command & Conquer: Red Alert | 3 | 5 |  |  | 1 |  | 1 | 10 |
+| Command & Conquer: Red Alert 2 | 3 | 3 |  | 1 | 1 | 1 |  | 9 |
+| Command & Conquer: Red Alert 3 | 1 | 2 | 1 | 2 | 2 | 1 |  | 9 |
+| Command & Conquer: Generals | 3 | 3 |  |  | 2 | 1 |  | 9 |
+| Tempest Rising | 3 | 3 |  | 1 | 2 |  |  | 9 |
+| Iron Harvest | 4 | 1 | 4 |  |  |  |  | 9 |
+| Planetary Annihilation |  | 2 | 4 | 1 | 1 | 1 |  | 9 |
+| StarCraft II | 14 | 3 | 9 | 1 | 19 | 3 |  | 49 |
+| Halo Wars | 3 | 1 | 1 | 2 | 2 |  |  | 9 |
+| Halo Wars 2 | 2 | 2 | 4 |  | 1 |  |  | 9 |
+| MechWarrior / BattleTech | 1 |  | 8 |  |  |  |  | 9 |
+| **All games** | **37** | **25** | **31** | **8** | **31** | **7** | **1** | **140** |
+
+No units yet: Command & Conquer (Tiberian Dawn), Command & Conquer: Tiberian Sun, Command & Conquer 3: Tiberium Wars, Command & Conquer: Renegade, Company of Heroes, Company of Heroes 2, Company of Heroes 3, World in Conflict, Wargame, Broken Arrow, Supreme Commander, Warhammer 40,000: Dawn of War, Warhammer 40,000: Dawn of War II, Battlefield, PlanetSide 2, Foxhole, WARDOGS and ARC Raiders.
+
+## 2. Units per franchise
+
+| Franchise | Games with units | Units | Share |
+|---|---|---:|---:|
+| StarCraft | StarCraft II | 49 | 35% |
+| Command & Conquer | Command & Conquer: Red Alert, Command & Conquer: Red Alert 2, Command & Conquer: Red Alert 3 and Command & Conquer: Generals | 37 | 26% |
+| Halo | Halo Wars and Halo Wars 2 | 18 | 13% |
+| BattleTech | MechWarrior / BattleTech | 9 | 6% |
+| Iron Harvest | Iron Harvest | 9 | 6% |
+| Planetary Annihilation | Planetary Annihilation | 9 | 6% |
+| Tempest Rising | Tempest Rising | 9 | 6% |
+
+## 3. Patterns per category
+
+Each pattern counts once, under its main category. "Also in" counts the patterns that name the category as a second one.
+A unit counts once in a category, however many of its patterns it uses.
+
+| Category | Patterns | Also in | Units that use one |
+|---|---:|---:|---:|
+| Support | 18 | 17 | 27 |
+| Weapon behaviour | 13 | 9 | 30 |
+| Control | 11 | 6 | 19 |
+| Defence | 9 | 8 | 14 |
+| Conversion | 6 | 3 | 10 |
+| Stealth and deception | 6 | 2 | 18 |
+| Transport and garrison | 6 | 2 | 18 |
+| Area | 5 | 8 | 20 |
+| Mobility | 5 | 8 | 32 |
+| Summon | 5 | 3 | 17 |
+| Mode change | 4 | 3 | 29 |
+| Infiltration | 3 | 2 | 10 |
+| Progression | 2 | 3 | 31 |
+
+In the registry without a pattern file: Brace (`brace`), Recover a wreck (`recover-wreck`), Fire countermeasures (`fire-countermeasures`) and Retreat to base (`retreat-to-base`). No researched unit needs them yet, so they are not counted.
+
+## 4. Patterns by how many franchises use them
+
+Counted in two ways. *Researched* counts the franchises whose units in this database use the pattern. *Known* adds the
+games that the pattern file names as examples, so it says how far the idea has spread.
+
+| Franchises | Patterns, researched | Patterns, known |
+|---:|---:|---:|
+| 1 | 43 | 1 |
+| 2 | 22 | 2 |
+| 3 | 13 | 5 |
+| 4 | 13 | 9 |
+| 5 | 1 | 17 |
+| 6 | 1 | 12 |
+| 7 |  | 15 |
+| 8 |  | 14 |
+| 9 |  | 7 |
+| 10 |  | 4 |
+| 11 |  | 2 |
+| 12 |  | 2 |
+| 13 |  | 2 |
+| 16 |  | 1 |
+
+43 patterns rest on units of one franchise. Each pattern, the most widespread first:
+
+| Pattern | Category | Units | Researched | Known |
+|---|---|---:|---:|---:|
+| Deploy a turret (`deploy-turret`) | Summon | 5 | 4 | 16 |
+| Repair and heal allies (`repair-allies`) | Support | 9 | 6 | 13 |
+| Launch drones (`launch-drones`) | Summon | 7 | 3 | 13 |
+| Cloak (`cloak`) | Stealth and deception | 10 | 4 | 12 |
+| Build cover (`build-cover`) | Area | 3 | 3 | 12 |
+| Set up the big hit (`freeze-and-shatter`) | Control | 2 | 2 | 11 |
+| Heal yourself (`heal-self`) | Defence | 2 | 2 | 11 |
+| Garrison or transport (`carry-passengers`) | Transport and garrison | 8 | 4 | 10 |
+| Dash (`dash`) | Mobility | 6 | 3 | 10 |
+| Reinforce a squad (`reinforce-squad`) | Summon | 3 | 3 | 10 |
+| Strike back when hit (`retaliate-on-hit`) | Defence | 3 | 2 | 10 |
+| Leap (`leap`) | Mobility | 9 | 4 | 9 |
+| Rally allies (`rally-allies`) | Support | 7 | 4 | 9 |
+| Take control (`mind-control`) | Conversion | 3 | 3 | 9 |
+| Build linked exits (`build-linked-exits`) | Transport and garrison | 2 | 2 | 9 |
+| Leech the weapon of what you destroy (`leech-weapon-on-kill`) | Conversion | 2 | 1 | 9 |
+| Resupply allies (`resupply-allies`) | Support | 2 | 1 | 9 |
+| The unit that must not die (`lose-match-on-death`) | Support | 1 | 1 | 9 |
+| Overclock yourself (`overclock-self`) | Mode change | 7 | 5 | 8 |
+| Fire a power shot (`fire-power-shot`) | Weapon behaviour | 5 | 4 | 8 |
+| Upgrade in the field (`upgrade-in-field`) | Progression | 30 | 3 | 8 |
+| Lay mines (`lay-mines`) | Area | 6 | 3 | 8 |
+| Leave a hazard zone (`leave-hazard-zone`) | Area | 6 | 3 | 8 |
+| Burrow or submerge (`burrow`) | Mobility | 7 | 2 | 8 |
+| Gather resources (`gather-resources`) | Support | 3 | 2 | 8 |
+| Become invulnerable (`become-invulnerable`) | Defence | 2 | 2 | 8 |
+| Drop in from above (`drop-in-from-above`) | Mobility | 2 | 2 | 8 |
+| Host a spawn point (`host-spawn-point`) | Transport and garrison | 2 | 2 | 8 |
+| Produce a unit in the field (`produce-unit-in-field`) | Summon | 2 | 2 | 8 |
+| Draw fire (`draw-fire`) | Defence | 1 | 1 | 8 |
+| Earn veterancy (`earn-veterancy`) | Progression | 1 | 1 | 8 |
+| Jam sensors (`jam-sensors`) | Stealth and deception | 1 | 1 | 8 |
+| Deploy into siege mode (`deploy-siege-mode`) | Mode change | 14 | 4 | 7 |
+| Disable a machine (`disable-machine`) | Control | 4 | 4 | 7 |
+| Execute one kind of target (`execute-target`) | Weapon behaviour | 4 | 4 | 7 |
+| Throw an explosive (`throw-explosive`) | Weapon behaviour | 4 | 4 | 7 |
+| Teleport (`teleport`) | Mobility | 8 | 3 | 7 |
+| Infest a vehicle (`infest-vehicle`) | Infiltration | 3 | 3 | 7 |
+| Depend on a relay (`depend-on-relay`) | Support | 2 | 2 | 7 |
+| Slam the ground (`ground-slam`) | Weapon behaviour | 2 | 2 | 7 |
+| Shoot down shots aimed at allies (`intercept-for-allies`) | Defence | 2 | 2 | 7 |
+| Lay smoke (`lay-smoke`) | Stealth and deception | 2 | 2 | 7 |
+| Ride on a teammate's unit (`ride-on-ally`) | Transport and garrison | 2 | 2 | 7 |
+| Burn energy (`burn-energy`) | Control | 2 | 1 | 7 |
+| Command a companion (`command-companion`) | Summon | 2 | 1 | 7 |
+| Drain health (`drain-health`) | Conversion | 1 | 1 | 7 |
+| Mark a target (`mark-target`) | Support | 1 | 1 | 7 |
+| Self-destruct (`self-destruct`) | Weapon behaviour | 4 | 4 | 6 |
+| Bombard an area (`bombard-area`) | Area | 5 | 3 | 6 |
+| Reveal an area (`reveal-area`) | Support | 2 | 2 | 6 |
+| Steer a delayed blast (`steer-delayed-blast`) | Weapon behaviour | 2 | 2 | 6 |
+| A weapon that changes with the passenger (`passenger-sets-weapon`) | Transport and garrison | 4 | 1 | 6 |
+| Earn income while you live (`earn-while-active`) | Support | 2 | 1 | 6 |
+| Raise the team's unit cap (`raise-team-cap`) | Support | 2 | 1 | 6 |
+| Spread favoured ground (`spread-favoured-ground`) | Support | 2 | 1 | 6 |
+| Block abilities (`block-abilities`) | Control | 1 | 1 | 6 |
+| A weapon that runs on energy (`fuel-weapon-with-energy`) | Weapon behaviour | 1 | 1 | 6 |
+| Rage when wounded (`rage-when-wounded`) | Weapon behaviour | 1 | 1 | 6 |
+| Steer a beam from orbit (`steer-orbital-beam`) | Area | 1 | 1 | 6 |
+| Switch weapon mode (`switch-weapon-mode`) | Weapon behaviour | 6 | 4 | 5 |
+| Transform between two forms (`transform`) | Mode change | 6 | 4 | 5 |
+| Capture or sabotage a structure (`capture-structure`) | Infiltration | 5 | 3 | 5 |
+| Pull a target (`pull-target`) | Control | 4 | 3 | 5 |
+| Disguise (`disguise`) | Stealth and deception | 3 | 2 | 5 |
+| Build a structure (`build-structure`) | Support | 2 | 2 | 5 |
+| Lock in stasis (`lock-in-stasis`) | Control | 2 | 2 | 5 |
+| Convert the fallen (`convert-on-kill`) | Conversion | 2 | 1 | 5 |
+| Bond with one partner (`bond-with-partner`) | Support | 1 | 1 | 5 |
+| Boost a production building (`boost-production`) | Support | 1 | 1 | 5 |
+| Hold a beam that builds up (`channel-ramping-damage`) | Weapon behaviour | 1 | 1 | 5 |
+| Heal from a harmful effect (`heal-from-debuff`) | Conversion | 1 | 1 | 5 |
+| A shield that absorbs damage (`raise-shield`) | Defence | 1 | 1 | 5 |
+| Sacrifice for allies (`sacrifice-for-allies`) | Support | 1 | 1 | 5 |
+| Shrug off control (`shrug-off-control`) | Defence | 1 | 1 | 5 |
+| Spawn a decoy (`spawn-decoy`) | Stealth and deception | 1 | 1 | 5 |
+| Tether your guns to a target (`tether-to-target`) | Weapon behaviour | 1 | 1 | 5 |
+| Merge two units into one (`merge-into-unit`) | Mode change | 2 | 1 | 4 |
+| Confuse enemies (`confuse-enemies`) | Control | 1 | 1 | 4 |
+| Deal damage as a share of health (`deal-percent-damage`) | Weapon behaviour | 1 | 1 | 4 |
+| Fire twice and risk a jam (`double-tap-jam`) | Weapon behaviour | 1 | 1 | 4 |
+| Fortify on death (`fortify-on-death`) | Defence | 1 | 1 | 4 |
+| Generate income in place (`generate-income`) | Support | 1 | 1 | 4 |
+| Rewind yourself (`rewind-self`) | Defence | 1 | 1 | 4 |
+| Shrink a target (`shrink-target`) | Control | 1 | 1 | 4 |
+| Suppress with fire (`suppress-with-fire`) | Control | 1 | 1 | 4 |
+| Join an ally's crew (`join-ally-crew`) | Transport and garrison | 2 | 2 | 3 |
+| Dampen missile fire (`dampen-missile-fire`) | Control | 1 | 1 | 3 |
+| Refill when an ally buffs you (`refill-on-ally-buff`) | Support | 1 | 1 | 3 |
+| Shroud an area (`shroud-area`) | Stealth and deception | 1 | 1 | 3 |
+| Snare an area (`snare-in-area`) | Control | 1 | 1 | 3 |
+| Hijack a vehicle (`hijack-vehicle`) | Infiltration | 2 | 2 | 2 |
+| Band together (`band-together`) | Support | 1 | 1 | 2 |
+| Feed on your own side (`consume-ally-for-energy`) | Conversion | 1 | 1 | 1 |
+
+## 5. Units without tiers or prices
+
+| Game | Units | No tier | No price |
+|---|---|---:|---:|
+| MechWarrior / BattleTech | Raven RVN-3L, Catapult CPLT-C1, Firestarter FS9-H, Hatchetman HCT-3F, Phoenix Hawk LAM PHX-HK2, Elemental, Executioner (Gladiator), Dire Wolf (Daishi), Atlas AS7-D | 9 | 9 |
+
+MechWarrior / BattleTech has no tiers and no prices during a fight, so its units have none here either.
+
+## 6. Rule breaks
+
+A combination rule says which parts normally go together. A real unit may break one, and then its file records it. Rules that
+many units break may be too strict.
+
+| What the unit has | Units | Which |
+|---|---:|---|
+| Unique (availability) below T2 | 6 | Jerome-092 (Halo Wars 2), Kinsano's Cyclops (Halo Wars 2), Hunter Captain (Halo Wars 2), Anna Kos (Iron Harvest), Olga Morozova (Iron Harvest), Commander (Planetary Annihilation) |
+| Artillery / siege (roles) without any of these: delivery "Lobbed", delivery "Drop", range "Long" or more | 3 | M.A.D. Tank (Command & Conquer: Red Alert), Ravager (StarCraft II), Swarm Host (StarCraft II) |
+| Cannon (weapon families) with Kinetic (damage types) | 3 | Technical (Command & Conquer: Generals), Hatchetman HCT-3F (MechWarrior / BattleTech), Atlas AS7-D (MechWarrior / BattleTech) |
+| On foot (mobility types) with Very slow (speed bands) | 3 | William Mason (Iron Harvest), Elemental (MechWarrior / BattleTech), Queen (StarCraft II) |
+| Rotorcraft (body plans) with Huge (sizes) | 3 | Battlecruiser (StarCraft II), Tempest (StarCraft II), Carrier (StarCraft II) |
+| Anti-armour (roles) without any of these: damage "Armour-piercing", damage "Energy", damage "Electric", damage "EMP", pattern "Infest a vehicle" | 2 | Battle Bus (Command & Conquer: Generals), Engineers (Iron Harvest) |
+| Disc (body plans) with Huge (sizes) | 2 | Mothership (StarCraft II), Vimana (Tempest Rising) |
+| Humanoid (body plans) with Auto-target (aim / mount) | 2 | Anna Kos (Iron Harvest), Drone Operator (Tempest Rising) |
+| Sniper (weapon families) with Structures (target types) | 2 | Jarmen Kell (Command & Conquer: Generals), Anna Kos (Iron Harvest) |
+| Stun (weapon traits) below T2 | 2 | Anna Kos (Iron Harvest), Multigunner IFV (Command & Conquer: Red Alert 3) |
+| Unarmoured (armour classes) with Medium (sizes) | 2 | Hydralisk (StarCraft II), Mutalisk (StarCraft II) |
+| Anti-air (roles) without any of these: target "High air" | 1 | Viper (StarCraft II) |
+| Creature (body plans) with Auto-target (aim / mount) | 1 | Brood Lord (StarCraft II) |
+| Creature (body plans) with Hover (mobility types) | 1 | Archon (StarCraft II) |
+| Drone launcher (weapon families) with Armour-piercing (damage types) | 1 | Drone Operator (Tempest Rising) |
+| Heavy (armour classes) with Small (sizes) | 1 | Hunter Captain (Halo Wars 2) |
+| Hover (mobility types) on the class Walker / mech | 1 | Archon (StarCraft II) |
+| Hover (mobility types) with Very slow (speed bands) | 1 | Kaiju (Planetary Annihilation) |
+| Huge (sizes) below T3 | 1 | Kaiju (Planetary Annihilation) |
+| Humanoid mech (body plans) on the class Hovercraft | 1 | Mecha Tengu (Command & Conquer: Red Alert 3) |
+| Humanoid mech (body plans) with Hover (mobility types) | 1 | Mecha Tengu (Command & Conquer: Red Alert 3) |
+| Laser (weapon families) with Armour-piercing (damage types) | 1 | Hunter (Halo Wars) |
+| Laser (weapon families) with Kinetic (damage types) | 1 | Multigunner IFV (Command & Conquer: Red Alert 3) |
+| Launcher rack (body plans) with Radial (aim / mount) | 1 | Manhattan (Planetary Annihilation) |
+| Magnetic (weapon families) with Structures (target types) | 1 | Magnetron (Command & Conquer: Red Alert 2) |
+| Melee weapon (weapon families) with Explosive (damage types) | 1 | Tempest Sphere (Tempest Rising) |
+| Melee weapon (weapon families) with High air (target types) | 1 | Arbiter (Halo Wars) |
+| Melee weapon (weapon families) with Kinetic (damage types) | 1 | Enlightened (Tempest Rising) |
+| Melee weapon (weapon families) with Low air (target types) | 1 | Arbiter (Halo Wars) |
+| Melee weapon (weapon families) with Ram / kamikaze (weapon delivery) | 1 | Tempest Sphere (Tempest Rising) |
+| Multi-turret giant (body plans) below T3 | 1 | Kaiju (Planetary Annihilation) |
+| Multi-turret giant (body plans) on the class Hovercraft | 1 | Kaiju (Planetary Annihilation) |
+| Multi-turret giant (body plans) with Hover (mobility types) | 1 | Kaiju (Planetary Annihilation) |
+| On foot (mobility types) with Very fast (speed bands) | 1 | Chrono Legionnaire (Command & Conquer: Red Alert 2) |
+| Open mount (body plans) with Body aim (aim / mount) | 1 | Prophet of Regret (Halo Wars) |
+| Pilot eject (on death) on the class Infantry | 1 | William Mason (Iron Harvest) |
+| Raider / flanker (roles) without any of these: speed "Fast" or more, pattern "Cloak", pattern "Teleport", target "Low air", target "High air" | 1 | Zergling (StarCraft II) |
+| Railgun / gauss (weapon families) with Projectile (weapon delivery) | 1 | Executioner (Gladiator) (MechWarrior / BattleTech) |
+| Repair tool (weapon families) with Hitscan (weapon delivery) | 1 | Field Mechanic (Command & Conquer: Red Alert) |
+| Tesla / electric (weapon families) with Armour-piercing (damage types) | 1 | Voltaic Tank (Tempest Rising) |
+| Torpedoes (weapon families) on the class Walker / mech | 1 | Commander (Planetary Annihilation) |
+| Wheels (mobility types) with Very slow (speed bands) | 1 | SHM-68 "Nakovalnya" (Iron Harvest) |
+
+## 7. Vocabulary gaps
+
+Places where the term a unit got is not the term its researcher wanted. There are two kinds:
+
+- **No such term:** the word list has nothing for it. These feed the next version of the word lists.
+- **Another term won:** the list has the term, but the field rules gave the unit another one.
+
+| Where | Notes | No such term | Another term won |
+|---|---:|---:|---:|
+| Roles | 60 | 11 | 49 |
+| Body plans | 27 | 27 |  |
+| Mobility types | 27 | 27 |  |
+| Damage types | 11 | 8 | 3 |
+| Mechanics without a pattern of their own | 13 | 13 |  |
+| Weapon families | 7 | 7 |  |
+| Weapon traits | 7 | 7 |  |
+| Unit classes | 4 | 4 |  |
+| What happens on death | 3 | 3 |  |
+| Armour models and classes | 4 | 3 | 1 |
+| Everything else | 30 | 29 | 1 |
+
+### Roles
+
+| Unit | Got | Wanted |
+|---|---|---|
+| Scarab (Halo Wars 2) | Anti-infantry, Anti-armour, Anti-air | an anti-structure role |
+| Shroud (Halo Wars 2) | Buffer / aura | a protector role for units that hide or shield allies |
+| Kinsano's Cyclops (Halo Wars 2) | Anti-infantry, Frontline assault, Area denial | an anti-structure (anti-building) role |
+| Bluehawk (Planetary Annihilation) | Frontline assault | skirmisher |
+| Manhattan (Planetary Annihilation) | Frontline assault | mobile bomb (or siege) |
+| Nyx (Planetary Annihilation) | none | an electronic-warfare or concealment role |
+| Submarine (Command & Conquer: Red Alert) | Frontline assault | an anti-ship role |
+| Carrier (StarCraft II) | Frontline assault | Assault is written as a short to medium range brawler; this is a long-reach capital ship that fights through drones, and no role names that job. |
+| Warp Prism (StarCraft II) | Transport | a role for a unit that is itself a spawn point |
+| Overlord (StarCraft II) | Logistics | a role for units that hold up the team's unit cap |
+| Tempest Sphere (Tempest Rising) | Anti-infantry, Frontline assault | a base-breaking (anti-structure) role |
+| Battle Bus (Command & Conquer: Generals) | Transport, Anti-infantry, Anti-armour | Area denial *(another term won)* |
+| Brute Chieftain (Halo Wars) | Frontline assault, Disabler / control, Anti-infantry | Anti-armour *(another term won)* |
+| Cyclops (Halo Wars) | Frontline assault | Artillery / siege *(another term won)* |
+| Skitterer (Halo Wars 2) | Buffer / aura, Anti-infantry | Scout / recon *(another term won)* |
+| Jerome-092 (Halo Wars 2) | Infiltrator / saboteur, Anti-armour | Disabler / control *(another term won)* |
+| Colossus (Halo Wars 2) | Anti-armour, Anti-infantry | Disabler / control *(another term won)* |
+| Jackrabbit (Halo Wars 2) | Scout / recon, Raider / flanker | Anti-armour *(another term won)* |
+| Anna Kos (Iron Harvest) | Anti-infantry, Support, Disabler / control | Marksman / overwatch *(another term won)* |
+| Anna Kos (Iron Harvest) | Anti-infantry, Support, Disabler / control | Scout / recon *(another term won)* |
+| Olga Morozova (Iron Harvest) | Anti-infantry, Scout / recon | Anti-armour *(another term won)* |
+| M-22 "Stark" (Iron Harvest) | Frontline assault, Anti-infantry | Anti-armour *(another term won)* |
+| Firestarter FS9-H (MechWarrior / BattleTech) | Anti-infantry | Scout / recon *(another term won)* |
+| Phoenix Hawk LAM PHX-HK2 (MechWarrior / BattleTech) | Frontline assault, Anti-infantry | Raider / flanker *(another term won)* |
+| Locusts (Planetary Annihilation) | Frontline assault | Raider / flanker *(another term won)* |
+| Minelayer (Command & Conquer: Red Alert, Allied Forces) | area-denial alone | Anti-armour *(another term won)* |
+| Mobile Gap Generator (Command & Conquer: Red Alert) | Buffer / aura | Support *(another term won)* |
+| M.A.D. Tank (Command & Conquer: Red Alert) | Artillery / siege | Anti-armour *(another term won)* |
+| Robot Tank (Command & Conquer: Red Alert 2) | Anti-armour, Frontline assault | Raider / flanker *(another term won)* |
+| Magnetron (Command & Conquer: Red Alert 2) | Artillery / siege, Disabler / control | Anti-armour *(another term won)* |
+| Mastermind (Command & Conquer: Red Alert 2) | Anti-infantry, Frontline assault | Anti-armour *(another term won)* |
+| Kirov Airship (Command & Conquer: Red Alert 3) | Artillery / siege | Anti-armour *(another term won)* |
+| Sickle (Command & Conquer: Red Alert 3) | Anti-infantry, Scout / recon, Frontline assault | Disabler / control *(another term won)* |
+| Adept (StarCraft II) | Anti-infantry, Raider / flanker | Scout / recon *(another term won)* |
+| Archon (StarCraft II) | Frontline assault, Anti-infantry | Anti-air *(another term won)* |
+| Disruptor (StarCraft II) | Anti-infantry | Artillery / siege *(another term won)* |
+| High Templar (StarCraft II) | Disabler / control, Area denial | Anti-infantry *(another term won)* |
+| Mothership (StarCraft II) | Buffer / aura, Area denial | Disabler / control *(another term won)* |
+| Sentry (StarCraft II) | Area denial, Buffer / aura | Scout / recon *(another term won)* |
+| Stalker (StarCraft II) | Anti-armour, Frontline assault | Anti-air *(another term won)* |
+| Stalker (StarCraft II) | Anti-armour, Frontline assault | Raider / flanker *(another term won)* |
+| Battlecruiser (StarCraft II) | Frontline assault, Anti-air | Raider / flanker *(another term won)* |
+| Cyclone (StarCraft II) | Frontline assault | Raider / flanker *(another term won)* |
+| Ghost (StarCraft II) | Anti-infantry, Disabler / control, Raider / flanker | Marksman / overwatch *(another term won)* |
+| Ghost (StarCraft II) | Anti-infantry, Disabler / control, Raider / flanker | Artillery / siege *(another term won)* |
+| Liberator (StarCraft II) | Anti-air | Artillery / siege *(another term won)* |
+| Liberator (StarCraft II) | Anti-air | Anti-armour *(another term won)* |
+| Raven (StarCraft II) | Scout / recon, Area denial, Disabler / control | Support *(another term won)* |
+| Viking (StarCraft II) | Anti-air | Raider / flanker *(another term won)* |
+| Baneling (StarCraft II) | Anti-infantry, Area denial | Raider / flanker *(another term won)* |
+| Baneling (StarCraft II) | Anti-infantry, Area denial | Artillery / siege *(another term won)* |
+| Corruptor (StarCraft II) | Anti-air | Artillery / siege *(another term won)* |
+| Hydralisk (StarCraft II) | none | Anti-air *(another term won)* |
+| Overlord (StarCraft II) | Logistics, Buffer / aura, Transport | Scout / recon *(another term won)* |
+| Overseer (StarCraft II) | Scout / recon, Infiltrator / saboteur | Disabler / control *(another term won)* |
+| Ravager (StarCraft II) | Frontline assault | Artillery / siege *(another term won)* |
+| Roach (StarCraft II) | Frontline assault | Raider / flanker *(another term won)* |
+| Viper (StarCraft II) | Disabler / control, Anti-air | Area denial *(another term won)* |
+| Tempest Sphere (Tempest Rising) | Anti-infantry, Frontline assault | Anti-armour *(another term won)* |
+| Drone Operator (Tempest Rising) | Anti-armour, Anti-air | Scout / recon *(another term won)* |
+
+### Body plans
+
+| Unit | Got | Wanted |
+|---|---|---|
+| Ghost (Halo Wars) | Fixed-gun hull | open bike frame with fixed guns |
+| Elephant (Halo Wars) | Troop carrier | It is a mobile troop factory rather than a carrier; no body plan describes a vehicle that unfolds into a building. |
+| Anna Kos (Iron Harvest) | Humanoid | a soldier with an animal partner (a humanoid body plus a beast) |
+| Phoenix Hawk LAM PHX-HK2 (MechWarrior / BattleTech) | Fixed-wing | a winged 'Mech, half fighter and half walker |
+| Kaiju (Planetary Annihilation) | Multi-turret giant | hover warship hull |
+| Locusts (Planetary Annihilation) | Micro-bot | swarm cloud |
+| Manhattan (Planetary Annihilation) | Launcher rack | a bomb carrier hull |
+| Minelayer (Command & Conquer: Red Alert, Allied Forces) | Troop carrier | an enclosed utility or cargo hull with no troop compartment |
+| M.A.D. Tank (Command & Conquer: Red Alert) | Launcher rack | a heavy tank hull carrying a device instead of a gun, with no turret |
+| Minelayer (Command & Conquer: Red Alert, Soviet Union) | Troop carrier | an enclosed utility or cargo hull with no troop compartment |
+| Mastermind (Command & Conquer: Red Alert 2) | Hull with turret | a tracked hull carrying an emitter dome and no gun |
+| Slave Miner (Command & Conquer: Red Alert 2) | Hull with turret | a body plan for a large hauler or mobile refinery |
+| Archon (StarCraft II) | Creature | a floating energy figure |
+| Carrier (StarCraft II) | Rotorcraft | a body plan for a hovering capital warship |
+| Disruptor (StarCraft II) | Disc | a floating sphere |
+| Mothership (StarCraft II) | Disc | a body plan for a hovering capital warship |
+| Oracle (StarCraft II) | Rotorcraft | a body plan for a small hovering spacecraft |
+| Phoenix (StarCraft II) | Rotorcraft | a body plan for a small hovering spacecraft |
+| Tempest (StarCraft II) | Rotorcraft | a body plan for a hovering capital warship |
+| Void Ray (StarCraft II) | Rotorcraft | a body plan for a hovering warship |
+| Warp Prism (StarCraft II) | Rotorcraft | a body plan for a small hovering spacecraft |
+| Battlecruiser (StarCraft II) | Rotorcraft | a body plan for a hovering capital warship |
+| Hellion (StarCraft II) | Open mount | a light enclosed buggy with a weapon on its frame |
+| Tempest Sphere (Tempest Rising) | Fixed-gun hull | a sphere body: an armoured ball whose whole hull is the weapon |
+| Sentinel (Tempest Rising) | Open mount | a scout car or armoured car body with one gun mount |
+| Thunderhead (Tempest Rising) | Rotorcraft | a body plan for a floating alien hull with no rotors or wings |
+| Vimana (Tempest Rising) | Disc | a body plan for a huge flying pyramid or floating fortress |
+
+### Mobility types
+
+| Unit | Got | Wanted |
+|---|---|---|
+| SHM-68 "Nakovalnya" (Iron Harvest) | Wheels | a wheel-and-leg drive: big wheels shoved along by small legs |
+| Phoenix Hawk LAM PHX-HK2 (MechWarrior / BattleTech) | Hovering flight | low flight in ground effect |
+| Icarus (Planetary Annihilation) | Hovering flight | a single air layer for games that do not split fliers |
+| Chrono Legionnaire (Command & Conquer: Red Alert 2) | On foot | teleport-only movement (no walking) |
+| Mecha Tengu (Command & Conquer: Red Alert 3) | Jet | a fixed-wing flight type that can also hover in place (a VTOL fighter) |
+| Carrier (StarCraft II) | Hovering flight | The game's fliers hover, yet only weapons marked for Air reach them, so they do not behave as low fliers that most direct-fire weapons can hit. |
+| Colossus (StarCraft II) | Many legs | a ground unit that anti-air weapons can also hit |
+| Mothership (StarCraft II) | Hovering flight | a hovering flier that only anti-air weapons reach |
+| Observer (StarCraft II) | Hovering flight | a hovering flier that only anti-air weapons reach |
+| Oracle (StarCraft II) | Hovering flight | a hovering flier that only anti-air weapons reach |
+| Phoenix (StarCraft II) | Hovering flight | a hovering flier that only anti-air weapons reach |
+| Tempest (StarCraft II) | Hovering flight | The game's fliers hover, yet only weapons marked for Air reach them, so they do not behave as low fliers that most direct-fire weapons can hit. |
+| Void Ray (StarCraft II) | Hovering flight | a hovering flier that only anti-air weapons reach |
+| Warp Prism (StarCraft II) | Hovering flight | a hovering flier that only anti-air weapons reach |
+| Banshee (StarCraft II) | Hovering flight | a hovering flier that only anti-air weapons reach |
+| Battlecruiser (StarCraft II) | Hovering flight | The game's fliers hover, yet only weapons marked for Air reach them, so they do not behave as low fliers that most direct-fire weapons can hit. |
+| Liberator (StarCraft II) | Hovering flight | a flier that hovers but that only anti-air weapons can reach |
+| Medivac (StarCraft II) | Hovering flight | a hovering flier that only anti-air weapons reach |
+| Raven (StarCraft II) | Hovering flight | The game's fliers hover, yet only weapons marked for Air reach them, unlike the low fliers this term describes. The game has one air layer. |
+| Viking (StarCraft II) | Hovering flight | a flier that hovers but that only anti-air weapons can reach |
+| Brood Lord (StarCraft II) | Hovering flight | The game's fliers hover, yet only weapons marked for Air reach them, so they do not behave as low fliers that most direct-fire weapons can hit. |
+| Corruptor (StarCraft II) | Hovering flight | a flier that hovers but that only anti-air weapons can reach |
+| Mutalisk (StarCraft II) | Hovering flight | a flier that hovers but that only anti-air weapons can reach |
+| Overlord (StarCraft II) | Hovering flight | a floating or gasbag flight type below t3 |
+| Overseer (StarCraft II) | Hovering flight | The game's fliers hover, yet only weapons marked for Air reach them, unlike the low fliers this term describes. The game has one air layer. |
+| Viper (StarCraft II) | Hovering flight | The fliers of this game hover, yet only weapons marked for Air reach them, unlike the low fliers this term describes. The game has one air layer. |
+| Tempest Sphere (Tempest Rising) | Wheels | a rolling-ball (sphere) mobility type |
+
+### Damage types
+
+| Unit | Got | Wanted |
+|---|---|---|
+| Chrono Legionnaire (Command & Conquer: Red Alert 2) | Energy | a damage type that erases regardless of armour |
+| Boris (Command & Conquer: Red Alert 2) | Energy | explosive, from the called-in jets' bombs |
+| Magnetron (Command & Conquer: Red Alert 2) | Kinetic | no damage against vehicles (a pure move effect), shaking damage against buildings |
+| Hammer Tank (Command & Conquer: Red Alert 3) | Energy | a damage type that ignores armour |
+| Terror Drone (Command & Conquer: Red Alert 3) | Melee | explosive (against vehicles) or kinetic (against infantry) |
+| Terror Drone (Command & Conquer: Red Alert 3) | EMP | The beam only immobilises: the target can't move, transform or deploy, but its weapons keep working (the Allied aircraft carrier is the one exception). The emp damage type stands for a full shutdown. |
+| Sentinel (Tempest Rising) | Kinetic | a damage type that ignores armour (the game's Omni) |
+| Vimana (Tempest Rising) | Energy | a damage type that ignores every resistance and armour (the game's Omni) |
+| Arbiter (Halo Wars) | Melee | Energy *(another term won)* |
+| Carrier (StarCraft II) | Explosive | Energy *(another term won)* |
+| Siege Tank (StarCraft II) | Explosive | Armour-piercing *(another term won)* |
+
+### Mechanics without a pattern of their own
+
+| Unit | Got | Wanted |
+|---|---|---|
+| Hunter (Halo Wars) | upgrade-in-field | deflect-shots |
+| Prophet of Regret (Halo Wars) | upgrade-in-field | A bought, permanent change of form with no button. transform is a key that switches back and forth, so the upgrade pattern, which allows a whole new form, fits better. |
+| Jackrabbit (Halo Wars 2) | no pattern | a pattern for neutralising or taking map control points |
+| Jackrabbit (Halo Wars 2) | no pattern | a pattern for neutralising or taking map control points |
+| Methane Wagon (Halo Wars 2) | rally-allies | buff-and-curse-aura |
+| Elemental (MechWarrior / BattleTech) | none | drop-spent-weapon: throw away a heavy weapon to move better |
+| Executioner (Gladiator) (MechWarrior / BattleTech) | (no pattern) | volatile-weapon (a weapon trait or pattern) |
+| Raven RVN-3L (MechWarrior / BattleTech) | no pattern | a pattern for sensing moving enemies nearby |
+| Commander (Planetary Annihilation) | mind-control, capture-structure | capture by a beam that must match the target's remaining health |
+| Observer (StarCraft II) | deploy-siege-mode | a variant of it for planting to see farther at the price of the cloak |
+| Baneling (StarCraft II) | none | allow-building-targets |
+| Overseer (StarCraft II) | deploy-siege-mode | a sight-only deploy variant |
+| Vimana (Tempest Rising) | depend-on-relay | The home-pad variant fits except for the pad and its reload: it ties an aircraft to a landing pad where it rearms, while the Vimana never returns to its Gate and has no ammunition to reload there. Losing the relay destroys the Vimana outright, and only one Vimana may lean on each Gate. |
+
+### Weapon families
+
+| Unit | Got | Wanted |
+|---|---|---|
+| Vampire (Halo Wars) | Autocannon | needle-launcher |
+| Scarab (Halo Wars 2) | Laser | a held plasma beam |
+| Raven RVN-3L (MechWarrior / BattleTech) | Laser | a designator that is not counted as one of the lasers |
+| Chrono Legionnaire (Command & Conquer: Red Alert 2) | Laser | a temporal or erasing beam family |
+| Sentry (StarCraft II) | Laser | an energy beam that is not light |
+| Lurker (StarCraft II) | Small arms | a spike line that erupts from the ground |
+| Tempest Sphere (Tempest Rising) | Melee weapon | a ram family: the vehicle's own hull as the weapon |
+
+### Weapon traits
+
+| Unit | Got | Wanted |
+|---|---|---|
+| Arbiter (Halo Wars) | Splash | a trait or pattern for healing on a kill |
+| Chrono Legionnaire (Command & Conquer: Red Alert 2) | Root / pin, Silence / disarm | a stasis trait: the target can't act and can't be hurt while held |
+| Boris (Command & Conquer: Red Alert 2) | none | a designator trait: holding the beam calls a strike that lands only while the beam stays on |
+| Cryocopter (Command & Conquer: Red Alert 3) | Slow, Root / pin, Silence / disarm | freeze |
+| Colossus (StarCraft II) | Splash | a line swept across the front |
+| Tempest Sphere (Tempest Rising) | none | a vulnerability trait: hits make the target take extra damage from every source for a time |
+| Voltaic Tank (Tempest Rising) | none for the wind-up | a trait for an automatic wind-up before every shot |
+
+### Unit classes
+
+| Unit | Got | Wanted |
+|---|---|---|
+| Archon (StarCraft II) | Walker / mech | a floating energy being |
+| Disruptor (StarCraft II) | Hovercraft | a floating robot bigger than a drone |
+| Infestor (StarCraft II) | Infantry | a creature bigger than a soldier |
+| Roach (StarCraft II) | Infantry | a medium-sized war creature |
+
+### What happens on death
+
+| Unit | Got | Wanted |
+|---|---|---|
+| Battle Bus (Command & Conquer: Generals) | bail-out (proposal) | a second-life outcome: the lethal hit turns the hull into a static bunker with fresh health whose riders survive hurt and keep fighting until it falls |
+| M.A.D. Tank (Command & Conquer: Red Alert) | Bail out | crew that leave when a self-destruct starts |
+| Slave Miner (Command & Conquer: Red Alert 2) | Bail out | minions defect to the killer |
+
+### Armour models and classes
+
+| Unit | Got | Wanted |
+|---|---|---|
+| Battle Bus (Command & Conquer: Generals) | Single health bar | a second-life armour model: a lethal hit starts one more, larger health pool in a new form |
+| William Mason (Iron Harvest) | Downed, revivable | an outer shell with its own health over a pilot who fights on when it breaks |
+| Mammoth Tank (Command & Conquer: Red Alert) | Self-repair | self-repair that stops at a health threshold |
+| Commander (Planetary Annihilation) | Heavy | Super-heavy *(another term won)* |
+
+### Everything else
+
+| Field | Unit | Got | Wanted |
+|---|---|---|---|
+| `armament` | Methane Wagon (Halo Wars 2) | no weapon | the wagon's weak plain attack |
+| `armament/can_target` | Bluehawk (Planetary Annihilation) | infantry, ground vehicles, structures, naval | an orbital target kind |
+| `armament/mount` | Atlas AS7-D (MechWarrior / BattleTech) | Limited arc | a way to record a rear-facing mount |
+| `armament/mount` | Firestarter FS9-H (MechWarrior / BattleTech) | Limited arc | rear-facing arc |
+| `armament/mount` | Sickle (Command & Conquer: Red Alert 3) | Limited arc | split arcs: several mounts that together cover the whole circle, with only some able to bear on one target |
+| `armament/range` | Yak (Command & Conquer: Red Alert) | Off-screen | long (the band its reach alone gives) |
+| `armament/slot` | Shieldmaiden (Tempest Rising) | acquired | a way to mark a weapon change that a commander power (a doctrine) adds |
+| `combos` | Hacker (Command & Conquer: Generals) | no link for the Internet Center | a link kind for a friendly building that a unit works with |
+| `cost_band/band` | Enlightened (Tempest Rising) | Very low | a free value, or null allowed for a unit that is never bought in a game with costs |
+| `countered_by` | Atlas (Planetary Annihilation) | class:aircraft | an orbital target or class |
+| `countered_by` | Boris (Command & Conquer: Red Alert 2) | unit link alone | a term for a vehicle that crushes heroes, vehicles and walls (the Yuri's Revenge omni-crusher) |
+| `crew/model` | Robot Tank (Command & Conquer: Red Alert 2) | Remote operator | remote control from a structure rather than a parked soldier |
+| `crew/passengers/kind` | Thunderhead (Tempest Rising) | passenger-cargo | a seat kind for riders housed in a separate structure that the unit places and recalls |
+| `mobility/handling` | Submarine (Command & Conquer: Red Alert) | Steer | a default handling for naval-submerged |
+| `mobility/speed` | Queen (StarCraft II) | Very slow | a speed that depends on the ground |
+| `mobility/traits` | Sentry Drone (Command & Conquer: Generals) | none | an automatic deploy step: the unit stops and unpacks before its weapon can fire and packs up before it moves, with no button |
+| `mobility/traits` | Mammoth Tank (Command & Conquer: Red Alert) | Crush | crush that runs over infantry only |
+| `mobility/traits` | Submarine (Command & Conquer: Red Alert) | none | burrow, as an automatic dive |
+| `modes` | Battle Bus (Command & Conquer: Generals) | no class or body change | a structure class and body plan for a vehicle's static bunker form |
+| `modes` | Skitterer (Halo Wars 2) | (none) | an attached mode |
+| `modes` | Slave Miner (Command & Conquer: Red Alert 2) | no class or body change | a structure class and body for a deployed building form |
+| `nature` | Archon (StarCraft II) | Organic | a being of energy |
+| `nature` | Hellion (StarCraft II) | Crewed machine | a mode that adds a nature |
+| `resources` | Phoenix Hawk LAM PHX-HK2 (MechWarrior / BattleTech) | Shared heat, Fuel | limited-ammo as a third |
+| `resources` | Enlightened (Tempest Rising) | none | a way to record that the unit is itself its side's second resource |
+| `sensors/traits` | Mobile Gap Generator (Command & Conquer: Red Alert) | none | an always-on area shroud for the enemy, if shroud-area gets a sensor-trait twin |
+| `sensors/traits` | Colossus (StarCraft II) | none | sees up onto higher ground |
+| `strengths` | Thor (StarCraft II) | size:huge | an immune link that can name a weapon trait such as slow |
+| `strengths` | Ultralisk (StarCraft II) | pattern:shrug-off-control | an immune link that can name a weapon trait such as slow or stun |
+| `nature` | Prophet of Regret (Halo Wars) | Crewed machine | Organic *(another term won)* |

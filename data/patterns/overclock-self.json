@@ -5,7 +5,7 @@
   "id": "overclock-self",
   "status": "proposed",
   "name": "Overclock yourself",
-  "aliases": ["stim", "overdrive", "self-buff", "power surge", "stat buff"],
+  "aliases": ["stim", "overdrive", "self-buff", "power surge", "stat buff", "drain-team-funds"],
   "source_terms": [
     "Gastroburners",
     "Stimpack",
@@ -14,12 +14,13 @@
     "MASC",
     "Zealot Overdrive Engine",
     "Stim",
-    "Overload"
+    "Overload",
+    "Rage"
   ],
   "category": "mode-change",
   "also_in": ["mobility"],
   "generic": true,
-  "summary": "On a key the unit enters a short boosted state: it moves, fires or reloads faster, hits harder or gains bonus health, for a few seconds or for as long as it keeps the boost running. Usually it pays: a slice of health when it starts, damage for every second it runs, more damage taken while boosted, a slowdown or lock-up afterwards, or slower movement in return for more damage. A free burst of speed alone is dash, and a short trade of speed or firepower for damage reduction is brace. The levers are what is boosted, what it costs and when (on use, while running, afterwards), how long it lasts, whether it can be ended early, and whether teammates can pay the cost back.",
+  "summary": "On a key the unit enters a short boosted state: it moves, fires or reloads faster, hits harder or gains bonus health, for a few seconds or for as long as it keeps the boost running. Usually it pays: a slice of health when it starts, damage for every second it runs, the team's money for every second, more damage taken while boosted, a slowdown or lock-up afterwards, or slower movement in return for more damage. A free burst of speed alone is dash, and a short trade of speed or firepower for damage reduction is brace. The levers are what is boosted, what it costs and when (on use, while running, afterwards), how long it lasts, whether it can be ended early, and whether teammates can pay the cost back.",
   "counterplay": [
     "Back off and wait it out: once the boost is over, the unit loses its edge.",
     "Focus it while it is boosted if the boost makes it take more damage, or right after it has paid health to start.",
@@ -315,6 +316,60 @@
           }
         ]
       }
+    },
+    {
+      "id": "paid-rampage",
+      "name": "Paid rampage",
+      "summary": "Switched on, it moves much faster and hits much harder for as long as its team pays: a small sum to start, then money every second, more with each blow. It takes extra damage all the while.",
+      "min_spice": 2,
+      "seen_in": "Halo Wars Arbiter (Rage)",
+      "overrides": {
+        "min_tier": "t2",
+        "kinds": ["toggle", "channel"],
+        "requires": [
+          ["hits:infantry", "hits:ground-vehicle", "hits:structure"],
+          [
+            "damage:kinetic",
+            "damage:armour-piercing",
+            "damage:explosive",
+            "damage:fire",
+            "damage:electric",
+            "damage:energy",
+            "damage:cryo",
+            "damage:sonic",
+            "damage:toxic",
+            "damage:emp",
+            "damage:melee",
+            "damage:psionic"
+          ]
+        ],
+        "adds_strengths": [
+          {
+            "ref": "pattern:overclock-self",
+            "why": "While its team pays, it runs down and beats targets that it could never catch or kill otherwise."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:overclock-self",
+            "why": "The rampage eats the team's money, fastest while it strikes, and it takes extra damage until it ends."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "range:>=long",
+            "why": "Long-range units can give ground and wait until the power is off, so its team pays for nothing."
+          },
+          {
+            "ref": "role:raider",
+            "why": "Raiders cut off the income that pays for it, and without money it goes off."
+          },
+          {
+            "ref": "pattern:block-abilities",
+            "why": "An effect that blocks abilities ends it at once, and the money already spent is lost."
+          }
+        ]
+      }
     }
   ],
   "generator": {
@@ -371,8 +426,8 @@
     "As a generic stat-buff pattern, may it ever be a card's signature? (This file says no: slot extra.)"
   ],
   "shooter_fit": {
-    "score": 4,
-    "reason": "Cheap to build and common in shooters (Apex Legends' stim, PlanetSide 2's overdrive, Overwatch's Overload), and readable as a glow and a timer; as a generic pattern it fills out cards rather than defining them."
+    "score": 3,
+    "reason": "Apex Legends' stim and Overwatch's Overload show a familiar, readable choice: press before committing and pay the price after. It is a sensible support button on many cards, but rarely what a unit is about."
   },
   "confidence": "high",
   "review": {

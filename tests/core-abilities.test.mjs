@@ -31,7 +31,7 @@ function draftAt(inputs, spice) {
 }
 
 describe('A1 and A6: which patterns and variants can be offered', () => {
-  it('every variant can be offered for some input at spice 5, but the four the hard-control rules keep off cards', () => {
+  it('every variant can be offered for some input at spice 5, but the three the hard-control rules keep off cards', () => {
     const offered = new Set()
     for (const role of ['anti-infantry', 'assault', 'scout']) {
       for (const cls of CLASSES) {
@@ -45,7 +45,7 @@ describe('A1 and A6: which patterns and variants can be offered', () => {
       }
     }
     // A variant that needs a signature-only pattern can only be an extra on a card whose signature is that pattern.
-    const missing = data.patterns.flatMap(p => p.variants.map(v => `${p.id}/${v.id}`)).filter(x => !offered.has(x))
+    const missing = data.patterns.filter(p => p.status !== 'merged').flatMap(p => p.variants.map(v => `${p.id}/${v.id}`)).filter(x => !offered.has(x))
     const left = missing.filter(x => {
       const [pid, vid] = x.split('/')
       const needs = blockOf(ix.patternById.get(pid), vid).requires.flat().filter(l => l.startsWith('pattern:')).map(l => l.slice(8))
@@ -61,7 +61,7 @@ describe('A1 and A6: which patterns and variants can be offered', () => {
       }
       return true
     })
-    assert.deepEqual(left.sort(), ['confuse-enemies/curse-one-ally', 'dash/pin-charge', 'mind-control/auto-capture-field', 'passenger-sets-weapon/tool-seat'])
+    assert.deepEqual(left.sort(), ['confuse-enemies/curse-one-ally', 'dash/pin-charge', 'passenger-sets-weapon/tool-seat'])
   })
 
   it('G13: when the role needs a tool and one fits, the signature is drawn among the tools only; its weight is the pattern odds (S1, S5, A1)', () => {
@@ -216,8 +216,8 @@ describe('A6, A7, A11: may a pattern join the card?', () => {
         assert.match(mayJoin(ix, [{ pattern: b.pattern, variant: w }], a.pattern, v), /A7|A11/)
       }
     }
-    const signature = { pattern: 'bombard-area', variant: 'planted-beacon', kind: 'active', cooldown: 'long' }
-    const abilities = [{ pattern: 'throw-explosive', variant: 'demolition-charge', kind: 'active', cooldown: 'medium' }]
+    const signature = { pattern: 'throw-explosive', variant: 'remote-charge', kind: 'active', cooldown: 'long' }
+    const abilities = [{ pattern: 'lay-mines', variant: 'command-trigger', kind: 'active', cooldown: 'medium' }]
     const both = list => roll({ ...data, rules: { ...data.rules, same_mechanic: list } }, { seed: 'both', spice: 5, inputs: { tier: 't3' }, locks: { signature, abilities } })
     assert.equal(both([]).ok, true, 'nothing but the list keeps the two apart')
     assert.equal(both(data.rules.same_mechanic).ok, false)
@@ -269,7 +269,7 @@ describe('A12: a unit that can only fly forward never deploys', () => {
 
 describe('A13: a pattern behind a switch', () => {
   const LEADER = 'lose-match-on-death'
-  const q = { seed: 'leader-405', spice: 5, inputs: { tier: 't2' } }
+  const q = { seed: 'leader-522', spice: 5, inputs: { tier: 't2' } }
 
   it('is on no card unless the request turns the switch on, and the card then says so', () => {
     const on = roll(data, { ...q, switches: ['leader'] })

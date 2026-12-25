@@ -22,7 +22,7 @@
   "also_in": ["support", "mobility"],
   "summary": "The unit is a pair: the player's own body and one lasting AI partner, usually an animal, with its own health and its own attack. In most versions the partner stays close, joins a fight by itself and obeys a few short orders on one key: go for that enemy, come back, sometimes stay there or scout ahead. It takes the enemy's attention off its fragile master. In some versions it also heals allies near it, carries its master as a mount or warns of enemies. It is not expendable: once killed it is gone for a long wait, and the master is much weaker until it returns. Unlike launched drones there is one partner (or a fixed pair) for the whole life, normally out at its master's side (the mount version stays hidden until called), and its worth lies in where the player sends it.",
   "counterplay": [
-    "Kill the companion when it is sent in alone: it stays away for a long time, and its master is much weaker without it.",
+    "Kill the companion when it is sent in alone: it stays away for a long time, and its master has to fight on without it.",
     "Or go past it: a unit that can reach the master ends the pair.",
     "Stay out of its leash: a companion fights only near its master, so fight from further away or pull it out of his reach.",
     "Use splash and sustained anti-infantry fire, which hurt both bodies when they stand together and cut the animal down on its way in.",
@@ -160,7 +160,7 @@
     ],
     "teammates": [
       "When the companion keeps an enemy busy, take the free shot.",
-      "Cover the owner while the companion is down: they are much weaker until it returns.",
+      "Cover the owner while the companion is down: they have to do without its help until it returns.",
       "Medics can heal the companion like a soldier, which shortens the time the owner spends alone.",
       "The enemy team calls out 'kill the bear' or 'ignore the bear' and commits together; a split answer feeds the pair."
     ],
@@ -187,7 +187,7 @@
     ]
   },
   "team_play": {
-    "potential": "medium",
+    "potential": "low",
     "hooks": ["bait-and-trap", "protector", "spotter"],
     "notes": "The companion pins or distracts a target so that the owner and teammates can shoot it. The healing twist turns it into a walking aid post for nearby teammates, and the scouting twist shares what the animals see. Enemies have to agree whether to kill the animal or go past it."
   },
@@ -212,7 +212,7 @@
       ]
     },
     "readability": {
-      "level": "high",
+      "level": "medium",
       "notes": [
         "From above, players must tell an AI animal from a player at a glance, and see whose it is.",
         "Two health bars, a leash and a respawn state per pair are a lot to show in a crowded fight.",
@@ -255,9 +255,37 @@
     {
       "id": "helper-drone",
       "name": "Helper machine",
-      "summary": "A small helper machine does chores and little damage. Enemies don't target it, and it picks its owner up once when they go down.",
+      "summary": "A small helper machine does chores and little damage. Weapons that aim by themselves pass it over, and it picks its owner up once when they go down.",
       "min_spice": 3,
-      "seen_in": "Deep Rock Galactic Bosco"
+      "seen_in": "Deep Rock Galactic Bosco",
+      "overrides": {
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:command-companion",
+            "why": "When the helper is destroyed, nobody does its chores any more, and nobody picks its owner up when they go down."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "class:infantry",
+            "why": "A lone soldier who passes the helper by has to bring its owner down twice, because it picks them up once."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "weapon-trait:splash",
+            "why": "Splash hurts master and companion together whenever they stand close."
+          },
+          {
+            "ref": "weapon:machine-gun",
+            "why": "Turrets pass the helper over, but a gunner who aims at it by hand soon shoots it down."
+          },
+          {
+            "ref": "class:vehicle",
+            "why": "The helper does little damage to anything, so a vehicle can ignore it and go for its owner."
+          }
+        ]
+      }
     },
     {
       "id": "leashed-twin",

@@ -1,0 +1,3840 @@
+{
+  "note": "The 58 possible doubles of plan step 4 and what was decided on each: drop (the version goes, its twin stays), move (the version changes its pattern), fold (a whole pattern goes into another) or keep. variants: what each version became, as first drafted; the pattern files hold the final texts, after the second check.",
+  "verdicts": [
+    {
+      "id": "F01",
+      "verdict": "drop",
+      "from": "drain-team-funds:paid-barrier",
+      "into": "gather-resources:spend-the-haul",
+      "title": "Two names for a barrier that burns your supplies",
+      "why": "You keep a barrier up while a stock of material burns away, and the enemy shoots until the stock is gone. The only real example burns the load it carries, so it is the gatherer's barrier again.",
+      "variants": [
+        {
+          "from": "drain-team-funds:paid-barrier",
+          "to": "gather-resources:spend-the-haul",
+          "how": "dropped as a double",
+          "min_spice": null
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "gather-resources",
+        "variant": "spend-the-haul",
+        "summary": "The gatherer can burn its own stored load to power a barrier that softens every hit, or a burst of speed, so it chooses between banking the money and surviving the trip.",
+        "why_text": "Takes over that the barrier softens hits and does not stop them. Its overrides stay as they are."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [
+          40
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "A unit that does not gather loses a barrier it can switch on and off for as long as money lasts; the barrier on a key with a recharge is all that is left for it.",
+      "confidence": "high",
+      "judge": 1
+    },
+    {
+      "id": "F02",
+      "verdict": "fold",
+      "from": "stack-to-overload:*",
+      "into": "freeze-and-shatter:*",
+      "title": "Two names for filling a meter, then breaking the target",
+      "why": "You keep hitting one enemy until a meter is full, then a heavy hit cashes it in; the enemy breaks away early or hunts whoever fills the meter. Cold or electric charge is only the look, so every version that plays differently stays, inside one idea.",
+      "variants": [
+        {
+          "from": "stack-to-overload:shared-charge",
+          "to": "freeze-and-shatter:shared-charge",
+          "how": "becomes",
+          "min_spice": 1,
+          "name": "Shared charge",
+          "summary": "Its normal shots charge an enemy vehicle. When the charge is full the vehicle overloads for a few seconds: it burns, crawls and loses its abilities but can still shoot, and finisher weapons deal it heavy bonus damage.",
+          "seen_in": "Tempest Rising Tempest Charge, Tempest Overflow and Voltaic Reaction",
+          "overrides": {
+            "kinds": [
+              "passive",
+              "active"
+            ],
+            "implies": [],
+            "requires": [
+              [
+                "hits:ground-vehicle",
+                "hits:low-air",
+                "hits:high-air"
+              ]
+            ],
+            "adds_strengths": [
+              {
+                "ref": "pattern:freeze-and-shatter",
+                "why": "Its ordinary shots charge up enemy vehicles, setting them up for the team to hit much harder."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:freeze-and-shatter",
+                "why": "The charge does nothing to soldiers or buildings, and pays off best when teammates hit the charged vehicle."
+              }
+            ],
+            "counters": [
+              {
+                "ref": "class:vehicle",
+                "why": "Charged enemy vehicles are set up to be punished, so the whole team can focus them down."
+              },
+              {
+                "ref": "armour-class:>=heavy",
+                "why": "The charge builds on heavy armour as well as light, so big tanks can be set up for the kill."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "class:infantry",
+                "why": "Soldiers can't be charged at all, so an infantry-heavy enemy leaves it with only its base damage."
+              }
+            ]
+          }
+        },
+        {
+          "from": "stack-to-overload:affinity-bonus",
+          "to": "freeze-and-shatter:brittle-chill",
+          "how": "dropped as a double",
+          "min_spice": null
+        },
+        {
+          "from": "stack-to-overload:charge-and-cash-in",
+          "to": "freeze-and-shatter:charge-and-cash-in",
+          "how": "becomes",
+          "min_spice": 2,
+          "name": "Charge and cash in",
+          "summary": "Its main weapon charges an enemy vehicle, and a slower finisher shot on a key cashes in the overload, so one player can do both, slowly.",
+          "seen_in": "Tempest Rising Machinist (Searchlight Sensor builds Charge, Tempest Arc has Voltaic Reaction)",
+          "overrides": {
+            "kinds": [
+              "active",
+              "passive"
+            ],
+            "implies": [],
+            "requires": [
+              [
+                "hits:ground-vehicle",
+                "hits:low-air",
+                "hits:high-air"
+              ]
+            ],
+            "adds_strengths": [
+              {
+                "ref": "pattern:freeze-and-shatter",
+                "why": "It can charge a vehicle and finish it by itself, without waiting for a teammate."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:freeze-and-shatter",
+                "why": "Doing both jobs alone is slow, and the charge does nothing to soldiers or buildings."
+              }
+            ],
+            "counters": [
+              {
+                "ref": "class:vehicle",
+                "why": "Charged enemy vehicles are set up to be punished, so the whole team can focus them down."
+              },
+              {
+                "ref": "armour-class:>=heavy",
+                "why": "The charge builds on heavy armour as well as light, so big tanks can be set up for the kill."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "class:infantry",
+                "why": "Soldiers can't be charged at all, so an infantry-heavy enemy leaves it with only its base damage."
+              }
+            ],
+            "min_tier": "t3"
+          }
+        },
+        {
+          "from": "stack-to-overload:overload-shot",
+          "to": "freeze-and-shatter:overload-shot",
+          "how": "becomes",
+          "min_spice": 2,
+          "name": "Overload shot",
+          "summary": "A single heavy shot overloads a vehicle at once, with no build-up, and sets it up for any finisher on the team.",
+          "seen_in": "Tempest Rising GDF Sniper's shot from stealth and the Tempest Instability Missile",
+          "overrides": {
+            "kinds": [
+              "active"
+            ],
+            "implies": [],
+            "requires": [
+              [
+                "hits:ground-vehicle",
+                "hits:low-air",
+                "hits:high-air"
+              ]
+            ],
+            "adds_strengths": [
+              {
+                "ref": "pattern:freeze-and-shatter",
+                "why": "One heavy shot overloads a vehicle at once and opens it for every finisher on the team."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:freeze-and-shatter",
+                "why": "It has one shot and then has to wait, and the shot does nothing special to soldiers or buildings."
+              }
+            ],
+            "counters": [
+              {
+                "ref": "class:vehicle",
+                "why": "Charged enemy vehicles are set up to be punished, so the whole team can focus them down."
+              },
+              {
+                "ref": "armour-class:>=heavy",
+                "why": "The charge builds on heavy armour as well as light, so big tanks can be set up for the kill."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "class:infantry",
+                "why": "Soldiers can't be charged at all, so an infantry-heavy enemy leaves it with only its base damage."
+              }
+            ]
+          }
+        },
+        {
+          "from": "stack-to-overload:charge-field",
+          "to": "freeze-and-shatter:charge-field",
+          "how": "becomes",
+          "min_spice": 2,
+          "name": "Charge field",
+          "summary": "A pulse or field around the unit charges every enemy vehicle inside it, so it sets up a whole column without aiming.",
+          "seen_in": "Tempest Rising Tempest Pulse (Cultivator) and Tempest fields",
+          "overrides": {
+            "kinds": [
+              "passive",
+              "active"
+            ],
+            "implies": [],
+            "requires": [],
+            "adds_strengths": [
+              {
+                "ref": "pattern:freeze-and-shatter",
+                "why": "Charges a whole column of vehicles at once, without aiming at any of them."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:freeze-and-shatter",
+                "why": "It has to drive in among the vehicles it wants to charge, and soldiers and buildings feel nothing."
+              }
+            ],
+            "counters": [
+              {
+                "ref": "class:vehicle",
+                "why": "Charged enemy vehicles are set up to be punished, so the whole team can focus them down."
+              },
+              {
+                "ref": "armour-class:>=heavy",
+                "why": "The charge builds on heavy armour as well as light, so big tanks can be set up for the kill."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "class:infantry",
+                "why": "Soldiers can't be charged at all, so an infantry-heavy enemy leaves it with only its base damage."
+              }
+            ]
+          }
+        },
+        {
+          "from": "stack-to-overload:ignite-burst",
+          "to": "freeze-and-shatter:ignite-burst",
+          "how": "becomes",
+          "min_spice": 2,
+          "name": "Ignite burst",
+          "summary": "Its hits fill a meter on an enemy vehicle. When the meter is full the vehicle bursts, which hurts it and everything near it, and the meter starts again.",
+          "seen_in": "Destiny 2 Scorch and Ignition, Monster Hunter blastblight",
+          "overrides": {
+            "kinds": [
+              "passive",
+              "active"
+            ],
+            "implies": [],
+            "requires": [
+              [
+                "hits:ground-vehicle",
+                "hits:low-air",
+                "hits:high-air"
+              ]
+            ],
+            "adds_strengths": [
+              {
+                "ref": "pattern:freeze-and-shatter",
+                "why": "When the meter is full the target bursts by itself and hurts everything near it, so no finisher is needed."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:freeze-and-shatter",
+                "why": "The burst comes only after many hits on one target, and one that gets away in time takes none of it."
+              }
+            ],
+            "counters": [
+              {
+                "ref": "class:vehicle",
+                "why": "Charged enemy vehicles are set up to be punished, so the whole team can focus them down."
+              },
+              {
+                "ref": "armour-class:>=heavy",
+                "why": "The charge builds on heavy armour as well as light, so big tanks can be set up for the kill."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "class:infantry",
+                "why": "Soldiers can't be charged at all, so an infantry-heavy enemy leaves it with only its base damage."
+              }
+            ]
+          }
+        },
+        {
+          "from": "stack-to-overload:stagger-window",
+          "to": "freeze-and-shatter:stagger-window",
+          "how": "becomes",
+          "min_spice": 3,
+          "name": "Stagger window",
+          "summary": "Any weapon fills a stagger gauge; at full the target is helpless for a moment and every hit on it does bonus damage, rewarding a team that saves its heavy shots for the window.",
+          "seen_in": "Armored Core VI ACS overload and Direct Hit damage",
+          "overrides": {
+            "kinds": [
+              "passive",
+              "active"
+            ],
+            "implies": [],
+            "requires": [
+              [
+                "hits:ground-vehicle",
+                "hits:low-air",
+                "hits:high-air"
+              ]
+            ],
+            "adds_strengths": [
+              {
+                "ref": "pattern:freeze-and-shatter",
+                "why": "Any weapon on its team helps to fill the gauge, and then every hit on the helpless target does more."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:freeze-and-shatter",
+                "why": "The window is short: a team that has already fired its heavy shots gets nothing out of it."
+              }
+            ],
+            "counters": [
+              {
+                "ref": "class:vehicle",
+                "why": "Charged enemy vehicles are set up to be punished, so the whole team can focus them down."
+              },
+              {
+                "ref": "armour-class:>=heavy",
+                "why": "The charge builds on heavy armour as well as light, so big tanks can be set up for the kill."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "class:infantry",
+                "why": "Soldiers can't be charged at all, so an infantry-heavy enemy leaves it with only its base damage."
+              }
+            ]
+          }
+        },
+        {
+          "from": "stack-to-overload:curse-rallies-attackers",
+          "to": "freeze-and-shatter:curse-rallies-attackers",
+          "how": "becomes",
+          "min_spice": 3,
+          "name": "Curse rallies attackers",
+          "summary": "Its hits build up a curse. When it is full the target is silenced and slowed, and every ally who hits it attacks faster while the curse lasts, so the whole team piles on.",
+          "seen_in": "Dota 2 Abaddon's Curse of Avernus (patches 7.20 to 7.35)",
+          "overrides": {
+            "kinds": [
+              "passive",
+              "active"
+            ],
+            "implies": [],
+            "requires": [
+              [
+                "hits:ground-vehicle",
+                "hits:low-air",
+                "hits:high-air"
+              ]
+            ],
+            "adds_strengths": [
+              {
+                "ref": "pattern:freeze-and-shatter",
+                "why": "A full curse takes the target's abilities away and speeds up every teammate who shoots at it."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:freeze-and-shatter",
+                "why": "The curse pays off only when teammates join in, and soldiers and buildings can't be cursed."
+              }
+            ],
+            "counters": [
+              {
+                "ref": "class:vehicle",
+                "why": "Charged enemy vehicles are set up to be punished, so the whole team can focus them down."
+              },
+              {
+                "ref": "armour-class:>=heavy",
+                "why": "The charge builds on heavy armour as well as light, so big tanks can be set up for the kill."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "class:infantry",
+                "why": "Soldiers can't be charged at all, so an infantry-heavy enemy leaves it with only its base damage."
+              }
+            ]
+          }
+        },
+        {
+          "from": "stack-to-overload:heat-to-shutdown",
+          "to": "disable-machine:heat-to-shutdown",
+          "how": "becomes",
+          "min_spice": 3,
+          "name": "Heat to shutdown",
+          "summary": "Its hits heat an enemy vehicle to just below its limit, so the vehicle shuts down only if its own firing adds the rest. One that stops shooting in time stays safe.",
+          "seen_in": "MechWarrior Online flamer heat cap; tabletop BattleTech flamers",
+          "overrides": {
+            "min_tier": "t2",
+            "kinds": [
+              "passive",
+              "channel"
+            ],
+            "requires": [
+              [
+                "hits:ground-vehicle",
+                "hits:low-air",
+                "hits:high-air"
+              ]
+            ],
+            "adds_strengths": [
+              {
+                "ref": "pattern:disable-machine",
+                "why": "Heats enemy machines to the brink, so one that keeps on firing shuts itself down."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:disable-machine",
+                "why": "A machine that holds its fire for a moment never shuts down, and the heat does nothing to soldiers."
+              }
+            ]
+          }
+        },
+        {
+          "from": "stack-to-overload:outright-execution",
+          "to": "freeze-and-shatter:outright-execution",
+          "how": "becomes",
+          "min_spice": 4,
+          "name": "Outright execution",
+          "summary": "A finisher hit destroys an overloaded vehicle outright, whatever its health or armour.",
+          "seen_in": "Tempest Rising Voltaic Reaction (Voltaic Tank, Operative, Machinist)",
+          "overrides": {
+            "kinds": [
+              "passive",
+              "active"
+            ],
+            "implies": [],
+            "requires": [
+              [
+                "hits:ground-vehicle",
+                "hits:low-air",
+                "hits:high-air"
+              ]
+            ],
+            "adds_strengths": [
+              {
+                "ref": "pattern:freeze-and-shatter",
+                "why": "Its finisher hit destroys any overloaded vehicle outright, whatever its health or armour."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:freeze-and-shatter",
+                "why": "Without a teammate who overloads the target first, its finisher hit is an ordinary one."
+              }
+            ],
+            "counters": [
+              {
+                "ref": "class:vehicle",
+                "why": "Charged enemy vehicles are set up to be punished, so the whole team can focus them down."
+              },
+              {
+                "ref": "armour-class:>=heavy",
+                "why": "The charge builds on heavy armour as well as light, so big tanks can be set up for the kill."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "class:infantry",
+                "why": "Soldiers can't be charged at all, so an infantry-heavy enemy leaves it with only its base damage."
+              }
+            ]
+          }
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "freeze-and-shatter",
+        "variant": null,
+        "summary": "Hits or a held beam fill a meter on one enemy, which slows it more and more. When the meter is full the target is crippled for a moment: frozen solid, so that it can't move, fire or use abilities, or overloaded, so that it burns, crawls and loses its abilities but can still shoot. The next heavy hit then does big bonus damage and ends it; some versions keep that bonus for a special finisher. If nobody follows up it wears off by itself, and the meter drains once the hits stop. The cold version gives up its own damage for the full stop. The charge version rides on an ordinary gun and works on vehicles only. Either way it is a setup tool: one player fills the meter and a teammate cashes it in, which gives the victim a moment to escape and their team a moment to help.",
+        "why_text": "This is the new summary of the whole pattern; no single variant changes. New name: Build up and break, because a card prints the pattern's name beside the key. Add stack-to-overload, charge stacking, build-up to overload and stack and detonate to its aliases. Every variant that comes over needs its own overrides (given with it in variants): no cold weapon implied, a weapon that can hit vehicles required, its own strength and weakness lines, and soldiers as the answer to it, because the base block is written for a cold beam. The heat trap goes to disable-machine instead: nobody cashes it in, and its answer is to stop shooting."
+      },
+      "seen_in_add": null,
+      "unit_links": [
+        {
+          "unit": "tempest-rising.dynasty.voltaic-tank",
+          "ability": "Voltaic Cannon (weapon, armament/0)",
+          "from": "stack-to-overload",
+          "to": "freeze-and-shatter"
+        },
+        {
+          "unit": "mechwarrior.inner-sphere.firestarter",
+          "ability": "Flamers (weapon, armament/0)",
+          "from": "stack-to-overload",
+          "to": "disable-machine"
+        }
+      ],
+      "text_that_names_it": [
+        {
+          "file": "data/units/tempest-rising.json",
+          "where": "units/4 (tempest-rising.dynasty.voltaic-tank) /combos/0/ref",
+          "now": "pattern:stack-to-overload",
+          "new": "pattern:freeze-and-shatter"
+        },
+        {
+          "file": "data/units/mechwarrior.json",
+          "where": "units/2 (mechwarrior.inner-sphere.firestarter) /strengths/1/ref",
+          "now": "pattern:stack-to-overload",
+          "new": "pattern:disable-machine"
+        },
+        {
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "/name",
+          "now": "Freeze and shatter",
+          "new": "Build up and break"
+        },
+        {
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "/counterplay/0",
+          "now": "Watch for the finishing hit: once the cold has caught a teammate, cover them before the heavy blow lands.",
+          "new": "Watch for the finishing hit: once a teammate's meter is full, cover them before the heavy blow lands."
+        },
+        {
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "/counterplay/1",
+          "now": "Kill or chase off the freezer first: its beam does little damage, and the Red Alert 3 Cryocopter can't even aim at aircraft.",
+          "new": "Kill or chase off whoever fills the meter first: without the build-up, the finisher's heavy hit is an ordinary one."
+        },
+        {
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "/counterplay/2",
+          "now": "Spread out, so one cold combo can't catch your whole team.",
+          "new": "Spread out, so one combo can't catch your whole team."
+        },
+        {
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "/player_translation/as_user/1",
+          "now": "You play one half of a combo: cold catches a target, then a heavy hit on it does bonus damage. Time it with your team so no cold is wasted.",
+          "new": "You play one half of a combo: a full meter opens the target, then a heavy hit on it does bonus damage. Time it with your team so none of it is wasted."
+        },
+        {
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "/player_translation/as_user/2",
+          "now": "A frozen target is helpless for a moment and brittle: ping it so a teammate with a heavy weapon shatters it. If nobody follows up it thaws, and the setup is wasted.",
+          "new": "A target with a full meter is open for a moment: ping it so a teammate with a heavy weapon finishes it. If nobody follows up it recovers, and the setup is wasted."
+        },
+        {
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "/player_translation/as_user/3",
+          "now": "After a freeze the target is briefly immune, so switch targets instead of locking one player down again and again.",
+          "new": "Afterwards the target is immune for a moment, so switch targets instead of locking one player down again and again."
+        },
+        {
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "/player_translation/as_user/4",
+          "now": "Pick fights near your teammates, and keep away from anti-air and long guns that kill you before your beam lands.",
+          "new": "Pick fights near your teammates, and keep away from anti-air and long guns that kill you before the meter is full."
+        },
+        {
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "/player_translation/as_target/0",
+          "now": "Frost on your unit warns that a finishing blow may follow: get out of the cold and back to cover or your team.",
+          "new": "Frost or sparks on your unit warn that your meter is filling: break contact and get back to cover or your team before the finishing blow."
+        },
+        {
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "/player_translation/as_target/1",
+          "now": "Frozen, you can't move, fire or use abilities for a short, fixed time (shortest for soldiers, a little longer for vehicles), shown as a crack ring. Hold F, the universal shake-off, to thaw faster.",
+          "new": "If a full meter freezes or staggers you, you can do nothing for a short, fixed time (shortest for soldiers, a little longer for vehicles), shown as a ring that runs down. Hold F, the universal shake-off, to get free faster."
+        },
+        {
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "/player_translation/as_target/2",
+          "now": "The ice breaks on the first heavy hit, which does bonus damage; a teammate's heal or repair tool on you also thaws you.",
+          "new": "The first heavy hit does bonus damage and ends it; a teammate's heal or repair tool on you sets you free as well."
+        },
+        {
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "/player_translation/as_target/3",
+          "now": "Once thawed you can't be frozen again for a few seconds, which a white outline shows.",
+          "new": "Once you are free, your meter can't fill again for a few seconds, which a white outline shows."
+        },
+        {
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "/player_translation/teammates/0",
+          "now": "Heavy single hits (cannons, snipers, a slam) turn the cold into kills, so whoever chills a target and whoever finishes it should call to each other.",
+          "new": "Heavy single hits (cannons, snipers, a slam) turn a full meter into kills, so whoever fills it and whoever finishes should call to each other."
+        },
+        {
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "/player_translation/teammates/1",
+          "now": "Cover whoever brings the cold, and be ready to hit as soon as it catches a target, before the cold wears off.",
+          "new": "Cover whoever fills the meter, and be ready to hit as soon as it is full, before it wears off."
+        },
+        {
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "/player_translation/feedback/0",
+          "now": "Frost shows on a target the cold has caught, and the finishing hit lands with a loud crack and flying ice.",
+          "new": "Frost or sparks grow on a target as its meter fills, and the finishing hit lands with a loud crack."
+        },
+        {
+          "file": "data/pattern-registry.json",
+          "where": "/patterns/19/name",
+          "now": "Freeze and shatter",
+          "new": "Build up and break"
+        },
+        {
+          "file": "data/pattern-registry.json",
+          "where": "/patterns/19/summary",
+          "now": "Slow, then freeze a target; the next hit on a frozen target does heavy damage.",
+          "new": "Fill a meter on an enemy with cold or charge until it is frozen or overloaded for a moment; the next heavy hit then does big bonus damage."
+        },
+        {
+          "file": "data/patterns/mark-target.json",
+          "where": "/related/3/id",
+          "now": "stack-to-overload",
+          "new": "freeze-and-shatter"
+        },
+        {
+          "file": "data/patterns/heal-from-debuff.json",
+          "where": "/related/4/id",
+          "now": "stack-to-overload",
+          "new": "freeze-and-shatter"
+        },
+        {
+          "file": "data/generator/rules.json",
+          "where": "/hard_control/entries/2/except",
+          "now": "[\"brittle-chill\",\"shatter-strike\",\"shatter-threshold\"]",
+          "new": "[\"brittle-chill\",\"shatter-strike\",\"shatter-threshold\",\"shared-charge\",\"charge-and-cash-in\",\"overload-shot\",\"charge-field\",\"ignite-burst\",\"stagger-window\",\"curse-rallies-attackers\",\"outright-execution\"]"
+        },
+        {
+          "file": "data/generator/rules.json",
+          "where": "/hard_control/entries/8/pattern",
+          "now": "stack-to-overload",
+          "new": "freeze-and-shatter"
+        },
+        {
+          "file": "data/generator/rules.json",
+          "where": "/hard_control/entries/8/escape",
+          "now": "3",
+          "new": "1"
+        },
+        {
+          "file": "data/workshop/words.json",
+          "where": "/helps_team/stack-to-overload",
+          "now": "[\"affinity-bonus\",\"curse-rallies-attackers\"]",
+          "new": null
+        },
+        {
+          "file": "data/workshop/words.json",
+          "where": "/helps_team/freeze-and-shatter",
+          "now": null,
+          "new": "[\"curse-rallies-attackers\"]"
+        },
+        {
+          "file": "data/workshop/words.json",
+          "where": "/feel/vehicle/up/20",
+          "now": "stack-to-overload",
+          "new": null
+        },
+        {
+          "file": "docs/generator-rules.md",
+          "where": "hard-control table, line 142",
+          "now": "| freeze-and-shatter, all but brittle-chill, shatter-strike, shatter-threshold | stun | /1 |",
+          "new": "| freeze-and-shatter: cold-beam, cold-snap, cold-trap, stand-still-hex, chain-shatter, grounded-flier | stun | /1 |"
+        },
+        {
+          "file": "docs/generator-rules.md",
+          "where": "hard-control table, line 148",
+          "now": "| stack-to-overload: stagger-window | stun | /3 |",
+          "new": "| freeze-and-shatter: stagger-window | stun | /1 |"
+        },
+        {
+          "file": "docs/generator-rules.md",
+          "where": "rule A11, line 109",
+          "now": "freeze-and-shatter with stack-to-overload (`variant-of`; already in `conflicts_with`; whether to merge stays yours at step 4)",
+          "new": "freeze-and-shatter with stack-to-overload (`variant-of`; since folded into one)"
+        },
+        {
+          "file": "docs/handoff.md",
+          "where": "section 4, item 3, line 216",
+          "now": "3. Left for him at the pattern review (plan step 4): whether to fold `stack-to-overload` into `freeze-and-shatter`.",
+          "new": "3. Settled at the pattern review (plan step 4): `stack-to-overload` is folded into `freeze-and-shatter`."
+        }
+      ],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The strongest case for keeping it: a freezer gives up its gun to stop you dead, while a charger fights with a normal gun, mostly leaves you in control and is answered with soldiers, who can't be charged; and the fold makes one idea with 17 versions that needs a new name and plainer lines, and shows the cold ones less than half as often (125 times instead of 280 in 12,000 test cards).",
+      "confidence": "medium",
+      "judge": 1
+    },
+    {
+      "id": "F03",
+      "verdict": "move",
+      "from": "join-ally-crew:host-hopper",
+      "into": "ride-on-ally:host-hopper",
+      "title": "The rider nobody can shoot belongs with the other riders",
+      "why": "You attach to a teammate, they carry you, and you keep using your own abilities on the way. The enemy answers as with every rider: kill the one who carries you, or catch you before you get on.",
+      "variants": [
+        {
+          "from": "join-ally-crew:host-hopper",
+          "to": "ride-on-ally:host-hopper",
+          "how": "becomes",
+          "min_spice": 4,
+          "name": "Untouchable passenger",
+          "summary": "Attach to any teammate: nobody can target you while you ride, you use your own abilities from where they are, and you can hop on to the next one. A pin keeps you from attaching for a few seconds, and when your host dies you are thrown off.",
+          "seen_in": "League of Legends Yuumi",
+          "overrides": {
+            "classes": [
+              "infantry",
+              "drone"
+            ],
+            "class_rarity": {
+              "drone": "rare"
+            },
+            "min_tier": "t2",
+            "adds_strengths": [
+              {
+                "ref": "pattern:ride-on-ally",
+                "why": "Can't be shot at while riding an ally, and keeps using its own abilities from the host's position."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:ride-on-ally",
+                "why": "Left in the open among enemies the moment its host dies."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "role:anti-armour",
+                "why": "Destroying its host leaves it alone in front of the guns that did it."
+              },
+              {
+                "ref": "role:anti-infantry",
+                "why": "Catches it on the way to a teammate, or when its host has just died."
+              }
+            ]
+          }
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "ride-on-ally",
+        "variant": "host-hopper",
+        "summary": "Attach to any teammate: nobody can target you while you ride, you use your own abilities from where they are, and you can hop on to the next one. A pin keeps you from attaching for a few seconds, and when your host dies you are thrown off.",
+        "why_text": "The id is free there. In its overrides, both links change from pattern:join-ally-crew to pattern:ride-on-ally. New overrides keep what came from its old base: soldiers and drones only (drones rare), from T2. It needs its own list of what beats it, because the base says that a blast on the host catches the rider, and this one can't be hit. The shooter example of this rider (shooter_analogues/0 of join-ally-crew) moves along."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/ride-on-ally.json",
+          "where": "/open_questions/3",
+          "now": "Two variants of join-ally-crew, outside-rider and host-hopper, also ride on a teammate's unit and keep acting from there. Should they move here, so that join-ally-crew stays with the officer who boosts a crew from inside?",
+          "new": null
+        },
+        {
+          "file": "data/patterns/ride-on-ally.json",
+          "where": "/summary",
+          "now": "A smaller unit climbs onto the outside of a teammate's unit and is carried along in the open. The rider gets the host's pace; the host gets what the rider can still do up there: an extra gun, a pair of eyes, part of its toughness. Some riders drop off to fight on foot, others clamp on for good and share the host's fate. The levers: can the rider shoot, can it let go, how many fit, and is its health added to the host's. The power sits on the rider's card. Protected seats inside a carrier are carry-passengers; a rider who sets a vehicle's weapon is passenger-sets-weapon; an officer who gives up their gun to lift a crew's rank is join-ally-crew.",
+          "new": "A smaller unit climbs onto the outside of a teammate's unit and is carried along in the open. The rider gets the host's pace; the host gets what the rider can still do up there: an extra gun, a pair of eyes, part of its toughness. Some riders drop off to fight on foot, others clamp on for good and share the host's fate. The levers: can the rider shoot, can it let go, can it be shot while it rides, how many fit, and is its health added to the host's. The power sits on the rider's card. Protected seats inside a carrier are carry-passengers; a rider who sets a vehicle's weapon is passenger-sets-weapon; an officer who gives up their gun to lift a crew's rank is join-ally-crew."
+        }
+      ],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "All the other riders hang in the open and can be shot off, so the one that cannot be touched breaks an answer this idea promises to the enemy.",
+      "confidence": "high",
+      "judge": 1
+    },
+    {
+      "id": "F04",
+      "verdict": "move",
+      "from": "join-ally-crew:outside-rider",
+      "into": "ride-on-ally:outside-rider",
+      "title": "The rider on the outside belongs with the other riders",
+      "why": "You climb onto the outside of a teammate's big unit and travel with it, and the enemy goes for that unit. Keeping boarders off and plugging in a power cell are new, so it stays as its own version.",
+      "variants": [
+        {
+          "from": "join-ally-crew:outside-rider",
+          "to": "ride-on-ally:outside-rider",
+          "how": "becomes",
+          "min_spice": 3,
+          "name": "Guard and recharge",
+          "summary": "Climb onto the outside of a teammate's big unit: its shield covers you, no enemy can climb on while you are there, and you can plug in a power cell that you carry to recharge it.",
+          "seen_in": "Titanfall and Titanfall 2 friendly rodeo",
+          "overrides": {
+            "classes": [
+              "infantry"
+            ],
+            "min_tier": "t2",
+            "adds_strengths": [
+              {
+                "ref": "pattern:ride-on-ally",
+                "why": "Keeps boarders off its host, and a power cell it carries gives the host fresh strength."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:ride-on-ally",
+                "why": "Its cover is the host's shield: when that is gone, it hangs there in plain view."
+              }
+            ],
+            "counters": [
+              {
+                "ref": "pattern:hijack-vehicle",
+                "why": "Nobody can climb onto its host to take it over while it sits there."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "role:anti-armour",
+                "why": "Once its host is destroyed it stands alone in front of the guns that did it."
+              },
+              {
+                "ref": "role:anti-infantry",
+                "why": "Once the host's shield is down, rapid fire can sweep it off the outside (reasoned)."
+              }
+            ]
+          }
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "ride-on-ally",
+        "variant": "outside-rider",
+        "summary": "Climb onto the outside of a teammate's big unit: its shield covers you, no enemy can climb on while you are there, and you can plug in a power cell that you carry to recharge it.",
+        "why_text": "The id is free there, but the name must change (Guard and recharge), because every rider there rides on the outside. It had no overrides; it now needs soldiers only, from T2, its own strength and weakness, hijackers as what it stops, and its own list of what beats it, because the base says that nothing covers a rider and here the host's shield does. The shooter example of this rider (shooter_analogues/1 of join-ally-crew) moves along."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "It is close to the rider who hides behind the hull: take away the power cell and the guard against boarders, and only the shield is new.",
+      "confidence": "high",
+      "judge": 1
+    },
+    {
+      "id": "F05",
+      "verdict": "move",
+      "from": "dampen-missile-fire:deflect-missiles",
+      "into": "intercept-for-allies:deflect-missiles",
+      "title": "Making rockets miss belongs with shooting rockets down",
+      "why": "You keep a ring over your team and the rockets never reach it; the enemy switches to guns or goes for you. The strays still explode and no volley gets through by numbers, so it stays as its own version.",
+      "variants": [
+        {
+          "from": "dampen-missile-fire:deflect-missiles",
+          "to": "intercept-for-allies:deflect-missiles",
+          "how": "becomes",
+          "min_spice": 2,
+          "name": "Deflect missiles",
+          "summary": "No key: enemy missiles and rockets that come near the unit veer off and miss, however many there are. The strays still explode where they land, and the field is off while the unit uses its other main tool.",
+          "seen_in": "Generals Zero Hour ECM Tank",
+          "overrides": {
+            "class_rarity": {
+              "infantry": "uncommon",
+              "aircraft": "rare",
+              "drone": "rare"
+            },
+            "excludes": [
+              "armour-model:interceptor",
+              "mobility:jet"
+            ],
+            "adds_strengths": [
+              {
+                "ref": "pattern:intercept-for-allies",
+                "why": "Missiles and rockets lose their way before they reach it or the teammates beside it, and a volley fares no better."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:intercept-for-allies",
+                "why": "The strays still burst where they fall, bullets and shells ignore it, and its other tool switches the field off."
+              }
+            ],
+            "counters": [
+              {
+                "ref": "weapon:guided-missiles",
+                "why": "Missiles that enter its field turn away and miss."
+              },
+              {
+                "ref": "weapon:rockets",
+                "why": "Rockets that enter its field fly off to the side, one or many."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "weapon:cannon",
+                "why": "Shells fly straight through the field, so a cannon hits the group as if there were no cover."
+              },
+              {
+                "ref": "weapon:machine-gun",
+                "why": "Bullets pass it untouched, so sustained gunfire hurts it and everyone around it."
+              }
+            ]
+          }
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "intercept-for-allies",
+        "variant": "deflect-missiles",
+        "summary": "No key: enemy missiles and rockets that come near the unit veer off and miss, however many there are. The strays still explode where they land, and the field is off while the unit uses its other main tool.",
+        "why_text": "The id is free there. Its old override (no jets) replaces the base list, so it must now name both jets and the interceptor armour. It needs its own strength, weakness, counters and countered-by lines: the base says that a volley gets through and that bullets are the only other gap, which is wrong here. Rarity by class stays as it was in its old home."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/dampen-missile-fire.json",
+          "where": "/summary",
+          "now": "While the unit stands still, a wide, always-on field around it hampers every enemy rocket and missile weapon inside it: those launchers, on units and defences alike, fire much more slowly, while guns, shells and other weapons are untouched. It stops no shot outright; it blunts rocket-heavy attacks, so allies near the unit take far less of that fire. Moving switches it off. A deflect version makes missiles in the field veer off and miss instead, though strays still explode where they land. Unlike fire-countermeasures, it is passive and covers allies, not a self-only release on a key; unlike leave-hazard-zone, nothing is laid on the ground and it hampers one kind of weapon only; unlike the interceptor armour model, it shoots nothing down.",
+          "new": "While the unit stands still, a wide, always-on field around it hampers every enemy rocket and missile weapon inside it: those launchers, on units and defences alike, fire much more slowly, while guns, shells and other weapons are untouched. It stops no shot outright; it blunts rocket-heavy attacks, so allies near the unit take far less of that fire. Moving switches it off. Unlike fire-countermeasures, it is passive and covers allies, not a self-only release on a key; unlike leave-hazard-zone, nothing is laid on the ground and it hampers one kind of weapon only; unlike the interceptor armour model, it shoots nothing down."
+        },
+        {
+          "file": "data/patterns/dampen-missile-fire.json",
+          "where": "/counterplay/0",
+          "now": "Bring guns, cannons or artillery and fire from outside the field, where nothing slows them or turns their shots aside.",
+          "new": "Bring guns, cannons or artillery and fire from outside the field, where nothing slows them."
+        },
+        {
+          "file": "data/patterns/dampen-missile-fire.json",
+          "where": "/other_examples/2/note",
+          "now": "This unarmed support vehicle carries a passive jammer that makes guided missiles and rockets in a small radius around it go off course and miss, protecting a tank column or base defences from rocket attack. The strays are still live and can hit nearby units, shells are not affected, and the jammer goes off while the tank uses its vehicle-disabling beam. It cannot fight back against aircraft and needs an escort. The deflect variant of the pattern.",
+          "new": "This unarmed support vehicle carries a passive jammer that makes guided missiles and rockets in a small radius around it go off course and miss, protecting a tank column or base defences from rocket attack. The strays are still live and can hit nearby units, shells are not affected, and the jammer goes off while the tank uses its vehicle-disabling beam. It cannot fight back against aircraft and needs an escort. Making missiles miss is now a variant of intercept-for-allies."
+        },
+        {
+          "file": "data/patterns/dampen-missile-fire.json",
+          "where": "/player_translation/controls/1",
+          "now": "Optional variant key (Q): toggle the field off to move without the warm-up, or switch to the deflect mode.",
+          "new": "Optional variant key (Q): toggle the field off to move without the warm-up."
+        },
+        {
+          "file": "data/patterns/dampen-missile-fire.json",
+          "where": "/player_translation/feedback/3",
+          "now": "Deflect variant: missiles inside visibly wobble and veer off course.",
+          "new": null
+        },
+        {
+          "file": "data/patterns/dampen-missile-fire.json",
+          "where": "/player_translation/changes_from_rts/3",
+          "now": "Generals' deflect version lets stray missiles land elsewhere; for players that randomness should be readable (missiles visibly veer) and fair.",
+          "new": null
+        },
+        {
+          "file": "data/patterns/dampen-missile-fire.json",
+          "where": "/build_difficulty/notes/3",
+          "now": "The deflect variant needs missile steering noise and stray-impact handling.",
+          "new": null
+        },
+        {
+          "file": "data/patterns/dampen-missile-fire.json",
+          "where": "/open_questions/2",
+          "now": "Should the deflect variant's stray missiles be able to hit the field unit's own allies, as the Generals page says they can hit nearby units?",
+          "new": null
+        },
+        {
+          "file": "data/patterns/intercept-for-allies.json",
+          "where": "/summary",
+          "now": "The unit carries a small automatic gun or beam that fires at enemy shots, not at enemies. Missiles and shells on their way to it or to a teammate close by are destroyed in the air. It handles only a few at a time and then has to recharge, so a single heavy shot is wasted on it while a volley gets through, and some fire, bullets above all, it cannot stop. The levers: which shots count, how many at once, how long the recharge, how wide the cover, and whether it sits on the unit or on a device left behind. The interceptor armour model is the same gun guarding only its carrier. dampen-missile-fire slows launchers but stops no shot, fire-countermeasures is a key press that saves its user, and raise-shield soaks up everything until it breaks.",
+          "new": "The unit carries a small automatic gun or beam that fires at enemy shots, not at enemies. Missiles and shells on their way to it or to a teammate close by are destroyed in the air or turned aside. Most versions handle only a few at a time and then have to recharge, so a single heavy shot is wasted on it while a volley gets through, and some fire, bullets above all, it cannot stop. The levers: which shots count, how many at once, how long the recharge, how wide the cover, and whether it sits on the unit or on a device left behind. The interceptor armour model is the same gun guarding only its carrier. dampen-missile-fire slows launchers but stops no shot, fire-countermeasures is a key press that saves its user, and raise-shield soaks up everything until it breaks."
+        },
+        {
+          "file": "data/patterns/intercept-for-allies.json",
+          "where": "/counterplay/0",
+          "now": "Don't send your one big shot first: a cheap one can use the cover up, and several at once, or from two sides, can swamp it.",
+          "new": "Don't send your one big shot first: try the cover with a cheap one, and keep the big one for the moment it goes dark."
+        },
+        {
+          "file": "data/patterns/intercept-for-allies.json",
+          "where": "/counterplay/2",
+          "now": "Spend a cheap shot first and count: when the cover goes dark, send the expensive one.",
+          "new": "Fire several at once, or from two sides: most covers catch only a few and let the rest through."
+        },
+        {
+          "file": "data/patterns/intercept-for-allies.json",
+          "where": "/player_translation/as_target/0",
+          "now": "Your rocket bursts in the air with a flash before it lands, and a ring on the ground shows how far that cover reaches.",
+          "new": "Your rocket bursts in the air or flies off to the side before it lands, and a ring on the ground shows how far that cover reaches."
+        }
+      ],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The main answer to a gun that shoots rockets down is to fire more than it can catch, and that does nothing against a field that turns every rocket away.",
+      "confidence": "medium",
+      "judge": 1
+    },
+    {
+      "id": "F06",
+      "verdict": "drop",
+      "from": "drain-team-funds:steered-field",
+      "into": "steer-orbital-beam:fuelled-beam",
+      "title": "Two names for a burning beam you steer by hand",
+      "why": "You hold a key and lead a slow burning spot over the ground, and the enemy walks out of it or hunts you. It comes from the very same beam; only who pays for it differs.",
+      "variants": [
+        {
+          "from": "drain-team-funds:steered-field",
+          "to": "steer-orbital-beam:fuelled-beam",
+          "how": "dropped as a double",
+          "min_spice": null
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "steer-orbital-beam",
+        "variant": "fuelled-beam",
+        "summary": null,
+        "why_text": "Nothing to take over: it already burns for as long as you pay, and its seen_in already names the source that charges the whole side."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/steer-orbital-beam.json",
+          "where": "/open_questions/4",
+          "now": "The pattern for powers paid with the team's money (drain-team-funds) has a steered field of its own, written from the same beam. May one unit have both? (Recommended: no; that field is this beam again, with the team paying for it.)",
+          "new": null
+        }
+      ],
+      "pairs": {
+        "delete": [
+          41
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "With the team paying, the enemy could also end the beam by raiding the income, and that answer goes.",
+      "confidence": "high",
+      "judge": 1
+    },
+    {
+      "id": "F07",
+      "verdict": "fold",
+      "from": "overload-past-cap:*",
+      "into": "mind-control:*",
+      "title": "Burning up from too many captives is part of taking control",
+      "why": "It means nothing without a unit that takes over enemies, and today almost no card ever shows it. Together they make one greedy field: it takes everyone who walks in, too many burn you, and a key spends one to cool down.",
+      "variants": [
+        {
+          "from": "overload-past-cap:escalating-burn",
+          "to": "mind-control:auto-capture-field",
+          "how": "dropped as a double",
+          "min_spice": null
+        },
+        {
+          "from": "overload-past-cap:burnout-release",
+          "to": "mind-control:auto-capture-field",
+          "how": "dropped as a double",
+          "min_spice": null
+        },
+        {
+          "from": "overload-past-cap:repair-sustained",
+          "to": "mind-control:auto-capture-field",
+          "how": "dropped as a double",
+          "min_spice": null
+        },
+        {
+          "from": "overload-past-cap:no-release",
+          "to": "mind-control:auto-capture-field",
+          "how": "dropped as a double",
+          "min_spice": null
+        },
+        {
+          "from": "overload-past-cap:tipping-point",
+          "to": "mind-control:auto-capture-field",
+          "how": "dropped as a double",
+          "min_spice": null
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "mind-control",
+        "variant": "auto-capture-field",
+        "summary": "Takes the gun of every enemy who walks into its field, one after another, and cannot refuse. A few are safe; each one past that burns its health faster, and a big crowd finishes it. Q spends a captive to cool down.",
+        "why_text": "Takes over the burn, the spend key and the last threshold; that everyone goes free when it dies is already the rule of the whole pattern. New overrides: {\"min_tier\":\"t3\",\"kinds\":[\"active\"],\"adds_strengths\":[{\"ref\":\"pattern:mind-control\",\"why\":\"No fixed limit: it keeps taking enemies for as long as it can stand the overload.\"}],\"adds_weaknesses\":[{\"ref\":\"pattern:mind-control\",\"why\":\"Past its safe number each extra captive burns its health faster, and it can't stop itself from taking more.\"}],\"countered_by\":[{\"ref\":\"cost:<=low\",\"why\":\"A rush of cheap, expendable units makes it take more than it can hold, so it burns itself out.\"},{\"ref\":\"nature:uncrewed-machine\",\"why\":\"Crewless machines can't be taken, so they hit it without feeding it.\"},{\"ref\":\"class:aircraft\",\"why\":\"Fliers stay out of its field and attack it freely.\"}]}. The kind must change from passive to active: a passive takeover breaks the hard-control rule, so the field has never been on a card (none in 6,000 test rolls). Its Psychic Tower example stops at a fixed number, so that name can leave seen_in. Add overload-past-cap to the aliases of mind-control."
+      },
+      "seen_in_add": null,
+      "unit_links": [
+        {
+          "unit": "ra2.yuri.mastermind",
+          "ability": "Brainwave overload",
+          "from": "overload-past-cap",
+          "to": "mind-control"
+        }
+      ],
+      "text_that_names_it": [
+        {
+          "file": "data/units/ra2.json",
+          "where": "units/5 (ra2.yuri.mastermind) /weaknesses/1/ref",
+          "now": "pattern:overload-past-cap",
+          "new": "pattern:mind-control"
+        },
+        {
+          "file": "data/patterns/mind-control.json",
+          "where": "/related/2",
+          "now": "{\"id\":\"overload-past-cap\",\"kind\":\"combos-with\"}",
+          "new": null
+        },
+        {
+          "file": "data/patterns/mind-control.json",
+          "where": "/counterplay/-",
+          "now": null,
+          "new": "Feed a field that cannot refuse: a rush of cheap units makes it take more than it can bear, so it burns itself out."
+        },
+        {
+          "file": "tests/card-texts.test.mjs",
+          "where": "line 62",
+          "now": "summary('overload-past-cap', 'escalating-burn')",
+          "new": "summary('mind-control', 'auto-capture-field')"
+        },
+        {
+          "file": "tests/core-sweep.test.mjs",
+          "where": "line 386, test G4",
+          "now": "const cases = [['overload-past-cap', 'tipping-point', 'mind-control'], ['disguise', 'wolf-in-the-column', 'self-destruct']]",
+          "new": "const cases = [['disguise', 'wolf-in-the-column', 'self-destruct']]"
+        },
+        {
+          "file": "tests/core-abilities.test.mjs",
+          "where": "line 34, test name",
+          "now": "but the four the hard-control rules keep off cards",
+          "new": "but the three the hard-control rules keep off cards"
+        },
+        {
+          "file": "tests/core-abilities.test.mjs",
+          "where": "line 48",
+          "now": "const missing = data.patterns.flatMap(",
+          "new": "const missing = data.patterns.filter(p => p.status !== 'merged').flatMap("
+        },
+        {
+          "file": "tests/core-abilities.test.mjs",
+          "where": "the list the test expects",
+          "now": "['confuse-enemies/curse-one-ally', 'dash/pin-charge', 'mind-control/auto-capture-field', 'passenger-sets-weapon/tool-seat']",
+          "new": "['confuse-enemies/curse-one-ally', 'dash/pin-charge', 'passenger-sets-weapon/tool-seat']"
+        },
+        {
+          "file": "tests/core-roles.test.mjs",
+          "where": "lines 127 to 129, test HC3 (no passive-only stun with an escape is left, so the test has nothing to check)",
+          "now": "  it('HC3: a stun takes only kinds that use a key, so a passive-only stun is never offered', () => {\n    assert.match(variantProblem(ix, reach('infantry', 't3', 'empire', 5), 'mind-control', 'auto-capture-field'), /A3, HC3/)\n  })\n\n",
+          "new": null
+        },
+        {
+          "file": "src/core/reach.ts",
+          "where": "line 545, comment",
+          "now": "(overload-past-cap needs mind-control, a signature-only pattern)",
+          "new": "(disguise's wolf-in-the-column needs self-destruct, a signature-only pattern)"
+        },
+        {
+          "file": "docs/generator-rules.md",
+          "where": "line 501, G4",
+          "now": "Before this, a lock on overload-past-cap as an extra was refused, although a card with mind-control as its signature can hold it.",
+          "new": "Before this, a lock on disguise's wolf-in-the-column as an extra was refused, although a card with self-destruct as its signature can hold it."
+        },
+        {
+          "file": "scripts/check-generator-data.mjs",
+          "where": "line 253, comment",
+          "now": "// the sheet: 4 variants are kept off cards (3 with no escape, and mind-control auto-capture-field, which takes only passive kinds)",
+          "new": "// the sheet: 3 variants are kept off cards (those with no escape)"
+        },
+        {
+          "file": "scripts/check-generator-data.mjs",
+          "where": "line 259",
+          "now": "if (offCards.length !== 4) err(`rules hard_control: ${offCards.length} variants can never be offered (${offCards.join(', ')}); the sheet counts 4`)",
+          "new": "if (offCards.length !== 3) err(`rules hard_control: ${offCards.length} variants can never be offered (${offCards.join(', ')}); the sheet counts 3`)"
+        },
+        {
+          "file": "scripts/check-generator-data.mjs",
+          "where": "line 260",
+          "now": "rules hard_control: 4 variants kept off cards",
+          "new": "rules hard_control: 3 variants kept off cards"
+        },
+        {
+          "file": "docs/generator-rules.md",
+          "where": "hard-control result, line 165",
+          "now": "2 can never be offered (mind-control auto-capture-field and tool-seat take only passive kinds)",
+          "new": "1 can never be offered (tool-seat takes only passive kinds)"
+        },
+        {
+          "file": "docs/generator-rules.md",
+          "where": "data problems table, line 358",
+          "now": "| hard control that can never be offered | 2 | `mind-control.json` variants/4 (passive), tool-seat | never offered (HC3) |",
+          "new": "| hard control that can never be offered | 1 | tool-seat | never offered (HC3) |"
+        }
+      ],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The version with no way to cool down, where you must lead your captives into the fight, disappears, and so does the choice to put the burn on another kind of takeover.",
+      "confidence": "high",
+      "judge": 1
+    },
+    {
+      "id": "F08",
+      "verdict": "keep",
+      "from": "merge-into-unit:one-moves-one-shoots",
+      "into": "ride-on-ally:clamp-for-good",
+      "title": "A pair that becomes one new unit stays its own idea",
+      "why": "Here both players agree, wait out a change, and the one who moves gives up their own gun; the enemy strikes during the change. A rider who clamps on only adds a gun to a unit that goes on fighting.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": {
+        "a": {
+          "pattern": "merge-into-unit",
+          "variants": [
+            "one-moves-one-shoots"
+          ]
+        },
+        "b": {
+          "pattern": "ride-on-ally",
+          "variants": [
+            "clamp-for-good"
+          ]
+        },
+        "verdict": "repeat",
+        "note": "Both join a teammate for good so that one player moves and the other shoots, and both die with the one body; a card needs only one of the two keys."
+      },
+      "risk": "Once the two are joined it plays the same: one drives, one shoots, and both go down together.",
+      "confidence": "medium",
+      "judge": 1
+    },
+    {
+      "id": "F09",
+      "verdict": "keep",
+      "from": "bond-with-partner:crossed-hits",
+      "into": "freeze-and-shatter:ignite-burst",
+      "title": "The mark you share with one partner stays with the partners",
+      "why": "It works only with the one teammate you chose, so the enemy can stop it by bringing that partner down. The meter that bursts fills from anyone's hits and needs no partner.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The one who carries the mark does the same in both cases: get away before the last hit lands.",
+      "confidence": "high",
+      "judge": 1
+    },
+    {
+      "id": "F10",
+      "verdict": "keep",
+      "from": "dampen-missile-fire:slow-all-attacks",
+      "into": "rally-allies:ward-aura",
+      "title": "Slowing enemy fire around you is not the same as guarding friends",
+      "why": "Your ring works on enemies who stand in it, so you push up to them and they step back and shoot from outside. A guarding ring works on friends, and stepping back does not help against it.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "For the teammates beside you the result is the same: they get hurt less while you stand there, and nobody presses anything.",
+      "confidence": "medium",
+      "judge": 1
+    },
+    {
+      "id": "F11",
+      "verdict": "move",
+      "from": "drain-team-funds:paid-cloak",
+      "into": "cloak:paid-cloak",
+      "title": "The cloak your team pays for becomes a kind of cloak",
+      "why": "You press a key and vanish until you attack, as with any cloak. It stays as a version because it has no timer and every step costs far more than waiting, so you lie in wait for as long as your team will pay.",
+      "variants": [
+        {
+          "from": "drain-team-funds:paid-cloak",
+          "to": "cloak:paid-cloak",
+          "how": "becomes",
+          "min_spice": 3,
+          "name": "Paid cloak",
+          "summary": "It turns invisible for as long as its team pays. Standing still is cheap and moving costs several times as much. Attacking, coming close to an enemy, or an empty pot uncovers it.",
+          "seen_in": "Total Annihilation Commander; Beyond All Reason Commanders; Supreme Commander Cybran commander (one price, still or moving)",
+          "overrides": {
+            "min_tier": "t2",
+            "kinds": [
+              "toggle"
+            ],
+            "adds_strengths": [
+              {
+                "ref": "pattern:cloak",
+                "why": "Can stay hidden with no timer, for as long as its team is ready to pay for the ambush."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:cloak",
+                "why": "Every step under the cloak is dear, and when the money runs out it stands in plain view."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "sensor:detector",
+                "why": "A detector sees through the cloak, so the money buys nothing near it."
+              },
+              {
+                "ref": "role:raider",
+                "why": "Raiders cut off the income, and the cloak drops when the money is gone."
+              },
+              {
+                "ref": "weapon-trait:splash",
+                "why": "Area fire at a likely spot hits it without having to see it."
+              }
+            ]
+          }
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "cloak",
+        "variant": "paid-cloak",
+        "summary": "It turns invisible for as long as its team pays. Standing still is cheap and moving costs several times as much. Attacking, coming close to an enemy, or an empty pot uncovers it.",
+        "why_text": "The id is free there. In its overrides, both links change from pattern:drain-team-funds to pattern:cloak; its list of what it excludes goes, because the base has the same one; kind toggle and from T2 come over from its old base. What beats it stays: detectors, raiders on the income, area fire."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [
+          43
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "It is the cloak on a key with another meter behind it, so a strict reading would drop it as a double.",
+      "confidence": "medium",
+      "judge": 1
+    },
+    {
+      "id": "F12",
+      "verdict": "move",
+      "from": "drain-team-funds:pay-for-the-blast",
+      "into": "steer-delayed-blast:pay-for-the-blast",
+      "title": "The storm that grows while you pay becomes a steered blast",
+      "why": "You send something out, steer it and choose the moment it bursts; the enemy gets clear or goes for you. That it grows for as long as your team pays is new, so it stays as its own version.",
+      "variants": [
+        {
+          "from": "drain-team-funds:pay-for-the-blast",
+          "to": "steer-delayed-blast:pay-for-the-blast",
+          "how": "becomes",
+          "min_spice": 3,
+          "name": "Pay for the blast",
+          "summary": "Steers a storm of force that grows for every second its team pays. When it ends the storm, everything stored goes off in one blast, so a longer bill buys a bigger bang.",
+          "seen_in": "Halo Wars Brute Chieftain (Vortex)",
+          "overrides": {
+            "kinds": [
+              "toggle",
+              "channel"
+            ],
+            "adds_strengths": [
+              {
+                "ref": "pattern:steer-delayed-blast",
+                "why": "The team's money turns into one huge blast, at a moment that it picks itself."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:steer-delayed-blast",
+                "why": "The growing storm warns everyone, and if it is ended early the money bought only a small blast."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "speed:>=fast",
+                "why": "A quick enemy is out of the circle before it bursts."
+              },
+              {
+                "ref": "role:raider",
+                "why": "Raiders cut off the income that pays for it, and without money it goes off."
+              },
+              {
+                "ref": "pattern:block-abilities",
+                "why": "An effect that blocks abilities ends it at once, and the money already spent is lost."
+              }
+            ]
+          }
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "steer-delayed-blast",
+        "variant": "pay-for-the-blast",
+        "summary": "Steers a storm of force that grows for every second its team pays. When it ends the storm, everything stored goes off in one blast, so a longer bill buys a bigger bang.",
+        "why_text": "The id is free there. The text now says that the storm is steered, as in its source. In its overrides, both links change from pattern:drain-team-funds to pattern:steer-delayed-blast, the kinds become toggle and channel (the base has only active), and it gets its own list of what beats it, with raiders on the income in it."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The other steered charges hurt nobody until they burst and are over in seconds, while this one may stay out for as long as there is money.",
+      "confidence": "medium",
+      "judge": 1
+    },
+    {
+      "id": "F13",
+      "verdict": "move",
+      "from": "drain-team-funds:war-footing",
+      "into": "rally-allies:war-footing",
+      "title": "The boost your team pays for joins the other team boosts",
+      "why": "You stay with your team and everyone near you gets faster, and the enemy goes for you to end it. The running bill makes it a big push and not a small standing bonus, so it stays as its own version.",
+      "variants": [
+        {
+          "from": "drain-team-funds:war-footing",
+          "to": "rally-allies:war-footing",
+          "how": "becomes",
+          "min_spice": 4,
+          "name": "War footing",
+          "summary": "While it keeps this power on, every teammate near it moves, shoots and works faster, and the shared money drains away. It ends when the team stops paying, or when this unit falls.",
+          "seen_in": "Dungeon Keeper (the Must Obey spell, there for every creature of the dungeon)",
+          "overrides": {
+            "min_tier": "t2",
+            "kinds": [
+              "toggle"
+            ],
+            "adds_strengths": [
+              {
+                "ref": "pattern:rally-allies",
+                "why": "Turns saved money into speed for a whole push, so a rich team can win one fight that decides the match."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:rally-allies",
+                "why": "The boost and the bill both hang on one unit: when it falls the push slows down, and the money is gone."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "role:marksman",
+                "why": "One shot at the unit that keeps the power on ends the boost for everyone."
+              },
+              {
+                "ref": "role:raider",
+                "why": "Raiders cut off the income that pays for it, and without money it goes off."
+              },
+              {
+                "ref": "pattern:block-abilities",
+                "why": "An effect that blocks abilities ends it at once, and the money already spent is lost."
+              }
+            ]
+          }
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "rally-allies",
+        "variant": "war-footing",
+        "summary": "While it keeps this power on, every teammate near it moves, shoots and works faster, and the shared money drains away. It ends when the team stops paying, or when this unit falls.",
+        "why_text": "The id is free there. In its overrides, both links change from pattern:drain-team-funds to pattern:rally-allies; kind toggle and from T2 come over from its old base, and raiders on the income join the list of what beats it."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/workshop/words.json",
+          "where": "/helps_team/drain-team-funds",
+          "now": "[\"war-footing\"]",
+          "new": null
+        }
+      ],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The team boosts already hold nine versions, one of them paid with team money for each use.",
+      "confidence": "high",
+      "judge": 1
+    },
+    {
+      "id": "F14",
+      "verdict": "keep",
+      "from": "dampen-missile-fire:*",
+      "into": "intercept-for-allies:*",
+      "title": "Slowing enemy launchers stays apart from shooting rockets down",
+      "why": "You plant yourself so that the enemy's launchers are inside your field, and they answer by stepping out of it before they fire. Against a gun that shoots rockets down, stepping back does nothing and firing many at once does.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "Both are a ring with nothing to press that takes the sting out of rockets, both are answered with guns, and slower rockets are hard to notice from above.",
+      "confidence": "medium",
+      "judge": 1
+    },
+    {
+      "id": "F15",
+      "verdict": "fold",
+      "from": "drain-team-funds:*",
+      "into": "overclock-self:*",
+      "title": "Paying with team money is a price, not a button",
+      "why": "What you do is run wild, turn invisible or speed up your team, and each of those is already an idea of its own. The shared bill lives on in the four versions where it changes how you play.",
+      "variants": [
+        {
+          "from": "drain-team-funds:paid-rampage",
+          "to": "overclock-self:paid-rampage",
+          "how": "becomes",
+          "min_spice": 2,
+          "name": "Paid rampage",
+          "summary": "Switched on, it moves much faster and hits much harder for as long as its team pays: a small sum to start, then money every second, more with each blow. It takes extra damage all the while.",
+          "seen_in": "Halo Wars Arbiter (Rage)",
+          "overrides": {
+            "min_tier": "t2",
+            "kinds": [
+              "toggle",
+              "channel"
+            ],
+            "requires": [
+              [
+                "hits:infantry",
+                "hits:ground-vehicle",
+                "hits:structure"
+              ],
+              [
+                "damage:kinetic",
+                "damage:armour-piercing",
+                "damage:explosive",
+                "damage:fire",
+                "damage:electric",
+                "damage:energy",
+                "damage:cryo",
+                "damage:sonic",
+                "damage:toxic",
+                "damage:emp",
+                "damage:melee",
+                "damage:psionic"
+              ]
+            ],
+            "adds_strengths": [
+              {
+                "ref": "pattern:overclock-self",
+                "why": "While its team pays, it runs down and beats targets that it could never catch or kill otherwise."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:overclock-self",
+                "why": "The rampage eats the team's money, fastest while it strikes, and it takes extra damage until it ends."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "range:>=long",
+                "why": "Long-range units can give ground and wait until the power is off, so its team pays for nothing."
+              },
+              {
+                "ref": "role:raider",
+                "why": "Raiders cut off the income that pays for it, and without money it goes off."
+              },
+              {
+                "ref": "pattern:block-abilities",
+                "why": "An effect that blocks abilities ends it at once, and the money already spent is lost."
+              }
+            ]
+          }
+        },
+        {
+          "from": "drain-team-funds:paid-barrier",
+          "to": "gather-resources:spend-the-haul",
+          "how": "dropped as a double",
+          "min_spice": null
+        },
+        {
+          "from": "drain-team-funds:steered-field",
+          "to": "steer-orbital-beam:fuelled-beam",
+          "how": "dropped as a double",
+          "min_spice": null
+        },
+        {
+          "from": "drain-team-funds:pay-for-the-blast",
+          "to": "steer-delayed-blast:pay-for-the-blast",
+          "how": "becomes",
+          "min_spice": 3,
+          "name": "Pay for the blast",
+          "summary": "Steers a storm of force that grows for every second its team pays. When it ends the storm, everything stored goes off in one blast, so a longer bill buys a bigger bang.",
+          "seen_in": "Halo Wars Brute Chieftain (Vortex)",
+          "overrides": {
+            "kinds": [
+              "toggle",
+              "channel"
+            ],
+            "adds_strengths": [
+              {
+                "ref": "pattern:steer-delayed-blast",
+                "why": "The team's money turns into one huge blast, at a moment that it picks itself."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:steer-delayed-blast",
+                "why": "The growing storm warns everyone, and if it is ended early the money bought only a small blast."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "speed:>=fast",
+                "why": "A quick enemy is out of the circle before it bursts."
+              },
+              {
+                "ref": "role:raider",
+                "why": "Raiders cut off the income that pays for it, and without money it goes off."
+              },
+              {
+                "ref": "pattern:block-abilities",
+                "why": "An effect that blocks abilities ends it at once, and the money already spent is lost."
+              }
+            ]
+          }
+        },
+        {
+          "from": "drain-team-funds:paid-cloak",
+          "to": "cloak:paid-cloak",
+          "how": "becomes",
+          "min_spice": 3,
+          "name": "Paid cloak",
+          "summary": "It turns invisible for as long as its team pays. Standing still is cheap and moving costs several times as much. Attacking, coming close to an enemy, or an empty pot uncovers it.",
+          "seen_in": "Total Annihilation Commander; Beyond All Reason Commanders; Supreme Commander Cybran commander (one price, still or moving)",
+          "overrides": {
+            "min_tier": "t2",
+            "kinds": [
+              "toggle"
+            ],
+            "adds_strengths": [
+              {
+                "ref": "pattern:cloak",
+                "why": "Can stay hidden with no timer, for as long as its team is ready to pay for the ambush."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:cloak",
+                "why": "Every step under the cloak is dear, and when the money runs out it stands in plain view."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "sensor:detector",
+                "why": "A detector sees through the cloak, so the money buys nothing near it."
+              },
+              {
+                "ref": "role:raider",
+                "why": "Raiders cut off the income, and the cloak drops when the money is gone."
+              },
+              {
+                "ref": "weapon-trait:splash",
+                "why": "Area fire at a likely spot hits it without having to see it."
+              }
+            ]
+          }
+        },
+        {
+          "from": "drain-team-funds:war-footing",
+          "to": "rally-allies:war-footing",
+          "how": "becomes",
+          "min_spice": 4,
+          "name": "War footing",
+          "summary": "While it keeps this power on, every teammate near it moves, shoots and works faster, and the shared money drains away. It ends when the team stops paying, or when this unit falls.",
+          "seen_in": "Dungeon Keeper (the Must Obey spell, there for every creature of the dungeon)",
+          "overrides": {
+            "min_tier": "t2",
+            "kinds": [
+              "toggle"
+            ],
+            "adds_strengths": [
+              {
+                "ref": "pattern:rally-allies",
+                "why": "Turns saved money into speed for a whole push, so a rich team can win one fight that decides the match."
+              }
+            ],
+            "adds_weaknesses": [
+              {
+                "ref": "pattern:rally-allies",
+                "why": "The boost and the bill both hang on one unit: when it falls the push slows down, and the money is gone."
+              }
+            ],
+            "countered_by": [
+              {
+                "ref": "role:marksman",
+                "why": "One shot at the unit that keeps the power on ends the boost for everyone."
+              },
+              {
+                "ref": "role:raider",
+                "why": "Raiders cut off the income that pays for it, and without money it goes off."
+              },
+              {
+                "ref": "pattern:block-abilities",
+                "why": "An effect that blocks abilities ends it at once, and the money already spent is lost."
+              }
+            ]
+          }
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "overclock-self",
+        "variant": "paid-rampage",
+        "summary": "Switched on, it moves much faster and hits much harder for as long as its team pays: a small sum to start, then money every second, more with each blow. It takes extra damage all the while.",
+        "why_text": "The old id points here, because the rampage is its first source and both are a mode you switch on. In its overrides, both links change from pattern:drain-team-funds to pattern:overclock-self; kinds toggle and channel and from T2 come over from its old base; what beats it stays long range, raiders on the income and blocked abilities. Overclock-self may only be an extra ability, so the paid rampage can no longer be the main ability of a card. Add drain-team-funds to the aliases of overclock-self."
+      },
+      "seen_in_add": null,
+      "unit_links": [
+        {
+          "unit": "hw1.arbiter.arbiter",
+          "ability": "Rage",
+          "from": "drain-team-funds",
+          "to": "overclock-self"
+        },
+        {
+          "unit": "hw1.brute-chieftain.brute-chieftain",
+          "ability": "Vortex",
+          "from": "drain-team-funds",
+          "to": "steer-delayed-blast"
+        },
+        {
+          "unit": "hw1.prophet-of-regret.prophet-of-regret",
+          "ability": "Cleansing",
+          "from": "drain-team-funds",
+          "to": "steer-orbital-beam"
+        }
+      ],
+      "text_that_names_it": [
+        {
+          "file": "data/units/hw1.json",
+          "where": "units/2 (hw1.arbiter.arbiter) /weaknesses/0/ref",
+          "now": "pattern:drain-team-funds",
+          "new": "pattern:overclock-self"
+        },
+        {
+          "file": "data/units/hw1.json",
+          "where": "units/3 (hw1.brute-chieftain.brute-chieftain) /weaknesses/0/ref",
+          "now": "pattern:drain-team-funds",
+          "new": "pattern:steer-delayed-blast"
+        },
+        {
+          "file": "data/units/hw1.json",
+          "where": "units/3 (hw1.brute-chieftain.brute-chieftain) /fit_notes/1",
+          "now": "{\"path\":\"abilities/0/patterns\",\"used\":\"leave-hazard-zone, pull-target, drain-team-funds\",\"wanted\":\"detonate-on-release\",\"note\":\"Vortex stores damage while it runs and lets it all go in one blast when he ends it, so the enemy must scatter before the burst. No pattern covers a field whose end is its biggest hit.\"}",
+          "new": null
+        },
+        {
+          "file": "data/units/hw1.json",
+          "where": "units/4 (hw1.prophet-of-regret.prophet-of-regret) /weaknesses/0/ref",
+          "now": "pattern:drain-team-funds",
+          "new": "pattern:steer-orbital-beam"
+        },
+        {
+          "file": "data/patterns/earn-while-active.json",
+          "where": "/related/3/id",
+          "now": "drain-team-funds",
+          "new": "overclock-self"
+        },
+        {
+          "file": "data/patterns/steer-orbital-beam.json",
+          "where": "/related/7",
+          "now": "{\"id\":\"drain-team-funds\",\"kind\":\"combos-with\"}",
+          "new": null
+        }
+      ],
+      "pairs": {
+        "delete": [
+          40,
+          41,
+          43
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The bill is the one thing here that a whole team feels and that the enemy can fight by raiding the income, and spread over four homes it is easy to overlook.",
+      "confidence": "medium",
+      "judge": 1
+    },
+    {
+      "id": "F16",
+      "verdict": "keep",
+      "from": "join-ally-crew:*",
+      "into": "ride-on-ally:*",
+      "title": "The officer who boosts a vehicle from inside stays separate",
+      "why": "You give up your gun and make a teammate's vehicle stronger from the inside, and you walk away when it dies. A rider on the outside keeps fighting and can be shot off.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "With two riders and the squad helper gone it holds exactly three versions, and two of them mean little if the game has no ranks.",
+      "confidence": "medium",
+      "judge": 1
+    },
+    {
+      "id": "F17",
+      "verdict": "keep",
+      "from": "join-ally-crew:rank-courier",
+      "into": "earn-veterancy:carried-rank",
+      "title": "Handing a saved rank to a teammate stays a gift",
+      "why": "Here a soldier brings the rank of a lost vehicle to somebody else's, once. The other version keeps the rank for your own next vehicle and sits on the vehicle's card, so the two never meet on one card.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "Both come from the same pilot, and the enemy does the same against both: catch them on foot before they reach the next vehicle.",
+      "confidence": "medium",
+      "judge": 1
+    },
+    {
+      "id": "F18",
+      "verdict": "keep",
+      "from": "merge-into-unit:open-hull",
+      "into": "ride-on-ally:take-a-mount",
+      "title": "Growing big so that teammates climb in stays as it is",
+      "why": "You change into a big form and become the one who carries; the other version is the small one who climbs on. They are two different players' keys, and the enemy can hit you while you change.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "From outside both look alike: one big unit with teammates on it as extra guns, and killing it ends the ride.",
+      "confidence": "high",
+      "judge": 1
+    },
+    {
+      "id": "F19",
+      "verdict": "drop",
+      "from": "stack-to-overload:affinity-bonus",
+      "into": "freeze-and-shatter:brittle-chill",
+      "title": "Two names for a build-up that only adds damage",
+      "why": "Your hits build something up on an enemy that never locks them, and the right follow-up hit then does much more. The enemy gets away early or keeps clear of the heavy hitter, both times.",
+      "variants": [
+        {
+          "from": "stack-to-overload:affinity-bonus",
+          "to": "freeze-and-shatter:brittle-chill",
+          "how": "dropped as a double",
+          "min_spice": null
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "freeze-and-shatter",
+        "variant": "brittle-chill",
+        "summary": null,
+        "why_text": "Nothing to take over. A weapon that only marks what it hits is also the mark weapon trait, so the lasting bonus is not lost either."
+      },
+      "seen_in_add": "Tempest Rising Tempest Affinity (Veti weapons)",
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "Its bonus lasts over many hits from one kind of weapon, while the other goes off once and is gone.",
+      "confidence": "medium",
+      "judge": 1
+    },
+    {
+      "id": "L12",
+      "verdict": "drop",
+      "from": "join-ally-crew:squad-attach",
+      "into": "rally-allies:shadow-one",
+      "title": "Two names for the helper who follows one squad",
+      "why": "You tie yourself to one teammate's squad, walk with it and keep it strong, and the enemy kills or separates you. There is no vehicle and no crew in it, so it was in the wrong place.",
+      "variants": [
+        {
+          "from": "join-ally-crew:squad-attach",
+          "to": "rally-allies:shadow-one",
+          "how": "dropped as a double",
+          "min_spice": null
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "rally-allies",
+        "variant": "shadow-one",
+        "summary": null,
+        "why_text": "Nothing to take over: it already names the same commissar and covers a squad. The squad example in join-ally-crew (other_examples/2) can go, because rally-allies has its own entry for it. join-ally-crew is left with three versions once the two riders have moved as well (F03, F04)."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/join-ally-crew.json",
+          "where": "/other_examples/2",
+          "now": "{\"game\":\"dow1\",\"franchise\":\"Warhammer 40,000\",\"unit\":\"Commissar (Imperial Guard, Dark Crusade)\",\"note\":\"The same idea with a squad as the host: a single commander figure is attached to an infantry squad, which then holds its morale better and recovers health faster for as long as he is with it. He can also shoot one of his own men to make the infantry around him fight harder.\",\"sources\":[{\"url\":\"https://dow.fandom.com/wiki/Dark_Crusade/Commissar\",\"title\":\"Dark Crusade/Commissar, Dawn of War Wiki\",\"kind\":\"wiki\",\"accessed\":\"2026-11-10\",\"note\":\"The page's description field repeats the in-game unit description.\"}],\"confidence\":\"medium\"}",
+          "new": null
+        }
+      ],
+      "pairs": {
+        "delete": [
+          11
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "It leaves the officer who boards vehicles with only three versions.",
+      "confidence": "high",
+      "judge": 1
+    },
+    {
+      "id": "L01",
+      "verdict": "drop",
+      "from": "bombard-area:planted-beacon",
+      "into": "throw-explosive:demolition-charge",
+      "title": "Two names for a big charge you plant and guard",
+      "why": "You set it down by hand, a long countdown starts, and your team guards it. The enemy has one answer to both: get there in time and defuse it; a bigger blast is only size.",
+      "variants": [
+        {
+          "from": "bombard-area:planted-beacon",
+          "to": "throw-explosive:demolition-charge",
+          "how": "dropped as a double",
+          "min_spice": 2
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "throw-explosive",
+        "variant": "demolition-charge",
+        "summary": "A big charge that is slow to set and runs on a long countdown everyone can see and hear. It brings down a structure and hurts everyone close to it, so your team has to guard it: an enemy who reaches it in time can defuse it.",
+        "why_text": "Takes over the wide blast, the loud countdown and the guarding team. Its overrides (new, it has none today) take over the engineer and the flanker as answers. The Renegade beacon entry (shooter_analogues[0]) stays in bombard-area, because the doomsday strike there still cites it; copy it, sources included, into the shooter examples of throw-explosive to back the new seen_in.",
+        "overrides": {
+          "counters": [
+            {
+              "ref": "target:structure",
+              "why": "A building or a turret cannot walk away from the countdown."
+            },
+            {
+              "ref": "mobility-trait:deploy-anchor",
+              "why": "Units anchored in place can't step out of the blast before it goes off."
+            }
+          ],
+          "countered_by": [
+            {
+              "ref": "role:engineer",
+              "why": "Engineers reach the charge and defuse it before the countdown ends."
+            },
+            {
+              "ref": "role:raider",
+              "why": "Flankers catch the planter while it is busy setting the charge."
+            },
+            {
+              "ref": "range:>=long",
+              "why": "Long-range fire can kill it before it gets close enough to use a charge."
+            },
+            {
+              "ref": "speed:>=fast",
+              "why": "Fast targets can get out of the blast before the charge goes off."
+            }
+          ]
+        }
+      },
+      "seen_in_add": "C&C Renegade ion cannon and nuclear strike beacons",
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/bombard-area.json",
+          "where": "counterplay[3]",
+          "now": "Disarm a planted beacon before its countdown ends.",
+          "new": null
+        },
+        {
+          "file": "data/patterns/bombard-area.json",
+          "where": "player_translation.teammates[2]",
+          "now": "The enemy team coordinates its answer: anti-air or point defence to intercept, a fast unit to hunt the designator, an engineer to disarm a planted beacon.",
+          "new": "The enemy team coordinates its answer: anti-air or point defence to intercept, and a fast unit to hunt the designator."
+        },
+        {
+          "file": "tests/core-abilities.test.mjs",
+          "where": "line 219, test \"A11: the listed pairs are never offered together\"",
+          "now": "const signature = { pattern: 'bombard-area', variant: 'planted-beacon', kind: 'active', cooldown: 'long' }",
+          "new": "const signature = { pattern: 'throw-explosive', variant: 'remote-charge', kind: 'active', cooldown: 'long' }"
+        },
+        {
+          "file": "tests/core-abilities.test.mjs",
+          "where": "line 220, same test",
+          "now": "const abilities = [{ pattern: 'throw-explosive', variant: 'demolition-charge', kind: 'active', cooldown: 'medium' }]",
+          "new": "const abilities = [{ pattern: 'lay-mines', variant: 'command-trigger', kind: 'active', cooldown: 'medium' }]"
+        }
+      ],
+      "pairs": {
+        "delete": [
+          25
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The beacon could be carried by a tank or a flier and wiped a whole area; the planted charge belongs to soldiers, walkers and drones and is smaller.",
+      "confidence": "high",
+      "judge": 2
+    },
+    {
+      "id": "L02",
+      "verdict": "drop",
+      "from": "deal-percent-damage:blast-spends-user",
+      "into": "self-destruct:countdown-in-place",
+      "title": "Two names for a vehicle that locks down and blows up",
+      "why": "You press the key, the vehicle stops, a loud countdown runs and the vehicle is gone. The enemy kills it first or leaves the ring; only the damage sum behind the blast was different.",
+      "variants": [
+        {
+          "from": "deal-percent-damage:blast-spends-user",
+          "to": "self-destruct:countdown-in-place",
+          "how": "dropped as a double",
+          "min_spice": 1
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "self-destruct",
+        "variant": "countdown-in-place",
+        "summary": "You stop where you are and a loud countdown runs. The blast takes a big share of each target's health, so thick armour is no help. Only destroying you first stops it, and then nothing explodes.",
+        "why_text": "Takes over the share-of-health blast, the one thing the other copy added. Climbing out before the blast is left to the variant \"Eject and blow\", which already has it. Overrides: keep kinds and countered_by as they are and add the counters below. deal-percent-damage keeps five variants that hold together (four if the delayed line leaves too, N13).",
+        "overrides": {
+          "counters": [
+            {
+              "ref": "armour-class:>=heavy",
+              "why": "Thick armour and a big health pool give no protection against losing a share of health."
+            },
+            {
+              "ref": "speed:<=slow",
+              "why": "Slow units can't get out of the blast before it goes off."
+            },
+            {
+              "ref": "target:structure",
+              "why": "Buildings and fixed defences can't dodge it at all."
+            }
+          ]
+        }
+      },
+      "seen_in_add": null,
+      "unit_links": [
+        {
+          "unit": "ra1.soviet.mad-tank",
+          "ability": "Harmonic shock wave (activate)",
+          "from": "deal-percent-damage",
+          "to": "deal-percent-damage"
+        },
+        {
+          "unit": "ra1.soviet.mad-tank",
+          "ability": "Harmonic shock wave (activate)",
+          "from": "self-destruct",
+          "to": "self-destruct"
+        }
+      ],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/deal-percent-damage.json",
+          "where": "player_translation.controls[1]",
+          "now": "One counted key. Pair it with a long cooldown, or with once per life in the blast-spends-user variant, where the blast also destroys the user.",
+          "new": "One counted key. Pair it with a long cooldown."
+        }
+      ],
+      "pairs": {
+        "delete": [
+          1
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "A blast that takes a share may leave healthy targets standing, which can feel weak for a vehicle you give up.",
+      "confidence": "high",
+      "judge": 2
+    },
+    {
+      "id": "L03",
+      "verdict": "move",
+      "from": "deal-percent-damage:share-zone",
+      "into": "leave-hazard-zone:share-zone",
+      "title": "A draining field belongs with the other danger zones",
+      "why": "You lay a field on a spot and enemies have to leave it, like every other danger zone. It stays as its own kind, because here the heaviest tank bleeds fastest, while it can roll through the other zones.",
+      "variants": [
+        {
+          "from": "deal-percent-damage:share-zone",
+          "to": "leave-hazard-zone:share-zone",
+          "how": "becomes",
+          "min_spice": 3
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "leave-hazard-zone",
+        "variant": "share-zone",
+        "summary": "Lays a field on a spot within reach that takes a small share of the health its victims have left, every second. The biggest machines bleed fastest and cannot just roll through, but the field never kills on its own.",
+        "why_text": "Moves whole, with the name \"Draining zone\" and its seen_in. Overrides to fit the new base: min_tier t2 (the new base starts at t1), kinds active only, links that named deal-percent-damage now name leave-hazard-zone, heavy armour moves from the enemies that beat it to the enemies it beats, and fliers and long range come in from the new base. Also move other_examples[1] (Midnight Pulse) with its sources and the source term \"Midnight Pulse\" from deal-percent-damage to leave-hazard-zone; cut \"The zone version, close to a hazard zone, that hurts big targets most\" down to \"Big targets lose the most.\" in that note.",
+        "overrides": {
+          "min_tier": "t2",
+          "kinds": [
+            "active"
+          ],
+          "adds_weaknesses": [
+            {
+              "ref": "pattern:leave-hazard-zone",
+              "why": "Hurts only what stays in the field, so targets that leave at once lose little."
+            },
+            {
+              "ref": "pattern:leave-hazard-zone",
+              "why": "It takes a share of what is left, so it never finishes a target by itself."
+            }
+          ],
+          "counters": [
+            {
+              "ref": "armour-class:>=heavy",
+              "why": "Thick armour is no help against losing a share of health, so the biggest hull bleeds fastest."
+            },
+            {
+              "ref": "speed:<=slow",
+              "why": "Slow units cannot get out of the field before it has taken a lot."
+            }
+          ],
+          "countered_by": [
+            {
+              "ref": "speed:>=fast",
+              "why": "Fast units leave the field before it takes much."
+            },
+            {
+              "ref": "class:aircraft",
+              "why": "Ground zones do not reach fliers, which can strike the caster from above."
+            },
+            {
+              "ref": "range:>=long",
+              "why": "Long-range weapons hit the caster from well outside its zone."
+            }
+          ]
+        }
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/deal-percent-damage.json",
+          "where": "player_translation.controls[0]",
+          "now": "Q: start the blast, centred on you, on a spot within reach in the share-zone variant, or along a line in front of you in the delayed-line variant. The ring (or line) and the countdown appear at once on every screen.",
+          "new": "Q: start the blast, centred on you, or along a line in front of you in the delayed-line variant. The ring (or line) and the countdown appear at once on every screen."
+        }
+      ],
+      "pairs": {
+        "delete": [
+          29
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "All three finders would simply drop it: throwing the field and stepping out of it are the same as for a burning pool.",
+      "confidence": "medium",
+      "judge": 2
+    },
+    {
+      "id": "L05",
+      "verdict": "drop",
+      "from": "disguise:wolf-in-the-column",
+      "into": "self-destruct:disguised-bomb",
+      "title": "Two names for a bomb that looks harmless",
+      "why": "You look like an ordinary vehicle, drive in among the enemy and blow yourself up. The enemy looks for the same signs and shoots early; there is no difference at all.",
+      "variants": [
+        {
+          "from": "disguise:wolf-in-the-column",
+          "to": "self-destruct:disguised-bomb",
+          "how": "dropped as a double",
+          "min_spice": 3
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "self-destruct",
+        "variant": "disguised-bomb",
+        "summary": "You look like an ordinary unit, so you can slip in among the enemy before you blow yourself up; detection or a sharp eye on how you move gives you away.",
+        "why_text": "Takes over the walk into the enemy group. Overrides stay as they are. disguise keeps five variants."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "tests/core-sweep.test.mjs",
+          "where": "line 386, test \"G4: a locked extra ability that requires a pattern gets it as the signature\"",
+          "now": "const cases = [['overload-past-cap', 'tipping-point', 'mind-control'], ['disguise', 'wolf-in-the-column', 'self-destruct']]",
+          "new": "const cases = [['overload-past-cap', 'tipping-point', 'mind-control']]"
+        },
+        {
+          "file": "docs/generator-rules.md",
+          "where": "line 109, rule A11",
+          "now": "They stand as 35 entries, 17 \"same\" and 18 \"repeat\", because one pair (disguised-bomb with wolf-in-the-column) sits inside a wider one.",
+          "new": "They stood as 35 entries, 17 \"same\" and 18 \"repeat\", because one pair (disguised-bomb with a disguise variant that has since been dropped as its double) sat inside a wider one."
+        }
+      ],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "It was the only disguise that asked for a bomb by itself; from now on a card gets that pair only by luck, as a plain disguise next to a self-destruct.",
+      "confidence": "high",
+      "judge": 2
+    },
+    {
+      "id": "L08",
+      "verdict": "drop",
+      "from": "freeze-and-shatter:cold-trap",
+      "into": "lay-mines:snare-trap",
+      "title": "Two names for a hidden trap that holds one enemy",
+      "why": "You hide a trap and leave, and the first enemy to touch it is held. The enemy finds it or shoots it first; ice is only what the trap is made of.",
+      "variants": [
+        {
+          "from": "freeze-and-shatter:cold-trap",
+          "to": "lay-mines:snare-trap",
+          "how": "dropped as a double",
+          "min_spice": 2
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "lay-mines",
+        "variant": "snare-trap",
+        "summary": "Sets a trap that holds instead of blowing up: the first enemy to touch it is rooted or slowed for a moment and takes light damage, and the owner gets a ping. It can freeze its victim instead (only from T2 up), and then the next heavy hit breaks the ice for extra damage. One or two at a time, recharging on a cooldown; enemies can shoot an unsprung trap from a safe distance.",
+        "why_text": "Takes over the brittle ice, so a teammate can still cash in a freeze. Overrides stay as they are. freeze-and-shatter keeps eight variants. This text also stands after L11: the clinging mine next to it is a kind of its own. The hard-control count (docs/generator-rules.md section 6, scripts/check-generator-data.mjs) loses one stun."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/freeze-and-shatter.json",
+          "where": "player_translation.controls[1]",
+          "now": "The base pattern needs no extra key. Variants put a cold snap (area freeze), a cold trap or a shatter strike on Q, one counted key within the T2 budget.",
+          "new": "The base pattern needs no extra key. Variants put a cold snap (area freeze) or a shatter strike on Q, one counted key within the T2 budget."
+        }
+      ],
+      "pairs": {
+        "delete": [
+          6
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The dropped text also had a block of ice that freezes whoever stands near when it breaks, which you could shoot yourself; that half idea is lost.",
+      "confidence": "high",
+      "judge": 2
+    },
+    {
+      "id": "L11",
+      "verdict": "move",
+      "from": "infest-vehicle:mine-latch",
+      "into": "lay-mines:mine-latch",
+      "title": "A mine that clings to a tank belongs with the mines",
+      "why": "You plant it and walk away, so it is a mine, not something you jump onto a tank with. It stays as its own kind, because the victim drives on slowed and marked, and has to shake it off instead of waiting out a snare.",
+      "variants": [
+        {
+          "from": "infest-vehicle:mine-latch",
+          "to": "lay-mines:mine-latch",
+          "how": "becomes",
+          "min_spice": 3
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "lay-mines",
+        "variant": "mine-latch",
+        "summary": "Plants up to two hidden mines that cling instead of blowing up: the first enemy vehicle to drive over one is slowed and shown to your team, until its crew shakes the mine off or a repair tool removes it. You get a ping when one catches somebody.",
+        "why_text": "Moves whole; the clearer name \"Clinging mine\" is better than \"Mine latch\". Overrides to fit the new base: drop kinds (the new base is active already) and implies delivery:place, point both own reasons at lay-mines, and bring in the enemies below, since soldiers walk over it. The small size and the ban on passengers of the old base do not come along. Copy other_examples[2] (Limpet Drone) with its sources from infest-vehicle, where two other variants still cite it. Worth adding as a fifth as_target line in lay-mines: \"A mine that clings to your hull shows on your screen: hold F to shake it off, or get a repair tool on it.\" The hard-control count loses one latch.",
+        "overrides": {
+          "adds_strengths": [
+            {
+              "ref": "pattern:lay-mines",
+              "why": "Works while you are elsewhere: the first vehicle over a hidden mine is slowed and shown to your team, which can hunt it down."
+            }
+          ],
+          "adds_weaknesses": [
+            {
+              "ref": "pattern:lay-mines",
+              "why": "It does no damage by itself, only two can be out at once, and a crew that acts quickly shakes it off."
+            }
+          ],
+          "counters": [
+            {
+              "ref": "class:vehicle",
+              "why": "A lone vehicle that picks one up is slow and visible until somebody helps it."
+            }
+          ],
+          "countered_by": [
+            {
+              "ref": "weapon:repair-tool",
+              "why": "A repair tool pulls the mine off a hull, or clears it from the ground once it is found."
+            },
+            {
+              "ref": "class:infantry",
+              "why": "Soldiers walk over it without setting it off and can clear the route for their vehicles."
+            },
+            {
+              "ref": "class:aircraft",
+              "why": "Fliers never touch ground mines and can hunt the planter."
+            },
+            {
+              "ref": "sensor:detector",
+              "why": "A detector shows the hidden mine, and then drivers go round it or shoot it from a safe distance."
+            }
+          ]
+        }
+      },
+      "seen_in_add": "Kane's Wrath Magnetic Mine Drop (its mines cling to a vehicle, but damage it)",
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [
+          17
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "All three finders would drop it, because hiding a trap that slows the first enemy and pings you is already in the snare.",
+      "confidence": "medium",
+      "judge": 2
+    },
+    {
+      "id": "L16",
+      "verdict": "drop",
+      "from": "resupply-allies:built-station",
+      "into": "deploy-turret:support-station",
+      "title": "Two names for a supply station you put down",
+      "why": "You put down a weak device and teammates gather round it for ammo or repairs. The enemy shoots the device or the crowd around it; how long it stands is only a number.",
+      "variants": [
+        {
+          "from": "resupply-allies:built-station",
+          "to": "deploy-turret:support-station",
+          "how": "dropped as a double",
+          "min_spice": 2
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "deploy-turret",
+        "variant": "support-station",
+        "summary": "It sets down a device that heals soldiers, repairs vehicles or hands out ammo to allies in a radius, until its time runs out or it is shot down. The device does no fighting and is fragile, so the enemy must shoot it while the defenders lean on it.",
+        "why_text": "Takes over a station that can stand until someone destroys it. In its overrides the adds_weaknesses reason changes to: \"The station can't defend itself and draws the team into one cluster.\" and the adds_strengths reason to: \"Keeps healing, repairing or supplying allies around a spot while you fight elsewhere, so a hold lasts longer.\" The rest stays. resupply-allies keeps six variants; its Dispenser example can stay there for comparison."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [
+          5
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "A card built around ammo supply can no longer get a fixed station under that name; it has to get it as a support station.",
+      "confidence": "high",
+      "judge": 2
+    },
+    {
+      "id": "L20",
+      "verdict": "drop",
+      "from": "self-destruct:remote-bomb",
+      "into": "steer-delayed-blast:drive-and-detonate",
+      "title": "Two names for a bomb you steer from afar",
+      "why": "You stand somewhere safe, drive a bomb by hand and set it off. Your own unit is not lost, so this never was a self-destruct.",
+      "variants": [
+        {
+          "from": "self-destruct:remote-bomb",
+          "to": "steer-delayed-blast:drive-and-detonate",
+          "how": "dropped as a double",
+          "min_spice": 2
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "steer-delayed-blast",
+        "variant": "drive-and-detonate",
+        "summary": null,
+        "why_text": "Nothing to take over: driving, setting it off by hand and the body left behind are all there, and so is the Goliath. The Demolition Truck is not added to seen_in, because that truck is itself the unit that blows up; it stays with ram-on-contact, death-blast and chain-reaction."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/self-destruct.json",
+          "where": "other_examples[3].note, last sentence",
+          "now": "The remote-bomb form.",
+          "new": "Here it counts as a unit that is itself the bomb; a bomb you steer while your own body stays behind is another pattern."
+        }
+      ],
+      "pairs": {
+        "delete": [
+          36
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The dropped copy was open at tier one and to a unit that is itself remote-driven; the steered bomb starts at tier two.",
+      "confidence": "high",
+      "judge": 2
+    },
+    {
+      "id": "L22",
+      "verdict": "keep",
+      "from": "launch-drones:scout-drone",
+      "into": "reveal-area:*",
+      "title": "A scout drone is not the same as a scan",
+      "why": "A scan is one press and over, and the enemy can only hide or move. A drone flies along with you, and the enemy can shoot it down, switch it off or kill its owner, just as with your other drones.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "An earlier check called them the same: both only show enemies to the team, and a sensor on the ground can be shot as well.",
+      "confidence": "medium",
+      "judge": 2
+    },
+    {
+      "id": "L23",
+      "verdict": "move",
+      "from": "lay-mines:be-the-mine",
+      "into": "burrow:be-the-mine",
+      "title": "Digging yourself in as a mine belongs with burrowing",
+      "why": "You do not plant anything and leave: you dig in, lie still and wait, which is burrowing. It stays as its own kind, because it fires one heavy shot from below and then lies open while it reloads; the other ambush comes up and fights on.",
+      "variants": [
+        {
+          "from": "lay-mines:be-the-mine",
+          "to": "burrow:be-the-mine",
+          "how": "becomes",
+          "min_spice": 3
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "burrow",
+        "variant": "be-the-mine",
+        "summary": "Dug in, you are a hidden mine yourself: you fire one heavy blast from below at the next enemy who comes close, lie there in plain sight while you reload, and have to dig out before you can move.",
+        "why_text": "Moves whole, with name and seen_in. Overrides to fit the new base: classes, class_rarity and kinds stay; both own reasons now hang on mobility-trait:burrow, which the new base sets on every card; the counters it got from the mines are written out; reveal and EMP come in from the new base. Cards gain by it: today such a card says that the planter guards its minefield. lay-mines keeps eight variants (seven that stay plus the clinging mine of L11), and its summary keeps \"or buries itself as one\", because the two units below still link it.",
+        "overrides": {
+          "classes": [
+            "drone",
+            "infantry"
+          ],
+          "class_rarity": {
+            "infantry": "rare"
+          },
+          "kinds": [
+            "deploy"
+          ],
+          "adds_strengths": [
+            {
+              "ref": "mobility-trait:burrow",
+              "why": "Hidden while it waits, it lands one heavy splash shot on the next enemy that comes near, then reloads."
+            }
+          ],
+          "adds_weaknesses": [
+            {
+              "ref": "mobility-trait:burrow",
+              "why": "Can't move while it waits and shows itself while it reloads, so a detector or anyone who saw it fire can kill it."
+            }
+          ],
+          "counters": [
+            {
+              "ref": "role:logistics",
+              "why": "Supply runs follow set routes, so digging in beside one catches them."
+            },
+            {
+              "ref": "role:infiltrator",
+              "why": "Dug in at a door or a side path, it catches saboteurs and sneaking flankers."
+            }
+          ],
+          "countered_by": [
+            {
+              "ref": "sensor:detector",
+              "why": "A detector reveals it while it waits, and it must dig out before it can move, so it can be shot from outside its short reach."
+            },
+            {
+              "ref": "range:>=long",
+              "why": "Once it is revealed, or while it shows itself reloading after a shot, long-range guns kill it from outside its reach."
+            },
+            {
+              "ref": "pattern:reveal-area",
+              "why": "A scan or placed sensor uncovers it wherever it waits."
+            },
+            {
+              "ref": "damage:emp",
+              "why": "If it is a machine, an EMP drags it to the surface."
+            }
+          ]
+        }
+      },
+      "seen_in_add": null,
+      "unit_links": [
+        {
+          "unit": "sc2.terran.widow-mine",
+          "ability": "Activate Mine / Deactivate Mine",
+          "from": "lay-mines",
+          "to": "lay-mines"
+        },
+        {
+          "unit": "sc2.terran.widow-mine",
+          "ability": "Sentinel Missiles (weapon)",
+          "from": "lay-mines",
+          "to": "lay-mines"
+        },
+        {
+          "unit": "sc2.zerg.baneling",
+          "ability": "Burrow",
+          "from": "lay-mines",
+          "to": "lay-mines"
+        }
+      ],
+      "text_that_names_it": [
+        {
+          "file": "data/units/sc2.json",
+          "where": "units[6].abilities[0].summary",
+          "now": "The autocast missile (armament/0) is what makes it the mine itself, the be-the-mine variant of lay-mines; the digging is its own burrow, not the Zerg research.",
+          "new": "The autocast missile (armament/0) is what makes it the mine itself, the be-the-mine variant of burrow, and to the enemy it is a mine, so it links lay-mines too; the digging is its own burrow, not the Zerg research."
+        },
+        {
+          "file": "data/units/sc2.json",
+          "where": "units[16].abilities[2].summary",
+          "now": "The tripwire-ambush variant of burrow, the buried-trap variant of self-destruct and the be-the-mine variant of lay-mines.",
+          "new": "The tripwire-ambush variant of burrow and the buried-trap variant of self-destruct; to the enemy it is a mine, so it links lay-mines too."
+        }
+      ],
+      "pairs": {
+        "delete": [
+          16
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The two units behind it must keep their link to the mines, because their area-denial role rests on it, so the units and the variant no longer point to one home.",
+      "confidence": "medium",
+      "judge": 2
+    },
+    {
+      "id": "L24",
+      "verdict": "keep",
+      "from": "self-destruct:buried-trap",
+      "into": "lay-mines:be-the-mine",
+      "title": "A buried bomb is spent, a buried gun fires again",
+      "why": "Both lie in wait underground, but the bomb gives up the whole unit for one big blast. The buried gun reloads, so the enemy can bait out its shot and then kill it.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "Until the moment it goes off, both players do the same thing and the enemy looks for both in the same way.",
+      "confidence": "medium",
+      "judge": 2
+    },
+    {
+      "id": "N01",
+      "verdict": "drop",
+      "from": "band-together:intact-squad",
+      "into": "bond-with-partner:two-in-one",
+      "title": "Two names for a squad that is strong while its bodies live",
+      "why": "There is nothing to press in either: your own squad fights better until enough of its bodies fall. The enemy shoots bodies early to end the bonus; how many must fall is only a number.",
+      "variants": [
+        {
+          "from": "band-together:intact-squad",
+          "to": "bond-with-partner:two-in-one",
+          "how": "dropped as a double",
+          "min_spice": 1
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "bond-with-partner",
+        "variant": "two-in-one",
+        "summary": null,
+        "why_text": "The text stays as it is. The softer limit (the bonus holds while more than half of the squad stands, and it makes the squad tougher and a little slower) goes; it is a number that can be tuned on the staying variant. The real-game example moves with it: band-together other_examples[2] and its source go to bond-with-partner other_examples, and the source term goes to bond-with-partner source_terms. In band-together the variant sat badly anyway: the shared lines there say that alone you get no bonus, and this one never looks at who stands near. band-together keeps 4 variants. What changes in reach: the staying variant starts at T2, the dropped one could roll on T1."
+      },
+      "seen_in_add": "Total War: Warhammer Skaven (Strength in Numbers, where it holds until half of the regiment is lost)",
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/band-together.json",
+          "where": "source_terms[4]",
+          "now": "Strength in Numbers",
+          "new": null
+        },
+        {
+          "file": "data/patterns/band-together.json",
+          "where": "other_examples[2].note",
+          "now": "Most Skaven infantry and missile infantry carry a passive that gives better melee defence and leadership at the cost of some speed, but only while the unit keeps more than half its hit points. Here the pack is the unit's own regiment, so casualties that halve it switch the bonus off. Heroes and lords, monsters, monstrous infantry and artillery go without it.",
+          "new": null
+        }
+      ],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "With the softer limit the first dead body changes nothing, so a sniper is a much weaker answer than against the squad that loses everything with its first loss.",
+      "confidence": "medium",
+      "judge": 3
+    },
+    {
+      "id": "N02",
+      "verdict": "move",
+      "from": "bond-with-partner:hand-over",
+      "into": "resupply-allies:hand-over",
+      "title": "Refilling one teammate belongs with the other ways to resupply",
+      "why": "You press a key on one teammate and their gun and abilities are ready again, which is resupplying. It stays as a version of its own, because it gives everything back at once instead of a pouch of ammo.",
+      "variants": [
+        {
+          "from": "bond-with-partner:hand-over",
+          "to": "resupply-allies:hand-over",
+          "how": "becomes",
+          "min_spice": 3
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "resupply-allies",
+        "variant": "hand-over",
+        "summary": "Give one teammate close by a fresh start: their gun is full and their abilities are ready again at once. After that both of you have to wait a long time for the next one.",
+        "why_text": "The bond is cut from the text: it was only a condition for the gift, this variant never gave the pair a fighting bonus, and the shared lines of the bond pattern promise one. The id is free in resupply-allies; the name \"Hand over a fresh start\" keeps it apart from \"Hand-off\". New overrides: {\"kinds\":[\"active\"],\"min_tier\":\"t2\",\"adds_strengths\":[{\"ref\":\"pattern:resupply-allies\",\"why\":\"Can make one teammate ready to fire everything a second time, at the moment it counts.\"}],\"adds_weaknesses\":[{\"ref\":\"pattern:resupply-allies\",\"why\":\"It helps one teammate once, and then both have to wait a long time for the next gift.\"}],\"countered_by\":[{\"ref\":\"role:raider\",\"why\":\"Fast flankers reach the giver before the gift is handed over (reasoned).\"},{\"ref\":\"role:marksman\",\"why\":\"Picks off the teammate who got the gift before they can use it (reasoned).\"}]}. The countered_by is new because the base lines there speak of one spot with a crowd around it. bond-with-partner keeps 6 variants (5 if crossed-hits leaves as well)."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/bond-with-partner.json",
+          "where": "player_translation.controls[2]",
+          "now": "When the bond brings a trick of its own, such as handing over a reload or calling the partner in, Q does that while the bond stands.",
+          "new": "When the bond brings a trick of its own, such as calling the partner in, Q does that while the bond stands."
+        },
+        {
+          "file": "data/patterns/resupply-allies.json",
+          "where": "player_translation.controls[1]",
+          "now": "For the hand-off version, aim at one teammate and tap Q to throw them a pouch.",
+          "new": "To supply one teammate only, aim at them and tap Q: the hand-off throws them a pouch, and the fresh start fills their gun and readies their abilities at once."
+        }
+      ],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "With a bond the enemy can stop the gift by killing either of two known players; without it only the giver matters and any teammate can receive it, which is stronger and less of a duo idea.",
+      "confidence": "medium",
+      "judge": 3
+    },
+    {
+      "id": "N03",
+      "verdict": "drop",
+      "from": "generate-income:walking-generator",
+      "into": "earn-while-active:walking-generator",
+      "title": "The walking money maker stands in two places",
+      "why": "It is the same idea twice, with the same name: pay for a costly refit once, then earn money while you move and fight. It goes from the group where you must stop and sit still to earn.",
+      "variants": [
+        {
+          "from": "generate-income:walking-generator",
+          "to": "earn-while-active:walking-generator",
+          "how": "dropped as a double",
+          "min_spice": 3
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "earn-while-active",
+        "variant": "walking-generator",
+        "summary": null,
+        "why_text": "Nothing to take over: the staying text says all of it and more (it earns a little before the refit, and stands still while the refit goes in). generate-income keeps 5 variants, all of which use a key, so its line that there is no key to press fits no card any more. Its Supreme Commander example is already told in earn-while-active and can be cut."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/earn-while-active.json",
+          "where": "open_questions[4]",
+          "now": "The walking generator, a unit that buys a dear refit and then earns while it moves and fights, stands in two patterns: here and in the one for income earned in place (generate-income). Should it be taken out of the other one? (Recommended: yes, and keep it here, because it never has to stop to earn. Until that is decided it stays in both, and no card can hold both patterns.)",
+          "new": null
+        },
+        {
+          "file": "data/patterns/generate-income.json",
+          "where": "player_translation.as_user[1]",
+          "now": "There is no key to press: you earn money for your whole team all the time, even while you move and fight, so stay alive.",
+          "new": null
+        },
+        {
+          "file": "data/patterns/generate-income.json",
+          "where": "source_terms[3]",
+          "now": "Resource Allocation System",
+          "new": null
+        },
+        {
+          "file": "data/patterns/generate-income.json",
+          "where": "other_examples[0].note",
+          "now": "Every command unit produces a trickle of mass and energy by itself, wherever it stands, with no deposit or extractor. The Resource Allocation System upgrade, open to the main commander and to the support commanders summoned from a Quantum Gateway, raises that output a great deal (the Aeon and Seraphim commanders can take it in two steps), so a sturdy builder becomes a walking power plant that keeps earning while it moves and fights. Installing an upgrade roots the commander in place for a while, though it can still shoot back, and losing the main commander loses an Assassination game.",
+          "new": null
+        }
+      ],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The copy that goes was the only money maker without a key that counted for the supply role, so such a unit at T3 now needs a key for it.",
+      "confidence": "high",
+      "judge": 3
+    },
+    {
+      "id": "N04",
+      "verdict": "move",
+      "from": "passenger-sets-weapon:human-ammunition",
+      "into": "carry-passengers:human-ammunition",
+      "title": "Firing your riders over a wall is a way to unload",
+      "why": "You drive teammates up and shoot them over a wall into the fight; no rider changes the weapon of the vehicle. It stays apart from the drop out of an aircraft, because this carrier stays on the ground on its own side of the wall.",
+      "variants": [
+        {
+          "from": "passenger-sets-weapon:human-ammunition",
+          "to": "carry-passengers:human-ammunition",
+          "how": "becomes",
+          "min_spice": 4
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "carry-passengers",
+        "variant": "human-ammunition",
+        "summary": "On a key, the riders are fired over walls and obstacles and come down spread out around a spot you pick. They are easy to shoot while they are in the air, and the carrier stays where it is.",
+        "why_text": "Written for the ground carrier, so that it differs from hot-drop, which is for aircraft only. New overrides: {\"classes\":[\"vehicle\",\"hover\",\"walker\"],\"kinds\":[\"active\"],\"countered_by\":[{\"ref\":\"role:anti-armour\",\"why\":\"It has to drive up close to the wall first, and anti-armour fire can destroy it there with everyone still inside.\"},{\"ref\":\"role:anti-air\",\"why\":\"The riders hang in the air for a moment, and anti-air guns can hit them there.\"},{\"ref\":\"weapon-trait:splash\",\"why\":\"A blast where the riders come down catches several of them at once.\"}]}. In the old home every card with it also got an adaptive weapon that changes with the passenger, which this idea never had. The Bullfrog example (other_examples[6] with its source) and the source term \"man-cannon\" move to carry-passengers. passenger-sets-weapon keeps 8 variants (6 if modular-bay and wreck-bunker leave as well). docs/samples.md shows the old place and is rewritten by npm run docs."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/passenger-sets-weapon.json",
+          "where": "player_translation.controls[3]",
+          "now": "The base pattern is passive and spends no budgeted key. Variants that need one put it on Q: deploying to fire, or launching the passengers.",
+          "new": "The base pattern is passive and spends no budgeted key. The variant that deploys to fire puts it on Q."
+        },
+        {
+          "file": "data/patterns/passenger-sets-weapon.json",
+          "where": "source_terms[3]",
+          "now": "man-cannon",
+          "new": null
+        },
+        {
+          "file": "data/patterns/passenger-sets-weapon.json",
+          "where": "other_examples[6].note",
+          "now": "The passengers are the ammunition: its only exit is a man-cannon that fires them over obstacles, and they parachute down, exposed to anti-air.",
+          "new": null
+        },
+        {
+          "file": "data/patterns/carry-passengers.json",
+          "where": "player_translation.controls[3]",
+          "now": "Variants that need a counted key put it on Q: dropping riders from the air, hooking a teammate's vehicle, or hitching a tow.",
+          "new": "Variants that need a counted key put it on Q: dropping riders from the air, firing them over a wall, hooking a teammate's vehicle, or hitching a tow."
+        }
+      ],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "It is close to the drop from an aircraft: one key throws all riders out over a spot, and the enemy waits with splash where they land.",
+      "confidence": "high",
+      "judge": 3
+    },
+    {
+      "id": "N05",
+      "verdict": "drop",
+      "from": "shroud-area:blackout-reset",
+      "into": "jam-sensors:blackout",
+      "title": "Two one-shot keys that take away the enemy map",
+      "why": "In both you press one rare key and the whole enemy team loses its map, to cover your attack. The enemy does the same against both: use their own eyes and send a scout.",
+      "variants": [
+        {
+          "from": "shroud-area:blackout-reset",
+          "to": "jam-sensors:blackout",
+          "how": "dropped as a double",
+          "min_spice": 4
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "jam-sensors",
+        "variant": "blackout",
+        "summary": "Once charged, it turns the whole enemy team's minimap to static for a while, with only a short glimpse now and then. Their marks of where they last saw your team are wiped as well.",
+        "why_text": "It takes over the wipe of the last seen positions. Explored ground is left out, because it matters little in a short match. shroud-area keeps 5 variants, and all of them are now a dark patch on the ground, which is what that pattern is about. What changes in reach: the staying variant is a T3 ultimate, the dropped one could roll on T2."
+      },
+      "seen_in_add": "Red Alert 2 Spy (getting inside a radar building wipes that player's map)",
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The wipe can be undone at once by scouting and the static cannot, so the enemy scout is worth more against the one that goes.",
+      "confidence": "medium",
+      "judge": 3
+    },
+    {
+      "id": "N06",
+      "verdict": "keep",
+      "from": "draw-fire:called-duel",
+      "into": "lock-in-stasis:other-plane",
+      "title": "A duel to win, and an enemy put out of the way",
+      "why": "In the duel you fight that enemy yourself, and the winner gets a lasting reward. In the other you only remove someone from the fight, and a teammate may step in to finish them.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": {
+        "a": {
+          "pattern": "draw-fire",
+          "variants": [
+            "called-duel"
+          ]
+        },
+        "b": {
+          "pattern": "lock-in-stasis",
+          "variants": [
+            "other-plane"
+          ]
+        },
+        "verdict": "repeat",
+        "note": "N06: Both pick one enemy and cut them off from everyone else for some seconds; one is a duel with a prize, the other a removal, but a card with both has nearly the same key twice."
+      },
+      "risk": "For the enemy who is picked both feel alike: nobody can help you for a few seconds.",
+      "confidence": "high",
+      "judge": 3
+    },
+    {
+      "id": "N07",
+      "verdict": "keep",
+      "from": "ground-slam:steady-beat",
+      "into": "fuel-weapon-with-energy:burn-around-you",
+      "title": "A pounding beat and a burning ring around you",
+      "why": "Against the pounding you step in and out between two blows, and fliers are safe. The burning ring never pauses, but it eats your energy, so the enemy waits until the bar is empty.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": {
+        "a": {
+          "pattern": "ground-slam",
+          "variants": [
+            "steady-beat"
+          ]
+        },
+        "b": {
+          "pattern": "fuel-weapon-with-energy",
+          "variants": [
+            "burn-around-you"
+          ]
+        },
+        "verdict": "repeat",
+        "note": "N07: Both are switched on and hurt everyone close by until they are switched off; the answers differ (time the beat, or wait for the empty bar), but a card with both shows nearly the same switch twice."
+      },
+      "risk": "The player does much the same in both: switch it on, walk in among the enemies, switch it off.",
+      "confidence": "medium",
+      "judge": 3
+    },
+    {
+      "id": "N08",
+      "verdict": "keep",
+      "from": "infest-vehicle:ticking-charge",
+      "into": "throw-explosive:planted-charge",
+      "title": "Riding a vehicle to arm a bomb, or just placing one",
+      "why": "In one you leap onto a vehicle, cling to it and choose when to jump off, and the driver can shake you off before the bomb is armed. In the other you run up, set a bomb by hand and leave, also on a building.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": {
+        "a": {
+          "pattern": "infest-vehicle",
+          "variants": [
+            "ticking-charge"
+          ]
+        },
+        "b": {
+          "pattern": "throw-explosive",
+          "variants": [
+            "planted-charge"
+          ]
+        },
+        "verdict": "repeat",
+        "note": "N08: Both bring a charge to the hull of an enemy vehicle and get away before it blows; clinging on first is a step of its own, but a card with both does the same job twice."
+      },
+      "risk": "Take the short ride away and it is one idea: get to the vehicle, leave a bomb, run, while the victim scrapes it off.",
+      "confidence": "low",
+      "judge": 3
+    },
+    {
+      "id": "N09",
+      "verdict": "keep",
+      "from": "infest-vehicle:tracker",
+      "into": "mark-target:sticky-beacon",
+      "title": "Clinging on as a tracker, or shooting a beacon from afar",
+      "why": "In one you are the tracker: you must reach the vehicle and hang on while it tries to shake you off. In the other you shoot a beacon from a safe distance, and hits on the target also hurt more.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": {
+        "a": {
+          "pattern": "infest-vehicle",
+          "variants": [
+            "tracker"
+          ]
+        },
+        "b": {
+          "pattern": "mark-target",
+          "variants": [
+            "sticky-beacon"
+          ]
+        },
+        "verdict": "repeat",
+        "note": "N09: Both stick something on an enemy vehicle that shows it to the team and lets guided weapons lock on; getting it there differs, but a card with both gives the team the same help twice."
+      },
+      "risk": "For the marked driver the result is nearly the same: the whole team sees you until someone cleans it off.",
+      "confidence": "medium",
+      "judge": 3
+    },
+    {
+      "id": "N10",
+      "verdict": "drop",
+      "from": "snare-in-area:lingering-patch",
+      "into": "leave-hazard-zone:slow-field",
+      "title": "Two slowing patches on the ground",
+      "why": "In both you lay a patch that slows whoever stands in it, so that your team can hit them. The enemy walks around it, gets out or waits until it fades.",
+      "variants": [
+        {
+          "from": "snare-in-area:lingering-patch",
+          "to": "leave-hazard-zone:slow-field",
+          "how": "dropped as a double",
+          "min_spice": 1
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "leave-hazard-zone",
+        "variant": "slow-field",
+        "summary": "Lays a zone that hurts no one but slows all that enemies do inside it: they walk and shoot slower, and even their dashes and jumps fall short. So the team can catch or out-shoot them.",
+        "why_text": "It takes over the part about dashes and jumps, as a slow and not as a lock. The other way round (the finders' proposal) would break a unit: the Mothership's Time Warp is coded as this slow field, does not lock escapes, and would no longer fit its pattern. It also leaves a clean line between the two patterns: ground that stays is a hazard zone, one throw that catches whoever stands there is a snare. snare-in-area is left with exactly 3 variants (clinging-burst, net-grenade, drawing-well), which hold together: each is one throw that catches a group at that moment. The two examples of a patch (other_examples[0] and [1] with their sources) and their source terms move to leave-hazard-zone. The overrides of slow-field stay as they are."
+      },
+      "seen_in_add": "Dota 2 Underlord's Pit of Malice; League of Legends Cassiopeia's Miasma",
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/snare-in-area.json",
+          "where": "summary",
+          "now": "On a key the unit hits a spot so that every enemy caught in it is slowed to a crawl or held for a few seconds and cannot use its ways out, such as blinks, jumps, digging or climbing aboard. They can usually still shoot, but they cannot leave, so the whole team can hit them. Versions throw a burst that clings to whoever it touches, lay a patch that stays and catches anyone who walks in, or open a well that draws enemies into one knot. The answers are to spread out, get clear before it lands, use an escape first, or punish the thrower. A lasting hazard that only hurts is leave-hazard-zone, and a slow carried by ordinary weapon hits is the slow trait.",
+          "new": "On a key the unit hits a spot so that every enemy caught in it is slowed to a crawl or held for a few seconds and cannot use its ways out, such as blinks, jumps, digging or climbing aboard. They can usually still shoot, but they cannot leave, so the whole team can hit them. Versions throw a burst or a net that clings to whoever it touches, or open a well that draws enemies into one knot. The answers are to spread out, get clear before it lands, use an escape first, or punish the thrower. Ground that stays and hurts or slows whoever is on it is leave-hazard-zone, and a slow carried by ordinary weapon hits is the slow trait."
+        },
+        {
+          "file": "data/patterns/snare-in-area.json",
+          "where": "build_difficulty.notes[2]",
+          "now": "Lingering patches and pulls need their own entry and exit rules and an immunity window so they cannot be chained.",
+          "new": "Pulls need their own entry and exit rules and an immunity window so they cannot be chained."
+        },
+        {
+          "file": "data/patterns/snare-in-area.json",
+          "where": "source_terms[2]",
+          "now": "Pit of Malice",
+          "new": null
+        },
+        {
+          "file": "data/patterns/snare-in-area.json",
+          "where": "source_terms[3]",
+          "now": "Miasma",
+          "new": null
+        },
+        {
+          "file": "data/patterns/snare-in-area.json",
+          "where": "other_examples[0].note",
+          "now": "She spits bolts onto a chosen spot that leave poison clouds for a few seconds. Enemies standing in them take damage, are slowed, more at first and less as the clouds age, and are grounded, which means they cannot use movement spells. Most cleansing does not remove either effect, and a wall that stops projectiles can take away the part of the clouds that runs into it.",
+          "new": null
+        },
+        {
+          "file": "data/patterns/snare-in-area.json",
+          "where": "other_examples[1].note",
+          "now": "Conjures a pit on a chosen area that lasts for several seconds. Each enemy that is in it or walks into it is rooted for a moment, again every few seconds while it stays inside, and cannot move or blink meanwhile. It catches hidden units and shows them, and the root can be dispelled.",
+          "new": null
+        }
+      ],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The patch that goes shuts enemies in, while a slow field can still be left with a teleport; and the snare group is down to three.",
+      "confidence": "medium",
+      "judge": 3
+    },
+    {
+      "id": "N11",
+      "verdict": "keep",
+      "from": "steer-orbital-beam:drawn-path",
+      "into": "bombard-area:creeping-barrage",
+      "title": "A beam on a path you draw, and a straight barrage",
+      "why": "You draw the path yourself, so it can bend around a wall or close a ring, and it stops when you die. The barrage always rolls straight ahead, and once it is called nobody can stop it by killing you.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": {
+        "a": {
+          "pattern": "steer-orbital-beam",
+          "variants": [
+            "drawn-path"
+          ]
+        },
+        "b": {
+          "pattern": "bombard-area",
+          "variants": [
+            "creeping-barrage"
+          ]
+        },
+        "verdict": "repeat",
+        "note": "N11: Both mark a strip on the ground once, and a strike sweeps along it by itself while the player fights on; the drawn path bends and ends with its caller, but a card with both sweeps the ground twice."
+      },
+      "risk": "Most players will draw a more or less straight line, and then both are a strip that you step out of sideways.",
+      "confidence": "medium",
+      "judge": 3
+    },
+    {
+      "id": "N12",
+      "verdict": "keep",
+      "from": "bond-with-partner:call-the-partner",
+      "into": "teleport:move-teammates",
+      "title": "Calling in your partner, and moving teammates to you",
+      "why": "Your partner arrives unhurt and leaps straight at the enemy, so the two of you attack together. Moved teammates come after a countdown and stand helpless for a moment, and the enemy waits for exactly that.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": {
+        "a": {
+          "pattern": "bond-with-partner",
+          "variants": [
+            "call-the-partner"
+          ]
+        },
+        "b": {
+          "pattern": "teleport",
+          "variants": [
+            "move-teammates"
+          ]
+        },
+        "verdict": "repeat",
+        "note": "N12: Both bring a teammate out of trouble to where you stand; one ends in an attack and the other in a helpless moment, but a card with both has the rescue twice."
+      },
+      "risk": "The first half is the same: one key gets a teammate out of trouble and to your side.",
+      "confidence": "high",
+      "judge": 3
+    },
+    {
+      "id": "N13",
+      "verdict": "keep",
+      "from": "deal-percent-damage:delayed-line",
+      "into": "bombard-area:creeping-barrage",
+      "title": "One crack in the ground, and a barrage that rolls on",
+      "why": "The crack starts at your feet, goes off all at once and hurts the biggest tank as badly as the smallest car. The barrage is called from afar and rolls forward row by row, so those at the far end have more time.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": {
+        "a": {
+          "pattern": "deal-percent-damage",
+          "variants": [
+            "delayed-line"
+          ]
+        },
+        "b": {
+          "pattern": "bombard-area",
+          "variants": [
+            "creeping-barrage"
+          ]
+        },
+        "verdict": "repeat",
+        "note": "N13: Both mark a long strip that goes off after a warning, and the answer is to step off it sideways; one takes a share of health at once and the other rolls on, but a card with both has two strips."
+      },
+      "risk": "The enemy does the same against both, step off the strip, and a share of health is only a way to count damage.",
+      "confidence": "medium",
+      "judge": 3
+    },
+    {
+      "id": "N14",
+      "verdict": "move",
+      "from": "heal-from-debuff:borrowed-time",
+      "into": "become-invulnerable:borrowed-time",
+      "title": "A few seconds in which every hit heals you",
+      "why": "You press it to live through a burst, and the enemy stops shooting until it is over: that is how you play being untouchable. In its old group only one kind of harm heals you, and the enemy just switches weapons.",
+      "variants": [
+        {
+          "from": "heal-from-debuff:borrowed-time",
+          "to": "become-invulnerable:borrowed-time",
+          "how": "becomes",
+          "min_spice": 4
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "become-invulnerable",
+        "variant": "borrowed-time",
+        "summary": "For a few seconds every hit heals it instead of hurting it; it starts on a key or by itself when health drops low, then has to recharge.",
+        "why_text": "The text stays as it is, and so do min_tier t3 and the kinds ultimate and triggered. In the overrides both refs \"pattern:heal-from-debuff\" (adds_strengths and adds_weaknesses) become \"pattern:become-invulnerable\". The charge-up line in countered_by stays; add {\"ref\":\"weapon-trait:silence\",\"why\":\"Silenced before it starts, it can't open the window on the key.\"}, because the variant's own list hides that line of the base. No counters of its own: the base line about bombardments fits better than the old ones about slows and hazard fields. The example (other_examples[3] with its source) and the source term \"Borrowed Time\" move to become-invulnerable, and so does the balance note. heal-from-debuff keeps 5 variants. This settles the question that the file itself asks."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/heal-from-debuff.json",
+          "where": "summary",
+          "now": "A harmful effect that slows, poisons or burns other units heals this one instead. Most often the unit uses up a status that builds on it (stacks of a slowing charge become repairs), or regains health while standing in a hazard field that hurts everyone else; rarer versions drink one kind of shot while a key is held, or turn all damage into healing for a few seconds. The enemy's tool for that effect becomes a gift, so they must switch weapons or targets. Every version keeps a limit: an overload stage that still hurts (the Tempest Sphere's plating can't keep up with Overflow), a cap on the healing, other damage that hits normally, or a field it must stay in. The levers are which effect it feeds on, how much each dose heals and what still hurts it.",
+          "new": "A harmful effect that slows, poisons or burns other units heals this one instead. Most often the unit uses up a status that builds on it (stacks of a slowing charge become repairs), or regains health while standing in a hazard field that hurts everyone else; a rarer version drinks one kind of shot while a key is held. The enemy's tool for that effect becomes a gift, so they must switch weapons or targets. Every version keeps a limit: an overload stage that still hurts (the Tempest Sphere's plating can't keep up with Overflow), a cap on the healing, other damage that hits normally, or a field it must stay in. The levers are which effect it feeds on, how much each dose heals and what still hurts it."
+        },
+        {
+          "file": "data/patterns/heal-from-debuff.json",
+          "where": "counterplay[3]",
+          "now": "Finish it in one sudden burst while it isn't healing, so its healing has no time to save it (Abaddon's Borrowed Time).",
+          "new": "Finish it in one sudden burst while it isn't healing, so its healing has no time to save it."
+        },
+        {
+          "file": "data/patterns/heal-from-debuff.json",
+          "where": "player_translation.controls[1]",
+          "now": "The absorb-shots variant holds a field on Q while the key is held, one counted key; the borrowed-time variant is a key with a long cooldown that may also start by itself at low health.",
+          "new": "The absorb-shots variant holds a field on Q while the key is held, one counted key."
+        },
+        {
+          "file": "data/patterns/heal-from-debuff.json",
+          "where": "risks.balance.notes[2]",
+          "now": "The borrowed-time variant is a strong panic button; it needs a long cooldown and a way to beat the automatic start.",
+          "new": null
+        },
+        {
+          "file": "data/patterns/heal-from-debuff.json",
+          "where": "open_questions[3]",
+          "now": "Should the borrowed-time variant, which turns all damage into healing, stay here or move to become-invulnerable?",
+          "new": null
+        },
+        {
+          "file": "data/patterns/heal-from-debuff.json",
+          "where": "source_terms[6]",
+          "now": "Borrowed Time",
+          "new": null
+        },
+        {
+          "file": "data/patterns/heal-from-debuff.json",
+          "where": "other_examples[3].note",
+          "now": "His ultimate makes every hit he takes heal him instead of hurting him for a few seconds, and strips most debuffs as it starts. If it is off cooldown it also starts by itself when his health drops low, though not when one hit takes more than the health he has left, nor against instant kills, and Break stops the automatic start. Anti-heal effects can still shrink the healing.",
+          "new": null
+        },
+        {
+          "file": "data/patterns/become-invulnerable.json",
+          "where": "summary",
+          "now": "For a few moments the unit, or a teammate it protects, cannot be hurt: hits miss, pass through or do nothing. Something always pays for it: while protected the unit can't fire, move or hold objectives; it is slowed, unpowered or exposed afterwards; or it waits out a long recharge. Versions shield the user, one partner through a link, or allies in an area; some only stop the target from dying; and in one form the protection comes with the attack itself, so the unit is untouchable for each attack run or flurry, and the run leaves it slowed and exposed. The answer is always to wait it out, keep clear of what it can still do and punish the end. A barrier that soaks a set amount is raise-shield, taking less damage is brace, and locking a target out of the fight is lock-in-stasis.",
+          "new": "For a few moments the unit, or a teammate it protects, cannot be hurt: hits miss, pass through, do nothing or even heal. Something always pays for it: while protected the unit can't fire, move or hold objectives; it is slowed, unpowered or exposed afterwards; or it waits out a long recharge. Versions shield the user, one partner through a link, or allies in an area; some only stop the target from dying; and in one form the protection comes with the attack itself, so the unit is untouchable for each attack run or flurry, and the run leaves it slowed and exposed. The answer is always to wait it out, keep clear of what it can still do and punish the end. A barrier that soaks a set amount is raise-shield, taking less damage is brace, and locking a target out of the fight is lock-in-stasis."
+        }
+      ],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "Shots do something here, they feed it, so an enemy who keeps firing is punished more than against a plain shell.",
+      "confidence": "high",
+      "judge": 3
+    },
+    {
+      "id": "N15",
+      "verdict": "keep",
+      "from": "hijack-vehicle:ace-driver",
+      "into": "earn-veterancy:carried-rank",
+      "title": "A thief who drives better, and a pilot who keeps a rank",
+      "why": "The first is a soldier on foot who steals vehicles and is good at driving them from the start. The second buys a vehicle, earns the rank in fights and carries it into the next one.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "Both step out of a wreck and make the next vehicle better, and the thief's text does not say clearly that the vehicle is stolen.",
+      "confidence": "high",
+      "judge": 3
+    },
+    {
+      "id": "L04",
+      "verdict": "drop",
+      "from": "deploy-siege-mode:become-structure",
+      "into": "gather-resources:deploy-processor",
+      "title": "Two names for a vehicle that unfolds into a refinery",
+      "why": "You press the deploy key and the vehicle unfolds into a small team building; the enemy catches it on the way or breaks the building. The refinery, the factory and the forward base each have their own entry, so this general one only repeats them.",
+      "variants": [
+        {
+          "from": "deploy-siege-mode:become-structure",
+          "to": "gather-resources:deploy-processor",
+          "how": "dropped as a double",
+          "min_spice": 2
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "gather-resources",
+        "variant": "deploy-processor",
+        "summary": "Deploys next to the field and becomes its own drop-off, so there is no route to raid. Until it packs up it can't move or shoot, and it becomes the target.",
+        "why_text": "Takes over that it gives up its weapons until it packs up, and that it can be attacked like any building. In its overrides only adds_weaknesses changes: {\"ref\":\"role:logistics\",\"why\":\"Spends its life mining instead of fighting. Deployed it can't move or shoot, a raid that reaches the field hits the whole income at once, and infiltrators and demolition charges treat it like any building.\"}. The Slave Miner keeps both its links, because its deployed form names deploy-siege-mode; that is also why the words \"field or building\" stay in the summary of deploy-siege-mode."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/workshop/words.json",
+          "where": "helps_team/deploy-siege-mode (the whole key goes: a test forbids an empty list)",
+          "now": "\"deploy-siege-mode\": [\"become-structure\"]",
+          "new": null
+        },
+        {
+          "file": "data/patterns/deploy-siege-mode.json",
+          "where": "build_difficulty/notes/2",
+          "now": "Variants cost more: a landing flier changes target layer, a building form needs structure rules, a carried unit needs transport hooks.",
+          "new": "Variants cost more: a landing flier changes target layer, and a carried unit needs transport hooks."
+        }
+      ],
+      "pairs": {
+        "delete": [
+          33
+        ],
+        "change": [
+          {
+            "n": 26,
+            "to": "Side b becomes gather-resources:deploy-processor, verdict stays repeat. Note: Both are a deploy key that turns the vehicle into a team building, so on one card each rules out the other."
+          },
+          {
+            "n": 30,
+            "to": "Side b becomes gather-resources:deploy-processor, verdict stays repeat. Note: Both unfold the vehicle into a stationary, unarmed team building and pack up again, so on one card each rules out the other."
+          }
+        ]
+      },
+      "add_pair": null,
+      "risk": "A building whose job has no entry of its own, such as a repair post, can no longer come out of a deploy key.",
+      "confidence": "high",
+      "judge": 4
+    },
+    {
+      "id": "L06",
+      "verdict": "drop",
+      "from": "tether-to-target:power-link",
+      "into": "drain-health:steal-strength",
+      "title": "Two names for a link that steals firepower",
+      "why": "You link one enemy and their firepower moves into your own, a little more every second; they get out of reach or kill you. The copy that goes only adds a gun that fires by itself, and other entries already offer that.",
+      "variants": [
+        {
+          "from": "tether-to-target:power-link",
+          "to": "drain-health:steal-strength",
+          "how": "dropped as a double",
+          "min_spice": 3
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "drain-health",
+        "variant": "steal-strength",
+        "summary": "The link takes firepower instead of health: the longer it holds, the softer the enemy hits and the harder you do, and you keep the gain for a while. Your team sees who is on the link, and only distance or a death breaks it.",
+        "why_text": "Takes over that the team sees the linked enemy and that only distance or a death breaks the link. In its overrides, counters gets a second entry beside role:assault: {\"ref\":\"speed:<=slow\",\"why\":\"A slow enemy can't get out of its reach, so the link takes from them for its full time.\"}. In data/workshop/words.json, helps_team gets a new key \"drain-health\": [\"steal-strength\"], because the team now sees the linked enemy, as it did with the other copy."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/workshop/words.json",
+          "where": "helps_team/tether-to-target (the whole key goes: a test forbids an empty list)",
+          "now": "\"tether-to-target\": [\"power-link\"]",
+          "new": null
+        },
+        {
+          "file": "data/patterns/drain-health.json",
+          "where": "open_questions/4",
+          "now": "Stealing firepower through a link is told twice: here as steal strength and in tether-to-target as the power link, both after Razor's Static Link. Which pattern keeps it? Recommended: both for now, because here the key only steals, while there the link also fires the weapon by itself; never both on one card.",
+          "new": null
+        }
+      ],
+      "pairs": {
+        "delete": [
+          42
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "Walking freely while the gun fires and the enemy grows weaker was one smooth tool; now a card offers the free gun or the theft, never both in one.",
+      "confidence": "medium",
+      "judge": 4
+    },
+    {
+      "id": "L07",
+      "verdict": "drop",
+      "from": "drop-in-from-above:rope-drop",
+      "into": "carry-passengers:hot-drop",
+      "title": "Two names for letting riders out in the air",
+      "why": "You fly over a spot and let all your riders down without landing; the enemy shoots the carrier or puts splash where they arrive. Ropes or a slowed fall is only how they get down, and roping onto a held building keeps its own entry.",
+      "variants": [
+        {
+          "from": "drop-in-from-above:rope-drop",
+          "to": "carry-passengers:hot-drop",
+          "how": "dropped as a double",
+          "min_spice": 2
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "carry-passengers",
+        "variant": "hot-drop",
+        "summary": "On Q, every rider is let out over a spot or a roof with a slowed, safe fall, so they land spread out and briefly exposed while the carrier never has to touch down.",
+        "why_text": "Takes over the roof as a landing place; its overrides stay. The text must go on starting with \"On Q, every rider\", because tests/card-texts.test.mjs line 60 reads it. What only the ropes had goes to drop-in-from-above:storm-a-garrison, which keeps them: taking an empty building at once (see its new text below), and a new adds_weaknesses in its overrides: {\"ref\":\"pattern:drop-in-from-above\",\"why\":\"It must hover still over the building while its riders rope down one at a time, the easiest moment to shoot it.\"}. The Combat Chinook's Combat Drop keeps its link to drop-in-from-above, because it also clears held buildings, which storm-a-garrison covers."
+      },
+      "seen_in_add": "Generals Combat Chinook (Combat Drop, on ropes)",
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/drop-in-from-above.json",
+          "where": "variants[storm-a-garrison]/summary",
+          "now": "Rope your riders onto a building the enemy occupies: each attacker must get past a defender at the doors, so you spend about one rider per defender, and the survivors clear it and hold it themselves.",
+          "new": "Rope your riders onto a building from the air. An empty one is yours at once; in a held one each attacker must get past a defender at the doors, so you spend about one rider per defender, and the survivors hold it."
+        },
+        {
+          "file": "data/patterns/drop-in-from-above.json",
+          "where": "player_translation/changes_from_rts/2",
+          "now": "Pods and vehicles land only on open ground the team can see, never inside sealed rooms, on objectives or on top of buildings, as Battlefield refuses vehicle drops on buildings, the carrier and airstrips; only the rope-drop variant reaches roofs.",
+          "new": "Pods and vehicles land only on open ground the team can see, never inside sealed rooms, on objectives or on top of buildings, as Battlefield refuses vehicle drops on buildings, the carrier and airstrips; only riders let down by a carrier reach roofs."
+        },
+        {
+          "file": "docs/generator-rules.md",
+          "where": "section 7, table row \"passengers\"",
+          "now": "variants such as disguised-carrier, rope-drop, storm-a-garrison or wreck-fort",
+          "new": "variants such as disguised-carrier, storm-a-garrison or wreck-fort"
+        }
+      ],
+      "pairs": {
+        "delete": [
+          7
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "Hovering still until the last rider is down takes more nerve than one drop and away, and after this only the raid on a building asks for it.",
+      "confidence": "medium",
+      "judge": 4
+    },
+    {
+      "id": "L09",
+      "verdict": "drop",
+      "from": "fuel-weapon-with-energy:whole-bar-shot",
+      "into": "fire-power-shot:stored-energy-shot",
+      "title": "Two names for one big shot paid with energy",
+      "why": "You press a key and pour stored energy into one heavy shot; the enemy dodges it or drains your energy first. Whether it takes the whole bar or a large part of it is only the price.",
+      "variants": [
+        {
+          "from": "fuel-weapon-with-energy:whole-bar-shot",
+          "to": "fire-power-shot:stored-energy-shot",
+          "how": "dropped as a double",
+          "min_spice": 2
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "fire-power-shot",
+        "variant": "stored-energy-shot",
+        "summary": "One heavy shot drains a large part of its stored energy, up to the whole bar. What it has banked decides how often it can fire and what is left for its other abilities.",
+        "why_text": "Takes over that the shot can take everything and leaves nothing for the other abilities. It has no overrides yet and needs these: \"implies\": [\"resource:energy\"] (today a card can print stored energy without having an energy bar); adds_weaknesses with the base entry of the pattern plus {\"ref\":\"resource:energy\",\"why\":\"The shot eats the energy that its other abilities need, so after it there may be nothing left to get out of trouble with.\"}; countered_by with the two base entries plus {\"ref\":\"pattern:burn-energy\",\"why\":\"Burning its energy takes the shot away before it is fired.\"}."
+      },
+      "seen_in_add": "Tribes 2 laser rifle",
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/fuel-weapon-with-energy.json",
+          "where": "summary (one sentence)",
+          "now": "In a milder form the gun always fires and only its strong shots cost energy; in a harsher one a single shot takes the whole bar.",
+          "new": "In a milder form the gun always fires and only its strong shots cost energy; one heavy shot paid from the bar is fire-power-shot."
+        },
+        {
+          "file": "data/patterns/fuel-weapon-with-energy.json",
+          "where": "player_translation/controls/2",
+          "now": "Single-shot version: Q spends the whole bar on one aimed shot.",
+          "new": null
+        }
+      ],
+      "pairs": {
+        "delete": [
+          38
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "A shot that always leaves you with nothing is a wilder gamble than one that may, and no card promises exactly that any more.",
+      "confidence": "high",
+      "judge": 4
+    },
+    {
+      "id": "L10",
+      "verdict": "keep",
+      "from": "infest-vehicle:latched-control",
+      "into": null,
+      "title": "Firing an enemy's gun: from afar, or riding on it",
+      "why": "One player sneaks up, jumps onto the vehicle and rides it; the other stands still at a distance and holds a link that everyone can see. The enemy stops the first by shooting it before the jump or pulling it off with a repair tool, and the second by breaking the line or killing the one who stands there.",
+      "variants": [],
+      "survivor_edit": null,
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "Once it works it is the same moment (their gun, a few seconds, hold a key to shake free), all three finders called it a double, and riding can be read as mere delivery.",
+      "confidence": "medium",
+      "judge": 4
+    },
+    {
+      "id": "L13",
+      "verdict": "drop",
+      "from": "leech-weapon-on-kill:loot-currency",
+      "into": "gather-resources:salvage-wrecks",
+      "title": "Two names for turning wrecks into money",
+      "why": "You work a wreck and it pays out; the enemy destroys or grabs the wrecks first. Touching the wreck or holding a tool on it is only how you collect.",
+      "variants": [
+        {
+          "from": "leech-weapon-on-kill:loot-currency",
+          "to": "gather-resources:salvage-wrecks",
+          "how": "dropped as a double",
+          "min_spice": 2
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "gather-resources",
+        "variant": "salvage-wrecks",
+        "summary": "The battlefield is the field: hold the tool on a wreck, or on rocks and trees where the map has them, and it breaks down into money for the team. Any wreck will do, whoever made the kill, so every fight leaves salvage, and players can deny it by destroying wrecks first.",
+        "why_text": "Loses the words that only told it apart from the other copy, and takes over that copy's weakness. In its overrides, beside kinds: adds_weaknesses {\"ref\":\"role:logistics\",\"why\":\"Salvage adds no power to the fight at hand, raiders hunt it while it works, and a wreck has to be reached before the enemy destroys or takes it.\"}. No unit link moves: the Technical's Salvage climbs the upgrade ladder, and its bit of cash at the top is part of that."
+      },
+      "seen_in_add": "ARC Raiders salvage (there each player keeps the parts for crafting)",
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/gather-resources.json",
+          "where": "open_questions/4",
+          "now": "For the merge pass: leech-weapon-on-kill's loot-currency variant (wrecks pay out resources or crafting material) and its Supreme Commander Reclaim example cover the same mechanic as salvage-wrecks and this pattern's Reclaim example: the same interaction, the same counterplay (deny or destroy the wrecks) and the same source. research/registry-notes/patterns.md also folds reclaiming wrecks into gather-resources. Recommendation: fold both into salvage-wrecks, and keep in leech-weapon-on-kill only what a unit takes for itself from a kill it claimed. Writers never edit an existing pattern file, so the merge pass makes the change; it should also decide whether the variant's other seen_in, ARC Raiders salvage, moves with it.",
+          "new": null
+        },
+        {
+          "file": "data/patterns/leech-weapon-on-kill.json",
+          "where": "summary (one sentence)",
+          "now": "When the donor dies, something moves to the claimer: a copy of its weapon (so the reward depends on what was killed), an upgrade step, a new loadout or materials.",
+          "new": "When the donor dies, something moves to the claimer: a copy of its weapon (so the reward depends on what was killed), an upgrade step or a new loadout; money or materials from wrecks are gather-resources."
+        },
+        {
+          "file": "data/patterns/leech-weapon-on-kill.json",
+          "where": "other_examples/6/note",
+          "now": "Wrecks are broken down into the economy's mass by builders and a few combat units: the loot-as-currency version.",
+          "new": "For contrast (belongs to gather-resources, salvage-wrecks): builders and a few combat units break wrecks down into the economy's mass."
+        },
+        {
+          "file": "data/patterns/leech-weapon-on-kill.json",
+          "where": "shooter_analogues/3/note",
+          "now": "Destroyed machines drop power cells, which recharge shields mid-fight or go into crafting, and parts such as a damaged Hornet driver that are recycled into crafting materials: kills pay out in resources.",
+          "new": "For contrast (belongs to gather-resources, salvage-wrecks): destroyed machines drop power cells, which recharge shields mid-fight or go into crafting, and parts such as a damaged Hornet driver that are recycled into crafting materials: kills pay out in resources."
+        }
+      ],
+      "pairs": {
+        "delete": [
+          4
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "Parts you keep for yourself are another reward than money for the team, and the entry that stays pays only the team.",
+      "confidence": "high",
+      "judge": 4
+    },
+    {
+      "id": "L14",
+      "verdict": "drop",
+      "from": "passenger-sets-weapon:modular-bay",
+      "into": "upgrade-in-field:exclusive-bay",
+      "title": "Two names for buying a bunker for your vehicle",
+      "why": "You pay once and the vehicle's only bay becomes a bunker whose riders fire out; the enemy sees the part and fights what it lacks. The entry that stays already lists that bunker, and riders who fire from ports have an entry of their own.",
+      "variants": [
+        {
+          "from": "passenger-sets-weapon:modular-bay",
+          "to": "upgrade-in-field:exclusive-bay",
+          "how": "dropped as a double",
+          "min_spice": 1
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "upgrade-in-field",
+        "variant": "exclusive-bay",
+        "summary": "The unit has one mounting point and a short list of parts for it, such as a gun, an aura mast or a bunker whose riders fire out of it; the first one bought rules out the others for the rest of its life.",
+        "why_text": "Takes over that the bunker's riders fire their own weapons out of it. It has no overrides and needs none. The Overlord's Battle Bunker keeps both its links: buying it is upgrade-in-field, and the riders who fire out are passenger-sets-weapon (fire-ports)."
+      },
+      "seen_in_add": "Generals Helix add-ons",
+      "unit_links": [],
+      "text_that_names_it": [],
+      "pairs": {
+        "delete": [
+          27
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The bay by itself gives a card no seats, so a bunker that teammates can really fill now needs the firing ports on the same card.",
+      "confidence": "high",
+      "judge": 4
+    },
+    {
+      "id": "L15",
+      "verdict": "drop",
+      "from": "passenger-sets-weapon:wreck-bunker",
+      "into": "fortify-on-death:cover-wreck",
+      "title": "Two names for a wreck that stays as cover",
+      "why": "There is nothing to press: when the vehicle dies, everyone is thrown out hurt and the dead hull stays as hard cover. In both, the enemy shoots the hull to pieces or walks around it.",
+      "variants": [
+        {
+          "from": "passenger-sets-weapon:wreck-bunker",
+          "to": "fortify-on-death:cover-wreck",
+          "how": "dropped as a double",
+          "min_spice": 1
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "fortify-on-death",
+        "variant": "cover-wreck",
+        "summary": null,
+        "why_text": "Its text already says everything. It takes over the source, written so that it stays true: in the game itself the riders stay inside the hull (see the new seen_in below, which is why seen_in_add is empty). Its overrides stay. Leave it at T2, although the copy that goes was also open at T1: in a trial, opening it at T1 changed the number of signature candidates that tests/core-roles.test.mjs and the rule sheet fix (48 instead of 47)."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/fortify-on-death.json",
+          "where": "variants[cover-wreck]/seen_in",
+          "now": "Our own reading for a player version, as written in passenger-sets-weapon's wreck-bunker twist; not in a source",
+          "new": "Our own reading for a player version of the Zero Hour Battle Bus, whose hull stays on the field as a bunker with its riders inside"
+        },
+        {
+          "file": "data/patterns/fortify-on-death.json",
+          "where": "open_questions/5",
+          "now": "passenger-sets-weapon has a wreck-bunker twist that describes this mechanic as cover for players who were thrown out. Should that twist be retired and point here, with the cover-wreck twist in this file taking its place?",
+          "new": null
+        },
+        {
+          "file": "data/units/generals.json",
+          "where": "units[generals.gla.battle-bus]/on_death/notes (part of a sentence)",
+          "now": "bail-out, which is also how passenger-sets-weapon's wreck-bunker variant handles the player version",
+          "new": "bail-out, which is also how fortify-on-death's cover-wreck variant handles the player version"
+        },
+        {
+          "file": "data/units/generals.json",
+          "where": "units[generals.gla.battle-bus]/fit_notes/0/note (one sentence)",
+          "now": "The 3C default stands, and passenger-sets-weapon's wreck-bunker variant throws the players out hurt too.",
+          "new": "The 3C default stands, and fortify-on-death's cover-wreck variant throws the players out hurt too."
+        }
+      ],
+      "pairs": {
+        "delete": [
+          2
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The cheapest vehicles could have this wreck before; in the entry that stays it starts one tier higher.",
+      "confidence": "high",
+      "judge": 4
+    },
+    {
+      "id": "L17",
+      "verdict": "drop",
+      "from": "rewind-self:rewind-dash",
+      "into": "dash:untouchable-dash",
+      "title": "Two names for a dash that nothing can hurt",
+      "why": "You dash a short way and nothing can hurt you meanwhile; the enemy baits it out and strikes while it recharges. One copy also heals back the last moment's damage, so the dash that stays takes that over.",
+      "variants": [
+        {
+          "from": "rewind-self:rewind-dash",
+          "to": "dash:untouchable-dash",
+          "how": "dropped as a double",
+          "min_spice": 3
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "dash",
+        "variant": "untouchable-dash",
+        "summary": "Nothing can hurt the unit during the dash, so it slips through a volley, and the damage it took in the last moment before it heals back. The dash is short and its recharge long.",
+        "why_text": "Takes over the heal-back. Beside min_tier t2 its overrides get the two reasons of the other copy, hung on the link that dash uses (pattern:rewind-self would be false here): adds_strengths {\"ref\":\"mobility-trait:boost\",\"why\":\"Nothing can hurt it during the dash, which also heals back the damage it took in the last moment.\"} and adds_weaknesses {\"ref\":\"mobility-trait:boost\",\"why\":\"Only the damage of the last moment heals back, so older wounds stay, and once the dash is spent it has to wait for a long time.\"}. Spice stays at 3: it is now the stronger of the two."
+      },
+      "seen_in_add": null,
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/rewind-self.json",
+          "where": "summary (one sentence)",
+          "now": "Some versions also clear debuffs, reload the weapon or make the unit untouchable for the instant of the rewind; one shows an echo at the return spot, one ends with a blast where it lands, and one rewinds only health during a dash to a chosen spot.",
+          "new": "Some versions also clear debuffs, reload the weapon or make the unit untouchable for the instant of the rewind; one shows an echo at the return spot and one ends with a blast where it lands. A dash that heals back the last damage but never goes back is dash."
+        },
+        {
+          "file": "data/patterns/dash.json",
+          "where": "variants[untouchable-dash]/seen_in",
+          "now": "Dota 2 Faceless Void's Time Walk (invulnerable on the way)",
+          "new": "Dota 2 Faceless Void's Time Walk (invulnerable on the way, and it heals back recent damage)"
+        }
+      ],
+      "pairs": {
+        "delete": [
+          8
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "Taking a bad trade on purpose and then undoing it is the heart of rewinding, and in a list of dashes a player may not look for it.",
+      "confidence": "medium",
+      "judge": 4
+    },
+    {
+      "id": "L18",
+      "verdict": "drop",
+      "from": "sacrifice-for-allies:feed-the-caster",
+      "into": "consume-ally-for-energy:feed-on-minion",
+      "title": "Two names for feeding on your own minions",
+      "why": "You use up one of your own helpers to fill your energy; the enemy kills the helpers first. One gulp or a slower drain is only the speed.",
+      "variants": [
+        {
+          "from": "sacrifice-for-allies:feed-the-caster",
+          "to": "consume-ally-for-energy:feed-on-minion",
+          "how": "dropped as a double",
+          "min_spice": 2
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "consume-ally-for-energy",
+        "variant": "feed-on-minion",
+        "summary": null,
+        "why_text": "Its text and overrides stay: it can already use a helper up whole. It takes over the source. The instant refill in a fight is not lost, because quick-bite in the same pattern keeps it."
+      },
+      "seen_in_add": "StarCraft Defiler (Consume), which also kills the unit at once",
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/consume-ally-for-energy.json",
+          "where": "summary (one sentence)",
+          "now": "The link lets go before a building or a teammate dies, while a helper can be used up; where a whole life goes in one gulp, it is sacrifice-for-allies (feed-the-caster).",
+          "new": "The link lets go before a building or a teammate dies, while a helper can be used up; a life spent to lift the team is sacrifice-for-allies."
+        },
+        {
+          "file": "data/patterns/sacrifice-for-allies.json",
+          "where": "other_examples/3/note (first sentence)",
+          "now": "Here the spent life feeds the spender, not the team: the unarmed Zerg caster kills a unit of its own side to get back a block of its energy.",
+          "new": "For contrast (belongs to consume-ally-for-energy, feed-on-minion): here the spent life feeds the spender, not the team. The unarmed Zerg caster kills a unit of its own side to get back a block of its energy."
+        }
+      ],
+      "pairs": {
+        "delete": [
+          37
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "The gulp was open to the cheapest units, while the pattern that keeps the idea starts one tier higher.",
+      "confidence": "high",
+      "judge": 4
+    },
+    {
+      "id": "L19",
+      "verdict": "drop",
+      "from": "sacrifice-for-allies:ranged-offering",
+      "into": "rally-allies:placed-blessing",
+      "title": "Two names for a paid boost on a distant spot",
+      "why": "You pay a price and a strong, short boost lands on a distant spot; the enemy backs off until it is over. Minions that ride inside and can't be shot on the way are only another price.",
+      "variants": [
+        {
+          "from": "sacrifice-for-allies:ranged-offering",
+          "to": "rally-allies:placed-blessing",
+          "how": "dropped as a double",
+          "min_spice": 2
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "rally-allies",
+        "variant": "placed-blessing",
+        "summary": "The buff is put on a chosen area at range and covers whoever stands there, not the caster. Each use costs a price, such as team money or one of the few minions it carries, and then has to recharge.",
+        "why_text": "Takes over the carried minion as a price, and that there are only a few of them. Its overrides stay. The minion that walks to the spot and can be shot on the way keeps its own entry (spend-minion), so pair 12 stays."
+      },
+      "seen_in_add": "Tempest Rising Luminary (Illuminated Sacrifice, paid with a carried minion)",
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/patterns/sacrifice-for-allies.json",
+          "where": "player_translation/teammates/2",
+          "now": "A transport can carry the followers so they arrive alive, and a carrier that spends them from range is a variant.",
+          "new": "A transport can carry the followers so they arrive alive."
+        }
+      ],
+      "pairs": {
+        "delete": [
+          32
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "A small stock of lives that runs out presses a player in another way than money does, and the enemy can count it.",
+      "confidence": "medium",
+      "judge": 4
+    },
+    {
+      "id": "L21",
+      "verdict": "drop",
+      "from": "switch-weapon-mode:painter-mode",
+      "into": "mark-target:designator",
+      "title": "Two names for a beam that marks an enemy",
+      "why": "You hold a harmless beam on an enemy and the whole team hurts it more; the enemy breaks the line or kills you. Swapping your gun for the beam first is only how you reach it.",
+      "variants": [
+        {
+          "from": "switch-weapon-mode:painter-mode",
+          "to": "mark-target:designator",
+          "how": "dropped as a double",
+          "min_spice": 2
+        }
+      ],
+      "survivor_edit": {
+        "pattern": "mark-target",
+        "variant": "designator",
+        "summary": "Hold a beam on a target to paint it: teammates' guided weapons can lock on to it and all hits on it do more, but your own gun is silent meanwhile.",
+        "why_text": "Takes over the price: you paint or you shoot, never both. In its overrides only adds_weaknesses changes: {\"ref\":\"pattern:mark-target\",\"why\":\"While painting it can't shoot and must keep its beam on one target, and the beam shows where it is.\"}."
+      },
+      "seen_in_add": "Red Alert 3 Guardian tank (target painter)",
+      "unit_links": [],
+      "text_that_names_it": [
+        {
+          "file": "data/workshop/words.json",
+          "where": "helps_team/switch-weapon-mode (the whole key goes: a test forbids an empty list)",
+          "now": "\"switch-weapon-mode\": [\"painter-mode\"]",
+          "new": null
+        },
+        {
+          "file": "data/patterns/switch-weapon-mode.json",
+          "where": "open_questions/2",
+          "now": "May a card's second mode be a tool (a repair beam, a painter) rather than a weapon? (Recommended: yes; the painter-mode variant does this.)",
+          "new": "May a card's second mode be a tool (a repair beam, a painter) rather than a weapon? (Recommended: yes.)"
+        },
+        {
+          "file": "data/patterns/switch-weapon-mode.json",
+          "where": "player_translation/controls/2",
+          "now": "Channelled modes (tether, painter) fire while left mouse is held and end on release, on a swap or when the target leaves reach.",
+          "new": "Channelled modes (such as a tether) fire while left mouse is held and end on release, on a swap or when the target leaves reach."
+        },
+        {
+          "file": "data/patterns/switch-weapon-mode.json",
+          "where": "team_play/notes",
+          "now": "Control or painter modes set up teammates' kills, and a switcher plugs the team's current gap; the enemy has to coordinate two threats at once to beat it.",
+          "new": "Control modes set up teammates' kills, and a switcher plugs the team's current gap; the enemy has to coordinate two threats at once to beat it."
+        }
+      ],
+      "pairs": {
+        "delete": [
+          39
+        ],
+        "change": []
+      },
+      "add_pair": null,
+      "risk": "Flipping between the main gun and the beam is a choice of its own, and no mode-switch card offers that pair any more.",
+      "confidence": "high",
+      "judge": 4
+    }
+  ]
+}

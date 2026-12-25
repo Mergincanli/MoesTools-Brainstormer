@@ -22,7 +22,8 @@
     "Invisibility Watch",
     "Smoke Bomb",
     "Wind Walk",
-    "Mobile Stealth Generator"
+    "Mobile Stealth Generator",
+    "Personal Cloaking Generator"
   ],
   "category": "stealth-deception",
   "also_in": ["infiltration"],
@@ -155,6 +156,68 @@
         }
       ],
       "confidence": "medium"
+    },
+    {
+      "game": "extra:Total Annihilation",
+      "franchise": "Total Annihilation",
+      "unit": "Commander's cloaking device",
+      "note": "The side's main builder can turn invisible for as long as the side's energy lasts. The bill is steep: standing still it takes eight times the energy that the unit's own power plant makes, and walking takes five times what standing does, so it needs a whole base of generators behind it. It works only at a distance, since enemies who come close can see through it.",
+      "sources": [
+        {
+          "url": "https://totalannihilation.fandom.com/wiki/Commander",
+          "title": "Commander, Total Annihilation Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The paragraph on the cloaking device gives the energy it takes while still and while moving; the paragraph on the inbuilt plant gives what the unit makes itself. The multiples are worked out from those figures."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "game": "extra:Beyond All Reason",
+      "franchise": "Beyond All Reason",
+      "unit": "Cortex Commander's cloak",
+      "note": "A modern relative of the same idea. Hiding draws on the side's energy all the time and ten times as much while the unit walks. Even standing still costs over three times what the unit makes by itself. Players pay it to walk up unseen for one deadly close-range shot; firing, building or an enemy close by breaks the cover.",
+      "sources": [
+        {
+          "url": "https://www.beyondallreason.info/unit/corcom",
+          "title": "Cortex Commander, Beyond All Reason",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "The Cloak box gives both costs, and the box above it the energy the unit makes."
+        },
+        {
+          "url": "https://www.beyondallreason.info/guide/important-knowledge-on-advanced-mechanics",
+          "title": "Advanced mechanics, Beyond All Reason guide",
+          "kind": "official",
+          "accessed": "2026-12-23",
+          "note": "The Cloak section: the running cost, the surprise attack and what breaks the cover."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "game": "supcom",
+      "franchise": "Supreme Commander",
+      "unit": "Cybran commander's Personal Cloaking Generator",
+      "note": "A very costly refit that hides the commander from everything but the best sensors for as long as the side can feed it. Its running cost eats most of what the same commander would earn with its income refit. The energy comes from the side's one store, and when that store runs dry the side's shields and sensors fail as well, so an enemy who breaks the generators ends more than the cloak.",
+      "sources": [
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_Armored_Command_Unit",
+          "title": "Cybran Armored Command Unit, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The upgrade tables give the drain of the cloak and the output of the Resource Allocation System."
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Energy",
+          "title": "Energy, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "Importance section: what goes dark when a side runs out of energy. The page does not name the cloak itself."
+        }
+      ],
+      "confidence": "medium"
     }
   ],
   "shooter_analogues": [
@@ -260,12 +323,12 @@
     ]
   },
   "team_play": {
-    "potential": "medium",
+    "potential": "low",
     "hooks": ["spotter", "counter-pick", "bait-and-trap"],
     "notes": "A cloaked player mostly scouts, picks off stragglers or opens fights; the cloak-field variant hides a whole push, which raises team play. The other team needs a detector, a scan or area fire, and players who call out a shimmer."
   },
   "build_difficulty": {
-    "level": "medium",
+    "level": "high",
     "notes": [
       "The server must not send a cloaked enemy's position to clients that cannot see it, or a modified client becomes a wallhack; the close-range shimmer is decided on the server.",
       "Every automatic targeting system (turrets, bots, aim assist, lock-ons) must skip cloaked units unless a detector or scan uncovers them.",
@@ -285,7 +348,7 @@
       ]
     },
     "readability": {
-      "level": "medium",
+      "level": "high",
       "notes": [
         "From above, a shimmer is easy to miss on busy maps; the tell needs one consistent look and sound.",
         "Teammates need a clear translucent silhouette to know where a cloaked friend is.",
@@ -367,6 +430,43 @@
       "overrides": {
         "min_tier": "t3",
         "kinds": ["toggle"]
+      }
+    },
+    {
+      "id": "paid-cloak",
+      "name": "Paid cloak",
+      "summary": "It turns invisible for as long as its team pays. Standing still is cheap and moving costs several times as much. Attacking, coming close to an enemy, or an empty pot uncovers it.",
+      "min_spice": 3,
+      "seen_in": "Total Annihilation Commander; Beyond All Reason Commanders; Supreme Commander Cybran commander (one price, still or moving)",
+      "overrides": {
+        "min_tier": "t2",
+        "kinds": ["toggle"],
+        "adds_strengths": [
+          {
+            "ref": "pattern:cloak",
+            "why": "Can stay hidden with no timer, for as long as its team is ready to pay for the ambush."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:cloak",
+            "why": "Every step under the cloak is dear, and when the money runs out it stands in plain view."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "sensor:detector",
+            "why": "A detector sees through the cloak, so the money buys nothing near it."
+          },
+          {
+            "ref": "role:raider",
+            "why": "Raiders cut off the income, and the cloak drops when the money is gone."
+          },
+          {
+            "ref": "weapon-trait:splash",
+            "why": "Area fire at a likely spot hits it without having to see it."
+          }
+        ]
       }
     }
   ],
