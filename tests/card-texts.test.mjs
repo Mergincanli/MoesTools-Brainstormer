@@ -59,7 +59,7 @@ describe('T-c: keys in a summary, and lines for an ability without a key', () =>
   it('a summary that tells of a key shows the key the card uses, or does not fit', () => {
     assert.match(summaryFor(ix, summary('carry-passengers', 'hot-drop'), 'R'), /^On R, every rider/)
     assert.match(summaryFor(ix, summary('freeze-and-shatter', 'cold-snap'), 'Q'), /^On Q, a cold storm/)
-    assert.match(summaryFor(ix, summary('overload-past-cap', 'escalating-burn'), 'Shift'), /\. Shift spends a captive/)
+    assert.match(summaryFor(ix, summary('mind-control', 'auto-capture-field'), 'Shift'), /\. Shift spends a captive/)
     assert.equal(summaryFor(ix, 'A short burst of speed; the key then has to recharge.', 'Space'), 'A short burst of speed; Space then has to recharge.')
     assert.equal(summaryFor(ix, summary('cloak', 'cloak-on-key'), undefined), undefined)
     assert.equal(summaryFor(ix, summary('rally-allies', 'standing-aura'), undefined), summary('rally-allies', 'standing-aura'), '"no key"')

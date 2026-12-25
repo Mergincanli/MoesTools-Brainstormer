@@ -66,7 +66,7 @@ describe('the lines a card prints speak about one unit', () => {
 // pattern's shared line was wrong. Each has a line, a kind or an exclusion of its own now.
 describe('a twist that the shared lines do not fit has its own', () => {
   const pattern = id => data.patterns.find(p => p.id === id)
-  const own = { 'command-companion': ['helper-drone'], 'build-structure': ['deploy-into-structure'], 'reveal-area': ['global-class-ping'], 'block-abilities': ['break-passives'], 'heal-from-debuff': ['home-field', 'own-fire', 'thrive-on-poison', 'absorb-shots', 'borrowed-time'] }
+  const own = { 'command-companion': ['helper-drone'], 'build-structure': ['deploy-into-structure'], 'reveal-area': ['global-class-ping'], 'block-abilities': ['break-passives'], 'heal-from-debuff': ['home-field', 'own-fire', 'thrive-on-poison', 'absorb-shots'] }
 
   it('its matchup reasons are not those of the other twists', () => {
     for (const [id, variants] of Object.entries(own)) {
@@ -80,25 +80,6 @@ describe('a twist that the shared lines do not fit has its own', () => {
     }
     const block = blockFor(ix, 'heal-from-debuff', 'home-field')
     assert.ok(![...block.counters, ...block.countered_by].some(r => r.ref === 'weapon-trait:slow'), 'a hazard field, not a slowing weapon')
-  })
-
-  it('a controller that holds one victim, or takes only machines, never comes with the overload', () => {
-    const alone = ['lasting-link', 'hack-machine']
-    for (const v of pattern('mind-control').variants) assert.equal(blockFor(ix, 'mind-control', v.id).excludes.includes('pattern:overload-past-cap'), alone.includes(v.id), v.id)
-    const overload = [{ pattern: 'overload-past-cap', variant: 'tipping-point', kind: 'passive', cooldown: null }]
-    const signature = variant => ({ pattern: 'mind-control', variant, kind: 'channel', cooldown: 'medium' })
-    const ask = (seed, locks) => roll(data, { seed, spice: 4, inputs: { tier: 't3' }, locks })
-    for (const v of alone) {
-      const r = ask('one-victim', { signature: signature(v), abilities: overload })
-      assert.ok(!r.ok, v)
-      assert.match(r.reason, /overload-past-cap/)
-    }
-    assert.ok(ask('many-victims', { signature: signature('pay-per-capture'), abilities: overload }).ok)
-    for (let i = 0; i < 12; i++) {
-      const r = ask(`any-controller-${i}`, { abilities: overload })
-      assert.ok(r.ok, r.reason)
-      assert.ok(!alone.includes(r.card.parts.signature.variant), r.card.parts.signature.variant)
-    }
   })
 
   it('a field that moves with the unit is never one it unpacks for', () => {

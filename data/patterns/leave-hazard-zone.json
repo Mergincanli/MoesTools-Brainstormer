@@ -13,7 +13,10 @@
     "Time Warp",
     "Molotov Cocktail",
     "Nox Gas",
-    "Slow Orb"
+    "Slow Orb",
+    "Midnight Pulse",
+    "Pit of Malice",
+    "Miasma"
   ],
   "category": "area",
   "also_in": ["control"],
@@ -22,7 +25,7 @@
     "Step out or go round: the zone is fixed to the ground and shows its edge, so leaving it ends the harm.",
     "Spread out: zones punish packed groups far more than one runner.",
     "Punish the caster while it feeds the zone: planted or dousing casters can't move or fire (the Desolator, the Toxin Tractor), so out-range them or flank them.",
-    "Send what the zone barely hurts: aircraft above it, heavy armour that wears down only slowly, or machines immune to its damage type.",
+    "Send what the zone barely hurts: aircraft above it, machines immune to its damage type, or heavy armour that wears down only slowly (but never into a draining field, which bleeds big hulls fastest).",
     "Bait it out, then push while it is on cooldown.",
     "Kill or pressure the caster first; StarCraft II players hunt High Templar before they can cast."
   ],
@@ -98,6 +101,68 @@
         }
       ],
       "confidence": "medium"
+    },
+    {
+      "game": "extra:Dota 2",
+      "franchise": "Dota",
+      "unit": "Enigma's Midnight Pulse",
+      "note": "Marks out an area for several seconds; every second, each enemy inside takes a small set amount plus a share of its current health as magical damage, which magic resistance then reduces. Big targets lose the most.",
+      "sources": [
+        {
+          "url": "https://liquipedia.net/dota2/Enigma",
+          "title": "Enigma, Liquipedia Dota 2 Wiki",
+          "kind": "wiki",
+          "accessed": "2026-10-21",
+          "note": "The spell card gives the damage as magical spell damage, with the total stated before reductions."
+        },
+        {
+          "url": "https://liquipedia.net/dota2/Damage_types",
+          "title": "Damage Types, Liquipedia Dota 2 Wiki",
+          "kind": "wiki",
+          "accessed": "2026-10-22",
+          "note": "Magic resistance cuts magical damage, while armour only cuts physical damage."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "game": "extra:League of Legends",
+      "franchise": "League of Legends",
+      "unit": "Cassiopeia: Miasma",
+      "note": "She spits bolts onto a chosen spot that leave poison clouds for a few seconds. Enemies standing in them take damage, are slowed, more at first and less as the clouds age, and are grounded, which means they cannot use movement spells. Most cleansing does not remove either effect, and a wall that stops projectiles can take away the part of the clouds that runs into it.",
+      "sources": [
+        {
+          "url": "https://leagueoflegends.fandom.com/wiki/Cassiopeia/LoL",
+          "title": "Cassiopeia, League of Legends Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The Miasma ability box and its notes."
+        },
+        {
+          "url": "https://leagueoflegends.fandom.com/wiki/Crowd_control",
+          "title": "Crowd control, League of Legends Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "What being grounded means."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "game": "extra:Dota 2",
+      "franchise": "Dota",
+      "unit": "Underlord: Pit of Malice",
+      "note": "Conjures a pit on a chosen area that lasts for several seconds. Each enemy that is in it or walks into it is rooted for a moment, again every few seconds while it stays inside, and cannot move or blink meanwhile. It catches hidden units and shows them, and the root can be dispelled.",
+      "sources": [
+        {
+          "url": "https://dota2.fandom.com/wiki/Underlord",
+          "title": "Underlord, Dota 2 Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-23",
+          "note": "The Pit of Malice ability box, its notes and modifier list."
+        }
+      ],
+      "confidence": "medium"
     }
   ],
   "shooter_analogues": [
@@ -143,14 +208,14 @@
     "as_target": [
       "A coloured ground patch with a sharp rim and a hiss or crackle shows where the zone is: step out, go round, or rush through if the prize is worth it.",
       "If you must cross, cross fast and spread out; a zone punishes a group far more than a single runner.",
-      "Look for the caster: a planted one cannot move, so out-range it, flank it, or send something the zone barely touches (heavy armour, aircraft, immune machines).",
+      "Look for the caster: a planted one cannot move, so out-range it, flank it, or send something the zone barely touches (aircraft, immune machines, or heavy armour unless the field drains a share of health).",
       "A slowing field does not hurt by itself, but it makes you easy prey for the caster's team, so leave it before you trade shots."
     ],
     "teammates": [
       "Allies keep enemies inside: a stun, a pull or suppression right after it lands turns the zone into a kill box.",
       "On defence, a zone buys teammates time to repair, revive or fall back behind it.",
       "Versions that hurt allies make the team plan around them: they must give way at the choke you flood, or the zone is tuned to spare friends.",
-      "The enemy team answers with counter-picks: armour or machines the zone barely hurts, long-range fire on a planted caster, or a scout that spots the caster before the field goes up."
+      "The enemy team answers with counter-picks: units the zone barely hurts, long-range fire on a planted caster, or a scout that spots the caster before the field goes up."
     ],
     "controls": [
       "Q uses the zone. Planted version: press to root and flood the ground around you, press again to pack up (a deploy). Thrown version: hold Q to show the landing circle under the cursor, release to throw.",
@@ -174,7 +239,7 @@
     ]
   },
   "team_play": {
-    "potential": "high",
+    "potential": "medium",
     "hooks": ["setup-finisher", "bait-and-trap", "escort-dependency", "counter-pick"],
     "notes": "The zone decides where both teams fight: allies hold enemies in it with stuns and pulls, a planted caster needs bodyguards against aircraft and armour, and the enemy team must bring units the zone barely hurts."
   },
@@ -198,7 +263,7 @@
       ]
     },
     "readability": {
-      "level": "medium",
+      "level": "low",
       "notes": [
         "Many overlapping coloured patches in a big fight become noise; limit live zones per player and give each hazard type one clear colour.",
         "Players must tell friendly from enemy zones at a glance, and know whether a friendly one hurts them.",
@@ -232,9 +297,9 @@
     {
       "id": "slow-field",
       "name": "Slow field",
-      "summary": "Lays a zone that hurts no one but slows the movement and attacks of enemies inside, so the team can catch or out-shoot them.",
+      "summary": "Lays a zone that hurts no one but slows enemies inside it: they walk and shoot slower, and even their dashes and jumps fall short. So the team can catch or out-shoot them.",
       "min_spice": 1,
-      "seen_in": "StarCraft II Mothership Time Warp; Valorant Sage's Slow Orb",
+      "seen_in": "StarCraft II Mothership Time Warp; Valorant Sage's Slow Orb; Dota 2 Underlord's Pit of Malice; League of Legends Cassiopeia's Miasma",
       "overrides": {
         "counters": [
           {
@@ -305,6 +370,51 @@
       "summary": "Zones from several players overlap and add up, so a team of the same unit can make ground impassable.",
       "min_spice": 3,
       "seen_in": "Red Alert 2 Desolators (overlapping fields stack)"
+    },
+    {
+      "id": "share-zone",
+      "name": "Draining zone",
+      "summary": "Lays a field on a spot within reach that takes, every second, a small share of the health each enemy inside has left. The biggest machines bleed fastest and cannot just roll through, but the field never kills on its own.",
+      "min_spice": 3,
+      "seen_in": "Dota 2 Midnight Pulse",
+      "overrides": {
+        "min_tier": "t2",
+        "kinds": ["active"],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:leave-hazard-zone",
+            "why": "Hurts only what stays in the field, so targets that leave at once lose little."
+          },
+          {
+            "ref": "pattern:leave-hazard-zone",
+            "why": "It takes a share of what is left, so it never finishes a target by itself."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "armour-class:>=heavy",
+            "why": "Thick armour is no help against losing a share of health, so the biggest hull bleeds fastest."
+          },
+          {
+            "ref": "speed:<=slow",
+            "why": "Slow units cannot get out of the field before it has taken a lot."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "speed:>=fast",
+            "why": "Fast units leave the field before it takes much."
+          },
+          {
+            "ref": "class:aircraft",
+            "why": "Ground zones do not reach fliers, which can strike the caster from above."
+          },
+          {
+            "ref": "range:>=long",
+            "why": "Long-range weapons hit the caster from well outside its zone."
+          }
+        ]
+      }
     }
   ],
   "generator": {
@@ -383,8 +493,8 @@
     "May a zone hurt only infantry, like the Conscripts' Molotov, or must every zone do something to vehicles too?"
   ],
   "shooter_fit": {
-    "score": 5,
-    "reason": "Denial zones (molotovs, gas, slow fields) are a staple of team shooters, read well from above as ground patches, reward placement and create clear counter-picks."
+    "score": 4,
+    "reason": "Molotovs, gas and slow fields reward placement and make enemies choose to leave, cross or go round. It reads well from above and has clear counters, but it is strongest where the map has narrow paths."
   },
   "confidence": "high",
   "review": {
@@ -424,13 +534,12 @@
       "shooter_analogues/1/confidence",
       "variants/0/seen_in",
       "variants/1/seen_in",
-      "variants/2/seen_in",
       "variants/3/seen_in",
       "variants/4/seen_in",
       "variants/5/seen_in",
       "variants/6/seen_in"
     ],
     "wrong_paths": ["shooter_analogues/0/note"],
-    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (cbe6de8); shooter_analogues/0/note was unsupported rather than wrong. source_units is left out of checked_paths: the checker saw ra2.iraq.desolator, and batch R4's sync-patterns later added hw1.brute-chieftain.brute-chieftain, hw2.kinsano.kinsanos-cyclops, hw2.yapyap.methane-wagon, sc2.protoss.high-templar, sc2.protoss.mothership."
+    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (cbe6de8); shooter_analogues/0/note was unsupported rather than wrong. source_units is left out of checked_paths: the checker saw ra2.iraq.desolator, and batch R4's sync-patterns later added hw1.brute-chieftain.brute-chieftain, hw2.kinsano.kinsanos-cyclops, hw2.yapyap.methane-wagon, sc2.protoss.high-templar, sc2.protoss.mothership. The pattern cleanup of 25 December 2026 changed or moved parts of this entry after the check, so 1 checked path is left out here (in variants)."
   }
 }

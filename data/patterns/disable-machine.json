@@ -14,7 +14,8 @@
     "Lockdown",
     "EMP Grenade",
     "Arc Grenade",
-    "plasma pistol overcharge"
+    "plasma pistol overcharge",
+    "Heat"
   ],
   "category": "control",
   "summary": "An electric or electromagnetic effect stops a machine for a short time without destroying it. Versions differ in what they stop: a pin keeps a vehicle from moving, deploying or transforming while its guns still work; a weapons lock leaves it driving but unable to fire or use abilities; a full shutdown stops both and may also knock out shields, sensors or the crew's display. It comes as a held beam, a fired or thrown pulse, a hack, or a burst around the user. It is aimed at machines (vehicles, walkers, drones, turrets, robots); soldiers are immune or dazzled, but a few versions also lock living casters. It deals little or no damage, so its worth is what the team does in the window: catch, surround or kill the stalled machine. Many area versions stop friendly machines too.",
@@ -26,7 +27,12 @@
     "Bring soldiers or aircraft against ground-only disablers: infantry are immune, and most pins and pulses can't reach fliers.",
     "Restore the machine: some versions wear off quickly or can be cured by a medic-style restore, so keep a support player close."
   ],
-  "source_units": ["hw1.covenant.vampire", "ra3.soviet.terror-drone", "sc2.terran.raven"],
+  "source_units": [
+    "hw1.covenant.vampire",
+    "mechwarrior.inner-sphere.firestarter",
+    "ra3.soviet.terror-drone",
+    "sc2.terran.raven"
+  ],
   "other_examples": [
     {
       "game": "cnc-ts",
@@ -201,14 +207,14 @@
   "player_translation": {
     "summary": "A support or skirmisher tool that stops one enemy machine, or a small group, for a short and clearly shown window so teammates can kill or slip past it. The disabler gives up damage for control, and the machine's driver always keeps something to do.",
     "as_user": [
-      "Time your disable for when your team is ready to pounce on the enemy machine.",
+      "Be in place with your team for the moment the enemy machine stops: that is when you can catch it or kill it.",
       "Your effect does little or no damage: ping the stalled target and let your team finish it.",
       "A beam needs line of sight and stays within a capped range, so you are exposed while you hold it.",
       "Pulses also stop your own team's machines in the area, so place them with care.",
       "Soldiers are immune, so you pick your targets: tanks, walkers, drones, turrets."
     ],
     "as_target": [
-      "A banner says what is off, with a timer ring and a marker pointing at the source; your machine visibly sparks.",
+      "Your machine visibly sparks or smokes, and a banner says what is wrong, with a marker pointing at the source.",
       "A full shutdown stops you moving and firing. It is short, and you can bail out (hold X) and fight on foot.",
       "A beam is a tether: hold F to shake it off after a moment, or break line of sight.",
       "When the effect ends you get a few seconds of immunity, so nobody can chain-lock you."
@@ -346,6 +352,30 @@
       "overrides": {
         "min_tier": "t2"
       }
+    },
+    {
+      "id": "heat-to-shutdown",
+      "name": "Heat to shutdown",
+      "summary": "Its hits heat an enemy vehicle to just below its limit, so the vehicle shuts down only if its own firing adds the rest. One that stops shooting in time stays safe.",
+      "min_spice": 3,
+      "seen_in": "MechWarrior Online flamer heat cap; tabletop BattleTech flamers",
+      "overrides": {
+        "min_tier": "t2",
+        "kinds": ["passive", "channel"],
+        "requires": [["hits:ground-vehicle", "hits:low-air", "hits:high-air"]],
+        "adds_strengths": [
+          {
+            "ref": "pattern:disable-machine",
+            "why": "Heats enemy machines to the brink, so one that keeps on firing shuts itself down."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:disable-machine",
+            "why": "A machine that holds its fire for a moment never shuts down, and the heat does nothing to soldiers."
+          }
+        ]
+      }
     }
   ],
   "generator": {
@@ -421,8 +451,8 @@
     "Should soldiers be dazzled (a scrambled HUD, as with Titanfall's arc grenade) or fully immune?"
   ],
   "shooter_fit": {
-    "score": 4,
-    "reason": "Battlefield and Halo already use EMP grenades and overcharged shots against vehicles, and a short, readable window that teammates turn into a kill is good team play. Long or chained lockdowns frustrate, so they must stay short."
+    "score": 3,
+    "reason": "Battlefield and Halo show that a well-timed EMP can set up a kill for teammates. But it only works on machines and does little damage by itself, so the player often presses, calls it out and watches others finish."
   },
   "confidence": "high",
   "review": {

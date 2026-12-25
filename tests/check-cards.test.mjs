@@ -676,9 +676,9 @@ describe('mobility and weapons (G10 to G13)', () => {
 })
 
 describe('balance (section 10)', () => {
-  test('computeBalance gives the sheet\'s numbers for the example card: power 4, complexity 3, cost 4 (low), 1 key', () => {
+  test('computeBalance gives the sheet\'s numbers for the example card: power 4, complexity 2, cost 4 (low), 1 key', () => {
     const example = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'examples', 'concept-card.example.json'), 'utf8'))
-    assert.deepEqual(computeBalance(example, data), { power: 4, complexity: 3, cost: 4, cost_band: 'low', keys: 1 })
+    assert.deepEqual(computeBalance(example, data), { power: 4, complexity: 2, cost: 4, cost_band: 'low', keys: 1 })
   })
   test('B1, B2, B3: power, complexity and cost band', () => {
     const a = card('a')

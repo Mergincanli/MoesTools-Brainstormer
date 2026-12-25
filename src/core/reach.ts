@@ -542,7 +542,7 @@ function dependents(ix: Index): Map<string, string[]> {
 
 /**
  * The reach of a plain draft, seeing the abilities a draft already has: a pattern whose requires, implies or strength
- * links name one of them (overload-past-cap needs mind-control, a signature-only pattern) may now be offered. Only
+ * links name one of them (a variant that needs mind-control, a signature-only pattern) may now be offered. Only
  * those patterns are checked again.
  */
 export function reachWithAbilities(ix: Index, R: Reach, parts: DraftParts): Reach {

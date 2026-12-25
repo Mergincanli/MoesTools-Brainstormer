@@ -267,7 +267,7 @@
       ]
     },
     "readability": {
-      "level": "medium",
+      "level": "low",
       "notes": [
         "A full hauler and an empty one must look different from above.",
         "Players must see which nodes are contested, which drop-off belongs to whom and how much a node has left.",
@@ -293,7 +293,7 @@
     {
       "id": "deploy-processor",
       "name": "Deploy beside the field",
-      "summary": "Deploys next to the field and becomes its own drop-off, so there is no route to raid; while deployed it can't move and becomes the target.",
+      "summary": "Deploys next to the field and becomes its own drop-off, so there is no route to raid. Until it packs up it can't move or shoot, and it becomes the target.",
       "min_spice": 2,
       "seen_in": "Red Alert 2: Yuri's Revenge Slave Miner",
       "overrides": {
@@ -303,7 +303,7 @@
         "adds_weaknesses": [
           {
             "ref": "role:logistics",
-            "why": "Spends its life mining instead of fighting, and deployed it can't move, so a raid that reaches the field hits the whole income at once."
+            "why": "Spends its life mining instead of fighting. Deployed it can't move or shoot, a raid that reaches the field hits the whole income at once, and infiltrators and demolition charges treat it like any building."
           }
         ]
       }
@@ -322,11 +322,17 @@
     {
       "id": "salvage-wrecks",
       "name": "Salvage wrecks",
-      "summary": "The battlefield is the field: it breaks down wrecks, and rocks or trees where the map has them, into money, so every fight leaves salvage and players can deny it by destroying wrecks first. The pay is team money from any wreck, gathered by holding the tool on it; it needs no kill of its own.",
+      "summary": "Hold the tool on a wreck, or on rocks and trees where the map has them, and it breaks down into money for the team. Any wreck will do, whoever made the kill, so every fight leaves salvage, and players can deny it by destroying wrecks first.",
       "min_spice": 2,
-      "seen_in": "Supreme Commander reclaim; Battlezone scavengers collecting scrap from downed vehicles",
+      "seen_in": "Supreme Commander reclaim; Battlezone scavengers collecting scrap from downed vehicles; ARC Raiders salvage (there each player keeps the parts for crafting)",
       "overrides": {
-        "kinds": ["channel"]
+        "kinds": ["channel"],
+        "adds_weaknesses": [
+          {
+            "ref": "role:logistics",
+            "why": "Salvage adds no power to the fight at hand, raiders hunt it while it works, and a wreck has to be reached before the enemy destroys or takes it."
+          }
+        ]
       }
     },
     {
@@ -365,11 +371,23 @@
     {
       "id": "spend-the-haul",
       "name": "Spend the haul",
-      "summary": "The gatherer can burn its own stored load to power a barrier or a speed boost, so it chooses between banking the money and surviving the trip.",
+      "summary": "The gatherer can burn its own stored load to power a barrier that softens every hit, or a burst of speed, so it chooses between banking the money and surviving the trip.",
       "min_spice": 3,
       "seen_in": "PlanetSide 2 ANT, whose stored cortium powers a barrier or a turbo",
       "overrides": {
-        "kinds": ["toggle", "active"]
+        "kinds": ["toggle", "active"],
+        "adds_strengths": [
+          {
+            "ref": "role:logistics",
+            "why": "Earns money for the whole team, and can burn part of its load to get through a raid on the way home."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "role:logistics",
+            "why": "Every second of barrier or speed burns money that it was bringing home, and the barrier only softens hits."
+          }
+        ]
       }
     }
   ],
@@ -434,12 +452,11 @@
     "Is money in Shamble Frontlines shared by the team or kept per player? A gatherer only works if its income reaches teammates.",
     "Should unbanked loads spill as pickups for the killer, or simply vanish?",
     "Do the maps get resource nodes and drop-offs, or is salvage from wrecks the only source?",
-    "How many gatherers per team before income stops scaling: a cap per node, a cap per team, or shrinking returns?",
-    "For the merge pass: leech-weapon-on-kill's loot-currency variant (wrecks pay out resources or crafting material) and its Supreme Commander Reclaim example cover the same mechanic as salvage-wrecks and this pattern's Reclaim example: the same interaction, the same counterplay (deny or destroy the wrecks) and the same source. research/registry-notes/patterns.md also folds reclaiming wrecks into gather-resources. Recommendation: fold both into salvage-wrecks, and keep in leech-weapon-on-kill only what a unit takes for itself from a kill it claimed. Writers never edit an existing pattern file, so the merge pass makes the change; it should also decide whether the variant's other seen_in, ARC Raiders salvage, moves with it."
+    "How many gatherers per team before income stops scaling: a cap per node, a cap per team, or shrinking returns?"
   ],
   "shooter_fit": {
-    "score": 3,
-    "reason": "Proven in team shooters that have a match economy (PlanetSide 2, Foxhole), but it takes a player out of the fight and needs nodes, a shared money pool and anti-snowball caps to stay fun and fair."
+    "score": 2,
+    "reason": "PlanetSide 2 and Foxhole show it can work with a match economy, and enemy raids on the haul add some tension. But most of the time is driving back and forth away from the fight, which feels like a chore in a shooter."
   },
   "confidence": "high",
   "review": {
@@ -491,12 +508,11 @@
       "variants/1/seen_in",
       "variants/2/seen_in",
       "variants/3/seen_in",
-      "variants/4/seen_in",
       "variants/5/seen_in",
       "variants/6/seen_in",
       "variants/7/seen_in"
     ],
     "wrong_paths": [],
-    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. Nothing was found wrong. source_units is left out of checked_paths: the checker saw ra2.yuri.slave-miner, and batch R3's sync-patterns later added generals.usa-air-force.combat-chinook; batch R4's added pa.shared.commander."
+    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. Nothing was found wrong. source_units is left out of checked_paths: the checker saw ra2.yuri.slave-miner, and batch R3's sync-patterns later added generals.usa-air-force.combat-chinook; batch R4's added pa.shared.commander. The pattern cleanup of 25 December 2026 changed or moved parts of this entry after the check, so 1 checked path is left out here (in variants)."
   }
 }

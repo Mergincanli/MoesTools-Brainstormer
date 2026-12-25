@@ -226,7 +226,7 @@
       "Q (active): a map overlay opens; left mouse picks the landing spot (open ground your team can see), right mouse cancels. The countdown and the marker start for everyone at once.",
       "While falling: WASD nudges the landing a short way off the marker, never far, so you can dodge a camper but not hide where you land.",
       "Respawn version (drop-on-respawn variant): the same map pick on the respawn screen; it costs no key in play.",
-      "Carrier variant: Q while hovering over a spot or a building ropes every rider down in turn; a rider who presses E drops alone at once.",
+      "Carrier variant: Q while hovering over a building ropes every rider down in turn; a rider who presses E drops alone at once.",
       "Call-down variant: Q (only once your machine is wrecked) marks a spot beside you; the new one lands there after the countdown and you board it with E."
     ],
     "feedback": [
@@ -239,15 +239,15 @@
     "changes_from_rts": [
       "In the RTS a drop is a cheap order; for a player, arriving anywhere skips the walk that keeps fights readable, so it needs a long cooldown, a once-per-life use or a respawn-only rule.",
       "Many RTS drops warn only through the carrier itself (Red Alert's paratroopers may land on ground nobody has scouted, and no source mentions a warning for Iron Harvest's suit drop); the player version always shows a marker and a countdown.",
-      "Pods and vehicles land only on open ground the team can see, never inside sealed rooms, on objectives or on top of buildings, as Battlefield refuses vehicle drops on buildings, the carrier and airstrips; only the rope-drop variant reaches roofs.",
+      "Pods and vehicles land only on open ground the team can see, never inside sealed rooms, on objectives or on top of buildings, as Battlefield refuses vehicle drops on buildings, the carrier and airstrips; only riders let down by a carrier reach roofs.",
       "A pod or carrier destroyed with troops aboard loses them in Tiberium Wars and PlanetSide 2; a player loses only their own life, and a carrier crash throws riders out hurt, as in carry-passengers.",
       "Generals settles a rope drop onto an occupied building automatically, and it costs Rangers: about one for every two defenders in EA's code, though the wiki says one for each; the player version makes it a short fight at the doors that the defenders see coming."
     ]
   },
   "team_play": {
-    "potential": "medium",
+    "potential": "low",
     "hooks": ["carry"],
-    "notes": "Mostly a personal way into the fight, but carrier variants deliver a whole squad onto a roof or a flank, and a call-down returns a teammate's machine to the front. Paired with a teammate's spawn beacon (host-spawn-point), drops become the team's way back in. The other team must cover its objectives from the air and answer markers together."
+    "notes": "Mostly a personal way into the fight, but carrier variants deliver a whole squad onto a roof, and a call-down returns a teammate's machine to the front. Paired with a teammate's spawn beacon (host-spawn-point), drops become the team's way back in. The other team must cover its objectives from the air and answer markers together."
   },
   "build_difficulty": {
     "level": "medium",
@@ -299,36 +299,6 @@
           {
             "ref": "role:anti-air",
             "why": "Anti-air shoots down the transport plane on its way in, and the drop never happens."
-          }
-        ]
-      }
-    },
-    {
-      "id": "rope-drop",
-      "name": "Rope drop from a carrier",
-      "summary": "Fly a transport over a spot or a roof and lower your riders on ropes one after another without landing; an empty building is occupied at once. You hover in place, exposed, until the last rider is down.",
-      "min_spice": 2,
-      "seen_in": "Generals Combat Chinook (Combat Drop)",
-      "overrides": {
-        "classes": ["aircraft"],
-        "min_tier": "t1",
-        "requires": [["passengers:>=2"]],
-        "adds_strengths": [
-          {
-            "ref": "pattern:drop-in-from-above",
-            "why": "Puts its riders exactly on a roof or a building, past walls and street defences, without ever touching down."
-          }
-        ],
-        "adds_weaknesses": [
-          {
-            "ref": "pattern:drop-in-from-above",
-            "why": "It must hover still over the spot while the riders rope down one at a time, the easiest moment to shoot it."
-          }
-        ],
-        "countered_by": [
-          {
-            "ref": "role:anti-air",
-            "why": "Anti-air downs the carrier while it hovers to drop, with the riders still aboard."
           }
         ]
       }
@@ -388,7 +358,7 @@
     {
       "id": "storm-a-garrison",
       "name": "Storm a held building",
-      "summary": "Rope your riders onto a building the enemy occupies: each attacker must get past a defender at the doors, so you spend about one rider per defender, and the survivors clear it and hold it themselves.",
+      "summary": "Rope your riders onto a building from the air. An empty one is yours at once; in a held one each attacker must get past a defender at the doors, so you spend about one rider per defender, and the survivors hold it.",
       "min_spice": 3,
       "seen_in": "Generals Combat Chinook and Chinook rappelling Rangers (the Garrisoning page lists it among the USA's answers to garrisons)",
       "overrides": {
@@ -404,6 +374,12 @@
           {
             "ref": "role:anti-air",
             "why": "Anti-air downs the carrier while it hovers over the building, before its riders are down."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:drop-in-from-above",
+            "why": "It must hover still over the building while its riders rope down one at a time, the easiest moment to shoot it."
           }
         ]
       }
@@ -554,9 +530,7 @@
       "variants/5/seen_in",
       "variants/6/seen_in",
       "variants/7/seen_in",
-      "variants/8/seen_in",
       "player_translation/changes_from_rts/1",
-      "player_translation/changes_from_rts/2",
       "player_translation/changes_from_rts/3",
       "player_translation/changes_from_rts/4",
       "risks/balance/notes/3",
@@ -564,6 +538,6 @@
       "confidence"
     ],
     "wrong_paths": ["other_examples/1/note", "player_translation/changes_from_rts/4"],
-    "notes": "Sampled by the batch r3 checker (seed r3-2026-11-11), which covered 11 of the 33 batch patterns, and re-checked field by field against its sources; research/r3/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (9ce1f96)."
+    "notes": "Sampled by the batch r3 checker (seed r3-2026-11-11), which covered 11 of the 33 batch patterns, and re-checked field by field against its sources; research/r3/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (9ce1f96). The pattern cleanup of 25 December 2026 changed or moved parts of this entry after the check, so 2 checked paths are left out here (in variants, player_translation)."
   }
 }

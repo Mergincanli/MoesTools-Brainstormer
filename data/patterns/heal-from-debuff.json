@@ -6,23 +6,15 @@
   "status": "proposed",
   "name": "Heal from a harmful effect",
   "aliases": ["convert-debuff-to-health", "feed on a debuff", "harm into health", "absorb a status"],
-  "source_terms": [
-    "Tempest Plating",
-    "Symbiotic Restoration",
-    "heals in Tiberium",
-    "Poison Heal",
-    "Heating Up",
-    "PSI Magnet",
-    "Borrowed Time"
-  ],
+  "source_terms": ["Tempest Plating", "Symbiotic Restoration", "heals in Tiberium", "Poison Heal", "Heating Up", "PSI Magnet"],
   "category": "conversion",
   "also_in": ["defence"],
-  "summary": "A harmful effect that slows, poisons or burns other units heals this one instead. Most often the unit uses up a status that builds on it (stacks of a slowing charge become repairs), or regains health while standing in a hazard field that hurts everyone else; rarer versions drink one kind of shot while a key is held, or turn all damage into healing for a few seconds. The enemy's tool for that effect becomes a gift, so they must switch weapons or targets. Every version keeps a limit: an overload stage that still hurts (the Tempest Sphere's plating can't keep up with Overflow), a cap on the healing, other damage that hits normally, or a field it must stay in. The levers are which effect it feeds on, how much each dose heals and what still hurts it.",
+  "summary": "A harmful effect that slows, poisons or burns other units heals this one instead. Most often the unit uses up a status that builds on it (stacks of a slowing charge become repairs), or regains health while standing in a hazard field that hurts everyone else; a rarer version drinks one kind of shot while a key is held. The enemy's tool for that effect becomes a gift, so they must switch weapons or targets. Every version keeps a limit: an overload stage that still hurts (the Tempest Sphere's plating can't keep up with Overflow), a cap on the healing, other damage that hits normally, or a field it must stay in. The levers are which effect it feeds on, how much each dose heals and what still hurts it.",
   "counterplay": [
     "Stop feeding it: keep your slowing or charging weapons and fields off it and switch to plain damage it can't use; cannon hits strike the Tempest Sphere at full strength.",
     "Push it past the limit: stack the status fast enough to reach the overload stage, which hurts the Sphere faster than its plating repairs it; in Tempest Rising some shots also destroy any vehicle caught in Overflow outright.",
     "When you see it heal, take away what feeds it: stop that attack, or fight it somewhere else.",
-    "Finish it in one sudden burst while it isn't healing, so its healing has no time to save it (Abaddon's Borrowed Time).",
+    "Finish it in one sudden burst while it isn't healing, so its healing has no time to save it.",
     "Use the attacks it can't take in: PSI Magnet drinks mainly energy shots, so physical projectiles and close attacks get through."
   ],
   "source_units": ["tempest-rising.dynasty.tempest-sphere"],
@@ -91,21 +83,6 @@
         {
           "url": "https://tempestrising.wiki.gg/wiki/Doctrine",
           "title": "Doctrine, Tempest Rising Wiki",
-          "kind": "wiki",
-          "accessed": "2026-11-10"
-        }
-      ],
-      "confidence": "medium"
-    },
-    {
-      "game": "extra:Dota 2",
-      "franchise": "Dota",
-      "unit": "Borrowed Time (Abaddon)",
-      "note": "His ultimate makes every hit he takes heal him instead of hurting him for a few seconds, and strips most debuffs as it starts. If it is off cooldown it also starts by itself when his health drops low, though not when one hit takes more than the health he has left, nor against instant kills, and Break stops the automatic start. Anti-heal effects can still shrink the healing.",
-      "sources": [
-        {
-          "url": "https://dota2.fandom.com/wiki/Abaddon",
-          "title": "Abaddon, Dota 2 Wiki",
           "kind": "wiki",
           "accessed": "2026-11-10"
         }
@@ -187,7 +164,7 @@
     ],
     "controls": [
       "None for the base pattern: it is passive and spends no counted key.",
-      "The absorb-shots variant holds a field on Q while the key is held, one counted key; the borrowed-time variant is a key with a long cooldown that may also start by itself at low health."
+      "The absorb-shots variant holds a field on Q while the key is held, one counted key."
     ],
     "feedback": [
       "Gold or green sparks replace the usual effect when harm turns into healing, so enemies can see it.",
@@ -203,7 +180,7 @@
     ]
   },
   "team_play": {
-    "potential": "medium",
+    "potential": "low",
     "hooks": ["counter-pick", "bait-and-trap"],
     "notes": "It punishes a team built around one status: they must change picks or coordinate an overload burst. Its own team holds hazard zones with it or lures enemies into fields where it heals and they suffer."
   },
@@ -217,11 +194,10 @@
   },
   "risks": {
     "balance": {
-      "level": "medium",
+      "level": "low",
       "notes": [
         "It shuts out one family of weapons: a team built on that status can be left with no answer, so keep each dose's repair modest (the Sphere regains a modest share of its health per use) and the overload stage dangerous.",
-        "In a large home field it can become very hard to kill; keep fields small or the healing slow.",
-        "The borrowed-time variant is a strong panic button; it needs a long cooldown and a way to beat the automatic start."
+        "In a large home field it can become very hard to kill; keep fields small or the healing slow."
       ]
     },
     "readability": {
@@ -355,41 +331,6 @@
           }
         ]
       }
-    },
-    {
-      "id": "borrowed-time",
-      "name": "Borrowed time",
-      "summary": "For a few seconds every hit heals it instead of hurting it; it starts on a key or by itself when health drops low, then has to recharge.",
-      "min_spice": 4,
-      "seen_in": "Dota 2 Abaddon (Borrowed Time)",
-      "overrides": {
-        "min_tier": "t3",
-        "kinds": ["ultimate", "triggered"],
-        "adds_strengths": [
-          {
-            "ref": "pattern:heal-from-debuff",
-            "why": "For a few seconds every hit heals it, and the window can start by itself to save it at low health."
-          }
-        ],
-        "adds_weaknesses": [
-          {
-            "ref": "pattern:heal-from-debuff",
-            "why": "Outside its short window it has no protection, and one blow that takes it from healthy to dead beats the automatic start."
-          }
-        ],
-        "countered_by": [
-          {
-            "ref": "weapon-trait:charge-up",
-            "why": "One big charged shot can take it from healthy to dead before the automatic start fires."
-          }
-        ],
-        "counters": [
-          {
-            "ref": "weapon:machine-gun",
-            "why": "A stream of small hits heals it with every one of them while its window is open."
-          }
-        ]
-      }
     }
   ],
   "generator": {
@@ -446,19 +387,18 @@
       "kind": "counters"
     },
     {
-      "id": "stack-to-overload",
+      "id": "freeze-and-shatter",
       "kind": "counters"
     }
   ],
   "open_questions": [
     "Which status in Shamble Frontlines would it feed on: an electric charge that slows vehicles, poison, burning? The pattern only matters if enough enemy cards use that status.",
     "Should feeding also cancel the status's slowdown, or does the unit still suffer the slow while it repairs? The sources say the Tempest Sphere's plating uses the Charge up, but not whether the slow bites first.",
-    "May a teammate's field or status heal it, as the Veti doctrine heals its own side's machines in Tempest fields, or only the enemy's? Friendly feeding makes a strong pair with a teammate who lays fields.",
-    "Should the borrowed-time variant, which turns all damage into healing, stay here or move to become-invulnerable?"
+    "May a teammate's field or status heal it, as the Veti doctrine heals its own side's machines in Tempest fields, or only the enemy's? Friendly feeding makes a strong pair with a teammate who lays fields."
   ],
   "shooter_fit": {
-    "score": 3,
-    "reason": "Gives fresh counterplay (switch weapons or overload it) and has a shooter precedent in Valorant's Phoenix, but it only works where the game has a status or field that other units fear, and attackers need clear feedback that their slow feeds it."
+    "score": 2,
+    "reason": "Valorant's Phoenix gives a shooter example, and it can make attackers switch weapons. But it is passive and does nothing unless enemies bring that one harmful effect, which they can simply stop using."
   },
   "confidence": "medium",
   "review": {

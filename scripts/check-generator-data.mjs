@@ -12,7 +12,7 @@
 // 2. Ids: every pattern, variant, word-list term and typed link the files name exists (x-vocab terms are already
 //    checked by the schema; this adds patterns, variants, links and map keys).
 // 3. Cross-checks against the data and the sheet: sets that must equal a word list, the sheet's own counts
-//    (hard-control list 60 = 49 stun + 11 latch, 849 working names, 3,016 signature names, 110 bank words), the
+//    (hard-control list 59 = 48 stun + 11 latch, 849 working names, 3,016 signature names, 110 bank words), the
 //    pattern points table of section 10 and the example card's scores. The Soviet, Allied and Empire words stand in the
 //    order of section 11; a sheet without those lists fails.
 // 4. Texts: every template's card fields exist in the card schema, every placeholder has a fill, every derived link
@@ -247,17 +247,17 @@ for (const [i, e] of HC.entries.entries()) {
   hcVariants.push(...vs.map(v => ({ p, v, e })))
 }
 const nListed = listed.stun + listed.latch
-if (nListed !== 60 || listed.stun !== 49 || listed.latch !== 11) err(`rules hard_control: ${nListed} variants listed (${listed.stun} stun, ${listed.latch} latch); the sheet counts 60 (49 stun, 11 latch)`)
-else say('rules hard_control: 60 variants listed, 49 stun and 11 latch, as the sheet counts (hard-control.mjs)')
+if (nListed !== 59 || listed.stun !== 48 || listed.latch !== 11) err(`rules hard_control: ${nListed} variants listed (${listed.stun} stun, ${listed.latch} latch); the sheet counts 59 (48 stun, 11 latch)`)
+else say('rules hard_control: 59 variants listed, 48 stun and 11 latch, as the sheet counts (hard-control.mjs)')
 if (!eqSet(noEscape, ['confuse-enemies/curse-one-ally', 'passenger-sets-weapon/tool-seat', 'dash/pin-charge'])) err(`rules hard_control: variants with no escape ${noEscape.join(', ')}; the sheet names curse-one-ally, tool-seat and pin-charge`)
-// the sheet: 4 variants are kept off cards (3 with no escape, and mind-control auto-capture-field, which takes only passive kinds)
+// the sheet: 3 variants are kept off cards (those with no escape)
 const usesKey = k => terms['ability-kinds'][k].uses_key
 const offCards = hcVariants.filter(({ p, v, e }) => {
   const kinds = v.overrides?.kinds || p.generator.kinds
   return e.escape === null || (HC.classes[e.class].key_kinds_only && !kinds.some(usesKey))
 }).map(({ p, v }) => `${p.id}/${v.id}`)
-if (offCards.length !== 4) err(`rules hard_control: ${offCards.length} variants can never be offered (${offCards.join(', ')}); the sheet counts 4`)
-else say(`rules hard_control: 4 variants kept off cards, as the sheet counts: ${offCards.join(', ')}`)
+if (offCards.length !== 3) err(`rules hard_control: ${offCards.length} variants can never be offered (${offCards.join(', ')}); the sheet counts 3`)
+else say(`rules hard_control: 3 variants kept off cards, as the sheet counts: ${offCards.join(', ')}`)
 const borderline = HC.entries.filter(e => e.borderline).map(e => e.pattern)
 const avoid = HC.entries.filter(e => e.escape_avoids).length
 say(`rules hard_control: borderline marks ${borderline.length} (${borderline.join(', ')}), (avoid) marks ${avoid}, text tier gates ${HC.entries.filter(e => e.min_tier).length}`)
@@ -298,13 +298,15 @@ function patternPoints(p) {
   return { cost: round(power / PT.pattern.cost_divisor), power, complexity: PT.pattern.scale[get(p, PT.pattern.complexity)] }
 }
 const SHEET_POINTS = {
-  '1/1/1': ['lay-smoke'],
-  '1/2/1': ['fire-power-shot', 'band-together', 'block-abilities', 'dash', 'deploy-siege-mode', 'heal-self', 'join-ally-crew', 'overclock-self', 'resupply-allies', 'reveal-area', 'throw-explosive', 'channel-ramping-damage', 'fuel-weapon-with-energy', 'tether-to-target', 'bond-with-partner', 'double-tap-jam', 'drain-health', 'ground-slam'],
-  '1/2/2': ['dampen-missile-fire', 'suppress-with-fire', 'bombard-area', 'build-linked-exits', 'carry-passengers', 'convert-on-kill', 'disable-machine', 'drop-in-from-above', 'fortify-on-death', 'leap', 'leave-hazard-zone', 'overload-past-cap', 'pull-target', 'rage-when-wounded', 'rally-allies', 'refill-on-ally-buff', 'repair-allies', 'retaliate-on-hit', 'rewind-self', 'self-destruct', 'shrink-target', 'switch-weapon-mode', 'transform', 'upgrade-in-field', 'burn-energy', 'consume-ally-for-energy', 'mark-target', 'merge-into-unit', 'raise-shield', 'shrug-off-control', 'spawn-decoy', 'spread-favoured-ground', 'draw-fire', 'intercept-for-allies', 'jam-sensors', 'ride-on-ally', 'steer-orbital-beam'],
-  '1/2/3': ['command-companion', 'confuse-enemies', 'disguise', 'heal-from-debuff', 'lay-mines', 'passenger-sets-weapon', 'reinforce-squad', 'shroud-area', 'teleport', 'raise-team-cap'],
-  '2/3/1': ['deploy-turret', 'lose-match-on-death'],
-  '2/3/2': ['become-invulnerable', 'build-cover', 'build-structure', 'capture-structure', 'cloak', 'deal-percent-damage', 'depend-on-relay', 'earn-veterancy', 'execute-target', 'freeze-and-shatter', 'gather-resources', 'generate-income', 'hijack-vehicle', 'host-spawn-point', 'launch-drones', 'leech-weapon-on-kill', 'lock-in-stasis', 'produce-unit-in-field', 'sacrifice-for-allies', 'stack-to-overload', 'boost-production', 'snare-in-area', 'steer-delayed-blast', 'drain-team-funds', 'earn-while-active'],
-  '2/3/3': ['burrow', 'infest-vehicle', 'mind-control'],
+  '1/1/1': ['dash', 'fuel-weapon-with-energy', 'heal-self', 'lay-smoke', 'resupply-allies', 'tether-to-target', 'throw-explosive'],
+  '1/1/2': ['consume-ally-for-energy', 'double-tap-jam', 'leap', 'rage-when-wounded', 'refill-on-ally-buff', 'retaliate-on-hit', 'reveal-area', 'spread-favoured-ground', 'switch-weapon-mode'],
+  '1/1/3': ['dampen-missile-fire', 'heal-from-debuff', 'jam-sensors', 'spawn-decoy'],
+  '1/2/1': ['band-together', 'bombard-area', 'carry-passengers', 'channel-ramping-damage', 'deploy-siege-mode', 'deploy-turret', 'drain-health', 'earn-veterancy', 'fire-power-shot', 'ground-slam', 'leave-hazard-zone', 'mark-target', 'overclock-self', 'raise-shield', 'repair-allies', 'self-destruct', 'steer-delayed-blast', 'steer-orbital-beam'],
+  '1/2/2': ['block-abilities', 'bond-with-partner', 'build-cover', 'build-linked-exits', 'capture-structure', 'command-companion', 'disable-machine', 'drop-in-from-above', 'execute-target', 'fortify-on-death', 'intercept-for-allies', 'join-ally-crew', 'launch-drones', 'merge-into-unit', 'rally-allies', 'reinforce-squad', 'rewind-self', 'ride-on-ally', 'sacrifice-for-allies', 'shrink-target', 'suppress-with-fire', 'teleport', 'transform', 'upgrade-in-field'],
+  '1/2/3': ['boost-production', 'burn-energy', 'burrow', 'disguise', 'draw-fire', 'earn-while-active', 'lay-mines', 'passenger-sets-weapon', 'raise-team-cap', 'shroud-area', 'shrug-off-control'],
+  '2/3/1': ['gather-resources', 'host-spawn-point', 'lose-match-on-death', 'pull-target', 'snare-in-area'],
+  '2/3/2': ['become-invulnerable', 'build-structure', 'convert-on-kill', 'deal-percent-damage', 'freeze-and-shatter', 'generate-income', 'hijack-vehicle', 'infest-vehicle', 'lock-in-stasis', 'mind-control', 'produce-unit-in-field'],
+  '2/3/3': ['cloak', 'confuse-enemies', 'depend-on-relay', 'leech-weapon-on-kill'],
 }
 let pointRows = 0
 for (const [key, list] of Object.entries(SHEET_POINTS)) for (const id of list) {
@@ -312,9 +314,10 @@ for (const [key, list] of Object.entries(SHEET_POINTS)) for (const id of list) {
   const pp = patternPoints(P[id])
   if (`${pp.cost}/${pp.power}/${pp.complexity}` !== key) err(`rules points: ${id} gives ${pp.cost}/${pp.power}/${pp.complexity}, the sheet's table says ${key}`)
 }
-if (pointRows !== patterns.length) err(`rules points: the sheet's table has ${pointRows} patterns, the data ${patterns.length}`)
+const live = patterns.filter(p => p.status !== 'merged' && p.status !== 'rejected')
+if (pointRows !== live.length) err(`rules points: the sheet's table has ${pointRows} patterns, the data ${live.length}`)
 else say(`rules points: the formula (with the 4 stored values winning) gives the sheet's table for all ${pointRows} patterns`)
-// the sheet's check: the example card (Rime Burr, T1) has power 4, complexity 3, cost 4 (low). Its signature is its
+// the sheet's check: the example card (Rime Burr, T1) has power 4, complexity 2, cost 4 (low). Its signature is its
 // primary weapon, fired with primary fire, so it is not a key (K2).
 function partPoints(score, card) {
   const pp = PT.parts, A = card.parts.armament
@@ -341,7 +344,7 @@ function scores(card) {
 }
 const example = rd('docs/examples/concept-card.example.json')
 const ex = scores(example)
-if (ex.power !== 4 || ex.complexity !== 3 || ex.cost !== 4 || ex.band !== 'low' || ex.keys !== 1) err(`rules points on the example card: power ${ex.power}, complexity ${ex.complexity}, cost ${ex.cost} (${ex.band}), ${ex.keys} key(s); the sheet says 4, 3, 4 (low), 1 key`)
+if (ex.power !== 4 || ex.complexity !== 2 || ex.cost !== 4 || ex.band !== 'low' || ex.keys !== 1) err(`rules points on the example card: power ${ex.power}, complexity ${ex.complexity}, cost ${ex.cost} (${ex.band}), ${ex.keys} key(s); the sheet says 4, 2, 4 (low), 1 key`)
 else say(`rules points on the example card ${example.text.name}: power ${ex.power}, complexity ${ex.complexity}, cost ${ex.cost} (${ex.band}), ${ex.keys} key, as the sheet's check says (the card itself says power ${example.balance.power}, complexity ${example.balance.complexity}, ${example.balance.cost_band})`)
 // layout and controls
 if (!eqSet(Object.keys(X.templates.controls.actions), Object.keys(R.layout))) err(`texts templates.controls.actions vs rules layout: ${diff(Object.keys(X.templates.controls.actions), Object.keys(R.layout))}`)

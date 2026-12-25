@@ -183,6 +183,27 @@
         }
       ],
       "confidence": "medium"
+    },
+    {
+      "game": "extra:Command & Conquer: Tiberian Sun - Firestorm",
+      "franchise": "Command & Conquer",
+      "unit": "Limpet Drone (GDI and Nod)",
+      "note": "Waits hidden like a mine, welds itself under the first vehicle that drives over it, slows it down and reports what it sees. It does no real damage: a tracker, not a killer. Repair removes it; sensors reveal it and EMP destroys it.",
+      "sources": [
+        {
+          "url": "https://cnc.fandom.com/wiki/Limpet_drone",
+          "title": "Limpet drone, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-10-17"
+        },
+        {
+          "url": "https://cncnz.com/features/nmenths-research-lab/drones/",
+          "title": "Research Lab: drones, CNCNZ",
+          "kind": "guide",
+          "accessed": "2026-10-17"
+        }
+      ],
+      "confidence": "medium"
     }
   ],
   "shooter_analogues": [
@@ -270,7 +291,8 @@
       "You can't see an enemy mine until someone reveals it: a detector, a scan, a scout's mark, or coming very close, where it shows a faint glint just ahead of you. A revealed mine is marked for your whole team.",
       "If you set one off, it is loud and clear, and you learn who planted it.",
       "Right now you can stop and scan, fire at suspect ground, call an engineer to sweep it with the repair tool, or take another route.",
-      "A crippled vehicle in a minefield is bait: expect the planter's team to follow up, and get your crew out or your support in."
+      "A crippled vehicle in a minefield is bait: expect the planter's team to follow up, and get your crew out or your support in.",
+      "A mine that clings to your hull shows on your screen: hold F to shake it off, or get a repair tool on it."
     ],
     "teammates": [
       "The planter's team guards the minefield with guns, funnels enemies with cover or wire, and pings the routes the enemy uses.",
@@ -303,7 +325,7 @@
     ]
   },
   "team_play": {
-    "potential": "high",
+    "potential": "medium",
     "hooks": ["bait-and-trap", "counter-pick", "setup-finisher", "spotter"],
     "notes": "Mines create jobs on both sides: the planter, the guns that cover a minefield and the resupply that refills it, against scouts with detectors, sweeping engineers and drivers who wait for a cleared road. Every trigger also tells the planter's team where the enemy is."
   },
@@ -414,7 +436,7 @@
     {
       "id": "snare-trap",
       "name": "Snare trap",
-      "summary": "Sets a trap that holds instead of blowing up: the first enemy to touch it is rooted (or slowed; a freezing payload only from T2 up) for a moment and takes light damage, and the owner gets a ping. One or two at a time, recharging on a cooldown; enemies can shoot an unsprung trap.",
+      "summary": "Sets a trap that holds instead of blowing up: the first enemy to touch it is rooted or slowed for a moment and takes light damage, and the owner gets a ping. It can freeze its victim instead, and then the next heavy hit breaks the ice for extra damage. One or two at a time, recharging on a cooldown; enemies can shoot an unsprung trap from a safe distance.",
       "min_spice": 2,
       "seen_in": "Overwatch Junkrat's Steel Trap; Halo Wars 2 Cryogenic Generator (a freezing payload)",
       "overrides": {
@@ -479,37 +501,46 @@
       }
     },
     {
-      "id": "be-the-mine",
-      "name": "Be the mine",
-      "summary": "The unit burrows or hunkers down to become a hidden mine itself: it fires one heavy blast at the next enemy that comes in range, shows itself while it reloads, and must unburrow before it can move.",
+      "id": "mine-latch",
+      "name": "Clinging mine",
+      "summary": "Plants up to two hidden mines that cling instead of blowing up: the first enemy vehicle to drive over one is slowed and shown to your team, until its crew shakes the mine off or a repair tool removes it. You get a ping when one catches somebody.",
       "min_spice": 3,
-      "seen_in": "StarCraft II Widow Mine",
+      "seen_in": "Firestorm limpet drone; Kane's Wrath Magnetic Mine Drop (its mines cling to a vehicle, but damage it)",
       "overrides": {
-        "classes": ["drone", "infantry"],
-        "class_rarity": {
-          "infantry": "rare"
-        },
-        "kinds": ["deploy"],
         "adds_strengths": [
           {
             "ref": "pattern:lay-mines",
-            "why": "Hidden while it waits, it lands one heavy splash shot on the next enemy that comes near, then reloads."
+            "why": "Works while you are elsewhere: the first vehicle over a hidden mine is slowed and shown to your team, which can hunt it down."
           }
         ],
         "adds_weaknesses": [
           {
             "ref": "pattern:lay-mines",
-            "why": "Can't move while it waits and shows itself while it reloads, so a detector or anyone who saw it fire can kill it."
+            "why": "It does no damage by itself, only two can be out at once, and a crew that acts quickly shakes it off."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "class:vehicle",
+            "why": "A vehicle that picks one up is slowed and shown to your team until its crew gets the mine off."
           }
         ],
         "countered_by": [
           {
-            "ref": "sensor:detector",
-            "why": "A detector reveals it while it waits, and it must unburrow before it can move, so it can be shot from outside its short reach."
+            "ref": "weapon:repair-tool",
+            "why": "A repair tool pulls the mine off a hull, or clears it from the ground once it is found."
           },
           {
-            "ref": "range:>=long",
-            "why": "Once it is revealed, or while it shows itself reloading after a shot, long-range guns kill it from outside its reach."
+            "ref": "class:infantry",
+            "why": "Soldiers walk over it without setting it off and can clear the route for their vehicles."
+          },
+          {
+            "ref": "class:aircraft",
+            "why": "Fliers never touch ground mines and can hunt the planter."
+          },
+          {
+            "ref": "sensor:detector",
+            "why": "A detector shows the hidden mine, and then drivers go round it or shoot it from a safe distance."
           }
         ]
       }
@@ -657,10 +688,9 @@
       "variants/3/seen_in",
       "variants/4/seen_in",
       "variants/5/seen_in",
-      "variants/6/seen_in",
-      "variants/7/seen_in"
+      "variants/6/seen_in"
     ],
     "wrong_paths": [],
-    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. Nothing was found wrong. Checked, then changed after the check, so left out of checked_paths: other_examples/3/game (the final review unified the StarCraft title). source_units is left out of checked_paths: the checker saw ra1.allied.minelayer, ra1.soviet.minelayer, and batch R3's sync-patterns later added iron-harvest.shared.engineer; batch R4's added sc2.protoss.oracle, sc2.terran.widow-mine, sc2.zerg.baneling."
+    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. Nothing was found wrong. Checked, then changed after the check, so left out of checked_paths: other_examples/3/game (the final review unified the StarCraft title). source_units is left out of checked_paths: the checker saw ra1.allied.minelayer, ra1.soviet.minelayer, and batch R3's sync-patterns later added iron-harvest.shared.engineer; batch R4's added sc2.protoss.oracle, sc2.terran.widow-mine, sc2.zerg.baneling. The pattern cleanup of 25 December 2026 changed or moved parts of this entry after the check, so 1 checked path is left out here (in variants)."
   }
 }

@@ -6,7 +6,7 @@
   "status": "proposed",
   "name": "Garrison or transport",
   "aliases": ["transport", "troop carrier", "garrison", "airlift", "ferry teammates"],
-  "source_terms": ["Evacuate", "Paradrop", "Garrison", "Load", "Unload", "Ferry", "Transport", "hot drop"],
+  "source_terms": ["Evacuate", "Paradrop", "Garrison", "Load", "Unload", "Ferry", "Transport", "hot drop", "man-cannon"],
   "category": "transport-garrison",
   "also_in": ["mobility", "support"],
   "summary": "A vehicle or building with seats that teammates enter to travel or shelter protected, and leave where they choose. In a vehicle the riders can't fight while inside, and the carrier often has a weak gun or none, so its worth lies in moving the team: rushing an objective, crossing water or cliffs, slipping past defences, or pulling the hurt out of a fight. Versions differ in how many seats there are, what can ride (soldiers only, or a vehicle slung underneath), how fast riders get in and out, whether the carrier can drop them from the air, and what happens to them when it dies. A building or bunker garrison belongs here even when its riders fire out of it. A vehicle whose riders fire out or set its weapon is passenger-sets-weapon, and respawning teammates inside it is host-spawn-point.",
@@ -177,6 +177,21 @@
         }
       ],
       "confidence": "medium"
+    },
+    {
+      "game": "ra3",
+      "franchise": "Command & Conquer",
+      "unit": "Bullfrog (Soviets)",
+      "note": "The passengers are the ammunition: its only exit is a man-cannon that fires them over obstacles, and they parachute down, exposed to anti-air.",
+      "sources": [
+        {
+          "url": "https://cnc.fandom.com/wiki/Bullfrog",
+          "title": "Bullfrog, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-10-17"
+        }
+      ],
+      "confidence": "medium"
     }
   ],
   "shooter_analogues": [
@@ -266,7 +281,7 @@
       "If the carrier dies, everyone inside is thrown out hurt, so a loaded carrier caught in the open is a disaster: that is the tension."
     ],
     "as_target": [
-      "Watch where it is heading: it is bringing teammates there, so you know what is coming.",
+      "Watch where it is heading: it is bringing teammates that way, so you know what is coming.",
       "Kill it before it sets teammates down; splash catches those right beside it.",
       "Watch where it parks: riders come out of its doors in a short stagger, so pre-aim the exits.",
       "Turrets and fixed defences won't stop it; answer carriers with mobile anti-armour and early spotting."
@@ -281,7 +296,7 @@
       "The base pattern is passive and spends no counted key: E enters the nearest free seat or leaves it, 1-3 switch seats, hold X bails out, G unloads every rider at once (it is also the evict key, so it has a short cooldown against griefing), and middle mouse pings 'need a ride' or 'pick me up'.",
       "Driver: WASD to move and the mouse to aim any weapon the chassis has; seats can be locked from the vehicle menu.",
       "Rider: the mouse moves a look-out camera around the carrier and picks the exit side; left mouse pings what is under the cursor.",
-      "Variants that need a counted key put it on Q: dropping riders from the air, hooking a teammate's vehicle, or hitching a tow."
+      "Variants that need a counted key put it on Q: dropping riders from the air, firing them over a wall, hooking a teammate's vehicle, or hitching a tow."
     ],
     "feedback": [
       "Any riders show as seat pips on its nameplate, with their class icons for the carrier's own team.",
@@ -305,7 +320,7 @@
     "notes": "All of its value comes from teammates: the driver ferries and evacuates them, and the riders repay it by escorting it and making the drop count. The other team must spot it early and keep anti-armour ready."
   },
   "build_difficulty": {
-    "level": "low",
+    "level": "medium",
     "notes": [
       "Rides on the seat system that every vehicle needs anyway: enter, leave, switch seat, bail out and evict are universal keys.",
       "Riders need a look-out camera, exits placed on open ground beside the carrier, and ejection when it dies.",
@@ -324,7 +339,7 @@
       ]
     },
     "readability": {
-      "level": "medium",
+      "level": "low",
       "notes": [
         "Everyone must see how many ride inside, and its own team who they are.",
         "Unloads must be visible and staggered, or a full squad seems to appear from nowhere.",
@@ -359,9 +374,9 @@
     {
       "id": "hot-drop",
       "name": "Hot drop",
-      "summary": "On Q, every rider is thrown out over a spot with a slowed, safe fall, so they land spread out and briefly exposed while the carrier never has to touch down.",
+      "summary": "On Q, every rider is let out over a spot or a roof and floats down safely. They land spread out and briefly exposed, and the carrier never has to touch down.",
       "min_spice": 2,
-      "seen_in": "Red Alert 3 Century Bomber Paradrop, PlanetSide 2 Galaxy ejection system",
+      "seen_in": "Red Alert 3 Century Bomber Paradrop, PlanetSide 2 Galaxy ejection system; Generals Combat Chinook (Combat Drop, on ropes)",
       "overrides": {
         "classes": ["aircraft"],
         "kinds": ["active"],
@@ -442,6 +457,31 @@
         "min_tier": "t2",
         "implies": ["passengers:>=2", "pattern:burrow"]
       }
+    },
+    {
+      "id": "human-ammunition",
+      "name": "Human ammunition",
+      "summary": "On a key, the riders are fired over walls and obstacles and come down spread out around a spot you pick. They are easy to shoot while they are in the air, and the carrier stays where it is.",
+      "min_spice": 4,
+      "seen_in": "RA3 Bullfrog",
+      "overrides": {
+        "classes": ["vehicle", "hover", "walker"],
+        "kinds": ["active"],
+        "countered_by": [
+          {
+            "ref": "role:anti-armour",
+            "why": "It has to drive up close to the wall first, and anti-armour fire can destroy it there with everyone still inside."
+          },
+          {
+            "ref": "role:anti-air",
+            "why": "The riders hang in the air for a moment, and anti-air guns can hit them there."
+          },
+          {
+            "ref": "weapon-trait:splash",
+            "why": "A blast where the riders come down can catch more than one before they move."
+          }
+        ]
+      }
     }
   ],
   "generator": {
@@ -520,8 +560,8 @@
     "Should enemies see the exact seat count, or only that the carrier is loaded?"
   ],
   "shooter_fit": {
-    "score": 4,
-    "reason": "Transports are a staple of team shooters (Battlefield, PlanetSide 2, Renegade, Foxhole) and give a driver a team job; riders who can't act need short trips and a strong payoff when they arrive."
+    "score": 3,
+    "reason": "Battlefield, PlanetSide 2 and Foxhole show that transports give a driver a team job, and choosing the route and drop matters. But the driver rarely fights, riders wait until the doors open, and it falls flat without willing teammates."
   },
   "confidence": "high",
   "review": {
@@ -606,7 +646,6 @@
       "player_translation/changes_from_rts/1",
       "variants/0/seen_in",
       "variants/1/seen_in",
-      "variants/2/seen_in",
       "variants/3/seen_in",
       "variants/4/seen_in",
       "variants/5/seen_in",
@@ -620,6 +659,6 @@
       "shooter_analogues/3/confidence",
       "shooter_analogues/4/confidence"
     ],
-    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (cbe6de8). source_units is left out of checked_paths: the checker saw ra3.empire.sudden-transport, and batch R3's sync-patterns later added generals.gla.technical, tempest-rising.veti.thunderhead; batch R4's added mechwarrior.clan.dire-wolf, mechwarrior.clan.executioner, sc2.protoss.warp-prism, sc2.terran.medivac, sc2.zerg.overlord."
+    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (cbe6de8). source_units is left out of checked_paths: the checker saw ra3.empire.sudden-transport, and batch R3's sync-patterns later added generals.gla.technical, tempest-rising.veti.thunderhead; batch R4's added mechwarrior.clan.dire-wolf, mechwarrior.clan.executioner, sc2.protoss.warp-prism, sc2.terran.medivac, sc2.zerg.overlord. The pattern cleanup of 25 December 2026 changed or moved parts of this entry after the check, so 1 checked path is left out here (in variants)."
   }
 }

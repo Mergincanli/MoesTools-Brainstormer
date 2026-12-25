@@ -13,7 +13,6 @@
     "Laser Missile Attack",
     "Flash-Bang Grenades",
     "Molotov cocktail",
-    "Target Painter",
     "Mode Switch"
   ],
   "category": "weapon-behaviour",
@@ -120,7 +119,7 @@
       "game": "ra3",
       "franchise": "Command & Conquer",
       "unit": "Guardian tank (Allies)",
-      "note": "Toggles its anti-armour main gun for a target painter that leaves the painted enemy taking much more damage from everyone; Red Alert 3 files this, like the Javelin's laser guidance, as a toggle-mode ability.",
+      "note": "For contrast (belongs to mark-target, designator): Toggles its anti-armour main gun for a target painter that leaves the painted enemy taking much more damage from everyone; Red Alert 3 files this, like the Javelin's laser guidance, as a toggle-mode ability.",
       "sources": [
         {
           "url": "https://cnc.fandom.com/wiki/Special_ability_(Red_Alert_3)",
@@ -171,7 +170,7 @@
     "controls": [
       "Left mouse fires whichever mode is active; Q switches mode. The pattern spends one counted key.",
       "The second mode is not a separate secondary weapon on its own trigger, so right mouse stays free for the unit's secondary weapon or another ability.",
-      "Channelled modes (tether, painter) fire while left mouse is held and end on release, on a swap or when the target leaves reach."
+      "Channelled modes (such as a tether) fire while left mouse is held and end on release, on a swap or when the target leaves reach."
     ],
     "feedback": [
       "A distinct model change per mode that reads from above (barrel, emitter, launcher) plus a colour-coded reticle and shot colour.",
@@ -187,9 +186,9 @@
     ]
   },
   "team_play": {
-    "potential": "medium",
+    "potential": "low",
     "hooks": ["setup-finisher", "counter-pick"],
-    "notes": "Control or painter modes set up teammates' kills, and a switcher plugs the team's current gap; the enemy has to coordinate two threats at once to beat it."
+    "notes": "Control modes set up teammates' kills, and a switcher plugs the team's current gap; the enemy has to coordinate two threats at once to beat it."
   },
   "build_difficulty": {
     "level": "low",
@@ -201,7 +200,7 @@
   },
   "risks": {
     "balance": {
-      "level": "medium",
+      "level": "low",
       "notes": [
         "A unit with two strong modes can answer everything; each mode needs a clear weakness, and the swap time is the main lever.",
         "A free swap can cancel a reload or a recovery animation unless each mode keeps its own state.",
@@ -252,16 +251,6 @@
       "summary": "The same weapon loads a second kind of shot with its own job, such as anti-garrison grenades or fire bombs, at the cost of what the first shot was good at.",
       "min_spice": 1,
       "seen_in": "Generals Ranger flash-bangs, Red Alert 3 Conscript Molotovs"
-    },
-    {
-      "id": "painter-mode",
-      "name": "Painter mode",
-      "summary": "The second mode is a marker beam instead of a weapon: it does no damage itself but makes the painted target take more damage from the whole team.",
-      "min_spice": 2,
-      "seen_in": "Red Alert 3 Guardian tank (target painter)",
-      "overrides": {
-        "implies": ["weapon-trait:mark"]
-      }
     },
     {
       "id": "kit-follows-mode",
@@ -333,12 +322,12 @@
   "open_questions": [
     "Does each mode keep its own ammo or heat, so a swap is never a free reload? (Recommended: yes.)",
     "Does a swap cancel a channel in progress, such as a tether, and reset a lock-on? (Recommended: yes to both.)",
-    "May a card's second mode be a tool (a repair beam, a painter) rather than a weapon? (Recommended: yes; the painter-mode variant does this.)",
+    "May a card's second mode be a tool (such as a repair beam) rather than a weapon? (Recommended: yes.)",
     "Should weapons ever cycle through three modes, or is two the limit for a top-down view? (Recommended: two.)"
   ],
   "shooter_fit": {
-    "score": 4,
-    "reason": "A familiar shooter mechanic (Titanfall's mode switch) that adds a quick, readable decision at little build cost; it needs strongly different modes to stay readable from above."
+    "score": 3,
+    "reason": "Titanfall's mode switch shows a quick, familiar choice that rewards reading the next threat early. It supports ordinary aiming more than it adds a new verb, and it needs clearly different modes."
   },
   "confidence": "high",
   "review": {
@@ -385,7 +374,6 @@
       "variants/2/seen_in",
       "variants/3/seen_in",
       "variants/4/seen_in",
-      "variants/5/seen_in",
       "player_translation/as_user/1",
       "player_translation/changes_from_rts/2",
       "player_translation/changes_from_rts/4",
@@ -394,6 +382,6 @@
       "generator"
     ],
     "wrong_paths": [],
-    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. Nothing was found wrong. source_units is left out of checked_paths: the checker saw ra3.soviet.hammer-tank, ra3.soviet.terror-drone, and batch R3's sync-patterns later added tempest-rising.gdf.sentinel; batch R4's added hw1.arbiter.arbiter, sc2.protoss.oracle, sc2.terran.thor."
+    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. Nothing was found wrong. source_units is left out of checked_paths: the checker saw ra3.soviet.hammer-tank, ra3.soviet.terror-drone, and batch R3's sync-patterns later added tempest-rising.gdf.sentinel; batch R4's added hw1.arbiter.arbiter, sc2.protoss.oracle, sc2.terran.thor. The pattern cleanup of 25 December 2026 changed or moved parts of this entry after the check, so 1 checked path is left out here (in variants)."
   }
 }

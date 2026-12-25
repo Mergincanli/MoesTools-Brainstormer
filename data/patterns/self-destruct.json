@@ -80,7 +80,7 @@
       "game": "coh1",
       "franchise": "Company of Heroes",
       "unit": "Goliath tracked mine (Wehrmacht, Panzer Elite)",
-      "note": "A tiny remote-controlled bomb bought with munitions. Its owner steers it in and sets it off by hand; one can wreck a tank or a tight group of infantry. It also blows up when destroyed, hurting friends nearby, Goliaths bunched together chain-react, it camouflages when parked in heavy cover, and it can't be repaired. The remote-bomb form.",
+      "note": "A tiny remote-controlled bomb bought with munitions. Its owner steers it in and sets it off by hand; one can wreck a tank or a tight group of infantry. It also blows up when destroyed, hurting friends nearby, Goliaths bunched together chain-react, it camouflages when parked in heavy cover, and it can't be repaired. Here it counts as a unit that is itself the bomb; a bomb you steer while your own body stays behind is another pattern.",
       "sources": [
         {
           "url": "https://companyofheroes.fandom.com/wiki/Goliath",
@@ -148,7 +148,7 @@
     ]
   },
   "team_play": {
-    "potential": "high",
+    "potential": "medium",
     "hooks": ["escort-dependency", "setup-finisher", "bait-and-trap", "counter-pick"],
     "notes": "The carrier needs escorts to arrive and setups to hold enemies in the ring; defenders need cover, spacing and a timed protection to answer it; the death-blast variant turns killing it into a positioning problem."
   },
@@ -172,7 +172,7 @@
       ]
     },
     "readability": {
-      "level": "medium",
+      "level": "low",
       "notes": [
         "The countdown form reads well (a ring and a siren); the ram and disguised forms give far less warning.",
         "Whether a carrier explodes when killed must be visible on it, or players get punished for doing the right thing."
@@ -183,7 +183,7 @@
     {
       "id": "countdown-in-place",
       "name": "Lock down and charge",
-      "summary": "You stop where you are and a loud countdown runs; only destroying you first stops the blast, and then nothing explodes.",
+      "summary": "You stop where you are and a loud countdown runs. The blast takes a big share of each target's health, so thick armour is no help. Only destroying you first stops it, and then nothing explodes.",
       "min_spice": 1,
       "seen_in": "Red Alert M.A.D. Tank",
       "overrides": {
@@ -200,6 +200,30 @@
           {
             "ref": "pattern:become-invulnerable",
             "why": "Units made immune shrug off the blast (and in Red Alert an invulnerable carrier can't even finish its countdown)."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "armour-class:>=heavy",
+            "why": "Thick armour and a big health pool give no protection against losing a share of health."
+          },
+          {
+            "ref": "speed:<=slow",
+            "why": "Slow units can't get out of the blast before it goes off."
+          },
+          {
+            "ref": "target:structure",
+            "why": "Buildings and fixed defences can't dodge it at all."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:self-destruct",
+            "why": "The blast uses up the unit, so it must reach its target alive and gets one try per life."
+          },
+          {
+            "ref": "pattern:self-destruct",
+            "why": "It takes only a share of health, so healthy targets survive unless teammates finish them."
           }
         ]
       }
@@ -267,7 +291,7 @@
     {
       "id": "disguised-bomb",
       "name": "Disguised bomb",
-      "summary": "The carrier looks like an ordinary unit until it strikes; detection or a sharp eye on how it moves gives it away.",
+      "summary": "You look like an ordinary unit, so you can slip in among the enemy before you blow yourself up; detection or a sharp eye on how you move gives you away.",
       "min_spice": 3,
       "seen_in": "Generals Bomb Truck",
       "overrides": {
@@ -290,17 +314,6 @@
             "why": "Units made immune for the moment shrug off the blast, wasting the carrier's one try."
           }
         ]
-      }
-    },
-    {
-      "id": "remote-bomb",
-      "name": "Remote bomb",
-      "summary": "The player steers an expendable bomb from a safe spot and detonates it by hand, then returns to their own body.",
-      "min_spice": 3,
-      "seen_in": "Company of Heroes Goliath; Red Alert Demolition Truck (remotely driven)",
-      "overrides": {
-        "classes": ["drone", "vehicle"],
-        "implies": ["crew:remote"]
       }
     },
     {
@@ -432,10 +445,8 @@
       "variants/4/seen_in",
       "variants/5/seen_in",
       "variants/6/seen_in",
-      "variants/7/seen_in",
       "open_questions/0",
       "open_questions/2",
-      "shooter_fit/reason",
       "other_examples/0/game",
       "other_examples/0/franchise",
       "other_examples/0/unit",
@@ -468,15 +479,6 @@
       "other_examples/2/sources/0/accessed",
       "other_examples/2/sources/0/version",
       "other_examples/2/sources/0/note",
-      "other_examples/3/game",
-      "other_examples/3/franchise",
-      "other_examples/3/unit",
-      "other_examples/3/note",
-      "other_examples/3/confidence",
-      "other_examples/3/sources/0/url",
-      "other_examples/3/sources/0/title",
-      "other_examples/3/sources/0/kind",
-      "other_examples/3/sources/0/accessed",
       "shooter_analogues/0/game",
       "shooter_analogues/0/franchise",
       "shooter_analogues/0/unit",
@@ -493,10 +495,10 @@
       "other_examples/2/confidence",
       "other_examples/2/sources/0/note"
     ],
-    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (cbe6de8). source_units is left out of checked_paths: the checker saw ra1.soviet.mad-tank, and batch R4's sync-patterns later added hw1.covenant.banshee, pa.shared.manhattan, sc2.zerg.baneling."
+    "notes": "Re-checked field by field against its sources by the batch r1 checker, which covered all 33 batch patterns; research/r1/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (cbe6de8). source_units is left out of checked_paths: the checker saw ra1.soviet.mad-tank, and batch R4's sync-patterns later added hw1.covenant.banshee, pa.shared.manhattan, sc2.zerg.baneling. The pattern cleanup of 25 December 2026 changed or moved parts of this entry after the check, so 11 checked paths are left out here (in variants, shooter_fit, other_examples)."
   },
   "shooter_fit": {
-    "score": 5,
-    "reason": "Proven in hero shooters: a loud, readable countdown creates scramble-for-cover moments, escort play on the way in and combo setups that hold enemies in the ring, and one try per life keeps it fair."
+    "score": 4,
+    "reason": "Hero shooters show that a loud countdown gives a tense run in while enemies scatter, shoot or try to stop it. It reads clearly from above, but it is one big bang per life and then you start over."
   }
 }

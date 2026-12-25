@@ -6,19 +6,19 @@
   "status": "proposed",
   "name": "Steer a delayed blast",
   "aliases": ["steered bomb", "guided charge", "remote-driven bomb", "steerable orb", "camera-guided missile"],
-  "source_terms": ["Purification Nova", "Goliath Tracked Mine", "NC15 Phoenix", "RIP-Tire", "Thrash"],
+  "source_terms": ["Purification Nova", "Goliath Tracked Mine", "NC15 Phoenix", "RIP-Tire", "Thrash", "Vortex"],
   "category": "weapon-behaviour",
   "summary": "On a key, the unit lets a charge go and steers it by hand for a moment: a ball of energy, a rolling bomb, a missile with a camera. When the time is up, or when the player says so, it bursts over a small area, and the key recharges. The steering is the point. A grenade guesses where the enemy will be; this follows the dodge, so the duel is between the hand on the charge and the feet of the crowd. The answer is fair because the charge can be seen and takes time: run, scatter, shoot it down where it can be hit, or go for the one who steers and is looking elsewhere. The unit itself stays whole. When the unit is the bomb, that is self-destruct; a drone steered to scout or shoot is launch-drones; a strike on a fixed spot is bombard-area.",
   "counterplay": [
-    "Keep out of its circle, or well away from the charge itself: the burst is small, so a few quick steps can save you.",
-    "Scatter: a small burst can't catch people who run different ways.",
+    "Keep out of its circle, or well away from the charge itself: the circle shows how far the burst reaches, so be outside it before it goes off.",
+    "Scatter: one burst can't catch people who run different ways.",
     "Go for the one who steers: their eyes and hands are on the charge.",
     "Shoot the charge on its way in where it can be hit (Overwatch's RIP-Tire, Valorant's Thrash, the Phoenix rocket in PlanetSide 2).",
     "Put a wall or a barrier between you and the burst: the charge may get past it, the blast does not (Overwatch's RIP-Tire).",
     "Push as soon as it has burst, while it recharges.",
     "Come from the air: a burst on the ground doesn't reach fliers (StarCraft II's Disruptor)."
   ],
-  "source_units": ["sc2.protoss.disruptor"],
+  "source_units": ["hw1.brute-chieftain.brute-chieftain", "sc2.protoss.disruptor"],
   "other_examples": [
     {
       "game": "coh1",
@@ -139,7 +139,7 @@
     ]
   },
   "team_play": {
-    "potential": "high",
+    "potential": "medium",
     "hooks": ["setup-finisher", "bait-and-trap"],
     "notes": "It is worth most when a teammate holds or herds the crowd, and it gives something back even on a miss, because the enemy has to leave the spot that the team wants. The user needs a guard for as long as they steer. The enemy team answers together: call it, spread, and hunt the hand on the wheel."
   },
@@ -154,7 +154,7 @@
   },
   "risks": {
     "balance": {
-      "level": "high",
+      "level": "medium",
       "notes": [
         "One burst can empty a group, and a miss does nothing: a wide swing that damage falling off toward the rim, a clear circle and a long recharge have to tame.",
         "Several charges at once leave nowhere to run; stagger them, or let one burst set off the others early.",
@@ -162,7 +162,7 @@
       ]
     },
     "readability": {
-      "level": "medium",
+      "level": "low",
       "notes": [
         "The moving circle is easy to read; whose hand is on it is not, so a trail has to show that.",
         "In a big fight a small rolling thing gets lost: it needs its own sound and a bright rim."
@@ -371,6 +371,42 @@
           }
         ]
       }
+    },
+    {
+      "id": "pay-for-the-blast",
+      "name": "Pay for the blast",
+      "summary": "Steers a storm of force that grows for every second its team pays. When it ends the storm, everything stored goes off in one blast, so a longer bill buys a bigger bang.",
+      "min_spice": 3,
+      "seen_in": "Halo Wars Brute Chieftain (Vortex)",
+      "overrides": {
+        "kinds": ["toggle", "channel"],
+        "adds_strengths": [
+          {
+            "ref": "pattern:steer-delayed-blast",
+            "why": "The team's money turns into one huge blast, at a moment that it picks itself."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:steer-delayed-blast",
+            "why": "The growing storm warns everyone, and if it is ended early the money bought only a small blast."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "speed:>=fast",
+            "why": "A quick enemy is out of the circle before it bursts."
+          },
+          {
+            "ref": "role:raider",
+            "why": "Raiders cut off the income that pays for it, and without money it goes off."
+          },
+          {
+            "ref": "pattern:block-abilities",
+            "why": "An effect that blocks abilities ends it at once, and the money already spent is lost."
+          }
+        ]
+      }
     }
   ],
   "generator": {
@@ -479,7 +515,7 @@
     "checked_paths": [
       "category",
       "summary",
-      "source_units/0",
+      "source_units/1",
       "other_examples/0",
       "other_examples/1",
       "shooter_analogues/0",
@@ -502,10 +538,9 @@
       "player_translation/changes_from_rts/4",
       "player_translation/changes_from_rts/5",
       "counterplay",
-      "team_play",
       "open_questions"
     ],
     "wrong_paths": ["player_translation/changes_from_rts/4"],
-    "notes": "Sampled by the batch r4 checker (seed r4-2026-12-24) and re-checked field by field against its sources; research/r4/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (5f1fb95). Changed after the check, so left out of the checked paths: player_translation/as_user, related."
+    "notes": "Sampled by the batch r4 checker (seed r4-2026-12-24) and re-checked field by field against its sources; research/r4/checker/checks.json lists every field and verdict. The wrong paths were fixed as the skeptic confirmed (5f1fb95). Changed after the check, so left out of the checked paths: player_translation/as_user, related. The pattern cleanup of 25 December 2026 changed or moved parts of this entry after the check, so 1 checked path is left out here (in team_play)."
   }
 }

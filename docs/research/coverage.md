@@ -7,11 +7,11 @@ What the research covers so far, and where it is thin. Every number is counted f
 ## TL;DR
 
 - **Units:** 140 from 11 games of 7 franchises. 18 games on the list have no units yet.
-- **Patterns:** 96. 80 of them are known from five or more franchises, and 1 from one only.
+- **Patterns:** 93, without the 3 that were merged or rejected. 76 of them are known from five or more franchises, and 1 from one only.
 - **Thinnest classes:** Naval (research only) (1 unit), Drone / support (7 units) and Hovercraft (8 units).
 - **No tier:** 9 units. **No price:** 9 units.
 - **Rule breaks:** 62, on 45 units. These are real units that do something our rules call unusual.
-- **Vocabulary gaps:** 194 notes on 105 units. The most are on roles (60), body plans (27) and mobility types (27). In 140 of them the word lists have no such term; in the other 54 they have it, and the field rules chose another.
+- **Vocabulary gaps:** 193 notes on 105 units. The most are on roles (60), body plans (27) and mobility types (27). In 139 of them the word lists have no such term; in the other 54 they have it, and the field rules chose another.
 
 ## 1. Games by class
 
@@ -54,16 +54,16 @@ A unit counts once in a category, however many of its patterns it uses.
 | Category | Patterns | Also in | Units that use one |
 |---|---:|---:|---:|
 | Support | 18 | 17 | 27 |
-| Weapon behaviour | 13 | 11 | 30 |
-| Control | 12 | 6 | 19 |
+| Weapon behaviour | 13 | 9 | 30 |
+| Control | 11 | 6 | 19 |
 | Defence | 9 | 8 | 14 |
-| Conversion | 7 | 3 | 10 |
+| Conversion | 6 | 3 | 10 |
 | Stealth and deception | 6 | 2 | 18 |
 | Transport and garrison | 6 | 2 | 18 |
 | Area | 5 | 8 | 20 |
 | Mobility | 5 | 8 | 32 |
-| Mode change | 5 | 3 | 31 |
 | Summon | 5 | 3 | 17 |
+| Mode change | 4 | 3 | 29 |
 | Infiltration | 3 | 2 | 10 |
 | Progression | 2 | 3 | 31 |
 
@@ -76,56 +76,59 @@ games that the pattern file names as examples, so it says how far the idea has s
 
 | Franchises | Patterns, researched | Patterns, known |
 |---:|---:|---:|
-| 1 | 47 | 1 |
-| 2 | 21 | 1 |
-| 3 | 14 | 4 |
-| 4 | 12 | 10 |
-| 5 | 1 | 19 |
-| 6 | 1 | 17 |
-| 7 |  | 14 |
-| 8 |  | 16 |
-| 9 |  | 5 |
+| 1 | 43 | 1 |
+| 2 | 22 | 2 |
+| 3 | 13 | 5 |
+| 4 | 13 | 9 |
+| 5 | 1 | 17 |
+| 6 | 1 | 12 |
+| 7 |  | 15 |
+| 8 |  | 14 |
+| 9 |  | 7 |
 | 10 |  | 4 |
-| 11 |  | 1 |
-| 12 |  | 1 |
+| 11 |  | 2 |
+| 12 |  | 2 |
 | 13 |  | 2 |
 | 16 |  | 1 |
 
-47 patterns rest on units of one franchise. Each pattern, the most widespread first:
+43 patterns rest on units of one franchise. Each pattern, the most widespread first:
 
 | Pattern | Category | Units | Researched | Known |
 |---|---|---:|---:|---:|
 | Deploy a turret (`deploy-turret`) | Summon | 5 | 4 | 16 |
 | Repair and heal allies (`repair-allies`) | Support | 9 | 6 | 13 |
 | Launch drones (`launch-drones`) | Summon | 7 | 3 | 13 |
+| Cloak (`cloak`) | Stealth and deception | 10 | 4 | 12 |
 | Build cover (`build-cover`) | Area | 3 | 3 | 12 |
+| Set up the big hit (`freeze-and-shatter`) | Control | 2 | 2 | 11 |
 | Heal yourself (`heal-self`) | Defence | 2 | 2 | 11 |
 | Garrison or transport (`carry-passengers`) | Transport and garrison | 8 | 4 | 10 |
 | Dash (`dash`) | Mobility | 6 | 3 | 10 |
 | Reinforce a squad (`reinforce-squad`) | Summon | 3 | 3 | 10 |
 | Strike back when hit (`retaliate-on-hit`) | Defence | 3 | 2 | 10 |
-| Cloak (`cloak`) | Stealth and deception | 10 | 4 | 9 |
 | Leap (`leap`) | Mobility | 9 | 4 | 9 |
+| Rally allies (`rally-allies`) | Support | 7 | 4 | 9 |
+| Take control (`mind-control`) | Conversion | 3 | 3 | 9 |
 | Build linked exits (`build-linked-exits`) | Transport and garrison | 2 | 2 | 9 |
 | Leech the weapon of what you destroy (`leech-weapon-on-kill`) | Conversion | 2 | 1 | 9 |
+| Resupply allies (`resupply-allies`) | Support | 2 | 1 | 9 |
 | The unit that must not die (`lose-match-on-death`) | Support | 1 | 1 | 9 |
 | Overclock yourself (`overclock-self`) | Mode change | 7 | 5 | 8 |
-| Rally allies (`rally-allies`) | Support | 7 | 4 | 8 |
 | Fire a power shot (`fire-power-shot`) | Weapon behaviour | 5 | 4 | 8 |
 | Upgrade in the field (`upgrade-in-field`) | Progression | 30 | 3 | 8 |
 | Lay mines (`lay-mines`) | Area | 6 | 3 | 8 |
-| Take control (`mind-control`) | Conversion | 3 | 3 | 8 |
+| Leave a hazard zone (`leave-hazard-zone`) | Area | 6 | 3 | 8 |
 | Burrow or submerge (`burrow`) | Mobility | 7 | 2 | 8 |
 | Gather resources (`gather-resources`) | Support | 3 | 2 | 8 |
 | Become invulnerable (`become-invulnerable`) | Defence | 2 | 2 | 8 |
 | Drop in from above (`drop-in-from-above`) | Mobility | 2 | 2 | 8 |
 | Host a spawn point (`host-spawn-point`) | Transport and garrison | 2 | 2 | 8 |
 | Produce a unit in the field (`produce-unit-in-field`) | Summon | 2 | 2 | 8 |
-| Resupply allies (`resupply-allies`) | Support | 2 | 1 | 8 |
 | Draw fire (`draw-fire`) | Defence | 1 | 1 | 8 |
 | Earn veterancy (`earn-veterancy`) | Progression | 1 | 1 | 8 |
 | Jam sensors (`jam-sensors`) | Stealth and deception | 1 | 1 | 8 |
 | Deploy into siege mode (`deploy-siege-mode`) | Mode change | 14 | 4 | 7 |
+| Disable a machine (`disable-machine`) | Control | 4 | 4 | 7 |
 | Execute one kind of target (`execute-target`) | Weapon behaviour | 4 | 4 | 7 |
 | Throw an explosive (`throw-explosive`) | Weapon behaviour | 4 | 4 | 7 |
 | Teleport (`teleport`) | Mobility | 8 | 3 | 7 |
@@ -134,26 +137,21 @@ games that the pattern file names as examples, so it says how far the idea has s
 | Slam the ground (`ground-slam`) | Weapon behaviour | 2 | 2 | 7 |
 | Shoot down shots aimed at allies (`intercept-for-allies`) | Defence | 2 | 2 | 7 |
 | Lay smoke (`lay-smoke`) | Stealth and deception | 2 | 2 | 7 |
-| Stack to overload (`stack-to-overload`) | Control | 2 | 2 | 7 |
+| Ride on a teammate's unit (`ride-on-ally`) | Transport and garrison | 2 | 2 | 7 |
 | Burn energy (`burn-energy`) | Control | 2 | 1 | 7 |
 | Command a companion (`command-companion`) | Summon | 2 | 1 | 7 |
 | Drain health (`drain-health`) | Conversion | 1 | 1 | 7 |
 | Mark a target (`mark-target`) | Support | 1 | 1 | 7 |
 | Self-destruct (`self-destruct`) | Weapon behaviour | 4 | 4 | 6 |
-| Leave a hazard zone (`leave-hazard-zone`) | Area | 6 | 3 | 6 |
 | Bombard an area (`bombard-area`) | Area | 5 | 3 | 6 |
-| Disable a machine (`disable-machine`) | Control | 3 | 3 | 6 |
-| Join an ally's crew (`join-ally-crew`) | Transport and garrison | 2 | 2 | 6 |
 | Reveal an area (`reveal-area`) | Support | 2 | 2 | 6 |
+| Steer a delayed blast (`steer-delayed-blast`) | Weapon behaviour | 2 | 2 | 6 |
 | A weapon that changes with the passenger (`passenger-sets-weapon`) | Transport and garrison | 4 | 1 | 6 |
-| Spend the team's money while it runs (`drain-team-funds`) | Mode change | 3 | 1 | 6 |
 | Earn income while you live (`earn-while-active`) | Support | 2 | 1 | 6 |
 | Raise the team's unit cap (`raise-team-cap`) | Support | 2 | 1 | 6 |
 | Spread favoured ground (`spread-favoured-ground`) | Support | 2 | 1 | 6 |
 | Block abilities (`block-abilities`) | Control | 1 | 1 | 6 |
-| Freeze and shatter (`freeze-and-shatter`) | Control | 1 | 1 | 6 |
 | A weapon that runs on energy (`fuel-weapon-with-energy`) | Weapon behaviour | 1 | 1 | 6 |
-| Heal from a harmful effect (`heal-from-debuff`) | Conversion | 1 | 1 | 6 |
 | Rage when wounded (`rage-when-wounded`) | Weapon behaviour | 1 | 1 | 6 |
 | Steer a beam from orbit (`steer-orbital-beam`) | Area | 1 | 1 | 6 |
 | Switch weapon mode (`switch-weapon-mode`) | Weapon behaviour | 6 | 4 | 5 |
@@ -163,33 +161,32 @@ games that the pattern file names as examples, so it says how far the idea has s
 | Disguise (`disguise`) | Stealth and deception | 3 | 2 | 5 |
 | Build a structure (`build-structure`) | Support | 2 | 2 | 5 |
 | Lock in stasis (`lock-in-stasis`) | Control | 2 | 2 | 5 |
-| Ride on a teammate's unit (`ride-on-ally`) | Transport and garrison | 2 | 2 | 5 |
 | Convert the fallen (`convert-on-kill`) | Conversion | 2 | 1 | 5 |
+| Bond with one partner (`bond-with-partner`) | Support | 1 | 1 | 5 |
 | Boost a production building (`boost-production`) | Support | 1 | 1 | 5 |
 | Hold a beam that builds up (`channel-ramping-damage`) | Weapon behaviour | 1 | 1 | 5 |
-| Generate income in place (`generate-income`) | Support | 1 | 1 | 5 |
+| Heal from a harmful effect (`heal-from-debuff`) | Conversion | 1 | 1 | 5 |
 | A shield that absorbs damage (`raise-shield`) | Defence | 1 | 1 | 5 |
 | Sacrifice for allies (`sacrifice-for-allies`) | Support | 1 | 1 | 5 |
 | Shrug off control (`shrug-off-control`) | Defence | 1 | 1 | 5 |
-| Snare an area (`snare-in-area`) | Control | 1 | 1 | 5 |
 | Spawn a decoy (`spawn-decoy`) | Stealth and deception | 1 | 1 | 5 |
-| Steer a delayed blast (`steer-delayed-blast`) | Weapon behaviour | 1 | 1 | 5 |
 | Tether your guns to a target (`tether-to-target`) | Weapon behaviour | 1 | 1 | 5 |
 | Merge two units into one (`merge-into-unit`) | Mode change | 2 | 1 | 4 |
-| Bond with one partner (`bond-with-partner`) | Support | 1 | 1 | 4 |
 | Confuse enemies (`confuse-enemies`) | Control | 1 | 1 | 4 |
 | Deal damage as a share of health (`deal-percent-damage`) | Weapon behaviour | 1 | 1 | 4 |
 | Fire twice and risk a jam (`double-tap-jam`) | Weapon behaviour | 1 | 1 | 4 |
 | Fortify on death (`fortify-on-death`) | Defence | 1 | 1 | 4 |
-| Overload past a safe limit (`overload-past-cap`) | Conversion | 1 | 1 | 4 |
+| Generate income in place (`generate-income`) | Support | 1 | 1 | 4 |
 | Rewind yourself (`rewind-self`) | Defence | 1 | 1 | 4 |
 | Shrink a target (`shrink-target`) | Control | 1 | 1 | 4 |
 | Suppress with fire (`suppress-with-fire`) | Control | 1 | 1 | 4 |
-| Band together (`band-together`) | Support | 1 | 1 | 3 |
+| Join an ally's crew (`join-ally-crew`) | Transport and garrison | 2 | 2 | 3 |
 | Dampen missile fire (`dampen-missile-fire`) | Control | 1 | 1 | 3 |
 | Refill when an ally buffs you (`refill-on-ally-buff`) | Support | 1 | 1 | 3 |
 | Shroud an area (`shroud-area`) | Stealth and deception | 1 | 1 | 3 |
+| Snare an area (`snare-in-area`) | Control | 1 | 1 | 3 |
 | Hijack a vehicle (`hijack-vehicle`) | Infiltration | 2 | 2 | 2 |
+| Band together (`band-together`) | Support | 1 | 1 | 2 |
 | Feed on your own side (`consume-ally-for-energy`) | Conversion | 1 | 1 | 1 |
 
 ## 5. Units without tiers or prices
@@ -263,7 +260,7 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Body plans | 27 | 27 |  |
 | Mobility types | 27 | 27 |  |
 | Damage types | 11 | 8 | 3 |
-| Mechanics without a pattern of their own | 14 | 14 |  |
+| Mechanics without a pattern of their own | 13 | 13 |  |
 | Weapon families | 7 | 7 |  |
 | Weapon traits | 7 | 7 |  |
 | Unit classes | 4 | 4 |  |
@@ -420,7 +417,6 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 
 | Unit | Got | Wanted |
 |---|---|---|
-| Brute Chieftain (Halo Wars) | leave-hazard-zone, pull-target, drain-team-funds | detonate-on-release |
 | Hunter (Halo Wars) | upgrade-in-field | deflect-shots |
 | Prophet of Regret (Halo Wars) | upgrade-in-field | A bought, permanent change of form with no button. transform is a key that switches back and forth, so the upgrade pattern, which allows a whole new form, fits better. |
 | Jackrabbit (Halo Wars 2) | no pattern | a pattern for neutralising or taking map control points |

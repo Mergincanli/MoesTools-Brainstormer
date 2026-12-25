@@ -263,15 +263,15 @@
       "A breath meter limits time under and refills on the surface, so you can't sit out the match below."
     ],
     "as_target": [
-      "A moving burrower leaves a ripple or dust trail on the ground, and the ground cracks and rumbles a moment before it comes up.",
+      "A buried enemy is hidden without a detector: watch for a ripple or dust trail when it moves and cracking ground before it comes up, and hit at once anything that shows itself after a shot from below.",
       "Bring or call detection: a detector or a scan shows it to your whole team, and then most weapons that hit the ground can reach it.",
       "Stand on hard floors such as paving, metal decks or shallow water: it can't come up through them.",
       "When the ground cracks, step away or turn and fire: it is slow to act right after surfacing.",
       "An EMP forces a tunnelling machine to the surface."
     ],
     "teammates": [
-      "A burrower waits at a choke while teammates lure enemies over it, then erupts as they push: a built-in ambush.",
-      "Its own team sees its outline below and its planned exit ping, so they can follow up the moment it comes up.",
+      "A burrower waits at a choke while teammates lure enemies over it, then strikes as they push: a built-in ambush.",
+      "Its own team sees its outline below and its planned exit ping, so they can follow up the moment it strikes.",
       "The other team needs at least one detector or scan; leaving detection out of the team is a counter-pick mistake.",
       "With the tremor-sense variant, enemies moving near the burrower show up for its whole team, so it scouts while it waits."
     ],
@@ -283,7 +283,7 @@
       "The universal keys work as on every unit, except that you can't enter seats or pick things up while below."
     ],
     "feedback": [
-      "A ripple or dust trail on the ground where a burrower moves, seen by everyone and stronger at speed.",
+      "A ripple or dust trail on the ground where a burrower moves, seen by everyone and stronger at speed; one that lies still gives no sign until it shoots or comes up.",
       "A cracking ground decal and a rumble a moment before it surfaces, with any eruption radius drawn on the ground.",
       "Its team sees a team-coloured outline of the buried unit; the burrower sees a smaller, darker view, and with tremor sense the footsteps of moving enemies as rings.",
       "A distinct outline and sound for both teams when a detector uncovers it, so a revealed burrower never looks like a surfaced one.",
@@ -299,12 +299,12 @@
     ]
   },
   "team_play": {
-    "potential": "medium",
+    "potential": "low",
     "hooks": ["bait-and-trap", "setup-finisher", "counter-pick", "spotter"],
     "notes": "The burrower's team builds ambushes around it: lure enemies over it, then follow up its eruption. The other team has to bring detection and hold hard ground, so both sides plan around it."
   },
   "build_difficulty": {
-    "level": "medium",
+    "level": "high",
     "notes": [
       "Reuses the hidden-state and detection system that cloak, the stealth and detector sensor traits and disguise need anyway.",
       "Needs a ground layer: soft and hard surfaces per map, and rules for where a unit may come up (never inside walls, vehicles or other units).",
@@ -315,7 +315,7 @@
   },
   "risks": {
     "balance": {
-      "level": "high",
+      "level": "medium",
       "notes": [
         "A player nobody on the other team can find or hit is unbeatable, so detection must be easy for every team to get.",
         "Escape abuse: burrowing out of every fight to heal (StarCraft II's roaches heal faster below) needs a dig time, a damage interrupt and a cooldown.",
@@ -463,6 +463,60 @@
       "seen_in": "Splatoon swim form",
       "overrides": {
         "requires": [["weapon-trait:zone"]]
+      }
+    },
+    {
+      "id": "be-the-mine",
+      "name": "Be the mine",
+      "summary": "Dug in, you are a hidden mine yourself: you fire one heavy blast from below at the next enemy who comes close, lie there in plain sight while you reload, and have to dig out before you can move.",
+      "min_spice": 3,
+      "seen_in": "StarCraft II Widow Mine",
+      "overrides": {
+        "classes": ["drone", "infantry"],
+        "class_rarity": {
+          "infantry": "rare"
+        },
+        "kinds": ["deploy"],
+        "adds_strengths": [
+          {
+            "ref": "mobility-trait:burrow",
+            "why": "Hidden while it waits, it lands one heavy splash shot on the next enemy that comes near, then reloads."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "mobility-trait:burrow",
+            "why": "Can't move while it waits and shows itself while it reloads, so a detector or anyone who saw it fire can kill it."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "role:logistics",
+            "why": "Supply runs follow set routes, so digging in beside one catches them."
+          },
+          {
+            "ref": "role:infiltrator",
+            "why": "Dug in at a door or a side path, it catches saboteurs and sneaking flankers."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "sensor:detector",
+            "why": "A detector reveals it while it waits, and it must dig out before it can move, so it can be shot from outside its short reach."
+          },
+          {
+            "ref": "range:>=long",
+            "why": "Once it is revealed, or while it shows itself reloading after a shot, long-range guns kill it from outside its reach."
+          },
+          {
+            "ref": "pattern:reveal-area",
+            "why": "A scan or placed sensor uncovers it wherever it waits."
+          },
+          {
+            "ref": "damage:emp",
+            "why": "If it is a machine, an EMP drags it to the surface."
+          }
+        ]
       }
     }
   ],

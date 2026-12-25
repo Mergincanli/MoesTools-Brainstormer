@@ -131,7 +131,7 @@ describe('S6: variants', () => {
   it('equal odds among the variants whose min_spice is at most the card\'s spice', () => {
     assert.deepEqual(pool('infest-vehicle', 1).items, [{ id: 'gnaw', weight: 1 }, { id: 'anchor', weight: 1 }, { id: 'tracker', weight: 1 }])
     assert.equal(pool('infest-vehicle', 2).items.length, 6)
-    assert.equal(pool('infest-vehicle', 5).items.length, 10)
+    assert.equal(pool('infest-vehicle', 5).items.length, 9)
   })
   it('no variant at spice 1 (sacrifice-for-allies): none on the generator\'s own roll, the least wild when needed (G5)', () => {
     assert.deepEqual(pool('sacrifice-for-allies', 1).items, [])
