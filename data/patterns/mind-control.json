@@ -220,7 +220,7 @@
     "as_target": [
       "Get out of the controller's reach, or burst it down before it takes you.",
       "Once taken you keep your movement and lose your gun: the HUD says 'weapon hijacked', a ring in the enemy's colour circles your unit and an arrow points at the controller. Turn so your muzzle points away from your teammates.",
-      "Hold F to struggle free; the bar fills faster while your team hurts the controller. In a vehicle you can also hold X to bail out and deny the gun.",
+      "Hold F to struggle free; the bar fills faster while your team hurts the controller. If your unit has a crew, you can also hold X to bail out and deny the gun.",
       "When it ends you are immune to control for a short time, so nobody can chain-control you."
     ],
     "teammates": [
@@ -296,7 +296,10 @@
       "name": "Lasting link",
       "min_spice": 2,
       "summary": "Control lasts until the controller dies, one victim at a time, and taking a new one frees the old. On players it wears off after a few seconds; the lasting hold is only for things no player drives.",
-      "seen_in": "Red Alert 2 Yuri Clone, Tiberium Wars Mastermind, Kane's Wrath Cultists"
+      "seen_in": "Red Alert 2 Yuri Clone, Tiberium Wars Mastermind, Kane's Wrath Cultists",
+      "overrides": {
+        "excludes": ["pattern:overload-past-cap"]
+      }
     },
     {
       "id": "hack-machine",
@@ -319,6 +322,13 @@
           {
             "ref": "damage:emp",
             "why": "EMP knocks out the hacking device and the machines it has taken."
+          }
+        ],
+        "excludes": ["pattern:overload-past-cap"],
+        "adds_strengths": [
+          {
+            "ref": "pattern:mind-control",
+            "why": "Turns the enemy's own drones, turrets and robots against its team."
           }
         ]
       }

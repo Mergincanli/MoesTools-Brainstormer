@@ -57,17 +57,23 @@ The checker, now exact, was run on new cards. It found four more differences, al
 
 **Lines to reword (B-4, B-7) and lines that never show (T-b): done** on 22 December 2026, after Mustafa's answer on the sample cards ("look for solutions and fix the text problems"). The rounds and the counts are in [log.md](log.md); how such a line is written now is in section 18 of the rule sheet, "Settled when the pattern lines were reworded".
 
-**What wording alone could not solve.** Each needs a rule, a variant's own line or a change of the data:
+**What wording alone could not solve: done** on 25 December 2026 (step 4), but for the last line. How each one is solved:
 
-- command-companion, helper-machine: the enemy is told to kill a companion that enemy weapons do not aim at.
-- ace-driver: its card gets the takeover advice of the pattern.
-- deploy-into-structure: "hit the site before it finishes" is printed also where nothing is built first.
-- overload-past-cap together with the hack-machine variant of mind-control: a machine without a crew can be taken after all. The two need a rule.
-- reveal-area, global-class-ping: takes the pattern's general "strong against" reasons. It needs its own.
-- block-abilities, break-passives, and heal-from-debuff, home-field and own-fire: their shared matchup reasons are true only with "can". Reasons of their own would say more.
-- dampen-missile-fire, moving-field: can be rolled as a deployed ability, although the field moves with the unit.
-- "Two to four seats" passes on a card without passenger seats. No line uses it now.
-- An idea for this round: player-translation lines per variant, as the matchup reasons have them in `overrides`. That changes the schema, so it needs Mustafa's approval.
+| What was wrong | How it is solved |
+|---|---|
+| command-companion, helper-machine: the enemy is told to kill a companion that enemy weapons do not aim at. | Its text now says that weapons that aim by themselves pass it over. A player can still shoot it, so the advice holds. It has its own weakness and matchup reasons. |
+| ace-driver: its card gets the takeover advice of the pattern. | The advice was right and the text left something out: it takes the vehicle first, and then drives it better. The text says so now. |
+| deploy-into-structure: "hit the site before it finishes" is printed also where nothing is built first. | The line speaks about a building that is still going up, which holds for both. The twist has its own weakness and "countered by" reasons. |
+| overload-past-cap together with the hack-machine variant of mind-control: a machine without a crew can be taken after all. | hack-machine excludes the overload, so no card has both. So does lasting-link, which holds one victim at a time and can never overload. hack-machine also has its own strength. |
+| reveal-area, global-class-ping: takes the pattern's general "strong against" reasons. | Its own reasons: it finds one kind of enemy, anywhere on the map. |
+| block-abilities, break-passives: shared matchup reasons that are true only with "can". | break-passives has its own reasons, about auras, self-repair and stealth. The shared ones now speak about abilities on a key, and are true for the rest without "can". |
+| heal-from-debuff, home-field and own-fire: the same. | Each has its own reasons. So have three other twists that the shared reasons did not fit: thrive-on-poison, absorb-shots and borrowed-time. |
+| dampen-missile-fire, moving-field: can be rolled as a deployed ability, although the field moves with the unit. | It is passive only. |
+| "Two to four seats" passes on a card without passenger seats. No line uses it now. | "seats" is a unit word: such a line needs room for passengers. |
+
+A second reader, from the other model family, judged the 42 new lines: 17 to sharpen, and 8 older lines on the same cards that were wrong for the twist too. All are reworded, but for one that is taken out: being thrown out of its own hazard does not stop own-fire, because its example heals on outside the fire.
+
+- **Still open:** player-translation lines per variant, as the matchup reasons have them in `overrides`. That changes the schema, so it needs Mustafa's approval.
 
 **Questions of rule, not faults.**
 

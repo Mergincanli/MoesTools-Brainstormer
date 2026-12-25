@@ -21,7 +21,7 @@
   "counterplay": [
     "Stop feeding it: keep your slowing or charging weapons and fields off it and switch to plain damage it can't use; cannon hits strike the Tempest Sphere at full strength.",
     "Push it past the limit: stack the status fast enough to reach the overload stage, which hurts the Sphere faster than its plating repairs it; in Tempest Rising some shots also destroy any vehicle caught in Overflow outright.",
-    "Don't feed it: when you see it healing, change how you attack or hold your fire until the healing stops.",
+    "When you see it heal, take away what feeds it: stop that attack, or fight it somewhere else.",
     "Finish it in one sudden burst while it isn't healing, so its healing has no time to save it (Abaddon's Borrowed Time).",
     "Use the attacks it can't take in: PSI Magnet drinks mainly energy shots, so physical projectiles and close attacks get through."
   ],
@@ -176,13 +176,13 @@
       "Against a team that relies on that status you are a counter-pick; against plain damage you are just a unit with no extra protection."
     ],
     "as_target": [
-      "If what should hurt it heals it instead, sparks and a heal number show it, so stop feeding it.",
+      "If what should hurt it heals it instead, sparks and a heal number show it, so take away what feeds it.",
       "Or pile on together: several sources stacking the status at once push it into the overload stage, where it loses more than it mends.",
       "Lure it out of its field before you fight it, and keep your own hazards away from it."
     ],
     "teammates": [
       "Let it take the harm that feeds it, and cover it against the attacks that don't.",
-      "Push with it while it is healing, before the enemy changes how they attack.",
+      "Push with it while it is healing, before the enemy finds a way to stop it.",
       "A friendly field-layer and this unit make a pair, if friendly fields are allowed to heal it (see open questions)."
     ],
     "controls": [
@@ -252,6 +252,12 @@
             "ref": "weapon-trait:damage-over-time",
             "why": "Weapons that poison or burn it over time heal it for as long as the effect lasts."
           }
+        ],
+        "countered_by": [
+          {
+            "ref": "weapon:cannon",
+            "why": "It takes a cannon shell at full strength, because the shell leaves no lingering damage to heal from."
+          }
         ]
       }
     },
@@ -267,17 +273,59 @@
             "ref": "pattern:heal-from-debuff",
             "why": "Away from a hazard field it gets no healing at all, so enemies choose to fight it elsewhere."
           }
+        ],
+        "counters": [
+          {
+            "ref": "pattern:leave-hazard-zone",
+            "why": "Hazard fields laid to keep units out become places where it heals (as Tiberium does for mutants)."
+          },
+          {
+            "ref": "role:area-denial",
+            "why": "A unit that guards ground with a hazard field gives it a place to heal."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "range:>=long",
+            "why": "Long-range units don't have to step into the field to shoot at it."
+          },
+          {
+            "ref": "weapon-trait:knockback",
+            "why": "A hit that throws it out of the field stops its healing."
+          },
+          {
+            "ref": "pattern:pull-target",
+            "why": "A pull drags it out of the field, and its healing stops."
+          }
         ]
       }
     },
     {
       "id": "own-fire",
       "name": "Healed by its own fire",
-      "summary": "Its own hazard, such as a fire wall or a firebomb, burns enemies but heals it, so dropping one at its feet is a heal and a barrier at once.",
+      "summary": "Its own hazard, such as a fire wall or a firebomb, heals it while it works on enemies, so dropping one at its feet is a heal and a barrier at once.",
       "min_spice": 2,
       "seen_in": "Valorant Phoenix (Heating Up)",
       "overrides": {
-        "implies": ["pattern:leave-hazard-zone"]
+        "implies": ["pattern:leave-hazard-zone"],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:heal-from-debuff",
+            "why": "Without its own hazard on the ground it heals nothing, and every other kind of harm hits it normally."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "range:<=short",
+            "why": "A unit that has to come close ends up in its hazard, which works against that unit and heals this one."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "range:>=long",
+            "why": "Long-range units shoot it from outside its hazard, which cannot touch them there."
+          }
+        ]
       }
     },
     {
@@ -298,6 +346,12 @@
           {
             "ref": "damage:energy",
             "why": "Energy shots fired into its field heal it instead of hurting it."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "weapon:cannon",
+            "why": "Its field drinks one kind of shot only, and a cannon shell goes through it at full strength."
           }
         ]
       }
@@ -327,6 +381,12 @@
           {
             "ref": "weapon-trait:charge-up",
             "why": "One big charged shot can take it from healthy to dead before the automatic start fires."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "weapon:machine-gun",
+            "why": "A stream of small hits heals it with every one of them while its window is open."
           }
         ]
       }
@@ -358,7 +418,7 @@
       },
       {
         "ref": "pattern:leave-hazard-zone",
-        "why": "Hazard fields meant to hurt or slow it can become places where it heals (as Tiberium does for mutants)."
+        "why": "A hazard field that slows or weakens other units repairs this one instead."
       }
     ],
     "countered_by": [

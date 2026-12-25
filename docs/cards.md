@@ -10,7 +10,7 @@ and so will the units.
 Roll your own: `npm run roll -- --seed <any text>`. Add `--flavour soviet`, `--tier t2`, `--class walker`, `--role scout`, `--spice 4` or `--parts 8` to steer it,
 and `--count 5` for five at once.
 
-Rolled on data version `3b0f11c618169138f7f4dc9306bf43fefeb3ee85d6eb2a7839a42e0233181193` with generator version 0.3.0.
+Rolled on data version `0493e86f041d623038743dfcf0f83eb68fe982b7c2a21d6bd067f7a4dd1b341a` with generator version 0.3.0.
 
 Spice runs from 1 (grounded: common parts that fit the flavour) to 5 (wild: rare mixes).
 
@@ -82,7 +82,7 @@ Spotter: The scanner finds targets for snipers, artillery and called strikes bey
 
 - As the player: Scan when your team needs eyes: before a push, when a flank has gone quiet, or when a hidden enemy is about.
 - Facing it: A visible pulse or sweeping ring and a sound tell you that you have been revealed; you have a few seconds before the enemy team reacts. Break the line of fire and the frost stops building.
-- For teammates: The scan is the team's answer to cloak, burrow, stealth and shroud fields.
+- For teammates: The scan is the team's answer to enemies that hide, so act on it while it shows them.
 - What others see: A team-coloured pulse or sweep shows the scan going out, visible to both teams.
 - Controls: Driver / pilot: LMB Cryo, Q Bellows Aid · Gunner: LMB Cannon
 
@@ -316,9 +316,9 @@ Protector: Time pushes around the buffer: group up where its boost reaches and m
 
 - Bombard an area (ability): A bombardment gives warning, so it can get its protection up or get clear before the strike lands.
 - Infantry (class): Soldiers suffer most under its fire: they must reach cover or struggle to fight back.
-- Mobility (ability type): A unit that leans on an ability to get away can be left without it and stuck in the fight.
-- Defence (ability type): A unit that leans on an ability to stay alive can be left without it for a while.
-- Support (role): For a while, healers and casters can lose the abilities that keep their team going.
+- Mobility (ability type): A unit that gets away with an ability on a key finds that key locked and is stuck in the fight.
+- Defence (ability type): A unit that stays alive with an ability on a key can't use it for a while.
+- Support (role): For a while, healers and casters can't use the keys that keep their team going.
 
 #### Countered by
 
@@ -998,9 +998,9 @@ Bait and trap: The cloaked player watches and pings what is coming, or waits in 
 
 - Deploy a turret (ability): Automatic turrets and bots cannot fire at what they cannot see, so they ignore it while it stays hidden.
 - Artillery / siege (role): Slow artillery and siege units are easy prey for a unit that strikes from hiding.
-- Mobility (ability type): A unit that leans on an ability to get away can be left without it and stuck in the fight.
-- Defence (ability type): A unit that leans on an ability to stay alive can be left without it for a while.
-- Support (role): For a while, healers and casters can lose the abilities that keep their team going.
+- Buffer / aura (role): A unit with a passive aura stops helping its team for a while.
+- Self-repair (armour model): A unit that repairs itself stops mending for a while, so its damage stays.
+- Stealth (sensor): Stealth that works by itself switches off, and the unit stands in the open.
 
 #### Countered by
 
@@ -1014,13 +1014,13 @@ Bait and trap: The cloaked player watches and pings what is coming, or waits in 
 
 - Cloak (ability): While hidden it cannot be seen or targeted, so it can pick its moment to start a fight. Paid for by: Cloak (ability).
 - Logistics (role): Earns money for the whole team, with no field to work, nothing to carry and no drop-off. Paid for by: Generate income in place (ability).
-- Block abilities (ability): Shuts off enemy abilities for a time so the team can finish the target. Paid for by: Block abilities (ability).
+- Block abilities (ability): Switches off what enemies do without a key, such as auras, self-repair and stealth, so the team can finish the target. Paid for by: Block abilities (ability).
 
 #### Weaknesses
 
 - Cloak (ability): Detectors, scans and enemies close by give it away, and area fire hits it even while unseen.
 - Generate income in place (ability): The income stops if its source is destroyed, so the enemy has good reason to hunt it.
-- Block abilities (ability): Leaves enemy weapons alone, so a target with a strong gun still fights back, and units with few abilities lose little.
+- Block abilities (ability): Leaves enemy weapons and ability keys alone, so a unit without passive abilities loses nothing.
 
 #### Balance hints
 

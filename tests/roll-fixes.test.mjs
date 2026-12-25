@@ -65,8 +65,8 @@ describe('T-c: a line goes on a card only when it fits the card', () => {
     assert.match(user('dash', 'Press the key', { input: 'Shift' }), /^Press Shift to surge/)
     assert.equal(userLineFor(ix, 'You duck behind cover and press the key.', { parts: vehicle, band: 'high', kind: 'triggered', input: undefined }), undefined, '"the key"')
     assert.equal(userLineFor(ix, 'Hold Space to charge.', { parts: vehicle, band: 'high', kind: 'active', input: 'Shift' }), 'Hold Shift to charge.', 'a key by its letter')
-    assert.equal(user('dampen-missile-fire', 'Stop beside', { kind: 'deploy' }), undefined, '"no key" on a key')
-    assert.ok(user('dampen-missile-fire', 'Stop beside', { kind: 'passive', input: undefined }))
+    assert.equal(user('dampen-missile-fire', 'Go where', { kind: 'deploy' }), undefined, '"no key" on a key')
+    assert.ok(user('dampen-missile-fire', 'Go where', { kind: 'passive', input: undefined }))
     assert.match(user('carry-passengers', 'Teammates load', { kind: 'passive', input: undefined }), /with E/, 'a key every unit has')
   })
 
@@ -79,6 +79,10 @@ describe('T-c: a line goes on a card only when it fits the card', () => {
     assert.ok(fits('You buy a unit that is better than its tier, such as a cheap hover tank.', vehicle), 'the words after "such as" are examples')
     assert.ok(fits('You buy a T2 or T3 unit.', vehicle), 'T2 or T3 on a T2 card')
     assert.ok(!fits('You buy a T2 or T3 unit.', { ...vehicle, tier: 't1' }))
+    // Seats for riders, not the seats the unit is driven and fired from.
+    const crew = { model: 'driver-gunner' }, seats = 'You buy a carrier with two to four seats.'
+    assert.ok(!fits(seats, { ...vehicle, crew }), 'no seats for passengers')
+    assert.ok(fits(seats, { ...vehicle, crew: { ...crew, passengers: { seats: 3, kind: 'passenger-cargo' } } }))
   })
 
   it('the three sample cards Mustafa asked about read right', () => {

@@ -453,7 +453,7 @@ const escapeKeys = ['latch', ...HC.weapon_families.families]
 if (!eqSet(Object.keys(X.escapes), escapeKeys)) err(`texts escapes: ${diff(Object.keys(X.escapes), escapeKeys)}`)
 // the unit words (T-c): every link exists, and every word is in some line that says what unit you buy. The words that
 // rule T-c itself names stay when no line uses them: they are there for the lines of the patterns to come.
-const UNIT_WORDS_OF_T_C = ['cheap', 'fast', 'quick', 'slow', 'fragile', 'light', 'tough', 'T1', 'T3', 'T2 or T3', 'soldier', 'infantry']
+const UNIT_WORDS_OF_T_C = ['cheap', 'fast', 'quick', 'slow', 'fragile', 'light', 'tough', 'T1', 'T3', 'T2 or T3', 'soldier', 'infantry', 'seats']
 const buys = Object.values(P).flatMap(p => p.player_translation?.as_user || []).flatMap(l => l.match(/[^.!?]+/g) || []).filter(s => /\byou buy an?\b/i.test(s)).join('\n')
 for (const [w, links] of Object.entries(X.unit_words)) {
   for (const ref of links) checkRef(`texts unit_words.${w}`, ref)

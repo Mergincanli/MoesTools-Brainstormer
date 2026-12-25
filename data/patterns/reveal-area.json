@@ -174,7 +174,7 @@
     ],
     "teammates": [
       "The scanner finds targets for snipers, artillery and called strikes beyond their own sight.",
-      "The scan is the team's answer to cloak, burrow, stealth and shroud fields.",
+      "The scan is the team's answer to enemies that hide, so act on it while it shows them.",
       "On the other side, cloaked and stealthy players must work together to waste the scan or kill the sensor."
     ],
     "controls": [
@@ -278,7 +278,37 @@
       "min_spice": 4,
       "seen_in": "Red Alert 1 Spy's Sonar Pulse (every enemy submarine on the map)",
       "overrides": {
-        "min_tier": "t3"
+        "min_tier": "t3",
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:reveal-area",
+            "why": "It finds one kind of enemy only and deals no damage, so it is wasted unless the team acts on it."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "sensor:stealth",
+            "why": "When it looks for stealthy units, every one of them shows up, wherever it is on the map."
+          },
+          {
+            "ref": "pattern:cloak",
+            "why": "When it looks for cloaked units, every one of them shows up, wherever it is on the map."
+          },
+          {
+            "ref": "pattern:burrow",
+            "why": "When it looks for burrowed or submerged units, every one of them shows up, wherever it is on the map."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "speed:>=fast",
+            "why": "The ping shows an enemy for a moment only, so a fast unit is gone before the team gets there."
+          },
+          {
+            "ref": "armour-class:>=heavy",
+            "why": "A head-on armoured push does not rely on hiding, so the ping has little to uncover."
+          }
+        ]
       }
     }
   ],
