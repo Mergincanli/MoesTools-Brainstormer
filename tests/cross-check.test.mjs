@@ -20,6 +20,13 @@ test('the input lists are the ones the rule sheet counts (6 classes, 3 tiers, 3 
   assert.deepEqual([lists.classes.length, lists.tiers.length, lists.flavours.length, lists.roles.length], [6, 3, 3, 16])
 })
 
+test('about half of the requests have the switch on (A13)', () => {
+  for (const requests of [requestsT3(lists, 200), requestsT4(lists, 1)]) {
+    const all = [...requests], on = all.filter(q => q.switches.includes('leader')).length
+    assert.ok(on > all.length * 0.35 && on < all.length * 0.65, `${on} of ${all.length}`)
+  }
+})
+
 test('T3, a slice: 300 random rolls, every card passes the separate checker and the validator', () => {
   const res = crossCheck(requestsT3(lists, 300))
   assert.equal(res.rolls, 300)

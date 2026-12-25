@@ -2,12 +2,12 @@
 //
 // In the data's order: the matchups (matchups.ts), the balance hints (balance.ts) and the text (text.ts). A block flag
 // never reaches a card: the attempt is rolled again (G7); the warn flags are written on it. The card's id is a hash of
-// the reproduction key (seed, inputs, locks, spice, data version, generator version), so the same roll always has the
-// same id. The module has no clock: created_at is the caller's, when it passes one.
+// the reproduction key (seed, inputs, locks, spice, the switches that are on, data version, generator version), so the
+// same roll always has the same id. The module has no clock: created_at is the caller's, when it passes one.
 import { balanceOf, warnFlags } from './balance.ts'
 import { term, type Index } from './data.ts'
 import { cyrb128 } from './dice.ts'
-import { LOCKABLE } from './draft.ts'
+import { LOCKABLE, switchesOf } from './draft.ts'
 import { abilitiesOf, budgetProblem } from './keys.ts'
 import { matchLink, parseLink } from './links.ts'
 import { matchupsOf } from './matchups.ts'
@@ -17,7 +17,7 @@ import type { Build } from './workshop.ts'
 import type { AbilityDraft, ConditionalDraft, Draft, DraftParts, Inputs, LockValues, ModeDraft, RollRequest, TraceEntry, WeaponDraft } from './types.ts'
 
 /** The generator's version (generator.version on every card): one constant, raised when the code changes a card. */
-export const GENERATOR_VERSION = '0.2.0'
+export const GENERATOR_VERSION = '0.3.0'
 /** The card schema's version the cards follow (schemas/concept-card.schema.json). */
 export const CARD_SCHEMA_VERSION = '1.0.0'
 
@@ -34,6 +34,8 @@ export interface Card {
   spice: number
   inputs: Inputs
   locks: string[]
+  /** The switches that were on (A13); left out when none was. */
+  switches?: string[]
   parts: Record<string, unknown>
   matchups: { strengths: Array<Relation & { paired_with: number }>; weaknesses: Relation[]; countered_by: Relation[]; counters: Relation[]; counterplay: string[] }
   text: CardText
@@ -53,7 +55,8 @@ export function canonical(x: unknown): unknown {
 
 /** The card's id: a hash of its reproduction key (the card schema's id field). */
 export function cardId(request: RollRequest, inputs: Inputs, dataVersion: string): string {
-  const key = JSON.stringify(canonical({ seed: request.seed, inputs, locks: request.locks ?? {}, spice: request.spice, data: dataVersion, generator: GENERATOR_VERSION }))
+  const switches = switchesOf(request)
+  const key = JSON.stringify(canonical({ seed: request.seed, inputs, locks: request.locks ?? {}, spice: request.spice, switches: switches.length ? switches : undefined, data: dataVersion, generator: GENERATOR_VERSION }))
   return `card-${cyrb128(key).map(n => n.toString(16).padStart(8, '0')).join('')}`
 }
 
@@ -138,6 +141,7 @@ export function finishCard(ix: Index, d: Draft, request: RollRequest): { card: C
     spice: request.spice,
     inputs: { ...d.inputs },
     locks: LOCKABLE.filter(n => (request.locks as Partial<LockValues> | undefined)?.[n] !== undefined),
+    ...(switchesOf(request).length ? { switches: switchesOf(request) } : {}),
     parts: cardParts(p),
     matchups: {
       strengths: t.whys.strengths.map(s => ({ ...rel(s), paired_with: s.paired_with })),

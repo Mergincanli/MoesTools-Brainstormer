@@ -59,6 +59,18 @@ describe('npm run roll', () => {
     assert.match(r.err, /bow-gun does not suit the unit/)
   })
 
+  it('--leader turns the switch on (A13); without it a lock on such a pattern is refused', () => {
+    const lock = ['--lock', 'signature={"pattern":"lose-match-on-death","variant":"war-leader","kind":"triggered","cooldown":null}']
+    const off = run(['--seed', 'leader', ...lock], data)
+    assert.equal(off.code, 2)
+    assert.match(off.err, /needs the switch 'leader', which is off/)
+    const on = run(['--seed', 'leader', '--leader', ...lock], data)
+    assert.equal(on.code, 0, on.err)
+    assert.match(on.out, /switch on: leader/)
+    const [card] = on.cards
+    assert.deepEqual(card, unit({ seed: card.seed, spice: 2, inputs: {}, locks: { signature: { pattern: 'lose-match-on-death', variant: 'war-leader', kind: 'triggered', cooldown: null } }, switches: ['leader'] }))
+  })
+
   it('--out writes the output to a file and says how many cards, without the path', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'unit-forge-roll-'))
     try {

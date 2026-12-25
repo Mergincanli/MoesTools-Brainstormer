@@ -2,15 +2,15 @@
   "$schema": "../../schemas/vocabulary.schema.json",
   "id": "weapon-families",
   "label": "Weapon families",
-  "description": "What the weapon is, judged by how it behaves in the source, not by its name. Each family has defaults (damage, mount, delivery, range) and lists what it may be combined with. Air: every family lists the target types it can reach. High air is reached only by the anti-air families (flak, guided missiles, autocannons), by adaptive, which takes whatever weapon it gains, and by any weapon with the anti-air trait whose family reaches low air. Most direct-fire families reach low air; lobbed, dropped, melee and short-range area families stay on the ground, except that explosives can reach a low flier by ramming it or clinging to it. Whatever the family, a lobbed, dropped or placed shot never hits a flier. Ships (research only) are on every family's list except flak's.",
+  "description": "What the weapon is, judged by how it behaves in the source, not by its name. When the sources do not describe the shot, their plain word for what is fired decides, official text first (shell, missile, plasma, energy); without one, a single heavy shot is a cannon and a rotary gun a machine gun. A weapon of the same name on the same side may settle a tie. Say so in uncertain. Each family has defaults (damage, mount, delivery, range) and lists what it may be combined with. Air: every family lists the target types it can reach. High air is reached only by the anti-air families (flak, guided missiles, autocannons), by adaptive, which takes whatever weapon it gains, and by any weapon with the anti-air trait whose family reaches low air (in a commanded game, a researched weapon of such a family needs no trait). Most direct-fire families reach low air; lobbed, dropped, melee and short-range area families stay on the ground, except that explosives can reach a low flier by ramming it or clinging to it. Whatever the family, a lobbed, dropped or placed shot never hits a flier. Ships (research only) are on every family's list except flak's.",
   "group": "core",
   "status": "approved",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "terms": [
     {
       "id": "small-arms",
       "label": "Small arms",
-      "description": "Hand-held weapons that fire single shots or short bursts: rifles, carbines, pistols, SMGs and automatic rifles, and also bows, crossbows and thrown blades.",
+      "description": "Light weapons that fire single shots or short bursts: rifles, carbines, pistols, SMGs and automatic rifles, bows, crossbows and thrown blades, and also a creature's own spines, spores or spit.",
       "rarity": "common",
       "classes": ["infantry", "vehicle", "walker", "hover", "aircraft", "drone"],
       "class_rarity": {
@@ -302,7 +302,7 @@
     {
       "id": "sonic",
       "label": "Sonic",
-      "description": "Sound or pressure waves that push targets and pass through them.",
+      "description": "Sound or pressure waves that push targets and pass through them, and shock waves through the ground.",
       "rarity": "rare",
       "classes": ["infantry", "vehicle", "walker", "hover", "aircraft", "drone"],
       "class_rarity": {
@@ -342,7 +342,7 @@
     {
       "id": "chemical",
       "label": "Chemical / radiation",
-      "description": "Toxic gas, acid or radiation that lingers as a hazard zone.",
+      "description": "Toxic gas, acid or radiation that lingers as a hazard zone, or that harms the living far more than machines.",
       "rarity": "rare",
       "classes": ["infantry", "vehicle", "walker", "hover", "aircraft", "drone"],
       "class_rarity": {
@@ -376,7 +376,7 @@
       "default_range": "short",
       "allowed": {
         "damage-types": ["explosive", "emp", "fire", "armour-piercing"],
-        "weapon-delivery": ["place", "lobbed", "attach", "ram"],
+        "weapon-delivery": ["place", "lobbed", "projectile", "attach", "ram"],
         "target-types": ["infantry", "ground-vehicle", "low-air", "structure", "naval"]
       }
     },
@@ -479,13 +479,13 @@
       "description": "A cloud or swarm of nano-machines that eats armour or repairs allies.",
       "rarity": "rare",
       "classes": ["infantry", "vehicle", "walker", "hover", "aircraft", "drone"],
-      "default_damage": "toxic",
+      "default_damage": "armour-piercing",
       "default_aim": "free-aim",
       "default_delivery": "projectile",
       "default_range": "short",
       "allowed": {
-        "damage-types": ["toxic", "repair"],
-        "weapon-delivery": ["projectile", "lobbed", "drop"],
+        "damage-types": ["armour-piercing", "toxic", "repair"],
+        "weapon-delivery": ["projectile", "beam", "lobbed", "drop"],
         "target-types": ["infantry", "ground-vehicle", "structure", "naval"]
       }
     },
@@ -512,7 +512,7 @@
     {
       "id": "drone-launcher",
       "label": "Drone launcher",
-      "description": "Launches small drones or munitions that act on their own.",
+      "description": "Launches small drones or munitions that act on their own, whatever those fire.",
       "rarity": "rare",
       "classes": ["infantry", "vehicle", "walker", "hover", "aircraft", "drone"],
       "default_damage": "explosive",
@@ -569,11 +569,15 @@
   "tie_breaks": [
     {
       "terms": ["small-arms", "machine-gun"],
-      "rule": "Judge by how it fires, not where it sits. Pistols, rifles, carbines and SMGs are always small arms. An automatic rifle or light machine gun is small arms when the sources say it must reload every few bursts (such as the BAR), and a machine gun when it fires long, sustained bursts from a belt, drum or large box. If the sources say neither, a light machine gun is a machine gun. Any belt-fed gun, and any rotary gun firing bullets, is a machine gun, whether a soldier carries it or it sits on a mount. A mounted weapon that the sources say copies a soldier's own gun keeps that soldier's family."
+      "rule": "Judge by how it fires, not where it sits. Pistols, rifles, carbines and SMGs are never machine guns; the small arms or sniper tie-break may still make one a sniper. An automatic rifle or light machine gun is small arms when the sources say it must reload every few bursts (such as the BAR), and a machine gun when it fires long, sustained bursts from a belt, drum or large box. If the sources say neither, a light machine gun is a machine gun. Any belt-fed gun, and any rotary gun firing bullets, is a machine gun, whether a soldier carries it or it sits on a mount. A mounted weapon that the sources say copies a soldier's own gun keeps that soldier's family."
     },
     {
       "terms": ["small-arms", "sniper"],
-      "rule": "Sniper when the sources call it a sniper weapon, give it the game's sniper damage category, or describe slow, precise shots that reach further than ordinary rifles. Killing a soldier in one hit is not enough by itself: commandos' pistols often do. Otherwise a gun, bow, crossbow or thrown blade is small arms."
+      "rule": "Sniper when the sources call it a sniper weapon, give it the game's sniper damage category, or describe slow, precise shots that reach further than ordinary rifles. The words must be about the attack being coded, not another mode or button of the same gun. Killing a soldier in one hit is not enough by itself: commandos' pistols often do. Otherwise a gun, bow, crossbow or thrown blade is small arms."
+    },
+    {
+      "terms": ["small-arms", "chemical"],
+      "rule": "Acid or venom that a creature spits at one target is small arms, unless it leaves a lasting hazard or hardly harms machines; then it is chemical."
     },
     {
       "terms": ["machine-gun", "autocannon", "cannon"],
@@ -600,8 +604,16 @@
       "rule": "A gun that fires one heavy shot, then pauses or reloads, is plasma when the game's own description of the weapon says its shots are plasma or energy bolts or charges, and cannon when they are shells. Its damage category and its cannon-like rhythm do not decide it; say how it fires in the summary. A registry note that sends some damage categories to a bullet family still wins (PlanetSide 2's bullet types)."
     },
     {
+      "terms": ["psionic", "plasma", "laser"],
+      "rule": "Psionic only for power over minds, or telekinesis that grips, lifts or crushes. A blast the sources call psionic that simply wounds bodies, machines and buildings goes by how it travels: a bolt is plasma, a beam is laser."
+    },
+    {
       "terms": ["explosives", "bombs"],
       "rule": "Charges that are placed or thrown are explosives; ordnance dropped from a flier is bombs."
+    },
+    {
+      "terms": ["cannon", "explosives"],
+      "rule": "Grenades that burst into fragments are explosives, with projectile delivery when they are thrown or fired straight at the target. A launcher that fires one heavy round at a time to break armour is a cannon, even when the sources call the rounds grenades."
     },
     {
       "terms": ["emp", "magnetic", "tesla"],

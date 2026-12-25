@@ -23,8 +23,8 @@
 //    with every weapon's parts. Requires links are always matched against the whole unit or card. A weapon that
 //    works only in a mode is read in that mode: its terms' classes and requires see the class, mobility and target
 //    kind the mode gives, where it gives them, instead of the base form's. Two exemptions,
-//    stated in the word lists' prose: a weapon with the 'anti-air' trait may reach high air when its family reaches low
-//    air (its delivery still binds it: lobbed, dropped, placed and melee shots never hit high fliers), and an 'adaptive' weapon has no fixed
+//    stated in the word lists' prose: a weapon with the 'anti-air' trait, or any weapon of a unit from a commanded game,
+//    may reach high air when its family reaches low air (its delivery still binds it: lobbed, dropped, placed and melee shots never hit high fliers), and an 'adaptive' weapon has no fixed
 //    family, so no list of allowed weapon families binds it.
 //    On example concept cards every break is an error. On researched units every break is printed as ATYPICAL and
 //    must be recorded in the unit's 'atypical' list under its exact rule string (below); every 'atypical' entry
@@ -379,6 +379,7 @@ export function validate(root = REPO_ROOT) {
     const weapons = u.armament || []
     const abil = u.abilities || []
     return {
+      commanded: gameById[u.game]?.control === 'commanded',
       class: u.class, tier: u.tier.band, cost: u.cost_band.band, nature: u.nature, availability: u.availability,
       roles: [u.roles.primary, ...(u.roles.secondary || [])],
       mobility: u.mobility.base, handling: u.mobility.handling, traits: u.mobility.traits || [], speed: u.mobility.speed,
@@ -454,10 +455,10 @@ export function validate(root = REPO_ROOT) {
   }
 
   // Exemptions that the word lists state in prose (see the header).
-  function exempt(vid, k, x, w) {
+  function exempt(vid, k, x, w, P) {
     if (vid === 'weapon-families' && k === 'target-types' && x === 'high-air') {
-      // Only a family that already reaches low air can be lifted to high air by the trait.
-      return (w?.traits || []).includes('anti-air') && (terms[vid][w.family]?.allowed?.['target-types'] || ['low-air']).includes('low-air')
+      // Only a family that already reaches low air can be lifted to high air, by the trait or by a commanded game.
+      return (P.commanded || (w?.traits || []).includes('anti-air')) && (terms[vid][w.family]?.allowed?.['target-types'] || ['low-air']).includes('low-air')
     }
     if (k === 'weapon-families' && x === 'adaptive') return true
     return false
@@ -486,7 +487,7 @@ export function validate(root = REPO_ROOT) {
       if (t.classes && !t.classes.includes(Q.class)) add(`classes ${Q.class}`, `is not for class '${Q.class}'`)
       if (t.min_tier && tierRank < rank('tiers', t.min_tier)) add(`min_tier ${t.min_tier}`, `needs tier ${t.min_tier} or higher`)
       for (const [k, list] of Object.entries(t.allowed || {})) {
-        for (const x of has(k)) if (!list.includes(x) && !exempt(vid, k, x, w)) add(`allowed.${k} ${x}`, `doesn't combine with ${k} '${x}'`)
+        for (const x of has(k)) if (!list.includes(x) && !exempt(vid, k, x, w, Q)) add(`allowed.${k} ${x}`, `doesn't combine with ${k} '${x}'`)
       }
       for (const [k, list] of Object.entries(t.excluded || {})) {
         for (const x of has(k)) if (list.includes(x)) add(`excluded.${k} ${x}`, `excludes ${k} '${x}'`)

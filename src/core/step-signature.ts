@@ -11,7 +11,7 @@ import { drawAbility, gateToolExtra, kindsThatFit, neededItems, placeNeededExtra
 import { blockOf, usablePattern, type Index } from './data.ts'
 import { budgetOf } from './keys.ts'
 import { lockProblem } from './locks.ts'
-import { needsOfBlock, newMemo } from './needs.ts'
+import { needsOfAbility, newMemo } from './needs.ts'
 import { fail, ok } from './parts.ts'
 import { blockFor, cooldownWeights, hardControlOf, roleNeedsTool, servesRole } from './patterns.ts'
 import { reachOf, reachWithAbilities, variantProblem, type Reach } from './reach.ts'
@@ -37,7 +37,7 @@ export function reachesFor(ix: Index, d: Draft): Reaches {
 /** Why a locked signature does not fit the card (the hard rules apply, rarity does not: I1, G5). */
 function lockedProblem(ix: Index, d: Draft, rs: Reaches, sig: AbilityDraft): string | undefined {
   const p = sig.pattern !== undefined ? ix.patternById.get(sig.pattern) : undefined
-  if (!p || !usablePattern(p)) return `pattern ${sig.pattern} cannot be on a card`
+  if (!p || !usablePattern(ix, p)) return `pattern ${sig.pattern} cannot be on a card`
   if (p.generator?.slot === 'extra') return `${p.id} can only be an extra ability (A1)`
   if (!sig.variant) return 'a rolled card always has a variant (A2)'
   if (!p.variants.some(v => v.id === sig.variant)) return `${p.id} has no variant ${sig.variant}`
@@ -108,13 +108,13 @@ export function stepSignature(ix: Index, d: Draft): StepResult {
     const why = lockedProblem(ix, d, rs, sig)
     if (why) return fail(`the locked signature ${sig.pattern} does not fit: ${why}`)
     d.trace.push({ field: 'signature', value: { ...sig }, how: 'locked', rule: 'I1', candidates: 0 })
-    d.needs.push(...needsOfBlock(blockOf(ix.patternById.get(sig.pattern as string) as never, sig.variant ?? null), `pattern:${sig.pattern}`, true))
+    d.needs.push(...needsOfAbility(ix, sig, true))
   } else {
     const { choices, forced: forcedOk, more } = signatureChoices(ix, d, rs)
     const got = drawAbility(ix, d, d.parts, 'signature', 'signature', choices, forcedOk, rs, { how: 'rolled', rule: 'A1' }, more)
     if (typeof got === 'string') return fail(got)
     d.parts = placed(d.parts, got.ability, 'signature')
-    d.needs.push(...needsOfBlock(got.block, `pattern:${got.ability.pattern}`, got.mode === 'forced'))
+    d.needs.push(...needsOfAbility(ix, got.ability, got.mode === 'forced'))
     d.trace.push(...got.trace)
   }
   const why = placeNeededExtras(ix, d, reachesFor(ix, d))

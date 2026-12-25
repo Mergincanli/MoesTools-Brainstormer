@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.1.0",
+  "vocab_version": "1.2.0",
   "game": "hw2",
   "units": [
     {
@@ -61,7 +61,7 @@
           "delivery": "hitscan",
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
-          "traits": ["anti-air"],
+          "traits": [],
           "summary": "A pair of pistols fired at once, the stock weapon he is bought with. The gameplay page grades this loadout high against soldiers, but middling when the target flies, drives or is a building."
         },
         {
@@ -701,7 +701,7 @@
           "delivery": "projectile",
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
-          "traits": ["anti-air"],
+          "traits": [],
           "summary": "A self-loading grenade launcher on the rear mount that sends out fragmentation grenades one after another. In multiplayer it has been standard kit since late June 2017; before that it was a bought upgrade. The unit page grades the Jackrabbit middling against infantry and vehicles and poor against aircraft and buildings. Later patches raised its damage against rushing infantry and other scouts and made its shots faster so that fewer miss."
         }
       ],
@@ -926,13 +926,7 @@
           "note": "The Raid II power is on James Cutter/Gameplay, Halopedia (https://www.halopedia.org/James_Cutter/Gameplay), which is not among the cited pages."
         }
       ],
-      "atypical": [
-        {
-          "path": "armament/0/family",
-          "rule": "weapon-families:explosives allowed.weapon-delivery projectile",
-          "note": "A grenade launcher sends its grenades out like shots, with no arc, placing or ramming described; the explosives family lists only place, lobbed, attach and ram."
-        }
-      ],
+      "atypical": [],
       "fit_notes": [
         {
           "path": "abilities/1/patterns",
@@ -1568,6 +1562,10 @@
         {
           "path": "confidence",
           "note": "Medium comes only from the High or Medium tie-break: the in-game tooltip and HaloWars2.com, both cited, point to different speed bands (see mobility/speed). The rest is backed by in-game text and by pages that agree."
+        },
+        {
+          "path": "crew",
+          "note": "That the beam and the missile launchers are separate mounts that fire together rests on a screenshot in the unit page's gallery."
         }
       ],
       "review": {
@@ -1659,8 +1657,8 @@
       "nature": "crewed-machine",
       "availability": "open",
       "roles": {
-        "primary": "assault",
-        "secondary": ["buffer", "anti-infantry"]
+        "primary": "buffer",
+        "secondary": ["anti-infantry"]
       },
       "tier": {
         "band": "t1",
@@ -1706,7 +1704,7 @@
           "delivery": "beam",
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
-          "traits": ["pierce", "anti-air"],
+          "traits": ["pierce"],
           "summary": "Two light beam guns fired as one. The beam hurts everything along its line, not just the first target. Alone, the walker is only fair against soldiers, vehicles and buildings and poor against aircraft; the codex still finds the guns deadly for such a small machine. The guns keep firing while it rides on a host. The Focused Beams upgrade, bought at tech level 2, raises damage and reach and makes it good against infantry."
         }
       ],
@@ -1883,7 +1881,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Buffer rests on the attach button, which boosts one friend for as long as both live instead of an area for a time. Anti-infantry comes from the Focused Beams upgrade, with which the unit page has it do well against soldiers (roles.secondary step 5); as bought it is only okay against them. Scout and raider are both barred by the medium speed."
+          "note": "Anti-infantry comes from the Focused Beams upgrade, with which the unit page has it do well against soldiers (roles.secondary step 5); as bought it is only okay against them. Scout and raider are both barred by the medium speed."
         },
         {
           "path": "mobility/speed",
@@ -1896,7 +1894,7 @@
         },
         {
           "path": "armament/0/traits",
-          "note": "Pierce rests on the tooltip saying that the beam does damage along its path. Anti-air follows from the unit page grading it against aircraft at all, however poorly."
+          "note": "Pierce rests on the tooltip saying that the beam does damage along its path."
         },
         {
           "path": "abilities/0/name",
@@ -1924,7 +1922,7 @@
         },
         {
           "path": "roles/primary",
-          "note": "The type line says scout mech, but the scout role asks for fast speed, long sight, a sensor trait, stealth or a marking or revealing ability, and the figures on HaloWars2.com give medium speed and medium sight. So that role is skipped (roles.primary step 1) and the walker falls to assault at step 5, although the sources present it as a scout and an escort."
+          "note": "The type line says scout mech, but the scout role asks for fast speed, long sight, a sensor trait, stealth or a marking or revealing ability, and the figures on HaloWars2.com give medium speed and medium sight. So that role is skipped (roles.primary step 1). Step 2 gives buffer although it is armed, because the sources bring it for the attach button more than for its gun; the button boosts one friend for as long as both live instead of an area for a time. If its gun is read as its job, step 5 gives assault."
         },
         {
           "path": "confidence",
@@ -1944,9 +1942,9 @@
         },
         {
           "path": "roles",
-          "used": "assault, buffer, anti-infantry",
+          "used": "buffer, anti-infantry",
           "wanted": "scout",
-          "note": "The game types it as a scout mech, but at medium speed and sight it meets nothing the scout role requires, so it falls to assault."
+          "note": "The game types it as a scout mech, but at medium speed and sight it meets nothing the scout role requires, so that role is skipped."
         }
       ]
     },
@@ -2006,7 +2004,7 @@
           "delivery": "beam",
           "range": "long",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air"],
-          "traits": ["slow", "heal-on-hit", "anti-air"],
+          "traits": ["slow", "heal-on-hit"],
           "summary": "A heavy arm cannon that holds a red beam on a target, damaging it and feeding the lost health back to the Captain. It is the only weapon it is bought with, and its damage grows with each hero upgrade. Each hit also slows the target for a moment."
         },
         {
@@ -2018,7 +2016,7 @@
           "delivery": "beam",
           "range": "long",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air"],
-          "traits": ["slow", "heal-on-hit", "splash", "anti-air"],
+          "traits": ["slow", "heal-on-hit", "splash"],
           "summary": "The overcharged beam hits harder and also strikes an area around what it is aimed at, while still draining health. The game's text says it reaches further too; HaloWars2.com gives it the same reach as the stock beam. Its slow covers the area too.",
           "condition": "The Siphon Overcharge upgrade, bought for the hero at tech 2."
         }

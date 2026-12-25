@@ -462,7 +462,7 @@ function build(ix: Index, parts: DraftParts, spice: number, mode: Mode): Reach {
       const next = new Map<string, PatternReach>()
       let count = 0
       for (const p of ix.patterns) {
-        if (!usablePattern(p) || fixedPatterns.has(p.id)) continue
+        if (!usablePattern(ix, p) || fixedPatterns.has(p.id)) continue
         const ok = p.variants.filter(v => variantProblem(ix, R, p.id, v.id) === undefined).map(v => v.id)
         if (!ok.length) continue
         const slot = p.generator?.slot
@@ -523,7 +523,7 @@ function dependents(ix: Index): Map<string, string[]> {
   if (known) return known
   const out = new Map<string, string[]>()
   for (const p of ix.patterns) {
-    if (!usablePattern(p)) continue
+    if (!usablePattern(ix, p)) continue
     for (const v of p.variants) {
       const b = blockOf(p, v.id)
       for (const l of [...b.requires.flat(), ...b.implies, ...b.adds_strengths.map(s => s.ref), ...b.adds_weaknesses.map(s => s.ref)]) {
@@ -732,7 +732,7 @@ export function holdableRoles(ix: Index, R: Reach): string[] {
  */
 export function variantProblem(ix: Index, R: Reach, patternId: string, variantId: string): string | undefined {
   const p = ix.patternById.get(patternId)
-  if (!p || !usablePattern(p)) return 'not usable on a card: not written, merged, rejected or without a generator block'
+  if (!p || !usablePattern(ix, p)) return 'not usable on a card: not written, merged, rejected, without a generator block or behind a switch that is off'
   const v = p.variants.find(x => x.id === variantId)
   if (!v) return `no variant ${variantId}`
   const b = blockOf(p, variantId)

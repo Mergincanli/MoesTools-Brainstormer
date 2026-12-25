@@ -2,10 +2,10 @@
   "$schema": "../../schemas/vocabulary.schema.json",
   "id": "mobility-traits",
   "label": "Mobility traits",
-  "description": "Extras on top of the base mobility; a card has up to two. Traits marked 'uses a key' are buttons: they count toward the tier's key budget and need their matching mechanic pattern.",
+  "description": "Extras on top of the base mobility; a card has up to two. Traits marked 'uses a key' are buttons: they count toward the tier's key budget and need their matching mechanic pattern. A source unit that leaps or teleports by itself, with no key, still takes the trait, with a passive ability that links its pattern.",
   "group": "supporting",
   "status": "approved",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "terms": [
     {
       "id": "amphibious",
@@ -38,13 +38,13 @@
       "rarity": "common",
       "uses_key": false,
       "allowed": {
-        "sizes": ["large", "huge"]
+        "sizes": ["medium", "large", "huge"]
       }
     },
     {
       "id": "leap",
       "label": "Leap",
-      "description": "Jumps over walls or gaps.",
+      "description": "Jumps over walls or gaps, or up and down cliffs.",
       "classes": ["infantry", "vehicle", "walker", "drone"],
       "class_rarity": {
         "vehicle": "rare"
@@ -59,7 +59,7 @@
     {
       "id": "boost",
       "label": "Boost",
-      "description": "A short burst of speed or a dash, on a key, usable anywhere. An order that sends the unit running back to base, like Company of Heroes retreat, is not boost, and its ability links no dash pattern. A boost with no meter, cooldown or other limit is part of the unit's speed (see Speed bands), not this trait.",
+      "description": "A short burst of speed or a dash, on a key. A burst that costs something (health, say) is still boost, and its ability links overclock-self, not dash. An order that sends the unit running back to base, like Company of Heroes retreat, is not boost, and its ability links no dash pattern. A boost with no meter, cooldown or other limit is part of the unit's speed (see Speed bands), not this trait.",
       "classes": ["infantry", "vehicle", "walker", "hover", "aircraft", "drone"],
       "rarity": "common",
       "uses_key": true,
@@ -108,7 +108,7 @@
     {
       "id": "deploy-anchor",
       "label": "Deploy / anchor",
-      "description": "Stops to enter a stronger stationary mode; must pack up to move.",
+      "description": "Stops to enter a stronger stationary mode; must pack up to move. Stronger includes a job done only while set up (earning, building) or done better there (seeing further). Merely halting to fire is not this trait and needs no note, nor is standing still to steer a drone. A set-up that runs by itself, with no key, is no trait: record it in a fit_note.",
       "classes": ["infantry", "vehicle", "walker", "hover", "aircraft", "drone"],
       "class_rarity": {
         "aircraft": "rare",

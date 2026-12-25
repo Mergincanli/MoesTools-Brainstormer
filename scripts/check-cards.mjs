@@ -45,6 +45,8 @@
 //         below its tier's smallest count is not reported, since G16 lets a card take only what fits
 //   A7    conflicts_with, either side; A11 rules.same_mechanic pairs (sides a and b: a pattern, and the variants it holds for)
 //   A8    an implied pattern: link is one of the card's abilities (the signature or an extra)
+//   A12   no ability has a kind that never goes with a link the card has (rules.defaults.kind_never_with)
+//   A13   every switch the card names exists (rules.switches), and no ability is a pattern of a switch it does not name
 //   A9    a second form only from transform (rules.defaults.second_form), one entry, another class the transform
 //         pattern allows, a mobility of that class with its default handling and an allowed speed, 0 or 1 weapon
 //         (counts.second_form_weapons) of a family that class can use
@@ -269,6 +271,7 @@ const parseRef = ref => {
 const rank = (data, vid, id) => data.terms[vid]?.[id]?.rank
 const tierRank = (data, t) => rank(data, 'tiers', t) ?? 0
 const isKeyKind = (data, kind) => data.terms['ability-kinds']?.[kind]?.uses_key === true
+const neverWith = (data, kind) => data.rules.defaults?.kind_never_with?.[kind] || []
 // The weights of a count list (index = count) or a weight map: the counts or terms whose weight is above 0.
 const positive = w => (Array.isArray(w) ? w.flatMap((x, i) => (x > 0 ? [i] : [])) : Object.keys(w || {}).filter(k => typeof w[k] === 'number' && w[k] > 0))
 const label = (data, vid, id) => data.terms[vid]?.[id]?.label ?? id
@@ -891,12 +894,17 @@ function checkCounts({ data, p, weapons }, add) {
   }
 }
 
-// A2, A4, A6, A7, A8, A11: the abilities and their patterns; K-a and T-c where they speak of an ability's kind.
-function checkAbilities({ data, card, p, abil }, add) {
+// A2, A4, A6, A7, A8, A11, A12, A13: the abilities and their patterns; K-a and T-c where they speak of an ability's kind.
+function checkAbilities({ data, card, p, abil, P }, add) {
   const R = data.rules
+  const switches = R.switches || {}, on = card.switches || []
+  on.forEach((s, i) => { if (!Object.hasOwn(switches, s)) add('A13', `/switches/${i}`, `there is no switch '${s}' (rules switches)`) })
   for (const x of abil) {
+    for (const [s, ids] of Object.entries(switches)) if (ids.includes(x.a.pattern) && !on.includes(s)) add('A13', `${x.at}/pattern`, `'${x.a.pattern}' needs the switch '${s}', which the card does not name`)
     if (x.a.variant == null) add('A2', `${x.at}/variant`, `a rolled card always has a variant (pattern '${x.a.pattern}')`)
     else if (x.pattern && !x.pattern.variants.some(v => v.id === x.a.variant)) add('A2', `${x.at}/variant`, `'${x.a.variant}' is not a variant of '${x.a.pattern}'`)
+    // A12: a kind never goes with some parts: a unit that can only fly forward cannot deploy.
+    for (const l of neverWith(data, x.a.kind)) if (matches(data, l, P)) add('A12', `${x.at}/kind`, `a '${x.a.kind}' ability never goes with ${l}, which the card has`)
     // K2 (section 18): only a signature you locked is fired with primary fire; never a passive or triggered one, never an
     // extra ability, never without a primary weapon.
     if (x.a.primary_fire === true) {
@@ -1460,7 +1468,8 @@ function fitInPlace(ctx, x, locks, groups, usable) {
   const step = STEP[x.lock]
   const chosen = lock => locks.has(lock) || card.inputs[lock] != null
   const set = lock => chosen(lock) || STEP[lock] < step
-  const blocks = abil.filter(y => y.block && (locks.has(y.i === 0 ? 'signature' : 'abilities') || (y.i === 0 && STEP.signature < step))).map(y => y.block)
+  const before = abil.filter(y => y.block && (locks.has(y.i === 0 ? 'signature' : 'abilities') || (y.i === 0 && STEP.signature < step)))
+  const blocks = before.map(y => y.block)
   const needs = [...groups.map(g => g.links), ...blocks.flatMap(b => [...(b.requires || []), ...(b.implies || []).map(l => [l])]), ...(locks.has('crew') && p.crew.passengers ? [['passengers:>=1']] : [])]
   const needed = new Set(needs.flatMap(g => g.filter(l => matches(data, l, P)).map(l => FIELD_OF_LINK[parseRef(l).kind])))
   // the card as it stood at this step; what is left out was open
@@ -1474,7 +1483,8 @@ function fitInPlace(ctx, x, locks, groups, usable) {
   }
   const field = FIELD_OF[x.vid]
   const patternsAllow = Q => blocks.every(b => (!Q.class || (b.classes || []).includes(Q.class)) && !(b.excludes || []).some(l => matches(data, l, { ...P, ...Q })))
-  const fits = Q => !clashes(data, Q).length && patternsAllow(Q)
+  const kindsAllow = Q => !before.some(y => neverWith(data, y.a.kind).some(l => matches(data, l, { ...P, ...Q, handling: data.terms.mobility[Q.mobility]?.default_handling }))) // A12, G10
+  const fits = Q => !clashes(data, Q).length && patternsAllow(Q) && kindsAllow(Q)
   // Some way of moving, body, size and armour class for what is still open: they hang together through the size.
   const open = ['mobility', 'body', 'size', 'armour']
   const LIST_OF = Object.fromEntries(Object.entries(FIELD_OF).map(([vid, f]) => [f, vid]))

@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.1.0",
+  "vocab_version": "1.2.0",
   "game": "ra2",
   "units": [
     {
@@ -1309,7 +1309,7 @@
           "delivery": "hitscan",
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure", "naval"],
-          "traits": ["anti-air"],
+          "traits": [],
           "summary": "Its only weapon in flight: a chain gun firing small-arms rounds, the same type the game files give the NightHawk transport. The manual rates it effective against infantry. It harasses armour without hurting it much, though the wiki calls it an effective answer to the thin-skinned Prism Tank, and it can engage fliers: it holds its own against Rocketeers but lacks the punch for Floating Discs, Kirovs or Harriers. It reaches exactly half again as far as the Conscript's rifle. At Elite rank it hits a little harder with a stronger small-arms warhead. Silent while the chopper is landed."
         },
         {
@@ -1540,7 +1540,7 @@
         },
         {
           "path": "armament/0/can_target",
-          "note": "The infobox gives the machine gun no air-attack line, but the page's prose says it shreds aircraft, that the chopper was meant to fly and attack every kind of unit, and that it can take on Rocketeers while doing little to Floating Discs, Kirovs and Harriers. The Hind transport page of the Command & Conquer Wiki (https://cnc.fandom.com/wiki/Hind_transport), a cut unit with the same gun, says that gun fires at ground and air units; the NightHawk transport page (https://cnc.fandom.com/wiki/NightHawk_transport) names the shared weapon and also leaves the air line empty. Low and high air are listed from the prose, an empty infobox line being read as silence. Listing high air also sets the anti-air trait, though the page calls the gun too weak for the high fliers."
+          "note": "The infobox gives the machine gun no air-attack line, but the page's prose says it shreds aircraft, that the chopper was meant to fly and attack every kind of unit, and that it can take on Rocketeers while doing little to Floating Discs, Kirovs and Harriers. The Hind transport page of the Command & Conquer Wiki (https://cnc.fandom.com/wiki/Hind_transport), a cut unit with the same gun, says that gun fires at ground and air units; the NightHawk transport page (https://cnc.fandom.com/wiki/NightHawk_transport) names the shared weapon and also leaves the air line empty. Low and high air are listed from the prose, an empty infobox line being read as silence."
         },
         {
           "path": "armament/0/delivery",
@@ -1950,7 +1950,7 @@
       "nature": "crewed-machine",
       "availability": "open",
       "roles": {
-        "primary": "assault",
+        "primary": "siege",
         "secondary": ["disabler"]
       },
       "tier": {
@@ -2179,11 +2179,11 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "Assault comes only from the step 5 fallback. Step 1: the official profile's Application line (newunits-yuri3.jsp, now cited and read from the copy-check cache) says only that it pulls enemy units toward itself, which names no role, as the registry note says, and the manual entry names none. The profile also presents it as Yuri's reply to long-range base defences, but structures match none of the anti roles. Step 3 gives no siege, because siege's coding rule needs a lobbed, dropped or deployed-area weapon or a structure-killing missile or rocket, and this is a straight beam. Step 4 gives nothing: no source gives the beam extra damage against a kind of target, and anti-armour's requires fail (its damage is kinetic and its pattern is not infest-vehicle)."
+          "note": "Step 1: the official profile's Application line (newunits-yuri3.jsp, now cited and read from the copy-check cache) says only that it pulls enemy units toward itself, which names no role, as the registry note says, and the manual entry names none. The profile also presents it as Yuri's reply to long-range base defences, but structures match none of the anti roles. Step 3 gives siege: the beam is straight, but it reaches long, and the wiki calls the vehicle support artillery that works behind escorts, an artillery piece's job."
         },
         {
           "path": "roles/secondary",
-          "note": "Disabler rests on the weapon's control pattern and its root and silence traits (a lifted vehicle cannot move or fire). Siege is left out by its coding rule although the wiki calls the Magnetron Yuri's artillery; the wiki's role field (support artillery vehicle) and the war factory page's line (anti-structural artillery vehicle) are the wiki's own words, not official text."
+          "note": "Disabler rests on the weapon's control pattern and its root and silence traits (a lifted vehicle cannot move or fire)."
         },
         {
           "path": "mobility/base",
@@ -2244,14 +2244,8 @@
       ],
       "fit_notes": [
         {
-          "path": "roles/primary",
-          "used": "assault",
-          "wanted": "siege (or disabler)",
-          "note": "The sources present it as Yuri's artillery and a vehicle-lifting support unit, but its beam is neither lobbed nor a missile, and it fails anti-armour's requires, so the steps fall through to the generalist fallback. Assault's description (leads pushes, brawls up close) does not fit a fragile long-range support vehicle."
-        },
-        {
           "path": "roles",
-          "used": "assault, disabler",
+          "used": "siege, disabler",
           "wanted": "anti-armour",
           "note": "Its job is taking enemy vehicles out of the fight, but anti-armour needs armour-piercing, energy, electric or EMP damage or the infest-vehicle pattern; a pull that kills by dropping the victim meets none of them."
         },
@@ -2532,13 +2526,13 @@
       "introduced_in": "ra2-yuris-revenge",
       "faction": "yuri",
       "name": "Slave Miner",
-      "flavour_affinity": ["soviet"],
+      "flavour_affinity": [],
       "class": "vehicle",
       "nature": "crewed-machine",
       "availability": "open",
       "roles": {
-        "primary": "assault",
-        "secondary": ["logistics", "anti-infantry"]
+        "primary": "logistics",
+        "secondary": ["anti-infantry"]
       },
       "tier": {
         "band": "t1",
@@ -2813,11 +2807,11 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "Assault comes only from the step 5 fallback. Step 1 reads the designation first: the official profile's Application line (newstructures-yuri.jsp, now cited and read from the copy-check cache) says only that it turns ore into money, which names no role, as the registry note says. Step 2 does not apply because it fires its own gun, and step 4 finds no bonus: no source gives the gun extra damage against a kind of target, and the Slave Miner's own official text says nothing about its gun."
+          "note": "Step 1 reads the designation first: the official profile's Application line (newstructures-yuri.jsp, now cited and read from the copy-check cache) says only that it turns ore into money, which names no role, as the registry note says. Step 2 gives logistics although it fires its own gun, because the sources give its job as mining and its official text says nothing about the gun. The manual's name for the unit points the same way (miner is a logistics alias)."
         },
         {
           "path": "roles/secondary",
-          "note": "Logistics ranks at step 1 because the manual calls the unit the Slave Miner and sets it in place of Yuri's standard miner (miner is a logistics alias; RA2's official role-line notes count the unit's name). Anti-infantry ranks at step 3 and rests on the War miner page, which says the shared machine gun is useful only against soldiers."
+          "note": "Anti-infantry ranks at step 3 and rests on the War miner page, which says the shared machine gun is useful only against soldiers. Assault is left out at step 4: its wiki page calls it an extremely weak offensive unit, so it is no front-line fighter."
         },
         {
           "path": "mobility/base",
@@ -2887,12 +2881,6 @@
         }
       ],
       "fit_notes": [
-        {
-          "path": "roles/primary",
-          "used": "assault",
-          "wanted": "logistics",
-          "note": "Its job is mining, but a designation that names no role and a gun fired by the unit itself send the role steps past step 2 to the generalist fallback. Logistics stays a secondary role."
-        },
         {
           "path": "body/plan",
           "used": "hull-turret",

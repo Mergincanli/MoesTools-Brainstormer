@@ -1,6 +1,6 @@
-# Rule-fix round after R3 and R4: word lists 1.2.0 (proposal)
+# Rule-fix round after R3 and R4: word lists 1.2.0
 
-On 24 December 2026 you chose a small rule-fix round: the 14 items that matter most, the ones batch R4 left open, and the items that only write down what the units already do. This folder is that round, ready for your yes. **Nothing in the word lists, the field rules or the units has changed yet.** The whole set was built and tested in a copy of the project.
+On 24 December 2026 you chose a small rule-fix round: the 14 items that matter most, the ones batch R4 left open, and the items that only write down what the units already do. This folder is that round. **You approved it on 25 December 2026** ("Yes, all 93, and merge"), and it is applied: the word lists are at version 1.2.0, the generator is at 0.3.0, and the units below are recoded. The text below is the proposal as you read it.
 
 ## TL;DR
 
@@ -10,7 +10,7 @@ On 24 December 2026 you chose a small rule-fix round: the 14 items that matter m
 - **Cards:** a jet can no longer roll an ability that needs it to stand still. The leader ability ("lose the match when it dies") sits behind a switch that is off.
 - **Tested:** each change was drafted, then checked by someone else, and 26 were corrected. With the whole set in the copy, every check passes, and so do 835 of the 836 tests. The last one needs the project's git history, which a copy does not have.
 
-## Decisions needed
+## Decisions needed (answered on 25 December 2026: A)
 
 **1. Shall this set go in as word lists 1.2.0?**
    - **A. Yes, all 93.** The changes go in, every word list gets version 1.2.0 (they share one number), the generator goes from 0.2.0 to 0.3.0, everything is checked again, and the pull request is merged. After that the roller page gets the new rules and the switch.
@@ -298,4 +298,4 @@ They put in words what the units already do. A few also mend a note, a recorded 
 | [data.patch](data.patch) | The recoded units, the patterns and the game notes |
 | [docs.patch](docs.patch) | The rebuilt pages in `docs/`, for reading the new rules in place |
 
-The patches are made on commit 6519f45. The new version numbers are not in them; they are set when the set goes in.
+The patches are made on commit 6519f45. The new version numbers are not in them; they were set when the set went in.

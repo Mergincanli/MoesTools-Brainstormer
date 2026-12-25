@@ -7,7 +7,7 @@ import { describe, it } from 'node:test'
 import { checkCard, loadCheckData, validateCards } from '../scripts/check-cards.mjs'
 import { loadGeneratorData } from '../scripts/lib/generator-data.mjs'
 import { variantDraftProblem } from '../src/core/abilities.ts'
-import { blockOf, indexOf } from '../src/core/data.ts'
+import { blockOf, indexOf, usablePattern } from '../src/core/data.ts'
 import { newDraft } from '../src/core/draft.ts'
 import { newMemo } from '../src/core/needs.ts'
 import { patternOdds } from '../src/core/odds.ts'
@@ -17,7 +17,7 @@ import { reachesFor, signatureChoices } from '../src/core/step-signature.ts'
 import { stepClass, stepPrimaryRole, stepTierFlavour } from '../src/core/steps.ts'
 
 const data = loadGeneratorData()
-const ix = indexOf(data)
+const ix = indexOf(data, Object.keys(data.rules.switches)) // every switch on (A13)
 const CLASSES = ['infantry', 'vehicle', 'walker', 'hover', 'aircraft', 'drone']
 const TIERS = ['t1', 't2', 't3']
 const entry = (r, field) => r.trace.find(e => e.field === field)
@@ -231,5 +231,76 @@ describe('A6, A7, A11: may a pattern join the card?', () => {
     assert.equal(mayJoin(sides, placed, 'resupply-allies', 'dropped-crate'), undefined, 'only the listed variant')
     const repeat = withPairs([{ a: { pattern: 'rally-allies', variants: ['timed-call'] }, b: { pattern: 'resupply-allies' }, verdict: 'repeat', note: 'test entry' }])
     assert.match(mayJoin(repeat, placed, 'resupply-allies', 'open-crate'), /A11/, 'either side, either verdict')
+  })
+})
+
+describe('A12: a unit that can only fly forward never deploys', () => {
+  const jet = { base: 'jet', handling: 'forward-only', traits: [] }
+  const siege = { pattern: 'deploy-siege-mode', variant: 'zone-anchor', kind: 'deploy', cooldown: 'short' }
+  const deploys = card => [card.parts.signature, ...card.parts.abilities].some(a => a.kind === 'deploy')
+  const checker = loadCheckData()
+  const good = r => {
+    assert.ok(r.ok, r.reason)
+    assert.deepEqual(checkCard(r.card, checker), [])
+    return r.card
+  }
+
+  it('aircraft that deploy never move as a jet, and jets have no deploy ability', () => {
+    const cards = ['jt-1229', ...Array.from({ length: 120 }, (_, i) => `jet-${i}`)].map(seed => good(roll(data, { seed, spice: 5, inputs: { class: 'aircraft' } })))
+    const jets = cards.filter(c => c.parts.mobility.handling === 'forward-only')
+    assert.ok(jets.length > 20 && cards.some(deploys), `${jets.length} jets`)
+    assert.ok(!jets.some(deploys))
+  })
+
+  it('a locked jet takes the other kinds, a locked deploy ability another way to move, and a lock on both is refused', () => {
+    for (let i = 0; i < 30; i++) {
+      assert.ok(!deploys(good(roll(data, { seed: `on-jet-${i}`, spice: 5, inputs: {}, locks: { mobility: jet } }))))
+      assert.notEqual(good(roll(data, { seed: `siege-${i}`, spice: 5, inputs: { class: 'aircraft' }, locks: i % 2 ? { signature: siege } : { abilities: [siege] } })).parts.mobility.base, 'jet')
+    }
+    for (const locks of [{ mobility: jet, signature: siege }, { mobility: jet, abilities: [siege] }]) {
+      const r = roll(data, { seed: 'both', spice: 5, inputs: {}, locks })
+      assert.match(r.reason, /deploy-siege-mode is a deploy ability, and that never goes with handling:forward-only \(A12\), which the lock on mobility has$/)
+    }
+    const run = { pattern: 'become-invulnerable', variant: 'attack-run', kind: 'triggered', cooldown: null } // needs a jet
+    const r = roll(data, { seed: 'both', spice: 5, inputs: {}, locks: { signature: run, abilities: [siege] } })
+    assert.deepEqual([r.ok, r.attempts], [false, 1], r.reason)
+  })
+})
+
+describe('A13: a pattern behind a switch', () => {
+  const LEADER = 'lose-match-on-death'
+  const q = { seed: 'leader-405', spice: 5, inputs: { tier: 't2' } }
+
+  it('is on no card unless the request turns the switch on, and the card then says so', () => {
+    const on = roll(data, { ...q, switches: ['leader'] })
+    assert.equal(on.card.parts.signature.pattern, LEADER)
+    assert.deepEqual(on.card.switches, ['leader'])
+    assert.deepEqual(checkCard(on.card, loadCheckData()), [])
+    assert.deepEqual(validateCards([on.card]).problems, [[]])
+    const { seed, spice, inputs, switches } = on.card
+    assert.deepEqual(roll(data, { seed, spice, inputs, switches }).card, on.card, 'what the card records gives it again')
+    const off = roll(data, q)
+    assert.notEqual(off.card.parts.signature.pattern, LEADER)
+    assert.notEqual(off.card.id, on.card.id) // the switches are part of the reproduction key
+    assert.ok(!('switches' in off.card))
+    for (const none of [undefined, null, []]) assert.deepEqual(roll(data, { ...q, switches: none }).card, off.card)
+  })
+
+  it('a lock on it is refused while the switch is off, with the name of the switch', () => {
+    const signature = { pattern: LEADER, variant: 'war-leader', kind: 'triggered', cooldown: null }
+    const r = roll(data, { ...q, locks: { signature } })
+    assert.deepEqual([r.ok, r.attempts, r.reason], [false, 0, `the lock on signature: pattern: '${LEADER}' needs the switch 'leader', which is off (A13)`])
+    assert.equal(roll(data, { ...q, locks: { signature }, switches: ['leader'] }).card.parts.signature.variant, 'war-leader')
+  })
+
+  it('a switch that does not exist is refused', () => {
+    assert.match(roll(data, { ...q, switches: ['boss'] }).reason, /no switch 'boss'; there is leader$/)
+    assert.match(roll(data, { ...q, switches: 'leader' }).reason, /must be a list/)
+  })
+
+  it('each switch holds its own patterns, so another mode can bring its own', () => {
+    const two = { ...data, rules: { ...data.rules, switches: { ...data.rules.switches, siege: ['deploy-siege-mode'] } } }
+    const usable = on => [LEADER, 'deploy-siege-mode', 'dash'].filter(id => usablePattern(indexOf(two, on), ix.patternById.get(id)))
+    assert.deepEqual([usable([]), usable(['siege']), usable(['leader', 'siege'])], [['dash'], ['deploy-siege-mode', 'dash'], [LEADER, 'deploy-siege-mode', 'dash']])
   })
 })

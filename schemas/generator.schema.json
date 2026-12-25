@@ -133,6 +133,7 @@
         "role_fit",
         "hard_control",
         "same_mechanic",
+        "switches",
         "points",
         "layout",
         "attempts"
@@ -241,6 +242,21 @@
             }
           }
         },
+        "switches": {
+          "description": "A13: the name of a switch to the patterns that only some modes can use. A switch is off unless the request turns it on, and while it is off no card takes one of its patterns.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/slug"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/patternId"
+            }
+          }
+        },
         "points": {
           "$ref": "#/$defs/points"
         },
@@ -318,6 +334,7 @@
         "variant_odds",
         "always_variant",
         "kind_odds",
+        "kind_never_with",
         "seats",
         "implied_pattern_as_extra",
         "second_form",
@@ -440,6 +457,22 @@
         "kind_odds": {
           "description": "A3: the kind is rolled with equal odds among the variant's (or base) kinds allowed at the tier (ultimate only at T3) and fitting the key and passive budgets; a stun-class ability takes only kinds that use a key (hard_control).",
           "enum": ["equal"]
+        },
+        "kind_never_with": {
+          "description": "A12: ability kind to typed links. A card that has one of the links never takes an ability of that kind. deploy: a unit that can only fly forward (every jet) cannot stand still.",
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "x-vocab": "ability-kinds"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "common.schema.json#/$defs/ref"
+            }
+          }
         },
         "seats": {
           "description": "A5 and C4: seats are given out at step 12, once the crew is known. The driver owns every weapon and ability that no other seat owns. operating: the operating seats beyond the driver; each one the card has owns at least one weapon or ability (C4, the idle-seat flag), and each counts toward complexity (points). gunner and commander: what such a seat owns, in order of choice: the secondary weapon (secondary-weapon); one ability: the last extra ability (last-extra), or the signature when there is no extra (signature).",

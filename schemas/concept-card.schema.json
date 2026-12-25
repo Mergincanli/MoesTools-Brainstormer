@@ -37,7 +37,7 @@
           "type": "string"
         },
         "data_version": {
-          "description": "Content hash of the data the generator reads: the vocabularies, patterns, generator rules, pattern registry and the real names it checks against (data/manifest.json).",
+          "description": "Content hash of the data the generator reads: the vocabularies, patterns, generator rules, workshop files, pattern registry and the real names it checks against (data/manifest.json).",
           "type": "string"
         }
       }
@@ -83,6 +83,15 @@
       "uniqueItems": true,
       "items": {
         "$ref": "#/$defs/lockable"
+      }
+    },
+    "switches": {
+      "description": "The switches that were on for this roll (rule A13): names from switches in data/generator/rules.json. Left out when every switch was off.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/slug"
       }
     },
     "parts": {

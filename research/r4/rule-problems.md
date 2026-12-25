@@ -1,5 +1,7 @@
 # Batch R4: rule problems
 
+**Since 25 December 2026** the rule-fix round is in (word lists 1.2.0). [rule-fix/README.md](rule-fix/README.md) says which items it settled, and [rule-fix/left-out.md](rule-fix/left-out.md) which ones stay open. The text below is as it was before the round.
+
 This file joins three lists of rule problems from batch R4. Two cover StarCraft II (49 units). One covers Halo Wars, Halo Wars 2, Planetary Annihilation and MechWarrior (36 units). The lists held 195 items. Items about one problem are now one entry. The claims were checked against the rules (version 1.1.0), the units as they are coded today and the units of the older batches. The source pages were not read again. 25 claims had to be corrected; the text below is the corrected one.
 
 | Section | Items |

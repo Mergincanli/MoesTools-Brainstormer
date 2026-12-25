@@ -10,9 +10,9 @@ import { diceFor } from './dice.ts'
 import { budgetOf, budgetProblem, seatPlan } from './keys.ts'
 import { parseLink } from './links.ts'
 import { pendingNotLocked } from './locks.ts'
-import { needsOfBlock, newMemo } from './needs.ts'
+import { needsOfAbility, newMemo } from './needs.ts'
 import { dueNeeds, fail } from './parts.ts'
-import { blockFor, cooldownWeights, hardControlOf, kindsAtTier, mayJoin } from './patterns.ts'
+import { cooldownWeights, hardControlOf, kindsAtTier, mayJoin } from './patterns.ts'
 import { reachOf, reachWithAbilities, variantProblem } from './reach.ts'
 import { emptyParts } from './draft.ts'
 import { stepSecondForm } from './step-late.ts'
@@ -35,7 +35,7 @@ function lockedExtrasProblem(ix: Index, d: Draft): string | undefined {
   const before: Array<{ pattern: string; variant: string | null | undefined }> = d.parts.signature?.pattern ? [{ pattern: d.parts.signature.pattern, variant: d.parts.signature.variant }] : []
   for (const x of extras) {
     const p = x.pattern !== undefined ? ix.patternById.get(x.pattern) : undefined
-    if (!p || !usablePattern(p)) return `pattern ${x.pattern} cannot be on a card`
+    if (!p || !usablePattern(ix, p)) return `pattern ${x.pattern} cannot be on a card`
     if (p.generator?.slot === 'signature') return `${p.id} can only be the signature (A6)`
     if (!x.variant || !p.variants.some(v => v.id === x.variant)) return `${p.id} needs a variant it has (A2)`
     const join = mayJoin(ix, before, p.id, x.variant)
@@ -76,7 +76,7 @@ export function stepExtras(ix: Index, d: Draft): StepResult {
     d.trace.push({ field: 'abilities', value: d.parts.abilities?.map(a => a.pattern), how: 'locked', rule: 'I1', candidates: 0 })
     for (const a of d.parts.abilities ?? []) {
       if (pending.some(x => x.pattern === a.pattern)) continue // its needs are on the draft since step 4
-      d.needs.push(...needsOfBlock(blockFor(ix, a.pattern as string, a.variant ?? null), `pattern:${a.pattern}`, true))
+      d.needs.push(...needsOfAbility(ix, a, true))
     }
   } else {
     let rs = reachesFor(ix, d)
@@ -110,7 +110,7 @@ export function stepExtras(ix: Index, d: Draft): StepResult {
         break
       }
       d.parts = placed(d.parts, got.ability, 'extra')
-      d.needs.push(...needsOfBlock(got.block, `pattern:${got.ability.pattern}`, false))
+      d.needs.push(...needsOfAbility(ix, got.ability, false))
       d.trace.push(...got.trace)
       const why = placeNeededExtras(ix, d, reachesFor(ix, d)) // A8: a pattern the extra implies comes with it
       if (why) return fail(why)

@@ -2,22 +2,31 @@
   "$schema": "../../schemas/vocabulary.schema.json",
   "id": "roles",
   "label": "Roles",
-  "description": "What the unit is for: its job or the targets it is best against, never how it does it (mechanics are patterns). A card has one primary role and up to two secondary roles. Requires says what a unit needs before it can claim a role. A source unit never claims a role whose requires it fails. If such a role still fits, leave it out and record it in fit_notes (path roles, wanted: that role). Meeting the requires is not enough: the role description must fit too. Official text means words the game or its makers wrote: the in-game role line, tooltip or production text, the manual, the official unit profile and patch notes. It still counts when read through a page that copies it. A wiki's own words (its infobox labels, prose and tables), strategy guides and internal file names are not official text; the registry notes say which infobox fields copy in-game text. For a unit recorded once for several sides, official text counts only when every side's version carries it. Official words name a role only through the role's whole label or one of its aliases, in any word form (harasses for harasser, scouting for scout, Infiltration for Infiltrator), and only when they describe the unit's own job; each half of a slash label (Artillery / siege) counts as a label. One word of a longer label is not enough: 'Assault' alone does not name Frontline assault, so a Purpose such as 'Tank/Structure Assault' names no role. The unit's own name counts only when it names the unit's job (Engineer, Spy, Tank Destroyer, Slave Miner). These words name no role: main battle tank; light, medium or heavy tank; core or line infantry; multipurpose; general-purpose; attack (as in attack helicopter); support when it means firepower (combat support, fire support, artillery support, close air support); control in mind control or a control point; and aura in a healing or repair aura (that job is support). Words that would give a role do not count when they hedge whether the unit or weapon does that job at all (to some extent, up to a point, can serve as); words that hedge only how much it destroys (potentially, at times) still count. How to pick the primary and secondary roles is under roles in docs/fields.md. The tie-breaks settle close calls.",
+  "description": "What the unit is for: its job or the targets it is best against, never how it does it (mechanics are patterns). A card has one primary role and up to two secondary roles. Requires says what a unit needs before it can claim a role. A source unit never claims a role whose requires it fails. If such a role still fits, leave it out and record it in fit_notes (path roles, wanted: that role). Meeting the requires is not enough: the role description must fit too. Official text means words the game or its makers wrote: the in-game role line, tooltip or production text, the manual, the official unit profile and patch notes. It still counts when read through a page that copies it, but not when a wiki quotes a single role word from an official page that nobody can open. A wiki's own words (its infobox labels, prose and tables), strategy guides and internal file names are not official text; the registry notes say which infobox fields copy in-game text. For a unit recorded once for several sides, official text counts only when every side's version carries it. Official words name a role only through the role's whole label or one of its aliases, in any word form (harasses for harasser, scouting for scout, Infiltration for Infiltrator), and only when they describe the unit's own job; each half of a slash label (Artillery / siege) counts as a label. One word of a longer label is not enough: 'Assault' alone does not name Frontline assault, so a Purpose such as 'Tank/Structure Assault' names no role. The unit's own name counts only when it names the unit's job (Engineer, Spy, Tank Destroyer, Slave Miner). These words name no role: main battle tank; light, medium or heavy tank; core or line infantry; multipurpose; general-purpose; attack (as in attack helicopter); support when it means firepower (combat support, fire support, artillery support, close air support); control in mind control, a control point, air control or zone control; and aura in a healing or repair aura (that job is support). Words that would give a role do not count when they hedge whether the unit or weapon does that job at all (to some extent, up to a point, can serve as); words that hedge only how much it destroys (potentially, at times) still count. How to pick the primary and secondary roles is under roles in docs/fields.md. The tie-breaks only choose between roles that both fit.",
   "group": "core",
   "status": "approved",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "terms": [
     {
       "id": "assault",
       "label": "Frontline assault",
       "description": "Leads pushes, soaks damage and brawls at short to medium range.",
-      "source_rule": "As primary: any generalist that is not fast with light or no armour (step 5 of roles.primary), or the closest fit for a unit that no earlier step reaches (step 6). As secondary: a main weapon that reaches no further than the main guns of the game's main battle tanks counts as short to medium range here (roles.secondary step 4)."
+      "source_rule": "As primary: any generalist to which step 5 of roles.primary gives no other role, or the closest fit for a unit that no earlier step reaches (step 6). As secondary: a main weapon that reaches no further than the main guns of the game's main battle tanks counts as short to medium range here (roles.secondary step 4)."
     },
     {
       "id": "anti-armour",
       "label": "Anti-armour",
       "description": "Kills vehicles and mechs.",
-      "aliases": ["anti-tank", "anti-vehicle", "anti-armor", "tank hunter", "tank destroyer"],
+      "aliases": [
+        "anti-tank",
+        "anti-vehicle",
+        "anti-armor",
+        "tank hunter",
+        "tank destroyer",
+        "anti-mech",
+        "mech hunter",
+        "mech destroyer"
+      ],
       "requires": [["damage:armour-piercing", "damage:energy", "damage:electric", "damage:emp", "pattern:infest-vehicle"]]
     },
     {
@@ -39,7 +48,7 @@
       "description": "Hits from very far, from above or over cover; breaks defences and structures.",
       "aliases": ["artillery", "bombardment", "bomber"],
       "requires": [["delivery:lobbed", "delivery:drop", "range:>=long"]],
-      "source_rule": "A lobbed weapon that reaches long or further, bombs dropped from the air, a deploy mode whose gun reaches long or further and hits an area, or a long-range missile or rocket that the sources say is built mainly to destroy structures (they name structures as its first or only target). A gun aimed straight at targets in view is never siege by that last clause, even when official text calls it strong against buildings; what else it is strong against may still give an anti role under roles.secondary. A long-range missile or cannon alone is not siege, and a team that sets up its gun before firing is not deploying."
+      "source_rule": "A lobbed weapon that reaches long or further, bombs dropped from the air, an innate button that hits an area at long reach or further, buildings included, or sends attackers out that far (it meets the requires as a weapon would: record the role in atypical; a strike bought or earned for each use does not count), a deploy mode that adds or swaps in a gun that reaches long or further and hits an area, a main weapon, not a sniper weapon, that reaches long or further against the ground on a unit to which the sources give an artillery piece's job (they call it siege or artillery, or have it strike from behind others or at targets that others spot), or a long-range missile or rocket that the sources say is built mainly to destroy structures (they name structures as its first or only target). A gun aimed straight at targets in view is never siege by that last clause, even when official text calls it strong against buildings; what else it is strong against may still give an anti role under roles.secondary. A long-range missile or cannon alone is not siege, and a team that sets up its gun before firing is not deploying."
     },
     {
       "id": "marksman",
@@ -88,7 +97,7 @@
     {
       "id": "infiltrator",
       "label": "Infiltrator / saboteur",
-      "description": "Gets inside enemy units or buildings, or passes as one of them, to spy, steal or sabotage: steals vehicles or money, spies on or shuts down buildings.",
+      "description": "Gets inside enemy units or buildings, hacks them from close by, sets charges on them while hidden, shoots their crews from hiding so that others can take them, or passes as one of them, to spy, steal or sabotage: steals vehicles or money, spies on or shuts down buildings.",
       "aliases": ["spy", "saboteur", "hijacker", "thief"]
     },
     {
@@ -112,8 +121,8 @@
       "label": "Raider / flanker",
       "description": "Hits and runs, picking off isolated targets: fast flankers, gunships that make attack runs.",
       "aliases": ["hit-and-run", "flanker", "harasser"],
-      "requires": [["speed:>=fast"]],
-      "source_rule": "Needs a weapon that is not a tool (roles.primary step 2): a unit that harms nothing cannot hit and run. As primary: a fast or very fast generalist with light or no armour (step 5 of roles.primary). As secondary: see roles.secondary."
+      "requires": [["speed:>=fast", "pattern:cloak", "pattern:teleport", "target:low-air", "target:high-air"]],
+      "source_rule": "Needs a weapon that is not a tool (roles.primary step 2): a unit that harms nothing cannot hit and run. As primary: a generalist with light or no armour that is fast, cloaked or able to teleport, or that flies and can attack only the ground (step 5 of roles.primary). As secondary: see roles.secondary; there a weapon that only an upgrade adds meets that need."
     },
     {
       "id": "area-denial",
@@ -125,7 +134,7 @@
     {
       "id": "buffer",
       "label": "Buffer / aura",
-      "description": "Makes nearby allies stronger for a time (more damage, armour, speed or accuracy) with an aura or a timed call. Spotting is scout; healing and resupply are support; spawn points and buildings are engineer."
+      "description": "Makes nearby allies stronger for a time (more damage, armour, speed or accuracy) with an aura or a timed call. Spotting is scout; healing and resupply are support; buildings, spawn points among them, are engineer."
     },
     {
       "id": "engineer",
@@ -143,7 +152,7 @@
   "tie_breaks": [
     {
       "terms": ["raider", "scout"],
-      "rule": "Damage first is a raider, information first is a scout. Speed alone makes a scout only when official text calls the unit a scout (by the label or an alias, such as recon). Otherwise scout needs an information part with an in-game basis: long sight, a sensor trait, stealth, or a mark or reveal ability."
+      "rule": "Damage first is a raider, information first is a scout. Speed alone makes a scout only when official text calls the unit a scout (by the label or an alias, such as recon). Otherwise scout needs an information part with an in-game basis: long sight, a sensor trait, stealth, or a mark or reveal ability (a decoy or a sent-out image is none of these)."
     },
     {
       "terms": ["buffer", "scout"],
@@ -155,7 +164,7 @@
     },
     {
       "terms": ["area-denial", "siege"],
-      "rule": "A gun line that holds ground only by the threat of its fire (a sieged tank) is siege or an anti role. Area denial needs something that stays on the ground: mines, a lingering zone, turrets or fortifications."
+      "rule": "A gun line that holds ground only by the threat of its fire (a sieged tank) is siege or an anti role. Area denial needs something that stays on the ground: mines, a lingering zone, turrets or fortifications. A field the player steers, which leaves nothing behind, does not count."
     },
     {
       "terms": ["engineer", "area-denial", "support"],
@@ -163,11 +172,11 @@
     },
     {
       "terms": ["engineer", "infiltrator", "logistics"],
-      "rule": "Capturing map control points is a game-mode rule, so a faster capture rate supports no role. Engineer needs structures the unit builds, neutral buildings it converts, or enemy buildings it takes over and keeps. Logistics needs resources the unit gathers, carries or earns by its own action. Infiltrator needs spying, theft or sabotage from inside."
+      "rule": "Capturing map control points is a game-mode rule, so a faster capture rate supports no role. Engineer needs structures the unit builds, neutral buildings it converts, or enemy buildings it takes over and keeps. A unit that trains soldiers itself, as a barracks does, counts as such a structure; one that only opens a place where others arrive does not. Logistics needs resources the unit gathers, carries or earns by its own action. Infiltrator needs spying, theft or sabotage, done in one of the ways its description names."
     },
     {
       "terms": ["infiltrator", "anti-armour", "anti-infantry", "engineer", "raider"],
-      "rule": "Ask what the unit does once it gets in or onto its target. If it destroys a unit (an infesting drone, a charge stuck to a tank), use the anti role for that unit: anti-armour for vehicles, anti-infantry for soldiers. If it takes over a building and keeps it, it is an engineer. Infiltrator is for spying, theft and sabotage from inside, or for passing as the enemy. A fast unit that hunts workers or harvesters from outside is a raider."
+      "rule": "Ask what the unit does once it gets in or onto its target. If it destroys a unit (an infesting drone, a charge stuck to a tank), use the anti role for that unit: anti-armour for vehicles, anti-infantry for soldiers. If it takes over a building and keeps it, it is an engineer. Infiltrator is for spying, theft and sabotage, a hidden agent's charges included, or for passing as the enemy. A fast unit that hunts workers or harvesters from outside is a raider."
     }
   ]
 }

@@ -17,10 +17,10 @@ import { lockWaits, locksWaiting, withPendingLocks } from './draft.ts'
 import { abilitiesOf, budgetOf, crewLeftProblem } from './keys.ts'
 import { parseLink } from './links.ts'
 import { abilityNeeds, earlyNeedsProblem, lockedDeathProblem, lockedSeatsProblem, roomProblem, ruledOutProblem, wantLost, wantsOpen } from './lock-needs.ts'
-import { allNeedsProblem, natureProblem, needsOfBlock } from './needs.ts'
+import { allNeedsProblem, natureProblem, needsOfAbility } from './needs.ts'
 import { drawOne, poolOf, termProblem, UNIT_PARTS, type Candidate, type Pool } from './offer.ts'
 import { roleNeeds } from './steps.ts'
-import { blockFor, mayJoin, type Placed } from './patterns.ts'
+import { mayJoin, type Placed } from './patterns.ts'
 import type { AbilityDraft, Draft, DraftParts, Need, TraceEntry } from './types.ts'
 
 /** Does an ability (decided so far: its kind and cooldown may still be open) match a locked one? */
@@ -44,15 +44,15 @@ export function pendingNotLocked(pending: readonly AbilityDraft[], locked: reado
   return undefined
 }
 
-/** The needs of the locked abilities not set yet: their implied parts, requires, excludes and strengths (G3, G4, A7,
- *  M2), each needed by a lock (forced, G5). */
+/** The needs of the locked abilities not set yet: their implied parts, requires, excludes, strengths and kinds (G3, G4,
+ *  A7, M2, A12), each needed by a lock (forced, G5). */
 function lockNeeds(ix: Index, d: Draft): Need[] {
   const out: Need[] = []
   const add = (a: AbilityDraft | undefined): void => {
     if (a?.pattern === undefined || !ix.patternById.has(a.pattern)) return
     const p = ix.patternById.get(a.pattern)
     if (!p?.variants.some(v => v.id === a.variant)) return
-    out.push(...needsOfBlock(blockFor(ix, a.pattern, a.variant ?? null), `pattern:${a.pattern}`, true))
+    out.push(...needsOfAbility(ix, a, true))
   }
   if (lockWaits(d, 'signature', 'signature')) add(d.locked.signature)
   if (lockWaits(d, 'abilities', 'extra-abilities')) for (const a of d.locked.abilities ?? []) add(a)

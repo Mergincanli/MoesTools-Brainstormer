@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.1.0",
+  "vocab_version": "1.2.0",
   "game": "ra1",
   "units": [
     {
@@ -744,7 +744,7 @@
       "nature": "crewed-machine",
       "availability": "open",
       "roles": {
-        "primary": "assault",
+        "primary": "siege",
         "secondary": []
       },
       "tier": {
@@ -997,9 +997,9 @@
       "fit_notes": [
         {
           "path": "roles",
-          "used": "assault",
-          "wanted": "anti-armour or siege",
-          "note": "Its only job is the pulse, which hurts only vehicles, ships, aircraft and buildings. That pulse is an ability, not a weapon, so roles step 2 (unarmed) finds no listed role that fits, steps 3 and 4 have no main weapon to read, and anti-armour's and siege's requires, which read weapons, fail. Step 5 needs a weapon, so step 6 gives assault, the closest role whose requires it meets."
+          "used": "siege",
+          "wanted": "anti-armour",
+          "note": "The pulse also guts every vehicle in reach, whatever its armour, but it hits buildings too and does none of the kinds of damage that anti-armour's requires name, so that role is left out."
         },
         {
           "path": "body/plan",
@@ -1017,7 +1017,14 @@
       "researched_by": "batch r1, agent J03-RA1",
       "review": {
         "status": "unchecked"
-      }
+      },
+      "atypical": [
+        {
+          "path": "roles/primary",
+          "rule": "roles:siege requires delivery:lobbed|delivery:drop|range:>=long",
+          "note": "Siege comes from the shock wave, an innate button that hits a very wide area, buildings included. Siege's coding rule lets such a button meet the requires, but the validator reads only weapons and patterns."
+        }
+      ]
     },
     {
       "id": "ra1.allied.mobile-gap-generator",
@@ -1247,13 +1254,7 @@
           "note": "The field is always on, so a term would be its natural home, but stealth hides only the unit itself and lets enemies see it up close, and jammer hides from radar and lock-ons, not from sight."
         }
       ],
-      "atypical": [
-        {
-          "path": "mobility/traits",
-          "rule": "mobility-traits:crush allowed.sizes medium",
-          "note": "The code and the registry's list of RA1 crushers make the truck run over infantry, but the crush trait is allowed only on large and huge units and the truck is medium. Coded as the real unit is, as the registry's RA1 Crushing note asks."
-        }
-      ],
+      "atypical": [],
       "researched_by": "batch r1, agent J03-RA1",
       "review": {
         "status": "checked",
@@ -1544,13 +1545,7 @@
           "note": "The minelayer is an enclosed, turretless hull carrying mines; no body plan covers a cargo or utility vehicle without riders."
         }
       ],
-      "atypical": [
-        {
-          "path": "mobility/traits",
-          "rule": "mobility-traits:crush allowed.sizes medium",
-          "note": "The code and the registry's list of RA1 crushers make the minelayer run over infantry, as the Anti-personnel page says of the one type both sides build, but the crush trait is allowed only on large and huge units and the minelayer is medium. Coded as the real unit is, as the registry's RA1 Crushing note asks."
-        }
-      ],
+      "atypical": [],
       "review": {
         "status": "checked",
         "checked_by": "batch r1 checker",
@@ -1822,13 +1817,7 @@
           "note": "The minelayer is an enclosed, turretless hull carrying mines; no body plan covers a cargo or utility vehicle without riders."
         }
       ],
-      "atypical": [
-        {
-          "path": "mobility/traits",
-          "rule": "mobility-traits:crush allowed.sizes medium",
-          "note": "The code and the registry's list of RA1 crushers make the minelayer run over infantry, as its own page says, but the crush trait is allowed only on large and huge units and the minelayer is medium. Coded as the real unit is, as the registry's RA1 Crushing note asks."
-        }
-      ],
+      "atypical": [],
       "review": {
         "status": "unchecked"
       },

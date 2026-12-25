@@ -80,7 +80,7 @@ export function renderCard(card, data, { level = 2 } = {}) {
   const build = card.build
   out.push(`${h} ${t.name}`, '', ...(build ? [build.pitch, ''] : []), `*${t.pitch}*`, '')
   const roles = [L.label('roles', p.roles.primary), ...p.roles.secondary.map(r => `${L.label('roles', r)} (also)`)]
-  out.push(`${L.label('classes', p.class)} · ${L.label('tiers', p.tier)} · ${L.label('faction-flavours', p.flavour)} · role: ${roles.join(', ')} · spice ${card.spice} · seed \`${card.seed}\``, '')
+  out.push(`${L.label('classes', p.class)} · ${L.label('tiers', p.tier)} · ${L.label('faction-flavours', p.flavour)} · role: ${roles.join(', ')} · spice ${card.spice}${card.switches ? ` · switch on: ${list(card.switches)}` : ''} · seed \`${card.seed}\``, '')
   out.push(`${h}# Body`, '')
   const traits = p.mobility.traits.length ? `; ${list(p.mobility.traits.map(x => L.label('mobility-traits', x)))}` : ''
   out.push(`- Moves: ${L.label('mobility', p.mobility.base)} (${L.label('handling', p.mobility.handling)}), ${L.label('speed-bands', p.mobility.speed)} speed${traits}`)

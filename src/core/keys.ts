@@ -7,9 +7,9 @@
 // count against max_passive. A signature that is the card's primary weapon and is fired with primary fire is not a key
 // (K2, answered A). This is how scripts/validate.mjs counts keys.
 import { blockOf, patternOf, term, termsOf, type Index } from './data.ts'
-import { parseLink } from './links.ts'
+import { matchLink, parseLink } from './links.ts'
 import { termProblem } from './offer.ts'
-import type { AbilityDraft, DraftParts, WeaponDraft } from './types.ts'
+import type { AbilityDraft, DraftParts, Link, WeaponDraft } from './types.ts'
 
 export interface KeyCount {
   keys: number
@@ -200,7 +200,20 @@ function forBudget(ix: Index, parts: DraftParts): DraftParts {
   return { ...parts, mobility: { ...parts.mobility, traits } }
 }
 
-/** The budgets (K-a, K-c) of a draft, the key-bound traits its abilities imply counted while the traits are open. */
+/** A12: the links that an ability of this kind never goes with (rules.json kind_never_with), if any. */
+export const neverWith = (ix: Index, kind: string | undefined): readonly Link[] => ix.data.rules.defaults.kind_never_with[kind ?? ''] ?? []
+
+/** A12: why an ability cannot have its kind on these parts (a deploy ability on a jet), or undefined. */
+export function kindProblem(ix: Index, parts: DraftParts): string | undefined {
+  for (const a of abilitiesOf(parts)) {
+    const link = neverWith(ix, a.kind).find(l => matchLink(ix, parts, l) === 'yes')
+    if (link) return `${a.pattern} is a ${a.kind} ability, and that never goes with ${link} (A12)`
+  }
+  return undefined
+}
+
+/** Do the abilities fit the draft with these kinds: the kinds themselves (A12) and the budgets (K-a, K-c), the key-bound
+ *  traits the abilities imply counted while the traits are open. */
 export function budgetOf(ix: Index, parts: DraftParts): string | undefined {
-  return budgetProblem(ix, forBudget(ix, parts))
+  return kindProblem(ix, parts) ?? budgetProblem(ix, forBudget(ix, parts))
 }

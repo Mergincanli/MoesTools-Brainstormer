@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.1.0",
+  "vocab_version": "1.2.0",
   "game": "pa",
   "units": [
     {
@@ -9,12 +9,12 @@
       "game": "pa",
       "faction": "shared",
       "name": "Commander",
-      "flavour_affinity": ["soviet"],
+      "flavour_affinity": [],
       "class": "walker",
       "nature": "crewed-machine",
       "availability": "unique",
       "roles": {
-        "primary": "assault",
+        "primary": "engineer",
         "secondary": ["support", "area-denial"]
       },
       "tier": {
@@ -363,11 +363,11 @@
         },
         {
           "path": "roles/primary",
-          "note": "Step 5. The description line is only a skin's name, so step 1 gives nothing; it fires its own guns, so step 2 does not apply; its main gun reaches only medium, has no bonus and hits several kinds of target. Its everyday work is building, which would be engineer."
+          "note": "The description line is only a skin's name, so step 1 gives nothing. Step 2 gives engineer although it fires its own guns, because the sources give its everyday work as building. If its guns are read as its job, step 5 gives assault: its main gun reaches only medium, has no bonus and hits several kinds of target."
         },
         {
           "path": "roles/secondary",
-          "note": "Support (the repair beam), area denial (turrets and walls), engineer (factories, teleporter, capture of buildings) and logistics (reclaim) all rank at step 2, as buttons every commander has. The roles list's order puts support and area denial first, and the cap of two leaves out engineer, the job it does most, and logistics. Anti-air comes later, at step 3, through its missile."
+          "note": "Support (the repair beam), area denial (turrets and walls) and logistics (reclaim) all rank at step 2, as buttons every commander has. The roles list's order puts support and area denial first, and the cap of two leaves out logistics. Anti-air comes later, at step 3, through its missile."
         },
         {
           "path": "body/plan",
@@ -741,13 +741,7 @@
           "note": "The developers want it to open and force fights from middle distance (post of 16 March 2026) and cut its reach so that it kites less. Assault is the closest role, but it describes leading a push and soaking damage."
         }
       ],
-      "atypical": [
-        {
-          "path": "mobility/base",
-          "rule": "mobility:legs-multi allowed.speed-bands very-slow",
-          "note": "It walks on four limbs at about three fifths of the Dox's pace, and our many-legs type starts at slow. The Dox is unusually fast for a reference unit, so most of this game's tanks and heavier bots come out very slow too."
-        }
-      ],
+      "atypical": [],
       "review": {
         "status": "checked",
         "checked_by": "batch r4 checker",
@@ -856,7 +850,7 @@
           "delivery": "projectile",
           "range": "long",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "naval"],
-          "traits": ["anti-air"],
+          "traits": [],
           "summary": "A single heavy, very fast slug with a long wait of several seconds between shots, hitting one target with no blast. It reaches ground units, surface ships and aircraft from very far off, and it picks tactical, heavy and missile-defence aircraft first."
         }
       ],
@@ -1066,7 +1060,7 @@
       "availability": "open",
       "roles": {
         "primary": "assault",
-        "secondary": ["anti-infantry", "scout"]
+        "secondary": ["anti-infantry"]
       },
       "tier": {
         "band": "t3",
@@ -1282,7 +1276,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Scout rests only on its long sight (roles.secondary step 4). No page calls it a scout."
+          "note": "Its long sight gives no scout at step 4, since the titan is super-heavy, and no page calls it a scout."
         },
         {
           "path": "body/plan",
@@ -1311,12 +1305,6 @@
         }
       ],
       "fit_notes": [
-        {
-          "path": "armament/0/family",
-          "used": "sonic",
-          "wanted": "a ground shockwave or slam family",
-          "note": "Sonic is the nearest family, but it is written for waves aimed at a target that shove it back. Nothing covers a slam that sends a ring through the ground all around the unit."
-        },
         {
           "path": "countered_by",
           "used": "class:aircraft",
@@ -1390,7 +1378,7 @@
       "availability": "open",
       "roles": {
         "primary": "assault",
-        "secondary": ["anti-infantry", "scout"]
+        "secondary": ["anti-infantry"]
       },
       "tier": {
         "band": "t2",
@@ -1587,7 +1575,7 @@
       "uncertain": [
         {
           "path": "roles",
-          "note": "Assault and scout follow the rules but look wrong for a mobile bomb. Assault is only what the generalist step leaves; scout rests only on its radar (roles.secondary step 4), and no page calls it a scout."
+          "note": "Assault follows the rules but looks wrong for a mobile bomb: it is only what the generalist step leaves. Its radar gives no scout at step 4, since its armour is heavy, and no page calls it a scout."
         },
         {
           "path": "armament/0",
@@ -1673,7 +1661,7 @@
       "availability": "open",
       "roles": {
         "primary": "anti-air",
-        "secondary": ["raider"]
+        "secondary": []
       },
       "tier": {
         "band": "t1",
@@ -1890,7 +1878,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Raider comes from the speed-and-armour step alone, although the official line calls the unit slow and nothing calls it a raider. Logistics would suit its second job, but the energy income is a passive, not a button, mode or weapon, so no step of the rule gives that role and it is left out."
+          "note": "Left empty. Speed and light armour give no raider to a unit whose main weapon hits only fliers; the official line also calls it slow. Logistics would suit its second job, but the energy income is a passive, not a button, mode or weapon, so no step of the rule gives that role and it is left out."
         },
         {
           "path": "countered_by",
@@ -2198,7 +2186,7 @@
           "name": "Nanoswarm beam",
           "slot": "primary",
           "family": "nanites",
-          "damage": "toxic",
+          "damage": "armour-piercing",
           "mount": "free-aim",
           "delivery": "beam",
           "range": "short",
@@ -2326,10 +2314,6 @@
           "note": "The ammo damages metal, not health. The PA Lobby unit page shows that and a unit type named Deconstruction, which hints that it takes targets apart, and nothing more; a player discussion says it consumes units and structures. No page read says whether the owner is paid the metal, so it is coded as a plain damaging beam with no pattern (a deconstruct-target pattern was considered)."
         },
         {
-          "path": "armament/0/damage",
-          "note": "Toxic is only the family default. The damage list says toxic does nothing to uncrewed machines, yet this beam works on the game's bots as on everything else, so the term misleads here."
-        },
-        {
           "path": "armament/0/can_target",
           "note": "The Steam guide's older copy of the in-game line names land targets only; PA Lobby's weapon targets land and the water surface, which is coded.",
           "sources_disagree": true
@@ -2375,25 +2359,13 @@
           "note": "A very fast-feeling unit that hunts buildings and slow targets, but its speed band against the Dox is medium, which fails raider's requirement."
         },
         {
-          "path": "armament/0/damage",
-          "used": "toxic",
-          "wanted": "a damage type that strips metal",
-          "note": "Toxic is the nanites default; the game data damages metal, which says nothing about organic or sealed targets."
-        },
-        {
           "path": "body/plan",
           "used": "micro-bot",
           "wanted": "swarm cloud",
           "note": "No body plan describes a shapeless cloud of nanomachines."
         }
       ],
-      "atypical": [
-        {
-          "path": "armament/0/family",
-          "rule": "weapon-families:nanites allowed.weapon-delivery beam",
-          "note": "The swarm's attack is a beam in the game data, held on one target."
-        }
-      ]
+      "atypical": []
     },
     {
       "id": "pa.shared.kaiju",
@@ -2407,7 +2379,7 @@
       "availability": "open",
       "roles": {
         "primary": "assault",
-        "secondary": ["anti-infantry", "scout"]
+        "secondary": ["anti-infantry"]
       },
       "tier": {
         "band": "t2",
@@ -2611,10 +2583,6 @@
         {
           "path": "body/plan",
           "note": "Multi-turret is the closest plan for four turning mounts; its rules are written for tanks and walkers."
-        },
-        {
-          "path": "armour/class",
-          "note": "Heavy by health; light would follow if the class description's mention of boats were taken to cover a hover warship. PA Lobby's Unit Types box lists it as both Hover and Naval."
         },
         {
           "path": "combos",

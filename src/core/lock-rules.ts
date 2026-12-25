@@ -3,7 +3,7 @@
 // that names it. What the locks need of each other and of a pattern is judged per class and tier (lock-needs.ts).
 import { blockOf, term, termsOf, tierAtLeast, usablePattern, type Index } from './data.ts'
 import { noConditional } from './draft.ts'
-import { crewProblem } from './keys.ts'
+import { crewProblem, kindProblem } from './keys.ts'
 import { parseLink } from './links.ts'
 import { nameProblem } from './names.ts'
 import { needAnswer } from './needs.ts'
@@ -52,7 +52,9 @@ const link: Shape = (ix, v, at) => {
 }
 const pattern: Shape = (ix, v, at) => {
   const p = typeof v === 'string' ? ix.patternById.get(v) : undefined
-  return p && usablePattern(p) ? undefined : `${at}: ${shown(v)} is not a pattern that a card can use`
+  const off = p && ix.off.get(p.id)
+  if (off) return `${at}: ${shown(v)} needs the switch '${off}', which is off (A13)`
+  return p && usablePattern(ix, p) ? undefined : `${at}: ${shown(v)} is not a pattern that a card can use`
 }
 const affects: Shape = (_ix, v, at) => (['enemies', 'allies', 'both'].includes(v as string) ? undefined : `${at} must be enemies, allies or both, not ${shown(v)}`)
 const yesNo: Shape = (_ix, v, at) => (typeof v === 'boolean' ? undefined : `${at} is true or false, not ${shown(v)}`)
@@ -288,6 +290,8 @@ export function lockedPartsProblem(ix: Index, L: Partial<LockValues>, all: Draft
     const why = w ? weaponProblem(ix, all, w) ?? (ownRange(ix, w) || rangeCanBeSet(ix, w) ? undefined : rangeProblem(ix, [], w)) : undefined
     if (why) return `the locked ${what} does not fit: ${why}`
   }
+  const kind = kindProblem(ix, all)
+  if (kind) return `the locked ability ${kind}, which the lock on mobility has`
   const crew = all.crew.model !== undefined ? crewProblem(ix, all, all.crew.model) : undefined
   if (crew) return `the locked crew ${all.crew.model} does not fit: ${crew}`
   if (L.primary === null) {
@@ -305,7 +309,7 @@ export function lockedPartsProblem(ix: Index, L: Partial<LockValues>, all: Draft
 
 /** Can some pattern set this weapon range (G11)? */
 const rangeCanBeSet = (ix: Index, w: WeaponDraft): boolean =>
-  ix.patterns.some(p => usablePattern(p) && p.variants.some(v => setsRange(ix, blockOf(p, v.id), w.range)))
+  ix.patterns.some(p => usablePattern(ix, p) && p.variants.some(v => setsRange(ix, blockOf(p, v.id), w.range)))
 
 /** Why a lock breaks a hard rule, by itself or together with another lock or an input, whatever the class and the tier
  *  come out as; or undefined. */
