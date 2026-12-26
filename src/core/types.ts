@@ -46,6 +46,8 @@ export interface Term {
   min_spice?: number
   weights?: number[]
   severity?: 'block' | 'warn'
+  /** What the part adds to a card's strengths and weaknesses (M5). */
+  brings?: { strengths?: Relation[]; weaknesses?: Relation[] }
 }
 
 export interface WordList {
@@ -184,7 +186,7 @@ export interface RuleDefaults {
   resource: string | null
   set_unguaranteed_links: boolean
   pair_within_ability: boolean
-  matchup_lists: { lists: string[]; max: number; signature_first: boolean; never_both: { keep: 'countered_by'; drop: 'counters' }; note?: string }
+  matchup_lists: { lists: string[]; max: number; signature_first: boolean; never_both: { keep: 'countered_by'; drop: 'counters' }; parts: { fill: number; weights: Record<string, number>; beats: Record<Link, Link[]> }; note?: string }
   counter_check: { list: 'countered_by'; drop_unsatisfiable: boolean }
   derived_links: {
     damage_vs: string[]

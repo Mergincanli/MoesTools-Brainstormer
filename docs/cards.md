@@ -10,7 +10,7 @@ and so will the units.
 Roll your own: `npm run roll -- --seed <any text>`. Add `--flavour soviet`, `--tier t2`, `--class walker`, `--role scout`, `--spice 4` or `--parts 8` to steer it,
 and `--count 5` for five at once.
 
-Rolled on data version `e176d96139d663f78512f85c12595ec6c469dece916ed504d2a15dea318a7b89` with generator version 0.5.0.
+Rolled on data version `62491cf5e10995cd88804130863a4df671e4ecb88451e5d1d8a3163be7e26f71` with generator version 0.5.0.
 
 Spice runs from 1 (grounded: common parts that fit the flavour) to 5 (wild: rare mixes).
 
@@ -111,10 +111,14 @@ Spotter: The scanner finds targets for snipers, artillery and called strikes bey
 #### Strengths
 
 - Scout / recon (role): Finds hidden enemies and targets for the team beyond its own sight. Paid for by: Reveal an area (ability).
+- Lingering zone (weapon trait): Ground you hit stays dangerous, forcing enemies to go another way. Paid for by: Lingering zone (weapon trait).
 
 #### Weaknesses
 
 - Reveal an area (ability): Information only: the scan deals no damage, so it is wasted unless the team acts on it.
+- Unarmoured (armour): One mistake out in the open is often your last.
+- Lingering zone (weapon trait): Patient enemies simply wait it out and lose very little.
+- Short (range): Closing in to fire means longer guns get the first shots.
 
 #### Balance hints
 
@@ -221,12 +225,14 @@ Protector: Its team uses it as a bodyguard against dives: melee units and flanke
 - Strike back when hit (ability): It can strike back at enemies who attack it up close, so brawlers and flankers take a real risk. Paid for by: Strike back when hit (ability).
 - Pull a target (ability): Grabs one enemy and pulls it out of its group into your team's guns, and it can't fire while held. Paid for by: Pull a target (ability).
 - Draw fire (ability): The teammate on its link takes about half as much damage, which can save them from a burst. Paid for by: Draw fire (ability).
+- Long (sight): You spot danger far off screen and give your team early warning. Paid for by: Long (sight).
 
 #### Weaknesses
 
 - Strike back when hit (ability): It answers only attacks from close by; anything firing from far off hits it freely.
 - Pull a target (ability): One target at a time; it stands still and holds fire while it pulls, and a missed grab leaves it waiting.
 - Draw fire (ability): It pays for a teammate's mistakes, and moving apart breaks the link.
+- Long (sight): Your team leans on your eyes, so losing you blinds them.
 
 #### Balance hints
 
@@ -458,6 +464,8 @@ Carry: Ping the driver when you need moving, meet it after a respawn, and agree 
 
 - Garrison or transport (ability): While towing it is slow and turns badly, and the towed teammate can't move on their own.
 - Energy pool (resource): Firing eats the energy that its other abilities need, and when the bar is empty the weapon goes quiet.
+- Large (size): Stray shots that would miss a smaller body tend to find you.
+- Light (armour): Drawn out shootouts rarely end well for you.
 
 #### Balance hints
 
@@ -569,12 +577,14 @@ Setup and finisher: Wait where the target ends up, with something that can finis
 - Pull a target (ability): Grabs one enemy and pulls it out of its group into your team's guns, and it can't fire while held. Paid for by: Pull a target (ability).
 - Upgrade in the field (ability): Re-arms or hardens itself mid-life to answer what the enemy fields, without buying a new unit. Paid for by: Upgrade in the field (ability).
 - A shield that absorbs damage (ability): A short shield takes damage in place of health, so a burst meant to kill can be soaked. Paid for by: A shield that absorbs damage (ability).
+- Jetpack / wings (movement): Walls that hold others back are a short hop for you. Paid for by: Jetpack / wings (movement).
 
 #### Weaknesses
 
 - Pull a target (ability): One target at a time; it stands still and holds fire while it pulls, and a missed grab leaves it waiting.
 - Upgrade in the field (ability): Stock, it lacks the part it is meant to buy; fitting costs money and seconds of standing still, and every part is lost when it dies.
 - A shield that absorbs damage (ability): The shield holds only so much for only so long, and while it recharges there is nothing in the way.
+- Jetpack / wings (movement): In mid hop there is nothing at all to hide behind.
 
 #### Balance hints
 
@@ -689,6 +699,7 @@ Protector: Whoever is shielded can hold the front for a few seconds, so use that
 - A shield that absorbs damage (ability): The shield holds only so much for only so long, and while it recharges there is nothing in the way.
 - Resupply allies (ability): It helps one teammate once, and then you wait a long time for the next gift.
 - Disable a machine (ability): A machine that holds its fire for a moment never shuts down, and the heat does nothing to soldiers.
+- Melee (range): Landing a close blow means crossing all their fire first.
 
 #### Balance hints
 
@@ -793,11 +804,15 @@ Setup and finisher: Move up with its drones or minions and follow up while they 
 
 - Launch drones (ability): Its drone sees over walls and around corners and marks enemies for the team, so its side fights with better information. Paid for by: Launch drones (ability).
 - Earn veterancy (ability): Grows tougher and deadlier with every rank it earns in a life, so a survivor becomes a real threat. Paid for by: Earn veterancy (ability).
+- Autocannon (weapon): Ground or sky, you can hammer whatever shows up with it. Paid for by: Autocannon (weapon).
+- Repair tool (weapon): Teammates who would have limped home stay in the fight. Paid for by: Repair tool (weapon).
 
 #### Weaknesses
 
 - Launch drones (ability): Its drones or minions can be shot down, usually fall if their owner dies, and take time or money to replace.
 - Earn veterancy (ability): Starts each life as a stock unit and loses every rank on death, and its rank marks it as the target to focus.
+- Autocannon (weapon): Darting targets step out of its shells before they arrive.
+- Repair tool (weapon): It cannot hurt anyone, however badly you want it to.
 
 #### Balance hints
 
@@ -907,12 +922,14 @@ Bait and trap: Smoke can cover a revive or a wounded teammate's escape from enem
 - Lay smoke (ability): Blocks sight across an area for a short time, so teammates can cross, retreat or revive unseen, or an enemy gun line is blinded. Paid for by: Lay smoke (ability).
 - Build cover (ability): Puts up obstacles where the map has none, so its team holds ground and steers where the enemy can go. Paid for by: Build cover (ability).
 - Mark a target (ability): Its beam lets teammates' guided weapons lock on and makes their hits count for more. Paid for by: Mark a target (ability).
+- Overheat (weapon trait): You can hold the pressure on without stopping to reload. Paid for by: Overheat (weapon trait).
 
 #### Weaknesses
 
 - Lay smoke (ability): The cloud is no shield: fire aimed at the ground still lands, and enemies who walk in see what is right beside them.
 - Build cover (ability): What it builds helps only where it is put, and enemies can go round it.
 - Mark a target (ability): While painting it can't shoot and must keep its beam on one target, and the beam shows where it is.
+- Overheat (weapon trait): Push too long and you stand there waiting for it to cool.
 
 #### Balance hints
 
@@ -1020,12 +1037,14 @@ Setup and finisher: Escort the controller: pull or stun the enemy that it wants,
 - Take control (ability): Turns an enemy's own weapon against its team for a few seconds, so the enemy's best gun becomes its problem. Paid for by: Take control (ability).
 - Merge two units into one (ability): With a partner it can turn into a stronger unit with a new job once its old one is done. Paid for by: Merge two units into one (ability).
 - Launch drones (ability): Its drones or minions can work round corners and soak a few shots, so one player can press two places at once. Paid for by: Launch drones (ability).
+- Fast (speed): Fights that turn sour are easy to leave before they finish you. Paid for by: Fast (speed).
 
 #### Weaknesses
 
 - Take control (ability): Immune targets ignore it, and its death frees whatever it has taken.
 - Merge two units into one (ability): It needs a partner and a few exposed seconds, and the new unit is one target where there were two.
 - Launch drones (ability): Its drones or minions can be shot down, usually fall if their owner dies, and take time or money to replace.
+- Fast (speed): Racing ahead of your team leaves you alone when trouble comes.
 
 #### Balance hints
 
@@ -1270,12 +1289,14 @@ Setup and finisher: The planter's team guards the minefield with guns, funnels e
 - Lay mines (ability): The first enemy over the trap is held in place for a moment and you get a ping, so you or a teammate can finish it. Paid for by: Lay mines (ability).
 - Support (role): Keeps teammates' ammo and charges topped up at the front, so they need not go back to base. Paid for by: Resupply allies (ability).
 - Drop in from above (ability): Its drop comes down at a spot of its choosing, far from base, skipping the walk and the front line in between. Paid for by: Drop in from above (ability).
+- Guided missiles (weapon): Dodging will not save anyone once your missile is on its way. Paid for by: Guided missiles (weapon).
 
 #### Weaknesses
 
 - Lay mines (ability): A snare does little damage by itself and only one or two can be out at once, so it needs a follow-up to pay off.
 - Resupply allies (ability): Its supply is held back by a stock, a cooldown or a single spot, and enemies who get to it stop the refills for everyone.
 - Drop in from above (ability): The landing spot is marked for everyone beforehand, and what comes down is briefly exposed, so a waiting enemy can punish it.
+- Guided missiles (weapon): A crowd closing in is more than single missiles can handle.
 
 #### Balance hints
 
@@ -1390,12 +1411,14 @@ Setup and finisher: Focus a shrunk vehicle or crush it: it takes double damage, 
 - Shrink a target (ability): Makes one enemy vehicle feeble and fragile for a while: it hits far softer, sees and reaches less, takes double damage and can be run over. Paid for by: Shrink a target (ability).
 - Hold a beam that builds up (ability): Left alone for a few seconds, it takes a building or a placed device apart. Paid for by: Hold a beam that builds up (ability).
 - Convert the fallen (ability): Fallen enemy soldiers can come back as minions on its side, and buffs are wasted on any it marks. Paid for by: Convert the fallen (ability).
+- Directional armour (armour model): Face the danger head on and you outlast an even match. Paid for by: Directional armour (armour model).
 
 #### Weaknesses
 
 - Shrink a target (ability): The shrink does no damage itself and nothing to infantry, and the shrunk vehicle moves faster, so without a follow-up it simply gets away.
 - Hold a beam that builds up (ability): The stream does nothing to units, so a single defender who turns up can end it.
 - Convert the fallen (ability): Its minions do not last, and vehicles and machines cannot be marked.
+- Directional armour (armour model): Anyone who slips behind you turns a fair fight against you.
 
 #### Balance hints
 

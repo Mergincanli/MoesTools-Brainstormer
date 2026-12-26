@@ -5,13 +5,27 @@
   "description": "Footprint seen from above, which sets the hitbox. Pick the band whose examples name what the unit is. Examples win over measurements, because strategy games draw soldiers oversized. A weight word in the unit's type (light, medium, heavy or super-heavy tank) is not a size. A mech's weight class does count where its game sorts mechs by weight: light, medium to assault, or giant (superheavy, mega), as the examples have it. A size tag of the game that its registry note maps (StarCraft II's Massive) counts as an example. Count the hull, fuselage and wings, not a rotor disc or a gun barrel. Only for a unit that no example covers, measure. Compare it with the same game's foot soldier: under one and a half soldier-widths is small, up to three is medium, even when the tank is no wider. When it is wider than that, or the game has no foot soldiers, compare it with the game's main battle tank (with no tank, its cost-anchor units): clearly smaller is medium, about the same is large, twice or more is huge. A unit of class aircraft is at least medium. Where no source gives the footprint of a unit that no example covers, these stand in for it, in this order: the vehicle whose hull or chassis it is built on, whose size it takes; then the game's own size data, set against the same data for its main battle tank, such as a size group in the code or rules (the tank's group is about the same, a smaller group clearly smaller, a larger one large) or the room it takes in a transport (twice the tank's room or more is twice or more). Data that gives every unit the same stands in for nothing. With no stand-in, the nearest example decides, with an uncertain entry.",
   "group": "supporting",
   "status": "approved",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "terms": [
     {
       "id": "tiny",
       "label": "Tiny",
       "description": "Clearly smaller than one soldier of its own game: hand-sized or knee-high drones and bots, animals smaller than a dog. Hard to hit, easy to lose sight of. A unit the game handles like a soldier (it fills an infantry seat in a transport, or the game counts it as infantry) is small, however small it looks.",
-      "rank": 1
+      "rank": 1,
+      "brings": {
+        "strengths": [
+          {
+            "ref": "size:tiny",
+            "why": "Enemies struggle to hit something they can barely pick out on screen."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "size:tiny",
+            "why": "In a crowded fight you can lose sight of yourself."
+          }
+        ]
+      }
     },
     {
       "id": "small",
@@ -29,14 +43,36 @@
       "id": "large",
       "label": "Large",
       "description": "Tanks of every weight (light, medium and heavy tanks, tank destroyers, self-propelled guns), carriers built on a tank hull, harvesters (ore trucks included) and mobile refineries, medium to assault mechs, attack and transport helicopters, jets, submarines.",
-      "rank": 4
+      "rank": 4,
+      "brings": {
+        "weaknesses": [
+          {
+            "ref": "size:large",
+            "why": "Stray shots that would miss a smaller body tend to find you."
+          }
+        ]
+      }
     },
     {
       "id": "huge",
       "label": "Huge",
       "description": "Two tanks or more: tanks at least twice a battle tank's size, giant mechs, airships.",
       "rank": 5,
-      "min_tier": "t3"
+      "min_tier": "t3",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "size:huge",
+            "why": "Dealing with you takes the enemy's eyes off your teammates."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "size:huge",
+            "why": "Your bulk draws fire from the whole enemy team at once."
+          }
+        ]
+      }
     }
   ]
 }

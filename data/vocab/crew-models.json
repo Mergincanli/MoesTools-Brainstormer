@@ -5,7 +5,7 @@
   "description": "Who operates the unit, and how many players that takes. Passenger seats are counted separately, so any crew model can also carry passengers. That covers the brief's 'transport with passengers' (shown on the card whenever there are passenger seats) and IFVs that have both a gunner and passengers.",
   "group": "core",
   "status": "approved",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "terms": [
     {
       "id": "solo",
@@ -46,7 +46,21 @@
         "Foxhole light tanks: the driver only drives, a separate seat fires the main gun",
         "Halo Warthog: driver, turret gunner and a passenger"
       ],
-      "source_rule": "In-game when the source has a driver seat and a separate gun seat. As a proposal, only for a vehicle, walker, hover or aircraft of medium size or bigger, never a power suit, that fires two weapons at the same time from separate mounts. A separate mount aims on its own: a roof gun, a gun on the front or side of the hull, a second turret. A gun that turns with the main gun is the same mount. These do not count: weapons swapped by a mode or toggle; weapons the source picks by target type (one for ground, one for air), which fire one at a time; weapons added by an upgrade, a passenger or a kill; and point defence that fires by itself. If the source doesn't say whether two weapons fire together, count them as one at a time. The driver keeps the main weapon and any gun that turns with it. Each other weapon on its own mount that fires at the same time as the main weapon goes to the gunner, and every other weapon stays with the driver (decision 2A; see armament[].seat)."
+      "source_rule": "In-game when the source has a driver seat and a separate gun seat. As a proposal, only for a vehicle, walker, hover or aircraft of medium size or bigger, never a power suit, that fires two weapons at the same time from separate mounts. A separate mount aims on its own: a roof gun, a gun on the front or side of the hull, a second turret. A gun that turns with the main gun is the same mount. These do not count: weapons swapped by a mode or toggle; weapons the source picks by target type (one for ground, one for air), which fire one at a time; weapons added by an upgrade, a passenger or a kill; and point defence that fires by itself. If the source doesn't say whether two weapons fire together, count them as one at a time. The driver keeps the main weapon and any gun that turns with it. Each other weapon on its own mount that fires at the same time as the main weapon goes to the gunner, and every other weapon stays with the driver (decision 2A; see armament[].seat).",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "crew:driver-gunner",
+            "why": "Two players can split steering and shooting, and cover more at once."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "crew:driver-gunner",
+            "why": "Alone at the controls, you miss what a partner would catch."
+          }
+        ]
+      }
     },
     {
       "id": "driver-gunner-commander",
@@ -65,7 +79,21 @@
         "Foxhole battle tanks: driver, gunners, a commander with a better view, and an engineer who reloads and repairs",
         "Battlefield 3 main battle tanks: the CITV Station unlock opens a third seat, a commander with zoom, thermal vision, laser designation and a motion sensor but no weapon"
       ],
-      "source_rule": "In-game only, when the source has a separate seat that spots, marks or commands, or a crew seat that only loads, repairs or runs systems. A gunner seat whose loadout swaps its gun for spotting tools is still a gunner. Never proposed for a unit without player seats."
+      "source_rule": "In-game only, when the source has a separate seat that spots, marks or commands, or a crew seat that only loads, repairs or runs systems. A gunner seat whose loadout swaps its gun for spotting tools is still a gunner. Never proposed for a unit without player seats.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "crew:driver-gunner-commander",
+            "why": "A third player can call out threats while the others fight."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "crew:driver-gunner-commander",
+            "why": "Without a full crew, part of your strength sits idle."
+          }
+        ]
+      }
     },
     {
       "id": "squad",
@@ -80,7 +108,21 @@
         "sizes": ["tiny", "small"]
       },
       "examples": ["Company of Heroes: infantry squads share one health bar but lose firepower as soldiers die"],
-      "source_rule": "In-game when the source moves two or more soldiers or tiny drones as one unit for their whole life, with one order and a shared fate (Company of Heroes or Dawn of War squads). Units bought in pairs that then act alone are solo."
+      "source_rule": "In-game when the source moves two or more soldiers or tiny drones as one unit for their whole life, with one order and a shared fate (Company of Heroes or Dawn of War squads). Units bought in pairs that then act alone are solo.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "crew:squad",
+            "why": "Losing one body does not finish you, as the rest fight on."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "crew:squad",
+            "why": "Each loss weakens you, so long fights wear you down."
+          }
+        ]
+      }
     },
     {
       "id": "remote",
@@ -101,7 +143,21 @@
         "on-death": ["pilot-eject", "bail-out"],
         "nature": ["organic", "crewed-machine"]
       },
-      "source_rule": "Only when the source has a person who stays on the field, outside the machine, while steering it (a soldier who parks to fly a drone). It is coded on the machine steered; a soldier who flies a drone as his weapon is solo and links the piloted-drone variant of launch-drones. A note in the lore that the machine was once remote-controlled does not count."
+      "source_rule": "Only when the source has a person who stays on the field, outside the machine, while steering it (a soldier who parks to fly a drone). It is coded on the machine steered; a soldier who flies a drone as his weapon is solo and links the piloted-drone variant of launch-drones. A note in the lore that the machine was once remote-controlled does not count.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "crew:remote",
+            "why": "Risky scouting costs less, since only the remote body gets lost."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "crew:remote",
+            "why": "Your own soldier stands parked and helpless while you steer elsewhere."
+          }
+        ]
+      }
     }
   ],
   "tie_breaks": [

@@ -886,7 +886,7 @@
           "description": "M4: each of these lists keeps at most max entries; with signature_first, the signature's entries come first. never_both: a link leaves the drop list when the keep list on the card names the same thing, or a range that shares a step with it (heavy, and heavy or more), so a card never says that it is strong against a thing and countered by it.",
           "type": "object",
           "additionalProperties": false,
-          "required": ["lists", "max", "signature_first", "never_both"],
+          "required": ["lists", "max", "signature_first", "never_both", "parts"],
           "properties": {
             "lists": {
               "type": "array",
@@ -913,6 +913,40 @@
                 },
                 "drop": {
                   "const": "counters"
+                }
+              }
+            },
+            "parts": {
+              "description": "M5 and M6: the card's parts fill the strengths and the weaknesses up to fill entries, behind the abilities' lines. What a part brings stands in its word list (brings).",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["fill", "weights", "beats"],
+              "properties": {
+                "fill": {
+                  "description": "M5: no part adds a line to a list that holds this many.",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "weights": {
+                  "description": "M5: the word lists whose terms bring lines, and how often one of their parts is drawn next to the others (3: three times as likely as a part with 1). A list that is not named brings nothing.",
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "beats": {
+                  "description": "M6: what the strength of a part says it beats. When one of these links counters the card, the part brings nothing.",
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/ref"
+                    }
+                  }
                 }
               }
             },

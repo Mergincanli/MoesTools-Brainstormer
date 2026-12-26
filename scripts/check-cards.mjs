@@ -81,14 +81,22 @@
 //         strong against the armour class, nature or armour models; the flier's hits link; class:aircraft when no weapon
 //         hits air; no damage link the card's nature is immune to; in counters the strong_vs of the weapons' damage
 //         types, the primary weapon's first, conditional weapons at the place of their adaptive weapon, none for a
-//         second form's weapon); no repeats, in that order, the first 5
+//         second form's weapon, and a kind of target only when that weapon can hit it); no repeats, in that order, the
+//         first 5
 //   N5    no link in counters names what a link in countered_by on the card names, the same term or a range that shares a
 //         rank with it (defaults.matchup_lists.never_both); the next counter takes its place
-//   M1    every strength and weakness comes from an ability's block (a variant's overrides replace it), all of them are
-//         there when they are 5 or fewer, and no entry stands twice
+//   M1    every strength and weakness comes from an ability's block (a variant's overrides replace it) or from a part
+//         (M5), all of the abilities' are there when they are 5 or fewer, and no entry stands twice
 //   M3    a strength pairs with a weakness of the same ability: in order, a further strength with the last weakness
 //   M4    at most 5 entries in each of the four matchup lists (defaults.matchup_lists), the signature's first, then each
 //         extra ability's in the abilities' order
+//   M5    behind them the parts' lines (the word lists' brings, word for word): a part's strength and weakness together
+//         and paired with each other, no part in a list that holds more than defaults.matchup_lists.parts.fill entries,
+//         and fewer weaknesses than that only when no part can speak any more. Which parts speak is the dice's choice,
+//         which this checker does not judge
+//   M6    no line of a part that the card does not have or that must stay silent: a weapon it has only some of the time,
+//         anything but the repair line of a weapon that only heals, a link on one of the two lists already, or a strength
+//         that names what counters the card or beats it (parts.beats)
 //   C1    the number of mobility traits, armour models and weapon traits (every weapon) is one that rules.counts gives a
 //         weight, and none is listed twice
 //   C3    exactly one 'who gets out' outcome, at most one 'what is left' outcome, no pair from never_together
@@ -1118,7 +1126,13 @@ function expectedCounterLists(ctx) {
     // they belong to. A second form's weapon adds no link (section 18).
     const of = slot => weapons.filter(x => x.slot === slot).map(x => x.w)
     const inOrder = ['primary', 'secondary'].flatMap(slot => of(slot).flatMap(w => (w.family === 'adaptive' ? of('conditional') : [w])))
-    for (const w of inOrder) for (const l of T['damage-types'][w.damage]?.strong_vs || []) counters.push({ ref: l, why: X.derived_reasons?.[parseRef(l).kind], src: 'parts' })
+    for (const w of inOrder) {
+      for (const l of T['damage-types'][w.damage]?.strong_vs || []) {
+        const { kind, id } = parseRef(l)
+        if (kind === 'target' && !w.can_target.includes(id)) continue // the weapon cannot hit it
+        counters.push({ ref: l, why: X.derived_reasons?.[kind], src: 'parts' })
+      }
+    }
   }
   // N5: a link that stands under countered by on the card is not under counters too, nor one whose range shares a rank.
   const never = D.matchup_lists?.never_both
@@ -1188,8 +1202,45 @@ function checkCounters(ctx, add) {
   if (!card.matchups.countered_by.some(e => data.isSatisfiable(e.ref))) add('N2', '/matchups/countered_by', 'no counter that some card can satisfy (no-counter)')
 }
 
-// M1, M3, M4: strengths and weaknesses come from the abilities, paired within one ability.
-function checkStrengths({ data, card, abil }, add) {
+/** M6: the parts that can say something about the card, each with its link, its lines and, when it must stay silent, why.
+ *  Read from the card and the word lists' `brings` alone; which of them speak is the dice's choice. */
+function speakingParts({ data, card, p }) {
+  const rule = data.rules.defaults.matchup_lists.parts
+  const always = ['primary', 'secondary'].map(slot => p.armament[slot]).filter(Boolean)
+  const found = [] // [word list, link kind, term]
+  const add = (list, kind, ...terms) => { for (const t of terms.flat()) if (t) found.push([list, kind, t]) }
+  add('speed-bands', 'speed', p.mobility.speed)
+  add('sizes', 'size', p.body.size)
+  add('armour-classes', 'armour-class', p.armour.class)
+  add('armour-models', 'armour-model', p.armour.models)
+  add('mobility', 'mobility', p.mobility.base)
+  add('mobility-traits', 'mobility-trait', p.mobility.traits)
+  add('sensor-traits', 'sensor', p.sensors.traits)
+  add('sight-bands', 'sight', p.sensors.sight)
+  add('crew-models', 'crew', p.crew.model)
+  always.forEach((w, i) => {
+    if (w.family === 'adaptive') return // its conditional weapons are on the card only some of the time
+    if (w.damage === 'repair') { if (w.family === 'repair-tool') add('weapon-families', 'weapon', w.family); return }
+    if (i === 0) add('range-bands', 'range', w.range) // the main weapon
+    add('weapon-families', 'weapon', w.family)
+    add('weapon-delivery', 'delivery', w.delivery)
+    add('weapon-traits', 'weapon-trait', w.traits)
+  })
+  const out = new Map()
+  for (const [list, kind, id] of found) {
+    const b = data.terms[list][id]?.brings, link = `${kind}:${id}`
+    if (!b || !Object.hasOwn(rule.weights, list) || out.has(link)) continue
+    const strength = b.strengths?.[0], weakness = b.weaknesses[0]
+    const against = strength ? card.matchups.countered_by.find(c => [link, ...(rule.beats[link] || [])].some(l => sameThing(data, c.ref, l))) : undefined
+    out.set(link, { link, strength, weakness, silent: against && `the card is countered by ${against.ref}` })
+  }
+  return out
+}
+
+// M1, M3 to M6: strengths and weaknesses come from the abilities, paired within one ability, and behind them from the
+// parts, each part's strength paired with its own weakness.
+function checkStrengths(ctx, add) {
+  const { data, card, abil } = ctx
   const X = data.texts
   const max = data.rules.defaults.matchup_lists?.max
   const M = card.matchups
@@ -1199,26 +1250,46 @@ function checkStrengths({ data, card, abil }, add) {
   const ES = entries('strengths'), EW = entries('weaknesses')
   const sources = (list, E) => M[list].map(e => E.filter(x => x.ref === e.ref && x.why === e.why))
   const SS = sources('strengths', ES), SW = sources('weaknesses', EW)
-  for (const [list, E, S] of [['strengths', ES, SS], ['weaknesses', EW, SW]]) {
+  const parts = speakingParts(ctx)
+  // The part an entry comes from, when it comes from no ability; a line of a word list that no part of this card may say
+  // is told as M6.
+  const partOf = (list, S) => M[list].map((e, i) => {
+    if (S[i].length) return undefined
+    const x = parts.get(e.ref)
+    if (x?.[list === 'strengths' ? 'strength' : 'weakness']?.why === e.why) return x
+    return undefined
+  })
+  const PS = partOf('strengths', SS), PW = partOf('weaknesses', SW)
+  const known = (list, e) => Object.values(data.terms).some(ts => Object.values(ts).some(t => (t.brings?.[list] || []).some(r => r.ref === e.ref && r.why === e.why)))
+  for (const [list, E, S, L] of [['strengths', ES, SS, PS], ['weaknesses', EW, SW, PW]]) {
     if (M[list].length > max) add('M4', `/matchups/${list}`, `${M[list].length} entries; at most ${max}`)
     let told = false
-    S.forEach((src, i) => { if (!src.length) { told = true; add('M1', `/matchups/${list}/${i}`, `${M[list][i].ref} ('${M[list][i].why}') comes from no ability on the card (parts add none)`) } })
+    S.forEach((src, i) => {
+      if (src.length || L[i]) return
+      told = true
+      const e = M[list][i]
+      if (known(list, e)) add('M6', `/matchups/${list}/${i}`, `${e.ref} ('${e.why}') is the line of a part that this card does not have, or that says nothing here`)
+      else add('M1', `/matchups/${list}/${i}`, `${e.ref} ('${e.why}') comes from no ability on the card and from none of its parts`)
+    })
     // The same link from two abilities with two reasons is two entries; the same entry twice is one too many.
     const whole = M[list].map(e => `${e.ref}|${e.why}`)
     whole.forEach((k, i) => { if (whole.indexOf(k) !== i) { told = true; add('M1', `/matchups/${list}/${i}`, `${M[list][i].ref} ('${M[list][i].why}') is listed twice`) } })
     const found = new Set(S.flat())
+    const own = whole.filter((k, i) => !L[i]) // the abilities' entries
     if (E.length <= max) {
       for (const x of E) if (!found.has(x)) { told = true; add('M1', `/matchups/${list}`, `${x.ref} of ability ${x.src} ('${x.why}') is missing`) }
-    } else if (M[list].length !== max) { told = true; add('M1', `/matchups/${list}`, `${M[list].length} entries; with ${E.length} the list keeps ${max}`) }
+    } else if (own.length !== max) { told = true; add('M1', `/matchups/${list}`, `${own.length} entries from abilities; with ${E.length} the list keeps ${max}`) }
     const firstOther = S.findIndex(src => src.length && !src.some(x => x.src === 0))
     if (firstOther >= 0 && S.slice(firstOther).some(src => src.some(x => x.src === 0) && !src.some(x => x.src !== 0))) { told = true; add('M4', `/matchups/${list}`, "the signature's entries must come first") }
+    const firstPart = L.findIndex(Boolean)
+    if (firstPart >= 0 && S.slice(firstPart).some(src => src.length)) { told = true; add('M5', `/matchups/${list}/${firstPart}`, "the abilities' entries come before those of the parts") }
     const want = E.slice(0, max)
-    if (!told && whole.some((k, i) => k !== `${want[i]?.ref}|${want[i]?.why}`)) add('M4', `/matchups/${list}`, `the order is ${want.map(x => x.ref).join(', ')} (the abilities in their order, the signature first)`)
+    if (!told && own.some((k, i) => k !== `${want[i]?.ref}|${want[i]?.why}`)) add('M4', `/matchups/${list}`, `the order is ${want.map(x => x.ref).join(', ')} (the abilities in their order, the signature first)`)
   }
   // M3: within one ability, strength k pairs with weakness k, a further strength with the last weakness.
   M.strengths.forEach((s, i) => {
     const w = M.weaknesses[s.paired_with]
-    if (!w) return // a missing weakness is the validator's error
+    if (!w || PS[i]) return // a missing weakness is the validator's error; a part's pair is M5's
     const ok = SS[i].some(x => {
       const ws = EW.filter(y => y.src === x.src)
       if (!ws.length) return false
@@ -1226,8 +1297,37 @@ function checkStrengths({ data, card, abil }, add) {
       return SW[s.paired_with].includes(partner)
     })
     if (!ok && SS[i].length) add('M3', `/matchups/strengths/${i}/paired_with`, `${s.ref} is paired with ${w.ref}, which is not its partner in the same ability`)
-    else if (!SS[i].length) add('M3', `/matchups/strengths/${i}/paired_with`, `${s.ref} comes from no ability, so its pair is not from one ability`)
+    else if (!SS[i].length && !known('strengths', s)) add('M3', `/matchups/strengths/${i}/paired_with`, `${s.ref} comes from no ability and no part, so its pair is not from one of them`)
   })
+  checkPartLines(ctx, { parts, PS, PW, SS, SW }, add)
+}
+
+// M5: a part's two lines come together and pair with each other, no part speaks in a list that holds `fill` entries, and
+// no list is left short while a part could still speak. M6: a part that must stay silent does.
+function checkPartLines({ data, card }, { parts, PS, PW, SS, SW }, add) {
+  const { fill } = data.rules.defaults.matchup_lists.parts
+  const M = card.matchups
+  const byAbility = new Set([...M.strengths.filter((e, i) => SS[i].length), ...M.weaknesses.filter((e, i) => SW[i].length)].map(e => e.ref))
+  for (const [list, L] of [['strengths', PS], ['weaknesses', PW]]) {
+    if (L.some(Boolean) && M[list].length > fill) add('M5', `/matchups/${list}`, `${M[list].length} entries with lines of parts; the parts fill a list up to ${fill}`)
+    L.forEach((x, i) => {
+      if (!x) return
+      if (x.silent) add('M6', `/matchups/${list}/${i}`, `${x.link} says nothing on this card: ${x.silent}`)
+      if (byAbility.has(x.link)) add('M6', `/matchups/${list}/${i}`, `${x.link} says nothing on this card: an ability's line has the same link`)
+    })
+  }
+  let before = -1
+  PS.forEach((x, i) => {
+    if (!x) return
+    const at = M.strengths[i].paired_with
+    if (PW[at] !== x) add('M5', `/matchups/strengths/${i}/paired_with`, `${x.link} pairs with its own weakness ('${x.weakness.why}')`)
+    else if (at < before) add('M5', `/matchups/strengths/${i}`, 'the strengths of the parts stand in the order of their weaknesses')
+    before = at
+  })
+  PW.forEach((x, i) => { if (x?.strength && !PS.includes(x)) add('M5', `/matchups/weaknesses/${i}`, `${x.link} has a strength too ('${x.strength.why}'), and the two come in together`) })
+  if (M.weaknesses.length >= fill) return
+  const more = [...parts.values()].find(x => !x.silent && !byAbility.has(x.link) && !PW.includes(x) && (!x.strength || M.strengths.length < fill))
+  if (more) add('M5', '/matchups/weaknesses', `${M.weaknesses.length} entries, and ${more.link} could still speak (the parts fill a list up to ${fill})`)
 }
 
 // C3 and section 7's on-death row.

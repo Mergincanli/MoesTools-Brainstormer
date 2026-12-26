@@ -163,6 +163,26 @@ if (!eqSet(Object.keys(D.input_odds.flavour), ids('faction-flavours'))) err(`rul
 // operating seats = every seat a crew model has, but the driver
 const crewSeats = [...new Set(ids('crew-models').flatMap(c => terms['crew-models'][c].seats || []))].filter(s => s !== 'driver')
 if (!eqSet(D.seats.operating, crewSeats)) err(`rules defaults.seats.operating: ${diff(D.seats.operating, crewSeats)}`)
+// the lines of the parts (M5, M6): every list with a line is weighed and the other way round, a line names its own part,
+// and a part has at most one strength and one weakness, never a strength alone; what a strength beats are links that
+// exist, for a part with a strength
+const PARTS = D.matchup_lists.parts
+if (PARTS.fill > D.matchup_lists.max) err(`rules matchup_lists.parts.fill: ${PARTS.fill}, over the ${D.matchup_lists.max} of a list (M4)`)
+const ownLink = Object.fromEntries(Object.entries(REF_KINDS).filter(([, r]) => r.vocab).map(([kind, r]) => [r.vocab, kind]))
+const partLines = Object.keys(terms).flatMap(list => ids(list).filter(id => terms[list][id].brings).map(id => ({ list, id, link: `${ownLink[list]}:${id}`, ...terms[list][id].brings })))
+if (!eqSet(Object.keys(PARTS.weights), [...new Set(partLines.map(x => x.list))])) err(`rules matchup_lists.parts.weights: ${diff(Object.keys(PARTS.weights), [...new Set(partLines.map(x => x.list))])}`)
+for (const x of partLines) {
+  for (const r of [...(x.strengths || []), ...(x.weaknesses || [])]) if (r.ref !== x.link) err(`${x.list} ${x.id} brings: ${r.ref} is not the part itself (M5)`)
+  if (x.weaknesses?.length !== 1 || (x.strengths || []).length > 1) err(`${x.list} ${x.id} brings: one weakness, and one strength at most (M5)`)
+  if (x.counters || x.countered_by) err(`${x.list} ${x.id} brings: the generator reads no counters here (G15)`)
+}
+for (const [link, beaten] of Object.entries(PARTS.beats)) {
+  if (!partLines.some(x => x.link === link && x.strengths)) err(`rules matchup_lists.parts.beats: ${link} is no part with a strength`)
+  for (const ref of beaten) checkRef(`rules matchup_lists.parts.beats ${link}`, ref)
+}
+const twiceSaid = partLines.flatMap(x => [...(x.strengths || []), ...(x.weaknesses || [])]).map(r => r.why).filter((w, i, all) => all.indexOf(w) !== i)
+if (twiceSaid.length) err(`brings: a sentence stands on two parts: ${twiceSaid[0]}`)
+say(`brings: ${partLines.length} parts with a weakness, ${partLines.filter(x => x.strengths).length} of them with a strength (M5)`)
 for (const id of D.second_form.via) checkPattern('rules defaults.second_form.via', id)
 for (const { pattern, variant } of D.second_form.one_flies) {
   if (!D.second_form.via.includes(pattern)) err(`rules defaults.second_form.one_flies: ${pattern} gives no second form`)
@@ -488,6 +508,7 @@ const cardSentences = [
   ...Object.entries(X.derived_reasons).map(([k, s]) => [`derived_reasons.${k}`, s]),
   ...Object.entries(X.escapes).map(([k, s]) => [`escapes.${k}`, s]),
   ...Object.entries(X.neutral).map(([k, s]) => [`neutral.${k}`, s]),
+  ...partLines.flatMap(x => [...(x.strengths || []), ...(x.weaknesses || [])].map(r => [`brings ${x.link}`, r.why])),
   ...Object.entries(X.templates).flatMap(([k, t]) => [[`templates.${k}.template`, t.template || ''], ...Object.entries(t.actions || {}).map(([a, s]) => [`templates.${k}.actions.${a}`, s])]),
 ]
 // (a) no run of six words in a row from any pattern's text

@@ -5,21 +5,37 @@
   "description": "How far a weapon reaches, relative to the top-down screen. For source units the band compares the weapon with its own game: with the reach of the game's reference weapon (registry range_reference, usually the basic rifle) and with its own unit's sight (see each term's coding rule and the tie-breaks). It does not compare the weapon with the screen or with the unit's other weapons. Each weapon gets one band, from its longest reach against any target, as the stock weapon with no upgrades or veterancy.",
   "group": "supporting",
   "status": "approved",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "terms": [
     {
       "id": "melee",
       "label": "Melee",
       "description": "Touching distance.",
       "rank": 1,
-      "source_rule": "Hits only at touching distance: claws, blades, a bite. A unit that leaps or latches onto its target is still melee."
+      "source_rule": "Hits only at touching distance: claws, blades, a bite. A unit that leaps or latches onto its target is still melee.",
+      "brings": {
+        "weaknesses": [
+          {
+            "ref": "range:melee",
+            "why": "Landing a close blow means crossing all their fire first."
+          }
+        ]
+      }
     },
     {
       "id": "short",
       "label": "Short",
       "description": "A few soldier-lengths: shotguns, flamethrowers.",
       "rank": 2,
-      "source_rule": "Longest reach under 0.7 times the reference weapon's."
+      "source_rule": "Longest reach under 0.7 times the reference weapon's.",
+      "brings": {
+        "weaknesses": [
+          {
+            "ref": "range:short",
+            "why": "Closing in to fire means longer guns get the first shots."
+          }
+        ]
+      }
     },
     {
       "id": "medium",
@@ -33,14 +49,42 @@
       "label": "Long",
       "description": "Near the edge of the visible screen: snipers, missiles.",
       "rank": 4,
-      "source_rule": "Longest reach over 1.5 times the reference weapon's, unless off-screen applies."
+      "source_rule": "Longest reach over 1.5 times the reference weapon's, unless off-screen applies.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "range:long",
+            "why": "You can open fire before they are close enough to answer."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "range:long",
+            "why": "Cluttered ground hides targets, and then the extra reach buys nothing."
+          }
+        ]
+      }
     },
     {
       "id": "off-screen",
       "label": "Off-screen",
       "description": "Beyond the camera view; needs spotting, a zoom or a scope mode.",
       "rank": 5,
-      "source_rule": "Any one of these: the weapon is long by its reach (figure or words) and reaches past its own unit's sight figure, the figure its sight band uses (for an add-on or a turret, the unit that carries it), where a reach known only from words passes that figure only when the sources say so; the source says it needs spotters or fires at targets beyond its own sight; or the shot is steered through its own camera, such as a TV-guided missile. A scope or zoom alone is not enough, and calling a weapon long-ranged never makes it off-screen."
+      "source_rule": "Any one of these: the weapon is long by its reach (figure or words) and reaches past its own unit's sight figure, the figure its sight band uses (for an add-on or a turret, the unit that carries it), where a reach known only from words passes that figure only when the sources say so; the source says it needs spotters or fires at targets beyond its own sight; or the shot is steered through its own camera, such as a TV-guided missile. A scope or zoom alone is not enough, and calling a weapon long-ranged never makes it off-screen.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "range:off-screen",
+            "why": "Victims never see who fired, since you strike from beyond their view."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "range:off-screen",
+            "why": "Without someone spotting for you, this reach is firing at nothing."
+          }
+        ]
+      }
     }
   ],
   "tie_breaks": [

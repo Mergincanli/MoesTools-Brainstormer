@@ -5,7 +5,7 @@
   "description": "Extras on top of the base mobility; a card has up to two. Traits marked 'uses a key' are buttons: they count toward the tier's key budget and need their matching mechanic pattern. A source unit that leaps or teleports by itself, with no key, still takes the trait, with a passive ability that links its pattern.",
   "group": "supporting",
   "status": "approved",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "terms": [
     {
       "id": "amphibious",
@@ -16,6 +16,20 @@
       "uses_key": false,
       "excluded": {
         "mobility": ["rotor", "jet", "airship", "jetpack", "hover"]
+      },
+      "brings": {
+        "strengths": [
+          {
+            "ref": "mobility-trait:amphibious",
+            "why": "Water that others must walk around becomes your way in."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "mobility-trait:amphibious",
+            "why": "Out on the water there is nowhere to duck for cover."
+          }
+        ]
       }
     },
     {
@@ -28,7 +42,21 @@
       "allowed": {
         "mobility": ["foot", "legs-multi"]
       },
-      "source_rule": "Code it when the sources show the unit moving up walls, cliffs or buildings that stop other units of its kind, however it holds on (legs, claws, hover thrust). A jump or a flight up or over the obstacle is not climb (see leap; a jetpack is the unit's mobility). Where the trait's rules leave out the unit's class or mobility, code it anyway; the validator lists the break as atypical, which is evidence for relaxing the rule."
+      "source_rule": "Code it when the sources show the unit moving up walls, cliffs or buildings that stop other units of its kind, however it holds on (legs, claws, hover thrust). A jump or a flight up or over the obstacle is not climb (see leap; a jetpack is the unit's mobility). Where the trait's rules leave out the unit's class or mobility, code it anyway; the validator lists the break as atypical, which is evidence for relaxing the rule.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "mobility-trait:climb",
+            "why": "Cliffs become a back door into places the enemy thought safe."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "mobility-trait:climb",
+            "why": "Alone on a high ledge, you are far from any help."
+          }
+        ]
+      }
     },
     {
       "id": "crush",
@@ -39,6 +67,20 @@
       "uses_key": false,
       "allowed": {
         "sizes": ["medium", "large", "huge"]
+      },
+      "brings": {
+        "strengths": [
+          {
+            "ref": "mobility-trait:crush",
+            "why": "You flatten small enemies just by moving over them."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "mobility-trait:crush",
+            "why": "Chasing someone to run over drags you close to their friends."
+          }
+        ]
       }
     },
     {
@@ -116,7 +158,15 @@
       },
       "rarity": "uncommon",
       "uses_key": true,
-      "pattern": "deploy-siege-mode"
+      "pattern": "deploy-siege-mode",
+      "brings": {
+        "weaknesses": [
+          {
+            "ref": "mobility-trait:deploy-anchor",
+            "why": "Once you settle in, everyone learns exactly where to hit you."
+          }
+        ]
+      }
     }
   ]
 }

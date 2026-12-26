@@ -1,15 +1,18 @@
-// Step 17, the matchups: strengths and weaknesses (M1 to M4) and the counters (N1 to N4).
+// Step 17, the matchups: strengths and weaknesses (M1 to M6) and the counters (N1 to N4).
 //
 // Strengths and weaknesses come from the abilities' blocks, the signature's first (a variant's overrides replace the
 // base lists, M1); every link is true on the card (M2, made so by the steps before). Within one ability its strengths
-// pair with its weaknesses in order, and a strength past its last weakness pairs with that last one (M3). Countered by
+// pair with its weaknesses in order, and a strength past its last weakness pairs with that last one (M3). The card's
+// parts then fill both lists (M5, M6: part-lines.ts). Countered by
 // and counters: the abilities' links first, the signature's first, then the links from the card's parts in section 18's
 // order (N4). Links no card can satisfy are dropped from countered by (N2); which links can be satisfied is worked out
 // once per data version from the rules (N3). Each list keeps at most `max` entries (M4, rules.json matchup_lists).
 import { blockFor } from './patterns.ts'
 import { indexOf, term, termsOf, usablePattern, type Index } from './data.ts'
 import { abilitiesOf } from './keys.ts'
+import type { Dice } from './dice.ts'
 import { linksMeet, parseLink, targetOf } from './links.ts'
+import { addPartLines } from './part-lines.ts'
 import { neverOnCardWeapon } from './patterns.ts'
 import { ADAPTIVE } from './weapons.ts'
 import { maxSpice } from './odds.ts'
@@ -92,11 +95,11 @@ function capped<T extends MatchLine>(lines: readonly T[], max: number): T[] {
 }
 
 /**
- * The card's four matchup lists, or why the card fails (a block flag: strength-without-weakness when a strength has no
+ * The card's four matchup lists (`dice` draws the parts that fill the first two, M5), or why the card fails (a block flag: strength-without-weakness when a strength has no
  * weakness of its own ability on the card, M3; no-counter when no satisfiable countered-by link is left, N2), or an
  * empty counters list (the card schema needs one entry).
  */
-export function matchupsOf(ix: Index, p: DraftParts): Matchups | { flag?: string; problem: string } {
+export function matchupsOf(ix: Index, p: DraftParts, dice: Dice): Matchups | { flag?: string; problem: string } {
   const { max } = rule(ix)
   const texts = ix.data.texts
   const strengths: StrengthLine[] = []
@@ -147,15 +150,20 @@ export function matchupsOf(ix: Index, p: DraftParts): Matchups | { flag?: string
   // N2: links no card can satisfy are dropped; at least one must be left.
   const countered = capped(cb.filter(l => !immune(l.ref) && satisfiable(ix, l.ref)), max)
   if (!countered.length) return { flag: 'no-counter', problem: 'no countered-by link some card can satisfy (N2)' }
+  addPartLines(ix, p, dice, S, W, countered)
   // Counters: the abilities' links, then for the primary weapon and the secondary what its damage type is strong
-  // against, in the word list's order.
+  // against, in the word list's order. A kind of target counts only when the weapon can hit it.
   if (dl.counters_from_damage) {
     // The conditional weapons count at the place of the adaptive weapon they belong to, in their order (section 18).
     const conditional = (p.armament.conditional ?? []).map(c => c.weapon)
     const inTurn = [p.armament.primary, p.armament.secondary].flatMap(w => (w?.family === ADAPTIVE ? conditional : w ? [w] : []))
     for (const w of inTurn) {
       const dt = typeof w.damage === 'string' ? term(ix, 'damage-types', w.damage) : undefined
-      for (const l of dt?.strong_vs ?? []) counters.push({ ref: l, why: (reason as Record<string, string>)[parseLink(l).kind] ?? '', list: 'counters' })
+      for (const l of dt?.strong_vs ?? []) {
+        const { kind, id } = parseLink(l)
+        if (kind === 'target' && !(w.can_target ?? []).includes(id)) continue
+        counters.push({ ref: l, why: (reason as Record<string, string>)[kind] ?? '', list: 'counters' })
+      }
     }
   }
   // N5: what stands under countered by on the card is never under counters too, nor a range that shares a term with it.

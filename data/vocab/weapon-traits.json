@@ -5,46 +5,144 @@
   "description": "Combinable twists on a weapon. A card's weapon has up to three; a researched weapon up to four.",
   "group": "supporting",
   "status": "approved",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "terms": [
     {
       "id": "splash",
       "label": "Splash",
       "description": "Damages an area around the impact.",
-      "source_rule": "Set it when the sources say the hit hurts everything in an area around the impact. Leave it off when they say it hits one target at a time, call the area tiny or very small, or disagree. An area effect that does no damage, such as an area stun, is not splash. A radius figure in the sources counts as saying the hit hurts an area. Tiny or very small must be the sources' own words, never a judgement from the figure."
+      "source_rule": "Set it when the sources say the hit hurts everything in an area around the impact. Leave it off when they say it hits one target at a time, call the area tiny or very small, or disagree. An area effect that does no damage, such as an area stun, is not splash. A radius figure in the sources counts as saying the hit hurts an area. Tiny or very small must be the sources' own words, never a judgement from the figure.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:splash",
+            "why": "Bunched enemies all pay for standing close to each other."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:splash",
+            "why": "Against a single target, the wide blast is mostly wasted."
+          }
+        ]
+      }
     },
     {
       "id": "pierce",
       "label": "Pierce",
       "description": "Passes through the first target to hit others behind it.",
-      "source_rule": "Set it when the sources say a shot, flame or beam also hurts what stands further along its line of fire. Add splash only when they call that line splash or area damage. A line swept across the aim is splash alone."
+      "source_rule": "Set it when the sources say a shot, flame or beam also hurts what stands further along its line of fire. Add splash only when they call that line splash or area damage. A line swept across the aim is splash alone.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:pierce",
+            "why": "Hiding behind a friend does not save anyone from this shot."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:pierce",
+            "why": "When they come from all sides, it only ever hits one."
+          }
+        ]
+      }
     },
     {
       "id": "chain",
       "label": "Chain",
-      "description": "Jumps from the first target to nearby ones."
+      "description": "Jumps from the first target to nearby ones.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:chain",
+            "why": "Hits leap onto nearby enemies, so crowds fall apart quickly."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:chain",
+            "why": "With nobody standing near your target, the jump does nothing."
+          }
+        ]
+      }
     },
     {
       "id": "damage-over-time",
       "label": "Damage over time",
-      "description": "Keeps hurting the target after the hit: burning, corrosion, damage from inside."
+      "description": "Keeps hurting the target after the hit: burning, corrosion, damage from inside.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:damage-over-time",
+            "why": "Hit once and duck away while the hurt keeps working."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:damage-over-time",
+            "why": "Full harm takes a while, so they can still shoot back."
+          }
+        ]
+      }
     },
     {
       "id": "zone",
       "label": "Lingering zone",
-      "description": "Leaves a hazard on the ground (fire, gas, nanites) that hurts whoever stands in it."
+      "description": "Leaves a hazard on the ground (fire, gas, nanites) that hurts whoever stands in it.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:zone",
+            "why": "Ground you hit stays dangerous, forcing enemies to go another way."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:zone",
+            "why": "Patient enemies simply wait it out and lose very little."
+          }
+        ]
+      }
     },
     {
       "id": "charge-up",
       "label": "Charge-up",
       "description": "Hold to charge, then release: a stronger shot, or a burst of more shots.",
-      "source_rule": "Set it when the sources say the player holds the trigger to build the shot up before it fires. Energy that builds while the weapon keeps firing, released by another key or by itself, is not charge-up: describe it in the summary."
+      "source_rule": "Set it when the sources say the player holds the trigger to build the shot up before it fires. Energy that builds while the weapon keeps firing, released by another key or by itself, is not charge-up: describe it in the summary.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:charge-up",
+            "why": "A held shot can land a blow they did not see coming."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:charge-up",
+            "why": "Winding up takes time, and a rush catches you mid charge."
+          }
+        ]
+      }
     },
     {
       "id": "spin-up",
       "label": "Spin-up",
       "description": "Fires slowly at first and speeds up while held.",
-      "source_rule": "Set it when the sources say or show the rate of fire rising while the weapon keeps firing; continuous-fire stages in a stats table count, because the rise is how it fires."
+      "source_rule": "Set it when the sources say or show the rate of fire rising while the weapon keeps firing; continuous-fire stages in a stats table count, because the rise is how it fires.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:spin-up",
+            "why": "Once it gets going, the rapid fire is hard to face."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:spin-up",
+            "why": "Slow starts mean a quick peek barely hurts anyone."
+          }
+        ]
+      }
     },
     {
       "id": "overheat",
@@ -52,6 +150,20 @@
       "description": "Fires continuously until it overheats, then must cool down.",
       "excluded": {
         "weapon-traits": ["magazine"]
+      },
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:overheat",
+            "why": "You can hold the pressure on without stopping to reload."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:overheat",
+            "why": "Push too long and you stand there waiting for it to cool."
+          }
+        ]
       }
     },
     {
@@ -61,35 +173,119 @@
       "excluded": {
         "weapon-traits": ["overheat"]
       },
-      "source_rule": "Set it only when the sources show the reload as part of how this weapon fights: they describe it firing a burst or salvo and then stopping to reload, name its reload or clip as a strength or weakness of this weapon, or say its ammo runs out and comes back on its own. A reload time in a stats table, a passing mention, or a comparison of how often two guns reload does not count. A weapon that holds one shot per reload (a single-shot launcher or cannon) never gets it for that reload: its reload is its rate of fire, so say in the summary, in words, how long it takes. The same holds for a fixed burst that the game repeats at its normal rate of fire (a pair of shells or missiles, then a wait), even when a source calls the wait a reload: only a clip or an ammunition count in the sources (so many shots, then a reload of their own) makes it a magazine."
+      "source_rule": "Set it only when the sources show the reload as part of how this weapon fights: they describe it firing a burst or salvo and then stopping to reload, name its reload or clip as a strength or weakness of this weapon, or say its ammo runs out and comes back on its own. A reload time in a stats table, a passing mention, or a comparison of how often two guns reload does not count. A weapon that holds one shot per reload (a single-shot launcher or cannon) never gets it for that reload: its reload is its rate of fire, so say in the summary, in words, how long it takes. The same holds for a fixed burst that the game repeats at its normal rate of fire (a pair of shells or missiles, then a wait), even when a source calls the wait a reload: only a clip or an ammunition count in the sources (so many shots, then a reload of their own) makes it a magazine.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:magazine",
+            "why": "A full load lets you hit hard when the moment comes."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:magazine",
+            "why": "Run dry at the wrong time and you can only wait."
+          }
+        ]
+      }
     },
     {
       "id": "homing",
       "label": "Homing",
       "description": "Shots steer toward the target.",
-      "source_rule": "Only for shots that steer themselves after firing with no lock step and no steering by the shooter, such as smart rockets. Never with lock-on or guided delivery, which already steer."
+      "source_rule": "Only for shots that steer themselves after firing with no lock step and no steering by the shooter, such as smart rockets. Never with lock-on or guided delivery, which already steer.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:homing",
+            "why": "Shots bend after targets that try to slip away."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:homing",
+            "why": "Clever targets lead your shots straight into a wall."
+          }
+        ]
+      }
     },
     {
       "id": "knockback",
       "label": "Knockback",
-      "description": "Pushes targets away."
+      "description": "Pushes targets away.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:knockback",
+            "why": "Shove enemies out of cover or away from your friends."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:knockback",
+            "why": "Pushing a target can throw it out of your teammate's aim."
+          }
+        ]
+      }
     },
     {
       "id": "slow",
       "label": "Slow",
-      "description": "Slows the target."
+      "description": "Slows the target.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:slow",
+            "why": "Anyone you hit turns sluggish and struggles to get away."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:slow",
+            "why": "Slowed enemies still shoot back just as hard as before."
+          }
+        ]
+      }
     },
     {
       "id": "root",
       "label": "Root / pin",
       "description": "The target can't move but can still fire and use abilities.",
-      "source_rule": "Set it on any weapon whose sources say it stops the target moving for a time, whatever its family (a stasis ray, a magnetic lift, a freeze). When they say the target can neither move nor fire, set root and silence together. A stop of only a moment is stun. No family or damage type brings it by itself: a cryo weapon gets it only when its sources say the frozen target cannot move."
+      "source_rule": "Set it on any weapon whose sources say it stops the target moving for a time, whatever its family (a stasis ray, a magnetic lift, a freeze). When they say the target can neither move nor fire, set root and silence together. A stop of only a moment is stun. No family or damage type brings it by itself: a cryo weapon gets it only when its sources say the frozen target cannot move.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:root",
+            "why": "Pin a target where it stands, then your team closes in."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:root",
+            "why": "Rooted foes keep firing, so stay out of their sights."
+          }
+        ]
+      }
     },
     {
       "id": "silence",
       "label": "Silence / disarm",
       "description": "The target can move but can't fire or use abilities.",
-      "source_rule": "Set it on any weapon whose sources say it stops the target firing or using abilities for a time, whatever its family; with root when the target can neither move nor fire (see root). No family or damage type brings it by itself."
+      "source_rule": "Set it on any weapon whose sources say it stops the target firing or using abilities for a time, whatever its family; with root when the target can neither move nor fire (see root). No family or damage type brings it by itself.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:silence",
+            "why": "Shut their guns and tricks off right when it matters."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:silence",
+            "why": "Silenced enemies can still run, so press before they slip away."
+          }
+        ]
+      }
     },
     {
       "id": "stun",
@@ -102,39 +298,119 @@
       "id": "suppress",
       "label": "Suppress",
       "description": "Sustained fire pins targets: slows them and spoils their aim while under fire.",
-      "source_rule": "Set it only when the sources say this weapon's own fire, with no ability in use, pins or suppresses targets as one of its main jobs, as with a machine gun built for it. A weapon that pins only now and then, or only while an ability is active, does not get it; that ability links the suppress-with-fire pattern instead."
+      "source_rule": "Set it only when the sources say this weapon's own fire, with no ability in use, pins or suppresses targets as one of its main jobs, as with a machine gun built for it. A weapon that pins only now and then, or only while an ability is active, does not get it; that ability links the suppress-with-fire pattern instead.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:suppress",
+            "why": "Keep firing and enemies duck, slow down and shoot badly."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:suppress",
+            "why": "Letting up even briefly gives them their nerve back."
+          }
+        ]
+      }
     },
     {
       "id": "mark",
       "label": "Mark",
-      "description": "Tags the target so the whole team sees it and hits it harder for a time. A mark or marker of the game's own counts even if it reveals nothing (it only helps missiles lock, or pays when the target dies); the summary says what it does."
+      "description": "Tags the target so the whole team sees it and hits it harder for a time. A mark or marker of the game's own counts even if it reveals nothing (it only helps missiles lock, or pays when the target dies); the summary says what it does.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:mark",
+            "why": "Everyone on your team sees your target and piles on."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:mark",
+            "why": "With no teammate around to follow up, the tag does little."
+          }
+        ]
+      }
     },
     {
       "id": "min-range",
       "label": "Minimum range",
-      "description": "Can't hit targets inside a dead zone close to the unit."
+      "description": "Can't hit targets inside a dead zone close to the unit.",
+      "brings": {
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:min-range",
+            "why": "Anyone who gets right up to you is safe from this weapon."
+          }
+        ]
+      }
     },
     {
       "id": "friendly-fire",
       "label": "Friendly fire",
-      "description": "Its splash or penetration also hurts allies."
+      "description": "Its splash or penetration also hurts allies.",
+      "brings": {
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:friendly-fire",
+            "why": "One careless shot into a brawl can hurt your own side."
+          }
+        ]
+      }
     },
     {
       "id": "finite-ammo",
       "label": "Limited ammo",
       "description": "Carries a fixed stock that does not come back by itself; only a teammate, a station or a pickup refills it, if anything does. A stock that refills on its own over time is magazine.",
-      "source_rule": "When the unit has the limited-ammo resource, give this trait only to the weapons that draw on it while others do not (a 'Mech's autocannon and missiles beside its lasers); when every weapon draws on it, the resource alone says so."
+      "source_rule": "When the unit has the limited-ammo resource, give this trait only to the weapons that draw on it while others do not (a 'Mech's autocannon and missiles beside its lasers); when every weapon draws on it, the resource alone says so.",
+      "brings": {
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:finite-ammo",
+            "why": "Once the stock runs out, find a refill or stop using it."
+          }
+        ]
+      }
     },
     {
       "id": "shield-breaker",
       "label": "Shield-breaker",
-      "description": "Deals bonus damage to shields and barriers."
+      "description": "Deals bonus damage to shields and barriers.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:shield-breaker",
+            "why": "Enemy shields crumble fast under your fire."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:shield-breaker",
+            "why": "Against anyone without a shield, that extra bite is wasted."
+          }
+        ]
+      }
     },
     {
       "id": "heal-on-hit",
       "label": "Heals on hit",
       "description": "Damage dealt restores the attacker's health.",
-      "notes": "Healing by hurting, on the weapon itself. Not the heal-self pattern (a heal on a key) or the self-repair armour model (health that comes back on its own)."
+      "notes": "Healing by hurting, on the weapon itself. Not the heal-self pattern (a heal on a key) or the self-repair armour model (health that comes back on its own).",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:heal-on-hit",
+            "why": "Landing hits keeps you alive, so pressing on beats backing off."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:heal-on-hit",
+            "why": "Miss or hide and the healing stops when you need it."
+          }
+        ]
+      }
     },
     {
       "id": "anti-air",
@@ -147,7 +423,21 @@
         "Red Alert 3: the Multigunner IFV's default missiles and its Archer Maiden bow reach every aircraft",
         "PlanetSide 2: anti-aircraft machine guns, which the game gives a damage class of their own"
       ],
-      "source_rule": "On a researched weapon, set it exactly when can_target includes high-air and either the family is flak, guided missiles or autocannon, or the weapon gives the anti-air role by the test in roles.secondary (a bonus against aircraft, an anti-aircraft label, official strong-against text, or nothing else it can hit). A weapon that merely hits fliers too, such as a rifle or a drain beam, goes without it."
+      "source_rule": "On a researched weapon, set it exactly when can_target includes high-air and either the family is flak, guided missiles or autocannon, or the weapon gives the anti-air role by the test in roles.secondary (a bonus against aircraft, an anti-aircraft label, official strong-against text, or nothing else it can hit). A weapon that merely hits fliers too, such as a rifle or a drain beam, goes without it.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "weapon-trait:anti-air",
+            "why": "Aircraft overhead are no longer safe from you."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "weapon-trait:anti-air",
+            "why": "Enemy pilots often make getting rid of you their first job."
+          }
+        ]
+      }
     }
   ]
 }

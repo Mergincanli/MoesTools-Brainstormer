@@ -5,7 +5,7 @@
   "description": "How a shot reaches its target.",
   "group": "supporting",
   "status": "approved",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "terms": [
     {
       "id": "hitscan",
@@ -20,7 +20,21 @@
     {
       "id": "beam",
       "label": "Beam",
-      "description": "A continuous beam held on the target; the effect builds while it stays on."
+      "description": "A continuous beam held on the target; the effect builds while it stays on.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "delivery:beam",
+            "why": "Staying on one target pays off more with every moment."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "delivery:beam",
+            "why": "Keeping your aim on them gives others a free shot at you."
+          }
+        ]
+      }
     },
     {
       "id": "lobbed",
@@ -28,6 +42,20 @@
       "description": "Indirect fire: the shot arcs over cover onto a ground point, or lands on a target the shooter cannot see itself, which others must spot. Usually slow to land, often with a minimum range. It never hits fliers.",
       "allowed": {
         "target-types": ["infantry", "ground-vehicle", "structure", "naval"]
+      },
+      "brings": {
+        "strengths": [
+          {
+            "ref": "delivery:lobbed",
+            "why": "Cover stops protecting anyone, since your shots fall from above."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "delivery:lobbed",
+            "why": "Arcing shots are slow to land, so movers often walk away."
+          }
+        ]
       }
     },
     {
@@ -36,6 +64,14 @@
       "description": "Hold on a target to lock, then fire homing shots; the target gets a warning.",
       "excluded": {
         "weapon-traits": ["homing"]
+      },
+      "brings": {
+        "weaknesses": [
+          {
+            "ref": "delivery:lock-on",
+            "why": "Your victim gets a warning and can break away before you fire."
+          }
+        ]
       }
     },
     {
@@ -53,7 +89,15 @@
       "examples": [
         "Battlefield: TOW missiles follow the gunner's crosshair until they hit",
         "Battlefield: the attack helicopter gunner flies the TV-guided missile through its camera"
-      ]
+      ],
+      "brings": {
+        "weaknesses": [
+          {
+            "ref": "delivery:guided",
+            "why": "Steering each shot keeps you peeking out until it lands."
+          }
+        ]
+      }
     },
     {
       "id": "melee",
@@ -63,7 +107,21 @@
     {
       "id": "attach",
       "label": "Attach",
-      "description": "Works by latching onto or getting inside the target."
+      "description": "Works by latching onto or getting inside the target.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "delivery:attach",
+            "why": "Once it latches on, the target cannot simply run from it."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "delivery:attach",
+            "why": "You have to get right up to them before it can stick."
+          }
+        ]
+      }
     },
     {
       "id": "place",
@@ -71,6 +129,20 @@
       "description": "Sets down charges, mines or devices on the ground or a target. What is placed stays on the ground, so it never hits fliers; a charge that clings to a flier is attach.",
       "allowed": {
         "target-types": ["infantry", "ground-vehicle", "structure", "naval"]
+      },
+      "brings": {
+        "strengths": [
+          {
+            "ref": "delivery:place",
+            "why": "Set it where they will walk and let patience do the work."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "delivery:place",
+            "why": "Fights that move elsewhere leave your careful setup doing nothing."
+          }
+        ]
       }
     },
     {
@@ -81,12 +153,34 @@
       "allowed": {
         "target-types": ["infantry", "ground-vehicle", "structure", "naval"]
       },
-      "requires": [["target:low-air", "target:high-air"]]
+      "requires": [["target:low-air", "target:high-air"]],
+      "brings": {
+        "weaknesses": [
+          {
+            "ref": "delivery:drop",
+            "why": "You must fly right over the target to hit it."
+          }
+        ]
+      }
     },
     {
       "id": "ram",
       "label": "Ram / kamikaze",
-      "description": "The unit itself is the weapon: it hits by colliding with or diving into the target, often destroying itself."
+      "description": "The unit itself is the weapon: it hits by colliding with or diving into the target, often destroying itself.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "delivery:ram",
+            "why": "Charging in, you turn your whole body into the blow."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "delivery:ram",
+            "why": "Striking this way can cost you your own life."
+          }
+        ]
+      }
     }
   ],
   "tie_breaks": [

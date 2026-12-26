@@ -1,6 +1,6 @@
 <!-- Generated from the JSON in data/ and schemas/. Edit the JSON, not this file. -->
 
-# Field reference (v1.2.0, approved)
+# Field reference (v1.3.0, approved)
 
 Every field of every record type, generated from the JSON schemas in `schemas/`. **Vocabulary** names the fixed word list a field draws from (see [vocabularies](vocabularies.md)).
 

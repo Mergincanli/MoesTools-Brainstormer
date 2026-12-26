@@ -18,7 +18,7 @@ Batch R3 (27 units and 33 new pattern files) was merged on 11 November 2026 ([re
 - [Handoff](docs/handoff.md): where the work stands and how to go on with it.
 - [Proposal](docs/proposal.md): the plan, repository structure, decisions needed. Start here. Its counts (37 word lists at version 0.3.0, 23 planned patterns) are as they were when it was approved.
 - [Samples](docs/samples.md): three researched units (RA3 Terror Drone, Hammer Tank, Multigunner IFV), three mechanic patterns and an example concept card.
-- [Vocabularies](docs/vocabularies.md): the fixed word lists every record uses (version 1.2.0, approved), with each term's coding rule and each list's tie-breaks.
+- [Vocabularies](docs/vocabularies.md): the fixed word lists every record uses (version 1.3.0), with each term's coding rule and each list's tie-breaks.
 - [Fields](docs/fields.md): every field of every record type.
 - [Coverage report](docs/research/coverage.md): what the research covers, counted from the data: games by class, patterns by category and by franchise, rule breaks and vocabulary gaps.
 - [Odds and costs](docs/research/odds-and-costs.md): how often the generator picks each part, and what a card costs, next to the real units.

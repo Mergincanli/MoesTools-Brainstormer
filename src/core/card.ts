@@ -6,7 +6,7 @@
 // same roll always has the same id. The module has no clock: created_at is the caller's, when it passes one.
 import { balanceOf, warnFlags } from './balance.ts'
 import { term, type Index } from './data.ts'
-import { cyrb128 } from './dice.ts'
+import { cyrb128, diceFor } from './dice.ts'
 import { LOCKABLE, switchesOf } from './draft.ts'
 import { abilitiesOf, budgetProblem } from './keys.ts'
 import { matchLink, parseLink } from './links.ts'
@@ -136,7 +136,7 @@ function remixOf(request: RollRequest, deal: Deal | undefined): Pick<Card['inspi
 /** Step 17 and the finished card; or why the attempt fails (with the block flag it would have carried). */
 export function finishCard(ix: Index, d: Draft, request: RollRequest): { card: Card; trace: TraceEntry[] } | { flag?: string; problem: string } {
   const p = d.parts
-  const m = matchupsOf(ix, p)
+  const m = matchupsOf(ix, p, diceFor(d.seed, 'matchups', d.attempt))
   if ('problem' in m) return m
   const b = balanceOf(ix, p)
   const cost = costProblem(ix, d, b.cost_band)

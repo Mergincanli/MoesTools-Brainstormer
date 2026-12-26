@@ -93,6 +93,12 @@ export function balanceOf(ix: Index, p: DraftParts): Balance {
 export function warnFlags(ix: Index, p: DraftParts, band: string): string[] {
   const out: string[] = []
   if (!(ix.data.rules.points.tier_bands[p.tier ?? ''] ?? []).includes(band)) out.push('cost-outside-tier')
+  if (avoidedParts(ix, p).length) out.push('off-flavour')
+  return out
+}
+
+/** The parts on the card that its flavour avoids (S4), each with its word list. */
+export function avoidedParts(ix: Index, p: DraftParts): Array<{ list: string; id: string }> {
   const avoided = (p.flavour !== undefined ? term(ix, 'faction-flavours', p.flavour)?.avoided : undefined) ?? {}
   const on = (list: string): string[] => {
     // S4 (section 18): the second form's weapon counts here, though it adds no points.
@@ -117,6 +123,5 @@ export function warnFlags(ix: Index, p: DraftParts, band: string): string[] {
       default: return []
     }
   }
-  if (Object.entries(avoided).some(([list, ids]) => (ids as string[]).some(id => on(list).includes(id)))) out.push('off-flavour')
-  return out
+  return Object.entries(avoided).flatMap(([list, ids]) => (ids as string[]).filter(id => on(list).includes(id)).map(id => ({ list, id })))
 }
