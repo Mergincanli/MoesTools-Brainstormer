@@ -169,7 +169,9 @@ export interface RangeUnit extends Pos {
   vx: number
   vy: number
   roll: number
+  /** 1 right after a shot, down to 0; recoil2: of the second gun. */
   recoil: number
+  recoil2?: number
   steer: number
   /** The next point of the round it drives by itself. */
   way: number
@@ -269,6 +271,8 @@ export interface Foe extends Pos {
   roll: number
   /** Above 0: it is down, for this many seconds more. */
   gone: number
+  /** The colour of what burns on it. */
+  flame?: string
   /** How much cold it has taken. */
   cold?: number
   /** Seconds until the cable can catch it again. */
@@ -344,15 +348,66 @@ interface EffectBase extends Pos {
 export type Effect =
   | (EffectBase & { k: 'dot'; vx: number; vy: number; s: number })
   | (EffectBase & { k: 'ring'; r: number; wide: number })
-  | (EffectBase & { k: 'beam'; tx: number; ty: number; wide: number; zig?: boolean })
-  | (EffectBase & { k: 'flash'; a: number; s: number })
+  | (EffectBase & { k: 'beam'; tx: number; ty: number; wide: number; zig?: boolean; fam?: string; to?: Foe | null })
+  | (EffectBase & { k: 'flash'; a: number; s: number; fam?: string })
   | (EffectBase & { k: 'swing'; a: number; r: number })
   | (EffectBase & { k: 'text'; text: string })
+  // These four are for the range in 3D: something hits, bursts, breaks, or a wave goes out from the unit.
+  | (EffectBase & { k: 'hit'; a: number; s: number; fam: string; high?: number })
+  | (EffectBase & { k: 'blast'; r: number; fam: string })
+  | (EffectBase & { k: 'smash'; a: number; what: Prop['kind'] })
+  | (EffectBase & { k: 'wave'; r: number; fam: string })
 
 /** A patch on the ground that hurts whoever stands in it. */
 export interface Zone extends Pos { r: number; life: number; c: string; burn?: boolean }
 /** A mine on the ground. */
 export interface Mine extends Pos { age: number; done?: boolean }
+
+/** Something that stands on the range and breaks: vehicles drive over it, and shots hit it. */
+export interface Prop extends Pos {
+  kind: 'crate' | 'barrel' | 'tree'
+  r: number
+  hp: number
+  /** The way it stands, and after a blow the way it falls. */
+  a: number
+  /** Above 0: it is broken, for this many seconds more. */
+  down: number
+  /** Seconds since it last fell or came back. */
+  age: number
+}
+
+/** The range as it is now, for a picture of it. */
+export interface RangeScene {
+  u: DrawnUnit
+  me: RangeUnit
+  foes: Foe[]
+  shots: Shot[]
+  fx: Effect[]
+  zones: Zone[]
+  mines: Mine[]
+  props: Prop[]
+  /** The middle of the picture. */
+  cam: Pos
+  /** Where the unit aims. */
+  spot: Pos
+  /** It drives itself. */
+  auto: boolean
+  zoom: number
+  t: number
+  /** No picture this time: only what it has to remember, such as smoke, moves on. */
+  blind?: boolean
+}
+/** Draws the range in its own way. Places on the canvas are in CSS pixels. */
+export interface RangeView {
+  /** Another unit on the range. size: how wide and high the range is; walls: as [x, y, width, height]. */
+  set(u: DrawnUnit, size: Pos, walls: readonly (readonly [number, number, number, number])[]): void
+  size(w: number, h: number, left: number): void
+  draw(s: RangeScene): void
+  /** The place on the ground under a point of the canvas. */
+  under(x: number, y: number): Pos
+  /** Where a place shows on the canvas, `high` above the ground (in steps of the range). */
+  over(p: Pos, high: number): Pos
+}
 
 /** What the range gives the gear each frame. */
 export interface World {

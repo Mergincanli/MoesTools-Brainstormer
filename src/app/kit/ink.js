@@ -15,7 +15,7 @@ export const shared = {
   high: { value: 0 }, wide: { value: 1 },
 }
 
-const VERT = /* glsl */`
+export const VERT = /* glsl */`
 in vec3 inkN; in vec3 info; in float thick;
 uniform float high, wide;
 out vec3 vN, vK, vP, vW; flat out vec2 vI; out float vHi, vThin;
@@ -31,7 +31,7 @@ void main() {
   // 1: this shape is large enough for the full line. Less: its line must be thinner, or there is only ink left of it.
   vThin = clamp(thick * length(m[0].xyz) * projectionMatrix[1][1] * high * .5 / gl_Position.w * SHARE / wide, 0., 1.);
 }`.replace('SHARE', '.095')
-const NOISE = /* glsl */`
+export const NOISE = /* glsl */`
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
 uniform highp sampler2DShadow sunMap; uniform mat4 sunMat; uniform float sunOn; uniform vec3 sun;
@@ -85,7 +85,7 @@ void main() {
 // only depth, from the sun
 const DEEP = /* glsl */`precision highp float; layout(location = 0) out vec4 o; layout(location = 1) out vec4 p; void main() { o = vec4(1.); p = vec4(1.); }`
 
-const common = { sun: shared.sun, sunMap: shared.sunMap, sunMat: shared.sunMat, sunOn: shared.sunOn, time: shared.time, high: shared.high, wide: shared.wide }
+export const common = { sun: shared.sun, sunMap: shared.sunMap, sunMat: shared.sunMat, sunOn: shared.sunOn, time: shared.time, high: shared.high, wide: shared.wide }
 export function paintOf(paint) {
   const c = coats(paint)
   return new ShaderMaterial({ glslVersion: GLSL3, vertexShader: VERT, fragmentShader: FRAG, blending: NoBlending, uniforms: { ...common, lit: { value: c.lit }, shade: { value: c.shade }, light: { value: c.light }, tint: { value: 0 }, tintC: { value: new Color('#fff') }, tag: { value: 0 }, flash: { value: 0 } } })

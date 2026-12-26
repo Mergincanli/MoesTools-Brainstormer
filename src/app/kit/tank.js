@@ -28,7 +28,7 @@ drives.tracks = (rig, u, { half = 3.3, l = 11.4, tw = 1.55 } = {}) => {
       for (const z of [-l * .18, l * .16]) out(z, y + 1.06, .26, r => k.lathe([[0, 0], [r, 0], [r, .3], [0, .34]], { axis: 'x', m: 'metal', n: 10 }))
     }, { at: [s * half, 0, 0] })
   }
-  rig.tick.push(o => sets.forEach(x => x.set(-(o.roll ?? 0) / .56)))
+  rig.tick.push(o => sets.forEach((x, i) => x.set(-((o.roll ?? 0) + (i ? -1 : 1) * (o.turned ?? 0) * half) / .56)))
   return { top: y + 1.98, half, tw, out: half + tw / 2 }
 }
 

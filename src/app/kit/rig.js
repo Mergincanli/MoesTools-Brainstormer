@@ -19,7 +19,7 @@ export class Rig {
       const m = new Mesh(geo, p.mat); m.position.set(...pivot); m.userData.tag = tag; g.add(m)
       if (name) { move[name] = m; m.userData.home = m.position.clone() }
     }
-    p.groups.push(g)
+    p.groups.push(g); if (k.mouths) g.userData.mouths = k.mouths
     return { group: g, move, ...more }
   }
   /** Many copies of one small shape, such as the links of a track. place(i, n, shift) gives [x, y, z, angle about x]. */
@@ -31,7 +31,7 @@ export class Rig {
   }
   /** What the unit moves on: from the list of drives. Returns { top, half, tw, out }: the height of the hull's shoulders, the middle and width of a track, and the half width over all. */
   drive(u, o = {}) { return (this.drives[u.base] ?? this.drives.tracks)(this, u, o) }
-  box() { this.group.updateMatrixWorld(true); return new Box3().setFromObject(this.group) }
+  box(exact = false) { this.group.updateMatrixWorld(true); return new Box3().setFromObject(this.group, exact) }
   dispose() { this.group.traverse(o => { o.geometry?.dispose(); o.dispose?.() }); for (const p of this.parts.values()) p.mat.dispose() }
 }
 

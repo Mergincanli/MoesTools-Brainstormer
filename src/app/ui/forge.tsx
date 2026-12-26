@@ -4,7 +4,7 @@ import { partsOf } from '../../core/render-card.ts'
 import { loadUnit, undo, type Bench, type Unit } from '../bench.ts'
 import { gaugesOf, kindText, mixText, type Gauge } from '../card-view.ts'
 import type { AppData } from '../data.ts'
-import { drawAbove } from '../drawing/above.ts'
+import { Field } from '../field/field.ts'
 import { unitOf } from '../drawing/draw.ts'
 import { drawWhole } from '../drawing/picture.ts'
 import { makeRange, type Range } from '../drawing/range.ts'
@@ -69,10 +69,11 @@ function Drive({ app, unit, onClose }: { app: AppData; unit: Unit; onClose: () =
   const canvas = useRef<HTMLCanvasElement>(null), range = useRef<Range | null>(null), [auto, setAuto] = useState(true)
   const { card, build } = unit, { primary, secondary } = partsOf(card).armament, touch = useMemo(() => matchMedia('(pointer: coarse)').matches, [])
   useEffect(() => {
-    if (!canvas.current) return
-    const above = studio.stage && drawAbove(studio.stage), r = range.current = makeRange(canvas.current, above?.draw)
+    const box = canvas.current?.parentElement
+    if (!canvas.current || !box) return
+    const loan = studio.stage?.lend(box), field = loan && new Field(loan.ink), r = range.current = makeRange(canvas.current, field)
     r.onmode = setAuto
-    return () => { r.stop(); above?.stop() }
+    return () => { r.stop(); field?.dispose(); loan?.back() }
   }, [])
   useEffect(() => {
     const way = build.parts.find(p => p.at === 'action'), kind = app.gen.patterns.find(p => p.id === partsOf(card).signature.pattern)?.category
@@ -161,8 +162,13 @@ export function Forge({ app, bench, setBench, active, dark, blueprint, rolling, 
   useEffect(() => { setOpen(null); setTried(null); setPanel(p => (p === 'mix' ? p : null)) }, [unit?.card.text.name])
   useEffect(() => { if (!active) { setOpen(null); setTried(null); setPanel(null); setDriving(false) } }, [active])
   useEffect(() => { if (rolling && view !== 'front') { setView('front'); stage?.look('front') } }, [rolling])
+  const fire = (): void => {
+    if (!unit) return
+    const { primary, secondary } = partsOf(unit.card).armament
+    stage?.fire(primary?.family ?? secondary?.family, primary ? unit.build.parts.find(p => p.at === 'action')?.fire : undefined)
+  }
   const keys = useRef<Record<string, () => void>>({})
-  keys.current = { f: () => stage?.fire(), escape: () => { if (panel) setPanel(null); else if (open) shut(); else setDriving(false) } }
+  keys.current = { f: fire, escape: () => { if (panel) setPanel(null); else if (open) shut(); else setDriving(false) } }
   useEffect(() => {
     if (!active) return
     const press = (e: KeyboardEvent): void => { if (!keysWait(e)) keys.current[e.key.toLowerCase()]?.() }
@@ -183,7 +189,7 @@ export function Forge({ app, bench, setBench, active, dark, blueprint, rolling, 
       <div class="views" role="group" aria-label="Look at it">
         {(stage ? LOOKS : LOOKS.slice(0, 1)).map(([v, name, title]) => <button key={v} type="button" aria-pressed={view === v && !driving} title={title} onClick={() => look(v)}>{name}</button>)}
         <button type="button" aria-pressed={driving} title="Drive it on the test range" onClick={() => { shut(); setDriving(true) }}>Drive</button>
-        {stage ? <button type="button" class="shot" title="Fire the main gun. Key: F" onClick={() => { if (driving) setDriving(false); stage?.fire() }}><Icon n="fire" s={18} />Fire</button> : null}
+        {stage ? <button type="button" class="shot" title="Fire the gun. Key: F" onClick={() => { if (driving) setDriving(false); fire() }}><Icon n="fire" s={18} />Fire</button> : null}
       </div>
       <Parts app={app} bench={bench} drawn={drawn} setBench={setBench} open={open} busyAt={busyAt} light={lit} onOpen={openAt} onClose={shut} onDice={dice} onPreview={setTried} onTake={take} />
       <Dock app={app} bench={bench} setBench={setBench} rolling={rolling} phone={phone} roll={roll} onBack={() => setBench(undo)} onOpen={u => setBench(b => loadUnit(b, u))} panel={panel} setPanel={setPanel} />

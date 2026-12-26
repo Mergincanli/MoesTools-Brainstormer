@@ -196,7 +196,7 @@ function walk(rig, side, { legs, stride = 4, duty = .6, lift = 1, bob = .1, sway
     put(rod, k => { pair(k, .12 * w, r => k.lathe([[r, 0], [r, long * .72]], { n: 8, m: 'accent' })); k.lathe([[0, -.52 * w], [.22 * w, -.52 * w], [.22 * w, .52 * w], [0, .52 * w]], { axis: 'x', n: 8, m: 'frame' }) }, i * 5 + 6)
     return { ...l, to: l.foot, bend, hip, thigh, shin, foot, sleeve, rod, p, q, out, home: new Vector3(...l.hip), aim: out ? Math.atan2(l.foot[0] - l.hip[0], l.foot[1] - l.hip[2]) : l.yaw, toe: 2.5 * w }
   })
-  rig.feet = all.map(l => ({ node: l.foot, s: l.s, w: .92 * (l.w ?? 1), h: l.h }))
+  rig.feet = all.map(l => ({ node: l.foot, s: l.s, w: .92 * (l.w ?? 1), h: l.h })); rig.soles = all.map(l => l.foot)
   const back = new Quaternion(), want = new Quaternion(), inv = new Quaternion()
   let hull
   rig.tick.push(o => {

@@ -1,12 +1,13 @@
 // The stage: one unit in ink that you can turn, look at from above and pull apart. The same drawing surface makes every
 // small picture of the app, so the browser needs only one. The drawings themselves are in kit/.
-import { Box3, Group, MathUtils, Mesh, OrthographicCamera, PerspectiveCamera, PlaneGeometry, Quaternion, Raycaster, Scene, Sphere, Vector2, Vector3, type Object3D } from 'three'
-import { turnsWhole } from './drawing/draw.ts'
+import { Box3, Group, MathUtils, Mesh, PerspectiveCamera, PlaneGeometry, Raycaster, Scene, Sphere, Vector2, Vector3, type Object3D } from 'three'
 import { build } from './drawing/model.ts'
 import type { DrawnUnit, Flavour } from './drawing/types.ts'
 import { groundMat, Ink, shared } from './kit/ink.js'
 import { Rig } from './kit/rig.js'
 import { parts, weapons, type UnitRig } from './kit/unit.js'
+import { Sparks } from './field/sparks.ts'
+import { Volley } from './field/volley.ts'
 import { nameOf, type What } from './studio.ts'
 
 export type View = 'front' | 'top' | 'apart'
@@ -37,10 +38,12 @@ export class Stage {
   private readonly table = new Group()
   private readonly floor = new Mesh(new PlaneGeometry(400, 400), groundMat(INK, .42))
   private readonly cam = new PerspectiveCamera(24, 1, 10, 400)
+  private readonly sparks = new Sparks()
+  private readonly volley = new Volley(this.sparks)
   private readonly ray = new Raycaster()
   private pad: Pad = { left: 0, right: 0, top: 0, bottom: 0 }
   private view: View = 'front'
-  private now = { yaw: 0, pitch: .5, apart: 0, grid: 0, dist: 60, x: 0, y: 3, z: 0, kick: 0, drop: 0 }
+  private now = { yaw: 0, pitch: .5, apart: 0, grid: 0, dist: 60, x: 0, y: 3, z: 0, kick: 0, kick2: 0, drop: 0 }
   private goal = { yaw: .1, pitch: .5, apart: 0, grid: 0 }
   private rig: UnitRig | null = null
   private centre = new Vector3(0, 3, 0)
@@ -57,6 +60,7 @@ export class Stage {
   private last = performance.now()
   private busyUntil = 0
   private still = false
+  private lent = false
   private readonly watch = new ResizeObserver(() => this.fit())
   private readonly shelf = new Map<string, HTMLCanvasElement>()
   private readonly shelfCam = new PerspectiveCamera(20, 1, 1, 400)
@@ -65,7 +69,7 @@ export class Stage {
   constructor() {
     for (const f of [this.floor, this.shelfFloor]) { f.rotation.x = -Math.PI / 2; f.userData.noShadow = true }
     this.table.add(this.floor)
-    this.scene.add(this.table)
+    this.scene.add(this.table, this.sparks.group)
     this.listen()
     this.loop = this.loop.bind(this)
     requestAnimationFrame(this.loop)
@@ -78,6 +82,7 @@ export class Stage {
     return () => { this.watch.unobserve(box); this.canvas.remove() }
   }
   private fit(): void {
+    if (this.lent) return
     const r = this.canvas.parentElement?.getBoundingClientRect()
     if (!r || r.width < 4 || r.height < 4) return
     // Sharp on a good screen, but never more than about three million points.
@@ -106,6 +111,7 @@ export class Stage {
     rig.group.position.z = -(b.min.z + b.max.z) / 2
     this.table.add(rig.group)
     this.pop = null
+    this.volley.clear()
     if (!calm.matches) {
       if (how === 'roll') { this.now.apart = 1.5; this.now.drop = 1 } else if (how === 'swap' && tag) this.pop = { tag, t: 0 }
     }
@@ -119,7 +125,20 @@ export class Stage {
   /** Comes closer to one part, or goes back (null). */
   near(tag: string | null): void { this.close = tag; this.wake(1200) }
   light(tag: string | null): void { if (tag !== this.lit) { this.lit = tag; this.wake(250) } }
-  fire(): void { this.now.kick = 1; this.wake(600) }
+  /** Fires the main gun once, or the second gun of a unit that has no other. fam: its weapon family. way: how it fires. */
+  fire(fam?: string, way = 'single'): void {
+    if (this.rig?.main) this.now.kick = 1; else this.now.kick2 = 1
+    this.wake(600)
+    if (!fam || calm.matches) return
+    // The camera is much closer here than on the range: a shot is drawn as large as fits the unit.
+    const scale = MathUtils.clamp(this.size / 13, .3, .85)
+    this.sparks.group.scale.setScalar(scale)
+    this.volley.fire(fam, way, () => {
+      const g = this.rig?.main ?? this.rig?.second, to = new Vector3(0, 0, 1).applyAxisAngle(UP, this.now.yaw)
+      const from = g ? (g.mouth?.length ? g.mouth.map(([x, y, z]) => g.group.localToWorld(new Vector3(x, y, z))) : [g.group.getWorldPosition(new Vector3())]) : []
+      return { from: from.map(v => v.divideScalar(scale)), to }
+    })
+  }
   /** The squares of a blueprint under the unit: a colour for the lines, or null for a plain table. */
   blueprint(line: string | null, strength = 1): void {
     if (line) this.floor.material.uniforms.line?.value.set(line)
@@ -175,10 +194,10 @@ export class Stage {
 
   private loop(n: number): void {
     requestAnimationFrame(this.loop)
-    if (document.hidden || !this.rig || !this.canvas.offsetParent) { this.last = n; return }
+    if (document.hidden || this.lent || !this.rig || !this.canvas.offsetParent) { this.last = n; return }
     const dt = Math.min(.05, (n - this.last) / 1000), lively = n < this.busyUntil
     this.last = n
-    if (this.now.kick || this.now.drop) this.t += dt
+    if (this.now.kick || this.now.kick2 || this.now.drop) this.t += dt
     // At rest nothing moves, and nothing is drawn.
     if (!lively && this.still) return
     this.still = !lively
@@ -194,16 +213,18 @@ export class Stage {
     const { grid } = this.floor.material.uniforms
     if (grid) grid.value = a.grid
     a.kick = Math.max(0, a.kick - dt * 4.5)
+    a.kick2 = Math.max(0, a.kick2 - dt * 4.5)
     a.drop = Math.max(0, a.drop - dt * 3.6)
     if (this.pop) { this.pop.t += dt * 2.6; if (this.pop.t >= 1) this.pop = null; this.wake(120) }
-    if (a.yaw !== g.yaw || a.pitch !== g.pitch || a.apart !== g.apart || a.grid !== g.grid || a.kick || a.drop) this.wake(60)
+    if (a.yaw !== g.yaw || a.pitch !== g.pitch || a.apart !== g.apart || a.grid !== g.grid || a.kick || a.kick2 || a.drop) this.wake(60)
     this.pose()
+    if (this.volley.busy) { this.volley.step(dt); this.wake(60) }
     this.follow(dt)
   }
   private pose(): void {
     const a = this.now, r = this.rig
     if (!r) return
-    r.pose({ t: this.t, aim: 0, roll: 0, moving: 0, kick: a.kick, apart: Math.max(0, a.apart) })
+    r.pose({ t: this.t, aim: 0, roll: 0, moving: 0, kick: a.kick, kick2: a.kick2, apart: Math.max(0, a.apart) })
     this.table.rotation.y = a.yaw
     for (const [tag, p] of r.parts) {
       const on = this.lit && (tag === this.lit || (this.lit === 'body' && tag === 'turret')), u = p.mat.uniforms
@@ -250,10 +271,18 @@ export class Stage {
     this.ink.draw(this.scene, this.cam, { line, ink: INK })
   }
 
-  /** For the test range: this unit from above. px: pixels for one unit of length. */
-  above(u: DrawnUnit, px: number): Above { return new Above(this.ink, u, px) }
-  /** The range is closed: the surface gets its own size back. */
-  home(): void { this.fit() }
+  /** Lends the drawing surface to the test range: a browser needs only one. Give back what this returns. */
+  lend(box: HTMLElement): { ink: Ink; back: () => void } {
+    const home = this.canvas.parentElement
+    this.lent = true
+    if (home) this.watch.unobserve(home)
+    box.prepend(this.canvas)
+    return { ink: this.ink, back: () => {
+      this.lent = false
+      if (home?.isConnected) this.attach(home)
+      else this.canvas.remove()
+    } }
+  }
 
   // ---- small pictures
 
@@ -316,73 +345,6 @@ export class Stage {
     this.wake(30)
     return c
   }
-}
-
-/** The slope of the camera over the test range: from above, but the front and the sides show too. */
-const SLOPE = 1.05
-/** The widest picture of a unit on the range, in pixels. */
-const WIDEST = 720
-/** The places whose guns turn by themselves. */
-const TURNS = ['roof', 'rear'] as const
-const rides = (g: Object3D, on: Object3D | undefined): boolean => { for (let x: Object3D | null = g; x && on; x = x.parent) if (x === on) return true; return false }
-/** One moment of a unit on the range. heading: where it drives, aim: where its gun points from there, both clockwise. aims: the same for the extra guns, by place. */
-export interface Moment { heading: number; aim: number; roll: number; moving: number; kick: number; t: number; aims?: Partial<Record<string, number | [number, number]>> | undefined }
-/** A unit for the test range, seen from above. It draws on the surface of the stage, which nobody sees meanwhile. */
-export class Above {
-  /** Half the width of the picture, in units of length. Its middle is the ground under the unit. */
-  readonly reach: number
-  private readonly rig: UnitRig
-  private readonly scene = new Scene()
-  private readonly cam: OrthographicCamera
-  private readonly size: number
-  private readonly tall: number
-  /** Its guns turn with the whole unit: it has no turret. */
-  private readonly whole: boolean
-  private readonly ink: Ink
-  constructor(ink: Ink, u: DrawnUnit, px: number) {
-    this.ink = ink
-    const rig = this.rig = build(u), floor = new Mesh(new PlaneGeometry(120, 120), groundMat(INK, .4)), b = boxOf([rig.group])
-    floor.rotation.x = -Math.PI / 2
-    floor.userData.noShadow = true
-    rig.group.position.z = -(b.min.z + b.max.z) / 2
-    this.scene.add(rig.group, floor)
-    this.whole = turnsWhole(u)
-    const wide = Math.hypot(b.max.x - b.min.x, b.max.z - b.min.z) / 2 + Math.abs(rig.group.position.z)
-    this.tall = b.max.y
-    this.reach = Math.max(wide + b.max.y * .45, wide * Math.sin(SLOPE) + b.max.y * Math.cos(SLOPE)) + .6
-    this.size = Math.min(WIDEST, Math.ceil(this.reach * 2 * px))
-    this.cam = new OrthographicCamera(-this.reach, this.reach, this.reach, -this.reach, 1, 160)
-    this.cam.position.set(-80 * Math.cos(SLOPE), 80 * Math.sin(SLOPE), 0)
-    this.cam.lookAt(0, 0, 0)
-    this.cam.updateMatrixWorld()
-  }
-  /** Draws a moment and gives the surface it is on. Copy it before anything else is drawn. */
-  draw(m: Moment): HTMLCanvasElement {
-    const { rig, ink, size } = this
-    rig.pose({ t: m.t, aim: this.whole ? 0 : -m.aim, roll: m.roll, moving: m.moving, kick: m.kick })
-    rig.group.rotation.y = -m.heading - (this.whole ? m.aim : 0)
-    for (const at of TURNS) for (const g of m.aims?.[at] === undefined ? [] : rig.parts.get(at)?.groups ?? []) {
-      const home: Quaternion = g.userData.q
-      // On a turret it already turns with the main gun.
-      const on = !this.whole && rides(g, rig.turret) ? m.aim : 0, start = at === 'rear' ? Math.PI : 0
-      g.quaternion.setFromAxisAngle(UP, start + on - Number(m.aims?.[at])).multiply(home)
-    }
-    ink.size(size, size)
-    ink.reach = this.reach * 1.1
-    ink.around.set(0, this.tall / 3, 0)
-    ink.draw(this.scene, this.cam, { line: Math.max(1.2, size / this.reach / 2 * .075), ink: INK })
-    return ink.canvas
-  }
-  /** Where a gun of the last picture ends, from the middle of it, in units of length. */
-  mouth(gun: 'main' | 'second'): { x: number; y: number } | null {
-    const g = this.rig[gun], all = g?.mouth ?? []
-    if (!g || !all.length) return null
-    const at = new Vector3()
-    for (const [x, y, z] of all) at.add(g.group.localToWorld(new Vector3(x, y, z)))
-    at.divideScalar(all.length).project(this.cam)
-    return { x: at.x * this.reach, y: -at.y * this.reach }
-  }
-  dispose(): void { this.rig.dispose() }
 }
 
 /** The stage, or null in a browser that cannot draw in 3D. */

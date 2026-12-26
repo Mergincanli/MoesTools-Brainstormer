@@ -48,3 +48,30 @@ Run `npm run app` and open `sheet.html` on the address it gives. The page takes 
 `sheet.html?v=front,side,top&w=520&h=430&u=[{"side":"allied","plan":"hull-turret","base":"tracks","size":"medium","main":"cannon","parts":[{"at":"roof","draw":"minitur","barrel":"mg"}]}]`
 
 Views: `front`, `back`, `side`, `low`, `top`. `zoom=1.4` comes closer. Judge the outline first, then the middle shapes, then the details. Look for parts that float, holes, faces that are inside out, and black smears.
+
+## The test range
+
+The range is 3D too (`src/app/field/`): `range.ts` in `drawing/` plays, `field.ts` draws. A place and a shot use the same pen, ink and paint as a unit.
+
+| File | What |
+|---|---|
+| `field/field.ts` | the picture: camera, units, what lies on the ground |
+| `field/actor.ts` | how a unit leans, steps, kicks and falls to pieces |
+| `field/place.ts`, `kit/lands.js`, `kit/land-*.js` | the ground, walls, trees and crates of each side |
+| `field/blast.ts` | what a look of a weapon is (`Look`), and parts that more looks use |
+| `field/looks-*.ts` | the look of each weapon family, by its id in `data/vocab` |
+| `field/sparks.ts` | draws all that flies: `solid`, `strip`, `mark` for one picture, `add` and `burst` for what flies on by itself |
+| `kit/shots.js`, `kit/blaze.js` | the small shapes, and the materials for shots, marks and ground |
+
+**A place** (`land-soviet.js` is the example). The range is 267 by 174 units; the camera looks down at about 57 degrees from +z, so what is high hides what is behind it. Walls stay below 4.6. Everything on the range is quieter than the unit: fewer details, no large bright spots, and never the main colour of the side on a large surface. Trees and crates stand there many times: keep each below about 1,500 corners.
+
+**A shot.** Everything lasts a moment, and there can be forty at once. So:
+
+1. One clear shape for each moment: flash, shot, trail, hit, blast. It must read in a tenth of a second, from far above.
+2. Few large bits, not many small ones. A flash is 3 to 8 bits, a hit 3 to 8, a large blast at most 40. Bits smaller than .25 are only dirt.
+3. The colour says the family. A lit middle (`shine: 1`, nearly white), the family's colour around it, a dark ink line around that.
+4. Fast in, slow out: largest at once, then it shrinks. Nothing fades by getting see-through: bits get smaller, and rings on the ground get thinner.
+5. A blast of radius `r` shows how far it reaches: that is where it hurts.
+6. No shaking picture and no full-screen flash. Mustafa does not want a restless picture.
+
+**To look:** `npm run app`, then `field.html?side=allied&fam=cannon&main=cannon&at=.04,.12,.3,.6`. It shows the moments after the trigger is pulled, side by side. `fam` is the family, `main` the picture of the gun, `far` the distance to the target (300; blades need 90), `zoom` how close, `low=1` the lower camera, `still=1` no targets, `x`, `y` and `a` where it stands, `way` how it fires (`single`, `stream`, `burst`, `cone`, `arc`, `ring`, `clip`, `guided`, `charge`, `melee`). `src/app/field/look.ts` lists the rest.
