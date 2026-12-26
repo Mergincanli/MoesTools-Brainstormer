@@ -122,7 +122,7 @@ Step 3b builds what this section describes, without remix and with starting valu
   - tiers cap abilities (a key budget per tier, see decision 1). The universal keys every unit shares never count: E interact (enter or leave a seat, pick up), hold F shake off anything attached to you, hold X bail out of a vehicle, 1-3 switch seat, middle mouse ping, and G for a transport's driver to evict passengers;
   - every strength is paired with a weakness;
   - every card has at least one counter that some valid card can actually satisfy.
-  A card that breaks a rule is rerolled. Hand-edited and remixed cards show the break as a warning flag instead.
+  A card that breaks a rule is rerolled. Hand-edited cards show the break as a warning flag instead. A remixed card never breaks a rule: when the sources cannot blend, the generator says so. *(Step 5, 26 December 2026. Before, a remixed card showed the break as a warning too.)*
 - **Remix:** you pick 2-3 source units or patterns; their parts become locked or favoured inputs and the generator fills the rest by the same rules. The card records them in "remix of".
 - **Balance hints:** a cost band derived from the parts, a power score and a complexity score, the number of keys, and warning flags.
 - **Text:** the working name, pitch and "how it plays" are built from templates, using the patterns' player translations and faction word banks. No AI is used in version 1. Names are checked against every real unit name in the database.
