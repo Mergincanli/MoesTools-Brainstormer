@@ -10,7 +10,7 @@ Written on 10 November 2026, when the project moved from the session that ran it
   - All 27 R3 units are coded, checked and in `data/units/` (commit 6c817f1).
   - The merge pass, the patterns, the checker, the rule problems, the report, the final review and the claims check followed on 10 and 11 November (section 3). The report is [research/r3/README.md](../research/r3/README.md).
   - R3 is finished. Mustafa approved its pull request on 11 November 2026. R4 started on 23 December 2026, on his word.
-- **Batch R3 was on one branch, `claude/quirky-cray-tih1w4`, in [pull request #6](https://github.com/Mergincanli/MoesTools-Brainstormer/pull/6).** That pull request also holds Mustafa's plan change of 24 October. He approved the plan change, the wording change in `schemas/game.schema.json` and the merge on 11 November 2026 (section 4). It is merged with a merge commit that records his approval.
+- **Batch R3 was on one branch, `claude/quirky-cray-tih1w4`, in [pull request #6](https://github.com/Mergincanli/Unitforge/pull/6).** That pull request also holds Mustafa's plan change of 24 October. He approved the plan change, the wording change in `schemas/game.schema.json` and the merge on 11 November 2026 (section 4). It is merged with a merge commit that records his approval.
 - **First thing to do in the new session:** section 7.
 
 ## 1. What the project is
@@ -253,7 +253,7 @@ The procedure is [docs/research-runbook.md](research-runbook.md): its sections 1
 
 ## 7. First steps in the new session
 
-1. Make sure the Claude GitHub app can reach `Mergincanli/MoesTools-Brainstormer`, with push access.
+1. Make sure the Claude GitHub app can reach `Mergincanli/Unitforge`, with push access.
 2. Run `npm install` (Node.js 22.18 or newer), then `npm run check:merge`. It should pass every test.
 3. Check out the branch of the current work (section 3, "What is left"), or `main` when that work is merged.
 4. Read this file, CLAUDE.md and the runbook.
@@ -288,7 +288,8 @@ The procedure is [docs/research-runbook.md](research-runbook.md): its sections 1
 - **Real names** are only in the library and in the layer that shows on hover. The Markdown never has them. The exported board keeps the ids of the source units, as the card schema asks, so that the layer works again after an import.
 - **An older board:** the board is saved with `schema_version`. A change to its shape needs a step in `MIGRATIONS` (`board.ts`), so that saved boards keep working.
 - **Not tried yet:** a computer with a real graphics card, and a real phone. The work was done where 3D is drawn slowly by software.
-- **The app is live** since 26 December 2026: https://mergincanli.github.io/MoesTools-Brainstormer/. Mustafa switched GitHub Pages on. Every push to `main` puts the new app there (`.github/workflows/pages.yml`), and everybody can see it: merge only on his yes.
+- **The app is live** since 26 December 2026: https://mergincanli.github.io/Unitforge/. Mustafa switched GitHub Pages on. Every push to `main` puts the new app there (`.github/workflows/pages.yml`), and everybody can see it: merge only on his yes.
+- **The repository was called `MoesTools-Brainstormer`** until 26 December 2026. Mustafa renamed it, so that the app's address ends in `/Unitforge`. GitHub sends old links to the repository on to the new name, as long as nobody makes a new repository with the old one. It does not do that for the app's old address. The scripts in `research/workflows/` still name the old folder, `/home/user/MoesTools-Brainstormer`: set it right before the next batch.
 
 ## Appendix: the night-shift routine
 

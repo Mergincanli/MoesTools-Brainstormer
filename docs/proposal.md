@@ -353,6 +353,8 @@ Each one stands on its own. The options as they were put:
 
    **Recommendation: A.** No work and nothing breaks; renaming stays cheap until the app is published.
 
+   *Changed on 26 December 2026:* Mustafa renamed it to `Unitforge`, for the address of the app.
+
 **Defaults I picked (tell me if any are wrong):**
 
 - **Classes:**

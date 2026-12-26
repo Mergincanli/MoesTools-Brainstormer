@@ -2,6 +2,8 @@
 
 A creativity tool for designing units for **Shamble Frontlines**, a browser team shooter with a top-down camera where every player buys and *becomes* a unit. Unit Forge turns a researched database of real RTS and shooter unit designs into randomly combined, original unit concepts. You save them on a board, refine them, and export them as Markdown for design docs and as JSON for a later import into the game. It works like a morphological box: break units into building blocks, then recombine them.
 
+**[Open the app](https://mergincanli.github.io/Unitforge/)**
+
 ## Status
 
 **Step 1 of the plan, Foundations: done.** The proposal for the brief's first step (section 7 of the brief) was approved on 18 October 2026 (decisions 1B 2A 3C 4B 5B 6C 7B 8B 9A). Step 1 brought the tooling and CI (below), the games registry for the 28 games of the starting scope, the pattern registry grown past 50 ids, and decisions 4B (hard class bans only for physical nonsense, rarity per class) and 6C (low and high air, sight bands, sensor traits) applied to the word lists and data. It was approved on 18 October 2026 with the recommended answers to its two decisions: the whole team shares what any teammate sees (1A), and the calibration pilot tests two ways of banding speed in shooters before one is picked (2C).
