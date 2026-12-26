@@ -4,7 +4,6 @@ import { partsOf } from '../../core/render-card.ts'
 import { loadUnit, undo, type Bench, type Unit } from '../bench.ts'
 import { gaugesOf, kindText, mixText, type Gauge } from '../card-view.ts'
 import type { AppData } from '../data.ts'
-import { Field } from '../field/field.ts'
 import { unitOf } from '../drawing/draw.ts'
 import { drawWhole } from '../drawing/picture.ts'
 import { makeRange, type Range } from '../drawing/range.ts'
@@ -71,9 +70,9 @@ function Drive({ app, unit, onClose }: { app: AppData; unit: Unit; onClose: () =
   useEffect(() => {
     const box = canvas.current?.parentElement
     if (!canvas.current || !box) return
-    const loan = studio.stage?.lend(box), field = loan && new Field(loan.ink), r = range.current = makeRange(canvas.current, field)
+    const loan = studio.stage?.lend(box), r = range.current = makeRange(canvas.current, loan?.field ?? null)
     r.onmode = setAuto
-    return () => { r.stop(); field?.dispose(); loan?.back() }
+    return () => { r.stop(); loan?.back() }
   }, [])
   useEffect(() => {
     const way = build.parts.find(p => p.at === 'action'), kind = app.gen.patterns.find(p => p.id === partsOf(card).signature.pattern)?.category

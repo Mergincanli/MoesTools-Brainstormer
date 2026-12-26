@@ -6,6 +6,7 @@ import type { DrawnUnit, Flavour } from './drawing/types.ts'
 import { groundMat, Ink, shared } from './kit/ink.js'
 import { Rig } from './kit/rig.js'
 import { parts, weapons, type UnitRig } from './kit/unit.js'
+import { Field } from './field/field.ts'
 import { Sparks } from './field/sparks.ts'
 import { Volley } from './field/volley.ts'
 import { nameOf, type What } from './studio.ts'
@@ -271,13 +272,15 @@ export class Stage {
     this.ink.draw(this.scene, this.cam, { line, ink: INK })
   }
 
-  /** Lends the drawing surface to the test range: a browser needs only one. Give back what this returns. */
-  lend(box: HTMLElement): { ink: Ink; back: () => void } {
+  /** Lends the drawing surface to the test range, in a box of the page: a browser needs only one. Call back when it is over. */
+  lend(box: HTMLElement): { field: Field; back: () => void } {
     const home = this.canvas.parentElement
     this.lent = true
     if (home) this.watch.unobserve(home)
     box.prepend(this.canvas)
-    return { ink: this.ink, back: () => {
+    const field = new Field(this.ink)
+    return { field, back: () => {
+      field.dispose()
       this.lent = false
       if (home?.isConnected) this.attach(home)
       else this.canvas.remove()
