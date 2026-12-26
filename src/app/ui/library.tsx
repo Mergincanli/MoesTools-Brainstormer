@@ -14,7 +14,7 @@ export type Open = (ref: Ref | null) => void
 const UnitCard = memo(({ app, unit: u, current, open }: { app: AppData; unit: LibraryUnit; current: boolean; open: Open }) => (
   <article class={`icard${current ? ' cur' : ''}`} data-side={sideOf(u)} data-ref={`unit:${u.id}`}>
     <button type="button" onClick={() => open(`unit:${u.id}`)}>
-      <UnitPicture unit={shapeOf(u, app.shop.words)} of={u} />
+      <UnitPicture unit={shapeOf(u, app.shop.words)} />
       <h3>{u.name}</h3>
       <p>{app.words.label('classes', u.class)}, {app.words.label('roles', u.role).toLowerCase()}{u.tier ? `, tier\u00a0${u.tier.slice(1)}` : ''}</p>
       <p class="soft">{gameTitle(app, u.game)}</p>
@@ -47,7 +47,7 @@ function UnitDetail({ app, lib, open, mix, unit: u }: DetailProps & { unit: Libr
   const reasons = (title: string, list: Reason[]): ComponentChildren => (list.length ? <><h4>{title}</h4><ul>{list.map((r, i) => <li key={i}><b>{link(r.ref)}.</b> {r.why}</li>)}</ul></> : null)
   return (
     <>
-      <div class="dhead" data-side={sideOf(u)}><UnitPicture unit={shapeOf(u, app.shop.words)} of={u} big label={`${u.name}, drawn from its class, body, size and guns`} /><Close onClick={() => open(null)} label="Close this card" /></div>
+      <div class="dhead" data-side={sideOf(u)}><UnitPicture unit={shapeOf(u, app.shop.words)} big label={`${u.name}, drawn from its class, body, size and guns`} /><Close onClick={() => open(null)} label="Close this card" /></div>
       <h2>{u.name}</h2>
       <p class="soft">{gameTitle(app, u.game)}, {u.faction}</p>
       <p class="say">{u.memorable}</p>
@@ -59,7 +59,7 @@ function UnitDetail({ app, lib, open, mix, unit: u }: DetailProps & { unit: Libr
       ]} />
       <h4>Abilities</h4>
       {u.abilities.length ? <ul>{u.abilities.map((a, i) => (
-        <li key={i}><b>{a.name}.</b> {a.text}{a.patterns.length ? <span class="chips">{a.patterns.map(p => <span key={p}>{link(`pattern:${p}`)}</span>)}</span> : null}</li>
+        <li key={i}><b>{a.name}.</b> {a.text}{a.patterns.length ? <span class="chips2">{a.patterns.map(p => <span key={p}>{link(`pattern:${p}`)}</span>)}</span> : null}</li>
       ))}</ul> : <p>None of its own.</p>}
       <More title="Guns"><ul>{u.guns.map((g, i) => <li key={i}><b>{w.label('weapon-families', g.family)}.</b> {g.text}</li>)}</ul></More>
       <More title="Good and bad">{reasons('Good at', u.good)}{reasons('Bad at', u.bad)}</More>
@@ -69,7 +69,7 @@ function UnitDetail({ app, lib, open, mix, unit: u }: DetailProps & { unit: Libr
   )
 }
 function AbilityDetail({ app, lib, open, mix, ability: a }: DetailProps & { ability: LibraryAbility }) {
-  const chips = (refs: [Ref, string | undefined][]): ComponentChildren => <p class="chips">{refs.map(([ref, name]) => (name ? <button key={ref} type="button" class="ref" onClick={() => open(ref)}>{name}</button> : null))}</p>
+  const chips = (refs: [Ref, string | undefined][]): ComponentChildren => <p class="chips2">{refs.map(([ref, name]) => (name ? <button key={ref} type="button" class="ref" onClick={() => open(ref)}>{name}</button> : null))}</p>
   const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1)
   return (
     <>
@@ -114,18 +114,18 @@ export function Library({ app, lib, active, opened, open, mix, onMix }: LibraryP
     else if (active && last.current) focusOn(`[data-ref="${CSS.escape(last.current)}"] button`)
     last.current = opened
   }, [opened, !!lib])
-  if (!lib) return <section class="view library" hidden={!active} aria-label="Library">{lib === false ? <p class="msg" role="alert">The library did not load. The Forge and your board still work. <button type="button" onClick={() => location.reload()}>Try again</button></p> : <p class="msg" role="status">Loading the library…</p>}</section>
+  if (!lib) return <section class="view library" hidden={!active} aria-label="Library">{lib === false ? <p class="msg" role="alert">The library did not load. The Forge and your board still work. <button type="button" class="btn" onClick={() => location.reload()}>Try again</button></p> : <p class="msg" role="status">Loading the library…</p>}</section>
   const go = (s: Shelf): void => { setShelf(s); setWords(''); setOn({}) }
   const n = shelf === 'units' ? units.length : abilities.length, all = lib[shelf].length
   const unit = lib.units.find(u => `unit:${u.id}` === opened), ability = lib.abilities.find(a => `pattern:${a.id}` === opened)
   const canMix = opened && app.things.some(t => t.ref === opened), has = !!opened && mix.includes(opened)
   /** On a small screen the open card lies over the list. */
   const covered = over && !!(unit || ability)
-  const props: DetailProps = { app, lib, open, mix: canMix ? <button type="button" class="main" aria-pressed={has} onClick={() => onMix(opened)}>{has ? 'In the remix' : 'Put in the remix'}</button> : null }
+  const props: DetailProps = { app, lib, open, mix: canMix ? <button type="button" class="btn main" aria-pressed={has} onClick={() => onMix(opened)}>{has ? 'In the remix' : 'Put in the remix'}</button> : null }
   return (
     <section class="view library" data-side="dummy" hidden={!active} aria-label="Library">
       <div class="finder" inert={covered}>
-        <div class="kinds" role="group" aria-label="What to show">
+        <div class="seg kinds" role="group" aria-label="What to show">
           <button type="button" aria-pressed={shelf === 'units'} onClick={() => go('units')}>{lib.units.length} units</button>
           <button type="button" aria-pressed={shelf === 'abilities'} onClick={() => go('abilities')}>{lib.abilities.length} abilities</button>
         </div>

@@ -32,7 +32,7 @@ const PinnedCard = memo(({ app, saved, first, last, compared, under, setBoard, o
   return (
     <article class={`icard pin${under ? ' under' : ''}`} draggable data-id={id} data-side={p.flavour}>
       <button type="button" aria-label={`Open ${name} in the Forge`} onClick={() => open(id)}>
-        <UnitPicture unit={unitOf(card, card.build, app.shop.words)} of={card} />
+        <UnitPicture unit={unitOf(card, card.build, app.shop.words)} />
         <h3>{name}</h3>
         <p>{upper(card.build.noun)}, tier{'\u00a0'}{p.tier.slice(1)}</p>
       </button>
@@ -104,10 +104,10 @@ export function Board({ app, board, setBoard, active, open, edit, compared, comp
       <div class="finder boardbar">
         <p>{board.cards.length ? `${touch ? 'Move a card with the list on it.' : 'Drag a card to another column, or use the list on the card.'} Everything is saved in this browser.` : 'Your board is empty. Roll a unit in the Forge and pin it: then it shows up here.'}</p>
         {tags.length ? <label>Tag<select value={chosen} onChange={e => setTag(e.currentTarget.value)}><option value="">All tags</option>{tags.map(t => <option key={t}>{t}</option>)}</select></label> : null}
-        {board.cards.length ? null : <button type="button" class="main" onClick={onForge}>Go to the Forge</button>}
-        <button type="button" onClick={onExport}>Export or import</button>
+        {board.cards.length ? null : <button type="button" class="btn main" onClick={onForge}>Go to the Forge</button>}
+        <button type="button" class="btn" onClick={onExport}>Export or import</button>
       </div>
-      <div class="cols" onDragStart={e => { const el = (e.target as Element).closest<HTMLElement>('[data-id]'); held.current = el?.dataset.id ?? null; if (e.dataTransfer && held.current) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', held.current) } el?.classList.add('held') }}
+      <div class="columns" onDragStart={e => { const el = (e.target as Element).closest<HTMLElement>('[data-id]'); held.current = el?.dataset.id ?? null; if (e.dataTransfer && held.current) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', held.current) } el?.classList.add('held') }}
         onDragEnd={e => { held.current = null; setOver(null); (e.target as Element).closest('[data-id]')?.classList.remove('held') }}>
         {COLUMNS.map(k => {
           const shown = shownIn(board, k)

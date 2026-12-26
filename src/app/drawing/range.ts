@@ -1,6 +1,6 @@
 // The test range: the unit drives on it by itself, or you drive it. It shows how the parts move and shoot. The numbers are
 // only for this page: the cards have no damage or speed figures.
-import { drawUnit, scaleOf, turnsWhole, PAINT } from './draw.ts'
+import { drawUnit as flatUnit, scaleOf, turnsWhole, PAINT } from './draw.ts'
 import { GEAR, TWIST } from './gear.ts'
 import type {
   Bullet, DrawnUnit, Effect, Foe, FoeKind, GearAction, GunOnRange, Lob, Mine, Mouth, Point, Pos, RangeInfo, RangeUnit, Shot, ShotSource, Side, Trace,
@@ -39,9 +39,9 @@ const WALLS: [number, number, number, number][] = [
 ]
 /** The ground's colours, for each side. */
 const GROUND: Partial<Record<Side, [string, string, string]>> = {
-  soviet: ['#c3c8c9', '#b3b9bb', '#dfe3e3'],
-  allied: ['#b8b19c', '#a9a28c', '#cfc8b2'],
-  empire: ['#8f9b78', '#808d6a', '#a7b18e'],
+  soviet: ['#d6d0c4', '#c6bfb1', '#e7e2d8'],
+  allied: ['#dcc89d', '#ccb688', '#e8d8b4'],
+  empire: ['#c2c49a', '#b1b487', '#d1d3b0'],
 }
 /** How fast what drives on tracks, wheels or wings turns. */
 const TURN_RATE: Record<string, number> = { tracks: 2.6, wheels: 3, jet: 1.9, airship: .9 }
@@ -61,8 +61,8 @@ const rnd = (a: number, b: number) => a + Math.random() * (b - a)
 /** A weapon family's colour; every family has one. */
 const colour = (fam: string) => COLOR[fam]!
 
-/** A test range on the canvas. */
-export function makeRange(canvas: HTMLCanvasElement) {
+/** A test range on the canvas. drawUnit: draws a unit where the canvas has been moved and turned to. */
+export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit = flatUnit) {
   const g = canvas.getContext('2d')!
   /** The unit and what the page asked for. meta is replaced by set() before anything reads it. */
   const st: { u: DrawnUnit | null; meta: RangeInfo; only: string | null; auto: boolean; on: boolean; onmode?: ((auto: boolean) => void) | undefined } = {
@@ -233,7 +233,7 @@ export function makeRange(canvas: HTMLCanvasElement) {
     const k = Math.min(2, devicePixelRatio || 1)
     w = b.width
     h = b.height
-    if (canvas.width !== Math.round(w * k)) {
+    if (canvas.width !== Math.round(w * k) || canvas.height !== Math.round(h * k)) {
       canvas.width = Math.round(w * k)
       canvas.height = Math.round(h * k)
     }
@@ -1216,7 +1216,7 @@ export function makeRange(canvas: HTMLCanvasElement) {
       }
       if (e.k === 'text') {
         g.globalAlpha = Math.min(1, q * 2)
-        g.font = '700 20px Saira, "Arial Narrow", sans-serif'
+        g.font = '700 20px "Barlow Semi Condensed", "Arial Narrow", sans-serif'
         g.textAlign = 'center'
         g.lineWidth = 5
         g.strokeStyle = '#16181c'
@@ -1370,7 +1370,8 @@ export function makeRange(canvas: HTMLCanvasElement) {
   /** One frame. Nothing moves while the range or the page is out of sight. */
   function tick(now: number) {
     if (!st.on) return
-    const dt = Math.min(.04, (now - last) / 1000)
+    // The time of a frame can lie before the moment that the range was started.
+    const dt = Math.max(.001, Math.min(.04, (now - last) / 1000))
     last = now
     if (visible && !document.hidden) {
       step(dt)

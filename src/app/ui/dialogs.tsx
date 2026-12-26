@@ -15,7 +15,7 @@ export function Compare({ app, cards, onClose }: { app: AppData; cards: BoardCar
     <Modal title="Side by side" onClose={onClose}><div class="sheetin">
       <Close onClick={onClose} /><h2>Side by side</h2>
       <div class="scroll"><table class="cmp" style={{ '--units': cards.length }}>
-        <thead><tr><td />{cards.map(({ card }) => <th key={card.id} scope="col" data-side={partsOf(card).flavour}><UnitPicture unit={unitOf(card, card.build, app.shop.words)} of={card} />{card.text.name}</th>)}</tr></thead>
+        <thead><tr><td />{cards.map(({ card }) => <th key={card.id} scope="col" data-side={partsOf(card).flavour}><UnitPicture unit={unitOf(card, card.build, app.shop.words)} />{card.text.name}</th>)}</tr></thead>
         <tbody>{rows.map(r => (
           <tr key={r.name} class={r.same ? 'eq' : ''}><th scope="row">{r.name}</th>
             {r.values.map((lines, i) => <td key={i}>{r.of10 ? <span class="bar"><i style={{ width: `${(r.of10[i] ?? 0) * 10}%` }} /></span> : null}{r.name === 'Signature' ? <><b>{lines[0]}</b><br />{lines[1]}</> : lines.map((x, n) => <span key={n} class="line">{x}</span>)}</td>)}
@@ -49,16 +49,16 @@ export function EditCard({ app, saved, onSave, onCopy, onRemove, onClose }: { ap
         <label>How you play it<textarea rows={5} {...text('asUser')} /></label>
         <div class="three">{Part('tier', 'Tier', 'tiers')}{Part('speed', 'Speed', 'speed-bands')}{Part('armour', 'Armour', 'armour-classes')}</div>
         <label>Tags, with a comma between them<input type="text" value={tags} onInput={x => setTags(x.currentTarget.value)} /></label>
-        <label>Your note<textarea rows={3} class="hand" value={notes} onInput={x => setNotes(x.currentTarget.value)} /></label>
+        <label>Your note<textarea rows={3} value={notes} onInput={x => setNotes(x.currentTarget.value)} /></label>
         <div class="check" role="status">
           <b>Balance check.</b> Power {card.build.power} of 10, {unitPrice(app, unitFrom(card)).toLowerCase()} price, complexity {hints.complexity} of 10, {hints.keys} key{hints.keys === 1 ? '' : 's'}.
           {hints.flags.length ? <ul>{hints.flags.map((f, i) => <li key={i} class={f.severity}>{f.severity === 'block' ? 'Must change: ' : 'Look at this: '}{f.reason.replace(/\bT([123])\b/g, 'tier $1')}</li>)}</ul> : ' Nothing to fix.'}
         </div>
         {asking ? (
           <div class="asking" role="alertdialog" aria-label="You changed something. Save it?"><b>You changed something. Save it?</b>
-            <button type="submit" class="main">Save</button><button type="button" onClick={onClose}>Do not save</button><button type="button" onClick={() => ask(false)}>Keep editing</button></div>
+            <button type="submit" class="btn main">Save</button><button type="button" class="btn quiet" onClick={onClose}>Do not save</button><button type="button" class="btn quiet" onClick={() => ask(false)}>Keep editing</button></div>
         ) : null}
-        <div class="acts"><button type="submit" class="main">Save</button><button type="button" onClick={() => onCopy(all())}>Save and make a copy</button><button type="button" onClick={onRemove}>Remove from the board</button></div>
+        <div class="acts"><button type="submit" class="btn main">Save</button><button type="button" class="btn quiet" onClick={() => onCopy(all())}>Save and make a copy</button><button type="button" class="btn quiet" onClick={onRemove}>Remove from the board</button></div>
       </form>
     </div></Modal>
   )
@@ -88,17 +88,17 @@ export function Exchange({ app, board, onImport, onClose }: { app: AppData; boar
       <Close onClick={onClose} /><h2>Export or import</h2>
       <h4>As text, for your design document</h4>
       <p>Every card with your stars, tags and notes, in Markdown. It never names a real unit.</p>
-      <div class="acts"><CopyButton main text={() => text}>Copy the text</CopyButton><button type="button" disabled={!n} onClick={() => download(`unit-board-${day}.md`, 'text/markdown', text)}>Download the text</button></div>
+      <div class="acts"><CopyButton main text={() => text}>Copy the text</CopyButton><button type="button" class="btn quiet" disabled={!n} onClick={() => download(`unit-board-${day}.md`, 'text/markdown', text)}>Download the text</button></div>
       <h4>As data, for another computer or for the game</h4>
       <p>The whole board as JSON. You can bring it back in below.</p>
-      <div class="acts"><button type="button" disabled={!n} onClick={() => download(`unit-board-${day}.json`, 'application/json', json())}>Download the data</button><CopyButton text={json}>Copy the data</CopyButton></div>
+      <div class="acts"><button type="button" class="btn quiet" disabled={!n} onClick={() => download(`unit-board-${day}.json`, 'application/json', json())}>Download the data</button><CopyButton text={json}>Copy the data</CopyButton></div>
       <h4>Bring a board in</h4>
       <p>Its cards are added to yours. Nothing on your board changes.</p>
       <label>A file<input type="file" accept=".json,application/json" onChange={e => { const f = e.currentTarget.files?.[0]; if (f) void f.text().then(bring) }} /></label>
       <label>Or paste the data<textarea rows={4} spellcheck={false} value={pasted} onInput={e => setPasted(e.currentTarget.value)} /></label>
-      <div class="acts"><button type="button" disabled={!pasted.trim()} onClick={() => bring(pasted)}>Add these cards</button></div>
+      <div class="acts"><button type="button" class="btn quiet" disabled={!pasted.trim()} onClick={() => bring(pasted)}>Add these cards</button></div>
       <p role="status" class="told">{said}</p>
-      {broken ? <p>An older board that could not be read is kept in this browser. <button type="button" onClick={() => download('unit-board-unreadable.json', 'application/json', broken)}>Download it</button></p> : null}
+      {broken ? <p>An older board that could not be read is kept in this browser. <button type="button" class="btn quiet" onClick={() => download('unit-board-unreadable.json', 'application/json', broken)}>Download it</button></p> : null}
       {n ? <details><summary>See the text</summary><pre>{text}</pre></details> : null}
     </div></Modal>
   )

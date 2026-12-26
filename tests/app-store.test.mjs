@@ -14,16 +14,16 @@ let kept
 beforeEach(() => { kept = new Map(); globalThis.localStorage = { getItem: k => kept.get(k) ?? null, setItem: (k, v) => { kept.set(k, v) }, removeItem: k => { kept.delete(k) } } })
 
 describe('what the browser keeps', () => {
-  it('gives back the board, the choices and the look', () => {
+  it('gives back the board, the choices and how the page looks', () => {
     assert.equal(loadBoard().board.cards.length, 0)
     assert.equal(saveBoard(board), true)
     assert.deepEqual(loadBoard(), { board, said: '' })
     const picks = { ...first, class: 'aircraft', guns: 2, mix: first.mix.map((l, i) => (i ? l : { text: 'Thor', gives: 'body' })) }
     savePicks(picks)
     assert.deepEqual(loadPicks(first), picks)
-    assert.deepEqual(loadSettings(), { look: 'cork' })
-    saveSettings({ look: 'yard', theme: 'dark' })
-    assert.deepEqual(loadSettings(), { look: 'yard', theme: 'dark' })
+    assert.deepEqual(loadSettings(), { blueprint: false })
+    saveSettings({ blueprint: true, theme: 'dark' })
+    assert.deepEqual(loadSettings(), { blueprint: true, theme: 'dark' })
   })
   it('puts a board that it cannot read aside, and says so', () => {
     kept.set(BOARD_KEY, '{"half')
@@ -57,7 +57,7 @@ describe('what the browser keeps', () => {
     globalThis.localStorage = { getItem() { throw new Error('closed') }, setItem() { throw new Error('closed') } }
     assert.equal(loadBoard().board.cards.length, 0)
     assert.equal(saveBoard(board), false)
-    assert.deepEqual([loadPicks(first), loadSettings()], [{}, { look: 'cork' }])
+    assert.deepEqual([loadPicks(first), loadSettings()], [{}, { blueprint: false }])
   })
   it('makes seeds that are easy to read out', () => {
     const seeds = Array.from({ length: 50 }, newSeed)

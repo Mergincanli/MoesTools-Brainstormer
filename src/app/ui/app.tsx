@@ -5,8 +5,9 @@ import { emptyMix, loadUnit, mixOf, newBench, rollUnit, firstPicks, toggleMix, u
 import { addBoard, cardOf, change, duplicate, edit, onBoard, pin, putBack, remove, rightNow, unitFrom, type Board as Saved, type BoardCard } from '../board.ts'
 import { canShow } from '../card-view.ts'
 import { nameOf, type AppData, type Library as Lib, type Ref } from '../data.ts'
-import { BOARD_KEY, loadBoard, loadPicks, loadSettings, NEWER, newSeed, saveBoard, savePicks, saveSettings, type Loaded, type Look } from '../store.ts'
-import { focusOn } from './bits.tsx'
+import { BOARD_KEY, loadBoard, loadPicks, loadSettings, NEWER, newSeed, saveBoard, savePicks, saveSettings, type Loaded } from '../store.ts'
+import { studio } from '../studio.ts'
+import { focusOn, Icon, keysWait, useMedia } from './bits.tsx'
 import { Board } from './board.tsx'
 import { Compare, EditCard, Exchange, type CardChange } from './dialogs.tsx'
 import { Forge } from './forge.tsx'
@@ -15,7 +16,6 @@ import { Library } from './library.tsx'
 const VIEWS = ['forge', 'library', 'board'] as const
 type View = (typeof VIEWS)[number]
 const NAMES: Record<View, string> = { forge: 'Forge', library: 'Library', board: 'Board' }
-const LOOKS: [Look, string][] = [['cork', 'Corkboard'], ['yard', 'Motor pool']]
 
 /** The address after the #: the screen, and in the library the card that is open. */
 function place(): { view: View; opened: Ref | null } {
@@ -29,6 +29,8 @@ type Window = { kind: 'edit'; id: string } | { kind: 'compare'; ids: string[] } 
 interface Told { text: string; back?: BoardCard }
 const NOT_SAVED = 'This browser did not save your board. Export it before you close the page.'
 const COMPARE = 3
+
+const calm = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** The first unit: on the saved choices, or on plain ones when those give nothing. */
 function firstBench(app: AppData): Bench {
@@ -58,7 +60,6 @@ export function App({ app, lib }: { app: AppData; lib: Lib | null | false }) {
   useEffect(() => { savePicks(bench.picks) }, [bench.picks])
   useEffect(() => {
     const d = document.documentElement
-    d.dataset.look = settings.look
     if (settings.theme) d.dataset.theme = settings.theme; else delete d.dataset.theme
     saveSettings(settings)
   }, [settings])
@@ -78,11 +79,20 @@ export function App({ app, lib }: { app: AppData; lib: Lib | null | false }) {
     return () => removeEventListener('hashchange', moved)
   }, [])
   useEffect(() => { document.title = view === 'forge' && unit ? `${unit.card.text.name}, Unit Forge` : `${NAMES[view]}, Unit Forge` }, [view, unit])
-  const flavour = unit ? partsOf(unit.card).flavour : 'dummy'
+  // The side of the unit paints the Forge. The other screens are plain.
+  const flavour = unit && view === 'forge' ? partsOf(unit.card).flavour : 'dummy'
   useEffect(() => { document.body.dataset.side = flavour }, [flavour])
 
   // ---- what the buttons do
-  const roll = useCallback(() => setBench(b => rollUnit(app, b, newSeed())), [])
+  // The unit falls apart, and then the dice are thrown: that can take a moment.
+  const [rolling, setRolling] = useState(false), thrown = useRef(false)
+  const roll = useCallback(() => {
+    if (thrown.current) return
+    thrown.current = true
+    setRolling(true)
+    setTimeout(() => { setBench(b => rollUnit(app, b, newSeed())); setRolling(false); thrown.current = false }, calm() ? 0 : 130)
+  }, [])
+  useEffect(() => { if (bench.said) tell({ text: bench.said }) }, [bench])
   const pinNow = useCallback(() => { if (unit) setBoard(b => pin(b, unit, rightNow())) }, [unit])
   const open = useCallback((ref: Ref | null) => go('library', ref), [])
   const openCard = useCallback((id: string) => { const c = cardOf(saved.current, id); if (c) { setBench(b => loadUnit(b, unitFrom(c.card))); go('forge') } }, [])
@@ -125,51 +135,47 @@ export function App({ app, lib }: { app: AppData; lib: Lib | null | false }) {
     else tell({ text: 'Three is the most to compare. Take one out first.' })
   }
 
+  const flipPrint = (): void => setSettings(s => ({ ...s, blueprint: !s.blueprint }))
+
   // ---- keys
   const keys = useRef<Record<string, () => void>>({})
   keys.current = {
     1: () => go('forge'), 2: () => go('library', opened), 3: () => go('board'),
-    ...(view === 'forge' ? { r: roll, u: () => setBench(undo), p: pinNow } : {}),
+    ...(view === 'forge' ? { r: roll, u: () => setBench(undo), p: pinNow, b: flipPrint } : {}),
   }
   useEffect(() => {
     const press = (e: KeyboardEvent): void => {
-      const el = document.activeElement
-      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || (el && /^(INPUT|SELECT|TEXTAREA|CANVAS)$/.test(el.tagName) && (el as HTMLInputElement).type !== 'range') || document.querySelector('dialog[open]')) return
+      if (keysWait(e)) return
       keys.current[e.key.toLowerCase()]?.()
     }
     addEventListener('keydown', press)
     return () => removeEventListener('keydown', press)
   }, [])
 
-  const dark = settings.theme ? settings.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+  const device = useMedia('(prefers-color-scheme: dark)'), dark = settings.theme ? settings.theme === 'dark' : device
   const editing = win?.kind === 'edit' ? cardOf(board, win.id) : undefined
   return (
     <>
       <header class="top">
-        <h1>Unit Forge</h1>
-        <nav aria-label="Screens">{VIEWS.map((v, i) => <button key={v} type="button" aria-current={view === v ? 'page' : undefined} title={`Key: ${i + 1}`} onClick={() => go(v, v === 'library' ? opened : null)}>{NAMES[v]}{v === 'board' && board.cards.length ? <span> {board.cards.length}</span> : null}</button>)}</nav>
-        <div class="looks" role="group" aria-label="Look">
-          {LOOKS.map(([look, name]) => <button key={look} type="button" aria-pressed={settings.look === look} onClick={() => setSettings({ ...settings, look })}>{name}</button>)}
-        </div>
-        <button type="button" class="theme" aria-label={dark ? 'Light mode' : 'Dark mode'} onClick={() => setSettings({ ...settings, theme: dark ? 'light' : 'dark' })}>
-          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0a9 9 0 100 18A9 9 0 009 0zm0 2.5v13a6.5 6.5 0 010-13z" /></svg><span>{dark ? 'Light mode' : 'Dark mode'}</span>
-        </button>
+        <b class="logo">Unit Forge</b>
+        <nav aria-label="Screens">{VIEWS.map((v, i) => <button key={v} type="button" aria-current={view === v ? 'page' : undefined} title={`Key: ${i + 1}`} onClick={() => go(v, v === 'library' ? opened : null)}>{NAMES[v]}{v === 'board' && board.cards.length ? <span class="n"> {board.cards.length}</span> : null}</button>)}</nav>
+        {view === 'forge' && studio.stage ? <button type="button" class="print-on" aria-pressed={settings.blueprint} aria-label="Blueprint" title="A matte blueprint under the unit, on or off. Key: B" onClick={flipPrint}><Icon n="grid" /><span>Blueprint</span></button> : null}
+        <button type="button" class="round theme" aria-label={dark ? 'Light mode' : 'Dark mode'} title={dark ? 'Light mode' : 'Dark mode'} onClick={() => setSettings({ ...settings, theme: dark ? 'light' : 'dark' })}><Icon n={dark ? 'sun' : 'moon'} /></button>
       </header>
-      {bench.said && view === 'forge' ? <p class="msg" role="alert">{bench.said}</p> : null}
       <main>
-        <Forge app={app} bench={bench} setBench={setBench} look={settings.look} active={view === 'forge'} roll={roll} pinned={pinned} onPin={pinNow} onEdit={editUnit} />
+        <Forge app={app} bench={bench} setBench={setBench} active={view === 'forge'} dark={dark} blueprint={settings.blueprint} rolling={rolling} roll={roll} pinned={pinned} onPin={pinNow} onEdit={editUnit} />
         <Library app={app} lib={lib} active={view === 'library'} opened={opened} open={open} mix={mix} onMix={toggle} />
         <Board app={app} board={board} setBoard={setBoard} active={view === 'board'} open={openCard} edit={editCard} compared={side} compare={pickSide} onExport={() => setWin({ kind: 'exchange' })} onForge={() => go('forge')} />
       </main>
       <div class={`low${view === 'forge' ? ' up' : ''}`}>
-        {told ? <p class="told-low" role="status">{told.text}{told.back ? <button type="button" onClick={() => { const { back } = told; tell(null); if (back) { setBoard(b => putBack(b, back, new Date().toISOString())); focusOn(`[data-id="${CSS.escape(back.card.id)}"] button`) } }}>Undo</button> : null}</p> : null}
+        {told ? <p class="told-low" role="status">{told.text}{told.back ? <button type="button" class="btn quiet" onClick={() => { const { back } = told; tell(null); if (back) { setBoard(b => putBack(b, back, new Date().toISOString())); focusOn(`[data-id="${CSS.escape(back.card.id)}"] button`) } }}>Undo</button> : null}</p> : null}
         {mix.length && view === 'library' ? (
           <div class="tray"><p><b>Remix:</b> {mix.map(r => nameOf(app, r)).join(' + ')}{mix.length < 2 ? '. Pick one more.' : ''}</p>
-            <button type="button" class="main" disabled={mix.length < 2} onClick={mixNow}>Mix them</button><button type="button" onClick={() => setBench(emptyMix)}>Clear</button></div>
+            <button type="button" class="btn main" disabled={mix.length < 2} onClick={mixNow}>Mix them</button><button type="button" class="btn quiet" onClick={() => setBench(emptyMix)}>Clear</button></div>
         ) : null}
         {side.length && view === 'board' ? (
           <div class="tray"><p><b>Compare:</b> {side.map(id => cardOf(board, id)?.card.text.name).join(' + ')}{side.length < 2 ? '. Pick one more.' : ''}</p>
-            <button type="button" class="main" disabled={side.length < 2} onClick={() => setWin({ kind: 'compare', ids: side })}>Compare them</button><button type="button" onClick={() => setPicked([])}>Clear</button></div>
+            <button type="button" class="btn main" disabled={side.length < 2} onClick={() => setWin({ kind: 'compare', ids: side })}>Compare them</button><button type="button" class="btn quiet" onClick={() => setPicked([])}>Clear</button></div>
         ) : null}
       </div>
       {editing ? <EditCard key={editing.card.id} app={app} saved={editing} onClose={() => setWin(null)} onSave={c => keep(editing.card.id, c, false)} onCopy={c => keep(editing.card.id, c, true)} onRemove={() => takeOff(editing.card.id)} /> : null}

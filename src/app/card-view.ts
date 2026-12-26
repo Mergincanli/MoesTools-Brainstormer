@@ -97,6 +97,17 @@ export function numbersOf(app: AppData, u: Unit): { value: string; of: string }[
     ...(b.cost.speed ? [{ value: `−${b.cost.speed}%`, of: 'speed' }] : []),
   ]
 }
+/** How much of something: `at` steps of `of`, and the word for it. */
+export interface Gauge { name: string; at: number; of: number; word: string }
+/** The three things to see at once: power, price and speed. */
+export function gaugesOf(app: AppData, u: Unit): Gauge[] {
+  const steps = (list: string): string[] => (app.gen.vocab[list]?.terms ?? []).map(x => x.label ?? x.id), price = unitPrice(app, u), { speed } = partsOf(u.card).mobility, word = app.words.label('speed-bands', speed), { build: b } = u
+  const prices = steps('cost-bands'), speeds = steps('speed-bands')
+  return [
+    { name: 'Power', at: b.power, of: 10, word: `${b.power}` }, { name: 'Price', at: prices.indexOf(price) + 1, of: prices.length, word: price },
+    { name: 'Speed', at: speeds.indexOf(word) + 1, of: speeds.length, word: b.cost.speed ? `${word}, −${b.cost.speed}%` : word },
+  ]
+}
 /** What all the parts cost together, and what that does to the price. */
 export function totalText(app: AppData, { card, build }: Unit): { cost: string; price: string } {
   const own = priceOf(app, card.balance.cost_band, 0), now = priceOf(app, card.balance.cost_band, build.cost_steps)

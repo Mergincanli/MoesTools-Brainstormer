@@ -1003,6 +1003,34 @@ const HULL_LENGTH: Record<string, number> = { 'multi-turret': 74, 'box-carrier':
 /** Half the width of a hull, for the plans that are not the usual 33. */
 const HULL_WIDTH: Record<string, number> = { 'multi-turret': 40, 'open-mount': 27 }
 
+/** What a rule-breaker does around the unit: a pull, heat, or the wind of something that never stops. l and w: half the body. */
+export function drawAura(g: CanvasRenderingContext2D, u: DrawnUnit, o: DrawOptions, l: number, w: number) {
+  const t = o.t ?? 0
+  if (u.twist === 'gravity-sink' || u.twist === 'magnet-hull') {
+    for (let i = 0; i < 3; i++) {
+      const k = 1 - (t * .5 + i / 3) % 1
+      g.save()
+      g.globalAlpha *= (1 - k) * .7
+      dot(g, 0, 0, l * (.7 + k * 1.5), null, u.twist === 'magnet-hull' ? '#ff8a7a' : '#20242b', 3)
+      g.restore()
+    }
+  }
+  if (u.twist === 'heat-is-health') {
+    g.save()
+    g.globalAlpha *= (o.heat ?? .8) * (.45 + Math.sin(t * 4) * .1)
+    dot(g, 0, 0, l * 1.1, '#ff6a2a', null)
+    g.restore()
+  }
+  if (u.twist === 'never-stops') {
+    for (const y of [-w * .8, 0, w * .8]) {
+      g.save()
+      g.globalAlpha *= .6
+      line(g, [[-l * 1.5 - (t * 90 % 20), y], [-l * 2.1 - (t * 90 % 20), y]], '#fff', 3)
+      g.restore()
+    }
+  }
+}
+
 /** Draws the unit at the origin, facing x. o: aim (the gun's angle on the body), t (seconds), roll, moving, recoil, only (a place to light up). */
 export function drawUnit(g: CanvasRenderingContext2D, u: DrawnUnit, o: DrawOptions = {}) {
   const p = PAINT[u.side]
@@ -1066,29 +1094,7 @@ export function drawUnit(g: CanvasRenderingContext2D, u: DrawnUnit, o: DrawOptio
       g.restore()
     }
   }
-  if (u.twist === 'gravity-sink' || u.twist === 'magnet-hull') {
-    for (let i = 0; i < 3; i++) {
-      const k = 1 - (t * .5 + i / 3) % 1
-      g.save()
-      g.globalAlpha *= (1 - k) * .7
-      dot(g, 0, 0, l * (.7 + k * 1.5), null, u.twist === 'magnet-hull' ? '#ff8a7a' : '#20242b', 3)
-      g.restore()
-    }
-  }
-  if (u.twist === 'heat-is-health') {
-    g.save()
-    g.globalAlpha *= (o.heat ?? .8) * (.45 + Math.sin(t * 4) * .1)
-    dot(g, 0, 0, l * 1.1, '#ff6a2a', null)
-    g.restore()
-  }
-  if (u.twist === 'never-stops') {
-    for (const y of [-w * .8, 0, w * .8]) {
-      g.save()
-      g.globalAlpha *= .6
-      line(g, [[-l * 1.5 - (t * 90 % 20), y], [-l * 2.1 - (t * 90 % 20), y]], '#fff', 3)
-      g.restore()
-    }
-  }
+  drawAura(g, u, o, l, w)
   if (u.twist === 'echo-shot' && !o.live) {
     g.save()
     g.globalAlpha *= .3

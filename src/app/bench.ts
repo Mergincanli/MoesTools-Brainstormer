@@ -344,3 +344,43 @@ export function swapOwn(app: AppData, b: Bench, at: Own, newSeed: () => string):
   }
   return say(b, 'Nothing else fits there on this unit. Roll a new one, or change another part first.')
 }
+
+// ---------------------------------------------------------------- another body, or something else to move on
+
+/** The two that the whole roll is built around. Another one is another card, so everything else is held while they change. */
+export type Frame = 'body' | 'movement'
+export const isFrame = (at: string): at is Frame => at === 'body' || at === 'movement'
+export const frameId = (at: Frame, card: Card): string => (at === 'body' ? partsOf(card).body.plan : partsOf(card).mobility.base)
+/** What is held while the frame changes: as much as it can be, and less when nothing fits that. */
+const HOLD: readonly (readonly Lock[])[] = [['roles', 'signature', 'abilities', 'primary', 'secondary', 'body', 'movement'], ['signature', 'primary', 'secondary', 'body', 'movement'], ['signature', 'primary', 'body', 'movement'], ['primary']]
+/** Tries of one of these before it holds less. */
+const TRIES = 10
+
+/** Units that differ from this one in their frame, one for each call. Its parts stay as far as they fit, and so does its name. */
+export function framesFor(app: AppData, b: Bench, at: Frame, newSeed: () => string): () => Unit | undefined {
+  const { now } = b
+  if (!now) return () => undefined
+  const p = partsOf(now.card)
+  const picks: Picks = { ...b.picks, mix: noMix(), leader: p.signature.pattern === LEADER, flavour: p.flavour, tier: p.tier, class: p.class, role: p.roles.primary }
+  let i = 0
+  return () => {
+    const hold = HOLD[Math.floor(i++ / TRIES) % HOLD.length] ?? []
+    const n = rollUnit(app, { ...b, picks, locked: hold.filter(x => x !== at), kept: now.build.parts.map(x => x.at) }, newSeed()).now
+    if (!n || n === now) return undefined
+    const { card } = n
+    return { ...n, card: { ...card, text: { ...card.text, name: now.card.text.name } } }
+  }
+}
+export function takeFrame(b: Bench, unit: Unit): Bench {
+  return follow({ ...put(b, unit), kept: b.kept.filter(at => unit.build.parts.some(p => p.at === at)) })
+}
+/** Another body or another way to move, by the dice. */
+export function swapFrame(app: AppData, b: Bench, at: Frame, newSeed: () => string): Bench {
+  if (!b.now) return b
+  const next = framesFor(app, b, at, newSeed)
+  for (let i = 0; i < HOLD.length * TRIES; i++) {
+    const unit = next()
+    if (unit && frameId(at, unit.card) !== frameId(at, b.now.card)) return takeFrame(b, unit)
+  }
+  return say(b, at === 'body' ? 'No other body fits what is on this unit. Roll a new one, or change a part first.' : 'Nothing else can carry this body. Roll a new one, or change the body first.')
+}

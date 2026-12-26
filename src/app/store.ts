@@ -7,10 +7,9 @@ export const APP_VERSION = '1.0.0'
 const KEY = { board: 'unit-forge.board', broken: 'unit-forge.board-unreadable', picks: 'unit-forge.picks', settings: 'unit-forge.settings' }
 export const BOARD_KEY = KEY.board
 
-export type Look = 'cork' | 'yard'
 export type Theme = 'light' | 'dark'
-/** theme left out: the page follows the device. */
-export interface Settings { look: Look; theme?: Theme }
+/** theme left out: the page follows the device. blueprint: the unit stands on a blueprint. */
+export interface Settings { theme?: Theme; blueprint: boolean }
 
 function get(key: string): string | null { try { return localStorage.getItem(key) } catch { return null } }
 function set(key: string, text: string): boolean { try { localStorage.setItem(key, text); return true } catch { return false } }
@@ -55,7 +54,7 @@ export const savePicks = (p: Picks): boolean => set(KEY.picks, JSON.stringify(p)
 
 export function loadSettings(): Settings {
   const s = json(KEY.settings)
-  return { look: s.look === 'yard' ? 'yard' : 'cork', ...(s.theme === 'light' || s.theme === 'dark' ? { theme: s.theme } : {}) }
+  return { blueprint: s.blueprint === true, ...(s.theme === 'light' || s.theme === 'dark' ? { theme: s.theme } : {}) }
 }
 export const saveSettings = (s: Settings): boolean => set(KEY.settings, JSON.stringify(s))
 
