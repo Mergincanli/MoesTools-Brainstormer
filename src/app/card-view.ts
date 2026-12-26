@@ -163,3 +163,32 @@ export function boardText(app: AppData, board: Board): string {
     ...[c.stars ? `Stars: ${c.stars} of 5` : '', c.tags.length ? `Tags: ${c.tags.join(', ')}` : '', c.notes ? `Note: ${c.notes}` : ''].filter(Boolean).flatMap(x => [x, '']),
   ])])].join('\n')
 }
+
+/** One row of a comparison: a text for each unit, or a number of ten. same: all of them have the same. */
+export interface CompareRow { name: string; values: string[][]; of10?: number[]; same: boolean }
+/** Units side by side, row by row. A value can have more than one line. */
+export function compareRows(app: AppData, units: readonly Unit[]): CompareRow[] {
+  const w = app.words, own = (u: Unit) => partsOf(u.card)
+  const gun = (x: CardWeapon | null): string => (x ? w.label('weapon-families', x.family) : 'None')
+  const whys = (xs: readonly { why: string }[]): string[] => (xs.length ? xs.slice(0, 3).map(x => x.why) : ['Nothing stands out'])
+  const row = (name: string, of: (u: Unit) => string | string[]): CompareRow => {
+    const values = units.map(u => [of(u)].flat())
+    return { name, values, same: values.every(v => v.join('\n') === values[0]?.join('\n')) }
+  }
+  const number = (name: string, of: (u: Unit) => number): CompareRow => ({ ...row(name, u => `${of(u)} of 10`), of10: units.map(of) })
+  return [
+    row('Side and tier', u => `${w.label('faction-flavours', own(u).flavour)}, tier ${own(u).tier.slice(1)}`),
+    row('Role', u => w.label('roles', own(u).roles.primary)),
+    row('Price', u => unitPrice(app, u)),
+    number('Power', u => u.build.power),
+    number('Complexity', u => u.card.balance.complexity),
+    row('Speed', u => w.label('speed-bands', own(u).mobility.speed)),
+    row('Armour', u => w.label('armour-classes', own(u).armour.class)),
+    row('Main gun', u => gun(own(u).armament.primary)),
+    row('Second gun', u => gun(own(u).armament.secondary)),
+    row('Signature', u => [u.card.text.signature.name, u.card.text.signature.effect]),
+    row('Extra parts', u => u.build.parts.filter(p => p.at !== 'action').map(p => p.name).join(', ') || 'None'),
+    row('Good at', u => whys(u.card.matchups.strengths)),
+    row('Bad at', u => whys(u.card.matchups.weaknesses)),
+  ]
+}

@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { checkCard, loadCheckData } from '../scripts/check-cards.mjs'
 import { generatorFile } from '../scripts/lib/app-data.mjs'
-import { emptyMix, extraGuns, fitted, keepLock, keepPart, letGo, loadUnit, mixOf, newBench, ownId, refit, rollUnit, setGuns, setHand, setParts, setSelf, strip, surpriseMix, swapOwn, takeChoice, toggleMix, undo } from '../src/app/bench.ts'
+import { emptyMix, extraGuns, fitted, keepLock, keepPart, letGo, loadUnit, mixOf, newBench, ownId, refit, rollUnit, ruledOut, setGuns, setHand, setParts, setSelf, strip, surpriseMix, swapOwn, takeChoice, toggleMix, undo } from '../src/app/bench.ts'
 import { cardFrom } from '../src/app/board.ts'
-import { appData } from '../src/app/data.ts'
+import { appData, choicesOf } from '../src/app/data.ts'
 import { optionsAt, placesOf } from '../src/core/workshop.ts'
 
 const app = appData(generatorFile()), rules = loadCheckData()
@@ -124,6 +124,26 @@ describe('changing a unit by hand', () => {
     assert.equal(refit(app, b, fitted(b.now.build)[0].at).now.home, undefined)
     assert.equal(setParts(app, b, 1).now.home, undefined)
     assert.equal(strip(app, b).now.home, undefined)
+  })
+})
+
+describe('the choices', () => {
+  it('give a unit for every class and role, or are greyed out', () => {
+    const all = list => choicesOf(app, list).map(o => o.id), tiers = all('tiers'), sides = all('faction-flavours'), out = []
+    let i = 0
+    for (const c of all('classes')) for (const role of all('roles')) {
+      const { picks } = newBench(app, { class: c, role, tier: tiers[i % 3], flavour: sides[Math.floor(i / 3) % 3] })
+      const b = rollUnit(app, newBench(app, picks), `every-${i++}`), no = ruledOut(app, picks, 'role', role)
+      assert.equal(no, ruledOut(app, picks, 'class', c))
+      assert.equal(!b.now, no, `${c}, ${role}: ${b.said}`)
+      if (no) out.push(`${c} ${role}`)
+    }
+    assert.deepEqual(out, ['infantry transport', 'drone transport'])
+  })
+  it('grey out a leader at tier 1, both ways', () => {
+    const at = picks => newBench(app, picks).picks
+    assert.ok(ruledOut(app, at({ leader: true }), 'tier', 't1') && ruledOut(app, at({ tier: 't1' }), 'leader', 'on'))
+    assert.ok(!ruledOut(app, at({ leader: true }), 'tier', 't2') && !ruledOut(app, at({}), 'leader', 'on') && !ruledOut(app, at({ leader: true, tier: 't1' }), 'class', 'infantry'))
   })
 })
 

@@ -2,6 +2,8 @@
 // Every function takes the bench and gives back a new one, so the screen only has to show it. A bench with `said`
 // has something to tell the player: why nothing changed.
 import type { Card } from '../core/card.ts'
+import { emptyParts } from '../core/draft.ts'
+import { termProblem } from '../core/offer.ts'
 import { partsOf } from '../core/render-card.ts'
 import { roll } from '../core/roll.ts'
 import type { Give, Inputs, LockValues, RemixSource, RollRequest } from '../core/types.ts'
@@ -176,6 +178,14 @@ export function rollUnit(app: AppData, b: Bench, seed: string, { fresh = false }
   const r = forge(app.gen, app.shop, request, { ...asked(picks), keep: Object.fromEntries(stay.map(p => [p.at, asKept(p)])) })
   if (!r.ok) return say(b, plainReason(app, r.reason, picks))
   return { ...put(b, { card: r.card, build: r.build, seed, seen: {} }), kept: stay.map(p => p.at), locked: was ? b.locked : [] }
+}
+
+/** Would this choice clash with the others? Then no roll can give a unit, and the screen greys the choice out. */
+export function ruledOut(app: AppData, picks: Picks, of: 'class' | 'role' | 'tier' | 'leader', id: string): boolean {
+  const p = { ...picks, ...(of === 'leader' ? { leader: true } : { [of]: id }) }
+  if (p.leader && p.tier === 't1') return of === 'tier' || of === 'leader'
+  if (!p.class || !p.role || of === 'tier' || of === 'leader') return false
+  return termProblem(app.index, { ...emptyParts(), class: p.class }, 'roles', p.role) !== undefined
 }
 
 /** A unit from elsewhere on the bench, such as one from the board. */

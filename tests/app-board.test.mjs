@@ -7,7 +7,7 @@ import addFormats from 'ajv-formats'
 import { generatorFile } from '../scripts/lib/app-data.mjs'
 import { newBench, refit, rollUnit } from '../src/app/bench.ts'
 import { addBoard, BOARD_VERSION, cardOf, change, duplicate, edit, editsOf, emptyBoard, inColumn, MIGRATIONS, move, onBoard, pin, readBoard, remove, tagsOf, unitFrom, writeBoard } from '../src/app/board.ts'
-import { boardText, realUnitsOf, unitText } from '../src/app/card-view.ts'
+import { boardText, compareRows, realUnitsOf, unitText } from '../src/app/card-view.ts'
 import { appData } from '../src/app/data.ts'
 
 const app = appData(generatorFile())
@@ -145,5 +145,19 @@ describe('the text of a unit and of the board', () => {
     const text = boardText(app, b)
     for (const x of ['## Ideas', 'My note', 'Stars: 2 of 5', 'Tags: x', ...units.map(u => u.card.text.name)]) assert.ok(text.includes(x), x)
     assert.ok(!/undefined|\[object/.test(text) && !/unit:|pattern:/.test(text))
+  })
+})
+
+describe('units side by side', () => {
+  it('gives every unit a value on every row, and knows the rows that are the same', () => {
+    const three = units.slice(0, 3), rows = compareRows(app, three)
+    for (const r of rows) {
+      assert.equal(r.values.length, 3, r.name)
+      for (const v of r.values) assert.ok(v.length && v.every(line => typeof line === 'string' && line), r.name)
+      assert.ok(!r.of10 || r.of10.every(n => n >= 0 && n <= 10), r.name)
+      assert.equal(r.same, new Set(r.values.map(v => v.join())).size === 1, r.name)
+    }
+    assert.deepEqual(rows.find(r => r.name === 'Power').of10, three.map(u => u.build.power))
+    assert.ok(compareRows(app, [units[0], units[0]]).every(r => r.same))
   })
 })

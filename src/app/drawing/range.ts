@@ -1216,7 +1216,7 @@ export function makeRange(canvas: HTMLCanvasElement) {
       }
       if (e.k === 'text') {
         g.globalAlpha = Math.min(1, q * 2)
-        g.font = '700 21px "Barlow Condensed", "Arial Narrow", sans-serif'
+        g.font = '700 20px Saira, "Arial Narrow", sans-serif'
         g.textAlign = 'center'
         g.lineWidth = 5
         g.strokeStyle = '#16181c'
