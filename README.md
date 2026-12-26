@@ -21,6 +21,7 @@ Batch R3 (27 units and 33 new pattern files) was merged on 11 November 2026 ([re
 - [Vocabularies](docs/vocabularies.md): the fixed word lists every record uses (version 1.2.0, approved), with each term's coding rule and each list's tie-breaks.
 - [Fields](docs/fields.md): every field of every record type.
 - [Coverage report](docs/research/coverage.md): what the research covers, counted from the data: games by class, patterns by category and by franchise, rule breaks and vocabulary gaps.
+- [Odds and costs](docs/research/odds-and-costs.md): how often the generator picks each part, and what a card costs, next to the real units.
 - [Research runbook](docs/research-runbook.md): how a research batch runs step by step, its quality checks, and the night shift.
 
 ## Layout
@@ -57,6 +58,7 @@ You need Node.js 22.18 or newer; `npm install` refuses older versions. Install o
 | `npm run cards` | Rebuilds [docs/cards.md](docs/cards.md), the page of sample cards, from its fixed seeds. Run it after any change to the word lists, the patterns, the generator's rules or the workshop. `npm run cards:check` fails when the page is out of date. |
 | `npm run coverage` | Rebuilds [docs/research/coverage.md](docs/research/coverage.md), the coverage report, from the units, the patterns, the word lists and the games registry. Merged and rejected patterns are not counted. Run it after any change to those. `npm run coverage:check` fails when the page is out of date. |
 | `npm run top30` | Rebuilds [docs/research/top-30-patterns.md](docs/research/top-30-patterns.md), the 30 patterns that suit a player-controlled shooter best, from the ratings in the pattern files and the paragraphs in `research/consolidation/top-30-reasons.json`. A pattern that enters the list needs a paragraph first. `npm run top30:check` fails when the page is out of date. |
+| `npm run measure` | Rebuilds [docs/research/odds-and-costs.md](docs/research/odds-and-costs.md): 4,000 rolled cards next to the real units, for the odds and the cost points of `data/generator/rules.json`. Takes about a minute and a half, so no check runs it. Run it after a change to those numbers; a test fails when the page still has the old ones. |
 | `npm run cross-check -- t3` | Rolls 10,000 random units and judges each with the separate checker and the validator's card rules (about ten minutes). `npm run cross-check -- t4` does the same for every combination of inputs (slow: split it with `--shard <i>/<n>`), and `npm run cross-check -- t6` for cards with some parts locked. The tests run a small slice of each. |
 | `npm run typecheck` | Type-checks the generator module (`src/core/`). Node 22.18 or newer runs its TypeScript files directly; there is no build step. |
 | `npm test` | Runs the tests in `tests/`. |

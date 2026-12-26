@@ -596,8 +596,8 @@ function buildSatisfiable(data) {
   if (families.some(f => (f.allowed?.['target-types'] || []).includes('low-air'))) hits.add('high-air') // the anti-air trait
   for (const t of Object.values(T['target-types'] || {})) if (t.source_only) hits.delete(t.id)
   // cost: the sums the points method can reach (B3)
-  const ptsCost = placeable.map(p => patternPoints(data, p, 'active').cost)
-  const partsMax = ['armour_class', 'speed', 'best_weapon_range', 'size', 'secondary_weapon', 'availability', 'passenger_seats']
+  const ptsCost = placeable.map(p => patternPoints(data, p, 'active').cost - (R.points?.cost?.ability_minus ?? 0))
+  const partsMax = ['tier', 'armour_class', 'speed', 'best_weapon_range', 'size', 'secondary_weapon', 'availability', 'passenger_seats']
     .reduce((s, k) => { const x = R.points?.parts?.[k]?.cost; return s + (typeof x === 'number' ? x : Math.max(0, ...Object.values(x || {}))) }, 0)
   const maxAbilities = Math.max(...Object.values(R.counts?.abilities || { t: [0, 1] }).map(w => Math.max(...positive(w))))
   const costMin = Math.min(...ptsCost), costMax = [...ptsCost].sort((a, b) => b - a).slice(0, maxAbilities).reduce((s, x) => s + x, 0) + partsMax
@@ -678,7 +678,7 @@ export function computeBalance(card, data) {
     if (typeof x === 'number') return term ? x : 0
     return (term && x?.[term]) || 0
   }
-  const parts = score => val('armour_class', score, p.armour.class) + val('speed', score, p.mobility.speed) + val('best_weapon_range', score, best) +
+  const parts = score => val('tier', score, p.tier) + val('armour_class', score, p.armour.class) + val('speed', score, p.mobility.speed) + val('best_weapon_range', score, best) +
     val('size', score, p.body.size) + val('secondary_weapon', score, !!A.secondary) + val('availability', score, p.availability) +
     val('passenger_seats', score, !!p.crew.passengers)
   const abil = [p.signature, ...(p.abilities || [])]
@@ -690,7 +690,7 @@ export function computeBalance(card, data) {
   const power = clamp(pts.reduce((s, x) => s + x.power - PT.power.ability_minus, 0) + parts('power'), PT.power)
   const complexity = clamp(pts.reduce((s, x) => s + x.complexity - C.ability_minus, 0) + keys * C.per_key + seats * C.per_operating_seat +
     (p.crew.model === 'squad' ? C.squad : 0) + ((p.modes || []).length ? C.second_form : 0) + parts('complexity'), C)
-  const cost = pts.reduce((s, x) => s + x.cost, 0) + parts('cost')
+  const cost = pts.reduce((s, x) => s + x.cost - PT.cost.ability_minus, 0) + parts('cost')
   const band = Object.entries(PT.cost_bands).find(([, b]) => cost >= b.min && (b.max === undefined || cost <= b.max))?.[0]
   return { power, complexity, cost, cost_band: band, keys }
 }

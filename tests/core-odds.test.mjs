@@ -1,16 +1,22 @@
 // Tests for the odds of the rule sheet's section 3 (src/core/odds.ts and the offer filter's pool): the spice table
 // value by value, the sheet's own example, class rarity (S3) and the favoured step (S2), avoided parts (S4, G6), a
-// pattern's flavour lean (S5), role weights (G14) and the default rarity (G9).
+// pattern's flavour lean (S5), role weights (G14), the default rarity (G9) and the numbers of single terms (S8).
+//
+// The tests of S1 to S6 read the weights before S8, so they run on the same data with empty odds tables. The tests of S8
+// read the tables as they are.
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { loadGeneratorData } from '../scripts/lib/generator-data.mjs'
 import { blockOf, indexOf } from '../src/core/data.ts'
 import { emptyParts } from '../src/core/draft.ts'
-import { atGate, patternOdds, spiceWeight, termOdds } from '../src/core/odds.ts'
+import { atGate, ownOdds, patternOdds, spiceWeight, termOdds } from '../src/core/odds.ts'
 import { offerTerms, poolOf } from '../src/core/offer.ts'
 import { variantPool } from '../src/core/patterns.ts'
 
-const ix = indexOf(loadGeneratorData())
+const data = loadGeneratorData()
+const { odds: tables } = data.rules
+const ix = indexOf({ ...data, rules: { ...data.rules, odds: { ...tables, lists: {}, beside: [] } } })
+const tuned = indexOf(data)
 const weight = (list, id, cls, flavour, spice) => termOdds(ix, list, id, { class: cls, flavour, spice }).weight
 const draft = fields => ({ ...emptyParts(), ...fields })
 const poolIds = (fields, list, spice, mode = 'gate') =>
@@ -152,5 +158,52 @@ describe('G14 role weights and G9 the default rarity', () => {
     assert.equal(termOdds(ix, 'sizes', 'medium', { class: 'vehicle', flavour: 'soviet', spice: 3 }).rarity, 'common')
     assert.equal(weight('sizes', 'medium', 'vehicle', 'soviet', 3), 8)
     assert.equal(weight('sizes', 'large', 'vehicle', 'soviet', 3), 24, 'the Soviet flavour favours large')
+  })
+})
+
+describe('S8: the numbers of single terms and patterns', () => {
+  const ctx = { class: 'vehicle', flavour: 'soviet', spice: 2 }
+  it('a number multiplies the weight; a term the table leaves out has the usual number', () => {
+    for (const [list, table] of Object.entries(tables.lists)) {
+      if (list === 'patterns') continue
+      for (const t of data.vocab[list].terms.filter(t => !t.source_only)) {
+        const before = termOdds(ix, list, t.id, ctx), after = termOdds(tuned, list, t.id, ctx), n = table[t.id] ?? tables.usual
+        assert.deepEqual([after.weight, after.fallbackWeight], [before.weight * n, before.fallbackWeight * n], `${list} ${t.id}`)
+        assert.deepEqual([after.rarity, after.aboveGate, after.held], [before.rarity, before.aboveGate, before.held], 'the spice gate and the flavour stay as they are')
+      }
+    }
+  })
+
+  it('a pattern has its number too, whatever the variant', () => {
+    for (const p of data.patterns.filter(p => p.generator && p.status !== 'merged')) for (const v of [null, ...p.variants.map(v => v.id)]) {
+      const n = tables.lists.patterns[p.id] ?? tables.usual, b = blockOf(p, v)
+      assert.equal(patternOdds(tuned, b, ctx).weight, patternOdds(ix, b, ctx).weight * n, `${p.id}/${v}`)
+    }
+  })
+
+  it('a list without a table keeps its weights', () => {
+    assert.equal(tables.lists.mobility, undefined)
+    for (const t of data.vocab.mobility.terms.filter(t => !t.source_only)) assert.equal(termOdds(tuned, 'mobility', t.id, ctx).weight, termOdds(ix, 'mobility', t.id, ctx).weight)
+  })
+
+  it('beside: a table counts on top only when the card has the part it names', () => {
+    const at = size => ownOdds(tuned, 'speed-bands', 'very-fast', draft({ body: { size } })) / ownOdds(tuned, 'speed-bands', 'medium', draft({ body: { size } }))
+    assert.equal(at('small'), at('medium'))
+    assert.ok(at('large') < at('medium') && at('huge') < at('large') && at('huge') > 0, 'the bigger, the seldomer very fast, but never impossible')
+    assert.equal(ownOdds(tuned, 'speed-bands', 'very-fast'), tables.lists['speed-bands']['very-fast'], 'no parts yet: the plain number')
+    assert.equal(ownOdds(tuned, 'speed-bands', 'very-fast', draft({})), tables.lists['speed-bands']['very-fast'], 'no size yet: the plain number')
+  })
+
+  it('beside works for every kind of list, patterns too', () => {
+    const own = indexOf({ ...data, rules: { ...data.rules, odds: { usual: 10, lists: {}, beside: [{ when: 'size:huge', list: 'patterns', terms: { dash: 1 } }] } } })
+    const next = size => ownOdds(own, 'patterns', 'dash', draft({ body: { size } })) / ownOdds(own, 'patterns', 'leap', draft({ body: { size } }))
+    assert.deepEqual([next('huge'), next('large')], [0.1, 1], 'a tenth as likely as another pattern on a huge unit, and as likely on a large one')
+  })
+
+  it('takes nothing away: whatever can be rolled without the numbers can be rolled with them', () => {
+    for (const size of ['small', 'large', 'huge']) for (const spice of [1, 3, 5]) for (const [list, fields] of [['speed-bands', { body: { size } }], ['armour-classes', { body: { size }, mobility: { speed: 'very-fast' } }], ['weapon-families', {}], ['roles', {}]]) {
+      const all = i => offerTerms(i, draft({ class: 'vehicle', tier: 't3', flavour: 'soviet', ...fields }), spice, list, { weapon: {} }).candidates.filter(c => c.odds.weight > 0).map(c => c.id)
+      assert.deepEqual(all(tuned), all(ix), `${list}, ${size}, spice ${spice}`)
+    }
   })
 })

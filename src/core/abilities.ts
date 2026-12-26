@@ -278,7 +278,7 @@ export interface PatternChoice {
   variants: string[]
 }
 
-/** The odds of a pattern for the draw: the best of its passing variants (S1, S3, S5), times role_weight when one of them
+/** The odds of a pattern for the draw: the best of its passing variants (S1, S3, S5, S8), times role_weight when one of them
  *  serves the primary role (A1, G13). */
 function choiceOdds(ix: Index, d: Draft, c: PatternChoice): Odds {
   const role = d.parts.roles.primary
@@ -286,7 +286,7 @@ function choiceOdds(ix: Index, d: Draft, c: PatternChoice): Odds {
   let serves = false
   for (const v of c.variants) {
     const b = blockFor(ix, c.pattern, v)
-    const o = patternOdds(ix, b, { class: d.parts.class, flavour: d.parts.flavour, spice: d.spice })
+    const o = patternOdds(ix, b, { class: d.parts.class, flavour: d.parts.flavour, spice: d.spice, parts: d.parts })
     if (!best || o.weight > best.weight || (o.weight === best.weight && o.fallbackWeight > best.fallbackWeight)) best = o
     if (servesRole(ix, role, b)) serves = true
   }

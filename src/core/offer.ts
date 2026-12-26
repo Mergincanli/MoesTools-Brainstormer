@@ -281,11 +281,11 @@ export interface OfferOptions {
   only?: readonly string[]
 }
 
-/** Every term of a list that fits the draft by the hard rules (G1, G2), with its odds (S1 to S4, G9). */
+/** Every term of a list that fits the draft by the hard rules (G1, G2), with its odds (S1 to S4, S8, G9). */
 export function offerTerms(ix: Index, parts: DraftParts, spice: number, list: string, opts: OfferOptions = {}): Offer {
   const candidates: Candidate[] = []
   const dropped: Offer['dropped'] = []
-  const ctx = { class: parts.class, flavour: parts.flavour, spice }
+  const ctx = { class: parts.class, flavour: parts.flavour, spice, parts }
   const theirs = chosenFor(ix, parts, list, opts.weapon)
   for (const t of termsOf(ix, list)) {
     if (opts.only && !opts.only.includes(t.id)) continue

@@ -84,7 +84,7 @@ describe('check of the generator data', () => {
   })
 
   it('counts no key for a signature that is fired with primary fire (K2), so the example card has complexity 2', () => {
-    assert.match(run().stdout, /example card Rime Burr: power 4, complexity 2, cost 4 \(low\), 1 key/)
+    assert.match(run().stdout, /example card Rime Burr: power 4, complexity 2, cost 1 \(low\), 1 key/)
     const dir = copyWith('docs/examples/concept-card.example.json', c => { delete c.parts.signature.primary_fire })
     fails([dir], /example card: power 4, complexity 3, .* 2 key/)
   })

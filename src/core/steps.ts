@@ -236,7 +236,7 @@ export function stepPrimaryRole(ix: Index, d: Draft): StepResult {
   const dropped: Array<{ id: string; why: string }> = []
   const fits: Candidate[] = []
   const all: Candidate[] = []
-  const ctx = { class: cls, flavour, spice: d.spice }
+  const ctx = { class: cls, flavour, spice: d.spice, parts: d.parts }
   for (const t of termsOf(ix, 'roles')) {
     const hard = termProblem(ix, d.parts, 'roles', t.id)
     const why = hard ?? roleProblem(ix, gate, t.id)

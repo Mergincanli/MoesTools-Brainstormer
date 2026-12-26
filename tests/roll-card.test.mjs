@@ -222,9 +222,9 @@ describe('the finished card', () => {
     }
   })
 
-  it("section 10 on the plan's example card: power 4, complexity 2, cost 4 = low, 1 key", () => {
+  it("section 10 on the plan's example card: power 4, complexity 2, cost 1 = low, 1 key", () => {
     const ex = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'docs/examples/concept-card.example.json'), 'utf8'))
     const b = balanceOf(ix, ex.parts)
-    assert.deepEqual([b.power, b.complexity, b.cost, b.cost_band, b.keys], [4, 2, 4, 'low', 1])
+    assert.deepEqual([b.power, b.complexity, b.cost, b.cost_band, b.keys], [4, 2, 1, 'low', 1])
   })
 })

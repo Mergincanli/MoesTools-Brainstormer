@@ -284,6 +284,23 @@ R.same_mechanic.forEach((e, i) => {
     }
   }
 })
+// odds (S8): the lists are lists whose terms are rolled by their rarity, every term and pattern exists, and no number is
+// the usual one, which a table leaves out
+const OWN_ODDS = {
+  ...Object.fromEntries(['classes', 'roles', 'mobility', 'bodies', 'sizes', 'speed-bands', 'mobility-traits', 'armour-classes', 'armour-models', 'sensor-traits', 'crew-models', 'solo-fallback', 'weapon-families', 'damage-types', 'weapon-delivery', 'weapon-traits', 'aim-models', 'on-death']
+    .map(l => [l, ids(l).filter(t => !terms[l][t].source_only)])),
+  patterns: patterns.filter(p => p.status !== 'merged' && p.status !== 'rejected').map(p => p.id),
+}
+const oddsTables = [...Object.entries(R.odds.lists).map(([list, table]) => ({ where: `lists.${list}`, list, table })), ...R.odds.beside.map((b, i) => ({ where: `beside/${i}`, list: b.list, table: b.terms }))]
+for (const { where, list, table } of oddsTables) {
+  if (!OWN_ODDS[list]) { err(`rules odds.${where}: ${list} is not a list whose terms are rolled by their rarity (S8)`); continue }
+  for (const [id, n] of Object.entries(table)) {
+    if (!OWN_ODDS[list].includes(id)) err(`rules odds.${where}: ${id} is not a ${list === 'patterns' ? 'pattern' : `term of ${list}`} that a card can have`)
+    if (n === R.odds.usual) err(`rules odds.${where}.${id}: ${n} is the usual number; leave the term out`)
+  }
+}
+for (const [i, b] of R.odds.beside.entries()) checkRef(`rules odds.beside/${i}`, b.when)
+say(`rules odds: ${oddsTables.reduce((n, t) => n + Object.keys(t.table).length, 0)} numbers in ${oddsTables.length} tables, every term and pattern exists`)
 // points: the scale, the cost bands, the sheet's pattern table and the example card
 const PT = R.points
 for (const r of ids('ratings')) if (PT.pattern.scale[r] !== terms.ratings[r].rank) err(`rules points.pattern.scale.${r} differs from the ratings rank`)
@@ -321,14 +338,14 @@ for (const [key, list] of Object.entries(SHEET_POINTS)) for (const id of list) {
 const live = patterns.filter(p => p.status !== 'merged' && p.status !== 'rejected')
 if (pointRows !== live.length) err(`rules points: the sheet's table has ${pointRows} patterns, the data ${live.length}`)
 else say(`rules points: the formula (with the 4 stored values winning) gives the sheet's table for all ${pointRows} patterns`)
-// the sheet's check: the example card (Rime Burr, T1) has power 4, complexity 2, cost 4 (low). Its signature is its
+// the sheet's check: the example card (Rime Burr, T1) has power 4, complexity 2, cost 1 (low). Its signature is its
 // primary weapon, fired with primary fire, so it is not a key (K2).
 function partPoints(score, card) {
   const pp = PT.parts, A = card.parts.armament
   const weapons = [A.primary, A.secondary, ...A.conditional.map(c => c.weapon)].filter(Boolean)
   const best = weapons.map(w => w.range).filter(Boolean).sort((a, b) => terms['range-bands'][b].rank - terms['range-bands'][a].rank)[0]
   const val = (part, term) => { const x = pp[part]?.[score]; return typeof x === 'number' ? (term ? x : 0) : (x?.[term] || 0) }
-  return val('armour_class', card.parts.armour.class) + val('speed', card.parts.mobility.speed) + val('best_weapon_range', best) +
+  return val('tier', card.parts.tier) + val('armour_class', card.parts.armour.class) + val('speed', card.parts.mobility.speed) + val('best_weapon_range', best) +
     val('size', card.parts.body.size) + (A.secondary ? val('secondary_weapon', true) : 0) + val('availability', card.parts.availability) +
     (card.parts.crew.passengers ? val('passenger_seats', true) : 0)
 }
@@ -342,13 +359,13 @@ function scores(card) {
   const power = clamp(pts.reduce((s, x) => s + x.power - PT.power.ability_minus, 0) + partPoints('power', card), PT.power)
   const complexity = clamp(pts.reduce((s, x) => s + x.complexity - PT.complexity.ability_minus, 0) + keys * PT.complexity.per_key + seats * PT.complexity.per_operating_seat +
     (card.parts.crew.model === 'squad' ? PT.complexity.squad : 0) + ((card.parts.modes || []).length ? PT.complexity.second_form : 0) + partPoints('complexity', card), PT.complexity)
-  const cost = pts.reduce((s, x) => s + x.cost, 0) + partPoints('cost', card)
+  const cost = pts.reduce((s, x) => s + x.cost - PT.cost.ability_minus, 0) + partPoints('cost', card)
   const band = Object.entries(PT.cost_bands).find(([, b]) => cost >= b.min && (b.max === undefined || cost <= b.max))[0]
   return { power, complexity, cost, band, keys }
 }
 const example = rd('docs/examples/concept-card.example.json')
 const ex = scores(example)
-if (ex.power !== 4 || ex.complexity !== 2 || ex.cost !== 4 || ex.band !== 'low' || ex.keys !== 1) err(`rules points on the example card: power ${ex.power}, complexity ${ex.complexity}, cost ${ex.cost} (${ex.band}), ${ex.keys} key(s); the sheet says 4, 2, 4 (low), 1 key`)
+if (ex.power !== 4 || ex.complexity !== 2 || ex.cost !== 1 || ex.band !== 'low' || ex.keys !== 1) err(`rules points on the example card: power ${ex.power}, complexity ${ex.complexity}, cost ${ex.cost} (${ex.band}), ${ex.keys} key(s); the sheet says 4, 2, 1 (low), 1 key`)
 else say(`rules points on the example card ${example.text.name}: power ${ex.power}, complexity ${ex.complexity}, cost ${ex.cost} (${ex.band}), ${ex.keys} key, as the sheet's check says (the card itself says power ${example.balance.power}, complexity ${example.balance.complexity}, ${example.balance.cost_band})`)
 // layout and controls
 if (!eqSet(Object.keys(X.templates.controls.actions), Object.keys(R.layout))) err(`texts templates.controls.actions vs rules layout: ${diff(Object.keys(X.templates.controls.actions), Object.keys(R.layout))}`)

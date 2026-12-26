@@ -140,7 +140,8 @@ describe('steps 1 and 2: class, tier and flavour', () => {
 })
 
 describe('step 3: the primary role', () => {
-  it('G14: a rolled role is always one the card can hold at its spice, and favoured roles get x3', () => {
+  it('G14: a rolled role is always one the card can hold at its spice, and favoured roles get x3, on top of their own number (S8)', () => {
+    const { usual, lists } = data.rules.odds
     for (let i = 0; i < 150; i++) {
       const r = roll(data, { seed: `role-${i}`, spice: 1 + (i % 2) })
       const p = r.draft.parts
@@ -150,7 +151,7 @@ describe('step 3: the primary role', () => {
       for (const o of e.options) {
         const favoured = ix.terms.get('faction-flavours').get(p.flavour).favoured.roles.includes(o.id)
         const common = 10 // the common weight at spice 1 and at spice 2 (section 3)
-        assert.equal(o.weight, favoured ? common * 3 : common, `${o.id} for ${p.flavour}`)
+        assert.equal(o.weight, (favoured ? common * 3 : common) * (lists.roles[o.id] ?? usual), `${o.id} for ${p.flavour}`)
       }
     }
   })

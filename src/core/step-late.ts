@@ -107,7 +107,7 @@ export function stepSecondForm(ix: Index, d: Draft): StepResult {
   // Above the gate only when a lock put the transform (or the form) on the card (G5); on the generator's own roll the
   // form's parts stay within the gate.
   const forced = d.locks.includes('signature') || d.locks.includes('abilities') || d.locks.includes('modes')
-  const ctx = { class: d.parts.class, flavour: d.parts.flavour, spice: d.spice }
+  const ctx = { class: d.parts.class, flavour: d.parts.flavour, spice: d.spice, parts: d.parts }
   const allowed = blockFor(ix, via.pattern, via.variant).classes
   const mobilities = (id: string): Candidate[] => {
     const all = offerTerms(ix, formParts(d.parts, { via: via.pattern, class: id, mobility: {} }), d.spice, 'mobility').candidates
@@ -269,7 +269,7 @@ export function stepSecondaryRoles(ix: Index, d: Draft): StepResult {
   const dice = diceFor(d.seed, 'roles.secondary', d.attempt)
   const want = dice.pick(ix.data.rules.counts.secondary_roles).index
   const chosen: string[] = []
-  const ctx = { class: d.parts.class, flavour: d.parts.flavour, spice: d.spice }
+  const ctx = { class: d.parts.class, flavour: d.parts.flavour, spice: d.spice, parts: d.parts }
   const held = (exclude: readonly string[], only?: readonly string[]): Candidate[] =>
     termsOf(ix, 'roles')
       .filter(t => !t.source_only && t.id !== primary && !exclude.includes(t.id) && (!only || only.includes(t.id)))

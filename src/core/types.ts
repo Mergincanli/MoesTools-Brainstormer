@@ -278,9 +278,20 @@ export interface RulesFile {
   same_mechanic: SameMechanicEntry[]
   /** A13: the patterns of each switch that a request can turn on, by its name. */
   switches: Record<string, string[]>
+  odds: OddsRules
   points: PointsRules
   layout: Record<string, string>
   attempts: number
+}
+
+/** rules.json odds (S8): how often single terms and patterns come, next to the usual number. */
+export interface OddsRules {
+  /** The number of every term that a table leaves out. */
+  usual: number
+  /** Word list (or 'patterns') to term to number. */
+  lists: Record<string, Record<string, number> | undefined>
+  /** The same on top, for cards that already have the part `when` names. */
+  beside: Array<{ when: Link; list: string; terms: Record<string, number> }>
 }
 
 /** Points of one part (section 10): by term, or one value when the part is there. */
@@ -305,6 +316,7 @@ export interface PointsRules {
   parts: Record<string, PartPoints>
   power: { ability_minus: number; min: number; max: number }
   complexity: { ability_minus: number; per_key: number; per_operating_seat: number; squad: number; second_form: number; min: number; max: number }
+  cost: { ability_minus: number }
   cost_bands: Record<string, { min: number; max?: number }>
   tier_bands: Record<string, string[]>
 }

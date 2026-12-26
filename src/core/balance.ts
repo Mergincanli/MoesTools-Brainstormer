@@ -2,8 +2,9 @@
 //
 // Pattern points: power and complexity are the ranks of the pattern's risks.balance and risks.readability levels, cost
 // is power divided by cost_divisor, rounded up; the stored generator.points win; an ultimate kind adds ultimate_bonus
-// power, up to max. Part points come from points.parts. Power (B1) and complexity (B2) are kept between their min and
-// max; the cost band (B3) is the band whose range holds the cost sum. Keys come from the one key count (keys.ts).
+// power, up to max. Part points come from points.parts; the tier is one of the parts there, for the cost only. Power (B1)
+// and complexity (B2) are kept between their min and max; the cost band (B3) is the band whose range holds the cost sum.
+// Keys come from the one key count (keys.ts).
 import { term, type Index } from './data.ts'
 import { abilitiesOf, countKeys, crewSeats } from './keys.ts'
 import type { AbilityDraft, DraftParts, WeaponDraft } from './types.ts'
@@ -48,6 +49,7 @@ export function partPoints(ix: Index, p: DraftParts): PatternPoints {
       out[k] += typeof t === 'number' ? (id === true ? t : 0) : typeof id === 'string' ? (t[id] ?? 0) : 0
     }
   }
+  add(T.tier, p.tier)
   add(T.armour_class, p.armour.class)
   add(T.speed, p.mobility.speed)
   const ranges = weaponsOf(p).map(w => w.range).filter((r): r is string => typeof r === 'string')
@@ -81,7 +83,7 @@ export function balanceOf(ix: Index, p: DraftParts): Balance {
   const C = R.complexity
   const extra = keys * C.per_key + operating * C.per_operating_seat + parts.complexity + (p.crew.model === 'squad' ? C.squad : 0) + ((p.modes ?? []).length ? C.second_form : 0)
   const complexity = clamp(abilities.reduce((n, a) => n + a.complexity - C.ability_minus, 0) + extra, C.min, C.max)
-  const cost = abilities.reduce((n, a) => n + a.cost, 0) + parts.cost
+  const cost = abilities.reduce((n, a) => n + a.cost - R.cost.ability_minus, 0) + parts.cost
   const band = Object.entries(R.cost_bands).find(([, b]) => cost >= b.min && (b.max === undefined || cost <= b.max))?.[0] ?? ''
   return { power, complexity, cost, cost_band: band, keys }
 }

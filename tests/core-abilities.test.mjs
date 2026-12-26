@@ -64,7 +64,12 @@ describe('A1 and A6: which patterns and variants can be offered', () => {
     assert.deepEqual(left.sort(), ['confuse-enemies/curse-one-ally', 'dash/pin-charge', 'passenger-sets-weapon/tool-seat'])
   })
 
-  it('G13: when the role needs a tool and one fits, the signature is drawn among the tools only; its weight is the pattern odds (S1, S5, A1)', () => {
+  const bringsSeats = id => {
+    const p = ix.patternById.get(id)
+    return [null, ...p.variants.map(v => v.id)].map(v => blockOf(p, v)).some(b => [...b.implies, ...b.requires.flat()].some(l => l.startsWith('passengers:')))
+  }
+
+  it('G13: when the role needs a tool and one fits, the signature is drawn among the tools only; its weight is the pattern odds (S1, S5, S8, A1)', () => {
     let toolsOnly = 0
     let asExtra = 0
     for (let i = 0; i < 60; i++) {
@@ -86,7 +91,9 @@ describe('A1 and A6: which patterns and variants can be offered', () => {
       for (const o of e.options) {
         if (entry(r, 'signature.pattern').aboveGate) break
         const best = Math.max(...ix.patternById.get(o.id).variants.map(v => patternOdds(ix, blockOf(ix.patternById.get(o.id), v.id), { class: p.class, flavour: p.flavour, spice: r.draft.spice }).weight))
-        assert.ok(o.weight <= best * (fit.includes(o.id) ? data.rules.defaults.role_weight : 1), `${o.id} ${o.weight}`)
+        // The patterns that bring seats serve a transport, though role_fit names no pattern for that role.
+        const serves = fit.includes(o.id) || (p.roles.primary === 'transport' && bringsSeats(o.id))
+        assert.ok(o.weight <= best * (serves ? data.rules.defaults.role_weight : 1), `${o.id} ${o.weight}`)
         if (fit.includes(o.id)) assert.equal(o.weight % data.rules.defaults.role_weight, 0, `${o.id} serves the role: x${data.rules.defaults.role_weight}`)
       }
       const v = entry(r, 'signature.variant')
@@ -269,7 +276,7 @@ describe('A12: a unit that can only fly forward never deploys', () => {
 
 describe('A13: a pattern behind a switch', () => {
   const LEADER = 'lose-match-on-death'
-  const q = { seed: 'leader-522', spice: 5, inputs: { tier: 't2' } }
+  const q = { seed: 'leader-236', spice: 5, inputs: { tier: 't2' } }
 
   it('is on no card unless the request turns the switch on, and the card then says so', () => {
     const on = roll(data, { ...q, switches: ['leader'] })

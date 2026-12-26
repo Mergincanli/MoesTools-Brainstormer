@@ -111,10 +111,10 @@ describe('a lock that needs a pattern gets one, also above the spice gate', () =
 
   it('an ability above the gate that the card has without the locks stays: a lock on its own value changes nothing (T2)', () => {
     const REQUESTS = [
-      [{ seed: 'late-infiltrator50', inputs: { role: 'infiltrator', tier: 't3', class: 'vehicle' } }, 'crew-kill-blast', c => [{ speed: c.parts.mobility.speed }, { armour: c.parts.armour }]],
-      [{ seed: 'late-infiltrator59', inputs: { role: 'infiltrator', tier: 't3', class: 'hover' } }, 'crew-kill-blast', c => [{ speed: c.parts.mobility.speed }, { armour: c.parts.armour }]],
+      [{ seed: 'late-infiltrator18', inputs: { role: 'infiltrator', tier: 't3', class: 'vehicle' } }, 'crew-kill-blast', c => [{ speed: c.parts.mobility.speed }, { armour: c.parts.armour }]],
+      [{ seed: 'late-infiltrator20', inputs: { role: 'infiltrator', tier: 't3', class: 'hover' } }, 'crew-kill-blast', c => [{ speed: c.parts.mobility.speed }, { armour: c.parts.armour }]],
       // The seats need this variant, whatever other variant of the pattern serves the second role.
-      [{ seed: 't6-6701-locked', inputs: { tier: 't2', role: 'transport' } }, 'disguised-carrier', c => [{ roles: c.parts.roles }]],
+      [{ seed: 'seats-426', inputs: { tier: 't2', role: 'transport' } }, 'disguised-carrier', c => [{ roles: c.parts.roles }]],
     ]
     for (const [q, variant, locksOf] of REQUESTS) {
       const [free] = rollAll('free', 1, () => ({ spice: 1, ...q }))

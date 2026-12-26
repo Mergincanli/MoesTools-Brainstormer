@@ -134,6 +134,7 @@
         "hard_control",
         "same_mechanic",
         "switches",
+        "odds",
         "points",
         "layout",
         "attempts"
@@ -256,6 +257,9 @@
               "$ref": "#/$defs/patternId"
             }
           }
+        },
+        "odds": {
+          "$ref": "#/$defs/odds"
         },
         "points": {
           "$ref": "#/$defs/points"
@@ -1275,11 +1279,66 @@
         }
       }
     },
-    "points": {
-      "description": "Balance hints (section 10, question PT answer A): every number is a starting value, tuned in step 5.",
+    "odds": {
+      "description": "S8: how often single terms and patterns come. A part's number multiplies the weight it has from its rarity, the spice and the flavour (S1 to S5). usual is the number of every term that a table leaves out: a part with half of it comes half as often, a part with twice of it twice as often. No number is 0, so every part stays possible.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["pattern", "parts", "power", "complexity", "cost_bands", "tier_bands"],
+      "required": ["usual", "lists", "beside"],
+      "properties": {
+        "usual": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lists": {
+          "description": "The tables, by word list; patterns is the table of the patterns. A list without a table keeps its weights as they are. Availability, sight, tier and flavour have weights of their own (counts and defaults.input_odds), so they have no table here.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/slug"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/oddsTable"
+          }
+        },
+        "beside": {
+          "description": "Tables that count on top, for a card that already has the part that when names. So a huge unit is seldom very fast, but it can be.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["when", "list", "terms"],
+            "properties": {
+              "when": {
+                "$ref": "common.schema.json#/$defs/ref"
+              },
+              "list": {
+                "$ref": "common.schema.json#/$defs/slug"
+              },
+              "terms": {
+                "$ref": "#/$defs/oddsTable"
+              }
+            }
+          }
+        }
+      }
+    },
+    "oddsTable": {
+      "description": "Term (or pattern) to its number, a whole number from 1 to 100.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/slug"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      }
+    },
+    "points": {
+      "description": "Balance hints (section 10, question PT answer A), tuned in step 5 on the researched units.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pattern", "parts", "power", "complexity", "cost", "cost_bands", "tier_bands"],
       "properties": {
         "pattern": {
           "description": "Pattern points, 0 to 3 each: power = the scale value of the pattern's risks.balance.level, complexity = the scale value of its risks.readability.level, cost = power divided by cost_divisor, rounded as cost_rounding says. With stored_wins, a pattern's own generator.points win. An ability of the ultimate kind adds ultimate_bonus to its pattern's power, up to max.",
@@ -1339,10 +1398,11 @@
           }
         },
         "parts": {
-          "description": "Part points: steps above the middle (standard) term of each ranked word list, by the score they count toward. A number is the points for having the part (a secondary weapon, passenger seats); a map gives points per term. best_weapon_range is the longest range among the card's weapons.",
+          "description": "Part points: steps above the middle (standard) term of each ranked word list, by the score they count toward. A number is the points for having the part (a secondary weapon, passenger seats); a map gives points per term. best_weapon_range is the longest range among the card's weapons. The tier counts toward the cost only.",
           "type": "object",
           "additionalProperties": false,
           "required": [
+            "tier",
             "armour_class",
             "speed",
             "best_weapon_range",
@@ -1352,6 +1412,25 @@
             "passenger_seats"
           ],
           "properties": {
+            "tier": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["cost"],
+              "properties": {
+                "cost": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "propertyNames": {
+                    "type": "string",
+                    "x-vocab": "tiers"
+                  },
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            },
             "armour_class": {
               "$ref": "#/$defs/partPointsArmourClass"
             },
@@ -1435,8 +1514,20 @@
             }
           }
         },
+        "cost": {
+          "description": "B3, the cost sum: the sum over abilities of (pattern cost minus ability_minus), plus the parts' cost points.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ability_minus"],
+          "properties": {
+            "ability_minus": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
         "cost_bands": {
-          "description": "B3, the cost band: from the sum of the patterns' cost plus the parts' cost points, the band whose min and max hold it (no max: and more).",
+          "description": "B3, the cost band: the band whose min and max hold the cost sum (no max: and more).",
           "type": "object",
           "minProperties": 1,
           "propertyNames": {

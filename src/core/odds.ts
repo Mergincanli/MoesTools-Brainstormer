@@ -1,4 +1,4 @@
-// The odds of the rule sheet's section 3 (S1 to S6) and the spice gate.
+// The odds of the rule sheet's section 3 (S1 to S6, S8) and the spice gate.
 //
 // S1 a part's weight is its rarity's weight at the card's spice (the rarity list's weights), times the flavour's
 //    favoured_weight when the flavour favours it.
@@ -7,9 +7,13 @@
 // S3 a class_rarity for the card's class replaces the rarity.
 // S4 a part the flavour avoids is held back below its avoided_until_spice.
 // S5 a pattern's flavour_lean counts as favoured (rules.json defaults.flavour_lean says how).
+// S8 a term or a pattern with a number of its own in rules.json odds comes that much more or less often. The number never
+//    is 0, so it never takes a part away.
 // G9 a term with no rarity counts as rules.json defaults.default_rarity.
 // The spice gate (G5): a rarity is at the gate from its min_spice on; below it the part is above the gate.
 import { rank, term, termsOf, type Index } from './data.ts'
+import { matchLink } from './links.ts'
+import type { DraftParts } from './types.ts'
 
 /** The rarity terms ordered from most common to rarest (by rank). */
 function rarities(ix: Index): string[] {
@@ -88,17 +92,30 @@ export interface OddsContext {
   class?: string | undefined
   flavour?: string | undefined
   spice: number
+  /** The parts chosen so far, for the odds that depend on another part (S8, odds.beside). */
+  parts?: DraftParts | undefined
+}
+
+/** S8: the number a term (or a pattern, list 'patterns') multiplies its weight by. `usual` is the number of every term
+ *  that the table leaves out; a list without a table keeps its weights as they are (1). A table of `beside` works the same
+ *  way on top, on a card that already has the part it names. Dice take whole numbers only, so a term is made rarer by a
+ *  number below `usual`, not by a fraction. */
+export function ownOdds(ix: Index, list: string, id: string, parts?: DraftParts): number {
+  const { usual, lists, beside } = ix.data.rules.odds
+  const tables = [lists[list], ...beside.filter(b => b.list === list && parts && matchLink(ix, parts, b.when) === 'yes').map(b => b.terms)]
+  return tables.reduce((n, t) => (t ? n * (t[id] ?? usual) : n), 1)
 }
 
 /**
  * The odds of a part with a rarity and an optional class_rarity. `favoured` adds the weight (S1); `stepped` adds the
- * one step more common (S2). A word-list part the flavour favours gets both; a pattern's lean follows S5.
+ * one step more common (S2). A word-list part the flavour favours gets both; a pattern's lean follows S5. `own` is the
+ * part's own number (S8).
  */
 export function oddsOf(
   ix: Index,
   x: { rarity?: string | undefined; class_rarity?: Record<string, string> | undefined },
   ctx: OddsContext,
-  how: { favoured: boolean; stepped: boolean; held: boolean },
+  how: { favoured: boolean; stepped: boolean; held: boolean; own: number },
 ): Odds {
   const rules = ix.data.rules.defaults
   const byClassRarity = ctx.class !== undefined ? x.class_rarity?.[ctx.class] : undefined
@@ -108,7 +125,7 @@ export function oddsOf(
     rarity = x.rarity ?? rules.default_rarity
     if (how.stepped) rarity = stepCommoner(ix, rarity, rules.favoured_step)
   }
-  const times = how.favoured ? favouredWeight(ix, ctx.flavour) : 1
+  const times = (how.favoured ? favouredWeight(ix, ctx.flavour) : 1) * how.own
   const aboveGate = !atGate(ix, rarity, ctx.spice)
   const min = term(ix, 'rarity', rarity)?.min_spice ?? ctx.spice
   return {
@@ -122,19 +139,19 @@ export function oddsOf(
   }
 }
 
-/** S1 to S4 and G9 for a term of a word list. */
+/** S1 to S4, S8 and G9 for a term of a word list. */
 export function termOdds(ix: Index, list: string, id: string, ctx: OddsContext): Odds {
   const t = term(ix, list, id)
   if (!t) throw new Error(`'${id}' is not a term of ${list}`)
   const favoured = favours(ix, ctx.flavour, list, id)
   const held = avoids(ix, ctx.flavour, list, id) && avoidedHeld(ix, ctx.flavour, ctx.spice)
-  return oddsOf(ix, t, ctx, { favoured, stepped: favoured, held })
+  return oddsOf(ix, t, ctx, { favoured, stepped: favoured, held, own: ownOdds(ix, list, id, ctx.parts) })
 }
 
-/** S1, S3 and S5 for a pattern's block (its class_rarity is the variant's when the variant has one). */
+/** S1, S3, S5 and S8 for a pattern's block (its class_rarity is the variant's when the variant has one). */
 export function patternOdds(
   ix: Index,
-  block: { rarity: string; class_rarity?: Record<string, string> | undefined; flavour_lean: readonly string[] },
+  block: { pattern: string; rarity: string; class_rarity?: Record<string, string> | undefined; flavour_lean: readonly string[] },
   ctx: OddsContext,
 ): Odds {
   const lean = ctx.flavour !== undefined && block.flavour_lean.includes(ctx.flavour)
@@ -143,6 +160,7 @@ export function patternOdds(
     favoured: lean && how !== 'step-only',
     stepped: lean && how !== 'weight-only',
     held: false,
+    own: ownOdds(ix, 'patterns', block.pattern, ctx.parts),
   })
 }
 

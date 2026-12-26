@@ -121,8 +121,10 @@ function makeChecker(data) {
     const all = term => termsOfList(term)
     const targetsAll = all('target-types').filter(t => !t.source_only).map(t => t.id)
     const body = term('bodies', p.body.plan)
-    const flier = ['low-air', 'high-air'].includes(term('mobility', p.mobility.base).target_type)
-    const weaponRules = (w, where, cls, withBody) => {
+    const flies = base => ['low-air', 'high-air'].includes(term('mobility', base).target_type)
+    const flier = flies(p.mobility.base)
+    // `flying`: does the form that carries the weapon fly? A second form has its own mobility.
+    const weaponRules = (w, where, cls, withBody, flying = flier) => {
       const fam = term('weapon-families', w.family)
       if (!fam || fam.source_only) return out.push(`${where}: family ${w.family}`)
       if (fam.classes && !fam.classes.includes(cls)) out.push(`${where}: ${w.family} not for ${cls} (G1)`)
@@ -133,7 +135,7 @@ function makeChecker(data) {
         if (!(fam.allowed?.['weapon-delivery'] ?? [fam.default_delivery]).includes(w.delivery)) out.push(`${where}: delivery ${w.delivery} not allowed (G12)`)
         const allowedRanges = term('weapon-delivery', w.delivery).allowed?.['range-bands']
         if (w.range !== fam.default_range && !(allowedRanges ?? all('range-bands').map(t => t.id)).includes(w.range)) out.push(`${where}: range ${w.range} (G11)`)
-        if (w.delivery === 'drop' && !flier) out.push(`${where}: a dropped weapon on a unit that does not fly`)
+        if (w.delivery === 'drop' && !flying) out.push(`${where}: a dropped weapon on a unit that does not fly`)
       }
       const famT = fam.allowed?.['target-types'] ?? targetsAll
       const delT = (w.delivery && term('weapon-delivery', w.delivery).allowed?.['target-types']) || targetsAll
@@ -204,7 +206,7 @@ function makeChecker(data) {
       if (m.mobility.handling !== mt.default_handling) out.push('second form handling (G10)')
       if (!m.mobility.speed) out.push('second form without a speed')
       if ((m.armament || []).length > 1) out.push('more than one second-form weapon (A9)')
-      for (const w of m.armament || []) weaponRules(w, 'second form weapon', m.class, false)
+      for (const w of m.armament || []) weaponRules(w, 'second form weapon', m.class, false, flies(m.mobility.base))
     }
     for (const [list, vals] of Object.entries(unit)) {
       for (const id of vals) {
