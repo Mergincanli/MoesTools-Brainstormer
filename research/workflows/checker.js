@@ -7,7 +7,7 @@ export const meta = {
 // args: {
 //   batch: { id: 'r1' },
 //   seed: 'r1-2026-10-21',          // the npm run sample seed, recorded in the report
-//   repo: '/home/user/MoesTools-Brainstormer',   // or a workspace holding the integrated batch
+//   repo: '/home/user/Unitforge',   // or a workspace holding the integrated batch
 //   groups: [{ label, units: [ids], patterns: [ids] }],   // from npm run sample -- --seed <seed> --json
 //   progress: '<scratchpad>/r<N>/progress/checker',   // the agents' notes, outside the repository; the same folder on a resume
 // }
@@ -49,7 +49,7 @@ A usage limit can cut you off part way, and you would then be started again with
 - When the work is done, add a last line DONE, then give your answer.
 Pages fetched before are cached in ${root}/.cache/sources/<site>/ (one JSON file per page, named after its path; the raw field holds the page text or, for a wiki page, its source, and the rendered field holds the rendered wiki page): look there before fetching a page. Read long files and pages in parts, by searching for the section you need.`
 
-const COMMON = `Unit Forge (repository or copy at ${ROOT}; read only for you, never edit a file) is a research database of real RTS and shooter units and mechanic patterns, coded with fixed word lists (version 1.2.0, approved) and field rules (docs/fields.md, docs/vocabularies.md), that feeds a generator of original unit concepts for a top-down team shooter. You are the separate checker of research batch ${B.id.toUpperCase()} (docs/proposal.md, section 2.2, step 3; docs/research-runbook.md, section 6); sample seed "${args.seed}". You wrote none of these records. Read the batch's notes (research/registry-notes/games-${B.id}.md) and the registry entries (data/games.json) the records rely on. Read pages with the page reader (see the rules at the end of this brief).`
+const COMMON = `Unit Forge (repository or copy at ${ROOT}; read only for you, never edit a file) is a research database of real RTS and shooter units and mechanic patterns, coded with fixed word lists (version 1.3.0, approved) and field rules (docs/fields.md, docs/vocabularies.md), that feeds a generator of original unit concepts for a top-down team shooter. You are the separate checker of research batch ${B.id.toUpperCase()} (docs/proposal.md, section 2.2, step 3; docs/research-runbook.md, section 6); sample seed "${args.seed}". You wrote none of these records. Read the batch's notes (research/registry-notes/games-${B.id}.md) and the registry entries (data/games.json) the records rely on. Read pages with the page reader (see the rules at the end of this brief).`
 
 function checkPrompt(g) {
   return `${COMMON}

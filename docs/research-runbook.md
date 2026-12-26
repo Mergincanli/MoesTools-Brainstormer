@@ -1,6 +1,6 @@
 # Research runbook: how a batch runs, and the night shift
 
-This is how a research batch of step 3 runs, step by step, at the quality the day sessions keep. Any agent that continues the research run follows it, and the night shift follows it without waiting for Mustafa. The plan it carries out is [docs/proposal.md](proposal.md), section 2.2. The rules every record follows are [docs/fields.md](fields.md) and [docs/vocabularies.md](vocabularies.md) (word lists 1.2.0, approved).
+This is how a research batch of step 3 runs, step by step, at the quality the day sessions keep. Any agent that continues the research run follows it, and the night shift follows it without waiting for Mustafa. The plan it carries out is [docs/proposal.md](proposal.md), section 2.2. The rules every record follows are [docs/fields.md](fields.md) and [docs/vocabularies.md](vocabularies.md) (word lists 1.3.0, approved).
 
 ## The quality bar
 
@@ -99,7 +99,7 @@ Each phase ends with a commit and a push of its record.
 **Tool problems** (Mustafa, 11 November 2026). Every agent lists the tool problems it met in `tool_problems`, apart from its hesitations: a script that crashes, a check that cannot read a page, a site that refuses it. After every workflow, copy them into `research/r<N>/tool-problems.md` with the phase and the agent. Read that list before the merge pass, and write beside each entry what was done about it.
 
 After every workflow, before you use any result:
-1. `git -C /home/user/MoesTools-Brainstormer status --porcelain` shows only your own changes. If anything else changed, save it as a patch in the scratchpad, restore the file with `git checkout -- <file>`, and note it in the night log. Prep, notes, checker and review agents read the repository itself and must change nothing in it.
+1. `git -C /home/user/Unitforge status --porcelain` shows only your own changes. If anything else changed, save it as a patch in the scratchpad, restore the file with `git checkout -- <file>`, and note it in the night log. Prep, notes, checker and review agents read the repository itself and must change nothing in it.
 2. Check each workspace `$WS` the workflow used against the commit it was made from (`<start>`, in the state file). Run from the repository:
    - changed files: `git ls-tree -r -z --name-only <start> | xargs -0 -I{} sh -c 'git show "$1:$2" | cmp -s - "$3/$2" || echo "$2"' _ <start> {} "$WS"`;
    - new files: `(cd "$WS" && find . -path ./.cache -prune -o -path ./node_modules -prune -o -path ./.progress -prune -o -type f -print | sed 's|^\./||' | sort) | comm -23 - <(git ls-tree -r --name-only <start> | sort)` (the agents' notes in `.progress/` are left out).

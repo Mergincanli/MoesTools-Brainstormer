@@ -13,7 +13,7 @@ export const meta = {
 //   keep: 'about 9 per game; ...',     // the trim target, counting units already researched
 //   progress: '<scratchpad>/r<N>/progress/notes-and-trim',   // the agents' notes, outside the repository; the same folder on a resume
 // }
-const REPO = '/home/user/MoesTools-Brainstormer'
+const REPO = '/home/user/Unitforge'
 const B = args.batch
 
 // Rules every agent gets with its brief, word for word (docs/research-runbook.md, "The quality bar"): the rule on
@@ -41,7 +41,7 @@ A usage limit can cut you off part way, and you would then be started again with
 - When the work is done, add a last line DONE, then give your answer.
 Pages fetched before are cached in ${root}/.cache/sources/<site>/ (one JSON file per page, named after its path; the raw field holds the page text or, for a wiki page, its source, and the rendered field holds the rendered wiki page): look there before fetching a page. Read long files and pages in parts, by searching for the section you need.`
 
-const COMMON = `Unit Forge (repository ${REPO}; read only for you, never edit a file there) is a research database of real RTS and shooter units, coded with fixed word lists (data/vocab/, docs/vocabularies.md, version 1.2.0, approved) and field rules (docs/fields.md, Conventions first), that feeds a generator of original unit concepts for Shamble Frontlines, a top-down team shooter where each player buys and becomes one unit. Step 3 is the research run; batch ${B.id.toUpperCase()} covers ${B.scope}, about 9 units per game (decision 8B). docs/research-runbook.md is the procedure. House rules: plain words and short sentences, paraphrase only (never six or more words copied from a page), no images, mechanics over numbers, cite pages by URL. Read wikis through their API, about two seconds between requests, retry after a 429.`
+const COMMON = `Unit Forge (repository ${REPO}; read only for you, never edit a file there) is a research database of real RTS and shooter units, coded with fixed word lists (data/vocab/, docs/vocabularies.md, version 1.3.0, approved) and field rules (docs/fields.md, Conventions first), that feeds a generator of original unit concepts for Shamble Frontlines, a top-down team shooter where each player buys and becomes one unit. Step 3 is the research run; batch ${B.id.toUpperCase()} covers ${B.scope}, about 9 units per game (decision 8B). docs/research-runbook.md is the procedure. House rules: plain words and short sentences, paraphrase only (never six or more words copied from a page), no images, mechanics over numbers, cite pages by URL. Read wikis through their API, about two seconds between requests, retry after a 429.`
 
 const EDIT = { type: 'object', required: ['role_lines', 'game_wide', 'research_notes', 'registry_edits', 'open_questions', 'changes'], properties: {
   role_lines: { type: 'string', description: "Markdown for this game's subsection under '## Official role lines': starts with '### <Game name> (`id`)', then bullets" },

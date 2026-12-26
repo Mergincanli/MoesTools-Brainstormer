@@ -16,7 +16,7 @@ const DIR = path.join(REPO_ROOT, 'research/workflows')
 const MKWS = path.join(DIR, 'mkws.sh')
 const AsyncFunction = (async () => {}).constructor
 const P = '/scratch/r9/progress/test'
-const HOME = '/home/user/MoesTools-Brainstormer' // the repository path the read-only scripts name
+const HOME = '/home/user/Unitforge' // the repository path the read-only scripts name
 const ws = name => `/scratch/r9/x/ws-${name}`
 
 // A value that fits the schema: one item in every array, true for every boolean and the last term of every enum,

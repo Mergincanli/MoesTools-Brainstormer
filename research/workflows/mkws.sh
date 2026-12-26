@@ -2,7 +2,7 @@
 # Usage: mkws.sh <workspace dir>. A copy of the repository's last commit without git history, with node_modules linked
 # and the page cache copied. Prints the folder and the commit it copied.
 set -e
-REPO=/home/user/MoesTools-Brainstormer
+REPO=/home/user/Unitforge
 WS="${1%/}"
 usage() { echo "usage: mkws.sh <scratchpad>/r<N>/<phase>/ws-<job> (an absolute path)" >&2; exit 2; }
 # The folder is deleted first, so only an absolute path to a ws- folder, with no . or .. in it.

@@ -70,7 +70,7 @@ export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url
 // Some sites' terms ask for a contact in the User-Agent (Liquipedia's API terms do). It is not kept in the
 // repository: set COPY_CHECK_CONTACT (a web address or an email address) to add one.
 const contact = () => (process.env.COPY_CHECK_CONTACT || '').trim()
-const userAgent = () => `UnitForgeCopyCheck/1.1 (checks research notes for copied wording; one request at a time${contact() ? `; ${contact()}` : ''})`
+const userAgent = () => `ResearchPageReader/1.1 (reads cited pages; one request at a time${contact() ? `; ${contact()}` : ''})`
 export const USER_AGENT = userAgent() // as it was when the script started
 
 // Keys whose values are names, titles, ids or citations rather than our own prose.
