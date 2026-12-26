@@ -443,6 +443,10 @@ One generated unit concept (Phase 2). Example: [docs/examples/concept-card.examp
 | `inspiration.patterns` | list of ids | yes |  |  |
 | `inspiration.source_units` | list of unit ids | yes |  |  |
 | `inspiration.remix_of` | list of typed links (max 3) |  |  | Set when the card came from Remix. |
+| `inspiration.remix_parts[]` | list of groups (min 2, max 3) |  |  | What each source of the remix gave the card. |
+| `inspiration.remix_parts[].from` | typed link | yes |  | The source, as it stands in remix_of. |
+| `inspiration.remix_parts[].gives` | list of one of `body`, `weapon`, `ability`s (min 1) | yes |  |  |
+| `inspiration.remix_parts[].chosen` |  |  |  | True when the player chose what this source gives; left out when the dice did. |
 | `balance` | group | yes |  | Hints, not verdicts. |
 | `balance.cost_band` | term | yes | `cost-bands` | A term from *Cost bands*. |
 | `balance.power` | integer (1-10) | yes |  |  |

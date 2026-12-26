@@ -155,8 +155,8 @@ function onlyAbilitiesMeet(ix: Index, R: Reach, need: Need): boolean {
 }
 
 /**
- * The extras the card still needs, given the abilities on it (A8, G4, G13, G2), with their options; or why one of them
- * has none. With the extras locked nothing can be added: every such need must already be met.
+ * The extras the card still needs, given the abilities on it (A8, G4, RM3, G13, G2), with their options; or why one of
+ * them has none. With the extras locked nothing can be added: every such need must already be met.
  */
 export function neededItems(ix: Index, d: Draft, parts: DraftParts, rs: Reaches): { items: Item[]; problem?: string } {
   const items: Item[] = []
@@ -194,6 +194,12 @@ export function neededItems(ix: Index, d: Draft, parts: DraftParts, rs: Reaches)
       const why = push(`pattern:${a.pattern}`, 'G4', forced, extraOptions(ix, rs, forced, tier, ids), `one of ${g.join(', ')}`)
       if (why) return { items, problem: why }
     }
+  }
+  // RM3: the abilities that the sources of a remix give, each as the signature or an extra.
+  for (const n of d.needs) {
+    if (n.rule !== 'RM3' || !n.links.every(l => parseLink(l).kind === 'pattern') || n.links.some(l => have.has(parseLink(l).id))) continue
+    const why = push(n.by, n.rule, n.forced, extraOptions(ix, rs, n.forced, tier, patternsFor(ix, n.links)), n.links.join(' or '))
+    if (why) return { items, problem: why }
   }
   const role = parts.roles.primary
   if (role !== undefined && roleNeedsTool(ix, role)) {

@@ -6,7 +6,7 @@
 // next attempt rolls again on new dice; a failure no dice can change (the inputs or locks themselves cannot be held)
 // stops at once. After rules.json `attempts` attempts the inputs are unavailable for that seed (G7). With locks, a card
 // that has an ability above the spice gate because of them is rolled again too, a few times: a card within it is taken
-// first (G5, S6).
+// first (G5, S6). A remix (section 20) is rolled one deal at a time: what each source gives is on the draft from the start.
 //
 // Written: all 17 steps, the second form (A9) at the end of step 14, and step 17 (matchups, balance, text) with the
 // finished card in the card schema (card.ts). The result is that card and its trace (and the draft the steps filled),
@@ -16,12 +16,14 @@
 // the real names and the data version); loading it is the caller's job, in Node through scripts/lib/generator-data.mjs
 // (loadGeneratorData). A request is a seed, a spice, optional inputs (class, tier, flavour, role), optional locks (the
 // card schema's lockable parts, with their values), optional switches (the names of those that are on, A13) and an
-// optional created_at (the module has no clock). The module is pure: no files, no clock, no randomness of its own.
+// optional remix (its
+// sources) and an optional created_at (the module has no clock). The module is pure: no files, no clock, no randomness of its own.
 import { blockOf, indexOf, type Index } from './data.ts'
 import { finishCard, type Card } from './card.ts'
-import { applyStepLocks, lockedOf, newDraft, requestProblem, switchesOf } from './draft.ts'
+import { applyStepLocks, inputsOf, lockedOf, newDraft, requestProblem, switchesOf } from './draft.ts'
 import { needAnswer, ownersOf } from './needs.ts'
 import { patternOdds } from './odds.ts'
+import { dealProblem, dealsOf, dealWords, leaning, undivided, wantedAbilities } from './remix.ts'
 import { stepCrew } from './step-crew.ts'
 import { stepExtras } from './step-extras.ts'
 import { finishedProblem, stepOnDeath, stepSecondaryRoles } from './step-late.ts'
@@ -29,7 +31,7 @@ import { stepArmour, stepBody, stepMobility, stepMobilityTraits, stepSensors, st
 import { stepSignature } from './step-signature.ts'
 import { stepWeapons } from './step-weapons.ts'
 import { stepClass, stepPrimaryRole, stepTierFlavour, type StepResult } from './steps.ts'
-import type { Draft, GeneratorData, RollRequest, TraceEntry } from './types.ts'
+import type { Deal, Draft, GeneratorData, LockValues, RollRequest, TraceEntry } from './types.ts'
 
 export interface Step {
   /** The step's id in rules.json roll_order. */
@@ -86,22 +88,60 @@ function aboveGate(ix: Index, d: Draft): string[] {
   }).map(a => `${a.pattern}/${a.variant}`)
 }
 
+/** The attempts of one request, or of one deal of its remix: from which number to which. */
+interface Run {
+  first: number
+  last: number
+  deal?: Deal
+}
+
 /** Rolls a card for a request: the finished card and its trace, or the reason it is unavailable. The same data and
  *  request always give the same result. */
 export function roll(data: GeneratorData, request: RollRequest): RollResult {
-  const ix = indexOf(data, switchesOf(request))
-  const bad = requestProblem(ix, request)
+  const base = indexOf(data, switchesOf(request))
+  const bad = requestProblem(base, request)
   if (bad) return { ok: false, reason: bad, attempts: 0 }
-  const max = data.rules.attempts
   const locks = lockedOf(request) // one copy for all attempts: what the locks need is worked out once (lock-needs.ts)
+  if (!request.remix) return attemptsOf(base, request, locks, { first: 1, last: data.rules.attempts })
+  // RM5: the deals of a remix, the fullest first, each with attempts of its own. A deal keeps its attempt numbers whether
+  // or not the ones before it are passed over, so a lock on a card's own value gives the same card (T2).
+  const ix = leaning(base, request)
+  const { attempts_per_deal: per } = data.rules.defaults.remix
+  const deals = dealsOf(ix, request)
+  if (!deals.length) return { ok: false, reason: `these sources do not blend into one card: ${undivided(ix, request)}`, attempts: 1 }
+  let attempts = 0
+  let nearest: { deal: Deal; why: string } | undefined
+  let never: { deal: Deal; why: string } | undefined
+  for (const [i, deal] of deals.entries()) {
+    const why = dealProblem(ix, newDraft(request, 1, locks, deal), inputsOf(request))
+    if (why) {
+      never ??= { deal, why }
+      continue
+    }
+    const r = attemptsOf(ix, request, locks, { first: i * per + 1, last: (i + 1) * per, deal })
+    attempts += r.attempts
+    if (r.ok) return { ...r, attempts }
+    nearest ??= { deal, why: r.reason }
+  }
+  const asked = Object.values(inputsOf(request)).some(v => v !== null) || Object.keys(locks).length > 0
+  const ways = deals.length > 1 ? `, in none of the ${deals.length} ways to divide them` : ''
+  const why = nearest ? `${dealWords(nearest.deal)} came nearest, and ${nearest.why}` : `no unit can have ${never && dealWords(never.deal)} together (${never?.why})`
+  return { ok: false, reason: `these sources do not blend into one card${asked ? ' with these inputs and locks' : ''}${ways}: ${why.replaceAll('remix:', '')}`, attempts: Math.max(1, attempts) }
+}
+
+/** Rolls until an attempt gives a card, over the attempts of a run. */
+function attemptsOf(ix: Index, request: RollRequest, locks: Partial<LockValues>, run: Run): RollResult {
   let last = ''
   // With locks: the best card so far that has abilities above the gate, how many, and those the card has without the
   // locks (they are not the locks' doing: a lock on a card's own value changes nothing else, T2).
   let best: { card: Extract<RollResult, { ok: true }>; above: number } | undefined
   let unlocked: string[] | undefined
-  let until = max
-  for (let attempt = 1; attempt <= until; attempt++) {
-    const d = newDraft(request, attempt, locks)
+  let until = run.last
+  const tried = (attempt: number): number => attempt - run.first + 1
+  // An ability that a source of the remix gives is not the locks' doing either (RM3).
+  const given = wantedAbilities(run.deal)
+  for (let attempt = run.first; attempt <= until; attempt++) {
+    const d = newDraft(request, attempt, locks, run.deal)
     let failed: Extract<StepResult, { ok: false }> | undefined
     for (const step of STEPS) {
       applyStepLocks(d, step.id) // a lock is set at its own step; the steps before it keep to it (locks.ts)
@@ -124,26 +164,27 @@ export function roll(data: GeneratorData, request: RollRequest): RollResult {
       else {
         d.done.push('matchups-balance-text')
         d.trace.push(...fin.trace)
-        const card = { ok: true as const, card: fin.card, trace: d.trace, attempts: attempt, draft: d }
+        const card = { ok: true as const, card: fin.card, trace: d.trace, attempts: tried(attempt), draft: d }
         let above = d.locks.length ? aboveGate(ix, d) : []
         if (above.length) {
           if (!unlocked) {
-            const free = roll(data, { ...request, locks: {} })
+            const free = roll(ix.data, { ...request, locks: {} })
             unlocked = free.ok ? aboveGate(ix, free.draft) : []
           }
           const known = unlocked
-          above = above.filter(a => !known.includes(a))
+          above = above.filter(a => !known.includes(a) && !given.includes(a.slice(0, a.indexOf('/'))))
         }
         if (!above.length) return card
-        if (!best) until = Math.min(max, attempt + GATE_ATTEMPTS)
+        if (!best) until = Math.min(run.last, attempt + GATE_ATTEMPTS)
         if (!best || above.length < best.above) best = { card, above: above.length }
         continue
       }
     }
     if (best) continue
-    if (failed.final) return { ok: false, reason: failed.reason.replace(/^[a-z-]+: /u, ''), attempts: attempt }
+    if (failed.final) return { ok: false, reason: failed.reason.replace(/^[a-z-]+: /u, ''), attempts: tried(attempt) }
     last = failed.reason
   }
   if (best) return best.card
-  return { ok: false, reason: `no card passed the rules in ${max} attempts (G7); the last attempt failed at ${last}`, attempts: max }
+  const all = tried(run.last)
+  return { ok: false, reason: `no card passed the rules in ${all} attempts (G7); the last attempt failed at ${last}`, attempts: all }
 }

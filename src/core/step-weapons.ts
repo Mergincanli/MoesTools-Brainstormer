@@ -178,11 +178,11 @@ export function stepWeapons(ix: Index, d: Draft): StepResult {
   }
   a = d.parts.armament
   // Unarmed (section 7): only for the data's primary roles and signature categories, 1 in one_in, never with an
-  // adaptive primary, and never when a need asks for the weapon.
+  // adaptive primary, and never when a need asks for the weapon or a source of a remix gives it (RM3).
   if (a.primary === undefined) {
     const rule = ix.data.rules.defaults.unarmed
     const roll = diceFor(d.seed, 'armament.primary', d.attempt).below(rule.one_in) // drawn every time
-    const may = unarmedProblem(ix, d.parts) === undefined && adaptive?.slot !== 'primary'
+    const may = unarmedProblem(ix, d.parts) === undefined && adaptive?.slot !== 'primary' && !d.deal?.weapon
     const unarmed: DraftParts = { ...d.parts, armament: { ...a, primary: null } }
     const rest = (unarmed.armament.secondary ? 1 : 0) + (unarmed.armament.conditional ?? []).length
     const why = may && roll === 0
@@ -211,7 +211,9 @@ export function stepWeapons(ix: Index, d: Draft): StepResult {
   if (d.parts.armament.primary && d.parts.armament.primary.family === undefined) {
     specs.push({
       path: 'armament.primary', seat: pSeat, get: p => p.armament.primary ?? {}, set: (p, w) => ({ ...p, armament: { ...p.armament, primary: w } }),
-      ...(adaptive?.slot === 'primary' ? { family: ADAPTIVE, familyBy: `pattern:${adaptive.pattern}` } : {}),
+      // RM3: the main weapon is the one a source of the remix gives, unless an ability makes it adaptive (A10): then
+      // another weapon of the card meets that need.
+      ...(adaptive?.slot === 'primary' ? { family: ADAPTIVE, familyBy: `pattern:${adaptive.pattern}` } : d.deal?.weapon ? { family: d.deal.weapon.id, familyBy: d.deal.weapon.by } : {}),
     })
   }
   if (d.parts.armament.secondary && d.parts.armament.secondary.family === undefined) {

@@ -1,10 +1,11 @@
 // The cross-check (tests T3 and T4 of docs/generator-rules.md, and random locks): whole units, cards with the parts of
-// the workshop (section 19), rolled by the generator (src/core/) are judged by code that is separate from it: the rolled-card checker (scripts/check-cards.mjs) and the
-// validator's card rules.
+// the workshop (section 19), rolled by the generator (src/core/) are judged by code that is separate from it: the
+// rolled-card checker (scripts/check-cards.mjs) and the validator's card rules.
 //
 // Usage: node scripts/cross-check.mjs t3 [--n 10000] [--out <file.json>]
 //        node scripts/cross-check.mjs t4 [--seeds 20] [--shard <i>/<n>] [--out <file.json>]
 //        node scripts/cross-check.mjs t6 [--n 1000] [--shard <i>/<n>] [--out <file.json>]
+//        node scripts/cross-check.mjs remix [--n 1000] [--shard <i>/<n>] [--out <file.json>]
 //   t3   n random requests (each input open or chosen at even odds, a random spice), one seed each
 //   t4   every combination of inputs: 7 class choices (6 or open) x 4 tiers x 4 flavours x 17 roles x 5 spices,
 //        each with the given number of seeds; --shard 0/4 ... 3/4 splits the combinations over four runs
@@ -12,6 +13,9 @@
 //        of its own parts locked. Both cards are judged, and each locked part must be on the second one (without its
 //        seat, which follows the crew: section 18, "Locks"). The first card shows that a card with these parts exists, so
 //        a refusal is a failure. --shard takes every n-th request, as in t4
+//   remix  n random remixes (section 20) of two or three researched units and patterns, half of them with what a source gives
+//        chosen, half with one input. Not every pair can blend, so a refusal is counted and shown but is no failure,
+//        unless the generator calls the request itself wrong
 //   --out  writes the full result (counts, the unavailable combinations, a few examples per rule code) as JSON
 //
 // Output: one summary on standard output. Exit codes: 0 every card passes and nothing is unavailable that should
@@ -35,7 +39,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadGeneratorData, loadWorkshopData } from './lib/generator-data.mjs'
-import { loadCheckData, checkCard, validateCards } from './check-cards.mjs'
+import { loadCheckData, checkCard, remixGives, validateCards } from './check-cards.mjs'
 import { forge, withBuild } from '../src/core/workshop.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -135,7 +139,41 @@ export function* requestsT6(lists, n, shard = 0, of = 1, from = 20261222) {
   }
 }
 
-const keyOf = q => (q.locks ? `${q.seed}|${Object.keys(q.locks).join('+')}|` : '') + `${q.inputs.class ?? '*'}|${q.inputs.tier ?? '*'}|${q.inputs.flavour ?? '*'}|${q.inputs.role ?? '*'}|${q.spice}${(q.switches ?? []).map(s => `|${s}`).join('')}`
+/** n random remixes, seeds 'remix-<i>': two or three sources, each a researched unit or, one time in three, a pattern.
+ *  Half of the requests choose what some of the sources give, half have one input. What a source can give is the
+ *  checker's reading, so a request that the generator calls wrong is a difference between the two. */
+export function* requestsRemix(lists, n, shard = 0, of = 1, root = ROOT, from = 20261225) {
+  const rnd = mulberry32(from)
+  const pick = list => list[Math.floor(rnd() * list.length)]
+  const check = loadCheckData(root)
+  const usable = refs => refs.filter(ref => remixGives(check, ref).length > 0)
+  const units = usable(check.units.map(u => `unit:${u.id}`))
+  const switched = new Set(Object.values(check.rules.switches).flatMap(x => (Array.isArray(x) ? x : x.patterns ?? [])))
+  const patterns = usable(Object.keys(check.patterns).filter(id => !switched.has(id)).map(id => `pattern:${id}`))
+  for (let i = 0; i < n; i++) {
+    const refs = new Set()
+    const count = rnd() < 0.6 ? 2 : 3
+    while (refs.size < count) refs.add(rnd() < 1 / 3 ? pick(patterns) : pick(units))
+    const choose = rnd() < 0.5, taken = new Set()
+    const remix = [...refs].map(ref => {
+      const left = remixGives(check, ref).filter(g => !taken.has(g))
+      if (!choose || rnd() < 0.4 || !left.length) return { from: ref }
+      const gives = left.filter(() => rnd() < 0.5)
+      if (!gives.length) gives.push(pick(left))
+      for (const g of gives) if (g !== 'ability') taken.add(g)
+      return { from: ref, gives }
+    })
+    const inputs = { class: null, tier: null, flavour: null, role: null }
+    if (rnd() < 0.5) {
+      const [name, list] = pick([['class', lists.classes], ['tier', lists.tiers], ['flavour', lists.flavours], ['role', lists.roles]])
+      inputs[name] = pick(list)
+    }
+    const q = { seed: `remix-${i}`, spice: pick(SPICES), inputs, remix, workshop: choices(rnd, ['free']) }
+    if (i % of === shard) yield q
+  }
+}
+
+const keyOf = q => (q.locks ? `${q.seed}|${Object.keys(q.locks).join('+')}|` : '') + `${q.inputs.class ?? '*'}|${q.inputs.tier ?? '*'}|${q.inputs.flavour ?? '*'}|${q.inputs.role ?? '*'}|${q.spice}${(q.switches ?? []).map(s => `|${s}`).join('')}${(q.remix ?? []).map(s => `|${s.from}=${s.gives?.join('+') ?? ''}`).join('')}`
 
 /**
  * Rolls every request and checks every card. A request generator gets each roll's result back (requestsT6 locks its
@@ -181,7 +219,7 @@ export function crossCheck(requests, { root = ROOT, examples = 6, batch = 1000, 
     }
     out.attempts[r.attempts] = (out.attempts[r.attempts] || 0) + 1
     if (!r.ok) {
-      const expected = ruledOut(q)
+      const expected = ruledOut(q) || (!!q.remix && r.attempts > 0) // sources that do not blend; 0: a wrong request
       const u = (out.unavailable[keyOf(q)] ||= { count: 0, expected, reason: r.reason, request: q })
       u.count++
       if (!expected) out.unexpectedUnavailable++
@@ -196,7 +234,7 @@ export function crossCheck(requests, { root = ROOT, examples = 6, batch = 1000, 
       for (const [name, value] of Object.entries(q.locks)) if (plain(have[name]) !== plain(value)) note('LOCK', q, { path: `/${name}`, message: `the locked ${name} is ${plain(value)}, the card has ${plain(have[name])}` })
       if (plain([...r.card.locks].sort()) !== plain(Object.keys(q.locks).sort())) note('LOCK', q, { path: '/locks', message: `the card lists the locks ${r.card.locks.join(', ')}` })
     }
-    pending.push({ request: q, card: r.card, problems: checkCard(r.card, check, { workshop: q.workshop ?? {} }) })
+    pending.push({ request: q, card: r.card, problems: checkCard(r.card, check, { workshop: q.workshop ?? {}, remix: q.remix ?? null }) })
     if (pending.length >= batch) flush()
     if (progress && out.rolls % 5000 === 0) progress(out)
   }
@@ -205,9 +243,9 @@ export function crossCheck(requests, { root = ROOT, examples = 6, batch = 1000, 
   return out
 }
 
-const USAGE = ['t3 [--n 10000] [--out <file.json>]', 't4 [--seeds 20] [--shard <i>/<n>] [--out <file.json>]', 't6 [--n 1000] [--shard <i>/<n>] [--out <file.json>]']
+const USAGE = ['t3 [--n 10000] [--out <file.json>]', 't4 [--seeds 20] [--shard <i>/<n>] [--out <file.json>]', 't6 [--n 1000] [--shard <i>/<n>] [--out <file.json>]', 'remix [--n 1000] [--shard <i>/<n>] [--out <file.json>]']
   .map((line, i) => `${i ? '      ' : 'Usage:'} node scripts/cross-check.mjs ${line}`).join('\n')
-const OPTIONS = { t3: { n: '10000', out: null }, t4: { seeds: '20', shard: '0/1', out: null }, t6: { n: '1000', shard: '0/1', out: null } }
+const OPTIONS = { t3: { n: '10000', out: null }, t4: { seeds: '20', shard: '0/1', out: null }, t6: { n: '1000', shard: '0/1', out: null }, remix: { n: '1000', shard: '0/1', out: null } }
 
 /** Reads the command line: { mode, n, seeds, shard, of, out }, or { error } with one sentence. */
 export function parseArgs(argv) {
@@ -242,7 +280,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     process.exit(2)
   }
   const lists = inputLists()
-  const requests = { t3: () => requestsT3(lists, o.n), t4: () => requestsT4(lists, o.seeds, o.shard, o.of), t6: () => requestsT6(lists, o.n, o.shard, o.of) }[o.mode]()
+  const requests = { t3: () => requestsT3(lists, o.n), t4: () => requestsT4(lists, o.seeds, o.shard, o.of), t6: () => requestsT6(lists, o.n, o.shard, o.of), remix: () => requestsRemix(lists, o.n, o.shard, o.of) }[o.mode]()
   const res = crossCheck(requests, { progress: x => console.error(`${x.rolls} rolls, ${x.cards} cards, ${x.cardsWithProblems} with problems`) })
   if (o.out) fs.writeFileSync(o.out, JSON.stringify({ mode: o.mode, ...res }, null, 1))
   const unavailable = Object.values(res.unavailable)

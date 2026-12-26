@@ -15,6 +15,7 @@ import { needsOfAbility, newMemo } from './needs.ts'
 import { fail, ok } from './parts.ts'
 import { blockFor, cooldownWeights, hardControlOf, roleNeedsTool, servesRole } from './patterns.ts'
 import { reachOf, reachWithAbilities, variantProblem, type Reach } from './reach.ts'
+import { wantedAbilities } from './remix.ts'
 import type { StepResult } from './steps.ts'
 import type { AbilityDraft, Draft, DraftParts } from './types.ts'
 
@@ -87,6 +88,16 @@ export function signatureChoices(ix: Index, d: Draft, rs: Reaches): { choices: P
   // For a lock still waiting that none of the choices fits (G5, locks.ts): the others at the gate (the role's tool then
   // comes as an extra), then the tools above the gate, then every signature above it.
   const more: Array<() => PatternChoice[]> = rs.forced ? [() => choicesFrom(rs.gate, false), () => toolsFirst(choicesFrom(rs.forced as Reach, true)), () => choicesFrom(rs.forced as Reach, true)] : []
+  // RM3: an ability from a source of the remix is the signature when one fits (within the gate first), otherwise it comes
+  // as an extra ability.
+  const wanted = wantedAbilities(d.deal)
+  if (wanted.length) {
+    const own = (choices: PatternChoice[]): PatternChoice[] => choices.filter(c => wanted.includes(c.pattern))
+    const within = own(choicesFrom(rs.gate, false))
+    if (within.length) return { choices: within, forced: false, more: [() => (rs.forced ? own(choicesFrom(rs.forced, true)) : []), ...more] }
+    const above = rs.forced ? own(choicesFrom(rs.forced, true)) : []
+    if (above.length) return { choices: above, forced: true, more }
+  }
   const gate = toolsFirst(choicesFrom(rs.gate, false))
   // A chosen role's tool, read with G5 (section 18): a tool as the signature at the gate; else a tool as an extra at the
   // gate; else, above the gate, a tool as the signature when one fits; else a tool as an extra above the gate.

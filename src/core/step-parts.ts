@@ -5,6 +5,7 @@
 import { term, type Index } from './data.ts'
 import { fixedOdds, fail, ok, rollMulti, rollSingle } from './parts.ts'
 import { allNeedsProblem, needAnswer } from './needs.ts'
+import { leanTimes } from './odds.ts'
 import type { StepResult } from './steps.ts'
 import type { Draft, DraftParts } from './types.ts'
 
@@ -96,7 +97,7 @@ export function stepSensors(ix: Index, d: Draft): StepResult {
     get: p => p.sensors.sight,
     locked,
     rule: 'section 7 (sight weights)',
-    odds: id => fixedOdds((counts.sight[id] ?? 0) * (id === boost.band && role !== undefined && boost.roles.includes(role) ? boost.times : 1), false),
+    odds: id => fixedOdds((counts.sight[id] ?? 0) * (id === boost.band && role !== undefined && boost.roles.includes(role) ? boost.times : 1) * leanTimes(ix, 'sight-bands', id), false),
   })
   if (!r.ok) return r
   return rollMulti(ix, d, {

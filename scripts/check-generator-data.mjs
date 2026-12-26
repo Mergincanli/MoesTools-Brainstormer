@@ -19,7 +19,7 @@
 //    kind has a sentence, no card sentence shares a run of six words with any pattern's text, and none names a real
 //    game, faction, unit, example name, franchise, title short form or the word wiki (the T-b check). Every unit word
 //    (T-c) has links that exist and is a word the patterns use.
-// 5. Coverage: every rule code of sections 2 to 11 of the sheet is in coverage.json; every place it names exists;
+// 5. Coverage: every rule code of sections 2 to 11, 19 and 20 of the sheet is in coverage.json; every place it names exists;
 //    every code the sheet places in R, N or X has a place in the files. A sheet without those sections, or without any
 //    rule code in one of them, fails.
 import fs from 'node:fs'
@@ -535,12 +535,12 @@ if (fs.existsSync(COVERAGE)) {
   const docs = { 'rules.json': R, 'names.json': N, 'texts.json': X, 'generator.schema.json': rd('schemas/generator.schema.json'),
     ...Object.fromEntries(['rules', 'parts', 'words'].map(n => [`workshop/${n}.json`, rd(`data/workshop/${n}.json`)])) }
   const pointer = (doc, ptr) => ptr.split('/').slice(1).map(s => s.replace(/~1/g, '/').replace(/~0/g, '~')).reduce((x, k) => (x !== undefined && x !== null && Object.hasOwn(Object(x), k)) ? x[k] : undefined, doc)
-  // rule codes of sections 2 to 11 and 19: bold codes such as **G1**, **K-a What is a key:**, **T-a The name check**, **W1**
+  // rule codes of sections 2 to 11, 19 and 20: bold codes such as **G1**, **K-a What is a key:**, **T-a The name check**, **W1**
   const sec = sheetText.split(/\n## /)
   const codes = []
-  for (const n of [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 19]) {
+  for (const n of [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 19, 20]) {
     const text = sec.find(s => s.startsWith(`${n}. `)) ?? ''
-    const own = [...text.matchAll(/\*\*((?:G|S|A|HC|C|M|N|B|W)\d+|[KT]-[a-z])\b/g)].map(m => m[1])
+    const own = [...text.matchAll(/\*\*((?:G|S|A|HC|C|M|N|B|W|RM)\d+|[KT]-[a-z])\b/g)].map(m => m[1])
     if (!own.length) err(`coverage: the sheet has no section ${n} with rule codes in it (${path.relative(process.cwd(), SHEET)})`)
     for (const c of own) if (!codes.includes(c)) codes.push(c)
   }
@@ -558,7 +558,7 @@ if (fs.existsSync(COVERAGE)) {
       if (pointer(docs[file], ptr || '') === undefined) err(`coverage ${code}: ${w} does not exist`)
     }
   }
-  say(`coverage: ${codes.length} rule codes in sections 2 to 11 and 19, all listed; ${Object.keys(cov).length} entries in all, ${places} places, every one found`)
+  say(`coverage: ${codes.length} rule codes in sections 2 to 11, 19 and 20, all listed; ${Object.keys(cov).length} entries in all, ${places} places, every one found`)
 } else err(`coverage file not found: ${COVERAGE}`)
 
 for (const m of info) console.log('OK   ', m)

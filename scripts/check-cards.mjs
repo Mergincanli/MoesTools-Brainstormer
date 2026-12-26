@@ -19,7 +19,8 @@
 //   loadCheckData(root)                 reads everything the checker needs (its own reading; no shared loader)
 //   checkCard(card, data, options)      the problems of one card, [{ code, path, message }]; an empty list = it passes.
 //                                       options.workshop is what the player asked of the workshop, when it is known: the
-//                                       counts and the defaults of section 19 are then checked too
+//                                       counts and the defaults of section 19 are then checked too. options.remix is
+//                                       the remix that was asked for (null: none), when it is known (section 20)
 //   validateCards(cards, root)          the validator's own card rules on a batch (one validate() call on a throwaway
 //                                       copy of the folders it reads, with the cards written where it looks for
 //                                       example cards); scripts/validate.mjs is not changed
@@ -108,7 +109,8 @@
 //   S4/G6 below avoided_until_spice no part the flavour avoids, unless locked or needed as above
 //   S6    every variant's min_spice is at most the spice, unless the ability is locked, or its pattern is needed and no
 //         variant of it within the spice fits the card's class, tier, free keys and free places for a passive one (then
-//         the least rare: defaults.spice_fallback); on a card with locks a rolled primary role counts as such a need
+//         the least rare: defaults.spice_fallback; a variant fits when the class and the places left can also meet what it
+//         requires, and it excludes nothing that a source of a remix gives); on a card with locks or a remix a rolled primary role counts as such a need
 //   G10   handling is the mobility's default_handling (second form too)
 //   G11   a weapon's range is its family's default_range, or a range a pattern on the card implies or requires
 //   G12   damage and delivery are the family's default or allowed ones (or implied); the mount is one the body allows;
@@ -149,6 +151,15 @@
 //   W10   every part, and both parts of the first rank, suit the unit's class, base and body; the way to fire is one of the
 //         main weapon's family; the place has the name it has on this class and body
 //   W12   no text of the workshop names a real thing (the T-b reading, lists only)
+//   RM1   a remix has two or three sources (rules.defaults.remix.sources), each a researched unit or a pattern a card can
+//         use, none twice
+//   RM2   a pattern gives an ability only; one source at most gives the body, and one the main weapon
+//   RM3   what remix_parts says is on the card: the body is the unit's class, what it moves on and its body plan (the last
+//         two unless the word lists keep them from the class); the main weapon is the family of the unit's first weapon
+//         that a card can have, or another weapon has it when the main one is adaptive; an ability is the pattern, or one
+//         of the unit's. In G5 and S6 what a source gives counts as chosen
+//   RM6   remix_of and remix_parts name the same sources in the same order; with the request known, those of the request,
+//         with what was asked of each, and none on a card without a remix
 //   S11   each text field is what the templates of texts.json build from the card and the data: name (a locked name may
 //         have any style), pitch with its exact cut (cutPitch), signature name (no word of the working name) and effect,
 //         team-play hook and its text, as_user, as_target, teammates, tells, matchup reasons, counterplay, the
@@ -175,6 +186,8 @@
 //   - The adaptive family's damage, delivery and range (no default or allowed values in the data).
 //   - W5: how well the parts match, and how many cards were looked at; W9: rebuilding a unit needs the generator (its
 //     tests do that); W6: the odds between 0 and 100; W11: the sheet does not say what makes a unit big, fast or heavy.
+//   - RM3: that an ability a source gives is an extra one only when it cannot be the signature; RM4: the odds; RM5: which
+//     division of the sources was tried first.
 //   - K2: whether a pattern's ability is a weapon at all (no pattern says so); only that the card has a primary weapon.
 import fs from 'node:fs'
 import os from 'node:os'
@@ -797,8 +810,8 @@ function sequenceMatches(text, components) {
 
 // ==================================================================== the checks
 /** The problems of one rolled card: [{ code, path, message }]. An empty list means the card passes. options.workshop: what
- *  the player asked of the workshop, when it is known. */
-export function checkCard(card, data, { workshop } = {}) {
+ *  the player asked of the workshop, and options.remix the remix that was asked for (null: none), when they are known. */
+export function checkCard(card, data, { workshop, remix } = {}) {
   const out = []
   const add = (code, at, message) => out.push({ code, path: at, message })
   if (!data.validateCardSchema(card)) {
@@ -807,7 +820,7 @@ export function checkCard(card, data, { workshop } = {}) {
     }
     return out // the rule checks rely on the shape, as in the validator
   }
-  const ctx = { ...context(card, data), asked: workshop }
+  const ctx = { ...context(card, data), asked: workshop, remix }
   for (const check of CHECKS) {
     try { check(ctx, add) } catch (e) { add('internal', '/', `the ${check.name} check stopped: ${e.message}`) }
   }
@@ -1570,8 +1583,11 @@ function checkSpice(ctx, add) {
   const gate = r => (data.terms.rarity[r]?.min_spice ?? 1) <= card.spice
   const parts = rarityParts(ctx)
   const locks = new Set(card.locks || [])
+  const given = remixGiven(ctx)
+  // A lock or a source of a remix sets a part before its step comes, so what the steps roll must fit next to it.
+  const bound = locks.size > 0 || given.length > 0
   const abilityLock = x => (x.i === 0 ? 'signature' : 'abilities')
-  const exempt = x => locks.has(x.lock) || (x.at === '/parts/class' && card.inputs.class != null)
+  const exempt = x => locks.has(x.lock) || (x.at === '/parts/class' && (card.inputs.class != null || given.some(g => g.kind === 'body')))
   // Needs of the inputs and locks (G5), each met by one of its links, or by an ability its test accepts: the role you
   // chose (its word-list requires and role fit) and the roles you locked, then the implies and requires of every pattern
   // that is locked or serves a needed role, and the roles those patterns imply; the requires of every locked part; and
@@ -1606,6 +1622,11 @@ function checkSpice(ctx, add) {
   for (const by of lockNeeds(ctx, locks)) {
     groups.push({ links: [], by })
     for (const x of abil) if (by(x.a)) neededPatterns.add(x.a.pattern)
+  }
+  // What a source of a remix gives counts as chosen (RM3).
+  for (const g of given) {
+    for (const links of g.needs) groups.push({ links, given: true })
+    if (g.kind === 'ability') for (const x of abil) if (g.needs[0].includes(`pattern:${x.a.pattern}`)) neededPatterns.add(x.a.pattern)
   }
   const doneRoles = new Set(), donePatterns = new Set()
   for (let more = true; more;) {
@@ -1643,11 +1664,13 @@ function checkSpice(ctx, add) {
   // justified only by a need it meets that nothing within the spice on the card meets.
   const above = x => !gate(x.rarity)
   // Passenger seats have no rarity of their own, but only a pattern brings them (section 7): the pattern is the part.
+  // A source's ability is the signature when it can be one (RM3): one within the spice that is only ever an extra, or
+  // is a locked extra, does not take its place.
   const viaPart = l => { const k = parseRef(l).kind; return RARITY_KINDS.has(k) || k === 'passengers' }
   const meets = (x, g) => g.links.some(l => x.meets(l)) || !!(g.by && x.ability && g.by(x.ability.a))
   const withinSpice = x => !above(x) && (!x.ability || (x.ability.block?._variant?.min_spice ?? 1) <= card.spice)
-  const meetsAtGate = g => parts.some(x => withinSpice(x) && meets(x, g)) || g.links.some(l => !viaPart(l) && matches(data, l, P))
-  const justified = x => groups.some(g => meets(x, g) && !meetsAtGate(g))
+  const meetsAtGate = (g, by) => parts.some(x => withinSpice(x) && meets(x, g) && !(g.given && by?.ability?.i === 0 && x.ability?.i > 0 && (x.ability.block?.slot === 'extra' || locks.has('abilities')))) || g.links.some(l => !viaPart(l) && matches(data, l, P))
+  const justified = x => groups.some(g => meets(x, g) && !meetsAtGate(g, x))
   const avoid = data.terms['faction-flavours'][p.flavour] || {}
   const avoiding = card.spice < (avoid.avoided_until_spice ?? 0)
   const usable = (vid, id) => gate(effectiveRarity(data, card, vid, id, vid === 'classes' ? id : p.class)) && !(avoiding && (avoid.avoided?.[vid] || []).includes(id))
@@ -1656,15 +1679,15 @@ function checkSpice(ctx, add) {
     if (x.at !== '/parts/class' && justified(x)) continue
     // With locks: needed when nothing at the gate fits next to them. The class is judged so without locks as well: it is
     // rolled first, among the classes that fit the inputs.
-    const others = locks.size || x.at === '/parts/class' ? fitInPlace(ctx, x, locks, groups, usable) : null
+    const others = bound || x.at === '/parts/class' ? fitInPlace(ctx, x, locks, groups, usable) : null
     if (others && !others.length) continue
-    add('G5', x.at, `${x.vid === 'patterns' ? 'pattern' : x.vid} '${x.id}' is ${x.rarity} for this card, above spice ${card.spice}, and no input or lock needs it${others ? ` (at the gate, ${others.slice(0, 4).join(', ')} would fit)` : ''}`)
+    add('G5', x.at, `${x.vid === 'patterns' ? 'pattern' : x.vid} '${x.id}' is ${x.rarity} for this card, above spice ${card.spice}, and no input, lock or source of a remix needs it${others ? ` (at the gate, ${others.slice(0, 4).join(', ')} would fit)` : ''}`)
   }
   // S4/G6: avoided parts below avoided_until_spice.
   if (avoiding) {
     for (const x of avoidedParts(ctx)) {
       if (locks.has(x.lock) || groups.some(g => g.links.includes(x.link) && !g.links.some(l => l !== x.link && matches(data, l, P)))) continue
-      if (locks.size && fitInPlace(ctx, x, locks, groups, usable)?.length === 0) continue
+      if (bound && fitInPlace(ctx, x, locks, groups, usable)?.length === 0) continue
       add('S4', x.at, `${x.vid} '${x.id}' is avoided by the ${p.flavour} flavour below spice ${avoid.avoided_until_spice}`)
     }
   }
@@ -1672,35 +1695,45 @@ function checkSpice(ctx, add) {
   // fits only where the signature, the secondary weapon and the other extras that are locked or needed leave a key, a
   // passive or triggered one only where they leave a place for it (K-a).
   const placesLeft = x => {
-    const others = (p.abilities || []).filter((_, i) => i + 1 !== x.i && (locks.has('abilities') || neededPatterns.has(p.abilities[i].pattern)))
+    const others = (p.abilities || []).filter((_, i) => i + 1 !== x.i && (locks.has('abilities') || neededPatterns.has(p.abilities[i].pattern) || servesRolled(i + 1)))
     // a key-bound movement trait goes with the ability that brings it
     const stay = [...(x.i === 0 ? [] : [abil[0].block]), ...others.map(a => blockOf(data, a.pattern, a.variant))].flatMap(q => q?.implies || [])
     const traits = p.mobility.traits.filter(t => locks.has('mobility') || !data.terms['mobility-traits']?.[t]?.uses_key || stay.includes(`mobility-trait:${t}`))
     const without = { ...card, parts: { ...p, mobility: { ...p.mobility, traits }, signature: x.i === 0 ? { ...p.signature, kind: 'passive' } : p.signature, abilities: others } }
     const n = countKeys(without, data), t = data.terms.tiers[p.tier] || {}
     // the signature itself stands in the copy as a passive one: it takes no place from itself
-    return { key: n.total < t.max_keys && (n.perSeat.driver || 0) < t.max_keys_per_seat, passive: n.passives - (x.i === 0 ? 1 : 0) < (t.max_passive ?? Infinity) }
+    const most = Math.max(...positive(data.rules.counts.abilities[p.tier] || []))
+    return { more: most > others.length + (x.i === 0 ? 1 : 2), key: n.total < t.max_keys && (n.perSeat.driver || 0) < t.max_keys_per_seat, passive: n.passives - (x.i === 0 ? 1 : 0) < (t.max_passive ?? Infinity) }
   }
   // On a card with locks the primary role counts too when it was rolled: the locks can rule out every variant within the
   // spice that serves it (section 18, "Nothing left within the gate").
   const fit = data.rules.role_fit?.[p.roles.primary]
-  const rolledRole = locks.size ? [...(data.terms.roles[p.roles.primary]?.requires || []), ...(fit?.patterns ? [fit.patterns.map(id => `pattern:${id}`)] : [])].map(links => ({ links })) : []
+  const rolledRole = bound ? [...(data.terms.roles[p.roles.primary]?.requires || []), ...(fit?.patterns ? [fit.patterns.map(id => `pattern:${id}`)] : [])].map(links => ({ links })) : []
+  const fixed = new Set(given.flatMap(g => g.needs.filter(links => links.length === 1).flat())) // what the sources of a remix set
+  const servesRolled = i => rolledRole.some(g => parts.some(q => q.ability?.i === i && meets(q, g)))
   for (const x of abil) {
     const v = x.pattern?.variants.find(y => y.id === x.a.variant)
     if (!v || v.min_spice <= card.spice) continue
     if (locks.has(abilityLock(x))) continue
     const left = placesLeft(x)
+    // Could the card meet one of these links: it does, or its class can have the part, or there is a place for one more ability?
+    const could = links => links.some(l => {
+      const r = parseRef(l)
+      const classes = data.terms[data.refKinds[r.kind]?.vocab]?.[r.id]?.classes
+      return matches(data, l, P) || (r.kind === 'pattern' ? left.more : !classes || classes.includes(p.class))
+    })
     const fitting = x.pattern.variants.filter(y => {
       const b = blockOf(data, x.a.pattern, y.id)
       const e = hcEntry(data, x.a.pattern, y.id)
       const keyOnly = e && data.rules.hard_control?.classes?.[e.class]?.key_kinds_only
       return (b.classes || []).includes(p.class) && tierRank(data, b.min_tier) <= ctx.tier && !(e && e.escape === null) && !(keyOnly && !b.kinds.some(k => isKeyKind(data, k))) &&
-        b.kinds.some(k => (isKeyKind(data, k) ? left.key : left.passive))
+        b.kinds.some(k => (isKeyKind(data, k) ? left.key : left.passive)) && (b.requires || []).every(could) && !(b.excludes || []).some(l => fixed.has(l)) &&
+        !(locks.has('crew') && !p.crew.passengers && bringsSeats(b)) // a locked crew without passenger seats
     })
     // The needs this ability is on the card for: a variant counts when its own block meets one of them (a pattern or
     // category link holds for every variant; passenger seats and what a lock needs only for a variant that brings them).
     const part = parts.find(q => q.ability === x)
-    const why = part ? [...groups, ...rolledRole].filter(g => meets(part, g) && !meetsAtGate(g)) : []
+    const why = part ? [...groups, ...rolledRole].filter(g => meets(part, g) && !meetsAtGate(g, part)) : []
     const variantMeets = (y, g) => g.by?.({ pattern: x.a.pattern, variant: y.id }) || g.links.some(l => {
       const r = parseRef(l)
       if (r.kind === 'pattern') return r.id === x.a.pattern
@@ -1958,6 +1991,79 @@ function checkControls(ctx, add) {
   if (!told && !eqSet(have.map(line), want.map(line))) add('S11', '/text/how_it_plays/controls', `controls are one entry per bound input: ${want.map(line).join('; ')}`)
 }
 
+// ---- section 20: remix. A unit's facts are read from its own record in data/units.
+/** What a source can give, as the typed links that one part of the card each must meet: { body, weapon, ability }, each
+ *  left out when the source has none that a card can have. null: there is no such source. */
+function remixSource(data, from) {
+  const i = from.indexOf(':'), kind = from.slice(0, i), id = from.slice(i + 1)
+  const rolls = pid => !!data.patterns[pid]?.generator && !['merged', 'rejected'].includes(data.patterns[pid].status)
+  if (kind === 'pattern') return rolls(id) ? { ability: [[from]] } : null
+  const u = kind === 'unit' ? data.units.find(x => x.id === id) : undefined
+  if (!u) return null
+  const onCards = (vid, t) => !!data.terms[vid]?.[t] && !data.terms[vid][t].source_only
+  const out = {}
+  if (onCards('classes', u.class)) {
+    // its movement and then its body plan, unless a card of this class cannot have them (G1)
+    let P = { class: u.class, weapons: [] }
+    const body = []
+    for (const [vid, field, link, value] of [['mobility', 'mobility', 'mobility', u.mobility.base], ['bodies', 'body', 'body', u.body.plan]]) {
+      if (!onCards(vid, value) || clashes(data, { ...P, [field]: value }).length) continue
+      P = { ...P, [field]: value }
+      body.push([`${link}:${value}`])
+    }
+    if (body.length) out.body = [[`class:${u.class}`], ...body]
+  }
+  const order = { primary: 0, secondary: 1 }
+  const guns = (u.armament || []).filter(w => w.slot !== 'passenger').map((w, k) => ({ w, k })).sort((a, b) => (order[a.w.slot] ?? 2) - (order[b.w.slot] ?? 2) || a.k - b.k)
+  const main = guns.map(g => g.w.family).find(f => f !== 'adaptive' && onCards('weapon-families', f))
+  if (main) out.weapon = [[`weapon:${main}`]]
+  const able = [...new Set([...(u.abilities || []), ...(u.armament || [])].flatMap(x => x.patterns || []))].filter(rolls)
+  if (able.length) out.ability = [able.map(pid => `pattern:${pid}`)]
+  return out
+}
+/** The things a source can give (RM2), for a request; [] when there is no such source. */
+export const remixGives = (data, from) => Object.keys(remixSource(data, from) ?? {})
+/** What the card says its sources gave: [{ from, kind, needs }], needs null when the source cannot give that. */
+const remixClaims = ({ data, card }) => (card.inspiration.remix_parts || []).flatMap(q => q.gives.map(kind => ({ from: q.from, kind, needs: remixSource(data, q.from)?.[kind] ?? null })))
+const remixGiven = ctx => remixClaims(ctx).filter(g => g.needs)
+
+function checkRemix(ctx, add) {
+  const { data, card, p, P, remix } = ctx
+  const of = card.inspiration.remix_of, parts = card.inspiration.remix_parts
+  if (remix === null && (of || parts)) add('RM6', '/inspiration', 'the card names a remix, and none was asked for')
+  if (!of && !parts) {
+    if (remix) add('RM6', '/inspiration', 'a remix was asked for, and the card does not name it')
+    return
+  }
+  if (!of || !parts || of.join(' ') !== parts.map(q => q.from).join(' ')) return add('RM6', '/inspiration', 'remix_of and remix_parts name the same sources in the same order')
+  const { min, max } = data.rules.defaults.remix.sources
+  if (of.length < min || of.length > max) add('RM1', '/inspiration/remix_of', `a remix has ${min} to ${max} sources, not ${of.length}`)
+  of.forEach((from, i) => {
+    if (of.indexOf(from) !== i) add('RM1', `/inspiration/remix_of/${i}`, `'${from}' is a source twice`)
+    if (!remixSource(data, from)) add('RM1', `/inspiration/remix_of/${i}`, `'${from}' is not a researched unit or a pattern that a card can use`)
+  })
+  for (const kind of ['body', 'weapon']) {
+    const by = parts.filter(q => q.gives.includes(kind)).map(q => q.from)
+    if (by.length > 1) add('RM2', '/inspiration/remix_parts', `${by.join(' and ')} both give the ${kind}`)
+  }
+  for (const g of remixClaims(ctx)) {
+    const at = `/inspiration/remix_parts/${of.indexOf(g.from)}`
+    if (!g.needs) {
+      if (remixSource(data, g.from)) add('RM2', at, `'${g.from}' has no ${g.kind} to give`)
+      continue
+    }
+    // The main weapon has the family; an adaptive main weapon (A10) leaves it to another one.
+    const first = g.kind === 'weapon' && p.armament.primary?.family !== 'adaptive' ? { ...P, weapons: [p.armament.primary].filter(Boolean) } : P
+    for (const links of g.needs) if (!links.some(l => matches(data, l, first))) add('RM3', at, `'${g.from}' gives the ${g.kind}, and the card has not ${links.join(' or ')}`)
+  }
+  if (!remix) return
+  if (of.join(' ') !== remix.map(q => q.from).join(' ')) return add('RM6', '/inspiration/remix_of', `the sources asked for are ${remix.map(q => q.from).join(', ')}`)
+  remix.forEach((q, i) => {
+    if (!!q.gives !== (parts[i].chosen === true)) add('RM6', `/inspiration/remix_parts/${i}/chosen`, `what '${q.from}' gives was ${q.gives ? '' : 'not '}chosen`)
+    if (q.gives && !eqSet([...q.gives], parts[i].gives)) add('RM6', `/inspiration/remix_parts/${i}/gives`, `'${q.from}' was asked for the ${q.gives.join(' and the ')}`)
+  })
+}
+
 // Section 19: the workshop's parts on the card. asked: what the player asked for, when it is known.
 function checkBuild({ data, card, p, asked }, add) {
   const b = card.build
@@ -2044,7 +2150,7 @@ function checkBuild({ data, card, p, asked }, add) {
 
 const CHECKS = [
   checkDataVersion, checkInputs, checkTerms, checkCounts, checkAbilities, checkKeys, checkSeats, checkHardControl, checkCounters, checkStrengths,
-  checkDeath, checkCrew, checkWeapons, checkRoles, checkModes, checkSpice, checkBalance, checkNames, checkTexts, checkBuild,
+  checkDeath, checkCrew, checkWeapons, checkRoles, checkModes, checkSpice, checkBalance, checkNames, checkTexts, checkBuild, checkRemix,
 ]
 
 // ==================================================================== the validator's card rules, on a batch

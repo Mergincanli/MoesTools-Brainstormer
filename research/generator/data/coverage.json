@@ -1,5 +1,5 @@
 {
-  "about": "Every rule code of sections 2 to 11 and 19 of docs/generator-rules.md, plus the uncoded rows of its tables, and where each is in the generator files. in = the sheet's own In marker (R rules.json, N names.json, X texts.json, WL word lists, PG patterns, V validator, P3 rolled-card checker, workshop data/workshop/, code the generator's code). where = JSON pointers into the files (rules.json, names.json, texts.json, generator.schema.json, workshop/<file>); the schema's description of each place states the rule. not_data = the rule lives elsewhere, and where. note = what the files do not hold, or a reading.",
+  "about": "Every rule code of sections 2 to 11, 19 and 20 of docs/generator-rules.md, plus the uncoded rows of its tables, and where each is in the generator files. in = the sheet's own In marker (R rules.json, N names.json, X texts.json, WL word lists, PG patterns, V validator, P3 rolled-card checker, workshop data/workshop/, code the generator's code). where = JSON pointers into the files (rules.json, names.json, texts.json, generator.schema.json, workshop/<file>); the schema's description of each place states the rule. not_data = the rule lives elsewhere, and where. note = what the files do not hold, or a reading.",
   "codes": {
     "G1": { "in": "WL", "not_data": "Word lists: source_only, classes, min_tier, allowed and excluded (both ways); the validator checks them on cards." },
     "G2": { "in": "WL", "not_data": "Word lists' requires groups; the validator checks them on cards." },
@@ -134,6 +134,12 @@
     "W9": { "in": "code", "not_data": "The dice, and the card's id (withBuild)." },
     "W10": { "in": "workshop, code", "where": ["workshop/parts.json#/fittings", "workshop/parts.json#/guns", "workshop/parts.json#/twists"], "note": "Each part's classes and fit." },
     "W11": { "in": "workshop, code", "where": ["workshop/words.json#/names"], "note": "What makes a unit big, fast or heavy is in the code." },
-    "W12": { "in": "workshop", "where": ["workshop/parts.json#", "workshop/words.json#"], "note": "Read by the tests and by the separate checker." }
+    "W12": { "in": "workshop", "where": ["workshop/parts.json#", "workshop/words.json#"], "note": "Read by the tests and by the separate checker." },
+    "RM1": { "in": "R", "where": ["rules.json#/defaults/remix/sources"] },
+    "RM2": { "in": "code", "not_data": "Worked out from the unit's or the pattern's own record (canGive in src/core/remix.ts)." },
+    "RM3": { "in": "code", "not_data": "What the sources give goes on the draft as needs (dealOf in src/core/remix.ts), and the steps meet them as they meet the needs of an input." },
+    "RM4": { "in": "R", "where": ["rules.json#/defaults/remix/favoured_times"] },
+    "RM5": { "in": "R, code", "where": ["rules.json#/defaults/remix/attempts_per_deal"], "note": "The order of the divisions is in the code." },
+    "RM6": { "in": "CS, code", "not_data": "The card schema holds inspiration.remix_of and inspiration.remix_parts." }
   }
 }

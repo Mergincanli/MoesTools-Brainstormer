@@ -158,6 +158,7 @@ export interface RuleDefaults {
   seats: { operating: string[]; gunner: string[]; commander: string[]; driver_keeps_movement: boolean }
   implied_pattern_as_extra: boolean
   second_form: { via: string[]; uses_body_rule: boolean; one_flies: Array<{ pattern: string; variant: string }> }
+  remix: { sources: { min: number; max: number }; favoured_times: number; attempts_per_deal: number }
   adaptive: { slot: 'primary' | 'secondary'; slot_when_family_required: 'primary' | 'secondary'; when_links: Record<string, string> }
   same_mechanic_check: { related: string[]; likeness: number; likeness_of: string[]; shared_unit_entries: number }
   key_traits_only_when_implied: boolean
@@ -359,6 +360,23 @@ export interface RealNames {
   games: Array<{ title: string; franchise?: string }>
 }
 
+/** The parts of one researched unit that a remix reads (rule sheet, section 20). The lists hold its values as coded: a
+ *  term that no card can have (research only) is left out where it is read. */
+export interface UnitParts {
+  class: string
+  tier: string | null
+  roles: string[]
+  mobility: { base: string; traits: string[]; speed: string }
+  body: { plan: string; size: string }
+  armour: { class: string; models: string[] }
+  sensors: { sight: string; traits: string[] }
+  crew: string
+  /** Its weapons, the main one first. */
+  weapons: Array<{ family: string; damage: string | null; delivery: string | null; mount: string; traits: string[] }>
+  /** The patterns its abilities and weapons link to. */
+  patterns: string[]
+}
+
 /** Everything the generator reads, as one plain object. */
 export interface GeneratorData {
   /** Content hash of all the data the generator reads (data/manifest.json, rule G8). */
@@ -371,6 +389,8 @@ export interface GeneratorData {
   names: NamesFile
   texts: TextsFile
   realNames: RealNames
+  /** The researched units by id, for remix (RM2). */
+  units: Record<string, UnitParts>
 }
 
 // ---------------------------------------------------------------- the card draft
@@ -474,7 +494,29 @@ export interface LockValues {
 
 export type LockName = keyof LockValues
 
-/** What the caller asks for: the inputs, the spice, the seed and the locked parts with their values. */
+/** What a source of a remix can give (RM2). */
+export type Give = 'body' | 'weapon' | 'ability'
+
+/** One source of a remix (RM1): a researched unit or a pattern, and what it must give when the caller chose that. */
+export interface RemixSource {
+  from: Link
+  gives?: readonly Give[]
+}
+
+/** How a card divides the sources of its remix (RM2, RM5): what each gives, and what the draft needs for it. */
+export interface Deal {
+  parts: Array<{ from: Link; gives: Give[] }>
+  /** The class, with the source whose body it is. */
+  class?: { id: string; by: string }
+  /** The family of the main weapon, with the source it is from. */
+  weapon?: { id: string; by: string }
+  /** The parts and abilities that the sources give, as needs (RM3). */
+  needs: Need[]
+  /** Why no card of a class and tier can hold the needs, kept by class, tier and whether the locks count. */
+  holds: Map<string, string | undefined>
+}
+
+/** What the caller asks for: the inputs, the spice, the seed, the locked parts with their values and a remix. */
 export interface RollRequest {
   seed: string
   spice: number
@@ -482,6 +524,8 @@ export interface RollRequest {
   locks?: Partial<LockValues>
   /** The switches that are on (names of rules.json switches, A13); left out: every switch is off. */
   switches?: readonly string[]
+  /** Two or three researched units or patterns to blend (section 20). */
+  remix?: readonly RemixSource[]
   /** When the card was made (the card's created_at; not part of the reproduction key). The module has no clock. */
   created_at?: string
 }
@@ -537,6 +581,8 @@ export interface Draft {
   /** The cost band, known once the balance is worked out (step 17); cost: links stay open until then. */
   costBand?: string
   needs: Need[]
+  /** What the sources of a remix give this draft (section 20). */
+  deal?: Deal
   /** The steps (rules.json roll_order ids) that have run on this draft. */
   done: string[]
   trace: TraceEntry[]

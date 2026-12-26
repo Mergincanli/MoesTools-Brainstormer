@@ -342,6 +342,7 @@
         "seats",
         "implied_pattern_as_extra",
         "second_form",
+        "remix",
         "adaptive",
         "same_mechanic_check",
         "key_traits_only_when_implied",
@@ -549,6 +550,38 @@
                   }
                 }
               }
+            }
+          }
+        },
+        "remix": {
+          "description": "Section 20, blending researched units and patterns: how many sources (RM1), how many times as likely their other parts are (RM4), and the attempts each division of the sources gets (RM5).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sources", "favoured_times", "attempts_per_deal"],
+          "properties": {
+            "sources": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["min", "max"],
+              "properties": {
+                "min": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 3
+                }
+              }
+            },
+            "favoured_times": {
+              "type": "number",
+              "minimum": 1
+            },
+            "attempts_per_deal": {
+              "type": "integer",
+              "minimum": 1
             }
           }
         },

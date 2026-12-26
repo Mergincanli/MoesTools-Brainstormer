@@ -9,6 +9,7 @@
 // S5 a pattern's flavour_lean counts as favoured (rules.json defaults.flavour_lean says how).
 // S8 a term or a pattern with a number of its own in rules.json odds comes that much more or less often. The number never
 //    is 0, so it never takes a part away.
+// RM4 a part that a source of the card's remix has is that many times as likely on top (remix.ts).
 // G9 a term with no rarity counts as rules.json defaults.default_rarity.
 // The spice gate (G5): a rarity is at the gate from its min_spice on; below it the part is above the gate.
 import { rank, term, termsOf, type Index } from './data.ts'
@@ -106,10 +107,13 @@ export function ownOdds(ix: Index, list: string, id: string, parts?: DraftParts)
   return tables.reduce((n, t) => (t ? n * (t[id] ?? usual) : n), 1)
 }
 
+/** RM4: how much more likely a part is because a source of the remix has it (1 without a remix). */
+export const leanTimes = (ix: Index, list: string, id: string): number => (ix.lean?.lists.get(list)?.has(id) ? ix.lean.times : 1)
+
 /**
  * The odds of a part with a rarity and an optional class_rarity. `favoured` adds the weight (S1); `stepped` adds the
  * one step more common (S2). A word-list part the flavour favours gets both; a pattern's lean follows S5. `own` is the
- * part's own number (S8).
+ * part's own number (S8), and a remix's favour (RM4).
  */
 export function oddsOf(
   ix: Index,
@@ -145,7 +149,7 @@ export function termOdds(ix: Index, list: string, id: string, ctx: OddsContext):
   if (!t) throw new Error(`'${id}' is not a term of ${list}`)
   const favoured = favours(ix, ctx.flavour, list, id)
   const held = avoids(ix, ctx.flavour, list, id) && avoidedHeld(ix, ctx.flavour, ctx.spice)
-  return oddsOf(ix, t, ctx, { favoured, stepped: favoured, held, own: ownOdds(ix, list, id, ctx.parts) })
+  return oddsOf(ix, t, ctx, { favoured, stepped: favoured, held, own: ownOdds(ix, list, id, ctx.parts) * leanTimes(ix, list, id) })
 }
 
 /** S1, S3, S5 and S8 for a pattern's block (its class_rarity is the variant's when the variant has one). */
@@ -160,7 +164,7 @@ export function patternOdds(
     favoured: lean && how !== 'step-only',
     stepped: lean && how !== 'weight-only',
     held: false,
-    own: ownOdds(ix, 'patterns', block.pattern, ctx.parts),
+    own: ownOdds(ix, 'patterns', block.pattern, ctx.parts) * leanTimes(ix, 'patterns', block.pattern),
   })
 }
 

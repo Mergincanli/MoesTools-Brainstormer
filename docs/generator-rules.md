@@ -12,7 +12,7 @@
 - **Two conflicts about keys** (K1 and K2, section 15). The validator counts a key-bound move (dash, leap, teleport...) and its own ability as two keys, though they are one button; that eats the whole T1 budget. And the tiers word list says a signature that is the unit's primary weapon, fired with primary fire, is not a key, while the validator and the plan's example card count it as one.
 - **The data has small problems** (section 14). None blocks the generator. One kind matters for cards: 106 text lines in the patterns name a real game, unit or wiki, so they never go onto a card (T-b).
 - **Only one kind of input has no valid card:** role transport on infantry or a drone (6 class-and-tier pairs).
-- **Not in step 3b:** remix and the app (P2.3, plan change of 12 November).
+- **Not in step 3b:** remix and the app (P2.3, plan change of 12 November). Remix came with step 5: section 20.
 - **Eleven questions** were put to Mustafa; he answered A to each (section 15).
 
 **How to read a rule.** Each rule has a code, then **From:** where it comes from, then **In:** where it lives or would live. Codes for sources: **B3** brief section 3; **P2.3** plan section 2.3; **1B...7B** your decisions of 18 October; **WL** a word list (`list.field`); **PG** a pattern's `generator` block; **FR** the field rules in `docs/fields.md`; **V** the card checks in `scripts/validate.mjs`; **CS** the card schema; **NEW** proposed here. Places: **R** = `data/generator/rules.json`, **N** = `names.json`, **X** = `texts.json` (all new), **code** = the generator's code.
@@ -29,9 +29,10 @@
 | seed | any text | the command makes one and stores it | P2.3, CS | code |
 | locks | any of the 20 lockable parts in CS (`class` ... `on_death`, `name`) | none | P2.3, CS | code |
 | switches | the switches of A13, on or off: `leader` | off | Mustafa, 24 December 2026 | R, CS |
+| remix | two or three researched units or patterns, each with what it gives or not (section 20) | no remix | B3, P2.3 | R, CS |
 
 - **I1** A class, part or lock you choose is always used; rarity and spice never apply to it. From: WL rarity and classes descriptions. In: code.
-- **I2** The card records its inputs, switches and seed; the same inputs, spice, locks, switches, seed, generator version and data version always rebuild the same card. From: P2.3, CS. In: code.
+- **I2** The card records its inputs, switches, remix and seed; the same inputs, spice, locks, switches, remix, seed, generator version and data version always rebuild the same card. From: P2.3, CS. In: code.
 
 ## 2. The roll order
 
@@ -67,7 +68,7 @@ General rules for every step:
 - **G5** A part that your inputs or locks need is set, not rolled: hard rules (G1) apply, rarity does not. That covers a part you chose, a part that a pattern you chose implies or requires, and the tool that a role you chose needs (G13). When several parts would meet the need, the generator picks among them by the spice odds, and uses a part above the spice gate only when nothing at the gate fits. So spice never makes a combination you asked for unavailable (question SP). What the generator rolls on its own never goes above the gate: a pattern whose implied or required parts are above it is not offered, and a role is rolled only if the card can hold it at its spice (G14). From: I1 by analogy, P2.3 (spice 1 offers only common parts); NEW. In: R.
 - **G6** A flavour's avoided parts stay out below spice 3 even when a pattern implies them; such a pattern is then not offered. From: WL faction-flavours.avoided_until_spice; extension NEW. In: R.
 - **G7** A rolled card that breaks any rule of this sheet is rolled again, on the next attempt's dice (stream = seed + step + attempt). Locked parts never change. After 200 attempts the generator reports the inputs as unavailable for that seed. A lock never moves another part's dice, but it can change which attempt passes the rules, so a part that the locked value rules out can come out differently. From: P2.3 ("a card that breaks a rule is rerolled"); 200 NEW. In: R.
-- **G8** Every card records the data version it was rolled on. It covers all the data the generator reads: the word lists, the patterns, the generator files, the workshop's files, the pattern registry and the real names it checks against (Mustafa, 22 December 2026, answer DV A). A card rolled before a data change is not rebuilt by its seed afterwards. From: plan change of 12 November (2.2), CS. In: code.
+- **G8** Every card records the data version it was rolled on. It covers all the data the generator reads: the word lists, the patterns, the generator files, the workshop's files, the pattern registry, the real names it checks against (Mustafa, 22 December 2026, answer DV A) and the parts of the researched units that a remix reads (section 20). A card rolled before a data change is not rebuilt by its seed afterwards. From: plan change of 12 November (2.2), CS. In: code.
 - **G9** A term with no `rarity` counts as common: roles, sizes, speeds, armour classes, damage types, deliveries, ranges, targets, weapon traits, sight, nature, availability (except AV), resources, cooldowns, hooks. From: NEW. In: R.
 - **G10** Handling is always the mobility's `default_handling` (the handling list's rarities are not used in step 3b). From: FR mobility.handling; NEW for cards. In: R.
 - **G11** Range is the family's `default_range`; a range that a pattern implies or requires replaces it. From: WL default_range, PG implies and requires. In: WL, PG.
@@ -330,7 +331,7 @@ Templates are NEW and live in X; word banks in N. Every line taken from a patter
 |---|---|---|
 | `kind` | `rules`, `names` or `texts` | which file |
 | `version`, `status` | text; `draft` or `approved` | goes into the data version |
-| rules: `defaults` | object | default rarity (G9), favoured step (S2), flavour lean (S5), handling (G10), nature (section 7), on-death groups (C3), kinds a unit cannot use (A12), passenger kinds and caps, unarmed and secondary chances, input odds, spice default |
+| rules: `defaults` | object | default rarity (G9), favoured step (S2), flavour lean (S5), handling (G10), nature (section 7), on-death groups (C3), kinds a unit cannot use (A12), passenger kinds and caps, unarmed and secondary chances, input odds, spice default, remix (section 20) |
 | rules: `roll_order` | list of step ids | section 2 |
 | rules: `counts` | step id → list of weights | G14, A6, C1, body count, sensor traits, on death, availability |
 | rules: `cooldowns` | kind → band → weight | A4 |
@@ -583,6 +584,30 @@ What is fitted on a rolled card, so that a unit is more than a gun on a body. Ap
 - **W11** A name says nothing wrong about its unit. Words that do are drawn again from the approved name lists (`names` in `data/workshop/words.json`).
 - **W12** The texts of the workshop are our own ideas. They name no real thing (T-b) and need no source.
 
+## 20. Remix
+
+You pick two or three things from the research, and the generator blends them into one new unit: the body of one, the main weapon of another, an ability of the third. The plan asks for it (P2.3) and so does the brief (B3). NEW, built on 25 December 2026 as a part of step 5. The three numbers are in `defaults.remix` of `rules.json`.
+
+- **RM1 The sources.** A remix has two or three sources. Each is a researched unit (`unit:`) or a pattern (`pattern:`), and none stands in it twice. In: R (`sources`).
+- **RM2 What a source can give.** A unit can give three things: its body (its class, what it moves on and its body plan), its main weapon (the weapon family), and one of its abilities. A pattern gives one thing: itself, as an ability. Only one source gives the body and only one the main weapon; every source may give an ability. What no card can have is never given, such as a ship's class or a pattern that is not rolled. In: code.
+- **RM3 What a source gives is set.** It counts as a part that you chose (G5): every hard rule holds, but rarity and the spice gate do not. The class, tier and all other steps then offer only what goes with it. An ability that a source gives is the signature when it can be one, otherwise an extra ability. When an ability makes the main weapon adaptive (A10), another weapon of the card has the family that a source gives. In: code.
+- **RM4 The rest is favoured.** Everything else that the sources have is 5 times as likely: their classes, tiers, roles, sizes, speeds, armour, sensors, crews, other weapons and other abilities. That changes the odds only. The spice gate and all other rules stay. In: R (`favoured_times`).
+- **RM5 Who gives what.** You can say it for each source. If you do not, the seed's dice do. Every source gives at least one thing. Divisions in which the body, the main weapon and an ability all come from the sources go first. Each division gets 20 attempts (G7), and one that no card can hold is passed over. If none works, the generator says which source could not give what, and why. In: R (`attempts_per_deal`).
+- **RM6 With the other choices, and on the card.** A remix works together with every input, lock and switch. What you choose or lock wins: a division that goes against it is passed over. The card keeps its sources in `remix_of` and what each of them gave in `remix_parts`. Its name and its texts never name a source (T-a, T-b). In: CS, code.
+
+**Measured** on 1,192 remixes of random sources, at every spice:
+
+| Sources | Give a card | Body, main weapon and ability all from the sources |
+|---|---|---|
+| two units | 100% | 94% |
+| three units | 100% | 98% |
+| a unit and a pattern | 100% | 74% |
+| two units and a pattern | 99.5% | 96% |
+| a unit and two patterns | 96.5% | 76% |
+| two patterns | 96% | none: patterns give abilities only |
+
+Most cards come on the first attempt. What does not blend is mostly two abilities that never go together (A7, A11), or that need different classes. The more you fix, the less fits. With one input chosen as well, 96% give a card. When you say what a source gives, 94% do, and with both 80%. The separate checker read 5,593 remixed cards and found no rule broken.
+
 ## What comes next
 
 1. The rules as data (P1), the key count (P2) and the card schema line (P4).
@@ -594,3 +619,4 @@ What is fitted on a rolled card, so that a unit is more than a gun on a body. Ap
 7. Done on 25 December 2026, after batch R4 and the rule-fix round (the plan's step 4): double patterns are merged, all patterns are rated side by side, and the counts and the points table here are up to date ([research/consolidation/README.md](../research/consolidation/README.md)). Mustafa approved it the same day. No rule changed. Of the four questions of rule at the end of the review record, he answered three with yes, build it; the fourth stays as it is.
 8. Built on 25 December 2026: those three rules, in A5 (only the driver has the keys that move the unit), A9 ("Ground and air" has one form that flies) and N5 (never on both lists). Mustafa approved the exact words the same day. Generator version 0.4.0: the same request can give another card than before.
 9. Built on 25 December 2026, the first part of the plan's step 5: the odds table (S8) and the cost points (B3), both tuned on the 140 real units, with a page that measures them ([odds and costs](research/odds-and-costs.md)). Generator version 0.5.0.
+10. Built on 25 December 2026, the second part of the plan's step 5: remix (section 20). A roll without a remix gives the same card as before.

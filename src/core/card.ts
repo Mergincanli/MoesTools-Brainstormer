@@ -2,7 +2,7 @@
 //
 // In the data's order: the matchups (matchups.ts), the balance hints (balance.ts) and the text (text.ts). A block flag
 // never reaches a card: the attempt is rolled again (G7); the warn flags are written on it. The card's id is a hash of
-// the reproduction key (seed, inputs, locks, spice, the switches that are on, data version, generator version), so the
+// the reproduction key (seed, inputs, locks, spice, the switches that are on, the remix, data version, generator version), so the
 // same roll always has the same id. The module has no clock: created_at is the caller's, when it passes one.
 import { balanceOf, warnFlags } from './balance.ts'
 import { term, type Index } from './data.ts'
@@ -12,9 +12,10 @@ import { abilitiesOf, budgetProblem } from './keys.ts'
 import { matchLink, parseLink } from './links.ts'
 import { matchupsOf } from './matchups.ts'
 import { blockFor } from './patterns.ts'
+import { GIVES } from './remix.ts'
 import { inspirationOf, textOf, type CardText } from './text.ts'
 import type { Build } from './workshop.ts'
-import type { AbilityDraft, ConditionalDraft, Draft, DraftParts, Inputs, LockValues, ModeDraft, RollRequest, TraceEntry, WeaponDraft } from './types.ts'
+import type { AbilityDraft, ConditionalDraft, Deal, Draft, DraftParts, Give, Inputs, LockValues, ModeDraft, RollRequest, TraceEntry, WeaponDraft } from './types.ts'
 
 /** The generator's version (generator.version on every card): one constant, raised when the code changes a card. */
 export const GENERATOR_VERSION = '0.5.0'
@@ -24,6 +25,13 @@ export const CARD_SCHEMA_VERSION = '1.0.0'
 export interface Relation {
   ref: string
   why: string
+}
+
+/** What one source of a remix gave the card (RM6); chosen: the caller said what it must give. */
+export interface RemixPart {
+  from: string
+  gives: Give[]
+  chosen?: boolean
 }
 
 export interface Card {
@@ -39,7 +47,7 @@ export interface Card {
   parts: Record<string, unknown>
   matchups: { strengths: Array<Relation & { paired_with: number }>; weaknesses: Relation[]; countered_by: Relation[]; counters: Relation[]; counterplay: string[] }
   text: CardText
-  inspiration: { patterns: string[]; source_units: string[] }
+  inspiration: { patterns: string[]; source_units: string[]; remix_of?: string[]; remix_parts?: RemixPart[] }
   balance: { cost_band: string; power: number; complexity: number; keys: number; flags: string[] }
   created_at?: string
   /** The parts the workshop fitted on it (withBuild in workshop.ts). */
@@ -56,7 +64,8 @@ export function canonical(x: unknown): unknown {
 /** The card's id: a hash of its reproduction key (the card schema's id field). */
 export function cardId(request: RollRequest, inputs: Inputs, dataVersion: string): string {
   const switches = switchesOf(request)
-  const key = JSON.stringify(canonical({ seed: request.seed, inputs, locks: request.locks ?? {}, spice: request.spice, switches: switches.length ? switches : undefined, data: dataVersion, generator: GENERATOR_VERSION }))
+  const remix = request.remix?.map(s => ({ from: s.from, gives: s.gives && GIVES.filter(g => s.gives?.includes(g)) }))
+  const key = JSON.stringify(canonical({ seed: request.seed, inputs, locks: request.locks ?? {}, spice: request.spice, switches: switches.length ? switches : undefined, remix, data: dataVersion, generator: GENERATOR_VERSION }))
   return `card-${cyrb128(key).map(n => n.toString(16).padStart(8, '0')).join('')}`
 }
 
@@ -117,6 +126,13 @@ function costProblem(ix: Index, d: Draft, band: string): string | undefined {
   return undefined
 }
 
+/** RM6: the sources of the card's remix, and what each of them gave. */
+function remixOf(request: RollRequest, deal: Deal | undefined): Pick<Card['inspiration'], 'remix_of' | 'remix_parts'> {
+  if (!deal) return {}
+  const chosen = (from: string): boolean => request.remix?.find(s => s.from === from)?.gives !== undefined
+  return { remix_of: deal.parts.map(p => p.from), remix_parts: deal.parts.map(p => ({ from: p.from, gives: [...p.gives], ...(chosen(p.from) ? { chosen: true } : {}) })) }
+}
+
 /** Step 17 and the finished card; or why the attempt fails (with the block flag it would have carried). */
 export function finishCard(ix: Index, d: Draft, request: RollRequest): { card: Card; trace: TraceEntry[] } | { flag?: string; problem: string } {
   const p = d.parts
@@ -151,7 +167,7 @@ export function finishCard(ix: Index, d: Draft, request: RollRequest): { card: C
       counterplay: t.counterplay,
     },
     text: t.text,
-    inspiration: inspirationOf(ix, d),
+    inspiration: { ...inspirationOf(ix, d), ...remixOf(request, d.deal) },
     balance: { cost_band: b.cost_band, power: b.power, complexity: b.complexity, keys: b.keys, flags },
     ...(request.created_at !== undefined ? { created_at: request.created_at } : {}),
   }
