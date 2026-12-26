@@ -2,7 +2,7 @@
   "name": "unit-forge",
   "version": "0.1.0",
   "private": true,
-  "description": "Research database and (later) generator of original unit concepts for Shamble Frontlines.",
+  "description": "Research database, generator and app for original unit concepts for Shamble Frontlines.",
   "type": "module",
   "engines": {
     "node": ">=22.18"
@@ -23,10 +23,12 @@
     "sync-patterns": "node scripts/sync-patterns.mjs",
     "sync-patterns:check": "node scripts/sync-patterns.mjs --check",
     "check:generator": "node scripts/check-generator-data.mjs",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p src/app/tsconfig.json",
     "manifest": "node scripts/build-manifest.mjs",
     "manifest:check": "node scripts/build-manifest.mjs --check",
     "roll": "node scripts/roll.mjs",
+    "app": "vite",
+    "build": "vite build",
     "cross-check": "node scripts/cross-check.mjs",
     "cards": "node scripts/build-cards.mjs",
     "cards:check": "node scripts/build-cards.mjs --check",
@@ -39,10 +41,19 @@
     "check:merge": "npm run sync-patterns:check && npm run check"
   },
   "dependencies": {
+    "@fontsource/barlow-condensed": "^6.0.0",
+    "@fontsource/barlow-semi-condensed": "^6.0.0",
+    "@fontsource/chakra-petch": "^6.0.0",
+    "@fontsource/dela-gothic-one": "^6.0.0",
+    "@fontsource/russo-one": "^6.0.0",
     "ajv": "^8.20.0",
-    "ajv-formats": "^3.0.1"
+    "ajv-formats": "^3.0.1",
+    "preact": "^11.3.0",
+    "three": "^0.188.0"
   },
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "@types/three": "^0.188.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.6"
   }
 }
