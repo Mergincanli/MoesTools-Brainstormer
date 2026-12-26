@@ -28,7 +28,7 @@ Written on 10 November 2026, when the project moved from the session that ran it
   | 4 | Pattern consolidation: merge duplicates, coverage report, top-30 list | done on 25 December 2026, approved by Mustafa, pull request #18 ([research/consolidation/README.md](../research/consolidation/README.md)) |
   | 3b | A first generator on R1's and R3's data, before R4 (plan change of 12 November 2026) | done on 22 December 2026 (pull request #10) |
   | 5 | Generator (TypeScript, seeded rolls): the first one, extended to all the data | done on 26 December 2026, approved by Mustafa, pull request #20 |
-  | 6 | App (GitHub Pages) | not started |
+  | 6 | App (GitHub Pages) | started on 26 December 2026: Mustafa asked for a clickable sketch first, and for the finished app as a page on GitHub. The base is in `src/app/` (section 8) |
 
 - **Plan change of 24 October 2026** (Mustafa):
   - R3 now, then a new R4: StarCraft II (Legacy of the Void only), Halo Wars, Halo Wars 2, Planetary Annihilation: TITANS, MechWarrior/BattleTech. On 11 November 2026 he changed the StarCraft II scope: multiplayer only, and every unit of the three races except the workers, about 50 (section 4).
@@ -258,6 +258,24 @@ The procedure is [docs/research-runbook.md](research-runbook.md): its sections 1
 3. Check out the branch of the current work (section 3, "What is left"), or `main` when that work is merged.
 4. Read this file, CLAUDE.md and the runbook.
 5. Go on with section 3, "What is left".
+
+## 8. The app (step 6)
+
+- **What Mustafa asked, 26 December 2026:** "Yes, a clickable sketch first", then "Once done and build, put it on github as a page". The sketch is a private page with three screens (Forge, Library, Board) in two looks (a corkboard and a motor pool). Which look the app gets is his choice.
+- **How the code is split.** Everything that decides something is plain TypeScript without a screen, so the tests run it in Node. The screens only show it.
+
+  | File | What |
+  |---|---|
+  | `scripts/lib/app-data.mjs` | makes the app's two data files from `data/`, when the app is built or served (`vite.config.ts`) |
+  | `src/app/data.ts` | the data with its lookups: names, choices, what a remix can take |
+  | `src/app/bench.ts` | the workbench of the Forge: rolling, keeping, swapping and picking parts, the remix |
+  | `src/app/board.ts` | the board, in the shape of `schemas/board.schema.json`: columns, notes, tags, stars, copies, edits by hand, saving, export and import, and the migrations for older boards |
+  | `src/app/library.ts` | search and filters |
+  | `src/app/card-view.ts` | a unit in words for the screen, and as Markdown |
+  | `src/app/drawing/` | the drawings from above and the test range |
+
+- **Real names** are only in the library and in the layer that shows on hover. The Markdown never has them. The exported board keeps the ids of the source units, as the card schema asks, so that the layer works again after an import.
+- **GitHub Pages** has to be switched on once by Mustafa (repository settings, Pages, source "GitHub Actions"): no session can do that.
 
 ## Appendix: the night-shift routine
 
