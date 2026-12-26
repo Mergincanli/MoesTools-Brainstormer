@@ -22,7 +22,7 @@ Which of the 93 ability patterns fit best when one player is the unit, in a top-
 | 10 | [Hold a beam that builds up](../../data/patterns/channel-ramping-damage.json) | Weapon behaviour | **21** | 4 of 5 | medium | low | low | 5 |
 | 11 | [A shield that absorbs damage](../../data/patterns/raise-shield.json) | Defence | **21** | 4 of 5 | medium | low | low | 5 |
 | 12 | [Leap](../../data/patterns/leap.json) | Mobility | **20** | 5 of 5 | low | medium | medium | 9 |
-| 13 | [Deploy a turret](../../data/patterns/deploy-turret.json) | Summon | **20** | 4 of 5 | medium | medium | low | 16 |
+| 13 | [Deploy a turret](../../data/patterns/deploy-turret.json) | Summon | **20** | 4 of 5 | medium | medium | low | 17 |
 | 14 | [Set up the big hit](../../data/patterns/freeze-and-shatter.json) | Control | **20** | 4 of 5 | high | medium | medium | 11 |
 | 15 | [Drain health](../../data/patterns/drain-health.json) | Conversion | **20** | 4 of 5 | low | low | low | 7 |
 | 16 | [Slam the ground](../../data/patterns/ground-slam.json) | Weapon behaviour | **20** | 4 of 5 | low | low | low | 7 |

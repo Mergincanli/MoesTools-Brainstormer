@@ -1,0 +1,820 @@
+{
+ "$schema": "../../schemas/source-unit.schema.json",
+ "schema_version": "1.0.0",
+ "vocab_version": "1.3.0",
+ "game": "cnc4",
+ "units": [
+  {
+   "id": "cnc4.gdi.spartan",
+   "game": "cnc4",
+   "faction": "gdi",
+   "name": "Spartan Tank",
+   "flavour_affinity": [
+    "soviet"
+   ],
+   "class": "vehicle",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "anti-armour",
+    "secondary": [
+     "assault"
+    ]
+   },
+   "tier": {
+    "band": "t1",
+    "gate": "Tier 1",
+    "basis": "A Tier 1 unit of the GDI Defense class (GameReplays, wiki infobox), so no tech upgrade comes before it. The wiki also asks for a player rank, which is an account level and no tech step."
+   },
+   "cost_band": {
+    "band": "medium",
+    "raw": 6,
+    "basis": "Costs the same command points as the two main battle tanks that anchor this game's price bands (GameReplays, wiki infobox), so medium. The points stay tied up while the turret it leaves still stands (GameReplays guide)."
+   },
+   "mobility": {
+    "base": "tracks",
+    "handling": "pivot",
+    "traits": [],
+    "speed": "medium",
+    "notes": "Rides on two broad tracks. The wiki says it is on the slow side, a GameReplays guide has it cover ground a little faster than the Centurion, its Nod opposite number, and another gives the Support class the quickest of the battle tanks. No page gives a figure or sets it against the Hunter, the standard tank, so the band is judged from neighbours (see uncertain). It can shoot while it drives, which the Centurion cannot. The bought Speed Boost quickens Tier 1 units like this one; the band is for the stock tank. The turret it leaves behind cannot move at all (modes/0)."
+   },
+   "body": {
+    "plan": "hull-turret",
+    "size": "large",
+    "notes": "Basically a big gun carried between two tracks, with very little hull around it (manual, wiki and its pictures). Large, as tanks of every weight are; no page gives or compares its footprint."
+   },
+   "armour": {
+    "class": "heavy",
+    "models": [
+     "directional"
+    ],
+    "notes": "Step 1 of the armour-class steps decided: GameReplays gives it the Medium armour word, and the registry's armour map with its named step up for this game's four battle tanks makes it heavy. It is a large Tier 1 tank, so nothing makes it super-heavy. Directional is a rule of this game for every unit: hits from the side hurt more and hits from behind most (manual, page 12); in a GameReplays guide's test shots a side hit did about a quarter more than a frontal one, and a rear hit about half as much again. The sources disagree on the tank's health: the wiki gives it about a quarter less than GameReplays does. Both give the turret the same, under half of either figure for the tank. By GameReplays the tank has about two thirds of the Hunter's health and matches the Centurion's."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "No page read gives its sight, so medium is the default. The bought Range Boost lengthens it, as it does for every Tier 1 unit. It has no sensor trait."
+   },
+   "armament": [
+    {
+     "name": "Cannon",
+     "slot": "primary",
+     "family": "cannon",
+     "damage": "armour-piercing",
+     "mount": "slow-turret",
+     "delivery": "projectile",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "summary": "Its one gun, a heavy tank cannon that cannot fire at aircraft. The manual's counter table rates cannons good against Medium ground units, middling against light and Heavy ones and poor against reinforced structures and Crawlers. The tank can fire on the move, but shots may miss while it or its target is moving, unless the Accuracy Boost has been bought. The turret left after the tank dies goes on firing it, with a somewhat shorter reach (GameReplays guide)."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "No player seats in the source, so solo is our proposal. Its radio calls speak of a crew in the plural."
+   },
+   "abilities": [
+    {
+     "name": "Drop Cannon",
+     "kind": "triggered",
+     "source": "innate",
+     "cooldown": "per-life",
+     "summary": "No button. When the tank's health runs out, its gun stays where it fell as a fixed turret with a full health bar of its own, which can be repaired and keeps on shooting (modes/0). It happens once for each tank bought.",
+     "patterns": [
+      "fortify-on-death"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "turret",
+     "name": "Turret (after destruction)",
+     "via": "fortify-on-death",
+     "target": "structure",
+     "summary": "What is left of the tank is a gun post that never drives again. It starts fresh, with a smaller health bar than the tank had, can be repaired, and wears the Heavy armour of the early gun turrets: cannon shells now do it far less harm and lasers more, and a hit from behind still counts for more. It keeps the same cannon with a somewhat shorter reach. The enemy scores for killing the tank but not for destroying the turret, and its command points come back only once the turret falls or its owner scraps it (GameReplays guides; see uncertain at abilities/0)."
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "bail-out"
+    ],
+    "basis": "proposal",
+    "notes": "The first time its health runs out it leaves the turret behind (abilities/0, modes/0). This field covers the end of that turret, for which no page shows anything special, so the default for a crewed machine applies."
+   },
+   "strengths": [
+    {
+     "ref": "pattern:fortify-on-death",
+     "why": "It has to be destroyed twice: the first kill only turns it into a fresh, repairable gun post that goes on shooting and soaking up enemy fire (manual, wiki, GameReplays guide)."
+    },
+    {
+     "ref": "damage:armour-piercing",
+     "why": "Its shells are rated good against Medium ground vehicles, the armour word that the game's early battle tanks carry, its own included (manual table, GameReplays)."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "The manual holds up its armour as ideal for taking enemy fire in front of others while it shoots from there."
+    },
+    {
+     "ref": "weapon:cannon",
+     "why": "Unlike the Nod Centurion it fires while driving and can back away under fire, so it can reach a teammate who needs help and get out again (GameReplays guide)."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "weapon:cannon",
+     "why": "Its only gun cannot touch aircraft, and its shells may miss when either side is on the move (manual, GameReplays)."
+    },
+    {
+     "ref": "pattern:fortify-on-death",
+     "why": "The turret cannot drive and reaches a little less far than the tank did, so a careful enemy backs out of its reach and destroys it at no risk; meanwhile it holds its owner's command points (GameReplays guide)."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "Its health is below that of both other GDI battle tanks and of the Nod Avenger (wiki, GameReplays), and as a tank its armour is weakest against cannon shells."
+    },
+    {
+     "ref": "mobility:tracks",
+     "why": "The wiki calls it rather slow, and a GameReplays guide rates the battle tanks of the Support class as quicker and more nimble."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "weapon:cannon",
+     "why": "While it is still a tank, cannon shells hurt it most, so other battle tanks are its natural enemy (wiki, GameReplays)."
+    },
+    {
+     "ref": "damage:energy",
+     "why": "Once it is a turret, lasers hurt it more and shells much less, so lasers are what finishes the second stage (wiki, GameReplays guides)."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "Its gun cannot be aimed at anything in the air, so fliers can destroy the tank and then the turret without reply (manual table, GameReplays)."
+    },
+    {
+     "ref": "pattern:retaliate-on-hit",
+     "why": "A tank with a reflecting shield throws some of its shells back; a GameReplays guide found the Centurion bound to destroy tank and turret in an even duel with both standing still."
+    },
+    {
+     "ref": "unit:cnc4.nod.centurion",
+     "why": "The same reason: the guide names the Centurion, which also reaches a little further than the Spartan. A well-handled group of Spartans can turn the fight by closing in, so that their shots cross round the shields, or by sending the outer tanks behind the line."
+    },
+    {
+     "ref": "range:>=long",
+     "why": "The turret cannot follow anyone, so weapons that far outreach it can shell it from safety."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "armour-class:medium",
+     "why": "Its shells are rated good against what the game calls Medium ground vehicles, and only middling against Heavy ones (manual table, wiki)."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "role:support",
+     "why": "The turret can be repaired, so a repair unit kept beside it makes the second life last far longer."
+    },
+    {
+     "ref": "role:anti-air",
+     "why": "Neither the tank nor the turret can reach aircraft, so an anti-air escort covers the gap."
+    }
+   ],
+   "memorable": "Destroy the tank and its gun stays behind as a fresh turret, so you have to kill it twice.",
+   "as_player": "You drive a plain early battle tank that fires on the move and makes a good shield for friends. When the hull is lost you fight on as a fixed, repairable gun, so try to fall where a turret is worth having, and leave aircraft to your teammates.",
+   "sources": [
+    {
+     "url": "https://store.steampowered.com/manual/47700",
+     "title": "Command & Conquer 4: Tiberian Twilight manual (PDF), Steam",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "Launch manual (2010)",
+     "note": "The publisher's manual, hosted by Steam; printed page numbers. Page 16: its paragraph (a gun on treads that soaks fire and becomes a repairable turret). Page 14: the counter table by weapon category and armour type. Page 12: armour is weaker at the side and rear. Pages 26 and 27: the Range, Speed and Accuracy Boost texts. Read with pdftotext and compared by hand, since the copy-check cannot read a PDF.",
+     "supports": [
+      "roles",
+      "body",
+      "armour/notes",
+      "sensors/notes",
+      "armament/0",
+      "abilities/0",
+      "modes/0",
+      "strengths/0",
+      "strengths/1",
+      "strengths/2",
+      "weaknesses/0",
+      "countered_by/2",
+      "counters",
+      "combos",
+      "memorable",
+      "mobility/notes"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Spartan_tank",
+     "title": "Spartan tank, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "version": "Patch 1.03",
+     "note": "Infobox: Tier 1, price, health of both forms, armour word of both forms, the player rank and the turret it becomes. The In-game section describes the cannon, its slow pace, its health next to the other battle tanks and the turret's armour.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility",
+      "body",
+      "armour",
+      "armament/0",
+      "abilities/0",
+      "modes/0",
+      "strengths/0",
+      "weaknesses/2",
+      "weaknesses/3",
+      "countered_by/0",
+      "countered_by/1",
+      "counters",
+      "combos/0"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012822",
+     "title": "Command & Conquer 4 game info: GDI Defense, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "2010, after launch",
+     "note": "Its entry gives the weapon category, the armour word, price, tier, health, the ground-only limit, the turret dropped on death and the three boosts.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "armour",
+      "armament/0/damage",
+      "armament/0/can_target",
+      "abilities/0",
+      "weaknesses/0",
+      "weaknesses/2",
+      "countered_by/0",
+      "countered_by/2"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-23-spartan-centurion-unit-comparison",
+     "title": "Tip of the Week #23: Spartan and Centurion, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "23 November 2010, after patch 1.03",
+     "note": "A tested comparison of the tank and the Centurion: damage from each side on tank and turret, pace and reach, firing on the move, the turret's shorter reach and health, what the enemy scores, when the command points come back and how to beat each other.",
+     "supports": [
+      "cost_band",
+      "mobility/notes",
+      "armour/notes",
+      "armament/0/summary",
+      "abilities/0",
+      "modes/0",
+      "strengths/0",
+      "strengths/3",
+      "weaknesses/1",
+      "countered_by/1",
+      "countered_by/3",
+      "countered_by/4",
+      "countered_by/5"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=command-and-conquer-4-tip-of-the-week-41-main-battle-tanks",
+     "title": "Tip of the Week #41: C&C 4 Main Battle Tanks (MBTs), GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "19 August 2012",
+     "note": "Sets the six battle tanks side by side: price, health, the passive of each, the turret's weakness to lasers, selling the turret, and the Support tanks as the quickest.",
+     "supports": [
+      "mobility/notes",
+      "abilities/0",
+      "modes/0",
+      "countered_by/1",
+      "armour/notes",
+      "weaknesses/2",
+      "weaknesses/3"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "roles/primary",
+     "note": "The manual's paragraph names no role: its support means firepower. Step 4 then gives anti-armour, since the manual's counter table rates cannons good against Medium ground units. The wiki infobox's frontline tank and anti-tank turret are the wiki's own words."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Assault by step 4 of roles.secondary: a medium-reach gun on a medium or heavier ground tank that the manual wants at the front. The turret would also suit area denial, whose requirement it fails (see fit_notes). No siege: nothing says the turret reaches far, and a guide has it reach less than the tank."
+    },
+    {
+     "path": "nature",
+     "note": "No page says outright that it carries a crew. Its radio calls speak in the plural, and no page calls it a robot or remote-controlled, so crewed machine. The wiki's set of its health against that of the crewed battle tanks of its time could be read as meaning this one has no crew."
+    },
+    {
+     "path": "mobility/speed",
+     "note": "No page gives a figure. Judged from neighbours, as the registry note asks: the Mammoth Tank and the Raider, which have figures, fall in the medium band or just under fast. The wiki's rather slow is a word about it among its own kind. GameReplays' Titan guide (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=tip-of-the-week-16-titan, read, not cited) timed the Offense class alone: set against the Mammoth's figure, its Tier 1 units came out on average at close to twice the Zone Trooper's pace, but the Spartan did not run and no page sets it beside them. Medium, the band nearer the middle."
+    },
+    {
+     "path": "body/plan",
+     "note": "Hull with turret, on the wiki's line that it is in effect a turret on tracks. No page says how far the gun turns on the moving tank, and the wiki's render shows the gun between two tall shields with no clear turret ring, so a fixed-gun hull is the other reading. The main turret of a large tank then makes the mount slow-turret."
+    },
+    {
+     "path": "body/size",
+     "note": "Large as a tank. No page gives its footprint, and nothing read sets its size against another tank's."
+    },
+    {
+     "path": "armour/notes",
+     "note": "The tank's health: the wiki infobox gives it less than the GameReplays class page and the two GameReplays tank comparisons do. The class page gives no figure for the turret; the wiki and both comparisons agree on it.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0/delivery",
+     "note": "No page describes the shell's flight. Projectile is the cannon family's default."
+    },
+    {
+     "path": "armament/0/range",
+     "note": "No page gives a figure or compares it with a rifle. Medium is the cannon family's default. The guide that puts the Centurion's reach a little above it, and the turret's below it, does not say by enough to move the band."
+    },
+    {
+     "path": "abilities/0",
+     "note": "Two GameReplays guides have the owner destroy or sell the turret with a key, which they give as C, the hotkey of a third ability in the manual; one of them does it for a free veterancy crate. The manual puts scrapping any unit on another key. The registry note counts scrapping, key included, among the rules every unit shares, so it is no ability of the turret."
+    },
+    {
+     "path": "abilities/0/cooldown",
+     "note": "Per-life, as the registry note sets for a second life that comes once; no page says a turret can drive again."
+    },
+    {
+     "path": "modes/0/target",
+     "note": "Structure, since the registry note reads the turret as taking the Heavy armour of the Tier 1 gun turrets. No page read says whether weapons treat it as a building in other ways."
+    },
+    {
+     "path": "counters",
+     "note": "The game's Medium tag covers the battle tanks that this research codes as heavy as well as lighter vehicles; armour-class:medium is the word-list link nearest the tag, and it misses those tanks. class:vehicle is the other reading, but it would take in Heavy vehicles, against which the shells are only middling."
+    },
+    {
+     "path": "countered_by/5",
+     "note": "Partly reasoned: the guide says to step out of the turret's reach and destroy it, which any unit with more reach than the turret can do. That long-range weapons are the ones that do it best is our conclusion."
+    },
+    {
+     "path": "countered_by",
+     "note": "One more answer was found but not listed: Tip of the Week #8 on GameReplays (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc4-tip-of-the-week-8-the-scorpion-tank, read, not cited) says that Scorpion Tanks grab Spartan Tanks with their claws. A guide that is not cited cannot carry an entry."
+    },
+    {
+     "path": "combos",
+     "note": "Both reasoned: an escort for the gun's blind spot in the air, and a repairer for a turret that the manual and the wiki call repairable. No page names such a partner for it."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent c1",
+   "fit_notes": [
+    {
+     "path": "roles",
+     "used": "anti-armour, assault",
+     "wanted": "area-denial",
+     "note": "The turret left on the ground holds that spot with its gun, which is what area denial describes, but the role needs a lingering zone weapon or an area or summon pattern, and fortify-on-death is neither."
+    },
+    {
+     "path": "modes/0",
+     "used": "no class or body change",
+     "wanted": "a structure class and body plan for a vehicle's fixed gun form",
+     "note": "As a turret it is a fixed defence, which no unit class or body plan describes, so the mode keeps the tank's class and body."
+    },
+    {
+     "path": "on_death/outcomes",
+     "used": "bail-out (proposal)",
+     "wanted": "a second-life outcome: the first deadly blow leaves a fixed gun with its own health that fights until it falls too",
+     "note": "No on-death term covers the change into a turret, so abilities/0 and modes/0 carry it, and this field describes the end of the turret."
+    },
+    {
+     "path": "armour/models",
+     "used": "directional",
+     "wanted": "a second-life armour model: a deadly hit starts another, smaller health bar in a new form",
+     "note": "Tank and turret each have a single health bar, and the first deadly hit starts the second one with a tougher armour word; abilities/0 and modes/0 record it, as on the Generals Battle Bus."
+    }
+   ]
+  },
+  {
+   "id": "cnc4.gdi.refractor",
+   "game": "cnc4",
+   "faction": "gdi",
+   "name": "Refractor",
+   "flavour_affinity": [],
+   "class": "vehicle",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "anti-armour",
+    "secondary": [
+     "assault"
+    ]
+   },
+   "tier": {
+    "band": "t3",
+    "gate": "Tier 3",
+    "basis": "A Tier 3 unit of the GDI Offense class (GameReplays, wiki infobox): the Offense Crawler must first buy its top tech tier."
+   },
+   "cost_band": {
+    "band": "high",
+    "raw": 10,
+    "basis": "Costs about two thirds more command points than a main battle tank (GameReplays, wiki infobox), which puts it over the high threshold and short of very high."
+   },
+   "mobility": {
+    "base": "tracks",
+    "handling": "pivot",
+    "traits": [],
+    "speed": "medium",
+    "notes": "A tracked vehicle on the Mammoth Tank's chassis. The official profile grades its speed Medium-Slow, and the wiki says it both drives and turns very slowly; no page gives a figure, so the band follows its neighbour, the Mammoth (see uncertain). In a timed race of the Offense class it finished a little behind the Mammoth and needed about two thirds more time than the Tier 1 units did on average, the Hunter, the standard tank, among them (GameReplays guide, see uncertain). Slow turning leaves its flanks open before it can face a new threat (wiki)."
+   },
+   "body": {
+    "plan": "hull-turret",
+    "size": "large",
+    "notes": "The Mammoth's hull with its twin guns swapped for one laser cannon behind a tall folding mirror at the front (profile, manual, pictures on the wiki's pages). Large, taking the size of the chassis it is built on; no page says it covers twice a tank's ground."
+   },
+   "armour": {
+    "class": "heavy",
+    "models": [
+     "directional"
+    ],
+    "notes": "Step 1 of the armour-class steps decided: GameReplays gives it the Heavy armour word. It is Tier 3 but large, not huge, and no map or note makes it super-heavy. Directional is a rule of this game for every unit: hits from the side hurt more and hits from behind most (manual, page 12). The one test that measured it, on two other units, had a side hit do about a quarter more than a frontal one and a rear hit about half as much again (see uncertain). GameReplays gives it a third more health than the Hunter, but little more than half the Mammoth's. The front mirror is an ability (abilities/0), not an armour model."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "No page read gives its sight, so medium is the default. It has no sensor trait."
+   },
+   "armament": [
+    {
+     "name": "Skybeam Laser Cannon",
+     "slot": "primary",
+     "family": "laser",
+     "damage": "energy",
+     "mount": "slow-turret",
+     "delivery": "beam",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "low-air",
+      "high-air",
+      "structure"
+     ],
+     "traits": [
+      "pierce"
+     ],
+     "summary": "Its only gun, a heavy laser (the profile calls it an ion beam) that sits behind the mirror: the shield has to come down before it can fire. The manual's counter table rates lasers good against Heavy units and Crawlers, middling against Medium ones, whether they drive or fly, and poor against light units and reinforced structures. The beam also hurts enemies standing on the straight line to its target, and an achievement asks for several to be hit with one shot. A blue Tiberium core, which only Offense units can see, makes it hit harder: numbers only."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "No player seats in the source, so solo is our proposal. Its radio calls speak of a crew."
+   },
+   "abilities": [
+    {
+     "name": "Reflection",
+     "kind": "passive",
+     "source": "innate",
+     "summary": "No button. While the tank holds its fire, the mirror at its front sends many of the shots that strike it back at whoever fired them, leaving the Refractor unhurt by those. A GameReplays guide counts gun, cannon and laser fire among them, the wiki projectiles and lasers, and the official profile names only energy beams, with ordinary shells and bullets simply bouncing off (see uncertain). The return is a matter of chance, high from straight ahead, and a shot can be turned back only once. Firing lowers the mirror, which takes a moment to close again afterwards; ordering a halt closes it at once, and players keep the tank on hold fire to stay covered. The bought Mirror Plating also gives the whole tank a weaker chance to reflect from every side, and a blue Tiberium core raises the chance.",
+     "patterns": [
+      "retaliate-on-hit"
+     ]
+    },
+    {
+     "name": "Refraction",
+     "kind": "active",
+     "source": "upgrade",
+     "summary": "Comes with Mirror Plating, an upgrade bought for the Offense class. Pressed, it lets the mirror break the fire it sends back into several beams for a short while, so one shooter's attack can hurt a group of enemies; the profile has the tank turn back everything thrown at it during that time, then recharge. No page read gives the wait.",
+     "patterns": [
+      "retaliate-on-hit"
+     ]
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "bail-out"
+    ],
+    "basis": "proposal",
+    "notes": "No page shows anything special when it dies, so the default for a crewed machine applies. It leaves no husk for an Engineer to claim, unlike its Nod counterpart the Widow."
+   },
+   "strengths": [
+    {
+     "ref": "pattern:retaliate-on-hit",
+     "why": "While it holds its fire, much of what hits its front flies back at the shooter and does the tank no harm, so enemies who attack head-on wear themselves down (manual, profile, GameReplays guide)."
+    },
+    {
+     "ref": "damage:energy",
+     "why": "Its laser is rated good against Heavy units and Crawlers, and it is built to destroy large targets (manual table, profile)."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "Heavy armour, with a third more health than the Hunter: gunfire does little to it (GameReplays, manual table)."
+    },
+    {
+     "ref": "weapon-trait:pierce",
+     "why": "Its beam also burns whatever stands on the line to the target, so enemies lined up in front of it all pay (wiki)."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "pattern:retaliate-on-hit",
+     "why": "It cannot have the mirror up and the laser firing at once: shooting drops the shield, and until it closes again nothing from the front is turned back (wiki, profile, GameReplays guide)."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "Heavy armour is what lasers are best against, the very weapon the tank was made to answer, so a laser that gets past the mirror bites hard (wiki, GameReplays)."
+    },
+    {
+     "ref": "mobility:tracks",
+     "why": "It crawls and turns slowly on its tracks, so it can be flanked before it brings the mirror round; like the game's other laser units it also has to halt to shoot (wiki)."
+    },
+    {
+     "ref": "damage:energy",
+     "why": "Its own laser is rated poor against light units and reinforced structures, so soldiers and light vehicles lose much less to it than heavy ones (manual table)."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "damage:energy",
+     "why": "A laser that reaches its side or rear, or catches it while the shield is down, strikes the armour type that lasers beat (wiki, GameReplays)."
+    },
+    {
+     "ref": "speed:>=medium",
+     "why": "It is very slow to turn, so units that move quickly slip round the edge of the mirror and shoot its flank before it can face them (wiki)."
+    },
+    {
+     "ref": "unit:cnc4.nod.spider-tank",
+     "why": "The same reason: the wiki names Nod's Spider Tank among those that get round it."
+    },
+    {
+     "ref": "damage:explosive",
+     "why": "Weapons the game files as Blast are not sent back by the mirror (GameReplays guide)."
+    },
+    {
+     "ref": "unit:cnc4.nod.cobra",
+     "why": "Its cannon fire is not turned back, unlike that of the other cannons. No wider link would be true: the mirror answers most cannons, and fliers with lasers, such as the Basilisk, as well (GameReplays guide)."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "damage:energy",
+     "why": "Laser fire into the raised mirror goes home to the shooter; a guide singles out the Basilisk, whose beam jumps between targets, and the profile tells how Refractors turned an Obelisk's beam on the tower."
+    },
+    {
+     "ref": "weapon:cannon",
+     "why": "Cannon shells fired at its front are sent back too, so a guide warns Nod players off attacking the mirror head-on with cannon."
+    },
+    {
+     "ref": "damage:kinetic",
+     "why": "Gunfire is returned in the same way and does little to Heavy armour in any case (GameReplays guide, manual table)."
+    },
+    {
+     "ref": "armour-class:>=heavy",
+     "why": "Once the mirror is down its laser is rated good against the game's Heavy units and against Crawlers (manual table, profile)."
+    },
+    {
+     "ref": "target:structure",
+     "why": "Laser towers and other base defences that are not reinforced, such as bunkers and the Obelisk, are what the profile sends it in to knock out."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "pattern:draw-fire",
+     "why": "A partner that pulls fire onto itself keeps attackers off the sides the mirror does not cover (GameReplays guide)."
+    },
+    {
+     "ref": "unit:cnc4.gdi.mammoth-tank",
+     "why": "The same reason: the guide shows Mammoth Tanks forcing Scorpions to shoot them instead of the Refractors, and the profile has the two fight side by side."
+    },
+    {
+     "ref": "class:vehicle",
+     "why": "The profile gives it the job of bodyguard to the Crawler, shielding that big, slow vehicle from beam weapons."
+    },
+    {
+     "ref": "role:anti-infantry",
+     "why": "Its laser is rated poor against soldiers, so an escort that clears them covers it."
+    }
+   ],
+   "memorable": "A tank behind a great mirror that throws your own shots back at you, until it lowers the mirror to burn you.",
+   "as_player": "You face the enemy, hold your fire and let your mirror punish them. Drop it to burn a heavy target with your laser, then stop shooting to raise it again. You turn slowly, so keep friends on your flanks.",
+   "sources": [
+    {
+     "url": "https://store.steampowered.com/manual/47700",
+     "title": "Command & Conquer 4: Tiberian Twilight manual (PDF), Steam",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "Launch manual (2010)",
+     "note": "The publisher's manual, hosted by Steam; printed page numbers. Page 16: its paragraph (a front shield that reflects, opening on a laser). Pages 26 and 27: the tech tiers and Mirror Plating. Page 14: the counter table. Page 12: armour is weaker at the side and rear. Read with pdftotext and compared by hand, since the copy-check cannot read a PDF.",
+     "supports": [
+      "roles",
+      "tier/basis",
+      "body",
+      "armour/notes",
+      "armament/0",
+      "abilities/0",
+      "abilities/1",
+      "strengths/0",
+      "strengths/1",
+      "weaknesses/3",
+      "counters/3",
+      "combos/3",
+      "memorable",
+      "strengths/2",
+      "counters/2"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Refractor/Profile",
+     "title": "Refractor/Profile, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "version": "Official site text, archived 2010",
+     "note": "The wiki's copy of its page on the game's official site, commandandconquer.com; a banner calls it a transcript and links the archived original, which was not opened. Designation assault tank, role against heavy targets, heavy ion beam, heavy tank, speed Medium-Slow; the Mammoth chassis, the layered shield, the timed coating that splits returned fire, escort of the Crawler and attacks on unreinforced structures.",
+     "supports": [
+      "class",
+      "roles",
+      "body",
+      "armament/0",
+      "abilities/0",
+      "abilities/1",
+      "strengths/0",
+      "strengths/1",
+      "weaknesses/0",
+      "counters/0",
+      "counters/4",
+      "combos/1",
+      "combos/2",
+      "mobility/notes"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Refractor",
+     "title": "Refractor, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "version": "Patch 1.03",
+     "note": "Infobox: Tier 3, price, health, armour word, Offense class and Mirror Plating. The In-game unit section says what the mirror returns, that firing drops it, the armour's weakness to lasers, the slow turning that lets flankers in and the splitting upgrade.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "armour",
+      "abilities/0",
+      "abilities/1",
+      "strengths/3",
+      "weaknesses/0",
+      "weaknesses/1",
+      "weaknesses/2",
+      "countered_by/0",
+      "countered_by/1",
+      "countered_by/2",
+      "mobility",
+      "body"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792",
+     "title": "Command & Conquer 4 game info: GDI Offense, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "2010, after launch",
+     "note": "Its entry gives the weapon category, armour word, price, tier, health, the reflection while not firing, the Mirror Plating upgrade and what a blue core changes. The same tab gives the Mammoth's health.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "armour",
+      "armament/0/damage",
+      "armament/0/summary",
+      "abilities/0",
+      "abilities/1",
+      "strengths/2",
+      "weaknesses/1",
+      "countered_by/0"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=Reflection",
+     "title": "Tip of the Week #25: Reflection, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "14 December 2010, after patch 1.03",
+     "note": "A guide to every reflecting unit: which weapon categories come back, what does not, the Refractor's mirror and its delay after firing, Mirror Plating, hold fire and the Mammoth drawing fire for Refractors.",
+     "supports": [
+      "abilities/0",
+      "abilities/1",
+      "strengths/0",
+      "weaknesses/0",
+      "countered_by/3",
+      "countered_by/4",
+      "counters/0",
+      "counters/1",
+      "counters/2",
+      "combos/0",
+      "combos/1"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "roles/primary",
+     "note": "The profile's designation calls it an assault tank and its role line anti-heavy; neither is one of our labels or aliases. Step 4 gives anti-armour, since the role line and the manual's table both put the laser against heavy targets."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Assault by step 4: heavy armour and a medium-reach gun. The profile has it built first for defence, yet suited to assaults and fighting at the front, so it is not a unit that needs others ahead of it. No anti-air: the profile only says it can also fill that job against the Basilisk."
+    },
+    {
+     "path": "mobility/speed",
+     "note": "No page gives a figure. It uses the chassis of the Mammoth Tank, whose figure on the wiki (https://cnc.fandom.com/wiki/Mammoth_tank_(Tiberian_Twilight), read, not cited) makes it medium. A timed race of the Offense units in GameReplays' Titan guide (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=tip-of-the-week-16-titan, read, not cited) has the Refractor only a little behind the Mammoth and well ahead of the Mastodon. Set against the Mammoth's figure, that time puts it a little above the Zone Trooper's pace, so still medium; a race time is no speed figure, so no ratio is stored. The wiki's very slow and the profile's Medium-Slow are words about it among its own kind."
+    },
+    {
+     "path": "body/plan",
+     "note": "No page says that the laser turns apart from the hull. The profile has it take the place of the Mammoth's turret guns, and the wiki's renders and concept drawing show it on a raised turret-like housing behind the shield panels, so hull with turret and a slow turret as mount. A fixed-gun hull is the other reading, which the wiki's slow turning before it can face a flanker would fit."
+    },
+    {
+     "path": "body/size",
+     "note": "Takes the Mammoth's size as a tank. No page gives either one's footprint; the Mammoth's wiki page only calls the Mastodon much larger than it."
+    },
+    {
+     "path": "armour/notes",
+     "note": "How much more side and rear hits do rests on Tip of the Week #23 on GameReplays (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-23-spartan-centurion-unit-comparison, read, not cited because the five places are taken). It fired the Spartan Tank and the Centurion at each other; no page measures it on the Refractor."
+    },
+    {
+     "path": "armament/0/delivery",
+     "note": "Beam is the laser family's default; the profile also speaks of concentrated beams."
+    },
+    {
+     "path": "armament/0/range",
+     "note": "No page gives or compares its reach. Medium is the laser family's default."
+    },
+    {
+     "path": "armament/0/can_target",
+     "note": "No page lists what it can shoot at. The manual's table gives lasers a middling grade against medium air units, the profile has it fill in against the Basilisk, and its GameReplays entry has no ground-only line, so aircraft are in; the game does not split its fliers, so both air layers are listed."
+    },
+    {
+     "path": "armament/0/traits",
+     "note": "Pierce rests on Tip of the Week #15 on GameReplays (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-15-one-percenters-21-30, read, not cited because the five places are taken), point 27, as the registry note asks, and on the wiki's achievement list (https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight/Achievements, read, not cited), where one Refractor attack is to damage several units or structures. The site's Titan guide (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=tip-of-the-week-16-titan, read, not cited) says of the Titan's laser that this works only against ground units."
+    },
+    {
+     "path": "abilities/0",
+     "note": "What goes back differs: the official profile has energy attacks redirected while kinetic fire bounces off the armour layers, the manual says only that it reflects enemy weapons, the wiki says projectiles and lasers, and the GameReplays guide gun, cannon and laser fire. The counters for cannons and guns rest on the last two.",
+     "sources_disagree": true
+    },
+    {
+     "path": "abilities/1",
+     "note": "Names clash: the manual uses mirror coat for the passive chance that Mirror Plating gives, the profile for the timed splitting effect. No page says whether Refractors already on the field get the upgrade, so upgrade-in-field is not linked. Whether the tank can fire its laser while Refraction runs is not said."
+    },
+    {
+     "path": "abilities/1/cooldown",
+     "note": "The profile says the batteries must recharge, but no page gives a figure, so no band."
+    },
+    {
+     "path": "countered_by/3",
+     "note": "One guide only. It lists gun, cannon and laser fire as returned and names a Blast weapon as one that is not; neither it nor another page says in so many words whether the mirror returns rockets. The wiki's Centurion page (https://cnc.fandom.com/wiki/Centurion, read, not cited) says that the Centurion's reflecting shield does nothing against rockets or Blast weapons."
+    },
+    {
+     "path": "counters/3",
+     "note": "The game's Heavy tag leaves out the battle tanks: it files them as Medium, while this research codes them as heavy by a named step up. So armour-class:>=heavy, the nearest link to the tag, also takes in tanks against which the laser is only middling."
+    },
+    {
+     "path": "counters/4",
+     "note": "The profile sends it against unreinforced structures and names bunkers and Obelisks. The manual's table rates lasers poor only against the Reinforced type, and a GameReplays counter guide (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc4-counter-system-1, read, not cited) files the basic gun turrets and GDI's bunker as Heavy, which lasers beat, but the Obelisk as reinforced. The clash is over the Obelisk.",
+     "sources_disagree": true
+    },
+    {
+     "path": "combos/3",
+     "note": "Reasoned: an escort for the weakness that the manual's table shows against light armour. No page names such a partner for it."
+    },
+    {
+     "path": "weaknesses/2",
+     "note": "The halt to fire rests on the wiki's Scorpion tank page (https://cnc.fandom.com/wiki/Scorpion_tank_(Tiberian_Twilight), read, not cited), which says all laser units share it; no page says it of the Refractor by name."
+    },
+    {
+     "path": "on_death/notes",
+     "note": "That it leaves no husk rests on the wiki's Widow page (https://cnc.fandom.com/wiki/Widow, read, not cited), which says so of the Refractor."
+    },
+    {
+     "path": "countered_by/4",
+     "note": "One guide line: it says the Cobra's fire cannot be reflected, but reports no fight between the two. Listed as an immunity that answers the mirror."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent c1",
+   "fit_notes": [
+    {
+     "path": "abilities/0/patterns",
+     "used": "retaliate-on-hit",
+     "wanted": "a reflect pattern at any range: a held front shield that turns shots back while the unit does not fire",
+     "note": "The pattern's summary answers attackers close by and says those outside the radius take nothing back, while the mirror answers from any distance, only from the front and only while the gun is silent."
+    }
+   ]
+  }
+ ]
+}

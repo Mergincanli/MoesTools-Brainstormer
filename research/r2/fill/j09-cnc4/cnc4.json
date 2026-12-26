@@ -1,0 +1,677 @@
+{
+ "$schema": "../../schemas/source-unit.schema.json",
+ "schema_version": "1.0.0",
+ "vocab_version": "1.3.0",
+ "game": "cnc4",
+ "units": [
+  {
+   "id": "cnc4.nod.black-hand",
+   "game": "cnc4",
+   "faction": "nod",
+   "name": "Black Hand",
+   "flavour_affinity": [
+    "soviet"
+   ],
+   "class": "infantry",
+   "nature": "organic",
+   "availability": "open",
+   "roles": {
+    "primary": "assault",
+    "secondary": [
+     "area-denial"
+    ]
+   },
+   "tier": {
+    "band": "t2",
+    "gate": "Tier 2",
+    "basis": "GameReplays and the wiki infobox both put him on Tier 2, a tech step the Defense Crawler has to buy before he can be built (manual, page 30)."
+   },
+   "cost_band": {
+    "band": "medium",
+    "raw": 6,
+    "basis": "His price in command points equals that of the two main battle tanks that anchor this game's price bands (GameReplays, wiki infobox), so medium."
+   },
+   "mobility": {
+    "base": "foot",
+    "handling": "strafe",
+    "traits": [],
+    "speed": "medium",
+    "notes": "Goes on foot, and no page gives him a jump or another way over cliffs. No page gives his pace as a figure or a word, so the band is judged from neighbours (see uncertain). The class overview calls Defense as a whole slower and better armoured than the rest, which says nothing about this soldier beside other soldiers."
+   },
+   "body": {
+    "plan": "humanoid",
+    "size": "small",
+    "notes": "One soldier. The wiki puts the launcher for his Holy Water on his back. No page describes his body or suit; a link box on his wiki page files him under cybernetics (see uncertain)."
+   },
+   "armour": {
+    "class": "light",
+    "models": [
+     "directional"
+    ],
+    "notes": "Step 1 of the armour-class steps decided: GameReplays gives him the Light armour word, which the armour_map makes light. Directional is a rule of this game for every unit: hits from the side hurt more and hits from behind most (manual, page 12). In a GameReplays comparison of two other units the side takes about a quarter more and the rear about half as much again (see uncertain). He has the most health of the Nod Defense soldiers on the GameReplays tab, nearly three times the Hijacker's, and the wiki says he takes a lot of beating. Medical Training, bought for the soldiers of the side, adds health and mends them while they sit inside a vehicle or a building (manual, page 31)."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "No page read gives him a sight figure or word, so medium is the default, and none has him uncover hidden units."
+   },
+   "armament": [
+    {
+     "name": "Flamethrower",
+     "slot": "primary",
+     "family": "flamethrower",
+     "damage": "fire",
+     "mount": "free-aim",
+     "delivery": "projectile",
+     "range": "short",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "traits": [
+      "zone"
+     ],
+     "summary": "The weapon he is built with, which the manual calls a flame gun. It shoots in short bursts (wiki) and reaches ground targets only (GameReplays, wiki). The game counts it as Blast: the manual's table rates that good against Reinforced armour, middling against Light, Medium and Heavy, and poor against the Crawler. The ground it hits stays alight. Where the flames of two weapons cross, or a flame plays on an older fire, a firestorm rises (manual, page 10), which the wiki rates still more lethal to soldiers and buildings. A flame also sets off a cloud of Holy Water (abilities/0)."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "A lone soldier with no player seat in the source, so solo is our proposal."
+   },
+   "abilities": [
+    {
+     "name": "Holy Water",
+     "kind": "active",
+     "source": "upgrade",
+     "summary": "Comes with the Tier 2 Dark Armaments upgrade. He lobs a vial from a launcher like a mortar (wiki), which leaves a growing cloud of vapour that lightly hurts the enemies inside it (GameReplays, wiki). Alone that does little. When a flame reaches the cloud it goes up as a firestorm with very heavy damage (wiki, official class overview). No page read gives the length of the throw or the wait between uses.",
+     "patterns": [
+      "prime-and-detonate",
+      "leave-hazard-zone"
+     ]
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "respawn"
+    ],
+    "basis": "proposal",
+    "notes": "No page read shows anything special when he dies: he is simply gone and a new one can be built."
+   },
+   "strengths": [
+    {
+     "ref": "damage:fire",
+     "why": "His fire counts as Blast, the only weapon category the manual rates good against Reinforced armour, and the official class overview names bringing down buildings among the things he does best."
+    },
+    {
+     "ref": "weapon-trait:zone",
+     "why": "His flames linger on the ground, and meeting another flame or an old patch they swell into a firestorm far more dangerous than one fire alone (manual, wiki)."
+    },
+    {
+     "ref": "pattern:prime-and-detonate",
+     "why": "With Dark Armaments bought he can spread Holy Water first and light it once the enemy stands in the cloud, for a very heavy strike (wiki, official class overview)."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "range:short",
+     "why": "He is a close-range soldier (wiki): he has to walk right up to what he burns, and whatever reaches further gets the first shots."
+    },
+    {
+     "ref": "armour-class:light",
+     "why": "His Light armour is the kind that gun weapons are rated good against (manual table, GameReplays, wiki)."
+    },
+    {
+     "ref": "weapon:flamethrower",
+     "why": "It cannot burn anything in the air, and the manual's table gives Blast no better than a middling grade against soldiers and vehicles and a poor one against the Crawler."
+    },
+    {
+     "ref": "pattern:prime-and-detonate",
+     "why": "A new Black Hand has no Holy Water: Dark Armaments must be bought first, and the cloud is little more than a nuisance until a flame finds it."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "damage:kinetic",
+     "why": "Gun weapons are rated good against Light armour, and both GameReplays and the wiki name guns as his weak spot."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "He attacks ground targets only, so aircraft can work on him without any reply (GameReplays, wiki)."
+    },
+    {
+     "ref": "range:>=long",
+     "why": "His flames are short-ranged, so weapons with long reach can wear him down while he is still walking over."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "target:structure",
+     "why": "The official class overview and the wiki show him tearing down buildings, and the manual rates Blast good against Reinforced armour."
+    },
+    {
+     "ref": "class:infantry",
+     "why": "His flames make firestorms when they meet, and the wiki rates those as more deadly still to soldiers."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "damage:fire",
+     "why": "Another flame weapon, such as the Flame Column tower built to fight alongside him, crosses fire with his for a firestorm and lights his Holy Water; Firestorm Ignition lets even a lone Black Hand raise one for a while (manual, class overview, GameReplays guide)."
+    },
+    {
+     "ref": "role:transport",
+     "why": "A carrier takes him up to the enemy and spares him the walk under fire, and Nod soldiers can shoot out of it once it is deployed (official class overview)."
+    },
+    {
+     "ref": "unit:cnc4.nod.reckoner",
+     "why": "The same reason: the overview names the Reckoner as the carrier for Nod's soldiers."
+    }
+   ],
+   "memorable": "He fogs you with Holy Water, and then a single flame turns the fog into a firestorm.",
+   "as_player": "You are a sturdy foot soldier with a short flame gun that eats buildings. Walk in close and let your fire meet other fire for a firestorm. Once you have Holy Water, throw the cloud first and light it after. You cannot answer aircraft, so keep friends near who can.",
+   "sources": [
+    {
+     "url": "https://store.steampowered.com/manual/47700",
+     "title": "Command & Conquer 4: Tiberian Twilight manual (PDF), Steam",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "Launch manual (2010)",
+     "note": "The publisher's manual, hosted by Steam; printed page numbers. Page 22: his paragraph, which names the flame gun and bombs of Holy Water as his weapons. Page 10: flames that cross or meet a fire make a firestorm. Page 12: armour is weaker at the side and rear. Page 14: the counter table by weapon category and armour type. Page 30: the Tier 2 purchase. Page 31: Dark Armaments and Medical Training. Read with pdftotext and compared by hand, since the copy-check cannot read a PDF.",
+     "supports": [
+      "tier/basis",
+      "armour/models",
+      "armour/notes",
+      "armament/0",
+      "abilities/0",
+      "strengths/0",
+      "strengths/1",
+      "weaknesses/2",
+      "countered_by/0",
+      "counters/0",
+      "combos/0"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Black_Hand_(Tiberian_Twilight)",
+     "title": "Black Hand (Tiberian Twilight), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "version": "Page as read in December 2026",
+     "note": "Infobox: class, weapons, Tier 2, price, the two upgrades and the Holy Water button. The In-game section: ground targets only, Blast, Light armour weak to guns, short bursts, the vial from the launcher on his back, and firestorms.",
+     "supports": [
+      "roles/primary",
+      "tier",
+      "cost_band",
+      "body",
+      "armour/notes",
+      "armament/0",
+      "abilities/0",
+      "strengths/1",
+      "strengths/2",
+      "weaknesses/0",
+      "weaknesses/1",
+      "weaknesses/3",
+      "countered_by/0",
+      "countered_by/1",
+      "counters",
+      "lineage"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013270",
+     "title": "Command & Conquer 4 game info: Nod Defense, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "2010, after launch",
+     "note": "His entry gives weapon category, ground-only targets, armour word, the upgrades, price, tier, health, the listed Ignite Ground and the Holy Water cloud.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "armour",
+      "armament/0/damage",
+      "armament/0/can_target",
+      "armament/0/traits",
+      "abilities/0",
+      "weaknesses/1",
+      "countered_by/0",
+      "countered_by/1"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=news&news_id=569751",
+     "title": "Command & Conquer 4 Defense Class Overview, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "9 January 2010, before release",
+     "note": "A news post that reprints EA's official overview of both Defense classes, which was not itself opened. Its lines on the Black Hand, the Flame Column and the Reckoner are used.",
+     "supports": [
+      "mobility/notes",
+      "abilities/0",
+      "strengths/0",
+      "strengths/2",
+      "counters/0",
+      "combos/0",
+      "combos/1",
+      "combos/2"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=support-power-guide-3&st=1",
+     "title": "Support Power Guide Part 3, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "18 April 2011",
+     "note": "Its Firestorm Ignition section says that several flame units are normally needed for one firestorm, what the power changes, and names the Black Hand and Flame Column as the Defense units it helps.",
+     "supports": [
+      "armament/0/summary",
+      "combos/0"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "roles/secondary",
+     "note": "Anti-infantry was weighed, as the registry note asks, and left out. No page read says the flame gun's hit damages an area, so the splash trait is not set, the manual's table rates Blast only middling against Light armour, and no official text calls him strong against soldiers. The wiki's page of damage types (https://cnc.fandom.com/wiki/Tiberian_Twilight_damage_types, read, not cited) calls Blast extremely strong against light units; the manual's table is followed. Area denial rests on the burning ground and the Holy Water cloud.",
+     "sources_disagree": true
+    },
+    {
+     "path": "nature",
+     "note": "A living soldier, so organic: the manual speaks of men. The class overview puts the strength of Nod's infantry down to cyborg technology, and the link box at the foot of his wiki page lists him with the series' cybernetic units, but nothing read describes machine parts on him. No page read says how EMP or toxic weapons treat him."
+    },
+    {
+     "path": "body/plan",
+     "note": "Humanoid and not power suit: nothing read says of the Black Hand that he wears a powered suit. The wiki's page of the game (https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight, read, not cited) says that infantry here wear power armour or are cybernetic, and gives the powered armour to GDI and cybernetics to Nod."
+    },
+    {
+     "path": "mobility/speed",
+     "note": "No page gives a figure or a word for him. Medium is the band of an ordinary soldier of this game, level with the Zone Trooper that is the reference."
+    },
+    {
+     "path": "armour/notes",
+     "note": "How much more side and rear hits hurt rests on Tip of the Week #23 on GameReplays (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-23-spartan-centurion-unit-comparison, read, not cited because the five places are taken). It measures a Spartan and a Centurion shooting at each other; no page gives amounts for him."
+    },
+    {
+     "path": "armament/0/range",
+     "note": "No page gives a reach. The wiki calls him a close-range unit, and short is also the flamethrower family's default."
+    },
+    {
+     "path": "armament/0/delivery",
+     "note": "No page describes how the flame travels. Projectile is the only delivery the flamethrower family allows."
+    },
+    {
+     "path": "armament/0/traits",
+     "note": "Zone rests on the GameReplays entry, which lists an ability called Ignite Ground without explaining it, and on the wiki's page of the game (read, not cited), where flame weapons always set the ground on fire. It is read as part of the gun, as the registry note says, not as a button. Splash and damage over time are not set: the official profile of the Flame Tank, copied on the wiki (https://cnc.fandom.com/wiki/Flame_tank_(Tiberian_Twilight)/Profile, read, not cited), tells of harm over a wide area and of a lasting burn, but only for that other unit."
+    },
+    {
+     "path": "abilities/0",
+     "note": "The manual's paragraph reads as if Holy Water were built in, while the wiki and GameReplays ask for Dark Armaments, whose own wiki page agrees (https://cnc.fandom.com/wiki/Dark_Armaments, read, not cited). The upgrade version is coded. No page says whether soldiers already on the field get it, so upgrade-in-field is not linked. The hazard-zone link rests on the cloud doing light harm before it is lit."
+    },
+    {
+     "path": "countered_by/2",
+     "note": "Reasoned from the short reach of his flames. No page read names long-range weapons as his counter."
+    },
+    {
+     "path": "counters",
+     "note": "The Crawler is left out: the official class overview says the Black Hand can burn even a Crawler, while the manual's table rates Blast poor against it. Soldiers rest on the wiki's remark about firestorms, with the table at only middling.",
+     "sources_disagree": true
+    },
+    {
+     "path": "combos/1",
+     "note": "Partly reasoned: the overview says the Reckoner carries Nod's cyborg infantry and that they fire out when it is deployed, without naming the Black Hand. The wiki's Reckoner page (https://cnc.fandom.com/wiki/Reckoner_(Tiberian_Twilight), read, not cited) adds that since patch 1.02 riders fire on the move too."
+    },
+    {
+     "path": "combos/0",
+     "note": "The Flame Column is a defence tower and no unit of this registry, so it gets no unit link of its own and is named in the reason."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent c5",
+   "lineage": "black-hand",
+   "fit_notes": [
+    {
+     "path": "roles",
+     "used": "assault, area-denial",
+     "wanted": "an anti-structure (base-breaking) role",
+     "note": "The official class overview names tearing down buildings first among the things he excels at, and the manual's table rates Blast good against Reinforced armour alone. Siege is the only role about breaking structures, and it needs a lobbed, dropped or long-range weapon; his flame gun has none of these."
+    },
+    {
+     "path": "armament/0/traits",
+     "used": "zone",
+     "wanted": "a term for fires that join: two flames on one spot build a much stronger firestorm",
+     "note": "Zone covers the burning ground. The merging of fires, which also lifts the harm done, has no term and sits in the summary; it is a rule shared by every flame weapon of this game."
+    }
+   ]
+  },
+  {
+   "id": "cnc4.nod.hijacker",
+   "game": "cnc4",
+   "faction": "nod",
+   "name": "Hijacker",
+   "flavour_affinity": [],
+   "class": "infantry",
+   "nature": "organic",
+   "availability": "open",
+   "roles": {
+    "primary": "infiltrator",
+    "secondary": []
+   },
+   "tier": {
+    "band": "t2",
+    "gate": "Tier 2",
+    "basis": "The GameReplays entry and unit guide put the Hijacker on Tier 2, a tech step the Support Crawler has to buy first (manual, page 30). A Heroic one can also be called in by a support power (manual, page 38)."
+   },
+   "cost_band": {
+    "band": "medium",
+    "raw": 6,
+    "basis": "Costs the same command points as the two main battle tanks that anchor this game's price bands (GameReplays), so medium. A captured vehicle adds nothing to the count: the pair weighs only as much as the Hijacker did (GameReplays guide)."
+   },
+   "mobility": {
+    "base": "foot",
+    "handling": "strafe",
+    "traits": [],
+    "speed": "medium",
+    "notes": "On foot. The wiki calls her quick, though slower than the Cyborg Commando; the GameReplays guide puts her pace a little above middling and timed her level with an Engineer that had no upgrade. The bought Speed Boost makes her faster. No figure is given, so medium (see uncertain)."
+   },
+   "body": {
+    "plan": "humanoid",
+    "size": "small",
+    "notes": "One woman on foot. The manual calls the Hijacker a cyborg of Nod's intelligence arm, and no page read speaks of a powered suit."
+   },
+   "armour": {
+    "class": "light",
+    "models": [
+     "directional"
+    ],
+    "notes": "Step 1 of the armour-class steps decided: GameReplays gives her the Light armour word, which the armour_map makes light. Her health is about a third above the Engineer's and about a third of the Black Hand's (GameReplays). Directional is this game's rule for every unit: hits from the side hurt more and hits from behind most (manual, page 12). In a GameReplays comparison of two other units the side takes about a quarter more and the rear about half as much again (see uncertain). Veterancy makes her tougher (GameReplays guide). The aura that spoils enemy aim is an ability (abilities/1) and no armour model."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "No page read gives a sight figure or word, so medium is the default, and none has her uncover hidden units."
+   },
+   "armament": [],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "No player seats in the source: a lone agent, so solo is our proposal. In a captured vehicle she is the one at the controls."
+   },
+   "abilities": [
+    {
+     "name": "Hijack Vehicle",
+     "kind": "active",
+     "source": "innate",
+     "summary": "At touching range she takes over an enemy ground vehicle, heroic ones included; aircraft cannot be taken. The break-in lasts a few seconds, in which the target is frozen and silent while other enemies can still shoot her. The machine then fights for Nod, gains from Nod's upgrades and sits inside her aura. When it is destroyed she climbs out alive, ready for the next (wiki). Its owner can scrap it during the break-in to deny her the prize (GameReplays guide).",
+     "patterns": [
+      "hijack-vehicle"
+     ]
+    },
+    {
+     "name": "Weapon Scrambler",
+     "kind": "passive",
+     "source": "innate",
+     "summary": "No button. A ring round the Hijacker that is always on: enemy shots at her and at friends standing in it miss more often, and a vehicle she has captured gets the same cover (GameReplays guide). The manual and wiki describe it as confusing the enemy's targeting.",
+     "patterns": [
+      "sap-enemy-fire"
+     ]
+    },
+    {
+     "name": "Data Worm",
+     "kind": "active",
+     "source": "upgrade",
+     "summary": "A Tier 2 upgrade bought at the Support Crawler. She plants a virus in one enemy of almost any kind, on the ground or in the air, a building or a Crawler too (GameReplays guide). The victim bleeds health and then bursts, and the virus jumps to an enemy close by (manual). Repair cures it. It has to recharge between uses, for a time no page read gives.",
+     "patterns": [
+      "spread-infection"
+     ]
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "respawn"
+    ],
+    "basis": "proposal",
+    "notes": "No page read shows anything special when she dies. Climbing out of a lost captured vehicle is part of abilities/0."
+   },
+   "strengths": [
+    {
+     "ref": "pattern:hijack-vehicle",
+     "why": "She turns an enemy vehicle into one of yours, heroic ones too, while it still costs only her own command points, so a big prize is worth far more than she was (GameReplays guide)."
+    },
+    {
+     "ref": "pattern:sap-enemy-fire",
+     "why": "Enemies shooting into her ring miss more, which keeps her, her friends and the stolen vehicle alive longer (GameReplays guide)."
+    },
+    {
+     "ref": "pattern:spread-infection",
+     "why": "With the Data Worm bought she can harm almost anything on the field, and the harm travels on to the next enemy when the first one bursts (manual, GameReplays guide)."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "armour-class:light",
+     "why": "She has little health and Light armour, the kind that gun weapons are rated good against (manual table, GameReplays)."
+    },
+    {
+     "ref": "pattern:hijack-vehicle",
+     "why": "It is her only way to do harm as bought: she carries no gun, has to get right next to her target and takes ground vehicles only, so soldiers and aircraft have nothing to fear from it (GameReplays guide)."
+    },
+    {
+     "ref": "cost:medium",
+     "why": "Her command points stay the same whatever she takes, so spending her on a cheap vehicle wastes part of the army limit (GameReplays guide)."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "damage:kinetic",
+     "why": "Guns are rated good against Light armour, and the GameReplays guide warns that gun-armed vehicles cut her down quickly."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "She cannot take anything that flies and carries no gun, so bombing attacks meet no reply unless the Data Worm is bought; the GameReplays guide names this among her biggest weak points."
+    },
+    {
+     "ref": "speed:>=fast",
+     "why": "A fast vehicle that falls back cannot be caught on foot; the GameReplays guide advises leaving such targets and taking slow ones."
+    },
+    {
+     "ref": "class:infantry",
+     "why": "Soldiers cannot be hijacked and she has no gun, so an escort on foot can shoot her before she reaches the vehicle."
+    },
+    {
+     "ref": "pattern:repair-allies",
+     "why": "Repairing the host cures the Data Worm before it can burst and spread (GameReplays guide)."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:vehicle",
+     "why": "A ground vehicle that lets her reach it is lost to its owner and joins Nod."
+    },
+    {
+     "ref": "armour-class:>=heavy",
+     "why": "Heavy, slow machines are the prizes the GameReplays guide tells her to go for: easy to reach and worth far more than her price."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "damage:emp",
+     "why": "A Medusa's EMP rockets freeze enemy machines for a moment, so Hijackers can take them without trouble (GameReplays guide)."
+    },
+    {
+     "ref": "pattern:rally-allies",
+     "why": "Teammates' auras help her work: the Tyrant's faster rate of fire also shortens the break-in, and the Leviathan's extra armour keeps her alive (GameReplays guide)."
+    },
+    {
+     "ref": "pattern:cloak",
+     "why": "A Stealth Tank's field or the Cloaking Field support power hides her approach, and together with her ring this makes her hard to see and hard to hit (GameReplays guide)."
+    }
+   ],
+   "memorable": "She takes your tank with a touch, climbs out when it dies, and goes looking for the next one.",
+   "as_player": "You are a lone thief with no gun. Get right up to a vehicle, survive the few seconds of the break-in, then drive it for Nod; when it blows up you climb out and hunt again. Stay near friends, whom your aura makes harder to hit, and buy the Data Worm to have a way to hurt anything at all.",
+   "sources": [
+    {
+     "url": "https://store.steampowered.com/manual/47700",
+     "title": "Command & Conquer 4: Tiberian Twilight manual (PDF), Steam",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "Launch manual (2010)",
+     "note": "The publisher's manual, hosted by Steam; printed page numbers. Page 25: the Hijacker's paragraph (Nod intelligence cyborg, scrambled targeting, hijacking). Page 12: armour is weaker at the side and rear. Page 14: the counter table. Page 30: the Tier 2 purchase. Page 33: the Data Worm upgrade. Page 38: the support power that brings in a Heroic Hijacker. Read with pdftotext and compared by hand, since the copy-check cannot read a PDF.",
+     "supports": [
+      "roles/primary",
+      "tier/basis",
+      "body",
+      "armour/models",
+      "abilities/0",
+      "abilities/1",
+      "abilities/2",
+      "strengths/2",
+      "weaknesses/0",
+      "countered_by/0"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Hijacker_(Tiberian_Twilight)",
+     "title": "Hijacker (Tiberian Twilight), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "version": "Stub, as read in December 2026",
+     "note": "Infobox: support infantry, built by the Support Crawler, the three abilities. The Game unit section: quick light infantry that trails the Cyborg Commando in health and pace, takes vehicles up close, climbs out when a captured one is destroyed.",
+     "supports": [
+      "roles/primary",
+      "class",
+      "mobility/notes",
+      "abilities/0",
+      "abilities/1",
+      "weaknesses/0"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013298",
+     "title": "Command & Conquer 4 game info: Nod Support, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "2010, after launch",
+     "note": "The Hijacker's entry gives armour word, price, tier, health, the hijack, the passive scrambler and the two upgrades.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "armour",
+      "abilities/0",
+      "abilities/1",
+      "abilities/2",
+      "weaknesses/0"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=unit-guide-hijacker",
+     "title": "Unit Guide: Hijacker, page 1, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "1 December 2011, after patch 1.03",
+     "note": "Stat block, speed test, veterancy test, ground vehicles only, price of a captured vehicle, gun units as the danger, deleting the target, retreating fast vehicles, and the link to Tiberian Sun's Mutant Hijacker.",
+     "supports": [
+      "mobility/notes",
+      "armour/notes",
+      "cost_band/basis",
+      "abilities/0",
+      "strengths/0",
+      "strengths/1",
+      "weaknesses/1",
+      "weaknesses/2",
+      "countered_by/0",
+      "countered_by/1",
+      "countered_by/2",
+      "countered_by/3",
+      "counters",
+      "combos/2",
+      "lineage"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=unit-guide-hijacker&st=1",
+     "title": "Unit Guide: Hijacker, page 2, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "1 December 2011, after patch 1.03",
+     "note": "How the break-in works and how long it takes, the Data Worm's targets and cure, the always-on ring, and the teammates' units and powers that help.",
+     "supports": [
+      "abilities/0",
+      "abilities/1",
+      "abilities/2",
+      "strengths/1",
+      "strengths/2",
+      "countered_by/4",
+      "combos/0",
+      "combos/1",
+      "combos/2"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "roles/secondary",
+     "note": "Left empty. The aura helps friends, but it is passive and no button, so it ranks no buffer at any step. Holding the target still is part of the theft, not a disabler's job. Vehicle theft belongs to infiltrator and gives no anti-armour, and the bought Data Worm points at no one kind of target."
+    },
+    {
+     "path": "nature",
+     "note": "The manual makes her a cyborg, but a person and no robot or crewed machine, so organic stands. No page read says how EMP, mind or toxic weapons treat her (see fit_notes)."
+    },
+    {
+     "path": "body/plan",
+     "note": "Humanoid and not power suit: she is called a cyborg, and nothing read gives her a powered suit."
+    },
+    {
+     "path": "mobility/speed",
+     "note": "No figure. The wiki calls her quick and slower than the Cyborg Commando; the guide's stat block says fast and its speed section says medium-fast without the Speed Boost and fast with it; its timing puts her level with an Engineer that had no upgrade. Medium, the band nearer the middle, is taken.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armour/notes",
+     "note": "How much more side and rear hits hurt rests on Tip of the Week #23 on GameReplays (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-23-spartan-centurion-unit-comparison, read, not cited because the five places are taken). It measures a Spartan and a Centurion shooting at each other; no page gives amounts for her."
+    },
+    {
+     "path": "abilities/0",
+     "note": "No page shows a button for the theft. The guide's third page (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=unit-guide-hijacker&st=2, read, not cited) has Hijackers take vehicles by themselves unless told to hold fire, so it works like an attack order; active stands for an ordered act. That only ground vehicles can be taken rests on the GameReplays guide, which also names a Forgotten vehicle as an exception. The wiki's Dozer page (https://cnc.fandom.com/wiki/Dozer_(Tiberian_Twilight), read, not cited) rules out Dozers, and Tip of the Week #30 on GameReplays (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=command-and-conquer-4-tip-of-week-30-promote-GDI, read, not cited) rules out any vehicle that GDI's own Commando is driving. How she gets out while the vehicle still runs is not described; the site's Support Power Guide Part 4 (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=support-power-guide-4&st=1, read, not cited) implies that scrapping it, with the key every unit has, also gives her back. No page read says whether a vehicle with no crew can be taken."
+    },
+    {
+     "path": "abilities/1",
+     "note": "Passive follows GameReplays and its guide, which has the ring always on. A heading in the quote list of the wiki's page speaks of ordering the Weapon Scrambler, which hints at a button. The link sap-enemy-fire is about enemy shooting getting worse; the guide describes the same effect as a buff on the friends inside."
+    },
+    {
+     "path": "abilities/2",
+     "note": "No page says whether a Hijacker already on the field gets the worm, so upgrade-in-field is not linked. The wiki's Data worm page (https://cnc.fandom.com/wiki/Data_worm, read, not cited) agrees on the damage over time, the death of the victim and the jump."
+    },
+    {
+     "path": "countered_by/3",
+     "note": "Reasoned: the guide says she takes vehicles only and has no gun, and warns that any unit not being taken can shoot her. No page read names a soldier that beats her."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent c5",
+   "lineage": "mutant-hijacker",
+   "fit_notes": [
+    {
+     "path": "nature",
+     "used": "organic",
+     "wanted": "a cyborg term: a person partly made of machine",
+     "note": "Organic means flesh, untouched by EMP and open to toxins, and nothing read says whether that holds for a cyborg agent."
+    },
+    {
+     "path": "abilities/1/patterns",
+     "used": "sap-enemy-fire",
+     "wanted": "a term for an aura that makes allies inside it harder to hit",
+     "note": "The registered pattern is worded as harm to enemy shooting. The pages describe cover carried by one unit and shared with friends, a captured vehicle included."
+    }
+   ]
+  }
+ ]
+}

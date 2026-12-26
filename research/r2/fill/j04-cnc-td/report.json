@@ -1,0 +1,259 @@
+{
+ "file_written": "data/units/cnc-td.json",
+ "units": [
+  "cnc-td.gdi.orca"
+ ],
+ "validator_result": "OK",
+ "copy_check_result": "Exit 0, no shared runs, on the four cited web pages (Orca wiki page, AADATA.CPP, AIRCRAFT.CPP, StrategyWiki GDI units). The cited manual PDF was compared by hand (pdftotext, six-word runs): none. A wider --also run found none on the 19 cached pages it could check; its other 18 pages are other games' and not cached.",
+ "hesitations": [
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "roles/primary",
+   "chosen": "anti-armour",
+   "alternatives": [
+    "raider"
+   ],
+   "reason": "Step 4. The manual (p38) praises the Orca against enemy armour; I read that praise as official strong-against text, as the registry role notes do. Without it step 5 would give raider."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "roles/secondary",
+   "chosen": "raider only",
+   "alternatives": [
+    "anti-air, raider"
+   ],
+   "reason": "Open point for the merge. BULLET.CPP raises the Dragon's strength by a third when it reaches an aircraft, which read alone is a data bonus giving anti-air at step 3. A flying aircraft also takes half damage (AIRCRAFT.CPP), so the net stays below full; I followed the registry note's net reading. The Orca wiki page says it can attack aircraft, which is not a label. The weapon still gets the anti-air trait."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "tier/band",
+   "chosen": "t1 (gate Helipad)",
+   "alternatives": [
+    "t2"
+   ],
+   "reason": "Rule and registry note are clear; the sources are not: the wiki infobox says tier 2, the manual table asks for Weapons Factory plus Helipad, StrategyWiki speaks of building it at the Weapons Factory, the code asks only for the pad."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "armament/0/mount",
+   "chosen": "body-aim",
+   "alternatives": [
+    "limited-arc"
+   ],
+   "reason": "Aim tie-break: step 3 makes a gun on a hull's side limited-arc when no turn is stated, while step 6 names wing pods and forward launchers as body-aim. The Orca's launchers are side pods; the code turns the whole craft onto its target before firing, so I took step 6."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "armament/0/can_target",
+   "chosen": "naval listed",
+   "alternatives": [
+    "leave naval out"
+   ],
+   "reason": "The naval rule says 'a game with ships or boats'. This game's boats (Gunboat, Hovercraft) exist only in the campaign, never in multiplayer, which the registry notes research. The rule does not say whether that counts; other TD units should be made to match."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "armament/0/summary",
+   "chosen": "six rockets, three pairs",
+   "alternatives": [
+    "five salvos"
+   ],
+   "reason": "Sources disagree: manual and wiki quote say five salvos, wiki lore says nine rockets per launcher, code and StrategyWiki say six. Code followed."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "armament",
+   "chosen": "one entry, the Dragon rockets",
+   "alternatives": [
+    "a secondary machine-gun entry for a nose Gatling gun"
+   ],
+   "reason": "The wiki infobox and prose list a Gatling gun; the code gives the Orca no second weapon. Code followed, uncertain entry marked sources_disagree."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "armament/0/name",
+   "chosen": "Dragon TOW rockets",
+   "alternatives": [
+    "70 mm rocket"
+   ],
+   "reason": "The Gold manual's name. The wiki infobox says the DOS manual names a 70 mm rocket instead."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "modes",
+   "chosen": "none",
+   "alternatives": [
+    "a landed mode with target ground-vehicle"
+   ],
+   "reason": "modes[].target names 'a flier that lands', but the Orca has no land button or pattern that could be a mode's via; it only sets down to rearm, and the trip home is left off by the game-wide list. Told in armour.notes and weaknesses."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "abilities",
+   "chosen": "empty",
+   "alternatives": [
+    "a rearm or return order",
+    "a passive for half damage in flight"
+   ],
+   "reason": "Clear from the game-wide list: both are left off."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "on_death",
+   "chosen": "bail-out, proposal",
+   "alternatives": [
+    "respawn, in-game"
+   ],
+   "reason": "Clear from the rules and the game-wide note: nobody survives, so the 3C default for a crewed machine applies."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "sensors/traits",
+   "chosen": "none",
+   "alternatives": [
+    "stealth"
+   ],
+   "reason": "AADATA.CPP marks the craft as not shown on radar, but stealth also needs it to be hard to spot, which it is not. Fit note added."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "cost_band/basis",
+   "chosen": "list price 1200, the free pad Orca only mentioned",
+   "alternatives": [
+    "treat the gunship as free with a pad"
+   ],
+   "reason": "Clear: cost is the list price. BDATA.CPP and BUILDING.CPP show the usual pad price includes one Orca; a game option (off by default) sells them apart."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "armament/0/traits",
+   "chosen": "anti-air only",
+   "alternatives": [
+    "also magazine or finite-ammo",
+    "also splash"
+   ],
+   "reason": "Clear: the load never refills by itself (no magazine), it is the only weapon (resource alone, no finite-ammo), and the notes keep splash off Dragon rockets."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "counters/3",
+   "chosen": "class:aircraft",
+   "alternatives": [
+    "unit:cnc-td.nod.apache as well",
+    "leave out because an enemy Orca can shoot back"
+   ],
+   "reason": "Reasoned: rule 1 keeps a link false for only a few of the units it covers; the why names the enemy Orca as the exception."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "counters/2",
+   "chosen": "target:structure",
+   "alternatives": [
+    "leave out"
+   ],
+   "reason": "Sourced by the manual (with ion strikes) and StrategyWiki, though the rockets do reduced damage to buildings and SAM Sites and Advanced Guard Towers beat it."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "countered_by",
+   "chosen": "role:anti-air and pattern:capture-structure",
+   "alternatives": [
+    "role:anti-air alone",
+    "a third entry for a ground raid that catches it on the pad",
+    "weapon:guided-missiles"
+   ],
+   "reason": "The capture entry rests on the uncited Engineer wiki page (aircraft docked at a captured pad go with it) with an uncertain entry. The pad raid would be reasoned and no link names it well, so it went into armour.notes and weaknesses."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "combos/0",
+   "chosen": "damage:energy",
+   "alternatives": [
+    "empty combos with a fit note only"
+   ],
+   "reason": "The manual names the pairing with Ion Cannon strikes, a building's support power, which no link kind names; damage:energy (the damage_map's type for the ion blast) is the nearest true one. Fit note added."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "strengths/3",
+   "chosen": "hits:low-air",
+   "alternatives": [
+    "hits:high-air"
+   ],
+   "reason": "The game does not split its fliers and the weapon lists both; the fliers it really meets are helicopters."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "confidence",
+   "chosen": "high",
+   "alternatives": [
+    "medium"
+   ],
+   "reason": "Official manual text plus two sites that agree on what the unit is. The contradictions (load size, Gatling gun, wiki tier) decide no coded term, or the code and registry settle them."
+  }
+ ],
+ "gaps": [
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "sensors/traits",
+   "used": "none",
+   "wanted": "a trait for not appearing on the radar map while plainly visible on screen",
+   "note": "AADATA.CPP sets this for the Orca and the other aircraft, so it may be game-wide; it is not on the game-wide list."
+  },
+  {
+   "unit": "cnc-td.gdi.orca",
+   "path": "combos/0",
+   "used": "damage:energy",
+   "wanted": "a link for a side's support power",
+   "note": "The only sourced pairing is with the Ion Cannon strike."
+  }
+ ],
+ "unclear_rules": [
+  {
+   "topic": "Registry note on anti-air bonuses (cnc-td, Official role lines)",
+   "note": "The note says doubled high-explosive damage and in-flight halving cancel. In the code the doubling sits in COMBAT.CPP's ground blast routine, which BULLET.CPP does not call for a flying aircraft; a flying aircraft gets a direct hit instead, after BULLET.CPP has raised anti-air bullet strength by a third (Dragon) or a half (the others). Net damage in flight stays under full, so the no-bonus result may stand, but its stated reason is wrong; a landed aircraft gets the boost and, for high explosive, the doubling. Worth a check before merging any anti-air unit of this game."
+  },
+  {
+   "topic": "Aim tie-break for side launchers on aircraft",
+   "note": "Step 3 (side of a hull) and step 6 (wing pods) both fit fixed side pods; step 3 is read first."
+  },
+  {
+   "topic": "naval in can_target for campaign-only boats",
+   "note": "The rule does not say whether boats that only scripted missions have make a game one with boats. All TD direct-fire units should follow one answer."
+  },
+  {
+   "topic": "Radar-hidden aircraft",
+   "note": "Likely game-wide for TD aircraft (all data entries I saw: Orca, Apache, Chinook, cargo plane) but missing from the game-wide list; the Apache and Chinook coders should match."
+  }
+ ],
+ "new_mechanics": [],
+ "pages_read_not_cited": [
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BBDATA.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/CONST.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/TECHNO.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BULLET.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/COMBAT.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BUILDING.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BDATA.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/SPECIAL.H",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/DEFINES.H",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/FLY.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/ADATA.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/FOOT.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/INFANTRY.CPP (excerpt)",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/RADAR.CPP (excerpt)",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Remastered_Collection/master/TIBERIANDAWN/AADATA.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Remastered_Collection/master/TIBERIANDAWN/AIRCRAFT.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Remastered_Collection/master/TIBERIANDAWN/BDATA.CPP (excerpt)",
+  "https://cnc.fandom.com/wiki/Command_%26_Conquer_(1995)_manual",
+  "https://cnc.fandom.com/wiki/Helipad_(Tiberian_Dawn)",
+  "https://cnc.fandom.com/wiki/Engineer_(Tiberian_Dawn)",
+  "https://cnc.fandom.com/wiki/Apache_(Tiberian_Dawn)",
+  "https://cnc.fandom.com/wiki/Damage_Calculation_(Tiberian_Dawn)",
+  "https://cnc.fandom.com/wiki/Dragon_TOW (redirects to the Stealth tank page)"
+ ],
+ "source_problems": "Manual and its wiki quote give five salvos; the code gives six rockets. The Orca wiki page lists a Gatling gun the code does not have, and labels tier 2. The manual's table (p43) asks for a Weapons Factory the code does not. StrategyWiki says Orcas can be repaired at the Repair Facility although AADATA.CPP flags the type as not repairable there; the docking code appears to accept any aircraft, so nothing about repair was coded. There is no separate Dragon TOW weapon page: the title redirects to the Stealth tank.",
+ "tool_problems": [
+  "copy-check.mjs: cannot read the cited manual PDF; compared it by hand instead."
+ ]
+}

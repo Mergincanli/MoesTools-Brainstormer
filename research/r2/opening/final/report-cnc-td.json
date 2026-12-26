@@ -1,0 +1,96 @@
+{
+  "file_written": "data/units/cnc-td.json",
+  "decisions": [
+    {
+      "path": "roles/secondary",
+      "a": "scout",
+      "b": "anti-air, scout",
+      "chosen": "anti-armour, anti-air (neither coder's answer)",
+      "why": "roles.secondary gives an anti role when a source labels the weapon by it, and can_target step 3 counts any wording in any source that names the weapon by its job or targets. Neither coder had found one such wording: the BulletType list in https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/DEFINES.H describes the TOW missile as anti-vehicle, which is an alias of anti-armour, and the Weapons table in CONST.CPP gives that missile to WEAPON_DRAGON, the tank's only weapon (UDATA.CPP). BULLET.CPP (Unlimbo) also speaks of anti-tank missiles that stray at infantry. For anti-air, B's evidence is of the same kind: the anti-aircraft flag on the missile (BBDATA.CPP), TECHNO.CPP (Can_Fire) calling flagged weapons anti-aircraft, and the target row ground and air on https://strategywiki.org/wiki/Command_%26_Conquer/Nod_units (Stealth Tank box). Code wording counts for both or for neither, so B's anti-air without anti-armour does not hold. Both rank at step 3, in roles-list order, and fill the two places; scout (always-on cloak, step 4) comes third and is dropped. The wiki's anti-armor/anti-air role label was not used, since it sits on the unit. The other readings are in uncertain: if code wording is no label, the answer is scout alone (A), or anti-air and scout (B) if the target row counts."
+    },
+    {
+      "path": "body/notes, uncertain body/plan",
+      "a": "two launch pods that point forward",
+      "b": "four track pods and a small box launcher on the roof",
+      "chosen": "B's reading, worded as a flat box on the roof that looks like the launcher",
+      "why": "I looked at the pictures on https://cnc.fandom.com/wiki/Stealth_tank_(Tiberian_Dawn) (the render and the classic sprite) and on page 55 of the manual. They show a low hull on four corner pods with a flat box on top; what A took for launch pods are the two front track pods. The code (casemate, body-aim) is the same in both."
+    },
+    {
+      "path": "armament/0/can_target (order only)",
+      "a": "ground-vehicle first",
+      "b": "infantry first, structure after air",
+      "chosen": "B's order",
+      "why": "Same six terms in both; the order carries no meaning."
+    },
+    {
+      "path": "abilities/0/name",
+      "a": "Lazarus shield",
+      "b": "Lazarus Shield",
+      "chosen": "Lazarus shield",
+      "why": "The spelling in the unit's paragraph on page 55 of the manual."
+    },
+    {
+      "path": "strengths, weaknesses",
+      "a": "4 strengths, 3 weaknesses",
+      "b": "A's plus damage:armour-piercing (strength) and body:casemate (weakness)",
+      "chosen": "B's lists, with A's point about guarding friends from aircraft",
+      "why": "Both extra entries give a reason no other entry gives and are sourced: full damage on battle-tank armour (CONST.CPP warhead table) and the halt before firing (TURRET.CPP, Can_Fire)."
+    },
+    {
+      "path": "countered_by",
+      "a": "class:infantry, target:structure, armour-class:heavy",
+      "b": "the same plus unit:cnc-td.gdi.medium-tank",
+      "chosen": "B's list",
+      "why": "Matchups rule 3 allows a unit link for a rival the sources name beside a word-list link; the wiki's Game unit section names the Medium Tank."
+    },
+    {
+      "path": "counters",
+      "a": "role:logistics, target:structure, class:aircraft",
+      "b": "the same plus unit:cnc-td.shared.harvester",
+      "chosen": "B's list",
+      "why": "Same rule: the wiki's Game unit section and StrategyWiki both name the Harvester."
+    },
+    {
+      "path": "combos",
+      "a": "armour-class:heavy, unit light-tank, role:logistics, unit stealth-tank",
+      "b": "the same plus pattern:cloak",
+      "chosen": "A's list, with reasons merged from both",
+      "why": "pattern:cloak and the link to the unit itself gave the same reason twice (no other unit here cloaks), and Matchups rule 3 already allows the self link for units used in groups."
+    },
+    {
+      "path": "sources",
+      "a": "manual, wiki, StrategyWiki, UDATA.CPP, CONST.CPP",
+      "b": "manual, UDATA.CPP, TECHNO.CPP, wiki, StrategyWiki",
+      "chosen": "B's five",
+      "why": "TECHNO.CPP carries the cloak rules and the anti-aircraft wording. What CONST.CPP gives (reach, warhead figures) is also on StrategyWiki and in the wiki box, and CONST.CPP is named in uncertain."
+    },
+    {
+      "path": "armament/0/summary and uncertain (idle targeting)",
+      "a": "in the ability summary, with a sources_disagree entry",
+      "b": "in the weapon summary, no uncertain entry",
+      "chosen": "in the weapon summary (B) with A's sources_disagree entry moved to armament/0/summary",
+      "why": "It is about when the weapon fires. The wiki says only aircraft are left alone without an order; FOOT.CPP (Greatest_Threat) stops all idle targeting of a human player and lifts that on guard."
+    },
+    {
+      "path": "uncertain",
+      "a": "10 entries",
+      "b": "16 entries",
+      "chosen": "17 entries: all of B's, the roles/secondary one rewritten, plus A's idle-targeting one",
+      "why": "A's other points (body plan and size, ships, cloak code, detection distance, survivor chance, Light Tank page) are all covered by B's entries at the same or a nearby path."
+    }
+  ],
+  "rule_problems": [
+    "roles.secondary with can_target step 3 (any wording in any source that names the weapon by its job or targets is a label): the rule does not say whether wording in game code counts, meaning a comment, a flag name or an enum description. Here it decides everything: anti-armour and anti-air if it counts, scout alone or anti-air and scout if not. The result under the literal rule is odd in one way: the source that praises the tank most (StrategyWiki) praises it as a scout, and scout drops out. Proposed fix: one line in this game's registry note saying whether comments and flags in EA's code are labels. If yes, the Dragon missile is anti-armour and anti-air on every carrier (Rocket Soldier, Recon Bike, Stealth Tank, Orca), so the fill coders should be told. This is Mustafa's or the coordinator's call.",
+    "can_target step 3 (a target line is a label): it does not say what a line that names both ground and air gives. Earlier merged units with such a line (sc2.terran.cyclone, sc2.protoss.archon, the pistol of tempest-rising.gdf.drone-operator) got no anti-air role from it. Proposed fix: a target line that names every layer the game has is no anti label by itself.",
+    "Target types, naval (list it in a game with ships or boats): both coders listed it because of the Gunboat, which only campaign missions have, while the notes research multiplayer, where there are no ships. Kept as coded, with an uncertain entry. Proposed fix: say in this game's registry note whether campaign-only ships count; it touches every weapon that lists ground vehicles.",
+    "Body plans, casemate against launcher-rack: no tie-break covers a missile vehicle whose launcher is fixed to a turretless hull, and launcher-rack's mount list leaves out body-aim, so such a vehicle always breaks a rule there. Both coded casemate; kept. Proposed fix: a tie-break that a launcher fixed to a closed hull is casemate, or body-aim added to launcher-rack.",
+    "Sizes (tanks of every weight are large): both coded large by the unit's name, though it has less health than a Humvee and a small hull. Kept, with an uncertain entry. Proposed fix: say whether a missile carrier that is a tank only by name follows the name or the light-vehicle examples.",
+    "Registry note, Halting to fire (a vehicle's shots stray while it drives): incomplete for vehicles without a turret. TURRET.CPP (Can_Fire) refuses to fire at all while such a vehicle has somewhere to drive to. Proposed fix: add that sentence.",
+    "Registry note, Basic orders: it sends the Stealth Tank's idle targeting to the unit's notes, but a source unit has no unit-level notes field, and the two coders put it in different places. Proposed fix: name the weapon summary as its place."
+  ],
+  "validator_result": "node scripts/validate.mjs . : exit 0, OK. No errors and no ATYPICAL line for this unit. Expected warnings only: cloak's source_units is out of date (the merge pass syncs it), and three unit links point to units not researched yet (cnc-td.gdi.medium-tank, cnc-td.nod.light-tank, cnc-td.shared.harvester).",
+  "copy_check_result": "node scripts/copy-check.mjs . --only (the five cited pages): exit 0, no shared runs, nothing unchecked. The manual PDF was compared separately with a six-word script on its pdftotext output (layout and raw), together with the uncited code and wiki pages named in uncertain: no shared runs.",
+  "tool_problems": [
+    "copy-check.mjs: asked to check the cited manual PDF, it counted it as checked and reported nothing unchecked, although it cannot read PDF text; I compared the PDF's pdftotext output separately."
+  ]
+}

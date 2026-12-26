@@ -6,12 +6,12 @@ What the research covers so far, and where it is thin. Every number is counted f
 
 ## TL;DR
 
-- **Units:** 140 from 11 games of 7 franchises. 19 games on the list have no units yet.
+- **Units:** 159 from 13 games of 7 franchises. 17 games on the list have no units yet.
 - **Patterns:** 93, without the 3 that were merged or rejected. 76 of them are known from five or more franchises, and 1 from one only.
 - **Thinnest classes:** Naval (research only) (1 unit), Drone / support (7 units) and Hovercraft (8 units).
 - **No tier:** 9 units. **No price:** 9 units.
-- **Rule breaks:** 62, on 45 units. These are real units that do something our rules call unusual.
-- **Vocabulary gaps:** 193 notes on 105 units. The most are on roles (60), body plans (27) and mobility types (27). In 139 of them the word lists have no such term; in the other 54 they have it, and the field rules chose another.
+- **Rule breaks:** 64, on 46 units. These are real units that do something our rules call unusual.
+- **Vocabulary gaps:** 219 notes on 121 units. The most are on roles (63), body plans (30) and mobility types (27). In 163 of them the word lists have no such term; in the other 56 they have it, and the field rules chose another.
 
 ## 1. Games by class
 
@@ -22,6 +22,8 @@ How many units of each class were researched in each game.
 | Command & Conquer: Red Alert | 3 | 5 |  |  | 1 |  | 1 | 10 |
 | Command & Conquer: Red Alert 2 | 3 | 3 |  | 1 | 1 | 1 |  | 9 |
 | Command & Conquer: Red Alert 3 | 1 | 2 | 1 | 2 | 2 | 1 |  | 9 |
+| Command & Conquer (Tiberian Dawn) | 3 | 4 |  |  | 1 |  |  | 8 |
+| Command & Conquer 4: Tiberian Twilight | 4 | 4 | 1 |  | 2 |  |  | 11 |
 | Command & Conquer: Generals | 3 | 3 |  |  | 2 | 1 |  | 9 |
 | Tempest Rising | 3 | 3 |  | 1 | 2 |  |  | 9 |
 | Iron Harvest | 4 | 1 | 4 |  |  |  |  | 9 |
@@ -30,17 +32,17 @@ How many units of each class were researched in each game.
 | Halo Wars | 3 | 1 | 1 | 2 | 2 |  |  | 9 |
 | Halo Wars 2 | 2 | 2 | 4 |  | 1 |  |  | 9 |
 | MechWarrior / BattleTech | 1 |  | 8 |  |  |  |  | 9 |
-| **All games** | **37** | **25** | **31** | **8** | **31** | **7** | **1** | **140** |
+| **All games** | **44** | **33** | **32** | **8** | **34** | **7** | **1** | **159** |
 
-No units yet: Command & Conquer (Tiberian Dawn), Command & Conquer: Tiberian Sun, Command & Conquer 3: Tiberium Wars, Command & Conquer 4: Tiberian Twilight, Command & Conquer: Renegade, Company of Heroes, Company of Heroes 2, Company of Heroes 3, World in Conflict, Wargame, Broken Arrow, Supreme Commander, Warhammer 40,000: Dawn of War, Warhammer 40,000: Dawn of War II, Battlefield, PlanetSide 2, Foxhole, WARDOGS and ARC Raiders.
+No units yet: Command & Conquer: Tiberian Sun, Command & Conquer 3: Tiberium Wars, Command & Conquer: Renegade, Company of Heroes, Company of Heroes 2, Company of Heroes 3, World in Conflict, Wargame, Broken Arrow, Supreme Commander, Warhammer 40,000: Dawn of War, Warhammer 40,000: Dawn of War II, Battlefield, PlanetSide 2, Foxhole, WARDOGS and ARC Raiders.
 
 ## 2. Units per franchise
 
 | Franchise | Games with units | Units | Share |
 |---|---|---:|---:|
-| StarCraft | StarCraft II | 49 | 35% |
-| Command & Conquer | Command & Conquer: Red Alert, Command & Conquer: Red Alert 2, Command & Conquer: Red Alert 3 and Command & Conquer: Generals | 37 | 26% |
-| Halo | Halo Wars and Halo Wars 2 | 18 | 13% |
+| Command & Conquer | Command & Conquer: Red Alert, Command & Conquer: Red Alert 2, Command & Conquer: Red Alert 3, Command & Conquer (Tiberian Dawn), Command & Conquer 4: Tiberian Twilight and Command & Conquer: Generals | 56 | 35% |
+| StarCraft | StarCraft II | 49 | 31% |
+| Halo | Halo Wars and Halo Wars 2 | 18 | 11% |
 | BattleTech | MechWarrior / BattleTech | 9 | 6% |
 | Iron Harvest | Iron Harvest | 9 | 6% |
 | Planetary Annihilation | Planetary Annihilation | 9 | 6% |
@@ -53,21 +55,21 @@ A unit counts once in a category, however many of its patterns it uses.
 
 | Category | Patterns | Also in | Units that use one |
 |---|---:|---:|---:|
-| Support | 18 | 17 | 27 |
+| Support | 18 | 17 | 31 |
 | Weapon behaviour | 13 | 9 | 30 |
-| Control | 11 | 6 | 19 |
-| Defence | 9 | 8 | 14 |
+| Control | 11 | 6 | 21 |
+| Defence | 9 | 8 | 16 |
 | Conversion | 6 | 3 | 10 |
-| Stealth and deception | 6 | 2 | 18 |
+| Stealth and deception | 6 | 2 | 20 |
 | Transport and garrison | 6 | 2 | 18 |
-| Area | 5 | 8 | 20 |
-| Mobility | 5 | 8 | 32 |
-| Summon | 5 | 3 | 17 |
+| Area | 5 | 8 | 22 |
+| Mobility | 5 | 8 | 35 |
+| Summon | 5 | 3 | 18 |
 | Mode change | 4 | 3 | 29 |
-| Infiltration | 3 | 2 | 10 |
+| Infiltration | 3 | 2 | 13 |
 | Progression | 2 | 3 | 31 |
 
-In the registry without a pattern file: Brace (`brace`), Recover a wreck (`recover-wreck`), Fire countermeasures (`fire-countermeasures`), Retreat to base (`retreat-to-base`), Unpack into a base (`unpack-into-base`), Web between allies (`web-between-allies`), Shed weapons for speed (`shed-weapons-for-speed`), Crawl on after death (`crawl-on-after-death`), Prime, then set it off (`prime-and-detonate`), Grab and hold (`grab-and-hold`), Spread an infection (`spread-infection`), Strip effects (`strip-effects`) and Sap enemy fire (`sap-enemy-fire`). No researched unit needs them yet, so they are not counted.
+In the registry without a pattern file: Brace (`brace`), Recover a wreck (`recover-wreck`), Fire countermeasures (`fire-countermeasures`), Retreat to base (`retreat-to-base`), Unpack into a base (`unpack-into-base`), Web between allies (`web-between-allies`), Shed weapons for speed (`shed-weapons-for-speed`), Crawl on after death (`crawl-on-after-death`), Prime, then set it off (`prime-and-detonate`), Grab and hold (`grab-and-hold`), Spread an infection (`spread-infection`) and Strip effects (`strip-effects`). No researched unit needs them yet, so they are not counted.
 
 ## 4. Patterns by how many franchises use them
 
@@ -76,38 +78,38 @@ games that the pattern file names as examples, so it says how far the idea has s
 
 | Franchises | Patterns, researched | Patterns, known |
 |---:|---:|---:|
-| 1 | 43 | 1 |
-| 2 | 22 | 2 |
-| 3 | 13 | 5 |
+| 1 | 42 | 1 |
+| 2 | 21 | 2 |
+| 3 | 14 | 5 |
 | 4 | 13 | 9 |
-| 5 | 1 | 17 |
+| 5 | 2 | 17 |
 | 6 | 1 | 12 |
 | 7 |  | 15 |
 | 8 |  | 14 |
 | 9 |  | 7 |
-| 10 |  | 4 |
-| 11 |  | 2 |
+| 10 |  | 3 |
+| 11 |  | 3 |
 | 12 |  | 2 |
 | 13 |  | 2 |
-| 16 |  | 1 |
+| 17 |  | 1 |
 
-43 patterns rest on units of one franchise. Each pattern, the most widespread first:
+42 patterns rest on units of one franchise. Each pattern, the most widespread first:
 
 | Pattern | Category | Units | Researched | Known |
 |---|---|---:|---:|---:|
-| Deploy a turret (`deploy-turret`) | Summon | 5 | 4 | 16 |
-| Repair and heal allies (`repair-allies`) | Support | 9 | 6 | 13 |
+| Deploy a turret (`deploy-turret`) | Summon | 6 | 5 | 17 |
+| Repair and heal allies (`repair-allies`) | Support | 11 | 6 | 13 |
 | Launch drones (`launch-drones`) | Summon | 7 | 3 | 13 |
-| Cloak (`cloak`) | Stealth and deception | 10 | 4 | 12 |
-| Build cover (`build-cover`) | Area | 3 | 3 | 12 |
+| Cloak (`cloak`) | Stealth and deception | 12 | 4 | 12 |
+| Build cover (`build-cover`) | Area | 4 | 4 | 12 |
+| Strike back when hit (`retaliate-on-hit`) | Defence | 4 | 3 | 11 |
 | Set up the big hit (`freeze-and-shatter`) | Control | 2 | 2 | 11 |
 | Heal yourself (`heal-self`) | Defence | 2 | 2 | 11 |
 | Garrison or transport (`carry-passengers`) | Transport and garrison | 8 | 4 | 10 |
 | Dash (`dash`) | Mobility | 6 | 3 | 10 |
 | Reinforce a squad (`reinforce-squad`) | Summon | 3 | 3 | 10 |
-| Strike back when hit (`retaliate-on-hit`) | Defence | 3 | 2 | 10 |
-| Leap (`leap`) | Mobility | 9 | 4 | 9 |
-| Rally allies (`rally-allies`) | Support | 7 | 4 | 9 |
+| Leap (`leap`) | Mobility | 10 | 4 | 9 |
+| Rally allies (`rally-allies`) | Support | 8 | 4 | 9 |
 | Take control (`mind-control`) | Conversion | 3 | 3 | 9 |
 | Build linked exits (`build-linked-exits`) | Transport and garrison | 2 | 2 | 9 |
 | Leech the weapon of what you destroy (`leech-weapon-on-kill`) | Conversion | 2 | 1 | 9 |
@@ -116,9 +118,9 @@ games that the pattern file names as examples, so it says how far the idea has s
 | Overclock yourself (`overclock-self`) | Mode change | 7 | 5 | 8 |
 | Fire a power shot (`fire-power-shot`) | Weapon behaviour | 5 | 4 | 8 |
 | Upgrade in the field (`upgrade-in-field`) | Progression | 30 | 3 | 8 |
+| Leave a hazard zone (`leave-hazard-zone`) | Area | 7 | 3 | 8 |
 | Lay mines (`lay-mines`) | Area | 6 | 3 | 8 |
-| Leave a hazard zone (`leave-hazard-zone`) | Area | 6 | 3 | 8 |
-| Burrow or submerge (`burrow`) | Mobility | 7 | 2 | 8 |
+| Burrow or submerge (`burrow`) | Mobility | 9 | 2 | 8 |
 | Gather resources (`gather-resources`) | Support | 3 | 2 | 8 |
 | Become invulnerable (`become-invulnerable`) | Defence | 2 | 2 | 8 |
 | Drop in from above (`drop-in-from-above`) | Mobility | 2 | 2 | 8 |
@@ -128,7 +130,7 @@ games that the pattern file names as examples, so it says how far the idea has s
 | Earn veterancy (`earn-veterancy`) | Progression | 1 | 1 | 8 |
 | Jam sensors (`jam-sensors`) | Stealth and deception | 1 | 1 | 8 |
 | Deploy into siege mode (`deploy-siege-mode`) | Mode change | 14 | 4 | 7 |
-| Disable a machine (`disable-machine`) | Control | 4 | 4 | 7 |
+| Disable a machine (`disable-machine`) | Control | 5 | 4 | 7 |
 | Execute one kind of target (`execute-target`) | Weapon behaviour | 4 | 4 | 7 |
 | Throw an explosive (`throw-explosive`) | Weapon behaviour | 4 | 4 | 7 |
 | Teleport (`teleport`) | Mobility | 8 | 3 | 7 |
@@ -156,10 +158,10 @@ games that the pattern file names as examples, so it says how far the idea has s
 | Steer a beam from orbit (`steer-orbital-beam`) | Area | 1 | 1 | 6 |
 | Switch weapon mode (`switch-weapon-mode`) | Weapon behaviour | 6 | 4 | 5 |
 | Transform between two forms (`transform`) | Mode change | 6 | 4 | 5 |
-| Capture or sabotage a structure (`capture-structure`) | Infiltration | 5 | 3 | 5 |
+| Capture or sabotage a structure (`capture-structure`) | Infiltration | 6 | 3 | 5 |
 | Pull a target (`pull-target`) | Control | 4 | 3 | 5 |
+| Build a structure (`build-structure`) | Support | 3 | 3 | 5 |
 | Disguise (`disguise`) | Stealth and deception | 3 | 2 | 5 |
-| Build a structure (`build-structure`) | Support | 2 | 2 | 5 |
 | Lock in stasis (`lock-in-stasis`) | Control | 2 | 2 | 5 |
 | Convert the fallen (`convert-on-kill`) | Conversion | 2 | 1 | 5 |
 | Bond with one partner (`bond-with-partner`) | Support | 1 | 1 | 5 |
@@ -171,21 +173,21 @@ games that the pattern file names as examples, so it says how far the idea has s
 | Shrug off control (`shrug-off-control`) | Defence | 1 | 1 | 5 |
 | Spawn a decoy (`spawn-decoy`) | Stealth and deception | 1 | 1 | 5 |
 | Tether your guns to a target (`tether-to-target`) | Weapon behaviour | 1 | 1 | 5 |
+| Fortify on death (`fortify-on-death`) | Defence | 2 | 1 | 4 |
 | Merge two units into one (`merge-into-unit`) | Mode change | 2 | 1 | 4 |
 | Confuse enemies (`confuse-enemies`) | Control | 1 | 1 | 4 |
 | Deal damage as a share of health (`deal-percent-damage`) | Weapon behaviour | 1 | 1 | 4 |
 | Fire twice and risk a jam (`double-tap-jam`) | Weapon behaviour | 1 | 1 | 4 |
-| Fortify on death (`fortify-on-death`) | Defence | 1 | 1 | 4 |
 | Generate income in place (`generate-income`) | Support | 1 | 1 | 4 |
 | Rewind yourself (`rewind-self`) | Defence | 1 | 1 | 4 |
 | Shrink a target (`shrink-target`) | Control | 1 | 1 | 4 |
 | Suppress with fire (`suppress-with-fire`) | Control | 1 | 1 | 4 |
+| Dampen missile fire (`dampen-missile-fire`) | Control | 2 | 2 | 3 |
 | Join an ally's crew (`join-ally-crew`) | Transport and garrison | 2 | 2 | 3 |
-| Dampen missile fire (`dampen-missile-fire`) | Control | 1 | 1 | 3 |
 | Refill when an ally buffs you (`refill-on-ally-buff`) | Support | 1 | 1 | 3 |
 | Shroud an area (`shroud-area`) | Stealth and deception | 1 | 1 | 3 |
 | Snare an area (`snare-in-area`) | Control | 1 | 1 | 3 |
-| Hijack a vehicle (`hijack-vehicle`) | Infiltration | 2 | 2 | 2 |
+| Hijack a vehicle (`hijack-vehicle`) | Infiltration | 5 | 2 | 2 |
 | Band together (`band-together`) | Support | 1 | 1 | 2 |
 | Feed on your own side (`consume-ally-for-energy`) | Conversion | 1 | 1 | 1 |
 
@@ -243,6 +245,8 @@ many units break may be too strict.
 | Raider / flanker (roles) without any of these: speed "Fast" or more, pattern "Cloak", pattern "Teleport", target "Low air", target "High air" | 1 | Zergling (StarCraft II) |
 | Railgun / gauss (weapon families) with Projectile (weapon delivery) | 1 | Executioner (Gladiator) (MechWarrior / BattleTech) |
 | Repair tool (weapon families) with Hitscan (weapon delivery) | 1 | Field Mechanic (Command & Conquer: Red Alert) |
+| Spider frame (body plans) on the class Tank / ground vehicle | 1 | Spider Tank (Command & Conquer 4: Tiberian Twilight) |
+| Spider frame (body plans) with Wheels (mobility types) | 1 | Spider Tank (Command & Conquer 4: Tiberian Twilight) |
 | Tesla / electric (weapon families) with Armour-piercing (damage types) | 1 | Voltaic Tank (Tempest Rising) |
 | Torpedoes (weapon families) on the class Walker / mech | 1 | Commander (Planetary Annihilation) |
 | Wheels (mobility types) with Very slow (speed bands) | 1 | SHM-68 "Nakovalnya" (Iron Harvest) |
@@ -256,22 +260,23 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 
 | Where | Notes | No such term | Another term won |
 |---|---:|---:|---:|
-| Roles | 60 | 11 | 49 |
-| Body plans | 27 | 27 |  |
+| Roles | 63 | 12 | 51 |
+| Body plans | 30 | 30 |  |
 | Mobility types | 27 | 27 |  |
 | Damage types | 11 | 8 | 3 |
-| Mechanics without a pattern of their own | 13 | 13 |  |
+| Mechanics without a pattern of their own | 18 | 18 |  |
 | Weapon families | 7 | 7 |  |
-| Weapon traits | 7 | 7 |  |
+| Weapon traits | 10 | 10 |  |
 | Unit classes | 4 | 4 |  |
-| What happens on death | 3 | 3 |  |
-| Armour models and classes | 4 | 3 | 1 |
-| Everything else | 30 | 29 | 1 |
+| What happens on death | 5 | 5 |  |
+| Armour models and classes | 6 | 5 | 1 |
+| Everything else | 38 | 37 | 1 |
 
 ### Roles
 
 | Unit | Got | Wanted |
 |---|---|---|
+| Black Hand (Command & Conquer 4: Tiberian Twilight) | Frontline assault, Area denial | an anti-structure (base-breaking) role |
 | Scarab (Halo Wars 2) | Anti-infantry, Anti-armour, Anti-air | an anti-structure role |
 | Shroud (Halo Wars 2) | Buffer / aura | a protector role for units that hide or shield allies |
 | Kinsano's Cyclops (Halo Wars 2) | Anti-infantry, Frontline assault, Area denial | an anti-structure (anti-building) role |
@@ -283,6 +288,8 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Warp Prism (StarCraft II) | Transport | a role for a unit that is itself a spawn point |
 | Overlord (StarCraft II) | Logistics | a role for units that hold up the team's unit cap |
 | Tempest Sphere (Tempest Rising) | Anti-infantry, Frontline assault | a base-breaking (anti-structure) role |
+| Spartan Tank (Command & Conquer 4: Tiberian Twilight) | Anti-armour, Frontline assault | Area denial *(another term won)* |
+| Spider Tank (Command & Conquer 4: Tiberian Twilight) | Anti-armour | Raider / flanker *(another term won)* |
 | Battle Bus (Command & Conquer: Generals) | Transport, Anti-infantry, Anti-armour | Area denial *(another term won)* |
 | Brute Chieftain (Halo Wars) | Frontline assault, Disabler / control, Anti-infantry | Anti-armour *(another term won)* |
 | Cyclops (Halo Wars) | Frontline assault | Artillery / siege *(another term won)* |
@@ -337,6 +344,9 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 
 | Unit | Got | Wanted |
 |---|---|---|
+| Recon Bike (Command & Conquer (Tiberian Dawn)) | Fixed-gun hull | open motorcycle frame with fixed launchers |
+| Mobile Construction Vehicle (Command & Conquer (Tiberian Dawn)) | Troop carrier | an enclosed utility or cargo hull with no troop compartment |
+| Scorpion Tank (Command & Conquer 4: Tiberian Twilight) | Hull with turret | a tail-mounted gun on a tracked hull with grappling arms |
 | Ghost (Halo Wars) | Fixed-gun hull | open bike frame with fixed guns |
 | Elephant (Halo Wars) | Troop carrier | It is a mobile troop factory rather than a carrier; no body plan describes a vehicle that unfolds into a building. |
 | Anna Kos (Iron Harvest) | Humanoid | a soldier with an animal partner (a humanoid body plus a beast) |
@@ -417,6 +427,11 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 
 | Unit | Got | Wanted |
 |---|---|---|
+| Firehawk (Command & Conquer 4: Tiberian Twilight) | retreat-to-base | a plain rush-home-to-base button |
+| Refractor (Command & Conquer 4: Tiberian Twilight) | retaliate-on-hit | a reflect pattern at any range: a held front shield that turns shots back while the unit does not fire |
+| Spanner (Command & Conquer 4: Tiberian Twilight) | dampen-missile-fire | a pattern for a pressed field that slows every enemy weapon around the unit for a time |
+| Hijacker (Command & Conquer 4: Tiberian Twilight) | rally-allies | a wording for an aura that makes everyone inside it harder to hit |
+| Engineer (Command & Conquer 4: Tiberian Twilight) | no pattern | a clear-mines pattern: find and destroy or defuse enemy mines |
 | Hunter (Halo Wars) | upgrade-in-field | deflect-shots |
 | Prophet of Regret (Halo Wars) | upgrade-in-field | A bought, permanent change of form with no button. transform is a key that switches back and forth, so the upgrade pattern, which allows a whole new form, fits better. |
 | Jackrabbit (Halo Wars 2) | no pattern | a pattern for neutralising or taking map control points |
@@ -447,6 +462,9 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 
 | Unit | Got | Wanted |
 |---|---|---|
+| Grenadier (Command & Conquer (Tiberian Dawn)) | Splash | breaks walls |
+| Firehawk (Command & Conquer 4: Tiberian Twilight) | Splash | a trait for a reload that speeds up near a friendly base |
+| Black Hand (Command & Conquer 4: Tiberian Twilight) | Lingering zone | a term for fires that join: two flames on one spot build a much stronger firestorm |
 | Arbiter (Halo Wars) | Splash | a trait or pattern for healing on a kill |
 | Chrono Legionnaire (Command & Conquer: Red Alert 2) | Root / pin, Silence / disarm | a stasis trait: the target can't act and can't be hurt while held |
 | Boris (Command & Conquer: Red Alert 2) | none | a designator trait: holding the beam calls a strike that lands only while the beam stays on |
@@ -468,6 +486,8 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 
 | Unit | Got | Wanted |
 |---|---|---|
+| Spartan Tank (Command & Conquer 4: Tiberian Twilight) | bail-out (proposal) | a second-life outcome: the first deadly blow leaves a fixed gun with its own health that fights until it falls too |
+| Cyborg Commando (Command & Conquer 4: Tiberian Twilight) | respawn (proposal) | a second-life outcome: the first deadly blow leaves a crippled form that fights on until it falls too |
 | Battle Bus (Command & Conquer: Generals) | bail-out (proposal) | a second-life outcome: the lethal hit turns the hull into a static bunker with fresh health whose riders survive hurt and keep fighting until it falls |
 | M.A.D. Tank (Command & Conquer: Red Alert) | Bail out | crew that leave when a self-destruct starts |
 | Slave Miner (Command & Conquer: Red Alert 2) | Bail out | minions defect to the killer |
@@ -476,6 +496,8 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 
 | Unit | Got | Wanted |
 |---|---|---|
+| Spartan Tank (Command & Conquer 4: Tiberian Twilight) | Directional armour | a second-life armour model: a deadly hit starts another, smaller health bar in a new form |
+| Cyborg Commando (Command & Conquer 4: Tiberian Twilight) | Directional armour, Self-repair | a second-life armour model: a deadly hit starts another health bar in a new form |
 | Battle Bus (Command & Conquer: Generals) | Single health bar | a second-life armour model: a lethal hit starts one more, larger health pool in a new form |
 | William Mason (Iron Harvest) | Downed, revivable | an outer shell with its own health over a pilot who fights on when it breaks |
 | Mammoth Tank (Command & Conquer: Red Alert) | Self-repair | self-repair that stops at a health threshold |
@@ -492,6 +514,8 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | `armament/mount` | Sickle (Command & Conquer: Red Alert 3) | Limited arc | split arcs: several mounts that together cover the whole circle, with only some able to bear on one target |
 | `armament/range` | Yak (Command & Conquer: Red Alert) | Off-screen | long (the band its reach alone gives) |
 | `armament/slot` | Shieldmaiden (Tempest Rising) | acquired | a way to mark a weapon change that a commander power (a doctrine) adds |
+| `body` | Mobile Construction Vehicle (Command & Conquer (Tiberian Dawn)) | box-carrier at size huge | a structure class and body for a deployed building form |
+| `combos` | Orca (Command & Conquer (Tiberian Dawn)) | damage:energy | a link for a side's support power (here the Ion Cannon strike) |
 | `combos` | Hacker (Command & Conquer: Generals) | no link for the Internet Center | a link kind for a friendly building that a unit works with |
 | `cost_band/band` | Enlightened (Tempest Rising) | Very low | a free value, or null allowed for a unit that is never bought in a game with costs |
 | `countered_by` | Atlas (Planetary Annihilation) | class:aircraft | an orbital target or class |
@@ -500,18 +524,24 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | `crew/passengers/kind` | Thunderhead (Tempest Rising) | passenger-cargo | a seat kind for riders housed in a separate structure that the unit places and recalls |
 | `mobility/handling` | Submarine (Command & Conquer: Red Alert) | Steer | a default handling for naval-submerged |
 | `mobility/speed` | Queen (StarCraft II) | Very slow | a speed that depends on the ground |
+| `mobility/traits` | SSM Launcher (Command & Conquer (Tiberian Dawn)) | none | automatic set-up delay after halting |
+| `mobility/traits` | Mobile Construction Vehicle (Command & Conquer (Tiberian Dawn)) | none | a one-way unpack that never packs up |
 | `mobility/traits` | Sentry Drone (Command & Conquer: Generals) | none | an automatic deploy step: the unit stops and unpacks before its weapon can fire and packs up before it moves, with no button |
 | `mobility/traits` | Mammoth Tank (Command & Conquer: Red Alert) | Crush | crush that runs over infantry only |
 | `mobility/traits` | Submarine (Command & Conquer: Red Alert) | none | burrow, as an automatic dive |
+| `modes` | Spartan Tank (Command & Conquer 4: Tiberian Twilight) | no class or body change | a structure class and body plan for a vehicle's fixed gun form |
 | `modes` | Battle Bus (Command & Conquer: Generals) | no class or body change | a structure class and body plan for a vehicle's static bunker form |
 | `modes` | Skitterer (Halo Wars 2) | (none) | an attached mode |
 | `modes` | Slave Miner (Command & Conquer: Red Alert 2) | no class or body change | a structure class and body for a deployed building form |
+| `nature` | Cyborg Commando (Command & Conquer 4: Tiberian Twilight) | Organic | a cyborg term: a living mind in a mostly mechanical body |
+| `nature` | Hijacker (Command & Conquer 4: Tiberian Twilight) | Organic | a cyborg term: a person partly made of machine |
 | `nature` | Archon (StarCraft II) | Organic | a being of energy |
 | `nature` | Hellion (StarCraft II) | Crewed machine | a mode that adds a nature |
 | `resources` | Phoenix Hawk LAM PHX-HK2 (MechWarrior / BattleTech) | Shared heat, Fuel | limited-ammo as a third |
 | `resources` | Enlightened (Tempest Rising) | none | a way to record that the unit is itself its side's second resource |
 | `sensors/traits` | Mobile Gap Generator (Command & Conquer: Red Alert) | none | an always-on area shroud for the enemy, if shroud-area gets a sensor-trait twin |
 | `sensors/traits` | Colossus (StarCraft II) | none | sees up onto higher ground |
+| `strengths` | Chem Warrior (Command & Conquer (Tiberian Dawn)) | immune:toxic | immunity to a harmful ground resource |
 | `strengths` | Thor (StarCraft II) | size:huge | an immune link that can name a weapon trait such as slow |
 | `strengths` | Ultralisk (StarCraft II) | pattern:shrug-off-control | an immune link that can name a weapon trait such as slow or stun |
 | `nature` | Prophet of Regret (Halo Wars) | Crewed machine | Organic *(another term won)* |

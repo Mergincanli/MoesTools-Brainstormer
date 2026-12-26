@@ -10,7 +10,7 @@ and so will the units.
 Roll your own: `npm run roll -- --seed <any text>`. Add `--flavour soviet`, `--tier t2`, `--class walker`, `--role scout`, `--spice 4` or `--parts 8` to steer it,
 and `--count 5` for five at once.
 
-Rolled on data version `9fb027d00d186f5a85804ae12b0ba5cce1c050cae6eaae87b4fd910b1673d431` with generator version 0.5.0.
+Rolled on data version `ca866387a595db949238e794afec88989e2b45569d5318dcccf57c6d6cd9f68b` with generator version 0.5.0.
 
 Spice runs from 1 (grounded: common parts that fit the flavour) to 5 (wild: rare mixes).
 
@@ -247,7 +247,7 @@ Cost Very high, power 7 of 10, complexity 7 of 10, 3 keys. Without its parts: co
 #### Inspiration
 
 - Patterns: `retaliate-on-hit`, `pull-target`, `draw-fire`
-- Source units: `hw1.arbiter.arbiter`, `tempest-rising.veti.thunderhead`, `tempest-rising.veti.vimana`
+- Source units: `cnc4.gdi.refractor`, `hw1.arbiter.arbiter`, `tempest-rising.veti.thunderhead`
 
 ### Girder
 
