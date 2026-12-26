@@ -31,6 +31,8 @@ export interface DrawnPart {
 /** A unit as drawUnit and the range take it: from unitOf, or made by hand. */
 export interface DrawnUnit {
   side: Side
+  /** For a unit without a side: whose shapes it borrows. */
+  shape?: Flavour
   cls: string
   /** The body plan. */
   plan: string
