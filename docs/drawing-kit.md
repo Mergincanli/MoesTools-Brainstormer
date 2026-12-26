@@ -60,6 +60,7 @@ The range is 3D too (`src/app/field/`): `range.ts` in `drawing/` plays, `field.t
 | `field/place.ts`, `kit/lands.js`, `kit/land-*.js` | the ground, walls, trees and crates of each side |
 | `field/blast.ts` | what a look of a weapon is (`Look`), and parts that more looks use |
 | `field/looks-*.ts` | the look of each weapon family, by its id in `data/vocab` |
+| `field/volley.ts` | one shot of the main gun on the table, for the Fire button |
 | `field/sparks.ts` | draws all that flies: `solid`, `strip`, `mark` for one picture, `add` and `burst` for what flies on by itself |
 | `kit/shots.js`, `kit/blaze.js` | the small shapes, and the materials for shots, marks and ground |
 

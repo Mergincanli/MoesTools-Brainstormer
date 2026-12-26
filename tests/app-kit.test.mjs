@@ -21,7 +21,7 @@ const hasBody = (side, plan) => `${side} ${plan}` in bodies || plan in bodies
 
 /** Builds a unit and looks at how big it is. */
 function check(u, name) {
-  const rig = build(u), b = rig.box()
+  const rig = build(u), b = rig.box(true)
   rig.pose({ t: 1.3, aim: .7, roll: 2, moving: 1, kick: 1, apart: .5 })
   for (const v of [...b.min.toArray(), ...b.max.toArray()]) assert.ok(Number.isFinite(v), `${name}: its size is not a number`)
   assert.ok(b.max.y > .8 && b.max.y < 40 && b.max.z - b.min.z > 1 && b.max.z - b.min.z < 60, `${name}: ${b.max.y} high, ${b.max.z - b.min.z} long`)
