@@ -123,6 +123,44 @@ Written in the batch R2 preparation, before any unit of this game was coded, and
   - Minigunner: its only strong-against target is armour, and its rifle fails anti-armour's requires. A unit never claims a role whose requires it fails. So leave anti-armour out, add a fit_note at roles that wants it, and go on to step 5 (assault).
   - Light Tank (anti-infantry, though its shells do little to soldiers) and Grenadier (siege): keep the result, add an uncertain entry at roles/primary, and report it as a rule problem.
 
+### Command & Conquer 4: Tiberian Twilight (`cnc4`)
+
+Written in the batch R2 preparation, before any unit of this game was coded, and checked against the sources by a second researcher. The official profiles were found after that check. The batch codes 11 units: Spartan, Refractor, Spanner, Firehawk, Engineer, Spider Tank, Avatar, Cyborg Commando, Black Hand, Hijacker and Scorpion Tank. Lines about other units are short.
+
+- **Official text sits in two places.** Read them in this order:
+  1. *The official unit profile, where there is one.* EA's old site gave some units a page with Designation, Role, Type and Speed lines and then a story. The wiki keeps exact copies on pages that end in /Profile. Cite them as kind wiki, with a note that they copy EA's site.
+     - In the batch: [Refractor](https://cnc.fandom.com/wiki/Refractor/Profile), [Avatar](https://cnc.fandom.com/wiki/Avatar_(Tiberian_Twilight)/Profile), [Scorpion Tank](https://cnc.fandom.com/wiki/Scorpion_tank_(Tiberian_Twilight)/Profile), [Cyborg Commando](https://cnc.fandom.com/wiki/Cyborg_Commando_(Tiberian_Twilight)/Profile). The other seven have none.
+     - The full list is in [this box](https://cnc.fandom.com/wiki/Template:Tiberian_Twilight_unit_profiles). A unit page links its profile only inside its background text, so it is easy to miss.
+  2. *The manual* (https://store.steampowered.com/manual/47700), one short paragraph for every unit, on printed pages 14 to 26. Upgrades are on 26 to 33 and support powers on 34 to 39. It is the publisher's PDF: cite it as kind official. The copy-check cannot read a PDF, so check paraphrases by hand against its `pdftotext` output.
+- **Roles step 1.**
+  - With a profile, its Role and Type lines are the designation. The Cyborg Commando's Role line only says that it is secret, so treat him as having none.
+  - Without a designation, the manual's paragraph is the official one-line description.
+  - Either way, both texts count for roles step 4 and for roles.secondary.
+- **Roles step 4: the counter table counts.** The manual rates each weapon category against each armour type (page 14). A Good rating for the main weapon's category is official text that calls the unit strong against that kind of target. Halo Wars 2's tooltip grades are read the same way.
+  - Good ratings: Gun against Light; Cannon against Medium ground; Rocket against Medium air; Laser against Heavy and the Crawler; Blast against Reinforced.
+  - Read the armour types as kinds of target: Light is infantry, Medium ground and Heavy are armour, Medium air is air. Reinforced (structures) and the Crawler name no kind, so Blast gives no anti role.
+  - Poor marks a weak point for the drop rule of roles.secondary. Laser is Poor against Light, so a laser unit never gets anti-infantry. Gun is Poor against Heavy, so a gun unit never gets anti-armour from the table. Neutral does neither.
+  - A target that the unit's own profile or paragraph names comes before the table.
+  - The category of each unit's weapon is on the GameReplays class tabs (research notes). Their lines saying which weapon beats the unit's armour name a weapon, not a target, so they never drop a role.
+  - The wiki's [damage types](https://cnc.fandom.com/wiki/Tiberian_Twilight_damage_types) page has Blast as strong and Cannon as poor against Light. That contradicts the manual's table. The table wins.
+- **What this gives for the 11 units:**
+  - Spartan: anti-armour. Its paragraph names no role; a cannon is Good against Medium ground (step 4).
+  - Refractor: anti-armour. The Role line Anti-Heavy is no label or alias, but it is a strong-against line for armour (step 4). The profile only says that it can also fill in against aircraft. That is a hedge and gives no anti-air.
+  - Spanner: support, for its repair beam (step 1).
+  - Firehawk: siege. The manual has it carpet-bomb, a form of bomber (step 1), and bombs dropped from the air give the same at step 3. Anti-air is secondary, from the missiles.
+  - Engineer: support, for his repairs (step 1). Skip the engineer role although he bears its name: he builds and takes over no structure, and a husk is a wrecked unit. No logistics either: every ground unit can carry crystals.
+  - Spider Tank: anti-armour, from its laser (step 4).
+  - Avatar: anti-armour, from the words anti-tank in its Role line (step 1).
+  - Cyborg Commando: infiltrator, because the manual says he hijacks vehicles (step 1). Anti-armour is secondary, from the laser.
+  - Black Hand: assault (step 5). No text names a role, and the flame gun is Blast. Holy Water bombs name a weapon that an upgrade adds, so they count for nothing at the primary role. Weigh anti-infantry (splash) and area-denial (burning ground) as secondary roles.
+  - Hijacker: infiltrator, by name and by text (step 1).
+  - Scorpion Tank: anti-armour. Multi-Role names no role; the laser decides (step 4). Disabler is secondary, for the claw grab.
+- **Other units, if they are ever coded.** Sheppard: the manual's support means its dodge aura, so weigh buffer. Dozer, Slave, Scalpel, Conductor, Archangel and Medusa: support, for repairs. Rhino: siege, since the manual calls its deployed form artillery. The Falcon MLRS is a structure.
+- **Not official:**
+  - The wiki's `role` and `useguns` fields and its prose.
+  - The GameReplays tabs. They look like copies of the in-game tooltips but do not say so. Cite them as kind guide.
+  - The CNCNZ class pages. They repeat most manual paragraphs, but not all. Cite the manual instead.
+
 ## Game-wide mechanics
 
 ### Command & Conquer (Tiberian Dawn) (`cnc-td`)
@@ -174,6 +212,51 @@ Written in the batch R2 preparation, before any unit of this game was coded, and
 - **Side-wide powers** (leave them off): the Ion Cannon and the Nuclear Strike, and the air strike, which multiplayer gives only through a crate. No power gives a unit a button, so no ability has source commander-power.
 - **Leave off too:** crates (a unit that only a crate cloaks has no cloak), selling, Capture the Flag, the Visceroid that can turn up at the highest tech level, delivery by cargo plane, and the free Harvester or helicopter that comes with a Refinery or Helipad.
 
+### Command & Conquer 4: Tiberian Twilight (`cnc4`)
+
+Written in the batch R2 preparation, before any unit of this game was coded, and checked by a second researcher. Sources: the manual (https://store.steampowered.com/manual/47700, printed pages), the wiki pages linked below and the GameReplays tabs (addresses in the research notes).
+
+- **Leave off every unit** (no ability, no pattern):
+  - Basic orders, control groups, guard and reverse move (manual, pages 10 to 12). A repair unit set to guard follows its charge and mends it.
+  - Command points. They come back when a unit is lost or scrapped.
+  - The Crawler, each player's moving base: it builds the units and mends those close to it.
+  - Capturing nodes, towers and huts by standing near them. Only ground units can.
+  - Entering and leaving bunkers, buildings and carriers, the Eject All button included.
+  - Support powers (manual, pages 34 to 39). None gives a unit a button.
+  - The four common boosts (Range, Speed, Refire, Accuracy). They reach most Tier 1 units and a few Tier 2 ones, the Hijacker among them.
+  - Random crates, an option of custom matches.
+- **Carrying crystals** (universal pick-up key, no pattern): any ground unit can carry a Tiberium crystal home for upgrade points. The load slows it, weakens it, and stops its abilities, cliff jumps and burrowing ([GameReplays](https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7138726)). The carrier can blow the crystal up and die with it: never code `self-destruct` for this. The Engineer is singled out as a good carrier: a strength.
+- **Veterancy** (no `earn-veterancy`): every unit ranks up, and every rank toughens it. No self-repair armour model from rank. The sources disagree on when self-healing starts: Heroic in the manual (page 11), Elite in a developer's answer on the [game's page](https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight).
+  - Exception in the batch: a vehicle that the Cyborg Commando takes has top rank at once. Say so in his hijack ability.
+- **Green and blue cores** (dropped by destroyed units). A green core gives a rank: leave it off. A blue core shows up only for the Offense class and gives each type its own change ([Blue Tiberium core](https://cnc.fandom.com/wiki/Blue_Tiberium_core)). Follow the Generals salvage rule:
+  - A change of numbers goes in notes or in the weapon's summary. More barrels of the same gun count as numbers.
+  - A new weapon, or one of another family, is an acquired weapon plus one triggered ability, both linking `leech-weapon-on-kill`.
+  - In the batch every change is numbers: Refractor (damage, chance to reflect), Spider Tank (damage), Cyborg Commando (fire rate), Avatar (two more cannons), Scorpion Tank (damage). The other six get nothing special.
+  - The Scorpion's sources disagree. The core page has the tail beam split to hit several enemies, which would be the prism family. The unit's own page and [GameReplays](https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236) list only more damage. Follow those two, record no acquired weapon, and name the split in an uncertain entry marked sources_disagree.
+  - Keep cores out of on_death.notes.
+- **Directional armour** (armour model `directional`): every unit, soldiers and aircraft included. The manual says so for all units (page 12, Reverse Move box): hits from the side hurt more, and hits from behind most. Say in armour.notes that it is a rule of the game and that no source says how much more.
+  - Up to three models fit. Avatar: directional and zonal. Cyborg Commando: directional and self-repair (GameReplays, wiki). The other nine: directional alone.
+- **No crushing.** A developer's answer on the game's page says vehicles do not run soldiers over. So no `crush` trait, and no immunity to it as a strength.
+- **Cliffs.** Units with jump jets or hover gear cross cliffs on a plain move order (manual, page 11).
+  - Jump jets (soldiers): mobility trait `leap` plus one passive ability that links `leap`, as for the StarCraft II Reaper. The pattern's ledge-hop variant is this case. A jump is never `climb`: that trait's coding rule says so.
+  - In the batch: the Engineer only. His mobility is `foot`, not jetpack: the suit only takes him over cliffs, and he does what only ground units can do (capture, carry crystals).
+  - Hover vehicles (none in the batch): `climb`, whose coding rule names hover thrust, with the break recorded in atypical.
+  - Burrowed units cross cliffs too. Put that in the burrow summary, with no `leap` or `climb`.
+- **Burrowing** (`burrow`): Spider Tank and Scorpion Tank. Each gets the mobility trait, one toggle ability and a burrowed mode. A burrowed unit is unseen unless detected, takes less damage and moves slower (manual, page 11). No page read says whether it can fire, or keep up the Laser Web, from below: leave that open in an uncertain entry.
+- **Stealth** (`cloak`): in the batch only the Cyborg Commando, and only after the Infiltration Module is bought: a passive, source upgrade. Stealthed units show when they fire. Cloak gives no stealth sensor trait.
+- **Detection** (sensor trait `detector`): the Engineer and the Spanner. Inside a building the Engineer stops detecting ([stealth guide](https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-guide-stealth-guide-part-one-stealth-detection&st=2)): sensors.notes.
+- **Husks.** Six units leave a wreck that an Engineer can claim ([Husk](https://cnc.fandom.com/wiki/Husk)): Mammoth, Mastodon, Rhino, Avatar, Widow and Aftershock. On_death wreck, basis in-game. In the batch: the Avatar only. The Refractor leaves none.
+  - The Engineer's claim is `recover-wreck`, an active ability, source innate.
+  - The bought Backup Systems upgrade lets a husk mend itself and stand up again. It is bought for the whole side, so it goes in the Avatar's on_death.notes, not in outcomes or abilities. The manual and the Avatar's page have it rise at full health; the [upgrade's page](https://cnc.fandom.com/wiki/Backup_systems) says the unit then starts with half. The husk can be destroyed or claimed before that.
+- **Default deaths.** Everything else follows decision 3C. A falling aircraft hurts what it lands on, but that is not `death-blast`.
+- **Fire on the ground.** Flames leave burning ground, and flames that cross make a firestorm (manual, page 10). Give the Black Hand's flame gun the `zone` trait and put the firestorm in the summary.
+- **Halting and missing** (no trait, no note): laser units must stop to fire ([Scorpion Tank](https://cnc.fandom.com/wiki/Scorpion_tank_(Tiberian_Twilight)), Game unit). Cannons often miss while the shooter or the target moves; rockets miss moving targets. Accuracy Boost cures this at Tier 1 only, so the Avatar keeps missing. Use it in weaknesses and matchups.
+- **Repairing** (`repair-allies`): Engineer and Spanner in the batch. The Engineer cannot mend aircraft; the Spanner mends air and ground. Medical Training heals soldiers inside a vehicle or building: name it in the Black Hand's armour.notes.
+- **Friendly fire:** none as a rule. Set the trait only where a page says that a weapon hurts its own side.
+- **Bought class upgrades** (source upgrade) that add a button, a weapon or a cloak are recorded on the unit.
+  - In the batch: Mirror Plating (Refractor), Weapon Dampeners (Spanner), Infiltration Module (Cyborg Commando), Dark Armaments (Black Hand), Data Worm (Hijacker).
+  - No page says whether units already on the field get them. As for Halo Wars 2, do not link `upgrade-in-field`; add an uncertain entry at the ability instead.
+
 ## Research notes
 
 ### Command & Conquer (Tiberian Dawn) (`cnc-td`)
@@ -224,3 +307,72 @@ Written in the batch R2 preparation, before any unit of this game was coded.
   - Longer names: Armored Personnel Carrier, Chemical Warrior, Mobile Construction Vehicle, each with the suffix.
   - Small second word: Flame tank, Mammoth tank, Stealth tank, Communications center, each with the suffix.
   - No suffix: Repair facility.
+
+### Command & Conquer 4: Tiberian Twilight (`cnc4`)
+
+Written in the batch R2 preparation, before any unit of this game was coded.
+
+- **Which version.** Patch 1.03. The manual is launch text, and the patch notes are incomplete (1.02 changed the Reckoner's riders without saying much else). Read each unit's own page for patch remarks.
+- **Pages to use.**
+  - Wiki titles: [Spartan tank](https://cnc.fandom.com/wiki/Spartan_tank), [Refractor](https://cnc.fandom.com/wiki/Refractor), [Spanner](https://cnc.fandom.com/wiki/Spanner), [Firehawk](https://cnc.fandom.com/wiki/Firehawk_(Tiberian_Twilight)), [Engineer](https://cnc.fandom.com/wiki/Engineer_(Tiberian_Twilight)), [Spider tank](https://cnc.fandom.com/wiki/Spider_tank), [Avatar](https://cnc.fandom.com/wiki/Avatar_(Tiberian_Twilight)), [Cyborg Commando](https://cnc.fandom.com/wiki/Cyborg_Commando_(Tiberian_Twilight)), [Black Hand](https://cnc.fandom.com/wiki/Black_Hand_(Tiberian_Twilight)), [Hijacker](https://cnc.fandom.com/wiki/Hijacker_(Tiberian_Twilight)), [Scorpion tank](https://cnc.fandom.com/wiki/Scorpion_tank_(Tiberian_Twilight)). The Spanner and Hijacker pages are stubs.
+  - Upgrades with a page: [Weapon dampeners](https://cnc.fandom.com/wiki/Weapon_dampeners), [Data worm](https://cnc.fandom.com/wiki/Data_worm), [Backup systems](https://cnc.fandom.com/wiki/Backup_systems). Supersonic Thrusters, Mirror plating and Mirror coat have none.
+  - GameReplays tabs, one address with a number at the end: https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792 is GDI Offense. The others: 7012822 GDI Defense, 7012839 GDI Support, 7013236 Nod Offense, 7013270 Nod Defense, 7013298 Nod Support, 7013561 upgrades, 7133222 prices and tiers. They give price, tier, health, armour word, weapon category and buttons, but never speed, sight or range.
+  - CNCNZ's GDI Support and Nod Offense pages answer with a bot check. Leave them alone.
+  - Do not cite the wiki's Tiberium core page: it is about Kane's Wrath.
+- **Tier and price.**
+  - Take the tier from the unit's Tier number. The wiki's Rank is the player's account level: name it in tier.basis only.
+  - In command points: 3 is low, 6 medium, 10 high.
+  - Availability: the Cyborg Commando is unique (one alive per player). The rest are open.
+- **Armour class.**
+  - The armour_map reads the armour word on the GameReplays tabs. Light: Spanner, Engineer, Spider Tank, Cyborg Commando, Black Hand, Hijacker. Medium: Scorpion Tank. Medium Aircraft, which is light: Firehawk. Heavy: Refractor, Avatar.
+  - **Named step up to heavy:** the four Medium battle tanks, Hunter, Avenger, Sheppard and Spartan. The first two set the price anchor; the wiki calls the other two main battle tanks as well.
+  - Refractor and Avatar are Tier 3, so check A (body size) can still make them super-heavy.
+- **Damage types.** The damage_map covers the categories. **Named exceptions (step 3 under armament[].damage):**
+  - Fire: flame weapons and fire bombs (Black Hand, Flame Tank, Salamander, Vertigo, Leviathan, the Slave's mines).
+  - Sonic: Shockwave, Rhino, Mastodon and the Zone Raider's bombs. Electric: High Confessor, the Conductor's electrolysis. Toxic: Marauder, the Tiberium clouds of Specter and Aftershock. Emp: the Conductor's grenades, the Dozer's mines, the Medusa's rocket.
+  - The Firehawk's bombs are not on this list: they stay explosive. Its wiki infobox calls them incendiary, but the text of the same page gives fire bombs to the Vertigo as a difference, and GameReplays lists them on the Vertigo only. Add an uncertain entry marked sources_disagree.
+  - Rocket maps to armour-piercing, yet here it is the anti-aircraft category. Never read it as proof of anti-armour.
+- **What a weapon can hit.** GameReplays marks the Spartan, Avatar and Black Hand as able to attack ground units only: leave air out. The lasers (Refractor, Spider Tank, Cyborg Commando, Scorpion Tank) and the Firehawk's missiles reach aircraft. The game does not split its fliers, so list low air and high air.
+- **Speed.** Follow the plain division: the figure divided by the Zone Trooper's 5.
+  - Only six units have a figure. In the batch that is the Firehawk (air speed 10): twice the reference, fast.
+  - The other ten have words at most: Fast (Engineer), Medium (Avatar, Scorpion Tank), Medium-Slow (Refractor), Medium-Fast (Cyborg Commando), and fast, slow or quick in the wiki's prose. The registry does not adopt this game's speed words, so the Speed bands rule puts them in mobility.notes.
+  - Judge those ten from neighbours. The Raider's figure is just under the edge of fast, and its page says only the Attack Bike outruns it. The Mammoth, whose chassis the Refractor uses, is medium by its figure. That leaves all ten at medium, each with an uncertain entry at mobility/speed.
+  - Useful comparisons for that entry: the Hijacker is slower than the Cyborg Commando, and the Engineer usually outruns the fighting units.
+  - Where a figure clashes with the page's words (Mammoth, Raider, Mastodon), the band follows the figure and gets an uncertain entry.
+- **Sight and range.** Only the Engineer has words in the batch: Medium for both, and the range is his repair beam's. For the others, sight is medium with basis proposal, and range follows the family's default unless a source compares.
+- **Health figures that disagree** (wiki, then GameReplays): Spartan 450 plus 200 as a turret, or 600; Spanner 200 or 120; Firehawk 1,000 or 500. Name the clash in armour.notes in words, with an uncertain entry marked sources_disagree. Refractor, Engineer, Avatar and Scorpion Tank agree.
+- **Magazines.** No weapon in the batch has one. The Firehawk carries one bomb and two missiles and reloads in flight, faster near a Crawler, without landing. So no `magazine` (one shot, a fixed pair) and no `limited-ammo`: put the reload in the summaries.
+- **A mechanic with no registered pattern** keeps an empty patterns list and a fit_note that names the mechanic wanted. Nine new ids were registered for this batch on 27 December 2026, before the fill, so link them: `unpack-into-base` (Mobile Construction Vehicle), `web-between-allies` (Spider Tank), `shed-weapons-for-speed` (Avatar), `crawl-on-after-death` (Cyborg Commando), `prime-and-detonate` (Black Hand), `grab-and-hold` (Scorpion Tank), `spread-infection` (Hijacker), `strip-effects` (Spanner) and `sap-enemy-fire` (Hijacker). They have no pattern file yet: judge the fit by the summary in data/pattern-registry.json, and say so in your report when it does not fit.
+- **The 11 units, point by point.**
+  - **Spartan.** Its second life as a gun turret is `fortify-on-death`: one triggered ability plus a mode with that pattern in via, as for the Generals Battle Bus. The pattern's gun-shell variant had no source until now.
+    - The turret cannot move, starts at full health and can be repaired. No source says it ever drives again.
+    - Mode target: structure, since the turret takes the Heavy armour of the Tier 1 gun turrets. Say in the summary that shells then hurt it less and lasers more.
+    - On_death describes the end of the turret: the 3C default.
+  - **Refractor.** The front mirror is a passive, source innate, linking `retaliate-on-hit`. Add a fit_note: the pattern answers attackers close by, while the mirror answers at any distance.
+    - It works only while the tank holds its fire; to shoot, it drops the mirror.
+    - Sources differ on what goes back: only lasers (profile), or shells too (wiki, In-game unit). Uncertain entry, sources_disagree.
+    - Mirror Plating adds the Refraction button: a second ability, active, source upgrade, same pattern (its reflect-window variant). For a short time shots split and strike several enemies. The passive chance to reflect goes in the first ability's summary.
+    - Name trap: the manual uses mirror coat for the passive chance, the profile for the timed effect.
+  - **Spanner.** Aircraft. Its repair beam is the main weapon: family repair-tool, linking `repair-allies`, with no repair ability beside it (as for the Red Alert 1 Field Mechanic).
+    - System Restore is innate, active. It lifts one harmful effect from friends (`repair-allies`, cleanse variant) and one boost from enemies (`strip-effects`): link both.
+    - Weapon Dampeners is bought, active. The slow-all-attacks variant of `dampen-missile-fire` is this case: link it, with a fit_note that the pattern's summary speaks of missiles only.
+  - **Firehawk.** Two weapons, bombs and missiles, both always carried. Supersonic Thrusters is innate: neither the manual nor GameReplays lists it as an upgrade, only the wiki infobox does. It flies home to the Crawler at a higher speed: `retreat-to-base`, never `dash`.
+  - **Engineer.** One shared entry, since both sides' versions differ only in looks. The repair beam is the main weapon, as for the Spanner.
+    - The mine-clearing gun is a second weapon. The wiki says it can fire at ground enemies, badly, and further down that it does nothing to them: list the ground targets, add an uncertain entry. No pattern covers clearing mines: a fit_note on that weapon, no ability.
+  - **Spider Tank.** Class vehicle, mobility wheels: each of its four legs ends in a wheel, and the wheels rule puts such legs in the notes.
+    - The Laser Web forms between several Spiders and hurts enemies inside it. It is a passive that links `web-between-allies`.
+    - Docking in the Widow is the Widow's ability. Here it is a combo.
+  - **Avatar.** Three cannons as built (two arms, chest): one weapon entry. As health falls the arm cannons break off and it speeds up; repairs bring them back. Code `zonal`, plus a triggered ability that links `shed-weapons-for-speed`.
+    - Self-repair is left off: the manual ties regeneration to upgrades, GameReplays lists none, and only the wiki has it heal out of combat. Uncertain entry, sources_disagree.
+    - Nature: uncrewed-machine, because the profile says a pilot steers it from afar. Crew model: solo, not remote, since the pilot is only in the story.
+  - **Cyborg Commando.** At zero health he comes back without legs and crawls on. That is a triggered ability and a second mode. It is not `fortify-on-death`: he still moves. It links `crawl-on-after-death`, also in the via of the mode.
+    - Only this stage can take a vehicle: `hijack-vehicle`, source innate. He holds it still at touching range, then takes it. The profile settles whose: an enemy's.
+    - His laser fires without the charge-up that other lasers need (profile).
+  - **Black Hand.** The flame gun takes the flamethrower family. GameReplays lists Ignite Ground without explaining it: treat it as the gun's `zone` trait, no ability, with an uncertain entry.
+    - Holy Water needs Dark Armaments, though the manual reads as if it were built in. Active, source upgrade: a cloud that does little harm until any flame sets it off. Link `prime-and-detonate` for the ignition, and `leave-hazard-zone` only if the cloud harms by itself.
+  - **Hijacker.** No weapon. Hijack Vehicle works at touching range: `hijack-vehicle`, innate. When the stolen vehicle dies, the Hijacker climbs out: part of that ability's summary.
+    - Weapon Scrambler makes nearby enemies miss more. GameReplays calls it passive; a heading in the wiki's quote list hints at an order. Code passive, linking `sap-enemy-fire`, with an uncertain entry.
+    - Data Worm is bought, active: harm over time, a burst, then a jump to another enemy close by. Not `infest-vehicle`: nobody rides along. It links `spread-infection`.
+  - **Scorpion Tank.** Class vehicle, mobility tracks: no text says so, but the pictures on its page show them.
+    - The claw grab is one active ability, letting go included. It takes light and medium targets. The profile has the claws shut a medium vehicle down with a current, so link `disable-machine`; soldiers and light units are lifted and dragged. Link `grab-and-hold` as well. The `disable-machine` link also meets the disabler role's requires.
+    - The tail laser is the only weapon. The claws add none.

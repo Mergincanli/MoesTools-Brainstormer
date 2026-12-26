@@ -1180,25 +1180,26 @@
       ],
       "cost_thresholds": {
         "currency": "command points",
-        "basis": "Anchor: 6 command points, the price of both main battle tanks (GDI Hunter, Nod Avenger); thresholds at 0.5, 0.9, 1.4 and 2 times the anchor. The game has no money: a unit takes its command points out of a cap of 50 and gives them back when it is lost.",
+        "basis": "Anchor: 6 command points, the price of both main battle tanks (GDI Hunter, Nod Avenger); thresholds at 0.5, 0.9, 1.4 and 2 times the anchor. The game has no money: each unit takes its command points out of the player's limit and gives them back when it is lost. The wiki puts the limit at 50; the manual says it changes with the mission and the number of players.",
         "low": 3,
         "medium": 5.4,
         "high": 8.4,
         "very-high": 12
       },
       "speed_reference": "Zone Trooper (GDI basic infantry): land speed 5 in the infobox of its wiki page",
-      "sight_reference": "Zone Trooper: sight Medium in the infobox of its wiki page",
+      "sight_reference": "Zone Trooper: sight Medium in the infobox of its wiki page. The wiki grades sight in words. Read Medium as medium and Far as long; no unit read has a word for short. A unit with no word is medium, basis proposal.",
       "range_reference": "Zone Trooper: range Medium in the infobox of its wiki page",
       "damage_map": {
         "Gun": "kinetic",
         "Cannon": "armour-piercing",
         "Beam": "energy",
         "Rocket": "armour-piercing",
-        "Blast": "explosive"
+        "Blast": "explosive",
+        "Laser": "energy"
       },
       "scope": "added",
-      "added_reason": "Asked for by Mustafa on 26 December 2026. Each player fields one class (offence, defence or support) in five-a-side matches without base building, close to a team shooter, and units have abilities that no other game in the registry has, such as a laser that forces enemies to shoot at the tank and lasers that link several small walkers into a web.",
-      "teaches_patterns": ["draw-fire"],
+      "added_reason": "Asked for by Mustafa on 26 December 2026. In matches of five against five, each player picks one class (offence, defence or support) and leads a small army from a moving base, which is close to how a team shooter splits its jobs. What it teaches: a tank that becomes a gun turret when it is destroyed (the Spartan), a mirror that throws shots back while the tank holds its fire (the Refractor), an engineer who claims wrecks for his side, a jet that rushes home on a key (the Firehawk), soldiers who take enemy vehicles (the Hijacker and the Cyborg Commando), and tanks that travel underground (the Spider and Scorpion Tanks).",
+      "teaches_patterns": ["fortify-on-death", "retaliate-on-hit", "recover-wreck", "retreat-to-base", "hijack-vehicle", "burrow"],
       "status": "in-progress",
       "sources": [
         {
@@ -1232,8 +1233,38 @@
           "accessed": "2026-12-26",
           "supports": ["cost_thresholds"],
           "note": "Command points work as a cap on units; there are no credits."
+        },
+        {
+          "url": "https://store.steampowered.com/manual/47700",
+          "title": "Command & Conquer 4: Tiberian Twilight manual (PDF)",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "supports": ["tier_map", "cost_thresholds", "damage_map"],
+          "note": "The publisher's manual, hosted by Steam. Printed pages 8 and 9 explain command points and the three tiers; the counter table on page 14 names the weapon categories."
+        },
+        {
+          "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792",
+          "title": "Command & Conquer 4 game info: GDI Offense, GameReplays.org",
+          "kind": "guide",
+          "accessed": "2026-12-26",
+          "supports": ["armour_map", "damage_map", "cost_thresholds", "tier_map"],
+          "note": "Gives each unit of the class its armour word, weapon category, price and tier. Its sister tabs do the same for the other five classes."
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Mastodon",
+          "title": "Mastodon, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["sight_reference"],
+          "note": "Infobox: sight Far, the only grade above Medium found in this game."
         }
-      ]
+      ],
+      "armour_map": {
+        "Light": "light",
+        "Medium": "medium",
+        "Medium Aircraft": "light",
+        "Heavy": "heavy"
+      }
     },
     {
       "id": "renegade",

@@ -67,7 +67,7 @@ A unit counts once in a category, however many of its patterns it uses.
 | Infiltration | 3 | 2 | 10 |
 | Progression | 2 | 3 | 31 |
 
-In the registry without a pattern file: Brace (`brace`), Recover a wreck (`recover-wreck`), Fire countermeasures (`fire-countermeasures`) and Retreat to base (`retreat-to-base`). No researched unit needs them yet, so they are not counted.
+In the registry without a pattern file: Brace (`brace`), Recover a wreck (`recover-wreck`), Fire countermeasures (`fire-countermeasures`), Retreat to base (`retreat-to-base`), Unpack into a base (`unpack-into-base`), Web between allies (`web-between-allies`), Shed weapons for speed (`shed-weapons-for-speed`), Crawl on after death (`crawl-on-after-death`), Prime, then set it off (`prime-and-detonate`), Grab and hold (`grab-and-hold`), Spread an infection (`spread-infection`), Strip effects (`strip-effects`) and Sap enemy fire (`sap-enemy-fire`). No researched unit needs them yet, so they are not counted.
 
 ## 4. Patterns by how many franchises use them
 

@@ -1,0 +1,1095 @@
+{
+  "game": "cnc4",
+  "notes": {
+    "role_line": "### Command & Conquer 4: Tiberian Twilight (`cnc4`)\n\n- **Official text: the game manual.** Publisher's PDF, served by Steam: https://store.steampowered.com/manual/47700 (units on printed pp.14-25). Every unit gets one short paragraph. There is no designation or type line. Cite it as kind official. The copy-check cannot read a PDF, so check paraphrases by hand.\n- **Roles step 1** takes that paragraph as the official one-line description. It names a role only by label or alias, in any word form. Examples: Attack Bike, hit-and-run (raider); Venom, harass (raider); Shockwave, siege; Juggernaut and Spectre, artillery (siege); Falcon MLRS, bombardment (siege); Vertigo, bomber (siege, still subject to siege's coding rule and requires); Armadillo and Reckoner, carrying troops (transport); Engineer, Spanner, Scalpel, Conductor and Archangel, repair (support); Hijacker and Cyborg Commando, hijack (infiltrator); Hurricane, scouting (scout). No role: Hunter and Avenger (tank wording), Sheppard (support meant as firepower).\n- **No labelled strong-against or weak-against lines.** The prose does name targets for some units, to be read as the RA1 note reads its paragraphs: Wolf (infantry); Zone Enforcer (infantry and light vehicles); Zone Trooper (tanks); Sandstorm, Zone Defender, Ascended and Mantis (aircraft); Zone Captain (massed ground units, structures); Zone Raider (structures); High Confessor (heavy tanks, structures).\n- **Counter table (manual p.14), official and game-wide.** Rated Good: Gun against Light; Cannon against medium ground (it cannot hit air); Rocket against medium air; Laser against Heavy and Crawler (Poor against Light); Blast against Reinforced, the structure armour. Proposed reading for roles step 4 and roles.secondary: the Good rating of a main weapon's category counts as official strong-against text. So Gun gives anti-infantry, Cannon and Laser anti-armour, Rocket anti-air (only if that weapon can hit air), Blast no role. The table has words and no figures, so this is an interpretation for the orchestrator to confirm.\n- **Tooltip lines.** The GameReplays class guides (https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792 and sibling tabs) print, for each unit, the target its weapon category beats, the category that beats its armour, abilities and upgrades. The manual says an in-game tooltip shows what a unit can do, what its upgrades change and how it is armoured, and the guides' upgrade texts match the manual's wording, so these look like tooltip copies. The guides do not say so. A line saying the unit's armour is weak to a category describes the armour class, not the unit's job: never drop a secondary role for it.\n- **CNCNZ class pages** (https://cncnz.com/games/tiberian-twilight/gdi-offense-class/ and siblings) repeat the manual paragraph for most units. Their text differs for the Crawlers, Engineer, Hunter, Sandstorm, Mastodon, Armadillo, Rhino, Juggernaut, Falcon, Black Hand, Temple of Nod, Hijacker and Leviathan. Where it comes from is unverified, so count CNCNZ as official only where it matches the manual, and cite it as community.\n- **Not official:** the wiki infobox fields `role` and `useguns`, and wiki prose.",
+    "game_wide": "### Command & Conquer 4: Tiberian Twilight (`cnc4`)\n\nWritten in batch R2 preparation, before any CNC4 unit is coded, from the game manual (https://store.steampowered.com/manual/47700), the Command & Conquer Wiki pages linked below and the GameReplays CNC4 guides.\n\n- **Basic orders** (move, attack, attack-move, reverse move, stop, scatter, guard, stances, waypoints, formation move, force fire, control groups, rally point): leave off. Exceptions, for notes: only artillery can force-fire on empty ground; defence buildings cannot capture; a repair unit on guard follows its charge and repairs it (manual).\n- **Command points and decommissioning:** leave off. A unit costs CP, which return when it dies or is decommissioned; one killed while decommissioning gives the enemy double victory points (manual).\n- **Crawler:** each player's moving base builds the units. Unpacked, it repairs units nearby; units build faster in spawn zones. Leave all of it off the units.\n- **Carrying Tiberium** (universal pick-up, leave off): a unit takes a crystal to a spawn zone or held Uplink Tower for upgrade points. While carrying it is slower and more fragile and loses its abilities but can still fire; GameReplays adds that cliff jumping and burrowing stop, stealth is revealed and only ground units collect (https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7138726). The carrier can drop the crystal or detonate it, dying in a large blast. Do not code `self-destruct` for this. Engineers are singled out as good carriers: a strength.\n- **Tiberium cores** (dropped by destroyed units; keep out of on_death.notes): green gives one veterancy rank; blue, seen only by the Offense class, gives a unit-specific upgrade (https://cnc.fandom.com/wiki/Blue_Tiberium_core). Proposed, following the GLA salvage precedent: where a blue core changes a weapon's family or adds a weapon (Mammoth cannons to railguns, Mantis ballistic missile), record an acquired weapon and one triggered ability, both `leech-weapon-on-kill`. Number changes go in notes; a new multi-target hit (Striker, Scorpion) in the weapon summary; the Widow's extra Spider seats in notes.\n- **Veterancy** (Veteran, Elite, Heroic): every unit, defence buildings included (https://cnc.fandom.com/wiki/Veterancy). Ranks toughen; Heroic self-heals and, by the manual, hits harder (a developer answer on the game's wiki page says ranks add no damage; the manual is the official text). No `earn-veterancy`, and no self-repair armour model from rank. Exceptions for strengths: Hunter ranks faster; Commando takes top rank while garrisoned (manual). Spider Tank and Widow rank faster with the Arachnophobia upgrade (notes).\n- **Directional armour:** every unit takes extra damage from the sides and most from behind (manual p.12). Code the armour model directional on every unit and say in armour.notes that it is a game rule. Where a unit would need a third armour model, note which was left out.\n- **No crushing:** infantry cannot be run over (developer answer quoted on https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight). No `crush` trait on any unit, and do not list immunity to crushing as a strength.\n- **Garrisons and transports:** entering and leaving are universal keys. Bunkers, civilian buildings and some vehicles protect riding infantry and lengthen their range; not every infantry unit can go in (manual). Each carrier records its own seats (`carry-passengers`). The Slave is the one Nod vehicle that can itself go into buildings and transports (https://cnc.fandom.com/wiki/Slave_(Tiberian_Twilight)).\n- **Capturing** TCN nodes, Uplink Towers, tech turrets and Mutant Hovels by standing near them (more nearby CP wins; ground units only): a game-mode rule, leave off.\n- **Husks:** Mammoth, Mastodon, Rhino, Avatar, Widow and Aftershock leave one (https://cnc.fandom.com/wiki/Husk): on_death wreck, basis in-game. Capturing husks is `recover-wreck` on the Engineer. The bought Backup Systems upgrade, which revives a husk at half health, goes in on_death.notes, not as an outcome (https://cnc.fandom.com/wiki/Backup_systems).\n- **Air units crash** and damage what they land on. This is not death-blast under our rule: code the default.\n- **Stealth, detection, burrowing:** stealthed units are unseen, radar included, until they fire. Burrowed units gain armour, move slower, are unseen unless detected and can climb cliffs (notes only). A detected stealthed unit keeps its dodge bonus and a detected burrowed one its armour. Record per unit: `cloak` on Specter and Stealth Tank; on Cobra and Vertigo (Cloak Module) and Cyborg Commando (Infiltration Module) as source upgrade. `burrow` on Spider Tank, Scorpion, Tyrant, Widow, and Reckoner (Drilltip upgrade). Detector sensor on both Engineers, Bulldog and Spanner; Shockwave only with Resonance Amplifier; the Hurricane detects through its sensor pods. Dozer and Slave outposts also detect.\n- **Cliff jumping:** units on hover gear or jump jets cross cliffs on an ordinary move order (manual). Proposed, as for the StarCraft II Reaper: trait `leap` plus a passive ability linking `leap`. Native (GameReplays): both Engineers, Talon, Striker, Shockwave, Sandstorm, Commando, Conductor, Zone Captain. Zone Defender, Raider, Trooper and Enforcer only with the Assault Packs upgrade (source upgrade). Where the unit also has the Jump Jets button, let that one `leap` ability carry the trait and mention cliffs in its summary. Hover units break the trait's mobility limit: record it in atypical.\n- **Missing and dodging:** Cannon units tend to miss while moving or at moving targets, and Rocket units miss moving targets, until Accuracy Boost (manual; https://cnc.fandom.com/wiki/Tiberian_Twilight_damage_types). No pattern; use it in matchups. The Commando never misses (manual): a strength. Dodge is a game stat: code evasive only where a unit's own page gives it a dodge of its own.\n- **Repairs:** beyond the unpacked Crawler, repairing is a unit's own ability (`repair-allies` on Engineer, Spanner, Scalpel, Conductor, Archangel, Dozer, Slave). The Medical Training upgrade, which heals garrisoned infantry, goes in notes.\n- **Self-repair is per unit:** Devout, Ascended, Enlightened, Reaper and Cyborg Commando regain health by themselves (GameReplays): armour model self-repair on each. The wiki also says the Avatar does out of combat; the guide does not list it, so add an uncertain entry.\n- **Magazines:** several units (Wolf, Bulldog, Raider, Hurricane, Hammerhead, Zone Enforcer, Devout, Marauder) have a manual Reload button. Proposed: treat as weapon handling, no ability, mention the magazine in the weapon summary.\n- **Upgrades bought with upgrade points:** the four common boosts (Range, Speed, Refire, Accuracy) only change numbers on Tier 1 units: leave off. Class upgrades that add a button or weapon are recorded on the named units with source upgrade (Assault Packs, Dark Armaments, Demolitions Kit, Missile Storm, Mirror Plating, Dispersion Bays, Resonance Amplifier, Weapon Dampeners, Cloak Module and the rest). The manual speaks of upgrades improving units in the field, but no page says outright that units already built receive them. Proposed: link `upgrade-in-field` with an uncertain entry.\n- **Support powers** (Support class, paid with Support Points, lost with the Crawler): leave off. None gives a named unit a new button; some just drop a unit or cores.\n- **Sprint** is not game-wide: record `dash` on each infantry unit that has the button (Zone Trooper, Enforcer, Defender, Raider and Captain).\n- **Eject All** on carriers matches the universal evict key: leave off. **Random crates** are a custom-match option: leave off.",
+    "registry_findings": [
+      {
+        "path": "armour_map",
+        "current": "absent",
+        "proposed": "{\"Light\":\"light\",\"Medium\":\"medium\",\"Medium Aircraft\":\"light\",\"Heavy\":\"heavy\"} and a registry note: Hunter and Avenger step up to heavy (the anchor tanks). Reinforced is left out because only structures have it. Mammoth, Mastodon and other huge t3 units still go super-heavy by check A.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792 and https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236 give each unit's armour word: Light for all infantry and light craft, Medium for Hunter and Avenger (and most 6 CP ground units), Heavy for the big units. https://store.steampowered.com/manual/47700 calls the Hunter GDI's workhorse battle tank and the Avenger Nod's primary tank. Without a map, step 2 of the armour-class steps would code both anchor tanks medium, against the heavy class's definition. Medium Aircraft to light follows the vocabulary (planes and helicopters are light) and the hw1 map; choose medium instead if these should stand apart from Venom and Spanner.",
+        "severity": "missing"
+      },
+      {
+        "path": "damage_map/Laser",
+        "current": "absent (only \"Beam\": \"energy\")",
+        "proposed": "add \"Laser\": \"energy\" and keep Beam",
+        "evidence": "https://store.steampowered.com/manual/47700 p.14 names the category Laser in its counter table; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236 labels unit weapons Laser; https://cnc.fandom.com/wiki/Tiberian_Twilight_damage_types calls the same category Beam.",
+        "severity": "missing"
+      },
+      {
+        "path": "damage_map (registry note, damage step 3)",
+        "current": "no overrides; flame, sonic and lightning weapons would take the Blast mapping (explosive)",
+        "proposed": "Registry note: flame guns, fireballs and fire bombs are fire (Black Hand, Flame Tank, Salamander flame units, Leviathan fireballs); sonic shells and pulses are sonic (Shockwave, deployed Rhino); Tiberium lightning and electrolysis are electric (High Confessor, Conductor); corrosive Tiberium shells are toxic (Marauder).",
+        "evidence": "https://store.steampowered.com/manual/47700 pp.14-25 and the upgrade pages describe these weapons as named. Renegade's damage_map already sends Tiberium ammunition to toxic.",
+        "severity": "missing"
+      },
+      {
+        "path": "tier_map/3",
+        "current": "absent",
+        "proposed": "{\"gate\":\"Mutant Hovel\",\"band\":\"t1\"}",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7138842 says a captured Mutant Hovel lets a player recruit the Forgotten; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013305 and https://cnc.fandom.com/wiki/Visceroid_(Tiberian_Twilight), https://cnc.fandom.com/wiki/Ironback, https://cnc.fandom.com/wiki/Scrapbus_(Tiberian_Twilight) give them CP prices and no tier. Each unit needs a tier band, so they need a gate. The t1 band is a judgement: nothing but the capture is required.",
+        "severity": "missing"
+      },
+      {
+        "path": "sources (support for tier_map)",
+        "current": "tier_map rests only on the CNCNZ GDI Offense page, which lists unit tiers but not what a tier is",
+        "proposed": "add the manual (official; tier_map, damage_map, cost_thresholds), Tier_2_Tech, UP and Tier_3_Tech (wiki; tier_map)",
+        "evidence": "https://cnc.fandom.com/wiki/Tier_2_Tech: an upgrade costing 5 upgrade points, open from player rank 5. https://cnc.fandom.com/wiki/Tier_3_Tech: 7 points, rank 12. https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013561 puts Tier 3 at 9 points, so the price is contested. https://cnc.fandom.com/wiki/UP: points come from Tiberium crystals brought home, and the whole team receives them. https://store.steampowered.com/manual/47700 pp.8-9 says the same of tiers and crystals.",
+        "severity": "missing"
+      },
+      {
+        "path": "cost_thresholds/basis",
+        "current": "... a unit takes its command points out of a cap of 50 and gives them back when it is lost.",
+        "proposed": "... a unit takes its command points out of the player's budget (50 by the wiki; the manual says it varies with mission and player count) and gives them back when it is lost.",
+        "evidence": "https://cnc.fandom.com/wiki/Command_point states a fixed maximum of 50; https://store.steampowered.com/manual/47700 pp.8-9 says the cap differs by mission or number of players.",
+        "severity": "unclear"
+      },
+      {
+        "path": "speed_reference",
+        "current": "Zone Trooper (GDI basic infantry): land speed 5 in the infobox of its wiki page",
+        "proposed": "\"Zone Trooper (GDI basic infantry): land speed 5 in the infobox of its wiki page, a unitless figure with no stated source. Few units have one; where a figure contradicts the unit's page or the manual (Mammoth, Raider), band from the comparison and add an uncertain entry.\" The last clause departs from plain division, so it needs the orchestrator's yes.",
+        "evidence": "https://cnc.fandom.com/wiki/Zone_trooper_(Tiberian_Twilight) shows 5. Only Zone Trooper, Mammoth 6, Mastodon 3, Raider 7 (land), Firehawk 10 and Hammerhead 5 (air) have numbers. https://cnc.fandom.com/wiki/Mammoth_tank_(Tiberian_Twilight) calls the Mammoth rather slow although 6 beats the reference; https://cnc.fandom.com/wiki/Raider_(Tiberian_Twilight) praises its speed, second only to the Attack Bike, although 7/5 bands medium. No figure was found in the manual, the guides or StrategyWiki, so whether these are engine values is unverified. The Zone Trooper stays the best reference: the only basic gun infantry with speed, sight and range filled in.",
+        "severity": "unclear"
+      },
+      {
+        "path": "sight_reference",
+        "current": "Zone Trooper: sight Medium in the infobox of its wiki page",
+        "proposed": "\"Zone Trooper: sight Medium in the infobox of its wiki page. Grades on the wiki's words: Medium is medium, Far is long (Mastodon); no unit is marked short. A unit with no word is medium, basis proposal.\"",
+        "evidence": "The sight_reference schema text asks which grades mean short, medium and long. https://cnc.fandom.com/wiki/Zone_trooper_(Tiberian_Twilight) and https://cnc.fandom.com/wiki/Mastodon show the two words in use (Medium, Far); only five unit infoboxes have one, and where the words come from is not stated.",
+        "severity": "missing"
+      }
+    ],
+    "other_notes": "- **has_costs true is right.** CP is the one price of taking a unit from the Crawler and is shown on its tooltip (manual pp.8-9). wic, wargame, broken-arrow and ps2 also use point currencies with has_costs true; false is used where nothing is bought (battlefield, arc-raiders, mechwarrior). CP also limits army size, but it is the price, so it goes in cost_band.raw.\n- **Cost bands in whole CP** with the current thresholds: 3 is low, 6 and 8 medium, 10 high, 12 very high. The values 5.4 and 8.4 band the same as exact ratios, so they are left alone.\n- **Tier against rank.** Take tier from the unit's Tier number. A wiki rank (Rank 1 to 20) is the persistent account level that unlocks the unit for the player, not a match tech gate (https://cnc.fandom.com/wiki/Tiberian_Twilight_ranks): put it in notes. Zone Trooper needs rank 1; Spartan rank 5 yet is Tier 1; Mastodon and Kodiak rank 20. Tier upgrades survive a class change.\n- **Numbers are scarce.** Unit pages with speed: six numbers (listed in the speed_reference finding) and six words (Engineer Fast; Avenger, Hunter, Flame Tank, Sandstorm and Orca Medium). Range words: Engineer, Zone Trooper, Avenger (Medium), Mastodon (Long), Raider (Short), Ironback (melee). Sight words: Engineer, Zone Trooper, Avenger, Raider (Medium), Mastodon (Far). With no speed figure, band from comparisons and add an uncertain entry at mobility.speed; with no sight word, medium as a proposal; with no range word, compare or use the family default.\n- **Rocket stays armour-piercing** as in cnc3 and ra3, but in this game it is the anti-aircraft category (only neutral against ground armour). Never read it as anti-armour evidence.\n- **Availability:** Commando and Cyborg Commando are unique (one active per player). The CP limit does not make others limited.\n- **Source conflicts to flag:** Reaper armour (wiki Heavy, GameReplays Light); Armadillo price (wiki infobox 10 CP, CNCNZ and GameReplays 8); Devout armour reads Infantry on the wiki, Light in the guide.\n- **Manual paragraphs fold in unlockable parts.** Black Hand's Holy Water bombs and the Enlightened's suicide run read as built in, but both need Dark Armaments (GameReplays for Black Hand, the wiki for Enlightened). The Mantis missile needs a blue core; Commando C4 needs an upgrade.\n- **On-death behaviour to catch (manual):** Spartan turns into a repairable turret when destroyed (`fortify-on-death`); Avenger scatters mines; Flame Tank blows up its fuel.\n- **Buttons easy to miss:** Supersonic Thrusters on Firehawk and Vertigo sends them back to the Crawler faster (`retreat-to-base`, not dash). Commando has a Commandeer Vehicle button (GameReplays lists it with no description). Forgotten: Visceroid explodes to attack, Ironback has Leap and Smash.\n- **Wiki page names:** cite the resolved title (Mastodon and Refractor have no suffix; AW-12 Mastodon and AT-414 Refractor redirect). The wiki's Tiberian Twilight unit categories miss Armadillo, Cobra, Hammerhead, Hurricane, Orca, Spanner, Thunderhead, Tyrant and Widow.\n- **GameReplays tabs** (append to https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=): 7012792 GDI Offense, 7012822 GDI Defense, 7012839 GDI Support, 7013236 Nod Offense, 7013270 Nod Defense, 7013298 Nod Support, 7013305 Forgotten, 7013561 Upgrades, 7133222 prices and tiers, 7138726 Tiberium, 7138842 tech structures. They give CP, tier, hit points and abilities, but no speed, sight or range.\n- **CNCNZ** Nod Offense and GDI Support pages returned a bot check to this session; use the manual and GameReplays for those classes.\n- **Version:** patches 1.01 to 1.03 list fixes, options and maps and no unit balance changes seen, so the manual's launch text still applies (https://cnc.fandom.com/wiki/Tiberian_Twilight_patch_1.03).",
+    "pages_read": [
+      "https://store.steampowered.com/manual/47700",
+      "https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight",
+      "https://cnc.fandom.com/wiki/Command_point",
+      "https://cnc.fandom.com/wiki/Tiberian_Twilight_damage_types",
+      "https://cnc.fandom.com/wiki/Tier_2_Tech",
+      "https://cnc.fandom.com/wiki/Tier_3_Tech",
+      "https://cnc.fandom.com/wiki/UP",
+      "https://cnc.fandom.com/wiki/Tiberian_Twilight_ranks",
+      "https://cnc.fandom.com/wiki/Veterancy",
+      "https://cnc.fandom.com/wiki/Blue_Tiberium_core",
+      "https://cnc.fandom.com/wiki/Tiberium_core",
+      "https://cnc.fandom.com/wiki/Husk",
+      "https://cnc.fandom.com/wiki/Backup_systems",
+      "https://cnc.fandom.com/wiki/Stealth",
+      "https://cnc.fandom.com/wiki/Crawler",
+      "https://cnc.fandom.com/wiki/Assault_packs",
+      "https://cnc.fandom.com/wiki/Dark_Armaments",
+      "https://cnc.fandom.com/wiki/Tiberian_Twilight_patch_1.01",
+      "https://cnc.fandom.com/wiki/Tiberian_Twilight_patch_1.02",
+      "https://cnc.fandom.com/wiki/Tiberian_Twilight_patch_1.03",
+      "https://cnc.fandom.com/wiki/Ascended",
+      "https://cnc.fandom.com/wiki/Black_Hand_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Commando_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Cyborg_Commando_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Devout",
+      "https://cnc.fandom.com/wiki/Engineer_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Enlightened_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/High_Confessor",
+      "https://cnc.fandom.com/wiki/Hijacker_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Reaper_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Visceroid_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Zone_captain",
+      "https://cnc.fandom.com/wiki/Zone_defender",
+      "https://cnc.fandom.com/wiki/Zone_enforcer",
+      "https://cnc.fandom.com/wiki/Zone_lancer",
+      "https://cnc.fandom.com/wiki/Zone_raider_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Zone_trooper_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Attack_bike_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Avatar_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Avenger_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Bulldog",
+      "https://cnc.fandom.com/wiki/Centurion",
+      "https://cnc.fandom.com/wiki/Conductor",
+      "https://cnc.fandom.com/wiki/Dozer_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Flame_tank_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/GDI_Offense_Crawler",
+      "https://cnc.fandom.com/wiki/Gideon%27s_Crawler",
+      "https://cnc.fandom.com/wiki/Hunter",
+      "https://cnc.fandom.com/wiki/Ironback",
+      "https://cnc.fandom.com/wiki/Juggernaut_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Mammoth_tank_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Mantis_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Marauder_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Mastodon",
+      "https://cnc.fandom.com/wiki/Nod_Offense_Crawler",
+      "https://cnc.fandom.com/wiki/Raider_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Reckoner_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Refractor",
+      "https://cnc.fandom.com/wiki/Rhino_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Sandstorm_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Scorpion_tank_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Scrapbus_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Sheppard_tank",
+      "https://cnc.fandom.com/wiki/Shockwave_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Slave_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Spartan_tank",
+      "https://cnc.fandom.com/wiki/Specter_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Spider_tank",
+      "https://cnc.fandom.com/wiki/Stealth_tank_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Striker",
+      "https://cnc.fandom.com/wiki/T.E.U._Lifter",
+      "https://cnc.fandom.com/wiki/Talon_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Titan_Mk._II_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Underminer",
+      "https://cnc.fandom.com/wiki/Wolf",
+      "https://cnc.fandom.com/wiki/Archangel",
+      "https://cnc.fandom.com/wiki/Arcus",
+      "https://cnc.fandom.com/wiki/Basilisk_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Firehawk_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Global_Stratospheric_Transport",
+      "https://cnc.fandom.com/wiki/GST_Methuselah",
+      "https://cnc.fandom.com/wiki/GST_Tzadik",
+      "https://cnc.fandom.com/wiki/GST_Uzziel",
+      "https://cnc.fandom.com/wiki/Kodiak_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Leviathan",
+      "https://cnc.fandom.com/wiki/Medusa",
+      "https://cnc.fandom.com/wiki/Paladin_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Salamander_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Scalpel",
+      "https://cnc.fandom.com/wiki/Venom_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Vertigo_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Armadillo",
+      "https://cnc.fandom.com/wiki/Cobra_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Hammerhead_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Hurricane",
+      "https://cnc.fandom.com/wiki/Orca_(Tiberian_Twilight)",
+      "https://cnc.fandom.com/wiki/Spanner",
+      "https://cnc.fandom.com/wiki/Thunderhead",
+      "https://cnc.fandom.com/wiki/Tyrant",
+      "https://cnc.fandom.com/wiki/Widow",
+      "https://cncnz.com/games/tiberian-twilight/gdi-offense-class/",
+      "https://cncnz.com/games/tiberian-twilight/gdi-defense-class/",
+      "https://cncnz.com/games/tiberian-twilight/nod-defense-class/",
+      "https://cncnz.com/games/tiberian-twilight/nod-support-class/",
+      "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792",
+      "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012822",
+      "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012839",
+      "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236",
+      "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013270",
+      "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013298",
+      "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013305",
+      "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013561",
+      "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7133222",
+      "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7138726",
+      "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7138842",
+      "https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-guide-stealth-guide-part-one-stealth-detection&st=2",
+      "https://strategywiki.org/wiki/Command_%26_Conquer_4:_Tiberian_Twilight"
+    ],
+    "tool_problems": [
+      "page-text.mjs: CNCNZ nod-offense-class and gdi-support-class: the cached copies were a bot-check page asking to wait for verification; left alone.",
+      "page-text.mjs: a manualmachine.com copy of the manual: HTTP 403; left alone, used the publisher's PDF from Steam instead.",
+      "page-text.mjs: gamestar.de: HTTP 403; left alone.",
+      "Web search: the only copy of the Prima official guide found was an unauthorised upload; not opened.",
+      "My wiki API helper sent a User-Agent containing the project name; use a generic one in later runs."
+    ]
+  },
+  "verdicts": {
+    "verdicts": [
+      {
+        "claim": "Role line: the manual is the official text, one short paragraph per unit, no designation or type line, cite as official",
+        "real": true,
+        "reason": "Read whole. Every unit has a name and a paragraph of one to three sentences; the PDF is the publisher's, served by Steam.",
+        "evidence": "https://store.steampowered.com/manual/47700 (PDF read with pdftotext), unit entries on printed pp.14-26."
+      },
+      {
+        "claim": "Role line: units are on printed pp.14-25",
+        "real": false,
+        "reason": "The three Forgotten units come after the Medusa, one page later.",
+        "evidence": "https://store.steampowered.com/manual/47700, printed p.26: Visceroid, Ironback and Scrapbus stand above the upgrades list. Upgrades run pp.26-33 and powers pp.34-39.",
+        "correction": "Units on printed pp.14-26 (the Forgotten on p.26), upgrades pp.26-33, support powers pp.34-39."
+      },
+      {
+        "claim": "Role line: the examples of roles named by label or alias (Attack Bike, Venom, Shockwave, Juggernaut, Spectre, Vertigo, Armadillo, Reckoner, Engineer, Spanner, Scalpel, Conductor, Archangel, Hijacker, Cyborg Commando, Hurricane)",
+        "real": false,
+        "reason": "Each example given is supported by the paragraph, but the list misses units that the same rule names, and one entry is not a unit. As a rule for coders it would leave out roles.",
+        "evidence": "https://store.steampowered.com/manual/47700: Rhino p.17 (its deployed form is called artillery); Dozer p.16 and Slave p.22 (both repair structures); Medusa p.25 (heals units); Falcon MLRS p.18 stands among the Defense structures; Firehawk p.20 is described as carpet-bombing.",
+        "correction": "Add: Rhino, artillery (siege); Dozer and Slave, repair (support), although the target is structures; Medusa, unit healing (support). Drop Falcon MLRS or mark it as a structure. Ask the orchestrator whether the verb used for the Firehawk counts as a word form of bomber. The word Engineer is also a role label, but this Engineer builds and converts nothing, so take only support."
+      },
+      {
+        "claim": "Role line: Sheppard names no role, because support is meant as firepower",
+        "real": false,
+        "reason": "The manual puts the dodge bonus for nearby friendlies above the tank's own gun, so the support wording is about helping others. Our support role still fails, because it requires repair or resupply, but the reason given is wrong and a fitting role is missed.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.19, Sheppard; https://cnc.fandom.com/wiki/Sheppard_tank describes the same dodge aura on units close to it.",
+        "correction": "Sheppard: the manual calls it a support tank for its dodge aura. support is skipped only because its requires (repair or resupply) are not met; weigh buffer, which is what the paragraph describes."
+      },
+      {
+        "claim": "Role line: Hunter and Avenger name no role (tank wording)",
+        "real": true,
+        "reason": "Both paragraphs only say that the vehicle is the side's standard tank.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.15 (Hunter) and p.20 (Avenger)."
+      },
+      {
+        "claim": "Role line: there are no labelled strong-against or weak-against lines in the manual",
+        "real": true,
+        "reason": "No unit entry has such a label; the only labelled ratings are in the counter table.",
+        "evidence": "https://store.steampowered.com/manual/47700 pp.14-26."
+      },
+      {
+        "claim": "Role line: the prose targets listed (Wolf, Zone Enforcer, Zone Trooper, Sandstorm, Zone Defender, Ascended, Mantis, Zone Captain, Zone Raider, High Confessor)",
+        "real": false,
+        "reason": "All ten are right, but others with a named target are left out, so a coder would think their paragraphs name none.",
+        "evidence": "https://store.steampowered.com/manual/47700: Titan Mk. II p.15 (heavy units), Paladin p.19 (heavies), Tyrant p.25 (heavies and ground units), Cobra p.24 (ground); Kodiak and Firehawk p.20 give one weapon for ground and another for air.",
+        "correction": "Add Titan Mk. II (heavy units), Paladin (heavies), Tyrant (heavies and ground units), Cobra (ground units), and the ground and air split of the Kodiak and Firehawk weapons."
+      },
+      {
+        "claim": "Role line: counter table, manual p.14: the Good ratings, Cannon cannot hit air, Laser Poor against Light",
+        "real": true,
+        "reason": "The table reads as the note says and holds words only. Treating a Good rating as official strong-against text is an interpretation, and the note says so.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.14, counter table: Gun is good against Light, Cannon against medium ground, Rocket against medium air, Laser against Heavy and the Crawler, Blast against Reinforced."
+      },
+      {
+        "claim": "Role line: Reinforced is the structure armour, so Blast is the category that beats structures",
+        "real": false,
+        "reason": "Only structures have Reinforced, but not all of them do. The Tier 1 defences start with Heavy armour and get Reinforced from an upgrade, so Laser beats them until then.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012822 (Outpost, Bunker, Guardian Cannon, Missile Turret) and https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013270 (Outpost, Bunker, Viper Turret, Rocket Pod) print Heavy with a Reinforce upgrade; https://cnc.fandom.com/wiki/Titan_Mk._II_(Tiberian_Twilight) also calls the laser good against Tier 1 defences that are not upgraded.",
+        "correction": "Blast against Reinforced: higher-tier structures from the start, Tier 1 defences only after their Reinforce upgrade (Heavy before it, where Laser is the counter)."
+      },
+      {
+        "claim": "Role line: GameReplays guides print, for each unit, what it beats, what beats its armour, abilities and upgrades; they look like tooltip copies but do not say so",
+        "real": true,
+        "reason": "All class tabs were read. Upgrade lines match the manual closely, the manual describes a tooltip with the same content, and no tab states its origin.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792, tab 7012822, tab 7012839, tab 7013236, tab 7013270, tab 7013298; https://store.steampowered.com/manual/47700 on the tooltip and the armour types."
+      },
+      {
+        "claim": "Role line: CNCNZ class pages repeat the manual, except for the thirteen entries listed",
+        "real": true,
+        "reason": "A word-run comparison of the four readable pages with the manual gives the same exceptions.",
+        "evidence": "https://cncnz.com/games/tiberian-twilight/gdi-offense-class/, https://cncnz.com/games/tiberian-twilight/gdi-defense-class/, https://cncnz.com/games/tiberian-twilight/nod-defense-class/, https://cncnz.com/games/tiberian-twilight/nod-support-class/ against https://store.steampowered.com/manual/47700. The other two class pages are bot checks in the cache, so they could not be compared."
+      },
+      {
+        "claim": "Role line: wiki infobox role and useguns fields and wiki prose are not official",
+        "real": true,
+        "reason": "They are written by editors and cite no publisher text.",
+        "evidence": "https://cnc.fandom.com/wiki/Sheppard_tank and https://cnc.fandom.com/wiki/Spartan_tank, infobox role field."
+      },
+      {
+        "claim": "Game-wide: basic orders are left off; only artillery force-fires on empty ground; defence buildings cannot capture; guards that can repair do so",
+        "real": true,
+        "reason": "All of it is in the controls chapters. One detail to add: other units can force-fire on neutral structures only, and nobody on allies.",
+        "evidence": "https://store.steampowered.com/manual/47700 pp.10-12 (orders, capturing, force fire, guarding)."
+      },
+      {
+        "claim": "Game-wide: CP return when a unit dies or is decommissioned; a kill during decommissioning doubles the victory points",
+        "real": true,
+        "reason": "The manual states both. The wiki speaks of double experience instead of victory points; the manual wins.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.8, Command Points; https://cnc.fandom.com/wiki/Command_point."
+      },
+      {
+        "claim": "Game-wide: the Crawler builds the units, repairs nearby when unpacked, and spawn zones speed up building",
+        "real": true,
+        "reason": "Confirmed; the building bonus is described as slight.",
+        "evidence": "https://store.steampowered.com/manual/47700 pp.8 and 10; https://cnc.fandom.com/wiki/Crawler."
+      },
+      {
+        "claim": "Game-wide: carrying Tiberium (slower, more fragile, no abilities, can fire; no cliff jumping or burrowing, stealth lost, ground units only; drop or detonate)",
+        "real": true,
+        "reason": "Both sources agree. The guide gives the size of the penalty: half speed and half armour.",
+        "evidence": "https://store.steampowered.com/manual/47700 on harvesting; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7138726."
+      },
+      {
+        "claim": "Game-wide: green core gives one veterancy rank, blue core is seen by Offense only and gives a unit-specific upgrade",
+        "real": true,
+        "reason": "Stated by the manual and detailed per unit by the wiki.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.11, Tiberium Cores; https://cnc.fandom.com/wiki/Blue_Tiberium_core."
+      },
+      {
+        "claim": "Game-wide: blue cores that change a family or add a weapon are Mammoth and Mantis; Striker and Scorpion get a new multi-target hit that goes in the weapon summary",
+        "real": false,
+        "reason": "The list is short and Striker and Scorpion are misplaced. By the tie-break in our weapon families, a beam that splits to hit several targets is prism, not laser. So that core does change the family and, by the note's own rule, needs an acquired weapon and a triggered ability. The Avatar core adds weapons too.",
+        "evidence": "https://cnc.fandom.com/wiki/Blue_Tiberium_core (Striker and Scorpion beams split, Titan gets a second cannon, Avatar two more arms); https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792 (Striker splits too); https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236 (Avatar gains two cannons; for the Scorpion only more damage). Prism against laser: docs/vocabularies.md, weapon families.",
+        "correction": "Acquired weapon plus triggered ability, both leech-weapon-on-kill, for: Mammoth, Mantis, Avatar (two cannons), Striker and Scorpion (laser becomes prism). A second copy of a weapon already carried (Titan cannon, Mammoth missile rack) goes in the summary or notes. For the Scorpion add an uncertain entry, since GameReplays prints a damage rise only."
+      },
+      {
+        "claim": "Game-wide: a blue core turns the Mammoth's cannons into railguns",
+        "real": false,
+        "reason": "Only the wiki says railguns. The GameReplays guide describes the same core as more cannon damage, which would be a number change.",
+        "evidence": "https://cnc.fandom.com/wiki/Blue_Tiberium_core and https://cnc.fandom.com/wiki/Mammoth_tank_(Tiberian_Twilight) (railguns, plus a second missile rack) against https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792 (more cannon damage).",
+        "correction": "Record the wiki version with an uncertain entry (sources_disagree) that names the GameReplays reading."
+      },
+      {
+        "claim": "Game-wide: veterancy has three ranks, covers defence buildings, toughens units; Heroic hits harder by the manual, while a developer answer says no damage bonus",
+        "real": true,
+        "reason": "All confirmed. The Veterancy page sides with the developer answer on damage. The manual stays the official text.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.11; https://cnc.fandom.com/wiki/Veterancy; https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight, Bases and units."
+      },
+      {
+        "claim": "Game-wide: self-healing from rank comes at Heroic",
+        "real": false,
+        "reason": "The manual says Heroic, but the developer answer and the GameReplays stealth guide put healing at Elite. The note flags the damage conflict and misses this one.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.11 (Heroic); https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight, Bases and units (Elite); https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-guide-stealth-guide-part-one-stealth-detection&st=2 (Elite brings less damage taken and healing).",
+        "correction": "Self-healing: Heroic by the manual, Elite by the developer answer and GameReplays. It stays uncoded, but flag the conflict. Add the exception that Visceroids do not rank up in the normal way (wiki, Visceroid page)."
+      },
+      {
+        "claim": "Game-wide: the Commando takes top rank while garrisoned (manual)",
+        "real": false,
+        "reason": "The manual says the reverse: he gives top rank to what he is inside. The wiki explains it: he boards a vehicle that the player owns, the vehicle becomes Heroic at once, and he cannot leave until it is destroyed.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.15, Commando; https://cnc.fandom.com/wiki/Commando_(Tiberian_Twilight), Game unit section.",
+        "correction": "Strength and ability: the Commando lifts the friendly vehicle he boards to Heroic at once; he is locked in and comes out only when it is destroyed. The Cyborg Commando does the same to a vehicle he hijacks (wiki, his page)."
+      },
+      {
+        "claim": "Game-wide: Hunter ranks faster; Spider Tank and Widow rank faster with Arachnophobia",
+        "real": true,
+        "reason": "Confirmed.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.15 and p.31; https://cnc.fandom.com/wiki/Hunter; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236."
+      },
+      {
+        "claim": "Game-wide: directional armour applies to every unit, so code directional everywhere and note the game rule",
+        "real": true,
+        "reason": "The manual states it for all units, and our word list lets directional cover a rule that a game applies to every unit.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.12, Reverse Move box; docs/vocabularies.md, armour model directional."
+      },
+      {
+        "claim": "Game-wide: where a unit would need a third armour model, note which was left out",
+        "real": false,
+        "reason": "Our field allows three models, so a third is recorded, not dropped.",
+        "evidence": "docs/fields.md, the armour.models row (about line 65), and schemas/source-unit.schema.json, armour models with maxItems 3 (read with a node one-liner).",
+        "correction": "Up to three armour models fit. Only a fourth would be left out and noted."
+      },
+      {
+        "claim": "Game-wide: infantry cannot be crushed, so no crush trait and no strength for immunity",
+        "real": true,
+        "reason": "The developer answer on the game page says so, and no unit entry in the manual or guides mentions crushing.",
+        "evidence": "https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight, Bases and units."
+      },
+      {
+        "claim": "Game-wide: garrisons protect riders and lengthen their range; not every infantry unit can enter",
+        "real": true,
+        "reason": "Confirmed.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.12, Garrisoning Infantry."
+      },
+      {
+        "claim": "Game-wide: each carrier records its own seats with carry-passengers",
+        "real": false,
+        "reason": "This breaks the paired-entries rule in docs/fields.md: when riders fire their own guns the pattern is passenger-sets-weapon, never both. Armadillo riders fire from inside. Reckoner riders fire too (halted by the manual, also on the move since patch 1.02 by the wiki).",
+        "evidence": "https://cnc.fandom.com/wiki/Armadillo, Game unit; https://cnc.fandom.com/wiki/Zone_captain (same tactic); https://cnc.fandom.com/wiki/Reckoner_(Tiberian_Twilight), Background; https://store.steampowered.com/manual/47700 p.22; docs/fields.md, Paired entries.",
+        "correction": "Armadillo and Reckoner: passenger-sets-weapon. The Widow is different: its docked Spider Tanks feed its laser, so rule on it from its own page. carry-passengers only for a carrier whose riders cannot fire."
+      },
+      {
+        "claim": "Game-wide: the Slave is Nod's only vehicle able to garrison or ride",
+        "real": true,
+        "reason": "True for Nod. The Dozer is its GDI match and should be named beside it.",
+        "evidence": "https://cnc.fandom.com/wiki/Slave_(Tiberian_Twilight); https://cnc.fandom.com/wiki/Dozer_(Tiberian_Twilight), Background.",
+        "correction": "Add: the Dozer is the one GDI vehicle that can do the same."
+      },
+      {
+        "claim": "Game-wide: capturing by standing near, more CP wins, ground units only, leave off",
+        "real": true,
+        "reason": "The manual counts CP. GameReplays speaks of the number of units; the manual wins.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.11, Capturing Structures; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7138842."
+      },
+      {
+        "claim": "Game-wide: six units leave a husk (Mammoth, Mastodon, Rhino, Avatar, Widow, Aftershock); the Engineer captures husks; Backup Systems revives at half health",
+        "real": true,
+        "reason": "Same six on both wiki pages, and the GameReplays class tabs print Backup Systems on the large units. A Widow killed while burrowed is an exception (listed under missing).",
+        "evidence": "https://cnc.fandom.com/wiki/Husk; https://cnc.fandom.com/wiki/Backup_systems; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792, tab 7012822, tab 7013236 and tab 7013270."
+      },
+      {
+        "claim": "Game-wide: air units crash and hurt what they land on; not death-blast",
+        "real": true,
+        "reason": "Confirmed on the game page, and our source rule for death-blast leaves a crash out.",
+        "evidence": "https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight; docs/vocabularies.md, death-blast."
+      },
+      {
+        "claim": "Game-wide: stealth and burrow rules, including the bonus kept when detected",
+        "real": true,
+        "reason": "Confirmed.",
+        "evidence": "https://store.steampowered.com/manual/47700 pp.10-11; https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight; https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-guide-stealth-guide-part-one-stealth-detection."
+      },
+      {
+        "claim": "Game-wide: per-unit list of cloak, burrow and detector units",
+        "real": true,
+        "reason": "Every entry matches. The guide adds that Nod's only detectors are its Engineer and its outpost.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236, tab 7013270, tab 7013298, tab 7012839; https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-guide-stealth-guide-part-one-stealth-detection with &st=1, &st=2 and &st=3."
+      },
+      {
+        "claim": "Game-wide: cliff jumping on an ordinary move order, with the native and upgrade lists",
+        "real": true,
+        "reason": "Manual and guide agree. The wiki page for Assault Packs says all of the class infantry, the guide says selected ones; the guide's per-unit lines carry the list.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.11, Cliff Jumping; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792, tab 7012822, tab 7012839; https://cnc.fandom.com/wiki/Assault_packs."
+      },
+      {
+        "claim": "Game-wide: code cliff jumping as trait leap plus a passive leap ability, as for the StarCraft II Reaper; hover breaks only the mobility limit",
+        "real": false,
+        "reason": "The precedent is a walker. The leap trait also lacks the unit class that several hover craft take, the leap pattern describes a cooldown, and the climb trait's own source rule mentions hover thrust up cliffs. The note weighs none of this.",
+        "evidence": "docs/vocabularies.md, traits leap and climb with their limits and source rules; data/pattern-registry.json, leap; the Reaper record in data/.",
+        "correction": "Put both options to the orchestrator: (a) leap for all, or (b) climb for the hover vehicles and leap for jump-jet infantry. Both break class and mobility limits on hover craft, so record atypical entries either way. Option (b) fits the coding rules better: climb names hover thrust and tells us to code it even then. Also note the exception: the Thunderhead hovers in ground mode but is too heavy to cross cliffs (wiki, Thunderhead)."
+      },
+      {
+        "claim": "Game-wide: Cannon units miss while moving or at moving targets, Rocket units at moving targets, until Accuracy Boost",
+        "real": false,
+        "reason": "The missing is confirmed, but the cure is only for Tier 1. Mammoth, Avatar, Sandstorm and other higher-tier cannon or rocket units never get the boost.",
+        "evidence": "https://store.steampowered.com/manual/47700 pp.26-30 (boosts); https://cnc.fandom.com/wiki/Tiberian_Twilight_damage_types; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792 and tab 7013236 (no Accuracy Boost printed on those units).",
+        "correction": "Cannon and Rocket units miss as described; Accuracy Boost removes it at Tier 1 only; Tier 2 and 3 units keep missing."
+      },
+      {
+        "claim": "Game-wide: the Commando never misses; dodge is a game stat, code evasive only from a unit's own page",
+        "real": true,
+        "reason": "Confirmed for the Commando; the rest is a coding choice that fits our rule.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.15; https://cnc.fandom.com/wiki/Commando_(Tiberian_Twilight)."
+      },
+      {
+        "claim": "Game-wide: repair-allies on Engineer, Spanner, Scalpel, Conductor, Archangel, Dozer and Slave",
+        "real": false,
+        "reason": "The seven are right but the Medusa is missing: one of its abilities repairs all nearby allies.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013298 and https://cnc.fandom.com/wiki/Medusa (Solidify Matrix); https://store.steampowered.com/manual/47700 p.25.",
+        "correction": "Add the Medusa (Solidify Matrix, area repair)."
+      },
+      {
+        "claim": "Game-wide: Medical Training heals garrisoned infantry, notes only",
+        "real": true,
+        "reason": "Confirmed. The wiki adds that it raises Zone infantry health from 225 to 300.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.28; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012822; https://cnc.fandom.com/wiki/Zone_trooper_(Tiberian_Twilight)."
+      },
+      {
+        "claim": "Game-wide: self-repair on Devout, Ascended, Enlightened, Reaper and Cyborg Commando; Avatar uncertain",
+        "real": true,
+        "reason": "The guide prints it on those five. For the Avatar, the wiki gives healing out of combat, and the manual says that upgrades let it regenerate, so the uncertain entry should cite both.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236 and tab 7013270; https://cnc.fandom.com/wiki/Avatar_(Tiberian_Twilight); https://store.steampowered.com/manual/47700 p.21."
+      },
+      {
+        "claim": "Game-wide: eight units have a Reload button (Wolf, Bulldog, Raider, Hurricane, Hammerhead, Zone Enforcer, Devout, Marauder)",
+        "real": true,
+        "reason": "The eight match the guide.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792, tab 7012822, tab 7012839, tab 7013236, tab 7013270, tab 7013298."
+      },
+      {
+        "claim": "Game-wide: magazines are weapon handling and only mentioned in the weapon summary",
+        "real": false,
+        "reason": "Our word list has a weapon trait for this, magazine. A clip that reloads by itself, and faster on the player's order, looks like what its coding rule asks for.",
+        "evidence": "docs/vocabularies.md, weapon traits, magazine; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792 (the Reload line describes a hand reload that beats the automatic one); https://cnc.fandom.com/wiki/Blue_Tiberium_core (the Wolf has a clip).",
+        "correction": "Set the weapon trait magazine on those eight guns, after checking each against the coding rule, and describe the manual reload in the summary; still no ability."
+      },
+      {
+        "claim": "Game-wide: the four common boosts only change numbers, on Tier 1 units",
+        "real": false,
+        "reason": "The manual says Tier 1, but the guide prints two of them on Tier 2 units, and Accuracy Boost removes misses altogether. Leaving them off the records is still fine.",
+        "evidence": "https://store.steampowered.com/manual/47700 pp.26-30; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012839 (Refire Boost on Paladin, Speed Boost on Conductor); https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013298 (Refire Boost on Tyrant, Speed Boost on Hijacker); https://cnc.fandom.com/wiki/Paladin_(Tiberian_Twilight); https://cnc.fandom.com/wiki/Conductor.",
+        "correction": "The boosts reach most Tier 1 units and a few Tier 2 ones (Paladin, Tyrant, Conductor, Hijacker). They change figures, except Accuracy Boost, which ends the misses. Leave them off; mention Accuracy Boost in matchups."
+      },
+      {
+        "claim": "Game-wide: class upgrades are recorded with source upgrade; no page says that units already built receive them, so upgrade-in-field gets an uncertain entry",
+        "real": true,
+        "reason": "A search of all pages read found no statement either way. The manual only says that some upgrades last through a class change.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.8, Upgrading Technology; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013561; grep over every page dump."
+      },
+      {
+        "claim": "Game-wide: support powers are Support class only, cost Support Points and are left off",
+        "real": true,
+        "reason": "Confirmed; none adds a button to a named unit.",
+        "evidence": "https://store.steampowered.com/manual/47700 pp.34-39."
+      },
+      {
+        "claim": "Game-wide: sprint (dash) on Zone Trooper, Enforcer, Defender, Raider and Captain only",
+        "real": true,
+        "reason": "The guide prints it on exactly those five.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012822."
+      },
+      {
+        "claim": "Game-wide: Eject All equals the evict key; random crates are a custom-match option",
+        "real": true,
+        "reason": "Confirmed.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012822 (Eject All); https://cnc.fandom.com/wiki/Tiberian_Twilight_patch_1.02 (crates); docs/fields.md on universal keys."
+      },
+      {
+        "claim": "Registry armour_map: Light to light, Medium to medium, Medium Aircraft to light, Heavy to heavy; no Reinforced",
+        "real": true,
+        "reason": "The guides use exactly these words, only structures have Reinforced, and the hw1 map sends its medium air class to light.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792, tab 7012822, tab 7012839, tab 7013236, tab 7013270, tab 7013298; data/games.json, hw1 armour_map; docs/fields.md, armour-class steps."
+      },
+      {
+        "claim": "Registry armour_map note: only Hunter and Avenger step up to heavy",
+        "real": false,
+        "reason": "The heavy class in our word list covers battle tanks in general. Two more Medium units are called main battle tanks on their pages, and the note does not say what happens to them.",
+        "evidence": "https://cnc.fandom.com/wiki/Sheppard_tank and https://cnc.fandom.com/wiki/Spartan_tank (infobox role); https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012839 and tab 7012822 (both Medium); docs/vocabularies.md, armour class heavy.",
+        "correction": "Name all four Medium battle tanks: Hunter, Avenger, Sheppard and Spartan. Recommended: all step up to heavy, unless the orchestrator wants the lighter Sheppard kept medium."
+      },
+      {
+        "claim": "Registry damage_map/Laser: add Laser to energy and keep Beam",
+        "real": true,
+        "reason": "The manual and guides say Laser, the wiki's damage page says Beam for the same category, and its game page says Laser.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.14; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236; https://cnc.fandom.com/wiki/Tiberian_Twilight_damage_types; https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight."
+      },
+      {
+        "claim": "Registry damage note: flame, sonic, electric and corrosive weapons need overrides",
+        "real": true,
+        "reason": "Every weapon named is described that way, and the Renegade map does send Tiberium ammunition to toxic.",
+        "evidence": "https://store.steampowered.com/manual/47700 pp.15-26; https://cnc.fandom.com/wiki/High_Confessor; https://cnc.fandom.com/wiki/Marauder_(Tiberian_Twilight); https://cnc.fandom.com/wiki/Rhino_(Tiberian_Twilight); data/games.json, Renegade damage_map."
+      },
+      {
+        "claim": "Registry damage note: the list of overrides is complete",
+        "real": false,
+        "reason": "It has no emp entry and misses several weapons that would fall to the Blast mapping.",
+        "evidence": "https://cnc.fandom.com/wiki/Conductor and https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012839 (EMP grenades labelled Blast; the wiki says they disable and do no damage); https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012822 (Dozer EMP mines); https://store.steampowered.com/manual/47700 p.25 (Medusa EMP rocket); https://cnc.fandom.com/wiki/Slave_(Tiberian_Twilight) and https://cnc.fandom.com/wiki/Firehawk_(Tiberian_Twilight) (incendiary); https://cnc.fandom.com/wiki/Zone_raider_(Tiberian_Twilight) and https://cnc.fandom.com/wiki/Mastodon (sonic); https://cnc.fandom.com/wiki/Specter_(Tiberian_Twilight) and https://cnc.fandom.com/wiki/Aftershock (Tiberium clouds).",
+        "correction": "Add emp: Conductor grenades, Dozer EMP mines, Medusa rocket. Add fire: Slave incendiary mines, Firehawk incendiary bombs. Add sonic: Zone Raider bombs, Mastodon shells. Add toxic: Specter and Aftershock clouds."
+      },
+      {
+        "claim": "Registry tier_map/3: Mutant Hovel gate, band t1",
+        "real": true,
+        "reason": "The gate is confirmed by two guide pages. The band is a judgement that the note already declares; it is reasonable, since nothing else is needed.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7138842; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013305."
+      },
+      {
+        "claim": "Registry tier_map/3 evidence: the GameReplays Forgotten tab gives CP prices",
+        "real": false,
+        "reason": "That tab has no price and no tier. Only the wiki has the prices.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013305 (no CP figure on any of the three); https://cnc.fandom.com/wiki/Visceroid_(Tiberian_Twilight) 3, https://cnc.fandom.com/wiki/Ironback 6, https://cnc.fandom.com/wiki/Scrapbus_(Tiberian_Twilight) 10.",
+        "correction": "Cite the wiki pages alone for the CP (3, 6 and 10), as community figures."
+      },
+      {
+        "claim": "Registry sources: add the manual, Tier_2_Tech, UP and Tier_3_Tech; Tier 2 costs 5 from rank 5, Tier 3 needs rank 12",
+        "real": true,
+        "reason": "All read and all support it.",
+        "evidence": "https://store.steampowered.com/manual/47700 pp.8-9; https://cnc.fandom.com/wiki/Tier_2_Tech; https://cnc.fandom.com/wiki/Tier_3_Tech; https://cnc.fandom.com/wiki/UP."
+      },
+      {
+        "claim": "Registry sources: the Tier 3 price is contested, 7 against 9",
+        "real": false,
+        "reason": "It is three against one, and the wiki disagrees with itself: its Tier page has 9. Only the infobox of the Tier 3 page has 7.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013561 and https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7138726 (9); https://cnc.fandom.com/wiki/Tier, Tiberian Twilight section (9); https://cnc.fandom.com/wiki/Tier_3_Tech, infobox (7).",
+        "correction": "Take 9 upgrade points and mention the 7 on the Tier 3 page as the outlier. Add the Tier page to the sources."
+      },
+      {
+        "claim": "Registry cost_thresholds/basis: the CP cap varies, 50 by the wiki",
+        "real": true,
+        "reason": "Both statements are on the pages.",
+        "evidence": "https://cnc.fandom.com/wiki/Command_point; https://store.steampowered.com/manual/47700 p.8."
+      },
+      {
+        "claim": "Registry speed_reference: figures (Zone Trooper 5, Mammoth 6, Mastodon 3, Raider 7 land, Firehawk 10, Hammerhead 5 air), no stated origin, clash with the prose",
+        "real": true,
+        "reason": "The infoboxes were extracted from every unit page: six numbers, no more. The Mammoth and Raider prose reads as the note says.",
+        "evidence": "https://cnc.fandom.com/wiki/Zone_trooper_(Tiberian_Twilight), https://cnc.fandom.com/wiki/Mammoth_tank_(Tiberian_Twilight), https://cnc.fandom.com/wiki/Mastodon, https://cnc.fandom.com/wiki/Raider_(Tiberian_Twilight), https://cnc.fandom.com/wiki/Firehawk_(Tiberian_Twilight), https://cnc.fandom.com/wiki/Hammerhead_(Tiberian_Twilight)."
+      },
+      {
+        "claim": "Registry speed_reference: the Zone Trooper is the only basic gun infantry with these fields; setting the division aside needs only the orchestrator's yes",
+        "real": false,
+        "reason": "He is cannon infantry and cannot hit air. And docs/fields.md names the wiki's land speed as a value to divide, so leaving the division is a field-rule change, which the project instructions reserve for the project owner.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012822 and https://cnc.fandom.com/wiki/Zone_trooper_(Tiberian_Twilight) (cannon damage); docs/fields.md, mobility.speed_raw; the project instructions in the repository root, rules for the data.",
+        "correction": "Write basic infantry, without gun. Keep the division as the rule and add an uncertain entry where the prose contradicts the band, or put the exception to the owner for approval."
+      },
+      {
+        "claim": "Registry sight_reference: Medium is medium, Far is long, no word means medium as a proposal; five units have a word",
+        "real": true,
+        "reason": "Extraction from all unit infoboxes gives the same five and the same two words.",
+        "evidence": "https://cnc.fandom.com/wiki/Engineer_(Tiberian_Twilight), https://cnc.fandom.com/wiki/Zone_trooper_(Tiberian_Twilight), https://cnc.fandom.com/wiki/Avenger_(Tiberian_Twilight), https://cnc.fandom.com/wiki/Raider_(Tiberian_Twilight), https://cnc.fandom.com/wiki/Mastodon; schemas text for sight_reference."
+      },
+      {
+        "claim": "Other: has_costs true, with the precedents named",
+        "real": true,
+        "reason": "CP is the price on the tooltip, and the registry values of the seven games are as stated.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.8; data/games.json (wic, wargame, broken-arrow, ps2 true; battlefield, arc-raiders, mechwarrior false)."
+      },
+      {
+        "claim": "Other: cost bands 3 low, 6 and 8 medium, 10 high, 12 very high",
+        "real": true,
+        "reason": "Recomputed from the cnc4 thresholds in the registry.",
+        "evidence": "data/games.json, cnc4 cost_thresholds; prices on https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7133222."
+      },
+      {
+        "claim": "Other: tier against rank (Zone Trooper rank 1, Spartan 5, Mastodon and Kodiak 20); Tier upgrades survive a class change",
+        "real": true,
+        "reason": "Confirmed.",
+        "evidence": "https://cnc.fandom.com/wiki/Tiberian_Twilight_ranks; https://store.steampowered.com/manual/47700 p.8."
+      },
+      {
+        "claim": "Other: lists of units with speed, range and sight words",
+        "real": true,
+        "reason": "Same result from the infobox extraction.",
+        "evidence": "Infobox fields of every CNC4 unit page on the wiki, among them https://cnc.fandom.com/wiki/Hunter, https://cnc.fandom.com/wiki/Ironback and https://cnc.fandom.com/wiki/Mastodon."
+      },
+      {
+        "claim": "Other: Rocket stays armour-piercing but is the anti-air category",
+        "real": true,
+        "reason": "The counter table rates it good only against medium air.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.14; https://cnc.fandom.com/wiki/Tiberian_Twilight_damage_types."
+      },
+      {
+        "claim": "Other: Commando and Cyborg Commando are unique",
+        "real": true,
+        "reason": "Both have a limit of one, and our availability word unique fits.",
+        "evidence": "https://store.steampowered.com/manual/47700 p.15; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236."
+      },
+      {
+        "claim": "Other: the three source conflicts listed (Reaper armour, Armadillo price, Devout armour word)",
+        "real": true,
+        "reason": "All three are as described.",
+        "evidence": "https://cnc.fandom.com/wiki/Reaper_(Tiberian_Twilight), https://cnc.fandom.com/wiki/Armadillo, https://cnc.fandom.com/wiki/Devout; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012822 and https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013270; https://cncnz.com/games/tiberian-twilight/gdi-defense-class/."
+      },
+      {
+        "claim": "Other: those are the source conflicts to flag",
+        "real": false,
+        "reason": "There are many more, above all in hit points, where the wiki and GameReplays differ on about a dozen units.",
+        "evidence": "Wiki infoboxes against https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792, tab 7012822, tab 7012839, tab 7013236, tab 7013270, tab 7013298. Armour: Hurricane and Scalpel Light on the wiki, Medium Aircraft in the guide. https://cnc.fandom.com/wiki/Spartan_tank: Medium mobile, Heavy as a turret. https://cnc.fandom.com/wiki/Reckoner_(Tiberian_Twilight): heavier when deployed.",
+        "correction": "Add armour: Hurricane, Scalpel, Spartan turret, deployed Reckoner. Add hit points (wiki / GameReplays): Zone infantry 225 / 300, Zone Raider 400 / 575, Armadillo 1300 / 1600, Shockwave 700 / 900, Sandstorm 675 / 825, Firehawk 1000 / 500, Hammerhead 1300 / 1000, Kodiak 1600 / 1500, Spanner 200 / 120, Juggernaut 700 / 960. Add Aftershock build time 20 s / 15 s."
+      },
+      {
+        "claim": "Other: manual paragraphs fold in unlockable parts (Black Hand, Enlightened, Mantis, Commando C4)",
+        "real": true,
+        "reason": "Confirmed for all four. The Commando paragraph does say that the explosives come from upgrades.",
+        "evidence": "https://cnc.fandom.com/wiki/Dark_Armaments; https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013270; https://cnc.fandom.com/wiki/Enlightened_(Tiberian_Twilight); https://cnc.fandom.com/wiki/Blue_Tiberium_core; https://store.steampowered.com/manual/47700 p.15."
+      },
+      {
+        "claim": "Other: on-death behaviour of Spartan, Avenger and Flame Tank",
+        "real": true,
+        "reason": "Confirmed. More units belong here (listed under missing).",
+        "evidence": "https://store.steampowered.com/manual/47700 pp.16, 20 and 21."
+      },
+      {
+        "claim": "Other: Supersonic Thrusters send Firehawk and Vertigo back to the Crawler; Visceroid explodes; Ironback has Leap and Smash",
+        "real": true,
+        "reason": "Confirmed.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012839, tab 7013298 and tab 7013305; https://cnc.fandom.com/wiki/Ironback; https://cnc.fandom.com/wiki/Visceroid_(Tiberian_Twilight)."
+      },
+      {
+        "claim": "Other: the Commando has a Commandeer Vehicle button without a description",
+        "real": false,
+        "reason": "The guide gives none, but the wiki page describes it, and as a passive, not a button. The notes list that wiki page as read.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792 (name only); https://cnc.fandom.com/wiki/Commando_(Tiberian_Twilight), Game unit.",
+        "correction": "Commandeer Vehicle is a passive on the wiki: ordered into one of the player's own vehicles, the Commando makes it Heroic and stays inside until it is destroyed."
+      },
+      {
+        "claim": "Other: wiki page titles, and the nine units missing from the unit categories",
+        "real": true,
+        "reason": "Titles resolve as stated, and none of the nine pages has a Tiberian Twilight unit category.",
+        "evidence": "https://cnc.fandom.com/wiki/Mastodon, https://cnc.fandom.com/wiki/Refractor, and the category lines at the end of the nine pages."
+      },
+      {
+        "claim": "Other: what each GameReplays tab holds",
+        "real": false,
+        "reason": "Right for all tabs but one: the Forgotten tab has no CP and no tier.",
+        "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013305.",
+        "correction": "They give CP, tier, hit points and abilities, except the Forgotten tab (no CP, no tier); none gives speed, sight or range."
+      },
+      {
+        "claim": "Other: two CNCNZ class pages are bot checks",
+        "real": true,
+        "reason": "The cached copies hold only the verification page.",
+        "evidence": "https://cncnz.com/games/tiberian-twilight/nod-offense-class/ and https://cncnz.com/games/tiberian-twilight/gdi-support-class/ through the page reader."
+      },
+      {
+        "claim": "Other: no unit balance changes in patches 1.01 to 1.03, so the manual's launch text still applies",
+        "real": false,
+        "reason": "At least one unit rule changed. By the wiki, Reckoner riders can fire on the move since 1.02, while the manual says they cannot. The 1.02 list also speaks of many gameplay fixes without naming them, and 1.03 had no official change list, so silence proves nothing.",
+        "evidence": "https://cnc.fandom.com/wiki/Reckoner_(Tiberian_Twilight), Background; https://store.steampowered.com/manual/47700 p.22; https://cnc.fandom.com/wiki/Tiberian_Twilight_patch_1.02; https://cncnz.com/features/technical-support-help-guides/command-conquer-4-tiberian-twilight-v101-v103-patch-history/.",
+        "correction": "The manual is launch text. Later patches changed at least the Reckoner, and their notes are incomplete. Check each unit's own page for patch remarks. For the Reckoner, code riders firing on the move and add an uncertain entry (sources_disagree)."
+      },
+      {
+        "claim": "House rule: no run of six or more words copied from a page",
+        "real": true,
+        "reason": "A six-word window over every text field of the notes found no match.",
+        "evidence": "My script cc.py, run on the brief against the text of the manual, all GameReplays tabs and stealth-guide pages, the four readable CNCNZ pages and 115 wiki pages."
+      }
+    ],
+    "missing": [
+      "Laser-armed units must stop to fire. https://cnc.fandom.com/wiki/Scorpion_tank_(Tiberian_Twilight) (Game unit) calls it a weakness shared by all laser units; https://cnc.fandom.com/wiki/Thunderhead and https://cnc.fandom.com/wiki/Basilisk_(Tiberian_Twilight) agree. https://cnc.fandom.com/wiki/Nod_Offense_Crawler names its own Tier 2 form as the one exception. Zone Captain and Centurion also halt to fire, and Rhino and Aftershock fire only when deployed. No pattern: weaknesses and matchups.",
+      "Fire on the ground. Flame weapons leave burning ground, and overlapping fires set off a firestorm: https://store.steampowered.com/manual/47700 p.10; https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight; https://cnc.fandom.com/wiki/Flame_tank_(Tiberian_Twilight); https://cnc.fandom.com/wiki/Black_Hand_(Tiberian_Twilight); https://cnc.fandom.com/wiki/Vertigo_(Tiberian_Twilight). Holy Water clouds also ignite.",
+      "Friendly fire. The Flame Tank's death blast hits both sides (https://cnc.fandom.com/wiki/Flame_tank_(Tiberian_Twilight)), the High Confessor can hurt allies (https://cnc.fandom.com/wiki/High_Confessor), and so can a detonated Tiberium crystal (https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7138726). The notes have no line on friendly fire; the Tiberian Dawn note has one.",
+      "Mines. Both Engineers clear mines with their gun (https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792 and tab 7013236; https://cnc.fandom.com/wiki/Engineer_(Tiberian_Twilight)), the Scrapbus scoops them up (https://store.steampowered.com/manual/47700 p.26), and Dozer and Slave minefields are stealthed (https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012822 and tab 7013270).",
+      "Repair limits. Engineers cannot repair aircraft; Spanner, Scalpel and Archangel can: https://cnc.fandom.com/wiki/Engineer_(Tiberian_Twilight), https://cnc.fandom.com/wiki/Scalpel, https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-guide-stealth-guide-part-one-stealth-detection&st=2. The same guide says that an Engineer inside a building stops detecting.",
+      "Rearming. Firehawk and Vertigo reload their bombs in flight, faster near a Crawler, and never dock: https://cnc.fandom.com/wiki/Firehawk_(Tiberian_Twilight), https://cnc.fandom.com/wiki/Vertigo_(Tiberian_Twilight), https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight.",
+      "Structures cost Power, not CP, and go offline without a Defense Crawler: https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012822, tab 7013270 and tab 7133222; https://store.steampowered.com/manual/47700 p.8; https://cnc.fandom.com/wiki/Command_point. If a structure is ever coded, the CP thresholds do not apply to it.",
+      "More on-death behaviour. A Widow killed while burrowed leaves no husk and releases its Spider Tanks (https://cnc.fandom.com/wiki/Widow). An upgraded Reckoner killed while burrowed loses all riders (https://store.steampowered.com/manual/47700 p.22). The Hijacker climbs out of a destroyed stolen vehicle (https://cnc.fandom.com/wiki/Hijacker_(Tiberian_Twilight)). The Cyborg Commando goes on in a legless form at zero health (https://cnc.fandom.com/wiki/Cyborg_Commando_(Tiberian_Twilight)), and so does the Enlightened with Dark Armaments (https://cnc.fandom.com/wiki/Enlightened_(Tiberian_Twilight)).",
+      "Husk exceptions. By their wiki pages the Scrapbus, Juggernaut, Refractor and Underminer leave no husk although they are large: https://cnc.fandom.com/wiki/Scrapbus_(Tiberian_Twilight), https://cnc.fandom.com/wiki/Juggernaut_(Tiberian_Twilight), https://cnc.fandom.com/wiki/Refractor, https://cnc.fandom.com/wiki/Underminer.",
+      "Counters to burrowing. The deployed Rhino forces nearby enemies to surface (https://store.steampowered.com/manual/47700 p.17), and the Underminer's spike hits burrowed units (https://cnc.fandom.com/wiki/Underminer).",
+      "A bonus tied to a building. The Zone Captain's shots gain an EMP effect while the player has an Ion Cannon: https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012822; https://cnc.fandom.com/wiki/Zone_captain.",
+      "The wiki's damage prose contradicts the manual's table. https://cnc.fandom.com/wiki/Tiberian_Twilight_damage_types has Blast as strong and Cannon as poor against Light armour. The official table should win, and the registry note should say so.",
+      "Off-screen range. The Basilisk outranges its own sight and needs a spotter: https://cnc.fandom.com/wiki/Basilisk_(Tiberian_Twilight).",
+      "More sources of cores: dismantled units (https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight), the Refueling Station (https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7138842), the Supply Drop power (https://store.steampowered.com/manual/47700 p.35), and core cranes and the Aftershock (https://cnc.fandom.com/wiki/Blue_Tiberium_core). The notes name destroyed units only. The same wiki page says that a blue core taken by a unit that cannot use it gives a rank.",
+      "Wrong page in pages_read. https://cnc.fandom.com/wiki/Tiberium_core is a missile upgrade from Kane's Wrath, not the cores of this game. Do not cite it for cnc4; use https://cnc.fandom.com/wiki/Blue_Tiberium_core and the manual, p.11."
+    ],
+    "tool_problems": [
+      "page-text.mjs: asked for https://cncnz.com/games/tiberian-twilight/gdi-support-class/ and https://cncnz.com/games/tiberian-twilight/nod-offense-class/; the cached copies are bot-check pages. Left alone.",
+      "page-text.mjs: asked for https://cncnz.com/games/tiberian-twilight/neutral-units-structures/; it answered with a bot check. Left alone, so the Forgotten could not be checked there.",
+      "page-text.mjs: asked StrategyWiki for GDI units and Nod units subpages of this game; the wiki says that no such pages exist, so it gives no second source for unit figures."
+    ]
+  },
+  "candidates": {
+    "candidates": [
+      {
+        "id": "cnc4.gdi.mammoth-tank",
+        "name": "Mammoth Tank",
+        "faction": "gdi",
+        "class": "vehicle",
+        "role_guess": "assault",
+        "teaches": "A tank that pulls fire on purpose: its Taunt Laser (wiki Game unit section; CNCNZ Mammoth entry) makes enemies in range shoot the toughest hull instead of weaker allies. Upgrades add partial deflection (Mirror Plating) and a self-repairing husk (Backup systems).",
+        "patterns": [
+          "draw-fire",
+          "retaliate-on-hit",
+          "fortify-on-death",
+          "upgrade-in-field"
+        ],
+        "new_mechanics": [],
+        "pages": [
+          "https://cnc.fandom.com/wiki/Mammoth_tank_(Tiberian_Twilight)",
+          "https://cncnz.com/games/tiberian-twilight/gdi-offense-class/"
+        ],
+        "skirmish": "Skirmish and multiplayer: built from the class Crawler once the player rank unlocks it. Offense class, tier 3, 10 CP; the infobox gives rank 12.",
+        "shooter_note": "Slow bruiser with one button that says shoot me, so lighter teammates can push or escape.",
+        "repeats": "hw2.colony.hunter-captain already links draw-fire; ra1.soviet.mammoth-tank is the older namesake without a taunt."
+      },
+      {
+        "id": "cnc4.gdi.refractor",
+        "name": "Refractor",
+        "faction": "gdi",
+        "class": "vehicle",
+        "role_guess": "anti-armour",
+        "teaches": "Mirror or gun, never both: a raised frontal shield locks out the laser cannon, and energy shots are sent back at whoever fired them (wiki Background and In-game unit sections). An upgrade splits a returned shot over several targets. Very slow to turn, so flankers beat it.",
+        "patterns": [
+          "retaliate-on-hit",
+          "raise-shield",
+          "switch-weapon-mode",
+          "upgrade-in-field"
+        ],
+        "new_mechanics": [],
+        "pages": [
+          "https://cnc.fandom.com/wiki/Refractor",
+          "https://cncnz.com/games/tiberian-twilight/gdi-offense-class/"
+        ],
+        "skirmish": "Skirmish and multiplayer: built from the class Crawler once the player rank unlocks it. Offense class, tier 3, 10 CP.",
+        "shooter_note": "Toggle a frontal mirror to eat a beam or a volley, then drop it to fire; aim and facing decide everything.",
+        "repeats": "Fits the reflect-window variant of retaliate-on-hit, here held as a frontal stance and working at long range, which that pattern summary (close-range attackers) does not cover. Centurion has a weaker, stand-still version."
+      },
+      {
+        "id": "cnc4.gdi.shockwave",
+        "name": "Shockwave",
+        "faction": "gdi",
+        "class": "hover",
+        "role_guess": "siege",
+        "teaches": "A two-beat gun: a sonic shell ticks damage and then bursts, and landing a second one before the first goes off makes a much stronger resonance blast (wiki Background, citing the manual; CNCNZ Shockwave entry).",
+        "patterns": [
+          "leap",
+          "upgrade-in-field"
+        ],
+        "new_mechanics": [
+          {
+            "id": "prime-and-detonate",
+            "summary": "Plant a charge or cloud that does little alone, then set it off with a follow-up shot in time for a far bigger blast."
+          }
+        ],
+        "pages": [
+          "https://cnc.fandom.com/wiki/Shockwave_(Tiberian_Twilight)",
+          "https://cncnz.com/games/tiberian-twilight/gdi-offense-class/"
+        ],
+        "skirmish": "Skirmish and multiplayer: built from the class Crawler once the player rank unlocks it. Offense class, tier 2, 6 CP; the infobox says rank 5 while the text says level 6.",
+        "shooter_note": "A rhythm skill: tag, wait, tag again inside the window; missing the timing gives only the weak hit.",
+        "repeats": "Shares the proposed id with the Black Hand (there the follow-up is any flame, here it is your own second shell). If only one is kept, keep the Black Hand."
+      },
+      {
+        "id": "cnc4.gdi.commando",
+        "name": "Commando",
+        "faction": "gdi",
+        "class": "infantry",
+        "role_guess": "anti-armour",
+        "teaches": "The iconic jetpack hero, one per player: rocket, cannon and C4, and it can board one of your own vehicles, which jumps to the top veterancy rank until that vehicle is lost (wiki infobox and Game unit).",
+        "patterns": [
+          "join-ally-crew",
+          "leap",
+          "throw-explosive",
+          "upgrade-in-field"
+        ],
+        "new_mechanics": [],
+        "pages": [
+          "https://cnc.fandom.com/wiki/Commando_(Tiberian_Twilight)",
+          "https://cncnz.com/games/tiberian-twilight/gdi-offense-class/"
+        ],
+        "skirmish": "Skirmish and multiplayer: built from the class Crawler once the player rank unlocks it. Offense class, tier 2, 6 CP, limit one per player; the infobox gives rank 8.",
+        "shooter_note": "A mobile elite who can swap from raiding on foot to making one friendly hull much better.",
+        "repeats": "Close to hw2.cutter.jerome-092 (join-ally-crew and leap) and ra3.allied.tanya (charges). Kept as the only GDI infantry; first to trim."
+      },
+      {
+        "id": "cnc4.gdi.spartan",
+        "name": "Spartan Tank",
+        "faction": "gdi",
+        "class": "vehicle",
+        "role_guess": "assault",
+        "teaches": "Cheap tank with a second life as a gun: when its health runs out it becomes a stationary, repairable anti-tank turret with fresh health and heavier armour (wiki In-game section; CNCNZ Spartan entry).",
+        "patterns": [
+          "fortify-on-death",
+          "upgrade-in-field"
+        ],
+        "new_mechanics": [],
+        "pages": [
+          "https://cnc.fandom.com/wiki/Spartan_tank",
+          "https://cncnz.com/games/tiberian-twilight/gdi-defense-class/"
+        ],
+        "skirmish": "Skirmish and multiplayer: built from the class Crawler once the player rank unlocks it. Defense class, tier 1, 6 CP; the infobox gives rank 5.",
+        "shooter_note": "Pick where you die: a doomed push leaves a gun post holding the spot.",
+        "repeats": "Same pattern as generals.gla.battle-bus. It is a real source for the gun-shell variant of fortify-on-death, which the pattern file marks as not found in any source."
+      },
+      {
+        "id": "cnc4.gdi.juggernaut",
+        "name": "Juggernaut",
+        "faction": "gdi",
+        "class": "walker",
+        "role_guess": "siege",
+        "teaches": "Artillery walker that fires arcing volleys without unpacking and, with an upgrade, lobs sticky-bomb land mines into distant ground (wiki infobox and text; CNCNZ Juggernaut entry), so it mines places it never walks to.",
+        "patterns": [
+          "lay-mines",
+          "upgrade-in-field"
+        ],
+        "new_mechanics": [],
+        "pages": [
+          "https://cnc.fandom.com/wiki/Juggernaut_(Tiberian_Twilight)",
+          "https://cncnz.com/games/tiberian-twilight/gdi-defense-class/"
+        ],
+        "skirmish": "Skirmish and multiplayer: built from the class Crawler once the player rank unlocks it. Defense class, tier 3, 6 CP; the infobox gives rank 18.",
+        "shooter_note": "Shell a choke, then seed it with mines from the same safe spot; helpless when rushed.",
+        "repeats": "Lobbed artillery is common (iron-harvest.rusviet.nakovalnya); the twist is mine laying at range."
+      },
+      {
+        "id": "cnc4.gdi.paladin",
+        "name": "Paladin",
+        "faction": "gdi",
+        "class": "aircraft",
+        "role_guess": "anti-armour",
+        "teaches": "A flying missile shield by choice: a toggle turns its point-defence lasers on to shoot down incoming rockets for allies, and its main laser stops while they run (wiki Description and Game unit).",
+        "patterns": [
+          "intercept-for-allies",
+          "switch-weapon-mode",
+          "upgrade-in-field"
+        ],
+        "new_mechanics": [],
+        "pages": [
+          "https://cnc.fandom.com/wiki/Paladin_(Tiberian_Twilight)"
+        ],
+        "skirmish": "Skirmish and multiplayer: built from the class Crawler once the player rank unlocks it. Support class, tier 2, 6 CP; the infobox gives level 6.",
+        "shooter_note": "Choose each moment between killing heavy targets and covering the team against rockets.",
+        "repeats": "intercept-for-allies is on hw2.banished.shroud and pa.shared.gil-e; the either-gun-or-screen toggle is the twist."
+      },
+      {
+        "id": "cnc4.gdi.archangel",
+        "name": "Archangel",
+        "faction": "gdi",
+        "class": "aircraft",
+        "role_guess": "support",
+        "teaches": "Unarmed capital repair ship with four beams that can stack on one patient or split over several. It can root itself to mend a whole area fast, boost allied weapons and sabotage enemy ones so they hit softer (wiki infobox, Background and Game unit).",
+        "patterns": [
+          "repair-allies",
+          "rally-allies",
+          "deploy-siege-mode"
+        ],
+        "new_mechanics": [
+          {
+            "id": "sap-damage",
+            "summary": "Debuff a chosen enemy or area so that its weapons do less damage for a time."
+          }
+        ],
+        "pages": [
+          "https://cnc.fandom.com/wiki/Archangel"
+        ],
+        "skirmish": "Skirmish and multiplayer: built from the class Crawler once the player rank unlocks it. Support class, tier 3, 10 CP; the text ties it to rank 15.",
+        "shooter_note": "A big slow healer you protect; the sabotage button turns it into a counter to the enemy carry.",
+        "repeats": "repair-allies is common (sc2.terran.medivac); weakening enemy damage is in no registry pattern."
+      },
+      {
+        "id": "cnc4.nod.spider-tank",
+        "name": "Spider Tank",
+        "faction": "nod",
+        "class": "walker",
+        "role_guess": "anti-armour",
+        "teaches": "Cheap little walker whose Laser Web links it to other Spiders; enemies caught inside the web keep taking damage (wiki Background and In-game). It can burrow, and can be loaded into the Widow, which gains firepower, fire rate and armour from each one.",
+        "patterns": [
+          "burrow",
+          "join-ally-crew",
+          "upgrade-in-field"
+        ],
+        "new_mechanics": [
+          {
+            "id": "web-between-allies",
+            "summary": "Link with nearby teammates of the same kind; the lines or area between you damage enemies caught in it, so positions make the weapon."
+          }
+        ],
+        "pages": [
+          "https://cnc.fandom.com/wiki/Spider_tank",
+          "https://cnc.fandom.com/wiki/Widow",
+          "https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight/Achievements"
+        ],
+        "skirmish": "Skirmish and multiplayer: built from the class Crawler once the player rank unlocks it. Offense class, tier 1, 3 CP; the infobox gives rank 2.",
+        "shooter_note": "Players spread around a target to close the trap; alone it is weak, and splash punishes bunching.",
+        "repeats": "band-together (generals.china.red-guard) rewards standing close; here the geometry between units is the weapon."
+      },
+      {
+        "id": "cnc4.nod.avatar",
+        "name": "Avatar",
+        "faction": "nod",
+        "class": "walker",
+        "role_guess": "anti-armour",
+        "teaches": "Damage changes the machine: cannons are blown off as it is hurt, so it hits less but moves much faster and can get away to repair (wiki infobox and In-Game Unit). Destroyed, it leaves a husk that Backup systems slowly rebuilds into a working walker.",
+        "patterns": [
+          "fortify-on-death",
+          "upgrade-in-field"
+        ],
+        "new_mechanics": [
+          {
+            "id": "shed-weapons-for-speed",
+            "summary": "As health drops, parts and guns break off in steps: less firepower, more speed, until repaired."
+          }
+        ],
+        "pages": [
+          "https://cnc.fandom.com/wiki/Avatar_(Tiberian_Twilight)",
+          "https://cnc.fandom.com/wiki/Husk"
+        ],
+        "skirmish": "Skirmish and multiplayer: built from the class Crawler once the player rank unlocks it. Offense class, tier 3, 10 CP.",
+        "shooter_note": "A readable health bar on the model: the heavy brawler turns into a fleeing sprinter as arms fall off.",
+        "repeats": "Opposite of rage-when-wounded (iron-harvest.usonia.stark). Its husk rebuild fits the timed-rebirth variant of fortify-on-death and also teaches the second life asked about for the Mastodon."
+      },
+      {
+        "id": "cnc4.nod.cyborg-commando",
+        "name": "Cyborg Commando",
+        "faction": "nod",
+        "class": "infantry",
+        "role_guess": "anti-armour",
+        "teaches": "Losing all health does not end it: it comes back legless, crawls fast, and in that state can get into a vehicle and take it over (wiki infobox ability list and Game unit). One per player.",
+        "patterns": [
+          "hijack-vehicle",
+          "join-ally-crew",
+          "upgrade-in-field"
+        ],
+        "new_mechanics": [
+          {
+            "id": "crawl-on-after-death",
+            "summary": "A lethal blow drops you into a crippled second form that still moves and has its own tools, until it is finished off."
+          }
+        ],
+        "pages": [
+          "https://cnc.fandom.com/wiki/Cyborg_Commando_(Tiberian_Twilight)"
+        ],
+        "skirmish": "Skirmish and multiplayer: built from the class Crawler once the player rank unlocks it. Offense class, tier 2, 6 CP, one active per player; the infobox gives rank 8. The page is at odds with itself on whether the legless form takes enemy vehicles or only friendly ones.",
+        "shooter_note": "The kill is not over until the torso is dead, and an ignored crawler steals your tank.",
+        "repeats": "hijack-vehicle is on generals.gla.jarmen-kell and hw2.cutter.jerome-092. armour model downed-revive is different: it needs a teammate and cannot act like this."
+      },
+      {
+        "id": "cnc4.nod.scorpion-tank",
+        "name": "Scorpion Tank",
+        "faction": "nod",
+        "class": "vehicle",
+        "role_guess": "disabler",
+        "teaches": "Claw Grab: it seizes a light or medium unit, which is helpless while the tail laser cuts it apart (wiki infobox ability list). It can also burrow to set up the grab. Its lasers need it to stand still.",
+        "patterns": [
+          "burrow",
+          "upgrade-in-field"
+        ],
+        "new_mechanics": [
+          {
+            "id": "grab-and-hold",
+            "summary": "Seize one enemy at touching range and hold it helpless while you work on it, pinned in place yourself until you release or are destroyed."
+          }
+        ],
+        "pages": [
+          "https://cnc.fandom.com/wiki/Scorpion_tank_(Tiberian_Twilight)",
+          "https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight/Achievements"
+        ],
+        "skirmish": "Skirmish and multiplayer: built from the class Crawler once the player rank unlocks it. Offense class, tier 1, 6 CP. Whether it is tracked or legged needs a check for the class.",
+        "shooter_note": "Ambush from underground, pin one victim, and hope the team does not turn on you.",
+        "repeats": "burrow is common (sc2.zerg.lurker). Unlike infest-vehicle it also takes soldiers and holds rather than rides. The page does not state how long the grab lasts."
+      },
+      {
+        "id": "cnc4.nod.black-hand",
+        "name": "Black Hand",
+        "faction": "nod",
+        "class": "infantry",
+        "role_guess": "anti-infantry",
+        "teaches": "Flame trooper with a setup move: an upgrade lets it lob Holy Water, a volatile vapour that does little at first and turns into a firestorm when any flame touches it (wiki In-game section; CNCNZ Black Hand entry).",
+        "patterns": [
+          "leave-hazard-zone",
+          "upgrade-in-field"
+        ],
+        "new_mechanics": [
+          {
+            "id": "prime-and-detonate",
+            "summary": "Plant a charge or cloud that does little alone, then set it off with a follow-up shot in time for a far bigger blast."
+          }
+        ],
+        "pages": [
+          "https://cnc.fandom.com/wiki/Black_Hand_(Tiberian_Twilight)",
+          "https://cncnz.com/games/tiberian-twilight/nod-defense-class/"
+        ],
+        "skirmish": "Skirmish and multiplayer: built from the class Crawler once the player rank unlocks it. Defense class, tier 2, 6 CP; Holy Water needs the Dark Armaments upgrade.",
+        "shooter_note": "Throw the vial, then light it yourself or let a flame teammate do it: a clear team combo.",
+        "repeats": "Flame hazards exist (hw2.yapyap.methane-wagon); the two-step ignition is new."
+      },
+      {
+        "id": "cnc4.nod.aftershock",
+        "name": "Aftershock",
+        "faction": "nod",
+        "class": "vehicle",
+        "role_guess": "area-denial",
+        "teaches": "Deploys and then runs by itself, alternating two area attacks on nearby enemies: a ground shockwave that slows and cuts dodge, and a Tiberium burst that corrodes (CNCNZ Aftershock entry; wiki Game Unit). It leaves a husk that can be restored.",
+        "patterns": [
+          "deploy-siege-mode",
+          "fortify-on-death",
+          "upgrade-in-field"
+        ],
+        "new_mechanics": [],
+        "pages": [
+          "https://cnc.fandom.com/wiki/Aftershock",
+          "https://cncnz.com/games/tiberian-twilight/nod-defense-class/"
+        ],
+        "skirmish": "Skirmish and multiplayer: built from the class Crawler once the player rank unlocks it. Defense class, tier 3, 10 CP; the infobox gives rank 14.",
+        "shooter_note": "Anchor on the objective and become a heartbeat hazard that players time their way past.",
+        "repeats": "deploy-siege-mode is very common; the alternating pulse cycle around the unit is the twist. GDI Rhino deploys with a similar close pulse."
+      },
+      {
+        "id": "cnc4.nod.scalpel",
+        "name": "Scalpel",
+        "faction": "nod",
+        "class": "aircraft",
+        "role_guess": "support",
+        "teaches": "A fragile repair flier that also purges: it strips buffs and debuffs from units (CNCNZ Scalpel entry), and an upgrade lets it strengthen allied aircraft (wiki Game unit; Infusion engine page).",
+        "patterns": [
+          "repair-allies",
+          "rally-allies",
+          "upgrade-in-field"
+        ],
+        "new_mechanics": [
+          {
+            "id": "strip-effects",
+            "summary": "On a key, wipe temporary effects from units in reach: boosts off enemies, slows and other ailments off allies."
+          }
+        ],
+        "pages": [
+          "https://cnc.fandom.com/wiki/Scalpel",
+          "https://cnc.fandom.com/wiki/Infusion_engine",
+          "https://cncnz.com/games/tiberian-twilight/nod-support-class/"
+        ],
+        "skirmish": "Skirmish and multiplayer: built from the class Crawler once the player rank unlocks it. Support class, tier 1, 6 CP; the infobox gives rank 3.",
+        "shooter_note": "The counter-buff healer: one button that ends an enemy power spike or frees a snared friend.",
+        "repeats": "The cleanse variant of repair-allies covers only the friendly half. The infobox and Infusion engine page disagree on whether the upgrade raises fire rate or damage."
+      },
+      {
+        "id": "cnc4.nod.hijacker",
+        "name": "Hijacker",
+        "faction": "nod",
+        "class": "infantry",
+        "role_guess": "infiltrator",
+        "teaches": "A reusable thief: she takes a vehicle in melee, climbs out again when it is destroyed to take another, and carries an aura that scrambles enemy weapons plus a virus (wiki Game unit; CNCNZ Hijacker entry).",
+        "patterns": [
+          "hijack-vehicle"
+        ],
+        "new_mechanics": [
+          {
+            "id": "sap-damage",
+            "summary": "Debuff a chosen enemy or area so that its weapons do less damage for a time."
+          }
+        ],
+        "pages": [
+          "https://cnc.fandom.com/wiki/Hijacker_(Tiberian_Twilight)",
+          "https://cncnz.com/games/tiberian-twilight/nod-support-class/"
+        ],
+        "skirmish": "Skirmish and multiplayer: built from the class Crawler once the player rank unlocks it. Support class, tier 2, 6 CP.",
+        "shooter_note": "A fragile sneak whose life goes on after the stolen ride blows up.",
+        "repeats": "hijack-vehicle already on two units and on the Cyborg Commando above. The pages do not say what the scramble aura or the virus actually do, so the sap-damage link is a guess to verify; second to trim."
+      }
+    ],
+    "coverage_note": "16 candidates, 8 per side. GDI: Offense Mammoth, Refractor, Shockwave, Commando; Defense Spartan, Juggernaut; Support Paladin, Archangel. Nod: Offense Spider, Avatar, Cyborg Commando, Scorpion; Defense Black Hand, Aftershock; Support Scalpel, Hijacker. Classes: 4 infantry, 5 ground vehicles, 3 walkers, 1 hover, 3 aircraft (CC4 adds nothing for naval or drone here). Command point prices 3, 6 and 10, tiers 1 to 3. Strongest for a trim to about 9: Mammoth, Refractor, Spartan, Spider Tank, Avatar, Cyborg Commando, Black Hand, Scalpel, then Paladin, Archangel or Scorpion. New pattern ids proposed: prime-and-detonate, sap-damage, web-between-allies, shed-weapons-for-speed, crawl-on-after-death, grab-and-hold, strip-effects. Checked against the registry and not new: Spartan turret and husk rebuilding (fortify-on-death, gun-shell and timed-rebirth variants), mirror (retaliate-on-hit, reflect-window), stasis (lock-in-stasis), husk capture by Engineers (recover-wreck). Crawlers: not worth a unit of their own. The page (https://cnc.fandom.com/wiki/Crawler) shows a player-steered walking factory that repairs while unpacked, drops or erupts onto its spawn spot and can self-destruct to change class; pa.shared.commander already teaches the walking builder, and drop-in-from-above and self-destruct cover the rest. The one odd feature, holding up to four units under construction and releasing them when the player likes (an ambush), suits a game-wide note, not a one-player unit. Left out on purpose: Mastodon (second life taught by Avatar; its close-range flank charges are a side feature); Centurion (stand-still frontal partial reflect, folds into the Refractor lesson); Zone Lancer (infantry deploy, pattern heavily used); Titan Mk. II (its piercing, slowing laser is word-list traits only); Conductor (repair radius, EMP, root and electric field all map to existing patterns); Sheppard Tank (dodge aura is rally-allies; a good alternate); Basilisk (area stasis already taught, also from an aircraft, by sc2.protoss.oracle); Kodiak and Leviathan (armour auras and drones already covered); Widow (noted under Spider Tank). Other alternates: Nod Avenger (drops mines when destroyed, https://cnc.fandom.com/wiki/Avenger_(Tiberian_Twilight)); Underminer (burrowing shell; CNCNZ calls it an ambush weapon while the wiki calls it long-range artillery); Enlightened (legless suicide charge, would share crawl-on-after-death); Reckoner or Armadillo if a transport is wanted (no candidate here is one). Research notes: units are unlocked by persistent player rank as well as match tier; the wiki pages do not always say whether figures are from patch 1.03; CNCNZ GDI Support and Nod Offense pages were not readable, so those units rest on the wiki alone.",
+    "tool_problems": [
+      "node scripts/page-text.mjs (cache): cached CNCNZ copies of the gdi-support-class and nod-offense-class pages hold only a bot-verification notice, not the page, and are served as if they were the page; left alone and the wiki used instead. The copy-check cannot compare text against these two pages until they are read properly."
+    ]
+  }
+}

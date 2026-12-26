@@ -1,0 +1,153 @@
+{
+  "game": "cnc-td",
+  "registry_edits": [
+    {
+      "path": "/version_researched",
+      "op": "replace",
+      "value": "The original game's final rules (DOS patch 1.22 and the Windows 95 Gold edition) with The Covert Operations, as EA's source code for the original game (electronicarts/CnC_Tiberian_Dawn), the Gold manual and the Command & Conquer Wiki describe them in October 2026. The 2020 Remastered Collection code (CnC_Remastered_Collection, folder TIBERIANDAWN) gives the same values except where the remaster changed the data; where the two differ, the original code counts and the 2020 value goes in notes (the Recon Bike can be crushed, and the Chem Warrior runs from danger, only in the original). Balance changes made by the Remastered Collection patches, such as the APC needing a Repair Facility, are noted where they differ",
+      "reason": "The original game's own code is now public and differs from the 2020 copy in a few unit flags. Coders must know which one decides."
+    },
+    {
+      "path": "/tier_map/5",
+      "op": "add",
+      "value": {
+        "gate": "Obelisk of Light",
+        "band": "t2"
+      },
+      "reason": "The SSM Launcher has no gate to copy today. UDATA.CPP asks for the Advanced Guard Tower, HOUSE.CPP (Can_Build) counts an Obelisk as one, and BDATA.CPP gives the Obelisk only the Communications Center (t2). It is a base defence that opens nothing else, so it is not top-level tech. Inserted after the Communications Center."
+    },
+    {
+      "path": "/speed_reference",
+      "op": "replace",
+      "value": "Minigunner (both sides' basic rifle infantry): MaxSpeed MPH_SLOW, which is 8 (IDATA.CPP; DEFINES.H gives each MPH_ name its number, and the wiki's landspeed repeats it), against MPH_MEDIUM, 18, for the Medium Tank. Those two figures are not comparable as they stand. Tiberian Dawn bands compare paces worked out from EA's code for the original game (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/<FILE>; the 2020 Remastered copy moves units the same way unless its lobby rules scale a side's ground speed), because infantry, vehicles and aircraft turn MaxSpeed into movement differently; the steps below need no simulation. Let m be the unit's MaxSpeed number (6, 8, 10, 12, 18, 30, 35 or 40); a cell is 256 leptons.\n\nThe reference's pace: a walking soldier keeps full throttle on any ground and strides m leptons a tick (one less going north or east, from rounding). It snaps onto the next cell's spot once within 16 leptons and then stands for one tick before the next cell (INFANTRY.CPP, AI; COORD.CPP, Move_Point). So a straight cell takes floor(240 / (m - 1)) + 3 ticks going north or east and floor(240 / m) + 3 going south or west: 37 and 33 ticks for the Minigunner, an average of 7.338 leptons a tick. Diagonally (362 leptons a cell) it averages 7.780. Divide each straight pace by 7.338 and each diagonal pace by 7.780.\n\nInfantry follow the same rule: m 6 (Rocket Soldier) gives 0.75 (slow); m 8 (Minigunner, Engineer, Chem Warrior) 1.00; m 10 (Grenadier, Flamethrower Infantry, Commando) 1.25, diagonal 1.19 (medium).\n\nVehicles: UDATA.CPP makes each one wheeled (SPEED_WHEEL: Humvee, Buggy, Recon Bike, Harvester, MCV) or tracked (SPEED_TRACK: all the others). Clear ground cuts the throttle to 112/256 (tracked) or 160/256 (wheeled) (CONST.CPP, the Ground table; DRIVE.CPP, Start_Of_Move), so each tick banks a = m x 112 / 256 or m x 160 / 256, rounded to the nearest whole number, and the vehicle runs along its track in steps of 10 leptons. A straight cell takes floor(240 / a) ticks and a diagonal cell floor(320 / a) (DRIVE.CPP, While_Moving). Tracked, straight (diagonal): m 12 0.73 (0.73), slow (Mammoth Tank, Artillery); m 18 1.16 (1.16), medium (Light, Medium and Flame Tanks, Rocket Launcher, SSM Launcher); m 30 1.94 (1.94), fast (Stealth Tank); m 35 2.18 (2.22), fast (APC). Wheeled: m 12 1.16 (1.16), medium (Harvester, MCV); m 30 2.91 (2.91), very fast (Humvee, Buggy); m 40 3.88 (3.88), very fast (Recon Bike). Example, Medium Tank: m 18 and a 8, so 30 ticks a straight cell, 8.53 leptons a tick, 1.16 (medium), not the 2.25 that 18 / 8 suggests.\n\nAircraft fly at full throttle with no per-cell loss, moving in steps of 10 leptons and carrying the rest to the next tick (FLY.CPP, Physics), so they make close to m leptons a tick: the Orca and Apache (m 40) about 5.4 times the reference and the Chinook (m 30) about 4.0, all very fast.\n\nStore the straight ratio as speed_raw, rounded once from the exact pace (the Minigunner's unrounded straight pace is 7.338247), never from a figure already rounded. No unit's straight and diagonal ratios fall in different bands, and none rounds onto an edge. Leave out damage (below half health a vehicle gets three quarters of the throttle), prone crawling, flag carrying, roads (where tracked vehicles get the wheeled throttle) and crates.",
+      "reason": "The current text invites dividing 18 by 8, which makes the Medium Tank fast. The code moves infantry, vehicles and aircraft in different ways. The ratios were worked out again from INFANTRY.CPP, COORD.CPP, DRIVE.CPP, FLY.CPP and CONST.CPP, and they match."
+    },
+    {
+      "path": "/sight_reference",
+      "op": "replace",
+      "value": "None: Tiberian Dawn has no fog of war in any mode (the game has no setting for it), only a black shroud over unexplored ground that stays lifted once a unit has seen it, enemy units on it included. So every sight band is a medium proposal. A unit's sight range (in cells: IDATA.CPP, UDATA.CPP, AADATA.CPP) is how far it lifts the shroud; the Minigunner's is 1, among the shortest, and aircraft have none. Say in sensors.notes, in words, how far the unit lifts the shroud compared with the Minigunner (for example, four times as far), never as a figure",
+      "reason": "The game has no fog of war, so the field rules ask for None and a reason. The current text would make nearly every vehicle long."
+    },
+    {
+      "path": "/range_reference",
+      "op": "replace",
+      "value": "Minigunner's M16: range 0x0200 (two cells) in the weapon table of EA's code (CONST.CPP, Weapons; the same in the original and the 2020 release). Compare every weapon's range from that table, in leptons (256 to a cell). With no fog of war every sight band is a proposal, which uses no sight figure, so the off-screen test's first reason never applies (see sight_reference): a weapon is off-screen only when a source says it needs spotters or fires beyond its own sight",
+      "reason": "The M16 figure stays. The last sentence goes, because it told coders to compare a reach with a sight figure, and sight bands are now proposals."
+    },
+    {
+      "path": "/sources/1/note",
+      "op": "replace",
+      "value": "The infobox labels the Helipad tier 2 and gives the Barracks (GDI) or the Hand of Nod (Nod) as its only requirement; the Tier page names the Communications Center as Tiberian Dawn's tier 2 building and says nothing of the Helipad. EA's released source code agrees on the requirement: BDATA.CPP gives the Helipad only the Barracks as a prerequisite, HOUSE.CPP lets a Hand of Nod stand in for a Barracks, and AADATA.CPP gives the Orca, Apache and Chinook only the Helipad. Under our tier rule (t1 = built from a basic production building with no extra tech) the Helipad, a production building, and its aircraft are therefore t1, not the wiki's tier 2.",
+      "reason": "The current note says the infobox lists no prerequisite. It lists the Barracks and the Hand of Nod. The band does not change."
+    },
+    {
+      "path": "/sources/1/accessed",
+      "op": "replace",
+      "value": "2026-12-26",
+      "reason": "The page was read again for the new note."
+    },
+    {
+      "path": "/sources/2",
+      "op": "replace",
+      "value": {
+        "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UDATA.CPP",
+        "title": "UDATA.CPP (vehicle data), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+        "kind": "official",
+        "accessed": "2026-12-26",
+        "supports": [
+          "tier_map",
+          "cost_thresholds",
+          "speed_reference"
+        ],
+        "note": "Vehicle prices, top speeds, wheels or tracks, and building prerequisites: the Repair Facility for the Mammoth Tank, the Communications Center for the Flame Tank and the Stealth Tank, and the Advanced Guard Tower for the SSM Launcher, which an Obelisk of Light stands in for (HOUSE.CPP, Can_Build).",
+        "version": "2025 source release of the original game"
+      },
+      "reason": "Points to the original game's code, which now decides. The cited values are the same. It no longer supports sight_reference, which becomes None."
+    },
+    {
+      "path": "/sources/4",
+      "op": "replace",
+      "value": {
+        "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/IDATA.CPP",
+        "title": "IDATA.CPP (infantry data), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+        "kind": "official",
+        "accessed": "2026-12-26",
+        "supports": [
+          "speed_reference",
+          "sight_reference"
+        ],
+        "note": "The Minigunner's entry: top speed MPH_SLOW, sight range 1, armed with the M16.",
+        "version": "2025 source release of the original game"
+      },
+      "reason": "Same retarget. It also holds the speed name the new speed_reference rests on."
+    },
+    {
+      "path": "/sources/5",
+      "op": "replace",
+      "value": {
+        "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/CONST.CPP",
+        "title": "CONST.CPP (constants), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+        "kind": "official",
+        "accessed": "2026-12-26",
+        "supports": [
+          "range_reference",
+          "speed_reference"
+        ],
+        "note": "Weapon table: the M16's range is 0x0200; the chain gun and the Dragon rocket reach 0x0400. Ground table: how much throttle clear ground leaves to wheels and to tracks.",
+        "version": "2025 source release of the original game"
+      },
+      "reason": "Same retarget. Its ground table is part of the new speed_reference."
+    },
+    {
+      "path": "/sources/-",
+      "op": "add",
+      "value": {
+        "url": "https://cnc.fandom.com/wiki/SSM_Launcher_(Tiberian_Dawn)",
+        "title": "SSM Launcher (Tiberian Dawn), Command & Conquer Wiki",
+        "kind": "wiki",
+        "accessed": "2026-12-26",
+        "supports": [
+          "tier_map"
+        ],
+        "note": "Built at the Airstrip once an Obelisk of Light stands; the page says no other unit is gated by a base defence. The Obelisk itself needs only the Communications Center (BDATA.CPP), so the gate is t2. The table on page 61 of the manual names the Temple of Nod instead; this page and the code (UDATA.CPP, HOUSE.CPP) contradict it."
+      },
+      "reason": "Source for the new Obelisk of Light gate."
+    },
+    {
+      "path": "/sources/-",
+      "op": "add",
+      "value": {
+        "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/DRIVE.CPP",
+        "title": "DRIVE.CPP (vehicle movement), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+        "kind": "official",
+        "accessed": "2026-12-26",
+        "supports": [
+          "speed_reference"
+        ],
+        "note": "How a vehicle's top speed and the ground turn into steps along its track (Start_Of_Move, While_Moving). INFANTRY.CPP, COORD.CPP and FLY.CPP in the same folder do it for soldiers and aircraft, and DEFINES.H gives each speed name its number.",
+        "version": "2025 source release of the original game"
+      },
+      "reason": "Source for the vehicle paces in the new speed_reference."
+    },
+    {
+      "path": "/sources/-",
+      "op": "add",
+      "value": {
+        "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/SPECIAL.H",
+        "title": "SPECIAL.H (game options), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+        "kind": "official",
+        "accessed": "2026-12-26",
+        "supports": [
+          "sight_reference"
+        ],
+        "note": "The list of game options has none for fog of war or for a shroud that grows back. The manual describes the black shroud on pages 71 and 79.",
+        "version": "2025 source release of the original game"
+      },
+      "reason": "Source for the None in the new sight_reference."
+    }
+  ],
+  "open_questions": [
+    "Two Tiberian Dawn units get an odd main job when the roles steps are read literally. The Nod Light Tank becomes anti-infantry, because the manual says it is good at destroying personnel; yet its shells do only a quarter of their damage to soldiers and often miss them. The Grenadier becomes siege, because a grenade counts as lobbed and just reaches the long band next to a very short rifle; yet the manual calls him all-purpose. Options: (A) keep the rules, keep both results with an uncertain entry, and report them as rule problems for a later round of rule fixes. (B) Change the rules now: an official strong-against line would not count when the game data shows the main weapon doing half damage or less to that target, and a hand-thrown grenade would not count as siege. Recommendation: A. It touches two units, and a rule change would mean rechecking every finished game."
+  ],
+  "changes": "**Skeptic's corrections applied**\n- Dropped the unsourced sentence about Remastered tooltips. The manual is the only official text.\n- MCV is engineer. The Minigunner is weak to large tanks. The manual names no weapon for the Mammoth Tank's fire at aircraft.\n- Added: blast on every hit, stray shots, halting to fire, cloak details, the Advanced Guard Tower's anti-air missiles, the Stealth Tank and Commando guard exceptions, the Orca's five or six rockets, the manual's extra prerequisites, StrategyWiki's repair claim. The slowdown starts below half health, not at it.\n- Dropped the StrategyWiki Units page, which does not exist. Reworded the copied word runs.\n\n**Decided myself**\n- High-explosive damage is doubled against aircraft and then halved in flight. The two cancel out, so there is no step 4 bonus.\n- Splash is game-wide. Only weapons that the manual or a page describes as hurting an area get the trait, and those also get friendly-fire.\n- The Mammoth Tank's anti-air role rests on a page's weapon label. The skeptic took it from the missiles' targets, which roles.secondary does not read.\n- Harvester is logistics at step 1, by its name. Crushing gives no secondary role.\n- Steps 2 and 3 settle the APC, Rocket Launcher, SSM Launcher, Commando and Grenadier before step 4.\n- Obelisk of Light is t2: a base defence that needs only the Communications Center and opens nothing but the SSM Launcher.\n- Rocket Launcher minimum range: the wiki and the code disagree, so no trait and an uncertain entry.\n\n**Moved to the 1.3.0 rules**\n- The Minigunner cannot claim anti-armour, since his rifle fails its requires. He is assault, with a fit_note.\n- The Chem Warrior's spray is toxic by a named exception.\n- The armour classes come from the armour-class steps, not from the code's armour type.\n- Set-up after halting is a fit_note, not deploy-anchor. The SSM Launcher's returning missiles are `magazine`.\n\n**Registry**\n- All six findings became edits. Two phrases in speed_reference changed: the 2020 lobby can scale ground speed, and damage slows a vehicle only below half health.\n- Three sources now point to the original game's code. Three sources are new (SSM Launcher page, DRIVE.CPP, SPECIAL.H).\n- damage_map stays as it is. The chem spray is handled by the named exception, because changing High Explosive would break every other weapon of that type.\n- cost_thresholds stays as it is. No armour_map is added, because the code's armour types cut across our classes.\n\n**Cut as background**\n- The AI's own repair search, crate contents, Helipad build speed (no field uses build time), API addresses, and anything the field rules already say."
+}

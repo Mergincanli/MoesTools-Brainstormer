@@ -1,0 +1,105 @@
+{
+  "game": "cnc4",
+  "registry_edits": [
+    {
+      "path": "/armour_map",
+      "op": "add",
+      "value": {
+        "Light": "light",
+        "Medium": "medium",
+        "Medium Aircraft": "light",
+        "Heavy": "heavy"
+      },
+      "reason": "The guide gives every unit one of these four words, so step 1 of the armour-class steps can use them. Reinforced is left out: only structures have it. Aircraft go to light, as in the Halo Wars map. The step up for the four battle tanks is in the research notes."
+    },
+    {
+      "path": "/damage_map/Laser",
+      "op": "add",
+      "value": "energy",
+      "reason": "The manual (counter table, page 14) and GameReplays call the category Laser; the wiki's damage page calls the same one Beam. Both words are needed."
+    },
+    {
+      "path": "/cost_thresholds/basis",
+      "op": "replace",
+      "value": "Anchor: 6 command points, the price of both main battle tanks (GDI Hunter, Nod Avenger); thresholds at 0.5, 0.9, 1.4 and 2 times the anchor. The game has no money: each unit takes its command points out of the player's limit and gives them back when it is lost. The wiki puts the limit at 50; the manual says it changes with the mission and the number of players.",
+      "reason": "The fixed cap of 50 is only the wiki's figure; the manual (pages 8 and 9) has it vary."
+    },
+    {
+      "path": "/sight_reference",
+      "op": "replace",
+      "value": "Zone Trooper: sight Medium in the infobox of its wiki page. The wiki grades sight in words. Read Medium as medium and Far as long; no unit read has a word for short. A unit with no word is medium, basis proposal.",
+      "reason": "The schema asks which grades count as short, medium and long. Far is in the Mastodon's infobox."
+    },
+    {
+      "path": "/added_reason",
+      "op": "replace",
+      "value": "Asked for by Mustafa on 26 December 2026. In matches of five against five, each player picks one class (offence, defence or support) and leads a small army from a moving base, which is close to how a team shooter splits its jobs. What it teaches: a tank that becomes a gun turret when it is destroyed (the Spartan), a mirror that throws shots back while the tank holds its fire (the Refractor), an engineer who claims wrecks for his side, a jet that rushes home on a key (the Firehawk), soldiers who take enemy vehicles (the Hijacker and the Cyborg Commando), and tanks that travel underground (the Spider and Scorpion Tanks).",
+      "reason": "The old text said no other game has such abilities, but a Halo Wars 2 unit already draws fire, and the taunt laser is on no unit of this batch. The Spider Tanks are wheeled, not walkers. The Defense class does build structures. Every claim in the new text is about a unit of the batch."
+    },
+    {
+      "path": "/teaches_patterns",
+      "op": "replace",
+      "value": [
+        "fortify-on-death",
+        "retaliate-on-hit",
+        "recover-wreck",
+        "retreat-to-base",
+        "hijack-vehicle",
+        "burrow"
+      ],
+      "reason": "The registered patterns that the units named in added_reason show. recover-wreck and retreat-to-base have no researched unit yet. draw-fire goes, since no unit of the batch has it. Add the batch's new patterns here once they are registered."
+    },
+    {
+      "path": "/sources/-",
+      "op": "add",
+      "value": {
+        "url": "https://store.steampowered.com/manual/47700",
+        "title": "Command & Conquer 4: Tiberian Twilight manual (PDF)",
+        "kind": "official",
+        "accessed": "2026-12-26",
+        "supports": [
+          "tier_map",
+          "cost_thresholds",
+          "damage_map"
+        ],
+        "note": "The publisher's manual, hosted by Steam. Printed pages 8 and 9 explain command points and the three tiers; the counter table on page 14 names the weapon categories."
+      },
+      "reason": "Official support for the tiers, the changing command point limit and the word Laser."
+    },
+    {
+      "path": "/sources/-",
+      "op": "add",
+      "value": {
+        "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792",
+        "title": "Command & Conquer 4 game info: GDI Offense, GameReplays.org",
+        "kind": "guide",
+        "accessed": "2026-12-26",
+        "supports": [
+          "armour_map",
+          "damage_map",
+          "cost_thresholds",
+          "tier_map"
+        ],
+        "note": "Gives each unit of the class its armour word, weapon category, price and tier. Its sister tabs do the same for the other five classes."
+      },
+      "reason": "The only page type that gives the armour word for every unit; the new armour_map rests on it."
+    },
+    {
+      "path": "/sources/-",
+      "op": "add",
+      "value": {
+        "url": "https://cnc.fandom.com/wiki/Mastodon",
+        "title": "Mastodon, Command & Conquer Wiki",
+        "kind": "wiki",
+        "accessed": "2026-12-26",
+        "supports": [
+          "sight_reference"
+        ],
+        "note": "Infobox: sight Far, the only grade above Medium found in this game."
+      },
+      "reason": "Supports the reading of Far in sight_reference."
+    }
+  ],
+  "open_questions": [],
+  "changes": "Applied every confirmed correction: manual pages (units run to page 26), the Falcon MLRS as a structure, repairers and Rhino added, Sheppard as buffer, three armour models, magazine trait, Accuracy Boost at Tier 1 only, health clashes, the Forgotten tab, the Kane's Wrath core page, and the longer list of damage exceptions. Dropped lines on units outside the batch wherever no rule needed them.\nNew find that both researchers missed: the wiki copies EA's official unit profiles (Role, Type and Speed lines). They now come first at roles step 1, as for Red Alert 3. They also settle that the Cyborg Commando takes enemy vehicles and that the Avatar has no pilot aboard.\nCounter table: a Good rating counts at roles step 4, because it is official text saying what a weapon is strong against, and the Halo Wars 2 grades and the Halo Wars damage table are read that way.\nCliffs: soldiers with jump jets get leap plus a passive (the Reaper precedent; the climb rule excludes jumps). Hover vehicles get climb (its rule names hover thrust). Only the Engineer matters in this batch.\nDirectional armour: on every unit, because its coding rule accepts a rule that a game applies to all units, and the manual states one.\nBlue cores: the Generals salvage rule. In this batch all are number changes. The skeptic moved the Scorpion to prism; I kept it as damage only, since two pages (its own and GameReplays) stand against one, with an uncertain entry.\nFirehawk: the skeptic's fire damage is not applied. The page contradicts itself, and GameReplays lists fire bombs on the Vertigo only. Supersonic Thrusters is innate, so the word bought in the batch brief (trim.json) is wrong.\nupgrade-in-field: not linked, against the researcher's proposal. No page shows that units already on the field get an upgrade, and Halo Wars 2 was settled the same way.\nBackup Systems: on_death.notes, because the field rule sends upgrades bought for the whole side there.\nRegistry, left alone: speed_reference (the speed rule already covers figures and words; the researcher's exception would change a field rule, and adopting the profiles' speed words would add nothing, since all ten units land on medium either way), range_reference (the range rule covers it), a Mutant Hovel gate (no such unit in the batch), and the wiki's tier pages as sources (the manual supports the tiers)."
+}
