@@ -13,7 +13,7 @@ Each game's note has a section Game-wide mechanics, written before any unit of t
 | [games-r3.md](games-r3.md) | Generals, Tempest Rising, Iron Harvest |
 | [games-r4.md](games-r4.md) | StarCraft II: Legacy of the Void, Halo Wars, Halo Wars 2, Planetary Annihilation: TITANS, MechWarrior / BattleTech (batch R4) |
 | [games-later-1.md](games-later-1.md) | Company of Heroes 1-3, World in Conflict, Wargame, Broken Arrow (shelved; this was games-r4.md until 11 November 2026) |
-| [games-r5.md](games-r5.md) | Supreme Commander, Dawn of War 1-2 (shelved) |
+| [games-r5.md](games-r5.md) | Supreme Commander, Dawn of War, Universe at War: Earth Assault (batch R5, December 2026); Dawn of War II (shelved) |
 | [games-r6.md](games-r6.md) | Battlefield, PlanetSide 2, Foxhole, WARDOGS, Arc Raiders (shelved) |
 | [patterns.md](patterns.md) | The 26 pattern ids added in step 1, with example units to research |
 

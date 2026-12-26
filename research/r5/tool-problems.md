@@ -1,0 +1,29 @@
+# Batch R5: tool problems
+
+What the tools could not do, as the agents reported it, with what was done about it.
+
+## Prep
+
+- **supcom, notes:** curl: asked for the manuals at store.steampowered.com/manual/9420 and /manual/9350; both redirected to the store home page, so no manual came from Steam.
+- **supcom, notes:** Publisher manual site (manuals.thqnordic.com): no English Forged Alliance manual is listed, only a German one.
+- **supcom, notes:** grep in the shell (ugrep): refused a bounded-repeat search pattern as too complex; reran it as a Perl-style search.
+- **supcom, editor:** curl on the publisher's manual site (manuals.thqnordic.com): asked for both PDF manuals; it answered only with a redirect notice because I did not follow redirects. I used the text that the preparation had already extracted from the same two files.
+- **dow1, notes:** curl to web.archive.org (CDX lookup for the archived official site dawnofwargame.com): all 4 tries ended with exit 35, connection reset by peer; the official site was not checked
+- **dow1, second agent:** curl on https://dawnofwar2.wiki.gg/api.php (action=query, list=allpages): HTTP 403 with a "Blocked" page. The full wiki.gg page list could not be made; scripts/page-text.mjs read single wiki.gg pages without trouble.
+- **dow1, second agent:** scripts/page-text.mjs on https://www.gamewatcher.com/warhammer-40000-dawn-of-war-definitive-edition-update-2-6-0-patch-notes: HTTP 403. The Steam news API (app 3556750) gave the official notes instead.
+- **dow1, editor:** scripts/page-text.mjs on the three Steam patch-note addresses the skeptic cites (steamstore-a.akamaihd.net/news/externalpost/...): it printed only the store page around the post, not the notes. The Steam news feed address in the research notes works with the same script.
+- **dow1, editor:** scripts/page-text.mjs on a dow.fandom.com address with ?oldid=: it printed the current page without a warning. Old page versions were read through the wiki API instead.
+- **dow1, editor:** scripts/page-text.mjs on the three Steam manuals: no text, since they are PDFs; read with curl and pdftotext.
+- **dow1, editor:** curl to web.archive.org (archived Relic community wiki that the Sisters pages link to): 403, blocked by the network policy of this environment. The mirror those pages name (warhammer-game.narod.ru) answers 404.
+- **uaw, notes:** page reader (scripts/page-text.mjs): the fan FAQ on gopherproxy.meulie.net returned HTTP 403; read it with WebFetch instead, which answers through a small model, so its claims are second-hand and cannot be copy-checked.
+- **uaw, notes:** curl on the Wikipedia API: refused with a too-many-requests message; the page reader read the article instead.
+- **uaw, notes:** WebFetch on segaretro.org: access-denied bot page; not used.
+- **uaw, notes:** Official manual: none found online (the Steam manual link redirected to the store front, a CDN manual address returned 404).
+- **uaw, second agent:** scripts/page-text.mjs with an address that has ?oldid= : it returns the current page, not the old revision (the cached copy of Ohm_Robot?oldid=4258 equals the current page). Old revisions had to be read through the wiki API (prop=revisions).
+- **uaw, second agent:** scripts/page-text.mjs on the fan FAQ (gopherproxy.meulie.net): HTTP 403. Read with WebFetch, so its claims are second-hand and could not be copy-checked.
+- **uaw, second agent:** WebFetch on ign.com (developer article on the Masari heroes, cited on the Queen Altea page): site blocked, not read.
+- **uaw, second agent:** grep (ugrep) with a wide wildcard pattern over the page texts: refused as too complex; a small python script did the search instead.
+- **uaw, editor:** scripts/page-text.mjs: asked for an older revision of a wiki page (address with ?oldid=<number>); it printed the current page. I read the revisions through the wiki's API instead.
+- **uaw, editor:** The fan FAQ named in the draft: its host refuses the request (403), so nothing that rests on it could be checked.
+
+**What was done about it.** The page reader and the copy-check now open the revision that an address names with `?oldid=<number>`; before, they silently read the page as it is now (`scripts/copy-check.mjs`, with two tests). The older revisions matter here, because the Dawn of War pages were filled with newer balance figures in 2026. The three PDF manuals are read by hand with `pdftotext`. The fan FAQ and the archived sites stay unread.

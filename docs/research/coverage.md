@@ -6,7 +6,7 @@ What the research covers so far, and where it is thin. Every number is counted f
 
 ## TL;DR
 
-- **Units:** 140 from 11 games of 7 franchises. 19 games on the list have no units yet.
+- **Units:** 140 from 11 games of 7 franchises. 20 games on the list have no units yet.
 - **Patterns:** 93, without the 3 that were merged or rejected. 76 of them are known from five or more franchises, and 1 from one only.
 - **Thinnest classes:** Naval (research only) (1 unit), Drone / support (7 units) and Hovercraft (8 units).
 - **No tier:** 9 units. **No price:** 9 units.
@@ -32,7 +32,7 @@ How many units of each class were researched in each game.
 | MechWarrior / BattleTech | 1 |  | 8 |  |  |  |  | 9 |
 | **All games** | **37** | **25** | **31** | **8** | **31** | **7** | **1** | **140** |
 
-No units yet: Command & Conquer (Tiberian Dawn), Command & Conquer: Tiberian Sun, Command & Conquer 3: Tiberium Wars, Command & Conquer 4: Tiberian Twilight, Command & Conquer: Renegade, Company of Heroes, Company of Heroes 2, Company of Heroes 3, World in Conflict, Wargame, Broken Arrow, Supreme Commander, Warhammer 40,000: Dawn of War, Warhammer 40,000: Dawn of War II, Battlefield, PlanetSide 2, Foxhole, WARDOGS and ARC Raiders.
+No units yet: Command & Conquer (Tiberian Dawn), Command & Conquer: Tiberian Sun, Command & Conquer 3: Tiberium Wars, Command & Conquer 4: Tiberian Twilight, Command & Conquer: Renegade, Company of Heroes, Company of Heroes 2, Company of Heroes 3, World in Conflict, Wargame, Broken Arrow, Supreme Commander, Warhammer 40,000: Dawn of War, Warhammer 40,000: Dawn of War II, Battlefield, PlanetSide 2, Foxhole, WARDOGS, ARC Raiders and Universe at War: Earth Assault.
 
 ## 2. Units per franchise
 
@@ -67,7 +67,7 @@ A unit counts once in a category, however many of its patterns it uses.
 | Infiltration | 3 | 2 | 10 |
 | Progression | 2 | 3 | 31 |
 
-In the registry without a pattern file: Brace (`brace`), Recover a wreck (`recover-wreck`), Fire countermeasures (`fire-countermeasures`), Retreat to base (`retreat-to-base`), Unpack into a base (`unpack-into-base`), Web between allies (`web-between-allies`), Shed weapons for speed (`shed-weapons-for-speed`), Crawl on after death (`crawl-on-after-death`), Prime, then set it off (`prime-and-detonate`), Grab and hold (`grab-and-hold`), Spread an infection (`spread-infection`), Strip effects (`strip-effects`) and Sap enemy fire (`sap-enemy-fire`). No researched unit needs them yet, so they are not counted.
+In the registry without a pattern file: Brace (`brace`), Recover a wreck (`recover-wreck`), Fire countermeasures (`fire-countermeasures`), Retreat to base (`retreat-to-base`), Unpack into a base (`unpack-into-base`), Web between allies (`web-between-allies`), Shed weapons for speed (`shed-weapons-for-speed`), Crawl on after death (`crawl-on-after-death`), Prime, then set it off (`prime-and-detonate`), Grab and hold (`grab-and-hold`), Spread an infection (`spread-infection`), Strip effects (`strip-effects`), Sap enemy fire (`sap-enemy-fire`), Phase through walls (`phase-through-walls`), Rise again (`rise-again`), Live on a clock (`live-on-a-clock`), Feed to grow (`feed-to-grow`), Raise from remains (`raise-from-remains`), Chain leap (`chain-leap`), Borrow enemy sight (`borrow-enemy-sight`), Call a ceasefire (`call-ceasefire`), Crush to reload (`crush-to-reload`), Unleash on death (`unleash-on-death`), Pay for each shot (`pay-for-each-shot`) and Expose the core (`expose-core`). No researched unit needs them yet, so they are not counted.
 
 ## 4. Patterns by how many franchises use them
 

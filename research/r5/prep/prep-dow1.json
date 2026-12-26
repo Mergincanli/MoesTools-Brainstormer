@@ -1,0 +1,962 @@
+{
+ "game": "dow1",
+ "notes": {
+  "role_line": "### Warhammer 40,000: Dawn of War (`dow1`)\n\nWritten in batch R5 preparation, before any dow1 unit is coded, from the three official manuals on Steam and the Dawn of War Wiki pages named below.\n\n- **Official text: three manuals (PDF, kind official).**\n  - https://store.steampowered.com/manual/4570 : the Gold Edition booklet, covering the 2004 game and, in a section of its own, Winter Assault (the Imperial Guard and that expansion's new units).\n  - https://store.steampowered.com/manual/4580 : Dark Crusade (Necrons, Tau and one new unit for each older race).\n  - https://store.steampowered.com/manual/9450 : Soulstorm (Sisters of Battle, Dark Eldar, the fliers and other new units).\n  - Each address redirects to a PDF. The copy-check cannot read a PDF: check paraphrases of it by hand against its extracted text.\n- **A designation line exists for the four original races only.** In the first manual, the Space Marine, Chaos, Ork and Eldar unit entries have a line headed \"Role:\" under the name, followed by a unit type, weapons, abilities and a paragraph. Many weapon entries have a Role line of their own (anti-infantry, anti-vehicle, anti-armor, versatile). The Imperial Guard, Necrons, Tau, Sisters, Dark Eldar and the units added by expansions get a paragraph only.\n- **Roles step 1** reads the Role line where there is one. Elsewhere the manual paragraph is the unit's official one-line description. The unit type line says what class of thing it is, not its job. How the words read:\n  - transport wording: transport. Scout: scout. Builder: engineer. Artillery or siege wording: siege, when the stock weapon meets that role's requires. Healer: support. A leader line about strengthening infantry: buffer, where the sources show the effect.\n  - \"Basic troops\", \"elite troops\", \"versatile\", \"fire support\", \"infantry support\", \"HQ\" and \"psyker\" name none of our roles (infantry support means firepower that helps the infantry).\n  - Anti-infantry, anti-vehicle and anti-armour wording names those roles. A line that offers two of them as alternatives describes upgrade choices: only what the stock weapons do counts.\n  - \"Anti-heavy weapons\" (Assault Marines, Raptors, Stormboyz) means enemy squads that carry heavy weapons, as the Assault Marines paragraph shows. It is not anti-armour.\n- **Strong-against and weak-against text.** The manuals have no separate lines for either, so read their paragraphs for targets. The wiki's unit and race pages also carry tooltip-style bullet lists under unit descriptions and weapon upgrades, mostly \"Effective against ...\" lines, with a rare \"Less effective against ...\" line on a weapon (for example https://dow.fandom.com/wiki/Soulstorm/Predator, weapon upgrade sections). They read like the in-game tooltips, but no page read for these notes says they are copied from the game. Cite them as kind wiki. Where the manual names no target, use them for roles step 4 and the roles.secondary drop rule, and add an uncertain entry saying so.\n- **The description line in the newer wiki boxes is not official text.** It is an editor's summary (some have typos or are empty), e.g. https://dow.fandom.com/wiki/Soulstorm/Exorcist.\n- **Roles step 4 never fires from the weapon figures.** The wiki's weapon boxes give, for each armour type, a percentage of the weapon's damage that gets through, and these stop at about 100 (the highest seen is 100.7). No weapon reaches a quarter more than full damage, so an anti role at step 4 comes only from official text, or from a weapon that can hit nothing else.",
+  "game_wide": "### Warhammer 40,000: Dawn of War (`dow1`)\n\nWritten before any dow1 unit is coded, from the Steam manuals of the game (4570), Dark Crusade (4580) and Soulstorm (9450) and from the Dawn of War Wiki's Soulstorm pages named below, for Soulstorm 1.2.0 in skirmish and multiplayer. Campaign features (honour guards, commander wargear, stronghold and territory bonuses) are left out.\n\n- **Basic orders and stances** (no pattern): move, attack, attack-move, attack-ground, stop, forced melee, the engagement stances that set how a unit chases or holds fire (from cease fire to all-out attack), the ranged or assault weapon stance, attach and detach, scuttle, unload, and the reinforce, leader and repair hotkeys (Soulstorm manual, command list). A stance only picks which weapon is used; it is not a weapon swap.\n- **No retreat order** (no retreat-to-base): none of the manuals lists one. A broken squad stays under the player's control and simply runs faster (first manual, morale section).\n- **Morale** (no pattern, no ability): infantry squads and commanders have a morale pool beside their health. Morale damage drains it; at zero the squad breaks until it recovers, does very little damage and moves faster (boxes: 80% less accuracy, 20% more speed; first manual, morale section; https://dow.fandom.com/wiki/Soulstorm/Guardsmen). Without morale damage to fear: vehicles (no morale pool), Khorne Berzerkers and Obliterators (box says immune), Flayed Ones (box gives no morale), and Orks massed to 30 mob value within radius 20 (https://dow.fandom.com/wiki/Soulstorm/Slugga_Boy_Squad, Waaagh! section). Coding: a unit's own immunity goes in strengths as immune:suppress-with-fire, the reason saying it is morale breaking. A weapon gets the trait suppress only when a source names morale breaking as one of its main jobs (flamers are the usual case); say in its summary that it breaks squads rather than pinning them. A morale boost a unit gives others (a sergeant's rally, the Force Commander's battle cry, a Priest or Commissar) is its own ability (rally-allies).\n- **Squads** (crew model squad, decision 7B): most infantry are bought and ordered as squads, with a starting and a full size in the box (Space Marine Squad 4/8, Guardsmen 5/9, Slugga Boyz 4/15). Commanders, vehicles and the relic daemons are single models. Record both sizes in notes.\n- **Reinforce** (reinforce-squad, left off the squads): a squad in the field buys back or adds members one at a time for the price and time in its box (first manual, squads section). Some structures shorten the wait (the Dark Eldar Slave Chamber, per the Soulstorm manual): that belongs to the building. Record it on a unit only when the unit speeds up others' reinforcing or gets bodies back free.\n- **Squad leaders and weapon upgrades** (upgrade-in-field): bought on a squad already in the field once the research is there, with a cap on special weapons per squad (the unit's weapon sections). A weapon bought this way follows the Paired entries rule and links upgrade-in-field. What a leader adds (detection, a rally, a button) is recorded on the squad as an upgrade: a button as an ability, detection in sensors.notes.\n- **Attached commanders** (no pattern): the attach button joins a commander to a squad; vehicles and special units such as the Bloodthirster and the Avatar cannot be joined (first manual, squads section). The order is universal and left off. What the commander does for the squad is recorded on the commander.\n- **Capturing points and relics** (no pattern): infantry squads can take every kind of point on the map (strategic, critical and relic); vehicles and commanders cannot (https://dow.fandom.com/wiki/Strategic_Point). Necrons capture with Builder Scarabs only. Sentinels, Wraiths and Reaver Jetbikes can strip an enemy's point but not take it. Only such differences are recorded, in strengths or weaknesses. Holding a relic is what opens the relic units (tier.basis).\n- **Cover** (no pattern): light cover cuts ranged damage by 25% and speed by 10% and speeds morale recovery by 50%; heavy cover cuts 50% and 25% and speeds it by 100%; negative cover adds 10% damage and cuts 20% speed (unit boxes, e.g. Soulstorm/Guardsmen). Necron Warriors list only the morale part. It comes from the ground, so it is not an armour model: armour.notes where it matters.\n- **Melee and charges** (no pattern): a unit fighting hand to hand takes 40% less ranged damage and 90% less ranged morale damage (unit boxes). Some squads charge faster in the assault stance (Slugga Boyz, 30% within range 7). Melee weapons are weapon entries under the usual counting rules; put a charge in the weapon's summary.\n- **Infiltration and detection**: being infiltrated is a unit's own (cloak; some by research or a button, some always, such as XV15 Stealth Teams and the Devilfish), and several pages say infiltrated units can attack without showing themselves. In the box, sight is written as two figures: the second is the radius at which the unit sees hidden enemies, 0 meaning none. A unit whose own box gives one gets the sensor trait detector (Skull Probe 30/30; Missionary, Death-Cult Assassin and Archon also 30); detection from a leader or upgrade goes in sensors.notes.\n- **Deep strike, teleport and jump**: recorded per unit (drop-in-from-above, teleport, leap), with one side-wide exception. The Space Marine Orbital Relay can drop any infantry squad and Dreadnoughts, but not Assault Marines, so leave that off the units (https://dow.fandom.com/wiki/Soulstorm/Orbital_Relay). Per unit: Terminator and Assault Terminator squads buy a Teleport button (upgrade); Chaos Obliterators can be deep struck and have their own teleport; Flayed Ones from the Monolith can surface anywhere in sight, and they and Necron Warriors can teleport to Necron buildings other than the Gauss Turret (Dark Crusade manual); jump packs are leap; Warp Spiders teleport.\n- **Garrisons and transports**: getting in and out is a universal key; a carrier keeps one passive for its seats. carry-passengers: Space Marine and Sisters Rhinos, Chaos Rhino (two squads, not Obliterators), Land Raider (not Assault Marines), Falcon and Wartrukk (two squads, the biggest squads take both places), Devilfish (two squads on the wiki, three in the Dark Crusade manual). passenger-sets-weapon: Chimera (the squad inside mans hull lasguns; a riding Priest, Psyker, Commissar or Vindicare Assassin fires nothing; Ogryns take two places; https://dow.fandom.com/wiki/Soulstorm/Chimera) and Raider (up to six of the loaded squad fire their own weapons; https://dow.fandom.com/wiki/Soulstorm/Raider). Imperial Guard structures and Eldar Webway Gates also take infantry, and Guardsmen move underground between their buildings: record nothing on the riders.\n- **Repair** (repair-allies, not game-wide): record it on each builder, with build-structure: Servitor, Heretic, Gretchin, Bonesinger, Techpriest Enginseer, Builder Scarabs, Earth Caste Builder, Tortured Slave and Ecclesiarchal Servitor, and on any other unit whose page gives a repair button.\n- **Health regeneration** (armour model self-repair): most infantry and commander boxes give a slow regeneration beside hitpoints (Guardsmen 160 and 0.5); vehicle boxes of the older kind give none. Code self-repair on each unit whose own box shows a figure above 0 and say in armour.notes that it is slow and shared. The 30 that the newer boxes give Sisters vehicles is doubtful: add an uncertain entry there unless a second source speaks.\n- **Veterancy**: none. The manuals and pages read describe no experience or ranks, so no earn-veterancy; \"veteran\" in a name or a leader's title is only a name.\n- **Unit caps and limits**: the caps on squads and on vehicles are shared populations (first manual, caps section), raised by research or structures, so they are not availability. A Limit on the unit's own box is (Terminator Squad 1, Raven 3, Ravager 2, Warp Beast Pack 2): limited, or unique for a commander.\n- **Race-wide mechanics** (leave them off the units' abilities; mention them in summaries or notes where they change how a unit plays):\n  - Ork Waaagh! (no pattern): Waaagh! Banners raise the Ork population, which gates some units (note the figure on the unit). Massed Orks recover morale and health faster once their squad reaches mob value 5, shrug off morale damage at 30 within radius 20, and with Pile O Gunz and 50 population move and hit slightly harder (Slugga_Boy_Squad page). The Warboss's own Waaagh! power is his ability.\n  - Dark Eldar soul essence (no pattern): a side stock gathered by Tortured Slaves and Talos and spent on soul powers cast from the side's bar, not by a unit (https://dow.fandom.com/wiki/Soulstorm/Dark_Eldar; Soulstorm manual). Record the gathering on the gatherers (gather-resources); leave the powers off.\n  - Sisters faith (no pattern): a side stock produced by Holy Icons on listening posts and by faithful units. Acts of Faith are buttons on units (Canoness, Confessor, Missionary): record them there and say they spend faith. It is not a resources term, since no unit has its own gauge.\n  - Necron reassembly (pattern wanted: a chance to get up again on its own): Necron Warriors, Immortals, Flayed Ones and Wraiths list a 25% chance to rise 5 to 6 seconds after falling with 30% health (the Dark Crusade manual says half health), raised to 50% near a Necron Lord with the upgrade. Destroyers, Heavy Destroyers and Pariahs list none. It is not downed-revive, which needs a teammate. A Lord or Tomb Spyder reviving the fallen is that unit's own ability (repair-allies, revive variant).\n  - Tau command post (no pattern): the player builds the Mont'ka or the Kauyon post, not both, and some units need one of them (Dark Crusade manual, Tau buildings): say which in tier.basis. The Ethereal's army-wide boost is its own passive (rally-allies).\n  - Research at buildings: an ability or weapon it adds to units already in the field is recorded on them (upgrade-in-field); plain number boosts are left off.\n- **Fliers and air targets** (no pattern): the air units are those with Vehicle Air armour (Land Speeder Tempest, Hell Talon, Fighta-Bomma, Nightwing, Marauder Bomber, Barracuda, Attack Scarabs, Raven, Lightning Fighter); melee cannot reach them. The game has one air layer. A ranged weapon box gives the share of damage that gets through to them (the VA figure): list low-air and high-air when it is above 0 and no page says the weapon cannot hit fliers (some area weapons say so, e.g. on Soulstorm/Exorcist), and leave air out at 0 or blank. Where a lobbed or artillery weapon shows a VA figure and no words, add an uncertain entry. Other skimmers (Falcon, Reaver Jetbike, Land Speeder) are not fliers for targeting.\n- **Knockback and set-up weapons**: many grenades, missiles, shells and some charges throw infantry down (a Knock figure in the weapon box): weapon trait knockback when the box or text gives it. An entrenched Heavy Weapons Team is immune (Imperial Guard race page). Vehicles driving into squads can knock them over but the pages read do not say this harms them, so no crush from that alone. Heavy weapons that must stand still and set up before firing say so in the weapon's summary (not a deploy ability); an entrench button is a mode (deploy-siege-mode).\n- **Crates and pickups**: none described for skirmish or multiplayer.",
+  "registry_findings": [
+   {
+    "path": "version_researched",
+    "current": "Soulstorm patch 1.2.0 (1 November 2008), with all nine races, as described by the Dawn of War Wiki in October 2026. The 2025 Definitive Edition and its updates changed some values; use those only where a source ties a value to them.",
+    "proposed": "\"Soulstorm patch 1.2.0 (1 November 2008), with all nine races, as described by the Dawn of War Wiki (dow.fandom.com) in October 2026; where its values differ from the older copy at dawnofwar2.wiki.gg, use the dow.fandom.com value and give the other in notes. The 2025 Definitive Edition and its updates changed some values; use those only where a source ties a value to them.\"",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Space_Marine_Squad gives a requisition cost of 200 in its stat box; https://dawnofwar2.wiki.gg/wiki/Soulstorm/Space_Marine_Squad, which holds the same page titles, gives 190, as did an older Fandom revision. Page histories show that many Fandom Soulstorm unit pages were rewritten between May and August 2026 by a single editor, and no source for the new figures is stated, so which figure is the true 1.2.0 one is not settled. The entry does not say which wiki wins.",
+    "severity": "unclear"
+   }
+  ],
+  "other_notes": "- **Two box templates.** DoWUnitData (the older template): Requires, Cost (requisition, power, squad or vehicle cap, Ork resource), Limit, Size (start/max), Morale (maximum/recovery/restore level), Hitpoints (health/regeneration), Speed (fliers are marked), Sight (sight/detection), ReinforceCost and ReinforceTime. Dow1UnitData (newer template, mostly Sisters, Dark Eldar and Tau pages): tier, requisition, power, squad_def and squad_max, health_regen, reinf_req and reinf_time, and armour names in short forms (infantry heavy med, vehicle med).\n- **Weapon boxes (DoWWeaponData).** The Morale field there is morale damage, not the unit's morale. STime is set-up time, Knock the knockback force. Columns: IL, IM, IH, IHM, IHH and IC are the infantry types and commander; VL, VM, VH and VA the vehicle types with air last; the B columns buildings; DM DH daemons.\n- **Which page to use.** Soulstorm/ pages. Unprefixed and Dawn of War/ pages can carry 2004-era values (https://dow.fandom.com/wiki/Daemon_Pit prices the Bloodthirster summon at 850 and 1010, while the Soulstorm page gives 400 and 400). Do not use Definitive Edition/ pages.\n- **Two wikis.** Many Soulstorm unit pages on dow.fandom.com were rewritten between May and August 2026 by one editor, with no stated data source. https://dawnofwar2.wiki.gg holds DoW1 pages under the same Soulstorm/ titles with older values (Space Marine Squad requisition 190 there, 200 on Fandom). Take the Fandom value and note the other when they differ (see the registry finding).\n- **Pages that are missing or thin on both wikis.** No unit page found for the Tau Commander, XV8 Crisis, XV88 Broadside, Barracuda, Skyray, Drone Harbinger, Ethereal, Greater Knarloc, Vespid, Haemonculus: use the Dark Crusade or Soulstorm manual and the race page. The Tau race page is largely unfinished. The Imperial Guard Commissar, Priest and Psyker have pages only under Dark Crusade/. The wiki's Morale page is an empty stub.\n- **Armour map.** data/games.json maps Vehicle Medium to medium (main battle tanks lifted to heavy per unit); the batch note's table, which leaves it out, is out of date. Commander and Daemon armour are not mapped: set them per unit.\n- **Necron Warriors are free to train** (0 power, squad cap 3; reinforcing costs 35 power a body, https://dow.fandom.com/wiki/Soulstorm/Necron_Warriors). By the listed price that is the low band: say so in notes.\n- **Commanders and unique.** Code commander units unique. If the validator prints availability:unique min_tier t2 for one that can be had in the first tier, record that string in atypical. Relic units capped at one are limited unless the sources make them a named character.\n- **Tier numbers in the newer boxes may not match the building gate.** The Pathfinders box says tier 1, but the Fire Warrior page says they become available after the Path to Enlightenment is built. Write the building needed in tier.basis and add an uncertain entry where they disagree.\n- **Wrecks that rebuild.** A destroyed Necron Lord or Tomb Spyder leaves remains, and building it again brings it back at that spot (notes on their Soulstorm pages): a unit feature, not the game's.",
+  "pages_read": [
+   "https://store.steampowered.com/manual/4570",
+   "https://store.steampowered.com/manual/4580",
+   "https://store.steampowered.com/manual/9450",
+   "https://dawnofwar2.wiki.gg/wiki/Soulstorm/Immolator",
+   "https://dawnofwar2.wiki.gg/wiki/Soulstorm/Space_Marine_Squad",
+   "https://dow.fandom.com/wiki/Daemon_Pit",
+   "https://dow.fandom.com/wiki/Dawn_of_War/Infiltration",
+   "https://dow.fandom.com/wiki/Morale",
+   "https://dow.fandom.com/wiki/Orks/Dawn_of_War",
+   "https://dow.fandom.com/wiki/Power",
+   "https://dow.fandom.com/wiki/Relics",
+   "https://dow.fandom.com/wiki/Requisition",
+   "https://dow.fandom.com/wiki/Soulstorm/Archon",
+   "https://dow.fandom.com/wiki/Soulstorm/Armor_types",
+   "https://dow.fandom.com/wiki/Soulstorm/Assault_Marine_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Attack_Scarabs",
+   "https://dow.fandom.com/wiki/Soulstorm/Avatar",
+   "https://dow.fandom.com/wiki/Soulstorm/Avenging_angel",
+   "https://dow.fandom.com/wiki/Soulstorm/Baneblade",
+   "https://dow.fandom.com/wiki/Soulstorm/Battle_Sister_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Bloodthirster",
+   "https://dow.fandom.com/wiki/Soulstorm/Bonesinger",
+   "https://dow.fandom.com/wiki/Soulstorm/Bonuses",
+   "https://dow.fandom.com/wiki/Soulstorm/Builder_Scarabs",
+   "https://dow.fandom.com/wiki/Soulstorm/Cadre_Headquarters",
+   "https://dow.fandom.com/wiki/Soulstorm/Canoness",
+   "https://dow.fandom.com/wiki/Soulstorm/Celestian_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Chaos_Predator",
+   "https://dow.fandom.com/wiki/Soulstorm/Chaos_Rhino_Transport",
+   "https://dow.fandom.com/wiki/Soulstorm/Chaos_Space_Marine_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Chaos_Space_Marines",
+   "https://dow.fandom.com/wiki/Soulstorm/Chimera",
+   "https://dow.fandom.com/wiki/Soulstorm/Confessor",
+   "https://dow.fandom.com/wiki/Soulstorm/Dais_of_Destruction",
+   "https://dow.fandom.com/wiki/Soulstorm/Dark_Eldar",
+   "https://dow.fandom.com/wiki/Soulstorm/Death-Cult_Assassin",
+   "https://dow.fandom.com/wiki/Soulstorm/Destroyer",
+   "https://dow.fandom.com/wiki/Soulstorm/Devilfish_Troop_Carrier",
+   "https://dow.fandom.com/wiki/Soulstorm/Drone_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Earth_Caste_Builder",
+   "https://dow.fandom.com/wiki/Soulstorm/Ecclesiarchal_Chapel",
+   "https://dow.fandom.com/wiki/Soulstorm/Ecclesiarchal_Servitor",
+   "https://dow.fandom.com/wiki/Soulstorm/Eldar",
+   "https://dow.fandom.com/wiki/Soulstorm/Exorcist",
+   "https://dow.fandom.com/wiki/Soulstorm/Falcon_Grav_Tank",
+   "https://dow.fandom.com/wiki/Soulstorm/Fighta-Bomma",
+   "https://dow.fandom.com/wiki/Soulstorm/Fire_Warrior_Team",
+   "https://dow.fandom.com/wiki/Soulstorm/Flayed_Ones",
+   "https://dow.fandom.com/wiki/Soulstorm/Force_Commander",
+   "https://dow.fandom.com/wiki/Soulstorm/Gretchin_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Guardian_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Guardsmen",
+   "https://dow.fandom.com/wiki/Soulstorm/Hammerhead_Gunship",
+   "https://dow.fandom.com/wiki/Soulstorm/Heavy_Destroyer",
+   "https://dow.fandom.com/wiki/Soulstorm/Heavy_Weapons_Team",
+   "https://dow.fandom.com/wiki/Soulstorm/Hell_Talon",
+   "https://dow.fandom.com/wiki/Soulstorm/Hellion_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Heretic",
+   "https://dow.fandom.com/wiki/Soulstorm/Immolator",
+   "https://dow.fandom.com/wiki/Soulstorm/Immortals",
+   "https://dow.fandom.com/wiki/Soulstorm/Imperial_Guard",
+   "https://dow.fandom.com/wiki/Soulstorm/Kabal_Fortress",
+   "https://dow.fandom.com/wiki/Soulstorm/Khorne_Berzerkers",
+   "https://dow.fandom.com/wiki/Soulstorm/Kroot_Carnivores",
+   "https://dow.fandom.com/wiki/Soulstorm/Land_Raider",
+   "https://dow.fandom.com/wiki/Soulstorm/Land_Speeder",
+   "https://dow.fandom.com/wiki/Soulstorm/Land_Speeder_Tempest",
+   "https://dow.fandom.com/wiki/Soulstorm/Leman_Russ",
+   "https://dow.fandom.com/wiki/Soulstorm/Lightning_fighter",
+   "https://dow.fandom.com/wiki/Soulstorm/Living_Saint",
+   "https://dow.fandom.com/wiki/Soulstorm/Looted_Tank",
+   "https://dow.fandom.com/wiki/Soulstorm/Marauder_Bomber",
+   "https://dow.fandom.com/wiki/Soulstorm/Missionary",
+   "https://dow.fandom.com/wiki/Soulstorm/Necron_Lord",
+   "https://dow.fandom.com/wiki/Soulstorm/Necron_Warriors",
+   "https://dow.fandom.com/wiki/Soulstorm/Necrons",
+   "https://dow.fandom.com/wiki/Soulstorm/Nightwing",
+   "https://dow.fandom.com/wiki/Soulstorm/Obliterator_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Ogryns",
+   "https://dow.fandom.com/wiki/Soulstorm/Orbital_Relay",
+   "https://dow.fandom.com/wiki/Soulstorm/Orks",
+   "https://dow.fandom.com/wiki/Soulstorm/Pariahs",
+   "https://dow.fandom.com/wiki/Soulstorm/Pathfinders",
+   "https://dow.fandom.com/wiki/Soulstorm/Penitent_engine",
+   "https://dow.fandom.com/wiki/Soulstorm/Predator",
+   "https://dow.fandom.com/wiki/Soulstorm/Raider",
+   "https://dow.fandom.com/wiki/Soulstorm/Ravager",
+   "https://dow.fandom.com/wiki/Soulstorm/Raven",
+   "https://dow.fandom.com/wiki/Soulstorm/Reaver_Jetbike",
+   "https://dow.fandom.com/wiki/Soulstorm/Restored_Monolith",
+   "https://dow.fandom.com/wiki/Soulstorm/Rhino",
+   "https://dow.fandom.com/wiki/Soulstorm/Rhino_transport",
+   "https://dow.fandom.com/wiki/Soulstorm/Scourge_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Scout_Marine_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Sentinel",
+   "https://dow.fandom.com/wiki/Soulstorm/Seraphim_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Servitor",
+   "https://dow.fandom.com/wiki/Soulstorm/Sister_Repentia_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Sisters_of_Battle",
+   "https://dow.fandom.com/wiki/Soulstorm/Skull_Probe",
+   "https://dow.fandom.com/wiki/Soulstorm/Slugga_Boy_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Space_Marines",
+   "https://dow.fandom.com/wiki/Soulstorm/Squiggoth",
+   "https://dow.fandom.com/wiki/Soulstorm/Support_Portal",
+   "https://dow.fandom.com/wiki/Soulstorm/Talos",
+   "https://dow.fandom.com/wiki/Soulstorm/Tau_Barracks",
+   "https://dow.fandom.com/wiki/Soulstorm/Tau_Empire",
+   "https://dow.fandom.com/wiki/Soulstorm/Techpriest_Enginseer",
+   "https://dow.fandom.com/wiki/Soulstorm/Terminator_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Tomb_Spyder",
+   "https://dow.fandom.com/wiki/Soulstorm/Tortured_Slave",
+   "https://dow.fandom.com/wiki/Soulstorm/Vehicle_Beacon",
+   "https://dow.fandom.com/wiki/Soulstorm/Waaagh!_Banner",
+   "https://dow.fandom.com/wiki/Soulstorm/Warboss",
+   "https://dow.fandom.com/wiki/Soulstorm/Warp_Beast_Pack",
+   "https://dow.fandom.com/wiki/Soulstorm/Warp_Spider_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Warrior_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/Warrior_Sybarite",
+   "https://dow.fandom.com/wiki/Soulstorm/Wartrukk",
+   "https://dow.fandom.com/wiki/Soulstorm/Webway_Gate",
+   "https://dow.fandom.com/wiki/Soulstorm/Wraith",
+   "https://dow.fandom.com/wiki/Soulstorm/Wych_Squad",
+   "https://dow.fandom.com/wiki/Soulstorm/XV15_Stealth_Team",
+   "https://dow.fandom.com/wiki/Strategic_Point",
+   "https://dow.fandom.com/wiki/Template:Dow1UnitData",
+   "https://dow.fandom.com/wiki/Template:DoWUnitData",
+   "https://dow.fandom.com/wiki/Template:DoWWeaponData",
+   "https://dow.fandom.com/wiki/Soulstorm/Space_Marine_Squad",
+   "https://dow.fandom.com/wiki/Imperial_Guard/Dawn_of_War",
+   "https://dow.fandom.com/wiki/Dark_Crusade/Tau_Empire",
+   "https://dow.fandom.com/wiki/Warhammer_40,000:_Dawn_of_War_-_Definitive_Edition",
+   "https://dow.fandom.com/wiki/Definitive_Edition/Kasrkin"
+  ],
+  "tool_problems": [
+   "curl to web.archive.org (CDX lookup for the archived official site dawnofwargame.com): all 4 tries ended with exit 35, connection reset by peer; the official site was not checked"
+  ]
+ },
+ "verdicts": {
+  "verdicts": [
+   {
+    "claim": "registry_findings[0] / version_researched: where the two wikis differ, use the dow.fandom.com value and give the other in notes; which figure is the true 1.2.0 one is not settled (severity: unclear)",
+    "real": false,
+    "reason": "The wrong way round, and it can be settled. The 2026 edits on Fandom put Definitive Edition balance values into the Soulstorm boxes. The official patch notes give both the old and the new figure, and the old one is what the version 1.2 boxes and the wiki.gg copy show. So the proposal would load a 2026 balance patch into records labelled Soulstorm 1.2.0.",
+    "evidence": "Official notes for 2.10.0 (https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1840310314354657, 11 August 2026, Space Marines section): Space Marine Squad 190 to 200 requisition, Apothecary health 600 to 800; same notes: Khorne Berzerkers 200/20 to 220/20, Raider health 1600 to 1500, Warlock 250 to 300. Fandom history of https://dow.fandom.com/wiki/Soulstorm/Space_Marine_Squad: 190 under a version 1.2 label from 2012, still 190 in revision 43239 (23 June 2026), 200 from revision 43924 (15 August 2026). https://dawnofwar2.wiki.gg/wiki/Soulstorm/Space_Marine_Squad, stat box: 190, data version 1.2. Official 2.9.0 notes (https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1835871199316245): Possessed 260/120 to 240/100, Heavy Weapons Team health 650 to 750, Attack Scarabs 95 to 150, all matching the Fandom boxes now. Official 2.8.0 notes (https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1830797770243185), described there as the first community balance patch: Chaos Predator 150/330 to 150/300, Dreadnought 170/305 to 155/305, Assault Marines 220 to 210, Raider 100/125 to 125/150.",
+    "correction": "version_researched: \"Soulstorm patch 1.2.0 (1 November 2008), with all nine races. Take values from wiki boxes that state version 1.2 or 1.2.0: the Dow1UnitData pages on dow.fandom.com, the older copy at dawnofwar2.wiki.gg, and dow.fandom.com page revisions from before 27 April 2026. The DoWUnitData boxes on dow.fandom.com were filled in or updated between May and August 2026 and carry Definitive Edition 2.8 to 2.10 values: where no older box exists, undo the changes listed in the official Definitive Edition notes for 2.8.0, 2.9.0 and 2.10.0, and add an uncertain entry.\" Severity: wrong. If Mustafa would rather have the Definitive Edition as the baseline, that is his choice, but then the Sisters and Tau pages are the outdated ones."
+   },
+   {
+    "claim": "registry_findings[0] evidence: the many Fandom Soulstorm unit pages rewritten between May and August 2026 were the work of a single editor, with no source stated for the new figures",
+    "real": false,
+    "reason": "The dates and the missing source line are right. \"A single editor\" is not: a second editor did several Imperial Guard pages. And most of the pages were new, not rewritten.",
+    "evidence": "dow.fandom.com API (prop=revisions) for the 130 Soulstorm/ pages that use DoWUnitData: all last edited between May and 16 August 2026, mostly by RexWizard; Leman Russ, Basilisk, Heavy Weapons Team, Hellhound, Ogryns and Sentinel among those by Charcharo (page history of https://dow.fandom.com/wiki/Soulstorm/Leman_Russ). On 26 April 2026, 75 of the 130 titles did not exist yet.",
+    "correction": "Two editors, mainly one; 75 of the 130 pages were created after 26 April 2026. No source is stated on the pages, but the figures match the official Definitive Edition notes."
+   },
+   {
+    "claim": "role_line: three official manuals on Steam, and what each covers (4570 the 2004 game and Winter Assault; 4580 Dark Crusade; 9450 Soulstorm); each address redirects to a PDF",
+    "real": true,
+    "reason": "Fetched all three; each came back as a PDF. The race sections and the new units match the description.",
+    "evidence": "https://store.steampowered.com/manual/4570 (race chapters, then the Winter Assault section with the Imperial Guard); https://store.steampowered.com/manual/4580 (Necron and Tau chapters, new-unit pages: Heavy Weapons Team, Daemon Prince, Flash Gitz, Harlequin, Grey Knights); https://store.steampowered.com/manual/9450 (Sisters and Dark Eldar chapters, new fliers)."
+   },
+   {
+    "claim": "role_line: a \"Role:\" designation line exists for the four original races only; the others get a paragraph",
+    "real": true,
+    "reason": "Counted the lines in the extracted text: 98 in the first manual, none in the other two. In the first manual they sit in the Space Marine, Chaos, Ork and Eldar chapters, on units and on many weapons.",
+    "evidence": "https://store.steampowered.com/manual/4570, unit and weapon entries of the four race chapters (e.g. Predator, Apothecary, Sergeant); https://store.steampowered.com/manual/4580 and https://store.steampowered.com/manual/9450, no such line anywhere."
+   },
+   {
+    "claim": "role_line, \"How the words read\": the list of role words and what each means",
+    "real": false,
+    "reason": "What is there reads correctly, but the list leaves out several wordings that coders will meet on the first page they open, so it cannot be used as it stands.",
+    "evidence": "https://store.steampowered.com/manual/4570, Role lines: Raptors and Assault Marines (fast attack), the close-combat specialists and elite close-combat troops, Gretchin (builder, helper and scout together), Rangers (troop support), Bonesinger (support psyker), Tankbustas (vehicles and structures), Bloodthirster and Avatar (a line that names no job), and one weapon line that claims to beat everything.",
+    "correction": "Add: \"Fast attack\", \"close-combat specialists\", \"powerful character\", \"helper\", \"troop support\" and an \"anti-everything\" weapon line name none of our roles. Where a line lists two real roles (Gretchin: builder and scout), use the rule for several roles in step 1. \"Support psyker\" on the Bonesinger does not outrank its builder job."
+   },
+   {
+    "claim": "role_line: a line that offers anti-infantry and anti-vehicle as alternatives describes upgrade choices, so only the stock weapons count",
+    "real": false,
+    "reason": "True for the two Predators. Not true as a general rule: the Looted Leman Russ has the same wording and lists no upgrades at all, so there both words describe what every copy has.",
+    "evidence": "https://store.steampowered.com/manual/4570: Predator entry (default heavy bolters and autocannon, lascannons as upgrades) and Chaos Predator entry; Looted Leman Russ entry (heavy bolters and battle cannon, nothing marked as an upgrade).",
+    "correction": "\"A line that offers two of them as alternatives describes upgrade choices only when the entry lists the upgrade weapons (both Predators). On the Looted Leman Russ, which lists none, both words count and step 1 picks between them.\""
+   },
+   {
+    "claim": "role_line: artillery or siege wording means siege when the stock weapon meets that role's requires",
+    "real": true,
+    "reason": "The reading is sound and needed, because the manual uses the word freely. It is worth naming the traps.",
+    "evidence": "https://store.steampowered.com/manual/4570, Role lines: a bracketed long-range siege note on the Predator, Chaos Predator, Looted Leman Russ, Fire Prism and Land Raider, and a short-range siege wording on the Dreadnought, Killa Kan and Wraithlord. The siege rule in docs/fields.md (roles.primary step 3) and data/vocab/roles.json needs a lobbed or dropped weapon, or long reach with an artillery job.",
+    "correction": "Add: the short-ranged walkers fail siege; the bracketed note on the direct-fire tanks needs the stock weapon checked against the range band first."
+   },
+   {
+    "claim": "role_line: \"Anti-heavy weapons\" means squads that carry heavy weapons, not anti-armour",
+    "real": true,
+    "reason": "The Assault Marines paragraph explains it, and the Raptor line sets anti-vehicle apart as an upgrade.",
+    "evidence": "https://store.steampowered.com/manual/4570, Assault Marines and Raptors entries (Role line and paragraph)."
+   },
+   {
+    "claim": "role_line: tooltip-style \"Effective against\" lists on the wiki, with a rare \"Less effective against\" line, e.g. on Soulstorm/Predator; cite as wiki",
+    "real": true,
+    "reason": "Confirmed on the named page: both lascannon upgrades carry the pair of lines. No page says they come from the game, so kind wiki is right.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Predator, Weapon Upgrades section, Twin-Linked Lascannon and Lascannon."
+   },
+   {
+    "claim": "role_line: the description line in the newer wiki boxes is an editor's summary, not official text",
+    "real": true,
+    "reason": "Confirmed: the Exorcist line has spelling mistakes and the Archon line is only dots. But \"newer\" is wrong for this template (see the verdict on the box templates).",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Exorcist and https://dow.fandom.com/wiki/Soulstorm/Archon, description field of the Dow1UnitData box.",
+    "correction": "Write \"in the Dow1UnitData boxes\" in place of \"in the newer wiki boxes\"."
+   },
+   {
+    "claim": "role_line: roles step 4 never fires from the weapon figures, because the percentages stop at about 100 (highest seen 100.7)",
+    "real": true,
+    "reason": "Checked every DoWWeaponData box on all 227 Soulstorm/ pages: one figure passes 100, at 100.7. One limit to add: the version 1.2 boxes (Sisters, Tau and wiki.gg) give damage per second for each armour type instead of percentages, so there the coder has to divide by the full figure.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Looted_Tank, battle cannon box, Vehicle Low column (100.7%); https://dow.fandom.com/wiki/Soulstorm/Exorcist and https://dawnofwar2.wiki.gg/wiki/Soulstorm/Space_Marine_Squad, weapon tables headed as damage per second values.",
+    "correction": "Add: \"The version 1.2 weapon tables give damage per second per armour type; compare with base damage x accuracy / reload time.\" Also note that the percentages on the 2026 pages include Definitive Edition changes (2.9.0 raised the Dreadnought lascannon by 80% and 200% against two vehicle types)."
+   },
+   {
+    "claim": "game_wide: basic orders and stances (command list of the Soulstorm manual)",
+    "real": true,
+    "reason": "All the listed orders are on the hot key page. A few game-wide ones are missing.",
+    "evidence": "https://store.steampowered.com/manual/9450, hot key list: also build, holding Shift to queue orders, and a production repeat switch called Overwatch with its own on/pause and cancel keys (Ctrl+O, Ctrl+K).",
+    "correction": "Add queued orders (Shift) and Overwatch (a building keeps producing); Overwatch is not a unit stance."
+   },
+   {
+    "claim": "game_wide: no retreat order; a broken squad stays under control and runs faster",
+    "real": true,
+    "reason": "No retreat key in any of the three manuals, and the morale section says broken squads can still be ordered about.",
+    "evidence": "https://store.steampowered.com/manual/4570, morale section; https://store.steampowered.com/manual/9450, hot key list."
+   },
+   {
+    "claim": "game_wide: morale figures (80% less accuracy and 20% more speed when broken)",
+    "real": true,
+    "reason": "Match the boxes. The rule has unit exceptions that belong in unit notes.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Guardsmen, broken-state lines of the stat box (also a broken time of at least 12 s). Exceptions: https://dow.fandom.com/wiki/Soulstorm/Horror_Squad (takes 50% more damage), https://dow.fandom.com/wiki/Soulstorm/Warp_Beast_Pack (goes out of control and attacks friends), https://dow.fandom.com/wiki/Soulstorm/Servitor (50% speed), https://dow.fandom.com/wiki/Soulstorm/Builder_Scarabs (speed only)."
+   },
+   {
+    "claim": "game_wide: without morale to fear are vehicles, Khorne Berzerkers and Obliterators (immune), Flayed Ones (none), and massed Orks at 30 mob value",
+    "real": false,
+    "reason": "Every unit named is right, but the list reads as complete and is not. Coders would miss the strength on at least nine other units.",
+    "evidence": "Stat boxes, Morale field: Immune on https://dow.fandom.com/wiki/Soulstorm/Bloodthirster, https://dow.fandom.com/wiki/Soulstorm/Possessed_Squad and https://dow.fandom.com/wiki/Soulstorm/Grey_Knights; N/A on https://dow.fandom.com/wiki/Soulstorm/Pariahs, https://dow.fandom.com/wiki/Soulstorm/Wraith, https://dow.fandom.com/wiki/Soulstorm/Skull_Probe and https://dow.fandom.com/wiki/Soulstorm/Confessor; no morale entry on https://dow.fandom.com/wiki/Soulstorm/Harlequin and https://dow.fandom.com/wiki/Soulstorm/Avatar.",
+    "correction": "\"Without morale damage to fear: vehicles; units whose box says Immune (Khorne Berzerkers, Obliterators, Possessed, Grey Knights, Bloodthirster) or N/A (Flayed Ones, Pariahs, Wraith, Skull Probe, Confessor) or gives no morale (Harlequin, Avatar); and Orks massed to 30 mob value within radius 20. Check the Morale field of each unit's own box.\""
+   },
+   {
+    "claim": "game_wide: most infantry are squads with a starting and a full size (4/8, 5/9, 4/15)",
+    "real": true,
+    "reason": "The three examples match the boxes.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Space_Marine_Squad, https://dow.fandom.com/wiki/Soulstorm/Guardsmen and https://dow.fandom.com/wiki/Soulstorm/Slugga_Boy_Squad, Size field."
+   },
+   {
+    "claim": "game_wide: commanders, vehicles and the relic daemons are single models",
+    "real": false,
+    "reason": "Not for all of them. Two vehicle-armoured units are squads, one squad has commander armour, and the Archon can take a retinue.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Attack_Scarabs (Vehicle Air, size 5/15); https://dow.fandom.com/wiki/Soulstorm/Drone_Squad (starting size 3, full size 5); https://dow.fandom.com/wiki/Soulstorm/Seer_Council (Commander armour, size 3/9); https://store.steampowered.com/manual/9450, Archon entry (Incubi retinue).",
+    "correction": "\"Most commanders and vehicles and the relic daemons are single models. Exceptions: Attack Scarabs 5/15 and Drone Squad 3/5 (vehicle armour), Seer Council 3/9 (commander armour), and commanders with a retinue (the Archon's Incubi). Read the Size field.\""
+   },
+   {
+    "claim": "game_wide: reinforcing one member at a time; the Dark Eldar Slave Chamber shortens the wait",
+    "real": true,
+    "reason": "Confirmed. Necron Obelisks do the same and are not mentioned.",
+    "evidence": "https://store.steampowered.com/manual/4570, squads section; https://store.steampowered.com/manual/9450, Slave Chamber entry; https://store.steampowered.com/manual/4580, Obelisk entry (cuts research and unit creation time, more so when upgraded).",
+    "correction": "Add the Necron Obelisk beside the Slave Chamber as a building effect."
+   },
+   {
+    "claim": "game_wide: leaders and special weapons are bought in the field, with a cap per squad",
+    "real": true,
+    "reason": "Confirmed on the unit pages. The number of leaders varies by squad.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Slugga_Boy_Squad (one leader, three weapon upgrades); https://dow.fandom.com/wiki/Soulstorm/Fire_Warrior_Team (two leaders)."
+   },
+   {
+    "claim": "game_wide: attaching commanders; vehicles, the Bloodthirster and the Avatar cannot be joined",
+    "real": true,
+    "reason": "As the manual says. Boxes add exceptions among small units.",
+    "evidence": "https://store.steampowered.com/manual/4570, squads section; Attachable field on https://dow.fandom.com/wiki/Soulstorm/Harlequin and https://dow.fandom.com/wiki/Soulstorm/Vindicare_Assassin (No) and https://dow.fandom.com/wiki/Soulstorm/Skull_Probe (Yes); https://dow.fandom.com/wiki/Soulstorm/Missionary (joins squads).",
+    "correction": "Add: check the Attachable field on lone infantry; Harlequin and Vindicare Assassin cannot attach, the Skull Probe can."
+   },
+   {
+    "claim": "game_wide: infantry squads take every kind of point; vehicles and commanders cannot; Necrons capture with Builder Scarabs only; Sentinels, Wraiths and Reaver Jetbikes only strip a point",
+    "real": true,
+    "reason": "The substance holds, but the one page cited covers strategic points only and names only Sentinels and Wraiths. The rest comes from other pages.",
+    "evidence": "https://dow.fandom.com/wiki/Strategic_Point (capture paragraph: Sentinels, Wraiths); https://dow.fandom.com/wiki/Soulstorm/Builder_Scarabs (note on all three kinds of point); https://dow.fandom.com/wiki/Soulstorm/Reaver_Jetbike (note under the description); https://dow.fandom.com/wiki/Relics (opening paragraph).",
+    "correction": "Cite the Builder Scarabs, Reaver Jetbike and Relics pages beside Strategic_Point."
+   },
+   {
+    "claim": "game_wide: cover gives the same figures to everyone (light 25%/10%, heavy 50%/25%, negative +10% damage and -20% speed), with Necron Warriors getting only the morale part",
+    "real": false,
+    "reason": "The figures are the common foot-infantry set. The boxes give other figures for many units, and more units than Necron Warriors get only the morale part.",
+    "evidence": "Cover field of the stat boxes: https://dow.fandom.com/wiki/Soulstorm/Guardsmen (the set quoted); https://dow.fandom.com/wiki/Soulstorm/Scout_Marine_Squad (light cover 40%); https://dow.fandom.com/wiki/Soulstorm/Predator and https://dow.fandom.com/wiki/Soulstorm/Land_Raider (heavy cover only, 25%); https://dow.fandom.com/wiki/Soulstorm/Falcon_Grav_Tank (heavy 20%); https://dow.fandom.com/wiki/Soulstorm/Raider (25% and 10%); https://dow.fandom.com/wiki/Soulstorm/Leman_Russ and https://dow.fandom.com/wiki/Soulstorm/Chimera (the full infantry figures); https://dow.fandom.com/wiki/Soulstorm/Bloodthirster (40% and 20%); https://dow.fandom.com/wiki/Soulstorm/Assault_Marine_Squad (no slowdown); https://dow.fandom.com/wiki/Soulstorm/Immortals, https://dow.fandom.com/wiki/Soulstorm/Necron_Lord and https://dow.fandom.com/wiki/Soulstorm/Builder_Scarabs (morale part only, like Necron Warriors).",
+    "correction": "\"Cover differs by unit; read the Cover field of its box. Most foot infantry: light 25% less ranged damage and 10% slower, heavy 50% and 25%, negative 10% more damage and 20% slower. Jump, winged and Dark Eldar infantry are not slowed; the Space Marine, Chaos and Eldar vehicles checked gain only 20 to 25% and only from heavy cover, Dark Eldar ones 25% and 10%, while Imperial Guard vehicles get the full infantry figures; Necron Warriors, Immortals, the Necron Lord and Builder Scarabs gain only the morale part.\""
+   },
+   {
+    "claim": "game_wide: a unit fighting hand to hand takes 40% less ranged damage and 90% less ranged morale damage; some squads charge (Slugga Boyz 30% within 7)",
+    "real": true,
+    "reason": "Match the boxes. Units that cannot lose morale list only the 40%.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Guardsmen and https://dow.fandom.com/wiki/Soulstorm/Slugga_Boy_Squad, close-combat field; other charges: https://dow.fandom.com/wiki/Soulstorm/Chaos_Space_Marine_Squad (50% within 15), https://dow.fandom.com/wiki/Soulstorm/Terminator_Squad (50% within 12)."
+   },
+   {
+    "claim": "game_wide: sight is written as two figures, the second being the detection radius",
+    "real": true,
+    "reason": "Confirmed by the template and the boxes. The Dow1UnitData boxes write the second figure in a separate field called keen.",
+    "evidence": "https://dow.fandom.com/wiki/Template:DoWUnitData; https://dow.fandom.com/wiki/Soulstorm/Skull_Probe (30/30); https://dow.fandom.com/wiki/Soulstorm/Missionary (sight and keen fields).",
+    "correction": "Add: in the Dow1UnitData boxes the detection radius is the keen field."
+   },
+   {
+    "claim": "game_wide: detectors by their own box are the Skull Probe, Missionary, Death-Cult Assassin and Archon",
+    "real": false,
+    "reason": "Those four are right, but at least eleven more units have the figure.",
+    "evidence": "Second Sight figure on https://dow.fandom.com/wiki/Soulstorm/Builder_Scarabs (35), https://dow.fandom.com/wiki/Soulstorm/Harlequin (35), https://dow.fandom.com/wiki/Soulstorm/Wych_Squad (30), https://dow.fandom.com/wiki/Soulstorm/Seer_Council (30), https://dow.fandom.com/wiki/Soulstorm/Chaos_Sorcerer (30), https://dow.fandom.com/wiki/Soulstorm/Librarian (30), https://dow.fandom.com/wiki/Soulstorm/Warboss (25), https://dow.fandom.com/wiki/Soulstorm/Big_Mek (20) and https://dow.fandom.com/wiki/Soulstorm/Wraith (20); keen on https://dow.fandom.com/wiki/Soulstorm/Confessor (30) and https://dow.fandom.com/wiki/Soulstorm/Avenging_angel (25). Conflict: https://dow.fandom.com/wiki/Soulstorm/Pathfinders has keen 0, while its own text, https://dow.fandom.com/wiki/Soulstorm/Fire_Warrior_Team and https://store.steampowered.com/manual/4580 (Pathfinder entry) call it a detector.",
+    "correction": "\"Own-box detectors include the Skull Probe, Missionary, Death-Cult Assassin, Archon, Builder Scarabs, Harlequin, Wych Squad, Seer Council, Chaos Sorcerer, Librarian, Confessor, Avenging Angel, Warboss, Big Mek and Wraith; read each box. Pathfinders: the box says 0 but the text and the manual say they detect; code detector and add an uncertain entry.\""
+   },
+   {
+    "claim": "game_wide: infiltration is a unit's own, some always on (XV15 Stealth Teams, Devilfish), and hidden units can attack without showing",
+    "real": true,
+    "reason": "Confirmed for both named units and for attacking while hidden.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/XV15_Stealth_Team (description and tactics) and https://dow.fandom.com/wiki/Soulstorm/Devilfish_Troop_Carrier (tactics)."
+   },
+   {
+    "claim": "game_wide: the Orbital Relay can drop any infantry squad and Dreadnoughts, but not Assault Marines",
+    "real": true,
+    "reason": "Confirmed. It holds three slots, a Dreadnought taking two, and needs visible ground.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Orbital_Relay, Deep Strike ability."
+   },
+   {
+    "claim": "game_wide: Terminator and Assault Terminator squads buy a Teleport button",
+    "real": false,
+    "reason": "It is not bought per squad. One research at the Orbital Relay gives the button to both squad types.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Orbital_Relay, Personal Teleporters research entry (effects line).",
+    "correction": "\"Terminator and Assault Terminator squads get a Teleport button from the Personal Teleporters research at the Orbital Relay (upgrade).\""
+   },
+   {
+    "claim": "game_wide: Obliterators can be deep struck and teleport; Flayed Ones surface anywhere in sight; Necron Warriors and Flayed Ones teleport to Necron buildings except the Gauss Turret; jump packs leap; Warp Spiders teleport",
+    "real": true,
+    "reason": "Confirmed. The Obliterator teleport and the Necron one each need a research or building first.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Obliterator_Squad (tactics and Teleport ability, needs Personal Teleporters); https://store.steampowered.com/manual/4580 (Flayed Ones and Necron Warriors entries); https://dow.fandom.com/wiki/Soulstorm/Necron_Warriors (Necron Summoning, needs the Summoning Core)."
+   },
+   {
+    "claim": "game_wide: carriers and who fires from them (carry-passengers and passenger-sets-weapon lists)",
+    "real": false,
+    "reason": "Each carrier named is right, but one is missing and two limits are left out.",
+    "evidence": "Missing: https://dow.fandom.com/wiki/Soulstorm/Squiggoth (Transport Vehicle ability, two squads) and https://store.steampowered.com/manual/4570 (Squiggoth entry). Limits: https://dow.fandom.com/wiki/Soulstorm/Rhino (no Assault Marines, Terminators or Assault Terminators); https://dow.fandom.com/wiki/Soulstorm/Rhino_transport (no Seraphim). Confirmed as written: https://dow.fandom.com/wiki/Soulstorm/Chimera, https://dow.fandom.com/wiki/Soulstorm/Raider, https://dow.fandom.com/wiki/Soulstorm/Falcon_Grav_Tank, https://dow.fandom.com/wiki/Soulstorm/Wartrukk, https://dow.fandom.com/wiki/Soulstorm/Chaos_Rhino_Transport, https://dow.fandom.com/wiki/Soulstorm/Land_Raider; https://dow.fandom.com/wiki/Soulstorm/Devilfish_Troop_Carrier (two) against https://store.steampowered.com/manual/4580 (three).",
+    "correction": "Add to carry-passengers: Squiggoth (two squads). Space Marine Rhino: not Assault Marines, Terminators or Assault Terminators. Sisters Rhino: not Seraphim."
+   },
+   {
+    "claim": "game_wide: Imperial Guard buildings and Webway Gates take infantry, and Guardsmen move underground between buildings; record nothing on riders",
+    "real": true,
+    "reason": "Confirmed.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Imperial_Guard (buildings paragraph); https://dow.fandom.com/wiki/Soulstorm/Guardsmen (tactics, last paragraph, on garrisoning); https://store.steampowered.com/manual/4570, Imperial Guard section of the Winter Assault part (underground movement between buildings); https://dow.fandom.com/wiki/Soulstorm/Webway_Gate (description)."
+   },
+   {
+    "claim": "game_wide: repair, with the list of builders, and any other unit whose page gives a repair button",
+    "real": true,
+    "reason": "All nine builders have it. The Big Mek is the other unit the last clause catches.",
+    "evidence": "Repair ability on the nine builder pages (e.g. https://dow.fandom.com/wiki/Soulstorm/Servitor, https://dow.fandom.com/wiki/Soulstorm/Tortured_Slave) and on https://dow.fandom.com/wiki/Soulstorm/Big_Mek."
+   },
+   {
+    "claim": "game_wide: vehicle boxes of the older kind give no health regeneration",
+    "real": false,
+    "reason": "Several do, and one relic unit loses health.",
+    "evidence": "Hitpoints field: https://dow.fandom.com/wiki/Soulstorm/Destroyer (2000/2), https://dow.fandom.com/wiki/Soulstorm/Heavy_Destroyer (3000/2), https://dow.fandom.com/wiki/Soulstorm/Restored_Monolith (10000/10), https://dow.fandom.com/wiki/Soulstorm/Bloodthirster (14000/-4, a drain); https://dow.fandom.com/wiki/Soulstorm/Attack_Scarabs shows a plain 0.",
+    "correction": "\"Most vehicle boxes give none; Necron Destroyers (2), Heavy Destroyers (2) and the Restored Monolith (10) do, and the Bloodthirster loses 4 a second.\" Self-repair is coded wherever the box shows a figure above 0."
+   },
+   {
+    "claim": "game_wide: the regeneration of 30 on Sisters vehicles is doubtful; add an uncertain entry",
+    "real": true,
+    "reason": "The figure is there on five Sisters vehicles. The wiki.gg copy repeats it but is not a second source, since it is the same wiki text.",
+    "evidence": "health_regen field on https://dow.fandom.com/wiki/Soulstorm/Exorcist, https://dow.fandom.com/wiki/Soulstorm/Immolator, https://dow.fandom.com/wiki/Soulstorm/Lightning_fighter, https://dow.fandom.com/wiki/Soulstorm/Penitent_engine and https://dow.fandom.com/wiki/Soulstorm/Rhino_transport; https://dawnofwar2.wiki.gg/wiki/Soulstorm/Immolator (same value)."
+   },
+   {
+    "claim": "game_wide: no veterancy",
+    "real": true,
+    "reason": "Searched the three manuals and the Soulstorm pages for experience, ranks and levelling: nothing is earned in battle. The Commander Veteran and Commander Hero upgrades (and the Dark Eldar leader health upgrades) are research bought at a building, so they are number boosts, not veterancy.",
+    "evidence": "https://store.steampowered.com/manual/4570, https://store.steampowered.com/manual/4580, https://store.steampowered.com/manual/9450, whole text (no unit ranks); https://dow.fandom.com/wiki/Soulstorm/Force_Commander, Commander Veteran Upgrade and Commander Hero Upgrade entries (researched at the Sacred Artifact)."
+   },
+   {
+    "claim": "game_wide: shared squad and vehicle caps are population; the box Limit marks limited units (Terminator Squad 1, Raven 3, Ravager 2, Warp Beast Pack 2)",
+    "real": true,
+    "reason": "Confirmed in the manual and the four boxes. Limits and cap costs also moved in the 2026 patches (Pariahs 4 to 3, Seer Council 2 to 3), so take them from version 1.2 text where there is any.",
+    "evidence": "https://store.steampowered.com/manual/4570, unit caps section; Limit field on https://dow.fandom.com/wiki/Soulstorm/Terminator_Squad, https://dow.fandom.com/wiki/Soulstorm/Raven, https://dow.fandom.com/wiki/Soulstorm/Ravager and https://dow.fandom.com/wiki/Soulstorm/Warp_Beast_Pack; https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1835871199316245, Necron and Eldar sections."
+   },
+   {
+    "claim": "game_wide: Ork Waaagh! mechanics and figures",
+    "real": true,
+    "reason": "All figures match the page: recovery bonuses at mob value 5, no morale damage at 30 within 20, small speed and damage bonuses with Pile O Gunz and 50 population.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Slugga_Boy_Squad, Waaagh! section; https://store.steampowered.com/manual/4570, Waaagh! Banner entry."
+   },
+   {
+    "claim": "game_wide: Dark Eldar soul essence, gathered by Tortured Slaves and Talos, spent on side-wide powers",
+    "real": true,
+    "reason": "Confirmed. Torture Pits also make it, without a gatherer.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Dark_Eldar (soul powers list with prices from 40 to 275); https://dow.fandom.com/wiki/Soulstorm/Talos (Harvest Soul Essence ability); https://dow.fandom.com/wiki/Soulstorm/Tortured_Slave (tactics)."
+   },
+   {
+    "claim": "game_wide: Sisters faith, a side stock from Holy Icons and faithful units, spent by Acts of Faith",
+    "real": true,
+    "reason": "Confirmed. With one research some units also give faith when they die.",
+    "evidence": "https://store.steampowered.com/manual/9450, faith section; https://dow.fandom.com/wiki/Soulstorm/Canoness (description, Acts of Faith and the research that adds faith on death); https://dow.fandom.com/wiki/Soulstorm/Seraphim_Squad (faith generation)."
+   },
+   {
+    "claim": "game_wide: Necron reassembly (25% chance, 5 to 6 s, 30% health; 50% near an upgraded Necron Lord; not on Destroyers, Heavy Destroyers or Pariahs)",
+    "real": true,
+    "reason": "Confirmed in the boxes. The Lord's bonus comes from the Resurrection Orb wargear, within 25. The Tomb Spyder box also lists a 7 s get-up time.",
+    "evidence": "Get Back Up field on https://dow.fandom.com/wiki/Soulstorm/Necron_Warriors, https://dow.fandom.com/wiki/Soulstorm/Immortals, https://dow.fandom.com/wiki/Soulstorm/Flayed_Ones and https://dow.fandom.com/wiki/Soulstorm/Wraith; https://dow.fandom.com/wiki/Soulstorm/Necron_Lord, Resurrection Orb research (last lines); https://dow.fandom.com/wiki/Soulstorm/Tomb_Spyder; https://store.steampowered.com/manual/4580, Necron chapter (half health)."
+   },
+   {
+    "claim": "game_wide: Tau choose one of two command posts; some units need one of them; the Ethereal boosts the army",
+    "real": true,
+    "reason": "Confirmed. When the Ethereal dies the whole Tau army is weakened for a while, which is worth a note on that unit.",
+    "evidence": "https://store.steampowered.com/manual/4580, Mont'ka and Kauyon Command Post entries and the Ethereal entry."
+   },
+   {
+    "claim": "game_wide: fliers are the units with Vehicle Air armour (nine named); melee cannot reach them; the VA figure says whether a ranged weapon can",
+    "real": true,
+    "reason": "The list matches the armour page. The Exorcist text does rule out air targets.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Armor_types, vehicle section, Air list; https://dow.fandom.com/wiki/Soulstorm/Exorcist, missile launcher text."
+   },
+   {
+    "claim": "game_wide: knockback, entrenched Heavy Weapons Teams immune, vehicles knocking squads over without stated harm, set-up weapons",
+    "real": true,
+    "reason": "Confirmed. The Chaos Rhino page has squads pushed aside instead, so ramming is not the same for every vehicle.",
+    "evidence": "https://dow.fandom.com/wiki/Template:DoWWeaponData (Knock and STime fields); https://dow.fandom.com/wiki/Soulstorm/Imperial_Guard (Heavy Weapons Team line); https://dow.fandom.com/wiki/Soulstorm/Chimera and https://dow.fandom.com/wiki/Soulstorm/Chaos_Rhino_Transport (tactics)."
+   },
+   {
+    "claim": "game_wide: no crates or pickups in skirmish or multiplayer",
+    "real": true,
+    "reason": "Nothing in the three manuals describes any.",
+    "evidence": "https://store.steampowered.com/manual/4570, https://store.steampowered.com/manual/4580 and https://store.steampowered.com/manual/9450, searched in full."
+   },
+   {
+    "claim": "other_notes: DoWUnitData is the older template and Dow1UnitData the newer one, used mostly on Sisters, Dark Eldar and Tau pages",
+    "real": false,
+    "reason": "The wrong way round, and it matters: the label decides which pages hold 1.2.0 values. (A third template, DoWSSUnit from 2021, sits in older revisions of commander and builder pages.) Only three Dark Eldar pages use Dow1UnitData.",
+    "evidence": "Page histories: https://dow.fandom.com/wiki/Template:Dow1UnitData created 17 May 2012; https://dow.fandom.com/wiki/Template:DoWUnitData created 9 November 2025. About 40 Soulstorm/ pages use the first, last edited 2012 to 2023, nearly all stating version 1.2 or 1.2.0 (Sisters, Tau, and from the Dark Eldar https://dow.fandom.com/wiki/Soulstorm/Archon, https://dow.fandom.com/wiki/Soulstorm/Kabal_Fortress and https://dow.fandom.com/wiki/Soulstorm/Tortured_Slave). 130 use the second, all last edited in 2026.",
+    "correction": "\"Dow1UnitData (older, 2012; Sisters, Tau, Archon, Kabal Fortress, Tortured Slave): states its version, 1.2 or 1.2.0. DoWUnitData (newer, November 2025; all other races): states no version and carries Definitive Edition values.\" The same labels are reversed in research/registry-notes/games-r5.md (Dawn of War tier bullet and source bullet)."
+   },
+   {
+    "claim": "other_notes: the field list of the two boxes",
+    "real": false,
+    "reason": "The fields listed exist, but several that coders need are missing.",
+    "evidence": "https://dow.fandom.com/wiki/Template:DoWUnitData, parameter list: MoraleArmour, MoraleDeath, MoraleBonus, GetBackUp, Poison, Mass, Mob, Attachable; https://dow.fandom.com/wiki/Template:Dow1UnitData: keen, mass, limit, version.",
+    "correction": "Add those fields; keen is the detection radius, and version tells whether the box holds 1.2.0 values."
+   },
+   {
+    "claim": "other_notes: weapon box fields and columns",
+    "real": true,
+    "reason": "Match the template.",
+    "evidence": "https://dow.fandom.com/wiki/Template:DoWWeaponData, field labels and column headings."
+   },
+   {
+    "claim": "other_notes: use Soulstorm/ pages; the unprefixed Daemon_Pit page prices the Bloodthirster summon at 850/1010 against 400/400",
+    "real": true,
+    "reason": "The example is right, and so is avoiding unprefixed pages. But the prefix alone is no longer enough: most Soulstorm/ pages now hold Definitive Edition values.",
+    "evidence": "https://dow.fandom.com/wiki/Daemon_Pit (summon cost) and https://dow.fandom.com/wiki/Soulstorm/Bloodthirster (Cost field); see the first verdict for the Soulstorm/ pages.",
+    "correction": "Add: \"On a Soulstorm/ page, check the box template and its version before using a figure.\""
+   },
+   {
+    "claim": "other_notes, \"Two wikis\": take the Fandom value and note the other when they differ",
+    "real": false,
+    "reason": "Same error as the registry finding. Also, wiki.gg cannot be the only fallback, since it lacks many of the unit pages.",
+    "evidence": "First verdict; https://dawnofwar2.wiki.gg/wiki/Soulstorm/Chaos_Predator, https://dawnofwar2.wiki.gg/wiki/Soulstorm/Leman_Russ, https://dawnofwar2.wiki.gg/wiki/Soulstorm/Looted_Tank, https://dawnofwar2.wiki.gg/wiki/Soulstorm/Ravager, https://dawnofwar2.wiki.gg/wiki/Soulstorm/Khorne_Berzerkers and https://dawnofwar2.wiki.gg/wiki/Soulstorm/Raider do not exist (the wiki answers that the title is missing); https://dawnofwar2.wiki.gg/wiki/Soulstorm/Predator and https://dawnofwar2.wiki.gg/wiki/Soulstorm/Hammerhead_Gunship do, with data version 1.2.",
+    "correction": "\"Take the value stated for version 1.2 or 1.2.0 (wiki.gg, a Dow1UnitData box, or a Fandom revision from before 27 April 2026), and give the 2026 Fandom value in notes as a Definitive Edition change.\""
+   },
+   {
+    "claim": "other_notes: units with no page on either wiki (Tau Commander, Crisis, Broadside, Barracuda, Skyray, Drone Harbinger, Ethereal, Greater Knarloc, Vespid, Haemonculus); IG Commissar, Priest and Psyker only under Dark Crusade/; Morale page a stub",
+    "real": true,
+    "reason": "All confirmed on Fandom by the page list. On wiki.gg only four were checked (Tau Commander, Broadside, Ethereal, Haemonculus), because its page list could not be read. The list is not complete.",
+    "evidence": "dow.fandom.com API, list of Soulstorm/ titles (227 pages that are not redirects); https://dow.fandom.com/wiki/Morale.",
+    "correction": "Add to the missing list: Kroot Shaper, Kroot Hound Pack, Krootox, and the Imperial Guard Command Squad and General."
+   },
+   {
+    "claim": "other_notes: Vehicle Medium maps to medium in data/games.json; Commander and Daemon armour are not mapped",
+    "real": true,
+    "reason": "As the registry has it.",
+    "evidence": "data/games.json, dow1 entry, armour_map and the note on the Predator source; https://dow.fandom.com/wiki/Soulstorm/Armor_types."
+   },
+   {
+    "claim": "other_notes: Necron Warriors are free to train, and by the listed price that is the low band",
+    "real": false,
+    "reason": "Free is right. The band is not: low starts at 230, so a price of 0 is in the band below it.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Necron_Warriors, Cost field (0 power, squad cap 3) and ReinforceCost (35 power); data/games.json, dow1 cost_thresholds (low: 230); data/vocab/cost-bands.json (very-low is rank 1).",
+    "correction": "\"By the listed price that is the very-low band: say so in notes.\""
+   },
+   {
+    "claim": "other_notes: commanders are unique; record availability:unique min_tier t2 in atypical when the validator prints it",
+    "real": true,
+    "reason": "The word list does set that minimum tier, and the string has the format the validator prints.",
+    "evidence": "data/vocab/availability.json (unique, min_tier t2); scripts/validate.mjs, comment on rule strings."
+   },
+   {
+    "claim": "other_notes: the Pathfinders box says tier 1 while the Fire Warrior page ties them to the Path to Enlightenment",
+    "real": true,
+    "reason": "Confirmed on both pages.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Pathfinders (tier field) and https://dow.fandom.com/wiki/Soulstorm/Fire_Warrior_Team (tactics)."
+   },
+   {
+    "claim": "other_notes: a destroyed Necron Lord or Tomb Spyder leaves remains and comes back at that spot when built again",
+    "real": true,
+    "reason": "Confirmed by a note on each page. The oldest lost Spyder returns first, and a skirmish starts with three such wrecks.",
+    "evidence": "https://dow.fandom.com/wiki/Soulstorm/Necron_Lord and https://dow.fandom.com/wiki/Soulstorm/Tomb_Spyder, note under the description."
+   },
+   {
+    "claim": "House rule: no run of six or more words copied from a page (role_line, game_wide, registry_findings, other_notes)",
+    "real": true,
+    "reason": "Ran a six-word check of the four fields against my own copies of the cited pages, all 227 Soulstorm/ page sources, the three manuals and the patch notes (about 275,000 six-word runs). The only two hits are the game's title in the headings.",
+    "evidence": "Local check over https://store.steampowered.com/manual/4570, https://store.steampowered.com/manual/4580, https://store.steampowered.com/manual/9450 and the dow.fandom.com and dawnofwar2.wiki.gg pages listed in pages_read."
+   }
+  ],
+  "missing": [
+   "Which pages can give a 1.2.0 value. Of the 130 Fandom unit pages with the DoWUnitData box, as they stood on 26 April 2026 (the day before the first balance patch): 22 had a box stating version 1.2 or 1.2.0 (most Space Marine units, Chaos Lord, Chaos Sorcerer, Farseer, Harlequin, Avatar, Guardsmen); 10 Chaos units had a November 2025 box from before any balance patch; 9 commanders and builders had a 2021 box of a third template, DoWSSUnit, which states no version but predates the Definitive Edition (Force Commander, Chaplain, Librarian, Warboss, Big Mek, Servitor, Bonesinger, Builder Scarabs, Techpriest Enginseer); 14 had only a few lines of text (most Eldar units, Bloodthirster, Daemon Prince); 75 did not exist (nearly all Dark Eldar, Necron, Ork and Imperial Guard units). For the last two groups, undo the changes in https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1830797770243185, https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1835871199316245 and https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1840310314354657. Evidence: dow.fandom.com API, prop=revisions with rvstart=2026-04-26.",
+   "Undoing the patch notes is not always enough. https://dow.fandom.com/wiki/Soulstorm/Grey_Knights went from 180/90 (version 1.2 box, revision of May 2022) to 180/60, and no Definitive Edition note from 2.0.1 to 2.11.1 mentions a price change. Keep the version 1.2 figure and add an uncertain entry.",
+   "Registry, cost_thresholds.basis: the Chaos Predator is given as 150 + 300, which is the Definitive Edition price since 2.8.0 (https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1830797770243185, Chaos section: 150/330 to 150/300). In 1.2.0 it is 150 + 330. The average of the anchor tanks stays about 460, so the thresholds need no change; only the text does. Leman Russ, Looted Tank and Ravager (150 + 300) have no change listed in the notes; Predator 165 + 300 and Hammerhead 165 + 315 match the version 1.2 boxes at https://dawnofwar2.wiki.gg/wiki/Soulstorm/Predator and https://dawnofwar2.wiki.gg/wiki/Soulstorm/Hammerhead_Gunship.",
+   "Registry, source note for https://dow.fandom.com/wiki/Soulstorm/Space_Marine_Squad: it says 200 requisition; the 1.2.0 price is 190 (https://dawnofwar2.wiki.gg/wiki/Soulstorm/Space_Marine_Squad, stat box, version 1.2; https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1840310314354657, Space Marines section). The reference figures speed 16, sight 25 and bolter range 25 hold in the version 1.2 box.",
+   "research/registry-notes/games-r5.md, tier table: the Chaos steps look reversed. The table puts the Unholy Monastery at tier 2 and the Desecrated Fortress at tier 3. https://dow.fandom.com/wiki/Daemon_Pit (navigation box) lists the Fortress as tier 2 and the Monastery as tier 3, and https://store.steampowered.com/manual/4570 (Chaos buildings) names them in that order. So Khorne Berzerkers and the Sorcerer (Fortress) are tier 2, Possessed and Obliterators (Monastery) tier 3.",
+   "Tier steps the batch note leaves open can be filled: Imperial Guard Field, Battle, then Regimental Command (https://dow.fandom.com/wiki/Soulstorm/Imperial_Guard, navigation box); Sisters Chapel, Cathedral, then Citadel (https://store.steampowered.com/manual/9450, Sisters buildings); Dark Eldar Planetary Raid, then Planetary Strike add-on (Requires fields of https://dow.fandom.com/wiki/Soulstorm/Raider and https://dow.fandom.com/wiki/Soulstorm/Raven); Tau Path to Enlightenment, then one of the two command posts, then the Coalition Center (https://store.steampowered.com/manual/4580, Tau buildings).",
+   "Vehicle death explosions are game-wide and missing from the notes. Most vehicle pages have a Death Explosion entry: usually a 25% chance to throw nearby units, some with morale damage. This decides on_death: death-blast needs the blast to hurt units. The Sisters Rhino and the Land Raider do (https://dow.fandom.com/wiki/Soulstorm/Rhino_transport: 20 to 30 damage at worst; https://dow.fandom.com/wiki/Soulstorm/Land_Raider: small damage in some outcomes); the Predator lists a throw and 10 morale damage but no damage, and the Chimera and Leman Russ a throw only (https://dow.fandom.com/wiki/Soulstorm/Predator, https://dow.fandom.com/wiki/Soulstorm/Chimera, https://dow.fandom.com/wiki/Soulstorm/Leman_Russ); the Immolator always throws units and the Penitent Engine does so 25% of the time, each with 10 morale damage (https://dow.fandom.com/wiki/Soulstorm/Immolator, https://dow.fandom.com/wiki/Soulstorm/Penitent_engine). A rule is needed on whether a throw or morale damage alone counts as hurting.",
+   "Losing members costs morale: the MoraleDeath field gives about 40 to 75 per lost squad member and 200 to 300 for an attached commander (https://dow.fandom.com/wiki/Soulstorm/Guardsmen 60, https://dow.fandom.com/wiki/Soulstorm/Seer_Council 75, https://dow.fandom.com/wiki/Soulstorm/Big_Mek 200, https://dow.fandom.com/wiki/Soulstorm/Warboss 300; https://dow.fandom.com/wiki/Soulstorm/Immortals and https://dow.fandom.com/wiki/Soulstorm/Builder_Scarabs 0).",
+   "Mine Fields are hidden from most units, but commanders detect them (https://dow.fandom.com/wiki/Soulstorm/Orks and https://dow.fandom.com/wiki/Soulstorm/Space_Marines, Mine Field entries). That is not a general detector trait.",
+   "Poison: Necron and Dark Eldar boxes carry a Poison entry with the damage taken per second and an immune period; the notes do not say how to read it (https://dow.fandom.com/wiki/Template:DoWUnitData, Poison field; example https://dow.fandom.com/wiki/Soulstorm/Necron_Warriors).",
+   "The Definitive Edition changed more than prices. 2.8.0 says area weapons had grown stronger there because of new pathing and collision (https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1830797770243185, introduction), and 2.10.0 cut several Imperial Guard weapons by 10%. Weapon figures and percentages on the 2026 pages are not 1.2.0 figures either. Update 2.11.0 (1 December 2026) came after the last wiki edits, so Fandom is not current for the Definitive Edition too."
+  ],
+  "tool_problems": [
+   "curl on https://dawnofwar2.wiki.gg/api.php (action=query, list=allpages): HTTP 403 with a \"Blocked\" page. The full wiki.gg page list could not be made; scripts/page-text.mjs read single wiki.gg pages without trouble.",
+   "scripts/page-text.mjs on https://www.gamewatcher.com/warhammer-40000-dawn-of-war-definitive-edition-update-2-6-0-patch-notes: HTTP 403. The Steam news API (app 3556750) gave the official notes instead."
+  ]
+ },
+ "candidates": {
+  "candidates": [
+   {
+    "id": "dow1.space-marines.librarian",
+    "name": "Librarian",
+    "faction": "space-marines",
+    "class": "infantry",
+    "role_guess": "support (commander); secondary anti-infantry",
+    "teaches": "Death-prevention aura: nearby infantry keep taking damage but cannot die while Word of the Emperor runs; the caster is not covered and killing him ends it. A clear counterplay twist on invulnerability. Also a heavy targeted psychic blast (Smite) and a morale-crushing curse (Weaken Resolve).",
+    "patterns": [
+     "become-invulnerable",
+     "fire-power-shot",
+     "rally-allies"
+    ],
+    "new_mechanics": [
+     {
+      "id": "deny-death",
+      "summary": "For a short time allies in an area still take damage but cannot drop below the last point of health; ends at once if the caster dies."
+     },
+     {
+      "id": "attach-to-squad",
+      "summary": "A lone leader joins an infantry squad, moves and fights as part of it and lends it his bonuses or powers."
+     }
+    ],
+    "pages": [
+     "https://dow.fandom.com/wiki/Soulstorm/Librarian"
+    ],
+    "skirmish": "Buildable in skirmish (Sacred Artifact), limit 1. Word of the Emperor and Weaken Resolve each need research.",
+    "shooter_note": "A squishy team captain who times a no-one-dies window for a push while enemies hunt the captain.",
+    "repeats": "Close to become-invulnerable, but allies still lose health and can drop as soon as it ends."
+   },
+   {
+    "id": "dow1.space-marines.terminator",
+    "name": "Terminator Squad",
+    "faction": "space-marines",
+    "class": "infantry",
+    "role_guess": "assault; secondary anti-infantry",
+    "teaches": "Slow power-armoured heavies that arrive by deep strike from the Orbital Relay and can then teleport on two charges once upgraded: a very tough unit whose mobility is bought, not walked.",
+    "patterns": [
+     "drop-in-from-above",
+     "teleport",
+     "upgrade-in-field"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://dow.fandom.com/wiki/Soulstorm/Terminator_Squad",
+     "https://dow.fandom.com/wiki/Soulstorm/Orbital_Relay"
+    ],
+    "skirmish": "Buildable in skirmish (Chapel-Barracks, needs Fortress Monastery and Orbital Relay), limit 1. Teleport needs the Personal Teleporters research.",
+    "shooter_note": "Pick a landing spot, soak fire as a walking bunker, save a jump to get out.",
+    "repeats": "Drop-in and teleport are already registered; this is the plain heavy-infantry version. The Chaos Obliterators repeat it, so keep at most one of the two."
+   },
+   {
+    "id": "dow1.chaos.bloodthirster",
+    "name": "Bloodthirster",
+    "faction": "chaos",
+    "class": "walker",
+    "role_guess": "assault; secondary siege",
+    "teaches": "A relic daemon that is summoned by killing one of your own champions or your Sorcerer on the spot (the blast knocks everything nearby back), can fly-jump, and slowly loses health unless it is fighting in melee, which heals it.",
+    "patterns": [
+     "leap",
+     "ground-slam",
+     "produce-unit-in-field"
+    ],
+    "new_mechanics": [
+     {
+      "id": "summon-by-sacrifice",
+      "summary": "A chosen friendly unit is consumed and a far stronger unit appears where it stood, with a blast on arrival."
+     },
+     {
+      "id": "starve-out-of-combat",
+      "summary": "Health drains all the time you are not fighting in melee and comes back while you are, so you must keep attacking."
+     }
+    ],
+    "pages": [
+     "https://dow.fandom.com/wiki/Soulstorm/Bloodthirster",
+     "https://dow.fandom.com/wiki/Soulstorm/Chaos_Sorcerer"
+    ],
+    "skirmish": "Buildable in skirmish with Bloodthirster Research and a relic (the Sorcerer or a squad champion performs the summon), limit 1. The daemon has no ranged weapon.",
+    "shooter_note": "A boss you earn by giving up a teammate body: always hunting, never hanging back.",
+    "repeats": "sacrifice-for-allies spends a unit for a buff, not for a new unit. Also the Avatar is the other relic daemon (left out)."
+   },
+   {
+    "id": "dow1.chaos.hell-talon",
+    "name": "Hell Talon",
+    "faction": "chaos",
+    "class": "aircraft",
+    "role_guess": "anti-armour; secondary anti-infantry, area-denial",
+    "teaches": "Bomber whose Biotoxin Bomb starts a contagious poison: it jumps from infected to nearby uninfected units, friends included, then leaves a short immunity. Punishes clumping.",
+    "patterns": [
+     "leave-hazard-zone",
+     "bombard-area"
+    ],
+    "new_mechanics": [
+     {
+      "id": "spreading-contagion",
+      "summary": "A damage-over-time infection that passes from unit to nearby unit, on either side, until it runs out; a cured unit is briefly immune."
+     }
+    ],
+    "pages": [
+     "https://dow.fandom.com/wiki/Soulstorm/Hell_Talon"
+    ],
+    "skirmish": "Buildable in skirmish (Machine Pit), limit 5. The page puts the toxin bomb late in tech (tier 3); the research checks the exact requirement.",
+    "shooter_note": "A strafing run that turns a tight enemy blob against itself; mind your own infantry.",
+    "repeats": "Flier. Zone and poison exist as weapon traits; the spreading part does not."
+   },
+   {
+    "id": "dow1.orks.squiggoth",
+    "name": "Squiggoth",
+    "faction": "orks",
+    "class": "walker",
+    "role_guess": "assault; secondary transport, anti-armour",
+    "teaches": "Living relic war beast that carries two squads, mounts guns and charges in a straight line (Rampage), bowling over friend and foe alike. A mount-like transport that is also the biggest threat.",
+    "patterns": [
+     "carry-passengers",
+     "dash"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://dow.fandom.com/wiki/Soulstorm/Squiggoth"
+    ],
+    "skirmish": "Buildable in skirmish (Da Mek Shop; needs a relic, Orky Fort, an armour research and a Waaagh! population threshold), limit 1.",
+    "shooter_note": "Ride-and-stampede: teammates sit on board while you steer a charge that hurts anyone in the lane.",
+    "repeats": "Passenger seats like other transports; the friendly-fire charge is the twist."
+   },
+   {
+    "id": "dow1.orks.big-mek",
+    "name": "Big Mek",
+    "faction": "orks",
+    "class": "infantry",
+    "role_guess": "support (commander); secondary disabler, engineer",
+    "teaches": "Mobile tinkerer: blinks with a teleport pack, repairs vehicles and buildings, throws a forcefield over nearby Orks against ranged fire and zaps enemy vehicles to disable them.",
+    "patterns": [
+     "teleport",
+     "repair-allies",
+     "raise-shield",
+     "disable-machine"
+    ],
+    "new_mechanics": [
+     {
+      "id": "attach-to-squad",
+      "summary": "A lone leader joins an infantry squad, moves and fights as part of it and lends it his bonuses or powers."
+     }
+    ],
+    "pages": [
+     "https://dow.fandom.com/wiki/Soulstorm/Big_Mek"
+    ],
+    "skirmish": "Buildable in skirmish (Da Boyz Hut), limit 1. Forcefield and Tank Zzzap need the Kustom Gadget research.",
+    "shooter_note": "A gadget-kit hero: blink in, shield the mob, zap the tank, blink out.",
+    "repeats": "Disable and shield are registered; the kit combination is what it adds. Carries the Ork mob (Waaagh!) bonus, which is band-together."
+   },
+   {
+    "id": "dow1.eldar.farseer",
+    "name": "Farseer",
+    "faction": "eldar",
+    "class": "infantry",
+    "role_guess": "support (commander); secondary anti-infantry",
+    "teaches": "Psychic damage that sticks to its target: the Psychic Storm keeps hurting a squad and its neighbours and moves with them, so running does not help. Also buffs a friendly squad (Guide), shields nearby units (Fortune) and calls a large Eldritch Storm on any spot.",
+    "patterns": [
+     "rally-allies",
+     "raise-shield",
+     "bombard-area"
+    ],
+    "new_mechanics": [
+     {
+      "id": "clinging-hazard",
+      "summary": "A damaging storm or curse fixed on one target that follows it and splashes its neighbours, so the victim cannot walk out of it."
+     },
+     {
+      "id": "attach-to-squad",
+      "summary": "A lone leader joins an infantry squad, moves and fights as part of it and lends it his bonuses or powers."
+     }
+    ],
+    "pages": [
+     "https://dow.fandom.com/wiki/Soulstorm/Farseer"
+    ],
+    "skirmish": "Buildable in skirmish (Aspect Portal), limit 1. Eldritch Storm and Fortune need their unlocks.",
+    "shooter_note": "Mark one enemy and the trouble follows them into their own lines.",
+    "repeats": "Area storms exist (High Templar); the following storm does not."
+   },
+   {
+    "id": "dow1.eldar.harlequin",
+    "name": "Harlequin",
+    "faction": "eldar",
+    "class": "infantry",
+    "role_guess": "anti-infantry; secondary disabler",
+    "teaches": "Acrobat duellist: Dance of Death springs from enemy to enemy for about 20 seconds, knocking each one down, and Harlequin's Kiss kills a single victim outright with a gory splash.",
+    "patterns": [
+     "execute-target",
+     "leap"
+    ],
+    "new_mechanics": [
+     {
+      "id": "chain-leap",
+      "summary": "For a short time the unit bounces on its own from one enemy to the next, hitting and knocking back each, and is hard to hit meanwhile."
+     }
+    ],
+    "pages": [
+     "https://dow.fandom.com/wiki/Soulstorm/Harlequin"
+    ],
+    "skirmish": "Buildable in skirmish (Webway Assembly, needs Soul Shrine), limit 3.",
+    "shooter_note": "A high-risk dive that turns a gun line into skittles, then one guaranteed finisher.",
+    "repeats": "Execute exists (execute-target); the chain of leaps is new."
+   },
+   {
+    "id": "dow1.imperial-guard.commissar",
+    "name": "Commissar",
+    "faction": "imperial-guard",
+    "class": "infantry",
+    "role_guess": "buffer (commander)",
+    "teaches": "Executes one of your own soldiers to fix the squad's morale at once and make it and nearby infantry fight much harder. The most memorable morale mechanic in the game.",
+    "patterns": [
+     "sacrifice-for-allies",
+     "rally-allies"
+    ],
+    "new_mechanics": [
+     {
+      "id": "attach-to-squad",
+      "summary": "A lone leader joins an infantry squad, moves and fights as part of it and lends it his bonuses or powers."
+     }
+    ],
+    "pages": [
+     "https://dow.fandom.com/wiki/Dark_Crusade/Commissar",
+     "https://dow.fandom.com/wiki/Soulstorm/Imperial_Guard",
+     "https://dow.fandom.com/wiki/Soulstorm/Guardsmen"
+    ],
+    "skirmish": "Buildable in skirmish; no Soulstorm/ page of its own, so cite the Dark Crusade page plus the Soulstorm race and Guardsmen pages. The pages differ on the size of the boost (fire rate doubled or damage raised 2.5 times).",
+    "shooter_note": "An officer who walks with teammate bots and spends one of them to turn a rout into a volley.",
+    "repeats": "Same pattern as the Tempest Rising Enlightened (Sacrifice); the difference is that the cost is a comrade under command and it also rallies broken troops. Drop if one sacrifice example is enough."
+   },
+   {
+    "id": "dow1.imperial-guard.basilisk",
+    "name": "Basilisk",
+    "faction": "imperial-guard",
+    "class": "vehicle",
+    "role_guess": "siege",
+    "teaches": "Long-range artillery with a devastating Earthshaker round that is paid for from the army's resources on every shot; its blast also hits friendly troops.",
+    "patterns": [
+     "bombard-area"
+    ],
+    "new_mechanics": [
+     {
+      "id": "buy-the-shot",
+      "summary": "A special shot that costs team money each time it is fired, instead of only a cooldown."
+     }
+    ],
+    "pages": [
+     "https://dow.fandom.com/wiki/Soulstorm/Basilisk",
+     "https://dow.fandom.com/wiki/Soulstorm/Ogryns"
+    ],
+    "skirmish": "Buildable in skirmish (Mechanized Command, Basilisk Depot), limit 3. Earthshaker needs Regimental Command. Friendly fire is noted on the Ogryns page.",
+    "shooter_note": "Every big shell is a team budget decision.",
+    "repeats": "Artillery is covered (Nakovalnya, siege tanks); only the pay-per-shot is new. drain-team-funds is the nearest id but it is a running drain."
+   },
+   {
+    "id": "dow1.necrons.necron-warriors",
+    "name": "Necron Warriors",
+    "faction": "necrons",
+    "class": "infantry",
+    "role_guess": "assault; secondary anti-infantry",
+    "teaches": "Fallen warriors have a chance to get back up after a few seconds with part of their health; the squad also costs power only and can teleport home to a friendly building.",
+    "patterns": [
+     "teleport",
+     "reinforce-squad"
+    ],
+    "new_mechanics": [
+     {
+      "id": "rise-after-death",
+      "summary": "A killed unit may stand up again where it fell after a delay with part of its health, unless the body is used or destroyed first."
+     }
+    ],
+    "pages": [
+     "https://dow.fandom.com/wiki/Soulstorm/Necron_Warriors",
+     "https://dow.fandom.com/wiki/Soulstorm/Necron_Lord"
+    ],
+    "skirmish": "Buildable in skirmish from the Monolith, no unit limit. The building teleport needs the Summoning Core. The research checks whether anything stops the rising.",
+    "shooter_note": "Slow and relentless: die, lie still, rise behind the enemy.",
+    "repeats": "fortify-on-death turns a vehicle into a shell, which is different."
+   },
+   {
+    "id": "dow1.necrons.tomb-spyder",
+    "name": "Tomb Spyder",
+    "faction": "necrons",
+    "class": "hover",
+    "role_guess": "engineer; secondary assault",
+    "teaches": "Battlefield recycler: collects fallen Necron bodies and turns them into fresh squads, and can give up a quarter of its own health to birth a scarab swarm.",
+    "patterns": [
+     "produce-unit-in-field",
+     "launch-drones"
+    ],
+    "new_mechanics": [
+     {
+      "id": "raise-from-corpses",
+      "summary": "Collect the bodies of fallen troops and spend a set number of them to put a new squad in the field."
+     }
+    ],
+    "pages": [
+     "https://dow.fandom.com/wiki/Soulstorm/Tomb_Spyder",
+     "https://dow.fandom.com/wiki/Soulstorm/Attack_Scarabs"
+    ],
+    "skirmish": "Buildable in skirmish (needs Greater Summoning Core), limit 3.",
+    "shooter_note": "A support brute that stays behind the fight, eats the dead and re-fields them for the team.",
+    "repeats": "recover-wreck brings back machines; this builds infantry from bodies."
+   },
+   {
+    "id": "dow1.necrons.restored-monolith",
+    "name": "Restored Monolith",
+    "faction": "necrons",
+    "class": "hover",
+    "role_guess": "siege; secondary transport, assault",
+    "teaches": "The headquarters itself lifts off: a floating fortress that teleports, fires at everything around it, keeps producing troops and drops stored squads onto any seen spot. Badly damaged, it settles back into a stationary building.",
+    "patterns": [
+     "teleport",
+     "host-spawn-point",
+     "drop-in-from-above",
+     "produce-unit-in-field",
+     "fortify-on-death"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://dow.fandom.com/wiki/Soulstorm/Restored_Monolith",
+     "https://dow.fandom.com/wiki/Soulstorm/Necron_Monolith"
+    ],
+    "skirmish": "Buildable in skirmish (upgrade of the Monolith; needs Engaged Monolith, Energy Core and a relic), limit 1. Losing it is not a simple death: under a health threshold it reverts.",
+    "shooter_note": "A walking respawn point the whole team fights around.",
+    "repeats": "Shares deploy-and-spawn ideas with mobile HQs elsewhere; fortify-on-death is only a near fit for the reversion."
+   },
+   {
+    "id": "dow1.tau.kroot-carnivores",
+    "name": "Kroot Carnivores",
+    "faction": "tau",
+    "class": "infantry",
+    "role_guess": "assault; secondary anti-infantry",
+    "teaches": "Eats fallen enemies to grow: each meal raises the squad's maximum health, so a squad that feeds well ends far tougher than it started.",
+    "patterns": [
+     "reinforce-squad"
+    ],
+    "new_mechanics": [
+     {
+      "id": "feed-to-grow",
+      "summary": "Consume enemy corpses to heal and permanently raise your own maximum health up to a cap, for as long as you live."
+     }
+    ],
+    "pages": [
+     "https://dow.fandom.com/wiki/Soulstorm/Kroot_Carnivores",
+     "https://dow.fandom.com/wiki/Soulstorm/Tau_Empire"
+    ],
+    "skirmish": "Buildable in skirmish (Tau Barracks). Kroot cannot ride the Devilfish (Devilfish page).",
+    "shooter_note": "A scavenger class that snowballs by stopping to eat in a dangerous place.",
+    "repeats": "Near earn-veterancy and heal-self, but fuelled by corpses, not damage."
+   },
+   {
+    "id": "dow1.dark-eldar.talos",
+    "name": "Talos",
+    "faction": "dark-eldar",
+    "class": "hover",
+    "role_guess": "assault",
+    "teaches": "Floating torture engine that brawls in melee and harvests soul essence from corpses, the fuel for the side's special soul powers; it can also burst fire in every direction.",
+    "patterns": [
+     "gather-resources",
+     "fire-power-shot"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://dow.fandom.com/wiki/Soulstorm/Talos",
+     "https://dow.fandom.com/wiki/Soulstorm/Dark_Eldar"
+    ],
+    "skirmish": "Buildable in skirmish (Dark Foundry, needs Wych-Cult Arena). Wildfire needs research. The research checks the soul power list.",
+    "shooter_note": "Tank in the front, then clean up the battlefield to charge the team's ultimate bar.",
+    "repeats": "gather-resources as a variant: the resource feeds team powers, not money."
+   },
+   {
+    "id": "dow1.sisters-of-battle.living-saint",
+    "name": "Living Saint",
+    "faction": "sisters-of-battle",
+    "class": "infantry",
+    "role_guess": "assault; secondary anti-infantry",
+    "teaches": "Flying relic hero that brings herself back with two thirds of her health on a ten-minute cooldown, a guaranteed second life with a long recharge (unlike the random Necron rise), with a cone of holy flame that spares friends.",
+    "patterns": [
+     "leap",
+     "fire-power-shot"
+    ],
+    "new_mechanics": [
+     {
+      "id": "rise-after-death",
+      "summary": "Same new id as the Necron Warriors: here a charged, certain self-revive on a long cooldown."
+     }
+    ],
+    "pages": [
+     "https://dow.fandom.com/wiki/Soulstorm/Living_Saint"
+    ],
+    "skirmish": "Buildable in skirmish as the relic unit, limit 1. The research checks whether the revive fires by itself; the page lists a bug where unit caps drop after it.",
+    "shooter_note": "An aerial champion you must kill twice.",
+    "repeats": "Overlaps the Necron Warriors revive; keep one of the two if the batch trims, or keep both as variants."
+   },
+   {
+    "id": "dow1.sisters-of-battle.seraphim",
+    "name": "Seraphim Squad",
+    "faction": "sisters-of-battle",
+    "class": "infantry",
+    "role_guess": "raider; secondary anti-infantry, disabler",
+    "teaches": "Jump-pack pistoliers that feed the army's Faith resource: they generate it while alive and, with the martyrdom research, also when each member dies. Faith then pays for the side's Acts of Faith.",
+    "patterns": [
+     "leap",
+     "throw-explosive",
+     "upgrade-in-field",
+     "reinforce-squad"
+    ],
+    "new_mechanics": [
+     {
+      "id": "death-pays-the-team",
+      "summary": "When you or a squad member dies, your side gains some of a shared power resource, so even a loss moves the team toward its big ability."
+     }
+    ],
+    "pages": [
+     "https://dow.fandom.com/wiki/Soulstorm/Seraphim_Squad",
+     "https://dow.fandom.com/wiki/Soulstorm/Sisters_of_Battle"
+    ],
+    "skirmish": "Buildable in skirmish (needs the Pristine Sanctuary).",
+    "shooter_note": "A hit-and-run squad whose deaths still charge the team ultimate.",
+    "repeats": "Jump troops exist (leap); the faith-on-death loop is the point."
+   }
+  ],
+  "coverage_note": "17 candidates across all nine races: Space Marines 2, Chaos 2, Orks 2, Eldar 2, Imperial Guard 2, Necrons 3, Tau 1, Dark Eldar 1, Sisters 2. Classes: infantry 10, walker 2, hover 3, vehicle 1, aircraft 1 (the Living Saint also flies). Commanders, squads, relic units (Bloodthirster, Squiggoth, Living Saint, Restored Monolith) and strange units (rising and teleporting Necrons, daemon, Kroot) are in; no drone or naval unit. Weakest trims if about 10 are kept: Terminator, Basilisk, Commissar, Talos, Tomb Spyder or Living Saint. A core ten: Librarian, Bloodthirster, Hell Talon, Squiggoth, Farseer, Harlequin, Necron Warriors, Restored Monolith, Kroot Carnivores, Seraphim. Left out on purpose: Avatar (cap and production boosts plus a morale aura, mostly registered already); Baneblade and Land Raider (big guns and transport, little new); Warp Spiders, Fire Prism, Webway Gate (teleport, jump, linked exits); Obliterators and Horrors (teleport or deep strike); Defiler and Wraithlord (walkers with nothing new); Necron Lord (strong second choice: time slow, mass resurrection; page is long), Pariahs (their hits cut maximum health: proposed id cut-max-health if the batch wants it); Wraiths (phasing); XV15 and Devilfish (cloak plus jump or transport); Drone Squad (burrowing drones; would be the drone-class option if wanted); Vindicare (marksman); Penitent Engine (melee and flamer walker with fast health regeneration, no ability found beyond a death blast, so it teaches little despite the brief naming penitent machines); Exorcist and Whirlwind (artillery); Marauder Bomber (three bombing runs on one shared cooldown, plus smoke: the alternative flier); Raven (EMP on weapons); Dais of Destruction (ranged-damage aura and beam sweep); Canoness (Ascension summons short-lived immune angels). Gaps and cautions: Tau is thin because the wiki has no Soulstorm pages for the Ethereal, XV8 Crisis, Broadside, Tau Commander, Barracuda or Vespid (only the race page lists them); add the Hammerhead or XV15 if a second Tau unit is wanted. Morale, squad reinforcement, cover, heroes joining squads, building garrisons and the Ork mob bonus look game-wide: the registry notes say a Dawn of War list of game-wide mechanics must be written before any dow1 unit is coded, and it should settle whether attach-to-squad is a unit mechanic or a game rule. Proposed new ids are suggestions from a quick read, not checked against every registered pattern summary's full text.",
+  "tool_problems": []
+ }
+}
