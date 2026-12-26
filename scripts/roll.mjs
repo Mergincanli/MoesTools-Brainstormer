@@ -1,7 +1,8 @@
 // Rolls concept cards from the command line: whole units, with the parts of the workshop (rule sheet, section 19).
 //
 //   npm run roll -- [--seed <text>] [--class <id>] [--tier <id>] [--flavour <id>] [--role <id>] [--spice <n>]
-//                   [--lock <part>=<value>]... [--leader] [--count <n>] [--json] [--out <file>]
+//                   [--remix <source>,<source>[,<source>]] [--lock <part>=<value>]... [--leader] [--count <n>] [--json]
+//                   [--out <file>]
 //                   [--parts <n>] [--guns <n>] [--self <n>] [--fit <free|mixed|best>] [--part <place>=<id>]... [--plain]
 //
 // --lock keeps a part of the card at a value: a word list id (--lock size=large), or JSON for a part with several
@@ -10,6 +11,10 @@
 // whose loss costs its team the match. Each switch in data/generator/rules.json is an option of its own. --json prints
 // the card objects (one object, or an array for --count); the default is a readable card in plain text. --out writes the
 // output to a file instead of the screen.
+//
+// --remix blends two or three researched units or patterns into one card (rule sheet, section 20):
+// --remix unit:sc2.zerg.zergling,pattern:burrow. A unit gives its body, its main weapon or an ability; the dice say
+// which. Say it yourself with =: --remix unit:sc2.zerg.zergling=body,unit:sc2.terran.reaper=weapon+ability.
 //
 // What the player chooses of the workshop: --parts is how many parts are added (0 to 8), --guns how many of them are guns
 // (0 to 4), --self how many of those guns shoot by themselves (you fire the others), and --fit how much the parts have to
@@ -29,11 +34,12 @@ import { loadGeneratorData, loadWorkshopData } from './lib/generator-data.mjs'
 import { renderCard } from './lib/render-card.mjs'
 import { roll } from '../src/core/roll.ts'
 import { LOCKABLE } from '../src/core/draft.ts'
+import { GIVES } from '../src/core/remix.ts'
 import { forge, withBuild } from '../src/core/workshop.ts'
 
 class UsageError extends Error {}
 
-const VALUE_OPTIONS = ['--seed', '--class', '--tier', '--flavour', '--role', '--spice', '--lock', '--count', '--out', '--parts', '--guns', '--self', '--fit', '--part']
+const VALUE_OPTIONS = ['--seed', '--class', '--tier', '--flavour', '--role', '--spice', '--remix', '--lock', '--count', '--out', '--parts', '--guns', '--self', '--fit', '--part']
 const FLAGS = ['--json', '--plain']
 const PLACES = ['action', 'twist', 'coax', 'roof', 'front', 'sides', 'rear', 'drive', 'inside', 'inside2']
 
@@ -51,6 +57,15 @@ function partAt(value, shop) {
   return [at, { id, ...(family ? { family } : {}), ...(hand ? { hand: true } : {}) }]
 }
 
+/** The sources that --remix names: { from, gives? } each. Whether they exist is the generator's to say. */
+function remixAt(value) {
+  return value.split(',').map(s => {
+    const [, from, gives] = /^((?:unit|pattern):[^=\s]+)(?:=(.+))?$/.exec(s.trim()) ?? []
+    if (!from) throw new UsageError(`A source of a remix is unit:<id> or pattern:<id>, with =${GIVES.join('+')} for what it gives; ${s.trim() || 'nothing'} is not one.`)
+    return { from, ...(gives ? { gives: gives.split('+') } : {}) }
+  })
+}
+
 /** Reads the command line into options; throws a UsageError with one sentence when it cannot. */
 export function parseArgs(argv, defaults, shop) {
   const count = (name, value, max) => {
@@ -58,7 +73,7 @@ export function parseArgs(argv, defaults, shop) {
     return Number(value)
   }
   const flags = [...FLAGS, ...(defaults.switches ?? []).map(s => `--${s}`)]
-  const opts = { seed: undefined, inputs: {}, spice: defaults.spice, locks: {}, switches: [], count: 1, json: false, plain: false, out: undefined, workshop: {} }
+  const opts = { seed: undefined, inputs: {}, spice: defaults.spice, locks: {}, switches: [], remix: undefined, count: 1, json: false, plain: false, out: undefined, workshop: {} }
   for (let i = 0; i < argv.length; i++) {
     let a = argv[i]
     let value
@@ -95,6 +110,9 @@ export function parseArgs(argv, defaults, shop) {
         break
       case '--out':
         opts.out = value
+        break
+      case '--remix':
+        opts.remix = remixAt(value)
         break
       case '--parts':
         opts.workshop.parts = count(a, value, shop.rules.parts.max)
@@ -136,7 +154,7 @@ export function parseArgs(argv, defaults, shop) {
 /** The requests of a run: one seed, or `count` seeds made from it. */
 export function requestsOf(opts) {
   const seeds = opts.count === 1 ? [opts.seed] : Array.from({ length: opts.count }, (_, i) => `${opts.seed}-${i + 1}`)
-  return seeds.map(seed => ({ seed, spice: opts.spice, inputs: opts.inputs, locks: opts.locks, switches: opts.switches }))
+  return seeds.map(seed => ({ seed, spice: opts.spice, inputs: opts.inputs, locks: opts.locks, switches: opts.switches, ...(opts.remix ? { remix: opts.remix } : {}) }))
 }
 
 /** Rolls the cards of a run; the text to print, the problems and the exit code. */

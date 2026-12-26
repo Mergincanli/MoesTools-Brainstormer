@@ -4,7 +4,8 @@
 import { term, termsOf, type Index } from './data.ts'
 import { lockRuleProblem, lockShapeProblem } from './lock-rules.ts'
 import { maxSpice } from './odds.ts'
-import type { Draft, DraftParts, Inputs, LockName, LockValues, RollRequest, TraceEntry } from './types.ts'
+import { remixProblem } from './remix.ts'
+import type { Deal, Draft, DraftParts, Inputs, LockName, LockValues, RollRequest, TraceEntry } from './types.ts'
 
 /** The parts that can be locked, in the card schema's order (concept-card.schema.json, $defs.lockable). */
 export const LOCKABLE: readonly LockName[] = [
@@ -149,11 +150,13 @@ function switchProblem(ix: Index, switches: unknown): string | undefined {
 }
 
 /** A fresh draft for one attempt: the inputs set, the locks waiting for their steps, nothing rolled yet. The attempts of
- *  one request share its locks, so what is worked out from them is worked out once. */
-export function newDraft(request: RollRequest, attempt: number, locks: Partial<LockValues> = lockedOf(request)): Draft {
+ *  one request share its locks, so what is worked out from them is worked out once. With a remix, the needs of what its
+ *  sources give are on it from the start, and the class of the body one of them gives (RM3). */
+export function newDraft(request: RollRequest, attempt: number, locks: Partial<LockValues> = lockedOf(request), deal?: Deal): Draft {
   const inputs = inputsOf(request)
   const parts = emptyParts()
   if (inputs.class !== null) parts.class = inputs.class
+  else if (deal?.class) parts.class = deal.class.id
   if (inputs.tier !== null) parts.tier = inputs.tier
   if (inputs.flavour !== null) parts.flavour = inputs.flavour
   if (inputs.role !== null) parts.roles.primary = inputs.role
@@ -166,9 +169,10 @@ export function newDraft(request: RollRequest, attempt: number, locks: Partial<L
     locked: locks,
     lockSteps: [],
     parts,
-    needs: [],
+    needs: [...(deal?.needs ?? [])],
     done: [],
     trace: [],
+    ...(deal ? { deal } : {}),
   }
   if (locks.name !== undefined) d.name = locks.name
   return d
@@ -185,7 +189,8 @@ export function trace(d: Draft, entry: TraceEntry): void {
   d.trace.push(entry)
 }
 
-/** Why a request cannot be rolled at all (a value that is not a term, a spice out of range, a switch there is not, a lock
+/** Why a request cannot be rolled at all (a value that is not a term, a spice out of range, a switch there is not, a
+ *  remix that cannot be asked for, a lock
  *  in another shape than the card's part or one that breaks a rule by itself, an input and a lock that disagree), or
  *  undefined when it can be tried. */
 export function requestProblem(ix: Index, request: RollRequest): string | undefined {
@@ -200,7 +205,7 @@ export function requestProblem(ix: Index, request: RollRequest): string | undefi
     const v = inputs[k]
     if (v !== null && !termOk(list, v)) return `input ${k} '${String(v)}' is not a term of ${list} that a card can use`
   }
-  return switchProblem(ix, request.switches) ?? lockShapeProblem(ix, request.locks) ?? lockInputProblem(inputs, request.locks ?? {}) ?? lockRuleProblem(ix, lockedOf(request), inputs)
+  return switchProblem(ix, request.switches) ?? remixProblem(ix, request.remix) ?? lockShapeProblem(ix, request.locks) ?? lockInputProblem(inputs, request.locks ?? {}) ?? lockRuleProblem(ix, lockedOf(request), inputs)
 }
 
 /** Why an input and a lock disagree, or undefined. */

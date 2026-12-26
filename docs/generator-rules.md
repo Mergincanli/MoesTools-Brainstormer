@@ -6,13 +6,13 @@
 
 - **What this is.** Every rule the first generator applies, and every number it uses, with where each comes from. Mustafa approved it on 13 November 2026, before any code was written.
 - **Most rules already exist.** The word lists and the patterns' generator blocks hold almost everything: classes, tiers, rarity and spice weights, flavour odds, key budgets, pattern rules. The validator already checks a card's schema, its key budget and its patterns' rules; the rest is checked by a new, separate checker (P3).
-- **What is new** is marked **NEW**: the order of the roll in detail, a few defaults, how many parts of each kind a card gets, a hard-control list, a role-fit list, the balance points method, the name word banks and the text templates. Of about 95 rules, more than half are new or have a new part; there are about 100 new numbers, all starting values. They go in three new files under `data/generator/` with one new schema.
+- **What is new** is marked **NEW**: the order of the roll in detail, a few defaults, how many parts of each kind a card gets, a hard-control list, a role-fit list, the balance points method, the name word banks and the text templates. Of about 95 rules, more than half are new or have a new part; there are about 100 new numbers, all starting values (the odds and the cost points were tuned in step 5: S8 and section 10). They go in three new files under `data/generator/` with one new schema.
 - **No word-list change is needed** for step 3b. That holds because a few numbers that could live in the word lists are kept in the new rules file for now (section 13).
 - **Four items were approved** (section 13): the new schema with its three files; one change to how the validator counts keys; a new, separate checker for rolled cards; and one line of wording in the card schema.
 - **Two conflicts about keys** (K1 and K2, section 15). The validator counts a key-bound move (dash, leap, teleport...) and its own ability as two keys, though they are one button; that eats the whole T1 budget. And the tiers word list says a signature that is the unit's primary weapon, fired with primary fire, is not a key, while the validator and the plan's example card count it as one.
 - **The data has small problems** (section 14). None blocks the generator. One kind matters for cards: 106 text lines in the patterns name a real game, unit or wiki, so they never go onto a card (T-b).
 - **Only one kind of input has no valid card:** role transport on infantry or a drone (6 class-and-tier pairs).
-- **Not in step 3b:** remix and the app (P2.3, plan change of 12 November).
+- **Not in step 3b:** remix and the app (P2.3, plan change of 12 November). Remix came with step 5: section 20.
 - **Eleven questions** were put to Mustafa; he answered A to each (section 15).
 
 **How to read a rule.** Each rule has a code, then **From:** where it comes from, then **In:** where it lives or would live. Codes for sources: **B3** brief section 3; **P2.3** plan section 2.3; **1B...7B** your decisions of 18 October; **WL** a word list (`list.field`); **PG** a pattern's `generator` block; **FR** the field rules in `docs/fields.md`; **V** the card checks in `scripts/validate.mjs`; **CS** the card schema; **NEW** proposed here. Places: **R** = `data/generator/rules.json`, **N** = `names.json`, **X** = `texts.json` (all new), **code** = the generator's code.
@@ -29,9 +29,10 @@
 | seed | any text | the command makes one and stores it | P2.3, CS | code |
 | locks | any of the 20 lockable parts in CS (`class` ... `on_death`, `name`) | none | P2.3, CS | code |
 | switches | the switches of A13, on or off: `leader` | off | Mustafa, 24 December 2026 | R, CS |
+| remix | two or three researched units or patterns, each with what it gives or not (section 20) | no remix | B3, P2.3 | R, CS |
 
 - **I1** A class, part or lock you choose is always used; rarity and spice never apply to it. From: WL rarity and classes descriptions. In: code.
-- **I2** The card records its inputs, switches and seed; the same inputs, spice, locks, switches, seed, generator version and data version always rebuild the same card. From: P2.3, CS. In: code.
+- **I2** The card records its inputs, switches, remix and seed; the same inputs, spice, locks, switches, remix, seed, generator version and data version always rebuild the same card. From: P2.3, CS. In: code.
 
 ## 2. The roll order
 
@@ -67,14 +68,14 @@ General rules for every step:
 - **G5** A part that your inputs or locks need is set, not rolled: hard rules (G1) apply, rarity does not. That covers a part you chose, a part that a pattern you chose implies or requires, and the tool that a role you chose needs (G13). When several parts would meet the need, the generator picks among them by the spice odds, and uses a part above the spice gate only when nothing at the gate fits. So spice never makes a combination you asked for unavailable (question SP). What the generator rolls on its own never goes above the gate: a pattern whose implied or required parts are above it is not offered, and a role is rolled only if the card can hold it at its spice (G14). From: I1 by analogy, P2.3 (spice 1 offers only common parts); NEW. In: R.
 - **G6** A flavour's avoided parts stay out below spice 3 even when a pattern implies them; such a pattern is then not offered. From: WL faction-flavours.avoided_until_spice; extension NEW. In: R.
 - **G7** A rolled card that breaks any rule of this sheet is rolled again, on the next attempt's dice (stream = seed + step + attempt). Locked parts never change. After 200 attempts the generator reports the inputs as unavailable for that seed. A lock never moves another part's dice, but it can change which attempt passes the rules, so a part that the locked value rules out can come out differently. From: P2.3 ("a card that breaks a rule is rerolled"); 200 NEW. In: R.
-- **G8** Every card records the data version it was rolled on. It covers all the data the generator reads: the word lists, the patterns, the generator files, the workshop's files, the pattern registry and the real names it checks against (Mustafa, 22 December 2026, answer DV A). A card rolled before a data change is not rebuilt by its seed afterwards. From: plan change of 12 November (2.2), CS. In: code.
+- **G8** Every card records the data version it was rolled on. It covers all the data the generator reads: the word lists, the patterns, the generator files, the workshop's files, the pattern registry, the real names it checks against (Mustafa, 22 December 2026, answer DV A) and the parts of the researched units that a remix reads (section 20). A card rolled before a data change is not rebuilt by its seed afterwards. From: plan change of 12 November (2.2), CS. In: code.
 - **G9** A term with no `rarity` counts as common: roles, sizes, speeds, armour classes, damage types, deliveries, ranges, targets, weapon traits, sight, nature, availability (except AV), resources, cooldowns, hooks. From: NEW. In: R.
 - **G10** Handling is always the mobility's `default_handling` (the handling list's rarities are not used in step 3b). From: FR mobility.handling; NEW for cards. In: R.
 - **G11** Range is the family's `default_range`; a range that a pattern implies or requires replaces it. From: WL default_range, PG implies and requires. In: WL, PG.
 - **G12** Damage, delivery and mount start from the family's `default_damage`, `default_delivery`, `default_aim`; another allowed value is rolled with the default three times as likely (for mounts the aim models' own rarity applies as well). Mounts must also be in the body's `allowed.aim-models`. Targets are every type the family and delivery allow (lobbed, dropped and placed shots never hit fliers; high air only for flak, guided missiles, autocannon, adaptive, or the anti-air trait on a family that reaches low air). From: WL weapon-families defaults and description, V exemptions; the three-times weight NEW. In: WL, R.
 - **G13** Role fit (RF). A role is held only if its word-list `requires` are met and it fits: engineer needs capture-structure, build-structure, host-spawn-point or build-linked-exits; logistics needs gather-resources or generate-income; buffer needs rally-allies or sacrifice-for-allies; infiltrator needs a pattern whose category or `also_in` is infiltration (capture-structure, hijack-vehicle, infest-vehicle, cloak, disguise); anti-infantry needs the splash trait or small arms, a machine gun or a shotgun; assault needs armour medium or heavier and a main weapon of medium range or less; raider needs speed fast or more and armour light or less (the word list also takes a cloak, a teleport or flight instead of speed; cards do not, for now); transport needs passenger seats (its word-list `requires`), so a pattern that brings them (section 7). A card with such a role holds at least one pattern that serves it: the signature when one fits, otherwise an extra ability inside the budgets. While the role is fixed, patterns that serve it are three times as likely. From: FR roles.primary and roles.secondary rules, PG implies (`role:engineer` on capture-structure variants, `role:logistics`, `role:buffer`); the list, the armour and speed conditions for assault and raider, and the weight are NEW (question RF). In: R.
-- **G14** The primary role is rolled among the roles a card of this class and tier can hold at its spice (G13): a role whose tools are all above the spice gate is not rolled. Today most tools of engineer, logistics and infiltrator are uncommon or rare. At spice 1 those roles can be rolled only where a flavour lean makes a tool common: engineer in 3 of the 54 combinations of class, tier and flavour, logistics in 12, infiltrator in 27. Support and buffer cannot be rolled at spice 1 in 18 combinations each (`feasibility.mjs`). A role you choose is always used (G5). Each role has common weight, three times as likely when the flavour favours it. Secondary roles: 0, 1 or 2 (weights 2:2:1), from roles the finished card holds; a role a pattern implies or names in a strength is added first; with no room the pattern is not offered. From: CS (max 2), WL faction-flavours.favoured.roles; weights NEW. In: R.
-- **G15** Word-list fields the generator does not read: `examples`, `notes`, `source_rule`, `tie_breaks`, `aliases`, `replaces`, `min_players`, `themes` (research coding and prose); `weak_vs` and the handling list's `rarity` (left for later); `points` and `brings` (empty in every list). From: WL; NEW. In: none.
+- **G14** The primary role is rolled among the roles a card of this class and tier can hold at its spice (G13): a role whose tools are all above the spice gate is not rolled. Today most tools of engineer, logistics and infiltrator are uncommon or rare. At spice 1 those roles can be rolled only where a flavour lean makes a tool common: engineer in 3 of the 54 combinations of class, tier and flavour, logistics in 12, infiltrator in 27. Support and buffer cannot be rolled at spice 1 in 18 combinations each (`feasibility.mjs`). A role you choose is always used (G5). Each role has common weight, three times as likely when the flavour favours it, times its own number (S8). Secondary roles: 0, 1 or 2 (weights 2:2:1), from roles the finished card holds; a role a pattern implies or names in a strength is added first; with no room the pattern is not offered. From: CS (max 2), WL faction-flavours.favoured.roles; weights NEW. In: R.
+- **G15** Word-list fields the generator does not read: `examples`, `notes`, `source_rule`, `tie_breaks`, `aliases`, `replaces`, `min_players`, `themes` (research coding and prose); `weak_vs` and the handling list's `rarity` (left for later); `points` (empty in every list), and the counter lists of `brings` (no term fills them). From: WL; NEW. In: none.
 - **G16** When a count asks for more parts than the rules allow at the card's spice (for example a sensor trait at spice 1, where every sensor trait is uncommon), the card takes as many as fit and no more. From: NEW. In: R.
 
 ## 3. Spice and flavour
@@ -91,12 +92,28 @@ General rules for every step:
 - **S4** Avoided parts are not offered below spice 3 (`avoided_until_spice` 3 for all three flavours); from spice 3 they are offered and the card gets the `off-flavour` warning. From: WL faction-flavours. In: WL.
 - **S5** A pattern's `flavour_lean` counts as favoured for that flavour: three times as likely and one step more common (not for its class_rarity). From: PG flavour_lean ("roll it more often", no number); treatment NEW (question FL). In: R.
 - **S6** Variants are rolled with equal odds among those whose `min_spice` is at most the card's spice. From: PG variants.min_spice; equal odds NEW. In: R.
+- **S8 The odds table.** A part or an ability can have a number of its own. 10 is the usual number: 5 makes it half as likely, 20 twice as likely. The number multiplies the weight of S1 (for an ability also the × 3 of its role). It is never 0, so every part stays possible, and it changes no spice gate (G5). A part you choose or lock does not need it. A second table counts on top when the card already has a certain part: so a huge unit can be very fast, but seldom is. From: NEW, tuned in step 5 on the 140 real units ([odds and costs](research/odds-and-costs.md)). In: R. (There is no S7: the checker calls the rows of section 7 that.)
 
-**The plan's text against the data.** "Spice 1 offers only common parts; uncommon parts appear from spice 2 and rare cross-overs from spice 4": matches `min_spice` 1, 2, 4 and the zero weights. "three times as likely": matches `favoured_weight` 3. "holds back its avoided parts until spice 3": matches `avoided_until_spice` 3. "one step more common": in the word lists' prose only, with no field, so R holds it. The data adds what the plan leaves out: the step never applies to a class rarity. Spice 3 changes the odds, opens the avoided parts and opens 160 more variants (variants by `min_spice`: 183 at spice 1, 237 at 2, 160 at 3, 48 at 4, 7 at 5). Patterns' `flavour_lean` has no number anywhere (S5). Example: a Soviet vehicle at spice 1 rolls a tesla gun at weight 30 (uncommon stepped to common, ×3), a machine gun at 30, an autocannon at 10, a prism at 0.
+| List | Numbers (what is not named has 10) |
+|---|---|
+| roles | anti-infantry 30, assault 25, anti-armour 15, anti-air, scout, raider and area-denial 8, marksman 7, support and disabler 5, infiltrator 4 |
+| speed | medium 20, very slow 15, fast and very fast 5 |
+| size | huge 40, large 12, medium 8, tiny 5 |
+| armour | super-heavy 40, unarmoured 20, light 8 |
+| weapon families | small arms, cannon and blades 20, laser 15, guided missiles, flak, tesla, cryo and emp 5 |
+| patterns | command-companion 40; burrow, hijack-vehicle, join-ally-crew and produce-unit-in-field 30; earn-while-active, refill-on-ally-buff and steer-orbital-beam 20; infest-vehicle 15; confuse-enemies, gather-resources and sacrifice-for-allies 7; block-abilities 6; disguise, rally-allies and resupply-allies 5; launch-drones 3 |
+| on top, for a large unit | very fast 5 |
+| on top, for a huge unit | fast 3, very fast 1 |
+| on top, for a fast unit | heavy armour 5, super-heavy armour 2 |
+| on top, for a very fast unit | heavy armour 2, super-heavy armour 1 |
+
+Huge and super-heavy look high because only T3 can have them, and few bodies can. A flavour's favourites keep their × 3: a Soviet card is still the likeliest to be heavy and slow.
+
+**The plan's text against the data.** "Spice 1 offers only common parts; uncommon parts appear from spice 2 and rare cross-overs from spice 4": matches `min_spice` 1, 2, 4 and the zero weights. "three times as likely": matches `favoured_weight` 3. "holds back its avoided parts until spice 3": matches `avoided_until_spice` 3. "one step more common": in the word lists' prose only, with no field, so R holds it. The data adds what the plan leaves out: the step never applies to a class rarity. Spice 3 changes the odds, opens the avoided parts and opens 160 more variants (variants by `min_spice`: 183 at spice 1, 237 at 2, 160 at 3, 48 at 4, 7 at 5). Patterns' `flavour_lean` has no number anywhere (S5). Example: a Soviet vehicle at spice 1 rolls a tesla gun at weight 30 (uncommon stepped to common, ×3), a machine gun at 30, an autocannon at 10, a prism at 0. The odds table (S8) then makes that 150, 300, 100 and 0.
 
 ## 4. Patterns on a card
 
-- **A1 Signature.** Candidates have `slot` signature or any; their (or the variant's) `classes` include the card's class; the tier meets `min_tier`; the rarity (S3, S5) is allowed at the spice; at least one variant fits; their `requires` can be met, their `implies` and strength links can be set, their `excludes` avoided. Weight: S1 with S5, × 3 if it serves the primary role (G13). From: PG, V, P2.3; role weight NEW. In: PG, R.
+- **A1 Signature.** Candidates have `slot` signature or any; their (or the variant's) `classes` include the card's class; the tier meets `min_tier`; the rarity (S3, S5) is allowed at the spice; at least one variant fits; their `requires` can be met, their `implies` and strength links can be set, their `excludes` avoided. Weight: S1 with S5 and S8, × 3 if it serves the primary role (G13). From: PG, V, P2.3; role weight NEW. In: PG, R.
 - **A2 Variant.** Always chosen on a rolled card (null only on hand-made cards); its `overrides` replace the base fields they name, exactly as the validator reads them. From: PG variants, V; always-chosen NEW. In: R.
 - **A3 Kind.** Rolled with equal odds among the variant's (or base) `kinds` allowed at the tier (`ultimate` only at T3) and fitting the key and passive budgets; a stun-class ability takes only kinds that use a key (HC3). From: PG kinds, WL ability-kinds.min_tier, V; odds NEW. In: R.
 - **A4 Cooldown.** A key kind needs a cooldown band; passive and triggered get none. Weights (NEW): active short 1, medium 2, long 1; toggle spam 2, short 1; deploy spam 1, short 2; channel short 1, medium 2; ultimate long 2, per-life 1. A hard-control ability takes medium or long (per-life for an ultimate) whatever its kind; the weights of its kind do not apply. From: V, CS, 5B; weights NEW. In: R.
@@ -173,7 +190,7 @@ Result (`hard-control.mjs`; counted again on 25 December 2026, after step 4): 59
 | passengers | only when a chosen pattern or variant implies or requires them (carry-passengers, passenger-sets-weapon, and variants such as disguised-carrier, storm-a-garrison or wreck-fort) | seats from the needed minimum to a cap by size (tiny 0, small 1, medium 4, large 6, huge 8); a variant that needs more than the cap is not offered. Kind: passenger-module for passenger-sets-weapon (passenger-firing for its fire-ports variant), passenger-cargo for all others | FR Paired entries (which names only those two patterns), PG implies and requires; the wider reading and the caps NEW | R |
 | body count | default | 1; squad 2 to 5, equal odds | CS; odds NEW | R |
 | nature | default | infantry organic; drone uncrewed machine; other classes crewed machine; remote crew uncrewed machine; beast body organic (walker, aircraft: rare) | WL nature, classes descriptions; NEW | R |
-| availability | rolled | fixed weights: open 10, limited 2, unique 1; limited from spice 2, unique from spice 4 and from T2 | 7B, WL availability.min_tier; weights NEW (question AV) | R |
+| availability | rolled | fixed weights: open 10, limited 1, unique 2 (limited 2 and unique 1 before step 5: among the real units a one-of-a-kind hero is more common than a capped unit); limited from spice 2, unique from spice 4 and from T2 | 7B, WL availability.min_tier; weights NEW (question AV) | R |
 | on death | rolled | outcome 1 from {respawn, bail-out, pilot-eject}, the 3C default (bail-out for a crewed machine, respawn for the rest) three times as likely; bail-out and pilot-eject only for a crewed machine (never for a drone, a beast or a remote crew). Optional outcome 2 from {wreck, death-blast} (weights 4:1 for none:one); a wreck never goes with respawn, whose word-list text says nothing is left. Term rules apply (infantry: no bail-out or wreck) | 3C, WL on-death; groups, the crewed-machine limit and weights NEW | R |
 | sight | rolled | short 1, medium 4, long 1; long × 3 for scout and marksman | 6C, WL sight-bands; weights NEW | R |
 | sensor traits | rolled | 0, 1 or 2 (weights 6:3:1); term rules | 6C, WL sensor-traits, CS max 2 | WL, R |
@@ -189,17 +206,19 @@ Result (`hard-control.mjs`; counted again on 25 December 2026, after step 4): 59
 
 ## 8. Strengths and weaknesses
 
-- **M1** A card's strengths and weaknesses come from its abilities: each pattern block adds its `adds_strengths` and `adds_weaknesses` (a variant's overrides replace them). Every base block has one of each (`steer-orbital-beam` has two weaknesses); 166 variants override strengths, 213 weaknesses (`counts.mjs`). Parts add none on rolled cards in step 3b (question MU). A hand-made card may hold more: the plan's example card pairs its fast speed with its light armour. From: PG; no-parts NEW. In: PG.
+- **M1** A card's strengths and weaknesses come first from its abilities: each pattern block adds its `adds_strengths` and `adds_weaknesses` (a variant's overrides replace them). Every base block has one of each (`steer-orbital-beam` has two weaknesses); 166 variants override strengths, 213 weaknesses (`counts.mjs`). Behind them the parts add theirs (M5). A hand-made card may hold others: the plan's example card pairs its fast speed with its light armour. From: PG. In: PG.
 - **M2** Each link must match the card's own parts (the validator rejects one that does not). Counting the base blocks and the variants' overrides together, 479 are the pattern itself, 88 are implied, 8 are required and 5 are not guaranteed (`sw-links.mjs`). Seen per variant, 21 links were not guaranteed at a592331 (the second agent's count): 19 because a variant inherits one of those 5, and 2 because repair-allies heal-aura empties `implies` but keeps the base block's repair-tool strength and weakness. The generator sets such a link like an implied part, or the variant is not offered. From: V; NEW. In: R.
-- **M3 Pairing, exact check:** every strength has `paired_with` = the index of a weakness that exists (the validator checks this today). On a rolled card the pair also comes from the same ability: within one ability the strengths pair with its weaknesses in order, and a second strength pairs with the last weakness. An unpaired weakness is allowed. The same-ability rule is checked by the rolled-card checker (P3), not by the validator, so hand-made cards such as the example stay valid. From: B3, P2.3, CS, V, balance-flags.strength-without-weakness; same-ability rule NEW. In: R, V, P3.
+- **M3 Pairing, exact check:** every strength has `paired_with` = the index of a weakness that exists (the validator checks this today). On a rolled card the pair also comes from the same ability: within one ability the strengths pair with its weaknesses in order, and a second strength pairs with the last weakness. An unpaired weakness is allowed. A line from a part pairs with the weakness of that same part (M5). The rolled-card checker (P3) checks this, not the validator, so hand-made cards such as the example stay valid. From: B3, P2.3, CS, V, balance-flags.strength-without-weakness; same-ability rule NEW. In: R, V, P3.
 - **M4** Lists are kept to at most 5 entries each, signature first. From: FR Matchups (7); cap NEW. In: R.
+- **M5 Lines from parts.** The parts fill the strengths and the weaknesses up to 4 entries each, behind the lines of the abilities. What a part says stands in its word list (`brings`): 109 of the 131 parts have a weakness, and 90 of them a strength too. The two come in together and pair with each other. A part with only a weakness adds that. The seed draws which parts speak. Speed, weapon range, armour class and size are three times as likely as the others. When the abilities fill the weaknesses already, no part speaks. From: Mustafa's answer MU A ("fill `brings` later if cards feel thin"), step 5. In: WL, R.
+- **M6 Which parts speak.** The speed, size, armour, movement, sensors, sight and crew; the range of the main weapon; and the family, delivery and traits of the primary and the secondary weapon. An adaptive weapon, its conditional weapons and the weapon of a second form say nothing, because the unit has them only some of the time. A weapon that only heals says only the line of the repair tool. A part says nothing in three cases: its link is on one of the two lists already (so an ability's line wins); the card is countered by the same thing as its strength names, where a range that shares a step counts (as in N5); or the card is countered by something that strength says it beats. The third is a short list in the rules file (`beats`): an anti-air gun says nothing on a card that aircraft counter. From: NEW, step 5. In: R.
 
 ## 9. Counters
 
 - **N1 Satisfy.** A typed link is satisfied by a card when the validator's matching (`matches` in `scripts/validate.mjs`) is true for that card: `class:` its class; `role:` primary or secondary; `weapon:`, `damage:`, `delivery:`, `range:`, `weapon-trait:`, `hits:` any weapon, conditional ones included; `pattern:` any ability; `category:` an ability's main category; `target:` the mobility's target type (a tiny or small ground unit counts as infantry); ranked kinds with `<=` and `>=` by rank. `immune:` and `unit:` never match a card, and no card is a building (`target:structure`). From: V, FR Conventions (typed links). In: V.
 - **N2 Exact check (the brief's "at least one counter"):** at least one of the card's `countered_by` links can be satisfied by some card the generator can roll, at any class, tier, flavour and spice; otherwise the card gets `no-counter` and is rolled again. The flag's own text names "countered by", so that is the list checked. Links no card can satisfy are dropped from the card. From: B3, P2.3, WL balance-flags.no-counter; drop NEW. In: R, P3.
 - **N3 Which links can be satisfied** is worked out once per data version from the hard rules (`counters.mjs`): 70 distinct links in the patterns' `countered_by`; 1 cannot be satisfied (`weapon-trait:stun`, 4 uses, because of HC1). No block is left without a satisfiable link. The test (T5) confirms each listed link by rolling a card with that part locked. From: NEW. In: code.
-- **N4 A card's lists:** `countered_by` = its abilities' `countered_by`, plus links from its parts: each damage type whose `strong_vs` names the card's armour class, nature or armour model gives `damage:<type>`; a flier gives `hits:low-air` or `hits:high-air`; a card with no weapon that hits air gives `class:aircraft`. A `damage:` link whose `immune` list names the card's nature is dropped. `counters` = its abilities' `counters` plus, for each weapon damage type, its `strong_vs` links. Both must end with at least one entry (CS). From: PG, WL damage-types ("they drive the generator's counter hints"), FR Matchups (5); method NEW. In: R.
+- **N4 A card's lists:** `countered_by` = its abilities' `countered_by`, plus links from its parts: each damage type whose `strong_vs` names the card's armour class, nature or armour model gives `damage:<type>`; a flier gives `hits:low-air` or `hits:high-air`; a card with no weapon that hits air gives `class:aircraft`. A `damage:` link whose `immune` list names the card's nature is dropped. `counters` = its abilities' `counters` plus, for each weapon damage type, its `strong_vs` links. A link to a kind of target counts only when that weapon can hit it, so flak does not counter buildings (step 5). Both must end with at least one entry (CS). From: PG, WL damage-types ("they drive the generator's counter hints"), FR Matchups (5); method NEW. In: R.
 - **N5 Never on both lists.** A card is never strong against the same thing that counters it. When both lists name a thing, it stays under `countered_by` and leaves `counters`, and the next entry takes its place. A range counts too: "heavy" leaves when "heavy or more" counters the card. If nothing is left under `counters`, the card is rolled again. From: Mustafa, 25 December 2026. In: R.
 
 | Link kinds in `countered_by` (514 links, 17 kinds) | role 138, weapon-trait 84, class 62, range 53, pattern 44, speed 44, weapon 30, sensor 20, damage 10, armour-class 9, mobility-trait 8, nature 5, delivery 3, target, armour-model, size, cost 1 each |
@@ -208,7 +227,7 @@ Result (`hard-control.mjs`; counted again on 25 December 2026, after step 4): 59
 
 (`link-kinds.mjs`; base blocks and variant overrides.)
 
-## 10. Balance hints (PROPOSED; every number here is NEW and a starting value)
+## 10. Balance hints (every number here is NEW; tuned in step 5)
 
 **Pattern points** (0 to 3 each, the scale `generator.points` already has): power = the rank of `risks.balance.level`, complexity = the rank of `risks.readability.level` (low 1, medium 2, high 3), cost = power ÷ 2, rounded up. The four stored values win. They were set before the ratings of step 4; since then all four equal the formula (dampen-missile-fire was stored as 1/2/2 and follows its new ratings now).
 
@@ -224,24 +243,26 @@ Result (`hard-control.mjs`; counted again on 25 December 2026, after step 4): 59
 | 2/3/2 | become-invulnerable, build-structure, convert-on-kill, deal-percent-damage, freeze-and-shatter, generate-income, hijack-vehicle, infest-vehicle, lock-in-stasis, mind-control, produce-unit-in-field |
 | 2/3/3 | cloak, confuse-enemies, depend-on-relay, leech-weapon-on-kill |
 
-An ultimate kind adds 1 power (at most 3). **Part points**: steps above the middle term of each ranked word list, which the descriptions call the standard (medium):
+An ultimate kind adds 1 power (at most 3). **Part points**: steps above the middle term of each ranked word list, which the descriptions call the standard (medium). The tier is on top of that, for the cost only:
 
 | Part | Points | Counts toward |
 |---|---|---|
+| tier | T2 1, T3 4 | cost |
 | armour class | heavy 1, super-heavy 2 | power, cost |
-| speed | fast 1, very fast 2 | power, cost |
-| best weapon range | long 1, off-screen 2 | power, cost |
 | size | large 1, huge 2 | cost |
-| secondary weapon | 1 | power, cost |
+| best weapon range | long 1, off-screen 2 | power, cost |
 | availability | limited 1, unique 2 (unique also 1 power) | cost |
-| passenger seats | 1 | cost, complexity |
+| speed | fast 1, very fast 2 | power |
+| secondary weapon | 1 | power |
+| passenger seats | 1 | complexity |
 
 - **B1 Power (1 to 10)** = the sum over abilities of (pattern power − 1) + the part points for power, kept between 1 and 10.
 - **B2 Complexity (1 to 10)** = the sum over abilities of (pattern complexity − 1) + keys + operating seats beyond the driver + 1 for passengers + 1 for a squad + 1 for a second form, kept between 1 and 10.
-- **B3 Cost band** from the sum of pattern cost + the part points for cost: 0 to 2 very low, 3 or 4 low, 5 to 7 medium, 8 to 10 high, 11 or more very high. Expected bands: T1 very low to medium, T2 low to high, T3 medium to very high.
-- Check on the hand-made example card (Rime Burr, T1): power 4 (the card says 4), complexity 2 (2; it was 3 before the ratings of step 4, and 4 before K2 A), cost 4, low (low), 1 key (1).
-- The spread: power is 1 for 20 patterns, 2 for 53 and 3 for 20; cost is 1 (73 patterns) or 2 (20). It was narrower before step 4, when all patterns were rated side by side: 95 of the 96 had power 2 or 3. Every cost band can be reached in every tier (sums: T1 1 to 13, T2 1 to 16, T3 2 to 20), but a plain T3 card with three cheap abilities sums 3 or 4, which is "low". So the `cost-outside-tier` warning may show often on T3 cards until the points are tuned in step 5.
-- From: B3 and P2.3 ("a cost band derived from the parts, a power score and a complexity score"), CS (1 to 10, bands from `cost-bands`), WL ranks and ratings; method and every number NEW. In: R.
+- **B3 Cost band** from the sum over abilities of (pattern cost − 1) + the part points for cost: 0 very low, 1 or 2 low, 3 or 4 medium, 5 or 6 high, 7 or more very high. So an ability costs nothing extra unless it is a strong one (power 3): that is 1 point. Expected bands: T1 very low to medium, T2 low to high, T3 medium to very high.
+- **Why these points** (step 5). For 131 of the real units the research has a price, as a band inside their own game. There the tier, the armour and the size drive the price. Speed, a second weapon, seats and the number of abilities do not, so they no longer cost anything. The first points of this sheet gave the right band for 31% of those units, and were at most one band off for 74%. These give 50% and 92%. With the points chosen on ten games and tried on the eleventh, it is 44% and 91%. The power (B1) does not count the tier: it says how strong the parts are.
+- Check on the hand-made example card (Rime Burr, T1): power 4 (the card says 4), complexity 2 (2; it was 3 before the ratings of step 4, and 4 before K2 A), cost 1, low (low), 1 key (1).
+- The spread: power is 1 for 20 patterns, 2 for 53 and 3 for 20; the pattern cost is 1 (73 patterns) or 2 (20). The cost sums run from 0 to 6 at T1, 1 to 9 at T2 and 4 to 15 at T3. So a T1 card is never very high, a T2 card never very low, and a T3 card never below medium. The `cost-outside-tier` warning is now rare: it fires on fewer than 1 in 100 cards in every tier (before step 5: 1, 5 and 19 in 100). A card that has it is a real exception.
+- From: B3 and P2.3 ("a cost band derived from the parts, a power score and a complexity score"), CS (1 to 10, bands from `cost-bands`), WL ranks and ratings; method and every number NEW, the cost points tuned on the real units ([odds and costs](research/odds-and-costs.md)). In: R.
 
 | Flag (WL balance-flags) | Severity | Fires when |
 |---|---|---|
@@ -256,6 +277,7 @@ An ultimate kind adds 1 power (at most 3). **Part points**: steps above the midd
 | off-flavour | warn | the card holds a part its flavour avoids (spice 3 and up, or forced by inputs or locks) |
 
 A block flag never appears on a rolled card: the card is rolled again (G7). From: WL balance-flags (severity), P2.3; conditions as above.
+- **Hints for any card** (step 5). `src/core/hints.ts` gives these numbers for a finished card or one changed by hand, with every flag of the balance-flags list that applies, the blocking ones too. Each flag comes with its reason in plain words. On a rolled card the hints are the card's own balance. Two readings for what a person writes: a word of a real name counts in a name only when our own texts never use it as a plain word ("Rhino" counts, "Frost" does not), and a way out of hard control may be told in other words than the pattern's line.
 
 ## 11. Text
 
@@ -300,7 +322,7 @@ Templates are NEW and live in X; word banks in N. Every line taken from a patter
 
 ## 13. New files, the new schema and word-list changes
 
-**Word lists:** no change in step 3b. To be plain about why: the word lists already have empty `points` and `brings` fields, and the patterns a `points` field that only 4 of 69 fill; the approved plan reserves them for the generator, and this sheet does not fill them yet. Part points come from ranks (section 10), matchups from patterns and damage types (N4), and a few odds that belong to terms (availability, sight, the default rarity) sit in the new rules file. When the numbers are tuned in step 5, moving them into the word lists is a word-list change that comes to you then (questions PT and MU).
+**Word lists:** no change in step 3b. To be plain about why: the word lists already have empty `points` and `brings` fields, and the patterns a `points` field that only 4 of 69 fill; the approved plan reserves them for the generator, and this sheet did not fill them (step 5 filled `brings`: M5). Part points come from ranks (section 10), matchups from patterns and damage types (N4), and a few odds that belong to terms (availability, sight, the default rarity) sit in the new rules file. When the numbers are tuned in step 5, moving them into the word lists is a word-list change that comes to you then (questions PT and MU).
 
 **Also unchanged:** the example card (but for its `primary_fire` and its key count, K2 A), the field rules, the pattern files and the pattern schema. The card schema allows deploy forms; step 3b simply does not roll them (question MD).
 
@@ -312,7 +334,7 @@ Templates are NEW and live in X; word banks in N. Every line taken from a patter
 |---|---|---|
 | `kind` | `rules`, `names` or `texts` | which file |
 | `version`, `status` | text; `draft` or `approved` | goes into the data version |
-| rules: `defaults` | object | default rarity (G9), favoured step (S2), flavour lean (S5), handling (G10), nature (section 7), on-death groups (C3), kinds a unit cannot use (A12), passenger kinds and caps, unarmed and secondary chances, input odds, spice default |
+| rules: `defaults` | object | default rarity (G9), favoured step (S2), flavour lean (S5), handling (G10), nature (section 7), on-death groups (C3), kinds a unit cannot use (A12), passenger kinds and caps, unarmed and secondary chances, input odds, spice default, remix (section 20) |
 | rules: `roll_order` | list of step ids | section 2 |
 | rules: `counts` | step id → list of weights | G14, A6, C1, body count, sensor traits, on death, availability |
 | rules: `cooldowns` | kind → band → weight | A4 |
@@ -528,6 +550,33 @@ Weights and flags:
 - **Texts that say what the twist does.** Weapons that aim by themselves pass the helper machine over, but a player can shoot it, so "kill the companion" is good advice again. The ace driver first takes the vehicle it drives.
 - **"Seats" is a unit word (T-c).** A line that sells a unit by its seats goes only on a card with room for passengers. No line uses it now; it is there for lines to come.
 
+**Settled when the odds and the costs were tuned** (25 December 2026, step 5). 4,000 cards were rolled before and after, the same requests each time, and put next to the 140 real units ([odds and costs](research/odds-and-costs.md); `npm run measure` builds that page again).
+
+| On how many cards in 100 | Before | Now | Real units |
+|---|---:|---:|---:|
+| medium speed | 28 | 48 | 51 |
+| fast or very fast | 54 | 32 | 22 |
+| very fast, among units with heavy or super-heavy armour | 14 | 2 | 0 |
+| main role assault or anti-infantry | 12 | 30 | 39 |
+| main role infiltrator or disabler | 19 | 8 | 5 |
+| cannon, small arms or blades (a card with two weapons counts for both) | 16 | 31 | 36 |
+| guided missiles | 17 | 8 | 6 |
+| the most common ability | 10 | 5 | 21 |
+| the rarest ability | 0.2 | 0.5 | 0.7 |
+
+- **A direction, not a target.** The real units were picked because they are interesting, so heroes and giants come more often than in the games. The numbers pull in what was clearly off and leave the rest. Prism guns, tiny units and fast units still come more often than in the real games.
+- **Why some abilities were everywhere.** A few roles need a tool (G13), and there are few tools: most infiltrators took a disguise, and most supports the resupply. Those roles and those tools both have a lower number now.
+- **Spice still counts.** At spice 1, 68 of the 92 abilities came up in 800 cards, all from common parts, and no hovercraft, drone or hero. At spice 5 all 92 came up, with 39 hovercraft or drones and 10 heroes in 100 cards.
+- **The workshop comes on top (W8).** Its parts make a unit dearer. The bands here are those of the card before that.
+- **Speed is rolled before armour.** So the table looks at the size when it rolls the speed, and at the speed when it rolls the armour.
+
+**Settled when the parts got their lines** (25 December 2026, step 5).
+
+- **Longer lists.** On the same 1,500 cards, the abilities alone gave 2.1 strengths and 2.2 weaknesses on average. With the parts it is 3.4 and 4.0. The real units have 4.0 and 3.6. Strengths stay a little behind, because some parts have only a weakness.
+- **One strength never stands alone.** Every part that is good at something is also bad at something, so rule M3 holds for the parts too.
+- **The draw has dice of its own** (`matchups`). It moves no other field: the parts of a card, its name and its texts stay what they were.
+- **Flak and buildings (N4).** An explosive is strong against buildings, but flak cannot hit them. Of 36 cards with flak, 22 said that they counter buildings. Now 10 do, each because of an ability or another weapon.
+
 ## 19. The workshop
 
 What is fitted on a rolled card, so that a unit is more than a gun on a body. Approved by Mustafa on 23 December 2026, after he had read a first version and asked for choices instead of fixed rules ("makes it more sandboxy and enables creativity"). The numbers are in `data/workshop/rules.json`, the parts in `parts.json` and the sentences in `words.json`; the card keeps the result in `build`. How it works in more detail: [docs/workshop-rules.md](workshop-rules.md).
@@ -545,6 +594,30 @@ What is fitted on a rolled card, so that a unit is more than a gun on a body. Ap
 - **W11** A name says nothing wrong about its unit. Words that do are drawn again from the approved name lists (`names` in `data/workshop/words.json`).
 - **W12** The texts of the workshop are our own ideas. They name no real thing (T-b) and need no source.
 
+## 20. Remix
+
+You pick two or three things from the research, and the generator blends them into one new unit: the body of one, the main weapon of another, an ability of the third. The plan asks for it (P2.3) and so does the brief (B3). NEW, built on 25 December 2026 as a part of step 5. The three numbers are in `defaults.remix` of `rules.json`.
+
+- **RM1 The sources.** A remix has two or three sources. Each is a researched unit (`unit:`) or a pattern (`pattern:`), and none stands in it twice. In: R (`sources`).
+- **RM2 What a source can give.** A unit can give three things: its body (its class, what it moves on and its body plan), its main weapon (the weapon family), and one of its abilities. A pattern gives one thing: itself, as an ability. Only one source gives the body and only one the main weapon; every source may give an ability. What no card can have is never given, such as a ship's class or a pattern that is not rolled. In: code.
+- **RM3 What a source gives is set.** It counts as a part that you chose (G5): every hard rule holds, but rarity and the spice gate do not. The class, tier and all other steps then offer only what goes with it. An ability that a source gives is the signature when it can be one, otherwise an extra ability. When an ability makes the main weapon adaptive (A10), another weapon of the card has the family that a source gives. In: code.
+- **RM4 The rest is favoured.** Everything else that the sources have is 5 times as likely: their classes, tiers, roles, sizes, speeds, armour, sensors, crews, other weapons and other abilities. That changes the odds only. The spice gate and all other rules stay. In: R (`favoured_times`).
+- **RM5 Who gives what.** You can say it for each source. If you do not, the seed's dice do. Every source gives at least one thing. Divisions in which the body, the main weapon and an ability all come from the sources go first. Each division gets 20 attempts (G7), and one that no card can hold is passed over. If none works, the generator says which source could not give what, and why. In: R (`attempts_per_deal`).
+- **RM6 With the other choices, and on the card.** A remix works together with every input, lock and switch. What you choose or lock wins: a division that goes against it is passed over. The card keeps its sources in `remix_of` and what each of them gave in `remix_parts`. Its name and its texts never name a source (T-a, T-b). In: CS, code.
+
+**Measured** on 1,192 remixes of random sources, at every spice:
+
+| Sources | Give a card | Body, main weapon and ability all from the sources |
+|---|---|---|
+| two units | 100% | 94% |
+| three units | 100% | 98% |
+| a unit and a pattern | 100% | 74% |
+| two units and a pattern | 99.5% | 96% |
+| a unit and two patterns | 96.5% | 76% |
+| two patterns | 96% | none: patterns give abilities only |
+
+Most cards come on the first attempt. What does not blend is mostly two abilities that never go together (A7, A11), or that need different classes. The more you fix, the less fits. With one input chosen as well, 96% give a card. When you say what a source gives, 94% do, and with both 80%. The separate checker read 5,593 remixed cards and found no rule broken.
+
 ## What comes next
 
 1. The rules as data (P1), the key count (P2) and the card schema line (P4).
@@ -555,3 +628,5 @@ What is fitted on a rolled card, so that a unit is more than a gun on a body. Ap
 6. Done on 23 December 2026: the workshop (section 19), with the card schema's `build`.
 7. Done on 25 December 2026, after batch R4 and the rule-fix round (the plan's step 4): double patterns are merged, all patterns are rated side by side, and the counts and the points table here are up to date ([research/consolidation/README.md](../research/consolidation/README.md)). Mustafa approved it the same day. No rule changed. Of the four questions of rule at the end of the review record, he answered three with yes, build it; the fourth stays as it is.
 8. Built on 25 December 2026: those three rules, in A5 (only the driver has the keys that move the unit), A9 ("Ground and air" has one form that flies) and N5 (never on both lists). Mustafa approved the exact words the same day. Generator version 0.4.0: the same request can give another card than before.
+9. Built on 25 December 2026, the first part of the plan's step 5: the odds table (S8) and the cost points (B3), both tuned on the 140 real units, with a page that measures them ([odds and costs](research/odds-and-costs.md)). Generator version 0.5.0.
+10. Built on 25 December 2026, the second part of the plan's step 5: remix (section 20). A roll without a remix gives the same card as before.

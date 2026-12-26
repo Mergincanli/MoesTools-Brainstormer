@@ -132,7 +132,8 @@ export interface WeaponSpec {
   get(p: DraftParts): WeaponDraft
   set(p: DraftParts, w: WeaponDraft): DraftParts
   seat: string
-  /** A family set by a pattern (A10: adaptive, or a leeched victim's family), and what set it. */
+  /** A family set by a pattern (A10: adaptive, or a leeched victim's family) or by a source of a remix (RM3), and what
+   *  set it. */
   family?: string
   familyBy?: string
   /** The last weapon of the step: a need on traits or targets still open must be met by it. */
@@ -296,7 +297,7 @@ export function rollWeapon(ix: Index, d: Draft, s: WeaponSpec): string | undefin
   if (s.family !== undefined) {
     if (termProblem(ix, d.parts, 'weapon-families', s.family, {}) !== undefined || !completable(ix, d.parts, d.spice, s.family, ALL_FORCED, s.seat)) return `${s.familyBy} needs a ${s.family} weapon, and it does not fit`
     place({ ...w, family: s.family })
-    d.trace.push({ field: `${s.path}.family`, value: s.family, how: 'implied', by: s.familyBy, rule: 'A10, G3', candidates: 0 })
+    d.trace.push({ field: `${s.path}.family`, value: s.family, how: 'implied', by: s.familyBy, rule: s.familyBy?.startsWith('remix:') ? 'RM3' : 'A10, G3', candidates: 0 })
   } else {
     const families = offerTerms(ix, d.parts, d.spice, 'weapon-families', { weapon: {} }).candidates.filter(c => c.id !== ADAPTIVE && completable(ix, d.parts, d.spice, c.id, F, s.seat))
     // The needs only weapons meet stay within reach of this weapon and the one after it, together (drawPart, jointOk).

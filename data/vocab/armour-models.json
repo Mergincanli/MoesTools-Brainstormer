@@ -5,7 +5,7 @@
   "description": "How the unit absorbs damage. A card has one or two; a researched unit up to three. If more apply, first keep the models the unit has without any loadout pick; then keep the rarest (rare, then uncommon, then common; on a tie, the one listed first here). Name the others in armour.notes. Shields you switch on, barriers that protect allies, invulnerability and 'draw fire' are abilities, so they live in patterns instead. Code what this unit has. Protection that comes from where it stands (cover), from rank (veterancy), from an order every unit of its kind has (the retreat bonus) or from game settings (difficulty) is not a model, even though the unit benefits; mention it in armour.notes. A model built into the unit's own armour counts even when every unit of its kind in the game shares it (Company of Heroes rear armour). For a squad, code what protects each member; losing members is part of the squad crew model. A model that only an optional loadout pick gives (reactive armour, an auto-repair module, a shield item) still counts; say in armour.notes that it is a pick. Sensor traits differ: a sensor pick goes to sensors.notes, because a pick that changes how a unit is hit changes what beats it, while a sensor pick rarely does.",
   "group": "supporting",
   "status": "approved",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "terms": [
     {
       "id": "flat-pool",
@@ -30,7 +30,21 @@
         "Red Alert 3: mild; the tank armour sets take a little more damage on the sides and rear",
         "Iron Harvest: many mechs take double damage from behind"
       ],
-      "source_rule": "Code it when the unit's own data, or a rule its game applies to every unit of its kind, makes side or rear hits do more, however little; say in armour.notes, in words, how much more. Leave it out when neither gives this unit facing values, even if some other units of its game have them."
+      "source_rule": "Code it when the unit's own data, or a rule its game applies to every unit of its kind, makes side or rear hits do more, however little; say in armour.notes, in words, how much more. Leave it out when neither gives this unit facing values, even if some other units of its game have them.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "armour-model:directional",
+            "why": "Face the danger head on and you outlast an even match."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "armour-model:directional",
+            "why": "Anyone who slips behind you turns a fair fight against you."
+          }
+        ]
+      }
     },
     {
       "id": "penetration-check",
@@ -44,7 +58,21 @@
         "Company of Heroes: every hit rolls its penetration chance and bounces on a failure",
         "Foxhole: hidden armour points; penetration chance rises as armour wears down",
         "Wargame and Broken Arrow: weapons below the target's armour value do little or won't fire"
-      ]
+      ],
+      "brings": {
+        "strengths": [
+          {
+            "ref": "armour-model:penetration-check",
+            "why": "Angle yourself well and some hits simply bounce off."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "armour-model:penetration-check",
+            "why": "Take a strong shot at the wrong angle and it bites deep."
+          }
+        ]
+      }
     },
     {
       "id": "zonal",
@@ -61,7 +89,15 @@
         "Battlefield 4: a heavy hit can knock out a vehicle's movement, or a helicopter's control, for a few seconds",
         "Wargame: critical hits on the crew disable specific systems"
       ],
-      "source_rule": "Code it when the sources say damage the unit takes can switch off one function (movement, steering, the turret or a weapon) while it lives on, however the part is chosen. A function lost because a crewman no player controls is hit (a gunner killed) counts too. A stun, root, slow or shutdown that comes from an enemy weapon's own effect is that weapon's trait or damage type, not zonal. Being disabled as a whole and burning at low health is critical-burn, not zonal."
+      "source_rule": "Code it when the sources say damage the unit takes can switch off one function (movement, steering, the turret or a weapon) while it lives on, however the part is chosen. A function lost because a crewman no player controls is hit (a gunner killed) counts too. A stun, root, slow or shutdown that comes from an enemy weapon's own effect is that weapon's trait or damage type, not zonal. Being disabled as a whole and burning at low health is critical-burn, not zonal.",
+      "brings": {
+        "weaknesses": [
+          {
+            "ref": "armour-model:zonal",
+            "why": "One unlucky hit can cripple you long before you die."
+          }
+        ]
+      }
     },
     {
       "id": "crew-casualties",
@@ -73,7 +109,15 @@
       },
       "requires": [["crew:driver-gunner", "crew:driver-gunner-commander", "passengers:>=1"]],
       "examples": ["Foxhole: exposed seats leave their occupants open to fire"],
-      "source_rule": "Code it only when hits can kill or throw out a player inside while the vehicle survives (open seats, shots through the glass). It needs two or more player seats, passenger seats included. Never for a squad: losing members is part of the squad crew model. A hit that only switches off a function by hurting a crewman no player controls is zonal."
+      "source_rule": "Code it only when hits can kill or throw out a player inside while the vehicle survives (open seats, shots through the glass). It needs two or more player seats, passenger seats included. Never for a squad: losing members is part of the squad crew model. A hit that only switches off a function by hurting a crewman no player controls is zonal.",
+      "brings": {
+        "weaknesses": [
+          {
+            "ref": "armour-model:crew-casualties",
+            "why": "Hits can knock someone out of their seat while you fight on."
+          }
+        ]
+      }
     },
     {
       "id": "regen-shield",
@@ -84,7 +128,21 @@
         "Halo: shields refill a few seconds after the last hit",
         "StarCraft II: Protoss shields regenerate out of combat",
         "PlanetSide 2: every soldier has a regenerating personal shield"
-      ]
+      ],
+      "brings": {
+        "strengths": [
+          {
+            "ref": "armour-model:regen-shield",
+            "why": "Duck out of sight for a moment and your shield comes back."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "armour-model:regen-shield",
+            "why": "Under pressure that never lets up, there is no time to recharge."
+          }
+        ]
+      }
     },
     {
       "id": "charge-shield",
@@ -93,7 +151,21 @@
       "rarity": "uncommon",
       "examples": [
         "ARC Raiders: light, medium and heavy shields take roughly half of each hit while charged; heavier ones slow you; refilled with recharger items or power cells from destroyed machines"
-      ]
+      ],
+      "brings": {
+        "strengths": [
+          {
+            "ref": "armour-model:charge-shield",
+            "why": "With a full charge you can take the first volley without worry."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "armour-model:charge-shield",
+            "why": "Once drained, you need a refill before you can be bold again."
+          }
+        ]
+      }
     },
     {
       "id": "ablative-plates",
@@ -107,7 +179,21 @@
         "Battlefield 3: reactive armour panels cancel the first anti-vehicle hit on each side",
         "ARC Raiders: a heavy round can blow armour plates off a drone",
         "BattleTech: bolt-on modular armour soaks damage first"
-      ]
+      ],
+      "brings": {
+        "strengths": [
+          {
+            "ref": "armour-model:ablative-plates",
+            "why": "Early hits cost you a plate instead of your life."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "armour-model:ablative-plates",
+            "why": "After the plates break off, finishing you gets much easier."
+          }
+        ]
+      }
     },
     {
       "id": "damage-reduction",
@@ -120,7 +206,21 @@
       "examples": [
         "StarCraft II: each unit's armour value comes off every hit; on the most armoured units, such as the Ultralisk or the Battlecruiser, a Marine's rifle loses a large part of each hit"
       ],
-      "source_rule": "Code it only when the game takes a fixed amount off each hit, and that amount changes which weapons work: the weapon of the game's basic rifle infantry loses a quarter or more of each hit to it. Judge the unit as bought, without upgrades. A smaller value only trims hits; mention it in armour.notes, in words. A cut by percentage or by damage type (guns doing half damage to tanks, small arms doing nothing to vehicles) belongs to the armour class and the damage map, not to this model."
+      "source_rule": "Code it only when the game takes a fixed amount off each hit, and that amount changes which weapons work: the weapon of the game's basic rifle infantry loses a quarter or more of each hit to it. Judge the unit as bought, without upgrades. A smaller value only trims hits; mention it in armour.notes, in words. A cut by percentage or by damage type (guns doing half damage to tanks, small arms doing nothing to vehicles) belongs to the armour class and the damage map, not to this model.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "armour-model:damage-reduction",
+            "why": "Small hits barely scratch you, however many of them land."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "armour-model:damage-reduction",
+            "why": "One huge blow still lands nearly in full."
+          }
+        ]
+      }
     },
     {
       "id": "self-repair",
@@ -131,7 +231,21 @@
       "examples": [
         "PlanetSide 2: an auto-repair module heals vehicles out of combat",
         "Battlefield 3: vehicles slowly regain armour"
-      ]
+      ],
+      "brings": {
+        "strengths": [
+          {
+            "ref": "armour-model:self-repair",
+            "why": "Survive a scrap and your health creeps back without any help."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "armour-model:self-repair",
+            "why": "Healing is slow, so a second attack catches you still hurt."
+          }
+        ]
+      }
     },
     {
       "id": "evasive",
@@ -142,7 +256,21 @@
         "sizes": ["tiny", "small", "medium"],
         "armour-classes": ["unarmoured", "light", "medium"]
       },
-      "source_rule": "Code it only when the unit itself has a way to dodge: a dodge roll, a stated chance to avoid hits, or a hard-to-hit value of its own that is better than the game's basic rifle infantry has. Hit chance from cover, rank or moving, which every soldier of the game gets, is not evasive."
+      "source_rule": "Code it only when the unit itself has a way to dodge: a dodge roll, a stated chance to avoid hits, or a hard-to-hit value of its own that is better than the game's basic rifle infantry has. Hit chance from cover, rank or moving, which every soldier of the game gets, is not evasive.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "armour-model:evasive",
+            "why": "Shots that looked certain sometimes miss you altogether."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "armour-model:evasive",
+            "why": "Counting on a dodge that does not come gets you caught."
+          }
+        ]
+      }
     },
     {
       "id": "downed-revive",
@@ -150,7 +278,21 @@
       "description": "At zero health it goes down instead of dying: it can crawl, and a teammate can revive it or an enemy finish it.",
       "source_rule": "On a researched unit, going down until revived is enough: a game may give no crawl and let no enemy finish it. Say which in armour.notes.",
       "rarity": "uncommon",
-      "classes": ["infantry"]
+      "classes": ["infantry"],
+      "brings": {
+        "strengths": [
+          {
+            "ref": "armour-model:downed-revive",
+            "why": "Falling is not the end if a teammate reaches you in time."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "armour-model:downed-revive",
+            "why": "Down with no friend nearby, you are an easy finish."
+          }
+        ]
+      }
     },
     {
       "id": "weak-point",
@@ -158,7 +300,15 @@
       "description": "A small exposed spot, such as a vent, a joint or a fuel tank, takes extra damage when hit on purpose.",
       "rarity": "uncommon",
       "examples": ["ARC Raiders machines: shoot the joints and rear cylinders"],
-      "source_rule": "Code it only for a spot the shooter must aim at. Extra damage to a whole side, the rear or the top is directional, even when the game calls it a weak spot."
+      "source_rule": "Code it only for a spot the shooter must aim at. Extra damage to a whole side, the rear or the top is directional, even when the game calls it a weak spot.",
+      "brings": {
+        "weaknesses": [
+          {
+            "ref": "armour-model:weak-point",
+            "why": "A steady aim at your soft spot hurts far more than usual."
+          }
+        ]
+      }
     },
     {
       "id": "interceptor",
@@ -176,7 +326,21 @@
         "Broken Arrow: active protection stops HEAT rounds fully, kinetic ones partly, then reloads",
         "Generals: the Paladin tank's point-defence laser shoots down incoming missiles"
       ],
-      "source_rule": "Code it only when the protection fires by itself. One the player switches on with a key, even for a few seconds, is the fire-countermeasures pattern."
+      "source_rule": "Code it only when the protection fires by itself. One the player switches on with a key, even for a few seconds, is the fire-countermeasures pattern.",
+      "brings": {
+        "strengths": [
+          {
+            "ref": "armour-model:interceptor",
+            "why": "Incoming missiles and rockets often never reach you."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "armour-model:interceptor",
+            "why": "Plain gunfire ignores your defence, and a big volley can swamp it."
+          }
+        ]
+      }
     },
     {
       "id": "critical-burn",
@@ -191,7 +355,15 @@
         "Battlefield: vehicles below a threshold are disabled and burn out unless repaired",
         "PlanetSide 2: vehicles catch fire at low health",
         "Foxhole: many vehicles are disabled below a health threshold"
-      ]
+      ],
+      "brings": {
+        "weaknesses": [
+          {
+            "ref": "armour-model:critical-burn",
+            "why": "Badly hurt, you seize up and burn unless a teammate saves you."
+          }
+        ]
+      }
     }
   ]
 }

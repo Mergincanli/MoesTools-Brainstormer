@@ -57,8 +57,8 @@ describe('G8: the data version', () => {
     return { version: v.data_version, parts: Object.keys(v.parts).filter(k => v.parts[k].sha256 !== now.parts[k].sha256) }
   }
 
-  it('it is made of the word lists, the patterns, the generator files, the workshop, the registry and the real names (DV A, section 19)', () => {
-    assert.deepEqual(Object.keys(now.parts), ['data/vocab', 'data/patterns', 'data/generator', 'data/workshop', 'data/pattern-registry.json', 'real names'])
+  it('it is made of the word lists, the patterns, the generator files, the workshop, the registry, the real names and the unit parts (DV A, sections 19 and 20)', () => {
+    assert.deepEqual(Object.keys(now.parts), ['data/vocab', 'data/patterns', 'data/generator', 'data/workshop', 'data/pattern-registry.json', 'real names', 'unit parts'])
   })
 
   it('a change to a part changes it, and the hash of that part only', () => {
@@ -69,6 +69,7 @@ describe('G8: the data version', () => {
       ['data/units/ra3.json', d => { d.units[0].name += ' II' }, 'real names'],
       ['data/units/ra3.json', d => { d.units.find(u => u.armament?.length).armament[0].name = 'New gun' }, 'real names'],
       ['data/games.json', d => { d.games[0].factions[0].name += ' II' }, 'real names'],
+      ['data/units/ra3.json', d => { d.units[0].body.size = d.units[0].body.size === 'huge' ? 'tiny' : 'huge' }, 'unit parts'],
     ]
     for (const [file, change, part] of cases) {
       const r = after1(file, change)
@@ -77,7 +78,7 @@ describe('G8: the data version', () => {
     }
   })
 
-  it("a change to a researched unit's facts, not its names, keeps it", () => {
+  it("a change to a researched unit's texts, not its names or its parts, keeps it", () => {
     const r = after1('data/units/ra3.json', d => { d.units[0].summary = 'Another summary.' })
     assert.deepEqual(r, { version: now.data_version, parts: [] })
   })

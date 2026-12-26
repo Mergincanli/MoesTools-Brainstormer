@@ -14,6 +14,9 @@ export interface Index {
   readonly registryById: ReadonlyMap<string, RegistryEntry>
   /** A13: the patterns no card takes now, each with the switch that is off. */
   readonly off: ReadonlyMap<string, string>
+  /** RM4: the parts that the sources of a remix have, by word list ('patterns' for the abilities), and how many times as
+   *  likely they are. Only on the index of a request with a remix (remix.ts, leaning). */
+  readonly lean?: { times: number; lists: ReadonlyMap<string, ReadonlySet<string>> }
   /** Values worked out from the data (the reach of a card, see reach.ts), by key. Same data, same values. Kept to a
    *  bound size: the oldest go first. */
   readonly cache: Map<string, unknown>

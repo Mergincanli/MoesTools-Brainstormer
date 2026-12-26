@@ -1,5 +1,5 @@
 {
-  "about": "Every rule code of sections 2 to 11 and 19 of docs/generator-rules.md, plus the uncoded rows of its tables, and where each is in the generator files. in = the sheet's own In marker (R rules.json, N names.json, X texts.json, WL word lists, PG patterns, V validator, P3 rolled-card checker, workshop data/workshop/, code the generator's code). where = JSON pointers into the files (rules.json, names.json, texts.json, generator.schema.json, workshop/<file>); the schema's description of each place states the rule. not_data = the rule lives elsewhere, and where. note = what the files do not hold, or a reading.",
+  "about": "Every rule code of sections 2 to 11, 19 and 20 of docs/generator-rules.md, plus the uncoded rows of its tables, and where each is in the generator files. in = the sheet's own In marker (R rules.json, N names.json, X texts.json, WL word lists, PG patterns, V validator, P3 rolled-card checker, workshop data/workshop/, code the generator's code). where = JSON pointers into the files (rules.json, names.json, texts.json, generator.schema.json, workshop/<file>); the schema's description of each place states the rule. not_data = the rule lives elsewhere, and where. note = what the files do not hold, or a reading.",
   "codes": {
     "G1": { "in": "WL", "not_data": "Word lists: source_only, classes, min_tier, allowed and excluded (both ways); the validator checks them on cards." },
     "G2": { "in": "WL", "not_data": "Word lists' requires groups; the validator checks them on cards." },
@@ -23,6 +23,7 @@
     "S4": { "in": "WL", "not_data": "avoided and avoided_until_spice in faction-flavours; the off-flavour flag is in balance-flags." },
     "S5": { "in": "R", "where": ["rules.json#/defaults/flavour_lean"] },
     "S6": { "in": "R", "where": ["rules.json#/defaults/variant_odds"] },
+    "S8": { "in": "R", "where": ["rules.json#/odds/usual", "rules.json#/odds/lists", "rules.json#/odds/beside"], "note": "There is no S7: scripts/check-cards.mjs calls the rows of section 7 that." },
     "A1": { "in": "PG, R", "where": ["rules.json#/defaults/role_weight"] },
     "A2": { "in": "R", "where": ["rules.json#/defaults/always_variant"] },
     "A3": { "in": "R", "where": ["rules.json#/defaults/kind_odds", "rules.json#/hard_control/classes/stun/key_kinds_only"] },
@@ -55,10 +56,12 @@
     "C2": { "in": "V", "not_data": "The validator: a multi-seat crew needs a solo fallback." },
     "C3": { "in": "R", "where": ["rules.json#/defaults/on_death", "rules.json#/counts/on_death"] },
     "C4": { "in": "R, P3", "where": ["rules.json#/defaults/seats/operating"] },
-    "M1": { "in": "PG", "not_data": "adds_strengths and adds_weaknesses of the patterns and variants; parts add none in step 3b." },
+    "M1": { "in": "PG", "not_data": "adds_strengths and adds_weaknesses of the patterns and variants." },
     "M2": { "in": "R", "where": ["rules.json#/defaults/set_unguaranteed_links"] },
     "M3": { "in": "R, V, P3", "where": ["rules.json#/defaults/pair_within_ability"] },
     "M4": { "in": "R", "where": ["rules.json#/defaults/matchup_lists"] },
+    "M5": { "in": "WL, R", "where": ["rules.json#/defaults/matchup_lists/parts/fill", "rules.json#/defaults/matchup_lists/parts/weights"], "note": "The lines are brings in the word lists." },
+    "M6": { "in": "R", "where": ["rules.json#/defaults/matchup_lists/parts/beats"] },
     "N1": { "in": "V", "not_data": "The validator's matches function." },
     "N2": { "in": "R, P3", "where": ["rules.json#/defaults/counter_check"] },
     "N3": { "in": "code", "not_data": "Worked out once per data version from the hard rules (counters.mjs)." },
@@ -66,7 +69,7 @@
     "N5": { "in": "R", "where": ["rules.json#/defaults/matchup_lists/never_both"] },
     "B1": { "in": "R", "where": ["rules.json#/points/power", "rules.json#/points/pattern", "rules.json#/points/parts"] },
     "B2": { "in": "R", "where": ["rules.json#/points/complexity", "rules.json#/points/parts/passenger_seats", "rules.json#/defaults/seats/operating"] },
-    "B3": { "in": "R", "where": ["rules.json#/points/cost_bands", "rules.json#/points/tier_bands", "rules.json#/points/parts"] },
+    "B3": { "in": "R", "where": ["rules.json#/points/cost/ability_minus", "rules.json#/points/cost_bands", "rules.json#/points/tier_bands", "rules.json#/points/parts"] },
     "T-a": { "in": "N, V, P3", "where": ["names.json#/soviet/words", "names.json#/allied/words", "names.json#/empire/words", "names.json#/signature_nouns"], "note": "The check itself is code (names.mjs, the validator, the rolled-card checker); the files hold the banks after the 15 dropped entries." },
     "T-b": { "in": "X, code, P3", "where": ["texts.json#/neutral"], "note": "The check itself is code; the files hold the neutral sentences." },
     "T-c": { "in": "X, code, P3", "where": ["texts.json#/unit_words"], "note": "Which line tells of a key is code; the files hold the words that say what unit you buy." },
@@ -133,6 +136,12 @@
     "W9": { "in": "code", "not_data": "The dice, and the card's id (withBuild)." },
     "W10": { "in": "workshop, code", "where": ["workshop/parts.json#/fittings", "workshop/parts.json#/guns", "workshop/parts.json#/twists"], "note": "Each part's classes and fit." },
     "W11": { "in": "workshop, code", "where": ["workshop/words.json#/names"], "note": "What makes a unit big, fast or heavy is in the code." },
-    "W12": { "in": "workshop", "where": ["workshop/parts.json#", "workshop/words.json#"], "note": "Read by the tests and by the separate checker." }
+    "W12": { "in": "workshop", "where": ["workshop/parts.json#", "workshop/words.json#"], "note": "Read by the tests and by the separate checker." },
+    "RM1": { "in": "R", "where": ["rules.json#/defaults/remix/sources"] },
+    "RM2": { "in": "code", "not_data": "Worked out from the unit's or the pattern's own record (canGive in src/core/remix.ts)." },
+    "RM3": { "in": "code", "not_data": "What the sources give goes on the draft as needs (dealOf in src/core/remix.ts), and the steps meet them as they meet the needs of an input." },
+    "RM4": { "in": "R", "where": ["rules.json#/defaults/remix/favoured_times"] },
+    "RM5": { "in": "R, code", "where": ["rules.json#/defaults/remix/attempts_per_deal"], "note": "The order of the divisions is in the code." },
+    "RM6": { "in": "CS, code", "not_data": "The card schema holds inspiration.remix_of and inspiration.remix_parts." }
   }
 }

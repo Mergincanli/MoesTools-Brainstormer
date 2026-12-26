@@ -19,7 +19,7 @@
 //    kind has a sentence, no card sentence shares a run of six words with any pattern's text, and none names a real
 //    game, faction, unit, example name, franchise, title short form or the word wiki (the T-b check). Every unit word
 //    (T-c) has links that exist and is a word the patterns use.
-// 5. Coverage: every rule code of sections 2 to 11 of the sheet is in coverage.json; every place it names exists;
+// 5. Coverage: every rule code of sections 2 to 11, 19 and 20 of the sheet is in coverage.json; every place it names exists;
 //    every code the sheet places in R, N or X has a place in the files. A sheet without those sections, or without any
 //    rule code in one of them, fails.
 import fs from 'node:fs'
@@ -163,6 +163,26 @@ if (!eqSet(Object.keys(D.input_odds.flavour), ids('faction-flavours'))) err(`rul
 // operating seats = every seat a crew model has, but the driver
 const crewSeats = [...new Set(ids('crew-models').flatMap(c => terms['crew-models'][c].seats || []))].filter(s => s !== 'driver')
 if (!eqSet(D.seats.operating, crewSeats)) err(`rules defaults.seats.operating: ${diff(D.seats.operating, crewSeats)}`)
+// the lines of the parts (M5, M6): every list with a line is weighed and the other way round, a line names its own part,
+// and a part has at most one strength and one weakness, never a strength alone; what a strength beats are links that
+// exist, for a part with a strength
+const PARTS = D.matchup_lists.parts
+if (PARTS.fill > D.matchup_lists.max) err(`rules matchup_lists.parts.fill: ${PARTS.fill}, over the ${D.matchup_lists.max} of a list (M4)`)
+const ownLink = Object.fromEntries(Object.entries(REF_KINDS).filter(([, r]) => r.vocab).map(([kind, r]) => [r.vocab, kind]))
+const partLines = Object.keys(terms).flatMap(list => ids(list).filter(id => terms[list][id].brings).map(id => ({ list, id, link: `${ownLink[list]}:${id}`, ...terms[list][id].brings })))
+if (!eqSet(Object.keys(PARTS.weights), [...new Set(partLines.map(x => x.list))])) err(`rules matchup_lists.parts.weights: ${diff(Object.keys(PARTS.weights), [...new Set(partLines.map(x => x.list))])}`)
+for (const x of partLines) {
+  for (const r of [...(x.strengths || []), ...(x.weaknesses || [])]) if (r.ref !== x.link) err(`${x.list} ${x.id} brings: ${r.ref} is not the part itself (M5)`)
+  if (x.weaknesses?.length !== 1 || (x.strengths || []).length > 1) err(`${x.list} ${x.id} brings: one weakness, and one strength at most (M5)`)
+  if (x.counters || x.countered_by) err(`${x.list} ${x.id} brings: the generator reads no counters here (G15)`)
+}
+for (const [link, beaten] of Object.entries(PARTS.beats)) {
+  if (!partLines.some(x => x.link === link && x.strengths)) err(`rules matchup_lists.parts.beats: ${link} is no part with a strength`)
+  for (const ref of beaten) checkRef(`rules matchup_lists.parts.beats ${link}`, ref)
+}
+const twiceSaid = partLines.flatMap(x => [...(x.strengths || []), ...(x.weaknesses || [])]).map(r => r.why).filter((w, i, all) => all.indexOf(w) !== i)
+if (twiceSaid.length) err(`brings: a sentence stands on two parts: ${twiceSaid[0]}`)
+say(`brings: ${partLines.length} parts with a weakness, ${partLines.filter(x => x.strengths).length} of them with a strength (M5)`)
 for (const id of D.second_form.via) checkPattern('rules defaults.second_form.via', id)
 for (const { pattern, variant } of D.second_form.one_flies) {
   if (!D.second_form.via.includes(pattern)) err(`rules defaults.second_form.one_flies: ${pattern} gives no second form`)
@@ -284,6 +304,23 @@ R.same_mechanic.forEach((e, i) => {
     }
   }
 })
+// odds (S8): the lists are lists whose terms are rolled by their rarity, every term and pattern exists, and no number is
+// the usual one, which a table leaves out
+const OWN_ODDS = {
+  ...Object.fromEntries(['classes', 'roles', 'mobility', 'bodies', 'sizes', 'speed-bands', 'mobility-traits', 'armour-classes', 'armour-models', 'sensor-traits', 'crew-models', 'solo-fallback', 'weapon-families', 'damage-types', 'weapon-delivery', 'weapon-traits', 'aim-models', 'on-death']
+    .map(l => [l, ids(l).filter(t => !terms[l][t].source_only)])),
+  patterns: patterns.filter(p => p.status !== 'merged' && p.status !== 'rejected').map(p => p.id),
+}
+const oddsTables = [...Object.entries(R.odds.lists).map(([list, table]) => ({ where: `lists.${list}`, list, table })), ...R.odds.beside.map((b, i) => ({ where: `beside/${i}`, list: b.list, table: b.terms }))]
+for (const { where, list, table } of oddsTables) {
+  if (!OWN_ODDS[list]) { err(`rules odds.${where}: ${list} is not a list whose terms are rolled by their rarity (S8)`); continue }
+  for (const [id, n] of Object.entries(table)) {
+    if (!OWN_ODDS[list].includes(id)) err(`rules odds.${where}: ${id} is not a ${list === 'patterns' ? 'pattern' : `term of ${list}`} that a card can have`)
+    if (n === R.odds.usual) err(`rules odds.${where}.${id}: ${n} is the usual number; leave the term out`)
+  }
+}
+for (const [i, b] of R.odds.beside.entries()) checkRef(`rules odds.beside/${i}`, b.when)
+say(`rules odds: ${oddsTables.reduce((n, t) => n + Object.keys(t.table).length, 0)} numbers in ${oddsTables.length} tables, every term and pattern exists`)
 // points: the scale, the cost bands, the sheet's pattern table and the example card
 const PT = R.points
 for (const r of ids('ratings')) if (PT.pattern.scale[r] !== terms.ratings[r].rank) err(`rules points.pattern.scale.${r} differs from the ratings rank`)
@@ -321,14 +358,14 @@ for (const [key, list] of Object.entries(SHEET_POINTS)) for (const id of list) {
 const live = patterns.filter(p => p.status !== 'merged' && p.status !== 'rejected')
 if (pointRows !== live.length) err(`rules points: the sheet's table has ${pointRows} patterns, the data ${live.length}`)
 else say(`rules points: the formula (with the 4 stored values winning) gives the sheet's table for all ${pointRows} patterns`)
-// the sheet's check: the example card (Rime Burr, T1) has power 4, complexity 2, cost 4 (low). Its signature is its
+// the sheet's check: the example card (Rime Burr, T1) has power 4, complexity 2, cost 1 (low). Its signature is its
 // primary weapon, fired with primary fire, so it is not a key (K2).
 function partPoints(score, card) {
   const pp = PT.parts, A = card.parts.armament
   const weapons = [A.primary, A.secondary, ...A.conditional.map(c => c.weapon)].filter(Boolean)
   const best = weapons.map(w => w.range).filter(Boolean).sort((a, b) => terms['range-bands'][b].rank - terms['range-bands'][a].rank)[0]
   const val = (part, term) => { const x = pp[part]?.[score]; return typeof x === 'number' ? (term ? x : 0) : (x?.[term] || 0) }
-  return val('armour_class', card.parts.armour.class) + val('speed', card.parts.mobility.speed) + val('best_weapon_range', best) +
+  return val('tier', card.parts.tier) + val('armour_class', card.parts.armour.class) + val('speed', card.parts.mobility.speed) + val('best_weapon_range', best) +
     val('size', card.parts.body.size) + (A.secondary ? val('secondary_weapon', true) : 0) + val('availability', card.parts.availability) +
     (card.parts.crew.passengers ? val('passenger_seats', true) : 0)
 }
@@ -342,13 +379,13 @@ function scores(card) {
   const power = clamp(pts.reduce((s, x) => s + x.power - PT.power.ability_minus, 0) + partPoints('power', card), PT.power)
   const complexity = clamp(pts.reduce((s, x) => s + x.complexity - PT.complexity.ability_minus, 0) + keys * PT.complexity.per_key + seats * PT.complexity.per_operating_seat +
     (card.parts.crew.model === 'squad' ? PT.complexity.squad : 0) + ((card.parts.modes || []).length ? PT.complexity.second_form : 0) + partPoints('complexity', card), PT.complexity)
-  const cost = pts.reduce((s, x) => s + x.cost, 0) + partPoints('cost', card)
+  const cost = pts.reduce((s, x) => s + x.cost - PT.cost.ability_minus, 0) + partPoints('cost', card)
   const band = Object.entries(PT.cost_bands).find(([, b]) => cost >= b.min && (b.max === undefined || cost <= b.max))[0]
   return { power, complexity, cost, band, keys }
 }
 const example = rd('docs/examples/concept-card.example.json')
 const ex = scores(example)
-if (ex.power !== 4 || ex.complexity !== 2 || ex.cost !== 4 || ex.band !== 'low' || ex.keys !== 1) err(`rules points on the example card: power ${ex.power}, complexity ${ex.complexity}, cost ${ex.cost} (${ex.band}), ${ex.keys} key(s); the sheet says 4, 2, 4 (low), 1 key`)
+if (ex.power !== 4 || ex.complexity !== 2 || ex.cost !== 1 || ex.band !== 'low' || ex.keys !== 1) err(`rules points on the example card: power ${ex.power}, complexity ${ex.complexity}, cost ${ex.cost} (${ex.band}), ${ex.keys} key(s); the sheet says 4, 2, 1 (low), 1 key`)
 else say(`rules points on the example card ${example.text.name}: power ${ex.power}, complexity ${ex.complexity}, cost ${ex.cost} (${ex.band}), ${ex.keys} key, as the sheet's check says (the card itself says power ${example.balance.power}, complexity ${example.balance.complexity}, ${example.balance.cost_band})`)
 // layout and controls
 if (!eqSet(Object.keys(X.templates.controls.actions), Object.keys(R.layout))) err(`texts templates.controls.actions vs rules layout: ${diff(Object.keys(X.templates.controls.actions), Object.keys(R.layout))}`)
@@ -471,6 +508,7 @@ const cardSentences = [
   ...Object.entries(X.derived_reasons).map(([k, s]) => [`derived_reasons.${k}`, s]),
   ...Object.entries(X.escapes).map(([k, s]) => [`escapes.${k}`, s]),
   ...Object.entries(X.neutral).map(([k, s]) => [`neutral.${k}`, s]),
+  ...partLines.flatMap(x => [...(x.strengths || []), ...(x.weaknesses || [])].map(r => [`brings ${x.link}`, r.why])),
   ...Object.entries(X.templates).flatMap(([k, t]) => [[`templates.${k}.template`, t.template || ''], ...Object.entries(t.actions || {}).map(([a, s]) => [`templates.${k}.actions.${a}`, s])]),
 ]
 // (a) no run of six words in a row from any pattern's text
@@ -518,12 +556,12 @@ if (fs.existsSync(COVERAGE)) {
   const docs = { 'rules.json': R, 'names.json': N, 'texts.json': X, 'generator.schema.json': rd('schemas/generator.schema.json'),
     ...Object.fromEntries(['rules', 'parts', 'words'].map(n => [`workshop/${n}.json`, rd(`data/workshop/${n}.json`)])) }
   const pointer = (doc, ptr) => ptr.split('/').slice(1).map(s => s.replace(/~1/g, '/').replace(/~0/g, '~')).reduce((x, k) => (x !== undefined && x !== null && Object.hasOwn(Object(x), k)) ? x[k] : undefined, doc)
-  // rule codes of sections 2 to 11 and 19: bold codes such as **G1**, **K-a What is a key:**, **T-a The name check**, **W1**
+  // rule codes of sections 2 to 11, 19 and 20: bold codes such as **G1**, **K-a What is a key:**, **T-a The name check**, **W1**
   const sec = sheetText.split(/\n## /)
   const codes = []
-  for (const n of [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 19]) {
+  for (const n of [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 19, 20]) {
     const text = sec.find(s => s.startsWith(`${n}. `)) ?? ''
-    const own = [...text.matchAll(/\*\*((?:G|S|A|HC|C|M|N|B|W)\d+|[KT]-[a-z])\b/g)].map(m => m[1])
+    const own = [...text.matchAll(/\*\*((?:G|S|A|HC|C|M|N|B|W|RM)\d+|[KT]-[a-z])\b/g)].map(m => m[1])
     if (!own.length) err(`coverage: the sheet has no section ${n} with rule codes in it (${path.relative(process.cwd(), SHEET)})`)
     for (const c of own) if (!codes.includes(c)) codes.push(c)
   }
@@ -541,7 +579,7 @@ if (fs.existsSync(COVERAGE)) {
       if (pointer(docs[file], ptr || '') === undefined) err(`coverage ${code}: ${w} does not exist`)
     }
   }
-  say(`coverage: ${codes.length} rule codes in sections 2 to 11 and 19, all listed; ${Object.keys(cov).length} entries in all, ${places} places, every one found`)
+  say(`coverage: ${codes.length} rule codes in sections 2 to 11, 19 and 20, all listed; ${Object.keys(cov).length} entries in all, ${places} places, every one found`)
 } else err(`coverage file not found: ${COVERAGE}`)
 
 for (const m of info) console.log('OK   ', m)

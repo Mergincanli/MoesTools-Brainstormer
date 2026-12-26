@@ -102,9 +102,9 @@ export function seatPlan(ix: Index, parts: DraftParts): SeatPlan {
   return { abilities, secondary: parts.armament.secondary ? owner['secondary-weapon'] ?? 'driver' : undefined, operating }
 }
 
-/** K-c: the keys each seat holds. Movement traits sit with the driver, unless they share the button of an ability on a key. */
-export function seatKeys(ix: Index, parts: DraftParts): Record<string, number> {
-  const plan = seatPlan(ix, parts)
+/** K-c: the keys each seat holds. Movement traits sit with the driver, unless they share the button of an ability on a
+ *  key. The seats are the ones of `plan`; hints.ts gives the seats that stand on a card changed by hand. */
+export function seatKeys(ix: Index, parts: DraftParts, plan: SeatPlan = seatPlan(ix, parts)): Record<string, number> {
   const out: Record<string, number> = {}
   const add = (seat: string): void => { out[seat] = (out[seat] ?? 0) + 1 }
   const abilities = abilitiesOf(parts)

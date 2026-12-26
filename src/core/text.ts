@@ -154,7 +154,7 @@ function signatureName(ix: Index, d: Draft, cardName: string): { name: string; p
 
 /** The hard-control parts of the card and their escape lines (HC4, HC7): an ability's own as-target line at its
  *  escape index, the line for a latch delivery, or the line for a weapon of an HC7 family. Undefined when one has none. */
-function escapeLines(ix: Index, p: DraftParts): string[] | undefined {
+export function escapeLines(ix: Index, p: DraftParts): string[] | undefined {
   const out: string[] = []
   const hc = ix.data.rules.hard_control
   const escapes = (ix.data.texts as unknown as { escapes?: Record<string, string> }).escapes ?? {}

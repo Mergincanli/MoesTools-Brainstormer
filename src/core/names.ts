@@ -202,6 +202,9 @@ export function realNameInLine(ix: Index, line: string): string | undefined {
   return undefined
 }
 
+/** The words of a name that are plain English: our own texts write them in lower case. */
+export const plainWords = (ix: Index, name: string): string[] => wordsOf(name).filter(w => nameIndex(ix).lower.has(w.toLowerCase()))
+
 /** T-a: why a working name or a signature name collides with a real name or a source term, or undefined. The words
  *  `free` (the signature's category noun: a plain action word) may occur inside a real name. */
 export function nameProblem(ix: Index, name: string, free: readonly string[] = []): string | undefined {

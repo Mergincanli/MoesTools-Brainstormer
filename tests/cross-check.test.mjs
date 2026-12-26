@@ -98,7 +98,8 @@ test('the command line: defaults, options, and what is refused', () => {
   assert.deepEqual(parseArgs(['t3']), { mode: 't3', out: null, n: 10000 })
   assert.deepEqual(parseArgs(['t4', '--seeds', '3', '--shard', '1/4', '--out', 'x.json']), { mode: 't4', out: 'x.json', seeds: 3, shard: 1, of: 4 })
   assert.deepEqual(parseArgs(['t6', '--n', '50']), { mode: 't6', out: null, n: 50, shard: 0, of: 1 })
-  const refused = [[], ['t5'], ['constructor'], ['t3', '--n', '0'], ['t3', '--n', 'abc'], ['t3', '--n', '-5'], ['t3', '--n', '1.5'], ['t3', '--n'], ['t3', '--n', '--out'], ['t3', '--seeds', '2'], ['t3', '10'], ['t4', '--shard', '4/4'], ['t4', '--shard', '2'], ['t4', '--shard', '0/0'], ['t4', '--n', '9']]
+  assert.deepEqual(parseArgs(['remix', '--n', '50', '--shard', '1/2']), { mode: 'remix', out: null, n: 50, shard: 1, of: 2 })
+  const refused = [[], ['t5'], ['remix', '--seeds', '2'], ['constructor'], ['t3', '--n', '0'], ['t3', '--n', 'abc'], ['t3', '--n', '-5'], ['t3', '--n', '1.5'], ['t3', '--n'], ['t3', '--n', '--out'], ['t3', '--seeds', '2'], ['t3', '10'], ['t4', '--shard', '4/4'], ['t4', '--shard', '2'], ['t4', '--shard', '0/0'], ['t4', '--n', '9']]
   for (const argv of refused) assert.ok(parseArgs(argv).error, `accepted: ${argv.join(' ')}`)
   const r = spawnSync(process.execPath, [SCRIPT, 't3', '--n', 'abc'], { encoding: 'utf8' })
   assert.equal(r.status, 2, r.stdout + r.stderr)

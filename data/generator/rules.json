@@ -53,6 +53,14 @@
         }
       ]
     },
+    "remix": {
+      "sources": {
+        "min": 2,
+        "max": 3
+      },
+      "favoured_times": 5,
+      "attempts_per_deal": 20
+    },
     "adaptive": {
       "slot": "primary",
       "slot_when_family_required": "secondary",
@@ -155,6 +163,34 @@
         "keep": "countered_by",
         "drop": "counters"
       },
+      "parts": {
+        "fill": 4,
+        "weights": {
+          "speed-bands": 3,
+          "range-bands": 3,
+          "armour-classes": 3,
+          "sizes": 3,
+          "armour-models": 1,
+          "mobility": 1,
+          "mobility-traits": 1,
+          "sensor-traits": 1,
+          "sight-bands": 1,
+          "crew-models": 1,
+          "weapon-families": 1,
+          "weapon-delivery": 1,
+          "weapon-traits": 1
+        },
+        "beats": {
+          "weapon:flak": ["class:aircraft", "target:high-air"],
+          "weapon:autocannon": ["class:aircraft", "target:high-air"],
+          "weapon-trait:anti-air": ["class:aircraft", "target:high-air"],
+          "weapon:emp": ["class:vehicle", "nature:crewed-machine", "nature:uncrewed-machine"],
+          "weapon-trait:shield-breaker": ["pattern:raise-shield"],
+          "armour-model:damage-reduction": ["weapon:machine-gun", "weapon:small-arms"],
+          "sensor:detector": ["sensor:stealth", "role:infiltrator"],
+          "mobility-trait:crush": ["class:infantry"]
+        }
+      },
       "note": "Reading: M4 sits under strengths and weaknesses, but it cites the field rules' Matchups rule 7, which covers counters and countered by as well, so all four lists are capped."
     },
     "counter_check": {
@@ -214,11 +250,11 @@
         "weight": 10
       },
       "limited": {
-        "weight": 2,
+        "weight": 1,
         "min_spice": 2
       },
       "unique": {
-        "weight": 1,
+        "weight": 2,
         "min_spice": 4,
         "min_tier": "t2"
       }
@@ -819,6 +855,104 @@
   "switches": {
     "leader": ["lose-match-on-death"]
   },
+  "odds": {
+    "usual": 10,
+    "lists": {
+      "roles": {
+        "assault": 25,
+        "anti-armour": 15,
+        "anti-infantry": 30,
+        "anti-air": 8,
+        "marksman": 7,
+        "scout": 8,
+        "support": 5,
+        "infiltrator": 4,
+        "disabler": 5,
+        "raider": 8,
+        "area-denial": 8
+      },
+      "speed-bands": {
+        "very-slow": 15,
+        "medium": 20,
+        "fast": 5,
+        "very-fast": 5
+      },
+      "sizes": {
+        "tiny": 5,
+        "medium": 8,
+        "large": 12,
+        "huge": 40
+      },
+      "armour-classes": {
+        "unarmoured": 20,
+        "light": 8,
+        "super-heavy": 40
+      },
+      "weapon-families": {
+        "small-arms": 20,
+        "cannon": 20,
+        "guided-missiles": 5,
+        "flak": 5,
+        "tesla": 5,
+        "laser": 15,
+        "cryo": 5,
+        "blades": 20,
+        "emp": 5
+      },
+      "patterns": {
+        "block-abilities": 6,
+        "burrow": 30,
+        "command-companion": 40,
+        "confuse-enemies": 7,
+        "disguise": 5,
+        "earn-while-active": 20,
+        "gather-resources": 7,
+        "hijack-vehicle": 30,
+        "infest-vehicle": 15,
+        "join-ally-crew": 30,
+        "launch-drones": 3,
+        "produce-unit-in-field": 30,
+        "rally-allies": 5,
+        "refill-on-ally-buff": 20,
+        "resupply-allies": 5,
+        "sacrifice-for-allies": 7,
+        "steer-orbital-beam": 20
+      }
+    },
+    "beside": [
+      {
+        "when": "size:large",
+        "list": "speed-bands",
+        "terms": {
+          "very-fast": 5
+        }
+      },
+      {
+        "when": "size:huge",
+        "list": "speed-bands",
+        "terms": {
+          "fast": 3,
+          "very-fast": 1
+        }
+      },
+      {
+        "when": "speed:fast",
+        "list": "armour-classes",
+        "terms": {
+          "heavy": 5,
+          "super-heavy": 2
+        }
+      },
+      {
+        "when": "speed:very-fast",
+        "list": "armour-classes",
+        "terms": {
+          "heavy": 2,
+          "super-heavy": 1
+        }
+      }
+    ]
+  },
   "points": {
     "pattern": {
       "power": "risks.balance.level",
@@ -835,6 +969,12 @@
       "max": 3
     },
     "parts": {
+      "tier": {
+        "cost": {
+          "t2": 1,
+          "t3": 4
+        }
+      },
       "armour_class": {
         "power": {
           "heavy": 1,
@@ -847,10 +987,6 @@
       },
       "speed": {
         "power": {
-          "fast": 1,
-          "very-fast": 2
-        },
-        "cost": {
           "fast": 1,
           "very-fast": 2
         }
@@ -872,8 +1008,7 @@
         }
       },
       "secondary_weapon": {
-        "power": 1,
-        "cost": 1
+        "power": 1
       },
       "availability": {
         "power": {
@@ -885,7 +1020,6 @@
         }
       },
       "passenger_seats": {
-        "cost": 1,
         "complexity": 1
       }
     },
@@ -903,25 +1037,28 @@
       "min": 1,
       "max": 10
     },
+    "cost": {
+      "ability_minus": 1
+    },
     "cost_bands": {
       "very-low": {
         "min": 0,
-        "max": 2
+        "max": 0
       },
       "low": {
+        "min": 1,
+        "max": 2
+      },
+      "medium": {
         "min": 3,
         "max": 4
       },
-      "medium": {
-        "min": 5,
-        "max": 7
-      },
       "high": {
-        "min": 8,
-        "max": 10
+        "min": 5,
+        "max": 6
       },
       "very-high": {
-        "min": 11
+        "min": 7
       }
     },
     "tier_bands": {

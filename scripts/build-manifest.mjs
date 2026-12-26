@@ -1,7 +1,7 @@
 // Writes data/manifest.json: the data version every rolled card records (rule G8), a content hash of the data the
 // generator reads: the word lists (data/vocab), the patterns (data/patterns), the generator files (data/generator), the
-// workshop's parts (data/workshop), the pattern registry and the real names it checks against (from data/units and
-// data/games.json), with each part's own hash.
+// workshop's parts (data/workshop), the pattern registry, the real names it checks against (from data/units and
+// data/games.json) and the parts of the units that a remix reads (from data/units), with each part's own hash.
 // How the hash is made: dataVersionOf in scripts/lib/generator-data.mjs. A card rolled before a data change is not
 // rebuilt by its seed afterwards; the data version on the card says which data it was rolled on.
 //
@@ -21,8 +21,8 @@ export function manifestOf(root = REPO_ROOT) {
   const { data_version, parts } = dataVersionOf(root)
   return {
     description:
-      'The data version a rolled card records (generator.data_version, rule G8): a content hash of the data the generator reads: the word lists, the patterns, the generator files, the parts of the workshop, the pattern registry and the real names it checks against. Written by npm run manifest; checked by npm run manifest:check.',
-    algorithm: `sha256 over ${[...HASHED_FOLDERS, REGISTRY].join(', ')} and the real names in ${REAL_NAMES_FROM.join(' and ')}: parsed-and-reserialised JSON, each folder's files in name order (scripts/lib/generator-data.mjs)`,
+      'The data version a rolled card records (generator.data_version, rule G8): a content hash of the data the generator reads: the word lists, the patterns, the generator files, the parts of the workshop, the pattern registry, the real names it checks against and the parts of the researched units that a remix reads. Written by npm run manifest; checked by npm run manifest:check.',
+    algorithm: `sha256 over ${[...HASHED_FOLDERS, REGISTRY].join(', ')}, the real names in ${REAL_NAMES_FROM.join(' and ')} and the unit parts in data/units: parsed-and-reserialised JSON, each folder's files in name order (scripts/lib/generator-data.mjs)`,
     data_version,
     parts,
   }

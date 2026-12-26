@@ -356,6 +356,7 @@ function vocabDocs() {
     '- **Rarity** feeds the spice control: common terms appear at every spice level, rare ones only when spice is turned up. ' +
     "A part that is possible but unusual for a class has its own rarity there ('rare on: Aircraft' in the rules), so cross-overs such as a flamethrower on an aircraft appear only at high spice.",
     "- **Typed links** such as 'at most Small (size)' or 'can hit high air' point at other terms; see [fields](fields.md).",
+    "- **'Good at' and 'Bad at'** are the lines a part can add to the strengths and weaknesses of a rolled card ([rule M5](generator-rules.md)).",
     "- **'Seen in'** examples illustrate a term and are not cited here; the research run cites them on the units.\n",
     f`${vocabs.length} lists, ${vocabs.reduce((n, v) => n + v.terms.length, 0)} terms.\n`,
     '## Contents\n']
@@ -394,6 +395,7 @@ function vocabDocs() {
         if (given(t, 'source_rule')) meaning += f` *Coding rule:* ${t.source_rule}`
         if (given(t, 'replaces')) meaning += f` *Replaces:* ${join(', ', t.replaces.map(r => f`\`${r}\``))}.`
         if (given(t, 'examples')) meaning += ' *Seen in:* ' + join('; ', t.examples) + '.'
+        for (const [k, h] of [['strengths', 'Good at'], ['weaknesses', 'Bad at']]) meaning += join('', or(get(or(get(t, 'brings'), {}), k), []).map(r => f` *${h}:* ${r.why}`))
         if (given(t, 'source_only')) meaning += ' *(research only)*'
         const row = [f`\`${t.id}\``, esc(t.label), esc(meaning)]
         if (hasRules) row.push(esc(rulesText(t)))

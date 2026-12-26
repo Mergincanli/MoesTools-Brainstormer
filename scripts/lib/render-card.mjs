@@ -34,6 +34,8 @@ export function labeller(data) {
 }
 
 const list = xs => (xs.length ? xs.join(', ') : 'none')
+/** What a source of a remix gives (rule sheet, section 20). */
+const GIVEN = { body: 'the body', weapon: 'the main weapon', ability: 'an ability' }
 
 function weaponLine(L, w, seatWord = true) {
   if (!w) return 'none'
@@ -142,6 +144,9 @@ export function renderCard(card, data, { level = 2 } = {}) {
   const cost = build ? bands[Math.min(bands.length - 1, bands.indexOf(b.cost_band) + build.cost_steps)] : b.cost_band
   out.push(`Cost ${L.label('cost-bands', cost)}, power ${build ? build.power : b.power} of 10, complexity ${b.complexity} of 10, ${b.keys} key${b.keys === 1 ? '' : 's'}${flags}.${build ? ` Without its parts: cost ${L.label('cost-bands', b.cost_band)}, power ${b.power}.` : ''}`, '')
   out.push(`${h}# Counterplay`, '', ...card.matchups.counterplay.map(x => `- ${x}`), '')
-  out.push(`${h}# Inspiration`, '', `- Patterns: ${list(card.inspiration.patterns.map(x => `\`${x}\``))}`, `- Source units: ${list(card.inspiration.source_units.map(x => `\`${x}\``))}`, '')
+  out.push(`${h}# Inspiration`, '', `- Patterns: ${list(card.inspiration.patterns.map(x => `\`${x}\``))}`, `- Source units: ${list(card.inspiration.source_units.map(x => `\`${x}\``))}`)
+  const mixed = card.inspiration.remix_parts
+  if (mixed) out.push(`- Remix of: ${mixed.map(x => `\`${x.from}\` (${list(x.gives.map(g => GIVEN[g]))}${x.chosen ? '; you chose this' : ''})`).join(', ')}`)
+  out.push('')
   return out.join('\n')
 }

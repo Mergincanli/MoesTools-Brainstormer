@@ -12,8 +12,9 @@ import { anyOf, matchLink, parseLink } from './links.ts'
 import { holdProblem, type Hold } from './lock-needs.ts'
 import { drawKeeping, keptTrace, leastRareOf, lockProblem } from './locks.ts'
 import { offerTerms, poolOf, termProblem, type Candidate, type Mode, type Pool } from './offer.ts'
-import { termOdds } from './odds.ts'
+import { leanTimes, termOdds } from './odds.ts'
 import { reachOf, roleProblem } from './reach.ts'
+import { dealHolds, REMIX_RULE } from './remix.ts'
 import type { Draft, Need } from './types.ts'
 
 export type StepResult = { ok: true } | { ok: false; reason: string; final: boolean }
@@ -69,6 +70,17 @@ function classHolds(ix: Index, d: Draft, cls: string, tiers = tiersLeft(ix, d, f
   return last ?? 'no tier or flavour is left'
 }
 
+/** RM3: can some open tier hold what the sources of a remix give with this class, and with the locks when they count? */
+function dealHoldsAt(ix: Index, d: Draft, cls: string, locks: boolean, tiers = tiersLeft(ix, d, locks)): string | undefined {
+  if (!d.deal) return undefined
+  let last: string | undefined
+  for (const t of tiers) {
+    last = dealHolds(ix, d, cls, t, locks)
+    if (last === undefined) return undefined
+  }
+  return last ?? 'no tier is left'
+}
+
 /** Can some open tier hold what the locks need with this class (lock-needs.ts)? The reason of the tier that came
  *  furthest. */
 function locksHold(ix: Index, d: Draft, cls: string, tiers = tiersLeft(ix, d, true)): (Hold & { tier: string }) | undefined {
@@ -94,26 +106,27 @@ function locksReason(d: Draft, holds: ReadonlyArray<Hold & { cls: string; tier: 
 export function stepClass(ix: Index, d: Draft): StepResult {
   const fixed = d.parts.class
   if (fixed !== undefined) {
-    const how = fixedBy(d, 'class') ?? 'input'
-    const why = termProblem(ix, d.parts, 'classes', fixed) ?? classHolds(ix, d, fixed)
+    const how = fixedBy(d, 'class') ?? (d.deal?.class ? 'needed' : 'input')
+    const why = termProblem(ix, d.parts, 'classes', fixed) ?? classHolds(ix, d, fixed) ?? dealHoldsAt(ix, d, fixed, true)
     const hold = why === undefined ? locksHold(ix, d, fixed) : undefined
     if (hold) return { ok: false, reason: locksReason(d, [{ ...hold, cls: fixed }]), final: true }
-    if (why) return { ok: false, reason: `the ${how === 'locked' ? 'locked' : 'chosen'} class ${fixed} does not fit: ${why}`, final: true }
-    trace(d, { field: 'class', value: fixed, how, candidates: 0, rule: 'I1' })
+    if (why) return { ok: false, reason: `the ${how === 'locked' ? 'locked' : how === 'needed' ? 'remixed' : 'chosen'} class ${fixed} does not fit: ${why}`, final: true }
+    trace(d, { field: 'class', value: fixed, how, ...(how === 'needed' ? { by: d.deal?.class?.by ?? '' } : {}), candidates: 0, rule: how === 'needed' ? REMIX_RULE : 'I1' })
     return ok
   }
   const offer = offerTerms(ix, d.parts, d.spice, 'classes')
   const dropped = [...offer.dropped]
   const fits: Candidate[] = []
   for (const c of offer.candidates) {
-    const why = classHolds(ix, d, c.id)
+    const why = classHolds(ix, d, c.id) ?? dealHoldsAt(ix, d, c.id, false)
     if (why) dropped.push({ id: c.id, why })
     else fits.push(c)
   }
-  // G5: when nothing at the gate can hold the input role, the least rare class that can is used.
+  // G5: when nothing at the gate can hold the input role (or what a remix's sources give, RM3), the least rare class that
+  // can is used.
   let pool = poolOf(ix, fits, 'gate', d.spice)
-  if (!pool.items.length && inputRoles(d).length) pool = poolOf(ix, fits, forcedMode(ix), d.spice)
-  const accept = (id: string): string | undefined => locksHold(ix, d, id)?.why
+  if (!pool.items.length && (inputRoles(d).length || d.deal)) pool = poolOf(ix, fits, forcedMode(ix), d.spice)
+  const accept = (id: string): string | undefined => locksHold(ix, d, id)?.why ?? (d.locks.length ? dealHoldsAt(ix, d, id, true) : undefined)
   const got = drawKeeping(ix, d, diceFor(d.seed, 'class', d.attempt), pool, accept, leastRareOf(ix, d, fits))
   if (!got) {
     const holds = fits.flatMap(c => { const hold = locksHold(ix, d, c.id); return hold ? [{ ...hold, cls: c.id }] : [] })
@@ -131,25 +144,25 @@ export function stepTierFlavour(ix: Index, d: Draft): StepResult {
   if (cls === undefined) throw new Error('step 2 needs the class')
   const odds = ix.data.rules.defaults.input_odds
   // A failure here is final only when nothing before it was rolled (the class was fixed).
-  const final = d.inputs.class !== null || d.locks.includes('class')
+  const final = d.inputs.class !== null || d.locks.includes('class') || d.deal?.class !== undefined
 
   const tierFixed = d.parts.tier
   if (tierFixed !== undefined) {
     const how = fixedBy(d, 'tier') ?? 'input'
-    const why = termProblem(ix, d.parts, 'tiers', tierFixed) ?? classHolds(ix, d, cls, [tierFixed]) ?? locksHold(ix, d, cls, [tierFixed])?.why
+    const why = termProblem(ix, d.parts, 'tiers', tierFixed) ?? classHolds(ix, d, cls, [tierFixed]) ?? dealHoldsAt(ix, d, cls, true, [tierFixed]) ?? locksHold(ix, d, cls, [tierFixed])?.why
     if (why) return { ok: false, reason: `the ${how === 'locked' ? 'locked' : 'chosen'} tier ${tierFixed} does not fit: ${why}`, final }
     trace(d, { field: 'tier', value: tierFixed, how, candidates: 0, rule: 'I1' })
   } else {
     const dropped: Array<{ id: string; why: string }> = []
     const items: Pool['items'] = []
     for (const t of termsOf(ix, 'tiers')) {
-      const w = odds.tier[t.id] ?? 0
+      const w = (odds.tier[t.id] ?? 0) * leanTimes(ix, 'tiers', t.id)
       if (w <= 0) continue
-      const why = termProblem(ix, d.parts, 'tiers', t.id) ?? classHolds(ix, d, cls, [t.id])
+      const why = termProblem(ix, d.parts, 'tiers', t.id) ?? classHolds(ix, d, cls, [t.id]) ?? dealHoldsAt(ix, d, cls, false, [t.id])
       if (why) dropped.push({ id: t.id, why })
       else items.push({ id: t.id, weight: w })
     }
-    const accept = (id: string): string | undefined => locksHold(ix, d, cls, [id])?.why
+    const accept = (id: string): string | undefined => locksHold(ix, d, cls, [id])?.why ?? (d.locks.length ? dealHoldsAt(ix, d, cls, true, [id]) : undefined)
     const got = drawKeeping(ix, d, diceFor(d.seed, 'tier', d.attempt), { items }, accept)
     if (!got) return { ok: false, reason: `no tier fits class ${cls} and the inputs and locks`, final }
     d.parts = { ...d.parts, tier: got.id }
@@ -236,7 +249,7 @@ export function stepPrimaryRole(ix: Index, d: Draft): StepResult {
   const dropped: Array<{ id: string; why: string }> = []
   const fits: Candidate[] = []
   const all: Candidate[] = []
-  const ctx = { class: cls, flavour, spice: d.spice }
+  const ctx = { class: cls, flavour, spice: d.spice, parts: d.parts }
   for (const t of termsOf(ix, 'roles')) {
     const hard = termProblem(ix, d.parts, 'roles', t.id)
     const why = hard ?? roleProblem(ix, gate, t.id)

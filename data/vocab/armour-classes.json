@@ -5,7 +5,7 @@
   "description": "How tough the unit is next to the other units of its own game, as a band. Code it with the steps in the first tie-break below. Combined with one or two armour models on the card.",
   "group": "core",
   "status": "approved",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "terms": [
     {
       "id": "unarmoured",
@@ -14,13 +14,29 @@
       "rank": 1,
       "allowed": {
         "sizes": ["tiny", "small"]
+      },
+      "brings": {
+        "weaknesses": [
+          {
+            "ref": "armour-class:unarmoured",
+            "why": "One mistake out in the open is often your last."
+          }
+        ]
       }
     },
     {
       "id": "light",
       "label": "Light",
       "description": "Machines that light weapons still hurt, and soldiers in real armour: buggies, jeeps, motorbikes and trucks; drones and robots no bigger than a soldier; helicopters, attack helicopters too; planes and small boats; and soldiers whose game data gives them tougher armour than its basic rifle infantry, power-suit troopers included.",
-      "rank": 2
+      "rank": 2,
+      "brings": {
+        "weaknesses": [
+          {
+            "ref": "armour-class:light",
+            "why": "Drawn out shootouts rarely end well for you."
+          }
+        ]
+      }
     },
     {
       "id": "medium",
@@ -38,6 +54,20 @@
       "rank": 4,
       "allowed": {
         "sizes": ["medium", "large", "huge"]
+      },
+      "brings": {
+        "strengths": [
+          {
+            "ref": "armour-class:heavy",
+            "why": "You can hold a spot under fire while your team sets up."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "armour-class:heavy",
+            "why": "Enemies expect you to lead the push, and they prepare for it."
+          }
+        ]
       }
     },
     {
@@ -48,6 +78,20 @@
       "min_tier": "t3",
       "allowed": {
         "sizes": ["large", "huge"]
+      },
+      "brings": {
+        "strengths": [
+          {
+            "ref": "armour-class:super-heavy",
+            "why": "Fire that would end anyone else barely slows your advance."
+          }
+        ],
+        "weaknesses": [
+          {
+            "ref": "armour-class:super-heavy",
+            "why": "Several enemies will gang up, since taking you down wins the fight."
+          }
+        ]
       }
     }
   ],

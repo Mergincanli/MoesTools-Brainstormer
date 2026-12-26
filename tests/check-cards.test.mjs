@@ -98,14 +98,15 @@ describe('the plan\'s hand-made example card, read as a rolled card', () => {
   })
 
   test('the rest it is reported for is hand-made, and the sheet says so where it speaks of the card', () => {
-    // M1: section 8 says the example pairs its fast speed with its light armour, which parts never add on a rolled card.
+    // M1 and M5: section 8 says the example pairs its fast speed with its light armour, in words of its own; on a rolled
+    // card a part speaks in the words of its list and pairs with itself.
     // Not named by the sheet, but true of any hand-made card: G8 (its data version is 'draft 1.0.0'), S11 (its texts
     // are written by hand, not by the templates), N4 and M4 (its counter lists add sensor:stealth and leave out derived
     // links), G12 (its blades carry no damage, and its weapons list fewer targets than family and delivery allow),
     // T-a ('Frost' is a word of a real name in the patterns' examples: the Frost mage), T-b (its pitch has no opening
     // words of the template, so 'Allied' stands with a capital in mid-sentence), and K-a (its signature is fired with
     // primary fire and is not locked, which a rolled card never has: K2).
-    assert.deepEqual(codes(example), ['G12', 'G8', 'HC4', 'HC7', 'K-a', 'M1', 'M3', 'M4', 'N4', 'S11', 'T-a', 'T-b'])
+    assert.deepEqual(codes(example), ['G12', 'G8', 'HC4', 'HC7', 'K-a', 'M1', 'M3', 'M4', 'M5', 'N4', 'S11', 'T-a', 'T-b'])
   })
 
   test("it stays valid under the validator's card rules (P3: the validator's rules stay as they are)", () => {
@@ -438,21 +439,92 @@ describe('counters and matchups (sections 8 and 9)', () => {
   })
   test('M1: the same strength twice is one too many; M4: the abilities stand in their order', () => {
     const b = card('b')
-    b.matchups.strengths.push({ ...b.matchups.strengths[1] })
+    b.matchups.strengths.splice(2, 0, { ...b.matchups.strengths[1] })
     only(b, 'M1')
     const c = card('c')
     const W = c.matchups.weaknesses, S = c.matchups.strengths
-    c.matchups.weaknesses = [W[0], W[2], W[1]]
-    c.matchups.strengths = [S[0], { ...S[1], paired_with: 2 }, { ...S[2], paired_with: 1 }]
+    c.matchups.weaknesses = [W[0], W[2], W[1], W[3]]
+    c.matchups.strengths = [S[0], { ...S[1], paired_with: 2 }, { ...S[2], paired_with: 1 }, S[3]]
     only(c, 'M4')
   })
-  test('M1: strengths come from the abilities, all of them when there is room', () => {
+  test('M1: strengths come from the abilities, all of them when there is room, and from the parts in the words of their list', () => {
     const b = card('b')
-    b.matchups.strengths.pop() // the scan's strength
+    b.matchups.strengths.splice(1, 1) // the scan's strength
     only(b, 'M1')
     const a = card('a')
     a.matchups.strengths.push({ ref: 'speed:medium', why: 'It keeps up.', paired_with: 0 })
-    has(a, 'M1') // a part adds no strength on a rolled card
+    has(a, 'M1') // no word list says this
+    const c = card('a')
+    c.matchups.strengths[1].why = 'Its thick front stops most shots.' // a part, in other words
+    has(c, 'M1')
+  })
+  test('M5: the parts stand behind the abilities, each strength paired with its own weakness, up to 4 entries', () => {
+    const part = c => ({ S: c.matchups.strengths, W: c.matchups.weaknesses })
+    const line = (list, id, k) => ({ ...data.terms[list][id].brings[k][0] })
+    // fixture a: its front armour and its cannon, one ability
+    const a = card('a')
+    part(a).S[1].paired_with = 2
+    part(a).S[2].paired_with = 1
+    only(a, 'M5')
+    const short = card('a')
+    part(short).S.pop()
+    part(short).W.pop() // the cannon could still speak
+    only(short, 'M5')
+    const alone = card('a')
+    part(alone).S.pop() // the cannon's weakness without its strength
+    only(alone, 'M5')
+    const first = card('a')
+    first.matchups.weaknesses = [part(first).W[1], part(first).W[0], part(first).W[2]]
+    first.matchups.strengths = [part(first).S[1], { ...part(first).S[0], paired_with: 1 }, part(first).S[2]]
+    part(first).S[0].paired_with = 0
+    only(first, 'M5')
+    // fixture b holds 4 weaknesses; its long sight would be the fifth
+    const five = card('b')
+    part(five).S.push({ ...line('sight-bands', 'long', 'strengths'), paired_with: 4 })
+    part(five).W.push(line('sight-bands', 'long', 'weaknesses'))
+    only(five, 'M5')
+    // which parts speak is the dice's choice: its radar instead of its wheels is as good
+    const other = card('b')
+    other.matchups.strengths[2] = { ...line('sensor-traits', 'radar', 'strengths'), paired_with: 3 }
+    other.matchups.weaknesses[3] = line('sensor-traits', 'radar', 'weaknesses')
+    assert.deepEqual(checkCard(other, data), [], fmt(checkCard(other, data)))
+  })
+  test('M6: a part that must stay silent, or that the card does not have, says nothing', () => {
+    const swap = (k, list, id, change) => {
+      const c = card(k), b = data.terms[list][id].brings
+      change?.(c)
+      c.matchups.strengths[2] = { ...b.strengths[0], paired_with: 3 }
+      c.matchups.weaknesses[3] = { ...b.weaknesses[0] }
+      return c
+    }
+    // fixture b is fast, and countered by "fast or more"
+    only(swap('b', 'speed-bands', 'fast'), 'M6')
+    // it has no jet
+    only(swap('b', 'mobility', 'jet'), 'M6')
+    // an anti-air gun that aircraft counter (rules matchup_lists.parts.beats)
+    const air = c => { c.parts.armament.primary.traits.push('anti-air'); c.matchups.countered_by[4] = { ref: 'class:aircraft', why: 'It flies.' } }
+    has(swap('b', 'weapon-traits', 'anti-air', air), 'M6')
+    // a weapon that only heals says the line of the repair tool and nothing else
+    const heals = c => { c.parts.armament.secondary.damage = 'repair' }
+    has(swap('b', 'weapon-families', 'guided-missiles', heals), 'M6')
+    // fixture d: the weapons of its adaptive gun are there only some of the time
+    const d = card('d'), b = data.terms['weapon-families'][d.parts.armament.conditional[0].weapon.family].brings
+    d.matchups.strengths[2] = { ...b.strengths[0], paired_with: 2 }
+    d.matchups.weaknesses[2] = { ...b.weaknesses[0] }
+    only(d, 'M6')
+  })
+  test('N4: a weapon counters a kind of target only when it can hit it', () => {
+    // fixture a with flak in the place of its cannon, and an ability that counters nothing
+    const bare = withPattern('fire-power-shot', { counters: [] })
+    const a = card('a'), gun = a.parts.armament.primary
+    Object.assign(gun, { family: 'flak', damage: 'explosive', can_target: ['infantry', 'low-air', 'high-air'] })
+    const counters = links => links.map(ref => ({ ref, why: data.texts.derived_reasons[ref.split(':')[0]] }))
+    const told = links => { a.matchups.counters = counters(links); return checkCard(a, bare).filter(p => p.code === 'N4').map(p => p.message) }
+    const soft = ['armour-class:unarmoured', 'armour-class:light']
+    assert.deepEqual(told(soft), [])
+    assert.match(told([...soft, 'target:structure']).join(), /target:structure comes from no ability on the card and from none of its parts/)
+    gun.can_target.push('structure')
+    assert.deepEqual(told([...soft, 'target:structure']), [])
   })
   test('M3: a strength pairs with a weakness of the same ability', () => {
     const b = card('b')
@@ -526,6 +598,7 @@ describe('crew, death, availability and the other rows of section 7', () => {
   test('S7: availability gates', () => {
     const a = card('a')
     a.parts.availability = 'limited' // only from spice 2
+    a.balance.cost_band = 'low' // it costs a point too
     only(a, 'S7')
   })
   test('S7: unarmed only for the listed roles and signature categories', () => {
@@ -549,6 +622,10 @@ describe('spice and flavour (section 3, G5, T6)', () => {
   test('G5: a part above the spice gate that nothing needs', () => {
     const a = card('a')
     a.parts.armour.models = ['zonal'] // uncommon at spice 1
+    a.matchups.strengths[1] = { ...a.matchups.strengths[2], paired_with: 1 }
+    a.matchups.strengths.pop()
+    a.matchups.weaknesses[1] = a.matchups.weaknesses[2] // the cannon's lines, then those of the new armour
+    a.matchups.weaknesses[2] = { ...data.terms['armour-models'].zonal.brings.weaknesses[0] }
     only(a, 'G5')
   })
   test("G5: a rolled pattern whose implied part is above the gate; a lock makes it a part you chose", () => {
@@ -676,9 +753,9 @@ describe('mobility and weapons (G10 to G13)', () => {
 })
 
 describe('balance (section 10)', () => {
-  test('computeBalance gives the sheet\'s numbers for the example card: power 4, complexity 2, cost 4 (low), 1 key', () => {
+  test('computeBalance gives the sheet\'s numbers for the example card: power 4, complexity 2, cost 1 (low), 1 key', () => {
     const example = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'examples', 'concept-card.example.json'), 'utf8'))
-    assert.deepEqual(computeBalance(example, data), { power: 4, complexity: 2, cost: 4, cost_band: 'low', keys: 1 })
+    assert.deepEqual(computeBalance(example, data), { power: 4, complexity: 2, cost: 1, cost_band: 'low', keys: 1 })
   })
   test('B1, B2, B3: power, complexity and cost band', () => {
     const a = card('a')
