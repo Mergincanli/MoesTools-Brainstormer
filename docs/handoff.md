@@ -271,7 +271,7 @@ The procedure is [docs/research-runbook.md](research-runbook.md): its sections 1
   | `src/app/bench.ts` | the workbench of the Forge: rolling, keeping, swapping and picking parts, the remix |
   | `src/app/board.ts` | the board, in the shape of `schemas/board.schema.json`: columns, notes, tags, stars, copies, edits by hand, saving, export and import, and the migrations for older boards |
   | `src/app/library.ts` | search and filters |
-  | `src/app/card-view.ts` | a unit in words for the screen, and as Markdown |
+  | `src/app/card-view.ts` | a unit in words for the screen, and as Markdown; and `canShow`, which tries a card from a saved or imported board before it gets on the screen |
   | `src/app/drawing/` | the drawings from above and the test range |
   | `src/app/store.ts` | what the browser keeps: the board, the choices, the look. It copes with a broken or a closed store |
   | `src/app/ui/` | the screens: `app.tsx` (which screen, saving, keys), `forge.tsx`, `picker.tsx`, `library.tsx`, `board.tsx`, `dialogs.tsx` (compare, edit by hand, export and import) |

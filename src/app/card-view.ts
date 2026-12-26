@@ -1,12 +1,14 @@
 // A unit in words: what the screens show of it, and the same as Markdown for the design document. The words come from
 // the card and the workshop. No real unit's name is in any of it: those are in realUnitsOf, for the layer that shows them.
 import { summaryFor } from '../core/fit.ts'
+import { hintsOf } from '../core/hints.ts'
 import { realNameInLine } from '../core/names.ts'
 import { partsOf, renderCard, type CardAbility, type CardWeapon } from '../core/render-card.ts'
 import { placeName, placesOf, type BuiltPart, type Cost } from '../core/workshop.ts'
 import type { Lock, Own, Unit } from './bench.ts'
-import { COLUMNS, inColumn, unitFrom, type Board, type Column } from './board.ts'
-import { nameOf, priceOf, type AppData } from './data.ts'
+import { COLUMNS, inColumn, unitFrom, type Board, type BoardCard, type Column } from './board.ts'
+import { choicesOf, nameOf, priceOf, type AppData } from './data.ts'
+import { unitOf } from './drawing/draw.ts'
 
 export const COLUMN_NAMES: Record<Column, string> = { ideas: 'Ideas', promising: 'Promising', shortlist: 'Shortlist', rejected: 'Rejected' }
 
@@ -75,7 +77,7 @@ export const kindText = (app: AppData, { card, build }: Unit): string => { const
 /** The parts on board in one line, or nothing. */
 export function aboardText({ build }: Unit): string {
   const names = build.parts.filter(p => p.at !== 'action').map((p, i) => (i ? lower(p.name) : p.name))
-  return names.length ? `On board: ${names.join(', ')}.` : ''
+  return names.length ? `Extra parts: ${names.join(', ')}.` : ''
 }
 const GAVE = { body: 'the body', weapon: 'the main gun', ability: 'an ability' } as const
 /** What a remix is mixed from. It names real units, so it is for the screen and never for a copy or an export. */
@@ -99,7 +101,7 @@ export function numbersOf(app: AppData, u: Unit): { value: string; of: string }[
 export function totalText(app: AppData, { card, build }: Unit): { cost: string; price: string } {
   const own = priceOf(app, card.balance.cost_band, 0), now = priceOf(app, card.balance.cost_band, build.cost_steps)
   const price = now !== own ? `That makes its price ${now.toLowerCase()} instead of ${own.toLowerCase()}.`
-    : build.cost_steps ? 'Its price already was the highest there is.' : `Its price stays ${own.toLowerCase()}: that changes from +${app.shop.rules.price_steps[0]}% on.`
+    : build.cost_steps ? 'Its price already was the highest there is.' : `Its price stays ${own.toLowerCase()}. It goes up from +${app.shop.rules.price_steps[0]}% on.`
   return { cost: `All parts together: ${lower(costText(build.cost))}.`, price }
 }
 
@@ -143,7 +145,9 @@ export function unitText(app: AppData, unit: Unit, level = 1): string {
   })
   const section = (title: string, lines: string[]): string[] => (lines.length ? [`${h}# ${title}`, '', ...lines, ''] : [])
   // renderCard ends with what the card was inspired by, which names real units by their ids.
-  const own = renderCard(card, app.gen, { level: level + 1 }).replace(/\n#+ Inspiration[\s\S]*$/, '\n').replace(/^#+ .*\n+/, '').trimEnd()
+  // It counts the price and the power without the parts, so those of the whole unit come first.
+  const own = renderCard(card, app.gen, { level: level + 1 }).replace(/\n#+ Inspiration[\s\S]*$/, '\n').replace(/^#+ .*\n+/, '')
+    .replace(/^Cost (.+?), power (\d+) of 10(.*)$/m, (_, cost: string, power: string, rest: string) => `Cost ${unitPrice(app, unit)}, power ${b.power} of 10${rest} Without its parts: cost ${cost}, power ${power}.`).trimEnd()
   return [
     `${h} ${card.text.name}`, '', b.pitch, '',
     ...section('What is on it', [...parts, '', `${totalText(app, unit).cost}`]),
@@ -191,4 +195,18 @@ export function compareRows(app: AppData, units: readonly Unit[]): CompareRow[] 
     row('Good at', u => whys(u.card.matchups.strengths)),
     row('Bad at', u => whys(u.card.matchups.weaknesses)),
   ]
+}
+
+/** Can this card be shown everywhere? A board can come from a file that somebody changed by hand. */
+export function canShow(app: AppData, c: BoardCard): boolean {
+  try {
+    const unit = unitFrom(c.card), { class: cls, flavour, tier, mobility, armour } = partsOf(c.card)
+    if (![['classes', cls], ['faction-flavours', flavour], ['tiers', tier], ['speed-bands', mobility.speed], ['armour-classes', armour.class]].every(([list = '', id]) => choicesOf(app, list).some(o => o.id === id))) return false
+    unitText(app, unit)
+    compareRows(app, [unit])
+    void [numbersOf(app, unit), bodyRows(app, unit), realUnitsOf(app, unit), mixText(app, unit), emptyPlaces(app, unit), kindText(app, unit), hintsOf(app.gen, c.card)]
+    void [c.card.text.how_it_plays.controls.map(x => x.input), c.card.text.team_play_hook.text.length, unit.build.choice.length, unit.build.noun.length, unit.build.pitch.length]
+    unitOf(c.card, unit.build, app.shop.words)
+    return typeof unit.build.power === 'number' && typeof c.card.seed === 'string'
+  } catch { return false }
 }

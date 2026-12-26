@@ -77,10 +77,10 @@ export function Picker({ app, unit, at, selfFires, onPick, onClose }: { app: App
   }, [list, words, kind, sort])
   const mixed = new Set(list.map(o => o.kind)).size > 1
   const title = own ? TITLE[own] : at === 'action' ? 'How the main gun fires' : at === 'twist' ? 'A rule-breaker' : placeName(app.shop, unit.card, at)
-  const lead = own ? (busy ? 'Looking for what fits the rest of this unit.' : `${list.length} found. The unit's role, class and side rule out the others.`)
+  const lead = own ? (busy ? 'Looking for what fits the rest of this unit.' : list.every(o => o.now) ? 'Nothing else fits the role, the class and the side of this unit.' : `${list.length} found. The unit's role, class and side rule out the others.`)
     : at === 'action' ? 'A way to fire is free. It only changes how the gun feels.' : at === 'twist' ? 'It breaks one rule of the game, and you pay for it.' : `${list.length} parts fit here.`
   return (
-    <Modal title={title} name="picker" onClose={onClose}>
+    <Modal title={title} name="picker" onClose={onClose} back={[`.part[data-at="${at === 'primary' ? 'action' : at}"] button`, '.empty button']}>
       <div class="phead">
         <h3>{title}</h3><Close onClick={onClose} label="Close the list" /><p role="status">{lead}</p>
         <label>Find<input type="search" autocomplete="off" value={words} onInput={e => { setWords(e.currentTarget.value); box.current?.scrollTo(0, 0) }} /></label>

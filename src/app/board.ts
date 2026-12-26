@@ -68,6 +68,10 @@ export function pin(b: Board, unit: Unit, now: Now): Board {
 export function remove(b: Board, id: string, at: string): Board {
   return numbered({ ...b, cards: b.cards.filter(c => c.card.id !== id) }, at)
 }
+/** Puts a card back that was taken off, on its old place. What happened on the board in the meantime stays. */
+export function putBack(b: Board, was: BoardCard, at: string): Board {
+  return cardOf(b, was.card.id) ? b : numbered({ ...b, cards: [...b.cards, { ...was, position: was.position - .5 }] }, at)
+}
 /** Moves a card to a column: before another card, or to the end. */
 export function move(b: Board, id: string, column: Column, before: string | undefined, at: string): Board {
   const me = cardOf(b, id)
@@ -160,8 +164,9 @@ function tidy(c: BoardCard, at: string): BoardCard {
 }
 
 export type Read = { ok: true; board: Board; lost: number } | { ok: false; problem: 'not-json' | 'not-a-board' | 'newer' }
-/** Reads a saved or exported board, of this version or an older one. lost: how many cards could not be read. */
-export function readBoard(json: string, at: string): Read {
+/** Reads a saved or exported board, of this version or an older one. lost: how many cards could not be read, or could
+ *  not be shown: `shows` tries that, so that one broken card never stops the app. */
+export function readBoard(json: string, at: string, shows: (c: BoardCard) => boolean = () => true): Read {
   let raw: unknown
   try { raw = JSON.parse(json) } catch { return { ok: false, problem: 'not-json' } }
   if (!isObject(raw) || !Array.isArray(raw.cards) || typeof raw.schema_version !== 'string') return { ok: false, problem: 'not-a-board' }
@@ -169,7 +174,7 @@ export function readBoard(json: string, at: string): Read {
   const found = raw as unknown as Board
   if (isNewer(found.schema_version)) return { ok: false, problem: 'newer' }
   const seen = new Set<string>()
-  const cards = found.cards.filter(isBoardCard).filter(c => !seen.has(c.card.id) && seen.add(c.card.id)).map(c => tidy(c, at))
+  const cards = found.cards.filter(isBoardCard).filter(c => !seen.has(c.card.id) && seen.add(c.card.id)).map(c => tidy(c, at)).filter(shows)
   return { ok: true, lost: found.cards.length - cards.length, board: numbered({ schema_version: BOARD_VERSION, saved_at: text(found.saved_at) || at, cards }, text(found.saved_at) || at) }
 }
 export const writeBoard = (b: Board, appVersion: string): string => JSON.stringify({ schema_version: b.schema_version, app_version: appVersion, saved_at: b.saved_at, cards: b.cards })

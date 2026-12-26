@@ -13,18 +13,20 @@ import { works } from '../drawing/gear.ts'
 import { makeRange, type Range } from '../drawing/range.ts'
 import type { DrawnUnit } from '../drawing/types.ts'
 import { newSeed, type Look } from '../store.ts'
-import { Canvas, CopyButton } from './bits.tsx'
+import { Canvas, CopyButton, focusOn } from './bits.tsx'
 import { Picker } from './picker.tsx'
 
 /** Changes the bench: with a new one, or with what makes one of the bench as it is. */
 export type SetBench = (next: Bench | ((b: Bench) => Bench)) => void
 
 const WILD = ['', '1, plain', '2, mostly plain', '3, surprises', '4, rare parts', '5, no limits']
-const GIVES: [string, string][] = [['', 'The dice decide'], ['body', 'Its body'], ['weapon', 'Its main gun'], ['ability', 'One ability'], ['body+weapon', 'Body and main gun'], ['body+ability', 'Body and one ability'], ['weapon+ability', 'Main gun and one ability']]
-const NTH = ['First thing', 'Second thing', 'Third thing']
+const GIVES: [string, string][] = [['', 'Anything'], ['body', 'Its body'], ['weapon', 'Its main gun'], ['ability', 'One ability'], ['body+weapon', 'Body and main gun'], ['body+ability', 'Body and one ability'], ['weapon+ability', 'Main gun and one ability']]
+const NTH = ['Unit or ability 1', 'Unit or ability 2', 'Unit or ability 3']
 
 function Choices({ app, bench, setBench, roll }: { app: AppData; bench: Bench; setBench: SetBench; roll: () => void }) {
-  const { picks } = bench, wide = useMemo(() => matchMedia('(min-width: 901px)').matches, [])
+  const { picks } = bench, [wide] = useState(() => matchMedia('(min-width: 901px)').matches), [mixing] = useState(() => wide || picks.mix.some(l => l.text))
+  // On a small screen the choices are a panel over the page, which this opens.
+  const [open, setOpen] = useState(false)
   const pick = (more: Partial<Picks>): void => setBench(b => ({ ...b, picks: { ...b.picks, ...more } }))
   const mix = (i: number, more: Partial<MixLine>): void => setBench(b => ({ ...b, picks: { ...b.picks, mix: b.picks.mix.map((l, n) => (n === i ? { ...l, ...more } : l)) } }))
   const Choice = ({ of, name, list, any, full = false }: { of: 'tier' | 'class' | 'role'; name: string; list: string; any: string; full?: boolean }) => (
@@ -36,9 +38,10 @@ function Choices({ app, bench, setBench, roll }: { app: AppData; bench: Bench; s
   )
   const number = (x: string): number | null => (x === '' ? null : Number(x))
   return (
-    <form class="slip" onSubmit={e => { e.preventDefault(); roll() }}>
+    <form class={`slip${open ? ' open' : ''}`} onSubmit={e => { e.preventDefault(); roll(); if (open) scrollTo(0, 0) }}>
       <div class="rollrow">
         <button class="roll" type="submit" title="Key: R">Roll</button>
+        <button type="button" class="choices" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Close' : 'Choices'}</button>
         <button type="button" disabled={!bench.past.length} title="Key: U" onClick={() => setBench(undo)}>Previous</button>
       </div>
       <fieldset class="sides"><legend>Side</legend><div>
@@ -63,33 +66,33 @@ function Choices({ app, bench, setBench, roll }: { app: AppData; bench: Bench; s
         </label>
         <label>Who fires them
           <select value={picks.self ?? ''} onChange={e => { const n = number(e.currentTarget.value); setBench(b => setSelf(app, b, n)) }}>
-            <option value="">They do</option><option value="3">3 by themselves</option><option value="2">2 by themselves</option><option value="1">1 by itself</option><option value="0">You do</option>
+            <option value="">They fire alone</option><option value="3">3 fire alone</option><option value="2">2 fire alone</option><option value="1">1 fires alone</option><option value="0">You fire them</option>
           </select>
         </label>
         <label>Parts match
-          <select value={picks.fit} onChange={e => pick({ fit: e.currentTarget.value as Fit })}><option value="free">Need not</option><option value="mixed">Some do</option><option value="best">All do</option></select>
+          <select value={picks.fit} onChange={e => pick({ fit: e.currentTarget.value as Fit })}><option value="free">Not needed</option><option value="mixed">Some of them</option><option value="best">All of them</option></select>
         </label>
         <label>Team leader
           <select value={picks.leader ? 'on' : ''} onChange={e => pick({ leader: e.currentTarget.value === 'on' })}><option value="">No</option><option value="on" disabled={ruledOut(app, picks, 'leader', 'on')}>{picks.tier === 't1' ? 'From tier 2' : 'Yes'}</option></select>
         </label>
       </div></details>
-      <details open={wide || picks.mix.some(l => l.text)}><summary>Remix</summary>
+      <details open={mixing}><summary>Remix</summary>
         {picks.mix.map((l, i) => {
           const fixed = thingIn(app, l)?.startsWith('pattern:')
           return (
             <div class="src" key={i}>
-              <label>{NTH[i]}<input type="search" list="things" autocomplete="off" placeholder={i < 2 ? 'A unit or an ability' : 'Not needed'} value={l.text} onInput={e => mix(i, { text: e.currentTarget.value })} /></label>
-              <label>Gives<select value={fixed ? '' : l.gives} disabled={!!fixed} onChange={e => mix(i, { gives: e.currentTarget.value })}>{GIVES.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>
+              <label>{NTH[i]}<input type="search" list="things" autocomplete="off" placeholder={i < 2 ? 'Type a name' : 'Not needed'} value={l.text} onInput={e => mix(i, { text: e.currentTarget.value })} /></label>
+              <label>Take from it<select aria-label={`Take from ${l.text || NTH[i]}`} value={fixed ? '' : l.gives} disabled={!!fixed} onChange={e => mix(i, { gives: e.currentTarget.value })}>{GIVES.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>
             </div>
           )
         })}
         <div class="mixdo">
-          <button type="button" onClick={() => setBench(b => rollUnit(app, surpriseMix(app, b), newSeed()))}>Surprise mix</button>
-          <button type="button" onClick={() => setBench(emptyMix)}>Empty</button>
+          <button type="button" onClick={() => setBench(b => rollUnit(app, surpriseMix(app, b), newSeed()))}>Random remix</button>
+          <button type="button" onClick={() => setBench(emptyMix)}>Clear</button>
         </div>
         <datalist id="things">{app.things.map(t => <option key={t.ref} value={t.name} />)}</datalist>
       </details>
-      <p class="hotkeys"><kbd>R</kbd> rolls, <kbd>U</kbd> goes back, <kbd>P</kbd> pins, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> switch screens.</p>
+      <p class="hotkeys"><kbd>R</kbd> rolls, <kbd>U</kbd> goes back, <kbd>P</kbd> pins it to the board, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> switch screens.</p>
     </form>
   )
 }
@@ -123,7 +126,7 @@ function Stage({ app, unit, drawn, look, active, rangeRef }: { app: AppData; uni
   return (
     <div class="stage">
       <canvas ref={canvas} tabIndex={0} aria-label="Test range: the unit seen from above. Click to drive it. W, A, S and D drive, the mouse aims, the left button fires, the right button fires the second gun, Q uses the signature, Escape stops." />
-      <div class="drive">
+      <div class={`drive${auto ? '' : ' on'}`}>
         <p>{auto ? 'It drives itself.' : touch ? 'Press to aim and fire. Press far away to drive there.' : `WASD drives, mouse aims, left fires${secondary ? ', right: second gun' : ''}. Esc stops.`}</p>
         <button type="button" onClick={() => rangeRef.current?.sig()}>Q: {card.text.signature.name}</button>
         <button type="button" class="main" onClick={() => rangeRef.current?.mode(!rangeRef.current.auto)}>{auto ? 'Drive it' : 'Let it drive itself'}</button>
@@ -176,15 +179,15 @@ function Parts({ app, bench, unit, drawn, setBench, openPicker }: { app: AppData
             <button type="button" aria-pressed={hand} onClick={() => setBench(b => setHand(app, b, t.at, true))}>You fire it</button>
           </div>
         ) : null}
-        <div class="do">{pick(t.at)}{swap(t.at)}{keep}<button type="button" class="off" aria-label={`Take off: ${t.name}`} onClick={() => setBench(b => refit(app, b, t.at, null))}>✕</button></div>
+        <div class="do">{pick(t.at)}{swap(t.at)}{keep}<button type="button" class="off" aria-label={`Take off: ${t.name}`} onClick={e => { const el = e.currentTarget.closest('.part'); focusOn(el?.nextElementSibling?.querySelector('.off'), el?.previousElementSibling?.querySelector('.off'), '.empty button'); setBench(b => refit(app, b, t.at, null)) }}>✕</button></div>
       </>
     )
   }
   return (
     <>
       <div class="lead">Pick a part from the list, swap it for a surprise, or take it off. Keep the ones you like, then roll: they stay and the rest is new.{' '}
-        {bench.locked.length || bench.kept.length ? <button type="button" class="lock" onClick={() => setBench(letGo)}>Let go of all</button> : null}{' '}
-        <button type="button" class="lock" disabled={!loose} onClick={() => setBench(b => strip(app, b))}>Strip it bare</button>
+        {bench.locked.length || bench.kept.length ? <button type="button" class="lock" onClick={() => setBench(letGo)}>Stop keeping them</button> : null}{' '}
+        <button type="button" class="lock" disabled={!loose} onClick={() => setBench(b => strip(app, b))}>Take all parts off</button>
       </div>
       <p class="total"><b>{total.cost}</b> {total.price}</p>
       <div class="bench">{tiles.map(t => <PartTile key={t.at} tile={t} drawn={drawn} kept={isKept(t)}>{buttons(t)}</PartTile>)}</div>
@@ -229,7 +232,8 @@ function Matchups({ app, unit: { card, build } }: { app: AppData; unit: Unit }) 
 }
 
 function Plays({ app, unit }: { app: AppData; unit: Unit }) {
-  const t = unit.card.text, h = t.how_it_plays, seats = new Set(h.controls.map(c => c.seat)).size > 1, [open, setOpen] = useState(false)
+  const t = unit.card.text, h = t.how_it_plays, seats = new Set(h.controls.map(c => c.seat)).size > 1, [open, setOpen] = useState(false), layer = useRef<HTMLDivElement>(null)
+  useEffect(() => { if (open) layer.current?.scrollIntoView({ block: 'nearest' }) }, [open])
   const real = useMemo(() => realUnitsOf(app, unit), [unit])
   const texts: [string, string][] = [['You play it', h.as_user], ['You face it', h.as_target], ['Your teammates', h.teammates], ['What everyone sees', h.tells], [`Team play: ${app.words.label('team-play-hooks', t.team_play_hook.hook).toLowerCase()}`, t.team_play_hook.text]]
   return (
@@ -238,7 +242,7 @@ function Plays({ app, unit }: { app: AppData; unit: Unit }) {
       <div class="plays">{texts.map(([title, text]) => <p key={title}><b>{title}</b>{text}</p>)}</div>
       <div class={`real${open ? ' open' : ''}`} onMouseLeave={() => setOpen(false)}>
         <button type="button" aria-describedby="real-units" onClick={() => setOpen(!open)}>Real units behind this one</button>
-        <div class="layer" id="real-units" role="tooltip">
+        <div class="layer" id="real-units" role="tooltip" ref={layer}>
           {real.length ? real.map(r => <div key={r.title}><h4>{r.title}</h4><ul>{r.units.map(u => <li key={u}>{u}</li>)}</ul></div>) : <h4>No real unit is recorded for this one.</h4>}
         </div>
       </div>
@@ -276,6 +280,8 @@ export interface ForgeProps {
 export function Forge({ app, bench, setBench, look, active, roll, pinned, onPin, onEdit }: ForgeProps) {
   const [tab, setTab] = useState<Tab>('parts'), [picking, setPicking] = useState<string | null>(null)
   const range = useRef<Range | null>(null), unit = bench.now
+  // Another screen, by the back button: the list must not stay open where nobody can see it.
+  useEffect(() => { if (!active) setPicking(null) }, [active])
   const drawn = useMemo(() => (unit ? unitOf(unit.card, unit.build, app.shop.words) : null), [unit])
   /** The part under the pointer, or with the focus, lights up on the range. */
   const light = (e: Event): void => { const el = (e.target as Element).closest<HTMLElement>('[data-at], [data-from]'); if (range.current) range.current.only = el?.dataset.at ?? el?.dataset.from ?? null }
@@ -315,7 +321,7 @@ export function Forge({ app, bench, setBench, look, active, roll, pinned, onPin,
               : tab === 'play' ? <Plays app={app} unit={unit} />
               : <Body app={app} bench={bench} unit={unit} setBench={setBench} />}
           </div>
-          {picking ? <Picker key={picking} app={app} unit={unit} at={picking} selfFires={bench.picks.self !== 0} onClose={() => setPicking(null)}
+          {picking && active ? <Picker key={picking} app={app} unit={unit} at={picking} selfFires={bench.picks.self !== 0} onClose={() => setPicking(null)}
             onPick={p => { setPicking(null); setBench(b => ('card' in p ? takeCard(app, b, p.at, p.card) : refit(app, b, picking, p.part))) }} /> : null}
         </div>
       ) : null}

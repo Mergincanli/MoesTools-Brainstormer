@@ -5,13 +5,13 @@ import { generatorFile } from '../scripts/lib/app-data.mjs'
 import { firstPicks, newBench, rollUnit } from '../src/app/bench.ts'
 import { emptyBoard, pin } from '../src/app/board.ts'
 import { appData } from '../src/app/data.ts'
-import { BOARD_KEY, loadBoard, loadPicks, loadSettings, newSeed, saveBoard, savePicks, saveSettings } from '../src/app/store.ts'
+import { BOARD_KEY, loadBoard, loadPicks, loadSettings, newSeed, saveBoard, savePicks, saveSettings, brokenBoard, startClean } from '../src/app/store.ts'
 
 const app = appData(generatorFile()), first = firstPicks(app), at = '2026-12-26T12:00:00.000Z'
 const board = pin(emptyBoard(at), rollUnit(app, newBench(app), 'store-1').now, { at, id: 'one' })
 /** @type {Map<string, string>} */
 let kept
-beforeEach(() => { kept = new Map(); globalThis.localStorage = { getItem: k => kept.get(k) ?? null, setItem: (k, v) => { kept.set(k, v) } } })
+beforeEach(() => { kept = new Map(); globalThis.localStorage = { getItem: k => kept.get(k) ?? null, setItem: (k, v) => { kept.set(k, v) }, removeItem: k => { kept.delete(k) } } })
 
 describe('what the browser keeps', () => {
   it('gives back the board, the choices and the look', () => {
@@ -28,11 +28,24 @@ describe('what the browser keeps', () => {
   it('puts a board that it cannot read aside, and says so', () => {
     kept.set(BOARD_KEY, '{"half')
     assert.match(loadBoard().said, /could not be read/)
-    assert.ok([...kept.entries()].some(([k, v]) => k !== BOARD_KEY && v === '{"half'))
+    assert.equal(brokenBoard(), '{"half')
     kept.set(BOARD_KEY, JSON.stringify({ ...board, cards: [...board.cards, { nothing: true }] }))
     const r = loadBoard()
     assert.equal(r.board.cards.length, 1)
     assert.match(r.said, /^1 card /)
+  })
+  it('leaves the board of a newer version alone', () => {
+    const text = JSON.stringify({ ...board, schema_version: '1.1.0' })
+    kept.set(BOARD_KEY, text)
+    const r = loadBoard()
+    assert.deepEqual([r.newer, r.board.cards.length, kept.get(BOARD_KEY), brokenBoard()], [true, 0, text, null])
+    assert.match(r.said, /newer version/)
+  })
+  it('can start again without losing the board', () => {
+    saveBoard(board)
+    const text = kept.get(BOARD_KEY)
+    startClean()
+    assert.deepEqual([loadBoard().board.cards.length, brokenBoard()], [0, text])
   })
   it('leaves out choices that have the wrong shape', () => {
     kept.set('unit-forge.picks', JSON.stringify({ ...first, spice: 'hot', mix: [{ text: 1 }], class: 'aircraft', other: 1 }))

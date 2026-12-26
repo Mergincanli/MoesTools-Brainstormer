@@ -192,7 +192,8 @@ export function ruledOut(app: AppData, picks: Picks, of: 'class' | 'role' | 'tie
 export const loadUnit = (b: Bench, unit: Unit): Bench => ({ ...put(b, unit), kept: [], locked: [] })
 export function undo(b: Bench): Bench {
   const last = b.past.at(-1)
-  return last ? { ...b, said: '', now: last, past: b.past.slice(0, -1), kept: [] } : b
+  // A main gun that is kept keeps its way of firing.
+  return last ? { ...b, said: '', now: last, past: b.past.slice(0, -1), kept: b.locked.includes('primary') ? ['action'] : [] } : b
 }
 
 // ---------------------------------------------------------------- changes by hand

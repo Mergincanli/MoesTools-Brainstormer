@@ -6,8 +6,8 @@ import Ajv2020 from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
 import { generatorFile } from '../scripts/lib/app-data.mjs'
 import { newBench, refit, rollUnit } from '../src/app/bench.ts'
-import { addBoard, BOARD_VERSION, cardOf, change, duplicate, edit, editsOf, emptyBoard, inColumn, MIGRATIONS, move, onBoard, pin, readBoard, remove, tagsOf, unitFrom, writeBoard } from '../src/app/board.ts'
-import { boardText, compareRows, realUnitsOf, unitText } from '../src/app/card-view.ts'
+import { addBoard, BOARD_VERSION, cardOf, change, duplicate, edit, editsOf, emptyBoard, inColumn, MIGRATIONS, move, onBoard, pin, putBack, readBoard, remove, tagsOf, unitFrom, writeBoard } from '../src/app/board.ts'
+import { boardText, canShow, compareRows, realUnitsOf, unitPrice, unitText } from '../src/app/card-view.ts'
 import { appData } from '../src/app/data.ts'
 
 const app = appData(generatorFile())
@@ -159,5 +159,41 @@ describe('units side by side', () => {
     }
     assert.deepEqual(rows.find(r => r.name === 'Power').of10, three.map(u => u.build.power))
     assert.ok(compareRows(app, [units[0], units[0]]).every(r => r.same))
+  })
+})
+
+describe('taking a card off', () => {
+  it('can be undone, on the old place, without losing what came after', () => {
+    const b = full(), id = idOf(b, 4), was = cardOf(b, id), later = change(remove(b, id, now().at), idOf(b, 1), { notes: 'later' }, now().at)
+    const back = putBack(later, was, now().at)
+    ok(back)
+    assert.deepEqual(names(back, 'ideas'), names(b, 'ideas'))
+    assert.equal(cardOf(back, idOf(b, 1)).notes, 'later')
+    assert.equal(putBack(back, was, now().at), back)
+  })
+})
+
+describe('a board that somebody changed by hand', () => {
+  const broken = make => { const b = structuredClone(full()); make(b.cards[2].card); return readBoard(JSON.stringify(b), now().at, c => canShow(app, c)) }
+  it('is read without the cards that the app cannot show', () => {
+    assert.equal(broken(() => {}).lost, 0)
+    for (const make of [
+      c => { delete c.parts.tier }, c => { delete c.parts.body }, c => { delete c.build.noun }, c => { delete c.build.links }, c => { delete c.matchups.counterplay },
+      c => { c.parts.flavour = 'martian' }, c => { c.parts.class = 'boat' }, c => { c.text.how_it_plays.controls = 7 }, c => { c.build.parts = [null] },
+    ]) {
+      const r = broken(make)
+      assert.deepEqual([r.ok, r.lost, r.board.cards.length], [true, 1, 7], String(make))
+    }
+  })
+})
+
+describe('the copied text', () => {
+  it('has the price and the power that the screen shows, and those of the unit without its parts', () => {
+    for (const u of units) {
+      const line = unitText(app, u).split('\n').filter(l => l.startsWith('Cost '))
+      assert.equal(line.length, 1)
+      assert.ok(line[0].startsWith(`Cost ${unitPrice(app, u)}, power ${u.build.power} of 10,`), line[0])
+      assert.match(line[0], new RegExp(`Without its parts: cost [A-Z][a-z ]+, power ${u.card.balance.power}\\.$`))
+    }
   })
 })

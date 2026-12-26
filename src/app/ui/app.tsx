@@ -2,9 +2,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { partsOf } from '../../core/render-card.ts'
 import { emptyMix, loadUnit, mixOf, newBench, rollUnit, firstPicks, toggleMix, undo, type Bench } from '../bench.ts'
-import { addBoard, cardOf, change, duplicate, edit, onBoard, pin, remove, rightNow, unitFrom, type Board as Saved } from '../board.ts'
+import { addBoard, cardOf, change, duplicate, edit, onBoard, pin, putBack, remove, rightNow, unitFrom, type Board as Saved, type BoardCard } from '../board.ts'
+import { canShow } from '../card-view.ts'
 import { nameOf, type AppData, type Library as Lib, type Ref } from '../data.ts'
-import { BOARD_KEY, loadBoard, loadPicks, loadSettings, newSeed, saveBoard, savePicks, saveSettings, type Look } from '../store.ts'
+import { BOARD_KEY, loadBoard, loadPicks, loadSettings, NEWER, newSeed, saveBoard, savePicks, saveSettings, type Loaded, type Look } from '../store.ts'
+import { focusOn } from './bits.tsx'
 import { Board } from './board.tsx'
 import { Compare, EditCard, Exchange, type CardChange } from './dialogs.tsx'
 import { Forge } from './forge.tsx'
@@ -17,12 +19,16 @@ const LOOKS: [Look, string][] = [['cork', 'Corkboard'], ['yard', 'Motor pool']]
 
 /** The address after the #: the screen, and in the library the card that is open. */
 function place(): { view: View; opened: Ref | null } {
-  const [view, ...rest] = decodeURIComponent(location.hash.slice(1)).split('/'), ref = rest.join('/')
+  let at = location.hash.slice(1)
+  try { at = decodeURIComponent(at) } catch { /* an address that was cut off */ }
+  const [view, ...rest] = at.split('/'), ref = rest.join('/')
   return { view: VIEWS.find(v => v === view) ?? 'forge', opened: /^(unit|pattern):/.test(ref) ? ref as Ref : null }
 }
 type Window = { kind: 'edit'; id: string } | { kind: 'compare'; ids: string[] } | { kind: 'exchange' } | null
-/** Something to tell for a moment. back: the board as it was, when that can be undone. */
-interface Told { text: string; back?: Saved }
+/** Something to tell for a moment. back: the card that was taken off, which can go back. */
+interface Told { text: string; back?: BoardCard }
+const NOT_SAVED = 'This browser did not save your board. Export it before you close the page.'
+const COMPARE = 3
 
 /** The first unit: on the saved choices, or on plain ones when those give nothing. */
 function firstBench(app: AppData): Bench {
@@ -32,18 +38,22 @@ function firstBench(app: AppData): Bench {
 
 export function App({ app, lib }: { app: AppData; lib: Lib | null | false }) {
   const [bench, setBench] = useState(() => firstBench(app))
-  const first = useMemo(loadBoard, []), [board, setSaved] = useState(first.board), [told, tell] = useState<Told | null>(first.said ? { text: first.said } : null)
+  const load = (): Loaded => loadBoard(c => canShow(app, c)), first = useMemo(load, []), [board, setSaved] = useState(first.board), [told, tell] = useState<Told | null>(first.said ? { text: first.said } : null)
   const [settings, setSettings] = useState(loadSettings), [{ view, opened }, setPlace] = useState(place), [win, setWin] = useState<Window>(null)
   const unit = bench.now, mix = useMemo(() => mixOf(app, bench.picks), [bench.picks]), pinned = useMemo(() => !!unit && !!onBoard(board, unit), [board, unit])
 
   // ---- saving
-  const saved = useRef(board)
-  const setBoard = useCallback((next: (b: Saved) => Saved): void => {
+  const saved = useRef(board), newer = useRef(!!first.newer)
+  /** Changes the board and saves it. False, with something told, when it is not saved. */
+  const setBoard = useCallback((next: (b: Saved) => Saved): boolean => {
+    if (newer.current) { tell({ text: NEWER }); return false }
     const b = next(saved.current)
-    if (b === saved.current) return
+    if (b === saved.current) return true
     saved.current = b
     setSaved(b)
-    if (!saveBoard(b)) tell({ text: 'This browser did not save your board. Export it before you close the page.' })
+    const ok = saveBoard(b)
+    if (!ok) tell({ text: NOT_SAVED })
+    return ok
   }, [])
   useEffect(() => { savePicks(bench.picks) }, [bench.picks])
   useEffect(() => {
@@ -54,11 +64,11 @@ export function App({ app, lib }: { app: AppData; lib: Lib | null | false }) {
   }, [settings])
   // Another tab changed the board: show that one.
   useEffect(() => {
-    const other = (e: StorageEvent): void => { if (e.key === BOARD_KEY) { const b = loadBoard().board; saved.current = b; setSaved(b) } }
+    const other = (e: StorageEvent): void => { if (e.key !== BOARD_KEY) return; const l = load(); newer.current = !!l.newer; if (!l.newer) { saved.current = l.board; setSaved(l.board) } if (l.said) tell({ text: l.said }) }
     addEventListener('storage', other)
     return () => removeEventListener('storage', other)
   }, [])
-  useEffect(() => { if (!told) return; const t = setTimeout(() => tell(null), told.back ? 9000 : 6000); return () => clearTimeout(t) }, [told])
+  useEffect(() => { if (!told) return; const t = setTimeout(() => tell(null), told.back ? 15000 : 7000); return () => clearTimeout(t) }, [told])
 
   // ---- where you are
   const go = useCallback((v: View, ref?: Ref | null): void => { location.hash = ref ? `${v}/${ref}` : v }, [])
@@ -79,7 +89,7 @@ export function App({ app, lib }: { app: AppData; lib: Lib | null | false }) {
   const editCard = useCallback((id: string) => setWin({ kind: 'edit', id }), [])
   const editUnit = (): void => {
     if (!unit) return
-    if (!pinned) { pinNow(); tell({ text: 'It is on your board now, so that your changes are kept.' }) }
+    if (!pinned && setBoard(b => pin(b, unit, rightNow()))) tell({ text: 'It is on your board now, so that your changes are kept.' })
     const c = onBoard(saved.current, unit)
     if (c) editCard(c.card.id)
   }
@@ -92,17 +102,27 @@ export function App({ app, lib }: { app: AppData; lib: Lib | null | false }) {
   /** Saves a card that was edited. The unit on the bench follows when it is that card. */
   const keep = (id: string, c: CardChange, copy: boolean): void => {
     const mine = unit && onBoard(saved.current, unit)?.card.id === id, at = new Date().toISOString()
-    setBoard(b => { const next = change(edit(app.gen, b, id, c.edits, at), id, { tags: c.tags, notes: c.notes }, at); return copy ? duplicate(next, id, rightNow()) : next })
+    const ok = setBoard(b => { const next = change(edit(app.gen, b, id, c.edits, at), id, { tags: c.tags, notes: c.notes }, at); return copy ? duplicate(next, id, rightNow()) : next })
     const now = cardOf(saved.current, id)
     if (mine && now) setBench(b => ({ ...b, now: unitFrom(now.card) }))
     setWin(null)
-    if (copy) tell({ text: 'The copy is right under the card on your board.' })
+    if (copy && ok) tell({ text: 'The copy is right under the card on your board.' })
   }
   const takeOff = (id: string): void => {
-    const back = saved.current, name = cardOf(back, id)?.card.text.name ?? ''
-    setBoard(b => remove(b, id, new Date().toISOString()))
+    const back = cardOf(saved.current, id)
     setWin(null)
-    tell({ text: `${name} is off your board.`, back })
+    if (!back || newer.current) return
+    const ok = setBoard(b => remove(b, id, new Date().toISOString()))
+    tell({ text: `${back.card.text.name} is off your board.${ok ? '' : ` ${NOT_SAVED}`}`, back })
+    focusOn('.told-low button')
+  }
+
+  /** The cards that are picked to compare. One that leaves the board is left out. */
+  const [picked, setPicked] = useState<string[]>([]), side = picked.filter(id => cardOf(board, id))
+  const pickSide = (id: string): void => {
+    if (side.includes(id)) setPicked(side.filter(x => x !== id))
+    else if (side.length < COMPARE) setPicked([...side, id])
+    else tell({ text: 'Three is the most to compare. Take one out first.' })
   }
 
   // ---- keys
@@ -139,21 +159,25 @@ export function App({ app, lib }: { app: AppData; lib: Lib | null | false }) {
       <main>
         <Forge app={app} bench={bench} setBench={setBench} look={settings.look} active={view === 'forge'} roll={roll} pinned={pinned} onPin={pinNow} onEdit={editUnit} />
         <Library app={app} lib={lib} active={view === 'library'} opened={opened} open={open} mix={mix} onMix={toggle} />
-        <Board app={app} board={board} setBoard={setBoard} active={view === 'board'} open={openCard} edit={editCard} compare={ids => setWin({ kind: 'compare', ids })} onExport={() => setWin({ kind: 'exchange' })} onForge={() => go('forge')} />
+        <Board app={app} board={board} setBoard={setBoard} active={view === 'board'} open={openCard} edit={editCard} compared={side} compare={pickSide} onExport={() => setWin({ kind: 'exchange' })} onForge={() => go('forge')} />
       </main>
-      <div class="low">
-        {told ? <p class="told-low" role="status">{told.text}{told.back ? <button type="button" onClick={() => { const b = told.back; if (b) setBoard(() => b); tell(null) }}>Undo</button> : null}</p> : null}
+      <div class={`low${view === 'forge' ? ' up' : ''}`}>
+        {told ? <p class="told-low" role="status">{told.text}{told.back ? <button type="button" onClick={() => { const { back } = told; tell(null); if (back) { setBoard(b => putBack(b, back, new Date().toISOString())); focusOn(`[data-id="${CSS.escape(back.card.id)}"] button`) } }}>Undo</button> : null}</p> : null}
         {mix.length && view === 'library' ? (
           <div class="tray"><p><b>Remix:</b> {mix.map(r => nameOf(app, r)).join(' + ')}{mix.length < 2 ? '. Pick one more.' : ''}</p>
-            <button type="button" class="main" disabled={mix.length < 2} onClick={mixNow}>Mix them</button><button type="button" onClick={() => setBench(emptyMix)}>Empty</button></div>
+            <button type="button" class="main" disabled={mix.length < 2} onClick={mixNow}>Mix them</button><button type="button" onClick={() => setBench(emptyMix)}>Clear</button></div>
+        ) : null}
+        {side.length && view === 'board' ? (
+          <div class="tray"><p><b>Compare:</b> {side.map(id => cardOf(board, id)?.card.text.name).join(' + ')}{side.length < 2 ? '. Pick one more.' : ''}</p>
+            <button type="button" class="main" disabled={side.length < 2} onClick={() => setWin({ kind: 'compare', ids: side })}>Compare them</button><button type="button" onClick={() => setPicked([])}>Clear</button></div>
         ) : null}
       </div>
       {editing ? <EditCard key={editing.card.id} app={app} saved={editing} onClose={() => setWin(null)} onSave={c => keep(editing.card.id, c, false)} onCopy={c => keep(editing.card.id, c, true)} onRemove={() => takeOff(editing.card.id)} /> : null}
       {win?.kind === 'compare' ? <Compare app={app} cards={win.ids.flatMap(id => cardOf(board, id) ?? [])} onClose={() => setWin(null)} /> : null}
       {win?.kind === 'exchange' ? <Exchange app={app} board={board} onClose={() => setWin(null)} onImport={other => {
         const r = addBoard(saved.current, other, new Date().toISOString())
-        setBoard(() => r.board)
-        return `${r.added} card${r.added === 1 ? '' : 's'} added.${r.known ? ` ${r.known} already on your board.` : ''}`
+        const ok = setBoard(() => r.board)
+        return newer.current ? NEWER : `${r.added} card${r.added === 1 ? '' : 's'} added.${r.known ? ` ${r.known} already on your board.` : ''}${ok ? '' : ` ${NOT_SAVED}`}`
       }} /> : null}
     </>
   )

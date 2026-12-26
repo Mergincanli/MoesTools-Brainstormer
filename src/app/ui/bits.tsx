@@ -1,6 +1,6 @@
 // Small pieces that more than one screen uses.
 import type { ComponentChildren } from 'preact'
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { drawWhole } from '../drawing/picture.ts'
 import type { DrawnUnit } from '../drawing/types.ts'
 
@@ -27,12 +27,35 @@ export function UnitPicture({ unit, of = unit, big = false, label }: { unit: Dra
   return <Canvas of={of} draw={c => drawWhole(c, unit, big ? -.32 : -.4)} width={big ? 640 : 360} height={big ? 300 : 176} {...(label ? { label } : {})} />
 }
 
-/** A window over the page. Escape, the cross and a click beside it close it. */
-export function Modal({ title, onClose, children, name = 'sheetbox' }: { title: string; onClose: () => void; children: ComponentChildren; name?: string }) {
-  const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal(); return () => { if (d?.open) d.close() } }, [])
+/** Is this true of the screen now? It follows a turned phone and a resized window. */
+export function useMedia(query: string): boolean {
+  const m = useMemo(() => matchMedia(query), [query]), [on, set] = useState(m.matches)
+  useEffect(() => { const f = (): void => set(m.matches); f(); m.addEventListener('change', f); return () => m.removeEventListener('change', f) }, [m])
+  return on
+}
+/** Is somebody using the keyboard to get around? */
+export const byKeyboard = (): boolean => !!document.activeElement?.matches(':focus-visible')
+/** Gives the focus, once the screen has changed, to the first of these that is there and can take it. */
+export function focusOn(...places: (string | Element | null | undefined)[]): void {
+  requestAnimationFrame(() => {
+    for (const p of places) {
+      const el = typeof p === 'string' ? document.querySelector(p) : p
+      if (el instanceof HTMLElement && el.isConnected && el.getClientRects().length && !el.matches(':disabled')) return el.focus({ preventScroll: !el.closest('.cols') })
+    }
+  })
+}
+
+/**
+ * A window over the page. Escape, the cross and a click beside it close it; `leave` can ask something first. After
+ * that the focus goes back to what opened it, or to `back` when that is gone.
+ */
+export function Modal({ title, onClose, leave = onClose, back = [], children, name = 'sheetbox' }: { title: string; onClose: () => void; leave?: () => void; back?: string[]; children: ComponentChildren; name?: string }) {
+  const ref = useRef<HTMLDialogElement>(null), beside = useRef(false)
+  const opener = useMemo(() => document.activeElement, [])
+  useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal(); return () => { if (d?.open) d.close(); focusOn(opener === document.body ? null : opener, ...back) } }, [])
   return (
-    <dialog ref={ref} class={name} aria-label={title} onClose={onClose} onClick={e => { if (e.target === ref.current) onClose() }}>
+    <dialog ref={ref} class={name} aria-label={title} onClose={onClose} onCancel={e => { if (e.target === ref.current) { e.preventDefault(); leave() } }}
+      onPointerDown={e => { beside.current = e.target === ref.current }} onClick={e => { if (e.target === ref.current && beside.current) leave() }}>
       {children}
     </dialog>
   )

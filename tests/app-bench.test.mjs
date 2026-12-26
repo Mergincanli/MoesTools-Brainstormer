@@ -43,6 +43,17 @@ describe('rolling', () => {
       assert.deepEqual([letGo(next).kept, letGo(next).locked], [[], []])
     }
   })
+  it('keeps the way of firing of a kept main gun, also after going back', () => {
+    const gun = b => [b.now.card.parts.armament.primary?.family, b.now.build.parts.find(p => p.at === 'action')?.id]
+    let done = 0
+    for (let i = 0; i < 6; i++) {
+      const b = rollUnit(app, keepLock(start(`fires-${i}`), 'primary'), `fires-${i}-a`), r = rollUnit(app, undo(b), `fires-${i}-b`)
+      if (b.said || r.said) continue
+      done++
+      assert.deepEqual(gun(r), gun(b))
+    }
+    assert.ok(done > 3)
+  })
   it('says why when the choices do not fit, in plain words, and the unit stays', () => {
     const b = start('stay'), no = rollUnit(app, { ...b, picks: { ...b.picks, leader: true, tier: 't1' } }, 'x')
     assert.match(no.said, /leader starts at tier 2/)

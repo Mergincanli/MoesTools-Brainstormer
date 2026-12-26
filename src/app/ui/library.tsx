@@ -5,14 +5,14 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import type { AppData, Library as Lib, LibraryAbility, LibraryUnit, Reason, Ref } from '../data.ts'
 import { shapeOf, sideOf } from '../drawing/picture.ts'
 import { filtersOf, find, gameTitle, kindLabel, type Shelf, type Wanted } from '../library.ts'
-import { Close, Pips, UnitPicture } from './bits.tsx'
+import { Close, focusOn, Pips, UnitPicture, useMedia } from './bits.tsx'
 import { Glyph } from './glyphs.tsx'
 
 /** Opens a card of the library by its ref, or closes the one that is open. */
 export type Open = (ref: Ref | null) => void
 
 const UnitCard = memo(({ app, unit: u, current, open }: { app: AppData; unit: LibraryUnit; current: boolean; open: Open }) => (
-  <article class={`icard${current ? ' cur' : ''}`} data-side={sideOf(u)}>
+  <article class={`icard${current ? ' cur' : ''}`} data-side={sideOf(u)} data-ref={`unit:${u.id}`}>
     <button type="button" onClick={() => open(`unit:${u.id}`)}>
       <UnitPicture unit={shapeOf(u, app.shop.words)} of={u} />
       <h3>{u.name}</h3>
@@ -22,7 +22,7 @@ const UnitCard = memo(({ app, unit: u, current, open }: { app: AppData; unit: Li
   </article>
 ))
 const AbilityCard = memo(({ app, ability: a, current, open }: { app: AppData; ability: LibraryAbility; current: boolean; open: Open }) => (
-  <article class={`icard pat${current ? ' cur' : ''}`}>
+  <article class={`icard pat${current ? ' cur' : ''}`} data-ref={`pattern:${a.id}`}>
     <button type="button" onClick={() => open(`pattern:${a.id}`)}>
       <Glyph kind={a.kind} />
       <h3>{a.name}</h3>
@@ -106,16 +106,25 @@ export function Library({ app, lib, active, opened, open, mix, onMix }: LibraryP
   const filters = useMemo(() => (lib ? filtersOf(app, lib, shelf) : []), [lib, shelf])
   const units = useMemo(() => (lib && shelf === 'units' ? find(app, lib, 'units', words, on) : []), [lib, shelf, words, on])
   const abilities = useMemo(() => (lib && shelf === 'abilities' ? find(app, lib, 'abilities', words, on) : []), [lib, shelf, words, on])
-  useEffect(() => { detail.current?.scrollTo(0, 0) }, [opened])
+  // The card that opens gets the focus. When it closes, the focus goes back to where it was in the list.
+  const last = useRef<Ref | null>(null), over = useMedia('(max-width: 900px)')
+  useEffect(() => {
+    detail.current?.scrollTo(0, 0)
+    if (active && lib && opened) focusOn(detail.current)
+    else if (active && last.current) focusOn(`[data-ref="${CSS.escape(last.current)}"] button`)
+    last.current = opened
+  }, [opened, !!lib])
   if (!lib) return <section class="view library" hidden={!active} aria-label="Library">{lib === false ? <p class="msg" role="alert">The library did not load. The Forge and your board still work. <button type="button" onClick={() => location.reload()}>Try again</button></p> : <p class="msg" role="status">Loading the library…</p>}</section>
   const go = (s: Shelf): void => { setShelf(s); setWords(''); setOn({}) }
   const n = shelf === 'units' ? units.length : abilities.length, all = lib[shelf].length
   const unit = lib.units.find(u => `unit:${u.id}` === opened), ability = lib.abilities.find(a => `pattern:${a.id}` === opened)
   const canMix = opened && app.things.some(t => t.ref === opened), has = !!opened && mix.includes(opened)
+  /** On a small screen the open card lies over the list. */
+  const covered = over && !!(unit || ability)
   const props: DetailProps = { app, lib, open, mix: canMix ? <button type="button" class="main" aria-pressed={has} onClick={() => onMix(opened)}>{has ? 'In the remix' : 'Put in the remix'}</button> : null }
   return (
     <section class="view library" data-side="dummy" hidden={!active} aria-label="Library">
-      <div class="finder">
+      <div class="finder" inert={covered}>
         <div class="kinds" role="group" aria-label="What to show">
           <button type="button" aria-pressed={shelf === 'units'} onClick={() => go('units')}>{lib.units.length} units</button>
           <button type="button" aria-pressed={shelf === 'abilities'} onClick={() => go('abilities')}>{lib.abilities.length} abilities</button>
@@ -126,15 +135,15 @@ export function Library({ app, lib, active, opened, open, mix, onMix }: LibraryP
         ))}</div>
       </div>
       <div class="lib">
-        <div>
-          <p class="found" role="status">{n ? `${n} of ${all} ${shelf}` : 'Nothing fits all of that. Set a filter back to All.'}</p>
+        <div inert={covered}>
+          <p class="found" role="status">{n ? `${n} of ${all} ${shelf}` : 'Nothing found. Try another word, or set the filters back to All.'}</p>
           <div class="cards">
             {units.map(u => <UnitCard key={u.id} app={app} unit={u} current={u === unit} open={open} />)}
             {abilities.map(a => <AbilityCard key={a.id} app={app} ability={a} current={a === ability} open={open} />)}
           </div>
           <p class="credit">Researched from public wikis, manuals and patch notes, in our own words. Each unit says where it comes from. The names of the games and their units belong to their owners.</p>
         </div>
-        <aside class={`detail${unit || ability ? ' on' : ''}`} ref={detail} aria-label="The open card">
+        <aside class={`detail${unit || ability ? ' on' : ''}`} ref={detail} tabIndex={-1} aria-label="The open card">
           {unit ? <UnitDetail {...props} key={unit.id} unit={unit} /> : ability ? <AbilityDetail {...props} key={ability.id} ability={ability} /> : <p class="soft none">Pick a card to read it here.</p>}
         </aside>
       </div>
