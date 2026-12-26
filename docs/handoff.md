@@ -5,7 +5,7 @@ Written on 10 November 2026, when the project moved from the session that ran it
 ## TL;DR
 
 - **The project:** Unit Forge, a tool for Mustafa that turns a researched database of real RTS and shooter units into original unit concepts for his game, Shamble Frontlines. The brief is [docs/brief.md](brief.md) and the plan is [docs/proposal.md](proposal.md).
-- **Where it stands (26 December 2026):** the first generator, the plan's step 3b, is finished: it rolls complete concept cards by the approved rule sheet ([docs/generator-rules.md](generator-rules.md)), a separate checker judges them, two review passes are done and their fixes are in, and a page of sample cards exists ([docs/cards.md](cards.md)). Pull request #10 brought it to `main`, with Mustafa's approval of 22 December 2026. After that the pattern lines were reworded, so that they read right on a card about one unit (pull request #11, from the same branch, `claude/project-thread-8av437`). Pull requests #12 (his answers for R4), #13 (the parts workshop) and #14 (R4's prep, and the workshop as official rules) followed. **Batch R4 is researched, checked and reviewed (24 December 2026).** It started on his word ("continue with R4 full steam ahead"). Two threads researched side by side. Its 85 units and 27 patterns came with pull request #15, which he approved the same day. The report is [research/r4/README.md](../research/r4/README.md). **The rule-fix round for R3 and R4 is in** (pull request #16, approved on 25 December 2026): word lists 1.2.0. **Plan step 4, the pattern cleanup, is in too** (pull request #18, approved the same day): 93 patterns with new scores, the coverage report and the top 30. Three small rules for cards followed (pull request #19). **Plan step 5, the full generator, is in** (pull request #20, approved on 26 December 2026): remix, tuned odds and prices, what each part is good and bad at, and word lists 1.3.0. Next: the plan's step 6, the app, when he says so.
+- **Where it stands (26 December 2026):** the first generator, the plan's step 3b, is finished: it rolls complete concept cards by the approved rule sheet ([docs/generator-rules.md](generator-rules.md)), a separate checker judges them, two review passes are done and their fixes are in, and a page of sample cards exists ([docs/cards.md](cards.md)). Pull request #10 brought it to `main`, with Mustafa's approval of 22 December 2026. After that the pattern lines were reworded, so that they read right on a card about one unit (pull request #11, from the same branch, `claude/project-thread-8av437`). Pull requests #12 (his answers for R4), #13 (the parts workshop) and #14 (R4's prep, and the workshop as official rules) followed. **Batch R4 is researched, checked and reviewed (24 December 2026).** It started on his word ("continue with R4 full steam ahead"). Two threads researched side by side. Its 85 units and 27 patterns came with pull request #15, which he approved the same day. The report is [research/r4/README.md](../research/r4/README.md). **The rule-fix round for R3 and R4 is in** (pull request #16, approved on 25 December 2026): word lists 1.2.0. **Plan step 4, the pattern cleanup, is in too** (pull request #18, approved the same day): 93 patterns with new scores, the coverage report and the top 30. Three small rules for cards followed (pull request #19). **Plan step 5, the full generator, is in** (pull request #20, approved on 26 December 2026): remix, tuned odds and prices, what each part is good and bad at, and word lists 1.3.0. **Plan step 6, the app, is built** (pull request #21, 26 December 2026; section 8). It was redesigned the same day, after his choice between two mockups. Next: his yes for the merge, and GitHub Pages.
 - **Batch R3** (Command & Conquer: Generals with Zero Hour, Tempest Rising, Iron Harvest), in plan step 3, the research run, is done.
   - All 27 R3 units are coded, checked and in `data/units/` (commit 6c817f1).
   - The merge pass, the patterns, the checker, the rule problems, the report, the final review and the claims check followed on 10 and 11 November (section 3). The report is [research/r3/README.md](../research/r3/README.md).
@@ -28,7 +28,7 @@ Written on 10 November 2026, when the project moved from the session that ran it
   | 4 | Pattern consolidation: merge duplicates, coverage report, top-30 list | done on 25 December 2026, approved by Mustafa, pull request #18 ([research/consolidation/README.md](../research/consolidation/README.md)) |
   | 3b | A first generator on R1's and R3's data, before R4 (plan change of 12 November 2026) | done on 22 December 2026 (pull request #10) |
   | 5 | Generator (TypeScript, seeded rolls): the first one, extended to all the data | done on 26 December 2026, approved by Mustafa, pull request #20 |
-  | 6 | App (GitHub Pages) | not started |
+  | 6 | App (GitHub Pages) | built on 26 December 2026 (pull request #21): Forge, Library and Board, in the look he chose, with 3D drawings. Waiting for Mustafa's yes, and for GitHub Pages to be switched on (section 8) |
 
 - **Plan change of 24 October 2026** (Mustafa):
   - R3 now, then a new R4: StarCraft II (Legacy of the Void only), Halo Wars, Halo Wars 2, Planetary Annihilation: TITANS, MechWarrior/BattleTech. On 11 November 2026 he changed the StarCraft II scope: multiplayer only, and every unit of the three races except the workers, about 50 (section 4).
@@ -258,6 +258,34 @@ The procedure is [docs/research-runbook.md](research-runbook.md): its sections 1
 3. Check out the branch of the current work (section 3, "What is left"), or `main` when that work is merged.
 4. Read this file, CLAUDE.md and the runbook.
 5. Go on with section 3, "What is left".
+
+## 8. The app (step 6)
+
+- **What Mustafa asked, 26 December 2026:** "Yes, a clickable sketch first", then "Once done and build, put it on github as a page". When he saw the built app he asked for a redesign first: the drawings looked too cheap and the screen too cluttered. From two mockups he chose the first: "The rest of the style can exactly stay as it is. I really like it." He took out the wobbling outline, the comic dots and the icon behind the unit, and asked for a blueprint table that can be switched on and off.
+- **The badges** in `src/app/badges/` are the only images in this repository. Mustafa approved them on 26 December 2026: "Yes but a plain star for the Soviets". Never add the older Soviet badge with the hammer and sickle.
+- **How the code is split.** Everything that decides something is plain TypeScript without a screen, so the tests run it in Node. The screens only show it.
+
+  | File | What |
+  |---|---|
+  | `scripts/lib/app-data.mjs` | makes the app's two data files from `data/`, when the app is built or served (`vite.config.ts`) |
+  | `src/app/data.ts` | the data with its lookups: names, choices, what a remix can take |
+  | `src/app/bench.ts` | the workbench of the Forge: rolling, keeping, swapping and picking parts, body and movement, the remix |
+  | `src/app/slots.ts` | the places of a unit as the screen shows them, and what fits in each one |
+  | `src/app/board.ts` | the board, in the shape of `schemas/board.schema.json`: columns, notes, tags, stars, copies, edits by hand, saving, export and import, and the migrations for older boards |
+  | `src/app/library.ts` | search and filters |
+  | `src/app/card-view.ts` | a unit in words for the screen, and as Markdown; and `canShow`, which tries a card from a saved or imported board before it gets on the screen |
+  | `src/app/store.ts` | what the browser keeps: the board, the choices, light or dark, the blueprint. It copes with a broken or a closed store |
+  | `src/app/kit/` | the 3D drawings, made in code. [drawing-kit.md](drawing-kit.md) says how to draw a part |
+  | `src/app/stage.ts` | shows the unit, turns it, pulls it apart, and makes every small picture. It is loaded apart from the rest, because three.js is large. `studio.ts` holds it |
+  | `src/app/drawing/` | the test range (`range.ts`), the units on it from above (`above.ts`), and the flat drawings (`draw.ts`) for a browser without 3D |
+  | `src/app/ui/` | the screens: `app.tsx` (which screen, saving, keys), `forge.tsx` (the table, the test drive, what the unit is), `parts.tsx` (its parts, and the list to choose from), `dock.tsx` (Roll and its choices), `about.tsx` (the full card), `library.tsx`, `board.tsx`, `dialogs.tsx` (compare, edit by hand, export and import) |
+  | `src/app/style.css` | the look. `data-theme` on the page says light or dark, `data-side` gives the colours of a side |
+
+- **Nothing moves by itself.** The unit stands still until somebody rolls, turns it, fires or drives. Then the stage draws, and stops again.
+- **Real names** are only in the library and in the layer that shows on hover. The Markdown never has them. The exported board keeps the ids of the source units, as the card schema asks, so that the layer works again after an import.
+- **An older board:** the board is saved with `schema_version`. A change to its shape needs a step in `MIGRATIONS` (`board.ts`), so that saved boards keep working.
+- **Not tried yet:** a computer with a real graphics card, and a real phone. The work was done where 3D is drawn slowly by software.
+- **GitHub Pages** has to be switched on once by Mustafa (repository settings, Pages, source "GitHub Actions"): no session can do that. After that, every push to `main` puts the app live at https://mergincanli.github.io/MoesTools-Brainstormer/ (`.github/workflows/pages.yml`).
 
 ## Appendix: the night-shift routine
 
