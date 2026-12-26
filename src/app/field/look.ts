@@ -4,6 +4,7 @@
 //   &at=1.2      seconds after the trigger is pulled that the picture is of (a list, as in .1,.3,.6, makes more, side by side)
 //   &x=1120&y=780&a=0   where it stands and points; &far=300 how far away the target is; &zoom=1; &low=1 the lower camera
 //   &still=1     no targets, no shots; &drive=1 it drives by itself, and `at` counts from the start
+//   After that `frame(seconds)` in the page goes on, one picture a call: for a film.
 import type { DrawnUnit } from '../drawing/types.ts'
 import { makeRange } from '../drawing/range.ts'
 import { Ink } from '../kit/ink.js'
@@ -30,4 +31,5 @@ times.forEach((to, i) => {
   for (const c of [base, over]) g.drawImage(c, 0, 0, c.width, c.height, i % wide * w, Math.floor(i / wide) * h, w, h)
 })
 if (n > 1) box.replaceChildren(sheet)
+Object.assign(window, { frame: (dt: number) => { range.step(1, dt, true); return [base, over] } })
 document.title = 'ready'
