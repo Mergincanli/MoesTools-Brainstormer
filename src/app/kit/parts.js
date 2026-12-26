@@ -65,7 +65,7 @@ const ring = (k, f, r) => {
   else if (isBlue(f)) { k.lathe([[r + .1, 0], [r + .1, .1], [r - .06, .1], [r - .06, .24], [r * .6, .24]], { n: 20, m: 'frame' }); k.around(3, () => k.at(0, .12, r + .02, () => k.box(.34, .14, .14, { m: 'trim', b: .03 })), PI / 3) }
   else k.lathe([[r + .16, 0], [r + .16, .12], [r + .02, .24], [r * .6, .24]], { n: 6, m: 'frame', hi: [1] })
 }
-const gun = (k, o, x, y, z, s = .4, rot = [0, 0, 0]) => k.at(x, y, z, () => (o.weapons[o.barrel] ?? o.weapons.cannon)(k, o.side), rot, s)
+const gun = (k, o, x, y, z, s = .4, rot = [0, 0, 0]) => k.at(x, y, z, () => { const { mouth = [] } = (o.weapons[o.barrel] ?? o.weapons.cannon)(k, o.side); for (const at of mouth) k.mouth(at) }, rot, s)
 /** A ram: a thick sleeve and a bright rod between two points in the same x. */
 const ram = (k, [x, y, z], [y2, z2], r = .15) => { const a = Math.atan2(y - y2, z2 - z), l = Math.hypot(y2 - y, z2 - z); k.at(x, y, z, () => { k.rod(r, l * .58, { m: 'frame' }); k.at(0, 0, l * .5, () => k.rod(r * .6, l * .5, { m: 'metal', n: 8 })); k.at(0, 0, l * .54, () => k.rod(r * 1.2, .16, { m: 'trim', n: 10 })) }, [a, 0, 0]) }
 /** A round lamp that looks to +Z. */

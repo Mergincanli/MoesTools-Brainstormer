@@ -152,6 +152,7 @@ function prowl(rig, legs, { stride = 4, duty = .66, lift = .7, bob = .08, pitch 
     }
     if (o.apart) for (const [g, node] of loose) { const inv = new Quaternion(); for (let q = node; q && q !== rig.group; q = q.parent) inv.premultiply(q.quaternion); g.userData.q = inv.invert() }
   })
+  rig.soles = all.map(l => l.paw)
   return { frame, paws: all.map(l => ({ node: l.paw, s: l.s, h: l.h, w: l.w, fore: l.bend < 0 })) }
 }
 

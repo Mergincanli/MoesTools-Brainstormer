@@ -129,7 +129,8 @@ drives.wheels = (rig, u, { half = 3.3, l = 11.4, tw = 1.55 } = {}) => {
       guards[red || f === 'sand' ? 'soviet' : f](k, { half, tw, l, R, y, top, groups, zs })
     })
   })
-  rig.tick.push(o => spin.forEach(n => { n.rotation.x = (o.roll ?? 0) / R }))
+  // the front ones steer, and the last ones help a little
+  rig.tick.push(o => spin.forEach((n, i) => { const z = n.position.z; n.rotation.x = ((o.roll ?? 0) + (i < zs.length ? 1 : -1) * (o.turned ?? 0) * half) / R; n.rotation.y = -(o.steer ?? 0) * (z > l * .12 ? 1 : z < -l * .3 ? -.4 : 0) }))
   return { top, half, tw, out: half + tw / 2 }
 }
 const guards = {

@@ -128,6 +128,7 @@ function person(rig, u, o, D) {
     if (m.apart) for (const [g, node] of loose) { inv.identity(); for (let q = node; q && q !== rig.group; q = q.parent) inv.premultiply(q.quaternion); g.userData.q = inv.clone().invert() }
     return sw
   }
+  if (!fly) rig.soles = legs.map(l => l.foot)
   return rig.person = { frame, hips, tur, chest, legs, step, wear, fly, S }
 }
 

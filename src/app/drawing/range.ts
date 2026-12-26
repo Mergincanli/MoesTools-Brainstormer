@@ -1,10 +1,10 @@
 // The test range: the unit drives on it by itself, or you drive it. It shows how the parts move and shoot. The numbers are
 // only for this page: the cards have no damage or speed figures.
-import { drawUnit as flatUnit, scaleOf, turnsWhole, PAINT } from './draw.ts'
+import { drawUnit, scaleOf, turnsWhole, PAINT } from './draw.ts'
 import { GEAR, TWIST } from './gear.ts'
 import type {
-  Bullet, DrawnUnit, Effect, Foe, FoeKind, GearAction, GunOnRange, Lob, Mine, Mouth, Point, Pos, RangeInfo, RangeUnit, Shot, ShotSource, Side, Trace,
-  Weapon, World, Zone,
+  Bullet, DrawnUnit, Effect, Foe, FoeKind, GearAction, GunOnRange, Lob, Mine, Mouth, Point, Pos, Prop, RangeInfo, RangeUnit, RangeView, Shot, ShotSource,
+  Side, Trace, Weapon, World, Zone,
 } from './types.ts'
 
 export type { RangeInfo } from './types.ts'
@@ -37,6 +37,17 @@ const WALLS: [number, number, number, number][] = [
   [620, 330, 210, 44], [620, 330, 44, 190], [1420, 300, 44, 260], [1200, 980, 300, 44], [500, 1010, 44, 220], [1700, 760, 200, 44],
   [980, 560, 90, 90], [1820, 1130, 80, 80], [330, 640, 80, 80],
 ]
+/** What stands around and breaks, by kind. */
+const PROPS: Record<Prop['kind'], [number, number][]> = {
+  crate: [[690, 420], [735, 450], [1290, 955], [1318, 950], [1760, 830], [566, 1060], [1492, 350], [1500, 380], [1095, 640]],
+  barrel: [[712, 392], [1255, 1048], [1490, 470], [1850, 826], [480, 990], [430, 690], [960, 700], [1092, 600], [1800, 1170]],
+  tree: [
+    [180, 180], [240, 140], [150, 260], [2100, 200], [2160, 260], [2050, 150], [200, 1300], [140, 1230], [260, 1360], [2120, 1330], [2060, 1390], [1500, 180],
+    [900, 160], [640, 1380], [1700, 1390], [420, 420], [1960, 620], [780, 250],
+  ],
+}
+/** How big each is, and how much it takes. */
+const PROP: Record<Prop['kind'], { r: number; hp: number }> = { crate: { r: 13, hp: 30 }, barrel: { r: 9, hp: 12 }, tree: { r: 8, hp: 40 } }
 /** The ground's colours, for each side. */
 const GROUND: Partial<Record<Side, [string, string, string]>> = {
   soviet: ['#d6d0c4', '#c6bfb1', '#e7e2d8'],
@@ -61,8 +72,8 @@ const rnd = (a: number, b: number) => a + Math.random() * (b - a)
 /** A weapon family's colour; every family has one. */
 const colour = (fam: string) => COLOR[fam]!
 
-/** A test range on the canvas. drawUnit: draws a unit where the canvas has been moved and turned to. */
-export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit = flatUnit) {
+/** A test range on the canvas. view: draws it in 3D, under the canvas; without one it is drawn flat, on the canvas. */
+export function makeRange(canvas: HTMLCanvasElement, view: RangeView | null = null) {
   const g = canvas.getContext('2d')!
   /** The unit and what the page asked for. meta is replaced by set() before anything reads it. */
   const st: { u: DrawnUnit | null; meta: RangeInfo; only: string | null; auto: boolean; on: boolean; onmode?: ((auto: boolean) => void) | undefined } = {
@@ -75,6 +86,11 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
   let fx: Effect[] = []
   let zones: Zone[] = []
   let mines: Mine[] = []
+  let props: Prop[] = []
+  /** Where the unit aims now. */
+  let aimed: Pos = { x: 0, y: 0 }
+  /** For a still picture: where it keeps aiming, and how close the picture is. */
+  let posed: (Pos & { low: boolean }) | null = null
   /** Shots that come again later (echo and shadow twin). */
   let later: { at: number; f: () => void; done?: boolean }[] = []
   let keys = new Set<string>()
@@ -193,7 +209,9 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
     const same = st.u?.side === u.side && floor
     st.u = u
     st.meta = meta
-    if (!same) floor = paint(u.side)
+    if (view) view.set(u, { x: W, y: H }, WALLS)
+    else if (!same) floor = paint(u.side)
+    props = (Object.keys(PROPS) as Prop['kind'][]).flatMap(kind => PROPS[kind].map(([x, y], i) => ({ kind, x, y, ...PROP[kind], a: i * 2.4, down: 0, age: 9 })))
     me = {
       x: 1120, y: 780, a: -.4, aim: -.4, vx: 0, vy: 0, roll: 0, recoil: 0, steer: 0, way: 0, dash: 0, hide: 0, safe: 0, rooted: 0, q: 0, hits: 0, shots: 0,
       still: 0, speed: 0, pull: 0, power: 1, boost: 1, nimble: 1, grip: 1, plates: 0, clock: {}, wire: [], path: [], parks: [], muzzle: { x: 1120, y: 780 },
@@ -237,6 +255,7 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
       canvas.width = Math.round(w * k)
       canvas.height = Math.round(h * k)
     }
+    view?.size(w, h, left)
     if (st.u) zoom = Math.max(.8, Math.min(2, Math.min(w - left, h * 1.6) * .175 / (125 * scaleOf(st.u))))
   }
 
@@ -269,6 +288,9 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
   /** A ring that shows for a moment. */
   const ring = (x: number, y: number, r: number, c: string, life = .4, wide = 5) => fx.push({ k: 'ring', x, y, r, c, life, full: life, wide })
 
+  /** Effects that only the flat picture needs: the one in 3D has better ones. */
+  const flatly = (f: () => void) => { if (!view) f() }
+
   /** A foe takes damage, and what its family of weapon does besides. */
   function hurt(f: Foe, dmg: number, fam?: string | null, from?: Pos | null) {
     if (f.gone) return
@@ -286,12 +308,16 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
       }
     }
     if (['tesla', 'nanites', 'chemical'].includes(kind)) f.slow = .7
-    if (['flamethrower', 'chemical', 'nanites'].includes(kind)) f.burn = 2.2
+    if (['flamethrower', 'chemical', 'nanites'].includes(kind)) {
+      f.burn = 2.2
+      f.flame = kind === 'flamethrower' ? '#ff9a3a' : colour(kind)
+    }
     if (fam === 'emp') f.held = Math.max(f.held, f.kind === 'soldier' ? .3 : 1.5)
     if (fam === 'psionic') f.a += .12
     const pushes: Record<string, number> = { cannon: 90, sonic: 210, blades: 130, artillery: 80, railgun: 60, shotgun: 26, magnetic: -120 }
     const push = pushes[kind] ?? 0
-    if (push && from) {
+    // A magnet pulls, but not through the unit.
+    if (push && from && (push > 0 || near(f, me) > f.r + 90)) {
       const a = Math.atan2(f.y - from.y, f.x - from.x)
       const k = push / (f.kind === 'tank' ? 3 : 1)
       f.vx += Math.cos(a) * k
@@ -302,20 +328,38 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
     }
     if (f.hp <= 0) {
       f.gone = 3.2
-      ring(f.x, f.y, f.r * 2.4, '#ffd27a', .5, 8)
-      puff(f.x, f.y, '#ffb347', 16, 210, 6)
-      puff(f.x, f.y, '#3a3d42', 12, 90, 9)
+      flatly(() => {
+        ring(f.x, f.y, f.r * 2.4, '#ffd27a', .5, 8)
+        puff(f.x, f.y, '#ffb347', 16, 210, 6)
+        puff(f.x, f.y, '#3a3d42', 12, 90, 9)
+      })
     }
   }
 
   /** A blast of radius r: less damage further out. */
   function boom(x: number, y: number, r: number, dmg: number, fam: string) {
-    ring(x, y, r, COLOR[fam] ?? '#ffb347', .35, 7)
-    puff(x, y, COLOR[fam] ?? '#ffb347', 12, r * 2.4, 5)
+    flatly(() => {
+      ring(x, y, r, COLOR[fam] ?? '#ffb347', .35, 7)
+      puff(x, y, COLOR[fam] ?? '#ffb347', 12, r * 2.4, 5)
+    })
+    fx.push({ k: 'blast', x, y, r, fam, c: '', life: .1, full: .1 })
+    for (const p of props) if (!p.down && near(p, { x, y }) < r + p.r) knock(p, dmg, { x, y })
     for (const f of foes) {
       const d = near(f, { x, y })
       if (!f.gone && d < r + f.r) hurt(f, dmg * (1 - .5 * d / (r + f.r)), fam, { x, y })
     }
+  }
+
+  /** Something that stands around takes damage. from: where it came from. */
+  function knock(p: Prop, dmg: number, from: Pos) {
+    p.hp -= dmg
+    if (p.down || p.hp > 0) return
+    p.down = 16
+    p.age = 0
+    p.a = Math.atan2(p.y - from.y, p.x - from.x)
+    fx.push({ k: 'smash', x: p.x, y: p.y, a: p.a, what: p.kind, c: '', life: .1, full: .1 })
+    flatly(() => puff(p.x, p.y, '#b08a5a', 6, 120, 4))
+    if (p.kind === 'barrel') boom(p.x, p.y, 88, 60, 'explosives')
   }
 
   /** A weapon hit a foe. Only the main weapon's hits count for what follows. */
@@ -374,6 +418,11 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
     })
   }
 
+  /** A shot without a blast hits something. */
+  const struck = (q: Bullet, f?: Foe) => {
+    if (!q.soft) fx.push({ k: 'hit', x: q.x, y: q.y, a: q.a, s: q.r, fam: q.fam, c: q.c, life: .1, full: .1, ...(f?.air ? { high: 1 } : {}) })
+  }
+
   /** How far along the line to (tx, ty) a wall stands, as a share; 1: none does. */
   const inWall = (x: number, y: number, tx: number, ty: number) => {
     const n = Math.ceil(Math.hypot(tx - x, ty - y) / 14)
@@ -391,7 +440,7 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
     const cut = inWall(x, y, end.x, end.y)
     const ex = x + (end.x - x) * cut
     const ey = y + (end.y - y) * cut
-    fx.push({ k: 'beam', x, y, tx: ex, ty: ey, c: colour(a.fam), life: .05, full: .05, zig: ['tesla', 'emp'].includes(a.fam), wide: a.fam === 'laser' ? 4 : 5 })
+    fx.push({ k: 'beam', x, y, tx: ex, ty: ey, c: colour(a.fam), life: .05, full: .05, zig: ['tesla', 'emp'].includes(a.fam), wide: (a.fam === 'laser' ? 4 : 5) * power, fam: a.fam, to: cut < 1 ? null : got })
     if (!got || cut < 1) return
     hurt(got, 42 * power * dt, a.fam, { x, y })
     a.tick = (a.tick ?? 0) + dt
@@ -403,7 +452,7 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
       let from = got
       for (const f of foes.filter(f => f !== got && !f.gone).sort((p, q) => near(p, got) - near(q, got)).slice(0, 2)) {
         if (near(f, from) < 170) {
-          fx.push({ k: 'beam', x: from.x, y: from.y, tx: f.x, ty: f.y, c: colour(a.fam), life: .05, full: .05, zig: a.fam === 'tesla', wide: 3 })
+          fx.push({ k: 'beam', x: from.x, y: from.y, tx: f.x, ty: f.y, c: colour(a.fam), life: .05, full: .05, zig: a.fam === 'tesla', wide: 3, fam: a.fam, to: f })
           hurt(f, 20 * dt, a.fam, from)
           from = f
         }
@@ -416,7 +465,8 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
     a.cd -= dt * (me.rooted > 0 ? 1.8 : 1)
     /** What a shot of the main weapon does to the unit and its other guns; k: how hard it kicks back. */
     const kick = (k: number) => {
-      if (big === 1) {
+      if (big !== 1) me.recoil2 = 1
+      else {
         me.recoil = 1
         me.quiet = 0
         if (!me.brace) {
@@ -436,7 +486,7 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
       }
     }
     /** The flash at the barrel. */
-    const flash = () => fx.push({ k: 'flash', x: m.x, y: m.y, a: d, life: .07, full: .07, c: colour(a.fam), s: 15 * big })
+    const flash = () => fx.push({ k: 'flash', x: m.x, y: m.y, a: d, life: .07, full: .07, c: colour(a.fam), s: 15 * big, fam: a.fam })
     /** The cursor's distance along the gun, within reach. */
     const spotIn = (): Point => {
       const q = Math.min(a.reach, Math.hypot(spot.x - m.x, spot.y - m.y))
@@ -453,7 +503,7 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
             const q = inWall(m.x, m.y, m.x + Math.cos(d) * a.reach * 1.2, m.y + Math.sin(d) * a.reach * 1.2) * a.reach * 1.2
             const ex = m.x + Math.cos(d) * q
             const ey = m.y + Math.sin(d) * q
-            fx.push({ k: 'beam', x: m.x, y: m.y, tx: ex, ty: ey, c: '#dff5ff', life: .22, full: .22, wide: 7 })
+            fx.push({ k: 'beam', x: m.x, y: m.y, tx: ex, ty: ey, c: '#dff5ff', life: .22, full: .22, wide: 7, fam: a.fam, to: null })
             for (const f of foes) {
               const s = (f.x - m.x) * Math.cos(d) + (f.y - m.y) * Math.sin(d)
               const o = Math.abs(-(f.x - m.x) * Math.sin(d) + (f.y - m.y) * Math.cos(d))
@@ -599,6 +649,7 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
             if (!f.gone && !f.air && near(f, me) < 100 * scaleOf(unit()) + f.r && Math.abs(ang(Math.atan2(f.y - me.y, f.x - me.x) - d)) < 1.3) {
               hurt(f, 34 + Math.hypot(me.vx, me.vy) * .12, a.fam, me)
               landed(f, a)
+              fx.push({ k: 'hit', x: f.x - Math.cos(d) * f.r * .7, y: f.y - Math.sin(d) * f.r * .7, a: d, s: 8, fam: a.fam, c: '#fff', life: .1, full: .1 })
             }
           }
         }
@@ -608,7 +659,8 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
           a.cd = 1.15
           kick(0)
           const r = Math.max(150, a.reach * .62) * Math.max(.6, big)
-          ring(me.x, me.y, r, colour(a.fam), .45, 9)
+          flatly(() => ring(me.x, me.y, r, colour(a.fam), .45, 9))
+          fx.push({ k: 'wave', x: me.x, y: me.y, r, fam: a.fam, c: colour(a.fam), life: .55, full: .55 })
           for (const f of foes) {
             if (!f.gone && near(f, me) < r + f.r) {
               hurt(f, 20 * big, a.fam, me)
@@ -776,6 +828,9 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
     }
   }
 
+  /** The place on the ground under the cursor. */
+  const under = (): Pos => posed ?? view?.under(mouse.x, mouse.y) ?? { x: cam.x + (mouse.x - midX()) / zoom, y: cam.y + (mouse.y - h / 2) / zoom }
+
   /** Moves the whole range on by dt seconds. */
   function step(dt: number) {
     t += dt
@@ -816,7 +871,7 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
       if (keys.has('s') || keys.has('arrowdown')) my++
       if (keys.has('a') || keys.has('arrowleft')) mx--
       if (keys.has('d') || keys.has('arrowright')) mx++
-      spot = { x: cam.x + (mouse.x - midX()) / zoom, y: cam.y + (mouse.y - h / 2) / zoom }
+      spot = under()
       fire = mouse.l
       alt = mouse.r
       // A finger drives to where it presses, when that is far.
@@ -828,6 +883,7 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
         }
       }
     }
+    aimed = spot
     const n = Math.hypot(mx, my) || 1
     mx /= n
     my /= n
@@ -879,12 +935,33 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
       if (st.auto) me.way++
     }
     me.roll += Math.hypot(me.vx, me.vy) * dt / s
+    // What stands around: a machine drives over it, a soldier walks around it.
+    for (const p of props) {
+      p.age += dt
+      if (p.down) {
+        p.down = Math.max(0, p.down - dt)
+        if (p.down) continue
+        // It comes back when nobody is near.
+        if (near(p, me) < 140) p.down = 1
+        else Object.assign(p, PROP[p.kind], { age: 0 })
+        continue
+      }
+      const d = near(p, me)
+      if (fly || d > p.r + r) continue
+      if (u.cls !== 'infantry') {
+        if (Math.hypot(me.vx, me.vy) > 25) knock(p, 999, me)
+      } else if (d) {
+        me.x += (me.x - p.x) / d * (p.r + r - d)
+        me.y += (me.y - p.y) / d * (p.r + r - d)
+      }
+    }
 
     // Aiming.
     const to = Math.atan2(spot.y - me.y, spot.x - me.x)
     const traverse = TRAVERSE[st.meta.main ?? ''] ?? 7
     me.aim = turn(me.aim, u.plan === 'casemate' ? me.a + Math.max(-.35, Math.min(.35, ang(to - me.a))) : u.base === 'jet' ? me.a : to, dt * traverse)
     me.recoil = Math.max(0, me.recoil - dt * 7)
+    me.recoil2 = Math.max(0, (me.recoil2 ?? 0) - dt * 7)
     for (const k of ['q', 'hide', 'safe', 'rooted'] as const) me[k] = Math.max(0, me[k] - dt)
     // Where the shots leave: as drawn in the last picture, turned to where the gun points now.
     const mouth = (which: Mouth, far: number) => {
@@ -995,13 +1072,16 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
         } else {
           q.dead = true
           if (q.boom) boom(q.x, q.y, q.boom, q.dmg * .5, q.fam)
-          else puff(q.x, q.y, q.soft ? q.c : '#e5e7ea', q.soft ? 1 : 4, 90, 3)
+          else {
+            flatly(() => puff(q.x, q.y, q.soft ? q.c : '#e5e7ea', q.soft ? 1 : 4, 90, 3))
+            struck(q)
+          }
         }
       } else {
         q.x = x
         q.y = y
       }
-      if (q.trail && Math.random() < .7) fx.push({ k: 'dot', x: q.x, y: q.y, vx: 0, vy: 0, life: .25, full: .25, c: q.c, s: q.r * .6 })
+      if (!view && q.trail && Math.random() < .7) fx.push({ k: 'dot', x: q.x, y: q.y, vx: 0, vy: 0, life: .25, full: .25, c: q.c, s: q.r * .6 })
       if (!q.dead) {
         for (const f of foes) {
           if (!f.gone && !q.seen.has(f) && near(f, q) < f.r + q.r) {
@@ -1009,7 +1089,10 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
             hurt(f, q.dmg, q.fam, me)
             landed(f, q.w)
             if (q.boom) boom(q.x, q.y, q.boom, q.dmg * .4, q.fam)
-            else if (!q.soft) puff(q.x, q.y, q.c, 4, 110, 3)
+            else if (!q.soft) {
+              flatly(() => puff(q.x, q.y, q.c, 4, 110, 3))
+              struck(q, f)
+            }
             if (q.split) {
               for (let i = -2; i < 3; i++) shots.push({ ...q, split: false, hop: 0, a: q.a + i * .32, r: 3, dmg: 6, left: 170, seen: new Set([f]) })
             }
@@ -1018,6 +1101,15 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
               break
             }
           }
+        }
+      }
+      if (!q.dead && !q.soft) {
+        const p = props.find(p => !p.down && p.kind !== 'tree' && near(p, q) < p.r + q.r)
+        if (p) {
+          knock(p, q.dmg, q)
+          if (q.boom) boom(q.x, q.y, q.boom, q.dmg * .5, q.fam)
+          else struck(q)
+          if (!q.pierce) q.dead = true
         }
       }
       if (q.zone && q.left < 60 && !q.dead) {
@@ -1068,7 +1160,7 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
       if (f.burn > 0) {
         hurt(f, 6 * dt, null, null)
         if (Math.random() < .3) {
-          fx.push({ k: 'dot', x: f.x + rnd(-f.r, f.r) * .6, y: f.y + rnd(-f.r, f.r) * .6, vx: 0, vy: -40, life: .35, full: .35, c: '#ff9a3a', s: 5 })
+          fx.push({ k: 'dot', x: f.x + rnd(-f.r, f.r) * .6, y: f.y + rnd(-f.r, f.r) * .6, vx: 0, vy: -40, life: .35, full: .35, c: f.flame ?? '#ff9a3a', s: 5 })
         }
       }
       f.vx *= 1 - Math.min(1, dt * 4)
@@ -1103,19 +1195,69 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
 
     // The camera follows, and leans towards your cursor.
     const lead = st.auto ? 0 : .16
-    const cx = me.x + (st.auto ? 0 : (mouse.x - midX()) / zoom * lead)
-    const cy = me.y + (st.auto ? 0 : (mouse.y - h / 2) / zoom * lead)
+    const cx = me.x + (st.auto || !mouse.seen ? 0 : (mouse.x - midX()) / zoom * lead)
+    const cy = me.y + (st.auto || !mouse.seen ? 0 : (mouse.y - h / 2) / zoom * lead)
     cam.x += (cx - cam.x) * Math.min(1, dt * 5)
     cam.y += (cy - cam.y) * Math.min(1, dt * 5)
+    if (view) return
     cam.x = Math.max(midX() / zoom, Math.min(W - (w - midX()) / zoom, cam.x))
     cam.y = Math.max(h / 2 / zoom, Math.min(H - h / 2 / zoom, cam.y))
   }
 
-  /** Draws the range as it is now. */
-  function draw() {
+  /** A crosshair at (x, y), for a canvas that is zoomed in so far. */
+  const cross = (x: number, y: number, zoom: number) => {
+    for (const c of ['#16181c', '#fff']) {
+      g.strokeStyle = c
+      g.lineWidth = (c === '#fff' ? 2.2 : 5) / zoom
+      g.beginPath()
+      g.arc(x, y, 12 / zoom, 0, TAU)
+      g.moveTo(x - 18 / zoom, y)
+      g.lineTo(x - 7 / zoom, y)
+      g.moveTo(x + 7 / zoom, y)
+      g.lineTo(x + 18 / zoom, y)
+      g.stroke()
+    }
+  }
+  /** What stays flat over the picture in 3D: health, words and the crosshair. */
+  const signs = (view: RangeView, k: number) => {
+    g.setTransform(k, 0, 0, k, 0, 0)
+    g.clearRect(0, 0, w, h)
+    for (const f of foes) {
+      if (f.gone || (f.hp >= f.full && f.mark <= 0)) continue
+      const p = view.over({ x: f.x, y: f.y - f.r * .8 }, f.kind === 'soldier' ? 26 : f.air ? 92 : 62)
+      const q = Math.max(26, f.r * 1.7 * zoom)
+      g.fillStyle = '#16181c'
+      g.fillRect(p.x - q / 2 - 2, p.y - 2, q + 4, 9)
+      g.fillStyle = f.mark > 0 ? '#ffd23f' : '#ef5a45'
+      g.fillRect(p.x - q / 2, p.y, q * Math.max(0, f.hp / f.full), 5)
+    }
+    for (const e of fx) {
+      if (e.k !== 'text') continue
+      const p = view.over(e, 40)
+      const q = e.life / e.full
+      g.globalAlpha = Math.min(1, q * 2)
+      g.font = '700 22px "Barlow Semi Condensed", "Arial Narrow", sans-serif'
+      g.textAlign = 'center'
+      g.lineWidth = 6
+      g.lineJoin = 'round'
+      g.strokeStyle = '#16181c'
+      g.strokeText(e.text, p.x, p.y - (1 - q) * 14)
+      g.fillStyle = e.c
+      g.fillText(e.text, p.x, p.y - (1 - q) * 14)
+      g.globalAlpha = 1
+    }
+    if (!st.auto && mouse.seen && !mouse.touch) cross(mouse.x, mouse.y, 1)
+  }
+
+  /** Draws the range as it is now. blind: only what the picture has to remember moves on. */
+  function draw(blind = false) {
     const u = st.u
     if (!u || !w) return
     const k = canvas.width / w
+    if (view) {
+      view.draw({ u, me, foes, shots, fx, zones, mines, props, cam, spot: aimed, auto: posed?.low ?? st.auto, zoom, t, blind })
+      return signs(view, k)
+    }
     g.setTransform(k * zoom, 0, 0, k * zoom, k * (midX() - cam.x * zoom), k * (h / 2 - cam.y * zoom))
     g.drawImage(floor!, 0, 0)
     for (const z of zones) {
@@ -1161,6 +1303,17 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
         g.fillStyle = f.mark > 0 ? '#ffd23f' : '#ef5a45'
         g.fillRect(f.x - q / 2, f.y - f.r - 18, q * Math.max(0, f.hp / f.full), 5)
       }
+    }
+    for (const p of props) {
+      if (p.down) continue
+      g.fillStyle = p.kind === 'tree' ? '#4f7a4a' : p.kind === 'crate' ? '#b08a5a' : '#b5483a'
+      g.strokeStyle = '#16181c'
+      g.lineWidth = 2.4
+      g.beginPath()
+      if (p.kind === 'crate') g.rect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2)
+      else g.arc(p.x, p.y, p.kind === 'tree' ? 22 : p.r, 0, TAU)
+      g.fill()
+      g.stroke()
     }
     foes.filter(f => !f.air).forEach(foeDraw)
     /** One effect, fading out. */
@@ -1349,21 +1502,7 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
     fx.filter(e => e.k !== 'ring').forEach(flash)
     // The crosshair.
     if (!st.auto && mouse.seen && !mouse.touch) {
-      const x = cam.x + (mouse.x - midX()) / zoom
-      const y = cam.y + (mouse.y - h / 2) / zoom
-      g.strokeStyle = '#16181c'
-      g.lineWidth = 5 / zoom
-      for (const c of ['#16181c', '#fff']) {
-        g.strokeStyle = c
-        g.lineWidth = (c === '#fff' ? 2.2 : 5) / zoom
-        g.beginPath()
-        g.arc(x, y, 12 / zoom, 0, TAU)
-        g.moveTo(x - 18 / zoom, y)
-        g.lineTo(x - 7 / zoom, y)
-        g.moveTo(x + 7 / zoom, y)
-        g.lineTo(x + 18 / zoom, y)
-        g.stroke()
-      }
+      cross(cam.x + (mouse.x - midX()) / zoom, cam.y + (mouse.y - h / 2) / zoom, zoom)
     }
   }
 
@@ -1432,7 +1571,7 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
       if (st.auto) mode(false)
       e.preventDefault()
       keys.add(k)
-      if (k === 'q' || k === ' ') signature({ x: cam.x + (mouse.x - midX()) / zoom, y: cam.y + (mouse.y - h / 2) / zoom })
+      if (k === 'q' || k === ' ') signature(under())
     }
   })
   canvas.addEventListener('keyup', e => keys.delete(e.key.toLowerCase()))
@@ -1472,12 +1611,28 @@ export function makeRange(canvas: HTMLCanvasElement, drawUnit: typeof flatUnit =
       st.onmode = f
     },
     stop,
+    /** For a still picture (field.html): the unit stands at (x, y), turned by a, and aims at a target `far` ahead. trigger: it fires. */
+    pose: (o: { x: number; y: number; a: number; far: number; still: boolean; low: boolean }) => {
+      const c = Math.cos(o.a)
+      const n = Math.sin(o.a)
+      const spot = (d: number, off: number) => [o.x + c * d - n * off, o.y + n * d + c * off] as const
+      Object.assign(me, { x: o.x, y: o.y, a: o.a, aim: o.a })
+      foes = o.still ? [] : [foe('tank', ...spot(o.far, 0)), foe('soldier', ...spot(o.far - 70, 34)), foe('soldier', ...spot(o.far - 40, -62)), foe('drone', ...spot(o.far * .7, -150))]
+      for (const f of foes) Object.assign(f, { v: 0, to: null, go: 1e6, a: o.a + 2.6 })
+      const [x, y] = spot(o.far, 0)
+      posed = { x, y, low: o.low }
+      st.auto = false
+      mouse = { x: 0, y: 0, l: false, r: false, seen: false }
+      cam = { x: o.x + c * o.far * .4, y: o.y + n * o.far * .4 }
+    },
+    trigger: (on: boolean) => { mouse.l = mouse.r = on },
     /** For tests: what is on the range. */
     state: () => ({ me, foes, shots: shots.length, t }),
     /** For tests: moves on by n frames of a 60th of a second, then draws. */
-    step: (n: number) => {
-      for (let i = 0; i < n; i++) step(1 / 60)
-      draw()
+    step: (n: number, dt = 1 / 60, look = true) => {
+      for (let i = 0; i < n; i++) step(dt)
+      if (posed) cam = { x: me.x + (posed.x - me.x) * .4, y: me.y + (posed.y - me.y) * .4 }
+      draw(!look)
     },
   }
 }

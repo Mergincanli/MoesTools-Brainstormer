@@ -62,6 +62,9 @@ export class Kit {
     return this
   }
 
+  /** Notes that a barrel ends here: this.mouths has the place in the part's own frame. */
+  mouth(at) { (this.mouths ??= []).push(new Vector3(...at).applyMatrix4(this.m)) }
+
   // ---------------------------------------------------------------- triangles
   /** wide: how thick the shape is, when the box around it does not tell. */
   #start(o, wide) {
