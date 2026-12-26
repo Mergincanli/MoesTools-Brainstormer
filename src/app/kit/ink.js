@@ -11,11 +11,14 @@ export const shared = {
   sun: { value: new Vector3(-.5, .92, .34).normalize() },
   sunMap: { value: null }, sunMat: { value: new Matrix4() }, sunOn: { value: 0 },
   time: { value: 0 },
+  // how many pixels high the picture is, and how thick its line is
+  high: { value: 0 }, wide: { value: 1 },
 }
 
 const VERT = /* glsl */`
-in vec3 inkN; in vec3 info;
-out vec3 vN, vK, vP, vW; flat out vec2 vI; out float vHi;
+in vec3 inkN; in vec3 info; in float thick;
+uniform float high, wide;
+out vec3 vN, vK, vP, vW; flat out vec2 vI; out float vHi, vThin;
 void main() {
   mat4 m = modelMatrix;
   #ifdef USE_INSTANCING
@@ -25,7 +28,9 @@ void main() {
   vN = mat3(m) * normal; vK = mat3(viewMatrix) * (mat3(m) * inkN);
   vP = position; vW = w.xyz; vI = info.xy; vHi = info.z;
   gl_Position = projectionMatrix * viewMatrix * w;
-}`
+  // 1: this shape is large enough for the full line. Less: its line must be thinner, or there is only ink left of it.
+  vThin = clamp(thick * length(m[0].xyz) * projectionMatrix[1][1] * high * .5 / gl_Position.w * SHARE / wide, 0., 1.);
+}`.replace('SHARE', '.095')
 const NOISE = /* glsl */`
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
@@ -52,7 +57,7 @@ ${NOISE}
 uniform vec3 lit[10], shade[10], light[10];
 uniform float tint, tag, flash;
 uniform vec3 tintC;
-in vec3 vN, vK, vP, vW; flat in vec2 vI; in float vHi;
+in vec3 vN, vK, vP, vW; flat in vec2 vI; in float vHi, vThin;
 layout(location = 0) out vec4 outC; layout(location = 1) out vec4 outK;
 void main() {
   vec3 n = normalize(vN), k = normalize(vK);
@@ -67,7 +72,7 @@ void main() {
   vec2 g = abs(n.y) > .6 ? vP.xz : (abs(n.x) > .6 ? vP.zy : vP.xy);
   float b = noise(g * vec2(.9, 2.6) + vI.y) * .6 + noise(g * vec2(5., 1.3) + vI.y * 3.) * .4;
   c *= .955 + .09 * b;
-  if (s == 6) { outC = vec4(mix(c, vec3(1.), .25 + .25 * sin(time * 5. + vI.y)), 1.); outK = vec4(k * .5 + .5, vI.y / 255.); return; }
+  if (s == 6) { outC = vec4(mix(c, vec3(1.), .25 + .25 * sin(time * 5. + vI.y)), 1.); outK = vec4(k.xy * .5 + .5, vThin, vI.y / 255.); return; }
   if (s == 9) c = mix(c, vec3(1.), step(.62, fract((vP.x + vP.y * 1.4) * 1.1 + .2)) * .55);
   // paint worn off at the edges
   if (vHi > .5) { float w = noise(g * 3.1 + vI.y * 7.); c = mix(c, light[s], w > .26 ? 1. : .25); }
@@ -75,12 +80,12 @@ void main() {
   c = mix(c, shade[s] * (.96 + .08 * b), smoothstep(.06, .86, d));
   c = mix(c, shade[s] * .55, .6 * smoothstep(.72, 1., d));
   c = mix(c, tintC, tint * .6); c += flash;
-  outC = vec4(c, 1.); outK = vec4(k * .5 + .5, vI.y / 255.);
+  outC = vec4(c, 1.); outK = vec4(k.xy * .5 + .5, vThin, vI.y / 255.);
 }`
 // only depth, from the sun
 const DEEP = /* glsl */`precision highp float; layout(location = 0) out vec4 o; layout(location = 1) out vec4 p; void main() { o = vec4(1.); p = vec4(1.); }`
 
-const common = { sun: shared.sun, sunMap: shared.sunMap, sunMat: shared.sunMat, sunOn: shared.sunOn, time: shared.time }
+const common = { sun: shared.sun, sunMap: shared.sunMap, sunMat: shared.sunMat, sunOn: shared.sunOn, time: shared.time, high: shared.high, wide: shared.wide }
 export function paintOf(paint) {
   const c = coats(paint)
   return new ShaderMaterial({ glslVersion: GLSL3, vertexShader: VERT, fragmentShader: FRAG, blending: NoBlending, uniforms: { ...common, lit: { value: c.lit }, shade: { value: c.shade }, light: { value: c.light }, tint: { value: 0 }, tintC: { value: new Color('#fff') }, tag: { value: 0 }, flash: { value: 0 } } })
@@ -104,7 +109,7 @@ export function groundMat(colour = '#120d0c', strength = .85) {
           c = vec4(line * g, g); c = c * (1. - abs(t)) + (t > 0. ? vec4(vec3(t), t) : vec4(0., 0., 0., -t));
         }
         c = c * (1. - a) + vec4(ink * a, a);
-        if (c.a < .003) discard; outC = c; outK = vec4(.5, .5, .5, 0.);
+        if (c.a < .003) discard; outC = c; outK = vec4(.5, .5, 0., 0.);
       }`,
     uniforms: { ...common, ink: { value: new Color(colour) }, strength: { value: strength }, line: { value: new Color('#ffffff') }, grid: { value: 0 } } })
 }
@@ -114,32 +119,58 @@ precision highp float;
 uniform sampler2D tC, tK, tD; uniform vec2 res; uniform float w, near, far; uniform vec3 ink; uniform bool ortho;
 out vec4 o;
 float deep(vec2 u) { float d = texture(tD, u).x; if (ortho) return near + d * (far - near); float z = d * 2. - 1.; return 2. * near * far / (far + near - z * (far - near)); }
+/** The normal that the lines go by: it looks at you, so two of its numbers are enough. */
+vec3 way(vec4 k) { vec2 q = k.xy * 2. - 1.; return vec3(q, sqrt(max(0., 1. - dot(q, q)))); }
+/** A line for a small shape. Thinner than this it would break up. */
+float thin(float r, float f) { return max(r * f, min(r, .72)); }
 void main() {
-  vec2 px = gl_FragCoord.xy;
-  vec2 u = px / res;
-  // one odd point must not draw a ring around itself: a line needs more than one of the four directions
-  float joint = 0., crease = 0., gap = 0.;
-  vec4 m = texture(tK, u); float md = deep(u);
-  float r1 = w * 1.55, r2 = w * 1.02, r3 = w * .56;
-  // the outer line, measured on two rings, so that its edge is smooth
-  float A1 = 0., B1 = 0.;
-  for (int i = 0; i < 12; i++) { float a = float(i) * .5236; A1 += step(.001, texture(tK, u + vec2(cos(a), sin(a)) * (r1 + .45) / res).a); a += .2618; B1 += step(.001, texture(tK, u + vec2(cos(a), sin(a)) * max(r1 - .45, .5) / res).a); }
+  vec2 u = gl_FragCoord.xy / res;
+  vec4 m = texture(tK, u);
+  bool on = m.a > .001;
+  float r1 = w * 1.55, r2 = w * 1.02, r3 = w * .56, own = on ? m.b : 1.;
+  // The outer line, measured on two rings, so that its edge is smooth. Outside it goes with the unit, inside with the shape.
+  float A1 = 0., B1 = 0., a2 = 0., b2 = 0., rim = on ? max(r1 * own, .9) : r1;
+  for (int i = 0; i < 12; i++) { float a = float(i) * .5236; vec4 k = texture(tK, u + vec2(cos(a), sin(a)) * (rim + .45) / res); A1 += step(.001, k.a); a2 += step(.001, k.a) * step(.45, k.b); }
+  if (!on && A1 < .5) { o = texture(tC, u); return; }
+  for (int i = 0; i < 12; i++) { float a = float(i) * .5236 + .2618; vec4 k = texture(tK, u + vec2(cos(a), sin(a)) * max(rim - .45, .5) / res); B1 += step(.001, k.a); b2 += step(.001, k.a) * step(.45, k.b); }
   // a gap of one point between two plates is not an edge: 11 or 12 hits out of 12 count as inside
-  float outer = .5 * step(.5, A1) * step(A1, 10.5) + .5 * step(.5, B1) * step(B1, 10.5); bool hole = m.a < .001 && A1 > 10.5 && B1 > 10.5;
-  if (m.a < .001 && !hole) outer = .5 * step(.5, A1) + .5 * step(.5, B1);
+  bool hole = !on && A1 > 10.5 && B1 > 10.5;
+  float outer = .5 * step(.5, A1) * step(A1, 10.5) + .5 * step(.5, B1) * step(B1, 10.5);
+  // the tip of a horn or a fin: the lines of its two sides leave room for its colour
+  if (on && A1 < 4.5 && B1 < 5.5 && rim > 1.8) {
+    float c = 0., d = 0., r = max(rim * .45, .9);
+    for (int i = 0; i < 12; i++) { float a = float(i) * .5236; c += step(.001, texture(tK, u + vec2(cos(a), sin(a)) * (r + .45) / res).a); a += .2618; d += step(.001, texture(tK, u + vec2(cos(a), sin(a)) * max(r - .45, .5) / res).a); }
+    outer = .5 * step(c, 10.5) + .5 * step(d, 10.5);
+  }
+  if (!on && !hole) {
+    // where most of what is near is small, the outer line is thinner too
+    outer = .5 * step(max(.5, A1 * .5), a2) + .5 * step(max(.5, B1 * .5), b2);
+    if (outer < .99) {
+      float c = 0., d = 0., r = max(r1 * .62, 1.);
+      for (int i = 0; i < 12; i++) { float a = float(i) * .5236; c += texture(tK, u + vec2(cos(a), sin(a)) * (r + .45) / res).a; a += .2618; d += texture(tK, u + vec2(cos(a), sin(a)) * max(r - .45, .5) / res).a; }
+      outer = max(outer, .5 * step(.001, c) + .5 * step(.001, d));
+    }
+  }
+  // one odd point must not draw a ring around itself: a line needs more than one of the four directions
+  float joint = 0., crease = 0., gap = 0., least = 1., md = deep(u), rc = thin(r3, own);
   for (int i = 0; i < 4; i++) {
     float a = float(i) * .7854; vec2 v = vec2(cos(a), sin(a)) / res;
     vec4 A = texture(tK, u - v * r2), B = texture(tK, u + v * r2);
+    float f = min(own, min(A.a > .001 ? A.b : 1., B.a > .001 ? B.b : 1.)), r = r2;
+    if (f < .98) { r = thin(r2, f); A = texture(tK, u - v * r); B = texture(tK, u + v * r); }
     if (A.a > .001 && B.a > .001) {
-      joint += step(.003, abs(A.a - B.a));
-      float da = deep(u - v * r2), db = deep(u + v * r2);
-      gap += smoothstep(.25, .5, abs(da + db - 2. * md));
+      float j = step(.003, abs(A.a - B.a)), g = smoothstep(.25, .5, abs(deep(u - v * r) + deep(u + v * r) - 2. * md));
+      joint += j; gap += g;
+      if (j + g > .5) least = min(least, f);
     }
-    A = texture(tK, u - v * r3); B = texture(tK, u + v * r3);
-    if (A.a > .001 && B.a > .001) crease += smoothstep(.3, .5, length(A.rgb - B.rgb));
+    A = texture(tK, u - v * rc); B = texture(tK, u + v * rc);
+    if (A.a > .001 && B.a > .001) crease += smoothstep(.6, 1., length(way(A) - way(B)));
   }
-  float e = max(outer, max(smoothstep(1.02, 2.1, joint), max(smoothstep(1.02, 2.1, gap), .92 * smoothstep(1.02, 2.1, crease))));
+  // the thinnest lines are lighter as well
+  float e = max(smoothstep(1.02, 2.1, joint), smoothstep(1.02, 2.1, gap)) * mix(.62, 1., smoothstep(.1, .5, least));
+  e = max(outer, max(e, .92 * smoothstep(1.02, 2.1, crease) * mix(.5, 1., smoothstep(.1, .6, own))));
   vec4 c = texture(tC, hole ? u + vec2(1.5, 1.5) / res : u);
+  if (hole && c.a < .99) e = 1.;
   o = vec4(mix(c.rgb, ink, e), max(c.a, e));
 }`
 
@@ -181,6 +212,7 @@ export class Ink {
   }
   /** Draws the scene. line: how thick the ink is, in pixels. to: a render target, or none for the canvas. */
   draw(scene, camera, { line = 2, ink, w = this.w, h = this.h, key = 'main', to = null, x = 0, y = 0 } = {}) {
+    shared.high.value = h; shared.wide.value = line
     this.sun(scene)
     const t = this.#rt(w, h, key), u = this.post.uniforms
     this.gl.setRenderTarget(t); this.gl.setClearColor(0, 0); this.gl.clear(); this.gl.render(scene, camera)

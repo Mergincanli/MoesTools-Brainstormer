@@ -9,6 +9,7 @@ import { appData } from '../src/app/data.ts'
 import { unitOf } from '../src/app/drawing/draw.ts'
 import { build } from '../src/app/drawing/model.ts'
 import { shapeOf } from '../src/app/drawing/picture.ts'
+import { Kit } from '../src/app/kit/shape.js'
 import { bodies, parts, weapons } from '../src/app/kit/unit.js'
 
 const app = appData(generatorFile()), read = name => JSON.parse(fs.readFileSync(new URL(`../data/workshop/${name}.json`, import.meta.url), 'utf8'))
@@ -34,6 +35,16 @@ describe('the 3D drawings', () => {
     const { fittings, guns, actions } = read('parts')
     assert.deepEqual([...new Set(drawings({ fittings, guns, actions }))].filter(d => !(d in parts)), [])
     assert.deepEqual([...new Set(drawings(read('words').families))].filter(d => !(d in weapons)), [])
+  })
+  it('tells the ink how thick each shape is, so that small ones get thinner lines', () => {
+    const k = new Kit(), thick = () => { const { geo } = k.done()['']; return [...geo.attributes.thick.array] }
+    k.box(4, 3, 5); const large = thick().length
+    k.at(0, 3, 0, () => k.rod(.2, 6), [0, 0, 0], .5)
+    const all = thick()
+    assert.ok(all.slice(0, large).every(x => Math.abs(x - 4) < 1e-6), 'a box is as thick as the middle one of its sizes')
+    // The rod has 12 sides, so it is .4 wide one way and a little less the other way; half of that, because of the scale.
+    assert.ok(all.slice(large).every(x => x > .19 && x < .201), 'a long barrel is as thick as it is wide')
+    assert.equal(all.length, k.done()[''].geo.attributes.position.count)
   })
   it('builds units of every class and side', () => {
     let n = 0

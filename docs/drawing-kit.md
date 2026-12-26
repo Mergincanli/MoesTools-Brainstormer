@@ -25,7 +25,8 @@ A new part in the workshop needs a drawing with the same name: `tests/app-kit.te
 - Shapes: `k.loft` (stacked outlines: hulls, turrets, anything sloped), `k.plate` (an outline with thickness), `k.box`, `k.lathe` (turned: barrels, wheels, domes), `k.rod`, `k.tube` (cables, rails), `k.bolts`, `k.grille`, `k.strokes`.
 - Placing: `k.at(x, y, z, fn, [rx, ry, rz], scale)`, `k.mirror(fn)`, `k.around(n, fn)`, `k.one(fn)` (many shapes with no lines between them), `k.moving('recoil' | 'spin', pivot, fn)`.
 - Surfaces: `main` (the colour of the side), `frame` (dark structure), `trim` (accent), `panel` (second colour), `metal`, `rubber`, `glow` (lit), `accent` (pale), `ink` (black: holes and slots), `glass`.
-- Every shape gets a line around it by itself. Many tiny shapes side by side become a black smear: put them in `k.one`, or make them larger. Details under 0.12 disappear.
+- Every shape gets a line around it by itself. **The line fits the shape:** a large plate gets the bold line, a small gun or a wheel hub a thinner and lighter one, so its colour stays visible. Mustafa asked for this on 26 December 2026. The kit measures each shape by itself (the middle one of its three sizes, so a long barrel counts as thin), and `ink.js` compares that with the size of the picture.
+- Many tiny shapes side by side still become busy: put them in `k.one`, or make them larger. Details under 0.12 disappear.
 - `hi: true` on a ring of a loft (`hi: [n]` on a lathe) is the worn, bright edge. Use it on the top edge of every large shape.
 
 ## What good looks like

@@ -33,7 +33,7 @@ export const both = half => [...half, ...[...half].reverse().filter(([x]) => Mat
 export const star = (r, inner = r * .42, n = 5) => Array.from({ length: n * 2 }, (_, i) => { const a = i / n * Math.PI, k = i % 2 ? inner : r; return [Math.sin(a) * k, Math.cos(a) * k] })
 
 export class Kit {
-  constructor() { this.subs = { '': { p: [], n: [], k: [], i: [], pivot: [0, 0, 0] } }; this.sub = this.subs['']; this.m = new Matrix4(); this.piece = 0; this.held = false }
+  constructor() { this.subs = { '': { p: [], n: [], k: [], i: [], w: [], pivot: [0, 0, 0] } }; this.sub = this.subs['']; this.m = new Matrix4(); this.piece = 0; this.held = false; this.shape = null }
 
   // ---------------------------------------------------------------- where things go
   /** Runs fn with everything moved to [x, y, z], turned by rot (radians, order YXZ) and scaled. */
@@ -57,16 +57,31 @@ export class Kit {
   /** Everything in fn can move by itself, around the point [x, y, z] (here and now). Names in use: 'recoil', 'spin', 'gun', 'rotor'. */
   moving(name, [x, y, z], fn) {
     const was = this.sub, at = new Vector3(x, y, z).applyMatrix4(this.m)
-    this.sub = this.subs[name] ??= { p: [], n: [], k: [], i: [], pivot: at.toArray() }
+    this.sub = this.subs[name] ??= { p: [], n: [], k: [], i: [], w: [], pivot: at.toArray() }
     try { fn() } finally { this.sub = was }
     return this
   }
 
   // ---------------------------------------------------------------- triangles
-  #start(o) { if (!this.held) this.piece++; this.flip = this.m.determinant() < 0; this.nm = new Matrix3().getNormalMatrix(this.m); this.s = slotNo(o.m ?? 'main') }
+  /** wide: how thick the shape is, when the box around it does not tell. */
+  #start(o, wide) {
+    this.#measure()
+    if (!this.held) this.piece++; this.flip = this.m.determinant() < 0; this.nm = new Matrix3().getNormalMatrix(this.m); this.s = slotNo(o.m ?? 'main')
+    const e = this.m.elements
+    this.shape = { sub: this.sub, from: this.sub.w.length, lo: [Infinity, Infinity, Infinity], hi: [-Infinity, -Infinity, -Infinity], k: [0, 4, 8].map(i => Math.hypot(e[i], e[i + 1], e[i + 2])), wide }
+  }
+  /** Writes how thick the last shape is on all its corners: the ink around a small shape is thinner. A bar is as thick as it is wide, not as long. */
+  #measure() {
+    const h = this.shape
+    if (!h) return
+    const size = h.wide === undefined ? h.k.map((k, i) => k * (h.hi[i] - h.lo[i])).sort((a, b) => a - b)[1] : h.wide * Math.max(...h.k)
+    h.sub.w.fill(size, h.from)
+    this.shape = null
+  }
   #v(p, n, ink, hi) {
-    const s = this.sub, a = new Vector3(...p).applyMatrix4(this.m), b = new Vector3(...n).applyMatrix3(this.nm).normalize(), c = ink === n ? b : new Vector3(...ink).applyMatrix3(this.nm).normalize()
-    s.p.push(a.x, a.y, a.z); s.n.push(b.x, b.y, b.z); s.k.push(c.x, c.y, c.z); s.i.push(this.s, this.piece % 250 + 1, hi)
+    const s = this.sub, h = this.shape, a = new Vector3(...p).applyMatrix4(this.m), b = new Vector3(...n).applyMatrix3(this.nm).normalize(), c = ink === n ? b : new Vector3(...ink).applyMatrix3(this.nm).normalize()
+    s.p.push(a.x, a.y, a.z); s.n.push(b.x, b.y, b.z); s.k.push(c.x, c.y, c.z); s.i.push(this.s, this.piece % 250 + 1, hi); s.w.push(1)
+    if (h) for (let i = 0; i < 3; i++) { h.lo[i] = Math.min(h.lo[i], p[i]); h.hi[i] = Math.max(h.hi[i], p[i]) }
   }
   /** One triangle. n: one normal, or one for each corner. ink: the normal the lines go by. hi: 1 on an edge that catches the light. */
   tri(a, b, c, n, ink, hi = 0) {
@@ -164,7 +179,7 @@ export class Kit {
   rod(r, len, o = {}) { const b = Math.min(o.b ?? r * .16, len / 3); return this.lathe([[0, 0], [r - b, 0], [r, b], [r, len - b], [r - b, len], [0, len]], { axis: 'z', n: 12, hi: [1, 3], ...o }) }
   /** A pipe or cable through points. */
   tube(pts, r, o = {}) {
-    this.#start(o)
+    this.#start(o, r * 2)
     const n = o.n ?? 8, P = [], V = pts.map(p => new Vector3(...p)), step = o.step ?? 6
     for (let i = 0; i + 1 < V.length; i++) for (let k = 0; k < (V.length > 2 ? step : 1); k++) P.push(spline(V, i, k / step))
     P.push(V[V.length - 1])
@@ -194,13 +209,14 @@ export class Kit {
 
   /** The finished geometry of each moving group: { name: { geo, pivot } }. */
   done() {
+    this.#measure()
     const out = {}
     for (const [name, s] of Object.entries(this.subs)) {
       if (!s.p.length) continue
       const g = new BufferGeometry(), p = new Float32Array(s.p), [x, y, z] = s.pivot
       for (let i = 0; i < p.length; i += 3) { p[i] -= x; p[i + 1] -= y; p[i + 2] -= z }
       g.setAttribute('position', new BufferAttribute(p, 3)); g.setAttribute('normal', new BufferAttribute(new Float32Array(s.n), 3))
-      g.setAttribute('inkN', new BufferAttribute(new Float32Array(s.k), 3)); g.setAttribute('info', new BufferAttribute(new Float32Array(s.i), 3))
+      g.setAttribute('inkN', new BufferAttribute(new Float32Array(s.k), 3)); g.setAttribute('info', new BufferAttribute(new Float32Array(s.i), 3)); g.setAttribute('thick', new BufferAttribute(new Float32Array(s.w), 1))
       g.computeBoundingBox(); g.computeBoundingSphere()
       out[name] = { geo: g, pivot: s.pivot }
     }
