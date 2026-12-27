@@ -41,3 +41,14 @@ The five checked jobs `j10-renegade` to `j14-renegade` are joined in `data/units
 | Hotwire, Rocket Soldier Officer | confidence high becomes medium | the guides beside the wiki are first drafts, and no official text is about these two units |
 
 One finder then read the 11 units side by side, with the notes, the pages and like units of other games: 2 findings, both about notes and both fixed ([consistency-renegade.json](consistency-renegade.json)). No new pattern was needed: the five links of the game go to patterns that exist, and the wish for a pattern that disarms charges is covered by variants of `repair-allies` and `throw-explosive`.
+
+## Part 4: Kane's Wrath
+
+The five checked jobs `j15-cnc3` to `j19-cnc3` are joined in `data/units/cnc3.json` (11 units). The Mammoth Armored Reclamation Vehicle has the short id `cnc3.gdi.marv`, because the manual heads its entry so; the prep and trim records still use the long one. What changed in coded values on the way:
+
+| Unit | Change | Why |
+|---|---|---|
+| Mechapede, Devourer Tank, Venom | the lasers' delivery: beam becomes hitscan | in the game data each shot lands at once and does its harm in one lump; the Avatar's checker had read it so, and the same reading now holds for the whole game |
+| Avatar | countered_by: weapon:explosives becomes pattern:execute-target | a Commando's charge is an ability with its own button, and grenades barely scratch the walker (consistency check) |
+
+One finder then read the 11 units side by side, with the notes, the pages, the released game data and like units of other games: 4 findings, all confirmed against the game data and fixed ([consistency-cnc3.json](consistency-cnc3.json)). Besides the link above they are facts in notes: what the Avatar can run over, which donors outrun it, and whose Obelisks a Beam Cannon can charge.

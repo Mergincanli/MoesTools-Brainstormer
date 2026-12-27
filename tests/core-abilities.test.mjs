@@ -276,7 +276,7 @@ describe('A12: a unit that can only fly forward never deploys', () => {
 
 describe('A13: a pattern behind a switch', () => {
   const LEADER = 'lose-match-on-death'
-  const q = { seed: 'leader-107', spice: 5, inputs: { tier: 't2' } }
+  const q = { seed: 'leader-974', spice: 5, inputs: { tier: 't2' } }
 
   it('is on no card unless the request turns the switch on, and the card then says so', () => {
     const on = roll(data, { ...q, switches: ['leader'] })

@@ -7,11 +7,11 @@ What the research covers so far, and where it is thin. Every number is counted f
 ## TL;DR
 
 - **Units:** 181 from 15 games of 7 franchises. 15 games on the list have no units yet.
-- **Patterns:** 103, without the 3 that were merged or rejected. 85 of them are known from five or more franchises, and 1 from one only.
+- **Patterns:** 107, without the 3 that were merged or rejected. 88 of them are known from five or more franchises, and 1 from one only.
 - **Thinnest classes:** Naval (research only) (1 unit), Drone / support (7 units) and Hovercraft (10 units).
 - **No tier:** 20 units. **No price:** 9 units.
 - **Rule breaks:** 72, on 54 units. These are real units that do something our rules call unusual.
-- **Vocabulary gaps:** 239 notes on 138 units. The most are on roles (70), body plans (31) and mobility types (29). In 176 of them the word lists have no such term; in the other 63 they have it, and the field rules chose another.
+- **Vocabulary gaps:** 237 notes on 136 units. The most are on roles (70), body plans (31) and mobility types (29). In 174 of them the word lists have no such term; in the other 63 they have it, and the field rules chose another.
 
 ## 1. Games by class
 
@@ -57,21 +57,21 @@ A unit counts once in a category, however many of its patterns it uses.
 
 | Category | Patterns | Also in | Units that use one |
 |---|---:|---:|---:|
-| Support | 20 | 18 | 35 |
-| Weapon behaviour | 15 | 10 | 35 |
+| Support | 21 | 19 | 36 |
+| Weapon behaviour | 16 | 11 | 37 |
 | Control | 12 | 8 | 21 |
-| Defence | 10 | 9 | 17 |
-| Area | 7 | 8 | 25 |
+| Defence | 11 | 9 | 18 |
+| Area | 7 | 9 | 25 |
 | Conversion | 7 | 3 | 13 |
 | Mobility | 6 | 9 | 36 |
 | Stealth and deception | 6 | 2 | 24 |
 | Transport and garrison | 6 | 2 | 21 |
 | Summon | 5 | 3 | 18 |
-| Mode change | 4 | 5 | 31 |
+| Mode change | 4 | 6 | 31 |
 | Infiltration | 3 | 2 | 14 |
-| Progression | 2 | 3 | 33 |
+| Progression | 3 | 3 | 34 |
 
-In the registry without a pattern file: Brace (`brace`), Fire countermeasures (`fire-countermeasures`), Relay a shot off an ally (`relay-off-ally`), Grow segments (`grow-segments`) and Spot for artillery (`spot-for-artillery`). No researched unit needs them yet, so they are not counted.
+In the registry without a pattern file: Fire countermeasures (`fire-countermeasures`). No researched unit needs it yet, so it is not counted.
 
 ## 4. Patterns by how many franchises use them
 
@@ -80,12 +80,12 @@ games that the pattern file names as examples, so it says how far the idea has s
 
 | Franchises | Patterns, researched | Patterns, known |
 |---:|---:|---:|
-| 1 | 51 | 1 |
+| 1 | 55 | 1 |
 | 2 | 21 | 2 |
 | 3 | 15 | 5 |
-| 4 | 12 | 10 |
-| 5 | 3 | 22 |
-| 6 | 1 | 15 |
+| 4 | 12 | 11 |
+| 5 | 3 | 24 |
+| 6 | 1 | 16 |
 | 7 |  | 15 |
 | 8 |  | 14 |
 | 9 |  | 8 |
@@ -95,7 +95,7 @@ games that the pattern file names as examples, so it says how far the idea has s
 | 13 |  | 2 |
 | 17 |  | 1 |
 
-51 patterns rest on units of one franchise. Each pattern, the most widespread first:
+55 patterns rest on units of one franchise. Each pattern, the most widespread first:
 
 | Pattern | Category | Units | Researched | Known |
 |---|---|---:|---:|---:|
@@ -158,6 +158,7 @@ games that the pattern file names as examples, so it says how far the idea has s
 | Block abilities (`block-abilities`) | Control | 1 | 1 | 6 |
 | A weapon that runs on energy (`fuel-weapon-with-energy`) | Weapon behaviour | 1 | 1 | 6 |
 | Grab and hold (`grab-and-hold`) | Control | 1 | 1 | 6 |
+| Grow segments (`grow-segments`) | Progression | 1 | 1 | 6 |
 | Rage when wounded (`rage-when-wounded`) | Weapon behaviour | 1 | 1 | 6 |
 | Shed weapons for speed (`shed-weapons-for-speed`) | Weapon behaviour | 1 | 1 | 6 |
 | Steer a beam from orbit (`steer-orbital-beam`) | Area | 1 | 1 | 6 |
@@ -173,6 +174,7 @@ games that the pattern file names as examples, so it says how far the idea has s
 | Recover a wreck (`recover-wreck`) | Conversion | 2 | 1 | 5 |
 | Bond with one partner (`bond-with-partner`) | Support | 1 | 1 | 5 |
 | Boost a production building (`boost-production`) | Support | 1 | 1 | 5 |
+| Brace (`brace`) | Defence | 1 | 1 | 5 |
 | Hold a beam that builds up (`channel-ramping-damage`) | Weapon behaviour | 1 | 1 | 5 |
 | Heal from a harmful effect (`heal-from-debuff`) | Conversion | 1 | 1 | 5 |
 | A shield that absorbs damage (`raise-shield`) | Defence | 1 | 1 | 5 |
@@ -180,12 +182,14 @@ games that the pattern file names as examples, so it says how far the idea has s
 | Sacrifice for allies (`sacrifice-for-allies`) | Support | 1 | 1 | 5 |
 | Shrug off control (`shrug-off-control`) | Defence | 1 | 1 | 5 |
 | Spawn a decoy (`spawn-decoy`) | Stealth and deception | 1 | 1 | 5 |
+| Spot for artillery (`spot-for-artillery`) | Support | 1 | 1 | 5 |
 | Spread an infection (`spread-infection`) | Weapon behaviour | 1 | 1 | 5 |
 | Strip effects (`strip-effects`) | Support | 1 | 1 | 5 |
 | Tether your guns to a target (`tether-to-target`) | Weapon behaviour | 1 | 1 | 5 |
 | Web between allies (`web-between-allies`) | Area | 1 | 1 | 5 |
 | Fortify on death (`fortify-on-death`) | Defence | 2 | 1 | 4 |
 | Merge two units into one (`merge-into-unit`) | Mode change | 2 | 1 | 4 |
+| Relay a shot off an ally (`relay-off-ally`) | Weapon behaviour | 2 | 1 | 4 |
 | Confuse enemies (`confuse-enemies`) | Control | 1 | 1 | 4 |
 | Crawl on after death (`crawl-on-after-death`) | Defence | 1 | 1 | 4 |
 | Deal damage as a share of health (`deal-percent-damage`) | Weapon behaviour | 1 | 1 | 4 |
@@ -282,7 +286,7 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Body plans | 31 | 31 |  |
 | Mobility types | 29 | 29 |  |
 | Damage types | 11 | 8 | 3 |
-| Mechanics without a pattern of their own | 21 | 21 |  |
+| Mechanics without a pattern of their own | 19 | 19 |  |
 | Weapon families | 7 | 7 |  |
 | Weapon traits | 12 | 12 |  |
 | Unit classes | 4 | 4 |  |
@@ -457,9 +461,7 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 |---|---|---|
 | MARV (Command & Conquer 3: Tiberium Wars) | gather-resources | harvest on the move with no drop-off |
 | Saboteur (Command & Conquer 3: Tiberium Wars) | no pattern | a restore-structure pattern: give up the unit, or send it, to mend a friendly building or bridge at once |
-| Venom (Command & Conquer 3: Tiberium Wars) | relay-off-ally | The planned pattern is written from the shooter's side; here the unit is the teammate who holds still and passes the shot on. |
 | Devourer Tank (Command & Conquer 3: Tiberium Wars) | overclock-self | charge the weapon from a resource field |
-| Titan (Command & Conquer 3: Tiberium Wars) | brace | timed immunity to EMP or control |
 | Refractor (Command & Conquer 4: Tiberian Twilight) | retaliate-on-hit | a reflect pattern at any range: a held front shield that turns shots back while the unit does not fire |
 | Engineer (Command & Conquer 4: Tiberian Twilight) | no pattern | a clear-mines pattern: find and destroy or defuse enemy mines |
 | Hunter (Halo Wars) | upgrade-in-field | deflect-shots |
