@@ -31,6 +31,7 @@ This is the record of the pattern phase for the first part of batch R2 (runbook,
 - **The Spanner's System Restore** links `strip-effects` alone. It heals nothing, so `repair-allies` left the unit.
 - **`grab-and-hold`** lost a variant that `dash` already has as pin-charge.
 - **Workshop words:** `strip-effects` has no "gives" tag. Each tag there is brought to the player in a fixed sentence, and none of those sentences is true for a wipe.
+- **The retreat key** belongs to the driver, by an approved rule: only the driver has the keys that move the unit (A5). The generator does not see yet that `retreat-to-base` is such a key, so the pattern is kept off vehicles with a commander until a small change in the code.
 
 ## What the generator had to learn
 
@@ -46,7 +47,6 @@ These change something he approved or confirmed, so they wait. Until then the cu
 2. **Two pairs for the "same mechanic" list** (rule A11: two abilities that do the same never share a card). Recommended: yes to both.
    - crawl-to-steal with `hijack-vehicle`: both steal vehicles.
    - the cleanse variant of `repair-allies` with the friend-cleanse variant of `strip-effects`: both clean friends.
-3. **Who holds the retreat key?** On a vehicle with a separate driver, a retreat key should stay with the driver. No rule says so for this pattern, so it is kept off vehicles with a commander.
-4. **What cooldown for an ability that uses up the unit?** A unit that blows itself up, or that becomes a building for good, can press its key once. A card still gives it a cooldown, often a short one, because no generator rule covers this. It touches `self-destruct` and three versions of `unpack-into-base` (for-good, crewed-post and resource-site). Recommended: rule A4 gives such one-way abilities "once per life". The other choice is to leave it.
+3. **What cooldown for an ability that uses up the unit?** A unit that blows itself up, or that becomes a building for good, can press its key once. A card still gives it a cooldown, often a short one, because no generator rule covers this. It touches `self-destruct` and three versions of `unpack-into-base` (for-good, crewed-post and resource-site). Recommended: rule A4 gives such one-way abilities "once per life". The other choice is to leave it.
 
 Each pattern file also has its own open questions for the game design.
