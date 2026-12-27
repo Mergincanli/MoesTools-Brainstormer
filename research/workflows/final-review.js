@@ -9,7 +9,7 @@ export const meta = {
 // }
 // Add 'tooling' to the dimensions when the batch changed scripts, tests or workflows.
 // Fix only the findings marked real, then run verify-fixes.js (runbook section 7).
-const REPO = '/home/user/MoesTools-Brainstormer'
+const REPO = '/home/user/Unitforge'
 const B = args.batch
 
 // Rules every agent gets with its brief, word for word (docs/research-runbook.md, "The quality bar"): the rule on
@@ -51,7 +51,7 @@ A usage limit can cut you off part way, and you would then be started again with
 - When the work is done, add a last line DONE, then give your answer.
 Pages fetched before are cached in ${root}/.cache/sources/<site>/ (one JSON file per page, named after its path; the raw field holds the page text or, for a wiki page, its source, and the rendered field holds the rendered wiki page): look there before fetching a page. Read long files and pages in parts, by searching for the section you need.`
 
-const COMMON = `Unit Forge (repo ${REPO}, read only for you: do not edit anything) is a research database of real RTS and shooter units, coded with fixed word lists (version 1.2.0, approved), that feeds a generator of original unit concepts for a top-down team shooter. The branch checked out is research batch ${B.id.toUpperCase()} (${B.scope}), compared with ${BASE}. docs/research-runbook.md is the procedure, and research/${B.id}/README.md the batch report. House rules: plain words, paraphrase only (never six or more words copied from a cited page), mechanics over numbers. Wikis through their API, two seconds apart, retry after a 429. npm run check:merge runs every check.`
+const COMMON = `Unit Forge (repo ${REPO}, read only for you: do not edit anything) is a research database of real RTS and shooter units, coded with fixed word lists (version 1.3.0, approved), that feeds a generator of original unit concepts for a top-down team shooter. The branch checked out is research batch ${B.id.toUpperCase()} (${B.scope}), compared with ${BASE}. docs/research-runbook.md is the procedure, and research/${B.id}/README.md the batch report. House rules: plain words, paraphrase only (never six or more words copied from a cited page), mechanics over numbers. Wikis through their API, two seconds apart, retry after a 429. npm run check:merge runs every check.`
 
 const out = await pipeline(
   args.dimensions,

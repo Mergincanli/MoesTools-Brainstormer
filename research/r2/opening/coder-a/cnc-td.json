@@ -1,0 +1,282 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "cnc-td",
+  "units": [
+    {
+      "id": "cnc-td.nod.stealth-tank",
+      "game": "cnc-td",
+      "faction": "nod",
+      "name": "Stealth Tank",
+      "lineage": "stealth-tank",
+      "flavour_affinity": ["empire"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["scout"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Communications Center",
+        "basis": "Nod's Airstrip builds it once a Communications Center stands, which is one tech step past the factory. It is build level 5 in multiplayer. The wiki's info box labels it tier 3; the gate in the released code counts."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 900,
+        "basis": "List price: half as much again as Nod's Light Tank and a little more than GDI's Medium Tank, which still leaves it below the high band."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["crush"],
+        "speed": "fast",
+        "speed_raw": 1.94,
+        "notes": "About twice the Minigunner's pace and well ahead of the Light Tank and the Medium Tank, though the Buggy, the Humvee and the Recon Bike outrun it. It can run soldiers over, which uncovers it."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "A low tracked hull with no turret and two launch pods that point forward, so the whole vehicle turns to aim."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "The fifth step of the armour-class order decided, since the class descriptions name no missile carrier: it has the Humvee's armour type with clearly less health, and only about a third of the Light Tank's health. The manual also words its armour as light."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "The game has no fog of war. It lifts the black shroud four times as far as the Minigunner, about as far as its missiles reach. It gives no help in finding other cloaked units."
+      },
+      "armament": [
+        {
+          "name": "Dragon TOW Rockets",
+          "slot": "primary",
+          "family": "guided-missiles",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "lock-on",
+          "range": "long",
+          "can_target": ["ground-vehicle", "infantry", "structure", "low-air", "high-air", "naval"],
+          "traits": ["anti-air"],
+          "summary": "A pair of homing missiles that fly over walls, followed by a long reload. The tank must be standing still with its hull turned to the target. Armour-piercing: full effect on heavy armour, a little less on light armour and wooden buildings, about half on concrete and only a quarter on soldiers, at whom they also tend to stray."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The released code gives it a crew, and one of them sometimes gets out of the wreck."
+      },
+      "abilities": [
+        {
+          "name": "Lazarus shield",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "An always-on cloak with no button, held while parked or driving, during which enemies cannot fire straight at it. Firing drops it until the launchers have reloaded, running over a soldier drops it too, and a hit makes it shimmer. It also flickers into view when it moves in right beside an enemy soldier or certain buildings. Close to destruction it only rarely manages to hide again. A human player's tank left idle picks no targets, so it does not give itself away; on the guard order it does.",
+          "patterns": ["cloak"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "in-game",
+        "notes": "Only by chance, about half the time: one Minigunner climbs out of the wreck, badly hurt."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Unseen while it waits or drives, it chooses when to strike, then slips away once the cloak returns."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Quick for a tank, so it can raid far from home and get clear again."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "Its homing missiles reach aircraft as well as targets on the ground, so it can guard friends from the air threat."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "Its tracks can run down enemy soldiers, at the price of showing itself."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Thin armour and little health: once it is seen, even a medium tank can finish it quickly."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Its missiles do only a quarter of their damage to soldiers and often miss them."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Every shot uncovers it, and soldiers or base defences close by spoil the hiding."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "A soldier it drives right up to makes it flicker into view, and its missiles hurt soldiers very little."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Base defences, guard towers above all, uncover it when it comes close and open fire on its thin hull."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Once it is uncovered, even a medium tank has the upper hand thanks to the raider's light armour."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "role:logistics",
+          "why": "It can creep up on an unguarded Harvester, destroy it and fade out before help arrives."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Buildings left without defenders, power plants among them, are open to surprise volleys; losing power can switch off some defences."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Its missiles home in on aircraft, and a guide rates it strong against them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Nod's battle tanks can take on GDI's when they have numbers and support such as Stealth Tanks and Artillery; the tanks hold the front that this thin hull cannot."
+        },
+        {
+          "ref": "unit:cnc-td.nod.light-tank",
+          "why": "The Light Tank's wiki page names Stealth Tanks, with Artillery, as the support that lets it face GDI's tanks."
+        },
+        {
+          "ref": "role:logistics",
+          "why": "A few of them can stand guard over friendly Harvesters, above all against aircraft."
+        },
+        {
+          "ref": "unit:cnc-td.nod.stealth-tank",
+          "why": "A guide suggests groups of them for surprise attacks, while keeping them off the front line."
+        }
+      ],
+      "memorable": "The missile tank that is not there until it fires: it appears out of nowhere, lets fly and melts away again.",
+      "as_player": "You drive a quick, thin-skinned missile raider that stays hidden until you shoot. Stop, swing the hull onto a soft spot, loose the pair, then pull back while the launchers reload and the cloak closes. Give soldiers and towers a wide berth.",
+      "sources": [
+        {
+          "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/e/e9/CC-Manual.pdf/revision/latest",
+          "title": "Command & Conquer manual (Gold edition), scan hosted by the Command & Conquer Wiki",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "version": "Gold edition manual",
+          "note": "The publisher's manual. The Stealth Tank's entry on printed page 55 gives its armour and range words, price, missiles, the shield that hides it and drops while it fires, and who can still spot it up close; the Nod table on page 61 lists what it needs. The entry's picture shows the launch pods. Paraphrases checked by hand against a text dump of the PDF.",
+          "supports": [
+            "armament/0",
+            "abilities/0",
+            "body",
+            "armour",
+            "countered_by/0",
+            "countered_by/1",
+            "tier",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Stealth_tank_(Tiberian_Dawn)",
+          "title": "Stealth tank (Tiberian Dawn), Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Info box, background and game unit sections: the role label, attacking harvesters and unguarded buildings, how medium tanks handle it once found, hit and run, and aircraft needing a direct order. Its quote box copies the manual. The gallery's classic picture shows two forward pods on a turretless hull.",
+          "supports": [
+            "tier",
+            "body",
+            "strengths",
+            "weaknesses",
+            "countered_by/2",
+            "counters/0",
+            "counters/1",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://strategywiki.org/wiki/Command_%26_Conquer/Nod_units",
+          "title": "Command & Conquer/Nod units, StrategyWiki",
+          "kind": "guide",
+          "accessed": "2026-12-26",
+          "note": "Stealth Tank box and text: targets on ground and in the air, its strong-against line, crushing, scouting, detection by neighbouring soldiers and defences, groups that raid or guard Harvesters.",
+          "supports": ["roles/secondary", "armament/0/can_target", "strengths", "counters", "combos/2", "combos/3"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UDATA.CPP",
+          "title": "UDATA.CPP (vehicle data), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "version": "2025 source release of the original game",
+          "note": "The Stealth Tank's entry beside the Humvee's and the Light Tank's: price, build level, needed building, health, armour type, sight, top speed, tracks, no turret, crew, crushing and cloaking flags.",
+          "supports": ["tier", "cost_band", "mobility", "armour", "sensors", "body", "crew", "on_death"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/CONST.CPP",
+          "title": "CONST.CPP (constants), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "version": "2025 source release of the original game",
+          "note": "Weapon table: the Dragon missile reaches twice as far as the M16 and reloads much more slowly. Warhead table: what armour-piercing hits do to each armour type.",
+          "supports": ["armament/0/damage", "armament/0/range", "weaknesses/1"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Scout rests on the cloak that is always on (the fourth step of the secondary-role order). Anti-armour and anti-air are left out although the missiles hit both: no armour type takes more than full damage from them, the manual gives the unit no strong-against line, no source read labels this weapon anti-tank or anti-aircraft, and the wiki's role line labels only the unit. A passing comment in BULLET.CPP about anti-tank missiles in general is not read as such a label."
+        },
+        {
+          "path": "body/plan",
+          "note": "Fixed-gun hull rests partly on pictures (the manual's page 55 and the wiki's classic sprite), which show two forward pods on a turretless hull. A launcher rack is the other reading, since the unit is a light missile carrier."
+        },
+        {
+          "path": "body/size",
+          "note": "No source gives a footprint. It is coded large by the size list's tank examples."
+        },
+        {
+          "path": "armament/0",
+          "note": "Uncited code of the original game, on GitHub beside the files above: BBDATA.CPP marks the Dragon projectile as homing, flying over walls and good against aircraft; BULLET.CPP makes it stray when aimed at a soldier; TURRET.CPP stops a vehicle without a turret from firing while it drives and makes its hull face the target."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Ships are listed because the game has a Gunboat, which appears only in single-player missions and is outside this research; multiplayer has no ships."
+        },
+        {
+          "path": "abilities/0",
+          "note": "Uncited code of the original game: TECHNO.CPP hides it again after the reload, rarely when badly hurt, and makes it shimmer when hit; FOOT.CPP makes it shimmer beside enemy soldiers and scanner buildings and keeps an idle human tank from picking targets; DRIVE.CPP uncloaks it after it crushes a soldier."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The wiki says it will not open fire on aircraft unless ordered to. The code is wider and narrower at once: an idle human tank picks no target of any kind, and on the guard order it picks them, aircraft included.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by/1",
+          "note": "How close defences must be is disputed. The uncited Stealth page of the Command & Conquer Wiki says every base defence detects it as far as that defence can shoot; the code (FOOT.CPP) and the StrategyWiki page need the tank to be next to them; the manual only says too close.",
+          "sources_disagree": true
+        },
+        {
+          "path": "on_death",
+          "note": "The chance of a survivor comes from the uncited UNIT.CPP of the original code (damage routine), together with the crew flag in the vehicle data."
+        },
+        {
+          "path": "combos/0",
+          "note": "Both Light Tank entries come from the uncited page Light Tank (Tiberian Dawn), Command & Conquer Wiki, where the text on fighting GDI's tanks asks for numbers and support from vehicles such as these."
+        }
+      ],
+      "researched_by": "batch r2, agent open-td-a",
+      "review": {
+        "status": "unchecked"
+      }
+    }
+  ]
+}

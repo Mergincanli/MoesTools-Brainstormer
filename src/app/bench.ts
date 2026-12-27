@@ -224,7 +224,13 @@ export function refit(app: AppData, b: Bench, at: string, to?: (Pick<BuiltPart, 
   const make = (swap: Record<string, string[]>): Build => fitOut(app.gen, app.shop, card, { parts: countOf(all) + (to === undefined && place ? 1 : 0), fit: b.picks.fit, self, keep: all, swap })
   let next = make(to === undefined && had ? { [at]: had } : {}), now = had
   // Every part of that place has been shown: begin again.
-  if (to === undefined && old && !next.parts.some(p => p.at === at)) { now = [old.id]; next = make({ [at]: now }) }
+  if (to === undefined && old && !next.parts.some(p => p.at === at && !had?.includes(p.id))) { now = [old.id]; next = make({ [at]: now }) }
+  // Only one part fits that place: it takes its next weapon, if it has more than one, or stays as it is.
+  if (to === undefined && old && !next.parts.some(p => p.at === at && p.id !== old.id)) {
+    const choice = optionsAt(app.shop, card, build, at), i = choice.findIndex(o => o.id === old.id && o.family === old.family)
+    const x = choice[(i + 1) % choice.length]
+    return x && choice.length > 1 ? refit(app, b, at, { ...x, ...(x.kind === 'gun' ? { hand: !!old.hand } : {}) }) : b
+  }
   const kept = to === null ? b.kept.filter(x => x !== at) : b.kept
   return follow({ ...put(b, { card, build: next, seed, seen: now ? { ...seen, [at]: now } : seen }), kept })
 }

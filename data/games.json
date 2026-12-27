@@ -621,7 +621,7 @@
       "franchise": "Command & Conquer",
       "control": "commanded",
       "research_bucket": "r2",
-      "version_researched": "The original game's final rules (DOS patch 1.22 and the Windows 95 Gold edition) with The Covert Operations, as the Command & Conquer Wiki and the source code EA released in 2020 describe them in October 2026; balance changes made by the 2020 Remastered Collection patches, such as the APC needing a Repair Facility, are noted where they differ",
+      "version_researched": "The original game's final rules (DOS patch 1.22 and the Windows 95 Gold edition) with The Covert Operations, as EA's source code for the original game (electronicarts/CnC_Tiberian_Dawn), the Gold manual and the Command & Conquer Wiki describe them in October 2026. The 2020 Remastered Collection code (CnC_Remastered_Collection, folder TIBERIANDAWN) gives the same values except where the remaster changed the data; where the two differ, the original code counts and the 2020 value goes in notes (the Recon Bike can be crushed, and a computer player's Chem Warrior runs from danger, only in the original). Balance changes made by the Remastered Collection patches, such as the APC needing a Repair Facility, are noted where they differ",
       "expansions": [
         {
           "id": "cnc-td-covert-operations",
@@ -667,6 +667,10 @@
           "band": "t2"
         },
         {
+          "gate": "Obelisk of Light",
+          "band": "t2"
+        },
+        {
           "gate": "Helipad",
           "band": "t1"
         },
@@ -691,9 +695,9 @@
         "high": 980,
         "very-high": 1400
       },
-      "speed_reference": "Minigunner (both sides' basic rifle infantry): speed 8 on the game's internal speed scale (MPH_SLOW in the released source code), against 18 for the Medium Tank",
-      "sight_reference": "Minigunner: sight range 1 in the released source code (IDATA.CPP). Vehicles' sight ranges are in UDATA.CPP, on the same scale",
-      "range_reference": "Minigunner's M16: range 0x0200 in the weapon table of the released source code (CONST.CPP). Compare every weapon's range from that table. Weapon ranges are in leptons, 256 (0x0100) to a cell, while sight ranges are in cells (FUNCTION.H, Cell_To_Lepton), so convert before the off-screen test compares a reach with a sight figure: 0x0200 is two cells",
+      "speed_reference": "Minigunner (both sides' basic rifle infantry): MaxSpeed MPH_SLOW, which is 8 (IDATA.CPP; DEFINES.H gives each MPH_ name its number, and the wiki's landspeed repeats it), against MPH_MEDIUM, 18, for the Medium Tank. Those two figures are not comparable as they stand. Tiberian Dawn bands compare paces worked out from EA's code for the original game (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/<FILE>; the 2020 Remastered copy moves units the same way unless its lobby rules scale a side's ground speed), because infantry, vehicles and aircraft turn MaxSpeed into movement differently; the steps below need no simulation. Let m be the unit's MaxSpeed number (6, 8, 10, 12, 18, 30, 35 or 40); a cell is 256 leptons.\n\nThe reference's pace: a walking soldier keeps full throttle on any ground and strides m leptons a tick (one less going north or east, from rounding). It snaps onto the next cell's spot once within 16 leptons and then stands for one tick before the next cell (INFANTRY.CPP, AI; COORD.CPP, Move_Point). So a straight cell takes floor(240 / (m - 1)) + 3 ticks going north or east and floor(240 / m) + 3 going south or west: 37 and 33 ticks for the Minigunner, an average of 7.338 leptons a tick. Diagonally (362 leptons a cell) it averages 7.780. Divide each straight pace by 7.338 and each diagonal pace by 7.780.\n\nInfantry follow the same rule: m 6 (Rocket Soldier) gives 0.75 (slow); m 8 (Minigunner, Engineer, Chem Warrior) 1.00; m 10 (Grenadier, Flamethrower Infantry, Commando) 1.25, diagonal 1.19 (medium).\n\nVehicles: UDATA.CPP makes each one wheeled (SPEED_WHEEL: Humvee, Buggy, Recon Bike, Harvester, MCV) or tracked (SPEED_TRACK: all the others). Clear ground cuts the throttle to 112/256 (tracked) or 160/256 (wheeled) (CONST.CPP, the Ground table; DRIVE.CPP, Start_Of_Move), so each tick banks a = m x 112 / 256 or m x 160 / 256, rounded to the nearest whole number, and the vehicle runs along its track in steps of 10 leptons. A straight cell takes floor(240 / a) ticks and a diagonal cell floor(320 / a) (DRIVE.CPP, While_Moving). Tracked, straight (diagonal): m 12 0.73 (0.73), slow (Mammoth Tank, Artillery); m 18 1.16 (1.16), medium (Light, Medium and Flame Tanks, Rocket Launcher, SSM Launcher); m 30 1.94 (1.94), fast (Stealth Tank); m 35 2.18 (2.22), fast (APC). Wheeled: m 12 1.16 (1.16), medium (Harvester, MCV); m 30 2.91 (2.91), very fast (Humvee, Buggy); m 40 3.88 (3.88), very fast (Recon Bike). Example, Medium Tank: m 18 and a 8, so 30 ticks a straight cell, 8.53 leptons a tick, 1.16 (medium), not the 2.25 that 18 / 8 suggests.\n\nAircraft fly at full throttle with no per-cell loss, moving in steps of 10 leptons and carrying the rest to the next tick (FLY.CPP, Physics), so they make close to m leptons a tick: the Orca and Apache (m 40) about 5.4 times the reference and the Chinook (m 30) about 4.0, all very fast.\n\nStore the straight ratio as speed_raw, rounded once from the exact pace (the Minigunner's unrounded straight pace is 7.338247), never from a figure already rounded. No unit's straight and diagonal ratios fall in different bands, and none rounds onto an edge. Leave out damage (below half health a vehicle gets three quarters of the throttle), prone crawling, flag carrying, roads (where tracked vehicles get the wheeled throttle) and crates.",
+      "sight_reference": "None: Tiberian Dawn has no fog of war in any mode (the game has no setting for it), only a black shroud over unexplored ground that stays lifted once a unit has seen it, enemy units on it included. So every sight band is a medium proposal. A unit's sight range (in cells: IDATA.CPP, UDATA.CPP, AADATA.CPP) is how far it lifts the shroud; the Minigunner's is 1, among the shortest, and aircraft have none. Say in sensors.notes, in words, how far the unit lifts the shroud compared with the Minigunner (for example, four times as far), never as a figure",
+      "range_reference": "Minigunner's M16: range 0x0200 (two cells) in the weapon table of EA's code (CONST.CPP, Weapons; the same in the original and the 2020 release). Compare every weapon's range from that table, in leptons (256 to a cell). With no fog of war every sight band is a proposal, which uses no sight figure, so the off-screen test's first reason never applies (see sight_reference): a weapon is off-screen only when a source says it needs spotters or fires beyond its own sight",
       "damage_map": {
         "Small Arms": "kinetic",
         "Hollow Point": "kinetic",
@@ -704,7 +708,7 @@
         "Ion cannon": "energy"
       },
       "scope": "starting",
-      "status": "planned",
+      "status": "in-progress",
       "sources": [
         {
           "url": "https://cnc.fandom.com/wiki/Tier",
@@ -717,18 +721,18 @@
           "url": "https://cnc.fandom.com/wiki/Helipad_(Tiberian_Dawn)",
           "title": "Helipad (Tiberian Dawn), Command & Conquer Wiki",
           "kind": "wiki",
-          "accessed": "2026-10-18",
+          "accessed": "2026-12-26",
           "supports": ["tier_map"],
-          "note": "The infobox labels the Helipad tier 2 and lists no prerequisite. EA's released source code is stricter evidence: BDATA.CPP gives the Helipad only the Barracks as a prerequisite, HOUSE.CPP lets a Hand of Nod stand in for a Barracks, and AADATA.CPP gives the Orca, Apache and Chinook only the Helipad. Under our tier rule (t1 = built from a basic production building with no extra tech) the Helipad and its aircraft are therefore t1, not the wiki's tier 2."
+          "note": "The infobox labels the Helipad tier 2 and gives the Barracks (GDI) or the Hand of Nod (Nod) as its only requirement; the Tier page names the Communications Center as Tiberian Dawn's tier 2 building and says nothing of the Helipad. EA's released source code agrees on the requirement: BDATA.CPP gives the Helipad only the Barracks as a prerequisite, HOUSE.CPP lets a Hand of Nod stand in for a Barracks, and AADATA.CPP gives the Orca, Apache and Chinook only the Helipad. Under our tier rule (t1 = built from a basic production building with no extra tech) the Helipad, a production building, and its aircraft are therefore t1, not the wiki's tier 2."
         },
         {
-          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Remastered_Collection/master/TIBERIANDAWN/UDATA.CPP",
-          "title": "UDATA.CPP (Tiberian Dawn vehicle data), Command & Conquer Remastered Collection source code, Electronic Arts on GitHub",
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UDATA.CPP",
+          "title": "UDATA.CPP (vehicle data), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
           "kind": "official",
-          "accessed": "2026-10-18",
-          "supports": ["tier_map", "cost_thresholds", "sight_reference"],
-          "note": "Vehicle prices, speeds and building prerequisites, such as the Repair Facility for the Mammoth tank and the Communications Center for the flame and stealth tanks. Each vehicle's sight range is listed there too, on the infantry's scale.",
-          "version": "2020 source release, before the Remastered balance patch that added the Repair Facility to the APC"
+          "accessed": "2026-12-26",
+          "supports": ["tier_map", "cost_thresholds", "speed_reference"],
+          "note": "Vehicle prices, top speeds, wheels or tracks, and building prerequisites: the Repair Facility for the Mammoth Tank, the Communications Center for the Flame Tank and the Stealth Tank, and the Advanced Guard Tower for the SSM Launcher, which an Obelisk of Light stands in for (HOUSE.CPP, Can_Build).",
+          "version": "2025 source release of the original game"
         },
         {
           "url": "https://cnc.fandom.com/wiki/Minigunner_(Tiberian_Dawn)",
@@ -739,22 +743,48 @@
           "note": "Infobox: damage type SA. The damage_map keys are the damage type names in the wiki's Damage Calculation (Tiberian Dawn) table."
         },
         {
-          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Remastered_Collection/master/TIBERIANDAWN/IDATA.CPP",
-          "title": "IDATA.CPP (Tiberian Dawn infantry data), Command & Conquer Remastered Collection source code, Electronic Arts on GitHub",
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/IDATA.CPP",
+          "title": "IDATA.CPP (infantry data), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
           "kind": "official",
-          "accessed": "2026-10-19",
-          "supports": ["sight_reference"],
-          "note": "The minigunner's entry: sight range 1, armed with the M16.",
-          "version": "2020 source release"
+          "accessed": "2026-12-26",
+          "supports": ["speed_reference", "sight_reference"],
+          "note": "The Minigunner's entry: top speed MPH_SLOW, sight range 1, armed with the M16.",
+          "version": "2025 source release of the original game"
         },
         {
-          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Remastered_Collection/master/TIBERIANDAWN/CONST.CPP",
-          "title": "CONST.CPP (Tiberian Dawn constants), Command & Conquer Remastered Collection source code, Electronic Arts on GitHub",
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/CONST.CPP",
+          "title": "CONST.CPP (constants), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
           "kind": "official",
-          "accessed": "2026-10-19",
-          "supports": ["range_reference"],
-          "note": "Weapon table: the M16's range is 0x0200; the chain gun and the Dragon rocket reach 0x0400.",
-          "version": "2020 source release"
+          "accessed": "2026-12-26",
+          "supports": ["range_reference", "speed_reference"],
+          "note": "Weapon table: the M16's range is 0x0200; the chain gun and the Dragon rocket reach 0x0400. Ground table: how much throttle clear ground leaves to wheels and to tracks.",
+          "version": "2025 source release of the original game"
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/SSM_Launcher_(Tiberian_Dawn)",
+          "title": "SSM Launcher (Tiberian Dawn), Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["tier_map"],
+          "note": "Built at the Airstrip once an Obelisk of Light stands; the page says no other unit is gated by a base defence. The Obelisk itself needs only the Communications Center (BDATA.CPP), so the gate is t2. The table on page 61 of the manual names the Temple of Nod instead; this page and the code (UDATA.CPP, HOUSE.CPP) contradict it."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/DRIVE.CPP",
+          "title": "DRIVE.CPP (vehicle movement), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "supports": ["speed_reference"],
+          "note": "How a vehicle's top speed and the ground turn into steps along its track (Start_Of_Move, While_Moving). INFANTRY.CPP, COORD.CPP and FLY.CPP in the same folder do it for soldiers and aircraft, and DEFINES.H gives each speed name its number.",
+          "version": "2025 source release of the original game"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/SPECIAL.H",
+          "title": "SPECIAL.H (game options), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "supports": ["sight_reference"],
+          "note": "The list of game options has none for fog of war or for a shroud that grows back. The manual describes the black shroud on pages 71 and 79.",
+          "version": "2025 source release of the original game"
         }
       ]
     },
@@ -1107,6 +1137,134 @@
           "note": "Infobox: land speed 57; vision 350 and shroud clearing 400; rifle range 260."
         }
       ]
+    },
+    {
+      "id": "cnc4",
+      "title": "Command & Conquer 4: Tiberian Twilight",
+      "kind": "game",
+      "year": 2010,
+      "developer": "EA Los Angeles",
+      "franchise": "Command & Conquer",
+      "control": "commanded",
+      "research_bucket": "r2",
+      "version_researched": "Patch 1.03 (27 April 2010), the last official patch, as the Command & Conquer Wiki and CNCNZ describe the units in December 2026",
+      "factions": [
+        {
+          "id": "gdi",
+          "name": "Global Defense Initiative"
+        },
+        {
+          "id": "nod",
+          "name": "Brotherhood of Nod"
+        },
+        {
+          "id": "shared",
+          "name": "Shared (both sides)"
+        }
+      ],
+      "has_tiers": true,
+      "has_costs": true,
+      "tier_map": [
+        {
+          "gate": "Tier 1",
+          "band": "t1"
+        },
+        {
+          "gate": "Tier 2",
+          "band": "t2"
+        },
+        {
+          "gate": "Tier 3",
+          "band": "t3"
+        }
+      ],
+      "cost_thresholds": {
+        "currency": "command points",
+        "basis": "Anchor: 6 command points, the price of both main battle tanks (GDI Hunter, Nod Avenger); thresholds at 0.5, 0.9, 1.4 and 2 times the anchor. The game has no money: each unit takes its command points out of the player's limit and gives them back when it is lost. The wiki puts the limit at 50; the manual says it changes with the mission and the number of players.",
+        "low": 3,
+        "medium": 5.4,
+        "high": 8.4,
+        "very-high": 12
+      },
+      "speed_reference": "Zone Trooper (GDI basic infantry): land speed 5 in the infobox of its wiki page",
+      "sight_reference": "Zone Trooper: sight Medium in the infobox of its wiki page. The wiki grades sight in words. Read Medium as medium and Far as long; no unit read has a word for short. A unit with no word is medium, basis proposal.",
+      "range_reference": "Zone Trooper: range Medium in the infobox of its wiki page",
+      "damage_map": {
+        "Gun": "kinetic",
+        "Cannon": "armour-piercing",
+        "Beam": "energy",
+        "Rocket": "armour-piercing",
+        "Blast": "explosive",
+        "Laser": "energy"
+      },
+      "scope": "added",
+      "added_reason": "Asked for by Mustafa on 26 December 2026. In matches of five against five, each player picks one class (offence, defence or support) and leads a small army from a moving base, which is close to how a team shooter splits its jobs. What it teaches: a tank that becomes a gun turret when it is destroyed (the Spartan), a mirror that throws shots back while the tank holds its fire (the Refractor), an engineer who claims wrecks for his side, a jet that rushes home on a key (the Firehawk), soldiers who take enemy vehicles (the Hijacker and the Cyborg Commando), and tanks that travel underground (the Spider and Scorpion Tanks).",
+      "teaches_patterns": ["fortify-on-death", "retaliate-on-hit", "recover-wreck", "retreat-to-base", "hijack-vehicle", "burrow"],
+      "status": "in-progress",
+      "sources": [
+        {
+          "url": "https://cncnz.com/games/tiberian-twilight/gdi-offense-class/",
+          "title": "GDI Offense Class, CNCNZ.com",
+          "kind": "community",
+          "accessed": "2026-12-26",
+          "supports": ["tier_map", "cost_thresholds"],
+          "note": "Lists each unit of the class with its price in command points and its tier."
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Zone_trooper_(Tiberian_Twilight)",
+          "title": "Zone trooper (Tiberian Twilight), Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["speed_reference", "sight_reference", "range_reference"],
+          "note": "Infobox: speed 5, range and sight both Medium."
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Tiberian_Twilight_damage_types",
+          "title": "Tiberian Twilight damage types, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["damage_map"],
+          "note": "Five kinds of damage: beam, blast, cannon, gun and rocket."
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Command_point",
+          "title": "Resource system of Tiberian Twilight, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["cost_thresholds"],
+          "note": "Command points work as a cap on units; there are no credits."
+        },
+        {
+          "url": "https://store.steampowered.com/manual/47700",
+          "title": "Command & Conquer 4: Tiberian Twilight manual (PDF)",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "supports": ["tier_map", "cost_thresholds", "damage_map"],
+          "note": "The publisher's manual, hosted by Steam. Printed pages 8 and 9 explain command points and the three tiers; the counter table on page 14 names the weapon categories."
+        },
+        {
+          "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012792",
+          "title": "Command & Conquer 4 game info: GDI Offense, GameReplays.org",
+          "kind": "guide",
+          "accessed": "2026-12-26",
+          "supports": ["armour_map", "damage_map", "cost_thresholds", "tier_map"],
+          "note": "Gives each unit of the class its armour word, weapon category, price and tier. Its sister tabs do the same for the other five classes."
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Mastodon",
+          "title": "Mastodon, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["sight_reference"],
+          "note": "Infobox: sight Far, the only grade above Medium found in this game."
+        }
+      ],
+      "armour_map": {
+        "Light": "light",
+        "Medium": "medium",
+        "Medium Aircraft": "light",
+        "Heavy": "heavy"
+      }
     },
     {
       "id": "renegade",

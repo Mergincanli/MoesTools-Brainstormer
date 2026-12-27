@@ -60,7 +60,8 @@ export interface WorkshopData {
   parts: { fittings: Fitting[]; guns: Gun[]; actions: Action[]; twists: Twist[] }
   words: {
     families: Record<string, FamilyWords>
-    patterns: Record<string, Tagged>
+    /** By pattern; a variant listed under variants has its own gives or wants in place of the pattern's. */
+    patterns: Record<string, Tagged & { variants?: Record<string, Partial<Tagged>> }>
     /** The abilities that do something for teammates though their pattern has no "crew" or "mend" tag: all its variants, or these. */
     helps_team: Record<string, 'all' | string[]>
     links: { gives: string; wants: string; text: string }[]
@@ -156,6 +157,12 @@ const linked = (w: WorkshopData, a: Piece, b: Piece): boolean => linksOf(w, a, b
 const familyOf = (w: WorkshopData, id: string | null | undefined): FamilyWords | undefined => (id ? w.words.families[id] : undefined)
 const keyOf = (c: Card, name: string): string => c.text.how_it_plays.controls.find(x => x.action === name)?.input ?? ''
 
+/** The tags of an ability: its pattern's, with its variant's own where words.json has them. */
+function tagsOf(w: WorkshopData, a: CardAbility): Tagged | undefined {
+  const t = w.words.patterns[a.pattern], v = t?.variants?.[a.variant ?? '']
+  return t && { gives: v?.gives ?? t.gives, wants: v?.wants ?? t.wants }
+}
+
 /** The card's own pieces: the main weapon with its way of firing, the second weapon and the signature. */
 function ownPieces(w: WorkshopData, c: Card, action: Action | undefined): Piece[] {
   const out: Piece[] = []
@@ -163,7 +170,7 @@ function ownPieces(w: WorkshopData, c: Card, action: Action | undefined): Piece[
   const f = familyOf(w, primary?.family), s = familyOf(w, secondary?.family)
   if (f) out.push({ at: 'action', say: f.say, many: f.many, gives: uniq([...f.gives, ...(action?.gives ?? [])]), wants: uniq([...f.wants, ...(action?.wants ?? [])]) })
   if (s && s !== f) out.push({ at: 'secondary', say: s.say, many: s.many, gives: s.gives, wants: s.wants })
-  const t = w.words.patterns[c.parts.signature.pattern]
+  const t = tagsOf(w, c.parts.signature)
   const key = keyOf(c, c.text.signature.name)
   if (t) out.push({ at: 'signature', say: `${c.text.signature.name}${key ? ` (${key})` : ''}`, many: false, ...t })
   return out
@@ -337,7 +344,7 @@ export function fitOut(data: GeneratorData, w: WorkshopData, card: AnyCard, requ
   return {
     noun, parts, guns, links,
     pitch: pitchOf(w, c, noun, action, extra, twist, links),
-    fight: fightOf(w, pieces, action, armed),
+    fight: fightOf(w, pieces, action, armed, !!keyOf(c, c.text.signature.name)),
     choice: choice.map(p => builtOf(w, c, p)),
     holes: holesOf(w, c, has, speed, placed),
     power: Math.min(10, c.balance.power + Math.floor(extra.length / 2) + Math.floor(placed.length / 4) + (twist ? 1 : 0)),
@@ -405,8 +412,8 @@ function pitchOf(w: WorkshopData, c: Card, noun: string, action: Action | undefi
   return `${first} ${twist ? twist.does : links[0]?.text ?? action?.does ?? ''}`.trim()
 }
 
-/** A fight in four steps, each told by the piece that is best at it. */
-function fightOf(w: WorkshopData, pieces: Piece[], action: Action | undefined, armed: boolean): Build['fight'] {
+/** A fight in three or four steps, each told by the piece that is best at it. */
+function fightOf(w: WorkshopData, pieces: Piece[], action: Action | undefined, armed: boolean, keyed: boolean): Build['fight'] {
   const F = w.words.fight
   const own = (at: string): boolean => at === 'action' || at === 'signature'
   const by = (table: Record<string, string>, not: (p: Piece) => boolean): { text: string; at?: string } => {
@@ -419,7 +426,8 @@ function fightOf(w: WorkshopData, pieces: Piece[], action: Action | undefined, a
   const first = by(F.in, p => own(p.at))
   const gun = pieces.find(p => p.at === 'action')
   const sig = pieces.find(p => p.at === 'signature')
-  const turn = sig && Object.keys(F.turn).find(t => sig.gives[0] === t)
+  // "Then use it" needs a key to press: a passive or triggered signature has none. What drones do, they do by themselves.
+  const turn = sig && Object.keys(F.turn).find(t => sig.gives[0] === t && (keyed || t === 'drones'))
   return [
     { step: 'in', text: first.text },
     { step: 'strike', text: armed && gun ? fill(F.strike[action?.fire ?? 'single'] ?? '', gun) : F.strike.none ?? '' },
@@ -445,10 +453,10 @@ function holesOf(w: WorkshopData, c: Card, has: (t: string) => boolean, speed: s
   const list: [string, boolean][] = [
     ['short', reach.length > 0 && reach.every(r => r === 'short' || r === 'melee')],
     ['slow', speed === 'slow' || speed === 'very-slow'],
-    ['no-exit', !has('hide') && !has('fast') && !has('push')],
-    ['no-armour', !has('tough') && ['unarmoured', 'light'].includes(c.parts.armour.class)],
+    ['no-exit', !has('hide') && !has('fast') && !has('push') && !has('flee')],
+    ['no-armour', !has('tough') && !has('second-life') && ['unarmoured', 'light'].includes(c.parts.armour.class)],
     ['no-air', !air],
-    ['no-control', !has('slow') && !has('hold') && !has('area')],
+    ['no-control', !has('slow') && !has('hold') && !has('area') && !has('grip')],
     ['no-eyes', !has('mark') && !has('drones') && c.parts.sensors.sight !== 'long'],
     ['no-friends', !has('crew') && !has('mend') && !helpsTeam(w, c)],
   ]
@@ -468,7 +476,7 @@ export function fitScore(w: WorkshopData, card: AnyCard): number {
   for (const a of c.parts.abilities) if (feel?.down.includes(a.pattern)) s += Math.round(W.feel_down / 2)
   if (!c.parts.armament.primary) s += W.unarmed
   const own = ownPieces(w, c, undefined)
-  const extras: Piece[] = c.parts.abilities.flatMap(a => { const t = w.words.patterns[a.pattern]; return t ? [{ at: a.pattern, say: '', many: false, ...t }] : [] })
+  const extras: Piece[] = c.parts.abilities.flatMap(a => { const t = tagsOf(w, a); return t ? [{ at: a.pattern, say: '', many: false, ...t }] : [] })
   const all = [...own, ...extras]
   for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) if (linked(w, all[i] as Piece, all[j] as Piece)) s += W.extra_link
   return s

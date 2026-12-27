@@ -1,0 +1,621 @@
+{
+ "$schema": "../../schemas/source-unit.schema.json",
+ "schema_version": "1.0.0",
+ "vocab_version": "1.3.0",
+ "game": "cnc-td",
+ "units": [
+  {
+   "id": "cnc-td.shared.engineer",
+   "game": "cnc-td",
+   "faction": "shared",
+   "name": "Engineer",
+   "lineage": "engineer",
+   "flavour_affinity": [],
+   "class": "infantry",
+   "nature": "organic",
+   "availability": "open",
+   "roles": {
+    "primary": "engineer",
+    "secondary": [
+     "infiltrator"
+    ]
+   },
+   "tier": {
+    "band": "t1",
+    "gate": "Barracks",
+    "basis": "GDI trains him at the Barracks and Nod at the Hand of Nod, a basic production building with no extra tech (manual tech tables; the code names no other prerequisite). His lobby build level is three (IDATA.CPP), which is where the host's setting starts, and the wiki infobox also says tier 1."
+   },
+   "cost_band": {
+    "band": "low",
+    "raw": 500,
+    "basis": "The list price is five times a Minigunner's and well under the main-battle-tank anchor, below the medium threshold: low. The code and the manual scan agree (the online transcript mistypes GDI's figure)."
+   },
+   "mobility": {
+    "base": "foot",
+    "handling": "strafe",
+    "traits": [],
+    "speed": "medium",
+    "speed_raw": 1,
+    "notes": "His top speed in the code is the Minigunner's, the speed reference, so medium. Most vehicles outpace him, the Medium Tank by a little and the APC about twice over; only the Mammoth Tank and the Artillery are slower on open ground. The GDI manual entry calls these men very slow and sends them by APC."
+   },
+   "body": {
+    "plan": "humanoid",
+    "size": "small",
+    "notes": "One soldier."
+   },
+   "armour": {
+    "class": "unarmoured",
+    "models": [
+     "flat-pool"
+    ],
+    "notes": "Step 4 of the armour-class order decided: a soldier with no armour of any kind (manual and code), so unarmoured. He has half a Minigunner's health. Like other soldiers he drops flat once frightened and then takes half damage (INFANTRY.CPP); that is no armour model."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "Lifts the shroud twice as far as a Minigunner (IDATA.CPP). Tiberian Dawn has no fog of war, so the band is a medium proposal."
+   },
+   "armament": [],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "One soldier, one player."
+   },
+   "abilities": [
+    {
+     "name": "Capture",
+     "kind": "active",
+     "source": "innate",
+     "cooldown": "per-life",
+     "summary": "Ordered onto an enemy building, he walks in, it becomes his side's on the spot whatever its health, and he is spent. Guard towers, turrets, SAM sites, the Obelisk of Light and the Temple of Nod are marked as never takeable, and walls cannot be taken either. Whatever is docked at or held by the building comes too (a harvester unloading at a refinery, helicopters on a helipad, a vehicle on the repair pad), as do the Tiberium credits stored there and its power. A seized production building keeps to its first owner's list, so the captor can field the enemy's soldiers or vehicles, and a seized Construction Yard offers the enemy's structures. The same order also claims an enemy Chinook that sits landed with nobody aboard.",
+     "patterns": [
+      "capture-structure",
+      "hijack-vehicle"
+     ]
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "respawn"
+    ],
+    "basis": "proposal"
+   },
+   "strengths": [
+    {
+     "ref": "pattern:capture-structure",
+     "why": "One man turns an enemy building at once, however healthy: a vehicle factory or Construction Yard changes sides, and the enemy's unit list comes with it."
+    },
+    {
+     "ref": "pattern:hijack-vehicle",
+     "why": "A parked, empty enemy Chinook is his for the walking, so the enemy loses a transport and his side gains one."
+    },
+    {
+     "ref": "cost:low",
+     "why": "Costs a small fraction of the big buildings he can take, such as a factory or a Construction Yard."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "armour-class:unarmoured",
+     "why": "No armour and half a rifle soldier's health, so whatever notices him kills him quickly."
+    },
+    {
+     "ref": "pattern:capture-structure",
+     "why": "The takeover is his only tool: he has no weapon at all, and each man buys one building at most."
+    },
+    {
+     "ref": "mobility:foot",
+     "why": "He walks everywhere at a rifleman's pace, so without a ride or an escort the long approach usually kills him."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "weapon:machine-gun",
+     "why": "Rapid gunfire cuts down unarmed men short of the wall: the Nod manual suggests the Apache's gun for a crowd of them heading for your base."
+    },
+    {
+     "ref": "target:structure",
+     "why": "Guard towers, turrets and the Obelisk cannot be taken and shoot him on the way in."
+    },
+    {
+     "ref": "mobility-trait:crush",
+     "why": "Tanks, APCs and Harvesters can simply drive over him, and a force-move order does it on purpose."
+    },
+    {
+     "ref": "unit:cnc-td.nod.apache",
+     "why": "Its chain gun is the answer the manual names to a rush of Engineers."
+    },
+    {
+     "ref": "pattern:build-cover",
+     "why": "A ring of walls stops him reaching the building at all: the manual names Engineers as the danger to a Construction Yard and advises walling it in."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "target:structure",
+     "why": "Takes any enemy building except defences, walls and the Temple of Nod, at once and at any health."
+    },
+    {
+     "ref": "unit:cnc-td.shared.transport-helicopter",
+     "why": "Claims one that is landed and empty; no word-list link fits, since this is the only aircraft he can take."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "role:transport",
+     "why": "An APC or a Chinook carries a load of them past the guns to their target; the manual recommends the APC in GDI's entry and the Chinook in Nod's."
+    },
+    {
+     "ref": "unit:cnc-td.shared.armored-personnel-carrier",
+     "why": "Five Engineers ride protected inside and spill out beside the enemy base."
+    },
+    {
+     "ref": "class:vehicle",
+     "why": "A tank or buggy going in front soaks up fire and clears a path while the Engineers follow to the door."
+    }
+   ],
+   "memorable": "One unarmed man walks through a door, and the enemy's factory, its unit list and whatever is parked there are suddenly yours.",
+   "as_player": "You are a soft, unarmed soldier with one trick: ride a carrier or slip round the flank, reach an enemy building and give your life to turn it. A parked, empty enemy helicopter is yours to take as well.",
+   "sources": [
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/e/e9/CC-Manual.pdf/revision/latest",
+     "title": "Command & Conquer manual (Gold edition scan), file hosted by the Command & Conquer Wiki",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "Gold edition manual",
+     "note": "Printed pages 17 (how to capture), 36 and 53 (GDI and Nod Engineer entries), 43 and 61 (tech tables), 44 and 62 (Construction Yard: open to Engineers, walls advised), 47 (GDI vehicle factory: capture hands its roster to the enemy), and 56 (Nod Apache entry).",
+     "supports": [
+      "roles",
+      "tier",
+      "cost_band",
+      "mobility",
+      "armament",
+      "abilities/0",
+      "weaknesses",
+      "countered_by/0",
+      "countered_by/3",
+      "countered_by/4",
+      "combos/0"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Engineer_(Tiberian_Dawn)",
+     "title": "Engineer (Tiberian Dawn), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "note": "Infobox (cost, speed, sight, health, tier) and the Game unit and General tactics sections: capture of buildings, docked units and parked Chinooks, and carrier use. Its quote box copies the manual's GDI entry.",
+     "supports": [
+      "faction",
+      "tier",
+      "cost_band",
+      "abilities/0",
+      "strengths",
+      "weaknesses/2",
+      "counters",
+      "combos"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/INFANTRY.CPP",
+     "title": "INFANTRY.CPP (infantry behaviour), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "2025 source release of the original game",
+     "note": "Per_Cell_Process (the takeover is immediate and removes the soldier), What_Action (enemy buildings marked takeable, or an enemy transport helicopter with nothing loaded), Take_Damage (halved while prone).",
+     "supports": [
+      "abilities/0",
+      "strengths/1",
+      "armour",
+      "counters/1"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/IDATA.CPP",
+     "title": "IDATA.CPP (infantry data), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "2025 source release of the original game",
+     "note": "The Engineer's entry beside the Minigunner's: build level, may capture, health, sight, price, no weapon, top speed.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility",
+      "armour",
+      "sensors",
+      "armament"
+     ]
+    },
+    {
+     "url": "https://strategywiki.org/wiki/Command_%26_Conquer/GDI_units",
+     "title": "Command & Conquer/GDI units, StrategyWiki",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "build times follow the 2020 Remastered Collection",
+     "note": "Engineer section: one man takes a building with what is docked or stored there; a transport helicopter can be taken; escorted carriers advised.",
+     "supports": [
+      "mobility",
+      "abilities/0",
+      "combos/0"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "abilities/0",
+     "sources_disagree": true,
+     "note": "The Engineer wiki page excepts only defensive emplacements, but EA's code also marks the Temple of Nod as never capturable (BDATA.CPP, https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BDATA.CPP); the code is followed."
+    },
+    {
+     "path": "abilities/0",
+     "note": "What goes with a building rests on the capture routine in BUILDING.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BUILDING.CPP): attached or docked units and stored credits change owner, and the sidebar list still follows the building's first side."
+    },
+    {
+     "path": "abilities/0",
+     "note": "Version difference: the 2020 Remastered code no longer lets him take the Advanced Communications Center (https://raw.githubusercontent.com/electronicarts/CnC_Remastered_Collection/master/TIBERIANDAWN/BDATA.CPP). The original does, and counts."
+    },
+    {
+     "path": "abilities/0",
+     "sources_disagree": true,
+     "note": "StrategyWiki says an Engineer can also restore a friendly building; the original and remaster infantry code have no such action, so it is left out."
+    },
+    {
+     "path": "abilities/0/patterns",
+     "note": "hijack-vehicle is linked for the empty helicopter: the same walk-up-and-take play and the same answers (keep it loaded, airborne or guarded), though no crew is thrown out."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Infiltrator rests on taking the empty helicopter and the stored credits, which are theft; no source gives him that label."
+    },
+    {
+     "path": "countered_by",
+     "note": "The defence and crushing entries are reasoned: the code leaves towers uncapturable and every soldier crushable, and he has nothing to answer either with."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent td1"
+  },
+  {
+   "id": "cnc-td.shared.mobile-construction-vehicle",
+   "game": "cnc-td",
+   "faction": "shared",
+   "name": "Mobile Construction Vehicle",
+   "lineage": "mobile-construction-vehicle",
+   "flavour_affinity": [],
+   "class": "vehicle",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "engineer",
+    "secondary": [
+     "area-denial"
+    ]
+   },
+   "tier": {
+    "band": "t3",
+    "gate": "Advanced Communications Center",
+    "basis": "GDI builds it at the Weapons Factory once an Advanced Communications Center stands; Nod gets it through the Airstrip once a Temple of Nod stands, which the code counts as the same requirement (HOUSE.CPP). Its lobby build level is seven, the highest (UDATA.CPP). With bases switched on, each human player also begins a match with one (INI.CPP), whatever the tech."
+   },
+   "cost_band": {
+    "band": "very-high",
+    "raw": 5000,
+    "basis": "More than six times a Medium Tank's price and the dearest unit in either build list, far above the top threshold: very high."
+   },
+   "mobility": {
+    "base": "wheels",
+    "handling": "steer",
+    "traits": [
+     "crush",
+     "deploy-anchor"
+    ],
+    "speed": "medium",
+    "speed_raw": 1.16,
+    "notes": "On clear ground it keeps the Medium Tank's pace, and it is far slower than the Humvee, Buggy and Recon Bike, which also run on wheels. The wiki's background adds that it can only make very wide turns, which the steer default already covers. The code lets it run over soldiers."
+   },
+   "body": {
+    "plan": "box-carrier",
+    "size": "large",
+    "notes": "A big enclosed truck packed with building gear, with no turret and no troop space; box-carrier is the nearest plan (see fit_notes). Large: the code's big-sprite flag groups it with the Medium and Mammoth Tanks and the Harvester."
+   },
+   "armour": {
+    "class": "heavy",
+    "models": [
+     "flat-pool"
+    ],
+    "notes": "Step 5 of the armour-class order decided: no class description names a construction vehicle, and it has half again a Medium Tank's health. Its armour type in the code is the soft one the Humvee uses, not the tanks' steel, so bullets and high-explosive hits do more than twice the share to it that they do to a tank, and fire nearly three times (CONST.CPP). Under two tanks in size, so not super-heavy. The manual's own armour word is medium, which does not decide the class."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "Lifts the shroud twice as far as a Minigunner (UDATA.CPP), and the yard it becomes lifts it half again as far as the truck (Construction yard page). Tiberian Dawn has no fog of war, so the band is a medium proposal."
+   },
+   "armament": [],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "One driver; it has no weapon and carries nobody."
+   },
+   "modes": [
+    {
+     "id": "deployed",
+     "name": "Construction Yard",
+     "via": "unpack-into-base",
+     "target": "structure",
+     "body": {
+      "plan": "box-carrier",
+      "size": "huge"
+     },
+     "summary": "A building that cannot move, covering a plot three cells by two, several times the truck's ground. It is what lets the side raise new structures. Weapons and Engineers treat it as a building, so an enemy Engineer can seize it. The wiki gives it more health than the truck, but its wooden armour type takes fire and high-explosive hits harder."
+    }
+   ],
+   "abilities": [
+    {
+     "name": "Deploy into Construction Yard",
+     "kind": "deploy",
+     "source": "innate",
+     "cooldown": "per-life",
+     "summary": "Where enough ground around it is clear, the truck turns to a set facing and unfolds into the Construction Yard, keeping the same share of its health. In the original it is one way: the yard is never packed up again in normal play, because the code turns it back into the vehicle only under an option kept behind a developer switch. The 2020 release lets the host allow repacking as a lobby rule.",
+     "patterns": [
+      "unpack-into-base"
+     ]
+    },
+    {
+     "name": "Build structures",
+     "kind": "active",
+     "source": "innate",
+     "summary": "Once the Construction Yard stands, its sidebar raises the side's economy and production: power plants, refinery and silo, the Barracks or Hand of Nod, the vehicle factory or Airstrip, helipad, repair pad, communications building and the top-tech building (GDI's advanced centre or Nod's Temple). Each is paid for, takes time, and is then placed touching the base.",
+     "patterns": [
+      "build-structure"
+     ]
+    },
+    {
+     "name": "Build base defences",
+     "kind": "active",
+     "source": "innate",
+     "summary": "From the Construction Yard's sidebar, GDI puts down both kinds of guard tower, and Nod turrets, SAM sites and the Obelisk of Light. Once placed they pick their own targets.",
+     "patterns": [
+      "deploy-turret"
+     ]
+    },
+    {
+     "name": "Build walls",
+     "kind": "active",
+     "source": "innate",
+     "summary": "From the same sidebar: sandbags, chain-link fence and concrete walls that close off the approaches. Concrete alone cannot be crushed.",
+     "patterns": [
+      "build-cover"
+     ]
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "bail-out"
+    ],
+    "basis": "in-game",
+    "notes": "Half the time a badly hurt civilian technician climbs out of the wreck, since the vehicle is unarmed (UNIT.CPP; crew flag in UDATA.CPP). Its explosion is for show and harms nothing nearby. In the original, losing it is not defeat in itself, as a side is out only when nothing of it is left (HOUSE.CPP); but with no yard no new building can go up until another arrives, which takes a vehicle factory, the top-tech building and a very large sum. The 2020 release has a win rule that ends a side with no buildings unless it still has one of these."
+   },
+   "strengths": [
+    {
+     "ref": "pattern:unpack-into-base",
+     "why": "The one unit that founds a base: it turns a clear patch of ground into the yard from which the side builds everything else."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "Half again a Medium Tank's health, so a few stray hits will not stop it reaching its spot."
+    },
+    {
+     "ref": "mobility-trait:crush",
+     "why": "Drives over enemy soldiers who get in its way."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "cost:very-high",
+     "why": "The dearest unit on the list and locked behind top tech, so replacing a lost one is slow and painful."
+    },
+    {
+     "ref": "mobility:wheels",
+     "why": "Sluggish and wide-turning for a wheeled machine, so it cannot run from the trouble it meets."
+    },
+    {
+     "ref": "pattern:unpack-into-base",
+     "why": "Its one trick is unpacking: it has no weapon, and once unfolded it stays, so a badly chosen spot is permanent."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "The heavy rating comes from health alone: its soft armour type lets gunfire, explosive hits and fire hurt it far more than they hurt a battle tank."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "class:vehicle",
+     "why": "Several tanks firing together destroy it quickly, as the wiki's background says of late-war engagements."
+    },
+    {
+     "ref": "pattern:capture-structure",
+     "why": "An Engineer seizes the unpacked yard outright, and with it the side's way to build; the manual warns of exactly this."
+    },
+    {
+     "ref": "unit:cnc-td.shared.engineer",
+     "why": "The one unit in this game that can take the yard from you."
+    },
+    {
+     "ref": "damage:fire",
+     "why": "Fire does far more to it than to a tank, and more again once it stands as a building."
+    }
+   ],
+   "counters": [],
+   "combos": [
+    {
+     "ref": "role:anti-armour",
+     "why": "An escort that kills tanks answers the manual's advice to guard it closely, since tank fire is what destroys it."
+    },
+    {
+     "ref": "pattern:build-cover",
+     "why": "Walls ringed round the unpacked yard keep Engineers out, as the manual advises."
+    }
+   ],
+   "memorable": "A slow, unarmed truck with a whole base folded inside it: lose it on the road and the team has nothing to build with.",
+   "as_player": "You drive it to ground your team can hold, then unpack and never move again; from then on you are the builder, choosing what rises and walling yourself in. Until then you cannot shoot, so bring escorts.",
+   "sources": [
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/e/e9/CC-Manual.pdf/revision/latest",
+     "title": "Command & Conquer manual (Gold edition scan), file hosted by the Command & Conquer Wiki",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "Gold edition manual",
+     "note": "Printed pages 10 (deploying), 11 (placing beside existing buildings), 39 and 57 (GDI and Nod vehicle entries), 43 and 61 (tech tables), 44 and 62 (Construction Yard: needed to build, open to Engineers, walls advised).",
+     "supports": [
+      "roles",
+      "tier",
+      "cost_band",
+      "armament",
+      "abilities/0",
+      "abilities/1",
+      "weaknesses",
+      "countered_by/1",
+      "combos"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Mobile_Construction_Vehicle_(Tiberian_Dawn)",
+     "title": "Mobile Construction Vehicle (Tiberian Dawn), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "note": "Infobox (price, speed, health, sight, factories and requirements, the one ability) and the Background section on wide turns and vulnerability to tank fire. Its quote box copies the manual's entry.",
+     "supports": [
+      "faction",
+      "tier",
+      "cost_band",
+      "mobility",
+      "abilities/0",
+      "countered_by/0",
+      "weaknesses/1"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UDATA.CPP",
+     "title": "UDATA.CPP (vehicle data), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "2025 source release of the original game",
+     "note": "The vehicle's entry: build level, requirement, crew, crusher and big-sprite flags, health, sight, price, no weapon, armour type, wheels and top speed.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility",
+      "body",
+      "armour",
+      "sensors",
+      "armament",
+      "strengths/1",
+      "strengths/2",
+      "on_death"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UNIT.CPP",
+     "title": "UNIT.CPP (vehicle behaviour), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "2025 source release of the original game",
+     "note": "Try_To_Deploy (clear ground needed, set facing, health share carried over, the truck is removed) and Take_Damage (the chance of a survivor).",
+     "supports": [
+      "abilities/0",
+      "modes/0",
+      "on_death"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Construction_yard_(Tiberian_Dawn)",
+     "title": "Construction yard (Tiberian Dawn), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "note": "Each side's list of buildings and defences in the Production section; infobox health and sight. Its quote box copies the manual's Construction Yard entry.",
+     "supports": [
+      "modes/0",
+      "abilities/1",
+      "abilities/2",
+      "abilities/3",
+      "sensors"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "abilities/0",
+     "note": "That it does not repack by default rests on code: BUILDING.CPP turns a yard back into the vehicle only when a special option is set (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BUILDING.CPP); SPECIAL.H starts that option off (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/SPECIAL.H); its checkbox is in a dialog (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/SPECIAL.CPP) that CONQUER.CPP opens only with the debug flag (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/CONQUER.CPP). The remaster's lobby switch is in https://raw.githubusercontent.com/electronicarts/CnC_Remastered_Collection/master/TIBERIANDAWN/DLLInterface.cpp. The band is per-life because in the original the unpack happens once and only a new vehicle brings it back; with the remaster's repacking switched on, it would have no band."
+    },
+    {
+     "path": "abilities/1",
+     "note": "The building, defence and wall buttons appear only once the truck has become the yard. They are recorded on this unit because buildings have no entry of their own."
+    },
+    {
+     "path": "sensors",
+     "note": "The comparison with a Minigunner takes that figure from IDATA.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/IDATA.CPP)."
+    },
+    {
+     "path": "modes/0/body/size",
+     "note": "Huge rests on the yard's three-by-two footprint in BDATA.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BDATA.CPP), which also gives its wooden armour type."
+    },
+    {
+     "path": "body/size",
+     "note": "No size example names a construction vehicle and no source gives a footprint. Large follows the code's big-sprite flag; the wiki's background calls it huge."
+    },
+    {
+     "path": "tier",
+     "note": "The Temple of Nod standing in for the advanced centre is in HOUSE.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/HOUSE.CPP), and the starting vehicle of a match with bases is in INI.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/INI.CPP)."
+    },
+    {
+     "path": "armour/class",
+     "note": "Heavy comes from health, while its armour type is the Humvee's; the damage shares are from the warhead table in CONST.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/CONST.CPP)."
+    },
+    {
+     "path": "on_death/notes",
+     "note": "The defeat rules rest on HOUSE.CPP in the original (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/HOUSE.CPP) and in the remaster (https://raw.githubusercontent.com/electronicarts/CnC_Remastered_Collection/master/TIBERIANDAWN/HOUSE.CPP), where the win rule is marked as the new default."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Area denial rests on the walls and defences in the deployed yard's sidebar; no source gives the vehicle that job."
+    },
+    {
+     "path": "countered_by/3",
+     "note": "Reasoned from the warhead table (CONST.CPP): fire does much more to its armour type, and to the yard's, than to a tank's."
+    },
+    {
+     "path": "combos/0",
+     "note": "Reasoned: the manual asks for a guard without naming one, and the wiki's background names tank fire as the danger."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent td1",
+   "fit_notes": [
+    {
+     "path": "body/plan",
+     "used": "box-carrier",
+     "wanted": "an enclosed utility or cargo hull with no troop compartment",
+     "note": "A construction truck has neither a gun turret nor riders; box-carrier is only the nearest shape."
+    },
+    {
+     "path": "mobility/traits",
+     "used": "deploy-anchor",
+     "wanted": "a one-way unpack that never packs up",
+     "note": "The trait's wording expects the unit to pack up again, which this one does not do by default."
+    },
+    {
+     "path": "modes/0/body",
+     "used": "box-carrier at size huge",
+     "wanted": "a structure class and body for a deployed building form",
+     "note": "Unpacked it is a building, which no class or body plan describes, so the mode keeps the truck's plan. The yard's plot makes it huge, a size box-carrier does not list; the validator prints no line for a mode's body, so the break is noted here."
+    }
+   ]
+  }
+ ]
+}

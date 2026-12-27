@@ -1,0 +1,31 @@
+# R2 merge pass: Tiberian Dawn and Command & Conquer 4
+
+The record of the merge pass for the first part of batch R2 (runbook, section 4).
+
+## Part 1: joining the 19 units
+
+The checked jobs of `research/r2/fill/` and the two opening-check units of `research/r2/opening/final/` are joined in `data/units/cnc-td.json` (8 units) and `data/units/cnc4.json` (11 units). [fixes.json](fixes.json) lists the changes made on the way, each with the old and the new text. The ones that change a coded value:
+
+| Unit | Change | Why |
+|---|---|---|
+| Mobile Construction Vehicle | loses the trait deploy-anchor | it unpacks once and never packs up again |
+| Stealth Tank | weakness body:casemate becomes mount:body-aim | the reason speaks of turning the whole tank to aim |
+| Hijacker | its aura links rally-allies | it protects the friends inside a ring |
+
+## Part 2: the consistency check
+
+Two finders read all 19 units side by side. One had the notes, the registry and the facts that several units repeat. The other had the links and the habits of coding. A skeptic of the other model family then tried to refute every finding.
+
+- 13 findings were judged: 12 confirmed, 1 rejected. Three of the 12 name a problem that another one also names, so there were 9 separate problems. All 9 are fixed. The skeptic found one more, a wrong page number, also fixed.
+- [consistency.json](consistency.json) holds the findings, the verdicts and the exact edits.
+
+What changed in coded values:
+
+| Unit | Change |
+|---|---|
+| Cyborg Commando | gains buildings among its targets: lasers do badly only against reinforced ones, and its profile sends it at them |
+| Chem Warrior | gains the weakness mobility:foot: like every soldier in the game he can't spray while he walks |
+| Refractor | gains the weakness weapon:laser: it has to halt to shoot, like the game's other laser units |
+| Spanner | System Restore links strip-effects alone (settled with the pattern) |
+
+The other fixes are words and notes. One habit is now written down for the whole game: a link that rests on Command & Conquer 4's counter table follows the registry's armour map, so Medium ground is `armour-class:medium` and Heavy is `armour-class:>=heavy`. The battle tanks wear the word Medium but are coded heavy by an earlier decision, so both links miss their mark for those four tanks, and an uncertain entry says so wherever it matters.

@@ -1,0 +1,451 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "cnc4",
+  "units": [
+    {
+      "id": "cnc4.nod.cyborg-commando",
+      "game": "cnc4",
+      "faction": "nod",
+      "name": "Cyborg Commando",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "infiltrator",
+        "secondary": ["anti-armour", "raider"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tier 2",
+        "basis": "A Tier 2 unit of the Nod Offense class (GameReplays, wiki infobox): the Offense Crawler must first buy its second tech tier (manual, page 30). The wiki also asks for player rank 8, which is an account level and no tech step."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 6,
+        "basis": "Costs the same command points as the two main battle tanks that anchor this game's price bands (GameReplays, wiki infobox), so medium. The points come back when he is lost."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "notes": "Walks on two legs; no page gives him jump jets or another way over cliffs. The official profile grades his pace Medium-Fast, a word the registry does not adopt, so the band is judged from neighbours (see uncertain). Once his legs are shot off he drags himself along by the arms, and the wiki still calls that quick (modes/0)."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "One man-shaped cyborg, almost all machine, in battle armour with a scorpion look and a pincer-shaped laser on one arm (wiki text and pictures). The sources speak of a cybernetic body and never of a powered suit, so humanoid."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["directional", "self-repair"],
+        "notes": "Step 1 of the armour-class steps decided: GameReplays gives him the Light armour word, which the armour_map makes light. He has four times the health of the Engineer and a little under two thirds of the Avenger tank's (same tab). Directional is a rule of this game for every unit: hits from the side hurt more and hits from behind most (manual, page 12), and no source says by how much. Self-repair is his own (GameReplays, wiki), apart from the healing that high veterancy brings to every unit; no page says how fast it is, or whether the legless form has it too. The first time his health runs out he fights on without legs (abilities/0). The bought Infiltration Module hides him, and hidden units are also harder to hit (see uncertain)."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives him a sight figure or word, so medium is the default, and none has him uncover hidden units. The bought Infiltration Module makes him invisible, which is a cloak (abilities/2) and no sensor trait."
+      },
+      "armament": [
+        {
+          "name": "OL-71 \"Pilum\" Laser",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["pierce"],
+          "summary": "His only gun: an arm-mounted laser fed by the power core in his body, so it shoots at once where other lasers must first build up a charge (profile). Like every laser of this game it also hurts the enemies that stand on the straight line to its target. The manual's counter table rates lasers good against heavy units and the Crawler, middling against medium units on the ground and in the air, and poor against light units and structures; a GameReplays guide agrees that only heavy units really feel his. He has to stand still to fire. A blue Tiberium core, which only Offense units can see and collect, makes the laser stronger, by faster or by harder hits: numbers only (see uncertain)."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "No player seats in the source: a lone soldier, so solo is our proposal. The profile has these commandos work alone, and in a taken vehicle he does the driving himself."
+      },
+      "abilities": [
+        {
+          "name": "Legless form",
+          "kind": "triggered",
+          "source": "innate",
+          "cooldown": "per-life",
+          "summary": "No button. The first time his health runs out he does not die: he comes back at once without legs and pulls himself on by his arms (modes/0). Only in this state can he take enemy vehicles, so shooting him down turns an ordinary laser soldier into a thief in the middle of your tanks. A GameReplays guide tells Nod players to get him shot on purpose, close to the vehicles he should steal.",
+          "patterns": ["crawl-on-after-death"]
+        },
+        {
+          "name": "Hijack Vehicle",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Legless form only. At touching range he holds an enemy ground vehicle where it stands, cuts his way in, kills the crew and drives it for Nod, and the vehicle has the top veterancy rank at once (wiki, profile). Soldiers and aircraft cannot be taken (GameReplays guide). An achievement for taking three vehicles with the same Commando shows that one theft need not be his last. No page read gives a wait between uses, says how long the break-in lasts or tells how he gets out again.",
+          "patterns": ["hijack-vehicle"]
+        },
+        {
+          "name": "Infiltration Module",
+          "kind": "passive",
+          "source": "upgrade",
+          "summary": "A Tier 2 upgrade bought at the Offense Crawler. It fits him with a stealth generator that by itself, with no button, keeps him out of sight of enemy units and radar until he opens fire or comes near a detector (manual, pages 10 and 30). He uses it to work behind the lines or lie in ambush (profile). It still works without legs, which makes the hijack far harder to see coming (GameReplays guide).",
+          "patterns": ["cloak"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "legless",
+          "name": "Legless form",
+          "via": "crawl-on-after-death",
+          "summary": "What is left of him after the first deadly blow: head, chest and arms, crawling along the ground at what the wiki calls a quick pace. He can now take enemy vehicles by touch (abilities/1). He is still a small soldier on the ground, and no page read lets him win his legs back. No page says outright whether he can still fire; the hints point to the laser being gone (see uncertain). How much health this body has is not given either, so armour and movement stay as in the base form."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "The first deadly blow only takes his legs (abilities/0); this field describes the end of the legless form, after which the pages show nothing special: he is simply gone and a new one can be built. No page read says what becomes of him when a vehicle he has taken is destroyed (see uncertain at abilities/1)."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "Without legs he takes any enemy ground vehicle he touches, whole and at top rank at once, which can swing a tank fight (wiki, GameReplays guide)."
+        },
+        {
+          "ref": "pattern:crawl-on-after-death",
+          "why": "Shooting him down does not finish him: the enemy has to put him down twice, and the crawling form is the more dangerous of the two (GameReplays guide)."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "The laser is rated good against heavy units and the Crawler and, unlike others, needs no charging, so he often hits before they can answer (manual table, profile)."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "With the bought Infiltration Module he goes unseen until he shoots, which lets him strike unguarded spots behind the enemy or reach a vehicle unnoticed (manual, profile, GameReplays guide)."
+        },
+        {
+          "ref": "armour-model:self-repair",
+          "why": "He mends by himself, before any veterancy and with no Engineer at his side, which suits a unit meant to work alone (GameReplays, profile)."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "His Light armour is what bullets are best against (manual table, GameReplays)."
+        },
+        {
+          "ref": "damage:energy",
+          "why": "Lasers are poor against soldiers and buildings, so on his legs he is just one more gun unless heavy units are about (manual table, GameReplays guide)."
+        },
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "The theft works only at touching range, so vehicles that keep moving away from the crawler are safe (GameReplays guide)."
+        },
+        {
+          "ref": "pattern:crawl-on-after-death",
+          "why": "He becomes a thief only after he has been shot down, so an enemy who leaves him for last keeps him an ordinary soldier (GameReplays guide)."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "Like every laser unit of the game he has to halt to shoot, so he cannot keep firing while he closes in or falls back (wiki, Scorpion tank page)."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "A player can have only one active at a time (GameReplays, wiki)."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "damage:kinetic",
+          "why": "Gun weapons are rated good against Light armour, and GameReplays names guns as what beats him."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers cannot be hijacked and his laser barely hurts them, so they can shoot off his legs and finish the crawling form without risk (GameReplays guide, manual table)."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "The legless form cannot take aircraft, so fliers can shoot him down without handing him a prize (GameReplays guide)."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Once the Infiltration Module is bought, the GameReplays guide wants stealth detection at hand to spot him before he reaches a vehicle."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Any ground vehicle that lets the legless form touch it is lost to Nod; armies made only of ground machines are the ones the GameReplays guide warns about."
+        },
+        {
+          "ref": "armour-class:>=heavy",
+          "why": "On his legs, his laser is rated good against the game's Heavy armour, the one kind of target it really hurts, and the profile has him go for the biggest enemies first (manual table, GameReplays, profile)."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:transport",
+          "why": "A carrier whose riders can shoot out takes him along as one more gun among other soldiers (wiki, Reckoner page)."
+        },
+        {
+          "ref": "unit:cnc4.nod.reckoner",
+          "why": "The same reason: the wiki names the Reckoner, which a teammate of the Defense class brings."
+        },
+        {
+          "ref": "role:support",
+          "why": "In the same tactic an Engineer rides in each carrier and heals the group, so few of them are lost (wiki, Reckoner page)."
+        },
+        {
+          "ref": "unit:cnc4.shared.engineer",
+          "why": "The same reason: the wiki names the Engineer."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "His laser is rated poor against light armour, so an escort that clears soldiers covers him while he deals with the heavy machines (manual table)."
+        }
+      ],
+      "memorable": "Shoot him down and he crawls on without legs, until he reaches your tank, tears it open and drives it against you.",
+      "as_player": "You are a lone soldier with an instant laser that burns heavy vehicles and little else; stand still to fire it. When your health runs out you lose your legs, not your life: crawl to the nearest enemy vehicle, hold on until you are inside, and it is yours at full rank. So pick your fights next to the armour you want to steal, and buy the stealth module to reach it unseen.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/manual/47700",
+          "title": "Command & Conquer 4: Tiberian Twilight manual (PDF), Steam",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "version": "Launch manual (2010)",
+          "note": "The publisher's manual, hosted by Steam; printed page numbers. Page 21: his paragraph (laser first, then hijacking once damaged). Page 14: the counter table by weapon category and armour type. Pages 10 and 11: stealth, detection, and who can see blue cores. Page 12: armour is weaker at the side and rear. Page 30: the Tier 2 purchase and the Infiltration Module. Read with pdftotext and compared by hand, since the copy-check cannot read a PDF.",
+          "supports": [
+            "roles",
+            "tier/basis",
+            "armour/models",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "modes/0",
+            "strengths/2",
+            "strengths/3",
+            "weaknesses/0",
+            "weaknesses/1",
+            "countered_by/0",
+            "counters/1",
+            "combos/4"
+          ]
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Cyborg_Commando_(Tiberian_Twilight)/Profile",
+          "title": "Cyborg Commando (Tiberian Twilight)/Profile, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Official site text, archived 1 March 2010, before release",
+          "note": "The wiki's copy of his page on the game's official site, commandandconquer.com. The banner at the top calls it a transcript and links the archived original; the See also line names it as the official site's page. The archived original was not opened. Designation and role are given as secret; type infantry; speed Medium-Fast; the laser without charge-up; stealth missions behind enemy lines against unguarded installations; crawling on when badly hurt and taking over enemy vehicles.",
+          "supports": [
+            "class",
+            "roles",
+            "mobility/notes",
+            "armament/0",
+            "crew/notes",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "strengths/2",
+            "strengths/3",
+            "strengths/4",
+            "counters/1",
+            "as_player"
+          ]
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Cyborg_Commando_(Tiberian_Twilight)",
+          "title": "Cyborg Commando (Tiberian Twilight), Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch 1.03",
+          "note": "Infobox: Tier 2, price, one active per player, health regeneration, legless form at zero health, hijack without legs, Infiltration Module. The Game unit section describes the crawl, how the target is held still while he cuts in, and the top rank of the taken vehicle. Its pictures show both forms.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "availability",
+            "body",
+            "armour/models",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "modes/0",
+            "strengths/0",
+            "strengths/1",
+            "strengths/4",
+            "weaknesses/5",
+            "memorable",
+            "lineage"
+          ]
+        },
+        {
+          "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236",
+          "title": "Command & Conquer 4 game info: Nod Offense, GameReplays.org",
+          "kind": "guide",
+          "accessed": "2026-12-26",
+          "version": "2010, after launch",
+          "note": "His entry gives weapon category, armour word, price, tier, health, automatic healing, the hijack of the legless form, the limit of one, the Infiltration Module and the blue core's change.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "availability",
+            "armour",
+            "armament/0/damage",
+            "armament/0/summary",
+            "abilities/1",
+            "abilities/2",
+            "strengths/4",
+            "weaknesses/0",
+            "weaknesses/5",
+            "countered_by/0",
+            "counters/1"
+          ]
+        },
+        {
+          "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-20-consider-commando",
+          "title": "Tip of the Week #20: Consider Carefully Before Firing on Nod Commando, GameReplays.org",
+          "kind": "guide",
+          "accessed": "2026-12-26",
+          "version": "31 October 2010, after patch 1.03",
+          "note": "A strategy article about this unit alone: what the legless form can and cannot take, why opponents should shoot him last, and why Nod players should get his legs shot off early.",
+          "supports": [
+            "armament/0/summary",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "strengths/0",
+            "strengths/1",
+            "strengths/3",
+            "weaknesses/1",
+            "weaknesses/2",
+            "weaknesses/3",
+            "countered_by/1",
+            "countered_by/2",
+            "countered_by/3",
+            "counters"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "His profile hides his designation and role, so the manual's paragraph is the official one-line description. It says he hijacks vehicles, and hijacker is an alias of infiltrator (step 1), as the registry note reads it. The hijack works only after he has been shot down once, though every copy has it; with the laser alone, step 4 would give anti-armour."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour comes before raider: the manual's table rates lasers good against Heavy (step 3), and the hijack harms only vehicles. The same table rates lasers poor against Light, so anti-infantry is dropped. Raider enters at step 5 through the bought cloak on light armour, read as on the StarCraft II Ghost; the cited profile shows the job, with hidden Commandos sent behind the lines to wreck unguarded installations before anyone reacts. It is the weaker of the two: it needs the upgrade, the profile is story text, and such a strike could also be read as sabotage. The cloak gives no scout, since nothing shows him finding enemies for others. No assault, because his armour is light."
+        },
+        {
+          "path": "nature",
+          "note": "Our list has no term for a cyborg. The sources make him a former soldier whose brain is wired into an almost wholly mechanical body, but never a robot or a remote machine, so organic stands for the living soldier. No page read says how EMP, mind or toxic weapons affect him in this game (see fit_notes)."
+        },
+        {
+          "path": "body/plan",
+          "note": "Humanoid and not power suit: the pages describe a cybernetic body with battle armour. The wiki's page of the game (https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight, read, not cited) says that infantry here wear power armour or are cybernetic, and that this may also be meant to make them bigger on screen. No page gives his footprint, so the size is that of one soldier."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page gives a figure. Judged from neighbours, as the registry note asks: the profile's Medium-Fast sits a step above the Medium that the same site gives the Scorpion Tank and the Avatar; the wiki's Hijacker page (https://cnc.fandom.com/wiki/Hijacker_(Tiberian_Twilight), read, not cited) calls the Hijacker slower than he is; and the Raider, whose figure falls just short of fast, is said to be outrun by the Attack Bike alone. That leaves medium, the band nearer the middle. How fast the legless form crawls has no figure either, so the mode gives no speed of its own."
+        },
+        {
+          "path": "armour/notes",
+          "note": "That hidden units are also harder to hit comes from a developer's answer on the wiki's page of the game (https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight, read, not cited). It is no evasive model here, because only a bought upgrade brings it."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No page describes how his shot travels. Beam is the laser family's default."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No page gives or compares its reach. Medium is the laser family's default."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "No page lists what he can shoot at. The manual's table gives lasers a middling grade against medium air units, while it marks cannons as unable to hit them, and his GameReplays entry lacks the ground-only line that several other units carry, so aircraft are in. The game does not split its fliers, so both air layers are listed. Buildings are in because the Poor grade against Reinforced still means some damage."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Pierce rests on Tip of the Week #15 on GameReplays (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-15-one-percenters-21-30, read, not cited because the five places are taken), point 27: a laser also does some harm to every enemy on the straight line to its target. The site's Titan guide (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=tip-of-the-week-16-titan, read, not cited) says the same and limits it to ground units. Their examples are the Titan and the Scorpion Tank; neither names him, and the registry note sets the trait on all lasers of this game."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "What a blue Tiberium core changes: the wiki's page on the core (https://cnc.fandom.com/wiki/Blue_Tiberium_core, read, not cited) says a much higher rate of fire, GameReplays only more damage. Either way it is numbers alone, so no acquired weapon is recorded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The registry note gives a second life that comes once the per-life band. The pages show the change only at the first time his health runs out, and none says that he can win his legs back by healing."
+        },
+        {
+          "path": "abilities/1",
+          "note": "No page says whether the theft has a button or happens on an order, so active stands for a one-off act. That one Commando can take several vehicles rests on the achievement list (https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight/Achievements, read, not cited). No page says how he leaves a stolen vehicle; the wiki says it only of the Hijacker, who climbs out when hers is destroyed. The manual writes of any vehicle; the GameReplays guide leaves out aircraft, and the profile settles that the vehicles are enemy ones. A closing line on the wiki's unit page about allied vehicles reads as describing the GDI Commando. Whether uncrewed vehicles can be taken is not said."
+        },
+        {
+          "path": "abilities/2",
+          "note": "What the module does also rests on its own wiki page (https://cnc.fandom.com/wiki/Infiltration_module, read, not cited). No page says whether a Commando already on the field gets it, so upgrade-in-field is not linked. That firing or a detector gives him away is the manual's general rule for stealthy units; no page says it of him by name."
+        },
+        {
+          "path": "modes/0/summary",
+          "note": "Whether the laser works without legs is open, so no weapon is marked as silenced. Against it: the manual puts the laser before the damage and the hijack after it, the profile has him take vehicles for their guns once his body fails, and the pictures of the legless form on the cited wiki page show the pincer gone from the gun arm and a loose cable in its place. None says so outright. For it: the wiki, citing a developer's answer, says these cyborgs keep fighting without their limbs, and the Tiberian Sun Commando, who also loses his legs, stays armed (https://cnc.fandom.com/wiki/Cyborg_Commando_(Tiberian_Sun), read, not cited). The health of this form is not given either."
+        },
+        {
+          "path": "weaknesses/4",
+          "note": "Rests on the wiki's Scorpion tank page (https://cnc.fandom.com/wiki/Scorpion_tank_(Tiberian_Twilight), read, not cited), which says it of all laser units; so does the halt in armament/0/summary. No page says it of him by name, and his laser is already an exception in needing no charge."
+        },
+        {
+          "path": "countered_by",
+          "note": "One more answer was found but not listed: Tip of the Week #30 on GameReplays (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=command-and-conquer-4-tip-of-week-30-promote-GDI, read, not cited) says that a vehicle with GDI's own Commando at the controls cannot be hijacked. It speaks of Hijackers, and a guide that is not cited cannot carry an entry."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Partly reasoned: the GameReplays guide says he cannot take soldiers and limits its warning to armies without them, and the manual's table rates lasers poor against Light armour, the kind soldiers wear. No page names a soldier who beats him."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Partly reasoned: the GameReplays guide says the legless form cannot take aircraft and warns only ground armies about shooting him. That fliers therefore beat him is our conclusion, and his laser can shoot back at them."
+        },
+        {
+          "path": "counters",
+          "note": "Structures are left out. The profile has stealthy Commandos go after unprotected installations, while the manual's table rates lasers poor against structures.",
+          "sources_disagree": true
+        },
+        {
+          "path": "combos",
+          "note": "The first four entries rest on one tactic on the wiki's Reckoner page (https://cnc.fandom.com/wiki/Reckoner_(Tiberian_Twilight), read, not cited), good since patch 1.02 let riders fire on the move. It names him as an extra rider when one is available, not as the core of the group."
+        },
+        {
+          "path": "combos/4",
+          "note": "Reasoned: an escort for the weakness that the manual's table shows against light armour. No page names such a partner for him."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r2, opening check (agents A and B, reconciled)",
+      "lineage": "cyborg-commando",
+      "fit_notes": [
+        {
+          "path": "nature",
+          "used": "organic",
+          "wanted": "a cyborg term: a living mind in a mostly mechanical body",
+          "note": "Organic means flesh, untouched by EMP and open to toxins, which hardly fits a brain in a machine body; the two machine terms need a crew inside or a robot. No page read settles how such attacks treat him."
+        },
+        {
+          "path": "on_death/outcomes",
+          "used": "respawn (proposal)",
+          "wanted": "a second-life outcome: the first deadly blow leaves a crippled form that fights on until it falls too",
+          "note": "No on-death term covers the change to the legless form, so abilities/0 and modes/0 carry it, and this field describes the end of that form."
+        },
+        {
+          "path": "armour/models",
+          "used": "directional, self-repair",
+          "wanted": "a second-life armour model: a deadly hit starts another health bar in a new form",
+          "note": "Downed, revivable comes closest, because he drops to the ground and crawls, but nobody revives him and he goes on fighting."
+        }
+      ]
+    }
+  ]
+}

@@ -43,6 +43,7 @@ describe('the workshop\'s data', () => {
     for (const n of Object.values(shop.words.names).flat()) assert.ok(bank.includes(n), `${n} is no name word`)
     for (const f of [...new Set(guns.flatMap(g => g.families))]) assert.ok(shop.words.families[f], `no words for ${f}`)
     for (const p of data.patterns) assert.ok(shop.words.patterns[p.id], `no tags for the pattern ${p.id}`)
+    for (const [id, t] of Object.entries(shop.words.patterns)) for (const v of Object.keys(t.variants ?? {})) assert.ok(data.patterns.find(p => p.id === id)?.variants.some(x => x.id === v), `tags for ${id}: ${v}`)
     for (const [id, variants] of Object.entries(shop.words.helps_team)) {
       const own = data.patterns.find(p => p.id === id)?.variants.map(v => v.id)
       assert.ok(own && (variants === 'all' || (variants.length && variants.every(v => own.includes(v)))), `helps_team: ${id}`)
