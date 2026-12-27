@@ -1,0 +1,789 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "uaw",
+  "units": [
+    {
+      "id": "uaw.hierarchy.habitat-walker",
+      "game": "uaw",
+      "faction": "hierarchy",
+      "name": "Habitat Walker",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "engineer",
+        "secondary": ["anti-air", "siege"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Glyph Carver",
+        "basis": "The Glyph Carver can cut it from the opening of a match once an Arrival Site stands, with no research first."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 2000,
+        "basis": "Nearly three times the price of an average main battle tank, before any socket part is bought."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": ["crush", "climb", "amphibious"],
+        "speed": "very-slow",
+        "speed_raw": 0.17,
+        "notes": "One of the slowest movers in the game: about a sixth of the Ohm Robot's pace and a small fraction of what the Antimatter, Phase or Conqueror tanks manage. It goes up cliffs and mountains and wades through lakes. Every leg socket shot away slows it a little more, and late Assault research makes it walk and turn a good deal faster. Pivot is the usual handling for many legs."
+      },
+      "body": {
+        "plan": "spider-frame",
+        "size": "huge",
+        "notes": "Four long, heavy legs hold up a head and a broad upper body that carries four crown sockets and two cooling vents; each leg has a socket of its own. It is big enough to flatten buildings underfoot."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["zonal", "ablative-plates"],
+        "notes": "Walker armour by the registry map, even at the first tier. Its sockets and the coolant nodes beneath the crown ones are the parts that get shot. Armour parts bought for a socket give that spot far more to chew through, a late Quantum research halves all damage the walker takes, and Repair Chamber orbs mend it but cannot restore a socket that is gone."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "It sees half as far again as the Ohm Robot, a little past the reach of its own head cannons."
+      },
+      "armament": [
+        {
+          "name": "Plasma Blob",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Cannon barrels set on both sides of the head send short bursts of plasma bolts a long way at ground targets, with a long wait between bursts unless a Weapon Accelerator part is fitted. A Range Enhancer part stretches the reach. They do not shoot at aircraft."
+        },
+        {
+          "name": "Plasma Turret",
+          "slot": "acquired",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "condition": "Bought for one of the four leg sockets; lost if that socket is shot off.",
+          "summary": "An extra plasma gun on a leg that reaches a little past what the walker can see by itself.",
+          "patterns": ["upgrade-in-field"]
+        },
+        {
+          "name": "Arc Turret",
+          "slot": "acquired",
+          "family": "tesla",
+          "damage": "electric",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air"],
+          "condition": "Bought for a leg socket after the first Assault research suite.",
+          "summary": "An electric anti-aircraft turret. Its damage is listed as a percentage, so it seems to take a share of the target's health rather than a set amount.",
+          "patterns": ["upgrade-in-field", "deal-percent-damage"]
+        },
+        {
+          "name": "Plasma Blob with Irradiated Shots",
+          "slot": "acquired",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["damage-over-time"],
+          "condition": "After the Irradiated Shots research in the first Mutagen suite.",
+          "summary": "The head cannons' bolts also leave radiation that keeps hurting for a few seconds, and living enemies it kills sometimes get up again as Mutant Slaves. Slaves turn nearly every living victim of their own into another slave.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player walks the fortress, fires the head cannons and calls soldiers down. Turrets bought for sockets would give a teammate something to fire, but added weapons do not count toward the crew choice."
+      },
+      "abilities": [
+        {
+          "name": "Produce Infantry",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Beams soldiers down to the ground right by the walker from the fleet above, three of one kind at a time. It sends Grunts as bought; a Lost One Pod on a crown socket adds Lost Ones, and a Brute Pod adds Brutes once Mutagen research allows it. Leg parts can cut the price or the wait.",
+          "patterns": ["produce-unit-in-field"]
+        },
+        {
+          "name": "Death puzzle",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Enemies cannot simply wear it down. Shooting off a crown socket, with whatever part sits in it, bares a coolant node. Breaking one node sets the emergency vents off; breaking a second overheats the core and the walker blows apart. A shot-off leg socket only slows it.",
+          "patterns": ["expose-core"]
+        },
+        {
+          "name": "Radiator Artillery",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "medium",
+          "summary": "A crown socket part, unlocked by the second Mutagen suite. It lobs a radiation warhead to a chosen spot far out, past the walker's own sight, leaving a patch of radiation that hurts soldiers and machines for a while and heals Hierarchy infantry standing in it. It hurts the troops of an ally from another side too.",
+          "patterns": ["bombard-area", "leave-hazard-zone", "upgrade-in-field"]
+        },
+        {
+          "name": "Repair Chamber",
+          "kind": "passive",
+          "source": "upgrade",
+          "summary": "A leg socket part, for sale once an Assembly Walker stands. It keeps three repair orbs, like a Saucer's, working on the walker. They cannot bring back a destroyed socket.",
+          "patterns": ["launch-drones", "upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "The remains can be harvested for resources in the same match, by Novus Collectors or the Hierarchy's own gatherers. With the Volatile Reactors research it also leaves a radiation cloud."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:produce-unit-in-field",
+          "why": "A barracks that walks: fresh soldiers arrive right where the fighting is."
+        },
+        {
+          "ref": "pattern:expose-core",
+          "why": "Hard to finish off, since crown sockets must be shot away before the nodes under them can be hurt."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "Treads down most ground troops, vehicles and even buildings."
+        },
+        {
+          "ref": "mobility-trait:climb",
+          "why": "Cliffs, mountains and lakes do not stop it."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Its sockets take extra guns, repair orbs, soldier pods, plating or artillery to suit the fight."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "It can neither chase nor get away."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "A big sum before the first socket part, and the parts cost more on top."
+        },
+        {
+          "ref": "weapon:plasma",
+          "why": "Its own head cannons cannot shoot at aircraft and fire slowly without an accelerator part."
+        },
+        {
+          "ref": "armour-model:zonal",
+          "why": "Leg sockets shot away slow it further, and a lost socket takes its part with it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Air units are a known problem for the Hierarchy, and only an added Arc Turret lets the walker answer them."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Long-reaching anti-armour such as the Novus Amplifier is rated ideal against walkers, and with research its beam hits all the crown sockets together."
+        },
+        {
+          "ref": "pattern:self-destruct",
+          "why": "Massed Ohm Robots do well against slow walkers: damaged ones leap onto the socket parts and blow up while the rest keep firing."
+        },
+        {
+          "ref": "class:walker",
+          "why": "Early in a Hierarchy mirror match it is unlikely to survive an Assembly Walker with Saucers, which takes more to bring down."
+        },
+        {
+          "ref": "unit:uaw.hierarchy.assembly-walker",
+          "why": "The bigger production walker, with repairing Saucers beside it, usually wins the early fight."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Steps on ground troops as it walks over them."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Stamps buildings and base defences flat."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Treads ordinary vehicles underfoot."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Several Saucers repairing it keep the walker alive much longer in a hard fight."
+        },
+        {
+          "ref": "unit:uaw.hierarchy.saucer",
+          "why": "The repair flier advised as its escort, three or more at a time."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Escorts that shoot down fliers cover what its head cannons cannot reach."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Its Radiator Artillery radiation heals Hierarchy soldiers fighting around it."
+        },
+        {
+          "ref": "unit:uaw.hierarchy.grunt",
+          "why": "Grunts are said to work very well beside a walker carrying the artillery part."
+        }
+      ],
+      "memorable": "A barracks on four giant legs that strides over cliffs, beams troops down at its feet and dies only when its hidden coolant nodes break.",
+      "as_player": "You buy a slow walking fortress: steer it, fire the head cannons and call Grunts down where you stand. Spend on socket parts for turrets, repair orbs, tougher soldiers or artillery, and watch the crown: lose two of those sockets and their nodes and you are gone.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Habitat_Walker",
+          "title": "Habitat Walker, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": [
+            "name",
+            "class",
+            "nature",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "countered_by/3",
+            "countered_by/4",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Habitat_Walker?oldid=4891",
+          "title": "Habitat Walker, older revision, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["armament/0/range", "availability", "mobility/speed", "sensors/sight", "body", "nature"],
+          "version": "older revision of the page that still shows weapon reach and the walker limit"
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Hierarchy",
+          "title": "The Hierarchy, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["roles/secondary/1", "abilities/0", "on_death", "weaknesses/2", "countered_by/0", "combos/2"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Novus_Units",
+          "title": "Novus Units, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["countered_by/1"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Ohm_Robot",
+          "title": "Ohm Robot, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["countered_by/2"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Its type line calls it a production walker, which is not a role word, so its job comes from the soldier button. It also has a long-reaching gun, too long for the assault test."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Each of the two rests on one part bought for a socket, so list order ranks them. The Mutagen Tech Tree page of the Universe at War Wiki recommends the artillery part against tough living targets, which could also be read as anti-infantry."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The page puts barrels on both sides of the head without saying how far they turn. A patch note about walkers bringing their turrets to bear is why the main turret rule is used."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "That the stock head cannons cannot hit aircraft rests on the Science Walker page of the Universe at War Wiki, which says the other two walkers can only shoot at targets on the surface."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The current page no longer shows the reach of the head cannons; the band comes from an older revision of February 2009, after Patch 3."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The turret reaches a little past the walker's own sight by the listed figures, so it is off-screen; a teammate or other spotter would be needed for the last stretch."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "No page gives the arc turret's reach, so the family's usual band is used."
+        },
+        {
+          "path": "armament/2/damage",
+          "note": "The page gives the damage as a percentage without saying of what. It is read as a share of the target's health; no page seen says so in words."
+        },
+        {
+          "path": "armament/3",
+          "note": "That slaves rise only by chance, and that their own kills nearly always make more, is on the Mutant Slaves page of the Universe at War Wiki. The research is not stock, so no convert-on-kill link is made."
+        },
+        {
+          "path": "armament",
+          "note": "The infobox also names a Mass Driver for this walker, but its hardpoint list has none and the Assault Tech Tree page gives that weapon to the Assembly Walker, so it is left out.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "The page likens this radiation to that of an upgraded Spitter Turret. That it harms allies from other sides is on the Spitter Turret and Defiler pages of the Universe at War Wiki."
+        },
+        {
+          "path": "on_death",
+          "note": "That walker remains can be harvested rests on the Collector page of the Universe at War Wiki (a downed walker keeps a Novus player supplied for a long time) and on the Hierarchy page, which lists walker remains among what the Hierarchy collects."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "That the Amplifier's research lets it strike all four crown sockets at once is on the Amplifier page of the Universe at War Wiki."
+        },
+        {
+          "path": "combos",
+          "note": "The Saucer page of the Universe at War Wiki advises three or more repairing Saucers with walkers, and the Grunt page names this walker with its artillery part as a healer to pair Grunts with. The anti-air escort is reasoned from the aircraft problem the Hierarchy page names."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the pages saying its legs crush most ground units and buildings."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "The comparison is about the start of a mirror match; the same page says a later, researched Habitat Walker can be a better choice."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "armour/models",
+          "used": "zonal",
+          "wanted": "a core that cannot be hit until outer parts are gone",
+          "note": "Zonal and ablative plates describe the socket parts but not that the body itself cannot be damaged; only the expose-core pattern says that."
+        },
+        {
+          "path": "armament/2/damage",
+          "used": "electric",
+          "wanted": "damage as a share of health",
+          "note": "The arc takes a share of health; that shows only through the pattern link, not the damage type."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent u1-uaw",
+      "atypical": [
+        {
+          "path": "body/size",
+          "rule": "sizes:huge min_tier t3",
+          "note": "The production walkers are giants that are on the field from the opening of a match, so a huge body comes at the first tier."
+        },
+        {
+          "path": "armour/class",
+          "rule": "armour-classes:super-heavy min_tier t3",
+          "note": "The registry armour map puts walker armour at super-heavy, and this walker needs no research."
+        }
+      ]
+    },
+    {
+      "id": "uaw.hierarchy.orlok-the-eternal",
+      "game": "uaw",
+      "faction": "hierarchy",
+      "name": "Orlok the Eternal",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "unique",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry", "siege"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Research suite 2 (hero)",
+        "basis": "The Arrival Site can only bring him after the second suite of the Assault research branch."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 2000,
+        "basis": "Nearly three times an average main battle tank, the same as a production walker."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["crush", "transform"],
+        "speed": "slow",
+        "speed_raw": 0.73,
+        "notes": "About three quarters of the Ohm Robot's pace and of the Conqueror tank's, and under half that of the Antimatter and Phase tanks. The game files his movement with infantry although he counts as a vehicle for repairs. Pivot is the usual handling for two legs."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "large",
+        "notes": "A two-legged battle platform holding the commander's mind, with a plasma turret on the shoulder and a Crusher built into the right arm."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "A hero machine: nearly three times the health of the Antimatter or Phase tank and more than half again that of the Conqueror. The registry map has no entry for the hero armour the game gives him, so he is heavy as an assault mech (step 4), and his health agrees. A Saucer's orbs can repair him, while radiation does not. Endure Mode adds a second armour with more health and lets him mend slowly."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "He sees a third farther than the Ohm Robot; in Endure Mode he sees a little less far than it."
+      },
+      "armament": [
+        {
+          "name": "Gatling Plasma Cannon",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "summary": "A turret on the shoulder that tracks targets by itself and fires quick plasma volleys at ground and air alike, good against nearly everything. It is there only in Assault Mode."
+        },
+        {
+          "name": "Crusher Device",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "A crushing arm that smashes whatever is beside him, whatever armour it wears. What it grinds up, enemy units, scrap and other resources, is turned into ammunition for the siege cannons. It keeps working in Endure Mode.",
+          "patterns": ["crush-to-reload"]
+        },
+        {
+          "name": "Siege Cannons",
+          "slot": "alternate",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "slow-turret",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "finite-ammo"],
+          "condition": "In Siege Mode, switched to from Assault Mode, with ammunition gathered by the Crusher.",
+          "summary": "Heavy blasts thrown from the shoulders onto any spot the team has in view, hitting everything around it. Shots scatter more the farther they go, and each one spends gathered ammunition.",
+          "patterns": ["switch-weapon-mode", "bombard-area", "crush-to-reload"]
+        },
+        {
+          "name": "Gatling Plasma Cannon with Irradiated Shots",
+          "slot": "acquired",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["damage-over-time"],
+          "condition": "After the Irradiated Shots research in the first Mutagen suite, in Assault Mode.",
+          "summary": "The plasma bolts also leave radiation that keeps hurting the target for some seconds.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The driver walks, fires the shoulder turret or siege cannons and switches modes. A gunner works the crushing arm, which the maker's text has busy while the plasma fires. A lone player works the arm too."
+      },
+      "abilities": [
+        {
+          "name": "Siege Mode",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "Swaps the plasma turret for the siege cannons and back again. Each shot goes to a chosen spot that the team can see, needs gathered ammunition and has no wait of its own. No page says whether he can walk while in this mode.",
+          "patterns": ["switch-weapon-mode", "bombard-area", "crush-to-reload"]
+        },
+        {
+          "name": "Endure Mode",
+          "kind": "toggle",
+          "source": "innate",
+          "cooldown": "short",
+          "summary": "Calls down extra armour in place of the plasma turret and siege cannons: more health, much less damage taken from most sources and slow self-mending, but shorter sight. The Crusher still works. Switching back returns the guns.",
+          "patterns": ["transform"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "endure",
+          "name": "Endure Mode",
+          "via": "transform",
+          "armour": {
+            "class": "heavy",
+            "models": ["self-repair"]
+          },
+          "summary": "Extra armour, more health and slow self-mending. No plasma turret and no siege fire, only the crushing arm; he sees less far."
+        }
+      ],
+      "resources": ["limited-ammo"],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "With the Volatile Reactors research he leaves a radiation cloud when destroyed."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:crush-to-reload",
+          "why": "Winning a close fight fills his siege guns: what he crushes comes back as long-range shells."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "His siege cannons can shell any spot the team can see."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Very tough for a single fighter, and tougher still while enduring."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "Tramples light vehicles and nearly all infantry in every mode."
+        },
+        {
+          "ref": "hits:low-air",
+          "why": "His plasma turret shoots at aircraft as well as ground targets."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:slow",
+          "why": "Slower than basic Novus and human infantry, so he is slow to reach a fight or leave it."
+        },
+        {
+          "ref": "resource:limited-ammo",
+          "why": "With nothing crushed there are no siege shells, and the stock runs out."
+        },
+        {
+          "ref": "pattern:transform",
+          "why": "While enduring he has no gun and no siege fire, only the arm."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Siege shots land less truly the farther away he aims."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "The huge Masari Peacebringer tank can beat most heroes one-on-one when their abilities are not available."
+        },
+        {
+          "ref": "unit:uaw.masari.peacebringer",
+          "why": "Too big for him to run over, and able to win a straight duel."
+        },
+        {
+          "ref": "weapon:railgun",
+          "why": "The stealth flyer Vertigo and its railgun are named as strong against heroes."
+        },
+        {
+          "ref": "unit:uaw.novus.vertigo",
+          "why": "The Novus flying hero, whose page counts heroes among its best targets."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Tramples nearly all soldiers and blasts groups with siege shells."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Runs over light vehicles such as the Novus Variant."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Siege shells knock buildings down from any place the team can see them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Cheap Grunts do well beside him: enemies go for the hero first, so they can keep shooting."
+        },
+        {
+          "ref": "unit:uaw.hierarchy.grunt",
+          "why": "The Hierarchy foot soldier named as pairing well with him."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "A Saucer's repair orbs can patch him up between fights."
+        },
+        {
+          "ref": "unit:uaw.hierarchy.saucer",
+          "why": "The Hierarchy repair flier that can mend his armour."
+        },
+        {
+          "ref": "role:scout",
+          "why": "A teammate who opens up the map gives his siege cannons more to shell."
+        }
+      ],
+      "memorable": "A dying commander's mind in a war machine that grinds enemies and scrap in its arm and throws them back as siege shells.",
+      "as_player": "A slow, tough front-liner: wade in with the shoulder turret while the crusher arm (a gunner's job, or yours when alone) feeds the siege guns, then shell what your team has spotted. Switch to Endure to soak fire and mend, giving up your guns for the moment.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Orlok_the_Eternal",
+          "title": "Orlok the Eternal, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": [
+            "name",
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "modes",
+            "resources",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "combos/2",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Orlok_the_Eternal?oldid=4296",
+          "title": "Orlok the Eternal, older revision, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["armament/0/range", "armament/1"],
+          "version": "older revision of the page that still shows weapon reach"
+        },
+        {
+          "url": "https://worthplaying.com/article/2007/6/22/news/42990-universe-at-war-earth-assault-x360pc-heroes-of-the-hierarchy-screens",
+          "title": "Universe at War: Heroes of the Hierarchy, Worthplaying",
+          "kind": "community",
+          "accessed": "2026-12-26",
+          "supports": ["roles", "body", "armament", "crew", "abilities", "strengths", "memorable"],
+          "note": "News post of June 2007 that carries the publisher's text from before launch; the game changed afterwards."
+        },
+        {
+          "url": "https://www.gamepressure.com/universeatwarearthassault/mission-1-part-1-hierarchy/za1009",
+          "title": "Universe at War guide, first Hierarchy mission, gamepressure.com",
+          "kind": "guide",
+          "accessed": "2026-12-26",
+          "supports": ["abilities/0", "abilities/1", "armament/2/delivery", "counters/2"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Peacebringer",
+          "title": "Peacebringer, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["countered_by/0", "countered_by/1"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "availability",
+          "note": "Coded unique as a named hero; no page states that a side may only have one."
+        },
+        {
+          "path": "class",
+          "note": "His stat box gives an infantry movement type and calls him large and piloted; the unit section says his armour counts as a vehicle. A two-legged machine of this size is coded as a walker."
+        },
+        {
+          "path": "nature",
+          "note": "He is a mind burned into a machine rather than a pilot in a cockpit; crewed is used because the stat box calls him piloted and inorganic."
+        },
+        {
+          "path": "body/size",
+          "note": "Only the word large in his type line places him; no page compares him with a tank."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The reach comes from a revision of January 2008, from before Patch 3; no patch note read lists a change to it."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "An older revision gives the arm a reach far longer than the other melee arms of the game, though still within what the short band covers. It is coded as melee because the sources call the attack melee and it crushes what is beside him."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "The unit section says he can shell any revealed place on the map while the ability box says anywhere in sight. Both are read as any spot the team can see, past his own sight."
+        },
+        {
+          "path": "armament/2",
+          "note": "The text from before launch has the siege projectors burn out and be thrown off after firing; the current page shows a mode he switches into, which is what is coded."
+        },
+        {
+          "path": "armament/3",
+          "note": "The upgrades section of his page lists this research, while the stat box on the same page says he has no upgrades. The Mutagen Tech Tree page of the Universe at War Wiki gives it to walkers, the Phase Tank, Grunts and Lost Ones, without naming him.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/primary",
+          "note": "The maker's text from before launch calls him a front-line combat unit; no in-game role line exists."
+        },
+        {
+          "path": "crew",
+          "note": "Two seats rest on the maker's text saying he crushes while he fires. No page says whether the arm strikes by itself, in which case one seat would do."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Vertigo's strength against heroes is on the Vertigo page of the Universe at War Wiki; that the matchup holds against this hero is reasoned from it."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "The page speaks of most heroes, with their abilities unavailable, not of Orlok by name."
+        },
+        {
+          "path": "counters",
+          "note": "The trample rule is on his page; shelling groups and buildings is reasoned from the siege cannons and the guide's use of them on a building."
+        },
+        {
+          "path": "combos",
+          "note": "The Grunt page of the Universe at War Wiki names him as a good partner for Grunts; the repair pairing and the spotter are reasoned from his page (orbs repair him; siege fire needs revealed ground)."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "An older revision of his page (number 4535 on the Universe at War Wiki) names slow speed as his main drawback."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "resources",
+          "used": "limited-ammo",
+          "wanted": "ammunition gathered by the unit's own close attacks",
+          "note": "The stock is refilled by his own crushing, not by a base or supporter; kill-charge is meant for an upgrade or an ultimate."
+        },
+        {
+          "path": "armament/1/family",
+          "used": "blades",
+          "wanted": "a crushing arm or tractor claw",
+          "note": "The arm crushes what is beside him and turns it into ammunition; blades is the melee family closest to it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent u1-uaw"
+    }
+  ]
+}

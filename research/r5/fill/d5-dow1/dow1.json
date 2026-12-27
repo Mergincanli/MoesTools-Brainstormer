@@ -1,0 +1,687 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "dow1",
+  "units": [
+    {
+      "id": "dow1.necrons.tomb-spyder",
+      "game": "dow1",
+      "introduced_in": "dow1-dark-crusade",
+      "faction": "necrons",
+      "name": "Tomb Spyder",
+      "flavour_affinity": [],
+      "class": "hover",
+      "nature": "uncrewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["anti-air", "engineer"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tier 2",
+        "basis": "Built at the Necron Monolith once the Greater Summoning Core stands, and the Core itself needs the Awakened Monolith, the Necrons' second tier step."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 250,
+        "basis": "Paid in power only, at a little over half the price of a main battle tank. Necron prices count no requisition, so the unit feels about a band dearer than this. It also takes up vehicle cap."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.13,
+        "notes": "Floats above the ground and is hit by ground weapons like any vehicle. A little faster than a Space Marine, the reference, and about three quarters of the pace of the Predator, the main tank. The wiki calls it slow for a vehicle. Drift is the hover default."
+      },
+      "body": {
+        "plan": "spider-frame",
+        "size": "large",
+        "notes": "A big floating machine with two heavy claws, spider-like by name. No page read describes its legs. Its mass figure is that of a heavy tank."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["flat-pool"],
+        "notes": "Step 1 of the armour-class order: its armour type is Vehicle Medium. The box shows no self-healing. The wiki calls its health low for a walker. Builder Scarabs can repair it, several at once. An enemy Lord Destroyer cannot possess it."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than a Space Marine and detects no hidden units."
+      },
+      "armament": [
+        {
+          "name": "Tomb Spyder Claw",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Two large claws, used up close. Very high damage against soldiers, vehicles and buildings, and each blow wears down morale badly. Now and then a blow becomes a wide swing that knocks nearby soldiers off their feet. The claws cannot reach fliers. Fitting the Particle Projector takes one claw away."
+        },
+        {
+          "name": "Particle Projector",
+          "slot": "acquired",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "condition": "Bought on the Spyder for power. It replaces one of the two claws.",
+          "summary": "A ranged gun that fires one shot after another at a single target. It reaches further than a rifle and further than the Spyder itself can see. It works best on soldiers, does fair harm to fliers, little to tougher tanks, and it aims badly while the Spyder moves.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player is the machine."
+      },
+      "abilities": [
+        {
+          "name": "Harvest",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "Sends the Spyder to the nearest fallen Necron soldiers in reach, where it takes in bodies one by one from a small area. Fallen Pariahs, Builder Scarabs and Necron Lords give it nothing to take. It holds up to 10 bodies and cannot attack while it gathers.",
+          "patterns": ["raise-from-remains"]
+        },
+        {
+          "name": "Spawn a squad (Necron Warriors, Flayed Ones, Immortals)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Turns stored bodies into a new squad beside it: 4 bodies make Necron Warriors, 5 make Flayed Ones and 6 make Immortals. It costs no power, only room under the squad cap, and it may go a little over that cap, by up to 5.",
+          "patterns": ["raise-from-remains"]
+        },
+        {
+          "name": "Spawn a squad of Attack Scarabs",
+          "kind": "active",
+          "cooldown": "short",
+          "source": "innate",
+          "summary": "Gives up a bit under a third of its health, plus power and vehicle cap, to make a swarm of small flying scarabs. The swarm stays as its own squad and attacks only aircraft.",
+          "patterns": ["produce-unit-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "The wreck stays on the field. Buying a new Spyder rebuilds the oldest lost one where it fell, so the enemy learns where it will return. A skirmish starts with three such wrecks near the headquarters. Sometimes the death throws nearby units down and shakes their morale, without harming health. The wiki box also lists a short get-up time, with no chance of rising by itself."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:raise-from-remains",
+          "why": "Turns fallen Necron soldiers into fresh squads without spending power, even a little past the squad cap."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "Its claws hit very hard, and a lucky wide swing can throw a whole squad down and break its morale."
+        },
+        {
+          "ref": "hits:structure",
+          "why": "Very good at tearing down buildings."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "With the bought Particle Projector it can shoot at aircraft, and a scarab swarm made from its own health can hunt them too."
+        },
+        {
+          "ref": "immune:hijack-vehicle",
+          "why": "An enemy Lord Destroyer cannot possess it, as is true of every Necron vehicle."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Low health for a walker-sized machine, so anti-vehicle fire wears it down quickly."
+        },
+        {
+          "ref": "range:melee",
+          "why": "Bought with claws only, so it must float right up to its target and is slow for a vehicle while doing it."
+        },
+        {
+          "ref": "pattern:raise-from-remains",
+          "why": "Needs Necron soldiers to have died first, and cannot attack while it gathers them."
+        },
+        {
+          "ref": "pattern:produce-unit-in-field",
+          "why": "Every scarab swarm costs it a bit under a third of its own health and a high power price."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Ranged anti-vehicle troops and guns can pick it apart while it is still floating toward them."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "With only claws and no scarabs out, it cannot strike a flying attacker that shoots it from above."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its claws and wide swings knock soldiers down and can break a tough squad's morale."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Once it reaches a building, the claws bring it down fast."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Once it has made a scarab swarm, the scarabs overwhelm aircraft that have no ground support."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Friendly Necron foot soldiers who fall in a fight leave the bodies it turns into the next wave."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Builder Scarabs can mend it, three of them at once."
+        }
+      ],
+      "memorable": "The Necrons' undertaker: after a lost fight it sweeps up the fallen and hands them back as fresh squads.",
+      "as_player": "A slow floating bruiser that wins long fights: claw whatever comes close, then gather your fallen side when the area is quiet and set new fighters on the field. Your health is also a purse, spent on a scarab swarm when planes show up.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/manual/4580",
+          "title": "Dawn of War: Dark Crusade manual, Steam",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Official entry for the Tomb Spyder under Necron vehicles, and its lines in the ability list; launch version of Dark Crusade. Its words on what the scarabs attack do not hold for Soulstorm.",
+          "supports": ["roles", "abilities", "strengths"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Tomb_Spyder",
+          "title": "Soulstorm/Tomb Spyder, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Definitive Edition 2.9.0 or later figures; page created July 2026",
+          "note": "Unit, ability and weapon boxes and tactics. The page holds newer balance figures for the Warrior body cost and the scarab ability; those are undone here with the 2.9.0 notes.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "on_death",
+            "availability",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0",
+          "title": "Dawn of War Definitive Edition patch notes, Steam news (app 3556750)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "The 2.9.0 notes give old and new figures for the Spyder's Warrior body cost and for the scarab ability's health price, power price and wait. The old ones are used.",
+          "supports": ["abilities/1", "abilities/2"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Greater_Summoning_Core",
+          "title": "Soulstorm/Greater Summoning Core, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["tier"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Attack_Scarabs",
+          "title": "Soulstorm/Attack Scarabs, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "What the spawned swarm is: a flying squad that cannot attack ground units.",
+          "supports": ["abilities/2", "roles/secondary", "counters"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The official line is from the manual of Dark Crusade, the expansion that brought the unit. It names two jobs, killing soldiers up close and support; only the first can be coded (see roles/secondary). The wiki shows a broader brawler that also wrecks buildings, so assault is the other reading."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "The manual also counts it as a support unit that brings dead infantry back. The support role needs a healing, repair or resupply part, and making new squads from bodies is linked to raise-from-remains instead; if that also counts as reviving allies, support comes first here and engineer drops out. Anti-air rests on the scarab button: in Soulstorm the swarm attacks only aircraft, and the wiki's Necrons page (https://dow.fandom.com/wiki/Soulstorm/Necrons, read, not cited) labels it anti-air, while the older manual still lets it fight on the ground. Engineer rests on the rule that a unit which trains soldiers itself counts as a barracks."
+        },
+        {
+          "path": "class",
+          "note": "The wiki calls it the Necrons' walker but files it under hover units. It is classed by how it moves. Walker is the other choice."
+        },
+        {
+          "path": "nature",
+          "note": "The unit page counts it among machines that serve the sleeping Necrons by themselves, never using the word robot. No page shows anyone inside. Read strictly, the rule for silent sources would make a hover unit crewed."
+        },
+        {
+          "path": "body/plan",
+          "note": "Spider frame rests on the name and the unit icon; no page describes legs, and it floats. The creature body plan is the other choice."
+        },
+        {
+          "path": "body/size",
+          "note": "No footprint is given and no size example names it. Large is judged from it being the army's walker-like heavy machine."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "Today's wiki price. No patch note from 2.8.0 to 2.10.0 changes it, so it is taken as the 1.2.0 price."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The wiki shows 5 bodies for Warriors, the newer figure. The 2.9.0 notes say it was 4 before."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The wiki shows the newer scarab figures. Before 2.9.0 the health price was higher, the power price higher and the wait much shorter. The vehicle cap the swarm takes also changed in the same notes."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "note": "The scarab button gathers no bodies: it takes power and health, and a lasting squad stands beside the Spyder at once. Producing a unit in the field fits that, though nothing has to be waited for. Raise from remains, which can also be paid with own health, is the other choice."
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "No page says whether the gathering is held or runs on by itself once ordered; channel is taken because it is work that lasts and stops the unit attacking."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "No page read describes the Particle Projector's shot. Plasma is judged from the name; laser and cannon are the other choices."
+        },
+        {
+          "path": "armament/1/delivery",
+          "note": "Family default; no page says how the shot travels."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "No page says how the claws aim; the family default is used."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The Hell Talon page (https://dow.fandom.com/wiki/Soulstorm/Hell_Talon, read, not cited) says that bomber deals well with melee walkers such as the Spyder."
+        },
+        {
+          "path": "counters/1",
+          "note": "The wiki says it is very good at destroying buildings; the claws' building figures themselves are lower than their figures against soldiers and vehicles."
+        },
+        {
+          "path": "combos/0",
+          "note": "Reasoned from the wiki's account of Spyders turning the fallen into new troops after a fight."
+        },
+        {
+          "path": "combos/1",
+          "note": "From the Builder Scarabs page (https://dow.fandom.com/wiki/Soulstorm/Builder_Scarabs), read, not cited."
+        },
+        {
+          "path": "strengths/4",
+          "note": "The unit page gives the point without a game version. The Lord Destroyer page (https://dow.fandom.com/wiki/Soulstorm/Lord_Destroyer, read, not cited) rules out all Necron vehicles. He vanishes into the vehicle he takes and comes back when it is destroyed, so this is linked as hijacking and not as mind control."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d5-dow1",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "anti-infantry, with anti-air and engineer",
+          "wanted": "support",
+          "note": "Official text names support as one of its jobs, because it returns dead infantry to the fight. The role asks for a heal, repair or resupply part, and building new squads out of bodies is none of these."
+        },
+        {
+          "path": "body/plan",
+          "used": "spider-frame",
+          "wanted": "a floating construct with hanging limbs",
+          "note": "Every body plan for a hovercraft is a craft or a hull; this is a hovering machine with claws."
+        },
+        {
+          "path": "armament/0/traits",
+          "used": "none",
+          "wanted": "a morale-damage trait",
+          "note": "The claws do heavy morale damage without pinning or slowing anyone."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:spider-frame classes hover",
+          "note": "A hovering machine with a spider-like frame, classed as a hovercraft because it floats."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:spider-frame allowed.mobility hover",
+          "note": "The spider frame floats instead of walking on its legs."
+        }
+      ]
+    },
+    {
+      "id": "dow1.dark-eldar.talos",
+      "game": "dow1",
+      "introduced_in": "dow1-soulstorm",
+      "faction": "dark-eldar",
+      "name": "Talos",
+      "flavour_affinity": [],
+      "class": "hover",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "logistics",
+        "secondary": ["assault"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tier 2",
+        "basis": "Built at the Dark Foundry and needs the Wych-Cult Arena, a tech building beyond the basics; the wiki counts it among the second-tier purchases."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 500,
+        "basis": "Requisition and power together come to a little more than a main battle tank."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.13,
+        "notes": "Floats on anti-gravity motors. A little faster than a Space Marine, the reference, and about three quarters of the pace of the Predator, the main tank. A later Definitive Edition patch made it faster; that is not used. Drift is the hover default."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "large",
+        "notes": "A floating torture engine; its icon shows a scorpion-like shape with claws and a raised tail. Its mass figure is that of a heavy tank."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["flat-pool"],
+        "notes": "Step 1 of the armour-class order: its armour type is Vehicle Medium. Health is high for the Dark Eldar. The Night Shields and Shadow Fields research add more health. It takes less ranged damage in cover and while fighting hand to hand."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as a Space Marine and detects no hidden units."
+      },
+      "armament": [
+        {
+          "name": "Talos Stinger",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "summary": "A light gun that fires a very fast stream of weak hits, at about rifle reach. It does a little to soldiers, vehicles, fliers and buildings alike, and is much less accurate on the move."
+        },
+        {
+          "name": "Talos Claw",
+          "slot": "secondary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "The real weapon: bladed claws that hit very hard up close and wear down morale. Far weaker against buildings than against units, and it cannot reach fliers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player is the engine. No source mentions a crew."
+      },
+      "abilities": [
+        {
+          "name": "Harvest Soul Essence",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "Draws Soul Essence from corpses lying on the battlefield into the side's shared store, which pays for Dark Eldar soul powers. It does this much faster than a Tortured Slave.",
+          "patterns": ["gather-resources"]
+        },
+        {
+          "name": "Wildfire",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "upgrade",
+          "summary": "Needs research at the Dark Foundry. Throws 20 small blasts in random directions around the Talos over a few seconds, to a short reach. They hurt ground units and buildings and knock soldiers down; nothing in the air is touched.",
+          "patterns": ["upgrade-in-field", "ground-slam"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "weapon:blades",
+          "why": "A very strong melee fighter, hitting harder up close than the Tau's Krootox."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Plenty of health behind vehicle armour; the wiki rates it the best Dark Eldar unit for soaking up fire."
+        },
+        {
+          "ref": "pattern:gather-resources",
+          "why": "Gathers souls from the dead far faster than a slave, filling the side's power store between fights."
+        },
+        {
+          "ref": "pattern:ground-slam",
+          "why": "With Wildfire researched, it can blast off a crowd of strong infantry that has it pinned in melee."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "range:melee",
+          "why": "Its heavy hits need touching distance, so it has to close in first."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its only ranged weapon does very little damage, to aircraft too."
+        },
+        {
+          "ref": "pattern:ground-slam",
+          "why": "Wildfire comes only with late research, takes very long to return and helps little when vehicles are what hold the Talos."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "It is a vehicle that must float into melee, so anti-vehicle guns get long shots at it on the way."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "The claws cannot reach fliers and the stinger barely hurts them."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "It tears through soldiers in melee, and Wildfire throws off the strong squads that tie it up."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "A Tortured Slave can mend it and leave the soul gathering to it, since it gathers far better."
+        }
+      ],
+      "memorable": "A floating torture engine that brawls first and then cleans the field, turning the fallen into fuel for its side's dark powers.",
+      "as_player": "You are the hovering melee bruiser: soak fire, rip apart whatever you reach, and set off Wildfire when a mob swarms you. When the fight ends, work over the fallen to fill the team's soul store. Stay wary of anti-tank guns and planes.",
+      "sources": [
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Talos",
+          "title": "Soulstorm/Talos, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Definitive Edition figures for speed; page created July 2026",
+          "note": "Unit, ability, weapon and research boxes and tactics. Its opening paragraph repeats the manual's. The speed is the newer figure and is undone with the 2.8.0 notes.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://store.steampowered.com/manual/9450",
+          "title": "Dawn of War: Soulstorm manual, Steam",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Official entry for the Talos and for soul harvesting and Wildfire; launch version.",
+          "supports": ["roles", "mobility", "body", "abilities"]
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0",
+          "title": "Dawn of War Definitive Edition patch notes, Steam news (app 3556750)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "The 2.8.0 notes give the Talos's old and new speed; the old one is used.",
+          "supports": ["mobility"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Dark_Eldar",
+          "title": "Soulstorm/Dark Eldar, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["tier", "abilities/0", "strengths"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Raider",
+          "title": "Soulstorm/Raider, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Its tactics speak of the Wych-Cult Arena and the Talos as a second-tier purchase.",
+          "supports": ["tier"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The manual's paragraph is the only official description. Its one role word is the soul harvesting, which names logistics, so the first step stops there, although the unit is clearly brought to fight. Assault is the other reading."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Assault by its armour and short-to-medium main reach. Anti-infantry was not taken: the stinger does nearly as much to vehicles as to soldiers, and Wildfire hurts every ground kind alike."
+        },
+        {
+          "path": "armament/0/slot",
+          "note": "The wiki box lists the ranged weapon first, so it is the main weapon by the order rule, though the claws do most of the harm and the manual speaks only of the melee attack."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "No page read describes the shot. Machine gun rests on its very fast, unbroken fire; small arms, as a dart gun, is the other choice."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "Family default; no page says how the shot travels."
+        },
+        {
+          "path": "tier",
+          "note": "No page read lists what the Wych-Cult Arena itself needs. The Raider page speaks of it among second-tier buildings (https://dow.fandom.com/wiki/Soulstorm/Raider)."
+        },
+        {
+          "path": "nature",
+          "note": "No page says whether anyone is inside or calls it a robot, so a hover unit counts as crewed. Uncrewed machine is the other choice."
+        },
+        {
+          "path": "on_death",
+          "note": "Follows from the crewed default; a crew getting out of a torture engine is only our proposal."
+        },
+        {
+          "path": "class",
+          "note": "It floats, so it is a hovercraft by movement, though it fights like a creature or walker."
+        },
+        {
+          "path": "body/plan",
+          "note": "Creature rests on the scorpion-like shape in the unit icon; no body plan is made for a floating war engine."
+        },
+        {
+          "path": "body/size",
+          "note": "No footprint is given and no size example names it."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "Today's wiki price. No patch note from 2.8.0 to 2.10.0 changes it, so it is taken as the 1.2.0 price."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The wiki box shows the newer, faster figure. The 2.8.0 notes give the old one, which falls in the same band."
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "No page says whether the gathering is held or runs on by itself once ordered."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "note": "Ground slam is the nearest match: a burst all round that spares fliers. It is made of scattered random blasts, not one shock wave."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from the unit's vehicle armour and its weapons; no page names what beats it."
+        },
+        {
+          "path": "counters",
+          "note": "The wiki's race page says it does well against all kinds; only the infantry case is described."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned from the Tortured Slave page (https://dow.fandom.com/wiki/Soulstorm/Tortured_Slave), read, not cited: the slave repairs vehicles, and the page says the Talos is the better gatherer."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d5-dow1",
+      "fit_notes": [
+        {
+          "path": "body/plan",
+          "used": "beast",
+          "wanted": "a floating war engine with claws and a tail",
+          "note": "No body plan for a hovercraft fits a shape like this."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "used": "ground-slam",
+          "wanted": "a random burst of blasts all round",
+          "note": "Wildfire is a scatter of blasts over a few seconds, not a single ring."
+        },
+        {
+          "path": "armament/1/traits",
+          "used": "none",
+          "wanted": "a morale-damage trait",
+          "note": "The claws wear down morale without pinning or slowing."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:beast classes hover",
+          "note": "A creature-like torture engine that floats, so it is classed as a hovercraft."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:beast allowed.mobility hover",
+          "note": "It rides on anti-gravity motors, which the creature body plan does not list."
+        }
+      ]
+    }
+  ]
+}

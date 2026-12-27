@@ -1,0 +1,641 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "uaw",
+  "units": [
+    {
+      "id": "uaw.hierarchy.phase-tank",
+      "game": "uaw",
+      "faction": "hierarchy",
+      "name": "Phase Tank",
+      "flavour_affinity": ["soviet"],
+      "class": "hover",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["raider", "assault"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Quantum suite 2 (Phase Tank Pod)",
+        "basis": "An Assembly Walker can beam it down only after the side has researched Quantum suite 2 and fitted a Phase Tank Pod to that walker."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 800,
+        "basis": "The dearest of the three sides' main battle tanks, a little above their average price. Cost Optimizer parts make it cheaper and are not counted."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 1.67,
+        "notes": "Skims over rough ground and deep water. About two thirds faster than the Ohm Robot, the foot soldier speeds are measured against, a little faster than the Novus Antimatter Tank and much faster than the Masari Conqueror in its Light form. Handling is the hover default."
+      },
+      "body": {
+        "plan": "disc",
+        "size": "large",
+        "notes": "A hull like half a saucer, with side skirts, a head-like sensor on top and the gun slung underneath, facing forward. There is no turret. Large, as tanks are."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 1, the armour map: the game calls its armour Alien Vehicle Heavy. One health bar, a little smaller than an Antimatter Tank's and not much more than half a Conqueror's. Phasing is an ability, not part of the armour."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about a third further than the Ohm Robot. It does not detect hidden enemies."
+      },
+      "armament": [
+        {
+          "name": "Plasma Missile",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "A quick burst of five plasma missiles, each bursting over a small area, then a short wait. They reach a little under half as far again as the Ohm Robot's rifle. They do more than full damage to most vehicles, buildings and walkers, a little less than full to soldiers, and far less to the tough Endure form of the hero Orlok. They cannot reach aircraft."
+        },
+        {
+          "name": "Irradiated Shots",
+          "slot": "acquired",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "damage-over-time"],
+          "summary": "The same burst made radioactive: whatever it hits goes on taking radiation damage for a while, machines too, while Hierarchy soldiers are healed by it instead. An organic enemy that the radiation kills may get up again as a Mutant Slave. A later Gamma Radiation research only makes the radiation stronger.",
+          "condition": "Added by the Irradiated Shots research (Mutagen suite 1), which also reaches tanks already in the field.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "An RTS vehicle with one gun, so one player drives and shoots. An older stat box calls it piloted, while the current page remarks on its lack of a pilot when comparing it with a tank from another game."
+      },
+      "abilities": [
+        {
+          "name": "Phase Shift",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "For a good stretch of a fight the tank turns ghostly: it drifts through walls, buildings and units, nothing can damage it, and it cannot shoot or affect anything. The wait for the next use starts when the phase ends and is more than twice as long as the phase. If anything is inside its hull when it turns solid again (scrap, a building, another unit), it is destroyed. A Detection Drone's Pulse Scan, a Novus Hacker's Purge Systems or Queen Altea's Peace strips the phase early. The wiki also calls this ability Phase Self.",
+          "patterns": ["phase-through-walls", "become-invulnerable"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "In the game a shot-down tank is simply gone. With the Volatile Reactors research, bought for the whole side, it also leaves a radioactive cloud."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Its plasma does well over full damage to most kinds of vehicle."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "It gets to a threatened spot quickly, runs targets down and pulls back again."
+        },
+        {
+          "ref": "pattern:phase-through-walls",
+          "why": "It can cross walls and buildings to get round a turret line into an enemy base."
+        },
+        {
+          "ref": "pattern:become-invulnerable",
+          "why": "While phased it cannot be hurt, so it can leave a losing fight or sit out a superweapon blast."
+        },
+        {
+          "ref": "mobility:hover",
+          "why": "Deep water and broken ground do not stop it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:plasma",
+          "why": "Its only gun cannot reach anything that flies."
+        },
+        {
+          "ref": "pattern:phase-through-walls",
+          "why": "It cannot shoot while phased, waits a long time between uses and dies if it turns solid in a crowd or a wall."
+        },
+        {
+          "ref": "damage:energy",
+          "why": "Its shots do a little less than full damage to soldiers, and older wiki text calls it weak against them."
+        },
+        {
+          "ref": "tier:t2",
+          "why": "It needs research and a walker pod first, so Novus can field the Antimatter Tank well before it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "It has nothing that reaches them, so Novus Dervish jets can destroy it without being shot back."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "A hard-hitting tank killer such as the Field Inverter is how Novus deals with it."
+        },
+        {
+          "ref": "unit:uaw.novus.field-inverter",
+          "why": "Its long rail shot is the late-game punch the wiki names against Phase Tanks."
+        },
+        {
+          "ref": "pattern:strip-effects",
+          "why": "A pulse that strips effects, such as a Hacker's Purge Systems or a Detection Drone's scan, takes the phase away and leaves it open to fire."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:ground-vehicle",
+          "why": "Its damage bonus and splash make it strong against tanks and other vehicles."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It hurts buildings well and can phase past turrets to reach what they guard, such as Novus Flow Generators."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "The giant walkers and their parts take well over full damage from its plasma."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Phased tanks sit unharmed inside their own side's Mass Drop barrage, then turn solid and finish what is left."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "With Grunts beside it, the pair is hard to take on from the ground."
+        },
+        {
+          "ref": "class:walker",
+          "why": "The frail Defiler, a small walker, should not go out without an escort, and Phase Tanks are one the wiki names."
+        },
+        {
+          "ref": "unit:uaw.hierarchy.defiler",
+          "why": "Phase Tanks are a named escort for this fragile radiation walker."
+        }
+      ],
+      "memorable": "A quick hover tank that can turn into a ghost, slide through walls and shrug off everything, and that dies if it turns solid inside something.",
+      "as_player": "You drive a fast hover tank and fire bursts of splashing plasma at vehicles and buildings. One key turns you into a ghost: slip through a wall or out of trouble, but you cannot shoot, and you had better come out on clear ground.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Phase_Tank",
+          "title": "Phase Tank - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch 3",
+          "note": "Info box (price, armour, speed, sight, hover movement, how it is built), the general and tactics text, the ability section on phasing, the research list, the damage table and the trivia.",
+          "supports": [
+            "class",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "strengths",
+            "weaknesses/0",
+            "weaknesses/1",
+            "countered_by/0",
+            "counters",
+            "combos/0",
+            "combos/1"
+          ]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Phase_Tank?oldid=4278",
+          "title": "Phase Tank, revision of 16 January 2008 - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Before Patch Two",
+          "note": "Older stat block with the gun's reach, shots per burst and recharge, what the plasma is good and bad against, and the hit-and-run remark. Neither later patch lists a change to these.",
+          "supports": ["roles/secondary", "armament/0/range", "armament/0/can_target", "weaknesses/2", "counters/0"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Quantum_Tech_Tree",
+          "title": "Quantum Tech Tree - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Copies the game's research tooltips: suite 2 opens the Phase Tank Pod, and the suite 1 text on phasing says phased units cross solid things but cannot act on anything.",
+          "supports": ["tier", "abilities/0"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Hacker",
+          "title": "Hacker - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch 3",
+          "note": "Purge Systems removes phasing from enemies.",
+          "supports": ["abilities/0", "countered_by/3"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Detection_Drone",
+          "title": "Detection Drone - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch 3",
+          "note": "Pulse Scan removes the phase effect.",
+          "supports": ["abilities/0", "countered_by/3"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Raider rests on the phase button and on wiki prose about hit and run, since heavy armour rules it out on speed alone. Assault comes from armour and reach. The splash would give anti-infantry, but the damage table shows soldiers taking less than full damage, so it is left out."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The info box says plasma missile and the general text plasma cannon. Plasma is taken because the game's research tooltips call the shots plasma (Mutagen Tech Tree, Universe at War Wiki, the Irradiated Shots line). Nothing says the missiles steer."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Body aim rests on the info box picture, which shows the gun fixed in the front of the hull, and on a trivia remark that there is no turret. No page says whether the gun can turn."
+        },
+        {
+          "path": "armament/1",
+          "note": "What radiation does (it hurts machines, heals Hierarchy soldiers and can raise organic dead) comes from the Defiler and Mutant Slaves pages (Universe at War Wiki), which speak of Hierarchy radiation in general and not of this gun. No page says outright that the research reaches tanks already built; its tooltip (Mutagen Tech Tree) is read that way."
+        },
+        {
+          "path": "body/plan",
+          "note": "Disc follows the wiki's half-saucer description. A forward-fixed gun and no turret would also fit the fixed-gun hull."
+        },
+        {
+          "path": "nature",
+          "note": "Coded crewed: an older stat box says piloted, and no page calls it a robot or drone. Against that, the trivia says it lacks a pilot, and the Defiler page (Universe at War Wiki, general section) hints that nobody steers the side's ground vehicles, the Defiler perhaps apart.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page says whether the player can drop the phase by hand before it runs out, or whether a phase stripped inside a wall also kills. That it cannot shoot while phased comes from the research tooltip written for other units with the same phasing, and from the tank's tactics text."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "Queen Altea's page (Universe at War Wiki) lists Peace as removing phasing and says her aura does so for friendly units. The Patch 3 notes (Universe at War Wiki) fix the aura failing to strip the phase from enemies.",
+          "sources_disagree": true
+        },
+        {
+          "path": "weaknesses/2",
+          "note": "The older text calls the plasma weak against infantry, while the current page calls the tank strong against nearly anything on the ground. The damage table shows soldiers taking only slightly less than full.",
+          "sources_disagree": true
+        },
+        {
+          "path": "weaknesses/3",
+          "note": "The timing against the Antimatter Tank comes from that unit's page (Antimatter Tank, Universe at War Wiki, tactics section)."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Comes from the Field Inverter page (Universe at War Wiki, tactics section), which names the Phase Tank among the things the Inverter is needed against. It covers countered_by/1 as well."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "Reasoned: the sources say these pulses strip the phase, not that doing so beats the tank."
+        },
+        {
+          "path": "combos/3",
+          "note": "The escort advice comes from the Defiler page (Universe at War Wiki, tactics section), which also gives its walker movement. It covers combos/2 as well."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent u2-uaw",
+      "fit_notes": [
+        {
+          "path": "armament/0/damage",
+          "used": "energy",
+          "wanted": "armour-piercing",
+          "note": "The shot has a damage bonus against vehicles, which would make it armour-piercing, but the plasma family allows only energy."
+        },
+        {
+          "path": "mobility/traits",
+          "used": "none",
+          "wanted": "a trait for passing through walls",
+          "note": "No mobility trait says a unit can cross solid walls and buildings. The ability carries it through its pattern."
+        }
+      ]
+    },
+    {
+      "id": "uaw.novus.field-inverter",
+      "game": "uaw",
+      "faction": "novus",
+      "name": "Field Inverter",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["buffer", "anti-air"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Science Center and an assembly upgrade",
+        "basis": "The Vehicle Assembly Plant builds it only with the Inversion Processor upgrade, which itself needs a Science Center."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 1000,
+        "basis": "Nearly one and a half times the average main battle tank, and a quarter more than a Phase Tank. A late research cuts the price and is not counted."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["crush"],
+        "speed": "slow",
+        "speed_raw": 0.93,
+        "notes": "A two-legged walker, a shade slower than the Ohm Robot and the Masari Conqueror in its Light form, and far slower than the hover tanks. With the shield up it becomes very slow. With the Advanced Flow research it can also ride Novus's network of linked nodes across the map. Handling is the default for two legs."
+      },
+      "body": {
+        "plan": "chicken-walker",
+        "size": "large",
+        "notes": "A round body on two jointed legs, carrying a magnetic crown: it stretches forward into a horseshoe to shoot and folds into a ring with open flaps to shield. It has no arms or torso. Large, about a tank's footprint and far taller than a soldier."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 1, the armour map: the game calls its armour Novus Vehicle Heavy. Health is half again a Phase Tank's. The shield is an ability, not part of its armour."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about a third further than the Ohm Robot. With the shield up it sees only as far as the Ohm Robot does."
+      },
+      "armament": [
+        {
+          "name": "Antimatter Railgun",
+          "slot": "primary",
+          "family": "railgun",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "One metal slug at a time, thrown by magnetism, with a short pause between shots. It reaches almost twice as far as the Ohm Robot's rifle and further than the walker can see. It does roughly half again full damage to vehicles, a little over full to soldiers, full to aircraft and less than full to the parts of walkers. It is silent while the shield is up."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A Novus machine with no person inside, so one player is the walker. A trivia note on the Ohm Robot page names Ohm Robots as its pilots."
+      },
+      "abilities": [
+        {
+          "name": "Railgun Mode/Shield Mode",
+          "kind": "toggle",
+          "source": "innate",
+          "cooldown": "short",
+          "summary": "Turns the magnetic crown from gun into shield and back. Raising the shield takes a few seconds and getting the gun back a little less, and there is a short wait before switching again. With the shield up the walker cannot shoot, moves much more slowly and sees less far. The shield protects friendly units and buildings under it from enemy fire, and a small share of what strikes it wears down the walker. An EMP brings it down. With Improved Manipulation researched (Computing suite 3), the shield sends incoming shots back at the enemy. With Stealth Upgrades researched (Signal suite 2), it hides those beneath it from sight; a shield can hide other Field Inverters too, but one of a group always stays visible.",
+          "patterns": ["raise-shield"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "In the game it is simply gone. It is a robot, so nobody gets out."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Its rail shot does far more than full damage to every side's vehicles."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "The wiki rates it as the best thing Novus has for shooting down aircraft."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "It shoots further than it sees, so with someone spotting it can hit targets that cannot reach it."
+        },
+        {
+          "ref": "pattern:raise-shield",
+          "why": "On demand it covers friends and buildings against enemy fire."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:raise-shield",
+          "why": "It has the gun or the shield, never both, and shielding makes it much slower and shorter-sighted while some of the harm reaches it."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "It trails the foot soldier it fights beside and cannot easily leave a fight."
+        },
+        {
+          "ref": "weapon:railgun",
+          "why": "The slug does less than full damage to the parts of walkers."
+        },
+        {
+          "ref": "cost:high",
+          "why": "It costs much more than a main battle tank and needs late tech."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "The parts of the giant Hierarchy walkers take less than full damage from its slug, and an older wiki text calls it weak against them."
+        },
+        {
+          "ref": "damage:emp",
+          "why": "An electromagnetic pulse knocks the shield down and uncovers whoever was under it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:ground-vehicle",
+          "why": "Its large damage bonus suits it to killing heavy vehicles such as the Peacebringer, the Phase Tank and the Defiler."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "The rail gun reaches fliers, and the wiki rates it Novus's best answer to them."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It can shoot Masari Matter Engines from outside the large blast they make when destroyed."
+        },
+        {
+          "ref": "unit:uaw.hierarchy.phase-tank",
+          "why": "Its damage bonus against vehicles gives Novus the punch to take on Phase Tanks."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "The shield covers a fragile siege gun such as the Amplifier while it builds up its beam."
+        },
+        {
+          "ref": "unit:uaw.novus.amplifier",
+          "why": "The wiki names the Amplifier as the partner its shield protects during that build-up."
+        },
+        {
+          "ref": "pattern:raise-shield",
+          "why": "With the stealth research, a second shield hides other Inverters, so a group shows the enemy only part of itself."
+        },
+        {
+          "ref": "unit:uaw.novus.field-inverter",
+          "why": "Like most Novus units it does best in a group of its own kind."
+        }
+      ],
+      "memorable": "A walker whose magnetic crown is either a long-range rail gun or an umbrella over its friends, never both at once.",
+      "as_player": "You are a slow two-legged gun that kills vehicles from very far off and can swat aircraft. One key turns the gun into a shield for your team: you stop shooting and crawl, so choose the moment when friends need cover more than you need a kill.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Field_Inverter",
+          "title": "Field Inverter - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch 3",
+          "note": "Info box, general and tactics text, the mode switch and its wait, the research list, the damage table and the tips.",
+          "supports": [
+            "class",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "counters/0",
+            "counters/1",
+            "counters/3",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Field_Inverter?oldid=4682",
+          "title": "Field Inverter, revision of 13 June 2008 - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch 3",
+          "note": "Stat block with the reach, the older general text (ground and air targets, what the shield protects, the damage it passes to the walker, slower and shorter sight while shielding) and the production chain.",
+          "supports": [
+            "tier",
+            "armament/0/range",
+            "armament/0/can_target",
+            "abilities/0",
+            "sensors",
+            "mobility/traits",
+            "body/size",
+            "countered_by/0"
+          ]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/05-03-08_%28Patch_Two%29",
+          "title": "05-03-08 (Patch Two) - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch Two",
+          "note": "Patch notes: an EMP now lowers the Inverter's shield.",
+          "supports": ["abilities/0", "countered_by/1"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Computing_Tech_Tree",
+          "title": "Computing Tech Tree - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Copies the game's research tooltips: suite 3 lets the shield turn projectiles back.",
+          "supports": ["abilities/0"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Vehicle_Assembly_Plant",
+          "title": "Vehicle Assembly Plant - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "The Inversion Processor upgrade opens the Field Inverter and needs a Science Center.",
+          "supports": ["tier"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Buffer rests on the shield covering allies, which makes them harder to hurt, not stronger in any other way. Anti-air rests on one wiki sentence naming it Novus's best anti-aircraft weapon; the damage table has no aircraft row, so no bonus."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off screen because the reach passes the listed sight. The Patch 3 notes (Universe at War Wiki) raise the walker's fog reveal by more than the listed sight rose, but even the full rise would leave its sight a little short of its reach, so the band holds."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No page says whether the slug is seen travelling, so the rail gun family's default is used."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "No page says how far the crown turns. The body has no turret in our sense, so the family's default mount is used."
+        },
+        {
+          "path": "body/plan",
+          "note": "Rests on the info box picture: a gun frame on two legs with no arms. The bend of the legs is hard to make out."
+        },
+        {
+          "path": "body/size",
+          "note": "No page gives a footprint. The older stat boxes put it in the same size group as the Phase Tank (Large Piloted), so it takes a tank's size. The current info box calls it a medium mech, which our size list also counts as large."
+        },
+        {
+          "path": "nature",
+          "note": "Novus is a side of machines (Novus page, Universe at War Wiki). The Ohm Robot page (same wiki) lists Ohm Robots as Inverter pilots in its trivia but elsewhere doubts that other Novus units have any.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page says whether the shield stops beams and close attacks as well as shots, or whether enemies can walk in under it. The shield mode's speed was also given lower before Patch 3; it is very slow either way."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "Stealth Upgrades sits in a research branch that the Inverter page calls Flow. The branch's own page (Signal, Universe at War Wiki) is titled Signal, the name used here."
+        },
+        {
+          "path": "counters/2",
+          "note": "Comes from the Matter Engine page (Universe at War Wiki, notes section)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned: the pages say the rail gun does less to walker parts and that an EMP drops the shield, not that either side wins the fight."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent u2-uaw",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "raise-shield",
+          "wanted": "a shield traded for the weapon that stays up as long as its mode",
+          "note": "The shield has no pool or timer of its own: it lasts while the walker gives up its gun and passes part of each hit to the walker. A researched upgrade also sends shots back, which no pattern covers."
+        },
+        {
+          "path": "roles/secondary",
+          "used": "buffer",
+          "wanted": "a protector role",
+          "note": "Shielding allies is neither healing nor resupply, so buffer is the nearest job."
+        }
+      ]
+    }
+  ]
+}

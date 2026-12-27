@@ -27,3 +27,15 @@ What the tools could not do, as the agents reported it, with what was done about
 - **uaw, editor:** The fan FAQ named in the draft: its host refuses the request (403), so nothing that rests on it could be checked.
 
 **What was done about it.** The page reader and the copy-check now open the revision that an address names with `?oldid=<number>`; before, they silently read the page as it is now (`scripts/copy-check.mjs`, with two tests). The older revisions matter here, because the Dawn of War pages were filled with newer balance figures in 2026. The three PDF manuals are read by hand with `pdftotext`. The fan FAQ and the archived sites stay unread.
+
+## Fill
+
+The jobs' own lists stand in each `fill/<job>/report.json` and `check.json` under `tool_problems`. In short:
+
+- **The copy-check and PDFs (nine reports).** Asked for a manual's address, the copy-check stores the raw PDF, finds no readable words in it and counts the page as checked. Every job that cites a manual compared the text by hand with a six-word script; the runbook already asks for that. Three jobs made the tool fetch a manual again this way, although their brief said not to.
+- **The copy-check and pages that no record cites (three reports).** With `--only` and such an address it ends with exit 3 or lists nothing. The jobs used a six-word script of their own on the cached page.
+- **The Dark Crusade manual (d4-dow1).** It was missing from the shared folder of manual texts, so the Harlequin and the Kroot Carnivores were coded and checked without their official paragraphs. The text turned up in the prep's notes; the merge pass reads both units again with it.
+- **The Supreme Commander manuals (s2-supcom).** The publisher's site answered 403 to one job, and the session's permission check stopped a download from an archive. Neither was tried again. The job read the text that the prep had saved.
+- **Refused pages, not read:** a GameSpot article and a GameSpot preview, a GameFAQs guide and its mirror, a TV Tropes page (all 403), warhammer-guide.ru (no answer), three searches in the wiki.gg interface (blocked).
+- **A Steam announcement page (d4-dow1)** gave only menus; the Steam news feed gave the text.
+- **One brief not followed (u4-uaw).** The coder read part of `docs/fields.md` in the repository instead of in its own copy. Nothing was written there.
