@@ -26,7 +26,7 @@ What the tools could not do, as the agents reported it, with what was done about
 - **uaw, editor:** scripts/page-text.mjs: asked for an older revision of a wiki page (address with ?oldid=<number>); it printed the current page. I read the revisions through the wiki's API instead.
 - **uaw, editor:** The fan FAQ named in the draft: its host refuses the request (403), so nothing that rests on it could be checked.
 
-**What was done about it.** The page reader and the copy-check now open the revision that an address names with `?oldid=<number>`; before, they silently read the page as it is now (`scripts/copy-check.mjs`, with two tests). The older revisions matter here, because the Dawn of War pages were filled with newer balance figures in 2026. The three PDF manuals are read by hand with `pdftotext`. The fan FAQ and the archived sites stay unread.
+**What was done about it.** The page reader and the copy-check now open the revision that an address names with `?oldid=<number>`; before, they silently read the page as it is now (`scripts/copy-check.mjs`, with two tests). The older revisions matter here, because the Dawn of War pages were filled with newer balance figures in 2026. The three PDF manuals are read by hand with `pdftotext`. The fan FAQ was read only second-hand, through a tool that answers with a small model, and the archived sites stay unread.
 
 ## Fill
 

@@ -537,7 +537,7 @@ Fields with the most hesitations:
 - **armour.class**: chose heavy; alternatives super-heavy; medium. Hero armour is unmapped, so ordinary steps: assault hero and health well above the main tanks. Super-heavy wants a huge body at tier three.
 - **armament.mount**: chose slow-turret; alternatives free-aim; auto-target. Unit section says the turret tracks by itself; in a commanded game that does not make auto-target. Large ground unit, so its main turret is slow.
 - **armament.can_target**: chose includes high-air; alternatives low-air only. Assault Mode section says it attacks air. No page says whether the game splits fliers into layers.
-- **armament.slot**: chose secondary weapon; alternatives ability; primary. Stat box lists it as a weapon between the plasma cannon and the siege cannons; it has no button. First listed weapon is the plasma cannon.
+- **armament.slot**: chose secondary weapon; alternatives ability; primary. Stat box lists it as a weapon, after the plasma cannon and before the siege cannons; it has no button. First listed weapon is the plasma cannon.
 - **armament.mount**: chose free-aim; alternatives body-aim; limited-arc. An arm in a gunner seat: body-aim is never used on a gunner seat, and nothing shows how far it swings.
 - **armament.range**: chose melee; alternatives short. Older revision gives a reach that by the ratio would be short, yet the same text calls the attack a ground melee one.
 - **armament.family**: chose blades; alternatives none; magnetic. A crushing and drawing-in arm; the maker text describes a crushing arm with a tractor beam. Blades is the melee family.

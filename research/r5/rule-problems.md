@@ -49,12 +49,12 @@ A disabler is a unit that keeps enemies from acting. Now a weapon that slows a l
 
 ## For Mustafa
 
-- This list changes nothing by itself. You do not need to do anything now.
+- This list changes nothing by itself. Nothing is asked of you now.
 - If you want a rule round, name the problem numbers. Each one has a proposed wording.
 
 **How to read it**
 
-- Numbers go on from the list after batch R4, so they start at 229. Numbers of entries that were taken out stay empty.
+- Numbers go on from the list after batch R4, so they start at 229. Numbers of entries that were taken out stay empty. Batch R2, which ran beside this one, uses the numbers 228 to 252 for other problems, so name the batch with the number (R5 item 230, R2 item 230). The next free number is 282.
 - **Main job** and **second jobs** are the roles of a unit. A unit has one main job and up to two second jobs.
 - **Rule-break note** means a real unit breaks one of our word-list rules. We keep the fact and note it.
 - **Game note** means the notes for one game in research/registry-notes. They can settle a point for that game only.

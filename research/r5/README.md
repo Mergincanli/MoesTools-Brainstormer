@@ -4,10 +4,11 @@ R5 is a research batch after the six steps of the plan were done. Mustafa picked
 
 ## TL;DR
 
-- **29 new units:** Supreme Commander 10, Dawn of War 10 and Universe at War 9. The library had 140 and has 169 now, before batch R2 is counted.
-- **12 new ability patterns,** each with its own file. The generator, the workshop and the top 30 know them.
-- **The word lists did not change.** No field rule changed either.
+- **29 new units:** Supreme Commander 10, Dawn of War 10 and Universe at War 9. The library had 140 units. With these and the 19 of batch R2 it has 188.
+- **12 new ability patterns,** each with its own file. The generator, the workshop and the top 30 know them. With the ten of batch R2 there are 115.
+- **The word lists did not change.** No field rule changed either. One version each of two new abilities stuns, so those two joined the generator's list of stuns.
 - **The sample check passed for every game.** It read 683 fields again at their sources. 3 were wrong or not backed by a source (0.4%), all three in patterns. The limit per game is 15%. All 3 are corrected.
+- **The final review found 40 points.** 38 held and are fixed. A second look at the fixes and at the join with batch R2 found 29 smaller ones; 28 held and are fixed.
 - **Rule problems:** 46 are written down for you, each with a proposed wording. Three matter most. Nothing has to be decided now.
 - **An old fault in remixes is fixed.** At a low spice, an ability from one of your sources could come in a wilder version than it had to.
 
@@ -20,6 +21,7 @@ R5 is a research batch after the six steps of the plan were done. Mustafa picked
 5. **Patterns.** Four groups, each with a writer, a skeptic and a fix round. 98 corrections ([patterns/README.md](patterns/README.md)).
 6. **Sample check.** The seed was committed before the draw (40ee1fd). See [Sample check](#sample-check).
 7. **Final review.** See [Final review](#final-review).
+8. **The join with batch R2.** That batch was ready first, so its branch was merged into this one (99b78f3). Two of its patterns got a twist for units of this batch.
 
 ## The units
 
@@ -107,21 +109,21 @@ All 12 are `proposed` until Mustafa has seen them.
 | `call-ceasefire` | nobody in a field can shoot or be hurt for a moment | Queen Altea |
 | `sap-enemy-fire` | enemies near you or on a spot fight worse for a while | Librarian, Methane Wagon (Halo Wars 2) |
 
-One planned pattern, `pay-for-each-shot`, was dropped, because the cleanup of 25 December 2026 settled that a price is no pattern. Three units also use two patterns that batch R2 brings: `strip-effects` (the Seer and Queen Altea) and `spread-infection` (the Hell Talon).
+One planned pattern, `pay-for-each-shot`, was dropped, because the cleanup of 25 December 2026 settled that a price is no pattern. Three units also use two patterns of batch R2: `strip-effects` (the Seer and Queen Altea) and `spread-infection` (the Hell Talon). Each of the two got a twist for them: Cleansing aura, which is always on and helps friends only, and Catching plague, which passes to whoever stands near, friends too.
 
 ## Units that break rules, and gaps
 
 **27 recorded breaks of a combination rule, on 11 units.** Each has a note on the unit. More than half are ships: the word lists leave ships out of most lists, because no card can be one. The rest are floating machines whose shape no body plan fits (Talos, Tomb Spyder), a walking factory that is huge at the first tier, a flying machine shaped like a man (Sky Lord), and three about weapons.
 
-**54 fit notes, on 27 units.** A fit note says that no word fitted, or that the word exists but its rule kept it out. The largest groups:
-- **Roles:** a job against ships and a unit that protects its friends have no word. Disabler exists, but its rule left out three units (rule problem 234).
+**51 fit notes, on 26 units.** A fit note says that no word fitted, or that the word exists but its rule kept it out. The largest groups:
+- **Roles:** a job against ships and a unit that protects its friends have no word. Disabler exists, but its rule left out three units (R5 item 234).
 - **Ships:** sonar, and a way of steering for ships.
 - **Patterns:** four mechanics have one unit each and no pattern: appearing in the place of a leader who is used up (Bloodthirster), a doom on an area with a refund (Queen Altea), not being fired on without an order (Seer) and pushing fliers away (Sky Lord).
-- **Bodies:** a floating war machine. That is rule problem 280.
+- **Bodies:** a floating war machine. That is R5 item 280.
 
 ## Rule problems
 
-[rule-problems.md](rule-problems.md) has 46 problems (229 to 281, with gaps). A second reader tested 52 entries, corrected 31 and took out 7. Number 281 came later, from the sample check. The three that matter most:
+[rule-problems.md](rule-problems.md) has 46 problems (229 to 281, with gaps). A second reader tested 52 entries, corrected 31 and took out 7. Number 281 came later, from the sample check. Batch R2 uses some of the same numbers for other problems, so name the batch with the number. The three that matter most:
 - **280:** there is no body plan for a floating machine.
 - **230:** a plain gun counts as off-screen when it reaches past what its own unit sees.
 - **234:** a button that stops or takes over enemies gives no disabler job.
@@ -141,11 +143,30 @@ The three faults: `crush-to-reload` stood in the wrong category and gave a wiki'
 
 ## Final review
 
-FINAL_REVIEW
+Eight fresh agents read the batch: one per game, one for the units side by side, two for the patterns, one for the record and one for the tools. They wrote 40 points. A second reader of another model family tried to refute each one.
+
+| | Points | Held | Refuted |
+|---|---|---|---|
+| Units | 12 | 11 | 1 |
+| Patterns | 13 | 13 | 0 |
+| Record and report | 11 | 10 | 1 |
+| Tools | 4 | 4 | 0 |
+
+All 38 that held are fixed. What changed in the data:
+- **The Librarian's** second job is anti-armour now, not buffer. Two jobs tie, and the order of the roles list decides.
+- **Plan B and the Galactic Colossus** went from high to medium confidence, because pages disagree on a point that decides how a weapon is coded.
+- **Three workshop tags** of new abilities made the app say false things, such as that chain leap holds ground. They are corrected.
+- **`live-on-a-clock`** no longer shares a card with eating the fallen.
+
+Then three more agents checked that every fix had landed, looked for new faults, and read the join with batch R2. They found 29 points, some of them twice. 28 held and are fixed. [review/findings.json](review/findings.json) has every point with its verdict.
 
 ## Copied wording
 
-COPY_CHECK
+Nothing in the batch shares six words in a row with a page that it was compared with.
+- **The pages:** the copy-check compared the units, the patterns and this whole folder with about 2,300 saved pages. Before the last edits it found 16 shared runs, all of them everyday phrases. They were reworded, and the check was run again.
+- **The manuals:** four PDF manuals (one for Supreme Commander, three for Dawn of War) were compared separately, because the copy-check cannot read a PDF. Two more everyday phrases were reworded. What is left is the full title of Dawn of War.
+- **Units of older batches:** 17 everyday phrases in them also stand on pages of this batch. Nobody had read those pages when the older units were written, so they were left as they are.
+- **Not compared:** 83 addresses, for want of a saved copy. 35 are Liquipedia, which was asked for nothing, and 10 are on web.archive.org, which cannot be reached from here. The rest are spellings of an address with a part missing, sites that refuse a program, and two Steam posts without text.
 
 ## Pages that could not be used
 

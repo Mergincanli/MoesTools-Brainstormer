@@ -11,7 +11,7 @@ What the research covers so far, and where it is thin. Every number is counted f
 - **Thinnest classes:** Naval (research only) (5 units), Drone / support (7 units) and Hovercraft (11 units).
 - **No tier:** 9 units. **No price:** 9 units.
 - **Rule breaks:** 91, on 57 units. These are real units that do something our rules call unusual.
-- **Vocabulary gaps:** 269 notes on 147 units. The most are on roles (77), body plans (33) and mobility types (29). In 204 of them the word lists have no such term; in the other 65 they have it, and the field rules chose another.
+- **Vocabulary gaps:** 266 notes on 146 units. The most are on roles (77), body plans (33) and mobility types (29). In 201 of them the word lists have no such term; in the other 65 they have it, and the field rules chose another.
 
 ## 1. Games by class
 
@@ -311,7 +311,7 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Body plans | 33 | 33 |  |
 | Mobility types | 29 | 29 |  |
 | Damage types | 13 | 9 | 4 |
-| Mechanics without a pattern of their own | 25 | 25 |  |
+| Mechanics without a pattern of their own | 22 | 22 |  |
 | Weapon families | 10 | 10 |  |
 | Weapon traits | 10 | 10 |  |
 | Unit classes | 4 | 4 |  |
@@ -498,7 +498,6 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Refractor (Command & Conquer 4: Tiberian Twilight) | retaliate-on-hit | a reflect pattern at any range: a held front shield that turns shots back while the unit does not fire |
 | Engineer (Command & Conquer 4: Tiberian Twilight) | no pattern | a clear-mines pattern: find and destroy or defuse enemy mines |
 | Bloodthirster (Warhammer 40,000: Dawn of War) | empty | arrive-by-sacrifice |
-| Hell Talon (Warhammer 40,000: Dawn of War) | spread-infection | a contagious poison cloud that also catches friends |
 | Talos (Warhammer 40,000: Dawn of War) | ground-slam | a random burst of blasts all round |
 | Hunter (Halo Wars) | upgrade-in-field | deflect-shots |
 | Prophet of Regret (Halo Wars) | upgrade-in-field | A bought, permanent change of form with no button. transform is a key that switches back and forth, so the upgrade pattern, which allows a whole new form, fits better. |
@@ -513,9 +512,7 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Overseer (StarCraft II) | deploy-siege-mode | a sight-only deploy variant |
 | Loyalist (Supreme Commander) | intercept-for-allies | a deflect-back pattern or variant |
 | Vimana (Tempest Rising) | depend-on-relay | The home-pad variant fits except for the pad and its reload: it ties an aircraft to a landing pad where it rearms, while the Vimana never returns to its Gate and has no ammunition to reload there. Losing the relay destroys the Vimana outright, and only one Vimana may lean on each Gate. |
-| Queen Altea (Universe at War: Earth Assault) | strip-effects | a standing aura that lifts harmful effects from friends |
 | Queen Altea (Universe at War: Earth Assault) | none | a pattern that dooms every enemy in a spot to lose health over time wherever it goes, and pays the enemy side back for its losses |
-| Seer (Universe at War: Earth Assault) | strip-effects | a standing aura that lifts harmful effects from friends |
 | Seer (Universe at War: Earth Assault) | upgrade-in-field | a pattern for being ignored by enemy units unless ordered |
 | Sky Lord (Universe at War: Earth Assault) | upgrade-in-field | repel-fliers |
 | Sky Lord (Universe at War: Earth Assault) | transform | side-wide form switch |
