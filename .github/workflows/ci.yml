@@ -19,7 +19,8 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         node: [22, 24]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    # The tests grow with the library: the slowest machine (Windows, Node 22) needed more than 10 minutes at 188 units.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
