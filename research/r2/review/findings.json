@@ -1,12 +1,12 @@
 {
   "batch": "r2",
   "part": "Tiberian Dawn and Command & Conquer 4",
-  "review_run": "27 December 2026. Four reviewers: one for the units of each game, one for the ten pattern files and their cards, one for the tools and the generator. A skeptic of another model family tested the remarks on the units, and another one those on the patterns. The integrator, who is of another family than the tools' reviewer, tested those on the tools.",
+  "review_run": "27 December 2026. Four reviewers: one for the units of each game, one for the ten pattern files and their cards, one for the tools and the generator. A skeptic of another model family tested the remarks on the units, and another one those on the patterns. The integrator, who is of another family than the other reviewers, tested those on the tools. After the corrections one reviewer read the record with the report, and two checked the corrections; the integrator tested those remarks too.",
   "counts": {
-    "found": 23,
-    "real": 21,
+    "found": 42,
+    "real": 40,
     "not_real": 2,
-    "fixed": 20,
+    "fixed": 39,
     "answered": 2,
     "for_mustafa": 1
   },
@@ -396,6 +396,310 @@
       },
       "status": "fixed",
       "commit": "13c0ae1"
+    },
+    {
+      "dimension": "rules",
+      "group": "cnc4",
+      "id": "RUL-01",
+      "severity": "major",
+      "file": "data/units/cnc4.json, the Refractor, the Scorpion Tank and the Cyborg Commando, armament/0/traits",
+      "summary": "Three units carry the trait pierce from a guide page that they name in a doubt note but do not cite.",
+      "evidence": "Found by the check of the rule questions. docs/fields.md, sources: a guide, video or community page must be cited to count. The batch notes had told coders to name the page instead when all five places are full.",
+      "fix": "Cite the page, or leave the trait out; correct the batch notes.",
+      "verdict": {
+        "real": true,
+        "reason": "The rule is clear. The Scorpion Tank now cites the page. The Refractor was first rested on its wiki page (13c0ae1), which CL-01 and REG-01 found too thin, so it lost the trait, like the Cyborg Commando."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "REC-01",
+      "severity": "major",
+      "file": "research/r2/README.md",
+      "summary": "The Final review text gives the card fault the wrong way round. It says a card claimed that an ability gets you out of a fight when it does the opposite. The false lines said the ability carries you INTO the fight; in truth it gets you out.",
+      "evidence": "research/r2/review/findings.json PAT-03: shed-weapons-for-speed gave \"fast\", and cards told the player to use the ability to rush in; the speed comes only once the unit is hurt and disarmed. Its evidence says the way-out line was the only true one of the \"fast\" lines. The fix in data/workshop/words.json changed the tag to \"flee\" and added the get-you-out line. No other finding (PAT-01 to PAT-10) reports a false get-you-out line.",
+      "fix": "In the paragraph under the Final review table, replace \"for example that an ability gets you out of a fight when it does the opposite\" with \"for example that an ability carries you into a fight, when it only helps you get out once you are hurt\".",
+      "verdict": {
+        "real": true,
+        "reason": "Checked at the place named; it is as stated."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "REC-02",
+      "severity": "major",
+      "file": "research/r2/README.md (Decisions 3) and the draft pull-request description (decision 5)",
+      "summary": "The retreat-key question tells Mustafa a wrong fact: the pattern is not kept off vehicles with a separate driver. Only vehicles with a commander are excluded. A driver + gunner vehicle can roll it, and its driver already holds the key.",
+      "evidence": "data/patterns/retreat-to-base.json, generator block: \"excludes\" holds only crew:driver-gunner-commander. data/vocab/crew-models.json: driver-gunner also has a separate driver and gunner. Ran npm run roll -- --seed rrc1 --class vehicle --lock 'crew={\"model\":\"driver-gunner\",\"solo_fallback\":\"auto-gunner\",\"passengers\":null}' --remix unit:cnc4.gdi.spartan=body,pattern:retreat-to-base: the card has \"Retreat to base\" on key R under Driver / pilot, with a second player as gunner; node scripts/check-cards.mjs on that card: 0 problems. research/r2/patterns/README.md (For Mustafa 3) has it right: kept off vehicles with a commander.",
+      "fix": "PR decision 5: \"Who holds the retreat key on a vehicle with a commander? The new pattern retreat-to-base sends the unit home with one key. On a vehicle with driver and gunner, the driver holds it. On a vehicle that also has a commander, no rule says who presses it, so the pattern is kept off those.\" Keep the three options (the driver, the commander, leave it off such vehicles) and the advice. README Decisions 3: \"Who holds the retreat key on a vehicle with a commander? Now the pattern is kept off such vehicles. Advice: the driver.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Checked at the place named; it is as stated."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "REC-03",
+      "severity": "major",
+      "file": "research/r2/README.md (Coverage gained)",
+      "summary": "\"40 of 85 in batch R4\" is out of date. That was the count before the rule-fix round of 25 December. Today 26 of R4's 85 units have assault as main role.",
+      "evidence": "Counted roles.primary in data/units/sc2, hw1, hw2, pa and mechwarrior.json: 85 units, 26 assault (31 with second roles). The same count with git show: 40 at 20cd287 (R4 report), 26 at c90be2f (word lists 1.2.0, the rule-fix round). research/r4/README.md line 13 still has the old 40, which is where it came from.",
+      "fix": "Write \"one of 19 has it as main role, against 26 of 85 units of batch R4 today (40 before the rule-fix round)\".",
+      "verdict": {
+        "real": true,
+        "reason": "Checked at the place named; it is as stated."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "REC-04",
+      "severity": "minor",
+      "file": "research/r2/README.md (How it ran, items 3 to 7, and Final review)",
+      "summary": "\"A skeptic tested each remark\" is not true for the five tool remarks: the integrator tested those, not a separate skeptic. Runbook section 7 asks for a skeptic that tries to refute each finding.",
+      "evidence": "research/r2/review/findings.json, review_run: a skeptic tested the unit remarks, another the pattern ones, and the integrator tested those on the tools. README \"How it ran\" item 7 says a skeptic tested each remark.",
+      "fix": "Item 7: \"A skeptic tested each remark on the units and the patterns; the integrator tested those on the tools.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Checked at the place named; it is as stated."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "REC-05",
+      "severity": "minor",
+      "file": "research/r2/README.md (How it ran, item 7)",
+      "summary": "The final review had no consistency reviewer, and the report does not say so. Runbook section 7 asks for one reviewer per dimension: data, consistency, patterns, record and, if changed, tooling.",
+      "evidence": "research/r2/review/findings.json, review_run, and README item 7 name reviewers for the two games, the patterns and the tools only. No finding has the dimension consistency. research/workflows/final-review.js has a consistency dimension; the merge pass ran its own consistency check, but that was before the patterns and the later fixes.",
+      "fix": "Either run the consistency dimension, or add to item 7: \"No separate consistency reviewer ran: the merge pass had checked consistency.\" Also add this record review to item 7 and to the Final review table once its verdicts are in.",
+      "verdict": {
+        "real": true,
+        "reason": "True. The report now says that no separate consistency reviewer ran, and names the later reviews."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "REC-06",
+      "severity": "minor",
+      "file": "research/r2/README.md (Final review) and research/r2/review/findings.json",
+      "summary": "The fault the report calls the bigger one (the trait pierce resting on a guide the unit did not cite, on three units) is in no review record, so it is outside the 23 remarks and has no verdict or status.",
+      "evidence": "grep -i \"pierce\" research/r2/review/findings.json: no hit. git diff f8851a3 13c0ae1 -- data/units/cnc4.json shows the pierce notes and sources of the Refractor, Cyborg Commando and Scorpion Tank changed. Runbook section 7, step 3: every finding is saved in review/findings.json with verdict, evidence and status.",
+      "fix": "Add one entry to research/r2/review/findings.json for it (which check raised it, the three units, verdict, status fixed, commit 13c0ae1) and bring the counts in that file, the README and the PR text in line.",
+      "verdict": {
+        "real": true,
+        "reason": "Checked at the place named; it is as stated."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "REC-07",
+      "severity": "minor",
+      "file": "research/r2/README.md (Final review, Units)",
+      "summary": "\"Units: small things, such as a reason that did not match its tag\" plays down the one major unit remark. That example is the major one: a matchup tag of the Scorpion Tank took in every rocket unit, which a generator would use.",
+      "evidence": "research/r2/review/findings.json DC4-01: severity major, verdict real; countered_by/0 went from damage:armour-piercing to weapon:cannon.",
+      "fix": "Write \"Units: mostly small things. One was bigger: a tag said that all rocket units counter the Scorpion Tank, when the sources name cannons only.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Checked at the place named; it is as stated."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "REC-08",
+      "severity": "minor",
+      "file": "research/r2/README.md (How it ran, item 2) and the draft pull-request description",
+      "summary": "The opening check had three fields below 80%. The runbook (section 2, step 4) then wants an analyst's proposed fix, a skeptic's check of it, and the fix under \"Decisions needed\". R2 has no record of that step, the report does not say it was left out, and the PR text does not mention the three fields.",
+      "evidence": "research/r2/opening/ holds agreement.md, briefs, both codings, final and hesitations, but no splits record (R3 has research/r3/opening/splits.json). The PR text only says there are 18 new rule questions; grep of pr-body.md finds nothing on the opening check.",
+      "fix": "README item 2: add \"No separate analyst and skeptic drafted fixes for these three, as the runbook asks; the fixes are the advice in rule problems 230, 232 and 237.\" PR, in the paragraph on the 18 questions: \"Three of them (230, 232, 237) are where two coders coded the same unit differently. Until you answer, the units keep the current coding.\"",
+      "verdict": {
+        "real": true,
+        "reason": "True. The report and the pull request now say it."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "REC-09",
+      "severity": "minor",
+      "file": "research/r2/prep/ and research/r2/README.md",
+      "summary": "The site test before the fill (runbook section 1, step 4) is not recorded, and the report does not mention it, although the batch cites sites that R4 did not use, such as GameReplays and StrategyWiki.",
+      "evidence": "research/r2/prep/ holds no plant-test output and grep for \"plant\" in research/r2 and games-r2.md finds nothing. I ran scripts/plant.mjs on one GameReplays page (tip of the week 41) and one StrategyWiki page (Nod units): 5 of 5 planted passages flagged on both, so no harm was found on these two.",
+      "fix": "Run npm run plant-test on one page of each cited site and keep the site, address and n of n in research/r2/prep/ (leave the planted passages out, they are page text). In the README say that it was run after the fill, not before.",
+      "verdict": {
+        "real": true,
+        "reason": "True. The test was run on four sites; one gap in the tool came out of it (code files), and the code was compared again as plain text."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "REC-10",
+      "severity": "minor",
+      "file": "research/r2/README.md (Copied wording, the manuals)",
+      "summary": "The two PDF manuals checked by hand are not listed by address. Runbook section 8, step 4, part 3 says to list each one.",
+      "evidence": "README says only \"The two manuals\". The cited ones are https://static.wikia.nocookie.net/cnc_gamepedia_en/images/e/e9/CC-Manual.pdf/revision/latest (21 citations) and https://store.steampowered.com/manual/47700 (11).",
+      "fix": "Add the two addresses to that bullet.",
+      "verdict": {
+        "real": true,
+        "reason": "Checked at the place named; it is as stated."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "REC-11",
+      "severity": "minor",
+      "file": "research/r2/prep/prep-cnc-ts.json and research/r2/prep/prep-cnc3.json",
+      "summary": "The offline copy-check of the record still ends FAILED with 10 shared runs of six words or more, all in these two kept drafts. As far as I read them they are lists of unit and upgrade names or figures, but the runbook wants zero FOUND lines and the report does not mention them.",
+      "evidence": "npm run copy-check -- --offline --also research/r2: FOUND at prep-cnc-ts.json /verdicts/verdicts/53/reason and /verdicts/missing/6 (against the wiki page Jump_jet_infantry_(Tiberian_Sun)); prep-cnc3.json /notes/role_line, /notes/game_wide (4 runs), /notes/registry_findings/2/evidence, /notes/other_notes and /verdicts/verdicts/36/claim (against cnc.fandom.com pages such as Intelligence_Database, Annihilator_tripod, Black_Hand, Wolverine_(Tiberian_Sun)). The online run now going may show the same lines.",
+      "fix": "Break each run with own words or another order (text only, no value), then run the copy-check again; or name them in the report as name lists that are left, if Mustafa's rule is read to allow that.",
+      "verdict": {
+        "real": true,
+        "reason": "True. The runs were in lists of names. They are put in another order, and the online run found one more, which is reworded."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "REC-12",
+      "severity": "minor",
+      "file": "the draft pull-request description (TL;DR, Checks)",
+      "summary": "\"In the new patterns it was 21 of 238\" reads as if all ten new patterns were read. Only four were sampled.",
+      "evidence": "research/r2/checker/result.json: the pattern sample is grab-and-hold, recover-wreck, retreat-to-base and unpack-into-base; checks.json has 238 fields for these four. The README says \"four sampled patterns\".",
+      "fix": "Write \"In the four new patterns that were drawn for the check it was 21 of 238 (8.8%).\"",
+      "verdict": {
+        "real": true,
+        "reason": "Checked at the place named; it is as stated."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "REC-13",
+      "severity": "minor",
+      "file": "the draft pull-request description (decision 3) and research/r2/README.md (Decisions 2)",
+      "summary": "The first pair is hard to read: \"stealing a vehicle while you crawl with stealing a vehicle\".",
+      "evidence": "PR decision 3 and README Decisions 2, read as they stand. The pair is the crawl-to-steal version of crawl-on-after-death with hijack-vehicle (research/r2/patterns/README.md, For Mustafa 2).",
+      "fix": "PR: \"Two new pairs fit it. First: the crawling thief (a soldier who steals a vehicle after losing his legs) and the ordinary vehicle theft. Second: two abilities that both clean bad effects off friends.\" README: \"Two pairs that should never share a card? The crawling vehicle thief with hijack-vehicle, and two abilities that both clean friends.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Checked at the place named; it is as stated."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "REC-14",
+      "severity": "minor",
+      "file": "research/r2/README.md (How it ran, item 3)",
+      "summary": "\"Every doubt is in fill/hesitations.md\" leaves out the two opening-check units. The nine fill jobs coded 17 units.",
+      "evidence": "research/r2/fill/hesitations.md says 17 units in its head line, and the job folders hold 17 units; cnc-td.nod.stealth-tank and cnc4.nod.cyborg-commando are only in opening/ (with opening/hesitations.md).",
+      "fix": "Item 3: \"Nine jobs of one or two units each coded the other 17 units. ... Their doubts are in fill/hesitations.md, those of the two opening units in opening/hesitations.md.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Checked at the place named; it is as stated."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "record",
+      "group": "record",
+      "id": "REC-15",
+      "severity": "minor",
+      "file": "research/r2/rule-problems.md (Left out, armour tags)",
+      "summary": "The names in brackets read as the list of battle tanks. They are the units whose matchup links are concerned: the four battle tanks are Hunter, Avenger, Sheppard and Spartan, and the Cyborg Commando is a soldier.",
+      "evidence": "research/registry-notes/games-r2.md, cnc4 research notes, \"Named step up to heavy\"; data/units/cnc4.json: Refractor, Spider Tank, Cyborg Commando and Scorpion Tank carry armour-class:>=heavy links, the Spartan armour-class:medium.",
+      "fix": "Move the brackets: \"Armour tags do not match the battle tanks of C&C4, which the game calls Medium and we code heavy (units concerned: Spartan, Refractor, Spider Tank, Cyborg Commando, Scorpion Tank): ...\"",
+      "verdict": {
+        "real": true,
+        "reason": "Checked at the place named; it is as stated."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "fixes",
+      "group": "closure",
+      "id": "CL-01",
+      "severity": "minor",
+      "file": "data/units/cnc4.json",
+      "summary": "Partly resolved (the uncited-guide trait fix in 13c0ae1): cnc4.gdi.refractor still has pierce although no page it cites says its beam hurts what stands along its line. Its strengths/3 reason credits that claim to '(wiki)', and the report says the Refractor now rests on a cited page.",
+      "evidence": "Rule: data/vocab/weapon-traits.json, pierce source_rule (the sources must say that what stands further along the line of fire is hurt), and docs/fields.md, sources[] (an uncited guide cannot carry a code). https://cnc.fandom.com/wiki/Refractor, Trivia section: only an achievement for hurting five targets with one beam, nothing about a line. https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight/Achievements, the Refractor row (read, not cited): the same, no line. The other cited pages (wiki profile, GameReplays tab 7012792, GameReplays Reflection guide, manual read with pdftotext) say nothing of a line either; the manual's upgrade pages say Mirror Plating splits reflected damage into several beams, which could equally explain the achievement. The line claim is point 27 of https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-15-one-percenters-21-30, which the Refractor does not cite. The integrator removed the trait from the Cyborg Commando for this reason. Tried in a scratch copy: with the change below, validate.mjs ends OK and sync-patterns --check is up to date.",
+      "fix": "cnc4.gdi.refractor: armament/0/traits -> []. Delete the strengths entry weapon-trait:pierce (strengths/3, the last one). In armament/0/summary delete the sentence 'The beam also hurts enemies standing on the straight line to its target, and an achievement asks for several to be hit with one shot.'. In the source https://cnc.fandom.com/wiki/Refractor remove 'armament/0/traits' and 'strengths/3' from supports. Replace the uncertain note at armament/0/traits with: 'No pierce. A GameReplays tip (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-15-one-percenters-21-30, point 27, read, not cited) says lasers hurt what stands along their line, but a guide must be cited to count. The cited wiki page only has an achievement for damaging five targets with one beam, which says nothing of a line.' In research/registry-notes/games-r2.md line 348 replace ', and the Refractor\\'s own wiki page speaks of several targets hurt by one beam. The Cyborg Commando does without, because no page names him.' with '. The Refractor and the Cyborg Commando do without: neither cites such a page.'. In research/r2/README.md, Final review, Units, replace 'The Refractor and the Scorpion Tank now rest on a cited page. The Cyborg Commando lost the trait.' with 'The Scorpion Tank now cites the guide. The Refractor and the Cyborg Commando lost the trait.'. Then npm run format, docs, manifest, cards, coverage and top30.",
+      "verdict": {
+        "real": true,
+        "reason": "Checked at the place named; it is as stated."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "fixes",
+      "group": "closure",
+      "id": "CL-02",
+      "severity": "minor",
+      "file": "docs/workshop-rules.md",
+      "summary": "PAT-03 partly resolved: the turn-rule change (5) was applied, but rule 12 of the workshop sheet still promises a fight in four steps, which its better_fix said to change to three or four.",
+      "evidence": "research/r2/review/findings.json, PAT-03, verdict.better_fix, last sentence. docs/workshop-rules.md line 55 (rule 12) still says four steps, and 13c0ae1 did not touch the file; the comment at src/core/workshop.ts line 415 says the same. Rolled 30 cards per changed variant with forge(): all 345 cards whose signature has no key had three steps (in, strike, out). docs/fields.md already allows three or four (build.fight, min 3). Section 19 of docs/generator-rules.md does not state the number of steps, so no approved rule text changes.",
+      "fix": "docs/workshop-rules.md rule 12: replace 'A fight in four steps,' with 'A fight in three or four steps (an ability with no key gets no step that says to use it, except drones),'. src/core/workshop.ts line 415: replace 'A fight in four steps,' with 'A fight in three or four steps,'.",
+      "verdict": {
+        "real": true,
+        "reason": "Checked at the place named; it is as stated."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
+    },
+    {
+      "dimension": "fixes",
+      "group": "regression",
+      "id": "REG-01",
+      "severity": "minor",
+      "file": "data/units/cnc4.json",
+      "summary": "cnc4.gdi.refractor still has the trait pierce, but no page it cites says the beam hurts what stands along its line. The fix now says it rests on a cited page, so three texts overstate it: the unit's strength credits the wiki with the line effect, and rule-problems.md says the unit cites a page that says it.",
+      "evidence": "Rule, data/vocab/weapon-traits.json, pierce, source_rule: \"Set it when the sources say a shot, flame or beam also hurts what stands further along its line of fire.\" data/units/cnc4.json, strengths/3/why: \"Its beam also burns whatever stands on the line to the target, so enemies lined up in front of it all pay (wiki).\" Same record, uncertain armament/0/traits: \"That the beam does so along its straight line is our reading of it.\" research/r2/rule-problems.md, last bullet of Left out: \"the Refractor and the Scorpion Tank now cite a page that says it\". research/r2/README.md, Final review: \"The Refractor and the Scorpion Tank now rest on a cited page.\" Pages checked: https://cnc.fandom.com/wiki/Refractor, Trivia section, only has an achievement for hurting five targets with one beam, with nothing about a line. No line effect for this gun turned up on https://cnc.fandom.com/wiki/Refractor/Profile, https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=Reflection, the GDI Offense tab (tab=7012792, Refractor entry) or the manual https://store.steampowered.com/manual/47700 (read with pdftotext). The page that does say it, https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-15-one-percenters-21-30, point 27 (lasers in general), is a guide the Refractor does not cite, and docs/fields.md, sources[], says a guide must be cited to count.",
+      "fix": "Treat it like the Cyborg Commando. In data/units/cnc4.json, cnc4.gdi.refractor: set armament/0/traits to []; delete strengths/3 (weapon-trait:pierce); in armament/0/summary delete the sentence \"The beam also hurts enemies standing on the straight line to its target, and an achievement asks for several to be hit with one shot.\"; remove \"strengths/3\" and \"armament/0/traits\" from the supports of the https://cnc.fandom.com/wiki/Refractor source; replace the uncertain note at armament/0/traits with: \"No pierce. A GameReplays tip (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-15-one-percenters-21-30, point 27, read, not cited) says that lasers also hurt what stands on their line, but a guide must be cited to count. The wiki page's achievement for several targets hit by one beam names no line.\" In research/registry-notes/games-r2.md, Lasers pierce, replace \"the Spider Tank and the Scorpion Tank cite the tip, and the Refractor's own wiki page speaks of several targets hurt by one beam. The Cyborg Commando does without, because no page names him.\" with \"the Spider Tank and the Scorpion Tank cite the tip. The Refractor and the Cyborg Commando do without.\" In research/r2/README.md replace \"The Refractor and the Scorpion Tank now rest on a cited page. The Cyborg Commando lost the trait.\" with \"The Scorpion Tank now rests on a cited page. The Refractor and the Cyborg Commando lost the trait.\" In research/r2/rule-problems.md replace \"the Refractor and the Scorpion Tank now cite a page that says it, and the Cyborg Commando lost the word.\" with \"the Scorpion Tank now cites a page that says it, and the Refractor and the Cyborg Commando lost the word.\" Then npm run format, docs, manifest, cards, coverage and top30. (The other way, keeping the trait, needs the tip in one of the five source places, and each of the five now carries something of its own.)",
+      "verdict": {
+        "real": true,
+        "reason": "The same problem as CL-01."
+      },
+      "status": "fixed",
+      "commit": "d045a64"
     }
   ]
 }
