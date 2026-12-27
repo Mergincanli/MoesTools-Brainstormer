@@ -225,6 +225,11 @@ export function refit(app: AppData, b: Bench, at: string, to?: (Pick<BuiltPart, 
   let next = make(to === undefined && had ? { [at]: had } : {}), now = had
   // Every part of that place has been shown: begin again.
   if (to === undefined && old && !next.parts.some(p => p.at === at)) { now = [old.id]; next = make({ [at]: now }) }
+  // Only one part fits that place: it takes its next weapon, if it has more than one, or stays as it is.
+  if (to === undefined && old && !next.parts.some(p => p.at === at)) {
+    const choice = optionsAt(app.shop, card, build, at), i = choice.findIndex(o => o.id === old.id && o.family === old.family)
+    return choice.length > 1 ? refit(app, b, at, choice[(i + 1) % choice.length]) : b
+  }
   const kept = to === null ? b.kept.filter(x => x !== at) : b.kept
   return follow({ ...put(b, { card, build: next, seed, seen: now ? { ...seen, [at]: now } : seen }), kept })
 }

@@ -157,7 +157,7 @@
       "counters": [
         {
           "ref": "armour-class:medium",
-          "why": "Its shells are rated good against what the game calls Medium ground vehicles, and only middling against Heavy ones (manual table, wiki)."
+          "why": "Its shells are rated good against what the game calls Medium ground vehicles, and only middling against light and Heavy ones (manual table, wiki). The Centurion, whose shield throws shells back, is the exception (GameReplays guide)."
         }
       ],
       "combos": [
@@ -264,7 +264,8 @@
             "countered_by/1",
             "countered_by/3",
             "countered_by/4",
-            "countered_by/5"
+            "countered_by/5",
+            "counters/0"
           ]
         },
         {
@@ -337,8 +338,8 @@
           "note": "Structure, since the registry note reads the turret as taking the Heavy armour of the Tier 1 gun turrets. No page read says whether weapons treat it as a building in other ways."
         },
         {
-          "path": "counters",
-          "note": "The game's Medium tag covers the battle tanks that this research codes as heavy as well as lighter vehicles; armour-class:medium is the word-list link nearest the tag, and it misses those tanks. class:vehicle is the other reading, but it would take in Heavy vehicles, against which the shells are only middling."
+          "path": "counters/0",
+          "note": "Armour-class:medium stands for the table's Medium ground word, by the registry's armour map. It misses the game's battle tanks, which wear the same word but are coded heavy by a named step up, although the wiki names tanks among the targets. They stay out because they stand in countered_by as this tank's natural enemy: the same price, more health, and shells that its own armour is weak to; no page read has it win such a duel (matchups rule 6). Class:vehicle would bring them in, along with light and Heavy vehicles against which the shells are only middling."
         },
         {
           "path": "countered_by/5",
@@ -499,11 +500,15 @@
         },
         {
           "ref": "mobility:tracks",
-          "why": "It crawls and turns slowly on its tracks, so it can be flanked before it brings the mirror round; like the game's other laser units it also has to halt to shoot (wiki)."
+          "why": "It crawls and turns slowly on its tracks, so it can be flanked before it brings the mirror round (wiki)."
         },
         {
           "ref": "damage:energy",
           "why": "Its own laser is rated poor against light units and reinforced structures, so soldiers and light vehicles lose much less to it than heavy ones (manual table)."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "Like every laser unit of the game it has to halt to shoot, so its gun does nothing while it closes in or pulls back (wiki, Scorpion tank page)."
         }
       ],
       "countered_by": [
@@ -547,7 +552,7 @@
         },
         {
           "ref": "target:structure",
-          "why": "Laser towers and other base defences that are not reinforced, such as bunkers and the Obelisk, are what the profile sends it in to knock out."
+          "why": "The profile sends it in to break base defences that no upgrade has reinforced, such as bunkers. It names the Obelisk too, but the guides give that tower reinforced armour, on which lasers do poorly (see uncertain)."
         }
       ],
       "combos": [
@@ -759,7 +764,7 @@
           "note": "Reasoned: an escort for the weakness that the manual's table shows against light armour. No page names such a partner for it."
         },
         {
-          "path": "weaknesses/2",
+          "path": "weaknesses/4",
           "note": "The halt to fire rests on the wiki's Scorpion tank page (https://cnc.fandom.com/wiki/Scorpion_tank_(Tiberian_Twilight), read, not cited), which says all laser units share it; no page says it of the Refractor by name."
         },
         {
@@ -857,7 +862,7 @@
           "kind": "active",
           "source": "innate",
           "summary": "One press cleans up an area: each friendly unit inside sheds one harmful effect and each enemy inside loses one helpful one (GameReplays). The support guide's example of what it takes off friends is an effect from an enemy support power. No page gives its reach, its size or a wait between uses.",
-          "patterns": ["repair-allies", "strip-effects"]
+          "patterns": ["strip-effects"]
         },
         {
           "name": "Weapon Dampeners",
@@ -1092,14 +1097,7 @@
         "status": "unchecked"
       },
       "researched_by": "batch r2, agent c2",
-      "fit_notes": [
-        {
-          "path": "abilities/1/patterns",
-          "used": "dampen-missile-fire",
-          "wanted": "a pattern for a pressed field that slows every enemy weapon around the unit for a time",
-          "note": "The dampen-missile-fire summary speaks of rocket and missile fire only and of an always-on field while standing still; the registry note sends the Dampeners to its slow-all-attacks variant."
-        }
-      ]
+      "fit_notes": []
     },
     {
       "id": "cnc4.gdi.firehawk",
@@ -1457,12 +1455,6 @@
       "researched_by": "batch r2, agent c3",
       "lineage": "firehawk",
       "fit_notes": [
-        {
-          "path": "abilities/0/patterns",
-          "used": "retreat-to-base",
-          "wanted": "a plain rush-home-to-base button",
-          "note": "The pattern's summary also has the unit harder to hurt and unable to fire on the way; no page says either of Supersonic Thrusters. The registry note asks for this link."
-        },
         {
           "path": "armament/0/traits",
           "used": "splash",
@@ -2189,6 +2181,10 @@
         {
           "path": "combos/2",
           "note": "What happens to docked Spiders rests on the Widow's wiki page (https://cnc.fandom.com/wiki/Widow, read, not cited): they are let out to fight on when the Widow is destroyed. Docking is coded as the Widow's ability, so the Spider has no entry for it."
+        },
+        {
+          "path": "counters/0",
+          "note": "The game's Heavy word leaves out its battle tanks: they wear Medium, while this research codes them as heavy by a named step up. So armour-class:>=heavy, the nearest link to the word, also takes in tanks against which the laser is only middling."
         }
       ],
       "review": {
@@ -2293,7 +2289,7 @@
       "on_death": {
         "outcomes": ["wreck"],
         "basis": "in-game",
-        "notes": "It leaves a husk on the field, which an Engineer can claim and which can still be destroyed. Backup Systems, a bought upgrade for the whole side's husks, makes this one mend by itself and then stand up under its owner's control; the sources disagree on whether it rises with full or half health (see uncertain). The profile says that this takes time and that an Engineer is the quicker way."
+        "notes": "It leaves a husk on the field, which an Engineer can claim and which can still be destroyed. Backup Systems, a bought upgrade for the whole side's husks, makes this one mend by itself and stand up under its owner's control once the wreck is whole again. One page says that the walker then starts with half its health (see uncertain). The profile says that this takes time and that an Engineer is the quicker way."
       },
       "strengths": [
         {
@@ -2352,7 +2348,7 @@
       "counters": [
         {
           "ref": "class:vehicle",
-          "why": "Cannon fire is rated good against the game's Medium ground armour, worn by its main battle tanks and other middleweight vehicles (manual table, GameReplays, wiki)."
+          "why": "Its profile makes it a tank killer, and the manual's table rates cannons good against the game's Medium ground armour, worn by the main battle tanks and other middleweight vehicles (profile, manual table, GameReplays, wiki)."
         }
       ],
       "combos": [
@@ -2382,7 +2378,7 @@
           "kind": "official",
           "accessed": "2026-12-26",
           "version": "Launch manual (2010)",
-          "note": "The publisher's manual, hosted by Steam; printed page numbers. Page 21: its paragraph (heavy combat walker, three cannons, guns lost and speed gained as it is damaged, upgrades for full regeneration). Page 14: the counter table by weapon category and armour type. Page 12: armour is weaker at the side and rear. Pages 26 and 27: Backup Systems. Read with pdftotext and compared by hand, since the copy-check cannot read a PDF.",
+          "note": "The publisher's manual, hosted by Steam; printed page numbers. Page 21: its paragraph (heavy combat walker, three cannons, guns lost and speed gained as it is damaged, upgrades for full regeneration). Page 14: the counter table by weapon category and armour type. Page 12: armour is weaker at the side and rear. Page 31: Backup Systems in Nod's upgrade list (GDI's is on page 27). Read with pdftotext and compared by hand, since the copy-check cannot read a PDF.",
           "supports": [
             "armour/models",
             "armament/0",
@@ -2415,7 +2411,8 @@
             "strengths/0",
             "combos",
             "strengths/2",
-            "weaknesses/2"
+            "weaknesses/2",
+            "counters/0"
           ]
         },
         {
@@ -2528,12 +2525,11 @@
         },
         {
           "path": "on_death/notes",
-          "note": "The manual, the wiki's Avatar page and GameReplays have the husk stand up once at full health; the wiki's Backup Systems page (https://cnc.fandom.com/wiki/Backup_systems, read, not cited) says the unit then returns with half.",
-          "sources_disagree": true
+          "note": "The manual, the wiki's Avatar page and GameReplays only say when the husk stands up: once it has mended completely. None of them says how healthy the walker then is. That it starts with half its health is said by the wiki's Backup Systems page alone (https://cnc.fandom.com/wiki/Backup_systems, read, not cited), which has the husk mend completely first as well, so the pages do not clash."
         },
         {
           "path": "counters/0",
-          "note": "The game's Medium ground word covers tanks that we code heavy as well as lighter vehicles and walkers, so the link is the plain vehicle class. The same table is only neutral against the game's Heavy armour."
+          "note": "The profile names tanks as what it is built to kill, so the link is the plain vehicle class (matchups rule 1). It also takes in light vehicles and the game's Heavy ones, against which the manual's table is only neutral. The table's Medium ground word by itself would give armour-class:medium, as on the Spartan Tank."
         },
         {
           "path": "combos/3",
@@ -2722,6 +2718,10 @@
         {
           "ref": "armour-class:>=heavy",
           "why": "On his legs, his laser is rated good against the game's Heavy armour, the one kind of target it really hurts, and the profile has him go for the biggest enemies first (manual table, GameReplays, profile)."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Buildings that nobody guards: the profile has Commandos with stealth gear slip past the front and wreck them. He needs the bought Infiltration Module for that, and a building already reinforced resists his laser (profile, manual table)."
         }
       ],
       "combos": [
@@ -2771,7 +2771,8 @@
             "weaknesses/1",
             "countered_by/0",
             "counters/1",
-            "combos/4"
+            "combos/4",
+            "counters/2"
           ]
         },
         {
@@ -2794,7 +2795,8 @@
             "strengths/3",
             "strengths/4",
             "counters/1",
-            "as_player"
+            "as_player",
+            "counters/2"
           ]
         },
         {
@@ -2866,7 +2868,8 @@
             "countered_by/1",
             "countered_by/2",
             "countered_by/3",
-            "counters"
+            "counters/0",
+            "counters/1"
           ]
         }
       ],
@@ -2950,9 +2953,8 @@
           "note": "Partly reasoned: the GameReplays guide says the legless form cannot take aircraft and warns only ground armies about shooting him. That fliers therefore beat him is our conclusion, and his laser can shoot back at them."
         },
         {
-          "path": "counters",
-          "note": "Structures are left out. The profile has stealthy Commandos go after unprotected installations, while the manual's table rates lasers poor against structures.",
-          "sources_disagree": true
+          "path": "counters/2",
+          "note": "Rests on the profile's stealth missions, which are story text; no guide read sends him at buildings. The manual's table rates lasers poor only against the Reinforced type, and a GameReplays counter guide (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc4-counter-system-1, read, not cited) files bunkers and basic turrets as Heavy, which lasers beat, until an upgrade reinforces them. So the profile and the table do not clash."
         },
         {
           "path": "combos",
@@ -2965,6 +2967,10 @@
         {
           "path": "armour/notes",
           "note": "How much more side and rear hits do rests on Tip of the Week #23 on GameReplays (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-23-spartan-centurion-unit-comparison, read, not cited because the five places are taken). It measures a Spartan and a Centurion shooting at each other; no page gives amounts for him."
+        },
+        {
+          "path": "counters/1",
+          "note": "The game's Heavy word leaves out its battle tanks: they wear Medium, while this research codes them as heavy by a named step up. So armour-class:>=heavy, the nearest link to the word, also takes in tanks against which his laser is only middling."
         }
       ],
       "review": {
@@ -3608,12 +3614,6 @@
           "used": "organic",
           "wanted": "a cyborg term: a person partly made of machine",
           "note": "Organic means flesh, untouched by EMP and open to toxins, and nothing read says whether that holds for a cyborg agent."
-        },
-        {
-          "path": "abilities/1/patterns",
-          "used": "rally-allies",
-          "wanted": "a wording for an aura that makes everyone inside it harder to hit",
-          "note": "The ward-aura variant is this case: a ring that is always on and protects whoever stands in it. Its text speaks of less damage; here enemy shots miss more often, and the carrier is covered too, also inside a captured vehicle."
         }
       ]
     },
@@ -3992,6 +3992,14 @@
         {
           "path": "counters/2",
           "note": "Early base defences only. The manual's table rates lasers poor against Reinforced armour, but the GameReplays tabs of both Defense classes (https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012822 and tab 7013270, read, not cited) give Tier 1 turrets and bunkers Heavy armour, weak to lasers, until a bought upgrade reinforces them. So the guide and the table do not clash."
+        },
+        {
+          "path": "counters/0",
+          "note": "The claws take what the game calls light and medium units, and its Medium word is also worn by the battle tanks that this research codes as heavy by a named step up. So the link misses those tanks, although the cited guide has tanks clamped as they come out of the Crawler and counts the Spartan Tank among the victims."
+        },
+        {
+          "path": "counters/1",
+          "note": "The game's Heavy word leaves out its battle tanks: they wear Medium, while this research codes them as heavy by a named step up. So armour-class:>=heavy, the nearest link to the word, also takes in tanks against which the laser is only middling."
         }
       ],
       "review": {

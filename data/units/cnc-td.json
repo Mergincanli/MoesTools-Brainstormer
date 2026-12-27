@@ -76,7 +76,7 @@
           "name": "Lazarus shield",
           "kind": "passive",
           "source": "innate",
-          "summary": "Always on, with no button. Standing or driving, the tank cannot be seen by the enemy, stays off their minimap, and nothing can be ordered to fire at it. It has to fade fully into view before it launches, and it hides again shortly after it has reloaded. Running over a soldier also drops the cloak. A soldier, a base defence or a Communications Center in the very next cell makes it flicker into view for a moment, and so does a hit or an enemy that bumps into it. Below a quarter of its health it manages to hide again only now and then.",
+          "summary": "Always on, with no button. Standing or driving, the tank cannot be seen by the enemy, stays off their minimap, and nothing can be ordered to fire at it. It has to fade fully into view before it launches, and it hides again shortly after it has reloaded. Running over a soldier also drops the cloak. A soldier, a guard tower, a Turret, an Obelisk or a Communications Center in the very next cell makes it flicker into view for a moment, and so does a hit or an enemy that bumps into it. Below a quarter of its health it manages to hide again only now and then.",
           "patterns": ["cloak"]
         }
       ],
@@ -114,7 +114,7 @@
         },
         {
           "ref": "pattern:cloak",
-          "why": "The cloak fails exactly when it matters: it drops for every volley, any soldier or base defence close by exposes it, and a nearly dead tank can hardly hide again (manual, code)."
+          "why": "The cloak fails exactly when it matters: it drops for every volley, any soldier, guard tower, Turret or Obelisk right beside it exposes it, and a nearly dead tank can hardly hide again (manual, code)."
         },
         {
           "ref": "damage:armour-piercing",
@@ -344,7 +344,7 @@
         },
         {
           "path": "countered_by/1",
-          "note": "The sources differ on how close is close. FOOT.CPP, with the flags in IDATA.CPP and BDATA.CPP (electronicarts/CnC_Tiberian_Dawn on GitHub), and StrategyWiki let soldiers and defences expose it only from the next cell; the Stealth page of the Command & Conquer Wiki says base defences see it as far as they can shoot.",
+          "note": "The sources differ on how close is close, and on which defences count. FOOT.CPP, with the flags in IDATA.CPP and BDATA.CPP (electronicarts/CnC_Tiberian_Dawn on GitHub), lets every soldier, both guard towers, the Turret, the Obelisk and the Communications Center expose it, only from the next cell, and gives the SAM Site no such power. StrategyWiki also has it seen only from beside it, by soldiers and defences in general; the Stealth page of the Command & Conquer Wiki says base defences see it as far as they can shoot.",
           "sources_disagree": true
         },
         {
@@ -994,7 +994,7 @@
       "weaknesses": [
         {
           "ref": "range:medium",
-          "why": "The spray reaches only as far as a rifle and he walks at a rifleman's pace, so he has to get close and then stand still to use it."
+          "why": "The spray reaches only as far as a rifle and he walks at a rifleman's pace, so he has to come right up to whatever he sprays."
         },
         {
           "ref": "weapon:chemical",
@@ -1011,6 +1011,10 @@
         {
           "ref": "weapon-trait:friendly-fire",
           "why": "His gas also harms friends near the target, and his death burst does the same to anyone beside him."
+        },
+        {
+          "ref": "mobility:foot",
+          "why": "Like every soldier in the game he cannot spray while walking, so he does no harm while he closes in, chases or pulls back."
         }
       ],
       "countered_by": [
@@ -1118,7 +1122,7 @@
           "title": "INFANTRY.CPP (infantry behaviour), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
           "kind": "official",
           "accessed": "2026-12-26",
-          "supports": ["on_death", "strengths/0", "armour", "armament/0", "weaknesses/0"],
+          "supports": ["on_death", "strengths/0", "armour", "armament/0", "weaknesses/5"],
           "note": "The damage routine sets off his burst on death and frightens him more than other soldiers when hit; the per-cell step spares him Tiberium harm; soldiers cannot fire while they walk; the scatter routine cancels the frightened run for a human player's soldiers.",
           "version": "2025 source release of the original game"
         }
@@ -2128,7 +2132,7 @@
         },
         {
           "ref": "damage:armour-piercing",
-          "why": "Homing rockets that hit tank and Harvester armour at full weight from twice rifle range."
+          "why": "Homing rockets that hit battle tanks at full weight and Harvesters at three quarters of it, from twice rifle range."
         },
         {
           "ref": "hits:low-air",
@@ -2345,6 +2349,10 @@
         {
           "path": "sensors/notes",
           "note": "That the minimap leaves out flying aircraft comes from RADAR.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/RADAR.CPP), which draws only what stands in a cell, and from AIRCRAFT.CPP, which lifts a craft out of its cell once it is well off the ground. The not-on-radar flag in AADATA.CPP is stored but never read."
+        },
+        {
+          "path": "strengths/2",
+          "note": "The shares come from the warhead table in CONST.CPP and the armour types in UDATA.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UDATA.CPP): the Light, Medium and Mammoth Tanks wear steel, the Harvester aluminium."
         }
       ],
       "review": {

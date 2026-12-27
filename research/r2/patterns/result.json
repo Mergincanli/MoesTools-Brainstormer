@@ -1,0 +1,1323 @@
+{
+  "batch": "r2",
+  "what": "The ten pattern files of batch R2 (Tiberian Dawn and Command & Conquer 4): three groups, each with a writer, a skeptic of the other model family and a fix round",
+  "counts": {
+    "patterns": 10,
+    "verdicts": 118,
+    "confirmed_corrections": 67
+  },
+  "groups": [
+    {
+      "group": "p1",
+      "patterns": [
+        {
+          "id": "unpack-into-base",
+          "units": [
+            "cnc-td.shared.mobile-construction-vehicle"
+          ]
+        },
+        {
+          "id": "recover-wreck",
+          "units": [
+            "cnc4.shared.engineer"
+          ]
+        },
+        {
+          "id": "retreat-to-base",
+          "units": [
+            "cnc4.gdi.firehawk"
+          ]
+        }
+      ],
+      "write": {
+        "files": [
+          "data/patterns/unpack-into-base.json",
+          "data/patterns/recover-wreck.json",
+          "data/patterns/retreat-to-base.json"
+        ],
+        "registry_entries": [
+          {
+            "id": "retreat-to-base",
+            "name": "Retreat to base",
+            "category": "mobility",
+            "summary": "On a key, head back toward base faster, usually harder to hurt and unable to fire on the way."
+          }
+        ],
+        "unit_links": [
+          {
+            "unit": "cnc-td.shared.mobile-construction-vehicle",
+            "path": "abilities/0",
+            "pattern": "unpack-into-base"
+          },
+          {
+            "unit": "cnc4.shared.engineer",
+            "path": "abilities/0",
+            "pattern": "recover-wreck"
+          },
+          {
+            "unit": "cnc4.gdi.firehawk",
+            "path": "abilities/0",
+            "pattern": "retreat-to-base",
+            "remove_fit_note": "abilities/0/patterns"
+          }
+        ],
+        "workshop_words": [
+          {
+            "id": "unpack-into-base",
+            "gives": [
+              "crew"
+            ],
+            "wants": [
+              "guard"
+            ]
+          },
+          {
+            "id": "recover-wreck",
+            "gives": [
+              "crew"
+            ],
+            "wants": [
+              "scrap",
+              "guard"
+            ]
+          },
+          {
+            "id": "retreat-to-base",
+            "gives": [
+              "mend"
+            ],
+            "wants": []
+          }
+        ],
+        "open_points": [
+          "All three unit links are already on the units; the only unit change is removing the Firehawk's fit note at abilities/0/patterns, which is moot once the summary says 'usually'.",
+          "Registry summary of retreat-to-base changed (also in the workspace registry). Reason: the batch's own unit only flies home faster, and nothing read says it is tougher or cannot fire, so the old wording did not fit it.",
+          "unpack-into-base overlaps the variant deploy-into-structure of build-structure (drive somewhere, become a building for good). The difference here is that what stands is a base that raises more structures. Suggest the merge pass keeps both ids, then drops or narrows that variant, or folds this pattern into build-structure. I set conflicts_with build-structure so one card cannot hold both.",
+          "Merge follow-up 1: npm run check:generator fails with one error, because the points table in section 10 of docs/generator-rules.md has 93 patterns and the data 96. Rows are needed for the three new ones.",
+          "Merge follow-up 2: two tests fail because the pool grew (both pass without my three files): tests/core-roles.test.mjs counts 47 signature candidates for an aircraft T1 at spice 5 and now finds 48; tests/core-abilities.test.mjs, the switch test, has a seeded roll that now gives self-destruct instead of lose-match-on-death.",
+          "Merge follow-up 3: npm run manifest (two workshop tests fail on the old data version; they passed after a trial rebuild, which I reverted), then docs, cards, coverage and top30 as usual. data/manifest.json is unchanged in the workspace.",
+          "The engineer role's tool list (rule G13) does not name unpack-into-base, so a card cannot take that role because of it. Consider adding it.",
+          "retreat-to-base is marked generic (kept out of the top-30), as a plain escape like dash. Say if it should count.",
+          "Workshop tags: retreat-to-base gives 'mend' and wants nothing, because the sentences for 'fast' and 'tough' talk about closing in on an enemy. words.json helps_team could also list unpack-into-base and recover-wreck.",
+          "Weaker evidence: the Arma Warfare headquarters pages do not say how it packs up again (medium); Tiberian Sun packing up rests on a patch note; no page says Supersonic Thrusters stops the Firehawk firing.",
+          "Design questions for Mustafa are in each file's open_questions: whether the game has team buildings, what the player does after unpacking, who gets a recovered vehicle, and whether retreat should be a key every unit has."
+        ],
+        "checks": "format-json: clean. validate.mjs: exit 0, no errors, nothing printed about the three files. tests/pattern-lines.test.mjs: 4 of 4 pass. 12,000 trial rolls: all 16 variants appear. copy-check with --only for each of the 27 cited pages (28 matched, one address is a prefix of another): exit 0, no shared runs of 6+ words. check:generator: 1 expected error (points table 93 vs 96). Wider tests with a trial manifest (pattern-lines, workshop, core-*, card-texts, part-lines): 256 of 258 pass, the two failures are the pool-size ones in open_points.",
+        "tool_problems": [
+          "page-text.mjs: asked for https://dawnofwar.fandom.com/wiki/Retreat; HTTP 403. Left that site alone and used dow.fandom.com, the games registry's Dawn of War wiki.",
+          "curl: asked for https://community.bistudio.com/wiki/Arma_2:_Warfare; HTTP 403, and its API search returned nothing. Left alone and used armedassault.fandom.com.",
+          "page-text.mjs: https://www.freeallegiance.org/FAW/index.php/Constructors answered with a request-verification (bot check) page. Left that page alone; the Constructor page had loaded normally just before."
+        ]
+      },
+      "verify": {
+        "verdicts": [
+          {
+            "pattern": "unpack-into-base",
+            "path": "variants/0 against build-structure variants/3 (deploy-into-structure)",
+            "real": true,
+            "reason": "VERDICT ON THE OVERLAP: fold one in. build-structure's variant deploy-into-structure is the same ability as unpack-into-base's for-good: one deploy key, drive to a spot, turn into a building for good, and the same three answers (raider, siege, infiltrator). The claimed difference (this one raises more buildings) does not hold, because that variant's only source, the Red Alert 3 Sputnik, turns into an outpost that widens the building zone. conflicts_with only keeps the two off one card; the pool would still offer one mechanic under two names (rule A11). build-structure stays as the builder's pattern (menu, site, teammates help).",
+            "evidence": "data/patterns/build-structure.json variants/3 beside the new file: same kind, same three countered_by roles, same weakness. https://cnc.fandom.com/wiki/Sputnik, Game Unit and Abilities: it becomes an Outpost for good and enlarges the area where the side may build. The whole fold was tried in a copy of the workspace: validate.mjs OK, pattern-lines 4 of 4, check:generator shows only the known points-table error.",
+            "correction": "Merge pass, tell Mustafa (it changes an existing pattern and two pairs he confirmed). (1) data/patterns/build-structure.json: delete the variant deploy-into-structure; player_translation.controls/3 becomes \"The pattern spends one counted key (Q).\"; take 'Sputnik' out of source_terms and out of forward-base's seen_in; add related {\"id\":\"unpack-into-base\",\"kind\":\"often-confused-with\"}. (2) Move its other_examples entry on the Sputnik, unchanged, to unpack-into-base; for-good's seen_in becomes \"Tiberian Dawn MCV, Red Alert 3 Sputnik\". (3) data/generator/rules.json, same_mechanic, the entries L2-34 (with gather-resources deploy-processor) and X-05 (with produce-unit-in-field unfold-into-factory): side a becomes {\"pattern\":\"unpack-into-base\"} with no variants. (4) tests/pattern-lines.test.mjs, the list `own`: drop 'build-structure': ['deploy-into-structure']. (5) Keep conflicts_with build-structure. The MCV keeps both unit links (abilities/0 and abilities/1). If Mustafa prefers to keep both, do only step 3, but add the two pairs instead of replacing side a."
+          },
+          {
+            "pattern": "unpack-into-base",
+            "path": "generator/conflicts_with",
+            "real": true,
+            "reason": "Two other deploy keys that turn the vehicle into a team building can still share a card with this one: produce-unit-in-field unfold-into-factory and gather-resources deploy-processor. Mustafa confirmed that such keys rule each other out (L2-34, L3-20, X-05), and those pairs name only the old variant.",
+            "evidence": "Rolled in the workspace with the ability locked (scripts in .progress/verify/t/). 7 of 1,500 unpack cards had one of the two as an extra; 0 of 1,500 after the correction.",
+            "correction": "Step 3 of the fold covers it. Without the fold, add two same_mechanic entries (verdict repeat): unpack-into-base with produce-unit-in-field [unfold-into-factory], and unpack-into-base with gather-resources [deploy-processor]."
+          },
+          {
+            "pattern": "unpack-into-base",
+            "path": "variants/1 (pack-and-move), counterplay/0, player_translation/teammates/0",
+            "real": true,
+            "reason": "The base block allows aircraft, so an aircraft can roll pack-and-move, whose text says it folds up and drives on. The first counterplay and teammates lines also speak of a road. Neither is true for a flier, and for a flier this variant repeats fly-to-resettle.",
+            "evidence": "Rolled in the workspace with the ability locked (scripts in .progress/verify/t/). Aircraft T2: 20 of 20 cards were possible, on hovering flight, and printed the driving text and both road lines.",
+            "correction": "pack-and-move: add overrides {\"classes\":[\"vehicle\",\"walker\",\"hover\"]} and end the summary \"...that can later fold up and move to a new site; nothing can be built from it while it moves.\" counterplay/0: \"Catch it on the way: it gives its side no base until it has unfolded, so a kill before it arrives denies the whole base.\" teammates/0: \"Escort it to its spot and clear the ground first: if it dies on the way, the whole base is lost with it.\""
+          },
+          {
+            "pattern": "unpack-into-base",
+            "path": "variants/4/overrides/classes (fly-to-resettle)",
+            "real": true,
+            "reason": "The variant includes the class hover, but a hovercraft skims the ground and cannot fly. The mobility list says a machine that flies over walls takes hovering flight, which hover cannot have. Its own answer, anti-air, cannot be right for a ground target either.",
+            "evidence": "data/vocab/mobility.json, term hover (target type ground vehicle, notes) and data/vocab/classes.json. Rolled in the workspace with the ability locked (scripts in .progress/verify/t/). 20 of 20 hovercraft cards printed that they lift off and fly, with anti-air as the first counter.",
+            "correction": "\"classes\": [\"aircraft\"]"
+          },
+          {
+            "pattern": "unpack-into-base",
+            "path": "generator/adds_weaknesses/0/why",
+            "real": true,
+            "reason": "It says that the unit has given its side nothing until it unfolds. That is a claim about the whole unit, which may carry a gun and other abilities (section 18: say nothing about the rest of the unit).",
+            "evidence": "Rolled in the workspace with the ability locked (scripts in .progress/verify/t/). An aircraft card with rally-allies printed this line right beside a strength about speeding up the whole team.",
+            "correction": "\"Until it unfolds its side has no base from it, and as a base it is a big target that stays put.\""
+          },
+          {
+            "pattern": "unpack-into-base",
+            "path": "shooter_analogues/1/note and shooter_fit/reason",
+            "real": true,
+            "reason": "Both say that a player steers or drives the Battlezone Recycler. No cited page says so; one points the other way, to pilots who escort it. Only the Arma example has a crewed headquarters vehicle.",
+            "evidence": "https://battlezone.fandom.com/wiki/Recycler_(NSDF), Description: it moves freely and deploys over a geyser, with no word on who controls it. https://battlezone.fandom.com/wiki/Recycler_(ISDF), Official description: guarding it on the move is a job for pilots. https://battlezone.fandom.com/wiki/Battlezone_(1998) does not settle it.",
+            "correction": "note: \"A heavy mobile factory that is sent to an energy geyser, where it deploys into the heart of the base, while pilots escort it on the way; it mends itself while deployed and left alone, and losing it usually loses the mission.\" shooter_fit.reason: \"Arma's Warfare mode has a headquarters vehicle that sets up a forward base, Battlezone has pilots escort one, and that escort is good team play. But it needs team buildings and a base plan, and one player's unit ends when it unfolds.\""
+          },
+          {
+            "pattern": "unpack-into-base",
+            "path": "shooter_fit/score",
+            "real": true,
+            "reason": "3 does not fit the side-by-side scores. build-structure got 1 because it needs a team purse, build zones and a base plan, and this pattern needs the same (its own reason and build_difficulty say so). It earns a step more for the escort, but not the level of host-spawn-point (3), which works without team buildings. A judgement for the raters of the merge pass, not a fact from a page.",
+            "evidence": "research/consolidation/ratings.json, build-structure (three raters, all 1), and scores.md: host-spawn-point 3, produce-unit-in-field 2.",
+            "correction": "\"score\": 2"
+          },
+          {
+            "pattern": "unpack-into-base",
+            "path": "other_examples/5/note (StarCraft II Command Center)",
+            "real": true,
+            "reason": "Minor. It says the building leaves its add-on behind, but the StarCraft II Command Center has no add-on; that belongs to the first game.",
+            "evidence": "https://starcraft.fandom.com/wiki/Command_Center: the background says the newer model gave up its link for add-ons, and only the first game's section lists add-ons. The lift-off box repeats the general rule for all such buildings.",
+            "correction": "End the note after \"It trains and researches nothing in the air.\""
+          },
+          {
+            "pattern": "unpack-into-base",
+            "path": "counterplay/1",
+            "real": true,
+            "reason": "Minor. \"counts double\" reads on a card as a rule about double damage. No variant and no cited page has that.",
+            "evidence": "Printed on every unpack card rolled. Pages checked: the MCV pages of Red Alert 2 and Tiberian Sun, and the Company of Heroes truck, which is only said to be easier to hurt while moving.",
+            "correction": "\"Strike while it unfolds: it can't get away then, so that is the moment to pour on fire.\""
+          },
+          {
+            "pattern": "unpack-into-base",
+            "path": "generator (tier, kinds, slot, rarity, requires, points)",
+            "real": false,
+            "reason": "T2, deploy, signature only, uncommon and medium size or larger all fit the rules and the neighbours. Jets are kept out by rule A12 without an exclude. Points row by the formula: 2/3/2.",
+            "evidence": "Rolled in the workspace with the ability locked (scripts in .progress/verify/t/). 0 of 120 aircraft cards were jets. docs/generator-rules.md A12 and section 10."
+          },
+          {
+            "pattern": "unpack-into-base",
+            "path": "player_translation (can one player play it, is there an answer)",
+            "real": false,
+            "reason": "Yes. Driving, choosing the spot and unfolding suit one player; each variant says or implies what comes next, and the open questions ask Mustafa about the rest. The answers (catch it on the way, hit it while it unfolds, shell, sabotage or capture) work in every variant.",
+            "evidence": "Read all five variants against the shared lines and the overrides."
+          },
+          {
+            "pattern": "unpack-into-base",
+            "path": "generator (who holds the key in a three-seat crew)",
+            "real": false,
+            "reason": "A commander can hold the unfold key and so end the driver's drive. Rule A5 keeps only keys that move the unit with the driver, and approved patterns such as host-spawn-point deployed-station work the same way. Worth a question to Mustafa, not a fault of this file.",
+            "evidence": "Rolled in the workspace with the ability locked (scripts in .progress/verify/t/). 9 of 300 T2 vehicle cards."
+          },
+          {
+            "pattern": "unpack-into-base",
+            "path": "related, summary (is it a duplicate of another pattern)",
+            "real": false,
+            "reason": "Apart from the variant above, no. deploy-siege-mode keeps the unit and its weapon, transform has two moving forms, sacrifice-for-allies gives a timed boost, and host-spawn-point only lets teammates respawn.",
+            "evidence": "data/patterns/ files of the four, summaries and variants."
+          },
+          {
+            "pattern": "unpack-into-base",
+            "path": "other_examples and shooter_analogues (the other notes)",
+            "real": false,
+            "reason": "The notes on Red Alert 2 and 3, Tiberian Sun, Tiberium Wars, Company of Heroes, Arma 2 and Allegiance hold.",
+            "evidence": "Read all cited pages. Among them https://cnc.fandom.com/wiki/Construction_yard_(Tiberian_Sun), changelog, patch 1.13 (packing the yard up); https://cnc.fandom.com/wiki/Soviet_construction_yard_(Red_Alert_3), Game Structure (packs up to escape capture); https://companyofheroes.fandom.com/wiki/Headquarters_Command_Truck, Overview (no income from sectors on the move, one truck at a time); https://armedassault.fandom.com/wiki/BTR-90, Variants."
+          },
+          {
+            "pattern": "unpack-into-base",
+            "path": "unit link cnc-td.shared.mobile-construction-vehicle abilities/0",
+            "real": false,
+            "reason": "Right: that ability is the one-way unpacking into the Construction Yard. The link is on the unit already.",
+            "evidence": "data/units/cnc-td.json, abilities/0 and modes/0 of the unit; https://cnc.fandom.com/wiki/Mobile_construction_vehicle_(Tiberian_Sun) for the later form of the same unit."
+          },
+          {
+            "pattern": "unpack-into-base",
+            "path": "data/workshop/words.json entry (gives crew, wants guard)",
+            "real": false,
+            "reason": "Same tags as host-spawn-point and nearly those of build-structure, and the sentences read right. No helps_team entry is needed, because crew already stops the line about doing nothing for the team.",
+            "evidence": "src/core/workshop.ts (ownPieces, holesOf); built three units with it and read the sentences."
+          },
+          {
+            "pattern": "unpack-into-base",
+            "path": "open point: engineer role (rule G13)",
+            "real": false,
+            "reason": "The observation is right: the role's tool list lacks this pattern, so an engineer card with it must also carry another tool. Adding it is a change of rule G13, so it is Mustafa's choice. I recommend yes; the fold makes it more natural, as build-structure is on the list.",
+            "evidence": "Rolled in the workspace with the ability locked (scripts in .progress/verify/t/). With role engineer locked, the card needed host-spawn-point as an extra."
+          },
+          {
+            "pattern": "recover-wreck",
+            "path": "generator/excludes",
+            "real": true,
+            "reason": "Aircraft may roll it and nothing keeps jets out, but every variant open to aircraft works in one place at the wreck, and a jet cannot stop. Rule A12 asks a variant that only works standing still to exclude jets; its automatic part covers only the deploy kind, and this pattern uses channel and active.",
+            "evidence": "Rolled in the workspace with the ability locked (scripts in .progress/verify/t/). 136 of 300 aircraft T2 cards were jets, and they printed that the unit has to stay at the wreck; the crane variant did so too. 0 of 300 after the correction. Precedents: channel-ramping-damage, steer-orbital-beam, merge-into-unit.",
+            "correction": "Add to generator: \"excludes\": [\"mobility:jet\"]"
+          },
+          {
+            "pattern": "recover-wreck",
+            "path": "generator/adds_strengths/0/why",
+            "real": true,
+            "reason": "It promises a wrecked vehicle or an abandoned gun, but claim-any-wreck, friendly-salvage and crane-rebuild work on wrecks only. A line must be true for every variant that can print it.",
+            "evidence": "Rolled in the workspace with the ability locked (scripts in .progress/verify/t/). A friendly-salvage card printed it.",
+            "correction": "\"Turns a wrecked machine back into firepower for its side.\" man-the-gun then needs its own strength (next entry)."
+          },
+          {
+            "pattern": "recover-wreck",
+            "path": "variants/2 (man-the-gun) and the shared first lines",
+            "real": true,
+            "reason": "This variant has no wreck, yet its card prints the wreck lines: as_user/0, as_target/0, teammates/1, counterplay/0 and 1, feedback/0 and the weakness about staying at the wreck. Only its counters were given their own words.",
+            "evidence": "Rolled in the workspace with the ability locked (scripts in .progress/verify/t/). An infantry T1 man-the-gun card printed all of them.",
+            "correction": "man-the-gun overrides, add: adds_strengths [{\"ref\":\"pattern:recover-wreck\",\"why\":\"An abandoned gun fires again, now for its own side.\"}] and adds_weaknesses [{\"ref\":\"pattern:recover-wreck\",\"why\":\"At the gun it is tied to one spot, and everyone can see where.\"}]. Shared lines: counterplay/0 \"Destroy what it came for: a few more heavy hits and there is nothing left to bring back.\"; counterplay/1 \"Shoot it while it works: it has to stay in one spot until the job is done.\"; as_user/0 \"You bring lost firepower back: reach what was left behind, hold the key and keep at it until it can fight again.\"; as_target/0 \"A claim ring shows over what is being brought back: shoot the worker or the prize before it fills.\"; teammates/1 \"Call out what is worth saving as it falls, and clear the ground around it.\"; feedback/0 \"A filling ring in the claiming side's colour over what it works on, with a welding hiss both teams can hear.\""
+          },
+          {
+            "pattern": "recover-wreck",
+            "path": "variants/3/summary (crane-rebuild)",
+            "real": true,
+            "reason": "It returns the wreck at nearly full strength and names the Bergetiger as its source. There the vehicle comes back with half its health or less, often with a broken part. It also goes against this file's own balance notes, which want the result damaged.",
+            "evidence": "https://companyofheroes.fandom.com/wiki/Bergetiger_Repair_and_Recovery_Vehicle, section Recover Wreck. In the file: changes_from_rts/3 and risks/balance/notes/0.",
+            "correction": "\"On a key, it winches a friendly wreck up and rebuilds it on the spot; the work is slow, and the machine comes back with about half its health.\""
+          },
+          {
+            "pattern": "recover-wreck",
+            "path": "data/workshop/words.json entry (gives crew)",
+            "real": true,
+            "reason": "Minor. With crew, the fight text tells the player to use the ability so that others can go in with them, which this ability does not do. The tag mend fits: it gives back what was lost.",
+            "evidence": "src/core/workshop.ts (the turn step reads the signature's first tag); built six units before and after.",
+            "correction": "\"recover-wreck\": {\"gives\": [\"mend\"], \"wants\": [\"scrap\", \"guard\"]}. No helps_team entry is needed."
+          },
+          {
+            "pattern": "recover-wreck",
+            "path": "generator (tier, kinds, rarity, points), variants/4",
+            "real": false,
+            "reason": "T1, channel or active, any slot and uncommon fit the source units. Points row: 2/3/2. Optional: patch-and-drive gives a soldier a machine that was never paid for from T1, while hijack-vehicle starts at T2 for a like prize; min_tier t2 on that variant would match.",
+            "evidence": "data/patterns/hijack-vehicle.json generator; raise-a-helper already has min_tier t2."
+          },
+          {
+            "pattern": "recover-wreck",
+            "path": "player_translation (can one player play it, is there an answer)",
+            "real": false,
+            "reason": "Yes. One player can do every variant, and the enemy can break the wreck, crush it, shoot the worker or claim it first. Who drives the result is an open question in the file.",
+            "evidence": "Read all six variants. Crushing is backed by the Bergetiger page and by https://cnc.fandom.com/wiki/Husk, Trivia."
+          },
+          {
+            "pattern": "recover-wreck",
+            "path": "related, summary (is it a duplicate of another pattern)",
+            "real": false,
+            "reason": "No. hijack-vehicle takes a live, crewed machine, gather-resources salvage-wrecks turns wrecks into money, repair-allies revive brings back people, and convert-on-kill raises soldiers. Optional: add related fortify-on-death (often-confused-with), which already points here.",
+            "evidence": "data/patterns/ files of the four and fortify-on-death's related list."
+          },
+          {
+            "pattern": "recover-wreck",
+            "path": "other_examples and shooter_analogues",
+            "real": false,
+            "reason": "All seven notes hold.",
+            "evidence": "Read all cited pages: the Husk and Tiberium Wars Engineer pages; Weapon_Team (section on abandoning and recapturing); Bergetiger; Vehicle_Crew (an empty US vehicle can be taken by anyone); Necro; Foxhole Vehicles and Land_Vehicles (capture, disabling, field repair); FK_96 (repair tool restores the gun)."
+          },
+          {
+            "pattern": "recover-wreck",
+            "path": "unit link cnc4.shared.engineer abilities/0",
+            "real": false,
+            "reason": "Right: Capture Husk claims the wreck of a heavy unit for the Engineer's side. The link is on the unit already.",
+            "evidence": "https://cnc.fandom.com/wiki/Husk (Tiberian Twilight list, backup systems) and https://cnc.fandom.com/wiki/Engineer_(Tiberian_Twilight), infobox and Background."
+          },
+          {
+            "pattern": "retreat-to-base",
+            "path": "variants/1 (fly-home) against counterplay/0, player_translation/as_user/0, generator/adds_weaknesses/0",
+            "real": true,
+            "reason": "The pattern summary says aircraft forms only move faster, and fly-home's own text names no weapon lock. Its card still prints that it cannot shoot or be steered. The lines contradict each other, so the variant must say which holds. For the player version I recommend the lock, since giving up control is the price of the escape; the source page is silent on firing.",
+            "evidence": "Rolled in the workspace with the ability locked (scripts in .progress/verify/t/). A fly-home card printed the no-shooting lines in as_user, counterplay and weaknesses. https://cnc.fandom.com/wiki/Return_to_Base gives only a slight gain in speed; the GameReplays Support tab gives the thrusters only speed and a quicker reload at the base.",
+            "correction": "fly-home summary: \"On a key, it flies straight back to base to rearm, a little quicker than usual, with no shooting or steering on the way and no extra protection.\" Pattern summary, the aircraft sentence: \"Aircraft forms fly home to rearm with a little more speed and no protection.\" Its strength speaks of a strike, which a card without a weapon cannot make: \"A long way back becomes a quick flight, so it is soon rearmed, repaired and out again.\""
+          },
+          {
+            "pattern": "retreat-to-base",
+            "path": "variants/1/overrides/classes (fly-home)",
+            "real": true,
+            "reason": "The variant takes drones, but drones also move on wheels, tracks, legs or an air cushion, and those do not fly. fall-back and break-free, which would suit them, leave drones out.",
+            "evidence": "Rolled in the workspace with the ability locked (scripts in .progress/verify/t/). 151 of 200 drone T2 cards with fly-home moved on the ground; 0 of 200 after the correction.",
+            "correction": "fly-home overrides: add \"requires\": [[\"mobility:rotor\", \"mobility:jet\", \"mobility:airship\"]]. fall-back and break-free: add \"drone\" to classes."
+          },
+          {
+            "pattern": "retreat-to-base",
+            "path": "generator (who holds the key)",
+            "real": true,
+            "reason": "The key moves the unit, and rule A5 keeps such keys with the driver. The code sees that only through an implied movement trait, and this pattern has none. It cannot take boost, because that term's description shuts out a retreat order. So a commander can send the vehicle home and lock the driver's steering and guns.",
+            "evidence": "data/vocab/mobility-traits.json, term boost; src/core/keys.ts, seatPlan. Rolled in the workspace with the ability locked (scripts in .progress/verify/t/). 37 of 300 T2 vehicle cards gave it to the commander, for example seed 'commander retreat-21'; 0 of 300 after the correction.",
+            "correction": "Add to generator: \"excludes\": [\"crew:driver-gunner-commander\"]. The better cure later is a rule that names patterns whose key stays with the driver; that is Mustafa's choice."
+          },
+          {
+            "pattern": "retreat-to-base",
+            "path": "variants/4/overrides (slip-away)",
+            "real": true,
+            "reason": "It makes huge units and airships fade from sight, which the cloak pattern bans for both.",
+            "evidence": "data/patterns/cloak.json generator.excludes. Rolled in the workspace with the ability locked (scripts in .progress/verify/t/). 20 of 20 huge T3 vehicles could take it, and airships too.",
+            "correction": "overrides: add \"excludes\": [\"size:huge\", \"mobility:airship\", \"crew:driver-gunner-commander\"] (the variant's list replaces the base list, so the crew entry is repeated)."
+          },
+          {
+            "pattern": "retreat-to-base",
+            "path": "generator/class_rarity",
+            "real": true,
+            "reason": "Minor. Vehicles, walkers and drones are rare, but hover is left out and so rolls as uncommon, like infantry. No cited page has a hovercraft that retreats, and the Dawn of War II page says vehicles cannot.",
+            "evidence": "https://dow.fandom.com/wiki/Dawn_of_War_II_combat, section on falling back; https://companyofheroes.fandom.com/wiki/Infantry, section Retreating.",
+            "correction": "Add \"hover\": \"rare\"."
+          },
+          {
+            "pattern": "retreat-to-base",
+            "path": "generator/countered_by/0 and variants/3/overrides/countered_by/1",
+            "real": true,
+            "reason": "Minor. No card can satisfy weapon-trait:stun (rules HC1 and N3), so the entry is always dropped and the best answer to a retreat never shows.",
+            "evidence": "docs/generator-rules.md N3. Rolled in the workspace with the ability locked (scripts in .progress/verify/t/). No retreat card listed it; after the correction the freeze line appears.",
+            "correction": "Base: {\"ref\":\"pattern:freeze-and-shatter\",\"why\":\"A freeze halts it mid-run, where it can't answer.\"}. break-free: the same ref, \"A freeze can still halt it mid-run, where it can't answer.\""
+          },
+          {
+            "pattern": "retreat-to-base",
+            "path": "data/workshop/words.json entry (gives mend)",
+            "real": true,
+            "reason": "Minor, with no effect today: the workshop reads only the signature's tags, and this pattern is always an extra. If it were read, mend would keep the line that the unit cannot get out and would say that it keeps the group standing, both wrong here.",
+            "evidence": "src/core/workshop.ts (ownPieces, holesOf) and the sentences in words.json. teleport and rewind-self have fast, whose way-out sentence fits.",
+            "correction": "\"retreat-to-base\": {\"gives\": [\"fast\"], \"wants\": []}"
+          },
+          {
+            "pattern": "retreat-to-base",
+            "path": "variants/2 and variants/3 (seen_in, claims)",
+            "real": false,
+            "reason": "Both hold. A British Captain and a Space Marine Land Raider serve as retreat points, and falling back breaks suppression, resists most knockback and takes more melee damage. Optional: cite the two pages for rally-point.",
+            "evidence": "https://companyofheroes.fandom.com/wiki/Captain (second rally point for retreating infantry); https://dow.fandom.com/wiki/Retribution/Land_Raider_Redeemer (retreat beacon); https://dow.fandom.com/wiki/Dawn_of_War_II_combat, sections on falling back, suppression and knockback."
+          },
+          {
+            "pattern": "retreat-to-base",
+            "path": "registry entry (summary)",
+            "real": false,
+            "reason": "The new summary is right to say usually, and it covers the Firehawk. The Firehawk's fit note at abilities/0/patterns can go.",
+            "evidence": "data/pattern-registry.json; the unit's fit_notes; https://companyofheroes.fandom.com/wiki/Infantry, section Retreating, for the full form (faster, harder to hit, less damage, no fire)."
+          },
+          {
+            "pattern": "retreat-to-base",
+            "path": "related (is it a duplicate of another pattern)",
+            "real": false,
+            "reason": "No. dash keeps steering and has no goal, and teleport home-jump is instant. A card can hold home-jump and this one, two keys for going home; whether that pair joins the same_mechanic list is Mustafa's choice.",
+            "evidence": "data/patterns/dash.json and teleport.json; the boost term says a retreat order is not a dash. Rolled in the workspace with the ability locked (scripts in .progress/verify/t/). 8 of 8 cards could hold both."
+          },
+          {
+            "pattern": "retreat-to-base",
+            "path": "generic, slot, tier, risks, points",
+            "real": false,
+            "reason": "Generic like dash, extra only, T1 and active fit a plain escape. Points row: 1/2/1.",
+            "evidence": "data/patterns/dash.json has generic true; docs/generator-rules.md section 10."
+          },
+          {
+            "pattern": "retreat-to-base",
+            "path": "player_translation (can one player play it, is there an answer)",
+            "real": false,
+            "reason": "Yes, for a short run: the enemy can slow it, freeze it, cut its path or take the ground it leaves. The file itself warns that losing control for long feels dull.",
+            "evidence": "Read all five variants against the shared lines and overrides."
+          },
+          {
+            "pattern": "retreat-to-base",
+            "path": "other_examples and shooter_analogues",
+            "real": false,
+            "reason": "All five notes hold.",
+            "evidence": "Read all cited pages: Company of Heroes Infantry, Dawn_of_War_II_combat, Return_to_Base, https://wiki.teamfortress.com/wiki/Dead_Ringer (speed and resistance for the first seconds, loud reappearance) and https://apexlegends.fandom.com/wiki/Wraith (delay, four seconds untouchable, trail)."
+          },
+          {
+            "pattern": "retreat-to-base",
+            "path": "unit link cnc4.gdi.firehawk abilities/0",
+            "real": false,
+            "reason": "Right: Supersonic Thrusters send the jet back to its Crawler faster, to rearm or be repaired.",
+            "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012839 (Firehawk entry) and the GDI Support class guide on the same site."
+          },
+          {
+            "pattern": "all three",
+            "path": "every text field (copied wording)",
+            "real": false,
+            "reason": "No run of six or more shared words, in the three files or in the writer's answer, apart from web addresses.",
+            "evidence": "Own six-word comparison (.progress/verify/t/copy.mjs) against the 27 cited pages and all 362 pages in the cache."
+          }
+        ],
+        "tool_problems": [
+          "page-text.mjs piped into head: crashed once with a write error (EPIPE) when head closed the pipe on the BTR-90 page; the page itself was read in full afterwards by searching it.",
+          "scripts/copy-check.mjs --offline --only wiki/Husk: also matched an uncached page of another game (Huskar) and called the run incomplete, so I compared the texts with a small script of my own.",
+          "Wider tests in the workspace (core-abilities, core-roles, card-texts, workshop): 6 of 75 fail, all explained by the writer's open points (old data version in data/manifest.json, and the larger pool)."
+        ]
+      },
+      "fix": {
+        "applied": [
+          "unpack-into-base, overlap with build-structure's deploy variant (no fold, as decided): generator.conflicts_with now holds build-structure, produce-unit-in-field and gather-resources. It ALSO still holds deploy-siege-mode and transform, which were already there: reading 'set to' as a plain replacement would have let two deploy or change keys onto one card, and nothing asked for that. Drop those two if a replacement was meant.",
+          "unpack-into-base: the summary had no explicit sentence on the difference, so I added one (the deploy version of Build a structure turns the unit into one thing the team builds, this one into the headquarters; the difference in play is small). Added an open_questions entry asking whether the two become one, recommending the fold. The pattern-level summary is not printed on cards.",
+          "unpack-into-base, the other two deploy keys: covered by conflicts_with. Note that this is wider than the two variants the reviewer named: all 6 produce-unit-in-field variants and all 8 gather-resources variants are now kept off an unpack card. Rolled 0 of 1,500 unpack cards with unfold-into-factory or deploy-processor.",
+          "unpack-into-base, fliers: pack-and-move limited to vehicle, walker and hover, its summary says 'move'; counterplay/0 and teammates/0 reworded. The same claim elsewhere: as_target/1 (no more road), controls/0 and controls/2, player_translation.summary (takes, trip).",
+          "unpack-into-base: fly-to-resettle is aircraft only (data/vocab/mobility.json, term hover: ground skimmers only). Weakness line reworded so it speaks of the base, not the whole unit. counterplay/1 no longer says 'counts double'.",
+          "unpack-into-base: Recycler note and shooter_fit.reason no longer say a player steers it (re-checked https://battlezone.fandom.com/wiki/Recycler_(NSDF), description, and https://battlezone.fandom.com/wiki/Recycler_(ISDF), official description: it moves and deploys, and pilots are the ones told to escort it). shooter_fit.score 3 to 2 (a judgement for the raters, not a page fact).",
+          "unpack-into-base: StarCraft II Command Center note ends after what it cannot do in the air (https://starcraft.fandom.com/wiki/Command_Center, background: the newer model gave up the add-on link).",
+          "recover-wreck: excludes mobility:jet; base strength speaks of a wrecked machine only; man-the-gun has its own strength and weakness; counterplay/0 and 1, as_user/0, as_target/0, teammates/1 and feedback/0 reworded as given.",
+          "recover-wreck: crane-rebuild brings the machine back with about half its health (re-checked https://companyofheroes.fandom.com/wiki/Bergetiger_Repair_and_Recovery_Vehicle, section Recover Wreck: half or less, often with damaged parts).",
+          "retreat-to-base: fly-home locks shooting and steering and needs a flying mobility (rotor, jet or airship); its strength no longer speaks of a strike; pattern summary's aircraft sentence replaced. The same claim elsewhere: changes_from_rts/3.",
+          "retreat-to-base: fall-back and break-free take drones; crew:driver-gunner-commander excluded; slip-away also excludes size:huge and mobility:airship (and repeats the crew entry); class_rarity hover rare (https://dow.fandom.com/wiki/Dawn_of_War_II_combat, Retreating: vehicles cannot fall back); both stun links now point at pattern:freeze-and-shatter.",
+          "data/workshop/words.json: recover-wreck gives mend (wants unchanged); retreat-to-base gives fast."
+        ],
+        "not_applied": [
+          "The fold itself (delete build-structure's deploy-into-structure, move the Sputnik example, edit the test's list): not done, by decision. data/patterns/build-structure.json, data/generator/rules.json and tests/pattern-lines.test.mjs are untouched.",
+          "The reviewer's two same_mechanic entries for rules.json: not added, by decision; conflicts_with does that job.",
+          "The later cure for who holds the retreat key (a rule naming patterns whose key stays with the driver) is Mustafa's choice and is not built.",
+          "Left as they were, not in the list: 'its driver' in crewed-post's weakness (the seat is called driver for every class); the plain-text advice to stun a retreating unit in counterplay/3 and the design notes (it is not a matchup link)."
+        ],
+        "checks": "format-json: clean on the 4 files. validate.mjs: exit 0, OK. tests/pattern-lines.test.mjs: 4 of 4. copy-check --only for the 27 cited addresses (28 pages matched): exit 0, no shared runs. check:generator: only the expected error (points table 93, data 96). The reviewer's trial rolls on the edited workspace: commander holding retreat 0 of 300, jets with recover-wreck 0 of 300, ground drones with fly-home 0 of 200; hover fly-to-resettle, aircraft pack-and-move and huge slip-away are refused. All tests (tests/*.test.mjs): 976 of 1015 pass, 39 fail, and a copy with the 4 files as they were before my edits fails the same 39 with the same first error messages, so none is from these edits; I did not trace each cause (stale manifest and generated pages are among them, left to the merge pass).",
+        "tool_problems": []
+      }
+    },
+    {
+      "group": "p2",
+      "patterns": [
+        {
+          "id": "web-between-allies",
+          "units": [
+            "cnc4.nod.spider-tank"
+          ]
+        },
+        {
+          "id": "prime-and-detonate",
+          "units": [
+            "cnc4.nod.black-hand"
+          ]
+        },
+        {
+          "id": "spread-infection",
+          "units": [
+            "cnc4.nod.hijacker"
+          ]
+        },
+        {
+          "id": "strip-effects",
+          "units": [
+            "cnc4.gdi.spanner"
+          ]
+        }
+      ],
+      "write": {
+        "files": [
+          "data/patterns/web-between-allies.json",
+          "data/patterns/prime-and-detonate.json",
+          "data/patterns/spread-infection.json",
+          "data/patterns/strip-effects.json",
+          "data/pattern-registry.json",
+          "data/workshop/words.json"
+        ],
+        "registry_entries": [
+          {
+            "id": "spread-infection",
+            "name": "Spread an infection",
+            "category": "weapon-behaviour",
+            "summary": "Infect one enemy: it loses health until it bursts, and as it dies the infection jumps to another enemy close by, unless repair cures it first."
+          }
+        ],
+        "unit_links": [],
+        "workshop_words": [
+          {
+            "id": "web-between-allies",
+            "gives": [
+              "area",
+              "burn"
+            ],
+            "wants": [
+              "friends",
+              "crowd"
+            ]
+          },
+          {
+            "id": "prime-and-detonate",
+            "gives": [
+              "area",
+              "burst"
+            ],
+            "wants": [
+              "crowd"
+            ]
+          },
+          {
+            "id": "spread-infection",
+            "gives": [
+              "burn"
+            ],
+            "wants": [
+              "crowd"
+            ]
+          },
+          {
+            "id": "strip-effects",
+            "gives": [
+              "mend"
+            ],
+            "wants": [
+              "friends"
+            ]
+          }
+        ],
+        "open_points": [
+          "Registry change (only spread-infection, category control to weapon-behaviour, already made in the workspace registry): the control category means stops or hampers enemies and alone meets the disabler role's requirement, but the infection only harms and jumps. The fill checker (research/r2/fill/j09-cnc4) raised the same point.",
+          "unit_links is empty because the four units already link their pattern: cnc4.nod.spider-tank abilities/1, cnc4.nod.black-hand abilities/0, cnc4.nod.hijacker abilities/2, cnc4.gdi.spanner abilities/0. No fit_note asked for any of them.",
+          "docs/generator-rules.md section 10 and SHEET_POINTS in scripts/check-generator-data.mjs need the four ids, or check-generator-data fails (93 rows, 97 patterns): web-between-allies, prime-and-detonate and spread-infection are 1/2/2, strip-effects is 1/2/1. In a throwaway copy the check passed once they were in the script table.",
+          "scripts/build-top30.mjs stops because research/consolidation/top-30-reasons.json has no paragraph for prime-and-detonate (shooter_fit 4). The paragraph must name one of its variants, or tests/top30 fails.",
+          "After regenerating manifest, docs, cards, coverage and top30 in the throwaway copy, these tests still fail because of the new patterns: tests/check-cards N3 (distinct countered_by links 72, sheet says 71; the new one is pattern:strip-effects), tests/core-roles signature candidates (49 against 47), and three tests tied to fixed seeds or samples that the new patterns shift (tests/app-bench 'keeps what is kept', tests/core-abilities A13 switch, tests/remix RM4).",
+          "tests/app-board 'names no real unit' also fails after the change: an existing lock-in-stasis line holds the words 'held unit:' and the test's check for typed links (unit:) matches it. The new seeds merely roll that line; the line or the test wants a small fix.",
+          "Three further test failures happen without my patterns too: app-data library.json (a planned pattern of another unit), measure and vocab-diff (the workspace has no git history).",
+          "words.json helps_team was not touched (not asked). web-between-allies and strip-effects (all variants but boost-breaker) do something for teammates and may belong there.",
+          "web-between-allies has only one strategy-game example beside the source unit (Dota 2, Io's tether); I found no other RTS unit that draws a harmful web between allies. Its shooter examples are Lazer Cops (players joined by a tether), Apex Legends fences and Deep Rock Galactic: Survivor fences; the last two link placed posts, not players.",
+          "Near-duplicates to watch in the merge pass: freeze-and-shatter is a special case of prime-and-detonate (linked as often-confused-with, not generalises). The friend-cleanse variant of strip-effects overlaps the cleanse variant of repair-allies. None of the four looks like a mere variant of an existing pattern.",
+          "Questions for Mustafa are in each file's open_questions: who may join a web and whether a planted post may stand in for a partner; what counts as a spark; how often an infection may jump and what cures it; whether one key wipes both sides."
+        ],
+        "checks": "format-json on the four patterns, the registry and words.json: clean. validate.mjs: exit 0, no errors, no warnings naming the four patterns. copy-check on all 23 pages cited by these patterns: all checked from cache, no shared runs; a separate six-word comparison against every cached page found only the title of the Red Alert 2 expansion in a game field. tests/pattern-lines.test.mjs: 4 of 4 pass. Cards rolled with each variant locked: every variant builds for all 18 class and tier combinations tried. Full node --test is NOT green: 42 failures before regenerating derived files; see open_points for what is left after regenerating. check-generator-data.mjs fails on the pattern count until the points table is updated.",
+        "tool_problems": [
+          "page-text: asked for https://wiki.teamfortress.com/wiki/Gas_Passer, got an anti-bot page; left alone and used teamfortress.fandom.com.",
+          "page-text: asked for https://cncnz.com/games/yuris-revenge/yuris-units/, got a verification page; left alone, used cnc.fandom.com and removed the cached verification page.",
+          "page-text: asked for two Brewmaster pages on classic.battle.net, both failed with a network fetch error; used warcraft.wiki.gg."
+        ]
+      },
+      "verify": {
+        "verdicts": [
+          {
+            "pattern": "web-between-allies",
+            "path": "generator/excludes",
+            "real": true,
+            "reason": "A jet must keep moving and turns in wide loops, so it can never stay within the short reach of a partner or a post: the line snaps on every pass. All five variants depend on staying close. Other patterns that need this already keep jets out (bond-with-partner side-by-side, intercept-for-allies deflect-missiles, merge-into-unit).",
+            "correction": "Add to generator: \"excludes\": [\"mobility:jet\"].",
+            "evidence": ".progress/verify/jets.mjs, 60 aircraft cards per variant at spice 5: 22 to 36 of each 60 were jets. data/vocab/mobility.json (jet) and handling.json (forward-only); docs/generator-rules.md A12. With the correction in a throwaway copy: 0 jets, every variant still rolls."
+          },
+          {
+            "pattern": "web-between-allies",
+            "path": "counterplay/1",
+            "real": true,
+            "reason": "Contradicts player_translation/changes_from_rts/3 in the same file: here the two ends are never far apart so a blast gets both, there a strand has to be long enough to keep its ends outside one explosion. generator/countered_by/0/why has the same fault. The line prints on every card with this signature.",
+            "correction": "counterplay/1: \"Blast the ends: the shorter the line, the easier one blast hurts both.\" generator/countered_by/0/why: \"A short line keeps its two ends close together, so one blast can hurt both.\"",
+            "evidence": "Read side by side in data/patterns/web-between-allies.json; .progress/write/cards.txt shows the line on all five variants."
+          },
+          {
+            "pattern": "web-between-allies",
+            "path": "variants/2/summary",
+            "real": true,
+            "reason": "pack-net is passive and links only teammates who carry the same web. A player buys one unit, so with no second carrier on the team the signature never does anything, at T1 perhaps as the only ability. The file says so itself: changes_from_rts/1 drops the same-type rule for that reason, and risks/balance/notes/2 warns of it. Whether to keep the rule is also open question 1 for Mustafa; until he answers, the playable form is the safer one. (band-together armoured-pack does ask for the same card, so keeping it is possible if he prefers.)",
+            "correction": "variants/2/summary: \"By itself, a burning line runs between you and each teammate near you. Three or more of you close a shape that burns every enemy inside.\" risks/balance/notes/2: \"It does nothing without a far end, so a player whose team stays away plays as if there were no web.\"",
+            "evidence": "data/patterns/web-between-allies.json, the three fields named; kinds override is passive only."
+          },
+          {
+            "pattern": "web-between-allies",
+            "path": "also_in/0",
+            "real": true,
+            "reason": "Support in the word list means helping teammates (heal, repair, buff, resupply, find, gather). The web does none of these; it harms or slows enemies. The one second category that a variant earns is control, through the slowing strands. Filtering only; low weight.",
+            "correction": "\"also_in\": [\"control\"]",
+            "evidence": "data/vocab/pattern-categories.json, terms support and control; variants/3 slows enemies. leave-hazard-zone is filed the same way (area, also control)."
+          },
+          {
+            "pattern": "web-between-allies",
+            "path": "registry summary (data/pattern-registry.json)",
+            "real": true,
+            "reason": "The registry still says teammates of the same kind. Three of the five variants link any teammate and one links a planted post, so the entry no longer describes the file. It needs a registry entry in the answer.",
+            "correction": "summary: \"Link up with teammates close by, or with a post you plant; the lines between you hurt every enemy caught in them.\"",
+            "evidence": "data/pattern-registry.json entry web-between-allies against variants 0, 1, 3 and 4."
+          },
+          {
+            "pattern": "web-between-allies",
+            "path": "data/workshop/words.json helps_team",
+            "real": true,
+            "reason": "The tags area and burn do not count as help, and the pattern is not in helps_team, so a unit whose web hangs on a teammate can be told that it does nothing for its team.",
+            "correction": "Add to helps_team, in alphabetical place: \"web-between-allies\": [\"buddy-wire\", \"pack-net\", \"snaring-strands\", \"noose\"].",
+            "evidence": ".progress/verify/forge.mjs, 40 forged units per variant: the no-friends line stood on 7 or 8 units of each partner variant. With the correction: 0. The planted post (11 of 40) may keep it."
+          },
+          {
+            "pattern": "web-between-allies",
+            "path": "data/workshop/words.json patterns",
+            "real": false,
+            "reason": "gives area and burn, wants friends and crowd: the sentences these tags print fit the web, for snaring-strands too since it stings.",
+            "evidence": "Same forge run: the lines about own ground, a barrier between you and them, and pushing enemies together all read true."
+          },
+          {
+            "pattern": "web-between-allies",
+            "path": "other_examples and shooter_analogues",
+            "real": false,
+            "reason": "All four hold. The two fence examples link posts and not players, and their notes say so.",
+            "evidence": "https://dota2.fandom.com/wiki/Io (Tether box: speed for both, touching enemies slowed in pace and attack, breaks at a distance); https://store.steampowered.com/app/624050 (about text: joined players, looping enemies is the main kill, one death ends it for all); https://apexlegends.fandom.com/wiki/Wattson (Perimeter Security: node range, damage and slow, nodes have health, own squad passes); https://deeprockgalactic.wiki.gg/wiki/Survivor:Voltaic_Shock_Fence (mechanics section; the Conduit overclock beams to a close construct)."
+          },
+          {
+            "pattern": "web-between-allies",
+            "path": "generator (costs, tier, rarity, conflicts)",
+            "real": false,
+            "reason": "min_tier t1 matches the T1 source unit; uncommon is in line with bond-with-partner and band-together; no hard control (a slow is not); no key trait implied; the points by the formula are 1/2/2. No variant doubles bond-with-partner, band-together, tether-to-target or leave-hazard-zone.",
+            "evidence": "docs/generator-rules.md sections 4, 5, 6 and 10; the variants of the neighbouring pattern files."
+          },
+          {
+            "pattern": "prime-and-detonate",
+            "path": "related/2",
+            "real": true,
+            "reason": "stack-to-overload was folded into freeze-and-shatter (status merged), so this points at a pattern that is no longer rolled, next to a link to the pattern that took it over. No other pattern links a merged id. The summary names it too, and its words on freeze-and-shatter are out of date: that pattern now covers a frozen body, an overload and a filling meter.",
+            "correction": "Remove the related entry stack-to-overload. In summary replace the clause from \"freeze-and-shatter is this shape\" to \"builds up to a threshold\" with: \"freeze-and-shatter cripples one victim (frozen or overloaded) so that the next heavy hit on it does more\".",
+            "evidence": "data/patterns/stack-to-overload.json: status merged, merged_into freeze-and-shatter; a search of every related list finds only this link and the one in spread-infection."
+          },
+          {
+            "pattern": "prime-and-detonate",
+            "path": "summary",
+            "real": true,
+            "reason": "It sends a remote charge to lay-mines or self-destruct. self-destruct has no such variant: all of its variants blow up the carrier. The charge set off by a second press is throw-explosive remote-charge, and lay-mines has command-trigger.",
+            "correction": "End the summary with: \"and a remote charge that does all its harm alone belongs to throw-explosive or lay-mines.\" Add related { \"id\": \"throw-explosive\", \"kind\": \"often-confused-with\" }.",
+            "evidence": "Variant lists of data/patterns/self-destruct.json, throw-explosive.json and lay-mines.json."
+          },
+          {
+            "pattern": "prime-and-detonate",
+            "path": "variants/3/summary",
+            "real": true,
+            "reason": "In second-shell only the owner can give the spark, by a second press. Yet its card prints that any teammate can help it along (adds_strengths/0), that a teammate's shot can be the spark (teammates/0, the team-play hook) and, in the list, to call a teammate to fire into it (as_user/2, controls/1). player_translation has no override per variant, so the summary has to change.",
+            "correction": "\"On a key, fire a shell that only hums where it lands. Any hit from your team sets it off, and pressing again to land a second shell on it makes a far bigger blast.\"",
+            "evidence": ".progress/write/cards.txt, block second-shell: effect, strengths and team lines contradict each other. Source mechanic checked on https://cnc.fandom.com/wiki/Shockwave_(Tiberian_Twilight), Background: a second shell in time makes a far stronger resonance."
+          },
+          {
+            "pattern": "prime-and-detonate",
+            "path": "variants/1/overrides",
+            "real": true,
+            "reason": "coat-then-spark inherits lines about a spot on the ground. Its gel clings and makes victims burn, with no blast: the strength speaks of a set-up blast, the weakness says a wary enemy walks out before the spark, and the counter says slow units cannot get out of the set-up. The writer gave it its own countered_by for the same reason, but not these three.",
+            "correction": "Add to overrides: adds_strengths [{ \"ref\": \"pattern:prime-and-detonate\", \"why\": \"Everyone it splashes burns from the next hit they take, and any teammate can land that hit.\" }]; adds_weaknesses [{ \"ref\": \"pattern:prime-and-detonate\", \"why\": \"The gel does nothing on its own and wears off, so a splash that nobody follows up is wasted.\" }]; counters [{ \"ref\": \"speed:<=slow\", \"why\": \"Slow units cannot dodge the splash or get out of sight before the next hit lands.\" }, { \"ref\": \"class:infantry\", \"why\": \"Soldiers standing together are all coated by one splash.\" }].",
+            "evidence": ".progress/write/cards.txt, block coat-then-spark. The mechanic: https://teamfortress.fandom.com/wiki/Gas_Passer (item text: the coating travels on the victim and lights when they take damage)."
+          },
+          {
+            "pattern": "prime-and-detonate",
+            "path": "data/workshop/words.json patterns/prime-and-detonate/gives",
+            "real": true,
+            "reason": "The fight text takes the first tag. With area first, every unit is told to make the ground its own, which is wrong for a gel on enemies and misses the point of the others. With burst first it speaks of the big hit. throw-explosive, self-destruct and steer-delayed-blast are ordered that way. Low weight.",
+            "correction": "\"gives\": [\"burst\", \"area\"]",
+            "evidence": "src/core/workshop.ts, fightOf (gives[0]); forge run: 40 of 40 units of each variant print the ground line, 40 of 40 the big-hit line after the change."
+          },
+          {
+            "pattern": "prime-and-detonate",
+            "path": "overlap with freeze-and-shatter",
+            "real": false,
+            "reason": "Keep both. freeze-and-shatter cripples one body, usually through a meter or a cryo weapon, and the payoff is extra damage from a heavy hit on that body. Here the set-up is close to harmless, sits on a spot or on several enemies, and any spark turns it into a burst or burn. Closest are brittle-chill and coat-then-spark; on one card they work together rather than repeat, so no pair for the same_mechanic list. often-confused-with is the right link: generalises would make the pair a duplicate candidate under rule A11. The only edit needed is the summary clause given under related/2.",
+            "evidence": "data/patterns/freeze-and-shatter.json, summary and all variants, against this file; docs/generator-rules.md A11."
+          },
+          {
+            "pattern": "prime-and-detonate",
+            "path": "other_examples and shooter_analogues",
+            "real": false,
+            "reason": "All seven hold. Two are weaker forms: the Shockwave shell and the dynamite also go off alone, and the notes say it.",
+            "evidence": "https://warcraft.wiki.gg/wiki/Pandaren_Brewmaster_(Warcraft_III) (both spells' entries); https://cnc.fandom.com/wiki/Shockwave_(Tiberian_Twilight); https://teamfortress.fandom.com/wiki/Gas_Passer; https://deeprockgalactic.wiki.gg/wiki/Neurotoxin_Grenade (only direct flame lights it); https://unreal.fandom.com/wiki/Shock_Rifle (intro: the combo); https://masseffect.fandom.com/wiki/Power_Combos (one character or several, visible priming); https://overwatch.fandom.com/wiki/Ashe (Dynamite box)."
+          },
+          {
+            "pattern": "prime-and-detonate",
+            "path": "source_units/0",
+            "real": false,
+            "reason": "Holy Water fits: a cloud with light harm that a flame turns into a firestorm. The second link of that ability, leave-hazard-zone, was checked in the fill round and stays.",
+            "evidence": "data/units/cnc4.json, cnc4.nod.black-hand abilities/0; research/r2/fill/hesitations.md line 374."
+          },
+          {
+            "pattern": "spread-infection",
+            "path": "related/1",
+            "real": true,
+            "reason": "Links stack-to-overload, which is merged into freeze-and-shatter. An infection has no meter or threshold either, so nothing needs to replace it.",
+            "correction": "Remove the related entry stack-to-overload.",
+            "evidence": "data/patterns/stack-to-overload.json: status merged."
+          },
+          {
+            "pattern": "spread-infection",
+            "path": "counterplay/4",
+            "real": true,
+            "reason": "It tells the sick to gather. In ripe-and-burst each burst hurts everyone close, and in poppable-spores one hit seeds all neighbours, so gathering feeds it. It also goes against counterplay/1 and /2 and as_target/0, which say to keep apart.",
+            "correction": "\"If it has already jumped, keep the sick away from the healthy and from each other, and cure whoever is closest to falling first.\"",
+            "evidence": "data/patterns/spread-infection.json, the lines named against variants 1 and 2."
+          },
+          {
+            "pattern": "spread-infection",
+            "path": "generator/countered_by/1/why",
+            "real": true,
+            "reason": "It says a cleanse clears one friend after another. strip-effects works on an area at once, as its own friend-cleanse strength says. \"Friend\" is also unclear here, since the card speaks to the infector. Low weight.",
+            "correction": "\"One cleanse wipes it off every victim in reach before it can jump.\"",
+            "evidence": "data/patterns/strip-effects.json variants 0 to 5."
+          },
+          {
+            "pattern": "spread-infection",
+            "path": "other_examples/0/game",
+            "real": true,
+            "reason": "The schema wants the registry id for a game that is in it. Yuri's Revenge is listed there as an expansion of ra2, ra2 already holds units of Yuri's side, and mind-control and become-invulnerable give Yuri examples as ra2.",
+            "correction": "\"game\": \"ra2\"",
+            "evidence": "data/games.json entry ra2 (expansions: ra2-yuris-revenge); schemas/pattern.schema.json, example.game."
+          },
+          {
+            "pattern": "spread-infection",
+            "path": "variants/0/summary",
+            "real": true,
+            "reason": "\"It jumps\" has nothing to point at: the text before it names an enemy and no sickness. forked-plague (variants/4) has the same gap, where \"it\" reads as the dead enemy. Low weight.",
+            "correction": "variants/0: \"On a key, infect one enemy. They lose health for a while, and if they die while sick, the sickness jumps to the nearest enemy.\" variants/4: \"On a key, infect one enemy. Each time a sick enemy dies, the sickness leaps to two others close by, up to a limit.\"",
+            "evidence": "Read in the file; the card effect prints the summary as it stands."
+          },
+          {
+            "pattern": "spread-infection",
+            "path": "data/workshop/words.json fight/turn/burn",
+            "real": true,
+            "reason": "burn is the first tag, so every unit with this signature is told to let the ground do the rest, and an infection leaves nothing on the ground. Only infest-vehicle and spread-infection print this sentence as a signature, and it is wrong for both, so the sentence should change and not the tag.",
+            "correction": "words.json fight.turn.burn: \"Then use {a} and let it eat away at them.\" Leave gives [\"burn\"], wants [\"crowd\"].",
+            "evidence": "Forge run: 40 of 40 units of all five variants print it. A list of patterns with burn as first tag gives only these two."
+          },
+          {
+            "pattern": "spread-infection",
+            "path": "category",
+            "real": false,
+            "reason": "weapon-behaviour is right, and the change from control should be kept. Control means stopping or hampering enemies, which an infection does not do, and by itself it would satisfy the disabler role. Infiltration means getting inside units or lines, and area means shaping the ground. Weapon behaviour covers chaining, and throw-explosive, ground-slam and steer-delayed-blast are filed there though they sit on a key. No further edit: the workspace registry has it, and it must be carried to the repository with the answer's registry entry.",
+            "evidence": "data/vocab/pattern-categories.json; data/vocab/roles.json, disabler requires category:control; validate.mjs exits 0 with the new category; the Hijacker holds no disabler role."
+          },
+          {
+            "pattern": "spread-infection",
+            "path": "source_units/0",
+            "real": false,
+            "reason": "Data Worm fits: harm over time, the victim blows up, the virus moves to whoever is closest, and repair ends it.",
+            "evidence": "https://cnc.fandom.com/wiki/Data_worm (text); https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=unit-guide-hijacker&st=1 (Data Worm section)."
+          },
+          {
+            "pattern": "spread-infection",
+            "path": "other_examples and shooter_analogues",
+            "real": false,
+            "reason": "All five hold. Epidemic leaps on the hit and not on a death, which the note says; forked-plague takes only the fork from it.",
+            "evidence": "https://cnc.fandom.com/wiki/Virus (cloud from victims, chains between soldiers, harms friends and light vehicles); https://wiki.leagueoflegends.com/en-us/Malzahar (Malefic Visions box); https://wiki.warframe.com/w/Spores (spread rules, no spread when caught spores kill); https://www.destinypedia.com/Osteo_Striga (Toxic Overload); https://riskofrain2.wiki.gg/wiki/Acrid (Epidemic)."
+          },
+          {
+            "pattern": "spread-infection",
+            "path": "generator (tier, kinds, answers)",
+            "real": false,
+            "reason": "T2, active and uncommon fit the T2 source and rules A3 and S1. There are answers for every player: repair, cleanse, leaving the group. No latch or stun, so section 6 asks nothing. Points by the formula 1/2/2. Not a variant of infest-vehicle: nobody rides on the victim.",
+            "evidence": "docs/generator-rules.md sections 4, 6 and 10; data/patterns/infest-vehicle.json."
+          },
+          {
+            "pattern": "strip-effects",
+            "path": "variants/4/overrides/adds_weaknesses",
+            "real": true,
+            "reason": "banishing-wipe inherits a weakness that says it does no harm on its own, while its summary, its strength and its first counter say that it badly hurts summoned helpers. The card prints the strength and this weakness as a pair.",
+            "correction": "Add to overrides: adds_weaknesses [{ \"ref\": \"pattern:strip-effects\", \"why\": \"It does no harm to players, and it is wasted when there is nothing to wipe and no helper to break.\" }].",
+            "evidence": ".progress/write/cards.txt, block banishing-wipe."
+          },
+          {
+            "pattern": "strip-effects",
+            "path": "summary",
+            "real": true,
+            "reason": "It says the wipe blocks nothing afterwards. lingering-ward does: for its seconds new harm on friends is shed as it lands and enemies cannot keep a boost.",
+            "correction": "\"It deals little or no damage and, unless it leaves a ward behind, blocks nothing afterwards, so an enemy can boost again and a new slow can still land.\"",
+            "evidence": "data/patterns/strip-effects.json, summary against variants/5."
+          },
+          {
+            "pattern": "strip-effects",
+            "path": "player_translation/changes_from_rts/3",
+            "real": true,
+            "reason": "It asks that a wiped player cannot take the same effect again at once. The summary says a new slow can still land, and counterplay/0 is built on landing the real effect right after the wipe. Both cannot hold.",
+            "correction": "\"An effect that lands again at once makes the wipe feel wasted, so the effects it lifts need a recharge of their own.\"",
+            "evidence": "The three fields read side by side."
+          },
+          {
+            "pattern": "strip-effects",
+            "path": "data/workshop/words.json patterns/strip-effects/gives",
+            "real": true,
+            "reason": "mend means giving health back, and no variant does. Units are told that it returns what they lose, or to fall back and let it work; boost-breaker does nothing for friends at all. crew fits: its fight line says to use it so that the others can go in with you, which is true for a wipe of friends and of enemies alike.",
+            "correction": "\"strip-effects\": { \"gives\": [\"crew\"], \"wants\": [\"friends\"] }",
+            "evidence": "Forge run: 40 of 40 units of every variant print the stay-in-the-fight line, and some the two health lines; with crew these are gone and the no-friends line stays off."
+          },
+          {
+            "pattern": "strip-effects",
+            "path": "unit link cnc4.gdi.spanner abilities/0/patterns",
+            "real": true,
+            "reason": "System Restore links repair-allies as well. That was the batch note's way out while strip-effects had no file. The ability mends nothing: it takes one harmful effect off friends and one helpful effect off enemies, which is clean-sweep whole. The cleanse variant of repair-allies says that it repairs. The Spanner keeps its link to repair-allies through the repair beam (armament/0), so no source_units list changes.",
+            "correction": "data/units/cnc4.json, cnc4.gdi.spanner abilities/0: \"patterns\": [\"strip-effects\"]. Change line 369 of research/registry-notes/games-r2.md to: link strip-effects alone.",
+            "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012839 (the Spanner's abilities); research/registry-notes/games-r2.md line 369. In the throwaway copy validate.mjs and sync-patterns --check stay clean."
+          },
+          {
+            "pattern": "strip-effects",
+            "path": "variants/2 (overlap with the cleanse variant of repair-allies)",
+            "real": false,
+            "reason": "Keep both. cleanse is a repair that also gets rid of latched infesters, toxins and mines. friend-cleanse is one press that clears a group and heals nothing. The summary tells them apart well. conflicts_with would be wrong: it bans the whole pattern, and the Spanner and the Scalpel both have a repair beam and this wipe. Optional, only with Mustafa's approval (rule A11): keep the two cleansing variants off one card, by adding to same_mechanic in data/generator/rules.json: { \"a\": { \"pattern\": \"repair-allies\", \"variants\": [\"cleanse\"] }, \"b\": { \"pattern\": \"strip-effects\", \"variants\": [\"friend-cleanse\"] }, \"verdict\": \"repeat\", \"note\": \"Both take harmful effects off friends; one also mends its patient and the other clears a group at once, but a card with both cleanses twice.\" }",
+            "evidence": "data/patterns/repair-allies.json variants/5; docs/generator-rules.md A7 and A11; GameReplays class tabs for the Spanner and the Scalpel."
+          },
+          {
+            "pattern": "strip-effects",
+            "path": "category",
+            "real": false,
+            "reason": "Support with control as second category is fine. By the list's order control would come first when both fit, but 18 other patterns outside this batch's group also put an earlier category second, and control as the main one would hand out the disabler role for a wipe that stops nobody.",
+            "evidence": "data/vocab/pattern-categories.json and a count over all pattern files."
+          },
+          {
+            "pattern": "strip-effects",
+            "path": "player_translation/as_target/0 on friend-cleanse and boost-breaker",
+            "real": false,
+            "reason": "The line names both a boost and a slow, and each of these two variants lifts only one of them. It says \"can\", which the text rules allow where one line serves several variants.",
+            "evidence": "docs/generator-rules.md section 18, how a printed line is written."
+          },
+          {
+            "pattern": "strip-effects",
+            "path": "other_examples and shooter_analogues",
+            "real": false,
+            "reason": "All seven hold. Purge also hurts summoned units, which the note leaves out; that is no error.",
+            "evidence": "https://cncnz.com/games/tiberian-twilight/nod-support-class/ (Scalpel); https://warcraft.wiki.gg/wiki/Priest_(Warcraft_III) and Shaman_(Warcraft_III) (Dispel Magic, Purge); https://starcraft.fandom.com/wiki/Medic_(StarCraft) (Restoration); https://overwatch.fandom.com/wiki/Kiriko (Protection Suzu); https://overwatch.fandom.com/wiki/Sombra (EMP: barriers gone, abilities locked); https://teamfortress.fandom.com/wiki/Compression_blast."
+          },
+          {
+            "pattern": "strip-effects",
+            "path": "generator (tier, kinds, points)",
+            "real": false,
+            "reason": "T1 and active match the T1 source; uncommon is fine; no hard control. It does not count as a tool for the support role, which needs a repair tool, repair-allies or resupply-allies, and the file claims no such role. Points by the formula 1/2/1, as the writer says.",
+            "evidence": "docs/generator-rules.md sections 4 and 10; data/vocab/roles.json, support requires."
+          },
+          {
+            "pattern": "all four",
+            "path": "copied wording",
+            "real": false,
+            "reason": "No run of six or more words from any page, apart from a game title and a page title. The corrections above pass the same check.",
+            "evidence": "copy-check --offline on the 23 cited pages: 23 checked, none shared; .progress/verify/ngram.mjs against all 345 cached pages."
+          },
+          {
+            "pattern": "all four",
+            "path": "required checks",
+            "real": false,
+            "reason": "Both commands pass. All corrections together were tried in a throwaway copy, since deleted (script .progress/verify/apply.mjs): validate.mjs exit 0, pattern-lines 4 of 4. Still open and already named by the writer: the points table in section 10 and in check-generator-data.mjs needs the four ids.",
+            "evidence": "node --test tests/pattern-lines.test.mjs: 4 pass, 0 fail. node scripts/validate.mjs . : exit 0, no line names the four patterns. node scripts/check-generator-data.mjs: one error, 93 rows against 97 patterns."
+          }
+        ],
+        "tool_problems": [
+          "grep: a search of the research notes with long bounded wildcards was refused as too complex; repeated with a plain search and a small script, nothing missed."
+        ]
+      },
+      "fix": {
+        "applied": [
+          "web-between-allies generator: excludes mobility:jet added (jets.mjs: 0 jets in 60 aircraft cards for each of the five variants).",
+          "web-between-allies counterplay/1 and generator/countered_by/0/why: reworded as proposed, so a short line is what one blast punishes. No other line in the file says the ends are never far apart.",
+          "web-between-allies variants/2/summary (pack-net now links any teammate near you) and risks/balance/notes/2: reworded as proposed.",
+          "web-between-allies also_in: support -> control.",
+          "web-between-allies registry summary, edited in the workspace data/pattern-registry.json: \"Link up with teammates close by, or with a post you plant; the lines between you hurt every enemy caught in them.\" Reason: three variants link any teammate and one a planted post, not only units of one kind.",
+          "words.json helps_team: web-between-allies [buddy-wire, pack-net, snaring-strands, noose] (forge run: the no-friends line is on 0 of 60 units for each of the four).",
+          "prime-and-detonate related: stack-to-overload removed, throw-explosive added (often-confused-with).",
+          "prime-and-detonate summary: freeze-and-shatter clause replaced, stack-to-overload dropped, remote charge now sent to throw-explosive or lay-mines.",
+          "prime-and-detonate second-shell summary: replaced as proposed. https://cnc.fandom.com/wiki/Shockwave_(Tiberian_Twilight), Background section, confirms that a follow-up shell in time makes a much stronger blast. A teammate setting it off is our design choice, not something that page says.",
+          "prime-and-detonate coat-then-spark overrides: its own adds_strengths, adds_weaknesses and counters. https://teamfortress.fandom.com/wiki/Gas_Passer, item description box: the coating catches fire once the coated player is hurt.",
+          "words.json prime-and-detonate gives: [burst, area].",
+          "spread-infection: stack-to-overload link removed; counterplay/4, generator/countered_by/1/why, other_examples/0/game (ra2), variants/0 and variants/4 summaries reworded as proposed.",
+          "words.json fight.turn.burn: \"Then use {a} and let it eat away at them.\" (only infest-vehicle and spread-infection have burn first).",
+          "strip-effects: banishing-wipe got its own adds_weaknesses; summary and player_translation/changes_from_rts/3 reworded as proposed.",
+          "strip-effects generator/countered_by/1/why, one change beyond the list because it repeats the banishing-wipe claim: \"It only lifts effects, so ...\" is now \"It stops no bullets, so a plain push with raw damage goes straight through it.\"",
+          "words.json strip-effects gives: [crew]. The health lines are gone and the no-friends line stays off, but see the first open point: crew brings link sentences of its own that are not true of a wipe."
+        ],
+        "not_applied": [
+          "Unit link cnc4.gdi.spanner abilities/0/patterns and line 369 of research/registry-notes/games-r2.md: changed elsewhere by the caller's decision; data/units/ and research/ were not touched."
+        ],
+        "checks": "format-json run on the four pattern files, words.json and pattern-registry.json. validate.mjs: exit 0, no line names the four patterns or the two other files. copy-check --only for all 23 pages the four patterns cite (all from cache): no shared runs. tests/pattern-lines.test.mjs: 4 of 4 pass. workshop, generator-data, card-texts, core-data and format tests: 76 of 83 pass; a copy with the original files fails the same 7 test names, so they are not from these edits (one is the out-of-date data/manifest.json). One card rolled for each of five changed variants shows the new lines.",
+        "tool_problems": [],
+        "open_points": [
+          "words.json, strip-effects crew tag: forged units with the wipe as signature can now say that it brings teammates close, or that with it your friends stay near (the shared crew-to-friends link sentences). 260 of 600 units carry one; with the old mend tag 348 of 600 carried a mend link sentence, also untrue. Suggested, not made and not tested: give the pattern a tag of its own, with the crew turn sentence and no link sentences, and add it to helps_team.",
+          "words.json tags are per pattern: coat-then-spark now reads \"for the big hit\" although it is a burn.",
+          "strip-effects lingering-ward summary: \"shed new harm as it lands\" can be read as blocking damage; \"each new harmful effect\" would be plainer. As worded it also lifts nothing already on a friend, and boost-breaker cleanses no friend, while lines keyed to pattern:strip-effects (such as the reworded one in spread-infection) speak of a cleanse.",
+          "For the project owner: the optional same_mechanic pair repair-allies cleanse / strip-effects friend-cleanse (verdict repeat) still seems worth asking about. Not added to data/generator/rules.json.",
+          "web-between-allies pack-net now links any teammate; keeping the same-unit rule of the original is still open question 1 in the file.",
+          "Generated files (manifest, docs, cards, coverage, top30) were not rebuilt in the workspace and need it after the merge."
+        ]
+      }
+    },
+    {
+      "group": "p3",
+      "patterns": [
+        {
+          "id": "shed-weapons-for-speed",
+          "units": [
+            "cnc4.nod.avatar"
+          ]
+        },
+        {
+          "id": "crawl-on-after-death",
+          "units": [
+            "cnc4.nod.cyborg-commando"
+          ]
+        },
+        {
+          "id": "grab-and-hold",
+          "units": [
+            "cnc4.nod.scorpion-tank"
+          ]
+        }
+      ],
+      "write": {
+        "files": [
+          "data/patterns/shed-weapons-for-speed.json",
+          "data/patterns/crawl-on-after-death.json",
+          "data/patterns/grab-and-hold.json"
+        ],
+        "registry_entries": [],
+        "unit_links": [
+          {
+            "unit": "cnc4.nod.avatar",
+            "path": "abilities/0",
+            "pattern": "shed-weapons-for-speed"
+          },
+          {
+            "unit": "cnc4.nod.cyborg-commando",
+            "path": "abilities/0",
+            "pattern": "crawl-on-after-death"
+          },
+          {
+            "unit": "cnc4.nod.scorpion-tank",
+            "path": "abilities/1",
+            "pattern": "grab-and-hold"
+          }
+        ],
+        "workshop_words": [
+          {
+            "id": "crawl-on-after-death",
+            "gives": [
+              "tough"
+            ],
+            "wants": [
+              "friends"
+            ]
+          },
+          {
+            "id": "grab-and-hold",
+            "gives": [
+              "hold"
+            ],
+            "wants": [
+              "reach",
+              "friends"
+            ]
+          },
+          {
+            "id": "shed-weapons-for-speed",
+            "gives": [
+              "fast"
+            ],
+            "wants": [
+              "friends"
+            ]
+          }
+        ],
+        "open_points": [
+          "EDIT, rally-allies / ward-aura. File data/patterns/rally-allies.json, field variants/2/summary. Old: \"It protects the allies around it: inside its ring they take less damage.\" New: \"It protects the allies around it: inside its ring they are harder to hurt.\" Reason: the Hijacker's ring makes enemy shots miss (GameReplays guide, per the unit record) instead of cutting damage. The new words also hold for the damage cuts of the Sentry's Guardian Shield and of Consecration.",
+          "EDIT, dampen-missile-fire / slow-all-attacks. File data/patterns/dampen-missile-fire.json, field variants/3/summary. Old: \"A small field around the unit slows the attack rate of every enemy inside it, whatever their weapon. It does not stack.\" New: \"It slows the attack rate of every enemy close by, whatever their weapon. It does not stack.\" Reason: the Spanner has no standing field; it presses a pulse whose effect lasts on those caught, over an area the guide calls large but short in reach (per the unit record). The variant still takes the pattern's kinds passive and deploy, so a card never rolls it as a press. If it should, a further change is needed (overrides.kinds with 'active', and words saying the slow lasts a while); not proposed. Also not proposed: some shared lines of that pattern are about rockets only (player_translation/teammates/2 tells the enemy to bring guns instead), which was already off for this twist before the Spanner.",
+          "Unit links: all three units already link their pattern (the Commando also in modes/0 via), so there is nothing to add. No fit_notes path to remove: the Commando's notes at on_death/outcomes and armour/models ask for word-list terms, which a pattern does not supply.",
+          "shed-weapons-for-speed is close to rage-when-wounded's desperate-speed twist (hurt means faster; same Team Fortress 2 Escape Plan example). Written as its own pattern because guns are lost for the speed; conflicts_with keeps the two off one card. The merge pass may prefer to fold it in as a variant.",
+          "shed-weapons-for-speed: no other strategy unit found that loses guns and gains speed. The two strategy examples are nearest cases only (Newspaper Zombie loses a shield; Goblin Demolisher stops throwing at half health and runs).",
+          "crawl-on-after-death borders on transform/shell-and-pilot (D.Va, also a shooter analogue here) and on the on-death terms bail-out and pilot-eject. I drafted a 'driver climbs out and fights on' twist and dropped it, because a crewed vehicle's default bail-out already does that. iron-harvest.usonia.william-mason (Exit Strategy) is listed as an other_example with unit_id; he has no ability entry that could link the pattern, so whether he should count is the merge pass's call.",
+          "grab-and-hold has min_tier t2 although the source unit is t1, because it is a hard hold; this is put to Mustafa in the pattern's open_questions.",
+          "Not rebuilt in the workspace: data/manifest.json and the generated docs, cards, coverage and top30. data/workshop/words.json was edited there with the three entries above."
+        ],
+        "checks": "format-json on the 3 patterns, the registry and words.json: clean. validate.mjs: exit 0, no errors; one warning from these files (shed-weapons-for-speed relates to retreat-to-base, which is planned and not filled in). copy-check on all 18 cited pages: exit 0, no shared runs (also clean against 9 pages of the three source units). tests/pattern-lines.test.mjs: 4 of 4 pass. Extra: check-cards on 200 rolled cards with the new patterns, and on one walking-blast card, found only the expected G8 data-version mismatch (manifest not rebuilt).",
+        "tool_problems": [
+          "page-text.mjs: asked for the Dot Esports article on Armored Core VI weapon purging (dotesports.com); HTTP 403. WebFetch had returned a summary of it earlier; the site was then left alone, the page is not cited and the claims that rested only on it were removed.",
+          "page-text.mjs: asked for the Kodo Beast page on classic.battle.net (two spellings of the path); network error, fetch failed. Used warcraft.wiki.gg instead."
+        ]
+      },
+      "verify": {
+        "verdicts": [
+          {
+            "pattern": "grab-and-hold",
+            "path": "variants/2 (charge-and-carry)",
+            "real": true,
+            "reason": "A duplicate. The approved pattern dash already has this twist as pin-charge, from the same Overwatch ability: a charge that catches the first enemy, carries them and hits them against a wall. Two more faults follow from it: this copy implies no movement trait, so rule A5 does not keep it with the driver although it moves the unit; and the shared counterplay/1 tells people to back away, while this twist's own weakness says to step aside.",
+            "correction": "Drop the variant charge-and-carry and the line controls/2 ('Charge form ...'). Keep the Charger and Reinhardt as shooter_analogues, because they show that a grab works in a shooter. For the merge pass: pin-charge itself is kept off all cards today because it states no escape; giving it one is work on dash, not on this file.",
+            "evidence": "data/patterns/dash.json, variants pin-charge (seen_in names Reinhardt's Charge) and its shooter_analogues; data/generator/rules.json, hard_control entry for dash with escape null; https://overwatch.fandom.com/wiki/Reinhardt, the Charge box: one enemy is pinned and takes the heavy damage at a wall."
+          },
+          {
+            "pattern": "grab-and-hold",
+            "path": "data/generator/rules.json, hard_control.entries (no entry for this pattern)",
+            "real": true,
+            "reason": "Every twist leaves a player unable to move or act, which docs/generator-rules.md section 6 treats as a stun. The list in rules.json does not name the pattern, so HC3 is not applied: a full hold can come with a short cooldown. Decision 5B asks for a medium or longer one.",
+            "correction": "Add to hard_control.entries: {\"pattern\":\"grab-and-hold\",\"class\":\"stun\",\"variants\":\"all\",\"escape\":0}. Add the row to the table in section 6 and raise the counts there and in scripts/check-generator-data.mjs (line 274). With charge-and-carry dropped and the entry for crawl-to-steal (see there) the count is 64: 52 stun, 12 latch.",
+            "evidence": "Rolled 150 cards with a remix on this pattern: 49 had it on a short cooldown. In a scratch copy with the entry added, a short cooldown is refused and every twist still rolls for each of its classes."
+          },
+          {
+            "pattern": "grab-and-hold",
+            "path": "player_translation/as_target/0 and controls/3",
+            "real": true,
+            "reason": "Decision 5B wants each lockdown card to state the victim's way out. The printed line only says to call for help, so a victim who is alone reads that nothing can be done, while controls/3, changes_from_rts/1 and an open question all have them struggle free. controls/3 also says to tap F; the key every unit has is to hold F (rule K-b), and the other patterns write it that way.",
+            "correction": "as_target/0: 'While it has you, you can't move or act: hold F to struggle free sooner, and call out, so that your team shoots the one holding you.' controls/3: 'A held player can hold F to struggle free a little sooner.'",
+            "evidence": "docs/generator-rules.md, sections 5 (K-b) and 6 (HC4); lock-in-stasis, stack-to-overload and throw-explosive all say hold F. Tried on rolled cards in a scratch copy: the line prints and passes the line tests."
+          },
+          {
+            "pattern": "grab-and-hold",
+            "path": "variants/4 (swallow-whole): summary and overrides/counters/0/why",
+            "real": true,
+            "reason": "The text gives no end but death: the soldier is inside until one of the two dies. That is a sure kill on a player, and it contradicts this file's own changes_from_rts/0 (a hard limit of a few seconds) and risks/balance/0 (cap time and damage), and the 'kept short' of decision 5B.",
+            "correction": "summary: 'Swallows a soldier whole for a few seconds and wears them down inside while it fights on; they get out when the time is up or when it dies.' counters/0/why: 'A swallowed soldier is out of the fight for as long as it keeps them inside.'",
+            "evidence": "The pattern file, read against itself; docs/generator-rules.md section 6 (HC5: the twist's own text says it is short)."
+          },
+          {
+            "pattern": "grab-and-hold",
+            "path": "counterplay/0, counterplay/2, player_translation/teammates/0, player_translation/feedback/0",
+            "real": true,
+            "reason": "Shared lines that are false for swallow-whole, and partly for living-shield, which both fight on while they hold. The lines call the holder busy with its catch and its attention tied up; the twists say the opposite. feedback/0 lists claws, arms or a rope, so it speaks of several twists at once, and nothing clamps on when a soldier is swallowed.",
+            "correction": "counterplay/0: 'Go for the one doing the holding: ending it frees your friend.' counterplay/2: 'Don't go alone: it takes one at a time, and a partner can shoot it while it has you.' teammates/0: 'Cover it while it has someone: every enemy close by will turn on it to get them back.' feedback/0: 'A loud sound and one clear movement mark the moment it takes hold, so both teams see who is caught.'",
+            "evidence": "Rolled cards with swallow-whole print the busy lines and the claws line next to an effect text that says it fights on. Rule: docs/generator-rules.md section 18, a line is true for every twist that can print it."
+          },
+          {
+            "pattern": "grab-and-hold",
+            "path": "variants/3 (living-shield): summary, adds_weaknesses/0/why, excludes",
+            "real": true,
+            "reason": "Three faults for a team shooter. (1) The holder can kill the captive whenever they like, with no time limit, against the file's own cap on time and damage. (2) From the front the enemy team can only shoot its own teammate, and 'gives out after enough hits' means that they kill their friend; in the source the captive is already a downed body. (3) A unit with only blades has nothing to fire past the captive.",
+            "correction": "summary: 'Holds a small enemy in front of itself as cover for a few seconds, fires past it and hits the captive hard as it lets go.' adds_weaknesses/0/why: 'The captive covers only its front, and enough hits on that side break the grip.' Add to overrides: \"excludes\": [\"delivery:lobbed\", \"delivery:drop\", \"weapon:blades\"]. Add an open question: do a team's own shots hurt the captive? (Recommended: no, they only wear the grip down.)",
+            "evidence": "https://gearsofwar.fandom.com/wiki/Meatshield, Gameplay section: only a downed enemy can be taken, that player counts as dead, and the body falls apart after enough damage. Of 28 rolled living-shield cards one had blades and no other weapon."
+          },
+          {
+            "pattern": "grab-and-hold",
+            "path": "variants/1 (drag-off): overrides/countered_by/0 (mobility-trait:teleport)",
+            "real": true,
+            "reason": "The reason lets the captive jump out of the rope, but the twist's own summary says that the captive cannot act. In the source, too, the victim is fully disabled: the rope breaks when someone else teleports the victim, or when the one dragging teleports.",
+            "correction": "Replace that entry with {\"ref\":\"range:>=long\",\"why\":\"A shooter far off can bring it down as it drags, and that lets the captive go.\"}.",
+            "evidence": "https://dota2.fandom.com/wiki/Batrider, the Flaming Lasso box and its notes: the target is disabled for the whole time; the ways to break the rope are a death, a far teleport by Batrider, or the target being moved by a teleport such as an ally's."
+          },
+          {
+            "pattern": "grab-and-hold",
+            "path": "variants/0 (claw-clamp) and variants/1 (drag-off): summary",
+            "real": true,
+            "reason": "Neither says that the hold is short. A hard-control twist has to say so in its own text (HC5), and this file wants a limit of a few seconds.",
+            "correction": "claw-clamp: 'Seizes one enemy at touching range and keeps it helpless for a few seconds while its weapon works on it; a small one can be dragged along.' drag-off: 'Ropes a small enemy at very short range and drags it along for a few seconds, unable to act; it can't shoot until the rope lets go.'",
+            "evidence": "docs/generator-rules.md section 6 (HC5); changes_from_rts/0 in the file."
+          },
+          {
+            "pattern": "grab-and-hold",
+            "path": "variants/0 (claw-clamp): excludes",
+            "real": true,
+            "reason": "A bigger victim is held where it stands, and then the holder has to stay there too (player_translation/summary says so). A jet can only fly forward, so it cannot do that. A twist that works standing still excludes jets.",
+            "correction": "Give claw-clamp overrides: {\"excludes\":[\"delivery:lobbed\",\"delivery:drop\",\"mobility:jet\"]}. drag-off can keep jets: there the victim is towed.",
+            "evidence": "docs/generator-rules.md rule A12; 6 of 14 rolled claw-clamp aircraft were jets."
+          },
+          {
+            "pattern": "grab-and-hold",
+            "path": "open_questions/2",
+            "real": true,
+            "reason": "It asks whether the grab may start at the first tier. That is settled: stuns come only from T2 (decision 5B, HC2), so the question should not go to him again. min_tier t2 is right.",
+            "correction": "Remove open_questions/2.",
+            "evidence": "docs/generator-rules.md section 6, the first paragraph and HC2."
+          },
+          {
+            "pattern": "crawl-on-after-death",
+            "path": "data/generator/rules.json, hard_control.entries (no entry for crawl-to-steal)",
+            "real": true,
+            "reason": "crawl-to-steal takes a player's vehicle away, which is what hijack-vehicle does, and all twists of hijack-vehicle are on the hard-control list. Without an entry the card owes no escape line and prints none. The class stun does not fit: it needs a key, and this ability has none, so the twist could never be rolled.",
+            "correction": "Add to hard_control.entries: {\"pattern\":\"crawl-on-after-death\",\"class\":\"latch\",\"variants\":[\"crawl-to-steal\"],\"escape\":1,\"escape_avoids\":true}. Line as_target/1 (finish it or get clear) is the escape. Same table and counts as for grab-and-hold.",
+            "evidence": "data/generator/rules.json, the entry for hijack-vehicle; a rolled crawl-to-steal card shows no line on how the driver keeps the vehicle. In a scratch copy with the entry the twist still rolls for infantry."
+          },
+          {
+            "pattern": "crawl-on-after-death",
+            "path": "variants/2 (crawl-to-steal) beside hijack-vehicle on one card",
+            "real": true,
+            "reason": "The two can stand on one card, which then steals vehicles twice: on a key while standing and by touch after the first death. That is the kind of repeat the same_mechanic list keeps apart.",
+            "correction": "Propose this pair to Mustafa for same_mechanic in data/generator/rules.json, because he confirms each pair (A11): a = crawl-on-after-death [crawl-to-steal], b = hijack-vehicle [board-and-take, instant-steal, pin-then-take, ace-driver], verdict repeat. (The two crew-killing twists leave an empty hull and are something else.) The related link combos-with stays right for the other twists.",
+            "evidence": "Of 14 rolled crawl-to-steal cards two also had hijack-vehicle (instant-steal, pin-then-take)."
+          },
+          {
+            "pattern": "crawl-on-after-death",
+            "path": "variants/0 (crawl-and-fight): classes",
+            "real": true,
+            "reason": "The twist says that the body drags itself along, but it rolls on aircraft and on flying drones. A shot-down helicopter that crawls and fires a sidearm is not what the text can mean.",
+            "correction": "Give crawl-and-fight overrides: {\"classes\":[\"infantry\",\"vehicle\",\"walker\",\"hover\",\"drone\"],\"excludes\":[\"mobility:rotor\",\"armour-model:downed-revive\"]}. Aircraft keep dying-frenzy and walking-blast. (The second exclusion is the one of the next point; an override replaces the shared list.)",
+            "evidence": "Asked for this twist, the generator gave 14 of 14 aircraft (9 with rotors, 5 jets) and 6 rotor drones of 14 drones. After the edit it rolls only on units on or near the ground."
+          },
+          {
+            "pattern": "crawl-on-after-death",
+            "path": "generator/excludes (missing)",
+            "real": true,
+            "reason": "The armour model downed-revive claims the same moment: at zero health the soldier goes down, crawls and waits for a teammate. A card with both has two answers to the first deadly blow. The summary itself sets the pattern apart from that model.",
+            "correction": "Add to generator: \"excludes\": [\"armour-model:downed-revive\"].",
+            "evidence": "data/vocab/armour-models.json, downed-revive; 3 of 294 rolled cards had both (kill-to-stand, dying-frenzy, walking-blast)."
+          },
+          {
+            "pattern": "crawl-on-after-death",
+            "path": "build_difficulty/notes/0",
+            "real": true,
+            "reason": "It wants splash at the moment of the change judged only once. The matchup against splash and counterplay/4 say that splash carries on into the second body. Read together, nobody knows whether one blast hurts both bodies.",
+            "correction": "'The second body needs its own model, movement and health bar, and the server must settle the change in one step, so that a blast that ends the first body then hurts the second one exactly once.'",
+            "evidence": "The pattern file, read against itself (generator/countered_by/0 and counterplay/4)."
+          },
+          {
+            "pattern": "crawl-on-after-death",
+            "path": "summary (last sentence), other_examples/4 (William Mason), source_terms (Exit Strategy), shooter_analogues/0 (D.Va), shooter_fit/reason",
+            "real": true,
+            "reason": "The summary says that transform changes form by choice. That is false for its twist shell-and-pilot, where a pilot is thrown clear when the shell breaks. D.Va and William Mason are that twist, not this pattern: transform already cites D.Va, and the unit record of William Mason codes Exit Strategy as the on-death term pilot-eject and names shell-and-pilot.",
+            "correction": "End the summary with: 'fortify-on-death parks a vehicle as a shell that can't move, and transform changes form by choice or throws a pilot clear of a broken shell.' Remove William Mason, D.Va and the source term Exit Strategy. shooter_fit/reason: 'Second Wind in Borderlands shows that a second chance with a job of its own is a tense, loved moment that reads well. It sets itself off, so it needs loud cues or attackers feel cheated.'",
+            "evidence": "data/patterns/transform.json, variant shell-and-pilot (seen_in D.Va); data/units, iron-harvest.usonia.william-mason, on_death and the notes on Exit Strategy and Requisition. The two wiki pages do say what the notes claim; only the home is wrong."
+          },
+          {
+            "pattern": "crawl-on-after-death",
+            "path": "other_examples/0 (Tiberian Sun Cyborg Commando) and variants/0/seen_in",
+            "real": true,
+            "reason": "There the legs give out from heavy damage while the soldier is still alive, and it keeps its own weapon. So it shows neither a deadly blow nor a weak sidearm, which are the two points of the twist.",
+            "correction": "Add to the note: 'This happens while it is still alive, so it is a near case.' seen_in: 'After Fight For Your Life in Borderlands 2 and the Tiberian Sun Cyborg Commando, whose legs give out before it dies'.",
+            "evidence": "https://cnc.fandom.com/wiki/Cyborg_Commando_(Tiberian_Sun), the paragraph on damage: the legs may break off under heavy damage, combat ability stays, movement becomes much slower."
+          },
+          {
+            "pattern": "crawl-on-after-death",
+            "path": "player_translation/as_user/2, feedback/1",
+            "real": true,
+            "reason": "Both are wrong for dying-frenzy. It rises with full health, so its new bar is not shorter, and it lives by hitting, so taking cover kills it.",
+            "correction": "as_user/2: 'Don't waste it: the second body is weaker or short-lived, so go straight for what it can do.' feedback/1: 'A new health bar in another colour takes the place of the first one.'",
+            "evidence": "The pattern file, variant dying-frenzy; https://wiki.leagueoflegends.com/en-us/Sion, Glory in Death box: full health that decays, and healing from its own hits."
+          },
+          {
+            "pattern": "shed-weapons-for-speed",
+            "path": "counterplay/1",
+            "real": true,
+            "reason": "It promises that a unit without repairers stays short of guns. Many cards mend themselves, so the line is false there. A printed line may say nothing that hangs on other parts of the unit.",
+            "correction": "'Don't let it be repaired: as long as it stays hurt, it stays short of guns.'",
+            "evidence": "58 of 420 rolled cards with this pattern had the self-repair armour model and still printed the line. The source unit mends itself out of combat, says https://cnc.fandom.com/wiki/Avatar_(Tiberian_Twilight), In-game unit section."
+          },
+          {
+            "pattern": "shed-weapons-for-speed",
+            "path": "generator/excludes",
+            "real": true,
+            "reason": "A unit with only blades or only a repair tool can roll it. Then the card says that its guns break off, and it has none.",
+            "correction": "\"excludes\": [\"speed:very-fast\", \"weapon:blades\", \"weapon:repair-tool\"].",
+            "evidence": "14 of 420 rolled cards; for example a soldier with a melee weapon whose pitch says that its guns break off. With the edit every twist still rolls for every class."
+          },
+          {
+            "pattern": "shed-weapons-for-speed",
+            "path": "source_terms (Escape Plan)",
+            "real": true,
+            "reason": "This is the real part of the overlap with rage-when-wounded. The Escape Plan makes a hurt player faster and takes no gun away, so it is the in-game name of that pattern's twist desperate-speed, which lists it already.",
+            "correction": "source_terms: [\"Drop Cannon\", \"Weight Control\"]. Keep the Escape Plan as a shooter analogue, because its note says what differs.",
+            "evidence": "https://wiki.teamfortress.com/wiki/Escape_Plan, loadout stats and Speed table; data/patterns/rage-when-wounded.json, source_terms and the variant desperate-speed."
+          },
+          {
+            "pattern": "shed-weapons-for-speed",
+            "path": "other_examples/1/note (Goblin Demolisher)",
+            "real": true,
+            "reason": "The note says that the change is never undone. The cited page does not say so.",
+            "correction": "End the note with: 'The change comes by itself.'",
+            "evidence": "https://clashroyale.fandom.com/wiki/Goblin_Demolisher, opening text and Strategy section: the switch below half health is there; nothing on healing or on changing back."
+          },
+          {
+            "pattern": "shed-weapons-for-speed",
+            "path": "whole file against rage-when-wounded (writer's open point)",
+            "real": false,
+            "reason": "Not a variant. In rage-when-wounded a hurt unit gains for free and healing costs it the gain; here each loss is the price, repair gives the guns back, and the answers differ (chase it and keep it from repair, against burst it or stay away). Folding it in would make rage's shared lines false: they say that a hurt unit hits harder. The two need no further edit: conflicts_with already keeps them off one card, and one side is enough (A7). Only the source term above has to go. open_questions/2 can stay as a question with its recommendation.",
+            "evidence": "Both pattern files; docs/generator-rules.md rule A7."
+          },
+          {
+            "pattern": "shed-weapons-for-speed",
+            "path": "unit link cnc4.nod.avatar, abilities/0",
+            "real": false,
+            "reason": "The link holds: the arm guns come off one by one with damage, each loss makes the walker faster, the chest gun stays, and repair brings the guns back. It is linked already.",
+            "evidence": "https://cnc.fandom.com/wiki/Avatar_(Tiberian_Twilight), infobox and In-game unit; GameReplays Nod Offense tab (tab=7013236), entry Avatar."
+          },
+          {
+            "pattern": "shed-weapons-for-speed",
+            "path": "other claims, rarity, tier, kinds, play",
+            "real": false,
+            "reason": "The other sources say what the notes claim. One player can play each twist: the speed is a way out, and fast chasers, slows and cutting off repair are answers. Rare in general, uncommon for vehicles and walkers, T2 and triggered fit a mechanic from one T3 walker. The missing points are right: the formula of section 10 sets them.",
+            "evidence": "The five cited pages; 420 rolled cards, all twists and classes; the validator."
+          },
+          {
+            "pattern": "crawl-on-after-death",
+            "path": "unit link cnc4.nod.cyborg-commando, abilities/0",
+            "real": false,
+            "reason": "The link holds: at zero health he comes back without legs, crawls and can then take vehicles.",
+            "evidence": "https://cnc.fandom.com/wiki/Cyborg_Commando_(Tiberian_Twilight), infobox abilities and In-game unit; GameReplays tab 7013236 lists the hijack for the legless form only."
+          },
+          {
+            "pattern": "crawl-on-after-death",
+            "path": "whole file against fortify-on-death, transform and the armour model downed-revive",
+            "real": false,
+            "reason": "Not a duplicate. The second body moves, acts at once and has a job; the shell of fortify-on-death stands still, and downed-revive waits for a teammate. The border with transform needs the wording above.",
+            "evidence": "data/patterns/fortify-on-death.json, transform.json; data/vocab/armour-models.json."
+          },
+          {
+            "pattern": "crawl-on-after-death",
+            "path": "other sources (Konnik, Sion, Kog'Maw, Fight For Your Life), rarity, tier",
+            "real": false,
+            "reason": "The notes match the pages. T2, uncommon for soldiers and walkers and rare for the rest are fair for two lives.",
+            "evidence": "https://ageofempires.fandom.com/wiki/Konnik (Tactics), https://wiki.leagueoflegends.com/en-us/Sion and Kog%27Maw (Abilities), https://borderlands.fandom.com/wiki/Fight_For_Your_Life (Borderlands 2: Second Wind, duration)."
+          },
+          {
+            "pattern": "grab-and-hold",
+            "path": "unit link cnc4.nod.scorpion-tank, abilities/1",
+            "real": false,
+            "reason": "The link holds: the claws take a unit of light or medium weight and disable it while the tail laser works; light ones are carried off; a second order lets go.",
+            "evidence": "https://cnc.fandom.com/wiki/Scorpion_tank_(Tiberian_Twilight) (infobox) and its /Profile page (the passage on the claws); GameReplays tab 7013236, Claw Grasp and Claw release."
+          },
+          {
+            "pattern": "grab-and-hold",
+            "path": "whole file against pull-target, tether-to-target, drain-health, infest-vehicle",
+            "real": false,
+            "reason": "Not a duplicate. pull-target works from afar and brings the victim in; here the holder has to touch first and is tied to the victim. A tether leaves the victim free to act, and an infester rides along.",
+            "evidence": "The variants of those four pattern files."
+          },
+          {
+            "pattern": "grab-and-hold",
+            "path": "other sources (Kodo Beast, Giant Squid, Charger, Meat shield)",
+            "real": false,
+            "reason": "The notes match the pages.",
+            "evidence": "https://warcraft.wiki.gg/wiki/Kodo_Beast_(Warcraft_III) (Devour), https://cnc.fandom.com/wiki/Giant_squid (Game unit, Counters), https://left4dead.fandom.com/wiki/The_Charger, https://gearsofwar.fandom.com/wiki/Meatshield."
+          },
+          {
+            "pattern": "shed-weapons-for-speed",
+            "path": "data/workshop/words.json, patterns entry",
+            "real": false,
+            "reason": "'fast' is the only tag that gives the right line for the way out ('Leave on ...') and keeps 'it can't get out' off the card. It also gives loose lines, such as getting there before they turn around, which is not true of an unhurt unit; no other tag is better. 'friends' fits the repairers.",
+            "evidence": "Forty fitted units a pattern (eight a twist); up to 40 different workshop sentences read for each pattern; tests/workshop.test.mjs fails one test in the workspace only because data/manifest.json is not rebuilt (rule G8)."
+          },
+          {
+            "pattern": "crawl-on-after-death",
+            "path": "data/workshop/words.json, patterns entry",
+            "real": false,
+            "reason": "'tough' and 'friends' are what fortify-on-death has as well, and the lines read right.",
+            "evidence": "Forty fitted units a pattern (eight a twist); up to 40 different workshop sentences read for each pattern; tests/workshop.test.mjs fails one test in the workspace only because data/manifest.json is not rebuilt (rule G8)."
+          },
+          {
+            "pattern": "grab-and-hold",
+            "path": "data/workshop/words.json, patterns entry",
+            "real": false,
+            "reason": "'hold', 'reach' and 'friends' match pull-target and disable-machine. On drag-off the line that tells you to use your gun once you have a grip is loose, because it can't shoot then; tags belong to a pattern and not to a twist, and lock-in-stasis has the same looseness.",
+            "evidence": "Forty fitted units a pattern (eight a twist); up to 40 different workshop sentences read for each pattern; tests/workshop.test.mjs fails one test in the workspace only because data/manifest.json is not rebuilt (rule G8)."
+          },
+          {
+            "pattern": "grab-and-hold, crawl-on-after-death, shed-weapons-for-speed",
+            "path": "six or more words copied",
+            "real": false,
+            "reason": "No run of six or more words is shared with any cited page.",
+            "evidence": "node scripts/copy-check.mjs . --only <each of the 17 sites or pages>: no shared runs."
+          },
+          {
+            "pattern": "rally-allies",
+            "path": "variants/2 (ward-aura)/summary: the proposed edit",
+            "real": true,
+            "reason": "The edit is right; take it as written. The old line is false for the Hijacker: her ring does not cut damage, it makes enemy shots miss more often. 'Harder to hurt' is true for her and stays true for the Sentry (a fixed cut to each ranged hit), for Consecration by the Enlightened and the Vimana (less damage taken) and for the Methane Aura (Grunts are harder to hurt). The other units that link the pattern use other twists. The kinds active and passive cover a pressed dome and a ring that is always on, so no override is needed.",
+            "correction": "summary: 'It protects the allies around it: inside its ring they are harder to hurt.' Also add to seen_in: '; Command & Conquer 4 Hijacker (Weapon Scrambler)', and remove the Hijacker's fit_notes entry for abilities/1/patterns, which asked for this wording.",
+            "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=unit-guide-hijacker, the text on the scrambler: a constant radius that lowers the enemy's chance to hit; the unit records of the eight units that link rally-allies."
+          },
+          {
+            "pattern": "dampen-missile-fire",
+            "path": "variants/3 (slow-all-attacks): the proposed edit, and overrides",
+            "real": true,
+            "reason": "The new summary is true for the Spanner (pressed; enemies near it fire more slowly) and for the item the twist came from (an aura that is always on). The Shieldmaiden, the only other linked unit, uses still-field and is not touched. No page says whether the Spanner's pulse stacks; as our own rule for cards 'It does not stack' can stay. But the summary alone is not enough. The twist takes the kinds passive and deploy, so a pressed one is refused. And it inherits reasons that are false for it: cannons are said to hit freely from inside the field, although it slows every weapon.",
+            "correction": "summary: 'It slows the attack rate of every enemy close by, whatever their weapon. It does not stack.' seen_in: add '; Command & Conquer 4 Spanner (Weapon Dampeners, pressed)'. overrides: {\"kinds\":[\"active\",\"passive\"],\"excludes\":[\"mobility:jet\"],\"adds_strengths\":[{\"ref\":\"pattern:dampen-missile-fire\",\"why\":\"Enemies close to it shoot less often, whatever they carry, so its team takes less of every kind of fire.\"}],\"adds_weaknesses\":[{\"ref\":\"pattern:dampen-missile-fire\",\"why\":\"It works only close by, so it has to come near the very guns it wants to slow.\"}],\"counters\":[{\"ref\":\"range:<=short\",\"why\":\"Enemies who fight up close are within its reach, so their attacks come slower.\"}],\"countered_by\":[{\"ref\":\"range:>=long\",\"why\":\"Long guns fire at full speed from outside its reach.\"}]}. Also player_translation/as_user/1, the line a pressed one prints: 'Read the enemy line-up: go where the fire you can slow is hurting your team most.' Then remove the Spanner's fit_notes entry for abilities/1/patterns.",
+            "evidence": "GameReplays, GDI Support tab (tab=7012839), Weapon Dampeners, and https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=gdi-support-class-guide&st=1 (short reach, wide area, a wait between uses); https://dota2.fandom.com/wiki/Shiva's_Guard, Freezing Aura. Rolled both ways: with the summary alone the kind active is refused; with the overrides active and passive both roll, and validator and line tests pass."
+          }
+        ],
+        "tool_problems": [
+          "node --test tests/workshop.test.mjs in the workspace: 1 of 25 fails, only because data/manifest.json was not rebuilt after the new files (data version, rule G8). In the repository all 25 pass.",
+          "node scripts/check-generator-data.mjs in the workspace: one error, its fixed count of 93 patterns against 96 now. The counts in the script and in docs/generator-rules.md section 10 have to follow when the patterns go in."
+        ]
+      },
+      "fix": {
+        "applied": [
+          "grab-and-hold: twist charge-and-carry dropped, with the Charge form controls line. The Charger and Reinhardt stay as shooter analogues.",
+          "data/generator/rules.json: hard_control entries added for grab-and-hold (stun, all twists, escape 0) and crawl-on-after-death (latch, crawl-to-steal, escape 1, escape_avoids).",
+          "grab-and-hold: as_target/0 and the controls line now say to hold F to struggle free.",
+          "grab-and-hold swallow-whole: new summary (ends after a few seconds) and new counters reason.",
+          "grab-and-hold: counterplay/0, counterplay/2, teammates/0 and feedback/0 replaced as given.",
+          "grab-and-hold living-shield: new summary and weakness reason, excludes lobbed, drop and blades, open question on own-team shots added.",
+          "grab-and-hold drag-off: the teleport entry in countered_by replaced by range:>=long.",
+          "grab-and-hold claw-clamp and drag-off: both summaries say a few seconds; claw-clamp now excludes jets.",
+          "grab-and-hold: the open question on the first tier removed.",
+          "crawl-on-after-death crawl-and-fight: classes without aircraft; excludes rotor and downed-revive.",
+          "crawl-on-after-death: generator excludes downed-revive; build note on splash reworded.",
+          "crawl-on-after-death: summary ending and shooter_fit reason reworded; William Mason, D.Va and Exit Strategy removed.",
+          "crawl-on-after-death: near-case sentence added to the Tiberian Sun note. variants/0/seen_in is worded differently from the brief, because copy-check found the given wording shares six words with the Borderlands wiki page. It now reads: After the Tiberian Sun Cyborg Commando, whose legs give out before it dies, and the crippled state of Borderlands 2.",
+          "crawl-on-after-death: as_user/2 and feedback/1 replaced.",
+          "shed-weapons-for-speed: counterplay/1, the two new excludes (blades, repair tool), Escape Plan out of source_terms, Goblin Demolisher note.",
+          "rally-allies ward-aura: new summary and the Hijacker added to seen_in; review object untouched.",
+          "dampen-missile-fire slow-all-attacks: new summary, seen_in, overrides and as_user/1; review object untouched.",
+          "Same claim elsewhere (beyond the list), grab-and-hold: the pattern summary no longer gives death or letting go as the only end or calls the holder busy; team_play note says has a catch instead of is busy.",
+          "Same claim elsewhere, crawl-on-after-death: changes_from_rts/1 now limits the low health to the crawl and says the frenzy rises with full health (LoL wiki Sion page, Glory in Death box).",
+          "Same claim elsewhere, shed-weapons-for-speed: as_target/2 and the end of player_translation.summary no longer depend on another unit doing the repair."
+        ],
+        "not_applied": [
+          "same_mechanic pair, left for the owner to confirm: a = crawl-on-after-death [crawl-to-steal], b = hijack-vehicle [board-and-take, instant-steal, pin-then-take, ace-driver], verdict repeat.",
+          "docs/generator-rules.md section 6 (table rows and counts) and scripts/check-generator-data.mjs (count near line 274) left alone as told. They must follow: 64 listed (52 stun, 12 latch); the points table also needs the pattern count 96 instead of 93.",
+          "The fit_notes entries of the Hijacker and the Spanner (abilities/1/patterns) are still in data/units, which was not to be touched.",
+          "Noticed, not changed: grab-and-hold source_terms still has Charge (dash lists it too).",
+          "Noticed, not changed: grab-and-hold controls line on left mouse firing at the captive is false for drag-off, living-shield and swallow-whole (cards build their own controls, so it is not printed there). The pattern summary and player_translation.summary also say the weapon works on the captive, which does not fit drag-off or swallow-whole.",
+          "Noticed, not changed: slow-all-attacks cards still print shared lines that speak of rockets and missiles (as_target/0, teammates/0) or advise guns from outside the field (counterplay/0). Each is true but narrow."
+        ],
+        "checks": "format-json run, and --check passes on the six files. validate.mjs: exit 0, no errors. tests/pattern-lines.test.mjs: 4/4. copy-check with --only on every URL the five patterns cite plus the Hijacker, Spanner and Avatar pages: 39 pages, none unchecked, no shared runs. A further six-word check of the 46 changed strings against those pages: none. Rolls: each twist of the three patterns rolls 14/14 on each of its classes; a short cooldown is refused for all four grab twists; all 14 crawl-to-steal cards print the escape line; crawl-and-fight is refused on aircraft; slow-all-attacks and ward-aura roll as active and passive. Pages re-read where a correction rests on them (Batrider, Reinhardt, Meatshield, Tiberian Sun Cyborg Commando, Sion, Goblin Demolisher, Avatar, Hijacker guide, Spanner pages, Shiva's Guard): nothing contradicted. check-generator-data.mjs: exactly 2 errors, the two counts above. generator-data.test.mjs and workshop.test.mjs: 43 of 48 pass; four failures come from those count errors, one from data/manifest.json not being rebuilt. The full test suite was not run.",
+        "tool_problems": []
+      }
+    }
+  ]
+}
