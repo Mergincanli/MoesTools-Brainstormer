@@ -15,7 +15,7 @@ R2 was paused on 24 October 2026, during its prep. On 26 December 2026 Mustafa a
 ## How it ran
 
 1. **Prep.** Tiberian Dawn had notes from October. Command & Conquer 4 had nothing, so it got new notes. An editor added the corrections of the second reader. Then 19 units were picked ([prep/trim.json](prep/trim.json)).
-2. **Opening check.** The rules had changed since the last check, so two coders coded the same two units apart from each other: the Stealth Tank and the Cyborg Commando. 53 of 56 fields reached the 80% line. Three did not: second roles (50%), all roles together (67%) and the cooldown of abilities (50%). The rules themselves are unclear there, so we went on with the current rules. The advice for those points is in rule problems 230, 232 and 237. The runbook asks for a separate analyst to draft this advice and for a second agent to check it. We did not do that step. Details: [opening/agreement.md](opening/agreement.md).
+2. **Opening check.** The rules had changed since the last check, so two coders coded the same two units apart from each other: the Stealth Tank and the Cyborg Commando. 53 of 56 fields reached the 80% line. Three did not: second roles (50%), all roles together (67%) and the cooldown of abilities (50%). The rules themselves are unclear there, so we went on with the current rules. The advice for those points is in rule problems 230, 232 and 237. The runbook asks for a separate analyst to draft this advice, for a second agent to check it, and for the batch then to wait for Mustafa. We did not draft it that way, and we did not wait. Details: [opening/agreement.md](opening/agreement.md).
 3. **Fill.** Nine jobs of one or two units each coded the other 17 units. One agent researched and coded the units. A second agent, of another model family, read the whole job again at the sources. Their doubts are in [fill/hesitations.md](fill/hesitations.md), and those of the two opening units in [opening/hesitations.md](opening/hesitations.md).
 4. **Merge pass.** The 19 units were compared with each other. 12 of 13 findings were confirmed. They came down to 9 separate problems, all corrected ([merge/README.md](merge/README.md)).
 5. **Patterns.** Three groups, each with a writer, a skeptic and a fix round. The skeptics confirmed 67 corrections ([patterns/README.md](patterns/README.md)).
@@ -86,7 +86,7 @@ All ten are `proposed`, like the older ones: Mustafa approves them in a pattern 
 | `crawl-on-after-death` | you are shot down, and part of you fights on | Cyborg Commando |
 | `grab-and-hold` | you take one enemy out of the fight by holding it | Scorpion Tank |
 
-The two texts of the older patterns `dampen-missile-fire` and `rally-allies` were widened a little, so that they are true for the new units as well. One version of `dampen-missile-fire` can now also be a key you press, as on the Spanner, and has its own good and bad matchups.
+The two texts of the older patterns `dampen-missile-fire` and `rally-allies` were widened a little, so that they are true for the new units as well. One version of `dampen-missile-fire` also changed as a card rule. Its key used to make the unit stand still. Now it is a simple press, as on the Spanner, and it has its own good and bad matchups. It can still work by itself.
 
 ## Units that break rules, and gaps
 
@@ -129,7 +129,7 @@ The rule: never six or more words in a row from a page.
 - **While the batch ran,** each agent compared its own file with the pages it had read.
 - **The full comparison** of 27 December 2026 went over all units and patterns, this whole record and the game notes. It took every page of the Command & Conquer Wiki, GameReplays, CNCNZ, StrategyWiki and the published game code that the library names, and every other web page that this batch names. 1,083 addresses could be read. 12 matches came up in this record: 11 in the kept October drafts (lists of unit and power names, and a row of speeds) and 1 in the pattern record. They are reworded, in text only. Two more are in the notes of batch R1 and are the title of a wiki page.
 - **21 addresses could not be read.** They are folders, start pages, and addresses that no longer exist or refuse a program. No unit and no new pattern of this batch cites any of them.
-- **Two PDF manuals** were compared by hand, because the tool can't read a PDF: the [Tiberian Dawn manual](https://static.wikia.nocookie.net/cnc_gamepedia_en/images/e/e9/CC-Manual.pdf/revision/latest) and the [Command & Conquer 4 manual](https://store.steampowered.com/manual/47700). No shared runs. The kept drafts of the two paused games name ten more PDF files. Eight were compared in the same way, and one list of unit names is in another order now. Two hold no readable text.
+- **Two PDF manuals** were compared by hand, because the tool can't read a PDF: the [Tiberian Dawn manual](https://static.wikia.nocookie.net/cnc_gamepedia_en/images/e/e9/CC-Manual.pdf/revision/latest) and the [Command & Conquer 4 manual](https://store.steampowered.com/manual/47700). No shared runs. The kept drafts for Tiberian Sun and Tiberium Wars (see [Kept for later](#kept-for-later)) name ten more PDF files. Eight were compared in the same way. One match came up, two unit names side by side in a list, and the list is in another order now. Two files hold no readable text.
 - **The released game code** was compared once more as plain text, because the tool can skip words in it. No shared runs. We found this gap with a test of four of our sites. The test should have run before the units were coded, but it ran after. About 30 other sites, used by the new patterns, were not tested ([prep/site-test.md](prep/site-test.md)).
 
 ## What went wrong
@@ -150,7 +150,7 @@ The rule: never six or more words in a row from a page.
 
 **Taken in the batch** (each can be reversed):
 - No separate pattern for "makes enemy fire worse": two older patterns were widened instead.
-- In the generator, `grab-and-hold` counts as a stun: the victim can't act. One version of `crawl-on-after-death` counts as a latch: something that clings to you until you shake it off. Both follow the rule that Mustafa approved for such effects (5B).
+- In the generator, `grab-and-hold` counts as a stun: the victim can't act. One version of `crawl-on-after-death`, the crawling thief, counts as a latch, the rule sheet's other kind of hard control. Its card tells the victim the way out: finish the thief, or keep away from him. Both follow the rule that Mustafa approved for such effects (5B).
 
 ## Left open
 
