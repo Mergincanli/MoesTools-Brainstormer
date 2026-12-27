@@ -1,6 +1,6 @@
 # Batch R2: rule problems (Tiberian Dawn and Command & Conquer 4)
 
-This file lists where a rule was unclear, silent or gave an odd result while the 19 units were coded: 18 new items, numbered between 228 and 252. The missing numbers were settled by the rules as they are: they moved to "Left out" or to an older item. Every unit is coded by the current rule meanwhile. No word list or rule has been changed.
+This file lists where a rule was unclear, silent or gave an odd result while the 19 units were coded: 18 new items, numbered between 228 and 252. The missing numbers were settled by the rules as they are: they moved to "Left out" or to an older item. Every unit is coded by the current rule meanwhile. No word list or rule has been changed. The questions from Renegade and Kane's Wrath are in [rule-problems-2.md](rule-problems-2.md).
 
 Three short names are used below. A **tag** is a short matchup label, such as "heavy armour". A **gap note** is a unit's note that a word was missing, and a **doubt note** is its note that a point is not certain. The **batch notes** are the working notes for this batch, which are not approved rules.
 

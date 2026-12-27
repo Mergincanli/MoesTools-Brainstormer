@@ -1,0 +1,84 @@
+{
+ "batch": "r2",
+ "part": "Renegade and Kane's Wrath",
+ "review_run": "27 December 2026. Two reviewers: one for the 22 units, one for the four pattern files and their cards. The integrator, who is of another model family than the reviewers, tested each remark at the source. No separate reviewer looked at consistency, because the merge pass had done that.",
+ "counts": {
+  "found": 5,
+  "real": 4,
+  "not_real": 1,
+  "fixed": 4
+ },
+ "note": "Local folder names are replaced by plain words. Page text in the evidence is paraphrased.",
+ "findings": [
+  {
+   "dimension": "data",
+   "id": "RD1",
+   "severity": "minor",
+   "file": "data/units/renegade.json",
+   "summary": "renegade.nod.raveshaw: the railgun has no magazine trait, although a cited page tells its long reload as a drawback in the fight. The settled Renegade magazine rule sets the trait in that case.",
+   "evidence": "https://cnc.fandom.com/wiki/Scorpion_railgun: the infobox gives a clip of 1 round and a separate reload time; the Background section and its gameplay paragraph count the slow reload against the gun in close combat. The record cites this page (sources[2], whose note says the same), and weaknesses[0] rests on the one loaded round and the wait after it. armament[0].traits is only [\"pierce\"] and no uncertain entry covers traits. Rule: research/registry-notes/games-r2.md, Renegade research notes, list 'Settled after the first coding round', item magazine (figures in boxes give nothing; a page that makes the reload part of the fighting does). The MRLS got the trait on the same kind of wording; word list weapon-traits, magazine: a set number of shots, then a reload.",
+   "fix": "renegade.nod.raveshaw armament[0].traits: [\"pierce\"] -> [\"pierce\", \"magazine\"]. weaknesses[0].ref: \"weapon:railgun\" -> \"weapon-trait:magazine\" (the reason text can stay).",
+   "verdict": {
+    "real": false,
+    "reason": "Not real by the word list: a weapon that holds one shot per reload never gets the magazine trait for that reload, and the summary tells the wait in words. The railgun holds one round."
+   },
+   "status": "no change"
+  },
+  {
+   "dimension": "data",
+   "id": "RD2",
+   "severity": "minor",
+   "file": "data/units/cnc3.json",
+   "summary": "Three Kane's Wrath units have the Call for Transport button in the game, but none has a fit note for it, so the gap report will not see the wanted pattern. Affected: cnc3.nod.saboteur, cnc3.nod.beam-cannon and cnc3.zocom.zone-shatterer.",
+   "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/LogicCommandSet.xml: NODSaboteurCommandSet holds Command_NodCallForTransportInfantry; NODBeamCannonCommandSet and MarkedOfKaneBeamCannonCommandSet hold Command_NodCallForTransportVehicle; ZOCOMImprovedSonicTankCommandSet holds Command_ZOCOMCallForTransportVehicle. https://cnc.fandom.com/wiki/Call_for_transport names all three units in its lists. In the records only the Saboteur's mobility.notes mentions the lift; the Beam Cannon and Zone Shatterer say nothing; none of the three fit_notes lists covers it. Rule: docs/fields.md, fit_notes[]: each gap is written in the unit file, and something left out entirely takes the path of the list it would have gone in. research/registry-notes/games-r2.md (Call for transport) rightly leaves the button off abilities and says a pattern is wanted.",
+   "fix": "Add to fit_notes of each of the three units: {\"path\": \"abilities\", \"used\": \"(none)\", \"wanted\": \"a pattern for calling an airlift for yourself\", \"note\": \"For a fee the unit can summon a transport aircraft to carry it elsewhere; no pattern says this, so the button is left off.\"}. Abilities stay as they are.",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed in GlobalData/LogicCommandSet.xml: the three units have the button in their command sets. The Titan, the Avatar and the Shadow Team have none."
+   },
+   "status": "fixed: a fit note on each of the three"
+  },
+  {
+   "dimension": "patterns",
+   "id": "P1",
+   "severity": "major",
+   "file": "data/patterns/recover-wreck.json",
+   "summary": "recover-wreck is marked checked and its checked_paths still lists source_units, but batch R2's sync added cnc3.nod.saboteur after that check. The record says a link was checked that no checker saw, against a written runbook rule.",
+   "evidence": "git diff 2c50940 -- data/patterns/recover-wreck.json: source_units went from only cnc4.shared.engineer to cnc3.nod.saboteur plus cnc4.shared.engineer. review.status is 'checked' (batch r2 checker) and review.checked_paths still holds 'source_units'; review.notes says nothing about the added unit. docs/research-runbook.md line 175 says that when sync-patterns changes the list of a checked pattern, source_units and every source_units/N leave checked_paths and the notes name the units the checker saw and the ones added. The other checked patterns this batch touched (jam-sensors, capture-structure and others) do this. A script over all changed patterns found recover-wreck to be the only one that does not. npm run sync-patterns:check and npm run validate both pass, so no check catches it.",
+   "fix": "In data/patterns/recover-wreck.json remove 'source_units' from review.checked_paths and add to review.notes: \"source_units is left out of checked_paths: the checker saw cnc4.shared.engineer, and batch R2's sync-patterns later added cnc3.nod.saboteur.\" Then npm run format and npm run manifest.",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed in the diff and by the runbook, section 5."
+   },
+   "status": "fixed"
+  },
+  {
+   "dimension": "patterns",
+   "id": "P2",
+   "severity": "major",
+   "file": "data/patterns/brace.json",
+   "summary": "The brace twists shield-stance and front-guard can roll on jets. Their printed lines say the unit moves very slowly or crawls, but a jet (handling forward-only) must keep moving fast, so the card contradicts itself.",
+   "evidence": "brace generator.classes includes aircraft and neither twist has an excludes override. Summaries: shield-stance ends on moving very slowly, front-guard on crawling without firing. data/vocab/mobility.json (jet) and handling.json (forward-only) say such a unit must keep moving. I rolled cards with src/core/roll.ts, locks class aircraft and mobility jet/forward-only, spice 4: seed rv161 gives a fixed-wing jet with front-guard whose pitch and signature effect say it crawls; seed rv733 gives a jet with shield-stance (kind toggle). Section 18 of docs/generator-rules.md ('How a line that a card prints is written') asks that a printed line is true for every unit that can print it. The batch's skeptic fixed the word 'walk' in shield-stance for this reason but left jets open. A script over all pattern files found no other crawl or very-slow twist open to aircraft.",
+   "fix": "Add \"excludes\": [\"mobility:jet\", \"handling:forward-only\"] to the overrides of the shield-stance and front-guard variants (the same pair that relay-off-ally carry-the-mirror and spot-for-artillery eyes-on-target use). Then npm run format, manifest, cards, check:generator and the tests.",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed: the variants keep aircraft among their classes and exclude no jet."
+   },
+   "status": "fixed: both variants exclude jets and forward-only units"
+  },
+  {
+   "dimension": "patterns",
+   "id": "P3",
+   "severity": "minor",
+   "file": "data/patterns/spot-for-artillery.json, data/patterns/relay-off-ally.json",
+   "summary": "Two twists that work only while the unit stands still allow the kind toggle. The kind rules give a state that ends on moving to channel, and a state the unit cannot move in to deploy, not toggle.",
+   "evidence": "spot-for-artillery variant eyes-on-target: kinds channel and toggle; its summary says to stand and watch until you move or fall. relay-off-ally variant carry-the-mirror: kinds passive and toggle; it works only while standing still, and the pattern's controls line says any step closes the link. data/vocab/ability-kinds.json tie-breaks: toggle is for two states the unit can move in; channel covers an effect that stops when you move. The same batch changed brace go-to-ground from toggle to deploy on this ground (research/r2/patterns/result-cnc3.json). Caveat: two older patterns (launch-drones piloted-drone, deploy-turret leave-machine-as-turret) also allow toggle next to deploy for partly similar twists.",
+   "fix": "eyes-on-target overrides.kinds: [\"channel\"] (or [\"channel\", \"deploy\"]; it already excludes jets). carry-the-mirror overrides.kinds: [\"passive\"] (or [\"passive\", \"deploy\"]). Then regenerate cards and run the checks.",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed by the tie-breaks of the ability kinds: a state that ends when the unit moves is a channel, and an effect that is simply there while the unit stands still is passive."
+   },
+   "status": "fixed: eyes-on-target is a channel, carry-the-mirror is passive"
+  }
+ ]
+}

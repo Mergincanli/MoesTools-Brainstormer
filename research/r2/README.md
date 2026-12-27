@@ -1,6 +1,6 @@
 # Batch R2: Command & Conquer: Tiberian Dawn and Command & Conquer 4
 
-R2 was paused on 24 October 2026, during its prep. On 26 December 2026 Mustafa asked for more games, and the batch went on. This is the report of its first part: Tiberian Dawn (8 units) and Command & Conquer 4: Tiberian Twilight (11 units). It ran on 26 and 27 December 2026 by [the runbook](../../docs/research-runbook.md), under word lists 1.3.0. Two more parts follow: Renegade, then Kane's Wrath.
+R2 was paused on 24 October 2026, during its prep. On 26 December 2026 Mustafa asked for more games, and the batch went on. This is the report of its first part: Tiberian Dawn (8 units) and Command & Conquer 4: Tiberian Twilight (11 units). It ran on 26 and 27 December 2026 by [the runbook](../../docs/research-runbook.md), under word lists 1.3.0. The second part, Renegade and Kane's Wrath, has [its own report](README-2.md).
 
 ## TL;DR
 
@@ -159,14 +159,15 @@ The rule: never six or more words in a row from a page.
 
 ## Kept for later
 
-Each file is one game's result from [`research/workflows/prep.js`](../workflows/prep.js), run on 24 and 25 October 2026. It holds a researcher's notes, a skeptic's check of every claim, the points the notes missed, and the candidate units with what each one teaches.
+Tiberian Sun is still paused. Its October draft is kept. (Kane's Wrath had one too, which the second part used.)
+
+The file is one game's result from [`research/workflows/prep.js`](../workflows/prep.js), run on 24 and 25 October 2026 with others. It holds a researcher's notes, a skeptic's check of every claim, the points the notes missed, and the candidate units with what each one teaches.
 
 | Game | File | Registry findings | Claims checked | Corrected | Missing points | Candidates |
 |---|---|---|---|---|---|---|
 | Tiberian Sun (`cnc-ts`) | [prep-cnc-ts.json](prep/prep-cnc-ts.json) | 3 | 69 | 14 | 21 | 13 |
-| Tiberium Wars with Kane's Wrath (`cnc3`) | [prep-cnc3.json](prep/prep-cnc3.json) | 5 | 64 | 26 | 12 | 14 |
 
-These are drafts: no editor has worked in the skeptic's corrections. The candidates were picked when only batch R1's units existed, so check them against the library first. The notes were written under word lists 1.1.0.
+It is a draft: no editor has worked in the skeptic's corrections. The candidates were picked when only batch R1's units existed, so check them against the library first. The notes were written under word lists 1.1.0.
 
 ## Files
 

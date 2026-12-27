@@ -34,7 +34,7 @@ Written on 10 November 2026, when the project moved from the session that ran it
   - R3 now, then a new R4: StarCraft II (Legacy of the Void only), Halo Wars, Halo Wars 2, Planetary Annihilation: TITANS, MechWarrior/BattleTech. On 11 November 2026 he changed the StarCraft II scope: multiplayer only, and every unit of the three races except the workers, about 50 (section 4).
   - Then one rule-fix round for R3's and R4's rule problems (his answer 3A), then steps 4 to 6.
   - R2 (Tiberian Dawn, Tiberian Sun, Tiberium Wars, Renegade) was paused with its prep kept in [research/r2/](../research/r2/README.md). Fourteen other games were shelved until after the app.
-- **More games, 26 December 2026** (Mustafa, after the app was built): R2 goes on with Tiberian Dawn, Command & Conquer 4, then Renegade, then Kane's Wrath (as the entry `cnc3`, with no separate Tiberium Wars). Tiberian Sun stays paused. Tiberian Dawn and Command & Conquer 4 are done: 19 units and ten patterns ([report](../research/r2/README.md)). Its rule questions wait in [rule-problems.md](../research/r2/rule-problems.md).
+- **More games, 26 December 2026** (Mustafa, after the app was built): R2 goes on with Tiberian Dawn, Command & Conquer 4, then Renegade, then Kane's Wrath (as the entry `cnc3`, with no separate Tiberium Wars). Tiberian Sun stays paused. All four are done: Tiberian Dawn and Command & Conquer 4 with 19 units and ten patterns ([report](../research/r2/README.md)), and Renegade and Kane's Wrath with 22 units and four patterns ([report](../research/r2/README-2.md)). The rule questions wait in [rule-problems.md](../research/r2/rule-problems.md) and [rule-problems-2.md](../research/r2/rule-problems-2.md).
 - **Merged to `main` so far:**
   - the proposal;
   - step 1;
