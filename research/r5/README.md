@@ -14,9 +14,9 @@ R5 is a research batch after the six steps of the plan were done. Mustafa picked
 ## How it ran
 
 1. **Prep.** One agent per game wrote the notes and a list of candidates. A second agent tested the notes, an editor corrected them, and one agent picked the units ([prep/trim.json](prep/trim.json) says why each is in or out).
-2. **No opening check.** The rules had not changed since the last batch, and batch R2 did one that night.
+2. **No opening check of its own.** The word lists had changed since batch R4 (1.2.0 and 1.3.0), so a check was due. Batch R2, which ran beside this one, did it that night on the same word lists. The prep had picked the Uashavoh and the Librarian for one here; they were not coded twice.
 3. **Fill.** 15 jobs of one or two units. In each, one agent researched and coded the units. A second agent, of another model family, read the whole job again at the sources. The second agents made 231 edits and gave a verdict on all 448 doubts of the first ([fill/hesitations.md](fill/hesitations.md)).
-4. **Merge pass.** The 29 units were compared with each other. 89 points were settled, and 151 edits went into 27 units ([merge/README.md](merge/README.md)).
+4. **Merge pass.** The 29 units were compared with each other. 89 points were decided; in 28 of them the value stays for want of a source or a rule. 151 edits followed: 124 in 27 units, 24 in the game notes and 3 in the pattern registry ([merge/README.md](merge/README.md)).
 5. **Patterns.** Four groups, each with a writer, a skeptic and a fix round. 98 corrections ([patterns/README.md](patterns/README.md)).
 6. **Sample check.** The seed was committed before the draw (40ee1fd). See [Sample check](#sample-check).
 7. **Final review.** See [Final review](#final-review).
@@ -67,7 +67,7 @@ R5 is a research batch after the six steps of the plan were done. Mustafa picked
 | The Founder (`uaw.novus.the-founder`) | Novus | infantry | assault | t2 | very-high |
 | Vertigo (`uaw.novus.vertigo`) | Novus | aircraft | raider | t2 | very-high |
 
-20 units are coded with high confidence and 9 with medium.
+18 units are coded with high confidence and 11 with medium.
 
 ## Coverage gained
 
@@ -83,7 +83,7 @@ R5 is a research batch after the six steps of the plan were done. Mustafa picked
 
 - **Main roles:** assault 8, siege 5, raider 4, anti-infantry 4, transport 2, anti-armour 2, and one each of logistics, engineer, support and scout.
 - **Tiers:** t1 2, t2 16, t3 11. The three games were searched for odd units, and those come late in a match.
-- **What is new in the library:** warships that change (one walks ashore, two dive, one is a carrier), giant walking factories with parts that you shoot off, living saints and daemons, floating torture engines, and a side whose units all switch between light and dark.
+- **What is new in the library:** warships that change (one walks ashore, three dive, and one of those is a carrier), giant walking factories with parts that you shoot off, living saints and daemons, floating torture engines, and a side whose units all switch between light and dark.
 - **Still thin:** plain early units. Only the Kroot and the Habitat Walker stand at the first tier.
 
 The four ships are research only: no card can be a ship.
@@ -96,7 +96,7 @@ All 12 are `proposed` until Mustafa has seen them.
 |---|---|---|
 | `rise-again` | you stand up again where you fell | Living Saint, Sky Lord |
 | `unleash-on-death` | something breaks loose where you die | Loyalist, Ythotha |
-| `live-on-a-clock` | your life runs down unless you keep fighting | Bloodthirster, Mercy |
+| `live-on-a-clock` | your life runs down, and only one thing holds it off: fighting for one unit, landing for the other | Bloodthirster, Mercy |
 | `feed-to-grow` | you eat the fallen and get tougher | Kroot Carnivores |
 | `raise-from-remains` | you make helpers from bodies and wrecks | Tomb Spyder, The Founder |
 | `expose-core` | your core can only be hit when outer parts are gone | Habitat Walker |
@@ -113,15 +113,15 @@ One planned pattern, `pay-for-each-shot`, was dropped, because the cleanup of 25
 
 **27 recorded breaks of a combination rule, on 11 units.** Each has a note on the unit. More than half are ships: the word lists leave ships out of most lists, because no card can be one. The rest are floating machines whose shape no body plan fits (Talos, Tomb Spyder), a walking factory that is huge at the first tier, a flying machine shaped like a man (Sky Lord), and three about weapons.
 
-**54 fit notes, on 27 units.** A fit note says that no word fitted. The largest groups:
-- **Roles:** a job against ships, a disabler, a unit that protects its friends.
+**54 fit notes, on 27 units.** A fit note says that no word fitted, or that the word exists but its rule kept it out. The largest groups:
+- **Roles:** a job against ships and a unit that protects its friends have no word. Disabler exists, but its rule left out three units (rule problem 234).
 - **Ships:** sonar, and a way of steering for ships.
 - **Patterns:** four mechanics have one unit each and no pattern: appearing in the place of a leader who is used up (Bloodthirster), a doom on an area with a refund (Queen Altea), not being fired on without an order (Seer) and pushing fliers away (Sky Lord).
 - **Bodies:** a floating war machine. That is rule problem 280.
 
 ## Rule problems
 
-[rule-problems.md](rule-problems.md) has 46 problems (229 to 281, with gaps). A second reader tested every claim, corrected 31 entries and took out 7. The three that matter most:
+[rule-problems.md](rule-problems.md) has 46 problems (229 to 281, with gaps). A second reader tested 52 entries, corrected 31 and took out 7. Number 281 came later, from the sample check. The three that matter most:
 - **280:** there is no body plan for a floating machine.
 - **230:** a plain gun counts as off-screen when it reaches past what its own unit sees.
 - **234:** a button that stops or takes over enemies gives no disabler job.
@@ -151,7 +151,7 @@ COPY_CHECK
 
 - **The manual of Universe at War** was not found anywhere. The Supreme Commander manuals came from the publisher's own site, and the Dawn of War manuals from Steam.
 - **The old official Dawn of War site** is only on web.archive.org, which cannot be reached from here.
-- **A fan guide to Universe at War** refuses a program (HTTP 403). Nothing rests on it.
+- **A fan guide to Universe at War** refuses a program (HTTP 403). It was read only second-hand. No value of a unit rests on it; the registry quotes one exchange rate from it, for a map that we do not use.
 - **Liquipedia** was asked for nothing.
 - The other sites that refused are in [tool-problems.md](tool-problems.md).
 
@@ -161,7 +161,7 @@ COPY_CHECK
 1. **Dawn of War is coded as Soulstorm 1.2,** the last version of the old game. The Definitive Edition of 2025 changed many numbers. Its patch notes were used only to undo those changes, or as proof that a weapon exists.
 2. **Morale damage** stands in the weapon's summary. It gets a fit note only where a source makes it the weapon's main job.
 3. **`pay-for-each-shot` was dropped,** and `sap-enemy-fire` was kept and widened to breaking morale.
-4. **The armed pulse.** A unit that stuns everybody around it when it dies would break the rule that a stun needs a key. So on a card the pulse must be armed first.
+4. **The armed pulse.** A unit that stuns everybody around it when it dies would break the rule that a stun needs a key. So on a card the pulse must be armed first. The wild dance of `chain-leap` is on the same list of stuns.
 5. **`crush-to-reload` is a conversion** by the order of the categories, and `raise-from-remains` stays a summon.
 
 **Left for you:** they are the "Decisions needed" of pull request 25.

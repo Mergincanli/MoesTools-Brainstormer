@@ -230,7 +230,7 @@ Result (`hard-control.mjs`; counted again on 27 December 2026, after batch R5): 
 
 ## 10. Balance hints (every number here is NEW; tuned in step 5)
 
-**Pattern points** (0 to 3 each, the scale `generator.points` already has): power = the rank of `risks.balance.level`, complexity = the rank of `risks.readability.level` (low 1, medium 2, high 3), cost = power ÷ 2, rounded up. The four stored values win. They were set before the ratings of step 4; since then all four equal the formula (dampen-missile-fire was stored as 1/2/2 and follows its new ratings now).
+**Pattern points** (0 to 3 each, the scale `generator.points` already has): power = the rank of `risks.balance.level`, complexity = the rank of `risks.readability.level` (low 1, medium 2, high 3), cost = power ÷ 2, rounded up. The seven stored values win. Four were set before the ratings of step 4, and three came with batch R5 (borrow-enemy-sight, call-ceasefire, sap-enemy-fire); all seven equal the formula (dampen-missile-fire was stored as 1/2/2 and follows its new ratings now).
 
 | cost/power/complexity | Patterns |
 |---|---|
@@ -631,3 +631,4 @@ Most cards come on the first attempt. What does not blend is mostly two abilitie
 8. Built on 25 December 2026: those three rules, in A5 (only the driver has the keys that move the unit), A9 ("Ground and air" has one form that flies) and N5 (never on both lists). Mustafa approved the exact words the same day. Generator version 0.4.0: the same request can give another card than before.
 9. Built on 25 December 2026, the first part of the plan's step 5: the odds table (S8) and the cost points (B3), both tuned on the 140 real units, with a page that measures them ([odds and costs](research/odds-and-costs.md)). Generator version 0.5.0.
 10. Built on 25 December 2026, the second part of the plan's step 5: remix (section 20). A roll without a remix gives the same card as before.
+11. Fixed on 27 December 2026, with batch R5: in a remix, what an ability from a source needs may stand above the spice gate too (RM3, G5). Generator version 0.5.1.

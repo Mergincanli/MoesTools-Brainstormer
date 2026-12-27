@@ -4,11 +4,11 @@ This is the record of the pattern phase for batch R5 (runbook, section 5).
 
 ## TL;DR
 
-- 12 pattern files were written, all with new ids. There were 13 planned ids. The merge pass dropped one, `pay-for-each-shot`.
+- 12 pattern files were written. This batch added 11 of the ids; `sap-enemy-fire` had its id from the prep of batch R2. There were 13 planned ids. The merge pass dropped one, `pay-for-each-shot`.
 - Four groups did the work. Each had a writer, then a skeptic of the other model family, then a fix round.
 - The skeptics confirmed 98 corrections. All are applied.
 - The generator, the workshop and the top 30 know the 12 patterns now.
-- 13 pairs with older patterns look alike. Whether a card may hold both is Mustafa's to say, so no pair is on the list yet (below).
+- 14 pairs with older patterns look alike. Whether a card may hold both is Mustafa's to say, so no pair is on the list yet (below).
 - [result.json](result.json) holds each group's report, verdicts and fixes. [The rule problems](../rule-problems.md) that the batch found are a list of their own.
 
 ## The patterns
@@ -41,7 +41,7 @@ This is the record of the pattern phase for batch R5 (runbook, section 5).
 
 ## Pairs that look alike
 
-A card should not hold the same play twice. `same_mechanic` in `data/generator/rules.json` is the list of pairs that never share a card. The writers and skeptics propose these 13. All would be "repeat": two abilities that stay apart, but not on one card.
+A card should not hold the same play twice. `same_mechanic` in `data/generator/rules.json` is the list of pairs that never share a card. The writers and skeptics propose the first 13, and the final review added the last. All would be "repeat": two abilities that stay apart, but not on one card.
 
 | # | New | Other | Why |
 |---|---|---|---|
@@ -58,13 +58,15 @@ A card should not hold the same play twice. `same_mechanic` in `data/generator/r
 | 11 | Sap enemy fire (Concussing blast, Weakening curse) | Lay smoke (Blinding cloud) | Both are thrown onto a gun line to make its fire count for little for a while. |
 | 12 | Borrow enemy sight (Held link, Eye to eye) | Launch drones (Piloted drone) | In both the user stands still and exposed while the screen is far away, to show the team what is there. |
 | 13 | Sap enemy fire (Concussing blast) | Suppress with fire (Raking burst, Rooted sweep, Single-target pin) | Both are a key that spoils the aim of the enemies it catches for a moment, so that teammates win the exchange. |
+| 14 | Phase through walls (Ghost walk, Thrown clear, Burst out) | Dash (Untouchable dash) | Two keys that make you untouchable while you slip through or away. The rules already keep the dash apart from Phase out for this reason. |
 
 ## Loose points
 
 - **`expose-core`:** its first counterplay line (shoot off the plates, then the core) fits the twist "Hatch on the back" only loosely, because there you go round it.
 - **`phase-through-walls`:** its first line for the user speaks of shooting, and only some twists let you shoot.
 - **`borrow-enemy-sight`:** the build difficulty is rated without knowing how the game hides enemies in the fog. Its open question says so.
-- **`self-destruct`** (older): one line says that the unit is gone for good. With `rise-again` on the same card that is not always so.
+- **`rise-again` with `unleash-on-death`:** both may stand on one card. The game then has to let the release go only at the final death. (`self-destruct` and `rise-again` never share a card.)
+- **`live-on-a-clock`** never shares a card with an ability that heals its user. Two twists of other abilities heal a little too (Frozen shell of `become-invulnerable`, Mend below of `burrow`), and a twist cannot be barred on its own. The case is rare.
 - **`rise-again`** is close to `fortify-on-death` and to the twist Timed rebirth. The line between them: it stands up where it fell, alone, with nobody's help.
 - **`draw-fire`** (older) has two twists that also soften enemy fire. That is pair 8 above.
 - **Waiting for batch R2:** the Seer and Queen Altea link `strip-effects`, and the Hell Talon links `spread-infection`. Those two pattern files come with batch R2. Until it is merged in, four tests stop on them.

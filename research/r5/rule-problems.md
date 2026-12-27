@@ -143,9 +143,9 @@ A disabler is a unit that keeps enemies from acting. Now a weapon that slows a l
 ### 236. Is a database copy, or the makers' article on a news site, official text?
 
 - **Where the rule stands:** docs/vocabularies.md, Roles ("Official text"), Source kinds and Confidence levels. Source kinds say: code the site you read, and a wiki that copies official text stays a wiki. They do not name news sites that print the makers' text.
-- **What happened:** Queen Altea's source, an article by the developers on a news site, is coded official. Orlok's source, a news post with the publisher's text, is coded community, which means forum level. So is a page that reprints the publisher's text on the Hell Talon. A game database also prints description lines for the Hell Talon. One says it is effective against vehicles. It was not counted, and the Dawn of War game note now says that such database lines are not official.
+- **What happened:** Queen Altea's source is an article by the developers on a news site, and Orlok's is a news post with the publisher's text. Both are coded community, which means forum level. So is a page that reprints the publisher's text on the Hell Talon. A game database also prints description lines for the Hell Talon. One says it is effective against vehicles. It was not counted, and the Dawn of War game note now says that such database lines are not official.
 - **Proposed change:** "Text signed by the makers or the publisher and printed in full on a news site is official. A wiki copy stays a wiki. A database copy of description lines counts only when the game's note says so."
-- **What would change (by hand):** one source of Orlok and one of the Hell Talon become official. No game value is known to change. If the database copy did count, the Hell Talon would gain anti-armour and lose anti-air.
+- **What would change (by hand):** one source each of Queen Altea, Orlok and the Hell Talon become official. No game value is known to change. If the database copy did count, the Hell Talon would gain anti-armour and lose anti-air.
 - **Reports:** 5, and two open merge points.
 
 ### 237. Which wiki sentence is a role label, and which is "strong against"
@@ -265,7 +265,7 @@ A disabler is a unit that keeps enemies from acting. Now a weapon that slows a l
 ### 250. A leader whose powers are research is judged by the pistol
 
 - **Where the rule stands:** docs/fields.md, roles.primary: only what every copy has counts, and upgrades never do. The Dawn of War game note adds that a researched button gives a leader a second job at step 5.
-- **What happened:** the Librarian is played for psychic powers, and most of them are research. It comes out as anti-infantry through the pistol's role line. It does get buffer, but only as a second job.
+- **What happened:** the Librarian is played for psychic powers, and most of them are research. It comes out as anti-infantry through the pistol's role line. The researched power that lifts friends ties with the researched Plasma Pistol for the second place. The order of the roles list gives that place to anti-armour, so buffer is no job of the Librarian at all.
 - **Proposed change:** "For a leader who can join a squad, a researched button may give the main job when the sources say the leader is taken for those powers." This is an exception to a rule made on purpose.
 - **What would change (by hand):** the Librarian's main job probably becomes buffer, with anti-infantry and scout second. Later games with many heroes will meet this again.
 - **Reports:** 2.

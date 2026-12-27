@@ -357,7 +357,7 @@ for (const [key, list] of Object.entries(SHEET_POINTS)) for (const id of list) {
 }
 const live = patterns.filter(p => p.status !== 'merged' && p.status !== 'rejected')
 if (pointRows !== live.length) err(`rules points: the sheet's table has ${pointRows} patterns, the data ${live.length}`)
-else say(`rules points: the formula (with the 4 stored values winning) gives the sheet's table for all ${pointRows} patterns`)
+else say(`rules points: the formula (with the ${live.filter(p => p.generator.points).length} stored values winning) gives the sheet's table for all ${pointRows} patterns`)
 // the sheet's check: the example card (Rime Burr, T1) has power 4, complexity 2, cost 1 (low). Its signature is its
 // primary weapon, fired with primary fire, so it is not a key (K2).
 function partPoints(score, card) {

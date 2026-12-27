@@ -495,7 +495,7 @@ Written in the batch R5 preparation (26 December 2026). The first three bullets 
   - [Sergeant Woolard](https://universeatwar.fandom.com/wiki/Sergeant_Woolard) is a man in a tank called the Thumper. Marine_Squad, M1A1_Battle_Tank, Flamethrower_Infantry and Colonel_Moore only redirect: cite the page they lead to.
   - The human units appear only in the campaign: their pages give campaign figures. Add an uncertain entry where a fact comes from one mission. The price boxes point to reductions that no page explains: take the listed price (Apache 850). Randal Moore and the President's ambulance have no producer and no price: do not pick them.
 - **Not units to code:** the cut units on [List of earth assault units](https://universeatwar.fandom.com/wiki/List_of_earth_assault_units), anything from a mod, the Purifier, the Maverick Jet, turrets, the Avenger and the Mutant Slaves.
-- **The fan FAQ could not be opened** in the preparation. A fact that rests on it alone is uncertain, with that reason.
+- **The fan FAQ could only be read second-hand** in the preparation (its site refuses a program). A fact that rests on it alone is uncertain, with that reason.
 
 ### Warhammer 40,000: Dawn of War (`dow1`)
 

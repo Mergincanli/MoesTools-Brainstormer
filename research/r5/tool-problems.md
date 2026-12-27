@@ -43,7 +43,7 @@ The jobs' own lists stand in each `fill/<job>/report.json` and `check.json` unde
 ## Merge pass
 
 - **The first edits of two agents overlapped.** Both changed the same list on one unit. The script that applies edits checks the old value first, takes replacements before removals and removals from the highest index down, so nothing was lost. Keep that order.
-- **A point the second agent overturned has no third reader.** Twelve points were decided that way. The final review gets the list.
+- **A point the second agent overturned has no third reader.** Eleven points were decided that way. The final review gets the list.
 
 ## Patterns
 

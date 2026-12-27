@@ -15,7 +15,7 @@ The checkers left 71 points open, and 18 questions touched more than one unit. F
 | Links between units | 9 | 5 (OP-03, 07, 15, 49, 68) | 0 | 5 | 4 | 2 |
 | Abilities and patterns | 22 | 0 | 6 | 4 | 4 | 4 |
 | Repeated facts | 1 | 1 (X-07, in part) | 0 | 2 | 2 | 2 |
-| Total | 89 | 12 | 28 | 16 | 15 | 10 |
+| Total | 89 | 11 | 28 | 16 | 15 | 10 |
 
 [consistency.json](consistency.json) holds every point and finding with its verdict. [fixes.json](fixes.json) holds the edits as they were applied, with the old and the new value; they touch 27 units, the notes and the registry.
 
@@ -23,9 +23,9 @@ The checkers left 71 points open, and 18 questions touched more than one unit. F
 
 | Unit | Change | Why |
 |---|---|---|
-| Librarian | other roles are now scout, then buffer | the morale boost he gives is passive, and only a button or a mode counts at that step |
+| Librarian | other roles were set to scout, then buffer; the final review made the second one anti-armour | the morale boost he gives is passive, and only a button or a mode counts at that step; the researched Plasma Pistol and the researched Word of the Emperor then tie, and the order of the roles list puts anti-armour first |
 | Seer | gains buffer as a second role | her researched field hides nearby friends, and other units with such a field have the role |
-| Field Inverter | its shield state is a mode, by transforming | it silences the gun and slows the walker, as Orlok's siege form does |
+| Field Inverter | its shield state is a mode, by transforming | it silences the gun, slows the walker and shortens its sight; Orlok's Endure Mode, which also puts his guns away, is coded as a mode too |
 | Monkeylord | its torpedo tubes aim with the body | no page puts them on a turret |
 | Mercy | medium to large | no page gives a size, and jets are the nearest example |
 | Kroot Carnivores | light to unarmoured, short sight to medium; the rifle can hit fliers | the wiki's box was copied from the Fire Warriors; the game's data gives other values |
