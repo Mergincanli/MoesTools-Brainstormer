@@ -1,0 +1,683 @@
+{
+ "$schema": "../../schemas/source-unit.schema.json",
+ "schema_version": "1.0.0",
+ "vocab_version": "1.3.0",
+ "game": "cnc3",
+ "units": [
+  {
+   "id": "cnc3.nod.avatar",
+   "game": "cnc3",
+   "faction": "nod",
+   "name": "Avatar",
+   "lineage": "avatar",
+   "flavour_affinity": [],
+   "class": "walker",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "anti-armour",
+    "secondary": [
+     "assault",
+     "anti-infantry"
+    ]
+   },
+   "tier": {
+    "band": "t3",
+    "gate": "Tech Lab",
+    "basis": "Needs the Tech Lab, the third-tier building; the Marked of Kane copy needs that side's own version of it (manual, game data). The Black Hand has no Avatar."
+   },
+   "cost_band": {
+    "band": "very-high",
+    "raw": 2200,
+    "basis": "Twice the price of GDI's Predator, the tank that anchors this game's price bands, which lands it exactly on the lower edge of very high (game data, wiki)."
+   },
+   "mobility": {
+    "base": "legs-biped",
+    "handling": "pivot",
+    "traits": [
+     "crush"
+    ],
+    "speed": "slow",
+    "speed_raw": 0.88,
+    "notes": "A two-legged walker, a little slower than the reference rifle squad and than the Predator (game data). It has no reverse gear, so it turns about to get away, and it walks slower once badly hurt. It treads down ordinary vehicles, main tanks included, and heavy infantry without losing pace, but not other walkers or epic units (wiki)."
+   },
+   "body": {
+    "plan": "humanoid-mech",
+    "size": "large",
+    "notes": "A tall walking machine with a torso, a laser cannon for a right arm and a claw on the left (wiki). Its footprint is bigger than a Predator's and about half a Mammoth's (game data). Taken parts show on the body."
+   },
+   "armour": {
+    "class": "heavy",
+    "models": [
+     "directional"
+    ],
+    "notes": "Heavy as an assault mech, by its kind (step 4). More than three times the Predator's health and a little under the Mammoth's (game data). Cannon and rocket hits do full harm, gun and grenade hits about a quarter, sniper fire almost none. Side hits do a little more than front ones and rear hits about half as much again."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "in-game",
+    "notes": "Sees a little further than the reference squad (game data). As built it finds nothing hidden; with the part from an Attack Bike it uncovers stealthed units close by, within half the reach of the bike's own detector."
+   },
+   "armament": [
+    {
+     "name": "Obelisk laser",
+     "slot": "primary",
+     "family": "laser",
+     "damage": "energy",
+     "mount": "body-aim",
+     "delivery": "hitscan",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "traits": [],
+     "summary": "A heavy laser shot after a short wind-up, fired only while standing still; the whole hit lands at once. It hits vehicles and buildings very hard, does half harm to soldiers, can shoot over buildings and cannot reach aircraft. The part from a Beam Cannon adds a second, stronger beam that fires along with it and does full harm to soldiers as well.",
+     "patterns": []
+    },
+    {
+     "name": "Flamethrower",
+     "slot": "acquired",
+     "family": "flamethrower",
+     "damage": "fire",
+     "mount": "free-aim",
+     "delivery": "projectile",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "traits": [
+      "splash"
+     ],
+     "condition": "Only after the Avatar has taken the part from a Flame Tank, its own side's or an enemy's, Black Hand's included.",
+     "summary": "A flame thrower on the right shoulder that turns on its own. Its burning stream keeps working while the walker moves, hurts everything in a small patch, does extra harm to buildings and clears out garrisoned ones. It reaches a little over half as far as the laser.",
+     "patterns": [
+      "leech-weapon-on-kill"
+     ]
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "The source gives it no player seats. The story puts one pilot in a sensory pod inside (wiki)."
+   },
+   "abilities": [
+    {
+     "name": "Commandeer Technology",
+     "kind": "active",
+     "source": "innate",
+     "summary": "Sent right up to one of four kinds of Nod vehicle, its own side's or an enemy's, the walker holds it still, tears a part off and destroys it, crew and all. A Beam Cannon gives a second laser, a Flame Tank a flamethrower, an Attack Bike stealth detection and a Stealth Tank a cloak. Each part can be taken once and all four carried together. It costs only the donor, and the walker cannot fight during the few seconds it takes.",
+     "patterns": [
+      "leech-weapon-on-kill"
+     ]
+    },
+    {
+     "name": "Stealth Generator",
+     "kind": "passive",
+     "source": "upgrade",
+     "summary": "No button. With the part from a Stealth Tank the Avatar stays hidden, standing or walking, until it fires or is badly damaged. Detectors still find it.",
+     "patterns": [
+      "cloak"
+     ]
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "wreck"
+    ],
+    "basis": "in-game",
+    "notes": "It leaves a husk that lasts a few minutes with less than a fifth of the walker's health, so heavy units, epic units or a few more shots can finish it. An Engineer, Saboteur or Assimilator of any side can bring it back for that side at about half health, without its old rank. A Saboteur can also booby-trap it. A captured Marked of Kane husk stands up as an ordinary Nod Avatar (wiki)."
+   },
+   "strengths": [
+    {
+     "ref": "damage:energy",
+     "why": "Its laser hits vehicles and buildings very hard (Intelligence Database)."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "A great deal of health, and gun, grenade and sniper fire barely scratch it (game data)."
+    },
+    {
+     "ref": "mobility-trait:crush",
+     "why": "It flattens ordinary vehicles, main tanks included, and heavy infantry just by walking over them (wiki)."
+    },
+    {
+     "ref": "pattern:leech-weapon-on-kill",
+     "why": "Parts from other Nod vehicles give it a flamethrower, a second beam, stealth detection or a cloak, so it can be shaped to the fight (manual, database, wiki)."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "weapon:laser",
+     "why": "The laser fires only from a standstill, which hurts against targets on the move (wiki, game data)."
+    },
+    {
+     "ref": "speed:slow",
+     "why": "A slow walker: three of its four donors can outrun it, and it has to get right next to one to take a part (wiki)."
+    },
+    {
+     "ref": "cost:very-high",
+     "why": "Twice the price of a Predator, and every part costs a whole donor vehicle on top (game data, wiki)."
+    },
+    {
+     "ref": "armour-model:directional",
+     "why": "Hits from behind do about half as much again (game data)."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "class:aircraft",
+     "why": "None of its weapons reaches the air, so air attacks go unanswered (wiki)."
+    },
+    {
+     "ref": "role:anti-armour",
+     "why": "Swarms of anti-armour infantry bring it down, and so can GDI's own tank killer, the Mammoth (wiki)."
+    },
+    {
+     "ref": "weapon:explosives",
+     "why": "Charges planted by a Commando can demolish even a walker of this size (manual, wiki)."
+    },
+    {
+     "ref": "unit:cnc3.gdi.commando",
+     "why": "GDI's Commando is the one the manual names for blowing up big walkers; the wiki means any Commando."
+    },
+    {
+     "ref": "unit:cnc3.gdi.mammoth-tank",
+     "why": "An Avatar with no added parts often loses a straight fight with it (wiki), though lesser tanks fare badly against the Avatar."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:vehicle",
+     "why": "Its laser tears them apart, and the walker can tread the lighter ones flat (database, wiki)."
+    },
+    {
+     "ref": "target:structure",
+     "why": "Buildings fall fast under the same laser (database)."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "role:anti-air",
+     "why": "An air-fighting escort covers the aircraft it cannot touch; the wiki puts Venoms in this job."
+    },
+    {
+     "ref": "role:anti-infantry",
+     "why": "The same Venoms cut down the infantry closing in on it (wiki)."
+    },
+    {
+     "ref": "unit:cnc3.nod.venom",
+     "why": "The escort the wiki names beside columns of Avatars."
+    },
+    {
+     "ref": "pattern:recover-wreck",
+     "why": "A friendly engineer can get its husk walking again, so a lost one need not stay lost (wiki)."
+    },
+    {
+     "ref": "unit:cnc3.nod.saboteur",
+     "why": "Nod's own engineer is the one who reclaims the husk."
+    }
+   ],
+   "memorable": "A laser-armed walker that rips parts off Nod's other vehicles and bolts them onto itself to become what the fight needs.",
+   "as_player": "You are a slow, heavy gun platform: plant your feet to fire and walk over whatever small gets too close. Choose which vehicle to strip for a flamethrower, a second beam, a detector or a cloak, and keep an escort overhead.",
+   "sources": [
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/5/51/Command_and_Conquer_3_Tiberium_Wars_Manual.pdf/revision/latest",
+     "title": "Command & Conquer 3: Tiberium Wars manual (PDF), copy held by the Command & Conquer Wiki",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "version": "Tiberium Wars launch manual (2007)",
+     "note": "An image scan, read page by page; PDF page numbers. Page 21: the Avatar's paragraph (portable Obelisk laser, parts torn from other Nod vehicles, Tech Lab). Page 23: the Commandeer Technology entry and its four donors. Page 16: the GDI Commando's charges destroy large walkers such as the Avatar. The copy-check cannot read a PDF, so these paraphrases were compared by hand.",
+     "supports": [
+      "tier",
+      "abilities/0",
+      "countered_by/2",
+      "countered_by/3"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Avatar_(Tiberium_Wars)",
+     "title": "Avatar (Tiberium Wars), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "version": "Tiberium Wars and Kane's Wrath",
+     "note": "Infobox (price, tier, requirement, speed, sight, ranges, crush, abilities, notes), Background, Armament and Game unit sections (donors and parts, standing to fire, husk, crushing, escorts, what beats it).",
+     "supports": [
+      "cost_band",
+      "mobility",
+      "body",
+      "armour",
+      "armament",
+      "crew",
+      "abilities",
+      "on_death",
+      "strengths",
+      "weaknesses",
+      "countered_by",
+      "counters/0",
+      "combos"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Intelligence_Database",
+     "title": "Intelligence Database, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Copies the in-game database. The two entries on the Avatar: what the laser is very effective against, the four parts, that all can be held at once and that the donor is destroyed.",
+     "supports": [
+      "roles",
+      "abilities/0",
+      "strengths/0",
+      "strengths/3",
+      "counters"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODAvatar.xml",
+     "title": "NODAvatar.xml (Kane's Wrath), EA CnC_Modding_Support",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "version": "Kane's Wrath XML, patch 1.02",
+     "note": "Price, requirement, speed, health, armour set, footprint, sight, crush level, weapon slots, the upgrades each donor part switches on, the husk it creates, and the Marked of Kane copy.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility",
+      "body/size",
+      "armour",
+      "sensors",
+      "armament/0/mount",
+      "armament/1/mount",
+      "abilities/1",
+      "on_death"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Weapon.xml",
+     "title": "Weapon.xml (Kane's Wrath), EA CnC_Modding_Support",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "version": "Kane's Wrath XML, patch 1.02",
+     "note": "The entries NODAvatarLaser, NODAvatarBeamCannonLaser and NODAvatarFlamer: reach, whether they fire on the move, damage type, scalars against soldiers and buildings, and the flame's patch.",
+     "supports": [
+      "armament",
+      "weaknesses/0"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "roles/primary",
+     "note": "The manual's paragraph names no role. Anti-armour rests on the database's judgement of the laser against vehicles (step 4). The wiki's infobox calls it an assault walker, which is not official text."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Assault comes from heavy armour with a medium-range gun (step 4). Anti-infantry comes only from the part taken from a Flame Tank (step 5); as built the laser does half harm to soldiers."
+    },
+    {
+     "path": "armament",
+     "note": "Only the Flame Tank part has its own entry, since it changes the weapon family. The Beam Cannon part adds a second beam of the same family, read as a change of numbers and kept in the laser's summary. It could instead be a second acquired laser entry, or both gains could be one adaptive entry for a weapon that depends on the donor."
+    },
+    {
+     "path": "mobility/notes",
+     "note": "That it has no reverse gear and slows when badly hurt comes from Locomotor.xml (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Locomotor.xml), read, not cited."
+    },
+    {
+     "path": "armament/0/delivery",
+     "note": "Hitscan: Weapon.xml gives the shot a speed that lands it in effect at once and deals its harm in one lump; the beam stays in view for a moment but does no more. Beam, the laser family's default, needs an effect that lasts or builds while it is held. The second beam works the same way."
+    },
+    {
+     "path": "armour/notes",
+     "note": "The comparisons with GDI's tanks in health and footprint come from GDIPredator.xml and GDIMammoth.xml (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GDI/Units/GDIPredator.xml and https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GDI/Units/GDIMammoth.xml), which also bear on body/notes."
+    },
+    {
+     "path": "sensors/notes",
+     "note": "The bike's own detection reach, used for the comparison, is in NODAttackBike.xml (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODAttackBike.xml)."
+    },
+    {
+     "path": "abilities/0",
+     "note": "Coded active because the player orders it at a target, although Paired entries speaks of a triggered ability for gains from a kill. The linked pattern speaks of an enemy; here the donor may be the player's own. EA's SpecialPowerTemplates.xml (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/SpecialPowerTemplates.xml) sets no owner limit on donors and lists the Stealth Tank and Beam Cannon of the Marked of Kane but not its Attack Bike, which that side does build. The wiki says a donor wrecked moments earlier can still be stripped, and reports a bug that lets several walkers strip one vehicle."
+    },
+    {
+     "path": "abilities/1/source",
+     "note": "Upgrade is the nearest term: the cloak is gained in play from a donor and is not bought."
+    },
+    {
+     "path": "on_death/notes",
+     "note": "No source read says whether a walker brought back keeps the parts it had taken. Husk health and lifetime come from NODAvatarHusk.xml and the files it includes (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODAvatarHusk.xml); what can crush it from the wiki's Husk page (https://cnc.fandom.com/wiki/Husk)."
+    },
+    {
+     "path": "countered_by/1",
+     "note": "That the Mammoth is GDI's tank killer, and holds its own or better head-on against the Avatar, is on its wiki page (https://cnc.fandom.com/wiki/Mammoth_tank_(Tiberium_Wars)), read, not cited."
+    }
+   ],
+   "fit_notes": [
+    {
+     "path": "abilities/1/source",
+     "used": "upgrade",
+     "wanted": "a source for gear taken in play from another unit",
+     "note": "The cloak is torn off a donor vehicle: it is neither bought nor researched, and the walker does not have it as built."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent k4"
+  },
+  {
+   "id": "cnc3.nod.saboteur",
+   "game": "cnc3",
+   "faction": "nod",
+   "name": "Saboteur",
+   "flavour_affinity": [],
+   "class": "infantry",
+   "nature": "organic",
+   "availability": "open",
+   "roles": {
+    "primary": "infiltrator",
+    "secondary": [
+     "engineer",
+     "area-denial"
+    ]
+   },
+   "tier": {
+    "band": "t1",
+    "gate": "Hand of Nod",
+    "basis": "Built at the Hand of Nod with no further tech, by Nod, the Black Hand and the Marked of Kane alike (game data, wiki)."
+   },
+   "cost_band": {
+    "band": "very-low",
+    "raw": 500,
+    "basis": "Less than half the price of GDI's Predator, the tank that anchors this game's price bands (game data, wiki)."
+   },
+   "mobility": {
+    "base": "foot",
+    "handling": "strafe",
+    "traits": [],
+    "speed": "very-slow",
+    "speed_raw": 0.63,
+    "notes": "On foot at under two thirds of the reference rifle squad's pace (game data). The Marked of Kane can buy Cybernetic Legs, which double his speed and make him a little quicker than the squad (wiki, data). Nod and Marked of Kane Saboteurs can also call a Carryall to lift him, a button the Black Hand lacks."
+   },
+   "body": {
+    "plan": "humanoid",
+    "size": "small",
+    "notes": "A lone soldier in a hazmat suit (wiki)."
+   },
+   "armour": {
+    "class": "unarmoured",
+    "models": [
+     "directional"
+    ],
+    "notes": "Very little health. From the front he takes damage as a rifle soldier does: full harm from gun and sniper fire, most of it from grenades, little from cannon and rockets, so the soldier rule leaves him unarmoured. Side hits do a little more and rear hits about half as much again (game data). Like other soldiers he can be suppressed and run over."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "in-game",
+    "notes": "Sees about as far as the reference squad (game data). Uncovers hidden enemies only very close to him, as infantry in this game generally do."
+   },
+   "armament": [],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "A lone soldier with no player seats in the source."
+   },
+   "abilities": [
+    {
+     "name": "Booby Trap",
+     "kind": "active",
+     "source": "innate",
+     "cooldown": "medium",
+     "summary": "Walks up to an empty building that soldiers can garrison, a bridge, a walker husk or a neutral tech building, and leaves an unseen charge there; he survives. Each charge is paid from the side's funds and costs about a fifth of his own price. The first soldiers to garrison a rigged building die, whoever owns them. A rigged husk or tech building blows up when an engineer comes to claim it, killing that engineer, and a rigged bridge goes off under enemies. Each kind of target has its own wait.",
+     "patterns": [
+      "lay-mines"
+     ]
+    },
+    {
+     "name": "Capture Building",
+     "kind": "active",
+     "source": "innate",
+     "cooldown": "per-life",
+     "summary": "Walks into an enemy or neutral building that can be captured and hands it to his side after a few seconds. Sent into the husk of a fallen walker, his own side's or an enemy's, he stands it up again for his side at about half health. Either way he is used up.",
+     "patterns": [
+      "capture-structure",
+      "recover-wreck"
+     ]
+    },
+    {
+     "name": "Repair",
+     "kind": "active",
+     "source": "innate",
+     "cooldown": "per-life",
+     "summary": "Walks into a damaged building of his side, or the hut of a broken bridge, and mends it at once. He is used up.",
+     "patterns": []
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "respawn"
+    ],
+    "basis": "proposal",
+    "notes": "No source shows anything special when he dies."
+   },
+   "strengths": [
+    {
+     "ref": "pattern:capture-structure",
+     "why": "Takes enemy buildings outright, and on his side only Saboteurs can do it (guide)."
+    },
+    {
+     "ref": "pattern:recover-wreck",
+     "why": "Brings fallen walkers back into the fight for his side (wiki)."
+    },
+    {
+     "ref": "pattern:lay-mines",
+     "why": "Leaves unseen charges in the places an enemy will want to use (wiki, database)."
+    },
+    {
+     "ref": "cost:very-low",
+     "why": "Cheap for what a single visit can change (wiki, game data)."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "armour-class:unarmoured",
+     "why": "Frail: a little gun fire is enough to kill him (game data)."
+    },
+    {
+     "ref": "speed:very-slow",
+     "why": "He trudges across open ground, so a long walk is risky without a lift (wiki, guide)."
+    },
+    {
+     "ref": "pattern:lay-mines",
+     "why": "He has no weapon at all; a charge set in advance is his only way to hurt anyone (guide, wiki)."
+    },
+    {
+     "ref": "pattern:capture-structure",
+     "why": "Every capture, revived husk or repair spends him (guide)."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "role:anti-infantry",
+     "why": "Unarmed and frail, he falls fast to anything built to hunt soldiers."
+    },
+    {
+     "ref": "mobility-trait:crush",
+     "why": "Too slow to get out of the way of vehicles that run soldiers over."
+    },
+    {
+     "ref": "target:structure",
+     "why": "Base defences have plenty of time to shoot him on the slow walk in."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "target:structure",
+     "why": "Walks in and takes a building away from its owner (manual, wiki)."
+    },
+    {
+     "ref": "class:infantry",
+     "why": "A rigged civilian building kills the first soldiers who try to garrison it (wiki)."
+    },
+    {
+     "ref": "role:engineer",
+     "why": "A rigged husk or tech building kills the enemy engineer who comes to claim it (wiki)."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "class:walker",
+     "why": "Following the walkers, he gets their husks back on their feet (guide, wiki)."
+    },
+    {
+     "ref": "unit:cnc3.nod.avatar",
+     "why": "An Avatar lost in the field can walk again if he reaches its husk (wiki)."
+    },
+    {
+     "ref": "role:transport",
+     "why": "A lift sets him down behind the enemy's lines, a use the manual suggests for capturers."
+    }
+   ],
+   "memorable": "Nod's frail engineer, who turns enemy bases and fallen giants to his side and rigs whatever the foe will try to use next.",
+   "as_player": "You are the sneak engineer: no gun, slow legs, and each capture spends you. Trap the buildings and husks the enemy wants, then pick your moment to slip in while the army draws the fire.",
+   "sources": [
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/5/51/Command_and_Conquer_3_Tiberium_Wars_Manual.pdf/revision/latest",
+     "title": "Command & Conquer 3: Tiberium Wars manual (PDF), copy held by the Command & Conquer Wiki",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "version": "Tiberium Wars launch manual (2007)",
+     "note": "An image scan, read page by page; PDF page numbers. Page 20: the Saboteur's paragraph (captures, repairs of Nod buildings and bridges, charges on neutral structures, abilities). Page 23: the Booby Trap entry. Page 10: capturers are weak but take enemy structures, with a lift to get them behind lines. The copy-check cannot read a PDF, so these paraphrases were compared by hand.",
+     "supports": [
+      "abilities/0",
+      "abilities/1",
+      "abilities/2",
+      "counters/0",
+      "combos/2"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Saboteur_(Tiberium_Wars)",
+     "title": "Saboteur (Tiberium Wars), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "version": "Tiberium Wars and Kane's Wrath",
+     "note": "Infobox (price, tier, speed, sight, crush, abilities), Abilities table (Booby Trap price, wait and targets), Upgrades and Game unit sections.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility",
+      "body",
+      "abilities/0",
+      "abilities/1",
+      "strengths",
+      "counters"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODSaboteur.xml",
+     "title": "NODSaboteur.xml (Kane's Wrath), EA CnC_Modding_Support",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "version": "Kane's Wrath XML, patch 1.02",
+     "note": "Price, speed, health, armour set, sight, the short-range stealth detector, suppression, capture time.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility/speed_raw",
+      "armour",
+      "sensors",
+      "abilities/1"
+     ]
+    },
+    {
+     "url": "https://cncnz.com/games/kanes-wrath/nod-units/",
+     "title": "Kane's Wrath Nod units, CNCNZ.com",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "version": "Kane's Wrath",
+     "note": "The Saboteur's entry: slow and unarmed, the only Nod unit that captures enemy structures, reclaims downed walkers, repairs bridges and buildings, is lost with each of these, and traps structures, husks and bridge huts.",
+     "supports": [
+      "abilities/1",
+      "abilities/2",
+      "strengths/0",
+      "weaknesses",
+      "combos/0"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Intelligence_Database",
+     "title": "Intelligence Database, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Copies the in-game database. The Saboteur's entry: Nod's combat engineers, who take over enemy structures and rig some civilian structures and bridges with charges.",
+     "supports": [
+      "roles",
+      "abilities/0",
+      "strengths/2"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "roles/primary",
+     "note": "Step 1 takes the unit's name, an alias of infiltrator, as the registry note does. The manual's paragraph itself describes an engineer's work."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Engineer rests on the database calling them combat engineers, area denial on the Booby Trap button."
+    },
+    {
+     "path": "armour/models",
+     "note": "The side and rear values are the data's (NODSaboteurArmor in https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Armor.xml); the manual speaks of facing for vehicles."
+    },
+    {
+     "path": "sensors/notes",
+     "note": "That other infantry uncover hidden enemies just as close up rests on the squad files of GDI's Riflemen (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GDI/Units/GDIRifleSoldierSquad.xml) and Nod's Militants (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODMilitantSquad.xml). The reach is so short that it earns no detector trait."
+    },
+    {
+     "path": "abilities/0",
+     "note": "Who sets a trap off rests on the data: the booby trap files under NOD/Props (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Props/NODBuildingBoobyTrap.xml and its husk, tech building and bridge companions) and SpecialPowerTemplates.xml (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/SpecialPowerTemplates.xml). There the traps cannot be detected; a garrison trap and a tech building trap also catch the owner's own side, a husk or bridge trap only others; a bridge charge destroyed by area fire still goes off, weaker. The wiki speaks of enemies for the capture traps. CNCNZ lists the trap as free; the data and the wiki give it a price.",
+     "sources_disagree": true
+    },
+    {
+     "path": "abilities/1",
+     "note": "Capture and husk are one entry, as for every engineer of this game. The data's command set has one capture button; a husk is claimed by sending him into it, with no button of its own (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODAvatarHusk.xml)."
+    },
+    {
+     "path": "abilities/2",
+     "note": "That a repair uses him up rests on the CNCNZ page alone."
+    },
+    {
+     "path": "countered_by",
+     "note": "Reasoned from his lack of a weapon, very low speed and health, and the data that lets vehicles crush him."
+    }
+   ],
+   "fit_notes": [
+    {
+     "path": "abilities/2/patterns",
+     "used": "no pattern",
+     "wanted": "a restore-structure pattern: give up the unit, or send it, to mend a friendly building or bridge at once",
+     "note": "The repair pattern covers mending vehicles and soldiers in the field, not a building restored in one go."
+    }
+   ],
+   "atypical": [
+    {
+     "path": "mobility/base",
+     "rule": "mobility:foot allowed.speed-bands very-slow",
+     "note": "His data speed is under two thirds of the reference squad's, below what the word list expects of a soldier on foot."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent k4"
+  }
+ ]
+}

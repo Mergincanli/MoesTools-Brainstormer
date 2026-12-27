@@ -10,7 +10,7 @@ and so will the units.
 Roll your own: `npm run roll -- --seed <any text>`. Add `--flavour soviet`, `--tier t2`, `--class walker`, `--role scout`, `--spice 4` or `--parts 8` to steer it,
 and `--count 5` for five at once.
 
-Rolled on data version `2b2cf87ecbb045e6ba8b538af43251547860d841ac675a719ae18fad4ab3534f` with generator version 0.5.0.
+Rolled on data version `c1fcf2154e0ff155a029c658f55d251b0e59038250ba063fd1b9e43012623281` with generator version 0.5.0.
 
 Spice runs from 1 (grounded: common parts that fit the flavour) to 5 (wild: rare mixes).
 
@@ -245,7 +245,7 @@ Cost High, power 6 of 10, complexity 7 of 10, 3 keys. Without its parts: cost Lo
 #### Inspiration
 
 - Patterns: `upgrade-in-field`, `disable-machine`, `retaliate-on-hit`
-- Source units: `hw1.cutter.elephant`, `hw1.prophet-of-regret.prophet-of-regret`, `sc2.zerg.corruptor`
+- Source units: `generals.china.red-guard`, `sc2.terran.marauder`, `sc2.zerg.baneling`
 
 ### Girder
 
@@ -482,7 +482,7 @@ Cost Medium, power 3 of 10, complexity 5 of 10, 2 keys. Without its parts: cost 
 #### Inspiration
 
 - Patterns: `lay-mines`
-- Source units: `iron-harvest.shared.engineer`, `ra1.allied.minelayer`, `renegade.gdi.hotwire`
+- Source units: `cnc3.nod.saboteur`, `renegade.gdi.hotwire`, `sc2.terran.widow-mine`
 
 ### Meridian A4
 

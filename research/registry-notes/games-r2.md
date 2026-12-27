@@ -649,7 +649,7 @@ Written in the batch R2 preparation, before any unit of this game was coded.
 - **Prices.** The Scorpion costs 800 (XML); its infobox says 700. Never take a Tiberium Wars price where 1.02 changed it.
 - **Other gaps.** The Kane's Wrath manual leaves the Attack Bike out of Tiberium Core Missiles; the wiki and XML include it.
 - **Settled after the first coding round:**
-  - **Close-up stealth detection** is game-wide for infantry: the data gives most of them a detector of 100, less than half a rifle's reach ([Stealth](https://cnc.fandom.com/wiki/Stealth)). It earns no `detector` trait and no scout role; say it in sensors.notes. The trait is for a longer reach (400 on the Sniper Team and the Venom), or for a vehicle or walker whose own page or manual text names it.
+  - **Close-up stealth detection** is game-wide for infantry: the data gives most of them a detector of 100, less than half a rifle's reach (their squad files; the wiki's [Stealth](https://cnc.fandom.com/wiki/Stealth) page lists only the real detectors). It earns no `detector` trait and no scout role; say it in sensors.notes. The trait is for a longer reach (400 on the Sniper Team and the Venom), or for a vehicle or walker whose own page or manual text names it.
   - **What riders, donors and bought parts add** is no armour model: `armour.models` tells of the unit as it is bought. The MARV's repairs with Engineers aboard and the Mechapede's separate segments go in armour.notes; weapons gained this way stay passenger or acquired entries.
   - **A turret in the data** counts when its key names a part of the model (the Shatterers' cannon: `slow-turret`, although the wiki calls it fixed). The Devourer's key names the whole model, so its hull does the aiming, as the wiki says: `body-aim`. Add an uncertain entry on both.
   - **MARV:** the manual heads its entry M.A.R.V., so the id is `cnc3.gdi.marv`; the long name goes in the first source note. Its manual sentence says that it can harvest, so roles step 1 gives logistics, however odd that reads on the biggest tank of the game: keep it, with an uncertain entry (reported as a rule problem), and assault second.
@@ -657,5 +657,12 @@ Written in the batch R2 preparation, before any unit of this game was coded.
   - **Mechapede:** buying segments is one active ability with `grow-segments`; the segments' weapons are acquired entries that link it too; no `upgrade-in-field`, because the new pattern says it more exactly.
   - **Avatar:** each donor gives one known part, so the flamethrower is its own acquired entry; the second beam is of the laser's family and stays in the laser's summary.
   - **Artillery Beacon** (Shadow Team; the Sniper Team spots for the Juggernaut in the same way): pattern `spot-for-artillery`.
+  - **Lasers and particle beams** all have the same very high speed value in `Weapon.xml`, which lands the shot at once. So the delivery is `hitscan` where a shot does its harm in one lump (Avatar, Devourer, Venom, Mechapede, and by the same file Raider Buggy, Obelisk, Disintegrators), and `beam` only where the harm goes on while the beam stays on the target (Beam Cannon).
+  - **Clip sizes and reload times** in the data or an infobox give no `magazine`; a page must tell the pause as part of the fight.
+  - **Homing:** almost every shell and missile file has a key that bends its path a little towards the target, tank shells too. It is no sign of homing. A page must say that the missile steers.
+  - **Shards** (Mechapede, and the same for Shard Walker, Ravager and Seeker) are `autocannon` with a note; the discs are `plasma`.
+  - **Buzzers riding on a Scrin unit** can be ordered off with a button. That is our key for getting out, no ability: tell it in crew.notes.
+  - **Spotting from a carrier:** every vehicle that carries the Sniper Team keeps its spotting. Tell it in the summary; `spot-for-artillery` stays with the team.
+  - **A weapon only one subfaction can research** is an own entry in the option group, with the subfaction in its condition.
   - **Official text on a fan site** (EA's unit spotlights) counts as official when the page says what it copies.
 - **Wiki titles.** Units from Tiberium Wars mostly end "(Tiberium Wars)"; Kane's Wrath additions are bare or end "(Kane's Wrath)". Check each title.

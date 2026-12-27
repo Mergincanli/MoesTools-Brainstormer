@@ -1,0 +1,1070 @@
+{
+ "$schema": "../../schemas/source-unit.schema.json",
+ "schema_version": "1.0.0",
+ "vocab_version": "1.3.0",
+ "game": "cnc3",
+ "units": [
+  {
+   "id": "cnc3.scrin.mechapede",
+   "game": "cnc3",
+   "introduced_in": "cnc3-kanes-wrath",
+   "faction": "scrin",
+   "name": "Mechapede",
+   "flavour_affinity": [],
+   "class": "walker",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "assault",
+    "secondary": [
+     "anti-armour",
+     "anti-air"
+    ]
+   },
+   "tier": {
+    "band": "t3",
+    "gate": "Technology Assembler",
+    "basis": "Needs the Technology Assembler, the Scrin top tech building, and comes out of the Warp Sphere or the Warp Chasm. The manual, the wiki and the game data agree."
+   },
+   "cost_band": {
+    "band": "medium",
+    "raw": 1400,
+    "basis": "The price of the head, which is all that is bought at the factory; the data puts the same price on the unit as a whole. Segments are bought one at a time afterwards and are left out. The head costs about a quarter more than the GDI Predator tank; a full set of eight segments adds more than half as much again, so a finished one costs twice the Predator."
+   },
+   "mobility": {
+    "base": "legs-multi",
+    "handling": "pivot",
+    "traits": [],
+    "speed": "fast",
+    "speed_raw": 1.75,
+    "notes": "A many-legged walker with its segments trailing the head. The speed of the unit as a whole in the game data is nearly twice that of the Rifleman squad and well above the Predator tank; the wiki says it outruns even the Seeker. It cannot walk backwards, so pulling out of a fight means turning the whole body round. Handling stays at the many-legs default: the sources show the missing reverse, not that it cannot turn where it stands."
+   },
+   "body": {
+    "plan": "spider-frame",
+    "size": "medium",
+    "notes": "As bought it is a lone head on legs, about two soldiers long and a little smaller than the Predator tank. Each bought segment is another legged section behind it with its own turret, up to eight, so a finished one is many times longer than a tank."
+   },
+   "armour": {
+    "class": "heavy",
+    "models": [
+     "flat-pool"
+    ],
+    "notes": "Step 5: the head has about the health of a Scorpion tank, somewhat less than a Predator's, and the head and segments take each kind of weapon as the main tanks do (full from cannon, less from rockets, a quarter from guns and grenades, next to nothing from snipers). Every segment has its own health, well under half the head's: shooting one off removes its weapon and every segment behind it while the head lives. Segments are bought parts, so the model tells of the bare head, which is one health pool. The data gives no extra damage from the side or rear. Commando charges do not destroy it outright, and only heavy crushers can run it over."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [
+     "detector"
+    ],
+    "basis": "in-game",
+    "notes": "Clears the fog as far as the Rifleman squad does. Spots stealthed enemies only very close by."
+   },
+   "armament": [
+    {
+     "name": "Head plasma cutter",
+     "slot": "primary",
+     "family": "laser",
+     "damage": "energy",
+     "mount": "body-aim",
+     "delivery": "beam",
+     "range": "short",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "summary": "The bought head's own gun: a short cutting beam like a Disintegrator's, fired in cycles of three. It does a little less against infantry and buildings than against vehicles, cannot reach aircraft, and reaches little more than half as far as the Rifleman squad's rifles."
+    },
+    {
+     "name": "Shard segment",
+     "slot": "acquired",
+     "family": "autocannon",
+     "damage": "kinetic",
+     "mount": "free-aim",
+     "delivery": "projectile",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "summary": "A turret that fires three Tiberium shards a salvo after a short wind-up. The shards do more than twice their normal damage to vehicles and a little less to buildings, and the wiki also rates the segment strong against infantry. It cannot fire at aircraft. It reaches about a quarter further than the Rifleman squad's rifles and more than twice as far as the head.",
+     "condition": "Bought on the Mechapede as a Shard segment; each one bought adds another such turret.",
+     "patterns": [
+      "grow-segments"
+     ]
+    },
+    {
+     "name": "Toxin segment",
+     "slot": "acquired",
+     "family": "chemical",
+     "damage": "toxic",
+     "mount": "free-aim",
+     "delivery": "projectile",
+     "range": "short",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "affects": "both",
+     "traits": [
+      "splash"
+     ],
+     "summary": "A turret that sprays Tiberium in a steady stream like a Corrupter's. Enemies in a small area round the point hit are hurt, and friendly Scrin units a little further out are healed a little, the Mechapede's own head and segments included. In the data each pulse does more to vehicles than to infantry before armour is counted, though the wiki calls it deadly to infantry. It reaches as far as the head.",
+     "condition": "Bought on the Mechapede as a Toxin segment.",
+     "patterns": [
+      "grow-segments",
+      "repair-allies"
+     ]
+    },
+    {
+     "name": "Disintegrator segment",
+     "slot": "acquired",
+     "family": "laser",
+     "damage": "energy",
+     "mount": "free-aim",
+     "delivery": "beam",
+     "range": "short",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "summary": "A turret with the head's cutting beam, reaching a little further than the head's own. Like it, it does somewhat less to infantry and buildings and cannot fire at aircraft. The wiki rates it as the segment to take against armour.",
+     "condition": "Bought on the Mechapede as a Disintegrator segment.",
+     "patterns": [
+      "grow-segments"
+     ]
+    },
+    {
+     "name": "Disc segment",
+     "slot": "acquired",
+     "family": "plasma",
+     "damage": "energy",
+     "mount": "free-aim",
+     "delivery": "projectile",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure",
+      "low-air",
+      "high-air"
+     ],
+     "traits": [
+      "splash",
+      "anti-air"
+     ],
+     "summary": "A turret that throws volleys of five plasma discs, each bursting over a small area. Against aircraft they do four times their damage, and no other segment has a way to shoot upward. It reaches about as far as the Shard segment. A guide reports a fault: if the first segment behind the head is a shard or toxin one, the disc segments do not fire at aircraft.",
+     "condition": "Bought on the Mechapede as a Disc segment.",
+     "patterns": [
+      "grow-segments"
+     ]
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "No source puts a crew in it. The head and segments are separate bodies in the data but move and take orders as one unit. It carries nobody."
+   },
+   "abilities": [
+    {
+     "name": "Spawn segment (Shard, Toxin, Disintegrator or Disc)",
+     "kind": "active",
+     "cooldown": "spam",
+     "source": "innate",
+     "patterns": [
+      "grow-segments"
+     ],
+     "summary": "Four buttons, one for each kind, grow a new segment of that kind at the tail in a moment, for a small fraction of the head's price paid from the team's money, so it can grow in the middle of a fight. It holds up to eight, in any mix, each with its own health. When a segment is destroyed, every segment behind it is lost as well; the head lives on and new ones can be bought. When the head is destroyed, the whole Mechapede is gone."
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "bail-out"
+    ],
+    "basis": "proposal",
+    "notes": "It leaves no husk to capture and the sources show no harmful blast. Losing the head takes every segment with it."
+   },
+   "strengths": [
+    {
+     "ref": "pattern:grow-segments",
+     "why": "Grows up to eight extra turrets that the player picks to suit the fight, against ground troops, armour or aircraft."
+    },
+    {
+     "ref": "speed:fast",
+     "why": "Moves far faster than the main battle tanks, which lets so long a unit reach a fight quickly."
+    },
+    {
+     "ref": "sensor:detector",
+     "why": "Exposes stealthed enemies that come close."
+    },
+    {
+     "ref": "pattern:repair-allies",
+     "why": "With Toxin segments it heals the Scrin units around what it sprays, itself included."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "pattern:grow-segments",
+     "why": "A segment shot off near the front costs every one behind it, and the head alone decides whether the whole unit survives."
+    },
+    {
+     "ref": "mobility:legs-multi",
+     "why": "Cannot walk backwards, so a hasty retreat is clumsy."
+    },
+    {
+     "ref": "range:short",
+     "why": "The head's own gun has to get close, and as bought it is the only weapon."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "damage:armour-piercing",
+     "why": "Tank cannon do full damage to head and segments and rockets most of theirs, while guns and grenades do little."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "Only the Disc segment can fire upward, so without one aircraft attack it unanswered."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:infantry",
+     "why": "Shard and Toxin segments are rated strong against enemy foot soldiers."
+    },
+    {
+     "ref": "class:vehicle",
+     "why": "Shard volleys hit vehicles far harder than normal, and the cutting beams are rated strong against armour."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "Disc segments bring aircraft down with a large bonus."
+    },
+    {
+     "ref": "armour-class:super-heavy",
+     "why": "Several grown with Disc and Disintegrator segments can destroy a fully manned MARV."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "class:hover",
+     "why": "Scrin tanks near the spray of Toxin segments are slowly healed."
+    },
+    {
+     "ref": "class:walker",
+     "why": "Scrin walkers beside it are healed the same way, tripods included."
+    }
+   ],
+   "memorable": "A millipede war walker that grows new gun sections on demand and sheds everything behind the one that gets shot off.",
+   "as_player": "You start as a quick head with a short cutting beam. Spend money to grow sections that pick up your targets for you: shards for armour, spray to heal, discs for the sky. Keep the head out of trouble and the valuable sections near the front, and remember you cannot back up.",
+   "sources": [
+    {
+     "url": "https://cnc.fandom.com/wiki/Mechapede",
+     "title": "Mechapede, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Infobox, Background, Abilities, Game Unit and Changelog: prices, health, the four segments, the cap, what is lost with a segment or the head, no reverse, no husk.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility/notes",
+      "body",
+      "armour/notes",
+      "armament/1",
+      "armament/3",
+      "armament/4",
+      "abilities/0",
+      "weaknesses/0",
+      "weaknesses/1",
+      "counters",
+      "on_death/notes"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/1/19/CC3KWpcMANfinal.pdf/revision/latest",
+     "title": "Command & Conquer 3: Kane's Wrath manual (PDF)",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "Scrin Vehicles entry (PDF page 14) and the upgrade list (page 15): segments with their own weapons, up to eight, the Technology Assembler.",
+     "supports": [
+      "name",
+      "tier",
+      "abilities/0",
+      "roles/primary"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/Alien/Units/AlienCustomizableVehicle.xml",
+     "title": "AlienCustomizableVehicle.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "The unit as a whole: price, speed, sight, stealth detection, eight slots, head and segment members, the four segment powers.",
+     "supports": [
+      "cost_band",
+      "mobility/speed",
+      "mobility/speed_raw",
+      "sensors",
+      "crew/notes",
+      "abilities/0",
+      "availability"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Weapon.xml",
+     "title": "Weapon.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "The AlienMechapede head and segment weapons and warheads: reach, damage kinds and bonuses, what they can aim at, healing list.",
+     "supports": [
+      "armament/0",
+      "armament/1",
+      "armament/2",
+      "armament/3",
+      "armament/4",
+      "countered_by/1"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://cncnz.com/games/kanes-wrath/scrin-units/",
+     "title": "Kane's Wrath Scrin units, CNCNZ",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "Mechapede entry: price, cap, detection, the segment buttons, and the reported fault of the Disc segments.",
+     "supports": [
+      "armament/4/summary",
+      "sensors/traits"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "mobility/speed_raw",
+     "note": "The unit object in the data moves a little slower than the wiki infobox figure, which matches the head and segment members' own setting. The unit object is used, as the registry note does for squads; both land in the same band.",
+     "sources_disagree": true
+    },
+    {
+     "path": "mobility/handling",
+     "note": "Pivot is the many-legs default. The unit's locomotor forbids moving backwards (GlobalData/Locomotor.xml, MillipedeLocomotor, EA XML); steer would fit if the trailing body counts as unable to turn on the spot."
+    },
+    {
+     "path": "mobility/traits",
+     "note": "No crush trait: the data gives the head and segments a crusher level but the unit object none, and the batch note says to leave it off."
+    },
+    {
+     "path": "body/size",
+     "note": "Measured on the bare head as bought: its shape in the data is just over two soldiers long and nearly one and a half wide (Alien/Units/AlienMillipedeHead.xml against GDI/Units/GDIRifleSoldier.xml, EA XML), which is medium by the size rule even though the Predator is not much bigger. With all eight segments it would be huge."
+    },
+    {
+     "path": "armour/class",
+     "note": "No step before 5 names it: it is neither a light walker nor called an assault mech. Health from the head and body files (Alien/Units/AlienMillipedeHead.xml and AlienMillipedeBody.xml, EA XML) and the armour set AlienMillipedeBodyArmor (GlobalData/Armor.xml)."
+    },
+    {
+     "path": "armour/models",
+     "note": "A single health bar is right for the bare head as bought. The segments, with health of their own, are bought parts and stay in the notes. No directional model: the data's armour set has no side or rear lines, while the wiki infobox gives both (GlobalData/Armor.xml, EA XML, decides).",
+     "sources_disagree": true
+    },
+    {
+     "path": "nature",
+     "note": "The wiki quotes an in-world line calling it a biological tank and also calls it mechanised; no source speaks of a crew or a robot, so the default for a walker applies."
+    },
+    {
+     "path": "roles/primary",
+     "note": "The manual names no role and no weapon has a bonus on the bare head, so step 5 gives assault. The wiki's infobox calls it a support walker, which is not official text."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Anti-armour rests on the Shard bonus against vehicles and anti-air on the Disc bonus against aircraft. Support (Toxin healing) is a third candidate and is dropped by the limit of two."
+    },
+    {
+     "path": "armament/0/mount",
+     "note": "The head file gives a fixed weapon slot with the turret settings commented out (AlienMillipedeHead.xml); the wiki says the unit can fire in any direction, which the turreted segments explain.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/1/family",
+     "note": "Shards are not shells; autocannon is the closest family for a rapid salvo of heavy solid rounds that the game counts as gun damage."
+    },
+    {
+     "path": "armament/1/traits",
+     "note": "The wiki infobox gives the shards a radius; the warhead in the data has none, so no splash is coded.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/2",
+     "note": "The CNCNZ entry says the Toxin segment lacks the Corrupter's healing; the wiki and the weapon data (AlienMechapedeTioxinBlastCannon) both have it heal Scrin units. The data is followed.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/4/can_target",
+     "note": "The fault with shard or toxin in front rests on the CNCNZ entry alone."
+    },
+    {
+     "path": "abilities/0",
+     "note": "That the segments behind a destroyed one are lost rests on the wiki; the unit files show only that the whole thing dies with the head."
+    },
+    {
+     "path": "countered_by",
+     "note": "Both entries are reasoned: from the armour table and from the head and three segment kinds having no anti-air weapon."
+    },
+    {
+     "path": "combos",
+     "note": "Reasoned from the list of Scrin units the spray heals."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent k2",
+   "fit_notes": [
+    {
+     "path": "mobility/handling",
+     "used": "pivot",
+     "wanted": "walks forward and turns freely but has no reverse",
+     "note": "No handling term covers a follow-the-leader body that cannot back up."
+    }
+   ]
+  },
+  {
+   "id": "cnc3.scrin.buzzers",
+   "game": "cnc3",
+   "faction": "scrin",
+   "name": "Buzzers",
+   "flavour_affinity": [],
+   "class": "infantry",
+   "nature": "organic",
+   "availability": "open",
+   "roles": {
+    "primary": "anti-infantry",
+    "secondary": []
+   },
+   "tier": {
+    "band": "t1",
+    "gate": "Portal",
+    "basis": "The Scrin basic infantry, trained at the Portal with no further building. Buzzer Hives also release swarms that no player controls."
+   },
+   "cost_band": {
+    "band": "very-low",
+    "raw": 200,
+    "basis": "The Kane's Wrath price of one swarm, under a fifth of the GDI Predator tank."
+   },
+   "mobility": {
+    "base": "foot",
+    "handling": "strafe",
+    "traits": [],
+    "speed": "medium",
+    "speed_raw": 1.32,
+    "notes": "A swarm that drifts just above the ground and moves about a third faster than the Rifleman squad. It goes where foot soldiers go, can enter buildings, and ground weapons hit it like any soldier."
+   },
+   "body": {
+    "plan": "beast",
+    "size": "small",
+    "notes": "A small cloud of flying blades. The game treats it as one infantry body with a single health pool, not as separate blades; players find it hard to see and follow."
+   },
+   "armour": {
+    "class": "light",
+    "models": [
+     "flat-pool"
+    ],
+    "notes": "Its armour takes less from bullets and grenades than the basic rifle soldier's does (half from bullets), so by the soldier rule it is light; it is still frail, and one shot from a Sniper team destroys a swarm. Sniper damage hits it in full. Tiberium fields heal it. Only epic units can crush it. While it rides a vehicle nothing can hurt it."
+   },
+   "sensors": {
+    "sight": "short",
+    "traits": [],
+    "basis": "in-game",
+    "notes": "Clears the fog about five-eighths as far as the Rifleman squad. Like most infantry of the game it spots stealthed enemies only very close by, which earns no detector trait."
+   },
+   "armament": [
+    {
+     "name": "Razor blades",
+     "slot": "primary",
+     "family": "blades",
+     "damage": "kinetic",
+     "mount": "free-aim",
+     "delivery": "melee",
+     "range": "melee",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "traits": [
+      "splash",
+      "friendly-fire"
+     ],
+     "summary": "The swarm is the weapon: it cuts at touching distance, constantly, over a very short radius that can also catch friends. It tears through infantry and barely scratches vehicles and buildings. Ordered at a garrisoned building, it kills the soldiers inside; it may shelter in a building itself but cannot fire out. While it rides a vehicle it strikes enemy infantry from there at five times its own reach, for much less damage per blow."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "One body in the game data, drawn as several clusters of blades, so it is one player's unit and not a squad."
+   },
+   "abilities": [
+    {
+     "name": "Combine with Vehicle",
+     "kind": "active",
+     "source": "innate",
+     "patterns": [
+      "ride-on-ally"
+     ],
+     "summary": "Ordered onto a Scrin ground vehicle of the same player, the swarm wraps itself round it and rides along. Hosts are the Seeker, Gun Walker, Shard Walker, Devourer Tank, Corrupter and the tripods, not harvesters, Explorers, Mechapedes or hexapods. While attached nothing can harm the swarm, and it keeps attacking enemy infantry near its host. It comes off when the host's button orders it off, or drops free and lives on when the host is destroyed."
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "respawn"
+    ],
+    "basis": "proposal",
+    "notes": "The swarm simply disperses. Losing the host does not kill an attached swarm."
+   },
+   "strengths": [
+    {
+     "ref": "role:anti-infantry",
+     "why": "Shreds soldiers in the open or in buildings, and clears garrisons without help."
+    },
+    {
+     "ref": "immune:crush",
+     "why": "Ordinary and heavy vehicles cannot run it over; only epic units can."
+    },
+    {
+     "ref": "immune:toxic",
+     "why": "Tiberium, which poisons human infantry, heals it."
+    },
+    {
+     "ref": "cost:very-low",
+     "why": "Cheap and ready within moments from the first production building."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "weapon:blades",
+     "why": "Good only against foot soldiers: vehicles and buildings take next to nothing from it, and it cannot reach aircraft."
+    },
+    {
+     "ref": "range:melee",
+     "why": "On its own it must reach its victims, under fire on the way."
+    },
+    {
+     "ref": "armour-class:light",
+     "why": "Very little health: anti-infantry fire breaks up a swarm quickly."
+    },
+    {
+     "ref": "sight:short",
+     "why": "Sees little of what lies ahead of it."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "weapon:sniper",
+     "why": "A Sniper team destroys a whole swarm with a single shot."
+    },
+    {
+     "ref": "role:anti-infantry",
+     "why": "Anti-infantry guns on defences, vehicles and aircraft scatter it at no risk to themselves."
+    },
+    {
+     "ref": "class:vehicle",
+     "why": "Vehicles take almost no harm from it, so one carrying an anti-infantry gun fights it for free."
+    },
+    {
+     "ref": "class:infantry",
+     "why": "Foot soldiers can beat it if they keep their distance."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:infantry",
+     "why": "Wipes out whole squads in seconds once it is among them, including squads holding buildings."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "class:hover",
+     "why": "A Scrin tank that carries a swarm gains a guard against infantry closing on it, and the swarm cannot be hurt there."
+    },
+    {
+     "ref": "class:walker",
+     "why": "The tripods and walkers that can host a swarm get the same guard."
+    },
+    {
+     "ref": "unit:cnc3.scrin.devourer-tank",
+     "why": "The Devourer handles infantry badly, and an attached swarm makes up much of that."
+    }
+   ],
+   "memorable": "Living shrapnel that carves up foot soldiers, then curls round a friendly tank where nothing can touch it.",
+   "as_player": "You are a fast, fragile cloud that only hurts people. Rush squads, empty the buildings they hide in, and when vehicles or snipers appear, latch onto a friendly tank or walker and guard it from there, safe until it lets you go or dies.",
+   "sources": [
+    {
+     "url": "https://cnc.fandom.com/wiki/Buzzers",
+     "title": "Buzzers, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Infobox, Game Unit and Abilities: price, what it hurts, garrisons, riding vehicles, safety while attached, sniper teams and anti-infantry guns, Tiberium healing.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "body",
+      "armament/0",
+      "abilities/0",
+      "strengths",
+      "weaknesses",
+      "countered_by",
+      "counters",
+      "combos"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/5/51/Command_and_Conquer_3_Tiberium_Wars_Manual.pdf/revision/latest",
+     "title": "Command & Conquer 3: Tiberium Wars manual (PDF)",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "Scrin infantry entry (PDF page 24): flying blades that hurt the living and thin armour, clear garrisons and combine with vehicles.",
+     "supports": [
+      "name",
+      "roles/primary",
+      "armament/0",
+      "abilities/0"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/Alien/Units/AlienBuzzers.xml",
+     "title": "AlienBuzzers.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "One body: price, speed, health, sight, stealth detection, crushable level, healing by Tiberium, weapon swaps when combined or clearing a building.",
+     "supports": [
+      "mobility/speed",
+      "mobility/speed_raw",
+      "body",
+      "sensors",
+      "crew",
+      "armour/notes"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Weapon.xml",
+     "title": "Weapon.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "AlienBuzzerWeapon and its combined and garrison-clearing forms: reach, sniper damage type, radius, friends hit too.",
+     "supports": [
+      "armament/0/damage",
+      "armament/0/can_target",
+      "armament/0/range",
+      "armament/0/traits"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/SpecialPowerTemplates.xml",
+     "title": "SpecialPowerTemplates.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "SpecialPowerCombineWithUnit: the list of vehicles of the same player that can host a swarm.",
+     "supports": [
+      "abilities/0/summary",
+      "combos"
+     ],
+     "version": "Kane's Wrath 1.02"
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "nature",
+     "note": "The manual and wiki speak of flying blades with a limited mind of their own, never of a robot or drone, so it is coded as a living swarm; uncrewed machine is the other reading."
+    },
+    {
+     "path": "crew/model",
+     "note": "Squad would fit a pack of tiny drones, but the data holds one object with one health pool and no members to lose."
+    },
+    {
+     "path": "mobility/base",
+     "note": "The blades float, yet the unit moves over ground only and the game treats it as infantry, so on foot is used."
+    },
+    {
+     "path": "armament/0/damage",
+     "note": "The data deals sniper damage, which the damage map turns into kinetic."
+    },
+    {
+     "path": "armament/0/can_target",
+     "note": "The weapon data can be aimed at anything on the ground, buildings included, and has no filter, while the Sniper team's rifle leaves vehicles and buildings out; the armour tables let only a tiny part of sniper damage through on both. The manual adds thin armour. The wiki calls it useless against all but infantry and says that it can target nothing else. The data is followed.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0/traits",
+     "note": "Splash rests on the radius figure in the data and wiki, friendly fire on the data's radius also counting allies; no prose source mentions friends being hurt."
+    },
+    {
+     "path": "armament/0/range",
+     "note": "Banded for the swarm on its own. While riding a vehicle its reach would be short."
+    },
+    {
+     "path": "abilities/0",
+     "note": "The host list is the data's, which also names a Traveler-59 Devourer that the faction does not build. CNCNZ's Kane's Wrath page (https://cncnz.com/games/kanes-wrath/scrin-units/) excludes the same vehicles. No source says how many swarms one host can carry."
+    },
+    {
+     "path": "countered_by/2",
+     "note": "Reasoned from the sources' point that the blades hardly harm anything but soldiers."
+    },
+    {
+     "path": "combos/1",
+     "note": "Reasoned from the data's host list, which includes walkers."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent k2",
+   "fit_notes": [
+    {
+     "path": "mobility/base",
+     "used": "foot",
+     "wanted": "a low floating swarm that moves like infantry",
+     "note": "It has no feet; hover counts as a vehicle target and hovering flight as low air, and neither is true of it."
+    },
+    {
+     "path": "body/plan",
+     "used": "beast",
+     "wanted": "a swarm body plan",
+     "note": "A cloud of many small blades has no creature or humanoid shape."
+    }
+   ],
+   "atypical": [
+    {
+     "path": "armament/0/family",
+     "rule": "weapon-families:blades allowed.damage-types kinetic",
+     "note": "The game data gives the swarm's blades its sniper damage type, which the damage map turns into kinetic."
+    }
+   ]
+  },
+  {
+   "id": "cnc3.scrin.devourer-tank",
+   "game": "cnc3",
+   "faction": "scrin",
+   "name": "Devourer Tank",
+   "flavour_affinity": [],
+   "class": "hover",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "assault",
+    "secondary": []
+   },
+   "tier": {
+    "band": "t2",
+    "gate": "Nerve Center",
+    "basis": "Built at the Warp Sphere once a Nerve Center stands; the manual, wiki and data agree."
+   },
+   "cost_band": {
+    "band": "high",
+    "raw": 1600,
+    "basis": "The Kane's Wrath price, about one and a half times the GDI Predator tank and twice the Seeker."
+   },
+   "mobility": {
+    "base": "hover",
+    "handling": "drift",
+    "traits": [
+     "crush"
+    ],
+    "speed": "slow",
+    "speed_raw": 0.96,
+    "notes": "A hovering tank that can move in any direction, so it keeps its front to the enemy while sliding away or aside. It is a touch slower than the Rifleman squad and the Predator tank. It runs over basic infantry."
+   },
+   "body": {
+    "plan": "casemate",
+    "size": "large",
+    "notes": "A tank-sized hull with no turret; the whole vehicle turns to aim."
+   },
+   "armour": {
+    "class": "heavy",
+    "models": [
+     "directional"
+    ],
+    "notes": "A battle tank by kind, with a little less health than a Predator. The sides take a little more damage than the front and the rear half again as much. Ordinary vehicles cannot crush it, heavy crushers can."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "in-game",
+    "notes": "Clears the fog as far as the Rifleman squad does."
+   },
+   "armament": [
+    {
+     "name": "Proton cannon",
+     "slot": "primary",
+     "family": "laser",
+     "damage": "energy",
+     "mount": "body-aim",
+     "delivery": "beam",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "summary": "A single heavy beam after a short wind-up, then a pause. It reaches further than either of the other sides' main tanks, hits infantry for half damage and neutral civilian buildings for double, and cannot fire at aircraft. After a Conversion Beam charge the next ten shots come as a green beam that hits harder and more often; in the data these lose both the infantry penalty and the building bonus."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "A Buzzer swarm of the same player can ride it, and a button on the tank orders the swarm off again. It has no seats for passengers."
+   },
+   "abilities": [
+    {
+     "name": "Conversion Beam",
+     "kind": "active",
+     "cooldown": "short",
+     "source": "innate",
+     "patterns": [
+      "overclock-self"
+     ],
+     "summary": "Ordered at a Tiberium field, or at a building that stores Tiberium such as a refinery or extractor, the tank moves close and draws Tiberium in over a few seconds. A full load takes Tiberium worth a small fraction of the tank's price from that source and pays for ten charged shots, spent one per shot with no time limit; after that the normal beam returns. Reaper-17 can research Conversion Reserves at the Technology Assembler, which gives twice as many charged shots per load."
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "bail-out"
+    ],
+    "basis": "proposal",
+    "notes": "It bursts into debris and leaves no husk. An attached swarm survives and drops free."
+   },
+   "strengths": [
+    {
+     "ref": "range:medium",
+     "why": "Outreaches every other main battle tank, so it can open fire on a tank line before the line can answer."
+    },
+    {
+     "ref": "pattern:overclock-self",
+     "why": "Fed from Tiberium, it fires stronger and faster beams for a run of shots."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "Takes punishment like a main battle tank."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "weapon:laser",
+     "why": "Its only gun cannot touch aircraft."
+    },
+    {
+     "ref": "delivery:beam",
+     "why": "One beam at one target does poorly against infantry, hitting them for half."
+    },
+    {
+     "ref": "armour-model:directional",
+     "why": "Flankers hurt it much more from behind."
+    },
+    {
+     "ref": "speed:slow",
+     "why": "Cannot run from faster units."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "class:aircraft",
+     "why": "It has nothing to answer an air attack with."
+    },
+    {
+     "ref": "class:infantry",
+     "why": "Soldiers, rocket troops above all, survive its beam far better than vehicles do; without a swarm aboard they can close in on it."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:vehicle",
+     "why": "Its long beam is rated effective against vehicles and matches the Predator's firepower."
+    },
+    {
+     "ref": "unit:cnc3.nod.scorpion-tank",
+     "why": "Consistently proves the stronger of the two against Nod's Scorpion, a lighter tank it also outreaches."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "unit:cnc3.scrin.buzzers",
+     "why": "A swarm riding on it cuts down the infantry it handles badly."
+    },
+    {
+     "ref": "role:anti-infantry",
+     "why": "Any escort that clears soldiers covers its main ground weakness."
+    },
+    {
+     "ref": "role:anti-air",
+     "why": "It needs someone else to drive aircraft off."
+    }
+   ],
+   "memorable": "A turretless Scrin hover tank that drinks Tiberium to fire a stronger green beam.",
+   "as_player": "You aim with your whole hull and slide any way you like while doing it. Keep your front to the enemy, pick tanks off from just outside their reach, top up at a crystal field before a fight, and take a Buzzer swarm along for the infantry.",
+   "sources": [
+    {
+     "url": "https://cnc.fandom.com/wiki/Devourer_tank",
+     "title": "Devourer tank, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Infobox, Background, Game unit, Abilities and Upgrades: price, movement in any direction with no turret, long reach, weakness to infantry and aircraft, the Conversion Beam and Reaper-17 reserves.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility/notes",
+      "body",
+      "armour/notes",
+      "abilities/0",
+      "strengths/0",
+      "weaknesses",
+      "countered_by",
+      "counters",
+      "combos/0"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/5/51/Command_and_Conquer_3_Tiberium_Wars_Manual.pdf/revision/latest",
+     "title": "Command & Conquer 3: Tiberium Wars manual (PDF)",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "Scrin vehicle entry (PDF page 24): a long-reaching proton cannon that Tiberium supercharges, the Nerve Center, Buzzers.",
+     "supports": [
+      "name",
+      "tier",
+      "armament/0",
+      "abilities/0",
+      "roles/primary"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/Alien/Units/AlienDevourerTank.xml",
+     "title": "AlienDevourerTank.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "Price, speed, health, sight, requirement, turret slot, Tiberium drawing module and its capacity.",
+     "supports": [
+      "cost_band",
+      "mobility/speed",
+      "mobility/speed_raw",
+      "armour",
+      "sensors",
+      "abilities/0"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Weapon.xml",
+     "title": "Weapon.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "AlienDevourerBeamLaser and its charged form: reach, damage, the infantry and civilian building scalars, ground targets only, the Tiberium spent per shot.",
+     "supports": [
+      "armament/0"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://cncnz.com/games/kanes-wrath/scrin-units/",
+     "title": "Kane's Wrath Scrin units, CNCNZ",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "Devourer Tank entry: calls it hovering; the Conversion Beam's limited store and cost per shot.",
+     "supports": [
+      "class",
+      "mobility/base"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "mobility/base",
+     "note": "CNCNZ says it hovers, and so does StrategyWiki's Tiberium Wars page (https://strategywiki.org/wiki/Command_%26_Conquer_3:_Tiberium_Wars/Scrin_Units); the wiki says it moves in every direction, and its locomotor in the data is of the same build as the Seeker hovercraft's (GlobalData/Locomotor.xml, EA XML). The manual is silent."
+    },
+    {
+     "path": "mobility/handling",
+     "note": "Drift is the hover default. The sources show it moving any way at will, but the rule that turns that into strafe is for games where players drive."
+    },
+    {
+     "path": "armament/0/mount",
+     "note": "The data puts the gun in a turret slot, but the wiki says the whole vehicle serves as the turret, so it is taken as fixed to the hull and aimed by turning the unit."
+    },
+    {
+     "path": "armament/0/family",
+     "note": "The manual calls it a proton cannon and the wiki a laser; it is a beam in the data, so laser."
+    },
+    {
+     "path": "armament/0/summary",
+     "note": "The wiki keeps the half damage to infantry and double to civilian buildings on charged shots; the charged weapon in the data has neither. The manual says that a charge also lengthens the reach; the data gives both beams the same.",
+     "sources_disagree": true
+    },
+    {
+     "path": "abilities/0",
+     "note": "The wiki names allied refineries and extractors; the data's filter takes any Tiberium or money-storing structure and states no side (SpecialPower_ConversionBeam in GlobalData/SpecialPowerTemplates.xml, EA XML).",
+     "sources_disagree": true
+    },
+    {
+     "path": "abilities/0/cooldown",
+     "note": "The band follows the reload of the power in the data (SpecialPower_ConversionBeam in GlobalData/SpecialPowerTemplates.xml, EA XML); CNCNZ lists no wait at all.",
+     "sources_disagree": true
+    },
+    {
+     "path": "abilities/0/summary",
+     "note": "For the Reserves the wiki doubles the store; the data keeps the store and halves what each charged shot uses (Reaper17/Units/Reaper17DevourerTank.xml and Weapon.xml, EA XML). Either way the shots double.",
+     "sources_disagree": true
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Left empty: the data gives no bonus against armour and no official text or label names the job; the wiki's remark that it works well on vehicles is not a label."
+    },
+    {
+     "path": "counters/1",
+     "note": "The Scorpion's lower price and shorter reach are from its data files; the comparison of strength is the wiki's."
+    },
+    {
+     "path": "countered_by/1",
+     "note": "The rocket troops are reasoned from the half damage the beam does to infantry."
+    },
+    {
+     "path": "combos/1",
+     "note": "The two escort entries are reasoned from the weaknesses to infantry and aircraft."
+    },
+    {
+     "path": "combos/2",
+     "note": "Reasoned: it cannot fire upward."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent k2",
+   "fit_notes": [
+    {
+     "path": "abilities/0/patterns",
+     "used": "overclock-self",
+     "wanted": "charge the weapon from a resource field",
+     "note": "The boost is filled by standing at Tiberium, is paid out of that source and lasts a count of shots, not a time; the Reaper Tripod has the same."
+    },
+    {
+     "path": "resources",
+     "used": "(none)",
+     "wanted": "a stock of charged shots refilled from the map",
+     "note": "Limited ammo would suggest the gun can run dry, and only the charged shots run out."
+    }
+   ],
+   "atypical": [
+    {
+     "path": "mobility/base",
+     "rule": "mobility:hover allowed.speed-bands slow",
+     "note": "A hovering tank that moves a touch slower than the basic rifle squad."
+    }
+   ]
+  }
+ ]
+}

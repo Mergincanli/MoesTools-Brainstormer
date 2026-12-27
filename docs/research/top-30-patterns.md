@@ -12,8 +12,8 @@ Which of the 103 ability patterns fit best when one player is the unit, in a top
 |---|---|---|---|---|---|---|---|---|
 | 1 | [Repair and heal allies](../../data/patterns/repair-allies.json) | Support | **24** | 5 of 5 | high | low | low | 13 |
 | 2 | [Deploy into siege mode](../../data/patterns/deploy-siege-mode.json) | Mode change | **23** | 5 of 5 | medium | low | low | 7 |
-| 3 | [Become invulnerable](../../data/patterns/become-invulnerable.json) | Defence | **22** | 5 of 5 | medium | low | medium | 8 |
-| 4 | [Fire a power shot](../../data/patterns/fire-power-shot.json) | Weapon behaviour | **22** | 5 of 5 | low | low | low | 8 |
+| 3 | [Fire a power shot](../../data/patterns/fire-power-shot.json) | Weapon behaviour | **22** | 5 of 5 | low | low | low | 9 |
+| 4 | [Become invulnerable](../../data/patterns/become-invulnerable.json) | Defence | **22** | 5 of 5 | medium | low | medium | 8 |
 | 5 | [Steer a delayed blast](../../data/patterns/steer-delayed-blast.json) | Weapon behaviour | **22** | 5 of 5 | medium | medium | low | 6 |
 | 6 | [Pull a target](../../data/patterns/pull-target.json) | Control | **22** | 5 of 5 | medium | medium | low | 5 |
 | 7 | [Leave a hazard zone](../../data/patterns/leave-hazard-zone.json) | Area | **21** | 4 of 5 | medium | low | low | 8 |
@@ -53,13 +53,13 @@ You hold a beam on a hurt teammate and decide who stays in the fight, while stan
 
 You choose your ground, plant yourself and trade your legs for a much bigger punch, knowing you can't leave quickly. Enemies can flank the firing arc, shell you, dive you during set-up or stun you out of the mode. Try Siege gun first, or Lockdown to keep your own gun and speed it up. Watch set-up time: about a second and clearly shown, so you are neither a sitting duck nor a free turret.
 
-### 3. Become invulnerable
-
-You get a brief spell where nothing can hurt you, and the fun is picking exactly which enemy burst to swallow. They can hold fire, knock you about and punish you the moment the glow ends. Try Untouchable shell first, then Linked guardian so a support can carry one teammate through a push. Watch what you can still do inside the window, because protected players who take objectives leave the other team nothing to answer with.
-
-### 4. Fire a power shot
+### 3. Fire a power shot
 
 You save one huge shot, show your hand for a moment, and land it on whoever matters most right now. Enemies can step off the aim line, duck behind hard cover or rush you while you wind up. Build Wind-up shot first, and try Piercing line once corridors reward catching a row of people. Watch damage against warning time, since a brief tell before a one-hit death will feel cheap.
+
+### 4. Become invulnerable
+
+You get a brief spell where nothing can hurt you, and the fun is picking exactly which enemy burst to swallow. They can hold fire, knock you about and punish you the moment the glow ends. Try Untouchable shell first, then Linked guardian so a support can carry one teammate through a push. Watch what you can still do inside the window, because protected players who take objectives leave the other team nothing to answer with.
 
 ### 5. Steer a delayed blast
 
