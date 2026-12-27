@@ -144,7 +144,7 @@ describe('the text of a unit and of the board', () => {
     assert.ok(units.some(u => realUnitsOf(app, u).length))
     const text = boardText(app, b)
     for (const x of ['## Ideas', 'My note', 'Stars: 2 of 5', 'Tags: x', ...units.map(u => u.card.text.name)]) assert.ok(text.includes(x), x)
-    assert.ok(!/undefined|\[object/.test(text) && !/unit:|pattern:/.test(text))
+    assert.ok(!/undefined|\[object/.test(text) && !/(?:unit|pattern):[a-z]/.test(text)) // an id follows at once; "near this unit: a minion ..." is plain text
   })
 })
 

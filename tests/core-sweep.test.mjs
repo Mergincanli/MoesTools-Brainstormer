@@ -378,7 +378,8 @@ describe('locks: each set at its own step, the steps before it keep to it (I1, G
       tried++
       const trait = (v.overrides?.implies ?? p.generator.implies).find(l => keyBound.has(l)).split(':')[1]
       const kind = (v.overrides?.kinds ?? p.generator.kinds)[0]
-      const cooldown = Object.keys(data.rules.cooldowns[kind] ?? {}).find(b => data.rules.cooldowns[kind][b] > 0) ?? null
+      const hard = data.rules.hard_control.entries.some(e => e.class === 'stun' && e.pattern === p.id && (e.variants ?? [v.id]).includes(v.id)) // a stun takes medium or long (A4)
+      const cooldown = hard ? 'medium' : Object.keys(data.rules.cooldowns[kind] ?? {}).find(b => data.rules.cooldowns[kind][b] > 0) ?? null
       const abilities = [{ pattern: p.id, variant: v.id, kind, cooldown }]
       const r = roll(data, { seed: `lock-extra-${p.id}`, spice: 5, locks: { abilities } })
       assert.ok(r.ok, `${p.id}/${v.id}: ${r.reason}`)

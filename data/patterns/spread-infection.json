@@ -6,9 +6,9 @@
   "status": "proposed",
   "name": "Spread an infection",
   "aliases": ["contagion", "plague", "jumping sickness"],
-  "source_terms": ["Data Worm", "Virus", "Spores", "Malefic Visions", "Epidemic", "Toxic Overload"],
+  "source_terms": ["Data Worm", "Virus", "Spores", "Malefic Visions", "Epidemic", "Toxic Overload", "Biotoxin Bomb"],
   "category": "weapon-behaviour",
-  "summary": "A unit infects one enemy, who loses health over time until the sickness bursts, and when the victim dies it jumps to another enemy close by, so one use can travel through a packed group. Repair or a cleanse ends it early. The answers are to be cured in time, to get away from friends before dying, and to keep a group spread out. A weapon's plain damage-over-time trait does not jump, a chain weapon jumps at once, and an infester that rides on its host is a unit of its own (infest-vehicle).",
+  "summary": "A unit infects one enemy, who loses health over time until the sickness bursts, and when the victim dies it jumps to another enemy close by, so one use can travel through a packed group. In one form it passes to whoever stands near the sick, friend or foe, without waiting for a death. Repair or a cleanse ends it early. The answers are to be cured in time, to get away from friends before dying, and to keep a group spread out. A weapon's plain damage-over-time trait does not jump, a chain weapon jumps at once, and an infester that rides on its host is a unit of its own (infest-vehicle).",
   "counterplay": [
     "Get repaired or healed before you die: a cure ends it on you and stops it going further.",
     "Move away from your friends while you are sick, so it has nobody to jump to.",
@@ -16,7 +16,7 @@
     "Pressure whoever infects, so they cannot pick a victim in the middle of your group.",
     "If it has already jumped, keep the sick away from the healthy and from each other, and cure whoever is closest to falling first."
   ],
-  "source_units": ["cnc4.nod.hijacker"],
+  "source_units": ["cnc4.nod.hijacker", "dow1.chaos.hell-talon"],
   "other_examples": [
     {
       "game": "ra2",
@@ -110,9 +110,9 @@
       "A friend who can cure you must reach you without bringing others along."
     ],
     "teammates": [
-      "Shoot a sick enemy while they stand among their friends, since their death passes it on.",
       "Keep enemies bunched with slows and chokepoints, so the sickness has neighbours to reach.",
-      "Follow a sick enemy who runs for a cure, and stop whoever tries to give it.",
+      "When a sick enemy runs for a cure, shoot whoever comes to give it.",
+      "Shoot a sick enemy while they stand among their friends, since their death passes it on.",
       "On the other side, a healer reaches the sick first and keeps the others back."
     ],
     "controls": [
@@ -121,7 +121,7 @@
       "The universal keys work as on every unit."
     ],
     "feedback": [
-      "A coloured mark with a draining bar sits over each sick unit, and a thread flashes from a dying victim to the next.",
+      "A coloured mark with a draining bar sits over each sick unit, and a thread flashes to whoever catches it next.",
       "A rising pulse sound tells both sides that someone is close to bursting.",
       "A count shows how far one infection has travelled.",
       "A cleansing flash marks a cure."
@@ -206,6 +206,27 @@
       "summary": "On a key, infect one enemy. Each time a sick enemy dies, the sickness leaps to two others close by, up to a limit.",
       "min_spice": 4,
       "seen_in": "Risk of Rain 2 Acrid's Epidemic"
+    },
+    {
+      "id": "catching-plague",
+      "name": "Catching plague",
+      "summary": "On a key, drop a plague bomb on enemies very close to you. After a moment the sickness passes to healthy units beside the sick, your side too. Whoever has had it is safe from it for a while.",
+      "min_spice": 3,
+      "seen_in": "Dawn of War Hell Talon (Biotoxin Bomb)",
+      "overrides": {
+        "adds_strengths": [
+          {
+            "ref": "pattern:spread-infection",
+            "why": "It passes on without a kill, so one bomb can wear down a whole group that stays together."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:spread-infection",
+            "why": "It has to come very close to drop it, and the sickness passes to its own side as well."
+          }
+        ]
+      }
     }
   ],
   "generator": {

@@ -1,0 +1,576 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "supcom",
+  "units": [
+    {
+      "id": "supcom.uef.stinger",
+      "game": "supcom",
+      "faction": "uef",
+      "name": "Stinger",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["scout"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech 2 factory",
+        "basis": "The UEF tier 2 gunship, built at an air factory once it has been upgraded to the second tech level."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 340,
+        "basis": "Mass plus energy at the registry's exchange rate comes to about two-thirds more than the Pillar and Rhino tanks the bands are anchored on. All four tier 2 gunships cost the same. It is energy-hungry: for its mass it costs about four times the energy the Pillar does."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "very-fast",
+        "speed_raw": 3,
+        "notes": "Three times the pace of the light assault bots and several times faster than the Pillar tank. Among aircraft it is quicker than the first transports but slower than the fighters: even a tier 1 interceptor outpaces it by about a quarter. It crosses water and other obstacles that stop land units."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A hovering gunship with its gun slung underneath and one clamp that holds a small land unit below it."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["crew-casualties"],
+        "notes": "Step 4 of the armour-class steps decided: a gunship is the helicopter kind, so it is light, although the wiki calls it the toughest of the tier 2 gunships. Kills raise its health and give it slow healing, as for every unit in the game. A bot hanging from the clamp can be shot dead while the gunship flies on, which is why crew casualties is coded instead of a plain health bar."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees nearly twice as far as the light assault bots. It has no radar of its own."
+      },
+      "armament": [
+        {
+          "name": "Hells Fury Riot Gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
+          "traits": [],
+          "summary": "A single rapid-firing gun under the hull that pours a stream of shots into one target. It has no blast, so it works through a group one unit at a time. It reaches over half as far again as the light assault bots' guns. It hits land units, buildings and ships, and in the air only other gunships and transports."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 1,
+          "kind": "passenger-firing"
+        },
+        "notes": "The source shows no pilot. The one clamp lifts one land unit: the manual says a light vehicle or bot, and the wiki's pages add units of up to tier 2, such as a flak unit. Only the light assault bots can shoot while they hang from it; anything else, such as an engineer or a flak unit, just rides until it is set down."
+      },
+      "abilities": [
+        {
+          "name": "Transportation clamp",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "One clamp under the gunship picks up a single land unit and flies it into the fight. A light assault bot keeps firing while it hangs there, adding its gun to the Stinger's.",
+          "patterns": ["passenger-sets-weapon"]
+        }
+      ],
+      "resources": ["fuel"],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "A rider that has not been set down is lost with it. The falling hulk does a little damage where it lands, which does not count as a death blast."
+      },
+      "strengths": [
+        {
+          "ref": "passengers:1",
+          "why": "It can lift an engineer, a flak unit or a gun-toting bot straight across water and rough ground into the fight."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its fast, heavy stream of shots wears down whatever it picks, above all targets that move slowly."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Among the tier 2 gunships of all four sides it has the toughest hull."
+        },
+        {
+          "ref": "speed:very-fast",
+          "why": "It can fly off when ground defences threaten it and strike again where the enemy is weak."
+        },
+        {
+          "ref": "sight:long",
+          "why": "It sees far past a ground unit's view, so it spots trouble for the team."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "It hurts one target at a time, and its gun cannot reach any aircraft except gunships and transports, so fighters can attack it without reply."
+        },
+        {
+          "ref": "resource:fuel",
+          "why": "Flying drains its tank; once empty it crawls until it has refuelled on the ground or at a pad."
+        },
+        {
+          "ref": "armour-model:crew-casualties",
+          "why": "Whatever hangs from the clamp is out in the open and can be destroyed while the gunship lives."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Fighters are faster and it has nothing to answer them with, and anti-aircraft units and turrets shoot it down or keep it away."
+        },
+        {
+          "ref": "weapon:flak",
+          "why": "Flak turrets deny it the airspace, and the bursts also kill a bot hanging from the clamp before it does much."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "speed:<=slow",
+          "why": "Its rapid single-target fire is very effective against anything that moves slowly."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It raids undefended buildings, mass extractors above all."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "About ten of them, with fighters for cover, can fly in and kill the enemy commander, as long as flak and shields around it are thin."
+        },
+        {
+          "ref": "pattern:raise-shield",
+          "why": "It can slip in under the edge of a large shield dome and shoot the generator."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A bot with its own machine gun, hung from the clamp, adds steady extra fire."
+        },
+        {
+          "ref": "unit:supcom.uef.mech-marine",
+          "why": "The UEF light assault bot that the sources hang from the clamp for more firepower."
+        },
+        {
+          "ref": "role:engineer",
+          "why": "Lift an engineer in, shoot away the defences around a target and let the engineer capture it."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Fighters that clear the sky first let it work, and it can set a flak unit down where cover is needed."
+        },
+        {
+          "ref": "role:assault",
+          "why": "Over an advancing ground army it picks off the key targets."
+        }
+      ],
+      "memorable": "A gunship with one clamp that carries a little friend into battle, who keeps shooting from underneath.",
+      "as_player": "You fly a quick, sturdy gunship and pour fire into one target at a time. Clip a teammate's light bot under you and its gun joins yours, or drop an engineer behind the lines. Stay clear of flak and fighters, and watch your fuel.",
+      "sources": [
+        {
+          "url": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf",
+          "title": "Supreme Commander PC manual (English), THQ Nordic",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "First game (2007)",
+          "note": "PDF page 13, the T2 Gunship entry: one rapid-firing gun and a clamp that lifts one light vehicle or bot. PDF page 6 calls the army the commander builds robotic, and PDF page 9 says aircraft low on fuel slow down but can still shoot.",
+          "supports": ["name", "nature", "armament/0", "abilities/0", "crew/passengers", "resources"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/UEF_T2_Gunship",
+          "title": "UEF T2 Gunship, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "The unit's own page: single-target gun with no damage radius, good against slow targets, close cover for armies, and a hook for one tier 1 or 2 unit, with a Mech Marine or an engineer as tips.",
+          "supports": ["armament/0", "abilities/0", "crew/passengers", "strengths", "weaknesses", "counters", "combos"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_UEA0203",
+          "title": "Template:Unitvalues UEA0203, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "1.5.3599",
+          "note": "The unit data: type name Gunship and its one-line description (the game's own text), price, health, speed, sight, fuel time, gun category and reach, crash damage.",
+          "supports": [
+            "name",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "armour",
+            "sensors",
+            "armament/0/delivery",
+            "armament/0/range",
+            "resources"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/T2_gunship",
+          "title": "T2 gunship, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Compares the four tier 2 gunships: gun under the hull, fire at other gunships but not planes, fighters and flak as answers, raids on mass extractors, and the Stinger as the toughest with a clamp.",
+          "supports": [
+            "armament/0/can_target",
+            "armour",
+            "cost_band",
+            "mobility",
+            "strengths",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Transport",
+          "title": "Transport, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Clamp table with the Stinger's single clamp, the rule that only light assault bots can fire while carried, and the loss of the cargo when a carrier is destroyed.",
+          "supports": ["crew/passengers", "abilities/0", "on_death"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "crew/passengers",
+          "note": "What the clamp can lift. The manual limits the lift to one small vehicle or robot. The unit page, the T2 gunship page and the Transport page's table say one tier 1 or tier 2 unit, although the Transport page's own clamp rule says a tier 2 unit needs two clamps.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/family",
+          "note": "No page read says whether the gun fires bullets or shells. The wiki's UEF weaponry page has it shooting projectiles in a fast, unbroken run at its target, so it is coded as a machine gun; autocannon is the other reading."
+        },
+        {
+          "path": "mobility/base",
+          "note": "The wiki's Aircraft page says gunships hover while they attack, and the table of roles and abilities (Unit roles in various combat theaters, Supreme Commander Wiki) lets tier 2 gunships shoot other gunships and transports only, which is the low air layer."
+        },
+        {
+          "path": "counters",
+          "note": "The shield entry rests on the wiki's Shield page, which says a gunship is able to pass beneath the rim of a big dome and shoot what makes it."
+        },
+        {
+          "path": "armour/models",
+          "note": "The wiki's Ghetto Gunship page says that from tier 2 on, the area damage of flak soon wipes out bots that are still being carried. That is why the riders can die while the gunship lives, and why flak is listed against it."
+        },
+        {
+          "path": "resources",
+          "note": "The wiki's Fuel page says an aircraft out of fuel slows right down without crashing, refills slowly on the ground and at once on a pad or carrier."
+        },
+        {
+          "path": "on_death",
+          "note": "The wreck rests on the wiki's Reclaim page, which says destroyed units leave wreckage that can be reclaimed; no page read says it of the Stinger itself."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout comes only from its long sight, by the roles rule. No page read has the Stinger scouting; the sources give it raids, support for armies and strikes on the enemy commander."
+        },
+        {
+          "path": "counters/2",
+          "note": "The commander entry: the cited T2 gunship page names this use, and the wiki's Gunship kill strategy page gives the numbers, the fighter cover and the warning about flak and shields."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s5-supcom",
+      "fit_notes": [
+        {
+          "path": "crew/passengers/kind",
+          "used": "passenger-firing",
+          "wanted": "a rider slung outside who keeps firing",
+          "note": "The rider does not sit inside and use a port; it dangles under the hull, shoots with its own gun and can be hit there."
+        }
+      ]
+    },
+    {
+      "id": "supcom.aeon.mercy",
+      "game": "supcom",
+      "faction": "aeon",
+      "name": "Mercy",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech 2 factory",
+        "basis": "Built like an aircraft by Aeon air factories that can make tier 2 units, not fired from a missile launcher. The Aeon carriers cannot build it."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 340,
+        "basis": "The same price as a tier 2 gunship: mass plus energy at the registry's exchange rate is about two-thirds more than the Pillar and Rhino tanks the bands are anchored on. It is energy-hungry: for its mass it costs about four times the energy the Pillar does."
+      },
+      "mobility": {
+        "base": "jet",
+        "handling": "forward-only",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.5,
+        "notes": "Two and a half times the pace of the light assault bots, which is on the edge between fast and very fast, so it takes fast. It is slower than the tier 2 gunships, and the tier 1 interceptors are half as fast again. It can land and wait on the ground."
+      },
+      "body": {
+        "plan": "fixed-wing",
+        "size": "medium",
+        "notes": "A flying bomb with a rocket-shaped hull and a pod on each side, as the page's pictures show; the wiki likens its look and job to the V-1."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 4 of the armour-class steps decided: a plane is light. Its health is almost nothing, about a hundredth of a tier 2 gunship's."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little less far than the light assault bots, and its attack reaches further than it can see by itself."
+      },
+      "armament": [
+        {
+          "name": "Kamikaze",
+          "slot": "primary",
+          "family": "explosives",
+          "damage": "explosive",
+          "mount": "body-aim",
+          "delivery": "ram",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["splash"],
+          "patterns": ["self-destruct"],
+          "summary": "A one-time attack: the Mercy closes in and breaks up into a whirl of bombs, destroying itself. One very heavy blast covers a wide circle, enough to wreck a group of units or a tight row of buildings. It strikes land units, buildings and ships, but never aircraft."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "No pilot: the game's own text treats it as hardly anything but a steerable missile with a load on it."
+      },
+      "abilities": [
+        {
+          "name": "Fuel",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Its tank lasts only a short time in the air, and when it runs dry the Mercy blows up. It cannot dock or refuel. Landing and waiting on the ground saves what is left.",
+          "patterns": ["live-on-a-clock"]
+        }
+      ],
+      "resources": ["fuel"],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Its own attack uses it up, which is the self-destruct on its weapon rather than a death outcome. A Mercy shot down on the way is not said to deliver its blast; only a very small crash damage is listed."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:self-destruct",
+          "why": "It gives itself up for an enormous hit; six of them destroy most commanders."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "The wide blast catches moving groups and bunched buildings at once."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "It passes over basic anti-aircraft guns too quickly for them to do much."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:live-on-a-clock",
+          "why": "Its fuel runs out very soon and it then explodes, so it must strike soon after it is built or sit on the ground."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "It has hardly any health, so flak that catches it on the way in kills it."
+        },
+        {
+          "ref": "pattern:self-destruct",
+          "why": "It works only once: one that is shot down, or that spends itself on a shield, is wasted."
+        },
+        {
+          "ref": "cost:high",
+          "why": "Each strike spends a unit that costs more than a tank."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:flak",
+          "why": "Mobile flak that patrols or draws the Mercies away from their mark is the recommended answer."
+        },
+        {
+          "ref": "pattern:raise-shield",
+          "why": "A shield dome soaks up the blast: a small mobile one costs the attacker two Mercies to break."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Anti-aircraft units in numbers can shoot some down on the way, though the simplest ones are too weak to manage it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "availability:unique",
+          "why": "A handful striking together kills the enemy commander, which punishes one that pushes forward early."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "The wide blast does well against an army on the move."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Tightly packed buildings go down together."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:self-destruct",
+          "why": "Mercies are far stronger striking in a group, built at many factories or landed until enough are ready."
+        },
+        {
+          "ref": "unit:supcom.aeon.mercy",
+          "why": "More Mercies make the group that gets through and kills."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Other aircraft can draw the enemy's anti-aircraft fire one way while the Mercies come in from another."
+        }
+      ],
+      "memorable": "A flying bomb on a very short fuel clock, a handful of which can kill a commander.",
+      "as_player": "You are the missile: one short flight and one huge blast. The fuel clock runs while you are in the air, so land and wait, then strike together with your team. Look for gaps in the flak and shields, because you get one try.",
+      "sources": [
+        {
+          "url": "https://supcom.fandom.com/wiki/Aeon_T2_Guided_Missile",
+          "title": "Aeon T2 Guided Missile, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "The unit's own page: the one-use bomb cluster, fuel that cannot be refilled and explodes it when empty, landing to save fuel, group strikes, shields and flak as counters, commander kills and the V-1 comparison.",
+          "supports": [
+            "tier",
+            "body",
+            "armament/0",
+            "abilities/0",
+            "resources",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_DAA0206",
+          "title": "Template:Unitvalues DAA0206, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "1.5.3599",
+          "note": "The unit data: type name Guided Missile and its one-line description (the game's own text), price, health, speed, sight, fuel time, the Kamikaze attack with its blast area and reach, crash damage.",
+          "supports": [
+            "name",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "armour",
+            "sensors",
+            "armament/0/range",
+            "armament/0/traits",
+            "resources"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Kamikaze",
+          "title": "Kamikaze, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Names the Mercy as a suicide weapon that explodes on hitting its target, best used in numbers.",
+          "supports": ["armament/0/delivery", "armament/0/patterns", "combos"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Unique_units",
+          "title": "Unique units, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Calls it a guided suicide missile with little fuel, deadly in groups unless anti-aircraft fire downs them first.",
+          "supports": ["armament/0/delivery", "weaknesses", "countered_by", "on_death"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities",
+          "title": "Unit roles in various combat theaters & abilities, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Forged Alliance",
+          "note": "The tables list the Mercy among the air units that can attack land, water surface and hovering targets, and not among those that can attack aircraft.",
+          "supports": ["armament/0/can_target"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Raider follows the rules (light, fast, attacks only the ground) but looks wrong for a unit that is used up by its one attack."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "The unit page says the Mercy lets loose a spinning bunch of bombs, and that doing so destroys it. The Kamikaze page says it explodes on impact with the target, and the game's own line calls the whole unit a missile carrying its load. Coded as a ram; a launched shot is the other reading.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The data gives the Kamikaze attack a reach well beyond the Mercy's own sight, which makes it off-screen by the rule. In play the Mercy flies at its target, so it can also be read as a hit at close quarters."
+        },
+        {
+          "path": "mobility/base",
+          "note": "No page read says how high the Mercy flies. It is coded in high air because tier 2 gunship guns reach only gunships and transports (the wiki's T2 gunship page and table of roles), and the Mercy is neither."
+        },
+        {
+          "path": "body/size",
+          "note": "No page read gives its size. The official line treats it as barely more than a missile, so it is medium, the smallest an aircraft can be; going by the example of jets it would be large."
+        },
+        {
+          "path": "nature",
+          "note": "The Mercy came after the manual, which on PDF page 6 calls the army an Aeon or other commander builds robotic (Supreme Commander PC manual, THQ Nordic)."
+        },
+        {
+          "path": "on_death",
+          "note": "The wreck rests on the wiki's Reclaim page, which says destroyed units leave wreckage that can be reclaimed; no page read says it of the Mercy. The data files its attack under the Death category, and no page says outright that a downed one fails to blast; the Unique units page only implies it."
+        },
+        {
+          "path": "countered_by",
+          "note": "The unit page says tier 1 and 2 anti-aircraft fire kills too slowly and tier 3 wastes shots, and that flak and shields work; the Unique units page says anti-aircraft fire can down them first."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The wiki's Fuel page says landed aircraft slowly refill, while the unit page says the Mercy cannot refuel and speaks of landing only as a way to save fuel. It is coded as a clock that landing stops.",
+          "sources_disagree": true
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "raider",
+          "wanted": "one-way strike",
+          "note": "The roles steps give raider to a fast light unit, but the Mercy does not hit and run: it flies once and is spent."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s5-supcom"
+    }
+  ]
+}

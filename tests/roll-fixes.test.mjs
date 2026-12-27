@@ -247,7 +247,7 @@ describe('the parts and text rulings', () => {
 
   it("HC7: a second form's cryo, emp, psionic or magnetic weapon owes its escape line", () => {
     let seen = 0
-    for (let i = 0; i < 80 && seen < 3; i++) {
+    for (let i = 0; i < 400 && seen < 3; i++) {
       const r = roll(data, { seed: `hc7-${i}`, spice: 5, inputs: { tier: 't3' }, locks: { signature: { pattern: 'transform', variant: pat('transform').variants[i % 6].id, kind: 'active', cooldown: 'medium' } } })
       if (!r.ok) continue
       const w = r.card.parts.modes[0]?.armament?.[0]

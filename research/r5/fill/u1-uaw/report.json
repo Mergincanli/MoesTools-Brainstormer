@@ -1,0 +1,574 @@
+{
+  "file_written": "data/units/uaw.json",
+  "units": [
+    "uaw.hierarchy.habitat-walker",
+    "uaw.hierarchy.orlok-the-eternal"
+  ],
+  "validator_result": "node scripts/validate.mjs . ends OK with no errors. Two ATYPICAL lines on my units, both on the Habitat Walker (sizes:huge min_tier t3 and armour-classes:super-heavy min_tier t3), both recorded in atypical. Warnings only: planned patterns, source_units not yet synced, links to units not researched yet.",
+  "copy_check_result": "Exit 0 with --only for each cited page: 11 pages checked from cache, none unchecked, no shared runs. A second six-word check of the unit file against all 167 cached pages of the three sites, cited or not, found none.",
+  "hesitations": [
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "roles/primary",
+      "chosen": "engineer",
+      "alternatives": [
+        "assault",
+        "siege"
+      ],
+      "reason": "Stat box type line (top of the walker page) says it is a production walker, which is no role word. Step 2 lets a job given through buttons decide and counts a unit that trains soldiers as an engineer structure, but step 2 also opens with non-fighters, and this unit has a real gun. Reading it as a fighter would send it to step 5 and give assault."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "roles/secondary",
+      "chosen": "anti-air, siege",
+      "alternatives": [
+        "anti-air only",
+        "siege, anti-air"
+      ],
+      "reason": "Siege rests on the Radiator Artillery part (Crown Hardpoints list). The siege coding rule speaks of an innate button, and this button comes from an upgrade; it is also not stated that radiation harms buildings. Kept because step 5 counts upgrades and the faction page (play style paragraph) lists that artillery as the siege fit. One part each, so roles list order decides."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "roles/secondary",
+      "chosen": "no assault",
+      "alternatives": [
+        "assault"
+      ],
+      "reason": "Step 4 assault wants a main weapon reaching no further than the main battle tanks. The head cannons, per the older revision stat lines, reach a little past the longest of them (Conqueror in Light)."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "body/size",
+      "chosen": "huge",
+      "alternatives": [
+        "large"
+      ],
+      "reason": "Huge needs tier three by the combination rule, so it sits in atypical. No page gives a footprint in tank widths; the size words are the stat box of the older revision and the General section."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "armament/0/mount",
+      "chosen": "slow-turret",
+      "alternatives": [
+        "body-aim",
+        "free-aim"
+      ],
+      "reason": "General section: barrels on both sides of the head, nothing on how they turn. Patch Two notes say walkers now aim all turrets, which does not clearly cover the head guns."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "armament/0/range",
+      "chosen": "long",
+      "alternatives": [
+        "off-screen"
+      ],
+      "reason": "Reach comes only from the older revision; it stays inside the unit sight figure. The Range Enhancer would push it past sight, but upgrades do not count toward bands."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "armament/0/can_target",
+      "chosen": "infantry, ground-vehicle, structure",
+      "alternatives": [
+        "also low-air"
+      ],
+      "reason": "No line says in so many words that the head cannons miss fliers. Commanded rule lists air only when a source says so; the faction page tips say aircraft are a problem needing other answers."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "armament/1/mount",
+      "chosen": "free-aim",
+      "alternatives": [
+        "slow-turret"
+      ],
+      "reason": "A leg turret. The rule gives slow-turret to the main turret and guns turning with it; nothing says this one turns with the head."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "armament/1/range",
+      "chosen": "off-screen",
+      "alternatives": [
+        "long"
+      ],
+      "reason": "Leg Hardpoints list gives a reach only slightly above the walker sight figure in the stat box. The margin is small and compares a current page figure with the carrying unit."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "armament/2/range",
+      "chosen": "medium",
+      "alternatives": [
+        "long"
+      ],
+      "reason": "No reach anywhere (Leg Hardpoints list, both revisions). Family default used; no written fallback rule found."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "armament/2/delivery",
+      "chosen": "hitscan",
+      "alternatives": [
+        "beam"
+      ],
+      "reason": "No page says how the arc travels, so the tesla family default."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "armament/2/can_target",
+      "chosen": "low-air, high-air",
+      "alternatives": [
+        "also ground-vehicle and infantry"
+      ],
+      "reason": "The part is called an anti-air weapon (Leg Hardpoints list and Assault Tech Tree), which by the label step lists air only. No page says it can hit ground."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "armament/2/patterns",
+      "chosen": "upgrade-in-field, deal-percent-damage",
+      "alternatives": [
+        "upgrade-in-field only"
+      ],
+      "reason": "Damage line is a bare percentage with no base stated. Read as a share of health; that is an inference, not something a page says."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "armament/3",
+      "chosen": "separate acquired entry for the irradiated head cannons, no convert-on-kill",
+      "alternatives": [
+        "only a line in the primary summary",
+        "add convert-on-kill",
+        "a second entry for the irradiated Plasma Turret"
+      ],
+      "reason": "Registry note asks one acquired entry per named unit and keeps convert-on-kill for stock radiation. Upgrades section does not say whether the bought leg turret is irradiated too."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "abilities/0/patterns",
+      "chosen": "produce-unit-in-field",
+      "alternatives": [
+        "add upgrade-in-field for the soldier pods"
+      ],
+      "reason": "The pods add new soldiers to the same button. The pattern summary also speaks of a large price and long wait, which fits cheap Grunts poorly; the registry note assigns it anyway."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "abilities/1",
+      "chosen": "passive with expose-core",
+      "alternatives": [
+        "no ability, armour models only"
+      ],
+      "reason": "The death puzzle is a distinct state in the General and Hardpoints sections and no word-list term says the body is untouchable."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "abilities/2/patterns",
+      "chosen": "bombard-area, leave-hazard-zone, upgrade-in-field",
+      "alternatives": [
+        "drop bombard-area",
+        "acquired artillery weapon instead of an ability"
+      ],
+      "reason": "Crown Hardpoints list: a warhead lobbed to a distance that leaves radiation. No page mentions impact damage or a warning marker. Coded as an ability because it has its own button and cooldown."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "abilities/3",
+      "chosen": "passive ability, source upgrade, launch-drones",
+      "alternatives": [
+        "armour model self-repair",
+        "heal-self",
+        "armour note only"
+      ],
+      "reason": "Repair Chamber orbs mend the host without a key. Armour models describe the unit as bought, so an upgrade cannot enter there; followed how an earlier batch treated upgrade-given self-repair."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "crew/model",
+      "chosen": "solo",
+      "alternatives": [
+        "driver-gunner"
+      ],
+      "reason": "Turrets that could fire beside the head cannons are all bought parts, which do not count."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "on_death/outcomes",
+      "chosen": "wreck (in-game)",
+      "alternatives": [
+        "wreck and death-blast",
+        "bail-out (proposal)"
+      ],
+      "reason": "Faction page tips and the Collector page say walker remains can be harvested. The core explodes, but no page says the blast hurts anything near."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "countered_by",
+      "chosen": "class:walker plus a unit link to the Assembly Walker",
+      "alternatives": [
+        "armour-class:super-heavy",
+        "leave the mirror match out"
+      ],
+      "reason": "Tactical Application section speaks only of the early mirror match; no word-list link singles out the bigger walker."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "confidence",
+      "chosen": "medium",
+      "alternatives": [
+        "high"
+      ],
+      "reason": "Only one established site describes the unit; the guide mission page mentions it in passing and a guide paragraph does not count."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "class",
+      "chosen": "walker",
+      "alternatives": [
+        "infantry"
+      ],
+      "reason": "Stat box movement type says infantry; Unit section says the armour counts as a vehicle. A large two-legged machine."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "nature",
+      "chosen": "crewed-machine",
+      "alternatives": [
+        "uncrewed-machine"
+      ],
+      "reason": "General section: a dead commander mind burned into a battle platform. Stat box says piloted and inorganic. Neither a crew nor a remote robot in the usual sense."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "availability",
+      "chosen": "unique",
+      "alternatives": [
+        "limited"
+      ],
+      "reason": "No page states a cap of one; registry note says heroes are unique with an uncertain entry."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry, siege",
+      "alternatives": [
+        "siege only",
+        "add anti-air instead"
+      ],
+      "reason": "Anti-infantry comes from splash on the alternate siege gun (step 2). Official text names no soldiers or other targets for it. The plasma hits air but has no air bonus."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "mobility/traits",
+      "chosen": "crush, transform",
+      "alternatives": [
+        "crush only"
+      ],
+      "reason": "Endure changes armour and guns but not movement; transform is added because the mode switches through the transform pattern."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "mobility/speed",
+      "chosen": "slow",
+      "alternatives": [
+        "very-slow"
+      ],
+      "reason": "The ratio sits just above the edge between the two bands, so it is slow; noted because a small change in either figure would move it."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "body/size",
+      "chosen": "large",
+      "alternatives": [
+        "medium"
+      ],
+      "reason": "Only the word large in the type line; no comparison with a tank or soldier."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "armour/class",
+      "chosen": "heavy",
+      "alternatives": [
+        "super-heavy",
+        "medium"
+      ],
+      "reason": "Hero armour is unmapped, so ordinary steps: assault hero and health well above the main tanks. Super-heavy wants a huge body at tier three."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "armament/0/mount",
+      "chosen": "slow-turret",
+      "alternatives": [
+        "free-aim",
+        "auto-target"
+      ],
+      "reason": "Unit section says the turret tracks by itself; in a commanded game that does not make auto-target. Large ground unit, so its main turret is slow."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "armament/0/can_target",
+      "chosen": "includes high-air",
+      "alternatives": [
+        "low-air only"
+      ],
+      "reason": "Assault Mode section says it attacks air. No page says whether the game splits fliers into layers."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "armament/1/slot",
+      "chosen": "secondary weapon",
+      "alternatives": [
+        "ability",
+        "primary"
+      ],
+      "reason": "Stat box lists it as a weapon, after the plasma cannon and before the siege cannons; it has no button. First listed weapon is the plasma cannon."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "armament/1/mount",
+      "chosen": "free-aim",
+      "alternatives": [
+        "body-aim",
+        "limited-arc"
+      ],
+      "reason": "An arm in a gunner seat: body-aim is never used on a gunner seat, and nothing shows how far it swings."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "armament/1/range",
+      "chosen": "melee",
+      "alternatives": [
+        "short"
+      ],
+      "reason": "Older revision gives a reach that by the ratio would be short, yet the same text calls the attack a ground melee one."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "armament/1/family",
+      "chosen": "blades",
+      "alternatives": [
+        "none",
+        "magnetic"
+      ],
+      "reason": "A crushing and drawing-in arm; the maker text describes a crushing arm with a tractor beam. Blades is the melee family."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "armament/1/can_target",
+      "chosen": "infantry, ground-vehicle, structure",
+      "alternatives": [
+        "no structure"
+      ],
+      "reason": "Ground attack per the older revision; the faction page says buildings are among what the side collects, but no page shows this arm hitting one."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "armament/2",
+      "chosen": "alternate weapon plus toggle",
+      "alternatives": [
+        "ability fired from its own button"
+      ],
+      "reason": "Special Abilities box describes it as a mode you switch to, with its own weapon in the stat box; the maker text before launch calls it a targeted ability."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "armament/2/family",
+      "chosen": "artillery, explosive, lobbed",
+      "alternatives": [
+        "plasma, energy"
+      ],
+      "reason": "The maker text speaks of energy projectors; the wiki says siege and bombard, and the guide says mortar rounds. A guide is where the lobbed delivery comes from most plainly."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "armament/2/mount",
+      "chosen": "slow-turret",
+      "alternatives": [
+        "free-aim"
+      ],
+      "reason": "Shoulder guns that replace the main turret; nothing on how they turn."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "armament/2/range",
+      "chosen": "off-screen",
+      "alternatives": [
+        "long"
+      ],
+      "reason": "Unit section: any revealed place on the map. Special Abilities box: anywhere in sight. Read together as team sight, past his own."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "abilities/0/kind",
+      "chosen": "toggle",
+      "alternatives": [
+        "deploy"
+      ],
+      "reason": "No page says whether he stands still in Siege Mode."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "abilities/1/patterns",
+      "chosen": "transform",
+      "alternatives": [
+        "brace",
+        "transform and heal-self"
+      ],
+      "reason": "A lasting second form that trades guns for armour. Brace is for a short burst; the slow mending is covered by the armour model in the mode."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "resources",
+      "chosen": "limited-ammo",
+      "alternatives": [
+        "kill-charge",
+        "none"
+      ],
+      "reason": "Siege ammo does not come back with time, but his own crushing refills it, which neither term describes."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "crew/model",
+      "chosen": "driver-gunner",
+      "alternatives": [
+        "solo"
+      ],
+      "reason": "The maker text has him crush while the plasma fires (abilities paragraph). If the arm only strikes on its own, one seat would do."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "on_death/outcomes",
+      "chosen": "bail-out (proposal)",
+      "alternatives": [
+        "wreck"
+      ],
+      "reason": "Walker remains are harvestable and his armour counts as a vehicle, but no page says this of him."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "confidence",
+      "chosen": "high",
+      "alternatives": [
+        "medium"
+      ],
+      "reason": "Two sites each describe him (wiki page and his own section in a news post carrying the publisher text). That text predates launch and differs on how the siege cannons behave."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "sources/kind",
+      "chosen": "community for the news post",
+      "alternatives": [
+        "official"
+      ],
+      "reason": "Publisher text read on a news site, not on the publisher own site; followed how the registry treated such a page before."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "countered_by",
+      "chosen": "Peacebringer and Vertigo",
+      "alternatives": [
+        "leave out as not naming this hero"
+      ],
+      "reason": "Both pages speak of heroes in general. Each entry has an uncertain note."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "armament/2/range",
+      "used": "medium",
+      "wanted": "a sourced reach",
+      "note": "No page gives the arc turret reach."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "armament/2/damage",
+      "used": "electric",
+      "wanted": "damage as a share of health",
+      "note": "Percentage shows only through the pattern link."
+    },
+    {
+      "unit": "uaw.hierarchy.habitat-walker",
+      "path": "armour/models",
+      "used": "zonal, ablative-plates",
+      "wanted": "core untouchable until outer parts are gone",
+      "note": "Only the expose-core pattern says it."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "resources",
+      "used": "limited-ammo",
+      "wanted": "ammunition fed by own melee",
+      "note": "Also a fit_note."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "armament/1/family",
+      "used": "blades",
+      "wanted": "crushing arm",
+      "note": "Also a fit_note."
+    },
+    {
+      "unit": "uaw.hierarchy.orlok-the-eternal",
+      "path": "abilities/0",
+      "used": "toggle",
+      "wanted": "a source on movement in Siege Mode",
+      "note": "Unknown whether he can walk or must stand."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "Siege from an upgrade button",
+      "note": "The siege coding rule names an innate button. Secondary step 5 counts upgrades. Unclear whether a bought artillery button can give siege there."
+    },
+    {
+      "topic": "Reach with no figure and no words",
+      "note": "No written fallback for range found; used the family default with an uncertain note."
+    },
+    {
+      "topic": "Melee by words, short by figure",
+      "note": "A melee arm with a listed reach many times that of other melee attacks falls in the short band by ratio."
+    },
+    {
+      "topic": "Self-repair given by an upgrade",
+      "note": "Armour models cover the unit as bought, while the ability rule wants a passive only when no term covers the mechanic. Both readings are defensible."
+    },
+    {
+      "topic": "Ammunition refilled by the unit itself",
+      "note": "limited-ammo says only a supporter, pickup or base refills; kill-charge says it powers an upgrade or ultimate."
+    },
+    {
+      "topic": "Self-striking melee arm and the two-weapons crew test",
+      "note": "The test asks for two weapons firing at once from separate mounts; it does not say whether an arm that may strike by itself counts."
+    },
+    {
+      "topic": "High air on plasma and tesla",
+      "note": "Neither family list allows high-air, yet the validator printed no ATYPICAL line for the two weapons that list it, so nothing was recorded in atypical for them."
+    }
+  ],
+  "new_mechanics": [],
+  "pages_read_not_cited": [
+    "https://universeatwar.fandom.com/wiki/Orlok_the_Eternal?oldid=4535",
+    "https://universeatwar.fandom.com/wiki/Amplifier",
+    "https://universeatwar.fandom.com/wiki/Saucer",
+    "https://universeatwar.fandom.com/wiki/Grunt",
+    "https://universeatwar.fandom.com/wiki/Collector",
+    "https://universeatwar.fandom.com/wiki/Vertigo",
+    "https://universeatwar.fandom.com/wiki/Assault_Tech_Tree",
+    "https://universeatwar.fandom.com/wiki/Mutant_Slaves",
+    "https://universeatwar.fandom.com/wiki/Apache",
+    "https://universeatwar.fandom.com/wiki/Lost_One",
+    "https://universeatwar.fandom.com/wiki/Tactical_Dynamic",
+    "https://universeatwar.fandom.com/wiki/Arrival_Site",
+    "https://universeatwar.fandom.com/wiki/Assembly_Walker",
+    "https://universeatwar.fandom.com/wiki/Reaper_Drone",
+    "https://universeatwar.fandom.com/wiki/Field_Inverter",
+    "https://universeatwar.fandom.com/wiki/Antimatter_Tank",
+    "https://universeatwar.fandom.com/wiki/Phase_Tank",
+    "https://universeatwar.fandom.com/wiki/Conqueror",
+    "https://universeatwar.fandom.com/wiki/Ohm_Robot?oldid=4680",
+    "https://universeatwar.fandom.com/wiki/Lord_Charos",
+    "https://universeatwar.fandom.com/wiki/Patch_3",
+    "https://universeatwar.fandom.com/wiki/05-03-08_(Patch_Two)",
+    "https://universeatwar.fandom.com/wiki/12-11-07_(Day_One)",
+    "https://www.gamepressure.com/universeatwarearthassault/mission-1-part-2-hierarchy/z81034",
+    "https://www.gamepressure.com/universeatwarearthassault/hierarchy-tree/z61023"
+  ],
+  "source_problems": "Habitat Walker page: the stat box names a Mass Driver that its hardpoint list does not have; the Repair Chamber prerequisite is given as the Assembly Walker; the arc turret damage is a percentage with no base; the current page has dropped weapon reach, taken from an older revision. Orlok page: the Unit section and the Special Abilities box word the siege reach differently; reach figures come from a revision older than Patch 3. The June 2007 news post predates launch (siege cannons thrown off after firing, which the current page does not show).",
+  "tool_problems": []
+}

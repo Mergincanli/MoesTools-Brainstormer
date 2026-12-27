@@ -1,0 +1,774 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "supcom",
+  "units": [
+    {
+      "id": "supcom.uef.atlantis",
+      "game": "supcom",
+      "faction": "uef",
+      "name": "Atlantis",
+      "flavour_affinity": ["allied"],
+      "class": "naval",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "transport",
+        "secondary": ["support", "engineer"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Experimental",
+        "basis": "An experimental (tech level 4 in the unit data), raised by builders with top-level construction; the game's tier map puts experimentals in the top band."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 13000,
+        "basis": "Mass plus energy counted at 150 to 1 lands many times over the very-high mark, although it is the least expensive of the game's experimentals."
+      },
+      "mobility": {
+        "base": "naval-surface",
+        "handling": "steer",
+        "traits": ["burrow"],
+        "speed": "very-slow",
+        "speed_raw": 0.63,
+        "notes": "A little under two thirds of a light assault bot's pace, and slower than the Pillar tank. Among ships it is far slower than frigates, destroyers and attack submarines, and about level with the strategic missile submarines. It dives and surfaces on an order. A ship turns as it goes, so steer is proposed."
+      },
+      "body": {
+        "plan": "ship",
+        "size": "huge",
+        "notes": "A giant submarine hull with room for a whole air force, four missile turrets and torpedo tubes."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 4 of the armour-class steps: experimental units are a super-heavy kind, and check A agrees for a huge unit at the top tier. It has far more health than any tank and no regeneration of its own; like other units it gains some only with veterancy, which is shared by the whole game."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": ["radar"],
+        "basis": "in-game",
+        "notes": "Sight is more than five times a light assault bot's, and it sees just as far under water. Radar and sonar reach about two and a half times further than its own eyes. It has no omni sensor."
+      },
+      "armament": [
+        {
+          "name": "Angler Torpedo",
+          "slot": "primary",
+          "family": "torpedoes",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["naval"],
+          "traits": ["homing"],
+          "summary": "Homing torpedoes in quick salvos of four, fired dived or surfaced and the only weapon that works under water. They hit ships, submarines and units walking on the sea bed, never anything on land, in the air or hovering. They reach nearly six times as far as a light assault bot's gun, a little short of what the carrier can see."
+        },
+        {
+          "name": "Flayer SAM Launcher",
+          "slot": "secondary",
+          "family": "guided-missiles",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "lock-on",
+          "range": "long",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "Four turrets of homing surface-to-air missiles that swat low and high fliers. They work only while the carrier is on the surface and cannot touch ships or ground units. Reach is three quarters of the torpedoes' and about four times a light bot's gun."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 150,
+          "kind": "passenger-cargo"
+        },
+        "notes": "One player steers and fires; the game treats it as an unmanned machine. The seats are hangar places for friendly aircraft, not for soldiers: up to 150 planes or gunships, fewer when they are big ones. Transport planes and the Aeon Mercy cannot dock."
+      },
+      "abilities": [
+        {
+          "name": "Dive / Surface",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "Switches between riding on the water and running under it. Dived, it is hidden from sight and radar and most weapons cannot reach it, but its anti-air missiles and aircraft servicing stop. It moves in both forms.",
+          "patterns": ["burrow"]
+        },
+        {
+          "name": "Build aircraft",
+          "kind": "active",
+          "source": "innate",
+          "summary": "While it stands still it can build any UEF aircraft except transports, much quicker than a top-tier air factory. Each plane draws on the side's mass and energy, which drain about four times as fast as at such a factory. One wiki page says it can do this under water too.",
+          "patterns": ["produce-unit-in-field"]
+        },
+        {
+          "name": "Air staging",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Friendly aircraft that dock are mended and have their fuel filled at once, apart from transports and the Mercy. This stops while the carrier is dived.",
+          "patterns": ["repair-allies", "resupply-allies"]
+        },
+        {
+          "name": "Aircraft storage",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Holds a large air wing inside, friendly planes included, and lets it out where it is needed. Planes docked before a dive travel hidden with it.",
+          "patterns": ["carry-passengers"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "submerged",
+          "name": "Submerged",
+          "via": "burrow",
+          "mobility": {
+            "base": "naval-submerged",
+            "handling": "steer"
+          },
+          "summary": "Under water it drops off radar and out of sight, though sonar still finds it. Torpedoes and depth charges can aim at it, and a strategic missile, or a tactical missile in shallow water, can catch it in a blast. Torpedoes keep firing; the anti-air launchers fall silent and aircraft can no longer dock for repair or fuel."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that builders can turn back into mass. It does not explode. No page read says what becomes of aircraft still inside."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:burrow",
+          "why": "Dived, it can be hurt by only a few kinds of weapon, so it picks when to show itself."
+        },
+        {
+          "ref": "range:long",
+          "why": "Its torpedoes out-reach nearly every torpedo launcher and submarine, so it often shoots first; the Cybran top-tier launcher and the Aeon Tempest are the named exceptions."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "A vast health pool that makes it a grave threat to any fleet."
+        },
+        {
+          "ref": "pattern:produce-unit-in-field",
+          "why": "A factory afloat: it can raise a fresh air wing just off an enemy shore."
+        },
+        {
+          "ref": "weapon:guided-missiles",
+          "why": "On the surface its homing missile turrets clear the sky around it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:burrow",
+          "why": "Anti-air fire and aircraft repair work only on the surface, where ships, bombers and land guns can all reach it."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Torpedoes only swim: it has no weapon of its own for targets on land."
+        },
+        {
+          "ref": "armour-model:flat-pool",
+          "why": "No torpedo defence and no healing before veterancy, so torpedo damage adds up."
+        },
+        {
+          "ref": "speed:very-slow",
+          "why": "It crawls, so once enemies close in it has little chance of getting away."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "A huge purchase, and building planes then drains the side's economy very fast."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Torpedo bombers and lines of torpedo launchers are the named ways to beat a dived one, and it cannot shoot torpedoes down."
+        },
+        {
+          "ref": "unit:supcom.seraphim.yathsou",
+          "why": "The Seraphim top-tier sub hunter fires torpedoes and is cheap enough to field in numbers that overwhelm the carrier; it is named its best naval answer."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "A strategic missile hurts it even under water, and tactical missiles can too in the shallows."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:naval",
+          "why": "Its torpedoes can sink whole groups of ships and submarines."
+        },
+        {
+          "ref": "unit:supcom.aeon.tempest",
+          "why": "Staying under, its torpedoes sink the Aeon diving battleship, a unit that costs well over twice as much."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Surfaced, its missile turrets shoot down the torpedo bombers and other planes that come for it."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "A UEF battleship beside it bombards ships and shore targets while the carrier handles submarines and aircraft."
+        },
+        {
+          "ref": "unit:supcom.uef.summit",
+          "why": "The named partner for that job: the battleship's big guns cover what the carrier's torpedoes and missiles cannot."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Friendly planes use it as a hidden forward base, docking for repair and fuel and riding along under water."
+        }
+      ],
+      "memorable": "A giant diving aircraft carrier that hides an air force under the sea and builds more of it.",
+      "as_player": "You drive a huge, slow carrier: stay under and hunt ships with homing torpedoes. Surface to launch and mend planes and to swat fliers, and stop to build more. Teammates who fly use you as their forward base.",
+      "sources": [
+        {
+          "url": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf",
+          "title": "Supreme Commander PC manual (English), THQ Nordic",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "note": "Atlantis entry on PDF page 14, read with pdftotext: an experimental diving carrier that moves aircraft over long distances while under water and serves as a moving repair and refuel pad. Manual of the first game. Page 6 calls the armies robots, led over a virtual link by the one pilot in the command unit.",
+          "supports": ["roles/primary", "abilities/0", "abilities/2", "abilities/3", "nature"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_UES0401",
+          "title": "Template:Unitvalues UES0401, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Forged Alliance 1.5.3599",
+          "note": "Unit data with the game's own type name and one-line description: tech level, price, health, speed, motion type, sight, radar, sonar and both weapons with their categories and reach.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "roles/secondary",
+            "roles/primary"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/UEF_Experimental_Aircraft_Carrier",
+          "title": "UEF Experimental Aircraft Carrier, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Overview and Tips: storage size, building while stationary, what can hurt it dived, no healing or torpedo defence, the counters, reach against other torpedoes and the battleship pairing.",
+          "supports": [
+            "abilities/1",
+            "crew/passengers",
+            "modes/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Dive",
+          "title": "Dive, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "The dive and surface order, with this carrier's air staging given as a function that is lost while dived.",
+          "supports": ["abilities/0", "abilities/2", "modes/0"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/UEF_weaponry",
+          "title": "UEF weaponry, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Says the Flayer missiles home in on fliers and that the Angler is the only torpedo of this side; both entries name the Atlantis among their users.",
+          "supports": ["armament/0", "armament/1"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The type name (Experimental Aircraft Carrier) names no role. Step 2 is read as applying because the official one-liner and manual give its job through carrying aircraft, not through its guns, although the wiki also praises its torpedoes. Both put carrying before mending, and https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities (read, not cited) files it under Transport too. If its guns were read as its job, step 5 would still give transport, since the one-liner uses that word. The role's class list leaves out ships, which is recorded in atypical."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Support rests on the official one-liner, which says it repairs aircraft (step 1). Engineer rests on the build button (step 2), read as training units the way a barracks does. Anti-air, from missile turrets that can hit only fliers, comes at step 3 and finds no free place."
+        },
+        {
+          "path": "body/size",
+          "note": "No size example covers a diving carrier (ordinary submarines are listed as large) and no page read gives a footprint. Coded huge for an experimental that holds a whole air force; the super-heavy class depends on this."
+        },
+        {
+          "path": "mobility/base",
+          "note": "Surface ship as the base form because the type name is a surface ship's. No page read says in which form a new one leaves its builder."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The data gives one speed figure and no page says whether it holds dived or surfaced; https://supcom.fandom.com/wiki/T3_strategic_missile_submarine (read, not cited) says every submarine is quicker on the surface. The comparisons with other ships and the tank rest on the Unitvalues templates UES0103, UES0203, URS0201, URS0304 and UEL0202 on the Supreme Commander Wiki, read, not cited."
+        },
+        {
+          "path": "abilities/1",
+          "note": "Building under water rests only on https://supcom.fandom.com/wiki/Aeon_Experimental_Battleship (read, not cited), which contrasts the Atlantis with the Tempest on this. The carrier's own page asks only that it stand still."
+        },
+        {
+          "path": "abilities/2",
+          "note": "That docking fills an aircraft's fuel at once rests on https://supcom.fandom.com/wiki/Fuel (read, not cited). That transports and the Mercy cannot dock rests on the table of roles and abilities named under roles/primary."
+        },
+        {
+          "path": "modes/0",
+          "note": "https://supcom.fandom.com/wiki/Submerged (read, not cited) names only torpedoes and depth charges as able to target a dived unit and says radar cannot find it while sonar can. The carrier's page adds strategic and shallow-water tactical missiles, which reach it through their blast."
+        },
+        {
+          "path": "crew/passengers/seats",
+          "note": "150 rests on the wiki's prose; the data template has no storage field. https://supcom.fandom.com/wiki/United_Earth_Federation (read, not cited) says the figure depends on the size of the planes, and https://supcom.fandom.com/wiki/Aircraft_carrier (read, not cited) repeats 150."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "That torpedoes home on their target rests on https://supcom.fandom.com/wiki/Torpedo (read, not cited), which says so of all torpedoes."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Naval only, from the data's anti-navy category. That units walking on the sea bed can be hit follows from the Submerged and Dive pages. No page read says these torpedoes harm buildings standing in water; https://supcom.fandom.com/wiki/Changelog (read, not cited) lets torpedoes hit naval factories only from patch 1.5.3603, which is not used here."
+        },
+        {
+          "path": "sensors/traits",
+          "note": "The radar trait stands for both the radar and the sonar figures."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "The wreck rests on the general rule of https://supcom.fandom.com/wiki/Reclaim (read, not cited) that destroyed units leave wreckage."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Numbers of the Seraphim sub hunter overwhelming it is also said on https://supcom.fandom.com/wiki/Seraphim_T3_Submarine_Hunter (read, not cited). https://supcom.fandom.com/wiki/Cybran_Experimental_Megabot (read, not cited) says the Megalith alone can sink an Atlantis one on one but loses to three, which cost as much, so it is left out."
+        },
+        {
+          "path": "counters/1",
+          "note": "The win also rests on https://supcom.fandom.com/wiki/Aeon_Experimental_Battleship (read, not cited). That page calls the Atlantis slightly the dearer of the two, but the unit data (https://supcom.fandom.com/wiki/Template:Unitvalues_UAS0401, read, not cited) prices the Tempest at well over twice the Atlantis. The data is followed.",
+          "sources_disagree": true
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s1-supcom",
+      "fit_notes": [
+        {
+          "path": "mobility/handling",
+          "used": "steer",
+          "wanted": "a default handling for the naval mobility types",
+          "note": "Neither naval type has a default handling, so the proposal has no rule to start from."
+        },
+        {
+          "path": "mobility/traits",
+          "used": "burrow",
+          "wanted": "a mark for a job done only while standing still",
+          "note": "It builds only when stationary. The halt has no set-up button, so deploy-anchor is not given."
+        },
+        {
+          "path": "crew/passengers/kind",
+          "used": "passenger-cargo",
+          "wanted": "a hangar place for docked aircraft",
+          "note": "The seats hold whole aircraft that are repaired and refuelled there, not riders."
+        },
+        {
+          "path": "sensors/traits",
+          "used": "radar",
+          "wanted": "sonar",
+          "note": "It has radar and sonar. The list has no word for a sensor that finds things only in the water, so the radar trait stands for both."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/primary",
+          "rule": "roles:transport classes naval",
+          "note": "A ship that carries a whole air force; the transport role leaves out ships."
+        },
+        {
+          "path": "mobility/traits",
+          "rule": "mobility-traits:burrow classes naval",
+          "note": "It has a dive order, so it takes the submerge trait, whose class list leaves out ships."
+        },
+        {
+          "path": "sensors/traits",
+          "rule": "sensor-traits:radar classes naval",
+          "note": "Its unit data gives a radar or sonar reach; the radar trait leaves out ships."
+        },
+        {
+          "path": "armament/1/family",
+          "rule": "weapon-families:guided-missiles classes naval",
+          "note": "A ship with homing anti-air missiles; the family leaves out ships."
+        }
+      ]
+    },
+    {
+      "id": "supcom.cybran.plan-b",
+      "game": "supcom",
+      "faction": "cybran",
+      "name": "Plan B",
+      "flavour_affinity": [],
+      "class": "naval",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tech 3 factory",
+        "basis": "A tech 3 naval unit in the unit data, built at a factory upgraded to the third level."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 11440,
+        "basis": "Mass plus energy counted at 150 to 1 lands many times over the very-high mark. The warheads are paid for separately."
+      },
+      "mobility": {
+        "base": "naval-submerged",
+        "handling": "steer",
+        "traits": ["burrow"],
+        "speed": "very-slow",
+        "speed_raw": 0.63,
+        "notes": "A little under two thirds of a light assault bot's pace. The wiki calls the missile submarines the slowest ships of all, in top speed and in getting going; they are far slower than frigates, destroyers and attack submarines. Surfacing makes it somewhat quicker. A ship turns as it goes, so steer is proposed."
+      },
+      "body": {
+        "plan": "ship",
+        "size": "large",
+        "notes": "A missile submarine with a bay that builds warheads, missile launchers and torpedo tubes."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 5 of the armour-class steps: submarines are no kind the class list names, and it has about three times the health of the Pillar heavy tank. It is large, not huge, so it is not super-heavy. No regeneration of its own before veterancy, and no missile or torpedo defence."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": ["radar"],
+        "basis": "in-game",
+        "notes": "It sees a little less far than a light assault bot above water and about twice as far below. Its sonar reaches nearly four times as far as its eyes above water, but only finds things in the water and falls short of its torpedoes' reach."
+      },
+      "armament": [
+        {
+          "name": "Loa Tactical Missile",
+          "slot": "primary",
+          "family": "guided-missiles",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "lock-on",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["splash", "min-range"],
+          "summary": "Cruise missiles the boat launches by itself at no cost, one every several seconds, dived or surfaced. They home in on land or surface targets from very far off, about ten times a light bot's gun reach, and burst over a small area; nothing close by can be fired on. Shields and tactical missile defences stop them, but one caught by such a defence may break into several small missiles that carry on."
+        },
+        {
+          "name": "Nanite Torpedo",
+          "slot": "secondary",
+          "family": "torpedoes",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["naval"],
+          "traits": ["homing", "damage-over-time"],
+          "summary": "Homing torpedoes fired in pairs, dived or surfaced, that keep eating into the hull for a moment after they hit. They work on ships, submarines and units on the sea bed only. Their reach is well past what the boat itself sees."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player steers, fires and spends on warheads; the game treats it as an unmanned machine."
+      },
+      "abilities": [
+        {
+          "name": "Strategic missile (EMP Flux Warhead)",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "A nuclear warhead has to be built inside the boat before each launch, taking several minutes and a very large sum of the side's mass and energy; building carries on while it moves. On order it then flies to a spot across most maps, though not to anything near, and the boat may fire it while submerged. The enemy is warned of the launch. The blast wrecks a wide area, with less force at the centre than a land silo's warhead, and survivors in and around it are stunned for some seconds. A strategic missile defence can shoot it down; a tactical missile defence cannot. Strong shields may soak up much of the blast, though the pages disagree on that.",
+          "patterns": ["bombard-area", "pay-for-each-shot"]
+        },
+        {
+          "name": "Dive / Surface",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "Switches between running under water, hidden from sight and radar, and riding on the surface, where it is quicker but far more exposed. All its weapons work in both.",
+          "patterns": ["burrow"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "surfaced",
+          "name": "Surfaced",
+          "via": "burrow",
+          "mobility": {
+            "base": "naval-surface",
+            "handling": "steer"
+          },
+          "summary": "Moves somewhat faster, but radar and eyes now find it, and ships, bombers and land guns can all shoot at it. Missiles, warheads and torpedoes work as before, so it never has to come up to fight."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that builders can turn back into mass. No page read gives the boat a death blast."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:burrow",
+          "why": "It fires everything without surfacing, so it can bombard while off radar and out of sight."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "Its free tactical missiles fly by themselves at targets far beyond what the boat can see."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Its warhead can strike across most maps, level a wide area and leave survivors stunned."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Unlike the other factions' missile submarines it can fight ships, and its torpedoes alone can beat destroyers."
+        },
+        {
+          "ref": "weapon:guided-missiles",
+          "why": "A tactical missile split by missile defence still delivers much of its blow."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "The slowest kind of ship, so hunters soon get it in range and it cannot slip away."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "No other faction's missile submarine has so little health, so it is frail for what it costs."
+        },
+        {
+          "ref": "pattern:pay-for-each-shot",
+          "why": "Each warhead is a large bill for the whole side and minutes of building before it can fly."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "The boat alone is a very large purchase, a little dearer than the other factions' missile submarines."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "pattern:intercept-for-allies",
+          "why": "A loaded strategic missile defence building near the target shoots the warhead down, and tactical missile defences wear down the smaller missiles."
+        },
+        {
+          "ref": "pattern:raise-shield",
+          "why": "A shield over the target soaks up its tactical missiles."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Torpedoes reach it under water, and it is too slow to leave when a fleet with many of them closes in."
+        },
+        {
+          "ref": "unit:supcom.seraphim.yathsou",
+          "why": "The Seraphim top-tier sub hunter is named as one of the few craft its torpedoes cannot overcome, being a torpedo boat built to kill submarines."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "It has no weapon that reaches fliers, so torpedo bombers can hunt it even under water without being shot at."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "From a safe distance its missiles knock out unshielded buildings, and a warhead can flatten a base."
+        },
+        {
+          "ref": "class:naval",
+          "why": "Its torpedoes can see off destroyers, more than one of them in turn."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "Its splitting missiles break shields that missile defences guard, so that land-based missile launchers can then finish the job."
+        },
+        {
+          "ref": "role:scout",
+          "why": "It sees only a short way, so a scout that finds targets lets its long reach count."
+        }
+      ],
+      "memorable": "A slow nuclear submarine that builds its warhead while it creeps into place.",
+      "as_player": "You steer a slow, hidden missile boat: missiles fly on their own at whatever your team can see, and torpedoes cover you. Every warhead is a team purchase you nurse for minutes, then place with care.",
+      "sources": [
+        {
+          "url": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf",
+          "title": "Supreme Commander PC manual (English), THQ Nordic",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "note": "Plan B entry on PDF page 21, read with pdftotext: a bay inside the boat makes and holds warheads one by one for large-scale destruction. Page 6 calls the armies robots, led over a virtual link by the one pilot in the command unit.",
+          "supports": ["roles/primary", "abilities/0", "nature"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_URS0304",
+          "title": "Template:Unitvalues URS0304, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Forged Alliance 1.5.3599",
+          "note": "Unit data with the game's type name and one-line description: price, health, speed, motion type, sight and sonar, the two weapons and the warhead's cost, build time, reach and blast.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/0/cooldown"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_T3_Strategic_Missile_Submarine",
+          "title": "Cybran T3 Strategic Missile Submarine, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Free automatic tactical missiles, warheads built on the move, no need to surface, slowness, which defence stops which missile, and what the torpedoes can and cannot beat.",
+          "supports": [
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "modes/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos/0"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/T3_strategic_missile_submarine",
+          "title": "T3 strategic missile submarine, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Compares the three missile submarines (the Cybran one has torpedoes and the least health), treats tactical missiles as second to the nukes and mentions the stunning effect of Cybran nukes.",
+          "supports": ["roles/primary", "weaknesses/1", "strengths/3", "abilities/0"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_weaponry",
+          "title": "Cybran weaponry, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Entries for the EMP Flux Warhead, the Loa missile (splits when missile defence hits it) and the Nanite torpedo (brief lingering damage).",
+          "supports": ["abilities/0", "armament/0", "armament/1/traits"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The type name (Strategic Missile Submarine) names no role. The wiki treats the boat as a moving silo and ranks its tactical missiles second, but every warhead is paid for, and siege's coding rule leaves out strikes bought for each use. So siege rests on step 3: the main weapon strikes the ground from very far off, and https://supcom.fandom.com/wiki/Tactical_missile_launcher (read, not cited), which counts this boat among such launchers, gives picking off key buildings as their main use."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry comes only from the rule that a splash weapon gives it; no source calls the boat or its missiles good against troops, and the game has no soldiers, only light bots."
+        },
+        {
+          "path": "armour/class",
+          "note": "The health comparison rests on the Unitvalues template UEL0202 (Pillar) on the Supreme Commander Wiki, read, not cited."
+        },
+        {
+          "path": "mobility/base",
+          "note": "Submerged as the base form because its type name is a submarine's. No page read says in which form a new one leaves its builder."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The data gives one speed figure and no page says whether it holds dived or surfaced; the wiki says only that surfacing is quicker. The comparisons with other ships rest on the Unitvalues templates URS0103, URS0201 and URS0203, read, not cited."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "No page read says the boat's own missiles home. https://supcom.fandom.com/wiki/Mobile_Missile_Launcher (read, not cited) says the mobile launchers' missiles do, and one of them, the Viper, fires the same Loa missile."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "How a caught missile splits differs: the boat's page says three small missiles, the Cybran weaponry page four, and https://supcom.fandom.com/wiki/Cybran_T2_Mobile_Missile_Launcher (read, not cited) says the boat's splits only after a second interception.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by/1",
+          "note": "That shields stop tactical missiles rests on https://supcom.fandom.com/wiki/Tactical_missile_launcher (read, not cited)."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "That torpedoes home rests on https://supcom.fandom.com/wiki/Torpedo (read, not cited)."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The stun rests on the Cybran weaponry and missile submarine pages and on https://supcom.fandom.com/wiki/EMP (read, not cited), which speaks of the land silo's warhead and says it stops everything, commanders and experimentals too. The unit data lists no stun. It is kept in the summary and no disable pattern is linked, since it comes with the strike and is no action of its own."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "Shields against the warhead: https://supcom.fandom.com/wiki/T3_strategic_missile_launcher (read, not cited) says strategic missiles go through any shield. https://supcom.fandom.com/wiki/Death_weapon (read, not cited) makes the Cybran warhead the exception and says Seraphim shields soak up all but its outer ring. https://supcom.fandom.com/wiki/Changelog (read, not cited) fits that: Cybran warheads burst high above their target until patch 1.5.3603, which is not used here.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The band uses the time to build one warhead at the boat's own rate; helpers can shorten it and warheads already stored can follow each other."
+        },
+        {
+          "path": "abilities/1",
+          "note": "That a dived boat is off radar and out of sight, and that only torpedoes and depth charges can be aimed at it, rests on https://supcom.fandom.com/wiki/Submerged (read, not cited)."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "Also rests on https://supcom.fandom.com/wiki/T3_strategic_missile_defense and https://supcom.fandom.com/wiki/Tactical_missile_defense_unit (both read, not cited)."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned: its sight is far shorter than the reach of its missiles, so someone else has to find targets."
+        },
+        {
+          "path": "sensors/traits",
+          "note": "The boat has sonar, not radar; the radar trait stands for it."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "The wreck rests on the general rule of https://supcom.fandom.com/wiki/Reclaim (read, not cited) that destroyed units leave wreckage. No page read says what happens to a finished warhead on board."
+        },
+        {
+          "path": "countered_by/4",
+          "note": "No anti-air weapon is listed in the unit data. That torpedo bombers are the answer to submarines from the air rests on https://supcom.fandom.com/wiki/T2_Torpedo_Bomber (read, not cited). While it is dived, ordinary bombers and gunships cannot hit it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s1-supcom",
+      "fit_notes": [
+        {
+          "path": "mobility/handling",
+          "used": "steer",
+          "wanted": "a default handling for the naval mobility types",
+          "note": "Neither naval type has a default handling, so the proposal has no rule to start from."
+        },
+        {
+          "path": "sensors/traits",
+          "used": "radar",
+          "wanted": "sonar",
+          "note": "Its only sensor finds things in the water and nothing on land or in the air."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/traits",
+          "rule": "mobility-traits:burrow classes naval",
+          "note": "It has a dive order, so it takes the submerge trait, whose class list leaves out ships."
+        },
+        {
+          "path": "sensors/traits",
+          "rule": "sensor-traits:radar classes naval",
+          "note": "Its unit data gives a radar or sonar reach; the radar trait leaves out ships."
+        },
+        {
+          "path": "armament/0/family",
+          "rule": "weapon-families:guided-missiles classes naval",
+          "note": "A submarine that fires homing cruise missiles; the family leaves out ships."
+        }
+      ]
+    }
+  ]
+}

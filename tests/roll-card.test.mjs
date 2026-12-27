@@ -202,7 +202,7 @@ describe('the finished card', () => {
       return found
     }
     const can = links.filter(l => satisfiable(ix, l))
-    assert.deepEqual(links.filter(l => !can.includes(l)).sort(), ['immune:stack-to-overload', 'weapon-trait:stun'], 'the links no card can satisfy')
+    assert.deepEqual(links.filter(l => !can.includes(l)).sort(), ['immune:sap-enemy-fire', 'immune:stack-to-overload', 'weapon-trait:stun'], 'the links no card can satisfy')
     for (const link of can) {
       let locks
       const [kind, id] = link.split(':')

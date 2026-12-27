@@ -1,0 +1,348 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "id": "live-on-a-clock",
+  "status": "proposed",
+  "name": "Live on a clock",
+  "aliases": ["draining life", "kill-or-die timer", "fuel timer", "wasting away"],
+  "source_terms": ["Bloodlust", "Fuel", "Glory in Death", "Cranked"],
+  "category": "defence",
+  "summary": "The unit's life runs down by itself, and only one act holds it off: hitting enemies hand to hand, downing them, sitting on the ground or being patched by a friend. When the bar or tank is empty, the unit dies. So it can't wait, guard or wander while the clock runs, and the enemy's best answer is often to keep it from that one act and let the clock run. It usually comes with a strong unit, and it changes how both sides play. Levers: how fast it drains, what stops or refills it and by how much, and when the clock waits.",
+  "counterplay": [
+    "Stay out of its reach and keep it from the one thing that stops its clock: then waiting works for you.",
+    "Take away what keeps it going: move weak targets out of its way, or go for the helper or the resting place it depends on.",
+    "Hold it up with slows, walls and knockback: every second it loses counts twice.",
+    "Keep moving back with fast or long-ranged units while you fire.",
+    "When it is nearly empty, expect it to rush the easiest target, and be ready there."
+  ],
+  "source_units": ["dow1.chaos.bloodthirster", "supcom.aeon.mercy"],
+  "other_examples": [
+    {
+      "game": "extra:Warcraft III",
+      "franchise": "Warcraft",
+      "unit": "Phoenix (Blood Mage)",
+      "note": "The hero's fire bird burns itself for 25 health every second, and healing it is what keeps it alive. When it dies it leaves an egg that hatches a new one unless the egg is broken within 10 seconds.",
+      "sources": [
+        {
+          "url": "https://warcraft.wiki.gg/wiki/Phoenix_(Warcraft_III)",
+          "title": "Phoenix (Warcraft III), Warcraft Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "The description of its self-damage, healing and egg."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "game": "extra:League of Legends",
+      "franchise": "League of Legends",
+      "unit": "Sion: Glory in Death",
+      "note": "After a killing blow Sion gets up for a last fight in a body that loses health faster and faster. Healing does nothing in that state except health stolen by its own attacks, and the state ends after 60 seconds at most.",
+      "sources": [
+        {
+          "url": "https://leagueoflegends.fandom.com/wiki/Template:Data_Sion/I",
+          "title": "Glory in Death (Sion's passive), League of Legends Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "The ability text and its details list."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "shooter_analogues": [
+    {
+      "game": "extra:Call of Duty series",
+      "franchise": "Call of Duty",
+      "unit": "Cranked (game mode)",
+      "note": "A shooter mode built on the clock: a kill gives the player faster movement, reload and aiming and starts a 30-second timer. Each further kill or assist sets it back to full, and when it runs out the player explodes.",
+      "sources": [
+        {
+          "url": "https://callofduty.fandom.com/wiki/Cranked",
+          "title": "Cranked, Call of Duty Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "The overview of the mode."
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "player_translation": {
+    "summary": "A bar on your screen runs down once you are in the fight. Only one thing holds it off, and your unit's text says which: landing hits, downing enemies, sitting on the ground or a friend patching you. When it is empty you die. So while the clock runs you can't hang back: you pick your moment and go in.",
+    "as_user": [
+      "You are on a clock, so plan what will keep it going before you commit.",
+      "While the clock runs, waiting and guarding cost you life: join when there is something to do.",
+      "Watch your own bar as closely as the enemy: it tells you when to go in and when it is too late.",
+      "Commit while the bar is still full enough to get you out again."
+    ],
+    "as_target": [
+      "Its bar runs down where you can see it: keep it from the one thing that stops the clock, and you may not have to fire at all.",
+      "Shoot it as it closes on whatever would keep it going.",
+      "Move weak units out of its way, so that it has nothing easy to feed on.",
+      "When the bar flashes it is desperate and likely to take a bad fight: set a trap."
+    ],
+    "teammates": [
+      "Help a teammate on a clock to reach what keeps them going: a slow on the enemy or a safe place to rest can be enough.",
+      "When their bar is nearly empty, leave them the easy target: it can be all that keeps them going.",
+      "The enemy team can fall back together, so that nothing is left within its reach."
+    ],
+    "controls": [
+      "No key: the clock runs by itself.",
+      "The short-flight twist adds one key: press it to set down and stop the clock, and again to take off.",
+      "Movement and weapons work as usual."
+    ],
+    "feedback": [
+      "A large bar over the unit drains steadily, seen by both teams, and flashes when it is nearly empty.",
+      "A bright pulse and a sound mark every top-up.",
+      "A sputtering sound and smoke warn that it is about to give out."
+    ],
+    "changes_from_rts": [
+      "In the sources the clock runs whether or not there is anything to do, which is harsh for one player. Here it starts only once the unit first leaves its spawn area.",
+      "The drain is slow enough that one full bar lasts long enough to reach a fight from spawn.",
+      "In one source only foes that can fight back hand to hand feed it. Here any enemy unit it strikes does, so that it is never left with nothing to feed on because the enemy bought only vehicles.",
+      "One source blows up when its tank is empty. Here an empty clock just destroys the unit; any blast is a separate ability.",
+      "A computer-run army sends many of these at once. One player has one, so the ground-rest form is safe only while nobody finds it."
+    ]
+  },
+  "team_play": {
+    "potential": "medium",
+    "hooks": ["setup-finisher", "resupply"],
+    "notes": "Teammates who slow or pin enemies hand it its next refill, and in the healed form a friend with a repair tool is what keeps it on the field."
+  },
+  "build_difficulty": {
+    "level": "low",
+    "notes": [
+      "A timed drain with a few refill events: a hit landed, a kill or assist, resting on the ground or a teammate's healing.",
+      "The bar has to show to both teams and stay in step over the network.",
+      "A rule is needed for when the clock waits: at spawn, inside a transport or in a mode's break."
+    ]
+  },
+  "risks": {
+    "balance": {
+      "level": "medium",
+      "notes": [
+        "The drain rate decides everything: too fast and the unit is a free kill, too slow and the clock is decoration.",
+        "The strength it pays for must not be able to decide a match within one full bar.",
+        "A clock fed by kills snowballs for strong players and starves new ones."
+      ]
+    },
+    "readability": {
+      "level": "low",
+      "notes": ["A draining bar is easy to read, and enemies must see it to know that waiting works."]
+    }
+  },
+  "variants": [
+    {
+      "id": "fed-by-fighting",
+      "name": "Fed by the fight",
+      "summary": "Your health runs down while you are not striking anyone and climbs back as your blows land; being shot does not count, and no healer can help you.",
+      "min_spice": 2,
+      "seen_in": "Dawn of War Bloodthirster",
+      "overrides": {
+        "requires": [["range:melee"]],
+        "adds_strengths": [
+          {
+            "ref": "pattern:live-on-a-clock",
+            "why": "While its blows land its health climbs back, so it can outlast a brawl that its bar alone would not."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:live-on-a-clock",
+            "why": "Its health drains while it has nobody to strike, and enemies it can't reach feed it nothing."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "speed:>=fast",
+            "why": "Fast units stay out of reach and let the drain do the work."
+          },
+          {
+            "ref": "class:aircraft",
+            "why": "Fliers stay out of reach of its blows, so they feed it nothing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fed-by-kills",
+      "name": "Kill or die",
+      "summary": "A timer runs all the time, and each enemy you down, or help to down, winds it back up; if it runs out, you die.",
+      "min_spice": 2,
+      "seen_in": "Call of Duty Cranked mode",
+      "overrides": {
+        "adds_strengths": [
+          {
+            "ref": "pattern:live-on-a-clock",
+            "why": "Each enemy it helps to down winds its timer back, so a good streak keeps it on the field."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:live-on-a-clock",
+            "why": "A spell with nobody to down ends its life, however healthy it is."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "speed:<=slow",
+            "why": "Slow units are easy to finish, and each one winds its timer back."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "armour-class:>=heavy",
+            "why": "Tough units take so long to down that its timer runs out on them."
+          },
+          {
+            "ref": "speed:>=fast",
+            "why": "Fast units slip away and leave the timer to run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kept-by-healing",
+      "name": "Kept alive by friends",
+      "summary": "Your health runs down all the time, and only a teammate's healing or repairs can top it up.",
+      "min_spice": 3,
+      "seen_in": "Warcraft III Phoenix",
+      "overrides": {
+        "adds_strengths": [
+          {
+            "ref": "pattern:live-on-a-clock",
+            "why": "With a friend tending it, it can stay in as long as that friend lasts, however it fights."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:live-on-a-clock",
+            "why": "Without someone to tend it, it wastes away however well it fights."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "role:raider",
+            "why": "A quick hit and run does not stay on it while a friend patches it up."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "role:marksman",
+            "why": "A marksman picks off whoever tends it, and the clock finishes the job."
+          },
+          {
+            "ref": "speed:>=fast",
+            "why": "Fast units stay away and wait for the friend to fall behind."
+          }
+        ]
+      }
+    },
+    {
+      "id": "short-flight",
+      "name": "One short flight",
+      "summary": "Press a key to set down or take off. Your tank drains only in the air and can't be refilled; when it is empty you are destroyed.",
+      "min_spice": 2,
+      "seen_in": "Supreme Commander Mercy",
+      "overrides": {
+        "classes": ["aircraft", "drone"],
+        "requires": [["mobility:jet", "mobility:rotor", "mobility:airship"]],
+        "kinds": ["toggle"],
+        "adds_strengths": [
+          {
+            "ref": "pattern:live-on-a-clock",
+            "why": "Set down, it burns nothing, so it can wait for the right moment to strike."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:live-on-a-clock",
+            "why": "Its tank never fills again, so every second in the air is gone for good."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "target:structure",
+            "why": "Buildings can't run from a strike that waited on the ground for its moment."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "weapon:flak",
+            "why": "Flak that keeps it circling runs its tank out."
+          },
+          {
+            "ref": "speed:>=fast",
+            "why": "Fast units lead it a long way round until the tank is empty."
+          }
+        ]
+      }
+    }
+  ],
+  "generator": {
+    "classes": ["infantry", "vehicle", "walker", "hover", "aircraft", "drone"],
+    "class_rarity": {
+      "vehicle": "rare",
+      "hover": "rare"
+    },
+    "min_tier": "t2",
+    "kinds": ["passive"],
+    "slot": "extra",
+    "rarity": "uncommon",
+    "excludes": ["armour-model:self-repair", "weapon-trait:heal-on-hit", "weapon:drain"],
+    "conflicts_with": ["drain-health", "feed-to-grow", "heal-from-debuff", "heal-self"],
+    "adds_strengths": [
+      {
+        "ref": "pattern:live-on-a-clock",
+        "why": "While it keeps doing the one thing that feeds it, its clock stays wound and it can stay in the thick of the fight."
+      }
+    ],
+    "adds_weaknesses": [
+      {
+        "ref": "pattern:live-on-a-clock",
+        "why": "Its life runs down by itself, so an enemy who keeps it from what stops the clock can win without firing."
+      }
+    ],
+    "counters": [
+      {
+        "ref": "class:infantry",
+        "why": "Soldiers it can reach feed it, so a crowd of them only makes it last longer."
+      }
+    ],
+    "countered_by": [
+      {
+        "ref": "speed:>=fast",
+        "why": "Fast units can keep out of reach and let the clock do the work."
+      },
+      {
+        "ref": "range:>=long",
+        "why": "Long guns wear it down from far away while its clock runs."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "fuel-weapon-with-energy",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "rage-when-wounded",
+      "kind": "combos-with"
+    }
+  ],
+  "open_questions": [
+    "Is a draining life an ability of its own, or only the price of a strong unit? It is kept as one here because it changes what both sides do.",
+    "Should the clock wait at spawn and inside a transport? (Recommended: yes.)",
+    "Should a kill-fed clock count assists? (Recommended: yes.)"
+  ],
+  "confidence": "high",
+  "review": {
+    "status": "unchecked"
+  },
+  "shooter_fit": {
+    "score": 3,
+    "reason": "It pushes the player into the fight and gives the enemy a clear answer, wait it out, though that answer can make a dull fight, and it gives the player a limit more than a new thing to do."
+  }
+}
