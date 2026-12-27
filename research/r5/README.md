@@ -8,7 +8,7 @@ R5 is a research batch after the six steps of the plan were done. Mustafa picked
 - **12 new ability patterns,** each with its own file. The generator, the workshop and the top 30 know them. With the ten of batch R2 there are 115.
 - **The word lists did not change.** No field rule changed either. One version each of two new abilities stuns, so those two joined the generator's list of stuns.
 - **The sample check passed for every game.** It read 683 fields again at their sources. 3 were wrong or not backed by a source (0.4%), all three in patterns. The limit per game is 15%. All 3 are corrected.
-- **The final review found 40 points.** 38 held and are fixed. A second look at the fixes and at the join with batch R2 found 29 smaller ones; 28 held and are fixed.
+- **The final review found 40 points.** 38 held and are fixed. A second look at the fixes and at the join with batch R2 found 29 more, some of them twice; 28 held and are fixed.
 - **Rule problems:** 46 are written down for you, each with a proposed wording. Three matter most. Nothing has to be decided now.
 - **An old fault in remixes is fixed.** At a low spice, an ability from one of your sources could come in a wilder version than it had to.
 
@@ -153,7 +153,7 @@ Eight fresh agents read the batch: one per game, one for the units side by side,
 | Tools | 4 | 4 | 0 |
 
 All 38 that held are fixed. What changed in the data:
-- **The Librarian's** second job is anti-armour now, not buffer. Two jobs tie, and the order of the roles list decides.
+- **The Librarian's** other second job, beside scout, is anti-armour now, not buffer. The two tie, and the order of the roles list decides.
 - **Plan B and the Galactic Colossus** went from high to medium confidence, because pages disagree on a point that decides how a weapon is coded.
 - **Three workshop tags** of new abilities made the app say false things, such as that chain leap holds ground. They are corrected.
 - **`live-on-a-clock`** no longer shares a card with eating the fallen.
@@ -162,11 +162,11 @@ Then three more agents checked that every fix had landed, looked for new faults,
 
 ## Copied wording
 
-Nothing in the batch shares six words in a row with a page that it was compared with.
+Nothing in the batch shares six words in a row with a page that it was compared with, apart from titles and page names.
 - **The pages:** the copy-check compared the units, the patterns and this whole folder with about 2,300 saved pages. Before the last edits it found 16 shared runs, all of them everyday phrases. They were reworded, and the check was run again.
 - **The manuals:** four PDF manuals (one for Supreme Commander, three for Dawn of War) were compared separately, because the copy-check cannot read a PDF. Two more everyday phrases were reworded. What is left is the full title of Dawn of War.
-- **Units of older batches:** 17 everyday phrases in them also stand on pages of this batch. Nobody had read those pages when the older units were written, so they were left as they are.
-- **Not compared:** 83 addresses, for want of a saved copy. 35 are Liquipedia, which was asked for nothing, and 10 are on web.archive.org, which cannot be reached from here. The rest are spellings of an address with a part missing, sites that refuse a program, and two Steam posts without text.
+- **Units of other batches:** 16 everyday phrases in them also stand on pages of this batch: 12 in older units and 4 in the units of batch R2. Those units cite none of these pages, so the phrases were left as they are.
+- **Not compared:** 83 addresses, for want of a saved copy. 35 are Liquipedia, which was asked for nothing, and 10 are on web.archive.org, which cannot be reached from here. The rest are addresses with a part missing, names of pages that do not exist, sites that refuse a program or do not answer, and two Steam posts without text.
 
 ## Pages that could not be used
 
@@ -179,7 +179,7 @@ Nothing in the batch shares six words in a row with a page that it was compared 
 ## Decisions
 
 **Taken in the batch** (each can be reversed):
-1. **Dawn of War is coded as Soulstorm 1.2,** the last version of the old game. The Definitive Edition of 2025 changed many numbers. Its patch notes were used only to undo those changes, or as proof that a weapon exists.
+1. **Dawn of War is coded as Soulstorm 1.2,** the last version of the old game. The Definitive Edition of 2025 changed many numbers. Its patch notes were used to undo those changes, and to back a few points that are no figures: that the Kroot have a rifle, a charge and a limit on what they gain by feeding, and a bug of the Living Saint. None of its new figures is coded.
 2. **Morale damage** stands in the weapon's summary. It gets a fit note only where a source makes it the weapon's main job.
 3. **`pay-for-each-shot` was dropped,** and `sap-enemy-fire` was kept and widened to breaking morale.
 4. **The armed pulse.** A unit that stuns everybody around it when it dies would break the rule that a stun needs a key. So on a card the pulse must be armed first. The wild dance of `chain-leap` is on the same list of stuns.

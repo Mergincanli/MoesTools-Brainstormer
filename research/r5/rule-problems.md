@@ -22,7 +22,7 @@ Nothing is urgent. These are for the next time you want a round of rule changes.
 
 **Decision 1. Shall the word lists get a body plan for a floating machine? (problem 280)**
 
-A body plan says what shape a unit has. We have none for a big machine that floats without rotors, wings or legs. 13 of our 169 units carry a note that asks for one: eight StarCraft II ships, the Kaiju, the Thunderhead, the Vimana, the Talos and the Tomb Spyder. For now they are coded as helicopters, saucers, a creature, a spider or a giant with many turrets.
+A body plan says what shape a unit has. We have none for a big machine that floats without rotors, wings or legs. 13 of our units carry a note that asks for one: eight StarCraft II ships, the Kaiju, the Thunderhead, the Vimana, the Talos and the Tomb Spyder. For now they are coded as helicopters, saucers, a creature, a spider or a giant with many turrets.
 
 - **A.** Add one plan, a floating hull, for hovering machines of medium to huge size. New cards can then roll it, and the app needs a drawing for it. Up to 13 units move to it, and up to 12 rule-break notes go.
 - **B.** Add nothing. The units keep the nearest shape and their note.
