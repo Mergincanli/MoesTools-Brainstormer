@@ -10,7 +10,7 @@ and so will the units.
 Roll your own: `npm run roll -- --seed <any text>`. Add `--flavour soviet`, `--tier t2`, `--class walker`, `--role scout`, `--spice 4` or `--parts 8` to steer it,
 and `--count 5` for five at once.
 
-Rolled on data version `55b856a45d89efd7fc00b3b87b8a69ba91c7a46fc3688151ca5e924a268a524c` with generator version 0.5.0.
+Rolled on data version `d7f045b62eccc4ac1e74482024716984f1db60f7d9e441aae113b4f47075e810` with generator version 0.5.0.
 
 Spice runs from 1 (grounded: common parts that fit the flavour) to 5 (wild: rare mixes).
 
@@ -482,7 +482,7 @@ Cost Medium, power 3 of 10, complexity 5 of 10, 2 keys. Without its parts: cost 
 #### Inspiration
 
 - Patterns: `lay-mines`
-- Source units: `iron-harvest.shared.engineer`, `ra1.allied.minelayer`, `ra1.soviet.minelayer`
+- Source units: `iron-harvest.shared.engineer`, `ra1.allied.minelayer`, `renegade.gdi.hotwire`
 
 ### Meridian A4
 

@@ -1,0 +1,617 @@
+{
+ "$schema": "../../schemas/source-unit.schema.json",
+ "schema_version": "1.0.0",
+ "vocab_version": "1.3.0",
+ "game": "renegade",
+ "units": [
+  {
+   "id": "renegade.nod.black-hand-stealth-soldier",
+   "game": "renegade",
+   "faction": "nod",
+   "name": "Black Hand Stealth Soldier",
+   "flavour_affinity": [
+    "allied"
+   ],
+   "class": "infantry",
+   "nature": "organic",
+   "availability": "open",
+   "roles": {
+    "primary": "infiltrator",
+    "secondary": [
+     "scout",
+     "raider"
+    ]
+   },
+   "tier": {
+    "band": null,
+    "basis": "The game has no tech tiers. The character is bought with credits at a purchase terminal while Nod's Hand of Nod still stands."
+   },
+   "cost_band": {
+    "band": "low",
+    "raw": 400,
+    "basis": "A little over half of the anchor, which is the mean price of the two main battle tanks. He costs two thirds of a Light Tank and half of a Flame Tank. The price doubles once Nod's power plant is lost."
+   },
+   "mobility": {
+    "base": "foot",
+    "handling": "strafe",
+    "speed": "medium",
+    "speed_raw": 1,
+    "notes": "Every character class moves at one pace, so he is exactly the speed reference (character guide). He has no sprint or dash. The default handling for a soldier on foot stands."
+   },
+   "body": {
+    "plan": "humanoid",
+    "size": "small",
+    "notes": "A single soldier in a full stealth suit."
+   },
+   "armour": {
+    "class": "unarmoured",
+    "models": [
+     "charge-shield",
+     "weak-point"
+    ],
+    "notes": "Step 1 of the armour-class steps decided: the infobox names the Kevlar skin that the armour map puts with plain flesh, and the free soldiers are no tougher by class. Besides health he has an armour bar that takes part of each hit until it is empty and is refilled by pickups, terminals or a friendly repair gun. Like every soldier he takes far more from a hit to the head. The sources split on how his total is shared: the wiki gives him twice as much armour as health, the character guide the reverse. Either way the total is about half again that of a free soldier."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "The game has no fog of war, so the band is the default. He detects no hidden units himself."
+   },
+   "armament": [
+    {
+     "name": "Laser Rifle",
+     "slot": "primary",
+     "family": "laser",
+     "damage": "energy",
+     "mount": "free-aim",
+     "delivery": "hitscan",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "low-air",
+      "structure"
+     ],
+     "traits": [
+      "damage-over-time",
+      "magazine"
+     ],
+     "summary": "Nod's Firefly rifle. It fires single red laser shots, at about half the rate of the soldiers' automatic rifle. Each shot lands at once and then adds a burn about as strong as the hit itself. A clip runs out and is swapped very quickly, and the spare stock is limited. It reaches as far as the basic rifle. It does full damage to soldiers, much less to vehicles (still more than the soldiers' bullets do) and only chips a building from outside. Its report is very loud and easy to recognise."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "in-game",
+    "notes": "The player is the soldier."
+   },
+   "abilities": [
+    {
+     "name": "Stealth suit",
+     "kind": "passive",
+     "source": "innate",
+     "summary": "Always on, with no button. While cloaked he cannot be seen and does not show on enemy radar, though anyone who comes close picks out a rippling outline. Using the fire button, whether to shoot or to set a charge, drops the cloak for a few seconds. A hit disturbs the suit and shows where he is for a moment, and once he is down to his last quarter of health it keeps flickering. A powered Advanced Guard Tower and GDI's small guard towers see him regardless.",
+     "patterns": [
+      "cloak"
+     ]
+    }
+   ],
+   "resources": [
+    "limited-ammo"
+   ],
+   "on_death": {
+    "outcomes": [
+     "respawn"
+    ],
+    "basis": "in-game"
+   },
+   "strengths": [
+    {
+     "ref": "pattern:cloak",
+     "why": "Unseen while he holds fire, he can walk into a base to plant a superweapon beacon or charges, help himself to an enemy vehicle left empty, and watch GDI without their knowing."
+    },
+    {
+     "ref": "damage:energy",
+     "why": "His laser takes far more off vehicles than the free soldiers' bullets do and full damage off soldiers, and the wiki rates it dangerous to any target."
+    },
+    {
+     "ref": "weapon-trait:damage-over-time",
+     "why": "The burn roughly doubles each hit, so a short ambush from an unseen spot does a lot of harm."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "pattern:cloak",
+     "why": "The cloak fails just when he acts or is in trouble: it drops when he fires, is disturbed when he is hit, shows a shimmer to anyone near and flickers when he is badly hurt."
+    },
+    {
+     "ref": "weapon:laser",
+     "why": "The rifle is very noisy and unmistakable, so shooting it brings enemies running; the wiki advises leaving it alone unless he has been found."
+    },
+    {
+     "ref": "armour-class:unarmoured",
+     "why": "He wears the same class of armour as a free soldier, so once seen he can be shot down by ordinary guns."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "target:structure",
+     "why": "Base defences that see through the cloak: a powered Advanced Guard Tower spots him from any distance and kills him at once. GDI's small guard towers, found on some maps, spot him too and work without power. Destroying the power plant blinds only the big tower."
+    },
+    {
+     "ref": "role:marksman",
+     "why": "Once the shimmer shows, after a shot or at close quarters, he stands out as a fine mark for a sniper."
+    },
+    {
+     "ref": "weapon:small-arms",
+     "why": "Skilled riflemen who come across him can win the fight with better aim and quicker shooting."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "role:marksman",
+     "why": "A sniper who stays in one spot is easy prey: he stalks close unseen and fires the laser into the sniper's back."
+    },
+    {
+     "ref": "target:structure",
+     "why": "He slips past the defenders into buildings with charges or a beacon; a few such soldiers can cripple any building that nobody checks."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "pattern:cloak",
+     "why": "More cloaked soldiers: three of them working together can easily cripple a structure left unchecked."
+    },
+    {
+     "ref": "unit:renegade.nod.black-hand-stealth-soldier",
+     "why": "The wiki reckons three of his kind are enough to cripple a building."
+    }
+   ],
+   "memorable": "Nod's unseen elite, who can carry a beacon right past GDI's lines and then betrays himself with a very loud laser.",
+   "as_player": "You are invisible as long as you hold fire and keep your distance: walk round the front, slip into a building to plant a charge or a beacon, or drive off in an empty vehicle. Every shot or hit lights you up, so pick your moment and keep clear of guard towers.",
+   "sources": [
+    {
+     "url": "https://cnc.fandom.com/wiki/Stealth_soldier_(Black_Hand)",
+     "title": "Stealth soldier (Black Hand), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Infobox: price, health, armour, armour type, weapons. Overview section: cloak, shimmer, guard tower and power, noise, stealing vehicles, spying, groups.",
+     "supports": [
+      "name",
+      "faction",
+      "cost_band",
+      "roles",
+      "armour",
+      "abilities/0",
+      "strengths",
+      "weaknesses",
+      "countered_by/0",
+      "countered_by/1",
+      "counters/1",
+      "combos",
+      "memorable"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Renegade_Files",
+     "title": "Renegade Files, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Copies the entries of the official Renegade website. The Stealth Soldier entry has him plant C4 and vanish, or creep up on a sniper with his laser.",
+     "supports": [
+      "roles/primary",
+      "counters/0",
+      "counters/1"
+     ]
+    },
+    {
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799",
+     "title": "Character Stats, Steam Community guide for Command & Conquer: Renegade",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "Run speed of all classes, price rule when the power plant is lost, and the Stealth Black Hand section: health, armour, clip, cloak, guard tower and use.",
+     "supports": [
+      "cost_band",
+      "mobility/speed",
+      "armour/notes",
+      "armour/models",
+      "armament/0/traits",
+      "resources",
+      "abilities/0",
+      "strengths/0",
+      "weaknesses/0",
+      "countered_by/0"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Firefly_laser_rifle",
+     "title": "Firefly laser rifle, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Weapon box and Gameplay section: range, rate, clip, spare rounds, reload, burn, instant hit and noise.",
+     "supports": [
+      "armament/0",
+      "resources",
+      "strengths/1",
+      "strengths/2",
+      "weaknesses/1",
+      "countered_by/2"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/smartgameobj.cpp",
+     "title": "smartgameobj.cpp, Command & Conquer Renegade source code, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "version": "released source code",
+     "note": "Stealth logic: firing uncloaks for a short time, damage is passed to the cloak effect, and the effect is marked broken at low health.",
+     "supports": [
+      "abilities/0",
+      "weaknesses/0"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "armour/notes",
+     "note": "The wiki infobox and the character guide swap his health and armour figures. The total agrees, and neither the armour class nor a model depends on the split.",
+     "sources_disagree": true
+    },
+    {
+     "path": "roles/primary",
+     "note": "No official text names a role by a word the lists know. Step 2 was applied because the sources give his job through the cloak passive (getting in unseen, planting charges and beacons, taking vehicles) more than through the rifle. If step 2 is kept for units that are not fighters, step 5 would make him a raider for the cloak."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Scout and raider both rest on the always-on cloak (step 4) and are listed in the order of the roles list. Scout needs information to be part of the job; the wiki's remark that he spies on GDI forces is what supports it."
+    },
+    {
+     "path": "crew/basis",
+     "note": "Read as in-game because the player is this soldier. The wording of the basis rule lists lone soldiers among proposals, which is taken here to mean those of strategy games."
+    },
+    {
+     "path": "armament/0/delivery",
+     "note": "The wiki says the shot hits instantly, but the weapon table also lists a muzzle speed. The released code (Code/Combat/bullet.cpp) treats that speed and anything faster as an instant hit, so hitscan.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0/damage",
+     "note": "Energy from the registry's damage map for the Laser category. How much each armour takes comes from the damage table on the Renegade weapons page of the Command & Conquer Wiki (https://cnc.fandom.com/wiki/Renegade_weapons)."
+    },
+    {
+     "path": "armament/0/traits",
+     "note": "Magazine rests on the clip the guide gives and on the wiki's Gameplay section, which holds up the quick reload as a point of this gun. The wiki's background text also speaks of the beam going through bodies and plating; it does not say that a second target is hurt, so no pierce."
+    },
+    {
+     "path": "countered_by/0",
+     "note": "The Guard Tower (GDI, Renegade) page of the Command & Conquer Wiki (https://cnc.fandom.com/wiki/GDI_guard_tower_(Renegade)) says it spots stealth units and works with the power plant gone. The manual (PDF page 7) and StrategyWiki (Renegade, Multiplayer) say a lost power plant takes the base defences down, which fits the Advanced Guard Tower."
+    },
+    {
+     "path": "abilities/0",
+     "note": "That cloaked enemies are left off the radar is from the released code (Code/Combat/radar.cpp). The code also starts the short uncloaked spell on any press of the fire button; how long a hit shows him is known only from the wiki, since the code for the cloak effect itself was not read."
+    },
+    {
+     "path": "armour/models",
+     "note": "The unit's own pages only give an armour figure beside his health. That it is a second gauge is from the manual (PDF page 9), and that it soaks up a share of each hit until empty, and that repairs fill health before it, is from the released code (Code/Combat/damage.cpp)."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent r4"
+  },
+  {
+   "id": "renegade.nod.flame-tank",
+   "game": "renegade",
+   "faction": "nod",
+   "name": "Flame Tank",
+   "lineage": "flame-tank",
+   "flavour_affinity": [],
+   "class": "vehicle",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "anti-infantry",
+    "secondary": [
+     "assault"
+    ]
+   },
+   "tier": {
+    "band": null,
+    "basis": "The game has no tech tiers. It is bought with credits and flown in to Nod's Airstrip, as long as that stands."
+   },
+   "cost_band": {
+    "band": "medium",
+    "raw": 800,
+    "basis": "A little above the anchor, the mean price of the two main battle tanks. It costs the same as GDI's Medium Tank and a third more than the Light Tank."
+   },
+   "mobility": {
+    "base": "tracks",
+    "handling": "pivot",
+    "traits": [
+     "crush"
+    ],
+    "speed": "medium",
+    "speed_raw": 1.5,
+    "notes": "Half again a soldier's pace, right on the edge of fast. It is a little quicker than GDI's Medium Tank, the standard tank, and somewhat slower than Nod's Light Tank; GDI's cars and troop carriers can outrun it. Driven fast, it runs over and kills enemy soldiers, never friends."
+   },
+   "body": {
+    "plan": "casemate",
+    "size": "large",
+    "notes": "A tank with no turret: the two flame guns are fixed in the hull."
+   },
+   "armour": {
+    "class": "heavy",
+    "models": [
+     "charge-shield"
+    ],
+    "notes": "Step 4 of the armour-class steps decided: it is a battle tank. Its health matches the Medium Tank's, and it has an armour bar as large as its health that takes part of each hit until empty. Only repair guns, and a repair facility on some maps, fill it again. No facing values."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "The game has no fog of war, so the band is the default."
+   },
+   "armament": [
+    {
+     "name": "Twin flame cannons",
+     "slot": "primary",
+     "seat": "gunner",
+     "family": "flamethrower",
+     "damage": "fire",
+     "mount": "free-aim",
+     "delivery": "projectile",
+     "range": "short",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "traits": [
+      "splash",
+      "damage-over-time"
+     ],
+     "summary": "Two large guns pour out a wide stream of fire that keeps burning what it touches. It never runs dry and never stops to reload. The reach is short. The guns cannot turn, so the gunner fires while the driver swings the whole tank onto the target. Soldiers and light vehicles caught in it have no chance, it burns through thick armour up close, and it is very good at bringing down buildings."
+    }
+   ],
+   "crew": {
+    "model": "driver-gunner",
+    "basis": "in-game",
+    "solo_fallback": "full-control",
+    "notes": "Two seats. The first to board drives and the next fires; with no gunner aboard the driver works the guns too (manual). By the released code's default server setting the driver holds on to the gun until they choose to let a second player have it."
+   },
+   "abilities": [],
+   "on_death": {
+    "outcomes": [
+     "pilot-eject"
+    ],
+    "basis": "in-game",
+    "notes": "Everyone aboard gets out of the wreck unhurt as the character they bought and can take another vehicle. The official website warns that one lucky shot can set the tank off in a huge fireball that dooms its driver. No wiki page or guide read reports anything like it in multiplayer and the released code puts the riders out alive, so no death blast is coded: nothing read says a destroyed Flame Tank hurts those nearby."
+   },
+   "strengths": [
+    {
+     "ref": "weapon:flamethrower",
+     "why": "An endless twin stream: soldiers and light vehicles that let it get close are finished, and it never has to pause."
+    },
+    {
+     "ref": "hits:structure",
+     "why": "It is great against buildings, so reaching a base with it is a threat to the base itself."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "Sturdy armour soaks up plenty of fire from the Advanced Guard Tower on the way in."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "range:short",
+     "why": "It must get right up to a target: enemies who see it far off shoot it all the way in, and quick cars simply drive away."
+    },
+    {
+     "ref": "body:casemate",
+     "why": "With the guns fixed, aiming means turning the hull, and the official website names this as a limit of the design."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "armour-class:heavy",
+     "why": "On an open field a Mammoth Tank, or several Medium Tanks together, destroy it before long."
+    },
+    {
+     "ref": "weapon:rockets",
+     "why": "Rocket soldiers are the official website's fastest and surest way to stop one that is running wild inside a base."
+    },
+    {
+     "ref": "range:>=long",
+     "why": "Whatever can hit it from far away wears it down while it is still closing in."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "Its short fixed flames are no answer to a helicopter overhead, and the vehicle guide says most tanks cannot aim up at an aircraft right above them."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:infantry",
+     "why": "Soft targets have no chance against its guns, which the wiki rates highly against infantry."
+    },
+    {
+     "ref": "class:vehicle",
+     "why": "Up close it burns light vehicles down and eats through thick plate, so vehicles that stray too near are easily destroyed."
+    },
+    {
+     "ref": "target:structure",
+     "why": "Very good against buildings; a group overruns the base defences and then pulls down the structures behind them."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "weapon:flamethrower",
+     "why": "Other flame tanks: two or more rushing together overrun a base, the tactic players call a flame rush."
+    },
+    {
+     "ref": "unit:renegade.nod.flame-tank",
+     "why": "Its own kind is the partner that the wiki, the website and the vehicle guide all have in mind: a pack of them arriving together."
+    }
+   ],
+   "memorable": "Nod's fixed-gun flame tank: helpless from afar, and dreadful when a pack of them rolls into your base.",
+   "as_player": "Get close or get nothing: use hills and walls, rush in with a friend or two, and burn soldiers, tanks and buildings without ever reloading. You drive, swinging the hull to aim; a second player can take the fire button, and alone you do both.",
+   "sources": [
+    {
+     "url": "https://cnc.fandom.com/wiki/Flame_tank_(Renegade)",
+     "title": "Flame tank (Renegade), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Infobox: price, health, armour, seats, endless ammunition, range words and projectile. Usage and Counters sections: close combat, group rush, open-field weakness.",
+     "supports": [
+      "name",
+      "faction",
+      "cost_band",
+      "armament/0",
+      "weaknesses/0",
+      "countered_by/0",
+      "counters",
+      "combos"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Renegade_Files",
+     "title": "Renegade Files, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Copies the entries of the official Renegade website: the Flame Tank entry (targets, fixed guns, fiery end) and the Rocket Soldier entry (stopping a Flame Tank).",
+     "supports": [
+      "roles/primary",
+      "body/plan",
+      "armament/0",
+      "on_death/notes",
+      "weaknesses/1",
+      "countered_by/1",
+      "counters/0",
+      "counters/1"
+     ]
+    },
+    {
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495",
+     "title": "Vehicle Stats, Steam Community guide for Command & Conquer: Renegade",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "Flame Tank section: buy screen picture (price), health, armour, speed, endless twin throwers, seats, buildings, the Advanced Guard Tower, reach and group rush. Aircraft section: tanks cannot aim straight up.",
+     "supports": [
+      "cost_band",
+      "mobility/speed",
+      "armour",
+      "armament/0/range",
+      "strengths",
+      "weaknesses/0",
+      "countered_by/2",
+      "countered_by/3",
+      "counters/2",
+      "roles/secondary"
+     ]
+    },
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest",
+     "title": "Command & Conquer: Renegade manual (scan, PDF)",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "PDF page 9: order in which seats fill, the gunner's weapon and the driver taking it over when no gunner is aboard. Paraphrases checked by hand against a text dump.",
+     "supports": [
+      "crew"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehicle.cpp",
+     "title": "vehicle.cpp, Command & Conquer Renegade source code, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "version": "released source code",
+     "note": "Occupants of a destroyed vehicle are put out beside it; a destroyed vehicle can set off an explosion that the unit's data names.",
+     "supports": [
+      "on_death"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "cost_band",
+     "note": "The Airstrip (Renegade) page of the Command & Conquer Wiki lists this tank at the Light Tank's price and the Light Tank at this one's, which would make it low. Its own wiki page and the game's buy screen, pictured in the vehicle guide, both show the higher price, so the Airstrip page seems to have swapped the two.",
+     "sources_disagree": true
+    },
+    {
+     "path": "mobility/speed",
+     "note": "The guide's figure over the soldier's comes to just under the line between medium and fast and rounds onto it, which counts as medium."
+    },
+    {
+     "path": "roles/primary",
+     "note": "The website calls it deadly to armour as well as to soldiers and light vehicles. Armour cannot give a role here because anti-armour needs damage that flame is not, so anti-infantry is left."
+    },
+    {
+     "path": "armament/0/damage",
+     "note": "No source gives this vehicle gun a damage category, so the flamethrower family's default applies. The Flamethrower row on the Renegade weapons page of the wiki is the soldier's weapon."
+    },
+    {
+     "path": "armament/0/range",
+     "note": "The infobox grade lies between two bands and picks neither; the family default is short, and the guide says it lacks reach."
+    },
+    {
+     "path": "armament/0/traits",
+     "note": "Splash rests on the infobox's wording that the projectile covers a wide area. No page says whether the stream also hurts what stands behind the first target, and none says the ground stays alight. Damage over time rests on one infobox word for the projectile, burning. The character guide and the wiki's Flamethrower infantry (Renegade) page tell of afterburn, but for the soldier's flamethrower, not for this tank."
+    },
+    {
+     "path": "armament/0/can_target",
+     "note": "No source says whether the flames can touch a low helicopter. The family reaches ground targets only, so low air is left out."
+    },
+    {
+     "path": "crew/notes",
+     "note": "The default that lets the driver keep the gun is in Code/Commando/gamedata.cpp of the released source (DriverIsAlwaysGunner); servers may set it otherwise."
+    },
+    {
+     "path": "on_death/outcomes",
+     "note": "The website likens the tank blowing up to a small nuclear blast. The released code can set off an explosion for a destroyed vehicle, but its strength is data that the code does not hold, and nothing read says the Flame Tank's blast harms anyone. That riders come out unhurt is from the released code (Code/Combat/vehicle.cpp and soldier.cpp)."
+    },
+    {
+     "path": "mobility/traits",
+     "note": "Running soldiers over is a rule of the released code (Code/Combat/soldier.cpp): a vehicle moving fast enough toward an enemy soldier kills, friends are spared."
+    },
+    {
+     "path": "armour/notes",
+     "note": "How the bars are refilled comes from StrategyWiki (Renegade, Multiplayer) for the repair facility and from the registry's Game-wide mechanics for repair guns; the unit's own pages do not say."
+    },
+    {
+     "path": "countered_by/1",
+     "note": "The website entry is the campaign Rocket Soldier's. Multiplayer sells the Rocket Soldier Officer with a rocket launcher instead, and the reason is taken to hold for that soldier too."
+    },
+    {
+     "path": "countered_by/3",
+     "note": "Reasoned: no page says the flames cannot reach a low helicopter. It rests on the short reach, the fixed guns and the guide's remark that most tanks cannot aim straight up."
+    },
+    {
+     "path": "armour/models",
+     "note": "The unit's own pages only give an armour figure beside its health. That the bar soaks up a share of each hit until empty, and that repairs fill health before it, is from the released code (Code/Combat/damage.cpp)."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent r4",
+   "atypical": [
+    {
+     "path": "body/plan",
+     "rule": "bodies:casemate allowed.aim-models free-aim",
+     "note": "The guns are fixed in the hull, but a second player fires them while the driver aims by turning, so the gunner's mount is coded free aim."
+    }
+   ],
+   "fit_notes": [
+    {
+     "path": "roles",
+     "used": "anti-infantry",
+     "wanted": "anti-armour",
+     "note": "The official website has it burn through thick armour and the wiki has it destroy vehicles that come close, but anti-armour requires armour-piercing, energy, electric or EMP damage or infesting, and this is a fire weapon."
+    }
+   ]
+  }
+ ]
+}

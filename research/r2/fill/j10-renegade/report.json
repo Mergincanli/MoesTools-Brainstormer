@@ -1,0 +1,333 @@
+{
+ "file_written": "data/units/renegade.json",
+ "units": [
+  "renegade.gdi.havoc",
+  "renegade.nod.raveshaw"
+ ],
+ "validator_result": "OK. Two ATYPICAL lines for the new units, each recorded in its atypical list under the exact rule string: weapon-families:sniper allowed.target-types structure (Havoc) and weapon-families:railgun allowed.damage-types energy (Raveshaw).",
+ "copy_check_result": "Exit 0, no shared runs, over all cited addresses (7 pages, the manual PDF among them). The manual was also checked by hand: pdftotext in three layouts, then a six-word comparison with both records, no runs found. The same comparison against every other page read found none.",
+ "hesitations": [
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "armament/0/delivery",
+   "chosen": "hitscan",
+   "alternatives": [
+    "projectile"
+   ],
+   "reason": "The rule says a muzzle velocity counts as a travelling shot, and the wiki gives one (weapon box of https://cnc.fandom.com/wiki/Hawkeye_ramjet_rifle; weapons table of https://cnc.fandom.com/wiki/Renegade_weapons). The helicopter section of https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495 says the ramjet hits land at once and cannot be dodged, and the released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp, the speed threshold near the top and Create_Bullet) simulates any round at least that fast as an instant hit with an optional beam. I let the described behaviour beat the velocity figure and recorded sources_disagree. A checker reading the rule to the letter would code projectile."
+  },
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "armament/0/traits",
+   "chosen": "no magazine trait",
+   "alternatives": [
+    "magazine"
+   ],
+   "reason": "Magazine coding rule: a reload time in a stats table does not count, yet its closing sentence says a clip count in the sources is what makes a magazine. The four-round clip and reload appear only as figures (weapon box of https://cnc.fandom.com/wiki/Hawkeye_ramjet_rifle; sniper section figure list of https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799; table on https://cnc.fandom.com/wiki/Renegade_weapons), with no sentence about how the reload affects the fight."
+  },
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "armament/0/damage",
+   "chosen": "kinetic",
+   "alternatives": [
+    "armour-piercing"
+   ],
+   "reason": "Damage step 5 (Steel is outside the damage map). Background section of https://cnc.fandom.com/wiki/Hawkeye_ramjet_rifle calls it an anti-materiel rifle able to get through heavy body armour; weapon pages of https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest praise it against materiel. Neither wording is anti-tank or anti-armour, and the registry note says kinetic."
+  },
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "armament/0/can_target",
+   "chosen": "infantry, ground-vehicle, low-air, structure",
+   "alternatives": [
+    "the same without structure",
+    "the same with high-air"
+   ],
+   "reason": "The sniper family leaves structures out and the rule lists them only when a source shows damage. The modifier table on https://cnc.fandom.com/wiki/Renegade_weapons gives a trace against structures and the registry note says every gun damages buildings. High air is left out because the game has no jets or airships."
+  },
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "roles/secondary",
+   "chosen": "anti-infantry",
+   "alternatives": [
+    "anti-infantry and anti-armour",
+    "anti-infantry and anti-air"
+   ],
+   "reason": "Anti-infantry: gameplay section of https://cnc.fandom.com/wiki/Hawkeye_ramjet_rifle labels the rifle a tool against infantry and artillery, and the table doubles its damage on flesh. Anti-armour: the manual praises it against materiel, which is no role word, and kinetic damage fails the requirement; it also barely marks tanks, so I wrote no fit note for it. Anti-air: in fit_notes (see gaps)."
+  },
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "confidence",
+   "chosen": "medium",
+   "alternatives": [
+    "high"
+   ],
+   "reason": "The manual line is about the weapon and the wiki story page about the person; the play facts rest on one wiki plus two draft guides by one author. The delivery conflict also decides a coded term."
+  },
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "armour/class",
+   "chosen": "unarmoured",
+   "alternatives": [
+    "light"
+   ],
+   "reason": "No page read names Havoc's armour type; the infobox of the Nod twin (https://cnc.fandom.com/wiki/Sakura_Obata) names the Kevlar skin, which the armour map makes unarmoured. Much higher health is not an armour type."
+  },
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "cost_band",
+   "chosen": "high (raw 1000)",
+   "alternatives": [
+    "very-high"
+   ],
+   "reason": "The rule is clear (the figure is below the very-high threshold), but heroes sit under the vocabulary example of very-high. The price comes from an uncited page: the hero boxes of https://cnc.fandom.com/wiki/Barracks_(Renegade); Havoc has no infobox of his own."
+  },
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "availability",
+   "chosen": "open",
+   "alternatives": [
+    "unique"
+   ],
+   "reason": "The availability description names a commando as unique, but the game lets any number of players buy him; the registry note settles it as open."
+  },
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "resources",
+   "chosen": "limited-ammo",
+   "alternatives": [
+    "no resource"
+   ],
+   "reason": "Resources list: finite total that only a base or pickup refills. The sniper section of https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799 gives a finite reserve. Terminals refill soldiers free (registry note), so every Renegade class would carry it; the note does not say whether it is game-wide."
+  },
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "counters/2/ref",
+   "chosen": "armour-class:light",
+   "alternatives": [
+    "role:siege",
+    "class:vehicle"
+   ],
+   "reason": "Matchup rule 1. The sniper section of https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799 speaks of thinly armoured vehicles and names Artillery and aircraft; aircraft have their own entry. A role:siege entry would cover only Artillery."
+  },
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "countered_by/1/ref",
+   "chosen": "pattern:cloak",
+   "alternatives": [
+    "role:infiltrator",
+    "leave out"
+   ],
+   "reason": "The stealth section of https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799 and the stealth soldier entry on https://cnc.fandom.com/wiki/Renegade_Files speak of catching snipers unawares. The cloak is the part that makes it work."
+  },
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "countered_by/2/ref",
+   "chosen": "armour-class:heavy",
+   "alternatives": [
+    "class:vehicle",
+    "leave out"
+   ],
+   "reason": "Reasoned from the modifier table and the remark on heavy armour in the rifle page's gameplay section; no page describes a tank hunting him."
+  },
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "strengths/2/ref",
+   "chosen": "hits:low-air",
+   "alternatives": [
+    "delivery:hitscan",
+    "class-free omission"
+   ],
+   "reason": "The point has two halves (large damage to helicopters, no dodging); hits:low-air carries it."
+  },
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "combos",
+   "chosen": "one reasoned entry, role:anti-armour",
+   "alternatives": [
+    "empty list"
+   ],
+   "reason": "Matchup rules allow a reasoned escort for a weakness a page names; no page names a pairing."
+  },
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "lineage",
+   "chosen": "none",
+   "alternatives": [
+    "commando (shared with a Tiberian Dawn commando entry)"
+   ],
+   "reason": "The story page https://cnc.fandom.com/wiki/Nick_Seymour_Parker calls him a commando and links the Tiberian Dawn unit page, but it does not present them as one unit and the names differ. No such unit is coded in the library yet."
+  },
+  {
+   "unit": "renegade.nod.raveshaw",
+   "path": "armament/0/delivery",
+   "chosen": "hitscan",
+   "alternatives": [
+    "projectile"
+   ],
+   "reason": "Same conflict as for Havoc: the railgun box and table give a velocity (https://cnc.fandom.com/wiki/Scorpion_railgun, https://cnc.fandom.com/wiki/Renegade_weapons), the code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp) treats rounds that fast as instant, and the railgun family allows only hitscan. No page says in words how the slug travels, so I did not set sources_disagree."
+  },
+  {
+   "unit": "renegade.nod.raveshaw",
+   "path": "armament/0/damage",
+   "chosen": "energy",
+   "alternatives": [
+    "armour-piercing"
+   ],
+   "reason": "Damage step 4 (the game category is Laser, mapped to energy) comes before the family default; the manual's anti-vehicle wording only counts at step 5. Recorded as atypical."
+  },
+  {
+   "unit": "renegade.nod.raveshaw",
+   "path": "roles/secondary",
+   "chosen": "anti-infantry",
+   "alternatives": [
+    "empty"
+   ],
+   "reason": "roles.secondary speaks of a source labelling a weapon anti-tank or anti-aircraft, then says anti-infantry for any of those; I read that to include an anti-personnel label. The only such label is one gameplay line of https://cnc.fandom.com/wiki/Scorpion_railgun, which names the railgun against both tanks and people. No bonus, no splash, not small arms."
+  },
+  {
+   "unit": "renegade.nod.raveshaw",
+   "path": "body/size",
+   "chosen": "small",
+   "alternatives": [
+    "medium"
+   ],
+   "reason": "The multiplayer section of https://cnc.fandom.com/wiki/Gideon_Raveshaw says there is a short look and a large mutant one that snipers find easy to hit; no figure for the class (the half-again figure in its trivia is for the campaign boss). The size rule keeps a unit handled as a soldier at small."
+  },
+  {
+   "unit": "renegade.nod.raveshaw",
+   "path": "armour/models",
+   "chosen": "charge-shield and weak-point, equal for both looks",
+   "alternatives": [
+    "a note of different toughness for the mutant"
+   ],
+   "reason": "No page read says the two looks differ in health or armour."
+  },
+  {
+   "unit": "renegade.nod.raveshaw",
+   "path": "confidence",
+   "chosen": "medium",
+   "alternatives": [
+    "high"
+   ],
+   "reason": "Unit page of one wiki and an entry in a Steam guide agree; I did not count a first-draft player guide as a second established site. The manual text is about the weapon only."
+  },
+  {
+   "unit": "renegade.nod.raveshaw",
+   "path": "strengths/0/ref",
+   "chosen": "hits:ground-vehicle",
+   "alternatives": [
+    "damage:energy",
+    "weapon:railgun"
+   ],
+   "reason": "The manual rates the Mass Driver for use on vehicles; the link names what it can hit."
+  },
+  {
+   "unit": "renegade.nod.raveshaw",
+   "path": "countered_by/1/ref",
+   "chosen": "range:short",
+   "alternatives": [
+    "weapon:shotgun",
+    "class:infantry",
+    "leave out"
+   ],
+   "reason": "Reasoned: the gameplay section of https://cnc.fandom.com/wiki/Scorpion_railgun says it is poor close up and names no enemy."
+  },
+  {
+   "unit": "renegade.nod.raveshaw",
+   "path": "counters/0/ref",
+   "chosen": "class:vehicle",
+   "alternatives": [
+    "armour-class:heavy"
+   ],
+   "reason": "Matchup rule 1 sends tanks in general to class:vehicle; the modifier table treats light and heavy vehicles alike for this damage type."
+  },
+  {
+   "unit": "renegade.nod.raveshaw",
+   "path": "counters/1",
+   "chosen": "class:infantry, one head hit or two body hits",
+   "alternatives": [
+    "state only that it hurts soldiers"
+   ],
+   "reason": "The kill counts are reasoned from what the anti-vehicle section of https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799 says of Sydney's cannon, plus equal damage and modifiers on https://cnc.fandom.com/wiki/Renegade_weapons. Marked in uncertain."
+  },
+  {
+   "unit": "renegade.nod.raveshaw",
+   "path": "combos",
+   "chosen": "one reasoned entry, role:anti-infantry",
+   "alternatives": [
+    "empty list"
+   ],
+   "reason": "Reasoned from the wait between shots."
+  }
+ ],
+ "gaps": [
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "roles",
+   "used": "anti-infantry",
+   "wanted": "anti-air",
+   "note": "The role requires a weapon that reaches high air. Renegade has only helicopters, so no unit of this game can ever claim it, although https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799 (sniper section) and https://cnc.fandom.com/wiki/Hawkeye_ramjet_rifle (gameplay section) give the ramjet that job. Recorded in fit_notes."
+  },
+  {
+   "unit": "renegade.gdi.havoc",
+   "path": "armament/0/traits",
+   "used": "none (weakness hung on weapon:sniper)",
+   "wanted": "a weapon trait for a shot that shows where it came from",
+   "note": "The visible streak is the main stated difference from the cheaper rifle (sniper section of https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799; gameplay section of https://cnc.fandom.com/wiki/Pierce_sniper_rifle)."
+  },
+  {
+   "unit": "renegade.nod.raveshaw",
+   "path": "body/size",
+   "used": "small",
+   "wanted": "a way to record a choice of looks with different hitboxes",
+   "note": "Recorded in fit_notes; the multiplayer section of https://cnc.fandom.com/wiki/Gideon_Raveshaw describes the two looks."
+  }
+ ],
+ "unclear_rules": [
+  {
+   "topic": "Delivery in Renegade: velocity figures against instant rounds",
+   "note": "The released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp) treats a round as instant from the speed the weapons table gives the pistol, shotgun, sniper, ramjet, laser, Volt, ion cannon and railgun (and the repair gun) upward; the automatic rifle, chaingun, flechette, Tiberium rifle, rocket, grenade, flame and chemical figures are below it. The delivery rule alone would make every one of them a projectile, and coders will split. The registry note should settle it for the whole game. This assumes the table velocity is the ammunition velocity the code reads."
+  },
+  {
+   "topic": "Magazine for a clip known only from figures",
+   "note": "The first sentences of the coding rule reject stat boxes; the last one says a clip or ammunition count in the sources is what makes a magazine. Renegade guns nearly all have clips known mainly from figures."
+  },
+  {
+   "topic": "limited-ammo for shooter classes",
+   "note": "Nearly every Renegade class has a finite reserve refilled free at a terminal. The registry note should say whether that is the limited-ammo resource on every class or a game-wide mechanic left off."
+  },
+  {
+   "topic": "Anti-infantry from a wording label",
+   "note": "roles.secondary names anti-tank and anti-aircraft labels and then says anti-infantry for any of those; it is not plain whether an anti-personnel label alone gives anti-infantry."
+  },
+  {
+   "topic": "Anti-air in games without high air",
+   "note": "The anti-air requirement cannot be met in a piloted game whose fliers are all low, even by a weapon the sources call a defence against aircraft."
+  }
+ ],
+ "new_mechanics": [],
+ "pages_read_not_cited": [
+  "https://cnc.fandom.com/wiki/Sakura_Obata",
+  "https://cnc.fandom.com/wiki/Barracks_(Renegade)",
+  "https://cnc.fandom.com/wiki/Hand_of_Nod_(Renegade)",
+  "https://cnc.fandom.com/wiki/Renegade_Files",
+  "https://cnc.fandom.com/wiki/Nick_Seymour_Parker",
+  "https://cnc.fandom.com/wiki/Pierce_sniper_rifle",
+  "https://cnc.fandom.com/wiki/Dariel_MacInnis",
+  "https://cnc.fandom.com/wiki/Sniper_(Black_Hand)",
+  "https://cnc.fandom.com/wiki/Sydney_Mobius",
+  "https://cnc.fandom.com/wiki/Merlin_personal_ion_cannon",
+  "https://cnc.fandom.com/wiki/Renegade_patch_1.012",
+  "https://cnc.fandom.com/wiki/Renegade_patch_1.030",
+  "https://cnc.fandom.com/wiki/Renegade_patch_1.033",
+  "https://cnc.fandom.com/wiki/Renegade_patch_1.034",
+  "https://cnc.fandom.com/wiki/Renegade_patch_1.035",
+  "https://cnc.fandom.com/wiki/Renegade_patch_1.037",
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3174879977",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/vendor.cpp (saved copy, purchase of alternate looks)",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/dlgcncpurchasemenu.cpp (saved copy, alternate looks on the buy screen)"
+ ],
+ "source_problems": "1) https://cnc.fandom.com/wiki/Hawkeye_ramjet_rifle (weapon box) gives a quicker rate of fire and four more spare rounds than the table on https://cnc.fandom.com/wiki/Renegade_weapons and the sniper section of https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799. 2) The Pierce sniper rifle box gives that rifle less damage than the weapons table does, and a slightly different reload. 3) The registry note on Renegade held up on every point used; it says nothing on rounds the code treats as instant, which affects delivery across the game. 4) The alternate looks appear on the buy screen only when a setting unlocks them (released purchase menu code), so the mutant Raveshaw may not be offered everywhere; no page read says what the default is. 5) No page read says whether a bought class is lost at death; on_death rests on the registry note.",
+ "tool_problems": []
+}
