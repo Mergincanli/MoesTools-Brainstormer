@@ -75,7 +75,7 @@ Every pull request stays small, runs the schema checks and tests in CI, and ends
 | Batch | Games | Status |
 |---|---|---|
 | R1 | Red Alert 1, 2 (with Yuri's Revenge) and 3 (with Uprising) | Merged on 23 October 2026 |
-| R2 | C&C Tiberian Dawn, Tiberian Sun, Tiberium Wars (with Kane's Wrath), Renegade | Paused on 24 October 2026 during its prep, and taken up again on 26 December 2026 with other games: Tiberian Dawn, Command & Conquer 4 (new), Renegade, and Tiberium Wars as Kane's Wrath. Tiberian Sun stays paused. The first two are done ([report](../research/r2/README.md)) |
+| R2 | C&C Tiberian Dawn, Tiberian Sun, Tiberium Wars (with Kane's Wrath), Renegade | Paused on 24 October 2026 during its prep, and taken up again on 26 December 2026 with other games: Tiberian Dawn, Command & Conquer 4 (new), Renegade, and Tiberium Wars as Kane's Wrath. Tiberian Sun stays paused. The first two are done ([report](../research/r2/README.md)), and the last two as well ([report](../research/r2/README-2.md)) |
 | R3 | C&C Generals (with Zero Hour), Tempest Rising, Iron Harvest | Merged on 11 November 2026 |
 | R4 | StarCraft II: Legacy of the Void, Halo Wars, Halo Wars 2, Planetary Annihilation: TITANS, MechWarrior/BattleTech | After the first generator (step 3b). Its prep was done on 11 November 2026 and is kept in `research/r4/prep/` |
 | Shelved | Company of Heroes 1-3, World in Conflict, Wargame, Broken Arrow, Supreme Commander, Dawn of War 1-2, Battlefield (vehicle archetypes), PlanetSide 2, Foxhole, WARDOGS, Arc Raiders | After step 6 |

@@ -708,7 +708,7 @@
         "Ion cannon": "energy"
       },
       "scope": "starting",
-      "status": "in-progress",
+      "status": "done",
       "sources": [
         {
           "url": "https://cnc.fandom.com/wiki/Tier",
@@ -937,7 +937,7 @@
       "franchise": "Command & Conquer",
       "control": "commanded",
       "research_bucket": "r2",
-      "version_researched": "Kane's Wrath patch 1.02 for all nine factions (the three main factions and six subfactions), with Tiberium Wars patch 1.09 values only where the wiki gives no Kane's Wrath value, as the Command & Conquer Wiki describes them in October 2026",
+      "version_researched": "Kane's Wrath patch 1.02 skirmish and multiplayer, for all nine factions (the three main factions and six subfactions), from the Command & Conquer Wiki and EA's released 1.02 XML; the XML decides where the wiki is silent or differs. No Tiberium Wars 1.09 values.",
       "expansions": [
         {
           "id": "cnc3-kanes-wrath",
@@ -1088,14 +1088,14 @@
       ],
       "cost_thresholds": {
         "currency": "credits",
-        "basis": "Anchor: the GDI Predator tank, 1,100 credits. Nod's Scorpion (700) is cheaper, and the Scrin have no tier 1 main battle tank (Seeker 800; Devourer 1,600, tier 2). Thresholds at about 0.5, 0.9, 1.4 and 2 times the anchor, rounded to the nearest 50.",
+        "basis": "Anchor: the GDI Predator tank, 1,100 credits. Nod's Scorpion (800 in the Kane's Wrath 1.02 game data; the wiki infobox's 700 is wrong) is cheaper, and the Scrin have no tier 1 main battle tank (Seeker 800; Devourer 1,600, tier 2). Thresholds at about 0.5, 0.9, 1.4 and 2 times the anchor, rounded to the nearest 50.",
         "low": 550,
         "medium": 1000,
         "high": 1550,
         "very-high": 2200
       },
-      "speed_reference": "Rifleman squad (GDI basic infantry): speed 57 in the wiki's unit data, against 60 for the Predator tank; compare only speeds from the same patch, since patch 1.05 made all infantry about 20% faster",
-      "sight_reference": "Rifleman squad: vision 350, shroud clearing 400 (Command & Conquer Wiki infobox). Use the shroud-clearing figure when the unit lists one; compare a unit that lists a single sight figure with the vision figure (350).",
+      "speed_reference": "Rifleman squad (GDI basic infantry): 57, the squad object's normal speed in the Kane's Wrath 1.02 data and in the wiki's unit data, against 60 for the Predator tank. Use the squad's figure for every squad and the flying speed for aircraft, at full health and unsuppressed. The faster infantry of Tiberium Wars patch 1.05 is already in these figures.",
+      "sight_reference": "Rifleman squad: shroud clearing 400 (vision 350), in the wiki infobox and the EA data. The sight band uses the shroud-clearing figure (ShroudClearingRange), never the vision figure; read the squad object, not a squad member.",
       "range_reference": "Rifleman squad's rifles: 260.",
       "damage_map": {
         "Gun": "kinetic",
@@ -1105,7 +1105,7 @@
         "Grenade": "explosive"
       },
       "scope": "starting",
-      "status": "planned",
+      "status": "done",
       "sources": [
         {
           "url": "https://cnc.fandom.com/wiki/Tier",
@@ -1135,6 +1135,24 @@
           "accessed": "2026-10-18",
           "supports": ["speed_reference", "sight_reference", "range_reference"],
           "note": "Infobox: land speed 57; vision 350 and shroud clearing 400; rifle range 260."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GDI/Units/GDIRifleSoldierSquad.xml",
+          "title": "GDIRifleSoldierSquad.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Squad object: normal speed 57, shroud clearing 400, vision 350.",
+          "supports": ["speed_reference", "sight_reference"],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODRaiderTank.xml",
+          "title": "NODRaiderTank.xml (Scorpion), EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Build cost 800.",
+          "supports": ["cost_thresholds"],
+          "version": "Kane's Wrath 1.02"
         }
       ]
     },
@@ -1200,7 +1218,7 @@
       "scope": "added",
       "added_reason": "Asked for by Mustafa on 26 December 2026. In matches of five against five, each player picks one class (offence, defence or support) and leads a small army from a moving base, which is close to how a team shooter splits its jobs. What it teaches: a tank that becomes a gun turret when it is destroyed (the Spartan), a mirror that throws shots back while the tank holds its fire (the Refractor), an engineer who claims wrecks for his side, a jet that rushes home on a key (the Firehawk), soldiers who take enemy vehicles (the Hijacker and the Cyborg Commando), and tanks that travel underground (the Spider and Scorpion Tanks).",
       "teaches_patterns": ["fortify-on-death", "retaliate-on-hit", "recover-wreck", "retreat-to-base", "hijack-vehicle", "burrow"],
-      "status": "in-progress",
+      "status": "done",
       "sources": [
         {
           "url": "https://cncnz.com/games/tiberian-twilight/gdi-offense-class/",
@@ -1275,7 +1293,7 @@
       "franchise": "Command & Conquer",
       "control": "piloted",
       "research_bucket": "r2",
-      "version_researched": "Patch 1.037, multiplayer C&C mode, as the Command & Conquer Wiki describes it in October 2026",
+      "version_researched": "Patch 1.037, multiplayer C&C mode at default server settings, as the Command & Conquer Wiki, the manual and EA's released code describe it, with unit figures and speeds from two Steam community guides by one author (read October and December 2026)",
       "factions": [
         {
           "id": "gdi",
@@ -1300,7 +1318,7 @@
         "high": 980,
         "very-high": 1400
       },
-      "speed_reference": "GDI soldier and Nod soldier (each side's free default rifle class). No source found gives speeds as numbers, so speed bands are judged against them from descriptions and play footage",
+      "speed_reference": "GDI soldier and Nod soldier (each side's free default rifle class): 6 m/s, the run speed a Steam character guide gives for every class. speed_raw is a vehicle's forward speed in m/s from the Steam vehicle guide divided by 6; characters are 1. The two guides are by one author, so they count as one witness, and a unit that uses a figure cites the guide. Standard tanks for comparison in notes: Medium Tank 8.53 m/s, Light Tank 10.02 m/s",
       "sight_reference": "None: in this shooter each player sees the battlefield directly and there is no fog of war, so every sight band is a medium proposal",
       "range_reference": "The GDI and Nod soldiers' Automatic Rifle: range 100 in the wiki's Renegade weapons table (taken from the official strategy guide)",
       "damage_map": {
@@ -1315,13 +1333,18 @@
       },
       "armour_map": {
         "Flesh": "unarmoured",
-        "Fire Suits": "unarmoured",
-        "Hazmat Suits": "unarmoured",
+        "Fire Suits": "light",
+        "Hazmat Suits": "light",
         "Light Vehicles": "light",
-        "Heavy Vehicles": "heavy"
+        "Heavy Vehicles": "heavy",
+        "CNCVehicleHeavy": "heavy",
+        "SkinVehicleHeavy": "heavy",
+        "SkinFlesh": "unarmoured",
+        "SkinKevlar": "unarmoured",
+        "SkinChemWarrior": "light"
       },
       "scope": "starting",
-      "status": "planned",
+      "status": "done",
       "sources": [
         {
           "url": "https://cnc.fandom.com/wiki/Weapons_factory_(Renegade)",
@@ -1342,7 +1365,7 @@
           "title": "Barracks (Renegade), Command & Conquer Wiki",
           "kind": "wiki",
           "accessed": "2026-10-18",
-          "supports": ["has_tiers", "speed_reference"]
+          "supports": ["has_tiers"]
         },
         {
           "url": "https://cnc.fandom.com/wiki/Renegade_weapons",
@@ -1351,6 +1374,22 @@
           "accessed": "2026-10-18",
           "supports": ["damage_map", "armour_map", "sight_reference", "range_reference"],
           "note": "Weapons table from Prima's official guide: the Automatic Rifle, the free soldiers' gun, reaches 100. No page gives sight distances."
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495",
+          "title": "Vehicle Stats, Steam Community guide for Command & Conquer: Renegade",
+          "kind": "guide",
+          "accessed": "2026-12-27",
+          "supports": ["speed_reference", "cost_thresholds"],
+          "note": "Forward speed of each bought vehicle in m/s, buy screen pictures with prices, and health, armour and seats. Same author as the character guide, so one witness; marked by the author as a first draft."
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799",
+          "title": "Character Stats, Steam Community guide for Command & Conquer: Renegade",
+          "kind": "guide",
+          "accessed": "2026-12-27",
+          "supports": ["speed_reference"],
+          "note": "One run speed for every character class, with each character's health, armour and weapons. Same author as the vehicle guide, so one witness; marked by the author as a first draft."
         }
       ]
     },
@@ -3075,7 +3114,7 @@
       "sight_reference": "T1 light assault bots: vision 18 in the wiki's unit data. Radar, sonar and omni ranges are sensors, not sight",
       "range_reference": "Their guns: range 14",
       "scope": "starting",
-      "status": "in-progress",
+      "status": "done",
       "sources": [
         {
           "url": "https://supcom.fandom.com/wiki/Tech",
@@ -4101,7 +4140,7 @@
         "Vehicle Air": "light"
       },
       "scope": "starting",
-      "status": "in-progress",
+      "status": "done",
       "sources": [
         {
           "url": "https://dow.fandom.com/wiki/Soulstorm/Stronghold",
@@ -5199,7 +5238,7 @@
       "scope": "added",
       "added_reason": "Not in the brief's starting list; added as one of the games of batch R5 (December 2026). It teaches walkers that are mobile bases with swappable, destructible hardpoints, a travel network running between built nodes, a side-wide switch between two forms of one army, and radiation that raises dead organics as minions.",
       "teaches_patterns": ["upgrade-in-field", "produce-unit-in-field", "build-linked-exits", "transform", "convert-on-kill"],
-      "status": "in-progress",
+      "status": "done",
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Universe_at_War:_Earth_Assault",

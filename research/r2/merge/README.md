@@ -1,6 +1,6 @@
-# R2 merge pass: Tiberian Dawn and Command & Conquer 4
+# R2 merge pass
 
-The record of the merge pass for the first part of batch R2 (runbook, section 4).
+The record of the merge pass of batch R2 (runbook, section 4). Parts 1 and 2 are about Tiberian Dawn and Command & Conquer 4, part 3 about Renegade and part 4 about Kane's Wrath.
 
 ## Part 1: joining the 19 units
 
@@ -29,3 +29,26 @@ What changed in coded values:
 | Spanner | System Restore links strip-effects alone (settled with the pattern) |
 
 The other fixes are words and notes. One habit is now written down for the whole game: a link that rests on Command & Conquer 4's counter table follows the registry's armour map, so Medium ground is `armour-class:medium` and Heavy is `armour-class:>=heavy`. The battle tanks wear the word Medium but are coded heavy by an earlier decision, so both links miss their mark for those four tanks, and an uncertain entry says so wherever it matters.
+
+## Part 3: Renegade
+
+The five checked jobs `j10-renegade` to `j14-renegade` are joined in `data/units/renegade.json` (11 units). What changed in coded values on the way:
+
+| Unit | Change | Why |
+|---|---|---|
+| Mobile Rocket Launcher System | guided missiles with lock-on become rockets, projectile, homing | the released code has no hold step and no warning, and the tie-break for piloted games makes that homing |
+| Shotgun Trooper | anti-infantry becomes assault, with anti-infantry second | the official words on his gun name no kind of target |
+| Hotwire, Rocket Soldier Officer | confidence high becomes medium | the guides beside the wiki are first drafts, and no official text is about these two units |
+
+One finder then read the 11 units side by side, with the notes, the pages and like units of other games: 2 findings, both about notes and both fixed ([consistency-renegade.json](consistency-renegade.json)). No new pattern was needed: the five links of the game go to patterns that exist, and the wish for a pattern that disarms charges is covered by variants of `repair-allies` and `throw-explosive`.
+
+## Part 4: Kane's Wrath
+
+The five checked jobs `j15-cnc3` to `j19-cnc3` are joined in `data/units/cnc3.json` (11 units). The Mammoth Armored Reclamation Vehicle has the short id `cnc3.gdi.marv`, because the manual heads its entry so; the prep and trim records still use the long one. What changed in coded values on the way:
+
+| Unit | Change | Why |
+|---|---|---|
+| Mechapede, Devourer Tank, Venom | the lasers' delivery: beam becomes hitscan | in the game data each shot lands at once and does its harm in one lump; the Avatar's checker had read it so, and the same reading now holds for the whole game |
+| Avatar | countered_by: weapon:explosives becomes pattern:execute-target | a Commando's charge is an ability with its own button, and grenades barely scratch the walker (consistency check) |
+
+One finder then read the 11 units side by side, with the notes, the pages, the released game data and like units of other games: 4 findings, all put in after a look at the game data ([consistency-cnc3.json](consistency-cnc3.json)). One of them (KW-04) was wrong: a second data file limits a Beam Cannon's charge to its owner's Obelisks. The sample check found it, and the old text is back ([checker/result.json](../checker/result.json)). Besides the link above, the other two are facts in notes: what the Avatar can run over, and which donors outrun it.

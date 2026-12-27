@@ -1,0 +1,429 @@
+{
+ "scope": "Kane's Wrath: relay-off-ally, spot-for-artillery, grow-segments, brace",
+ "groups": [
+  {
+   "label": "p1",
+   "report": {
+    "files": [
+     "data/patterns/relay-off-ally.json",
+     "data/patterns/spot-for-artillery.json"
+    ],
+    "registry_entries": [],
+    "unit_links": [
+     {
+      "unit": "cnc3.nod.beam-cannon",
+      "path": "abilities/0",
+      "pattern": "relay-off-ally"
+     },
+     {
+      "unit": "cnc3.nod.venom",
+      "path": "abilities/0",
+      "pattern": "relay-off-ally",
+      "remove_fit_note": "abilities/0/patterns"
+     },
+     {
+      "unit": "cnc3.nod.shadow",
+      "path": "abilities/3",
+      "pattern": "spot-for-artillery"
+     }
+    ],
+    "open_points": [
+     "All three unit links are already on the units. The only work left on data/units is removing the Venom fit note, which the carry-the-mirror variant answers. The Beam Cannon's fit note on roles (anti-air) is about something else and stays.",
+     "Neither pattern is a variant of an existing one. Both registry entries stay as they are. The relay summary there is worded from the shooter's side and is still true.",
+     "Integrator, required by any new pattern: (1) add both ids to the points table in docs/generator-rules.md, section 10, and to SHEET_POINTS in scripts/check-generator-data.mjs: relay-off-ally in row 2/3/2, spot-for-artillery in row 1/2/2 (no stored points in either file, so the formula applies); (2) add workshop tags in data/workshop/words.json under patterns, suggested: relay-off-ally gives far, wants friends and guard; spot-for-artillery gives mark, wants friends; (3) run format, manifest, docs, cards, coverage, top30. Tried on a throwaway copy: check-generator-data then passes its points rows.",
+     "Tests after those steps, on that copy: besides 3 failures that also happen without my files (library.json links, the measure and command-line reading tests, which need git history), some tests depend on seeds or counts and change with any new pattern: tests/app-bench.test.mjs (two cases), the A13 leader seed in tests/core-abilities.test.mjs, and the signature-candidate maximum at spice 1 in tests/core-roles.test.mjs (34 becomes 35). The formatter failure there came from my trial edit of words.json.",
+     "Possible generator bug, brought out by the changed rolls and not by the pattern text: in the app-bench swap test, a swapped signature got the name word 'Auroch', which the card's working name already used, so the checker raised S11.",
+     "Second examples asked about: the Tiberian Dawn Obelisk page shows no chain. The Red Alert 2 Prism Tower chain is used, with the note that it gains damage and not reach. Zero Hour's Laser Defense Turret long-range assist stands under Glitches on its wiki page, and on the Generals Patriot page each assisting battery fires its own missiles, so neither counts as a relay; neither is used (https://cnc.fandom.com/wiki/Laser_defense_turret, https://cnc.fandom.com/wiki/Patriot_missile_system_(Generals)).",
+     "Existing units that could link spot-for-artillery, not changed: mechwarrior.liao.raven armament/0 (Narc pod, close to the stuck-tag variant) and armament/1 (TAG, today the mark trait); the Atlas and Catapult missile racks are the gun side. StarCraft II Ghost's nuke and Boris's jets are the caster's own strike and stay bombard-area. I saw no spotting action on the Halo Wars, Tempest Rising or Iron Harvest units in the data.",
+     "Further use in the same game, left out of other_examples because the brief wants other games: the GDI Sniper Team spotting for the Juggernaut, also from a stationary carrier (https://cnc.fandom.com/wiki/Sniper_team_(Tiberium_Wars), Juggernaut_(Tiberium_Wars)). It is named in the eyes-on-target variant and should link the pattern when it is coded.",
+     "Judgement calls to check: flavour_lean allied on both; team-play hooks for the relay are escort-dependency and counter-pick (no hook speaks of lending reach); balance risk high for the relay and medium for spotting.",
+     "Design questions for Mustafa are in each file's open_questions, chiefly: what a mark does when no teammate has an arcing gun, and whether a mirror takes any teammate's shot.",
+     "The PlanetSide 2 source (https://planetside.fandom.com/wiki/Construction) is marked out of date on the wiki itself; the example note says so.",
+     "I wrote two short helper scripts (a card roller and an extra six-word check) in the pat folder, one level above my workspace, and removed them afterwards."
+    ],
+    "checks": "format-json: 3 files checked, 0 rewritten. validate.mjs: OK, no warning or error naming either new pattern. copy-check --only on all 11 cited pages: 12 pages matched, no shared runs, exit 0; an extra six-word check against 82 pages read for these patterns, cited or not: 0 hits. tests/pattern-lines.test.mjs: 4 of 4 pass, and all 8 variants were rolled onto cards and read. Full test suite without the integrator's steps: more failures than the baseline (mostly stale manifest and generated pages, the missing points rows and workshop tags); see open_points for what is left after them.",
+    "tool_problems": [
+     "page-text.mjs: asked for https://www.icy-veins.com/heroes/abathur-abilities-strategy; refused with HTTP 403. Left alone; used heroesofthestorm.fandom.com instead.",
+     "page-text.mjs: asked for https://wiki.wargaming.net/en/SPG; got only a log-in page. Not used."
+    ]
+   },
+   "check": {
+    "verdicts": [
+     {
+      "pattern": "spot-for-artillery",
+      "path": "player_translation/teammates/1",
+      "real": true,
+      "reason": "A card prints the first two teammates lines, and this one is false for the stuck-tag variant. There the mark sits on an enemy, so nobody can guard it, and the shelling lasts as long as the tag does, not as long as the spotter. Rule: a printed line must be true for every variant that can print it (docs/generator-rules.md, section 18).",
+      "evidence": "Rolled 1,500 cards with src/core/roll.ts: seeds v-453 (spice 4) and v-479 (spice 5) are stuck-tag cards and print this line under 'teammates'. The variant's own summary says the link holds while the tag stays on.",
+      "correction": "\"Keep enemies off the spotter and the long guns: the shelling needs a mark and a gun to answer it.\" (Or swap teammates/1 and teammates/2: the line about pinning whatever is marked suits all four variants.)"
+     },
+     {
+      "pattern": "spot-for-artillery",
+      "path": "variants/1/overrides/kinds",
+      "real": true,
+      "reason": "planted-beacon allows the kind 'deploy', but that kind means the unit itself becomes stationary (rule A12: a deploy ability makes the unit stand still). This twist only drops a device and the unit walks on, as its summary and the Shadow Team's own ability (kind active) show. The other variants that put down a device use active alone: reveal-area placed-sensor, jam-sensors placed-jammer, host-spawn-point placed-beacon, web-between-allies planted-post.",
+      "evidence": "data/vocab/ability-kinds.json (deploy); docs/generator-rules.md, A12; data/units/cnc3.json, cnc3.nod.shadow abilities/3 kind. In 1,500 rolled cards the beacon came out as a deploy ability on infantry, vehicle, walker and hover cards.",
+      "correction": "Set kinds to [\"active\"], and take \"deploy\" out of generator/kinds too: all four variants set their own kinds, so no variant would use it."
+     },
+     {
+      "pattern": "spot-for-artillery",
+      "path": "shooter_analogues/2/note",
+      "real": true,
+      "reason": "The bracket says that the Glaive wants a few seconds on a still target, which reads as if the Flail does not. The page gives the same demand for both lasers. The source note also leaves out the section on the Flail's laser.",
+      "evidence": "https://planetside.fandom.com/wiki/Construction, sections Glaive Targeting Laser and Flail Targeting Laser: each says the beam has to rest on an unmoving target for 3 seconds before the gun fires its one barrage.",
+      "correction": "Note: \"Pointed for a few seconds at a still target, the laser makes the gun fire one barrage there, far from the gun.\" Source note: \"The Glaive Targeting Laser, The Flail and Flail Targeting Laser sections.\""
+     },
+     {
+      "pattern": "spot-for-artillery",
+      "path": "other_examples/0/note",
+      "real": true,
+      "reason": "\"However far back they stand\" is too strong. The gun still has to have the target inside its own weapon range; the sensor only lifts the limit of the gun's short sight.",
+      "evidence": "https://raw.githubusercontent.com/Warzone2100/warzone2100/master/doc/quickstartguide.asciidoc and https://betaguide.wz2100.net/sensorguide.html, Using sensors with artillery: a mortar sees 8 tiles and shoots 18, and artillery structures answer a tower's target only when it lies within their weapon range.",
+      "correction": "\"Assigned to a sensor tower or a sensor vehicle, they fire at whatever it targets, out to the full reach of the weapon: only the sensor has to be close.\""
+     },
+     {
+      "pattern": "spot-for-artillery",
+      "path": "summary",
+      "real": true,
+      "reason": "Minor: the last sentence says that reveal-area shows things to everyone. That pattern shows them to the unit's own team only. In this file, where a mark is seen by both sides, 'everyone' misleads.",
+      "evidence": "data/patterns/reveal-area.json, summary (the area is uncovered for the unit's whole team) and data/pattern-registry.json, reveal-area.",
+      "correction": "\"... and reveal-area shows things to the whole team without lending a gun any reach.\""
+     },
+     {
+      "pattern": "relay-off-ally",
+      "path": "variants/1/overrides/countered_by/2/why",
+      "real": true,
+      "reason": "Minor: carry-the-mirror can roll on fliers that can hover (it bans only jets and forward-only movement), and its source unit is an aircraft. For such a card, being behind low cover makes no sense. The line speaks about the card's own unit, so it must be true for every card that can print it.",
+      "evidence": "Rolled cards with src/core/roll.ts: seeds air-400 (spice 2) and air-969 (spice 3) are rotor craft with carry-the-mirror and print this line under 'countered_by'.",
+      "correction": "\"Blasts catch it easily, because it cannot dodge without ending the relay.\""
+     },
+     {
+      "pattern": "relay-off-ally",
+      "path": "summary",
+      "real": false,
+      "reason": "The claims hold: the beam goes to a stationary Venom, on to far targets and to aircraft, and a row of Venoms can pass it along. It is no variant of an existing pattern: depend-on-relay switches units off, and web-between-allies hurts along a line.",
+      "evidence": "https://cnc.fandom.com/wiki/Beam_cannon_(Tiberium_Wars) and https://cnc.fandom.com/wiki/Venom_(Tiberium_Wars), Reflector Beam ability box and Game unit text; NODBeamCannon.xml (EA) has the reflector module with an extend distance."
+     },
+     {
+      "pattern": "relay-off-ally",
+      "path": "source_units",
+      "real": false,
+      "reason": "Both unit links hold. The Beam Cannon fires the relayed beam and the Venom is the mirror. The variant carry-the-mirror now covers the mirror's side, so the Venom's fit note on abilities/0/patterns can go.",
+      "evidence": "data/units/cnc3.json, cnc3.nod.beam-cannon abilities/0 and cnc3.nod.venom abilities/0, against the two wiki pages above."
+     },
+     {
+      "pattern": "relay-off-ally",
+      "path": "other_examples/0",
+      "real": false,
+      "reason": "The Prism Tower note is right: towers feed their beams into a neighbour, several in a row if need be, the last one's shot is stronger, and close towers share one target.",
+      "evidence": "https://cnc.fandom.com/wiki/Prism_tower_(Red_Alert_2), Background section; https://modenc.renegadeprojects.com/PrismSupportModifier, the flag's description and formula."
+     },
+     {
+      "pattern": "relay-off-ally",
+      "path": "shooter_analogues",
+      "real": false,
+      "reason": "All three notes hold: the ultimate's blast starts from the ally who carries the ball when the cast ends; the symbiote's stab is a skillshot from the host; Baptiste's matrix doubles friendly damage and healing.",
+      "evidence": "https://wiki.leagueoflegends.com/en-us/Orianna (Command: Protect and Command: Shockwave notes); https://heroesofthestorm.fandom.com/wiki/Abathur (playstyle text and Symbiote - Stab box); https://overwatch.fandom.com/wiki/Baptiste (Amplification Matrix box)."
+     },
+     {
+      "pattern": "spot-for-artillery",
+      "path": "source_units",
+      "real": false,
+      "reason": "The Shadow Team link holds: its beacon lets a Specter shell the ground around it from anywhere on the map, until the beacon runs out or is destroyed.",
+      "evidence": "https://cnc.fandom.com/wiki/Shadow_team (Deploy Artillery Beacon box) and https://cnc.fandom.com/wiki/Specter_(Kane%27s_Wrath) (Bombard Deployed Beacon box); SpecialPowerTemplates.xml (EA), SpecialPower_SpotBeaconBombard: a cast range far larger than a map, tied to the beacon."
+     },
+     {
+      "pattern": "spot-for-artillery",
+      "path": "shooter_analogues/0",
+      "real": false,
+      "reason": "The Battlefield 1942 and Foxhole notes (entries 0 and 1) hold.",
+      "evidence": "https://battlefield.fandom.com/wiki/Artillery, Battlefield 1942: the gunner's special view lasts 120 seconds after the call and is cut short when the scout dies. https://foxhole.wiki.gg/wiki/Artillery, Crew Roles: the spotter finds targets, works out distance and direction, and corrects the aim."
+     },
+     {
+      "pattern": "spot-for-artillery",
+      "path": "variants/3",
+      "real": false,
+      "reason": "stuck-tag is close to mark-target's sticky-beacon and names the same source (Narc), but the effect differs: sticky-beacon raises damage and draws guided weapons, stuck-tag lets far guns reach a place they cannot see. The Narc really does give allies fire without sight, so it is no confirmed duplicate.",
+      "evidence": "data/patterns/mark-target.json, variant sticky-beacon; data/units/mechwarrior.json, the Raven's Narc weapon and its source note on missile locks without line of sight."
+     },
+     {
+      "pattern": "spot-for-artillery",
+      "path": "variants/2",
+      "real": false,
+      "reason": "painted-target is close to bombard-area's held-designator, where the caster calls its own strike. In PlanetSide 2 the gun is unmanned and the laser's user makes it fire, so the example sits between the two. As written, the variant needs a teammate's gun, which keeps it apart; not a confirmed problem.",
+      "evidence": "https://planetside.fandom.com/wiki/Construction, The Flail and Glaive IPC sections; data/patterns/bombard-area.json, variant held-designator."
+     },
+     {
+      "pattern": "relay-off-ally",
+      "path": "(whole file)",
+      "real": false,
+      "reason": "No copied wording and no schema or word-list fault, in this file or in spot-for-artillery.json.",
+      "evidence": "node scripts/copy-check.mjs with --only for the 11 cited pages (12 pages matched): no shared runs of six words. An own six-word check of both files against 17 pages (the cited ones plus the Beam Cannon, Venom, Shadow Team, Specter, Sniper Team and Juggernaut pages): 0 hits. node scripts/validate.mjs: OK, no line about these files. node --test tests/pattern-lines.test.mjs: 4 of 4 pass."
+     }
+    ],
+    "tool_problems": []
+   }
+  },
+  {
+   "label": "p2",
+   "report": {
+    "files": [
+     "data/patterns/grow-segments.json",
+     "data/patterns/brace.json"
+    ],
+    "registry_entries": [],
+    "unit_links": [
+     {
+      "unit": "cnc3.scrin.mechapede",
+      "path": "abilities/0",
+      "pattern": "grow-segments"
+     },
+     {
+      "unit": "cnc3.scrin.mechapede",
+      "path": "armament/1",
+      "pattern": "grow-segments"
+     },
+     {
+      "unit": "cnc3.scrin.mechapede",
+      "path": "armament/2",
+      "pattern": "grow-segments"
+     },
+     {
+      "unit": "cnc3.scrin.mechapede",
+      "path": "armament/3",
+      "pattern": "grow-segments"
+     },
+     {
+      "unit": "cnc3.scrin.mechapede",
+      "path": "armament/4",
+      "pattern": "grow-segments"
+     },
+     {
+      "unit": "cnc3.steel-talons.titan",
+      "path": "abilities/0",
+      "pattern": "brace",
+      "remove_fit_note": "abilities/0/patterns"
+     }
+    ],
+    "open_points": [
+     "All links in unit_links are already on the units. The only change for the integrator is to drop the Titan's fit note: the timed immunity it asks for is now the brace variant 'unshakeable'.",
+     "Points table: add brace to row 1/2/1 and grow-segments to row 2/3/2, both in section 10 of docs/generator-rules.md and in SHEET_POINTS of scripts/check-generator-data.mjs. Until then check-generator-data fails with its one row-count error. With the rows added in a throwaway copy it passes.",
+     "data/workshop/words.json needs tags, or the workshop test fails (I did not edit it): patterns.brace = {\"gives\":[\"tough\"],\"wants\":[],\"variants\":{\"go-to-ground\":{\"gives\":[]}}}; patterns.grow-segments = {\"gives\":[],\"wants\":[\"scrap\"]}; helps_team.grow-segments = [\"guns-and-menders\"]. With these and a rebuilt manifest the workshop and pattern-lines tests passed.",
+     "Test expectations that move with the two new patterns (seen in a throwaway copy with docs, manifest, cards, coverage and top-30 rebuilt): tests/check-cards N3 counts 74 countered_by links, not 72 (new: damage:melee, weapon-trait:pierce); tests/core-roles finds 11 signature candidates where it expects 10; one seeded expectation each in tests/core-abilities (A13) and tests/app-bench. Later asserts in those tests were not reached and may move too.",
+     "Not from these files: tests/app-data (cnc3.nod.beam-cannon: relay-off-ally) and tests/measure also fail in a copy without them. tests/vocab-diff failed only because the copy had no git.",
+     "Brace units linked looser: none found beyond the Titan in a keyword scan of data/units. Boundary cases, left as they are: cnc4.nod.spider-tank and cnc4.nod.scorpion-tank abilities/0 (burrowed: better protected and slower, stays burrow); iron-harvest.saxony.kaiser Entrench (no armour gain in the unit text, stays deploy-siege-mode); going prone in the early Command & Conquer games is game-wide and takes no pattern by the game notes.",
+     "brace is marked generic (a plain defensive button, so out of the top 30, like overclock-self). Judgement call for Mustafa.",
+     "Neither pattern is a variant of an existing one. Nearest: upgrade-in-field for grow-segments; raise-shield and become-invulnerable for brace.",
+     "grow-segments design choices to confirm: signature only, rare, from t2 although the only source is t3; infantry and aircraft banned; two-legged mech bodies excluded. It rolls rarely: 3 of 4000 free cards.",
+     "Examples: a snake boss was verified (Ammoconda): its segments fire and can be silenced, but nothing says the parts behind are lost. No snake shooter with that rule was found, so the loss rule rests on TerraTech and Crossout. The close-the-gap rule of SNKRX is an open question, not a variant, because the card lines say the rest is lost. 'split-on-death' is not a registered id."
+    ],
+    "checks": "format-json: clean. validate.mjs: OK, no errors and no warnings from the two files. copy-check --only for all 12 cited addresses: exit 0, no shared runs; a separate six-word check of both files against the cached source-unit and example pages: 0 hits. pattern-lines test: 4 of 4 pass. sync-patterns --check: up to date. check-generator-data: fails with 1 error (points table has 103 patterns, data 105), expected until the rows are added. Every variant of both patterns rolled on cards.",
+    "tool_problems": []
+   },
+   "check": {
+    "verdicts": [
+     {
+      "pattern": "brace",
+      "path": "variants/1/overrides/counters",
+      "real": true,
+      "reason": "Shield stance has no counters of its own, so it inherits the shared one, role:raider. Its own countered_by names speed:>=fast. A raider is by the role word list a fast (or cloaked, teleporting or flying) flanker, so the same card says that it beats quick raiders and that quick enemies beat it.",
+      "evidence": "node roll.mjs and fix.mjs in the workspace (120 seeds per twist, spice 4, the signature locked to the twist): 93 of 120 shield-stance cards print both links side by side. s/blocks.mjs, which reads every twist of every pattern, finds this pair only in brace shield-stance, brace front-guard and tether-to-target nearest-first (not part of this job).",
+      "correction": "Give the variant's overrides \"counters\": [] (teleport and lock-in-stasis already do this), or a counter that does not rest on speed. Tried in memory: the clash falls from 93 cards to 1, and that one comes from another ability."
+     },
+     {
+      "pattern": "brace",
+      "path": "variants/2/overrides/counters",
+      "real": true,
+      "reason": "The same clash on Front guard: it inherits counters role:raider, while its own countered_by says that a quick enemy gets round the guard and hits the side or back. Flanking is what a raider does, so the inherited line is wrong for this twist.",
+      "evidence": "node roll.mjs and fix.mjs in the workspace (120 seeds per twist, spice 4, the signature locked to the twist): 86 of 120 front-guard cards print both links.",
+      "correction": "Add \"counters\": [] to this variant's overrides. Tried in memory: 86 cards fall to 1, again from another ability."
+     },
+     {
+      "pattern": "brace",
+      "path": "variants/1/summary",
+      "real": true,
+      "reason": "The line says that you walk very slowly, but the variant keeps the pattern's six classes, tanks, aircraft, hovercraft and drones among them. Section 18 asks that a line is true for every unit that can print it. The words come from the source, a foot soldier.",
+      "evidence": "node roll.mjs and fix.mjs in the workspace (120 seeds per twist, spice 4, the signature locked to the twist): 75 of 120 shield-stance cards are vehicles, drones, aircraft or hovercraft and carry the line; one pitch reads as a tiny aircraft that walks. In s/blocks.mjs no other pattern tells its own user in a variant summary that they walk slowly.",
+      "correction": "Reword: \"Switch your guard on and off: while it is up, shots hurt you much less, but you move very slowly.\" In the same variant, countered_by/1/why can say \"gets round it or away\" for \"walks round or away\". The classes can stay."
+     },
+     {
+      "pattern": "brace",
+      "path": "variants/3/overrides/kinds",
+      "real": true,
+      "reason": "Go to ground is a toggle, but the unit cannot move while it lies flat. The ability-kinds list keeps deploy for an ability that makes the unit stand still for a stronger mode, and docs/fields.md (Paired entries) says deploy, not toggle, when one of the two states cannot move.",
+      "evidence": "data/vocab/ability-kinds.json, terms deploy and toggle; docs/fields.md line 16; data/patterns/burrow.json, hide-in-place (goes under and cannot move: deploy). Among all variants whose summary says the unit cannot move, this is the only toggle. The source agrees that movement is off: https://companyofheroes.fandom.com/wiki/Conscript_Infantry_Squad, rendered ability box.",
+      "correction": "Set \"kinds\": [\"deploy\"]. The classes already leave out aircraft, so the rule against deploying jets is met. Tried in memory: 120 of 120 cards roll with it."
+     },
+     {
+      "pattern": "brace",
+      "path": "source_units/0 (link cnc3.steel-talons.titan abilities/0)",
+      "real": false,
+      "reason": "The link holds: the ability is pressed, runs for a set time, cuts all damage and costs rate of fire and speed.",
+      "evidence": "https://cnc.fandom.com/wiki/Titan_(Kane's_Wrath), Abilities table, and https://cnc.fandom.com/wiki/Adaptive_armour, Game effect: 30% less damage, EMP has no effect, 25% slower fire, 15% slower movement, 10 seconds for both the effect and the wait. EA's Kane's Wrath AttributeModifier.xml, entry AttributeModifier_AdaptiveArmor, gives the same figures (armour 70%, rate of fire 75%, speed 85%, full EMP resistance, 10 seconds)."
+     },
+     {
+      "pattern": "brace",
+      "path": "remove_fit_note (cnc3.steel-talons.titan abilities/0/patterns)",
+      "real": false,
+      "reason": "Taking the note away is right: it asked for a timed immunity to EMP or control, and the pattern now names that in its summary and has a twist for it (unshakeable). shrug-off-control itself says that a keyed immunity is not its case.",
+      "evidence": "data/units/cnc3.json (the fit note), data/patterns/brace.json (summary, variants/4), data/patterns/shrug-off-control.json (last sentence of the summary)."
+     },
+     {
+      "pattern": "brace",
+      "path": "summary",
+      "real": false,
+      "reason": "Not a duplicate. raise-shield, become-invulnerable, overclock-self and deploy-siege-mode each point to brace as the neighbour for taking less damage at a price, or list it as often confused. Optional: deploy-siege-mode has a twist (dig-in) that plants for armour and a full turret arc, so the border would be sharper as planting to become a stronger gun position, armour included.",
+      "evidence": "The summaries, variants and related lists of those four files in data/patterns/; deploy-siege-mode variants dig-in. Its summary is about a stronger mode for standing still, and brace is about a price for less harm, so the border stands."
+     },
+     {
+      "pattern": "brace",
+      "path": "variants/3/overrides/classes",
+      "real": false,
+      "reason": "Vehicles, walkers, hovercraft and drones lying flat is a stretch, and suppress-with-fire says that crews behind armour mostly ignore suppression, so half the promise is worth little to them. But the schema asks for every class that is physically able, a hull can be lowered, and the suppress trait itself names no class. I cannot call it wrong.",
+      "evidence": "schemas/pattern.schema.json (generator.classes), data/vocab/weapon-traits.json (suppress), data/patterns/suppress-with-fire.json (summary).",
+      "correction": "Optional: classes [\"infantry\"] would fit the source and the suppression line best."
+     },
+     {
+      "pattern": "brace",
+      "path": "generic",
+      "real": false,
+      "reason": "generic with slot any is allowed: dash is the same. A plain damage cut for a price is a stat button by the field's own description, and the open question puts the choice to the owner.",
+      "evidence": "schemas/pattern.schema.json (generic); a scan of data/patterns: dash is generic with slot any, the four others are extra only."
+     },
+     {
+      "pattern": "brace",
+      "path": "other_examples/0",
+      "real": false,
+      "reason": "The Footman note holds.",
+      "evidence": "https://warcraft.wiki.gg/wiki/Footman_(Warcraft_III), the Defend box and the text under it: half damage from piercing attacks only, a one in four chance to send a shot back, speed down to 30%, raised and lowered by the player, best kept for the start of a fight against such shooters."
+     },
+     {
+      "pattern": "brace",
+      "path": "other_examples/1",
+      "real": false,
+      "reason": "The Conscripts note holds: harder to hit, no suppression, no movement, free, a 3-second wait, certain commanders only.",
+      "evidence": "https://companyofheroes.fandom.com/wiki/Conscript_Infantry_Squad, the Hit the Dirt! entry and the rendered ability box."
+     },
+     {
+      "pattern": "brace",
+      "path": "shooter_analogues/0",
+      "real": false,
+      "reason": "The Orisa note holds.",
+      "evidence": "https://overwatch.fandom.com/wiki/Orisa, Fortify box: 45% less damage, 100 extra health, 4 seconds, 10% slower, immune to crowd control, 15.5 seconds counted from the press; Mobile Fortification perk: takes the slowdown away."
+     },
+     {
+      "pattern": "brace",
+      "path": "shooter_analogues/1",
+      "real": false,
+      "reason": "The Doomfist note holds in substance. The longest hold is 2.5 seconds in the main mode and 2 in 6v6, so 'a couple of seconds at most' is slightly short; a rounding, not an error.",
+      "evidence": "https://overwatch.fandom.com/wiki/Doomfist, Power Block box: 75% less from the front, 35% slower, channelled, ended by firing or another ability, broken by a stun, 100 damage held back empowers the punch.",
+      "correction": "Optional: 'held for two or three seconds at most'."
+     },
+     {
+      "pattern": "brace",
+      "path": "shooter_analogues/2",
+      "real": false,
+      "reason": "The Fists of Steel note holds.",
+      "evidence": "https://wiki.teamfortress.com/wiki/Fists_of_Steel, description and loadout stats: 40% less from ranged sources while out, double melee damage, 40% less healing from others, twice the holster time."
+     },
+     {
+      "pattern": "brace",
+      "path": "player_translation/as_user/3",
+      "real": false,
+      "reason": "The line about the gap between braces does not suit a stance without a real cooldown, but it is a reserve: the card takes the first as_user line, and that one is true for all five twists.",
+      "evidence": "src/core/text.ts (userLine, from line 0), the header of tests/pattern-lines.test.mjs (later lines are reserves), and the rolls: all 60 cards of each of the three twists rolled (shield-stance, front-guard, go-to-ground) printed line 0."
+     },
+     {
+      "pattern": "grow-segments",
+      "path": "source_units/0 (link cnc3.scrin.mechapede abilities/0)",
+      "real": false,
+      "reason": "The link holds: four buttons each add a section of one kind for 100 credits in a second, up to eight, 1000 health each; a lost section takes those after it, and the head takes all.",
+      "evidence": "https://cnc.fandom.com/wiki/Mechapede, the infobox notes and the Abilities table. The registry note for the Mechapede asks for this same link."
+     },
+     {
+      "pattern": "grow-segments",
+      "path": "source_units/0 (links cnc3.scrin.mechapede armament/1 to armament/4)",
+      "real": false,
+      "reason": "All four links hold: each weapon exists only on a section of that kind bought during the life. The second link of armament/2, repair-allies, is right too.",
+      "evidence": "https://cnc.fandom.com/wiki/Mechapede, infobox weapon lines and Abilities table (shard, toxin, disintegrator, disc; the toxin one also heals Scrin units); research/registry-notes/games-r2.md, 'Settled after the first coding round', Mechapede."
+     },
+     {
+      "pattern": "grow-segments",
+      "path": "summary",
+      "real": false,
+      "reason": "Not a duplicate or a variant of upgrade-in-field: there a part stays until its unit dies, here each part has health of its own and its loss takes the parts behind it. shed-weapons-for-speed loses guns with the health bar and gains speed. The text names both borders.",
+      "evidence": "Summaries and variants of data/patterns/upgrade-in-field.json and shed-weapons-for-speed.json."
+     },
+     {
+      "pattern": "grow-segments",
+      "path": "other_examples/0",
+      "real": false,
+      "reason": "The Habitat Walker note holds. It is close to upgrade-in-field, but its modules have health of their own, and one can be shot off, and the note says plainly that they are not chained.",
+      "evidence": "https://universeatwar.fandom.com/wiki/Habitat_Walker, Tactical Application and Hardpoints: four crown and four leg sockets, price, time and health per module, a lost leg socket costs 10% speed, broken crown sockets bare the coolant nodes, and the second node lost destroys it."
+     },
+     {
+      "pattern": "grow-segments",
+      "path": "other_examples/1",
+      "real": false,
+      "reason": "The SNKRX note holds. It would sit as well under shooter_analogues, since a player steers the snake in an arcade shooter, but the other_examples description does not shut it out.",
+      "evidence": "https://store.steampowered.com/app/915310/SNKRX/, About This Game and Gameplay (own attacks, automatic fire, gold after an arena, heroes for hire); https://raw.githubusercontent.com/a327ex/SNKRX/master/player.lua, hit and recalculate_followers (first follower becomes the leader; a dead follower is taken out and the rest renumbered).",
+      "correction": "Optional: move the entry to shooter_analogues."
+     },
+     {
+      "pattern": "grow-segments",
+      "path": "shooter_analogues/0",
+      "real": false,
+      "reason": "The TerraTech note holds.",
+      "evidence": "https://terratech.fandom.com/wiki/Control_Blocks, opening text (blocks cut off from the cab come loose); https://en.wikipedia.org/wiki/TerraTech, Gameplay (cab, weapon blocks, stations that sell blocks)."
+     },
+     {
+      "pattern": "grow-segments",
+      "path": "shooter_analogues/1",
+      "real": false,
+      "reason": "The Crossout note holds.",
+      "evidence": "https://old.crossout.net/en/diary/21/, trick nine: the mount is easier to destroy than the gun, so spread a gun over several parts."
+     },
+     {
+      "pattern": "grow-segments",
+      "path": "shooter_analogues/2",
+      "real": false,
+      "reason": "The Ammoconda note holds. It is a computer-controlled boss, while the field speaks of players, but other patterns list such enemies there too (infest-vehicle, leap).",
+      "evidence": "https://enterthegungeon.fandom.com/wiki/Ammoconda, Behavior: every segment can fire, a badly hurt one stops, an eaten turret adds a segment behind the head, turrets can be shot first."
+     },
+     {
+      "pattern": "grow-segments",
+      "path": "player_translation/as_user/3",
+      "real": false,
+      "reason": "Pulling back to grow again is untrue for fed-by-kills, which grows only by killing, and the buying lines do not suit it either. But these are reserve lines; the first as_user, as_target and feedback lines and the first two of counterplay and teammates are true for all four twists.",
+      "evidence": "src/core/text.ts and the header of tests/pattern-lines.test.mjs; read against the four variants.",
+      "correction": "Optional: 'When your chain is cut, fall back to your team until it has grown again.'"
+     },
+     {
+      "pattern": "grow-segments",
+      "path": "generator/classes",
+      "real": false,
+      "reason": "Naming naval has no effect, because the generator never rolls that class, and host-spawn-point and produce-unit-in-field list it too. Leaving out infantry and aircraft is a judgement I cannot refute.",
+      "evidence": "data/vocab/classes.json (naval) and a scan of generator.classes in data/patterns."
+     },
+     {
+      "pattern": "brace",
+      "path": "whole file (copied wording)",
+      "real": false,
+      "reason": "No run of six or more words shared with the cited pages.",
+      "evidence": "node scripts/copy-check.mjs --offline with --only for the 12 pages the two files cite, plus the Mechapede and Titan pages: 14 pages checked, no shared runs. npm run validate: OK. node --test tests/pattern-lines.test.mjs: 4 of 4 pass."
+     },
+     {
+      "pattern": "grow-segments",
+      "path": "whole file (copied wording)",
+      "real": false,
+      "reason": "No run of six or more words shared with the cited pages.",
+      "evidence": "node scripts/copy-check.mjs --offline with --only for the 12 pages the two files cite, plus the Mechapede and Titan pages: 14 pages checked, no shared runs. npm run validate: OK. node --test tests/pattern-lines.test.mjs: 4 of 4 pass."
+     }
+    ],
+    "tool_problems": [
+     "node scripts/page-text.mjs on EA's AttributeModifier.xml (raw.githubusercontent.com): it printed only the XML opening line, because the tags are dropped, so I read the AdaptiveArmor entry from the raw field of the page cache."
+    ]
+   }
+  }
+ ]
+}

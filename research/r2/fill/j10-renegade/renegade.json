@@ -1,0 +1,613 @@
+{
+ "$schema": "../../schemas/source-unit.schema.json",
+ "schema_version": "1.0.0",
+ "vocab_version": "1.3.0",
+ "game": "renegade",
+ "units": [
+  {
+   "id": "renegade.gdi.havoc",
+   "game": "renegade",
+   "faction": "gdi",
+   "name": "Havoc",
+   "flavour_affinity": [],
+   "class": "infantry",
+   "nature": "organic",
+   "availability": "open",
+   "roles": {
+    "primary": "marksman",
+    "secondary": [
+     "anti-infantry"
+    ]
+   },
+   "tier": {
+    "band": null,
+    "basis": "Renegade has no tech tiers. Havoc is a hero class bought at a purchase terminal while GDI's Infantry Barracks stands; once that building is lost only the free classes can be picked, which is no tech step."
+   },
+   "cost_band": {
+    "band": "high",
+    "raw": 1000,
+    "basis": "The same price as every other hero soldier and twice that of Deadeye. It is about one and a half times the anchor (the mean of the two main battle tanks), past the high threshold and well short of very high. The character guide adds that it doubles after the team loses its Power Plant."
+   },
+   "mobility": {
+    "base": "foot",
+    "handling": "strafe",
+    "traits": [],
+    "speed": "medium",
+    "speed_raw": 1,
+    "notes": "The character guide gives every class one running pace, so he keeps level with the reference soldier. On foot he is slower than every bought vehicle except the Mammoth Tank."
+   },
+   "body": {
+    "plan": "humanoid",
+    "size": "small"
+   },
+   "armour": {
+    "class": "unarmoured",
+    "models": [
+     "charge-shield",
+     "weak-point"
+    ],
+    "notes": "Step 1 of the armour-class steps: the Nod twin's infobox names the Kevlar skin type, which the armour map makes unarmoured, and the soldier rule keeps him there. He has about two and a half times a basic soldier's health but the same size of armour bar. That bar is a second gauge beside health which takes part of each hit until it is empty, and a terminal, a vest or a repair gun fills it again (charged shield). Every soldier in the game takes far more from a hit to the head (weak point, character guide)."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "Renegade has no fog of war, so the band is a proposal. The rifle's scope zoom only changes the view."
+   },
+   "armament": [
+    {
+     "name": "Hawkeye ramjet rifle",
+     "slot": "primary",
+     "family": "sniper",
+     "damage": "kinetic",
+     "mount": "free-aim",
+     "delivery": "hitscan",
+     "range": "long",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "low-air",
+      "structure"
+     ],
+     "traits": [],
+     "summary": "A scoped rifle built to wreck equipment: single rocket-assisted rounds at a measured pace, each landing the moment he shoots, four to a clip before a reload of a couple of seconds, from a reserve of a few dozen that a terminal refills. One round in the body kills a basic rifle soldier, and one to the head finishes any soldier. It takes big bites out of aircraft and Artillery, barely scratches tanks and does next to nothing to buildings. Every shot leaves a short-lived streak that leads back to him. Deadeye and the Black Hand Sniper carry the cheaper Pierce sniper rifle instead: half the price for the class, much weaker rounds, a somewhat quicker rate, the same four-round clip with a noticeably slower reload, and no streak. Their rifle kills soldiers in one shot only with a head hit, but its owner is much harder to find."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "in-game",
+    "notes": "One soldier, one player. As all characters do, he also carries a sidearm and a single time-delayed C4, and can buy a superweapon beacon; these are game-wide and left off. Sakura is his Nod twin, sold at the Hand of Nod with the same rifle, price, health and armour bar; her skill at stealth is background story only, and her class has no cloak."
+   },
+   "abilities": [],
+   "resources": [
+    "limited-ammo"
+   ],
+   "on_death": {
+    "outcomes": [
+     "respawn"
+    ],
+    "basis": "in-game",
+    "notes": "Nothing is left behind that could harm anyone; the player returns to the match (the registry note reads this as respawn)."
+   },
+   "strengths": [
+    {
+     "ref": "hits:infantry",
+     "why": "A single body shot drops a basic soldier and a head shot drops any soldier, the hero classes included."
+    },
+    {
+     "ref": "range:long",
+     "why": "The rifle reaches about three times as far as the standard automatic rifle, so he can hold a long sightline and pick people off before they can answer."
+    },
+    {
+     "ref": "hits:low-air",
+     "why": "Each round takes a large share of a helicopter's health and lands at once, so a pilot cannot dodge it."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "damage:kinetic",
+     "why": "His rounds hardly mark tanks and do almost nothing to buildings, so he cannot stop an armoured push or break a base."
+    },
+    {
+     "ref": "weapon:sniper",
+     "why": "The streak left by each shot shows watchers where he is, which the cheaper sniper rifle does not do."
+    },
+    {
+     "ref": "armour-model:weak-point",
+     "why": "A head hit does far more to him than a body hit, so a rival marksman can end him with one good shot."
+    },
+    {
+     "ref": "cost:high",
+     "why": "Losing him costs twice as much as losing Deadeye, and the price doubles once the Power Plant is gone."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "weapon:sniper",
+     "why": "An enemy marksman fights from just as far away, can kill him with one head hit, and with the cheaper rifle shows no streak, so is harder to find than he is."
+    },
+    {
+     "ref": "pattern:cloak",
+     "why": "Nod's cloaked stealth soldier creeps up unseen on snipers who have settled into a spot."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "Battle tanks shrug the rifle off almost entirely, so a tank that closes in is safe from him while its own guns can kill him."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:infantry",
+     "why": "One body hit kills a basic soldier and one head hit kills any soldier, from far beyond rifle reach."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "Helicopters are thinly armoured, and every instant hit takes a heavy bite out of them."
+    },
+    {
+     "ref": "armour-class:light",
+     "why": "Lightly armoured vehicles, Artillery above all, lose real chunks of health to the rifle, which most sniper weapons would not manage."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "role:anti-armour",
+     "why": "Rocket soldiers or tanks deal with the heavy armour his rifle cannot hurt, while he clears soldiers and aircraft from around them."
+    }
+   ],
+   "memorable": "A hero sniper whose rifle drops a soldier with one body hit and tears into helicopters, at the price of a tell-tale streak and near helplessness against tanks.",
+   "as_player": "The expensive marksman: left button fires one hard, instant round and right button zooms the scope; four rounds, then a short reload. Pick off soldiers and helicopters from far back, move on after a few shots because the streaks give you away, and leave tanks to teammates.",
+   "sources": [
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest",
+     "title": "Command & Conquer: Renegade manual, scan hosted by the Command & Conquer Wiki",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "Westwood's printed manual. Its weapon pages (PDF pages 10 and 11) mark the ramjet rifle as a multiplayer weapon with a scope that is useful against materiel, and describe the plain sniper rifle's rounds as armour-piercing; the right button gives the scope zoom. Its character page puts Havoc and Sakura in the top rank. Its status, power-up and terminal pages (PDF pages 9, 12 and 7) show armour as a second gauge beside health and name what fills it. Read as a text dump; wording checked by hand, since the copy-check cannot read it.",
+     "supports": [
+      "armament/0",
+      "roles/secondary",
+      "sensors/notes",
+      "armour/models"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Hawkeye_ramjet_rifle",
+     "title": "Hawkeye ramjet rifle, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "version": "Multiplayer figures where the page splits them",
+     "note": "Infobox: users (Havoc and Sakura), sniper type, damage type, reach, shot speed, clip, spare rounds, rate, reload and the damage modifiers by target. Gameplay section: the rifle as a tool against Artillery and soldiers and deadly to aircraft, with very little effect on heavy armour.",
+     "supports": [
+      "armament/0",
+      "roles",
+      "strengths",
+      "weaknesses/0",
+      "counters",
+      "fit_notes",
+      "atypical"
+     ]
+    },
+    {
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799",
+     "title": "Character Stats, Steam Community guide for Command & Conquer: Renegade",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "A player's guide that its author marks as a first draft. Its sniper section sets Deadeye and the Black Hand Sniper beside Havoc and Sakura: health and armour, rate, clip, reload and spare rounds, the streak only the ramjet leaves, double damage per round, a body shot that kills basic soldiers, and the rifle's use against Artillery and aircraft. Also the single running pace, what every class carries, and the price doubling without a Power Plant.",
+     "supports": [
+      "mobility",
+      "armour",
+      "armament/0",
+      "crew",
+      "resources",
+      "cost_band",
+      "strengths",
+      "weaknesses",
+      "countered_by",
+      "counters"
+     ]
+    },
+    {
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495",
+     "title": "Vehicle Stats, Steam Community guide for Command & Conquer: Renegade",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "By the same author as the character guide, so one witness. Its helicopter section warns pilots that Havoc and Sakura are their worst threat, hitting hard with shots that arrive at once and cannot be dodged. Also the vehicle speeds used in the mobility note.",
+     "supports": [
+      "armament/0/delivery",
+      "strengths/2",
+      "counters/1",
+      "mobility"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp",
+     "title": "bullet.cpp, released source code of Command & Conquer: Renegade, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "The game's own code for shots. Any round whose speed is at or above a set limit is worked out in one step along its line of fire and never becomes a flying object; the wiki gives this gun exactly that speed. It holds rules, not figures for single weapons.",
+     "supports": [
+      "armament/0/delivery",
+      "strengths/2"
+     ]
+    }
+   ],
+   "confidence": "medium",
+   "uncertain": [
+    {
+     "path": "confidence",
+     "note": "Medium: the play facts rest on one wiki and on two guides by one author, marked as drafts. The manual speaks only of the weapon in a line, and the official website's entry on Havoc is a life story with no play facts. The pages also differ on how the shot travels, which decides a coded term (armament/0/delivery)."
+    },
+    {
+     "path": "roles/primary",
+     "note": "Step 1 gives nothing: play names no jobs, and the website entry on Havoc, read on the Renegade Files page of the Command & Conquer Wiki (https://cnc.fandom.com/wiki/Renegade_Files, read, not cited), is a life story. Step 3 then gives marksman: a sniper weapon reaching long."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Anti-infantry rests on the wiki rifle page's label of it as a tool against soldiers and on the doubled damage against flesh. Anti-armour was weighed and left out: the manual's remark on materiel is no role word, the rifle hardly marks tanks, and its kinetic damage fails that role's requirement. The anti-air claim is in fit_notes."
+    },
+    {
+     "path": "cost_band",
+     "note": "Havoc's own wiki page has no infobox. The price is on the Infantry Barracks page of the Command & Conquer Wiki (https://cnc.fandom.com/wiki/Barracks_(Renegade), read, not cited), which lists him among the hero classes and also shows Deadeye at half as much; the Sakura page (https://cnc.fandom.com/wiki/Sakura_Obata, read, not cited) gives the twin the same price."
+    },
+    {
+     "path": "armour/class",
+     "note": "No page read names Havoc's armour type. The Kevlar skin type comes from the infobox of his twin (https://cnc.fandom.com/wiki/Sakura_Obata, read, not cited). Even without it the soldier rule would leave him unarmoured."
+    },
+    {
+     "path": "armour/models",
+     "note": "The manual shows the armour bar as a second gauge and says what fills it, but not how it works. That it takes a share of each hit until it is empty comes from EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp, read, not cited)."
+    },
+    {
+     "path": "armament/0/damage",
+     "note": "Kinetic, the family default, since the damage map leaves the Steel type out, as the registry note says. The wiki calls the rifle anti-materiel and says it can pierce heavy body armour, and the manual says it is good against materiel; neither is wording that makes a shot armour-piercing, and the modifiers give no bonus against armour."
+    },
+    {
+     "path": "armament/0/delivery",
+     "note": "The wiki's page and table give the shot a muzzle speed, which the delivery rule reads as a travelling shot. The vehicle guide says the shots arrive at once and cannot be dodged, and EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp) treats any round at least as fast as the figure given here as an instant hit, drawing a beam if the ammunition asks for one. Hitscan was chosen.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0",
+     "note": "The rifle's wiki page gives a quicker rate of fire and a few more spare rounds than the weapons table (https://cnc.fandom.com/wiki/Renegade_weapons, read, not cited) and the character guide, which agree with each other. The summary follows those two. The table is also where the reach of the standard automatic rifle comes from, against which the range band is set.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0/summary",
+     "note": "That a head hit finishes any soldier (also in strengths/0 and counters/0) is reasoned: the character guide says the cheaper sniper rifle already does so, and the ramjet does twice its damage per round. The missing streak of the cheaper rifle is also on the Pierce sniper rifle page (https://cnc.fandom.com/wiki/Pierce_sniper_rifle, read, not cited), and Deadeye's class on https://cnc.fandom.com/wiki/Dariel_MacInnis (read, not cited). The reload figures of the cheaper rifle differ only very slightly between pages. On the cheaper rifle's damage the pages differ: the weapons table and the guide put it at half the ramjet's before armour types, the rifle's own page lower still; the summary only calls it much weaker."
+    },
+    {
+     "path": "armament/0/traits",
+     "note": "No magazine trait: the clip of four and its reload appear only in stat boxes, a stat table and the guide's figure lists; no page describes the reload as part of how the rifle fights."
+    },
+    {
+     "path": "armament/0/can_target",
+     "note": "Structures are listed by the registry note and the modifiers in the rifle page's box, though the damage is tiny; the sniper family leaves them out (see atypical). Renegade's aircraft are all low fliers and it has no ships in multiplayer, so neither high air nor naval is listed."
+    },
+    {
+     "path": "countered_by/1",
+     "note": "The character guide says the Black Hand stealth soldier is used to surprise snipers; the website's stealth soldier entry on https://cnc.fandom.com/wiki/Renegade_Files (read, not cited) says the same of a sniper who has settled in."
+    },
+    {
+     "path": "countered_by/2",
+     "note": "Reasoned from the modifiers in the rifle page's box (very little against heavy vehicles) and the wiki rifle page's remark on heavy armour; no page read describes a tank hunting him."
+    },
+    {
+     "path": "combos",
+     "note": "Reasoned from the rifle's weakness against heavy armour."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent r1",
+   "fit_notes": [
+    {
+     "path": "roles",
+     "used": "anti-infantry",
+     "wanted": "anti-air",
+     "note": "The character guide calls Havoc and Sakura excellent defences against aircraft and the wiki calls the rifle deadly to them, but anti-air requires a weapon that reaches high air, and this game has only low fliers."
+    },
+    {
+     "path": "armament/0/traits",
+     "used": "none; the drawback hangs on weapon:sniper in the weaknesses",
+     "wanted": "a weapon trait for a shot that shows where it was fired from",
+     "note": "The streak behind each round is the main difference players name between this rifle and the cheaper one, and no weapon trait says that a shot gives its shooter away."
+    }
+   ],
+   "atypical": [
+    {
+     "path": "armament/0/family",
+     "rule": "weapon-families:sniper allowed.target-types structure",
+     "note": "Every gun in Renegade does at least a little damage to buildings from outside, the ramjet only a trace."
+    }
+   ]
+  },
+  {
+   "id": "renegade.nod.raveshaw",
+   "game": "renegade",
+   "faction": "nod",
+   "name": "Raveshaw",
+   "flavour_affinity": [],
+   "class": "infantry",
+   "nature": "organic",
+   "availability": "open",
+   "roles": {
+    "primary": "anti-armour",
+    "secondary": [
+     "anti-infantry"
+    ]
+   },
+   "tier": {
+    "band": null,
+    "basis": "Renegade has no tech tiers. Raveshaw is a hero class bought at a purchase terminal while the Hand of Nod stands, which is no tech step."
+   },
+   "cost_band": {
+    "band": "high",
+    "raw": 1000,
+    "basis": "The same price as every other hero soldier, about one and a half times the anchor (the mean of the two main battle tanks), past the high threshold and well short of very high. The character guide says prices double once the team's Power Plant is destroyed."
+   },
+   "mobility": {
+    "base": "foot",
+    "handling": "strafe",
+    "traits": [],
+    "speed": "medium",
+    "speed_raw": 1,
+    "notes": "The character guide gives every class one running pace, so he keeps level with the reference soldier, mutated look or not. The fast leaping giant of the campaign fight is a boss and is not this class."
+   },
+   "body": {
+    "plan": "humanoid",
+    "size": "small",
+    "notes": "Sold in two looks: the short man and a large Tiberium mutant. The wiki says the mutant form makes an easy, inviting mark for snipers and gives no protection from Tiberium."
+   },
+   "armour": {
+    "class": "unarmoured",
+    "models": [
+     "charge-shield",
+     "weak-point"
+    ],
+    "notes": "Step 1 of the armour-class steps: his infobox names the Kevlar skin type, which the armour map makes unarmoured. He has about two and a half times a basic soldier's health but the same size of armour bar. The bar takes part of each hit until empty and is filled again at a terminal, by vests or by repair guns (charged shield). Every soldier takes far more from a hit to the head (weak point, character guide)."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "Renegade has no fog of war, so the band is a proposal."
+   },
+   "armament": [
+    {
+     "name": "Scorpion railgun",
+     "slot": "primary",
+     "family": "railgun",
+     "damage": "energy",
+     "mount": "free-aim",
+     "delivery": "hitscan",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "low-air",
+      "structure"
+     ],
+     "traits": [
+      "pierce"
+     ],
+     "summary": "A hand-held magnetic slug gun, called the Mass Driver in the manual. It holds a single round, and after each shot he waits a few seconds for the next; he carries thirty rounds in all. The slug strikes at once along a visible red line, passes through several people standing one behind another, and reaches only as far as the standard automatic rifle. It bites hard into tanks and light vehicles alike and barely harms buildings. A soldier dies to one head hit or two body hits. Up close the long wait leaves him open. Armoured Sydney's Personal Ion Cannon is GDI's matching tool: the same damage and reach against every kind of target, but an ion blast rather than a slug, with a slightly wider hit area and a little longer between shots."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "in-game",
+    "notes": "One soldier, one player. As all characters do, he also carries a sidearm and a single time-delayed C4, and can buy a superweapon beacon; these are game-wide and left off."
+   },
+   "abilities": [],
+   "resources": [
+    "limited-ammo"
+   ],
+   "on_death": {
+    "outcomes": [
+     "respawn"
+    ],
+    "basis": "in-game",
+    "notes": "Nothing is left behind that could harm anyone; the player returns to the match (the registry note reads this as respawn)."
+   },
+   "strengths": [
+    {
+     "ref": "hits:ground-vehicle",
+     "why": "The manual rates the railgun as a fine weapon to use on vehicles, and unlike most hand weapons it does as much damage to a heavy tank as to a light car."
+    },
+    {
+     "ref": "weapon-trait:pierce",
+     "why": "One slug goes through several soldiers lined up in a tunnel or a doorway."
+    },
+    {
+     "ref": "delivery:hitscan",
+     "why": "The shot lands the instant he fires, so a moving target cannot step out of its way."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "weapon:railgun",
+     "why": "With one round loaded and a long wait after it, a miss or a rush at close quarters leaves him nearly helpless."
+    },
+    {
+     "ref": "range:medium",
+     "why": "He reaches no further than a standard rifle, so snipers and rocket launchers can open fire first."
+    },
+    {
+     "ref": "armour-model:weak-point",
+     "why": "A head hit does far more than a body hit, and the big mutant look is an easy shape to line up."
+    },
+    {
+     "ref": "cost:high",
+     "why": "He costs as much as any hero soldier, so every death to a cheap rush is a heavy loss."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "weapon:sniper",
+     "why": "Snipers shoot from far beyond his reach and can end him with a head hit; the mutated look is an especially inviting mark for them."
+    },
+    {
+     "ref": "range:short",
+     "why": "Shotguns, flamethrowers and other close weapons that get in next to him can wear him down during the wait between shots."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:vehicle",
+     "why": "The wiki rates it Nod's strongest hand-held answer to tanks, and the manual backs it for use on vehicles."
+    },
+    {
+     "ref": "class:infantry",
+     "why": "A head hit kills a soldier outright and one slug can take several who stand in line."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "role:anti-infantry",
+     "why": "Teammates with fast-firing guns cover the gap between his shots and stop anyone closing on him."
+    }
+   ],
+   "memorable": "The Black Hand's general with a one-shot railgun that skewers a line of soldiers and hits tanks hard, in either a short body or a hulking mutant one that snipers love.",
+   "as_player": "A patient tank hunter on foot: left button fires one heavy, instant slug, then you wait a few seconds. Line enemies up to shoot through them, peek at tanks from cover, and keep a wall or a teammate between you and anyone close. The mutant look is for show and costs you a bigger hitbox.",
+   "sources": [
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest",
+     "title": "Command & Conquer: Renegade manual, scan hosted by the Command & Conquer Wiki",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "Westwood's printed manual. Its weapon pages (PDF pages 10 and 11) show the railgun under the name Mass Driver as a multiplayer weapon suited to use on vehicles. Its status, power-up and terminal pages (PDF pages 9, 12 and 7) show armour as a second gauge beside health and name what fills it. Read as a text dump; wording checked by hand, since the copy-check cannot read it.",
+     "supports": [
+      "roles/primary",
+      "armament/0",
+      "strengths/0",
+      "counters/0",
+      "armour/models"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Gideon_Raveshaw",
+     "title": "Gideon Raveshaw, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Gameplay infobox: faction, price, building, health, armour bar, armour type and weapons. The multiplayer section: the two looks, short and mutated large, no Tiberium immunity and the large form as an easy sniper mark. The campaign boss fight is kept apart.",
+     "supports": [
+      "cost_band",
+      "armour",
+      "body",
+      "armament/0",
+      "weaknesses/2",
+      "countered_by/0"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Scorpion_railgun",
+     "title": "Scorpion railgun, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Infobox: damage type, shot speed, reach, shots passing through several people, a single round, rate and reload. Gameplay section: a strong hand weapon against both tanks and people, poor in a close fight because of the long reload. Trivia: a red beam shows with each shot.",
+     "supports": [
+      "roles/secondary",
+      "armament/0",
+      "strengths/1",
+      "weaknesses/0",
+      "countered_by/1",
+      "counters",
+      "atypical"
+     ]
+    },
+    {
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799",
+     "title": "Character Stats, Steam Community guide for Command & Conquer: Renegade",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "A player's guide that its author marks as a first draft. Its anti-vehicle section pairs the armoured Sydney with Raveshaw: health and armour, pace of fire and spare rounds, and Sydney's cannon as anti-vehicle, deadly to soldiers, a little slower to ready and with a slightly larger hit area. Also the single running pace and what every class carries.",
+     "supports": [
+      "mobility",
+      "armour",
+      "armament/0",
+      "crew",
+      "resources",
+      "cost_band",
+      "counters/1"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp",
+     "title": "bullet.cpp, released source code of Command & Conquer: Renegade, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "The game's own code for shots. Any round whose speed is at or above a set limit is worked out in one step along its line of fire and never becomes a flying object; the wiki gives this gun exactly that speed. It holds rules, not figures for single weapons.",
+     "supports": [
+      "armament/0/delivery",
+      "strengths/2"
+     ]
+    }
+   ],
+   "confidence": "medium",
+   "uncertain": [
+    {
+     "path": "confidence",
+     "note": "Medium: one wiki and one draft guide describe the class. The manual speaks of the weapon alone, and the official website's entry on Raveshaw is a life story with no play facts."
+    },
+    {
+     "path": "roles/primary",
+     "note": "Step 1 gives nothing: the website entry on Raveshaw, read on https://cnc.fandom.com/wiki/Renegade_Files (read, not cited), names no job. Step 4 reads the manual's words on the Mass Driver as official strong-against text, as the registry note says. The wiki infobox's role field, which also says anti-armour, is not official text."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Anti-infantry rests on one wiki line that labels the railgun as a weapon against both armour and people. The damage table gives it no bonus against soldiers, and its piercing is not splash."
+    },
+    {
+     "path": "armament/0/delivery",
+     "note": "The wiki gives a muzzle speed, which the delivery rule would read as a travelling shot, but EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp) treats any round at least as fast as the figure given here as an instant hit, drawing a beam if the ammunition asks for one. The railgun family allows only hitscan, and no page read describes a slow slug.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0/can_target",
+     "note": "The damage by kind of target rests on the modifiers for the laser damage type in the weapons table (https://cnc.fandom.com/wiki/Renegade_weapons, read, not cited): equal against light and heavy vehicles, and only a trace against structures. The longer reach of sniper rifles and rocket launchers (weaknesses/1) is in the same table."
+    },
+    {
+     "path": "armament/0/summary",
+     "note": "That one head hit or two body hits kill a soldier (also in counters/1) is reasoned: the character guide says it of Sydney's cannon, and the weapons table (https://cnc.fandom.com/wiki/Renegade_weapons, read, not cited) gives both weapons the same damage and the same modifiers. Sydney's cannon is also on https://cnc.fandom.com/wiki/Merlin_personal_ion_cannon (read, not cited), which adds a small shock on top of its damage, and on https://cnc.fandom.com/wiki/Sydney_Mobius (read, not cited). No page read says whether the cannon's blast passes through people."
+    },
+    {
+     "path": "body/size",
+     "note": "Small for both looks, since the game handles either as a soldier. No page gives the mutant's size in multiplayer; the figure the wiki quotes, half again as large, is for the campaign boss. That the alternate look is a separate skin preset appears in a Steam guide of preset names (https://steamcommunity.com/sharedfiles/filedetails/?id=3174879977, read, not cited). The released buy-screen code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/dlgcncpurchasemenu.cpp, read, not cited) offers alternate looks only when a setting unlocks them."
+    },
+    {
+     "path": "armour/models",
+     "note": "That the armour bar takes a share of each hit until it is empty comes from EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp, read, not cited); the manual only shows the gauge and what fills it. No page read says whether the mutant look has the same health and armour as the short one; they are taken to be equal."
+    },
+    {
+     "path": "countered_by/1",
+     "note": "Reasoned from the railgun page's remark on close fights; it names no particular enemy weapon."
+    },
+    {
+     "path": "combos",
+     "note": "Reasoned from the long wait between shots."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent r1",
+   "fit_notes": [
+    {
+     "path": "body/size",
+     "used": "small",
+     "wanted": "a way to record a choice of looks with a different hitbox",
+     "note": "The buyer may take the short man or a large mutant; only the second is an easier target, and body size holds one value."
+    }
+   ],
+   "atypical": [
+    {
+     "path": "armament/0/family",
+     "rule": "weapon-families:railgun allowed.damage-types energy",
+     "note": "The game gives the railgun its laser damage type, which the damage map reads as energy."
+    }
+   ]
+  }
+ ]
+}

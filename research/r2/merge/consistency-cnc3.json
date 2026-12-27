@@ -1,0 +1,64 @@
+{
+  "dimension": "all",
+  "checked": [
+    "Bands: cost, speed, sight and range worked again for all 11 units (24 weapons, Weapon.xml); all fit.",
+    "Roles (primary and secondary), flavour_affinity and lineage worked again for all 11 units; all follow their rules or a settled note.",
+    "Comparisons in words with a readable figure: more than 40 (price, speed, reach, sight, health, side and rear hits) worked again from the XML; one is wrong (KW-03).",
+    "Armour statements of all 11 units against Armor.xml sets; they match.",
+    "Facts that repeat: husks, running over (XML CrusherInfo), garrisons and garrison clearing, stealth and detection, veterancy, EMP, Tiberium for Scrin, squad death, air targets. One clash (KW-02).",
+    "Notes against pages and data: more than 15 statements (garrison bar list, never-rank list, three ranks, husk list, crush lists, build limits, patch 1.02 mind control, engineer orders, close-up detection and the real detector list, call for transport buttons, reference speed, sight, reach and price, settled items); no note found wrong or unfollowed.",
+    "Links: all 192 entries of the 11 units read (link kind, unit ids, own value or enemy, weapon or ability, pairs telling one story); one wrong link (KW-01).",
+    "Laser units (Mechapede, Devourer, Venom): texts and links searched for leftovers of the old beam reading; none found.",
+    "uncertain, fit_notes, atypical and supports paths of all 11 units; none points at a wrong entry.",
+    "Fields side by side for the 11 units, with like units of other games (engineers, infiltrators, siege units, super-heavy units, passive cloak); no coded value found out of line beyond the findings."
+  ],
+  "findings": [
+    {
+      "id": "KW-01",
+      "severity": "major",
+      "units": [
+        "cnc3.nod.avatar",
+        "cnc3.steel-talons.titan"
+      ],
+      "path": "countered_by/2/ref (cnc3.nod.avatar)",
+      "summary": "The Avatar names a Commando's planted charge as weapon:explosives; the Titan names the same threat as pattern:execute-target. The weapon link is wrong: the charge is an ability, and the grenade units that the link would pull in are a poor counter.",
+      "evidence": "Printed values: Avatar countered_by/2 is weapon:explosives (charges planted by a Commando), Titan countered_by/2 is pattern:execute-target (charge on a leg). Kanes Wrath/Xml/GlobalData/LogicCommandSet.xml, GDICommandoCommandSet: the charge has its own button (Command_CommandoPlaceSatchelCharge_Dispatch), separate from attacking with the rifle. docs/fields.md Conventions, weapons against abilities: a shot from its own ability button is an ability, not a weapon. GlobalData/Armor.xml, NODAvatarArmor: GRENADE 25%, so weapon:explosives would send a generator to units that do a quarter harm. https://cnc.fandom.com/wiki/GDI_commando_(Tiberium_Wars), sections Background (Equipment) and Game unit: det packs on the legs bring walkers down. The registry summary of execute-target covers this kill.",
+      "fix": "data/units/cnc3.json, cnc3.nod.avatar countered_by/2/ref: old \"weapon:explosives\", new \"pattern:execute-target\". Keep why and the sources' supports entry. countered_by/3 (unit:cnc3.gdi.commando) stays next to it."
+    },
+    {
+      "id": "KW-02",
+      "severity": "major",
+      "units": [
+        "cnc3.nod.avatar",
+        "cnc3.scrin.mechapede"
+      ],
+      "path": "mobility.notes (cnc3.nod.avatar)",
+      "summary": "The Avatar's note says it cannot tread down other walkers. It can run over the light ones, the Mechapede among them, whose note says heavy crushers can. Text only; no coded value changes.",
+      "evidence": "Printed: Avatar mobility.notes rules out other walkers and epic units (wiki); Mechapede armour.notes says only heavy crushers can run it over. Kanes Wrath/Xml/NOD/Units/NODAvatar.xml CrusherInfo: CrusherLevel 3. CrushableLevel 2 (below it): Alien/Units/AlienMillipedeHead.xml and AlienMillipedeBody.xml, SteelTalons/Units/SteelTalonsWolverine.xml, and by inheritance from BaseObjects/BaseVehicle.xml the Gun Walker (Alien/Units/AlienGunWalker.xml) and Shard Walker (Reaper17/Units/Reaper17ShardWalker.xml). The Titan and Avatar are level 3. https://cnc.fandom.com/wiki/Avatar_(Tiberium_Wars), game unit text, speaks of heavy units, giving walkers as an example; the note dropped the word heavy. Data beats the wiki.",
+      "fix": "cnc3.nod.avatar mobility.notes, last sentence: old \"It treads down ordinary vehicles, main tanks included, and heavy infantry without losing pace, but not other walkers or epic units (wiki).\" New: \"It treads down ordinary vehicles, main tanks included, light walkers and heavy infantry without losing pace, but not other heavy walkers or epic units (wiki, game data).\""
+    },
+    {
+      "id": "KW-03",
+      "severity": "minor",
+      "units": [
+        "cnc3.nod.avatar"
+      ],
+      "path": "weaknesses/1/why",
+      "summary": "The reason says three of the four donor vehicles can outrun the Avatar; all four are faster.",
+      "evidence": "NORMAL LocomotorSet Speed in Kanes Wrath/Xml/NOD/Units: NODAvatar 50, NODFlameTank 75, NODBeamCannon 75, NODStealthTank 120, NODAttackBike 160. The wiki's count of three (https://cnc.fandom.com/wiki/Avatar_(Tiberium_Wars), game unit text) loses to the data.",
+      "fix": "cnc3.nod.avatar weaknesses/1/why: old \"A slow walker: three of its four donors can outrun it, and it has to get right next to one to take a part (wiki).\" New: \"A slow walker: all four of its donors are faster, and it has to get right next to one to take a part (game data, wiki).\""
+    },
+    {
+      "id": "KW-04",
+      "severity": "minor",
+      "units": [
+        "cnc3.nod.beam-cannon"
+      ],
+      "path": "abilities/1/summary and strengths/4/why",
+      "summary": "Charge Defenses is said to work on its owner's Obelisks only; the data lets it charge any allied Obelisk, as the unit's own Reflector Beam note already reads for a teammate's Venom.",
+      "evidence": "Kanes Wrath/Xml/GlobalData/SpecialPowerTemplates.xml, SpecialPower_ChargeDefensesTrigger: the object filter is Relationship=\"ALLIES\" listing the Obelisks of all three Nod sides. Same-player filters in that file are written SAME_PLAYER. https://cnc.fandom.com/wiki/Beam_cannon_(Tiberium_Wars), Charge Defenses, names no owner.",
+      "fix": "cnc3.nod.beam-cannon abilities/1/summary: old \"one of its owner's Obelisks of Light\", new \"a friendly Obelisk of Light\". strengths/4/why: old \"It can stop shooting to make its owner's Obelisks of Light quicker and longer in reach.\" New: \"It can stop shooting to make friendly Obelisks of Light quicker and longer in reach.\" Add to the uncertain note on abilities/1: \"The power's filter in SpecialPowerTemplates.xml takes any allied Obelisk, so a teammate's should serve.\""
+    }
+  ],
+  "tool_problems": []
+}

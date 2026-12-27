@@ -1,0 +1,228 @@
+{
+ "batch": "r2",
+ "part": "Renegade and Kane's Wrath",
+ "review_run": "27 December 2026. Two reviewers: one for the 22 units, one for the four pattern files and their cards. The integrator, who is of another model family than the reviewers, tested each remark at the source. No separate reviewer looked at consistency, because the merge pass had done that. After the corrections one reviewer read the record with the report; the integrator tested those remarks too.",
+ "counts": {
+  "found": 15,
+  "real": 13,
+  "not_real": 2,
+  "fixed": 13
+ },
+ "note": "Local folder names are replaced by plain words. Page text in the evidence is paraphrased.",
+ "findings": [
+  {
+   "dimension": "data",
+   "id": "RD1",
+   "severity": "minor",
+   "file": "data/units/renegade.json",
+   "summary": "renegade.nod.raveshaw: the railgun has no magazine trait, although a cited page tells its long reload as a drawback in the fight. The settled Renegade magazine rule sets the trait in that case.",
+   "evidence": "https://cnc.fandom.com/wiki/Scorpion_railgun: the infobox gives a clip of 1 round and a separate reload time; the Background section and its gameplay paragraph count the slow reload against the gun in close combat. The record cites this page (sources[2], whose note says the same), and weaknesses[0] rests on the one loaded round and the wait after it. armament[0].traits is only [\"pierce\"] and no uncertain entry covers traits. Rule: research/registry-notes/games-r2.md, Renegade research notes, list 'Settled after the first coding round', item magazine (figures in boxes give nothing; a page that makes the reload part of the fighting does). The MRLS got the trait on the same kind of wording; word list weapon-traits, magazine: a set number of shots, then a reload.",
+   "fix": "renegade.nod.raveshaw armament[0].traits: [\"pierce\"] -> [\"pierce\", \"magazine\"]. weaknesses[0].ref: \"weapon:railgun\" -> \"weapon-trait:magazine\" (the reason text can stay).",
+   "verdict": {
+    "real": false,
+    "reason": "Not real by the word list: a weapon that holds one shot per reload never gets the magazine trait for that reload, and the summary tells the wait in words. The railgun holds one round."
+   },
+   "status": "no change"
+  },
+  {
+   "dimension": "data",
+   "id": "RD2",
+   "severity": "minor",
+   "file": "data/units/cnc3.json",
+   "summary": "Three Kane's Wrath units have the Call for Transport button in the game, but none has a fit note for it, so the gap report will not see the wanted pattern. Affected: cnc3.nod.saboteur, cnc3.nod.beam-cannon and cnc3.zocom.zone-shatterer.",
+   "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/LogicCommandSet.xml: NODSaboteurCommandSet holds Command_NodCallForTransportInfantry; NODBeamCannonCommandSet and MarkedOfKaneBeamCannonCommandSet hold Command_NodCallForTransportVehicle; ZOCOMImprovedSonicTankCommandSet holds Command_ZOCOMCallForTransportVehicle. https://cnc.fandom.com/wiki/Call_for_transport names all three units in its lists. In the records only the Saboteur's mobility.notes mentions the lift; the Beam Cannon and Zone Shatterer say nothing; none of the three fit_notes lists covers it. Rule: docs/fields.md, fit_notes[]: each gap is written in the unit file, and something left out entirely takes the path of the list it would have gone in. research/registry-notes/games-r2.md (Call for transport) rightly leaves the button off abilities and says a pattern is wanted.",
+   "fix": "Add to fit_notes of each of the three units: {\"path\": \"abilities\", \"used\": \"(none)\", \"wanted\": \"a pattern for calling an airlift for yourself\", \"note\": \"For a fee the unit can summon a transport aircraft to carry it elsewhere; no pattern says this, so the button is left off.\"}. Abilities stay as they are.",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed in GlobalData/LogicCommandSet.xml: the three units have the button in their command sets. The Titan, the Avatar and the Shadow Team have none."
+   },
+   "status": "fixed: a fit note on each of the three",
+   "commit": "6278f39"
+  },
+  {
+   "dimension": "patterns",
+   "id": "P1",
+   "severity": "major",
+   "file": "data/patterns/recover-wreck.json",
+   "summary": "recover-wreck is marked checked and its checked_paths still lists source_units, but batch R2's sync added cnc3.nod.saboteur after that check. The record says a link was checked that no checker saw, against a written runbook rule.",
+   "evidence": "git diff 2c50940 -- data/patterns/recover-wreck.json: source_units went from only cnc4.shared.engineer to cnc3.nod.saboteur plus cnc4.shared.engineer. review.status is 'checked' (batch r2 checker) and review.checked_paths still holds 'source_units'; review.notes says nothing about the added unit. docs/research-runbook.md line 175 says that when sync-patterns changes the list of a checked pattern, source_units and every source_units/N leave checked_paths and the notes name the units the checker saw and the ones added. The other checked patterns this batch touched (jam-sensors, capture-structure and others) do this. A script over all changed patterns found recover-wreck to be the only one that does not. npm run sync-patterns:check and npm run validate both pass, so no check catches it.",
+   "fix": "In data/patterns/recover-wreck.json remove 'source_units' from review.checked_paths and add to review.notes: \"source_units is left out of checked_paths: the checker saw cnc4.shared.engineer, and batch R2's sync-patterns later added cnc3.nod.saboteur.\" Then npm run format and npm run manifest.",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed in the diff and by the runbook, section 5."
+   },
+   "status": "fixed",
+   "commit": "6278f39"
+  },
+  {
+   "dimension": "patterns",
+   "id": "P2",
+   "severity": "major",
+   "file": "data/patterns/brace.json",
+   "summary": "The brace twists shield-stance and front-guard can roll on jets. Their printed lines say the unit moves very slowly or crawls, but a jet (handling forward-only) must keep moving fast, so the card contradicts itself.",
+   "evidence": "brace generator.classes includes aircraft and neither twist has an excludes override. Summaries: shield-stance ends on moving very slowly, front-guard on crawling without firing. data/vocab/mobility.json (jet) and handling.json (forward-only) say such a unit must keep moving. I rolled cards with src/core/roll.ts, locks class aircraft and mobility jet/forward-only, spice 4: seed rv161 gives a fixed-wing jet with front-guard whose pitch and signature effect say it crawls; seed rv733 gives a jet with shield-stance (kind toggle). Section 18 of docs/generator-rules.md ('How a line that a card prints is written') asks that a printed line is true for every unit that can print it. The batch's skeptic fixed the word 'walk' in shield-stance for this reason but left jets open. A script over all pattern files found no other crawl or very-slow twist open to aircraft.",
+   "fix": "Add \"excludes\": [\"mobility:jet\", \"handling:forward-only\"] to the overrides of the shield-stance and front-guard variants (the same pair that relay-off-ally carry-the-mirror and spot-for-artillery eyes-on-target use). Then npm run format, manifest, cards, check:generator and the tests.",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed: the variants keep aircraft among their classes and exclude no jet."
+   },
+   "status": "fixed: both variants exclude jets and forward-only units",
+   "commit": "6278f39"
+  },
+  {
+   "dimension": "patterns",
+   "id": "P3",
+   "severity": "minor",
+   "file": "data/patterns/spot-for-artillery.json, data/patterns/relay-off-ally.json",
+   "summary": "Two twists that work only while the unit stands still allow the kind toggle. The kind rules give a state that ends on moving to channel, and a state the unit cannot move in to deploy, not toggle.",
+   "evidence": "spot-for-artillery variant eyes-on-target: kinds channel and toggle; its summary says to stand and watch until you move or fall. relay-off-ally variant carry-the-mirror: kinds passive and toggle; it works only while standing still, and the pattern's controls line says any step closes the link. data/vocab/ability-kinds.json tie-breaks: toggle is for two states the unit can move in; channel covers an effect that stops when you move. The same batch changed brace go-to-ground from toggle to deploy on this ground (research/r2/patterns/result-cnc3.json). Caveat: two older patterns (launch-drones piloted-drone, deploy-turret leave-machine-as-turret) also allow toggle next to deploy for partly similar twists.",
+   "fix": "eyes-on-target overrides.kinds: [\"channel\"] (or [\"channel\", \"deploy\"]; it already excludes jets). carry-the-mirror overrides.kinds: [\"passive\"] (or [\"passive\", \"deploy\"]). Then regenerate cards and run the checks.",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed by the tie-breaks of the ability kinds: a state that ends when the unit moves is a channel, and an effect that is simply there while the unit stands still is passive."
+   },
+   "status": "fixed: eyes-on-target is a channel, carry-the-mirror is passive",
+   "commit": "6278f39"
+  },
+  {
+   "dimension": "record",
+   "id": "RR1",
+   "severity": "major",
+   "file": "research/r2/rule-problems-2.md",
+   "summary": "Item 315 states the current rule wrongly. It says the registry takes the smaller of Kane's Wrath's two sight figures. It takes the fog-clearing figure, which is usually the LARGER one. The Beam Cannon is the exception.",
+   "evidence": "data/games.json, cnc3 sight_reference: the rifle squad clears fog to 400 and has a vision figure of 350; the band uses the fog-clearing figure, never the vision figure. EA XML in .cache/sources/raw.githubusercontent.com (Kanes Wrath unit files): most units have the fog figure above the vision figure (MARV 400/350, Venom 500/350, GDI sniper squad 500/400). NODBeamCannon is the reverse: fog 300, vision 600, weapon range 600. The general proposal ('where a game gives two') would also reach Generals, whose note in data/games.json says its vision figure is no fog figure. MARV's sniper nest (450) stays off-screen with either figure.",
+   "fix": "Rewrite item 315 from 'Kane's Wrath gives each unit two figures' on: \"Kane's Wrath's data gives each unit two figures: how far it clears the fog, and a vision figure. The registry takes the fog figure, which for most units is the larger one. The Beam Cannon is the other way round: it clears the fog to 300, and its vision figure is 600, the same as its reach. So it is coded off-screen. Proposed: in Kane's Wrath, for the off-screen test only, use the larger of the two figures, and keep off-screen for guns that really need a spotter.\" The line 'Recodes: Beam Cannon, off-screen to long' stays.",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed at the place named."
+   },
+   "status": "fixed"
+  },
+  {
+   "dimension": "record",
+   "id": "RR2",
+   "severity": "major",
+   "file": "research/r2/rule-problems-2.md",
+   "summary": "Item 305 misstates the magazine rule and proposes a sentence the rule already has. Mustafa would be asked to approve a change that changes nothing.",
+   "evidence": "docs/vocabularies.md, weapon-traits, magazine: the coding rule already opens by setting the trait only when the sources show the reload as part of how the weapon fights, and says a reload time in a stats table does not count. The closing words about a clip or an ammunition count are not a general 'a clip makes it a magazine': they belong to the case of a fixed burst, and say that only then is such a burst a magazine. The item's proposal ('only when a page tells the pause as part of the fight', games-r2.md) repeats the opening sentence.",
+   "fix": "Item 305: \"The rule now (weapon traits): magazine is set only when the sources show the reload as part of how the weapon fights, and a reload time in a table does not count. A later sentence, about fixed bursts, says that only a clip or an ammunition count makes them a magazine. Shooters list a clip for almost every gun, and coders read that sentence as 'any listed clip counts', so they split. Proposed: say in the rule that a clip size in a table is not enough by itself either. Recodes: none.\"",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed at the place named."
+   },
+   "status": "fixed"
+  },
+  {
+   "dimension": "record",
+   "id": "RR3",
+   "severity": "major",
+   "file": "the draft pull-request text",
+   "summary": "The draft says merging puts 22 units and four patterns in the public app. As far as the local refs show, part one of the batch is not on main, so the same merge would ship 41 units and 14 new patterns. The draft also drops part one's three open questions. (Applies only if part one is still unmerged; the remote was not asked.)",
+   "evidence": "git merge-base --is-ancestor 2c50940 origin/main fails (local origin/main 912eee5, fetched 26 Dec). git diff --name-only origin/main...HEAD -- data/units lists cnc-td, cnc4, cnc3 and renegade. origin/claude/project-thread-eesk1l is at 2c50940; pr-body.md (part one) asks to merge from that branch, and pr-body-2.md links to the same branch. pr-body.md's questions 2 to 4 (fold two build patterns into one; two pairs that never share a card; 'once per life') appear in neither pr-body-2.md nor the Decisions of README-2.md.",
+   "fix": "Fetch main first. If part one is not merged: in pr-body-2.md write \"Merging puts all of batch R2 in the public app at once: 41 units and 14 new patterns (19 and ten from the first part, 22 and four from this one)\", and carry pr-body.md's questions 2 to 4 over into 'Decisions needed' (and name them in README-2.md's Decisions, with a link to patterns/README.md). If it is merged and the three questions are answered, no change.",
+   "verdict": {
+    "real": false,
+    "reason": "Answered: this pull request is opened only after the first part is in main, so its own merge brings these 22 units and four patterns. The first part's open questions are now named in it."
+   },
+   "status": "answered"
+  },
+  {
+   "dimension": "record",
+   "id": "RR4",
+   "severity": "minor",
+   "file": "research/r2/rule-problems-2.md",
+   "summary": "The report calls 'Gaps in the word lists' the full list of the 24 fit notes, but three wishes are missing from it.",
+   "evidence": "Compared every fit_note in data/units/renegade.json and cnc3.json with the table, the 'Older items' table and items 301 to 318. Missing: cnc3.gdi.marv abilities/1/patterns (harvest on the move with no drop-off); cnc3.scrin.devourer-tank abilities/0/patterns (charge the weapon from a resource field; only the resource row is there); cnc3.nod.beam-cannon roles (anti-air, reached only through a Venom mirror; item 301 names only the three Renegade units).",
+   "fix": "Add to the table: \"| Pattern: harvest on the move with no drop-off | MARV | no |\", \"| Pattern: charge the weapon at a resource field | Devourer Tank | no |\" and \"| Role: anti-air only through a teammate's mirror | Beam Cannon | no |\".",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed at the place named."
+   },
+   "status": "fixed"
+  },
+  {
+   "dimension": "record",
+   "id": "RR5",
+   "severity": "minor",
+   "file": "research/r2/README-2.md",
+   "summary": "Decision 2 (open questions in the pattern files) gives no options and no advice, so it is not self-contained.",
+   "evidence": "README-2.md, 'Decisions', item 2: two questions and 'They can wait', nothing to choose from. The runbook (section 8) and CLAUDE.md ask for options and a recommendation on each item.",
+   "fix": "Replace item 2 with: \"2. Two open questions in the new patterns. (a) A mark when nobody on the team has a far gun: it only shows the ground, or the card is offered only beside such a gun. Advice: it only shows the ground. (b) Which shots bend off a mirror: any teammate's direct shot, or only shots of a player who has the ability. Advice: only the ability holder's, which is easier to balance. Both can wait until such a card is built into the game.\"",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed at the place named."
+   },
+   "status": "fixed"
+  },
+  {
+   "dimension": "record",
+   "id": "RR6",
+   "severity": "minor",
+   "file": "research/r2/merge/README.md",
+   "summary": "The merge record still says that all four Kane's Wrath findings were confirmed and fixed, including the one about whose Obelisks a Beam Cannon can charge. That one was wrong and was taken out again. The title and intro also still speak of the first part only.",
+   "evidence": "merge/README.md part 4 last paragraph, against README-2.md 'What went wrong', research/r2/checker/checks.json (the Beam Cannon Obelisk field) and data/units/cnc3.json, which says the owner's Obelisks again. consistency-cnc3.json KW-04 holds the reverted change. The file's heading and first line name Tiberian Dawn and Command & Conquer 4 only, though parts 3 and 4 cover Renegade and Kane's Wrath.",
+   "fix": "Add to part 4: \"One of the four was wrong: a second data file limits Charge Defenses to the owner's Obelisks. The sample check found it, and the old text is back (checker/result.json).\" Change the heading to '# R2 merge pass' and the first line to \"The record of the merge pass of batch R2 (runbook, section 4). Parts 1 and 2 are about Tiberian Dawn and Command & Conquer 4, parts 3 and 4 about Renegade and Kane's Wrath.\"",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed at the place named."
+   },
+   "status": "fixed"
+  },
+  {
+   "dimension": "record",
+   "id": "RR7",
+   "severity": "minor",
+   "file": "research/r2/README-2.md",
+   "summary": "'The top 30 did not change' is not quite true: the same 30 patterns are in it, but places 3 and 4 swapped.",
+   "evidence": "git diff 2c50940 -- docs/research/top-30-patterns.md: fire-power-shot moves to place 3 (franchises 8 to 9) and become-invulnerable to place 4; brace joins the left-out line. research/r2/patterns/README.md (Kane's Wrath) says the same wrong thing.",
+   "fix": "README-2.md: \"so it stays out of the top 30. The top 30 holds the same patterns as before; only places 3 and 4 swapped.\" patterns/README.md: replace 'the top 30 is the same as before' with 'the top 30 holds the same patterns as before, with places 3 and 4 swapped'.",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed at the place named."
+   },
+   "status": "fixed"
+  },
+  {
+   "dimension": "record",
+   "id": "RR8",
+   "severity": "minor",
+   "file": "research/r2/review/findings-2.json",
+   "summary": "The four fixed findings name no commit.",
+   "evidence": "Runbook section 7, step 3: a fixed finding is saved with its commit. findings.json (part one) has commit fields; findings-2.json has none. git show 6278f39 --stat holds all four fixes (cnc3.json fit notes, recover-wreck, brace, spot-for-artillery and relay-off-ally).",
+   "fix": "Add \"commit\": \"6278f39\" to RD2, P1, P2 and P3.",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed at the place named."
+   },
+   "status": "fixed"
+  },
+  {
+   "dimension": "record",
+   "id": "RR9",
+   "severity": "minor",
+   "file": "research/r2/README-2.md, research/r2/rule-problems-2.md, research/r2/fill/j11-renegade/check.json",
+   "summary": "The offline copy-check fails with five shared runs; the runbook wants none. Three are in text new in this part. All five are everyday phrases or a game title.",
+   "evidence": "npm run copy-check -- --offline --also research/r2 --also research/registry-notes: FAILED, 5 runs. New: README-2.md line 3 (the long title of the second game with the word before it); rule-problems-2.md line 165 (item 318, the end of its first sentence); fill/j11-renegade/check.json /still_open/0/note. The other two (prep/prep-cnc3.json /notes/game_wide and rule-problems.md line 12) sit in lines this part did not write.",
+   "fix": "README-2.md line 3: \"This is the report on the last two games of the batch, with 11 units each: Renegade and Kane's Wrath.\" rule-problems-2.md item 318: \"The rule now (armour models) names only optional loadout picks.\" j11 check.json note: reword the words about fighting single enemies to 'close duels, one foe after another,'. Reword the other two lines too (words only), then run the check again.",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed at the place named."
+   },
+   "status": "fixed"
+  },
+  {
+   "dimension": "record",
+   "id": "RR10",
+   "severity": "minor",
+   "file": "research/r2/README-2.md",
+   "summary": "'Ten jobs of one to three units': every job had two or three units.",
+   "evidence": "Counted the units in research/r2/fill/j10 to j19: eight jobs hold two, and j14 and j16 hold three (22 in all).",
+   "fix": "Write \"Ten jobs of two or three units.\"",
+   "verdict": {
+    "real": true,
+    "reason": "Confirmed at the place named."
+   },
+   "status": "fixed"
+  }
+ ]
+}

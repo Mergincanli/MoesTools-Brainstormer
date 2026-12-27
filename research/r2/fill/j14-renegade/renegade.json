@@ -1,0 +1,989 @@
+{
+ "$schema": "../../schemas/source-unit.schema.json",
+ "schema_version": "1.0.0",
+ "vocab_version": "1.3.0",
+ "game": "renegade",
+ "units": [
+  {
+   "id": "renegade.nod.mobile-artillery",
+   "game": "renegade",
+   "faction": "nod",
+   "name": "Mobile Artillery",
+   "lineage": "artillery",
+   "flavour_affinity": [
+    "soviet"
+   ],
+   "class": "vehicle",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "siege",
+    "secondary": [
+     "anti-infantry"
+    ]
+   },
+   "tier": {
+    "band": null,
+    "basis": "Renegade has no tech tiers. Nod players buy it at a purchase terminal, and it arrives through their Airstrip."
+   },
+   "cost_band": {
+    "band": "low",
+    "raw": 450,
+    "basis": "Its list price is well under the average of the two main battle tanks, inside the low band. Losing the Power Plant doubles it."
+   },
+   "mobility": {
+    "base": "wheels",
+    "handling": "steer",
+    "traits": [
+     "crush"
+    ],
+    "speed": "medium",
+    "speed_raw": 1.06,
+    "notes": "Three axles of wheels, turning in arcs. It is barely quicker than a soldier on foot, at under two thirds of the Light Tank's pace and about three quarters of the Medium Tank's. Driven fast enough into an enemy soldier, it runs them over."
+   },
+   "body": {
+    "plan": "hull-turret",
+    "size": "large",
+    "notes": "A long hull on three axles and ten wheels, with the cab in front and a turning gun turret behind it (wiki text and picture)."
+   },
+   "armour": {
+    "class": "light",
+    "models": [
+     "charge-shield"
+    ],
+    "notes": "Step 5 of the armour-class steps: it has half the Medium Tank's health, so light. Beside health it has an armour bar that takes part of each hit until it is empty; a friendly repair gun refills it. No page read gives it weaker rear plates; attacks from behind work, in the wiki's account, because the crew does not suspect them."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "The game has no fog of war: the crew sees what the camera shows."
+   },
+   "armament": [
+    {
+     "name": "155 mm cannon",
+     "slot": "primary",
+     "seat": "gunner",
+     "family": "cannon",
+     "damage": "explosive",
+     "mount": "slow-turret",
+     "delivery": "projectile",
+     "range": "long",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "low-air",
+      "structure"
+     ],
+     "traits": [
+      "splash"
+     ],
+     "summary": "One heavy shell at a time, with a pause much like a tank gun's between shots. It flies very far and bursts over a wide area: a few shells finish off any soldier caught there, and buildings take damage too. Each impact shakes the view of players close by and spoils their aim. The turret turns by itself, so the truck need not face the target."
+    }
+   ],
+   "crew": {
+    "model": "driver-gunner",
+    "basis": "in-game",
+    "solo_fallback": "full-control",
+    "notes": "A driver and a gunner. The gunner fires; a lone driver takes over the gun while the gunner seat is empty. In the released code a server option, on by default, leaves the gun with the driver until they let a second player have it (a key toggles this)."
+   },
+   "abilities": [],
+   "on_death": {
+    "outcomes": [
+     "pilot-eject"
+    ],
+    "basis": "in-game",
+    "notes": "Whoever is aboard comes out of the wreck unharmed, as the soldier they had bought, and can take another vehicle."
+   },
+   "strengths": [
+    {
+     "ref": "range:long",
+     "why": "It shells from very far off. Posted at a tunnel mouth or a back entrance, it can destroy intruders before they get a shot in (wiki)."
+    },
+    {
+     "ref": "weapon-trait:splash",
+     "why": "The wide blast kills soldiers within a few shells, several at once when they stand together."
+    },
+    {
+     "ref": "weapon:cannon",
+     "why": "Heavy impacts shake the view of nearby enemies, so their return fire goes astray even when they survive."
+    },
+    {
+     "ref": "body:hull-turret",
+     "why": "The gun turns on its own, so it need not swing the whole truck round to fire, unlike the older howitzer it replaced."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "armour-class:light",
+     "why": "Thin armour and little health: once something reaches it or takes it by surprise, it does not last."
+    },
+    {
+     "ref": "speed:medium",
+     "why": "Hardly faster than a running soldier and slow for a Nod vehicle, so it cannot get away once caught."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "weapon:sniper",
+     "why": "A player with a ramjet rifle who creeps round behind can pick off artillery that is busy firing ahead."
+    },
+    {
+     "ref": "damage:energy",
+     "why": "The personal ion cannon, an energy weapon, does the same from behind."
+    },
+    {
+     "ref": "class:infantry",
+     "why": "A group of soldiers attacking it together brings it down with little trouble, unlike a lone one caught in its blasts (Volcano guide)."
+    },
+    {
+     "ref": "class:vehicle",
+     "why": "Tanks beat it in a direct fight, which the wiki warns against; staying far back, or having a technician repair it, turns that round."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:infantry",
+     "why": "Shelled from range, soldiers on foot die within a few blasts, above all when bunched."
+    },
+    {
+     "ref": "target:structure",
+     "why": "It pounds enemy buildings from a distance, a direct threat that a troop carrier is not."
+    },
+    {
+     "ref": "role:logistics",
+     "why": "Its reach lets it harass the GDI harvester out on the field."
+    },
+    {
+     "ref": "role:siege",
+     "why": "In a straight duel it usually beats GDI's rocket launcher, whose volleys take long to reload; a launcher firing from behind a hill can catch it first."
+    },
+    {
+     "ref": "unit:renegade.gdi.mobile-rocket-launcher-system",
+     "why": "The launcher's own wiki page gives this truck the edge one against one."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "role:support",
+     "why": "With a technician repairing it without pause, a lone medium tank has almost no chance against it."
+    },
+    {
+     "ref": "role:anti-armour",
+     "why": "Light tanks beside it deal with tanks that close in, while its shaking blasts spoil the enemy's aim."
+    }
+   ],
+   "memorable": "Nod's big wheeled gun: one huge shell at a time, and even a close miss shakes your aim off.",
+   "as_player": "You drive a slow wheeled gun, hang far back and drop heavy shells on crowds, buildings and harvesters. Alone you drive and fire; a second player takes the turret while you keep the truck out of reach. Keep a repairer close and watch your back.",
+   "sources": [
+    {
+     "url": "https://cnc.fandom.com/wiki/Artillery_(Renegade)",
+     "title": "Artillery (Renegade), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Infobox (role, gun, price, health, seats, reach word) and the overview, usage and counters sections: turning turret, splash, screen shake, guarding tunnels, attacks from behind. It also has the picture of the truck.",
+     "supports": [
+      "roles",
+      "tier",
+      "cost_band",
+      "mobility/base",
+      "body",
+      "armament/0",
+      "strengths",
+      "weaknesses",
+      "countered_by",
+      "counters",
+      "lineage"
+     ]
+    },
+    {
+     "url": "https://cncnz.com/games/renegade/nod-vehicles/",
+     "title": "Renegade Nod vehicles, CNCNZ.com",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "Mobile Artillery entry: two occupants, a long-reaching cannon, slow to fire and to drive, thinly armoured, hard-hitting.",
+     "supports": [
+      "armour/class",
+      "armament/0/range",
+      "weaknesses"
+     ]
+    },
+    {
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495",
+     "title": "Vehicle Stats, Steam Community guide for Command & Conquer: Renegade",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "The artillery section: speed, health and armour, one shell per shot, two seats, used to hold the middle ground and to besiege buildings from far off. The key section gives the doubled price without power.",
+     "supports": [
+      "cost_band",
+      "mobility/speed",
+      "mobility/speed_raw",
+      "armour",
+      "crew",
+      "counters"
+     ]
+    },
+    {
+     "url": "https://w3dhub.com/forum/documentation/game-guides/renegade/spoonys-strategy-guides-field-r104/",
+     "title": "Spoony's Strategy Guides: Field, W3D Hub",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "A community strategy guide for one map: a hill shields a rocket launcher from most of the artillery's return fire, the artillery outreaches medium tanks, and light tanks work beside it.",
+     "supports": [
+      "armament/0/family",
+      "armament/0/delivery",
+      "counters",
+      "combos"
+     ]
+    },
+    {
+     "url": "https://w3dhub.com/forum/documentation/game-guides/renegade/spoonys-strategy-guides-volcano-r105/",
+     "title": "Spoony's Strategy Guides: Volcano, W3D Hub",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "A community strategy guide for one map: an artillery with a technician against medium tanks, groups of soldiers killing an artillery, and its threat to buildings.",
+     "supports": [
+      "countered_by",
+      "counters",
+      "combos"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "armament/0/family",
+     "note": "No source read says the shell arcs over cover, and the game has no sight limit to outreach, so the gun is a cannon with a travelling shot under the artillery-or-cannon tie-break, although the wiki names its role artillery. The Field guide's hill that partly shields an enemy launcher fits a fairly flat shot. Footage of a high arc would make it artillery with lobbed delivery."
+    },
+    {
+     "path": "armament/0/range",
+     "note": "No figure: the wiki's infobox calls the reach extreme and CNCNZ calls the gun long-reaching. The vehicle gun is not in the wiki's weapon table."
+    },
+    {
+     "path": "armament/0/can_target",
+     "note": "Low air follows the rule for a player-aimed gun; no source says how it does against helicopters. No naval: nothing that can be bought in the multiplayer mode researched is a boat."
+    },
+    {
+     "path": "armour/class",
+     "note": "The wiki page calls it a heavy system in its opening, moderate under usage and weak under counters, and CNCNZ calls it light. The class comes from its health.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armour/models",
+     "note": "The armour bar rests on the manual's HUD page (https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest) and EA's code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp)."
+    },
+    {
+     "path": "mobility/traits",
+     "note": "Running over enemies is a game-wide rule of EA's code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp); no page read says it of this truck."
+    },
+    {
+     "path": "crew/notes",
+     "note": "The seats and the gun passing to a lone driver are in the manual (https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest). The default that leaves the gun with the driver is in EA's code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/gamedata.cpp; https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehicle.cpp), which the manual does not mention."
+    },
+    {
+     "path": "on_death/outcomes",
+     "note": "Everyone leaving a destroyed vehicle unharmed comes from EA's code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehicle.cpp; https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp)."
+    },
+    {
+     "path": "counters/3",
+     "note": "The launcher's wiki page gives the artillery the one-on-one win; the Field guide has a well-placed launcher wrecking it first. They are read as two situations, head on and from cover."
+    },
+    {
+     "path": "countered_by/3",
+     "note": "The wiki warns against meeting tanks head on, and tanks in general are linked as vehicles. The Volcano guide's repaired artillery beating a medium tank is given as the way round it."
+    },
+    {
+     "path": "combos/1",
+     "note": "Reasoned in part: the Field guide pairs it with light tanks, and the screen shake comes from the wiki."
+    },
+    {
+     "path": "lineage",
+     "note": "The wiki page says this vehicle takes the place of the Tiberian Dawn artillery built on the M110 howitzer; that unit is not yet coded, so the id is made from its name."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent r5",
+   "fit_notes": [
+    {
+     "path": "armament/0/traits",
+     "used": "splash",
+     "wanted": "a blast that shakes the view and spoils the aim of those nearby",
+     "note": "The screen shake is part of why the gun is brought, but it neither pins nor slows anyone, so suppress does not fit."
+    }
+   ]
+  },
+  {
+   "id": "renegade.gdi.mobile-rocket-launcher-system",
+   "game": "renegade",
+   "faction": "gdi",
+   "name": "Mobile Rocket Launcher System",
+   "lineage": "rocket-launcher",
+   "flavour_affinity": [],
+   "class": "vehicle",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "siege",
+    "secondary": [
+     "anti-armour"
+    ]
+   },
+   "tier": {
+    "band": null,
+    "basis": "Renegade has no tech tiers. GDI players buy it at a purchase terminal for as long as their Weapons Factory stands."
+   },
+   "cost_band": {
+    "band": "low",
+    "raw": 450,
+    "basis": "Its list price is well under the average of the two main battle tanks, inside the low band. Losing the Power Plant doubles it."
+   },
+   "mobility": {
+    "base": "tracks",
+    "handling": "pivot",
+    "traits": [
+     "crush"
+    ],
+    "speed": "medium",
+    "speed_raw": 1.21,
+    "notes": "Tracked. A little faster than a soldier on foot and somewhat slower than the Medium Tank. The launch tubes are fixed, so the whole hull turns to aim. Driven fast enough into an enemy soldier, it runs them over."
+   },
+   "body": {
+    "plan": "launcher-rack",
+    "size": "large",
+    "notes": "A boxed rack of launch tubes behind the cab of a tracked hull, pointing forward (the wiki's picture)."
+   },
+   "armour": {
+    "class": "light",
+    "models": [
+     "charge-shield"
+    ],
+    "notes": "Step 5 of the armour-class steps: it has half the Medium Tank's health, so light. Beside health it has an armour bar that takes part of each hit until it is empty; a friendly repair gun refills it."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "The game has no fog of war: the crew sees what the camera shows."
+   },
+   "armament": [
+    {
+     "name": "227 mm rocket launchers",
+     "slot": "primary",
+     "seat": "gunner",
+     "family": "guided-missiles",
+     "damage": "armour-piercing",
+     "mount": "free-aim",
+     "delivery": "lock-on",
+     "range": "long",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "low-air",
+      "structure"
+     ],
+     "traits": [
+      "magazine"
+     ],
+     "summary": "Six rockets leave in a quick ripple, then a reload more than twice as long as a tank gun's pause. They set off the way the hull faces and bend toward the spot the player aims at, so they can come down behind a cliff or other cover. When a soldier or vehicle is under the sights, most of the volley locks on and chases it, helicopters included; buildings are never followed."
+    }
+   ],
+   "crew": {
+    "model": "driver-gunner",
+    "basis": "in-game",
+    "solo_fallback": "full-control",
+    "notes": "A driver and a gunner. The gunner fires; a lone driver takes over the launcher while the gunner seat is empty. In the released code a server option, on by default, leaves the weapon with the driver until they let a second player have it (a key toggles this)."
+   },
+   "abilities": [],
+   "on_death": {
+    "outcomes": [
+     "pilot-eject"
+    ],
+    "basis": "in-game",
+    "notes": "Whoever is aboard comes out of the wreck unharmed, as the soldier they had bought, and can take another vehicle."
+   },
+   "strengths": [
+    {
+     "ref": "range:long",
+     "why": "It hits vehicles and buildings from far away, best from behind cover or a line of friends."
+    },
+    {
+     "ref": "delivery:lock-on",
+     "why": "Locked rockets chase quick targets, so even helicopters struggle to slip the volley."
+    },
+    {
+     "ref": "weapon:guided-missiles",
+     "why": "The volley bends to the aimed point, reaching targets behind a cliff that the crew cannot see straight at."
+    },
+    {
+     "ref": "cost:low",
+     "why": "For a small price it is among the strongest buys early and midway through a match."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "weapon-trait:magazine",
+     "why": "The long reload between volleys leaves gaps that a patient enemy uses."
+    },
+    {
+     "ref": "armour-class:light",
+     "why": "Thin armour: under sustained fire it needs a repairer to survive."
+    },
+    {
+     "ref": "weapon:guided-missiles",
+     "why": "A rocket volley is no help at arm's length, and enemies right beside it soon overrun it (official entry)."
+    },
+    {
+     "ref": "handling:pivot",
+     "why": "Rockets leave along the hull, so a flanker forces the whole unwieldy vehicle to swing round."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "role:siege",
+     "why": "Nod's artillery usually wins one against one while the launcher reloads; catching it from behind a hill as it comes out turns the duel."
+    },
+    {
+     "ref": "unit:renegade.nod.mobile-artillery",
+     "why": "The wiki names this truck as the one that often beats the launcher head to head."
+    },
+    {
+     "ref": "weapon:flamethrower",
+     "why": "A flame tank that gets right up to it finishes it off, engineer or no engineer."
+    },
+    {
+     "ref": "pattern:cloak",
+     "why": "A stealth tank's ambush finishes it, and a cloaked Black Hand can creep up with a timed charge."
+    },
+    {
+     "ref": "class:vehicle",
+     "why": "Tanks that get close, light tanks above all, overrun it when no friend screens it."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:vehicle",
+     "why": "Its volleys wear down vehicles from long range, armoured or not (official entry, wiki)."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "Where the map allows aircraft, the lock tails gunships and troop helicopters and knocks them down."
+    },
+    {
+     "ref": "target:structure",
+     "why": "It shells base buildings from a distance."
+    },
+    {
+     "ref": "role:logistics",
+     "why": "From a good spot it can kill the Nod harvester each time it leaves base (Field guide)."
+    },
+    {
+     "ref": "speed:>=fast",
+     "why": "At range the lock lets its rockets run down fast movers that would dodge a shell."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "role:support",
+     "why": "An engineer or Hotwire repairing it keeps it firing while it is under pressure."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "Medium tanks in front of it stop the rushes it cannot fight off."
+    }
+   ],
+   "memorable": "Six rockets that curl over the cliff and chase helicopters, followed by a long, nervous reload.",
+   "as_player": "You park behind a ridge and pour six rockets onto vehicles, helicopters and buildings, some of which you cannot even see. Alone you drive and fire; with a second player, they shoot while you turn the hull and keep a way out. Never let anything get close.",
+   "sources": [
+    {
+     "url": "https://cnc.fandom.com/wiki/Mobile_Rocket_Launcher_System_(Renegade)",
+     "title": "Mobile Rocket Launcher System (Renegade), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Infobox and the background, usage, counters and trivia sections: the lock that most rockets follow, use against aircraft and buildings, the reload, the threats to it. The trivia ties it to the Tiberian Dawn launcher, and the page has its picture.",
+     "supports": [
+      "roles",
+      "cost_band",
+      "mobility/base",
+      "body",
+      "armament/0",
+      "strengths",
+      "weaknesses",
+      "countered_by",
+      "counters",
+      "combos",
+      "lineage"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Renegade_Files",
+     "title": "Renegade Files, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "The MRLS entry, a copy of the game's official website text: long-range attacker, harms any unit armoured or not, no short-range ability, somewhat unwieldy, needs close backup.",
+     "supports": [
+      "roles/secondary",
+      "armament/0",
+      "weaknesses",
+      "counters"
+     ]
+    },
+    {
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495",
+     "title": "Vehicle Stats, Steam Community guide for Command & Conquer: Renegade",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "The launcher's section: speed, health and armour, six rockets per reload, two seats, rockets that leave along the hull and curve toward the pointer, hits over cover. The key section gives the doubled price without power.",
+     "supports": [
+      "cost_band",
+      "mobility/speed",
+      "mobility/speed_raw",
+      "armour",
+      "armament/0",
+      "crew",
+      "strengths"
+     ]
+    },
+    {
+     "url": "https://w3dhub.com/forum/documentation/game-guides/renegade/spoonys-strategy-guides-field-r104/",
+     "title": "Spoony's Strategy Guides: Field, W3D Hub",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "A community strategy guide for one map: a launcher on a hill catching the harvester and the artillery as they come out, and its need for medium tanks against a rush of light tanks.",
+     "supports": [
+      "countered_by",
+      "counters",
+      "combos"
+     ]
+    },
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest",
+     "title": "Command & Conquer: Renegade manual (scan hosted by the Command & Conquer Wiki), PDF pages 7 and 9",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "Page 7: vehicles are produced while the Weapons Factory stands. Page 9: the vehicle seats: driver, gunner and riders in that order, and the driver taking the weapon when no gunner is aboard. Also the armour bar on the screen. Read from a pdftotext dump; the copy-check cannot read PDFs, so paraphrases were compared by hand.",
+     "supports": [
+      "tier",
+      "crew",
+      "armament/0/seat",
+      "armour/models"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "armament/0/delivery",
+     "note": "Coded lock-on because the wiki describes a lock that most rockets follow. The guide only says they curve toward the pointer, and EA's code shows no hold-to-lock step or warning: a tracking rocket follows whatever unit, never a building, is under the sights as it leaves, and otherwise heads for the aimed point (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/weapons.cpp; https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp). Without a lock step this would be rockets with the homing trait."
+    },
+    {
+     "path": "armament/0/traits",
+     "note": "No splash: no page read says the rockets hurt an area, and the infobox's explosive label also sits on the tank guns. Magazine rests on the wiki blaming its lost duels on the reload and the guide's six rockets per reload."
+    },
+    {
+     "path": "armament/0/range",
+     "note": "No figure: the wiki's infobox calls the reach extreme and the official entry calls it a long-range attacker. Not off-screen: no source says it needs spotters or fires past the crew's view, and the guide's hits over cover are about line of sight."
+    },
+    {
+     "path": "armament/0/can_target",
+     "note": "No high air: the game's aircraft are helicopters. No naval: nothing that can be bought in the multiplayer mode researched is a boat."
+    },
+    {
+     "path": "weaknesses/2",
+     "note": "The official entry and the wiki call it weak up close; neither says it has a dead zone it cannot hit, so no minimum-range trait."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Anti-armour rests on the official entry saying it takes apart armoured units as well as others, and on the wiki praising it against vehicles; the official words name no single target."
+    },
+    {
+     "path": "armour/models",
+     "note": "The manual shows the armour bar but not how it works. That it takes a share of each hit until empty, and that a repair gun fills it after health, is in EA's code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp)."
+    },
+    {
+     "path": "mobility/base",
+     "note": "Tracks rest on the wiki's picture; no text read says tracked."
+    },
+    {
+     "path": "mobility/traits",
+     "note": "Running over enemies is a game-wide rule of EA's code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp); no page read says it of this launcher."
+    },
+    {
+     "path": "crew/model",
+     "note": "Seat counts clash: the wiki's Weapons factory page (https://cnc.fandom.com/wiki/Weapons_factory_(Renegade)) gives it four seats, while its own infobox, the Steam guide and CNCNZ (https://cncnz.com/games/renegade/gdi-vehicles/) give two places. Two is used.",
+     "sources_disagree": true
+    },
+    {
+     "path": "crew/notes",
+     "note": "The default that leaves the weapon with the driver is in EA's code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/gamedata.cpp; https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehicle.cpp), not in the manual."
+    },
+    {
+     "path": "on_death/outcomes",
+     "note": "Everyone leaving a destroyed vehicle unharmed comes from EA's code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehicle.cpp; https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp)."
+    },
+    {
+     "path": "countered_by/0",
+     "note": "The wiki gives Nod's artillery the one-on-one win; the Field guide has a well-placed launcher wrecking it first. They are read as two situations, head on and from cover."
+    },
+    {
+     "path": "combos/1",
+     "note": "The wiki asks for support vehicles as cover and the Field guide names medium tanks."
+    },
+    {
+     "path": "countered_by/4",
+     "note": "Vehicles also sit in counters: that entry is about trading fire at range, this one about tanks rushing in (the Field guide names light tanks)."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent r5",
+   "fit_notes": [
+    {
+     "path": "roles",
+     "used": "siege, anti-armour",
+     "wanted": "anti-air",
+     "note": "The sources praise its lock against helicopters, but the role needs a reach into high air, and this game has only low fliers."
+    },
+    {
+     "path": "armament/0/delivery",
+     "used": "lock-on",
+     "wanted": "a shot that by itself follows whatever unit was under the sights as it left, with no lock step",
+     "note": "With nobody under the sights the rockets bend to the aimed point instead. Lock-on asks for a held lock and a warning to the target, and guided asks the crew to keep steering; no source read shows a hold step, a warning or such steering here."
+    }
+   ]
+  },
+  {
+   "id": "renegade.gdi.armored-personnel-carrier",
+   "game": "renegade",
+   "faction": "gdi",
+   "name": "Armored Personnel Carrier",
+   "lineage": "armored-personnel-carrier",
+   "flavour_affinity": [],
+   "class": "vehicle",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "transport",
+    "secondary": [
+     "anti-infantry",
+     "assault"
+    ]
+   },
+   "tier": {
+    "band": null,
+    "basis": "Renegade has no tech tiers. GDI players buy it at a purchase terminal for as long as their Weapons Factory stands."
+   },
+   "cost_band": {
+    "band": "low",
+    "raw": 500,
+    "basis": "Its list price is below the average of the two main battle tanks, inside the low band. Losing the Power Plant doubles it."
+   },
+   "mobility": {
+    "base": "tracks",
+    "handling": "pivot",
+    "traits": [
+     "crush"
+    ],
+    "speed": "fast",
+    "speed_raw": 2.21,
+    "notes": "Tracked. About half again as fast as the Medium Tank, a little behind the Humvee and the Buggy, and marginally quicker than Nod's wheeled carrier. The hull turns to aim the gun. Driven fast enough into an enemy soldier, it runs them over."
+   },
+   "body": {
+    "plan": "box-carrier",
+    "size": "medium",
+    "notes": "A boxy tracked troop hull with a machine gun on the roof that does not turn (wiki text and picture)."
+   },
+   "armour": {
+    "class": "medium",
+    "models": [
+     "charge-shield"
+    ],
+    "notes": "Step 4 of the armour-class steps: a troop carrier, so medium. It has the same health and armour as Nod's carrier and three quarters of the Medium Tank's; the wiki says it survives several heavy hits, an Obelisk's among them. Beside health it has an armour bar that takes part of each hit until it is empty; a friendly repair gun refills it. The wiki adds that the cabin is sealed against Tiberium."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "The game has no fog of war: those aboard see what the camera shows."
+   },
+   "armament": [
+    {
+     "name": "M60 machine gun",
+     "slot": "primary",
+     "seat": "gunner",
+     "family": "machine-gun",
+     "damage": "kinetic",
+     "mount": "free-aim",
+     "delivery": "hitscan",
+     "range": "long",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "low-air",
+      "structure"
+     ],
+     "traits": [],
+     "summary": "A roof machine gun that hits the instant it fires, reaches far and pauses now and then to reload. It does not turn: the whole carrier swings to aim it, with only a little play, and it can fire on the move. It mows down soldiers, only wears at thin vehicles and is little use against tanks or buildings."
+    }
+   ],
+   "crew": {
+    "model": "driver-gunner",
+    "basis": "in-game",
+    "solo_fallback": "full-control",
+    "passengers": {
+     "seats": 2,
+     "kind": "passenger-cargo"
+    },
+    "notes": "Four places, filled in order: driver, gunner, then two riders. The gunner fires; with that seat empty the gun passes to the driver. In the released code a server option, on by default, leaves the gun with the driver until they let a second player have it (a key toggles this). Riders only ride: they fire nothing from inside and can step out when they like."
+   },
+   "abilities": [
+    {
+     "name": "Passenger seats",
+     "kind": "passive",
+     "summary": "Carries two riders besides the driver and gunner, sheltered but unable to shoot; they get out where they like and walk out of the wreck unhurt if it is destroyed. A crew of engineers can be driven straight up to a building, jump out, run in and set their charges.",
+     "patterns": [
+      "carry-passengers"
+     ],
+     "source": "innate"
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "pilot-eject",
+     "bail-out"
+    ],
+    "basis": "in-game",
+    "notes": "Driver, gunner and both riders all step out of the wreck unharmed, as the soldiers they had bought."
+   },
+   "strengths": [
+    {
+     "ref": "passengers:2",
+     "why": "With riders on top of its crew, a team of engineers can go straight into a base and level a building at once."
+    },
+    {
+     "ref": "armour-class:medium",
+     "why": "Far tougher than the light cars at a modest price; it survives several heavy hits."
+    },
+    {
+     "ref": "speed:fast",
+     "why": "Nearly as quick as the cars, so it reaches the enemy base early and can blockade Nod's Airstrip."
+    },
+    {
+     "ref": "weapon:machine-gun",
+     "why": "Its gun mows down soldiers caught in the open."
+    },
+    {
+     "ref": "mobility-trait:crush",
+     "why": "It flattens enemy soldiers it drives into."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "weapon:machine-gun",
+     "why": "The gun can do little to big tanks or buildings, so it cannot win a fight with them."
+    },
+    {
+     "ref": "handling:pivot",
+     "why": "The gun is fixed, so the whole carrier must turn to aim it, with only limited play."
+    },
+    {
+     "ref": "pattern:carry-passengers",
+     "why": "Riders add no firepower while they sit inside."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "armour-class:heavy",
+     "why": "Battle tanks waiting at home smash a carrier rush before it gets to a building."
+    },
+    {
+     "ref": "role:siege",
+     "why": "Nod's artillery, with teammates close by to repair it, is a poor match to take on alone, and it can win the Airstrip back (Volcano guide)."
+    },
+    {
+     "ref": "weapon:laser",
+     "why": "Laser chaingun troopers can push it back, forcing it behind cover to be repaired."
+    },
+    {
+     "ref": "damage:armour-piercing",
+     "why": "Anti-tank rockets wear it down; by the Nod carrier's page this armour lasts through only a few such hits."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:infantry",
+     "why": "It runs down and guns down stray soldiers."
+    },
+    {
+     "ref": "role:support",
+     "why": "It can kill the technicians repairing a Nod artillery so that tanks can finish the job."
+    },
+    {
+     "ref": "armour-class:light",
+     "why": "It mows down light vehicles such as the small cars, whose low health lets even its gun tell."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "role:support",
+     "why": "Engineers riding in it jump out at a building, run in and blow it up at once with their remote charges."
+    },
+    {
+     "ref": "unit:renegade.shared.engineer",
+     "why": "The free engineer is the usual cargo for that rush."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "It keeps Nod infantry busy or blocks the Airstrip while medium tanks roll in behind it."
+    }
+   ],
+   "memorable": "The battle taxi that drives a team of engineers straight through the enemy's front door.",
+   "as_player": "You drive a fast armoured box, ferry friends into the enemy base and run over whoever stands in the way. Alone you drive and fire, swinging the hull to aim; a second player takes the gun while you steer, and two more ride unarmed until you drop them.",
+   "sources": [
+    {
+     "url": "https://cnc.fandom.com/wiki/GDI_armored_personnel_carrier_(Renegade)",
+     "title": "GDI armored personnel carrier (Renegade), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Infobox and the background, overview and usage sections: tracked troop carrier, the hull turning to aim, running over soldiers and light vehicles, rushes into the base, toughness. Its usage text has the driver working the gun.",
+     "supports": [
+      "roles",
+      "cost_band",
+      "mobility/base",
+      "mobility/traits",
+      "body",
+      "armour",
+      "armament/0",
+      "strengths",
+      "weaknesses",
+      "counters",
+      "lineage"
+     ]
+    },
+    {
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495",
+     "title": "Vehicle Stats, Steam Community guide for Command & Conquer: Renegade",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "The land transport section, both carriers side by side: speed, health and armour, the machine gun, a driver plus three places, engineer rushes, little use against big tanks or buildings. The key section gives the doubled price without power.",
+     "supports": [
+      "roles",
+      "cost_band",
+      "mobility/speed",
+      "mobility/speed_raw",
+      "armour",
+      "armament/0",
+      "crew/passengers",
+      "abilities/0",
+      "strengths",
+      "weaknesses"
+     ]
+    },
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest",
+     "title": "Command & Conquer: Renegade manual (scan hosted by the Command & Conquer Wiki), PDF pages 7 and 9",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "Page 7: vehicles are produced while the Weapons Factory stands. Page 9: the vehicle seats: driver, gunner and riders in that order, the driver taking the weapon when no gunner is aboard, riders doing nothing but ride. Also the armour bar on the screen. Read from a pdftotext dump; the copy-check cannot read PDFs, so paraphrases were compared by hand.",
+     "supports": [
+      "tier",
+      "crew",
+      "armament/0/seat",
+      "armour/models",
+      "abilities/0"
+     ]
+    },
+    {
+     "url": "https://w3dhub.com/forum/documentation/game-guides/renegade/spoonys-strategy-guides-volcano-r105/",
+     "title": "Spoony's Strategy Guides: Volcano, W3D Hub",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "A community strategy guide for one map: an early carrier blocking the Airstrip, engineers rushing a building from it, medium tanks breaking a carrier rush, laser chaingunners pushing it back, killing repairers of an artillery.",
+     "supports": [
+      "strengths",
+      "countered_by",
+      "counters",
+      "combos",
+      "abilities/0"
+     ]
+    },
+    {
+     "url": "https://cncnz.com/games/renegade/gdi-vehicles/",
+     "title": "Renegade GDI vehicles, CNCNZ.com",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "The carrier's entry: its price, machine gun, toughness against an obelisk and use for engineer rushes. Its seat count differs from the other sources.",
+     "supports": [
+      "cost_band",
+      "armour",
+      "strengths",
+      "combos"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "crew/passengers/seats",
+     "note": "The wiki's infobox and the Steam guide give four places in all; CNCNZ gives six, and the wiki's Weapons factory page (https://cnc.fandom.com/wiki/Weapons_factory_(Renegade)) two. Four is used, so two riders.",
+     "sources_disagree": true
+    },
+    {
+     "path": "crew/notes",
+     "note": "The wiki page has the driver working the gun; the manual gives it to the gunner and to the driver only when no gunner is aboard. EA's code sides with both in turn: by default the driver keeps it until they let a second player take it (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/gamedata.cpp; https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehicle.cpp).",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0/range",
+     "note": "No figure: the wiki's infobox calls the reach long, and the gun is not in the wiki's weapon table."
+    },
+    {
+     "path": "armament/0/damage",
+     "note": "No source gives this mounted gun a damage category, so the machine-gun family's default is used."
+    },
+    {
+     "path": "armament/0/traits",
+     "note": "No magazine trait: the clip and reload appear only in stat listings, not as part of how the gun fights. The wiki's infoboxes give this carrier a shorter reload than Nod's (https://cnc.fandom.com/wiki/Nod_armored_personnel_carrier_(Renegade)); the guide gives both the same."
+    },
+    {
+     "path": "armour/class",
+     "note": "The wiki page on Nod's carrier (https://cnc.fandom.com/wiki/Nod_armored_personnel_carrier_(Renegade)) calls its armour heavy. Both carriers are coded medium, as troop carriers."
+    },
+    {
+     "path": "armour/models",
+     "note": "The manual shows the armour bar but not how it works. That it takes a share of each hit until empty, and that a repair gun fills it after health, is in EA's code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp)."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Assault rests on its armour and on a gun reaching as far as the tank guns by the infoboxes' words; the guide says it is brought for carrying more than for fighting."
+    },
+    {
+     "path": "mobility/traits",
+     "note": "The wiki says it squashes soldiers. That only enemies die, and only at speed, is EA's code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp)."
+    },
+    {
+     "path": "on_death/outcomes",
+     "note": "Everyone leaving a destroyed vehicle unharmed comes from EA's code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehicle.cpp; https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp)."
+    },
+    {
+     "path": "countered_by/0",
+     "note": "Reasoned: the Volcano guide says this of Nod's carriers running into GDI's medium tanks. It is carried over to this carrier, which has the same health and armour and meets Nod's battle tanks instead."
+    },
+    {
+     "path": "countered_by/3",
+     "note": "Reasoned from the Nod carrier's page (https://cnc.fandom.com/wiki/Nod_armored_personnel_carrier_(Renegade)), which credits its armour with getting through a few anti-tank hits; the two carriers have equal health and armour."
+    },
+    {
+     "path": "counters/2",
+     "note": "The wiki says it can mow down light vehicles; the guide says its gun only chips at the weaker ones."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent r5"
+  }
+ ]
+}

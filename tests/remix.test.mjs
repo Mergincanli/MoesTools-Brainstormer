@@ -99,7 +99,7 @@ describe('a remix', () => {
   it('a lock on a value of its own changes nothing else (T2)', () => {
     // a card of the first attempt: a lock can make an attempt pass that failed before it (G7)
     const remix = sources(KIROV, REAPER, 'pattern:raise-shield')
-    const first = seeds(20).filter(seed => ask(seed, remix).attempts === 1).slice(0, 10)
+    const first = seeds(30).filter(seed => ask(seed, remix).attempts === 1).slice(0, 10)
     assert.equal(first.length, 10)
     for (const seed of first) {
       const c = card(seed, remix)

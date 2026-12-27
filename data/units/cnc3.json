@@ -1,0 +1,3661 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "cnc3",
+  "units": [
+    {
+      "id": "cnc3.steel-talons.titan",
+      "game": "cnc3",
+      "introduced_in": "cnc3-kanes-wrath",
+      "faction": "steel-talons",
+      "name": "Titan",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-armour"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "War Factory",
+        "basis": "Built at the GDI war factory with no extra tech building (the Reclamator Hub can also build it later). The war factory is a t1 step in the tier map."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 1300,
+        "basis": "A little dearer than the GDI Predator tank, which anchors the cost bands; above the medium threshold and short of the high one."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["crush"],
+        "speed": "slow",
+        "speed_raw": 0.88,
+        "notes": "Somewhat slower than the Predator tank and a little slower than the rifle squad. Walks on two reverse-jointed legs and keeps the default walker handling, turning in place. It is a heavy crusher: it walks over soldiers, heavy infantry, GDI and Nod harvesters and most ordinary vehicles, though not over commandos or Scrin harvesters. It slows down while doing so, more so when it tramples several at once, and cannot flatten another Titan. The wiki says a badly damaged Titan limps and slows further."
+      },
+      "body": {
+        "plan": "chicken-walker",
+        "size": "large",
+        "notes": "A boxy turreted gun pod on two legs whose knees bend backward, with the long barrel slung at one side."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional"],
+        "notes": "Step 4 decides: it is the faction's battle walker, the counterpart of an assault mech, and the manual calls it tougher than the Predator. Hits to the sides take a little more and hits to the rear a bit more again. In the game data its plating takes slightly more than full damage from cannon shells, somewhat less from rockets and far less from grenades and gunfire. Adaptive Armor, an upgrade, is coded as an ability."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Clears the fog a little further than the rifle squad. A stealth scanner line in its game file is switched off."
+      },
+      "armament": [
+        {
+          "name": "Anti-tank cannon",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "One heavy shell at a time from a turret that turns all the way round, with a short pause between shots, fired on the move too. It reaches somewhat further than the rifle squad's rifles and the raised turret can fire over buildings. Soldiers shrug off most of each shell; it cannot reach aircraft."
+        },
+        {
+          "name": "Railgun",
+          "slot": "acquired",
+          "family": "railgun",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "condition": "After the Railguns upgrade is bought at the Tech Center; it reaches Titans already in the field.",
+          "patterns": ["upgrade-in-field"],
+          "summary": "Replaces the cannon with an instant slug that hits noticeably harder at about the same pace and reach and, unlike the shell, does not stray when aimed at soldiers. A side-wide support power, the Railgun Accelerator, speeds up its fire for a while but damages the walker meanwhile."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One gun on one turret, so one player. The wiki's background speaks of a crew compartment and a gunner."
+      },
+      "abilities": [
+        {
+          "name": "Adaptive Armor",
+          "kind": "active",
+          "cooldown": "short",
+          "summary": "Needs a Steel Talons Tech Center upgrade, which reaches fielded Titans. Press it and for a short while every hit does a bit under a third less and EMP cannot disable the walker, but the gun fires about a quarter slower and the legs move a bit slower. It can be pressed again as soon as it runs out, so it can be kept up almost without a break.",
+          "patterns": ["brace", "upgrade-in-field"],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "It simply blows up and leaves no husk, so nobody can recover it, unlike several other large walkers."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Takes more punishment than the Predator tank it stands in for."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "Stamps flat smaller vehicles and even heavy infantry just by walking over them."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Its anti-tank gun, and the railgun that can replace it, are built for fighting armour."
+        },
+        {
+          "ref": "pattern:brace",
+          "why": "With the upgrade it can harden for a short spell, and also ignore EMP, when the fight turns on it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:slow",
+          "why": "Slower than the tank it replaces, so it struggles to chase or to leave."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Its only gun cannot touch anything in the air."
+        },
+        {
+          "ref": "class:walker",
+          "why": "A commando can set charges on its legs and destroy it."
+        },
+        {
+          "ref": "cost:medium",
+          "why": "Costs more than the Predator tank that other GDI forces field."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Dedicated tank killers are the answer to an early Titan walking into a harvesting field."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Nothing it carries can shoot back at fliers."
+        },
+        {
+          "ref": "pattern:execute-target",
+          "why": "A charge planted on a leg finishes the walker whatever its health."
+        },
+        {
+          "ref": "unit:cnc3.nod.commando",
+          "why": "The enemy commando carries those charges."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Its anti-tank gun hurts armour and its feet flatten most lighter vehicles."
+        },
+        {
+          "ref": "role:logistics",
+          "why": "Marched into an enemy Tiberium field early, it tramples harvesters and starves their owner."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "It can walk over heavy infantry that ordinary vehicles cannot run down."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "A repair drone following behind keeps the walker in the fight much longer."
+        },
+        {
+          "ref": "unit:cnc3.steel-talons.mobile-repair-transport",
+          "why": "The transport brings that repair drone and can carry a squad to guard the Titan."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Missile troops riding alongside cover the sky the cannon cannot."
+        }
+      ],
+      "memorable": "A walking battle tank that steps on smaller vehicles and can clench into a harder shell at the price of pace and rate of fire.",
+      "as_player": "You drive a heavy two-legged walker whose turret gun aims freely: trade shells with tanks and stomp harvesters and soft targets. With the armour upgrade, harden just before you take fire, then drop it to chase. Keep friends near for the sky and for anyone creeping up with charges.",
+      "sources": [
+        {
+          "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/1/19/CC3KWpcMANfinal.pdf/revision/latest",
+          "title": "Command & Conquer 3: Kane's Wrath manual (PDF)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Steel Talons units, upgrades and abilities pages (printed pages 16 and 17, PDF page 10).",
+          "supports": ["tier", "roles", "armament/1/summary", "abilities/0", "strengths/0", "strengths/1", "weaknesses/0"]
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Titan_(Kane's_Wrath)",
+          "title": "Titan (Kane's Wrath), Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Page text and its pictures (walker shape and legs).",
+          "supports": [
+            "roles/secondary",
+            "tier",
+            "mobility/notes",
+            "armour",
+            "body",
+            "armament/0/name",
+            "armament/1",
+            "abilities/0",
+            "on_death/notes",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/SteelTalons/Units/SteelTalonsTitan.xml",
+          "title": "SteelTalonsTitan.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Cost, speed, sight, turret, crusher levels, upgrade hooks.",
+          "supports": ["cost_band", "mobility/speed", "mobility/traits", "sensors", "armament/0/mount"],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Weapon.xml",
+          "title": "Weapon.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "TitanCannon and TitanCannonRailgun.",
+          "supports": ["armament/0", "armament/1"],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/AttributeModifier.xml",
+          "title": "AttributeModifier.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "AttributeModifier_AdaptiveArmor.",
+          "supports": ["abilities/0"],
+          "version": "Kane's Wrath 1.02"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "body/plan",
+          "note": "Rests on the pictures on the Titan wiki page (the side view shows the knees set behind the hips). A humanoid mech is the other reading of a two-legged body with a gun at its side."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The wiki labels the gun anti-tank, which names vehicles only. Infantry and buildings are added from EA data: Weapon.xml fires with scatter against infantry and filters no target, and the infantry and structure sets in GlobalData/Armor.xml (EA XML) take part of cannon damage."
+        },
+        {
+          "path": "armament/1/summary",
+          "note": "The wiki says the railgun nearly doubles damage per shot; the 1.02 data gives a much smaller rise. The data is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/models",
+          "note": "Side and rear scalars come from the Titan armour set in GlobalData/Armor.xml (EA XML); the wiki infobox agrees."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "Reload from SpecialPowerTemplates.xml (EA XML, SteelTalonsAdaptiveArmor) and the wiki, read as counted from the press, so it matches how long the effect lasts. The Adaptive armour page of the wiki agrees on the effects."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned from the gun having no air targets; no page names aircraft as a Titan counter."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r2, agent k1",
+      "lineage": "titan",
+      "fit_notes": []
+    },
+    {
+      "id": "cnc3.scrin.mechapede",
+      "game": "cnc3",
+      "introduced_in": "cnc3-kanes-wrath",
+      "faction": "scrin",
+      "name": "Mechapede",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-armour", "anti-air"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Technology Assembler",
+        "basis": "Needs the Technology Assembler, the Scrin top tech building, and comes out of the Warp Sphere or the Warp Chasm. The manual, the wiki and the game data agree."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 1400,
+        "basis": "The price of the head, which is all that is bought at the factory; the data puts the same price on the unit as a whole. Segments are bought one at a time afterwards and are left out. The head costs about a quarter more than the GDI Predator tank; a full set of eight segments adds more than half as much again, so a finished one costs twice the Predator."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 1.75,
+        "notes": "A many-legged walker with its segments trailing the head. The speed of the unit as a whole in the game data is nearly twice that of the Rifleman squad and well above the Predator tank; the wiki says it outruns even the Seeker. It cannot walk backwards, so pulling out of a fight means turning the whole body round. Handling stays at the many-legs default: the sources show the missing reverse, not that it cannot turn where it stands."
+      },
+      "body": {
+        "plan": "spider-frame",
+        "size": "medium",
+        "notes": "As bought it is a lone head on legs, about two soldiers long and a little smaller than the Predator tank. Each bought segment is another legged section behind it with its own turret, up to eight, so a finished one is many times longer than a tank."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 5: the head has about the health of a Scorpion tank, somewhat less than a Predator's, and the head and segments take each kind of weapon as the main tanks do (full from cannon, less from rockets, a quarter from guns and grenades, next to nothing from snipers). Every segment has its own health, well under half the head's: shooting one off removes its weapon and every segment behind it while the head lives. Segments are bought parts, so the model tells of the bare head, which is one health pool. The data gives no extra damage from the side or rear. Commando charges do not destroy it outright, and only heavy crushers can run it over."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": ["detector"],
+        "basis": "in-game",
+        "notes": "Clears the fog as far as the Rifleman squad does. Spots stealthed enemies only very close by."
+      },
+      "armament": [
+        {
+          "name": "Head plasma cutter",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "hitscan",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "The bought head's own gun: short cutting flashes like a Disintegrator's, fired in cycles of three. It does a little less against infantry and buildings than against vehicles, cannot reach aircraft, and reaches little more than half as far as the Rifleman squad's rifles."
+        },
+        {
+          "name": "Shard segment",
+          "slot": "acquired",
+          "family": "autocannon",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "A turret that fires three Tiberium shards a salvo after a short wind-up. The shards do more than twice their normal damage to vehicles and a little less to buildings, and the wiki also rates the segment strong against infantry. It cannot fire at aircraft. It reaches about a quarter further than the Rifleman squad's rifles and more than twice as far as the head.",
+          "condition": "Bought on the Mechapede as a Shard segment; each one bought adds another such turret.",
+          "patterns": ["grow-segments"]
+        },
+        {
+          "name": "Toxin segment",
+          "slot": "acquired",
+          "family": "chemical",
+          "damage": "toxic",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "affects": "both",
+          "traits": ["splash"],
+          "summary": "A turret that sprays Tiberium in a steady stream like a Corrupter's. Enemies in a small area round the point hit are hurt, and friendly Scrin units a little further out are healed a little, the Mechapede's own head and segments included. In the data each pulse does more to vehicles than to infantry before armour is counted, though the wiki calls it deadly to infantry. It reaches as far as the head.",
+          "condition": "Bought on the Mechapede as a Toxin segment.",
+          "patterns": ["grow-segments", "repair-allies"]
+        },
+        {
+          "name": "Disintegrator segment",
+          "slot": "acquired",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "A turret with the head's cutting beam, reaching a little further than the head's own. Like it, it does somewhat less to infantry and buildings and cannot fire at aircraft. The wiki rates it as the segment to take against armour.",
+          "condition": "Bought on the Mechapede as a Disintegrator segment.",
+          "patterns": ["grow-segments"]
+        },
+        {
+          "name": "Disc segment",
+          "slot": "acquired",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["splash", "anti-air"],
+          "summary": "A turret that throws volleys of five plasma discs, each bursting over a small area. Against aircraft they do four times their damage, and no other segment has a way to shoot upward. It reaches about as far as the Shard segment. A guide reports a fault: with a shard or toxin segment first behind the head, the disc segments do not fire at aircraft; it names no trouble with a disintegrator one there.",
+          "condition": "Bought on the Mechapede as a Disc segment.",
+          "patterns": ["grow-segments"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "No source puts a crew in it. The head and segments are separate bodies in the data but move and take orders as one unit. It carries nobody."
+      },
+      "abilities": [
+        {
+          "name": "Spawn segment (Shard, Toxin, Disintegrator or Disc)",
+          "kind": "active",
+          "cooldown": "spam",
+          "source": "innate",
+          "patterns": ["grow-segments"],
+          "summary": "Four buttons, one for each kind, grow a new segment of that kind at the tail in a moment, for a small fraction of the head's price paid from the team's money, so it can grow in the middle of a fight. It holds up to eight, in any mix, each with its own health. When a segment is destroyed, every segment behind it is lost as well; the head lives on and new ones can be bought. When the head is destroyed, the whole Mechapede is gone."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "It leaves no husk to capture and the sources show no harmful blast. Losing the head takes every segment with it."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:grow-segments",
+          "why": "Grows up to eight extra turrets that the player picks to suit the fight, against ground troops, armour or aircraft."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Moves far faster than the main tank of GDI, and a little faster than that of Nod, which lets so long a unit reach a fight quickly."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Exposes stealthed enemies that come close."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "With Toxin segments it heals the Scrin units around what it sprays, itself included."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:grow-segments",
+          "why": "A segment shot off near the front costs every one behind it, and the head alone decides whether the whole unit survives."
+        },
+        {
+          "ref": "mobility:legs-multi",
+          "why": "Cannot walk backwards, so a hasty retreat is clumsy."
+        },
+        {
+          "ref": "range:short",
+          "why": "The head's own gun has to get close, and as bought it is the only weapon."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Tank cannon do full damage to head and segments and rockets most of theirs, while guns and grenades do little."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Only the Disc segment can fire upward, so without one aircraft attack it unanswered."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Shard and Toxin segments are rated strong against enemy foot soldiers."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Shard volleys hit vehicles far harder than normal, and the cutting beams are rated strong against armour."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Disc segments bring aircraft down with a large bonus."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "Several grown with Disc and Disintegrator segments can destroy a fully manned MARV."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:hover",
+          "why": "Scrin tanks near the spray of Toxin segments are slowly healed."
+        },
+        {
+          "ref": "class:walker",
+          "why": "Scrin walkers beside it are healed the same way, tripods included."
+        }
+      ],
+      "memorable": "A millipede war walker that grows new gun sections on demand and sheds everything behind the one that gets shot off.",
+      "as_player": "You start as a quick head with a short cutting beam. Spend money to grow sections that pick up your targets for you: shards for armour, spray to heal, discs for the sky. Keep the head out of trouble and the valuable sections near the front, and remember you cannot back up.",
+      "sources": [
+        {
+          "url": "https://cnc.fandom.com/wiki/Mechapede",
+          "title": "Mechapede, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Infobox, Background, Abilities, Game Unit and Changelog: prices, health, the four segments, the cap, what is lost with a segment or the head, no reverse, no husk.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility/notes",
+            "body",
+            "armour/notes",
+            "armament/1",
+            "armament/3",
+            "armament/4",
+            "abilities/0",
+            "weaknesses/0",
+            "weaknesses/1",
+            "counters",
+            "on_death/notes"
+          ],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/1/19/CC3KWpcMANfinal.pdf/revision/latest",
+          "title": "Command & Conquer 3: Kane's Wrath manual (PDF)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Scrin Vehicles entry (PDF page 14) and the upgrade list (page 15): segments with their own weapons, up to eight, the Technology Assembler.",
+          "supports": ["name", "tier", "abilities/0", "roles/primary"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/Alien/Units/AlienCustomizableVehicle.xml",
+          "title": "AlienCustomizableVehicle.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "The unit as a whole: price, speed, sight, stealth detection, eight slots, head and segment members, the four segment powers.",
+          "supports": [
+            "cost_band",
+            "mobility/speed",
+            "mobility/speed_raw",
+            "sensors",
+            "crew/notes",
+            "abilities/0",
+            "availability"
+          ],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Weapon.xml",
+          "title": "Weapon.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "The AlienMechapede head and segment weapons and warheads: reach, damage kinds and bonuses, what they can aim at, healing list.",
+          "supports": ["armament/0", "armament/1", "armament/2", "armament/3", "armament/4", "countered_by/1"],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://cncnz.com/games/kanes-wrath/scrin-units/",
+          "title": "Kane's Wrath Scrin units, CNCNZ",
+          "kind": "guide",
+          "accessed": "2026-12-27",
+          "note": "Mechapede entry: price, cap, detection, the segment buttons, and the reported fault of the Disc segments.",
+          "supports": ["armament/4/summary", "sensors/traits"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed_raw",
+          "note": "The unit object in the data moves a little slower than the wiki infobox figure, which matches the head and segment members' own setting. The unit object is used, as the registry note does for squads; both land in the same band.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/handling",
+          "note": "Pivot is the many-legs default. The unit's locomotor forbids moving backwards (GlobalData/Locomotor.xml, MillipedeLocomotor, EA XML); steer would fit if the trailing body counts as unable to turn on the spot."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "No crush trait: the data gives the head and segments a crusher level but the unit object none, and the batch note says to leave it off."
+        },
+        {
+          "path": "body/size",
+          "note": "Measured on the bare head as bought: its shape in the data is just over two soldiers long and nearly one and a half wide (Alien/Units/AlienMillipedeHead.xml against GDI/Units/GDIRifleSoldier.xml, EA XML), which is medium by the size rule even though the Predator is not much bigger. With all eight segments it would be huge."
+        },
+        {
+          "path": "armour/class",
+          "note": "No step before 5 names it: it is neither a light walker nor called an assault mech. Health from the head and body files (Alien/Units/AlienMillipedeHead.xml and AlienMillipedeBody.xml, EA XML) and the armour set AlienMillipedeBodyArmor (GlobalData/Armor.xml)."
+        },
+        {
+          "path": "armour/models",
+          "note": "A single health bar is right for the bare head as bought. The segments, with health of their own, are bought parts and stay in the notes. No directional model: the data's armour set has no side or rear lines, while the wiki infobox gives both (GlobalData/Armor.xml, EA XML, decides).",
+          "sources_disagree": true
+        },
+        {
+          "path": "nature",
+          "note": "The wiki quotes an in-world line calling it a biological tank and also calls it mechanised; no source speaks of a crew or a robot, so the default for a walker applies."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The manual names no role and no weapon has a bonus on the bare head, so step 5 gives assault. The wiki's infobox calls it a support walker, which is not official text."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour rests on the Shard bonus against vehicles and anti-air on the Disc bonus against aircraft. Support (Toxin healing) is a third candidate and is dropped by the limit of two. Anti-infantry is none: the Toxin splash takes the grenade category, which most soldiers resist a little."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The head file gives a fixed weapon slot with the turret settings commented out (AlienMillipedeHead.xml); the wiki says the unit can fire in any direction, which the turreted segments explain.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/family",
+          "note": "Shards are not shells; autocannon is the closest family for a rapid salvo of heavy solid rounds that the game counts as gun damage."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "The wiki infobox gives the shards a radius; the warhead in the data has none, so no splash is coded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/2",
+          "note": "The CNCNZ entry says the Toxin segment lacks the Corrupter's healing; the wiki and the weapon data (AlienMechapedeTioxinBlastCannon) both have it heal Scrin units. The data is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/4/can_target",
+          "note": "The fault with shard or toxin in front rests on the CNCNZ entry alone."
+        },
+        {
+          "path": "abilities/0",
+          "note": "That the segments behind a destroyed one are lost rests on the wiki; the unit files show only that the whole thing dies with the head."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned: from the armour table and from the head and three segment kinds having no anti-air weapon."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned from the list of Scrin units the spray heals."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "Hitscan: GlobalData/Weapon.xml (EA XML) gives the shot a speed that lands it at once and one lump of harm per shot; the drawn beam does no more. The Disintegrator segment works the same way."
+        }
+      ],
+      "review": {
+        "status": "checked",
+        "checked_by": "batch r2 checker",
+        "checked_on": "2026-12-27",
+        "checked_paths": [
+          "introduced_in",
+          "tier/band",
+          "tier/gate",
+          "cost_band/band",
+          "cost_band/raw",
+          "class",
+          "nature",
+          "availability",
+          "roles/primary",
+          "roles/secondary",
+          "mobility/base",
+          "mobility/traits",
+          "mobility/speed",
+          "mobility/speed_raw",
+          "mobility/handling",
+          "body/plan",
+          "body/size",
+          "armour/class",
+          "armour/models",
+          "sensors/sight",
+          "sensors/traits",
+          "armament/0/family",
+          "armament/0/damage",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/0/delivery",
+          "armament/0/mount",
+          "armament/1/family",
+          "armament/1/damage",
+          "armament/1/range",
+          "armament/1/can_target",
+          "armament/1/delivery",
+          "armament/1/slot",
+          "armament/2/family",
+          "armament/2/damage",
+          "armament/2/range",
+          "armament/2/can_target",
+          "armament/2/affects",
+          "armament/2/traits",
+          "armament/2/patterns",
+          "armament/3/family",
+          "armament/3/damage",
+          "armament/3/range",
+          "armament/3/can_target",
+          "armament/3/delivery",
+          "armament/4/family",
+          "armament/4/damage",
+          "armament/4/range",
+          "armament/4/can_target",
+          "armament/4/traits",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/cooldown",
+          "abilities/0/patterns",
+          "crew/model",
+          "on_death/outcomes",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "confidence"
+        ],
+        "wrong_paths": [],
+        "notes": "Sampled by the batch r2 checker (seed r2-2026-12-27) and re-checked field by field against its sources; research/r2/checker/checks.json lists every field and verdict. Reworded after the check, on the checker's own advice or by the final review, and so left out of checked_paths: armament/4/summary, strengths."
+      },
+      "researched_by": "batch r2, agent k2",
+      "fit_notes": [
+        {
+          "path": "mobility/handling",
+          "used": "pivot",
+          "wanted": "walks forward and turns freely but has no reverse",
+          "note": "No handling term covers a follow-the-leader body that cannot back up."
+        }
+      ]
+    },
+    {
+      "id": "cnc3.nod.beam-cannon",
+      "game": "cnc3",
+      "faction": "nod",
+      "name": "Beam Cannon",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["buffer"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Operations Center",
+        "basis": "Kane's Wrath 1.02 data asks for the faction's Operations Center before the War Factory can build it: one tech step."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 1000,
+        "basis": "A little under the price of a Predator tank; it sits exactly on the lowest price of the medium band, so it takes that band."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "speed": "medium",
+        "speed_raw": 1.32,
+        "notes": "A six-wheeled vehicle. It is about a quarter faster than the Predator tank and about a third faster than the rifle squad. The sources praise its mobility for an artillery piece."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "An enclosed wheeled hull with one swivelling beam emitter on top. Coded large as a self-propelled gun, although its collision box in the data is smaller than a Predator's."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional"],
+        "notes": "Step 5 of the armour-class order decided, as no class description names a wheeled artillery piece. Its health is a little under a Predator's, and rockets and cannon shells do it the same share as they do that tank. Bullets and grenades do twice the tank's share, but still only half their full damage. So it stands just below a battle tank, far above any soldier and level with the GDI APC: medium. Hits from the side do a tenth more and hits from behind half as much again. Sniper fire barely marks it."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "It clears the fog three quarters as far as the rifle squad, and its beam reaches twice as far as that. It detects no hidden units."
+      },
+      "armament": [
+        {
+          "name": "Particle beam cannon",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "slow-turret",
+          "delivery": "beam",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "After a short warm-up it holds a beam on one ground target and does damage for as long as it stays there; moving on to a new target costs a moment too. Beam Cannons that stand close together and fire on the same target merge their beams into one. The merged beam grows roughly with the square of the number in it, so each extra cannon adds more than the one before. It reaches well over twice as far as the rifle squad's rifles. On its own it cannot touch aircraft.",
+          "patterns": ["band-together"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The sources imply a crew inside: stripping the gun for an Avatar costs those aboard their lives."
+      },
+      "abilities": [
+        {
+          "name": "Reflector Beam",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "The button belongs to Nod and its Marked subfaction; Black Hand's copy lacks it. The cannon sends its beam to the mirrors under a Venom that is holding still within the cannon's own reach, and the beam carries on from there to a target farther off. Each mirror adds a little less than the cannon's own reach, and a line of parked Venoms can pass the beam on a very long way. Relayed this way it can also burn aircraft, and cannons on one target still merge. The Venom has to stay put and alive for the relay to hold.",
+          "patterns": ["relay-off-ally"]
+        },
+        {
+          "name": "Charge Defenses",
+          "kind": "channel",
+          "cooldown": "medium",
+          "source": "innate",
+          "summary": "Instead of firing, the cannon moves fairly close to one of its owner's Obelisks of Light and feeds its beam into it. While the feed lasts, the Obelisk fires faster, reaches farther and sees farther, about a tenth of each for every cannon, up to four cannons. After the cannon stops it has to wait before it can charge again.",
+          "patterns": ["rally-allies"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "The game shows it simply blowing apart; it leaves no husk to take back."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "It burns ground targets from farther than it can clear the fog, as long as a teammate shows them."
+        },
+        {
+          "ref": "pattern:band-together",
+          "why": "Several beams on one target hit far harder than the same cannons firing apart, enough to wear down buildings and the heaviest tanks."
+        },
+        {
+          "ref": "pattern:relay-off-ally",
+          "why": "With a still Venom as a mirror, Nod's and the Marked of Kane's beam reaches much farther and can strike aircraft."
+        },
+        {
+          "ref": "delivery:beam",
+          "why": "It lands on a moving target at once, while an artillery shell needs time to arrive."
+        },
+        {
+          "ref": "pattern:rally-allies",
+          "why": "It can stop shooting to make its owner's Obelisks of Light quicker and longer in reach."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Less armour than a battle tank: bullets and grenades bite twice as deep, and the sides and rear are softer still."
+        },
+        {
+          "ref": "pattern:band-together",
+          "why": "A lone cannon does modest damage and is poor in a straight fight with armour; the merged beam shrinks as its partners are killed or drawn away."
+        },
+        {
+          "ref": "pattern:relay-off-ally",
+          "why": "The extra reach and the shots at aircraft hang on a fragile Venom that must hold still, and Black Hand has neither."
+        },
+        {
+          "ref": "sight:medium",
+          "why": "It cannot clear the fog as far as it shoots, so someone else has to do the looking."
+        },
+        {
+          "ref": "delivery:beam",
+          "why": "The beam needs a clear line to its target, so a base on high ground or a building in between stops it unless a Venom lends a mirror."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Without a mirror the beam cannot reach fliers, so they can attack it freely."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "A battle tank that closes on a lone cannon should win, since the cannon is not meant to duel armour head on."
+        },
+        {
+          "ref": "role:raider",
+          "why": "Quick flankers can slip past the front line and catch a gun with less armour than a tank that works from behind it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "A group focused on one building brings it down given time, from farther off than an Obelisk of Light can answer."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Many beams joined on one heavy tank cut through it, unlike a single one."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "The beam does fair damage to soldiers as well."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:relay-off-ally",
+          "why": "A still Venom between cannon and target lends reach and lets the beam hit aircraft."
+        },
+        {
+          "ref": "unit:cnc3.nod.venom",
+          "why": "The Venom is the mirror the beam bounces from."
+        },
+        {
+          "ref": "pattern:band-together",
+          "why": "More cannons on the same target make one beam that is far stronger than their sum."
+        },
+        {
+          "ref": "unit:cnc3.nod.beam-cannon",
+          "why": "It works best in numbers, all on one target."
+        },
+        {
+          "ref": "role:scout",
+          "why": "A spotter out ahead shows targets that lie past the cannon's own view."
+        }
+      ],
+      "memorable": "A wheeled beam gun whose beam grows out of all proportion when friends add theirs, and can be bounced across the map off hovering mirrors.",
+      "as_player": "You drive a mid-priced beam truck, less armoured than a tank, and hold your aim on one target from far back. Stack your beam with other Beam Cannons, ask a Venom pilot to hover still as your mirror, or park by your own Obelisk and feed it.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODBeamCannon.xml",
+          "title": "NODBeamCannon.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Price, gate, speed, sight, health, turret, the three beam modules and the mirror's extra reach. Both subfactions' files inherit this object.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities",
+            "on_death",
+            "weaknesses"
+          ],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Beam_cannon_(Tiberium_Wars)",
+          "title": "Beam cannon (Tiberium Wars), Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Infobox, Background and Abilities sections.",
+          "supports": [
+            "roles",
+            "mobility",
+            "body",
+            "armour",
+            "armament/0",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "combos",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/8/8b/CCUC-CNC3-pcMANOLeUS.pdf/revision/latest",
+          "title": "Command & Conquer: The Ultimate Collection, Tiberium Wars manual (PDF), EA",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Nod vehicle entry on PDF page 14 and the Reflector Attack entry on page 17.",
+          "supports": ["roles", "abilities", "strengths", "weaknesses", "countered_by", "counters"]
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Intelligence_Database",
+          "title": "Intelligence Database, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Copies the in-game database: the Beam Cannon, Obelisk of Light and Avatar entries. The first calls the unit artillery.",
+          "supports": ["roles", "nature", "abilities", "strengths", "combos"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Weapon.xml",
+          "title": "Weapon.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Entries NODBeamCannonLaser (the beam's attack range) and NODObeliskLaser (the Obelisk's shorter one).",
+          "supports": ["armament/0/range", "counters"],
+          "version": "Kane's Wrath 1.02"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "tier",
+          "note": "The reprinted manual names the Tech Lab as the requirement. The 1.02 data and the wiki infobox give the Operations Center, which this entry follows.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer rests on Charge Defenses, which strengthens its owner's own base defence, not a teammate's unit."
+        },
+        {
+          "path": "body/plan",
+          "note": "Coded from the turret module in the unit data and the picture on the wiki page, which shows an emitter on a swivel above a closed hull. An exposed emitter could also be read as a launcher rack."
+        },
+        {
+          "path": "armour/class",
+          "note": "Judged by comparison. The damage shares are in the wiki infobox and in GlobalData/Armor.xml; the health of the Predator and the APC is in GDI/Units/GDIPredator.xml and GDIAPC.xml, all EA's Kane's Wrath XML. Light is the other reading, since guns hurt it more than they hurt a tank and the wiki says it traded heavy armour for mobility."
+        },
+        {
+          "path": "armour/models",
+          "note": "The side and rear figures are the NODBeamCannonArmor entry of GlobalData/Armor.xml in EA's Kane's Wrath XML."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off-screen because the reach passes the fog-clearing figure. The data also gives a separate vision figure as large as the reach, so whether a spotter is needed in play is not certain."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "The square growth of merged beams, and that the cannons must be close together, come from the wiki page alone; the unit data only flags that the beams may join."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The sources say the Venom must be stationary; that the relay breaks when it moves or dies is read from that. The reach each mirror adds is read from the unit data's extend distance. SpecialPowerTemplates.xml accepts any allied Venom, so a teammate's should serve. LogicCommandSet.xml has the button commented out for Black Hand. All these files are EA's Kane's Wrath XML."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The wiki's Obelisk of Light page says charging raises damage and fire rate. The Beam Cannon page and GlobalData/AttributeModifier.xml give fire rate, reach and sight instead, which this entry follows. The wait is also in GlobalData/SpecialPowerTemplates.xml. SpecialPowerTemplates.xml lets the power pick allied Obelisks, but the unit's own file (NOD/Units/NODBeamCannon.xml, TargetSamePlayerOnly) limits it to the player's own, so a teammate's does not serve.",
+          "sources_disagree": true
+        },
+        {
+          "path": "counters",
+          "note": "The manual says the cannon is not meant for attacking armour directly, while the wiki says it does very well against vehicles, above all in groups. The entry reads the first as the lone cannon and the second as the group.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by",
+          "note": "The raider entry is reasoned from its armour, weaker than a tank's, and the wiki's advice to keep it behind the lines. The battle tank entry is reasoned from the manual's remark on armour."
+        },
+        {
+          "path": "combos",
+          "note": "The scout entry is reasoned: the beam reaches farther than the cannon clears the fog."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "siege, buffer",
+          "wanted": "anti-air",
+          "note": "Nod and Marked of Kane cannons burn aircraft through a Venom mirror, but the gun alone cannot and Black Hand lacks the button, so the anti-air requirement fails."
+        },
+        {
+          "path": "abilities",
+          "used": "(none)",
+          "wanted": "a pattern for calling an airlift for yourself",
+          "note": "For a fee the unit can call a transport aircraft that carries it elsewhere (Call for Transport). No pattern says this, so the button is left off for every unit that has it."
+        }
+      ],
+      "review": {
+        "status": "checked",
+        "checked_by": "batch r2 checker",
+        "checked_on": "2026-12-27",
+        "checked_paths": [
+          "tier/band",
+          "tier/gate",
+          "cost_band/band",
+          "cost_band/raw",
+          "class",
+          "nature",
+          "availability",
+          "roles/primary",
+          "roles/secondary",
+          "mobility/base",
+          "mobility/speed",
+          "mobility/speed_raw",
+          "body/plan",
+          "body/size",
+          "armour/class",
+          "armour/models",
+          "sensors/sight",
+          "sensors/traits",
+          "armament/0/family",
+          "armament/0/damage",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/0/delivery",
+          "armament/0/mount",
+          "armament/0/patterns",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/patterns",
+          "abilities/1/kind",
+          "abilities/1/source",
+          "abilities/1/cooldown",
+          "abilities/1/patterns",
+          "abilities/1/summary",
+          "uncertain/7/note",
+          "crew/model",
+          "on_death/outcomes",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "confidence"
+        ],
+        "wrong_paths": ["uncertain/8/note"],
+        "notes": "Sampled by the batch r2 checker (seed r2-2026-12-27) and re-checked field by field against its sources; research/r2/checker/checks.json lists every field and verdict. Reworded after the check, on the checker's own advice or by the final review, and so left out of checked_paths: strengths."
+      },
+      "researched_by": "batch r2, agent k3"
+    },
+    {
+      "id": "cnc3.gdi.marv",
+      "game": "cnc3",
+      "introduced_in": "cnc3-kanes-wrath",
+      "faction": "gdi",
+      "name": "MARV",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "logistics",
+        "secondary": ["assault", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Reclamator Hub",
+        "basis": "Only the Reclamator Hub builds it, a t3 epic-unit building in the tier map (the hub itself needs the Tech Center)."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 5000,
+        "basis": "Several times the price of the GDI Predator tank, far above the very-high threshold."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["crush"],
+        "speed": "very-slow",
+        "speed_raw": 0.56,
+        "notes": "A crawl: a little over half the Predator tank's pace and the rifle squad's. It can drive in reverse, a basic order in this game. It runs over everything except other epic units."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "huge",
+        "notes": "A giant hull on four track units with one big rear turret carrying the three barrels. Each of the four corners gets a small turret or module only when a squad boards."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["directional"],
+        "notes": "Step 4 and check A: a super-heavy epic tank, huge and t3. The rear takes noticeably more than the front; the sides do not. As bought it does not mend itself. An Engineer or Combat Engineer aboard becomes a repair module; each one adds another steady trickle of healing, combat or not. Heroic veterancy adds its own slow healing out of combat."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Clears the fog as far as the rifle squad does."
+      },
+      "armament": [
+        {
+          "name": "Tri-barrelled sonic cannon",
+          "slot": "primary",
+          "family": "sonic",
+          "damage": "sonic",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "friendly-fire"],
+          "summary": "Heavy sonic shells one after another at an even, slow beat, with a somewhat longer wait after every third. Each bursts over a small area that also hurts friends; soldiers take much less from it than vehicles do. The big turret swings about four times slower than a Predator's, the gun fires on the move, and it cannot reach aircraft."
+        },
+        {
+          "slot": "passenger",
+          "seat": "passenger-module",
+          "mount": "free-aim",
+          "patterns": ["passenger-sets-weapon"],
+          "name": "Machine gun turret",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "when": "unit:cnc3.gdi.rifleman",
+          "condition": "A Rifleman Squad aboard (GDI; the Steel Talons and ZOCOM copies count the same).",
+          "summary": "A corner turret that sprays soldiers with steady gunfire; vehicles barely notice it."
+        },
+        {
+          "slot": "passenger",
+          "seat": "passenger-module",
+          "mount": "free-aim",
+          "patterns": ["passenger-sets-weapon"],
+          "name": "Missile launcher turret",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["splash", "friendly-fire"],
+          "when": "unit:cnc3.gdi.missile",
+          "condition": "A Missile Squad aboard (GDI; the Steel Talons and ZOCOM copies count the same).",
+          "summary": "A corner turret firing missiles in pairs with a pause between pairs, against ground and air alike. Each bursts over a small area. No other rider's turret reaches aircraft."
+        },
+        {
+          "slot": "passenger",
+          "seat": "passenger-module",
+          "mount": "free-aim",
+          "patterns": ["passenger-sets-weapon"],
+          "name": "Grenade launcher turret",
+          "family": "explosives",
+          "damage": "explosive",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "friendly-fire"],
+          "when": "unit:cnc3.gdi.grenadier",
+          "condition": "A Grenadier Squad aboard (GDI; the Steel Talons and ZOCOM copies count the same).",
+          "summary": "A corner turret firing short bursts of grenades that hurt an area and clear soldiers out of garrisoned buildings."
+        },
+        {
+          "slot": "passenger",
+          "seat": "passenger-module",
+          "mount": "free-aim",
+          "patterns": ["passenger-sets-weapon"],
+          "name": "Sniper rifle nest",
+          "family": "sniper",
+          "damage": "kinetic",
+          "delivery": "hitscan",
+          "range": "off-screen",
+          "can_target": ["infantry"],
+          "when": "unit:cnc3.gdi.sniper",
+          "condition": "A Sniper Team aboard (GDI and ZOCOM).",
+          "summary": "A corner nest that picks off soldiers, two shots at a time, from further than the MARV itself can see. It cannot damage vehicles or buildings, and its fire pins soldiers hard. While the MARV stands still, the snipers aboard also let a Juggernaut bombard what they see."
+        },
+        {
+          "slot": "passenger",
+          "seat": "passenger-module",
+          "mount": "free-aim",
+          "patterns": ["passenger-sets-weapon"],
+          "name": "Railgun turret",
+          "family": "railgun",
+          "damage": "armour-piercing",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "when": "unit:cnc3.gdi.zone-trooper",
+          "condition": "A Zone Trooper squad aboard (GDI; the Steel Talons copy counts the same).",
+          "summary": "A corner turret firing a heavy instant slug at one target, with a pause between shots."
+        },
+        {
+          "slot": "passenger",
+          "seat": "passenger-module",
+          "mount": "free-aim",
+          "patterns": ["passenger-sets-weapon"],
+          "name": "Sonic grenade launcher turret",
+          "family": "sonic",
+          "damage": "sonic",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "when": "unit:cnc3.zocom.zone-raider",
+          "condition": "A Zone Raider squad aboard (ZOCOM, Kane's Wrath).",
+          "summary": "A corner turret firing quick bursts of sonic grenades whose blast covers a wide patch without hurting friends."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 4,
+          "kind": "passenger-module"
+        },
+        "notes": "Stock it fires one gun, so one player; turrets added by riders do not make a second operating seat. Only GDI, Steel Talons and ZOCOM infantry of the same player can board. They never come out again and die with the vehicle. Steel Talons and ZOCOM build the same vehicle, a copy that inherits everything from the GDI one."
+      },
+      "abilities": [
+        {
+          "name": "Garrison Infantry",
+          "kind": "passive",
+          "summary": "Up to four infantry squads board for good and fill the corners in the order front left, front right, rear left, rear right. The kind of squad sets what the corner becomes: a machine gun, missile, grenade, railgun or sonic grenade turret, a sniper nest, or, for engineers, a repair module that heals the vehicle. Several squads of one kind stack.",
+          "patterns": ["passenger-sets-weapon"],
+          "source": "innate"
+        },
+        {
+          "name": "Harvests Tiberium",
+          "kind": "passive",
+          "summary": "Any Tiberium it drives over is taken up by a collector at the front and turned into money at once, with no trip to a refinery, but the team gets only about a third of what a harvester would bring from the same crystal. The field is stripped even when storage is full and the money is lost.",
+          "patterns": ["gather-resources"],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "No husk is left. Every squad aboard is killed with it in the source."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "The toughest thing GDI builds, hard to wear down from the front."
+        },
+        {
+          "ref": "passengers:4",
+          "why": "Four corner slots let the team tailor it with turrets or repair modules."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Each sonic volley catches bunched enemies together."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "Rolls over anything that is not another epic unit."
+        },
+        {
+          "ref": "pattern:gather-resources",
+          "why": "Earns money while it travels and fights, and empties fields the enemy wanted."
+        },
+        {
+          "ref": "immune:mind-control",
+          "why": "Since patch 1.02 enemy mind control cannot take it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "So slow that retreating or reaching a distant fight takes a long time."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "Its rear is the soft side, and the big turret is slow to swing round on a flanker."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "A huge price for one vehicle, and only one may be fielded at a time, so losing it hurts."
+        },
+        {
+          "ref": "weapon:sonic",
+          "why": "The main gun cannot reach aircraft, so without missile riders it has no answer to them."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "An empty MARV cannot shoot upward at all."
+        },
+        {
+          "ref": "speed:>=medium",
+          "why": "Faster attackers can get around behind it and hit where its plating is thinnest."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "With nobody aboard it loses a straight duel with the other factions' epic units."
+        },
+        {
+          "ref": "unit:cnc3.nod.redeemer",
+          "why": "Nod's answering epic unit wins that duel while the MARV is empty."
+        },
+        {
+          "ref": "role:siege",
+          "why": "A giant that barely moves is an easy mark for artillery."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Its huge shells and tracks wreck ordinary vehicles that stay in front of it."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "It drives through them, and its bursting shells reach whole groups."
+        },
+        {
+          "ref": "role:logistics",
+          "why": "Driving through the fields near an enemy base takes the crystals its harvesters live on."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:cnc3.gdi.zone-trooper",
+          "why": "Zone Troopers aboard turn it into the strongest thing on the ground."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Those railgun turrets add heavy single-target punch against armour."
+        },
+        {
+          "ref": "unit:cnc3.gdi.missile",
+          "why": "One missile squad in a corner covers the sky."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Air cover from a squad in a corner or alongside shields it from the fliers it cannot touch."
+        },
+        {
+          "ref": "role:siege",
+          "why": "With a Sniper Team aboard and the MARV parked, a Juggernaut can shell ground it could never see for itself."
+        }
+      ],
+      "memorable": "A crawling fortress that vacuums up Tiberium as it goes and grows a new turret for every squad that climbs in for good.",
+      "as_player": "You drive the slow giant and fire its three-barrelled sonic gun, raking groups and grinding over anything in the way while the crystals you cross pay the team. Each teammate squad that climbs aboard gives up its own body to add a corner turret or a repair module; plan which four you want and keep your back covered.",
+      "sources": [
+        {
+          "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/1/19/CC3KWpcMANfinal.pdf/revision/latest",
+          "title": "Command & Conquer 3: Kane's Wrath manual (PDF)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "M.A.R.V. entry and Reclamator Hub (printed pages 12 to 15, PDF pages 8 and 9). The long name, Mammoth Armored Reclamation Vehicle, is the one the Intelligence Database gives.",
+          "supports": ["name", "roles", "tier", "abilities", "armament/0"]
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Mammoth_Armored_Reclamation_Vehicle",
+          "title": "Mammoth Armored Reclamation Vehicle, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Infobox, game unit section and pictures.",
+          "supports": [
+            "armament",
+            "body",
+            "armour",
+            "abilities",
+            "availability",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GDI/Units/GDIMARV.xml",
+          "title": "GDIMARV.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Cost, speed, sight, unit cap, garrison rules, turrets, repair modules.",
+          "supports": ["cost_band", "mobility", "sensors", "crew", "armour/notes", "availability", "on_death/notes"],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Weapon.xml",
+          "title": "Weapon.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "MARV weapons and the Tiberium collector.",
+          "supports": ["armament", "abilities/1"],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Intelligence_Database",
+          "title": "Intelligence Database, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Copies the in-game database; entry on the GDI MARV.",
+          "supports": ["name", "roles", "strengths/0", "body"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "countered_by/1",
+          "note": "The wiki says a clever opponent can exploit the weak rear; that speed is what gets an attacker there is reasoned from the slow hull and turret."
+        },
+        {
+          "path": "name",
+          "note": "EA did not release the string file. The manual heads the entry M.A.R.V. and the voice lines say MARV; the Intelligence Database and the wiki title give the long form, Mammoth Armored Reclamation Vehicle."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The manual paragraph, the only official one-line text, says the vehicle can harvest Tiberium, which names logistics. Read as a side ability, the unit would be assault."
+        },
+        {
+          "path": "armour/models",
+          "note": "The rear scalar, with no side scalar, is in the GDIMARVArmor set of GlobalData/Armor.xml (EA XML); the wiki page agrees."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Friendly fire rests on the warhead in Weapon.xml hitting allies; no page says it in words."
+        },
+        {
+          "path": "armament/2/family",
+          "note": "No page read says these missiles steer, so they are rockets although they hit aircraft. Their projectile file (GDI/Props/GDIMammothRocketPodMissileProjectile.xml, EA XML) lets the flight path shift a little towards the target, but the file of the plain tank shell has the same setting, so it is no sign of homing."
+        },
+        {
+          "path": "armament/4",
+          "note": "The spotting rests on GDIMARV.xml, which gives a GDI Sniper Team aboard the status a Juggernaut bombardment needs, and on the wiki page Sniper team (Tiberium Wars), which says it works from any vehicle its side can garrison, if that vehicle stands still. No MARV page mentions it. The files of the other infantry carriers read give the same status, so it is told here and links no pattern."
+        },
+        {
+          "path": "strengths/5",
+          "note": "From the wiki page Kane's Wrath patch 1.02: mind control no longer takes epic units."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "The wiki page Epic unit names air units among the few things that can take on an epic unit alone, because it cannot attack them; the MARV page only suggests a missile squad for air defence."
+        },
+        {
+          "path": "countered_by/4",
+          "note": "From the drawbacks listed on the wiki page Epic unit, which names artillery for all three epic units."
+        },
+        {
+          "path": "combos/1",
+          "note": "The wiki names Zone Troopers or Raiders as the strongest load; that they add anti-armour punch is reasoned from the railgun turret."
+        },
+        {
+          "path": "combos/4",
+          "note": "From the wiki page Sniper team (Tiberium Wars) and the garrison block of GDIMARV.xml (see armament/4)."
+        },
+        {
+          "path": "armament/3/delivery",
+          "note": "Projectile: no page says that the grenades clear cover, and the vehicle needs a line of sight to attack. The wiki page of the Grenadier squad and the grenade file in the data (GDI/Props, EA XML) speak of a high arc, so lobbed is the other reading."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r2, agent k1",
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "gather-resources",
+          "wanted": "harvest on the move with no drop-off",
+          "note": "The pattern has the collector carry the haul home; this one is paid on the spot, so there is no return trip to ambush."
+        }
+      ]
+    },
+    {
+      "id": "cnc3.nod.avatar",
+      "game": "cnc3",
+      "faction": "nod",
+      "name": "Avatar",
+      "lineage": "avatar",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["assault", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tech Lab",
+        "basis": "Needs the Tech Lab, the third-tier building; the Marked of Kane copy needs that side's own version of it (manual, game data). The Black Hand has no Avatar."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 2200,
+        "basis": "Twice the price of GDI's Predator, the tank that anchors this game's price bands, which lands it exactly on the lower edge of very high (game data, wiki)."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["crush"],
+        "speed": "slow",
+        "speed_raw": 0.88,
+        "notes": "A two-legged walker, a little slower than the reference rifle squad and than the Predator (game data). It has no reverse gear, so it turns about to get away, and it walks slower once badly hurt. It treads down ordinary vehicles, main tanks included, light walkers and heavy infantry without losing pace, but not other heavy walkers or epic units (wiki, game data)."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "large",
+        "notes": "A tall walking machine with a torso, a laser cannon for a right arm and a claw on the left (wiki). Its footprint is bigger than a Predator's and about half a Mammoth's (game data). Taken parts show on the body."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional"],
+        "notes": "Heavy as an assault mech, by its kind (step 4). More than three times the Predator's health and a little under the Mammoth's (game data). Cannon and rocket hits do full harm, gun and grenade hits about a quarter, sniper fire almost none. Side hits do a little more than front ones and rear hits about half as much again."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than the reference squad (game data). As built it finds nothing hidden; with the part from an Attack Bike it uncovers stealthed units close by, within half the reach of the bike's own detector."
+      },
+      "armament": [
+        {
+          "name": "Obelisk laser",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A heavy laser shot after a short wind-up, fired only while standing still; the whole hit lands at once. It hits vehicles and buildings very hard, does half harm to soldiers, can shoot over buildings and cannot reach aircraft. The part from a Beam Cannon adds a second, stronger beam that fires along with it and does full harm to soldiers as well.",
+          "patterns": []
+        },
+        {
+          "name": "Flamethrower",
+          "slot": "acquired",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "condition": "Only after the Avatar has taken the part from a Flame Tank, its own side's or an enemy's, Black Hand's included.",
+          "summary": "A flame thrower on the right shoulder that turns on its own. Its burning stream keeps working while the walker moves, hurts everything in a small patch, does extra harm to buildings and clears out garrisoned ones. It reaches a little over half as far as the laser.",
+          "patterns": ["leech-weapon-on-kill"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The source gives it no player seats. The story puts one pilot in a sensory pod inside (wiki)."
+      },
+      "abilities": [
+        {
+          "name": "Commandeer Technology",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Sent right up to one of four kinds of Nod vehicle, its own side's or an enemy's, the walker holds it still, tears a part off and destroys it, crew and all. A Beam Cannon gives a second laser, a Flame Tank a flamethrower, an Attack Bike stealth detection and a Stealth Tank a cloak. Each part can be taken once and all four carried together. It costs only the donor, and the walker cannot fight during the few seconds it takes.",
+          "patterns": ["leech-weapon-on-kill"]
+        },
+        {
+          "name": "Stealth Generator",
+          "kind": "passive",
+          "source": "upgrade",
+          "summary": "No button. With the part from a Stealth Tank the Avatar stays hidden, standing or walking, until it fires or is badly damaged. Detectors still find it.",
+          "patterns": ["cloak"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "It leaves a husk that lasts a few minutes with less than a fifth of the walker's health, so heavy units, epic units or a few more shots can finish it. An Engineer, Saboteur or Assimilator of any side can bring it back for that side at about half health, without its old rank. A Saboteur can also booby-trap it. A captured Marked of Kane husk stands up as an ordinary Nod Avatar (wiki)."
+      },
+      "strengths": [
+        {
+          "ref": "damage:energy",
+          "why": "Its laser hits vehicles and buildings very hard (Intelligence Database)."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "A great deal of health, and gun, grenade and sniper fire barely scratch it (game data)."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "It flattens ordinary vehicles, main tanks included, and heavy infantry just by walking over them (wiki)."
+        },
+        {
+          "ref": "pattern:leech-weapon-on-kill",
+          "why": "Parts from other Nod vehicles give it a flamethrower, a second beam, stealth detection or a cloak, so it can be shaped to the fight (manual, database, wiki)."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:laser",
+          "why": "The laser fires only from a standstill, which hurts against targets on the move (wiki, game data)."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "A slow walker: all four of its donors are faster, and it has to get right next to one to take a part (game data, wiki)."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "Twice the price of a Predator, and every part costs a whole donor vehicle on top (game data, wiki)."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "Hits from behind do about half as much again (game data)."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "None of its weapons reaches the air, so air attacks go unanswered (wiki)."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Swarms of anti-armour infantry bring it down, and so can GDI's own tank killer, the Mammoth (wiki)."
+        },
+        {
+          "ref": "pattern:execute-target",
+          "why": "Charges planted by a Commando can demolish even a walker of this size (manual, wiki)."
+        },
+        {
+          "ref": "unit:cnc3.gdi.commando",
+          "why": "GDI's Commando is the one the manual names for blowing up big walkers; the wiki means any Commando."
+        },
+        {
+          "ref": "unit:cnc3.gdi.mammoth-tank",
+          "why": "An Avatar with no added parts often loses a straight fight with it (wiki), though lesser tanks fare badly against the Avatar."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Its laser tears them apart, and the walker can tread the lighter ones flat (database, wiki)."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Buildings fall fast under the same laser (database)."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "An air-fighting escort covers the aircraft it cannot touch; the wiki puts Venoms in this job."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "The same Venoms cut down the infantry closing in on it (wiki)."
+        },
+        {
+          "ref": "unit:cnc3.nod.venom",
+          "why": "The escort the wiki names beside columns of Avatars."
+        },
+        {
+          "ref": "pattern:recover-wreck",
+          "why": "A friendly engineer can get its husk walking again, so a lost one need not stay lost (wiki)."
+        },
+        {
+          "ref": "unit:cnc3.nod.saboteur",
+          "why": "Nod's own engineer is the one who reclaims the husk."
+        }
+      ],
+      "memorable": "A laser-armed walker that rips parts off Nod's other vehicles and bolts them onto itself to become what the fight needs.",
+      "as_player": "You are a slow, heavy gun platform: plant your feet to fire and walk over whatever small gets too close. Choose which vehicle to strip for a flamethrower, a second beam, a detector or a cloak, and keep an escort overhead.",
+      "sources": [
+        {
+          "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/5/51/Command_and_Conquer_3_Tiberium_Wars_Manual.pdf/revision/latest",
+          "title": "Command & Conquer 3: Tiberium Wars manual (PDF), copy held by the Command & Conquer Wiki",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "Tiberium Wars launch manual (2007)",
+          "note": "An image scan, read page by page; PDF page numbers. Page 21: the Avatar's paragraph (portable Obelisk laser, parts torn from other Nod vehicles, Tech Lab). Page 23: the Commandeer Technology entry and its four donors. Page 16: the GDI Commando's charges destroy large walkers such as the Avatar. The copy-check cannot read a PDF, so these paraphrases were compared by hand.",
+          "supports": ["tier", "abilities/0", "countered_by/2", "countered_by/3"]
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Avatar_(Tiberium_Wars)",
+          "title": "Avatar (Tiberium Wars), Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Tiberium Wars and Kane's Wrath",
+          "note": "Infobox (price, tier, requirement, speed, sight, ranges, crush, abilities, notes), Background, Armament and Game unit sections (donors and parts, standing to fire, husk, crushing, escorts, what beats it).",
+          "supports": [
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "crew",
+            "abilities",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters/0",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Intelligence_Database",
+          "title": "Intelligence Database, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Copies the in-game database. The two entries on the Avatar: what the laser is very effective against, the four parts, that all can be held at once and that the donor is destroyed.",
+          "supports": ["roles", "abilities/0", "strengths/0", "strengths/3", "counters"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODAvatar.xml",
+          "title": "NODAvatar.xml (Kane's Wrath), EA CnC_Modding_Support",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "Kane's Wrath XML, patch 1.02",
+          "note": "Price, requirement, speed, health, armour set, footprint, sight, crush level, weapon slots, the upgrades each donor part switches on, the husk it creates, and the Marked of Kane copy.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body/size",
+            "armour",
+            "sensors",
+            "armament/0/mount",
+            "armament/1/mount",
+            "abilities/1",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Weapon.xml",
+          "title": "Weapon.xml (Kane's Wrath), EA CnC_Modding_Support",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "Kane's Wrath XML, patch 1.02",
+          "note": "The entries NODAvatarLaser, NODAvatarBeamCannonLaser and NODAvatarFlamer: reach, whether they fire on the move, damage type, scalars against soldiers and buildings, and the flame's patch.",
+          "supports": ["armament", "weaknesses/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The manual's paragraph names no role. Anti-armour rests on the database's judgement of the laser against vehicles (step 4). The wiki's infobox calls it an assault walker, which is not official text."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Assault comes from heavy armour with a medium-range gun (step 4). Anti-infantry comes only from the part taken from a Flame Tank (step 5); as built the laser does half harm to soldiers."
+        },
+        {
+          "path": "armament",
+          "note": "Only the Flame Tank part has its own entry, since it changes the weapon family. The Beam Cannon part adds a second beam of the same family, read as a change of numbers and kept in the summary of the laser."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "That it has no reverse gear and slows when badly hurt comes from Locomotor.xml (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Locomotor.xml), read, not cited."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "Hitscan: Weapon.xml gives the shot a speed that lands it in effect at once and deals its harm in one lump; the beam stays in view for a moment but does no more. Beam, the laser family's default, needs an effect that lasts or builds while it is held. The second beam works the same way."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The comparisons with GDI's tanks in health and footprint come from GDIPredator.xml and GDIMammoth.xml (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GDI/Units/GDIPredator.xml and https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GDI/Units/GDIMammoth.xml), which also bear on body/notes."
+        },
+        {
+          "path": "sensors/notes",
+          "note": "The bike's own detection reach, used for the comparison, is in NODAttackBike.xml (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODAttackBike.xml)."
+        },
+        {
+          "path": "abilities/0",
+          "note": "Coded active because the player orders it at a target, although Paired entries speaks of a triggered ability for gains from a kill. The linked pattern speaks of an enemy; here the donor may be the player's own. EA's SpecialPowerTemplates.xml (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/SpecialPowerTemplates.xml) sets no owner limit on donors and lists the Stealth Tank and Beam Cannon of the Marked of Kane but not its Attack Bike, which that side does build. The wiki says a donor wrecked moments earlier can still be stripped, and reports a bug that lets several walkers strip one vehicle."
+        },
+        {
+          "path": "abilities/1/source",
+          "note": "Upgrade is the nearest term: the cloak is gained in play from a donor and is not bought."
+        },
+        {
+          "path": "on_death/notes",
+          "note": "No source read says whether a walker brought back keeps the parts it had taken. Husk health and lifetime come from NODAvatarHusk.xml and the files it includes (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODAvatarHusk.xml); what can crush it from the wiki's Husk page (https://cnc.fandom.com/wiki/Husk)."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "That the Mammoth is GDI's tank killer, and holds its own or better head-on against the Avatar, is on its wiki page (https://cnc.fandom.com/wiki/Mammoth_tank_(Tiberium_Wars)), read, not cited."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/1/source",
+          "used": "upgrade",
+          "wanted": "a source for gear taken in play from another unit",
+          "note": "The cloak is torn off a donor vehicle: it is neither bought nor researched, and the walker does not have it as built."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r2, agent k4"
+    },
+    {
+      "id": "cnc3.nod.shadow",
+      "game": "cnc3",
+      "faction": "nod",
+      "name": "Shadow Team",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "infiltrator",
+        "secondary": ["scout", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Secret Shrine",
+        "basis": "The Hand of Nod trains it only once a Secret Shrine stands (the Marked of Kane copy needs that side's own Shrine), one step past the basics. The wiki's infobox calls it tier 3, but the registry's tier map puts the Shrine in the second band."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 800,
+        "basis": "The data prices the four-strong team at about three quarters of the Predator tank that anchors the bands: above the lowest threshold and below the middle one."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["transform"],
+        "speed": "fast",
+        "speed_raw": 1.58,
+        "notes": "On the ground the team runs a bit more than half again as fast as the Rifleman squad, which also makes it quicker than the Predator tank. Patch 1.02 raised both its running and its gliding speed. The gliders are a second way of moving (modes/0)."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four lightly clad soldiers, each with a folding powered hang-glider."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "The soldier rule decided: each member's armour set matches the GDI rifleman's set value for value, with no side or rear lines. Each soldier has about twice a rifleman's health, which does not lift the class. Fire that would suppress soldiers can do so on the ground but not while the team is aloft."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The squad clears the same ground as the Rifleman squad. Its data holds only the very short stealth-spotting field that ordinary squads also carry, so no detector trait is coded."
+      },
+      "armament": [
+        {
+          "name": "Dual machine pistols",
+          "slot": "primary",
+          "family": "sniper",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Each of the four fires a pair of pistols, and the team cuts down soldiers quickly. The data files the shots as sniper damage, so they barely scratch vehicles or buildings. They reach a touch less than the Rifleman squad's rifles, never hit aircraft, and stay silent while the team glides."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Four soldiers bought and ordered as one team."
+      },
+      "abilities": [
+        {
+          "name": "Activate Glider / Land",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "One button lifts the team into the air on hang-gliders; the other brings it down at a chosen spot on the ground. Aloft it passes over walls and cliffs and moves faster, but cannot shoot or plant a charge. Each change takes a moment, and no wait follows before the next.",
+          "patterns": ["transform"]
+        },
+        {
+          "name": "Stealth",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "The team stays invisible while running, standing or gliding, shows itself when it attacks, and is exposed to any detector close enough.",
+          "patterns": ["cloak"]
+        },
+        {
+          "name": "Explosive Charge",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "summary": "Ordered at an enemy or neutral building, the team walks right up to it, plants a charge with a heavy blast and then backs away. One charge brings down weaker buildings; sturdier ones need several charges or several teams. It cannot be used from the air and takes no other kind of target.",
+          "patterns": ["throw-explosive"]
+        },
+        {
+          "name": "Deploy Artillery Beacon",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "New in Kane's Wrath. The team goes to a chosen spot and one member leaves a very fragile beacon there. While it lasts, a couple of minutes at most, friendly Specter artillery can shell any point within about a squad's sight of it, from anywhere on the map. The beacon gives sight of its surroundings; destroying it ends the link, and the Specter's own shells can do that by mistake.",
+          "patterns": ["spot-for-artillery"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "glide",
+          "name": "Glider",
+          "via": "transform",
+          "mobility": {
+            "base": "jetpack",
+            "handling": "forward-only",
+            "speed": "fast"
+          },
+          "summary": "The team flies low on powered hang-gliders at about twice the Rifleman squad's pace, over any terrain. It keeps its cloak and cannot be suppressed, but holds its fire and cannot use the charge. It counts as an air target, so weapons that only strike the ground cannot touch it; anything able to shoot aircraft can, once it is seen. The team cannot hang still up there and circles until told to land."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "A killed soldier is simply gone; one shot down while gliding drops out of the sky first."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Unseen until it attacks, on the ground or aloft, it can pick its way to the back of a base."
+        },
+        {
+          "ref": "pattern:transform",
+          "why": "Gliders carry it over walls, cliffs and defence lines to places ground troops cannot reach."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "Its charge can take down key buildings such as power plants."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Its pistols kill soldiers quickly."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Very frail for a raider: once spotted, most anti-infantry weapons finish it fast."
+        },
+        {
+          "ref": "range:medium",
+          "why": "Its pistols reach less far than a plain rifle, so many enemies can open fire first."
+        },
+        {
+          "ref": "mobility-trait:transform",
+          "why": "In the air it can do nothing but move, and it has to come down before it can hurt anything."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Guns built to mow down soldiers kill the frail team as soon as it can be seen."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Detectors strip the cloak, which lets defenders shoot it before it reaches its target."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "While gliding it is an air target that cannot shoot back, so anti-air cover around a base catches it on the way in."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The pistols make short work of soldiers."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The explosive charge wrecks buildings such as power plants and factories from behind the defences."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "Its beacon lets long-range artillery shell a spot from anywhere on the map while the guns stay safe at home."
+        },
+        {
+          "ref": "unit:cnc3.nod.specter",
+          "why": "The beacon works with the Specter, which can then fire around it from any distance."
+        }
+      ],
+      "memorable": "Nod's gliding ninjas: unseen until they strike, they shoot soldiers, blow up buildings and mark ground for artillery half a map away.",
+      "as_player": "You are a four-strong cloaked team. Run or glide to get behind the lines, then gun down soldiers, plant your charge on a building or drop a beacon for a friendly Specter; firing gives you away, and in the air you have no weapon at all.",
+      "sources": [
+        {
+          "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/8/8b/CCUC-CNC3-pcMANOLeUS.pdf/revision/latest",
+          "title": "Command & Conquer: The Ultimate Collection manual, Command & Conquer 3 (PDF), EA",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "EA's manual, hosted by the Command & Conquer Wiki. Nod infantry entry for the Shadow Team (PDF page 14), the Glider Pack and Explosive Charge entries (page 17) and the Deploy Artillery Beacon and Bombard Beacon entries (pages 23 and 24).",
+          "supports": ["roles/primary", "tier", "abilities/0", "abilities/1", "abilities/2", "abilities/3", "combos"]
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Shadow_team",
+          "title": "Shadow team, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Infobox, the Game unit, Abilities and Usage sections and the Changelog.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armament/0",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "counters",
+            "combos"
+          ],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODShadow.xml",
+          "title": "NODShadow.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "The single soldier: armour set, health, both locomotors, pistols, cloak, the no-attack state set on lift-off and cleared on landing, suppression skipped while airborne, and the beacon and charge modules. The Marked of Kane file inherits from it.",
+          "supports": ["armour", "mobility", "armament/0", "abilities", "modes/0", "body"],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODShadowSquad.xml",
+          "title": "NODShadowSquad.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "The team object: price, Secret Shrine requirement, ground and glider speeds, sight, four members, ground-only weapon and the short detection field.",
+          "supports": [
+            "tier/gate",
+            "cost_band/raw",
+            "mobility/speed_raw",
+            "sensors",
+            "crew",
+            "body/count",
+            "armament/0/can_target"
+          ],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Intelligence_Database",
+          "title": "Intelligence Database, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Copies EA's in-game database. The Shadow Team entry describes infiltration, stealth, pistols that are deadly to soldiers, gliders and a building-killing bomb; a field report in it shows a Shadow team on a scouting mission.",
+          "supports": ["roles", "strengths", "countered_by/1", "counters"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Step 2: the manual paragraph names no role and gives the job through stealth, the gliders and the charge, not the guns, so infiltrator (charges set while hidden). If the pistols count as part of the job, step 4 would give anti-infantry from the database's words."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout ranks at step 2 through the beacon, which spots ground for the Specter (the wiki likens the team to snipers that spot for artillery); if the beacon is not a scouting button, scout still ranks at step 4 on the permanent cloak, behind anti-infantry. Raider also fits (fast, cloaked, hit and run, per the wiki) and is left out by the two-slot cap."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Sniper by the small-arms or sniper tie-break, because the wiki's infobox and GlobalData/Weapon.xml (EA XML) put the pistols in the game's sniper damage category. In play they are quick-firing pistols with a little less reach than a rifle, and the database calls them rapid-fire weapons. Small arms would also take away the flavour and the atypical entry."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Banded from the data's reach against the Rifleman squad's rifles; the wiki's Usage section calls the reach short."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "The data gives the pistol shot a practically instant travel speed (GlobalData/Weapon.xml, EA XML), so hitscan."
+        },
+        {
+          "path": "armour/class",
+          "note": "Compared from GlobalData/Armor.xml and the rifleman's own file, GDIRifleSoldier.xml (EA XML)."
+        },
+        {
+          "path": "sensors/traits",
+          "note": "The squad object has a stealth detector of very short reach (NODShadowSquad.xml), the same as the GDI Rifleman and Nod Militant squad objects. The wiki's Stealth page does not list the Shadow Team among detectors, so it is not coded."
+        },
+        {
+          "path": "modes/0/mobility/handling",
+          "note": "GlobalData/Locomotor.xml (EA XML) gives the gliding team a minimum speed and a circling radius, so it cannot stop: forward-only. The single soldier's flying locomotor in the same file has no minimum speed, and no wiki page says whether the team can hover."
+        },
+        {
+          "path": "abilities/3",
+          "note": "The wiki's Specter page has the beacon in plain sight of all sides; the beacon's own data file (NOD/Props/NODShadowSquadBeacon.xml, EA XML) gives it an always-on cloak. The data is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/3/summary",
+          "note": "Sight comes from the beacon's own file (no detector in it), the lifetime and the firing radius from the Shadow team page."
+        },
+        {
+          "path": "abilities/2/cooldown",
+          "note": "From GlobalData/SpecialPowerTemplates.xml (EA XML), which agrees with the wiki's ability box; the same file gives the beacon's longer wait."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Reasoned: the data makes the gliding team an air target that cannot shoot, and the wiki's Usage section says defenders answer Shadow Teams with anti-air units behind the base."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "The wiki names anti-infantry weapons as the quick killer once the team is spotted."
+        }
+      ],
+      "review": {
+        "status": "checked",
+        "checked_by": "batch r2 checker",
+        "checked_on": "2026-12-27",
+        "checked_paths": [
+          "tier/band",
+          "tier/gate",
+          "cost_band/band",
+          "cost_band/raw",
+          "class",
+          "nature",
+          "availability",
+          "roles/primary",
+          "roles/secondary",
+          "mobility/base",
+          "mobility/traits",
+          "mobility/speed",
+          "mobility/speed_raw",
+          "body/plan",
+          "body/size",
+          "body/count",
+          "armour/class",
+          "armour/models",
+          "sensors/sight",
+          "sensors/traits",
+          "armament/0/family",
+          "armament/0/damage",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/0/delivery",
+          "armament/0/traits",
+          "armament/0/mount",
+          "atypical/0",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/patterns",
+          "abilities/1/kind",
+          "abilities/1/source",
+          "abilities/1/patterns",
+          "abilities/2/kind",
+          "abilities/2/source",
+          "abilities/2/cooldown",
+          "abilities/2/patterns",
+          "abilities/3/kind",
+          "abilities/3/source",
+          "abilities/3/cooldown",
+          "abilities/3/patterns",
+          "abilities/3/summary",
+          "modes/0/mobility/base",
+          "modes/0/mobility/speed",
+          "modes/0/mobility/handling",
+          "modes/0/summary",
+          "crew/model",
+          "on_death/outcomes",
+          "strengths",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "confidence"
+        ],
+        "wrong_paths": [],
+        "notes": "Sampled by the batch r2 checker (seed r2-2026-12-27) and re-checked field by field against its sources; research/r2/checker/checks.json lists every field and verdict."
+      },
+      "researched_by": "batch r2, agent k5",
+      "atypical": [
+        {
+          "path": "armament/0/family",
+          "rule": "weapon-families:sniper allowed.target-types structure",
+          "note": "The pistols carry the game's sniper damage category, yet the wiki says that the team can fire them at buildings, for very little damage."
+        }
+      ]
+    },
+    {
+      "id": "cnc3.zocom.zone-shatterer",
+      "game": "cnc3",
+      "introduced_in": "cnc3-kanes-wrath",
+      "faction": "zocom",
+      "name": "Zone Shatterer",
+      "flavour_affinity": [],
+      "class": "hover",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Command Post",
+        "basis": "ZOCOM's War Factory builds it once a Command Post stands, one step past the basics."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 1600,
+        "basis": "The data prices it at nearly half again the Predator tank that anchors the bands, and a little above the plain Shatterer: past the upper threshold, short of the top one."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "traits": ["crush"],
+        "speed": "medium",
+        "speed_raw": 1.05,
+        "notes": "A hover drive that keeps the Predator tank's pace, a shade above the Rifleman squad's. The data lets it move over ground only, so it does not take to water. It can crush basic soldiers. Drift is the hover default."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A tank-sized hover hull carrying the sonic emitter. The data mounts the emitter on a turret that turns all the way round (see uncertain)."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional"],
+        "notes": "Step 5 decided: the data gives it the Predator tank's health, but its armour set takes half again as much from tank shells and more from rockets and grenades, so it is weaker than a battle tank. Side hits do a little more and rear hits half again. Small arms barely mark it."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "It clears the same ground as the Rifleman squad, a little further than its own wave reaches."
+      },
+      "armament": [
+        {
+          "name": "Sonic emitter",
+          "slot": "primary",
+          "family": "sonic",
+          "damage": "sonic",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["pierce", "splash"],
+          "summary": "Sends a narrow wave of sound crawling out along a straight line; everything it sweeps through is badly hurt, so one shot can cross a clump of soldiers, a row of vehicles or one building and whatever stands behind it. It fires only from a standstill and reloads for a few seconds between waves. It reaches a third further than the Rifleman squad's rifles and cannot touch aircraft."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One weapon, so one player drives and fires."
+      },
+      "abilities": [
+        {
+          "name": "Overload Beam",
+          "kind": "active",
+          "source": "innate",
+          "summary": "A charged shot at a chosen spot after a short wind-up: it hits about half again as hard as the normal wave and reaches a little further. The tank then shuts itself down for several seconds, unable to move or fire. No separate cooldown is given; the shutdown is the price. The plain GDI Shatterer has no such button.",
+          "patterns": ["fire-power-shot"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "In the source it blows apart into debris and is gone; no blast damage is coded in its data."
+      },
+      "strengths": [
+        {
+          "ref": "weapon-trait:pierce",
+          "why": "One wave runs through several targets in a line, buildings included, and reaches what hides behind them."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Packed soldiers, light vehicles and closely built structures all take the same hit."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "It can trade a few seconds of helplessness for one harder, slightly longer shot when that decides a fight."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Thinly armoured for its price, so it belongs behind sturdier units rather than at the front."
+        },
+        {
+          "ref": "delivery:projectile",
+          "why": "The wave is slow, so quick enemies can get out of its line."
+        },
+        {
+          "ref": "weapon:sonic",
+          "why": "The hull has to stop to send a wave, and no wave ever reaches up to aircraft."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "After an Overload Beam it sits helpless for several seconds."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "It has no answer to anything in the air."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Fast units slip the slow wave and close on a tank that must stop to fire."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Tank shells are its weak spot: its armour takes half again as much from them as a battle tank's does."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "A wave mows down the soldiers it crosses, so massed infantry melts."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The manual names buildings among its best targets, and one wave can cut several of them."
+        },
+        {
+          "ref": "speed:<=slow",
+          "why": "Slow vehicles and troops cannot step out of the crawling wave."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Sturdy tanks in front soak fire and keep fast attackers off while the waves go over the line."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "It needs someone else to watch the sky."
+        },
+        {
+          "ref": "unit:cnc3.zocom.zone-shatterer",
+          "why": "Several can take turns overloading so that some are always ready while others recover."
+        }
+      ],
+      "memorable": "A hover tank whose slow sonic wave hurts everything along its line, and which can overdrive its emitter at the price of switching itself off.",
+      "as_player": "You drive a thinly armoured hover tank: stop, line up as many targets as you can and send the wave through them. Overload buys a harder, longer shot but leaves you frozen, so use it when a teammate is covering you.",
+      "sources": [
+        {
+          "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/1/19/CC3KWpcMANfinal.pdf/revision/latest",
+          "title": "Command & Conquer 3: Kane's Wrath manual (PDF), EA",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "EA's manual, hosted by the Command & Conquer Wiki. Shatterer entry (PDF page 8: what it is best used against, and that one blast goes through several targets) and Zone Shatterer entry (page 11: the Overload Beam and the pause after it).",
+          "supports": ["roles", "armament/0/traits", "abilities/0", "strengths/0", "counters/1", "counters/2"]
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Zone_Shatterer",
+          "title": "Zone Shatterer, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Infobox, Game Unit, Abilities and Changelog.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "countered_by/0",
+            "counters",
+            "combos/2"
+          ],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Shatterer",
+          "title": "Shatterer, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Game Unit section on the shared weapon: slow wave, no firing on the move, no anti-air, thin armour, escorts against fast units.",
+          "supports": ["armament/0", "weaknesses", "countered_by", "counters", "combos/0", "memorable"],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/ZOCOM/Units/ZOCOMImprovedSonicTank.xml",
+          "title": "ZOCOMImprovedSonicTank.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Price, Command Post requirement, speed, sight, health, armour set name, the turret and its limits, the line-damage module, the Overload Beam and self-shutdown modules.",
+          "supports": [
+            "tier/gate",
+            "cost_band/raw",
+            "mobility/speed_raw",
+            "sensors",
+            "body/plan",
+            "armament/0/mount",
+            "abilities/0"
+          ],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://www.gamereplays.org/kaneswrath/portals.php?show=news&news_id=348981",
+          "title": "Unit Spotlight: The Shatterer, GameReplays.org",
+          "kind": "guide",
+          "accessed": "2026-12-27",
+          "note": "A 2008 post that passes on EA's unit spotlight for the Shatterer and Zone Shatterer. EA's part, set in italics: the wave proved very effective against massed Nod militants and alien troops, and the tank is lightly armoured. The poster's own lines after it: a support unit that belongs behind tougher ones, and Zone Shatterers that take turns overloading.",
+          "supports": ["roles/primary", "weaknesses/0", "counters/0", "combos/0", "combos/2"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The manual names buildings and slower vehicles, which would give anti-armour, but that role's requires fail on sonic damage. EA's unit spotlight says that the wave is very effective against massed militants, so anti-infantry at step 4. The spotlight was read in a GameReplays post, which names EA as its source and sets EA's text in italics, so it counts as official text; without it step 5 would give assault."
+        },
+        {
+          "path": "body/plan",
+          "note": "The wiki's Shatterer page calls the turret fixed, so that the whole vehicle must turn to aim, which would make it casemate with body aim. The data gives the emitter a turret with no limit on its arc, so hull with turret is coded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Same conflict: the data's full turret (slow-turret, as the main turret of a large ground unit) against the wiki's fixed one. That it cannot fire while moving is not disputed: unlike tank guns, this weapon carries no fire-on-the-move flag in GlobalData/Weapon.xml (EA XML).",
+          "sources_disagree": true
+        },
+        {
+          "path": "body/size",
+          "note": "No page gives a size. The wiki calls the plain Shatterer a hovertank, and the data gives this hull about as much ground as the Predator tank's (GDIPredator.xml, EA XML), so large."
+        },
+        {
+          "path": "mobility/base",
+          "note": "Hover by what it is (the wiki and the spotlight call it a hover platform), although the hover term says such units cross water and GlobalData/Locomotor.xml (EA XML) gives this one no water surface."
+        },
+        {
+          "path": "armour/class",
+          "note": "Compared from GlobalData/Armor.xml and the Predator's and this unit's object files (EA XML)."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "No friendly-fire: the wave's damage weapon in GlobalData/Weapon.xml affects only enemies and neutrals, although the wiki says it damages all it hits. The Overload Beam's extra projectile there does also hurt allies."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Banded from the data's reach against the Rifleman squad's rifles. The same data starts the line's damage a short way ahead of the hull, and a comment in GlobalData/GlobalDefines.xml (EA XML), written for a GDI building with the same kind of line, says that nothing closer is hurt. The weapon itself has no minimum range and no page speaks of a blind spot, so no minimum-range trait."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The GameReplays post's own closing lines describe the overload as a burst of much faster fire, and EA's text in the same post as one more wave; the manual, the wiki and the data describe one stronger shot followed by a shutdown. The latter is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "GlobalData/SpecialPowerTemplates.xml (EA XML) aims the button at a spot, not at a unit. In GlobalData/Weapon.xml the overload weapon both sets off the usual line wave and fires a heavier projectile of its own; whether the two hits add up is not shown."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The button's power has no reload time in GlobalData/SpecialPowerTemplates.xml, so only the self-shutdown holds it back."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Reasoned from GlobalData/Armor.xml: tank guns do extra damage to its armour set."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned from the gap: the wiki says it has no defence against aircraft."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The Intelligence Database (its GDI Shatterer entry) and the wiki's prose call the design slow or only tank-paced; the data figure equals the Predator's, so medium."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r2, agent k5",
+      "variant_of": "cnc3.gdi.shatterer",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "anti-infantry",
+          "wanted": "anti-armour",
+          "note": "The manual recommends it against slower vehicles, but the anti-armour role requires a damage type the sonic wave does not have."
+        },
+        {
+          "path": "mobility/base",
+          "used": "hover",
+          "wanted": "a hover drive that stays on land",
+          "note": "The unit skims on a hover drive but the game gives it no passage over water, which the hover term promises."
+        },
+        {
+          "path": "abilities",
+          "used": "(none)",
+          "wanted": "a pattern for calling an airlift for yourself",
+          "note": "For a fee the unit can call a transport aircraft that carries it elsewhere (Call for Transport). No pattern says this, so the button is left off for every unit that has it."
+        }
+      ]
+    },
+    {
+      "id": "cnc3.scrin.buzzers",
+      "game": "cnc3",
+      "faction": "scrin",
+      "name": "Buzzers",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Portal",
+        "basis": "The Scrin basic infantry, trained at the Portal with no further building. Buzzer Hives also release swarms that no player controls."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 200,
+        "basis": "The Kane's Wrath price of one swarm, under a fifth of the GDI Predator tank."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.32,
+        "notes": "A swarm that drifts just above the ground and moves about a third faster than the Rifleman squad. It goes where foot soldiers go, can enter buildings, and ground weapons hit it like any soldier."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "small",
+        "notes": "A small cloud of flying blades. The game treats it as one infantry body with a single health pool, not as separate blades; players find it hard to see and follow."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Its armour takes less from bullets and grenades than the basic rifle soldier's does (half from bullets), so by the soldier rule it is light; it is still frail, and one shot from a Sniper team destroys a swarm. Sniper damage hits it in full. Tiberium fields heal it. Only epic units can crush it. While it rides a vehicle nothing can hurt it."
+      },
+      "sensors": {
+        "sight": "short",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Clears the fog about five-eighths as far as the Rifleman squad. Like most infantry of the game it spots stealthed enemies only very close by, which earns no detector trait."
+      },
+      "armament": [
+        {
+          "name": "Razor blades",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "friendly-fire"],
+          "summary": "The swarm is the weapon: it cuts at touching distance, constantly, over a very short radius that can also catch friends. It tears through infantry and barely scratches vehicles and buildings. Ordered at a garrisoned building, it kills the soldiers inside; it may shelter in a building itself but cannot fire out. While it rides a vehicle it strikes enemy infantry from there at five times its own reach, for much less damage per blow."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One body in the game data, drawn as several clusters of blades, so it is one player's unit and not a squad."
+      },
+      "abilities": [
+        {
+          "name": "Combine with Vehicle",
+          "kind": "active",
+          "source": "innate",
+          "patterns": ["ride-on-ally"],
+          "summary": "Ordered onto a Scrin ground vehicle of the same player, the swarm wraps itself round it and rides along. Hosts are the Seeker, Gun Walker, Shard Walker, Devourer Tank, Corrupter and the tripods, not harvesters, Explorers, Mechapedes or hexapods. While attached nothing can harm the swarm, and it keeps attacking enemy infantry near its host. It comes off when the host's button orders it off, or drops free and lives on when the host is destroyed."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "The swarm simply disperses. Losing the host does not kill an attached swarm."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Shreds soldiers in the open or in buildings, and clears garrisons without help."
+        },
+        {
+          "ref": "immune:crush",
+          "why": "Ordinary and heavy vehicles cannot run it over; only epic units can."
+        },
+        {
+          "ref": "immune:toxic",
+          "why": "Tiberium, which poisons human infantry, heals it."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap and ready within moments from the first production building."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:blades",
+          "why": "Good only against foot soldiers: vehicles and buildings take next to nothing from it, and it cannot reach aircraft."
+        },
+        {
+          "ref": "range:melee",
+          "why": "On its own it must reach its victims, under fire on the way."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Very little health: anti-infantry fire breaks up a swarm quickly."
+        },
+        {
+          "ref": "sight:short",
+          "why": "Sees little of what lies ahead of it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:sniper",
+          "why": "A Sniper team destroys a whole swarm with a single shot."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Anti-infantry guns on defences, vehicles and aircraft scatter it at no risk to themselves."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Vehicles take almost no harm from it, so one carrying an anti-infantry gun fights it for free."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Foot soldiers can beat it if they keep their distance."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Wipes out whole squads in seconds once it is among them, including squads holding buildings."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:hover",
+          "why": "A Scrin tank that carries a swarm gains a guard against infantry closing on it, and the swarm cannot be hurt there."
+        },
+        {
+          "ref": "class:walker",
+          "why": "The tripods and walkers that can host a swarm get the same guard."
+        },
+        {
+          "ref": "unit:cnc3.scrin.devourer-tank",
+          "why": "The Devourer handles infantry badly, and an attached swarm makes up much of that."
+        }
+      ],
+      "memorable": "Living shrapnel that carves up foot soldiers, then curls round a friendly tank where nothing can touch it.",
+      "as_player": "You are a fast, fragile cloud that only hurts people. Rush squads, empty the buildings they hide in, and when vehicles or snipers appear, latch onto a friendly tank or walker and guard it from there, safe until it lets you go or dies.",
+      "sources": [
+        {
+          "url": "https://cnc.fandom.com/wiki/Buzzers",
+          "title": "Buzzers, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Infobox, Game Unit and Abilities: price, what it hurts, garrisons, riding vehicles, safety while attached, sniper teams and anti-infantry guns, Tiberium healing.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "body",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/5/51/Command_and_Conquer_3_Tiberium_Wars_Manual.pdf/revision/latest",
+          "title": "Command & Conquer 3: Tiberium Wars manual (PDF)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Scrin infantry entry (PDF page 24): flying blades that hurt the living and thin armour, clear garrisons and combine with vehicles.",
+          "supports": ["name", "roles/primary", "armament/0", "abilities/0"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/Alien/Units/AlienBuzzers.xml",
+          "title": "AlienBuzzers.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "One body: price, speed, health, sight, stealth detection, crushable level, healing by Tiberium, weapon swaps when combined or clearing a building.",
+          "supports": ["mobility/speed", "mobility/speed_raw", "body", "sensors", "crew", "armour/notes"],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Weapon.xml",
+          "title": "Weapon.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "AlienBuzzerWeapon and its combined and garrison-clearing forms: reach, sniper damage type, radius, friends hit too.",
+          "supports": ["armament/0/damage", "armament/0/can_target", "armament/0/range", "armament/0/traits"],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/SpecialPowerTemplates.xml",
+          "title": "SpecialPowerTemplates.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "SpecialPowerCombineWithUnit: the list of vehicles of the same player that can host a swarm.",
+          "supports": ["abilities/0/summary", "combos"],
+          "version": "Kane's Wrath 1.02"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "nature",
+          "note": "The manual and wiki speak of flying blades with a limited mind of their own, never of a robot or drone, so it is coded as a living swarm; uncrewed machine is the other reading."
+        },
+        {
+          "path": "crew/model",
+          "note": "Squad would fit a pack of tiny drones, but the data holds one object with one health pool and no members to lose."
+        },
+        {
+          "path": "mobility/base",
+          "note": "The blades float, yet the unit moves over ground only and the game treats it as infantry, so on foot is used."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "The data deals sniper damage, which the damage map turns into kinetic."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The weapon data can be aimed at anything on the ground, buildings included, and has no filter, while the Sniper team's rifle leaves vehicles and buildings out; the armour tables let only a tiny part of sniper damage through on both. The manual adds thin armour. The wiki calls it useless against all but infantry and says that it can target nothing else. The data is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the radius figure in the data and wiki, friendly fire on the data's radius also counting allies; no prose source mentions friends being hurt."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Banded for the swarm on its own. While riding a vehicle its reach would be short."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The host list is the data's, which also names a Traveler-59 Devourer that the faction does not build. CNCNZ's Kane's Wrath page (https://cncnz.com/games/kanes-wrath/scrin-units/) excludes the same vehicles. No source says how many swarms one host can carry."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Reasoned from the sources' point that the blades hardly harm anything but soldiers."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned from the data's host list, which includes walkers."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r2, agent k2",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "foot",
+          "wanted": "a low floating swarm that moves like infantry",
+          "note": "It has no feet; hover counts as a vehicle target and hovering flight as low air, and neither is true of it."
+        },
+        {
+          "path": "body/plan",
+          "used": "beast",
+          "wanted": "a swarm body plan",
+          "note": "A cloud of many small blades has no creature or humanoid shape."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armament/0/family",
+          "rule": "weapon-families:blades allowed.damage-types kinetic",
+          "note": "The game data gives the swarm's blades its sniper damage type, which the damage map turns into kinetic."
+        }
+      ]
+    },
+    {
+      "id": "cnc3.nod.saboteur",
+      "game": "cnc3",
+      "faction": "nod",
+      "name": "Saboteur",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "infiltrator",
+        "secondary": ["engineer", "area-denial"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Hand of Nod",
+        "basis": "Built at the Hand of Nod with no further tech, by Nod, the Black Hand and the Marked of Kane alike (game data, wiki)."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 500,
+        "basis": "Less than half the price of GDI's Predator, the tank that anchors this game's price bands (game data, wiki)."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "very-slow",
+        "speed_raw": 0.63,
+        "notes": "On foot at under two thirds of the reference rifle squad's pace (game data). The Marked of Kane can buy Cybernetic Legs, which double his speed and make him a little quicker than the squad (wiki, data). Nod and Marked of Kane Saboteurs can also call a Carryall to lift him, a button the Black Hand lacks."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "A lone soldier in a hazmat suit (wiki)."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["directional"],
+        "notes": "Very little health. From the front he takes damage as a rifle soldier does: full harm from gun and sniper fire, most of it from grenades, little from cannon and rockets, so the soldier rule leaves him unarmoured. Side hits do a little more and rear hits about half as much again (game data). Like other soldiers he can be suppressed and run over."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as the reference squad (game data). Uncovers hidden enemies only very close to him, as infantry in this game generally do."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A lone soldier with no player seats in the source."
+      },
+      "abilities": [
+        {
+          "name": "Booby Trap",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Walks up to an empty building that soldiers can garrison, a bridge, a walker husk or a neutral tech building, and leaves an unseen charge there; he survives. Each charge is paid from the side's funds and costs about a fifth of his own price. The first soldiers to garrison a rigged building die, whoever owns them. A rigged husk or tech building blows up when an engineer comes to claim it, killing that engineer, and a rigged bridge goes off under enemies. Each kind of target has its own wait.",
+          "patterns": ["lay-mines"]
+        },
+        {
+          "name": "Capture Building",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "per-life",
+          "summary": "Walks into an enemy or neutral building that can be captured and hands it to his side after a few seconds. Sent into the husk of a fallen walker, his own side's or an enemy's, he stands it up again for his side at about half health. Either way he is used up.",
+          "patterns": ["capture-structure", "recover-wreck"]
+        },
+        {
+          "name": "Repair",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "per-life",
+          "summary": "Walks into a damaged building of his side, or the hut of a broken bridge, and mends it at once. He is used up.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "No source shows anything special when he dies."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:capture-structure",
+          "why": "Takes enemy buildings outright, and on his side only Saboteurs can do it (guide)."
+        },
+        {
+          "ref": "pattern:recover-wreck",
+          "why": "Brings fallen walkers back into the fight for his side (wiki)."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Leaves unseen charges in the places an enemy will want to use (wiki, database)."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap for what a single visit can change (wiki, game data)."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Frail: a little gun fire is enough to kill him (game data)."
+        },
+        {
+          "ref": "speed:very-slow",
+          "why": "He trudges across open ground, so a long walk is risky without a lift (wiki, guide)."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "He has no weapon at all; a charge set in advance is his only way to hurt anyone (guide, wiki)."
+        },
+        {
+          "ref": "pattern:capture-structure",
+          "why": "Every capture, revived husk or repair spends him (guide)."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Unarmed and frail, he falls fast to anything built to hunt soldiers."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "Too slow to get out of the way of vehicles that run soldiers over."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Base defences have plenty of time to shoot him on the slow walk in."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "Walks in and takes a building away from its owner (manual, wiki)."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "A rigged civilian building kills the first soldiers who try to garrison it (wiki)."
+        },
+        {
+          "ref": "role:engineer",
+          "why": "A rigged husk or tech building kills the enemy engineer who comes to claim it (wiki)."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:walker",
+          "why": "Following the walkers, he gets their husks back on their feet (guide, wiki)."
+        },
+        {
+          "ref": "unit:cnc3.nod.avatar",
+          "why": "An Avatar lost in the field can walk again if he reaches its husk (wiki)."
+        },
+        {
+          "ref": "role:transport",
+          "why": "A lift sets him down behind the enemy's lines, a use the manual suggests for capturers."
+        }
+      ],
+      "memorable": "Nod's frail engineer, who turns enemy bases and fallen giants to his side and rigs whatever the foe will try to use next.",
+      "as_player": "You are the sneak engineer: no gun, slow legs, and each capture spends you. Trap the buildings and husks the enemy wants, then pick your moment to slip in while the army draws the fire.",
+      "sources": [
+        {
+          "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/5/51/Command_and_Conquer_3_Tiberium_Wars_Manual.pdf/revision/latest",
+          "title": "Command & Conquer 3: Tiberium Wars manual (PDF), copy held by the Command & Conquer Wiki",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "Tiberium Wars launch manual (2007)",
+          "note": "An image scan, read page by page; PDF page numbers. Page 20: the Saboteur's paragraph (captures, repairs of Nod buildings and bridges, charges on neutral structures, abilities). Page 23: the Booby Trap entry. Page 10: capturers are weak but take enemy structures, with a lift to get them behind lines. The copy-check cannot read a PDF, so these paraphrases were compared by hand.",
+          "supports": ["abilities/0", "abilities/1", "abilities/2", "counters/0", "combos/2"]
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Saboteur_(Tiberium_Wars)",
+          "title": "Saboteur (Tiberium Wars), Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Tiberium Wars and Kane's Wrath",
+          "note": "Infobox (price, tier, speed, sight, crush, abilities), Abilities table (Booby Trap price, wait and targets), Upgrades and Game unit sections.",
+          "supports": ["tier", "cost_band", "mobility", "body", "abilities/0", "abilities/1", "strengths", "counters"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODSaboteur.xml",
+          "title": "NODSaboteur.xml (Kane's Wrath), EA CnC_Modding_Support",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "Kane's Wrath XML, patch 1.02",
+          "note": "Price, speed, health, armour set, sight, the short-range stealth detector, suppression, capture time.",
+          "supports": ["tier", "cost_band", "mobility/speed_raw", "armour", "sensors", "abilities/1"]
+        },
+        {
+          "url": "https://cncnz.com/games/kanes-wrath/nod-units/",
+          "title": "Kane's Wrath Nod units, CNCNZ.com",
+          "kind": "guide",
+          "accessed": "2026-12-27",
+          "version": "Kane's Wrath",
+          "note": "The Saboteur's entry: slow and unarmed, the only Nod unit that captures enemy structures, reclaims downed walkers, repairs bridges and buildings, is lost with each of these, and traps structures, husks and bridge huts.",
+          "supports": ["abilities/1", "abilities/2", "strengths/0", "weaknesses", "combos/0"]
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Intelligence_Database",
+          "title": "Intelligence Database, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Copies the in-game database. The Saboteur's entry: Nod's combat engineers, who take over enemy structures and rig some civilian structures and bridges with charges.",
+          "supports": ["roles", "abilities/0", "strengths/2"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Step 1 takes the unit's name, an alias of infiltrator, as the registry note does. The manual's paragraph itself describes an engineer's work."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Engineer rests on the database calling them combat engineers, area denial on the Booby Trap button."
+        },
+        {
+          "path": "armour/models",
+          "note": "The side and rear values are the data's (NODSaboteurArmor in https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Armor.xml); the manual speaks of facing for vehicles."
+        },
+        {
+          "path": "sensors/notes",
+          "note": "That other infantry uncover hidden enemies just as close up rests on the squad files of GDI's Riflemen (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GDI/Units/GDIRifleSoldierSquad.xml) and Nod's Militants (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODMilitantSquad.xml). The reach is so short that it earns no detector trait."
+        },
+        {
+          "path": "abilities/0",
+          "note": "Who sets a trap off rests on the data: the booby trap files under NOD/Props (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Props/NODBuildingBoobyTrap.xml and its husk, tech building and bridge companions) and SpecialPowerTemplates.xml (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/SpecialPowerTemplates.xml). There the traps cannot be detected; a garrison trap and a tech building trap also catch the owner's own side, a husk or bridge trap only others; a bridge charge destroyed by area fire still goes off, weaker. The wiki speaks of enemies for the capture traps. CNCNZ lists the trap as free; the data and the wiki give it a price.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1",
+          "note": "Capture and husk are one entry, as for every engineer of this game. The data's command set has one capture button; a husk is claimed by sending him into it, with no button of its own (https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODAvatarHusk.xml)."
+        },
+        {
+          "path": "abilities/2",
+          "note": "That a repair uses him up rests on the CNCNZ page alone."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from his lack of a weapon, very low speed and health, and the data that lets vehicles crush him."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/2/patterns",
+          "used": "no pattern",
+          "wanted": "a restore-structure pattern: give up the unit, or send it, to mend a friendly building or bridge at once",
+          "note": "The repair pattern covers mending vehicles and soldiers in the field, not a building restored in one go."
+        },
+        {
+          "path": "abilities",
+          "used": "(none)",
+          "wanted": "a pattern for calling an airlift for yourself",
+          "note": "For a fee the unit can call a transport aircraft that carries it elsewhere (Call for Transport). No pattern says this, so the button is left off for every unit that has it."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:foot allowed.speed-bands very-slow",
+          "note": "His data speed is under two thirds of the reference squad's, below what the word list expects of a soldier on foot."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r2, agent k4"
+    },
+    {
+      "id": "cnc3.scrin.devourer-tank",
+      "game": "cnc3",
+      "faction": "scrin",
+      "name": "Devourer Tank",
+      "flavour_affinity": [],
+      "class": "hover",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Nerve Center",
+        "basis": "Built at the Warp Sphere once a Nerve Center stands; the manual, wiki and data agree."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 1600,
+        "basis": "The Kane's Wrath price, about one and a half times the GDI Predator tank and twice the Seeker."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "traits": ["crush"],
+        "speed": "slow",
+        "speed_raw": 0.96,
+        "notes": "A hovering tank that can move in any direction, so it keeps its front to the enemy while sliding away or aside. It is a touch slower than the Rifleman squad and the Predator tank. It runs over basic infantry."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "A tank-sized hull with no turret; the whole vehicle turns to aim."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional"],
+        "notes": "A battle tank by kind, with a little less health than a Predator. The sides take a little more damage than the front and the rear half again as much. Ordinary vehicles cannot crush it, heavy crushers can."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Clears the fog as far as the Rifleman squad does."
+      },
+      "armament": [
+        {
+          "name": "Proton cannon",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "A single heavy beam after a short wind-up, then a pause. It reaches further than either of the other sides' main tanks, hits infantry for half damage and neutral civilian buildings for double, and cannot fire at aircraft. After a Conversion Beam charge the next ten shots come as a green beam that hits harder and more often; in the data these lose both the infantry penalty and the building bonus."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A Buzzer swarm of the same player can ride it, and a button on the tank orders the swarm off again. It has no seats for passengers."
+      },
+      "abilities": [
+        {
+          "name": "Conversion Beam",
+          "kind": "active",
+          "cooldown": "short",
+          "source": "innate",
+          "patterns": ["overclock-self"],
+          "summary": "Ordered at a Tiberium field, or at a building that stores Tiberium such as a refinery or extractor, the tank moves close and draws Tiberium in over a few seconds. A full load takes Tiberium worth a small fraction of the tank's price from that source and pays for ten charged shots, spent one per shot with no time limit; after that the normal beam returns. Reaper-17 can research Conversion Reserves at the Technology Assembler, which gives twice as many charged shots per load."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "It bursts into debris and leaves no husk. An attached swarm survives and drops free."
+      },
+      "strengths": [
+        {
+          "ref": "range:medium",
+          "why": "Outreaches every other main battle tank, so it can open fire on a tank line before the line can answer."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "Fed from Tiberium, it fires stronger and faster beams for a run of shots."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Takes punishment like a main battle tank."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:laser",
+          "why": "Its only gun cannot touch aircraft."
+        },
+        {
+          "ref": "damage:energy",
+          "why": "One beam at one target does poorly against infantry, hitting them for half."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "Flankers hurt it much more from behind."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "Cannot run from faster units."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "It has nothing to answer an air attack with."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers, rocket troops above all, survive its beam far better than vehicles do; without a swarm aboard they can close in on it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Its long beam is rated effective against vehicles and matches the Predator's firepower."
+        },
+        {
+          "ref": "unit:cnc3.nod.scorpion-tank",
+          "why": "Consistently proves the stronger of the two against Nod's Scorpion, a lighter tank it also outreaches."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:cnc3.scrin.buzzers",
+          "why": "A swarm riding on it cuts down the infantry it handles badly."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Any escort that clears soldiers covers its main ground weakness."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "It needs someone else to drive aircraft off."
+        }
+      ],
+      "memorable": "A turretless Scrin hover tank that drinks Tiberium to fire a stronger green beam.",
+      "as_player": "You aim with your whole hull and slide any way you like while doing it. Keep your front to the enemy, pick tanks off from just outside their reach, top up at a crystal field before a fight, and take a Buzzer swarm along for the infantry.",
+      "sources": [
+        {
+          "url": "https://cnc.fandom.com/wiki/Devourer_tank",
+          "title": "Devourer tank, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Infobox, Background, Game unit, Abilities and Upgrades: price, movement in any direction with no turret, long reach, weakness to infantry and aircraft, the Conversion Beam and Reaper-17 reserves.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility/notes",
+            "body",
+            "armour/notes",
+            "abilities/0",
+            "strengths/0",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos/0"
+          ],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/5/51/Command_and_Conquer_3_Tiberium_Wars_Manual.pdf/revision/latest",
+          "title": "Command & Conquer 3: Tiberium Wars manual (PDF)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Scrin vehicle entry (PDF page 24): a long-reaching proton cannon that Tiberium supercharges, the Nerve Center, Buzzers.",
+          "supports": ["name", "tier", "armament/0", "abilities/0", "roles/primary"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/Alien/Units/AlienDevourerTank.xml",
+          "title": "AlienDevourerTank.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Price, speed, health, sight, requirement, turret slot, Tiberium drawing module and its capacity.",
+          "supports": ["cost_band", "mobility/speed", "mobility/speed_raw", "armour", "sensors", "abilities/0"],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Weapon.xml",
+          "title": "Weapon.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "AlienDevourerBeamLaser and its charged form: reach, damage, the infantry and civilian building scalars, ground targets only, the Tiberium spent per shot.",
+          "supports": ["armament/0"],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://cncnz.com/games/kanes-wrath/scrin-units/",
+          "title": "Kane's Wrath Scrin units, CNCNZ",
+          "kind": "guide",
+          "accessed": "2026-12-27",
+          "note": "Devourer Tank entry: calls it hovering; the Conversion Beam's limited store and cost per shot.",
+          "supports": ["class", "mobility/base"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/base",
+          "note": "CNCNZ says it hovers, and so does StrategyWiki's Tiberium Wars page (https://strategywiki.org/wiki/Command_%26_Conquer_3:_Tiberium_Wars/Scrin_Units); the wiki says it moves in every direction, and its locomotor in the data is of the same build as the Seeker hovercraft's (GlobalData/Locomotor.xml, EA XML). The manual is silent."
+        },
+        {
+          "path": "mobility/handling",
+          "note": "Drift is the hover default. The sources show it moving any way at will, but the rule that turns that into strafe is for games where players drive."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The data puts the gun in a turret slot, but the wiki says the whole vehicle serves as the turret, so it is taken as fixed to the hull and aimed by turning the unit."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The manual calls it a proton cannon and the wiki a laser; it is a beam in the data, so laser."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "The wiki keeps the half damage to infantry and double to civilian buildings on charged shots; the charged weapon in the data has neither. The manual says that a charge also lengthens the reach; the data gives both beams the same.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0",
+          "note": "The wiki names allied refineries and extractors; the data's filter takes any Tiberium or money-storing structure and states no side (SpecialPower_ConversionBeam in GlobalData/SpecialPowerTemplates.xml, EA XML).",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The band follows the reload of the power in the data (SpecialPower_ConversionBeam in GlobalData/SpecialPowerTemplates.xml, EA XML); CNCNZ lists no wait at all.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "For the Reserves the wiki doubles the store; the data keeps the store and halves what each charged shot uses (Reaper17/Units/Reaper17DevourerTank.xml and Weapon.xml, EA XML). Either way the shots double.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Left empty: the data gives no bonus against armour and no official text or label names the job; the wiki's remark that it works well on vehicles is not a label."
+        },
+        {
+          "path": "counters/1",
+          "note": "The Scorpion's lower price and shorter reach are from its data files; the comparison of strength is the wiki's."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The rocket troops are reasoned from the half damage the beam does to infantry."
+        },
+        {
+          "path": "combos/1",
+          "note": "The two escort entries are reasoned from the weaknesses to infantry and aircraft."
+        },
+        {
+          "path": "combos/2",
+          "note": "Reasoned: it cannot fire upward."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "Hitscan: GlobalData/Weapon.xml (EA XML) gives the shot a speed that lands it at once and one lump of harm per shot; the drawn beam does no more. The manual and the wiki only speak of a beam and do not say how it lands."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r2, agent k2",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "overclock-self",
+          "wanted": "charge the weapon from a resource field",
+          "note": "The boost is filled by standing at Tiberium, is paid out of that source and lasts a count of shots, not a time; the Reaper Tripod has the same."
+        },
+        {
+          "path": "resources",
+          "used": "(none)",
+          "wanted": "a stock of charged shots refilled from the map",
+          "note": "Limited ammo would suggest the gun can run dry, and only the charged shots run out."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:hover allowed.speed-bands slow",
+          "note": "A hovering tank that moves a touch slower than the basic rifle squad."
+        }
+      ]
+    },
+    {
+      "id": "cnc3.nod.venom",
+      "game": "cnc3",
+      "faction": "nod",
+      "name": "Venom",
+      "lineage": "venom",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["scout", "anti-air"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Air Tower",
+        "basis": "Built at the Air Tower, an aircraft building that itself needs the second-tier building. Only Nod and its Marked subfaction field it."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 900,
+        "basis": "About four fifths of a Predator tank's price."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "speed": "very-fast",
+        "speed_raw": 3.16,
+        "notes": "A VTOL that flies low and can hang still. It moves about three times as fast as the rifle squad, a shade faster than the Orca and the Stormrider and a little faster than the Vertigo."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "medium",
+        "notes": "A slim VTOL with an engine pod on each side and guns under the nose, taken as a light scout helicopter."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 4 of the armour-class order decided: helicopters are light. Cannon, rocket, grenade and bullet damage all land in full, sniper fire barely at all, and no side is weaker than another. Its health matches the Orca's and is about half a Predator's."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": ["detector"],
+        "basis": "in-game",
+        "notes": "It clears the fog a quarter farther than the rifle squad. It detects hidden units as bought: Nod's out to the distance the rifle squad sees, the Marked of Kane's a quarter farther."
+      },
+      "armament": [
+        {
+          "name": "Machine guns",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "A pair of turreted guns under the nose that fire on the move. Deadly to soldiers, useful against aircraft and light vehicles and poor against bigger ones. They reach about three quarters as far as the rifle squad's rifles."
+        },
+        {
+          "name": "Spitfire laser",
+          "slot": "acquired",
+          "option_group": "tech-weapon",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "condition": "Nod only: after Laser Capacitors are researched at the Tech Lab, it takes the place of the machine guns.",
+          "summary": "A laser that fires in quick bursts, hits much harder than the guns and reaches a quarter farther. Larger vehicles still shrug much of the craft's fire off.",
+          "patterns": ["upgrade-in-field"]
+        },
+        {
+          "name": "Supercharged particle beam",
+          "slot": "acquired",
+          "option_group": "tech-weapon",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "condition": "Marked of Kane only: after Supercharged Particle Beams are researched at the faction's tech building, it takes the place of the machine guns.",
+          "summary": "A white-hot particle beam fired in rapid short shots, doing more damage than the guns and reaching a quarter farther.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Reflector Beam",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Mirrors under the craft let a Beam Cannon that has it within reach bounce its beam onward, to targets much farther off and to aircraft. It works only while the Venom holds still; flying away or being shot down ends the relay. The Beam Cannon gives the order, and several parked Venoms can hand the beam along.",
+          "patterns": ["relay-off-ally"]
+        },
+        {
+          "name": "Signature Generators",
+          "kind": "active",
+          "cooldown": "spam",
+          "source": "upgrade",
+          "summary": "Needs a cheap upgrade bought at the Air Tower, which fits every Venom. The button plants five false contacts on enemy radar, tight around the craft, for a long while, so a lone Venom reads like a squadron. Nothing false appears on the battlefield itself: anyone who looks at the spot finds a single aircraft, wearing the generator pod. It hides nothing and can be pressed again almost at once.",
+          "patterns": ["jam-sensors", "upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "The game shows it bursting into debris."
+      },
+      "strengths": [
+        {
+          "ref": "speed:very-fast",
+          "why": "Among the quickest aircraft, it can check any corner of the map and leave again."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "It uncovers hidden enemies near it for its side."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Sustained gunfire cuts down soldiers."
+        },
+        {
+          "ref": "hits:low-air",
+          "why": "Its guns can fight other aircraft, which the GDI Orca cannot do in return."
+        },
+        {
+          "ref": "cost:low",
+          "why": "Cheaper than the Orca and far cheaper than the Stormrider, so losing one hurts less."
+        },
+        {
+          "ref": "pattern:jam-sensors",
+          "why": "With the upgrade one craft looks like a large force on radar and draws defenders to the wrong place."
+        },
+        {
+          "ref": "pattern:relay-off-ally",
+          "why": "Hanging still, it lets a Beam Cannon shoot much farther and reach the sky."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Very fragile: anti-air fire of any sort brings it down fast."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its guns, and even the upgraded weapons, make little impression on larger vehicles."
+        },
+        {
+          "ref": "pattern:relay-off-ally",
+          "why": "Serving as a mirror pins it to one spot, an easy mark, and moving drops the relayed shot."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Anti-air weapons shred it, the GDI AA Battery above all."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Fliers that can shoot back, such as the Stormrider and the Firehawk, quickly get the better of it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its guns are lethal to foot soldiers."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Fliers with no answer in the air, such as the GDI Orca, can be shot down at no risk."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "It does respectable damage to light vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:relay-off-ally",
+          "why": "A Beam Cannon that bounces its beam off the hovering craft gains reach and can hit fliers."
+        },
+        {
+          "ref": "unit:cnc3.nod.beam-cannon",
+          "why": "The one gun in Nod's army that uses the Venom as its mirror."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Heavy walkers that break vehicles, such as the Avatar, are weak against soldiers and fliers and get a flying escort that handles both. The Redeemer gains in the same way."
+        }
+      ],
+      "memorable": "A cheap gunship that doubles as a flying mirror for beam artillery and can pose as a whole air fleet on radar.",
+      "as_player": "A fast, frail flyer: strafe soldiers and other aircraft and sniff out hidden enemies for your team. Hover still to bounce a friendly Beam Cannon's shot, or buy the generator and fake an air raid on the enemy minimap.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODVenom.xml",
+          "title": "NODVenom.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Price, speed, sight, health, turret, detector, the radar trick's false contacts and length, and the weapons it switches between.",
+          "supports": ["cost_band", "mobility", "armour", "sensors", "armament", "abilities/1", "on_death"],
+          "version": "Kane's Wrath 1.02"
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Venom_(Tiberium_Wars)",
+          "title": "Venom (Tiberium Wars), Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Infobox, Game unit, Abilities and Upgrades sections.",
+          "supports": [
+            "tier",
+            "body",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/8/8b/CCUC-CNC3-pcMANOLeUS.pdf/revision/latest",
+          "title": "Command & Conquer: The Ultimate Collection, Tiberium Wars manual (PDF), EA",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Nod aircraft entry on PDF page 14, upgrades on page 16 and abilities on page 17.",
+          "supports": ["roles", "armament/0", "abilities/1", "strengths", "counters"]
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Intelligence_Database",
+          "title": "Intelligence Database, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Copies the in-game database: the Venom entry and the Nod aircraft briefing call it a scout.",
+          "supports": ["roles", "body", "strengths"]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Weapon.xml",
+          "title": "Weapon.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "The minigun, laser and Marked of Kane particle beam entries: reach, damage type and air targeting.",
+          "supports": ["armament"],
+          "version": "Kane's Wrath 1.02"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "body/size",
+          "note": "Medium as a light scout helicopter, after the database's scout label. The wiki also calls it a gunship, which would read as an attack helicopter and so large."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The wiki infobox names an auto-cannon; the manual and the wiki's text say machine guns, and the data's damage type is gunfire. Machine gun is coded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/delivery",
+          "note": "Hitscan: GlobalData/Weapon.xml (EA XML) gives the shot a speed that lands it at once and one lump of harm per shot; the drawn beam does no more. The Marked of Kane beam works the same way. No page says how the bursts travel."
+        },
+        {
+          "path": "armament/2",
+          "note": "The Kane's Wrath manual (PDF page 14) names the Tech Center for this research and the wiki the Tech Lab. Weapon.xml also gives the beam a strong suppression effect that no page mentions, so no suppress trait is set.",
+          "sources_disagree": true
+        },
+        {
+          "path": "sensors/traits",
+          "note": "The Marked of Kane copy's longer detection is from MarkedOfKane/Units/MarkedOfKaneVenom.xml in EA's Kane's Wrath XML."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The wiki says the Venom must be stationary; that moving or dying breaks a shot already running is read from that. Black Hand has a Venom file in the data but no building that makes it."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The manual lists the Tech Lab for the upgrade; the wiki and LogicCommandSet.xml put it at the Air Tower in Kane's Wrath. Its price is in GlobalData/upgrade.xml and the short reload in GlobalData/SpecialPowerTemplates.xml, all EA's Kane's Wrath XML.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The other aircraft speeds are from GDIOrca.xml, AlienStormrider.xml and NODVertigo.xml in EA's Kane's Wrath XML."
+        },
+        {
+          "path": "combos/2",
+          "note": "That the Avatar's part in the pair is killing vehicles comes from the Game unit section of the Avatar (Tiberium Wars) page on the Command & Conquer Wiki, which is not cited. The Venom page names the Avatar and the Redeemer only as units it escorts well."
+        }
+      ],
+      "fit_notes": [],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r2, agent k3"
+    }
+  ]
+}

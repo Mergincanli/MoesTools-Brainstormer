@@ -1,0 +1,709 @@
+{
+ "$schema": "../../schemas/source-unit.schema.json",
+ "schema_version": "1.0.0",
+ "vocab_version": "1.3.0",
+ "game": "renegade",
+ "units": [
+  {
+   "id": "renegade.gdi.hotwire",
+   "game": "renegade",
+   "faction": "gdi",
+   "name": "Hotwire",
+   "flavour_affinity": [],
+   "class": "infantry",
+   "nature": "organic",
+   "availability": "open",
+   "roles": {
+    "primary": "support",
+    "secondary": [
+     "anti-infantry",
+     "area-denial"
+    ]
+   },
+   "tier": {
+    "band": null,
+    "basis": "Renegade has no tech tiers. She is on sale at any friendly purchase terminal from the start of a match, for as long as GDI's Barracks still stands."
+   },
+   "cost_band": {
+    "band": "low",
+    "raw": 350,
+    "basis": "Half the price of a main battle tank, the cost anchor, which puts her exactly on the bottom edge of the low band. She is cheaper than Gunner, Patch, the snipers and the heroes. Nod's twin of her, the Technician, has the same kit at the same price."
+   },
+   "mobility": {
+    "base": "foot",
+    "handling": "strafe",
+    "traits": [],
+    "speed": "medium",
+    "speed_raw": 1,
+    "notes": "She runs at the one pace every character shares, the free soldier's, so the ratio is one."
+   },
+   "body": {
+    "plan": "humanoid",
+    "size": "small",
+    "notes": "One soldier."
+   },
+   "armour": {
+    "class": "unarmoured",
+    "models": [
+     "charge-shield",
+     "weak-point"
+    ],
+    "notes": "Step 1 of the armour-class order: her infobox gives the Kevlar skin type, which the registry's armour map counts as unarmoured. She has twice a free soldier's health and the same armour bar, a second gauge that takes a share of each hit until it is empty and is topped up by vests, terminals and friendly repair guns. Like every soldier she takes far more from a hit to the head."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "This shooter has no fog of war: each player sees the battlefield directly."
+   },
+   "armament": [
+    {
+     "name": "Advanced Repair Gun",
+     "slot": "primary",
+     "family": "repair-tool",
+     "damage": "repair",
+     "mount": "free-aim",
+     "delivery": "beam",
+     "range": "short",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "low-air",
+      "structure"
+     ],
+     "affects": "allies",
+     "traits": [],
+     "summary": "A handheld beam that restores teammates and their vehicles, armour bar included, and their buildings. It mends twice as fast as the free Engineer's gun and reaches half as far again, still only a small part of a rifle's reach, and it never needs ammunition. Held on an enemy's planted charge or superweapon beacon it disarms it within seconds, in half the time an Engineer takes. On a building it does the most good at the master terminal inside.",
+     "patterns": [
+      "repair-allies"
+     ]
+    },
+    {
+     "name": "Remote C4",
+     "slot": "secondary",
+     "family": "explosives",
+     "damage": "explosive",
+     "mount": "free-aim",
+     "delivery": "place",
+     "range": "short",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "traits": [
+      "splash",
+      "finite-ammo"
+     ],
+     "summary": "Two sticky blocks to fix on the ground, a wall, a vehicle or a building's terminal and then set off with the alternate fire button, from some way off but not from anywhere. The blast hurts an area and does double damage to soldiers and vehicles, and the damage table rates it higher against buildings than any gun. A terminal restocks them. An enemy repair gun can disarm them first, and they are lost if she is killed.",
+     "patterns": [
+      "throw-explosive"
+     ]
+    },
+    {
+     "name": "Proximity C4",
+     "slot": "secondary",
+     "family": "explosives",
+     "damage": "explosive",
+     "mount": "free-aim",
+     "delivery": "place",
+     "range": "short",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "traits": [
+      "splash",
+      "finite-ammo"
+     ],
+     "summary": "Six mines that go off when an enemy comes close and ignore her own side. Teams mostly set them on the doorways and choke points of their own buildings, where the blast is normally enough to kill a soldier. The whole team shares one cap of thirty remote and proximity charges on the map, and laying another disarms the oldest. Enemy repair guns clear them.",
+     "patterns": [
+      "lay-mines"
+     ]
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "in-game",
+    "notes": "One player is the soldier."
+   },
+   "abilities": [],
+   "resources": [
+    "limited-ammo"
+   ],
+   "on_death": {
+    "outcomes": [
+     "respawn"
+    ],
+    "basis": "in-game",
+    "notes": "Nothing is left of her; the player returns at the base and may buy again."
+   },
+   "strengths": [
+    {
+     "ref": "weapon:repair-tool",
+     "why": "Her gun mends twice as fast as the free Engineer's and from half as far again, which can keep a tank or a building standing under fire."
+    },
+    {
+     "ref": "pattern:throw-explosive",
+     "why": "A second timed charge, one more than most classes carry, stacked with her two remote ones can destroy a building from its terminal without help."
+    },
+    {
+     "ref": "pattern:lay-mines",
+     "why": "Six proximity charges let one player seal a doorway or a tunnel mouth against intruders."
+    },
+    {
+     "ref": "cost:low",
+     "why": "A modest price for someone who can both hold a base together and bring an enemy building down."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "range:short",
+     "why": "Apart from the pistol that everyone carries, all she has works at close quarters, so she can barely answer an enemy at a distance."
+    },
+    {
+     "ref": "armour-class:unarmoured",
+     "why": "Extra health or not, she is a soldier on foot with no armour plating, and gunfire and vehicles hurt her in full."
+    },
+    {
+     "ref": "armour-model:weak-point",
+     "why": "A hit to the head does far more harm, and her work keeps her almost still beside a tank or a terminal."
+    },
+    {
+     "ref": "resource:limited-ammo",
+     "why": "Her charges are a small stock that comes back only at a purchase terminal in her own buildings."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "weapon:sniper",
+     "why": "A head shot from even a basic sniper rifle kills any soldier, and someone holding a repair beam on one spot is an easy mark."
+    },
+    {
+     "ref": "weapon:repair-tool",
+     "why": "Enemy engineers use their own repair guns to disarm her charges and mines before they can do their work."
+    },
+    {
+     "ref": "pattern:lay-mines",
+     "why": "Enemy proximity charges set at their doorways catch her as she tries to slip into a building."
+    },
+    {
+     "ref": "target:structure",
+     "why": "The enemy's automatic base tower, the Obelisk of Light for a GDI raider, usually keeps soldiers on foot from getting near."
+    },
+    {
+     "ref": "mobility-trait:crush",
+     "why": "An enemy vehicle moving fast enough kills her by running into her."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "target:structure",
+     "why": "Charges on the master terminal do a building far more harm than gunfire, and her own set can be enough to finish it."
+    },
+    {
+     "ref": "pattern:bombard-area",
+     "why": "Her gun disarms a planted superweapon beacon in half the time a free Engineer needs."
+    },
+    {
+     "ref": "pattern:lay-mines",
+     "why": "A proximity charge that she spots first is cleared with the same beam, opening a way through a guarded door."
+    },
+    {
+     "ref": "class:vehicle",
+     "why": "Her charges do double damage to vehicles, so one left standing within a short walk is easy prey."
+    },
+    {
+     "ref": "class:infantry",
+     "why": "A soldier who runs through a doorway she has mined seldom survives the blast, so raiders on foot struggle to get inside."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "role:transport",
+     "why": "An APC rush carries engineers into the enemy base, where they jump out and stack charges on one terminal."
+    },
+    {
+     "ref": "class:vehicle",
+     "why": "A tank that pushes forward lasts far longer when its driver or a follower can hop out and mend it."
+    },
+    {
+     "ref": "role:support",
+     "why": "Other engineers adding their remote charges on the same terminal can bring a building down in one go."
+    }
+   ],
+   "memorable": "The paid engineer whose quicker repair gun keeps a tank line alive, and whose own charges can level a building from the inside.",
+   "as_player": "You are the team's mechanic and wrecker: mend the tank or terminal from right beside it, clear enemy charges and mine your own doors. When a way opens, slip into an enemy building, stack your charges on its terminal and set off the remote pair just after the timed ones blow.",
+   "sources": [
+    {
+     "url": "https://cnc.fandom.com/wiki/Shai_Aviv",
+     "title": "Shai Aviv (Hotwire), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Infobox (price, building, health, armour type, loadout) and the Multiplayer section. The Background section retells the in-game EVA Data Link entry.",
+     "supports": [
+      "faction",
+      "cost_band",
+      "armour",
+      "armament/0",
+      "armament/1",
+      "armament/2",
+      "strengths/0",
+      "strengths/3"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Renegade_weapons",
+     "title": "Renegade weapons, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Weapon, equipment and damage-type tables taken from Prima's official strategy guide: both repair guns, the three kinds of C4 and the multiplier per kind of target.",
+     "supports": [
+      "armament/0/range",
+      "armament/0/delivery",
+      "armament/0/damage",
+      "armament/1/damage",
+      "armament/1/traits",
+      "armament/2/damage",
+      "counters/3"
+     ]
+    },
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest",
+     "title": "Command & Conquer: Renegade manual (scan), file hosted by the Command & Conquer Wiki",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "PDF pages 6, 7, 10 and 11: purchase terminals, the master control terminal, beacons and who disarms them, the repair gun and the C4 charges.",
+     "supports": [
+      "armament/0",
+      "armament/1",
+      "armament/2",
+      "countered_by/1",
+      "counters/0",
+      "counters/1"
+     ]
+    },
+    {
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799",
+     "title": "Character Stats, Steam Community guide for Command & Conquer: Renegade",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "Engineers, Snipers and Key sections: run speed, twice the health and repair rate of the Engineer, the extra timed charge, bringing a building down alone, APC rushes. Marked by its author as a first draft.",
+     "supports": [
+      "mobility",
+      "armour",
+      "armament/0",
+      "strengths",
+      "countered_by/0",
+      "counters/0",
+      "combos"
+     ]
+    },
+    {
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3174978239",
+     "title": "Multiplayer Basics, Steam Community guide for Command & Conquer: Renegade",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "Repairs and MCTs, Beacons and building sections: disarming at double the rate, the terminal as the weak spot, base towers keeping soldiers off. Same author as the character guide, so one witness.",
+     "supports": [
+      "armament/0",
+      "countered_by/1",
+      "countered_by/3",
+      "counters/1"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "roles/primary",
+     "note": "Step 2 speaks of a unit whose only weapon is a tool, and she also carries charges that hurt. Support is kept, as the batch's registry note settles, because her job is the repair gun's."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Anti-infantry follows from the blast of her charges, their double damage to soldiers and the anti-personnel label that the proximity C4 page (https://cnc.fandom.com/wiki/Feather_proximity_C4) puts on the mines; area denial follows from the mines. No source gives her either label."
+    },
+    {
+     "path": "strengths/1",
+     "note": "Sources split on the timed charges. Her page's infobox and the two infantry building pages (https://cnc.fandom.com/wiki/Barracks_(Renegade) and https://cnc.fandom.com/wiki/Hand_of_Nod_(Renegade)) give one; the same page's Multiplayer text, the Technician page (https://cnc.fandom.com/wiki/Technician_(Renegade)) and the character guide give two. Two is used.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0/delivery",
+     "note": "The weapons table gives the gun a shot speed, which the delivery rule alone would read as a travelling shot. EA's code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp) settles a hit at once from that very speed upward, and the repair gun's page (https://cnc.fandom.com/wiki/Gizmo_repair_gun) shows a stream kept on the target, so beam is used.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0/can_target",
+     "note": "No page read shows the gun mending a helicopter. Low air is listed because the manual and the guides name vehicles, and the Weapons factory page (https://cnc.fandom.com/wiki/Weapons_factory_(Renegade)) counts the helicopters among them."
+    },
+    {
+     "path": "armament/1/range",
+     "note": "No source gives a reach for setting a charge, so the explosives family's default stands; EA's code tosses it a short way (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/c4.cpp). The remote charge's page (https://cnc.fandom.com/wiki/Hair-Trigger_remote_C4) says it sticks to surfaces and that setting it off has a limit of range, without a figure."
+    },
+    {
+     "path": "armament/0",
+     "note": "That the gun also refills the armour bar rests on EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp). A comment there says soldiers get only armour back this way, while the basics guide says a teammate's health is restored and the damage table gives the repair type its full effect on soldiers.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/1",
+     "note": "That a remote charge goes when its owner dies is read from EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/c4.cpp), which defuses one whose owner is gone."
+    },
+    {
+     "path": "armament/2",
+     "note": "The trigger, the doorway use and the cap rest on the proximity C4 page (https://cnc.fandom.com/wiki/Feather_proximity_C4) and EA's code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/c4.cpp), which counts remote and proximity charges together against thirty per team. A server may differ."
+    },
+    {
+     "path": "countered_by",
+     "note": "The sniper, enemy-mine and base-tower entries are reasoned from facts the sources give: head shots kill, mines guard entrances, towers keep soldiers off."
+    },
+    {
+     "path": "countered_by/4",
+     "note": "Running soldiers over rests on EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp), which squashes an enemy hit by a fast enough vehicle."
+    },
+    {
+     "path": "counters/2",
+     "note": "Reasoned from the repair gun clearing planted charges."
+    },
+    {
+     "path": "counters/3",
+     "note": "Reasoned from the C4 row of the damage table; no source pairs her against vehicles."
+    },
+    {
+     "path": "counters/4",
+     "note": "Rests on the proximity C4 page (https://cnc.fandom.com/wiki/Feather_proximity_C4), which says its blast usually kills whoever sets it off and that teams lay it to keep raiders out."
+    }
+   ],
+   "fit_notes": [
+    {
+     "path": "armament/0/patterns",
+     "used": "repair-allies",
+     "wanted": "disarm-charges",
+     "note": "The same beam also removes planted charges and superweapon beacons. No registered pattern covers disarming."
+    },
+    {
+     "path": "roles",
+     "used": "anti-infantry, area-denial",
+     "wanted": "anti-armour",
+     "note": "Her charges do double damage to vehicles, but the role asks for a damage type that C4 does not carry."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent r3"
+  },
+  {
+   "id": "renegade.shared.rocket-soldier-officer",
+   "game": "renegade",
+   "faction": "shared",
+   "name": "Rocket Soldier Officer",
+   "lineage": "rocket-soldier",
+   "flavour_affinity": [],
+   "class": "infantry",
+   "nature": "organic",
+   "availability": "open",
+   "roles": {
+    "primary": "anti-armour",
+    "secondary": [
+     "anti-infantry"
+    ]
+   },
+   "tier": {
+    "band": null,
+    "basis": "Renegade has no tech tiers. Both sides sell him from the start, for as long as the Barracks or the Hand of Nod still stands."
+   },
+   "cost_band": {
+    "band": "very-low",
+    "raw": 225,
+    "basis": "About a third of the price of a main battle tank, the cost anchor, and so under the half that starts the low band. He costs a little more than the chaingun Officer and a little over half as much as GDI's Gunner."
+   },
+   "mobility": {
+    "base": "foot",
+    "handling": "strafe",
+    "traits": [],
+    "speed": "medium",
+    "speed_raw": 1,
+    "notes": "He runs at the one pace every character shares, the free soldier's, so the ratio is one."
+   },
+   "body": {
+    "plan": "humanoid",
+    "size": "small",
+    "notes": "One soldier."
+   },
+   "armour": {
+    "class": "unarmoured",
+    "models": [
+     "charge-shield",
+     "weak-point"
+    ],
+    "notes": "Step 1 of the armour-class order: his infobox gives the Kevlar skin type, which the registry's armour map counts as unarmoured. He has half as much health again as a free soldier and the same armour bar, and like every soldier takes far more from a hit to the head."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "This shooter has no fog of war: each player sees the battlefield directly."
+   },
+   "armament": [
+    {
+     "name": "Rocket Launcher",
+     "slot": "primary",
+     "family": "rockets",
+     "damage": "armour-piercing",
+     "mount": "free-aim",
+     "delivery": "projectile",
+     "range": "long",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "low-air",
+      "structure"
+     ],
+     "traits": [
+      "splash",
+      "magazine"
+     ],
+     "summary": "The Locust launcher throws unguided rockets that fly at about a seventh of a rifle bullet's speed and reach twice as far. Both the hit and its blast do double damage to soldiers. It is the cheap answer to tanks, weaker at that job than the Volt rifle or the ion cannon, and each rocket barely marks a building. A six-shot clip goes out at a steady, unhurried pace, then a reload takes a few seconds; terminals restock him. GDI's Gunner fires the same launcher faster and, by the guide, harder.",
+     "patterns": []
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "in-game",
+    "notes": "One player is the soldier."
+   },
+   "abilities": [],
+   "resources": [
+    "limited-ammo"
+   ],
+   "on_death": {
+    "outcomes": [
+     "respawn"
+    ],
+    "basis": "in-game",
+    "notes": "Nothing is left of him; the player returns at the base and may buy again."
+   },
+   "strengths": [
+    {
+     "ref": "damage:armour-piercing",
+     "why": "Official text calls the launcher's rounds anti-tank, so a cheap soldier can hurt any vehicle."
+    },
+    {
+     "ref": "range:long",
+     "why": "His rockets reach twice as far as a rifle, letting him harry vehicles and pelt buildings from safety."
+    },
+    {
+     "ref": "weapon-trait:splash",
+     "why": "Each rocket bursts, so even a near miss hurts a soldier, who takes double damage from it."
+    },
+    {
+     "ref": "cost:very-low",
+     "why": "Cheap enough that several players can field one early in a match."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "delivery:projectile",
+     "why": "His rockets are slow and unguided, so a quick vehicle drives out of their path."
+    },
+    {
+     "ref": "armour-class:unarmoured",
+     "why": "Half as much health again as a free soldier and no armour plating: a sniper or a car's gun soon finishes him."
+    },
+    {
+     "ref": "weapon-trait:magazine",
+     "why": "After six rockets he has a few seconds of reloading with nothing to fire but a pistol."
+    },
+    {
+     "ref": "resource:limited-ammo",
+     "why": "His rockets are a fixed stock, and official text says rocket soldiers call for clearly more backing in the field than common troops."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "speed:>=fast",
+     "why": "Fast vehicles easily sidestep the rockets and close the gap."
+    },
+    {
+     "ref": "weapon:machine-gun",
+     "why": "Buggies and Humvees, made to cut down soldiers, catch him up close where slow rockets struggle to hit them."
+    },
+    {
+     "ref": "weapon:sniper",
+     "why": "A single head shot from a sniper rifle kills him."
+    },
+    {
+     "ref": "mobility-trait:crush",
+     "why": "A vehicle that reaches him at speed simply runs him over."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:vehicle",
+     "why": "Anti-tank rockets from far off wear vehicles down; official text calls a rocket soldier the quickest way to stop a Flame Tank loose inside the base."
+    },
+    {
+     "ref": "target:structure",
+     "why": "A crowd of rocket soldiers firing on one building the enemy is not watching can bring it down."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "Helicopters have thin armour, so every rocket that connects hurts them badly."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "role:anti-armour",
+     "why": "Gunners and other rocket officers who gather in a tunnel can pour rockets into a building before its engineers react."
+    },
+    {
+     "ref": "unit:renegade.shared.rocket-soldier-officer",
+     "why": "Numbers are the point: many of them on one target bring a building down quickly."
+    },
+    {
+     "ref": "class:vehicle",
+     "why": "While friendly tanks keep the enemy busy repairing one building, rocket soldiers can strike another."
+    },
+    {
+     "ref": "role:support",
+     "why": "An engineer's repair gun restores his health and armour bar, so he can stay out in the field."
+    }
+   ],
+   "memorable": "A cheap soldier whose slow rockets worry every tank and, fired beside enough friends, can topple a whole building.",
+   "as_player": "You are the team's low-cost tank deterrent: stay back, lead your shots on slow armour and duck out of sight to reload. Fast cars and snipers are your bane, so keep cover close. Gather a few more rocket players and you can ambush a building together.",
+   "sources": [
+    {
+     "url": "https://cnc.fandom.com/wiki/Rocket_soldier_officer",
+     "title": "Rocket soldier officer, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Infobox (price, buildings, health, armour type, loadout), Background and Multiplayer sections.",
+     "supports": [
+      "faction",
+      "cost_band",
+      "armour",
+      "armament/0",
+      "strengths/1"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Locust_rocket_launcher",
+     "title": "Locust rocket launcher, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Weapon box (users, flight speed, reach, clip, reload, multipliers), Background and Gameplay.",
+     "supports": [
+      "armament/0",
+      "strengths/2",
+      "weaknesses/0",
+      "weaknesses/2",
+      "countered_by/0"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Renegade_Files",
+     "title": "Renegade Files, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Copies the official Renegade website: the entries on the Rocket Launcher, the Rocket Soldier, the Humvee and the Buggy.",
+     "supports": [
+      "roles",
+      "armament/0/damage",
+      "strengths/0",
+      "weaknesses/3",
+      "countered_by/1",
+      "counters/0"
+     ]
+    },
+    {
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799",
+     "title": "Character Stats, Steam Community guide for Command & Conquer: Renegade",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "Rockets and Lasers, Snipers and Key sections: rate of fire, clip and carried stock, the Gunner comparison and rocket officer rushes. Marked by its author as a first draft.",
+     "supports": [
+      "mobility",
+      "armour",
+      "armament/0",
+      "resources",
+      "countered_by/2",
+      "counters/1",
+      "combos/1"
+     ]
+    },
+    {
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3176273526",
+     "title": "Multiplayer Basic Tactics, Steam Community guide for Command & Conquer: Renegade",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "Rushes and Siege sections: the rocket character rush, the tunnel rocket rush and switching buildings while engineers are busy. Same author as the character guide, so one witness.",
+     "supports": [
+      "counters/1",
+      "combos/0",
+      "combos/2"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "roles/secondary",
+     "note": "Anti-infantry comes from the blast and from the double damage the launcher's page shows against flesh. No official text calls him anti-infantry."
+    },
+    {
+     "path": "armament/0/damage",
+     "note": "Armour-piercing rests on the website's anti-tank wording. The weapon table files hit and blast alike as steel, which favours soldiers, not armour."
+    },
+    {
+     "path": "armament/0",
+     "note": "The comparisons of shot speed and reach with the rifle use the weapons table (https://cnc.fandom.com/wiki/Renegade_weapons)."
+    },
+    {
+     "path": "armament/0/summary",
+     "note": "The Gunner comparison: his page (https://cnc.fandom.com/wiki/Nigel_Grant) and the character guide agree that he fires faster. Only the guide says each rocket also hits harder, while the launcher's page gives a single set of figures for every user.",
+     "sources_disagree": true
+    },
+    {
+     "path": "weaknesses/3",
+     "note": "The website's rocket soldier entry describes the campaign's Rocket Soldier. The Officer sold in multiplayer has no entry of his own but carries the same launcher; the same holds for counters/0."
+    },
+    {
+     "path": "combos/3",
+     "note": "Reasoned from the repair gun healing soldiers; that it also refills the armour bar rests on EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp). A comment there says soldiers get only armour back this way, while the Multiplayer Basics guide (https://steamcommunity.com/sharedfiles/filedetails/?id=3174978239) says their health is restored.",
+     "sources_disagree": true
+    },
+    {
+     "path": "countered_by/1",
+     "note": "Reasoned: the website has both cars built against soldiers. It also calls the Humvee weak to explosives, so at a distance the fight can go his way."
+    },
+    {
+     "path": "countered_by/2",
+     "note": "Reasoned from the guide's remark that even the basic sniper rifle kills any soldier with one head shot."
+    },
+    {
+     "path": "countered_by/3",
+     "note": "Running soldiers over rests on EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp), which squashes an enemy hit by a fast enough vehicle."
+    },
+    {
+     "path": "counters/2",
+     "note": "Rests on the counter sections of the Apache page (https://cnc.fandom.com/wiki/Apache_(Renegade)) and the Orca page (https://cnc.fandom.com/wiki/Orca_(Renegade)), which name rocket launchers or rockets as a danger to them. The vehicle guide (https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495) finds aircraft hard to hit, so much depends on the aim."
+    }
+   ],
+   "fit_notes": [
+    {
+     "path": "roles",
+     "used": "anti-armour, anti-infantry",
+     "wanted": "anti-air",
+     "note": "The Apache and Orca pages praise rockets against helicopters, but the role asks for reach into high air, a layer this game does not have."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent r3"
+  }
+ ]
+}
