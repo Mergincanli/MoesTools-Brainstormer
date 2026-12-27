@@ -70,15 +70,15 @@ describe('the data and the fixtures', () => {
     problems.forEach((ps, i) => assert.deepEqual(ps, [], `fixture ${Object.keys(FILES)[i]}:\n${fmt(ps)}`))
   })
 
-  test('N3: the satisfiable links are worked out from the data (the sheet counts 71 in countered_by, 2 never satisfiable)', () => {
+  test('N3: the satisfiable links are worked out from the data (the sheet counts 78 in countered_by, 3 never satisfiable)', () => {
     const links = new Set()
     for (const p of Object.values(data.patterns)) {
       for (const r of p.generator?.countered_by || []) links.add(r.ref)
       for (const v of p.variants) for (const r of v.overrides?.countered_by || []) links.add(r.ref)
     }
     const never = [...links].filter(l => !data.isSatisfiable(l)).sort()
-    assert.equal(links.size, 71)
-    assert.deepEqual(never, ['immune:stack-to-overload', 'weapon-trait:stun'])
+    assert.equal(links.size, 78)
+    assert.deepEqual(never, ['immune:sap-enemy-fire', 'immune:stack-to-overload', 'weapon-trait:stun'])
     // the links the parts add (N4) can all be satisfied
     for (const l of ['damage:emp', 'damage:melee', 'hits:low-air', 'hits:high-air', 'class:aircraft']) assert.ok(data.isSatisfiable(l), l)
     // a range no family has by default and no pattern implies can't be held (G11)

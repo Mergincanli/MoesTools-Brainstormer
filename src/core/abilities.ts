@@ -134,11 +134,11 @@ function toolOptions(ix: Index, d: Draft, rs: Reaches, role: string): Option[] {
 
 const roleIsFixed = (d: Draft): boolean => d.inputs.role !== null || d.locks.includes('roles')
 
-/** Was this ability placed for an input or a lock (its needs are forced, G5)? A pattern is on a card once (A6), so the
- *  pattern tells a locked ability, whether it is the lock itself or a copy being checked. */
+/** Was this ability placed for an input, a lock or a source of a remix (its needs are forced, G5, RM3)? A pattern is on a
+ *  card once (A6), so the pattern tells a locked ability, whether it is the lock itself or a copy being checked. */
 function abilityForced(d: Draft, a: AbilityDraft): boolean {
   if (d.locked.signature?.pattern === a.pattern || d.locked.abilities?.some(x => x.pattern === a.pattern)) return true
-  return d.needs.some(n => n.by === `pattern:${a.pattern}` && n.forced)
+  return d.needs.some(n => n.forced && (n.by === `pattern:${a.pattern}` || (n.rule === 'RM3' && n.links.every(l => l === `pattern:${a.pattern}`))))
 }
 
 /** The patterns that can meet a group of pattern: and category: links. */

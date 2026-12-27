@@ -47,7 +47,7 @@ They are in `research/registry-notes/games-r5.md` now.
 ## Patterns
 
 - **`pay-for-each-shot` is taken out of the registry.** It repeats an idea that the pattern cleanup of 25 December 2026 folded: a price is no pattern. The Basilisk and the Plan B keep `bombard-area`. The two edits that would have linked it on the older Commander and Ghost are not made.
-- **`sap-enemy-fire` stays,** with a wider line: it covers breaking an enemy's morale. Four units use it.
+- **`sap-enemy-fire` stays,** with a wider line: it covers breaking an enemy's morale. The Librarian has it, and three units are immune to it.
 - **Four mechanics stay fit notes:** appearing in the place of a leader who is used up (Bloodthirster), a doom on an area with a refund (Queen Altea), not being fired on without an order (Seer) and pushing fliers away (Sky Lord). Each has one unit, and the first is close to `merge-into-unit`.
 - **`expose-core` and `chain-leap` stay patterns of their own.**
 
@@ -57,4 +57,4 @@ They are in `research/registry-notes/games-r5.md` now.
 
 ## Open, with the value kept
 
-28 points hold for want of a source or a ruling. Each has an uncertain entry on its unit. The ones that need a ruling are in the report's list of rule problems.
+28 points hold for want of a source or a ruling. 25 are about one unit, and each of those has an uncertain entry there, except the Founder's confidence (OP-62), which has no field to hang one on. Three are about the whole batch (X-03, X-05, X-09). The ones that need a ruling are in the report's list of rule problems.

@@ -39,3 +39,17 @@ The jobs' own lists stand in each `fill/<job>/report.json` and `check.json` unde
 - **Refused pages, not read:** a GameSpot article and a GameSpot preview, a GameFAQs guide and its mirror, a TV Tropes page (all 403), warhammer-guide.ru (no answer), three searches in the wiki.gg interface (blocked).
 - **A Steam announcement page (d4-dow1)** gave only menus; the Steam news feed gave the text.
 - **One brief not followed (u4-uaw).** The coder read part of `docs/fields.md` in the repository instead of in its own copy. Nothing was written there.
+
+## Merge pass
+
+- **The first edits of two agents overlapped.** Both changed the same list on one unit. The script that applies edits checks the old value first, takes replacements before removals and removals from the highest index down, so nothing was lost. Keep that order.
+- **A point the second agent overturned has no third reader.** Twelve points were decided that way. The final review gets the list.
+
+## Patterns
+
+- **An agent can only write in its own copy of the repository.** Four groups worked in four copies, and the files and lists came together afterwards. `check:generator` then fails in each copy on the number of patterns. That is expected.
+- **The generated tests move with every new pattern:** the number of counter links (`tests/check-cards.test.mjs`), the signature counts (`tests/core-roles.test.mjs`), the seed that shows the leader switch (`tests/core-abilities.test.mjs`) and the list of links no card can meet (`tests/roll-card.test.mjs`).
+- **A name in an example can stop a naming word.** `check:generator` says there is no collision, because it lets a naming word stand inside a real name. The generator reads the part before a colon as a name of its own, so "Breach: Fault Line" made the word Breach unusable. Only the test on second tries showed it. After new patterns, measure how many cards need a second try.
+- **An old fault in remixes** showed on a new seed: an ability from a source did not get what it needs above the spice. Fixed in `src/core/abilities.ts`, with a test.
+- **The page reader** keeps a PDF as if it were text (the Dark Crusade manual on Steam), so the copy cannot be read. Fetch the PDF by hand and use `pdftotext`.
+- **Pages that would not open:** the old unit pages on classic.battle.net, three wikis on Diablo II (two refuse, one has an expired certificate), one page on Wikipedia (too many requests), and siliconera, giantbomb and gamespot (they refuse). All were left alone, and other pages are cited.

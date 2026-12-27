@@ -2607,7 +2607,7 @@
           "kind": "passive",
           "source": "innate",
           "summary": "A stinking cloud of methane hangs around the wagon at all times. Grunts inside it hit harder and are harder to hurt; enemies inside it do less damage and lose armour. The Good Stuff upgrade widens it.",
-          "patterns": ["rally-allies"]
+          "patterns": ["rally-allies", "sap-enemy-fire"]
         },
         {
           "name": "Methane Delivery",
@@ -2615,7 +2615,7 @@
           "cooldown": "long",
           "source": "innate",
           "summary": "Catapults a keg to a spot some way off. The burst hurts what it lands on and leaves a cloud that for a while does what the aura does: it lifts Grunts and weakens enemies standing in it. A long wait follows. The Good Stuff upgrade makes the shell and its cloud stronger.",
-          "patterns": ["leave-hazard-zone", "rally-allies", "throw-explosive"]
+          "patterns": ["leave-hazard-zone", "rally-allies", "throw-explosive", "sap-enemy-fire"]
         }
       ],
       "on_death": {
@@ -2776,12 +2776,6 @@
       ],
       "fit_notes": [
         {
-          "path": "abilities/0/patterns",
-          "used": "rally-allies",
-          "wanted": "buff-and-curse-aura",
-          "note": "One cloud both strengthens nearby allies and weakens enemies inside it; rally-allies covers only the first half."
-        },
-        {
           "path": "armament",
           "used": "no weapon",
           "wanted": "the wagon's weak plain attack",
@@ -2818,12 +2812,10 @@
           "armament",
           "abilities/0/kind",
           "abilities/0/source",
-          "abilities/0/patterns",
           "abilities/0/summary",
           "abilities/1/kind",
           "abilities/1/source",
           "abilities/1/cooldown",
-          "abilities/1/patterns",
           "abilities/1/summary",
           "on_death",
           "on_death/notes",
@@ -2837,7 +2829,7 @@
           "confidence"
         ],
         "wrong_paths": [],
-        "notes": "Sampled by the batch r4 checker (seed r4-2026-12-24) and re-checked field by field against its sources; research/r4/checker/checks.json lists every field and verdict. Nothing was found wrong."
+        "notes": "Sampled by the batch r4 checker (seed r4-2026-12-24) and re-checked field by field against its sources; research/r4/checker/checks.json lists every field and verdict. Nothing was found wrong. abilities/0/patterns and abilities/1/patterns are left out of checked_paths: batch R5 linked sap-enemy-fire to both after the check."
       },
       "researched_by": "batch r4, agent b10"
     }
