@@ -97,7 +97,7 @@ The rule: never six or more words in a row from a page.
 
 - **The full comparison** of 27 December 2026 went over all units, all patterns, this record and the game notes. It took every page of the Command & Conquer Wiki, GameReplays, CNCNZ, StrategyWiki, Steam, W3D Hub and the published game code that the library names, and the pages that the four new patterns cite: about 1,350 addresses. No unit and no pattern shares a run of words with them. About a dozen short matches came up in the record, such as lists of unit names. They are reworded, in text only.
 - **11 addresses could not be read:** folders, misspelt addresses in the record, a page that answered with an error, and two that asked us to slow down. No unit and no new pattern of this part cites any of them.
-- **The manuals** were compared by hand, because the tool can't read a PDF: one for Renegade and three for Kane's Wrath and Tiberium Wars. No shared runs. The scan of the 2007 manual has some garbled words, so that comparison is weaker.
+- **The manuals** were compared by hand, because the tool can't read a PDF: one for Renegade and three for Kane's Wrath and Tiberium Wars. The only shared run is the name of a game. The scan of the 2007 manual has some garbled words, so that comparison is weaker.
 
 ## What went wrong
 
