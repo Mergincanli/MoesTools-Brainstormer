@@ -70,7 +70,7 @@ A unit counts once in a category, however many of its patterns it uses.
 | Infiltration | 3 | 2 | 13 |
 | Progression | 2 | 3 | 31 |
 
-In the registry without a pattern file: Brace (`brace`) and Fire countermeasures (`fire-countermeasures`). No researched unit needs them yet, so they are not counted.
+In the registry without a pattern file: Brace (`brace`), Fire countermeasures (`fire-countermeasures`), Relay a shot off an ally (`relay-off-ally`) and Grow segments (`grow-segments`). No researched unit needs them yet, so they are not counted.
 
 ## 4. Patterns by how many franchises use them
 

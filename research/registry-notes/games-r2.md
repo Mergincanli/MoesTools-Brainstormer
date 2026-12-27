@@ -29,7 +29,6 @@ Entries: `cnc-td`, `cnc-ts`, `cnc3`, `renegade` in `games_r2.json`. `check_games
 
 - **TD and Renegade:** the anchor is 700, the mean of the GDI Medium Tank (800) and the Nod Light Tank (600). The Light Tank therefore falls in "low", and the Mammoth (1,500) in "very high".
 - **TS:** the anchor is 800 (Titan and Tick tank).
-- **TW:** the anchor is 1,100 (the Predator). The mean of the three main battle tanks is about the same: Scorpion 700, Devourer 1,600, the latter needing the Nerve Center. Thresholds are rounded to the nearest 50. The Devourer's 1,600 comes from the wiki only; I did not cross-check it.
 - **Renegade price errors on the wiki:**
   - The Airstrip page swaps the Light Tank and Flame Tank prices, and the Apache and Transport helicopter prices. The unit pages give Light 600, Flame 800 and Apache 900.
   - The Transport helicopter is 700 on the Weapons factory page but 900 on its own page.
@@ -39,11 +38,9 @@ Entries: `cnc-td`, `cnc-ts`, `cnc3`, `renegade` in `games_r2.json`. `check_games
 ## Speeds
 
 - **TS:** Light infantry 5 comes from the wiki infobox only. I could not reach a copy of rules.ini to check it.
-- **TW:** patch 1.05 made all infantry about 20% faster, and the infoboxes may mix values from before and after it. The Rifleman squad is 57 and the Militant squad 43, which looks inconsistent. Compare only values the page ties to one version, and lower confidence otherwise.
 
 ## Damage and armour maps
 
-- **TW:** lasers (Avatar, Obelisk, Tripod), the Shatterer's sonic beam and the Devourer's shot are all of type "Cannon", and flamethrowers are "Grenade". Lasers (Avatar, Obelisk, Tripod) are energy, the Shatterer's beam is sonic and flamethrowers are fire, whatever their category. Named exception (step 3 under armament[].damage).
 - **TS:** the warhead names are rules.ini names shown in the infoboxes. RailShot and RailShot2 are mapped to armour-piercing as a judgement call. Warheads I could not match to a clear meaning were left out: Super (the Obelisk), TankOGas, Organic, Shard, Slimer, RPG and Fire2.
 - **No armour_map for TD, TS or TW.** Their categories cut across our classes:
   - TD's Steel covers the Light tank, APC, Orca, Apache and Mammoth.
@@ -188,6 +185,40 @@ Written in the batch R2 preparation, before any unit of this game was coded, and
   - Manual: the railgun (called Mass Driver there) against vehicles; the ramjet against material; flamethrower and chemical sprayer against people; remote C4 for structures; proximity C4 for moving targets; shotgun and Tiberium rifle good close up. The repair gun mends vehicles and base defences and also disarms.
 - **Chemical sprayer on vehicles:** [its page](https://cnc.fandom.com/wiki/Venom_chemical_sprayer) says the in-game database rates it almost useless; the resist table and the character guide rate it usable. Record the disagreement on the Chem Warrior.
 - **Not official:** the wiki's infobox role field and prose, and player guides. Some weapon pages reprint Westwood lore (Gizmo repair gun): say so in the source note.
+
+### Command & Conquer 3: Tiberium Wars (`cnc3`)
+
+Written in the batch R2 preparation, before any unit of this game was coded, and checked by a second researcher.
+
+- **No type line.** A unit's in-game type and description sit in a string file EA did not release (the XML holds only `Type:` and `Desc:` keys). So roles step 1 reads the unit's manual paragraph.
+- **Official text.** The manuals are kind official. The copy-check cannot read a PDF, so check those paraphrases by hand.
+  1. [Kane's Wrath manual](https://static.wikia.nocookie.net/cnc_gamepedia_en/images/1/19/CC3KWpcMANfinal.pdf/revision/latest), with a text layer: the units new in Kane's Wrath, PDF pages 8 to 17, all but the Rocket Harvester.
+  2. [Tiberium Wars manual](https://static.wikia.nocookie.net/cnc_gamepedia_en/images/5/51/Command_and_Conquer_3_Tiberium_Wars_Manual.pdf/revision/latest), an image scan: GDI units on PDF pages 16 and 17, Nod on 20 and 21, Scrin on 24 and 25. The [transcript](https://cnc.fandom.com/wiki/Command_%26_Conquer_3:_Tiberium_Wars_manual) stops after the GDI infantry.
+  3. [Ultimate Collection manual](https://static.wikia.nocookie.net/cnc_gamepedia_en/images/8/8b/CCUC-CNC3-pcMANOLeUS.pdf/revision/latest): both games with a text layer, so the easiest to search. It never shipped, rewrites a few paragraphs (the Seeker's) and gets some requirements wrong (Annihilator Tripod, Devastator).
+  4. [Intelligence Database](https://cnc.fandom.com/wiki/Intelligence_Database), kind wiki (note that it copies the in-game database): longer entries for most GDI and Nod units of Tiberium Wars and most Kane's Wrath additions. It has none for Titan, Wolverine, Mobile Repair Transport, Zone Shatterer, ZOCOM Orca, Reckoner, Mantis, Ravager or Mechapede, and of the Scrin units of Tiberium Wars it covers only the Mastermind and the Annihilator Tripod.
+- **What each step reads.** Step 1 reads the manual paragraph. Step 4, roles.secondary and the drop rule read the manual and the database: the database often adds a target (the Stealth Tank's and Avatar's entries name armour).
+- **Not official:** the wiki's infobox `role`, `useguns` and `usearmor` fields and its prose (a label on a weapon still counts at roles.secondary and can_target step 3), StrategyWiki, CNCNZ, and voice lines.
+- **Step 1 names** (still apply each role's requires):
+  - scout: Pitbull and Attack Bike (both detect stealth), Orca, Seeker (the 2007 manual only says it seems built for scouting, the reprint calls it well suited: keep scout and note both in uncertain).
+  - Sniper Team: its name gives marksman and its reconnaissance training gives scout. Neither has a target, so step 3 decides: marksman.
+  - Wolverine: called a scout, but speed 70 and sight 500 are both medium and it detects nothing, so scout's requires fail.
+  - siege: Juggernaut, Specter, Behemoth, Vertigo (its name says bomber).
+  - anti-armour: Missile Squad. anti-air: Mantis.
+  - Shard Walker: names infantry and air defence; its air bonus picks anti-air.
+  - raider: the Ravager is named, but 75 against 57 is only medium, so skip it.
+  - transport: the GDI APC's paragraph names no role, and one squad seat fails transport anyway. The Reckoner is called an APC, which is no alias, but step 2 gives it transport (its gun is a dummy).
+  - engineer: Engineer, Combat Engineer. infiltrator: Saboteur. logistics: harvesters.
+  - Repairing buildings (Engineer, Saboteur, Assimilator) is not support, whose requires ask for repairing vehicles or soldiers.
+  - The Rig's "heavy support" does not say repair or firepower: read no role from it. The mobile Rig has no weapon and no repair (commented out in `GDIRig.xml`); guns, repair drones and detector belong to its deployed Battle Base.
+- **Database labels for roles.secondary step 1**, in our words: Venom, a scout; Zone Raider, a scouting unit; Beam Cannon, artillery; Flame Tank, anti-infantry; Slingshot, anti-air only. The 2007 manual's Mortars upgrade text (PDF page 19) gives the Pitbull scouting and anti-air.
+- **Reading strong and weak text.** Infantry, squads, humans, flesh and enemy Engineers mean infantry. Vehicles, armour and walkers mean armour. Structures name no role, and neither does light armour (as for Tiberian Dawn).
+- **Data bonuses** (XML `DamageScalar` lines on a stock main weapon):
+  - Air: Gun Walker, Shard Walker and Raider Buggy guns (200%); Pitbull, Stealth Tank and Mantis rockets (150%).
+  - Armour: Ravager shards (225%).
+  - Not stock: the Attack Bike's 200% against air needs Tiberium Core Missiles; Mechapede segments and epic-unit hardpoints are added. Flame's 150% is against buildings only.
+  - Extra damage written on the target's side (`GlobalData/Armor.xml`) hits particular units, such as rocket soldiers or the sonic tanks, not a kind of target: no step 4 role. Use it in matchups.
+- **Text against data.** Stealth Tank: text names armour, only the data shows air, so anti-armour, then anti-air. Raider Buggy: text names infantry, so anti-infantry, then anti-air. Gun Walker: text names infantry and air, the bonus is air, so anti-air.
+- **Subfaction copies** differ. A base paragraph counts for a copy only as far as the copy keeps what it describes (the Black Hand Commando has no stealth, its Specter no cloak). Compare the XML files too: of the three Raider Buggies, only the two subfaction ones detect stealth.
 
 ## Game-wide mechanics
 
@@ -344,6 +375,42 @@ Written in the batch R2 preparation, before any unit of this game was coded, and
 - **Radar** (no trait): by default every player's radar shows nearby units of both sides, cloaked enemies aside. No unit takes `radar`.
 - **Buildings:** every gun does at least a little damage from outside, so can_target includes structures. The Master Control Terminal inside takes far more, and C4 works best there (manual; Combat/building.cpp). By the character guide, grenades hurt the outer walls more than the terminal, and the Grenadier is the one free soldier able to bring a building down alone.
 - **Money and caps:** the team shares harvester income, and players earn from damage, kills and repairs (no bought unit takes `gather-resources`). A server option caps a team's vehicles (8 by default, harvester aside). No type has a cap of its own: availability `open`, heroes included.
+
+### Command & Conquer 3: Tiberium Wars (`cnc3`)
+
+Written in the batch R2 preparation, before any unit of this game was coded, and checked by a second researcher. It covers Kane's Wrath 1.02 skirmish and multiplayer. "XML" is EA's released data (research notes).
+
+- **Basic orders** (no pattern): move, attack, attack move, assault move, reverse, force move, force attack, formation move, stop, scatter, waypoints, rally points, four stances ([Stance](https://cnc.fandom.com/wiki/Stance)) and Return to Airfield. None is an ability. There is no retreat or reinforce order. A unit's other buttons are its own abilities.
+- **Veterancy** (`earn-veterancy`): units gain three ranks from the damage they deal, or from crates ([Veterancy](https://cnc.fandom.com/wiki/Veterancy)).
+  - Never rank (XML `GlobalData/ExperienceLevels.xml`): Nod and Scrin harvesters, all MCVs, Surveyor, Emissary, Explorer, GDI and ZOCOM Engineers, Assimilator, Fanatics, Cultists, Ox, Carryall. GDI-side harvesters do rank. Fanatics and Cultists say so in weaknesses, unarmed units in notes.
+  - Rank effects stay off; bands use the unranked unit. Elite is +25% damage and +40% health. Heroic adds health, double fire rate and self-healing, but in the data no damage over elite (the manual says it hits harder: data wins). Leave out the extra speed and range the wiki claims.
+  - Black Hand flame units arrive veteran and Black Hand Commandos heroic: say so in notes.
+- **Suppression** (no pattern, not an armour model): human infantry under heavy fire go prone, slower and harder to hurt ([Infantry Suppression](https://cnc.fandom.com/wiki/Infantry_Suppression)). Never suppressed in the data: Zone Troopers, Zone Raiders, Awakened, Enlightened, Scrin infantry, Confessors and the Confessor Cabal. The manual and page add Fanatics, but the data lets them be suppressed (as hard as Grenadiers): uncertain. Cover near objects is also off. Mention in armour.notes where it matters. The Confessor Cabal and Purifier suppress enemies and steady allies: record that on them.
+- **Garrisons** (`carry-passengers` on the building, which is not researched; nothing on the riders): up to three squads fire out of a civilian building ([Garrisoning](https://cnc.fandom.com/wiki/Garrisoning)). Zone Troopers, Zone Raiders, Shock Troopers, Disintegrators and Ravagers cannot (XML `BaseObjects/BaseCivilianStructure.xml`). The page also bars Mastermind, Prodigy and Assimilator: uncertain.
+  - A weapon that clears a garrison says so in its summary (flame weapons, Grenadier grenades and the like).
+- **Transports** (enter, leave and unload are universal keys). One transport slot holds one squad, so count seats in squads and give the soldier number in crew.notes. A one-squad carrier never gets the transport role.
+  - APC, Hammerhead, Mobile Repair Transport, Heavy Harvester, Behemoth: one squad, firing from inside: `passenger-sets-weapon`, no passenger weapon entries. Riders die with the carrier.
+  - Reckoner: two squads, three once deployed; riders fire only when deployed: `passenger-sets-weapon`. It deploys by button, or once when it takes a killing blow. The XML lets riders out alive when it dies, the wiki says they die: XML wins, uncertain.
+  - Epic units (MARV four, Redeemer two, Eradicator three): infantry go in for good and become turrets: `passenger-sets-weapon`.
+- **Call for transport** (off; pattern wanted: call an airlift for yourself): for a fee, most infantry and lighter vehicles on the GDI side, and Nod's and its Marked subfaction's, can summon a V-35 Ox or Carryall ([Call for transport](https://cnc.fandom.com/wiki/Call_for_transport)). Black Hand, Scrin, heavy units, harvesters, MCVs and aircraft cannot; `GlobalData/LogicCommandSet.xml` shows who has the button. Manuals list it for the Shadow Team and Heavy Harvester, the XML does not. The two carriers come only this way and are not researched.
+- **Repair and rearming** (no pattern): repair drones from vehicle and air buildings, and other healing buildings, stay off and are never self-repair. The Mobile Repair Transport and the Rig's Battle Base carry their own: `repair-allies`. Orca, ZOCOM Orca, Firehawk and Vertigo fly home to reload (`limited-ammo`); the Hammerhead does not.
+- **Husks** (on_death `wreck`): Juggernaut, Behemoth, Avatar (Marked of Kane's too), Purifier and both Scrin tripods (Annihilator, Reaper) leave one. It decays, and heavy or epic units can crush it ([Husk](https://cnc.fandom.com/wiki/Husk)). Titan, Gun Walker, Redeemer, Eradicator and Mechapede leave none.
+- **Engineers** (not game-wide): Engineer, Combat Engineer, Saboteur and Assimilator take enemy buildings (`capture-structure`) and husks (`recover-wreck`), and repair friendly buildings and bridges. Record it on each.
+- **Crushing** (mobility trait `crush`): a unit runs over any whose crushable level is below its own crusher level (XML `CrusherInfo`). Most ground vehicles crush basic infantry.
+  - No trait: APC, Pitbull, Wolverine, Mobile Repair Transport, Attack Bike, Raider Buggy, Beam Cannon, Seeker, Explorer, Scrin harvester. Mechapede: its parts and body disagree; leave it off, uncertain.
+  - Heavy crushers (Mammoth, Juggernaut, Behemoth, Titan, Avatar, Purifier, both tripods) also flatten ordinary vehicles, main tanks included, and heavy infantry. Titans slow while doing so and cannot crush each other. Epic units flatten all but epics. Dozer Blades raise the Scorpion and Reckoner one level: notes.
+  - Heavy infantry (Zone Troopers, Zone Raiders, Enlightened, Shock Troopers, Ravagers) are safe from ordinary vehicles: say so in armour.notes.
+  - Only epic units can crush Commandos, Mastermind, Prodigy, Buzzers, Scrin harvesters and the Drone Ship: strength `immune:crush`, with that exception in the reason (as Generals).
+  - A crusher smaller than medium still gets the trait, with the size break in atypical.
+- **Armour facing** (armour model `directional`): read the unit's armour set in XML `GlobalData/Armor.xml`. Side 110% and rear 150% (Titan 110 and 120, MARV 100 and 125) means directional, walkers included. No side or rear lines: harvesters, Attack Bike, Seeker, Corrupter, Wolverine, Nod MCV, Emissary, Drone Ship, all aircraft. The Nod-side Commando and Saboteur have them although the manual speaks of vehicles: code it, uncertain. Mechapede: none in the XML, 110 and 150 in the infobox: XML wins, uncertain.
+- **Tiberium** (off): fields hurt infantry except Scrin, Zone Raiders, Zone Troopers and Tiberium Troopers: strength `immune:toxic` on those. Protection from an upgrade is notes. Healing that Scrin get from Tiberium goes in armour.notes, not self-repair.
+- **Upgrades**: bought at a building, one reaches every unit of its type at once, fielded ones too: `upgrade-in-field` (Paired entries). An upgrade that only changes numbers is notes.
+- **Support powers** (off; none gives a unit a new button, so never source commander-power). Call-ins add no unit to research. That includes the Scrin Mothership, which is summoned at the Signal Transmitter, not built ([Mothership](https://cnc.fandom.com/wiki/Mothership)). A power that only changes numbers, such as the [Railgun accelerator](https://cnc.fandom.com/wiki/Railgun_accelerator), is named in the weapon's summary.
+- **Stealth and detection** (per unit): `cloak`, and the stealth and detector traits. Cover from a Cloaking Field or Disruption Tower is no cloak of the unit's. A cloak bought by upgrade (the Vertigo's pods) is an upgrade ability.
+- **EMP** (per unit): each EMP weapon or button links `disable-machine`: Grenadier EMP grenades (upgrade), the Raider Buggy's EMP Burst (upgrade), the EMP Blast of the Awakened and Enlightened. Shields against EMP from upgrades are notes.
+- **Mind control**: since patch 1.02 it cannot take epic units or Commandos ([patch 1.02](https://cnc.fandom.com/wiki/Kane%27s_Wrath_patch_1.02)): strength `immune:mind-control`.
+- **Build limits**: availability unique for the GDI Commando, the Nod and Marked of Kane Commandos, the Mastermind and the Prodigy; limited for the Black Hand Commando (two) and the epic units (XML `MaxSimultaneousOfType`).
+- **Fog and sight**: skirmish has fog of war, so sight bands come from figures. Nothing depends on power or a relay. Crates are off.
 
 ## Research notes
 
@@ -563,3 +630,22 @@ Written in the batch R2 preparation, before any unit of this game was coded.
   - The Transport Helicopter is unarmed in multiplayer, whatever its page says about guns and lifting.
 - **Seat figures that clash:** the Weapons factory page (GDI APC, MRLS), the Transport Helicopter infobox, the Airstrip page (Transport), CNCNZ (APCs, Transport) and a passenger remark on the Stealth Tank page. Use the seats under Game-wide mechanics.
 - **Citing.** EA's code is kind official; it holds rules and defaults, not unit figures. A guide carries a code only when the unit cites it. CNCNZ and GameFAQs may block bots: leave them then.
+
+### Command & Conquer 3: Tiberium Wars (`cnc3`)
+
+- **EA's data** (kind official): https://github.com/electronicarts/CnC_Modding_Support, folder `Kanes Wrath/Xml`. Read branch main only (commit 3aad8e4; `GlobalData/TheVersion.xml` says 114, patch 1.02). Other branches hold unreleased patches. Raw prefix: https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/
+  - Who builds what: `GlobalData/LogicCommandSet.xml` lists each factory's build buttons; `LogicCommand.xml` gives each button's object id.
+  - A unit's file: `<Faction>/Units/<id>.xml`, in GDI, NOD, Alien, SteelTalons, ZOCOM, BlackHand, MarkedOfKane, Reaper17 or Traveler59. `<Faction>/<Faction>.xml` lists what is compiled. Missing values are inherited (`inheritFrom`, `BaseObjects/`).
+  - Squads: the squad object holds speed and sight and names its members (`InitialPayload`); weapons sit in the member's file.
+  - Weapons: the `Template=` name under `WeaponSetUpdate`, then `GlobalData/Weapon.xml` (`AttackRange`, `AntiMask`, damage type and scalars). Armour: `ArmorSet Armor=`, then `GlobalData/Armor.xml`. Speed: the NORMAL `LocomotorSet`. Sight: `ShroudClearingRange`.
+  - Stale files that nothing compiles: `ZOCOM/Units/GDIRifleSoldierSquad.xml` and `GDIMissileSoldierSquad.xml` (wrong speeds; ZOCOM uses the GDI files) and `BlackHand/Units/NODMetaUnit.xml` (the Redeemer is `NOD/Units/NODMetaUnit.xml`). Go by the command sets, not by which files exist.
+  - XML beats the wiki and manual where they differ: record sources_disagree.
+- **Internal names that mislead.** NODRaiderTank Scorpion, NODScorpionBuggy Raider Buggy, NODMobileArtillery Specter, NODBunkerTruck Reckoner, NODMetaUnit Redeemer, BlackHandStealthTank Mantis, BlackHandCustomWarmech Purifier, MOKCyborgInfantry Awakened, MarkedOfKaneImprovedCyborgInfantry Enlightened, GDISonicTank Shatterer, GDIAAScout Slingshot, SteelTalonsRepairAPC Mobile Repair Transport, AlienStalker Ravager, AlienRazorDrones Disintegrators, AlienBlinkMastermind Prodigy, AlienCustomizableVehicle Mechapede, AlienMCV Drone Ship. Buildings: GDIMedicalBay Armory, GDIArmory Tech Center, NODTechAssemblyPlant Tech Lab, AlienGateway Warp Sphere, AlienWarpBeacon Gravity Stabilizer.
+- **Roster traps.** Marked of Kane has no Militant squad or Flame Tank. Reaper-17 has the Stormrider but no Mastermind, Devastator or Planetary Assault Carrier. Traveler-59 has no Devourer. Black Hand has no aircraft, Shadow Team, Avatar or Stealth Tank. Confessor (as a Militant squad leader) and Black Disciple are upgrade members, not units.
+- **Tiers.** Titan, Wolverine, Mobile Repair Transport, Gun Walker and Shard Walker are t1 with no extra building. Shadow Team and Enlightened are labelled tier 3 but need only the Secret Shrine (t2). The wiki's tier 4 is t3. Harvesters need the Refinery or Extractor but record the factory (War Factory, Warp Sphere), as cnc-td does; name the other in tier.basis. Manual requirement lines predate patches (1.02 swaps the 2007 gates of Beam Cannon and Stealth Tank): use the infobox or XML.
+- **Speed and sight.** Aircraft use flying speed. Jumps, gliders, blinks and teleports are abilities, not speed. Read sight from the squad, not a member (the Ravager page gives a member's). Stormrider sight: XML 400, wiki 500. Ignore the undocumented height vision bonus keys.
+- **Targets.** An `AntiMask` with an airborne entry hits air: list low-air and high-air (the game has one air layer). No ships, so never naval.
+- **Damage types, named exceptions (step 3 under armament[].damage):** every laser, particle beam, proton, disintegrator or plasma weapon is energy; every sonic weapon sonic; flamethrowers fire; Tiberium sprays and pools toxic. The wiki's category often says otherwise (lasers as Cannon, plasma as Rocket or Grenade). All else follows damage_map. Upgraded weapons follow the same rule.
+- **Prices.** The Scorpion costs 800 (XML); its infobox says 700. Never take a Tiberium Wars price where 1.02 changed it.
+- **Other gaps.** The Kane's Wrath manual leaves the Attack Bike out of Tiberium Core Missiles; the wiki and XML include it.
+- **Wiki titles.** Units from Tiberium Wars mostly end "(Tiberium Wars)"; Kane's Wrath additions are bare or end "(Kane's Wrath)". Check each title.
