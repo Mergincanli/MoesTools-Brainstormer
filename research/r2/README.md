@@ -14,8 +14,8 @@ R2 was paused on 24 October 2026, during its prep. On 26 December 2026 Mustafa a
 
 ## How it ran
 
-1. **Prep.** Tiberian Dawn had notes from October. Command & Conquer 4 had nothing, so it got new notes. An editor worked in the skeptic's corrections, and a trim picked 19 units ([prep/trim.json](prep/trim.json)).
-2. **Opening check.** The rules had changed since the last check, so two coders coded the same two units apart from each other: the Stealth Tank and the Cyborg Commando. 53 of 56 fields reached the 80% line. Three did not: second roles (50%), all roles together (67%) and the cooldown of abilities (50%). The rules themselves are unclear there, so the batch coded on by the current rules. The advice for those points is in rule problems 230, 232 and 237. No separate analyst drafted it, as the runbook asks. Details: [opening/agreement.md](opening/agreement.md).
+1. **Prep.** Tiberian Dawn had notes from October. Command & Conquer 4 had nothing, so it got new notes. An editor added the corrections of the second reader. Then 19 units were picked ([prep/trim.json](prep/trim.json)).
+2. **Opening check.** The rules had changed since the last check, so two coders coded the same two units apart from each other: the Stealth Tank and the Cyborg Commando. 53 of 56 fields reached the 80% line. Three did not: second roles (50%), all roles together (67%) and the cooldown of abilities (50%). The rules themselves are unclear there, so we went on with the current rules. The advice for those points is in rule problems 230, 232 and 237. The runbook asks for a separate analyst to draft this advice and for a second agent to check it. We did not do that step. Details: [opening/agreement.md](opening/agreement.md).
 3. **Fill.** Nine jobs of one or two units each coded the other 17 units. One agent researched and coded the units. A second agent, of another model family, read the whole job again at the sources. Their doubts are in [fill/hesitations.md](fill/hesitations.md), and those of the two opening units in [opening/hesitations.md](opening/hesitations.md).
 4. **Merge pass.** The 19 units were compared with each other. 12 of 13 findings were confirmed. They came down to 9 separate problems, all corrected ([merge/README.md](merge/README.md)).
 5. **Patterns.** Three groups, each with a writer, a skeptic and a fix round. The skeptics confirmed 67 corrections ([patterns/README.md](patterns/README.md)).
@@ -66,7 +66,7 @@ R2 was paused on 24 October 2026, during its prep. On 26 December 2026 Mustafa a
 
 - **Main roles:** anti-armour 6, siege 3, engineer 2, infiltrator 2, support 2, and one each of raider, scout, anti-infantry and assault.
 - **Tiers:** t1 9, t2 6, t3 4.
-- **New in the library:** a truck that becomes a base, a soldier who crawls on after his death and steals a tank, a tank that grabs its victim, a walker that throws its guns away to run, and tanks that link up by a laser web.
+- **New in the library:** a truck that becomes a base, a soldier who is shot down, crawls on and steals a tank, a tank that clamps one enemy in its claws, a walker that throws its guns away to run, and tanks that link up by a laser web.
 - **Few "assault" units this time:** one of 19 has it as main role, against 26 of the 85 units of batch R4 (40 before the last rule-fix round).
 
 ## The new patterns
@@ -86,7 +86,7 @@ All ten are `proposed`, like the older ones: Mustafa approves them in a pattern 
 | `crawl-on-after-death` | you are shot down, and part of you fights on | Cyborg Commando |
 | `grab-and-hold` | you take one enemy out of the fight by holding it | Scorpion Tank |
 
-The two texts of the older patterns `dampen-missile-fire` and `rally-allies` were widened a little, so that they are true for the new units as well.
+The two texts of the older patterns `dampen-missile-fire` and `rally-allies` were widened a little, so that they are true for the new units as well. One version of `dampen-missile-fire` can now also be a key you press, as on the Spanner, and has its own good and bad matchups.
 
 ## Units that break rules, and gaps
 
@@ -120,17 +120,17 @@ The patterns did worse than the units. 16 of the 21 faults were a confidence wor
 
 - **Units:** mostly small things. One was bigger: a tag said that every rocket unit counters the Scorpion Tank, while the sources name cannons only. The check of the rule questions found another. Three units had a trait, "the shot goes through", from a guide page that they did not cite, which our rules forbid. The Scorpion Tank now cites that page. The Refractor and the Cyborg Commando lost the trait.
 - **Patterns:** most remarks were about cards. A card gave false advice, for example that an ability carries you into a fight, when it only helps you get out once you are hurt. The app's unit builder can now give one version of a pattern its own advice. This also took a wrong line off many cards of older patterns: a card told the player to use an ability that works by itself.
-- **Tools:** an earlier fix of this batch in the app (swapping the only part for a place) forgot who fires the gun. That is corrected, with two new tests.
+- **Tools:** in the unit builder, swapping a part could empty its place or stop working. Both are repaired. The first of these repairs forgot who fires the gun, and that is right again too. Two new tests cover the last two faults.
 
 ## Copied wording
 
 The rule: never six or more words in a row from a page.
 
 - **While the batch ran,** each agent compared its own file with the pages it had read.
-- **The full comparison** of 27 December 2026 went over all units and patterns, this whole record and the game notes. It took every page of the Command & Conquer Wiki, GameReplays, CNCNZ, StrategyWiki and the published game code that the library names, and every other page that this batch names. 1,083 addresses could be read. 12 matches came up in this record: 11 in the kept October drafts (lists of unit and power names, and a row of speeds) and 1 in the pattern record. They are reworded, in text only. Two more are in the notes of batch R1 and are the title of a wiki page.
+- **The full comparison** of 27 December 2026 went over all units and patterns, this whole record and the game notes. It took every page of the Command & Conquer Wiki, GameReplays, CNCNZ, StrategyWiki and the published game code that the library names, and every other web page that this batch names. 1,083 addresses could be read. 12 matches came up in this record: 11 in the kept October drafts (lists of unit and power names, and a row of speeds) and 1 in the pattern record. They are reworded, in text only. Two more are in the notes of batch R1 and are the title of a wiki page.
 - **21 addresses could not be read.** They are folders, start pages, and addresses that no longer exist or refuse a program. No unit and no new pattern of this batch cites any of them.
-- **Two PDF manuals** were compared by hand, because the tool can't read a PDF: the [Tiberian Dawn manual](https://static.wikia.nocookie.net/cnc_gamepedia_en/images/e/e9/CC-Manual.pdf/revision/latest) and the [Command & Conquer 4 manual](https://store.steampowered.com/manual/47700). No shared runs.
-- **The released game code** was compared once more as plain text, because the tool can skip words in it. No shared runs. That came out of the test of each site, which was run after the fill and not before it ([prep/site-test.md](prep/site-test.md)).
+- **Two PDF manuals** were compared by hand, because the tool can't read a PDF: the [Tiberian Dawn manual](https://static.wikia.nocookie.net/cnc_gamepedia_en/images/e/e9/CC-Manual.pdf/revision/latest) and the [Command & Conquer 4 manual](https://store.steampowered.com/manual/47700). No shared runs. The kept drafts of the two paused games name ten more PDF files. Eight were compared in the same way, and one list of unit names is in another order now. Two hold no readable text.
+- **The released game code** was compared once more as plain text, because the tool can skip words in it. No shared runs. We found this gap with a test of four of our sites. The test should have run before the units were coded, but it ran after. About 30 other sites, used by the new patterns, were not tested ([prep/site-test.md](prep/site-test.md)).
 
 ## What went wrong
 
@@ -143,18 +143,18 @@ The rule: never six or more words in a row from a page.
 
 **Left for Mustafa.** Until he answers, the current rules hold, and nothing waits for it.
 
-1. **Make one pattern of two?** `build-structure` has a version where a unit drives out and becomes a building for good. That is nearly the same as the new `unpack-into-base`. Advice: make them one pattern.
-2. **Two pairs that should never share a card?** The crawling vehicle thief with `hijack-vehicle`, and two abilities that both clean bad effects off friends. Advice: yes to both.
-3. **Who holds the retreat key** on a vehicle with a commander? With a driver and a gunner it is the driver. With a commander no rule says it, so the pattern is kept off such vehicles. Advice: the driver.
-4. **Abilities that use up the unit**, such as blowing yourself up or becoming a building for good, still get a cooldown on a card, which makes no sense. Advice: give them "once per life" instead.
-5. **The 18 rule questions**, with one piece of advice for each. Advice: take them in one round after the last game of this batch, with the older open ones.
+1. **Make one pattern of two?** `build-structure` has a version where a unit drives out and becomes a building for good. That is nearly the same as the new `unpack-into-base`. They can become one pattern, or stay two that never share a card. Advice: make them one.
+2. **Keep two pairs off the same card?** First pair: two ways to steal a vehicle, one of them only after the thief has lost his legs. Second pair: two abilities that both take bad effects off friends. Advice: yes to both.
+3. **What about abilities that use up the unit?** Blowing yourself up, or becoming a building for good, works only once. A card still gives such an ability a cooldown, which makes no sense. The card can say "once per life", or it stays as it is. Advice: once per life.
+4. **When to take the 18 rule questions?** Each has its own advice in [rule-problems.md](rule-problems.md). Now, or in one round after the last game of this batch, with the older open ones. Advice: one round.
 
 **Taken in the batch** (each can be reversed):
 - No separate pattern for "makes enemy fire worse": two older patterns were widened instead.
-- A stun for `grab-and-hold` and a latch for one version of `crawl-on-after-death` in the generator, by the rule on hard control that Mustafa approved earlier (5B).
+- In the generator, `grab-and-hold` counts as a stun: the victim can't act. One version of `crawl-on-after-death` counts as a latch: something that clings to you until you shake it off. Both follow the rule that Mustafa approved for such effects (5B).
 
 ## Left open
 
+- **The retreat key.** By an approved rule only the driver has the keys that move the unit (rule A5). The generator does not see yet that going home is such a key. So `retreat-to-base` is kept off vehicles with a commander until a small change in the code.
 - **Notes for researchers show up in the app.** A unit's text can say "see uncertain" or "modes/0", which points at another field of its record. Older units have this too. The app could leave such pointers out.
 
 ## Kept for later
