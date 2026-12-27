@@ -6,18 +6,27 @@
   "status": "proposed",
   "name": "Strip effects",
   "aliases": ["dispel", "purge", "area cleanse"],
-  "source_terms": ["System Restore", "Dispel Magic", "Purge", "Restoration", "Protection Suzu", "EMP", "Compression Blast"],
+  "source_terms": [
+    "System Restore",
+    "Dispel Magic",
+    "Purge",
+    "Restoration",
+    "Protection Suzu",
+    "EMP",
+    "Compression Blast",
+    "Cleansing Aura"
+  ],
   "category": "support",
   "also_in": ["control"],
-  "summary": "On a key, the unit wipes temporary effects in an area: boosts come off enemies and harmful effects off friends, and in some forms only one of the two. It deals little or no damage and, unless it leaves a ward behind, blocks nothing afterwards, so an enemy can boost again and a new slow can still land. Its worth is timing: the moment an enemy's boost goes up, or a friend is burning, slowed or marked. repair-allies cleanses a friend it repairs, burn-energy empties the bar that pays for abilities, block-abilities locks keys for a time, and jam-sensors hides from electronics.",
+  "summary": "On a key, or all the time around it, the unit wipes temporary effects in an area: boosts come off enemies and harmful effects off friends, and in some forms only one of the two. It deals little or no damage and, unless it leaves a ward or never stops, blocks nothing afterwards, so an enemy can boost again and a new slow can still land. On a key its worth is timing: the moment an enemy's boost goes up, or a friend is burning, slowed or marked. repair-allies cleanses a friend it repairs, burn-energy empties the bar that pays for abilities, block-abilities locks keys for a time, and jam-sensors hides from electronics.",
   "counterplay": [
-    "Bait it with a small effect first, then land the real one while it recharges.",
-    "Stagger your effects, so one use cannot wipe them all.",
     "Kill or drive off whoever carries it before you commit a big effect.",
     "Fall back on plain damage: it lifts effects, not bullets.",
+    "Bait it with a small effect first, then land the real one while it recharges.",
+    "Stagger your effects, so one use cannot wipe them all.",
     "Stay outside its reach until your effect has done its work."
   ],
-  "source_units": ["cnc4.gdi.spanner"],
+  "source_units": ["cnc4.gdi.spanner", "uaw.masari.queen-altea", "uaw.masari.seer"],
   "other_examples": [
     {
       "game": "cnc4",
@@ -128,26 +137,29 @@
     }
   ],
   "player_translation": {
-    "summary": "A support key that does little or no harm: watch for the effect that matters and answer it. The skill is timing, and the risk is wasting it.",
+    "summary": "A support tool that does little or no harm: watch for the effect that matters and answer it. The skill is timing, and the risk is wasting it.",
     "as_user": [
       "Hold it for the moment it counts, when the effect you can lift is doing the most.",
       "Stay close enough to reach what you want to wipe, but behind your front line.",
       "Do not spend it on one small effect when a bigger one is about to land.",
-      "Watch the icons over the units near you: they tell you when to use it."
+      "Watch the icons over the units near you: they tell you when to use it.",
+      "It needs no key: stay near the friends who are burning, slowed or marked, and it does its work by itself."
     ],
     "as_target": [
+      "Go for whoever carries it before you commit your big effect, because near that unit the effect may not last.",
       "Watch for the wave: it can end an effect you were counting on, so do not stake a push on one boost or one slow.",
-      "Spread your effects over time, so one use cannot undo all of them at once.",
-      "Go for whoever carries it, or draw it out with a small effect before you commit the big one."
+      "Spread your effects over time, so one use cannot undo all of them at once."
     ],
     "teammates": [
-      "Call out what needs wiping, so it is used when it counts.",
-      "Have your push ready, since the wipe opens a short window before effects come back.",
       "Guard whoever carries it, because the enemy will want them gone before using a big effect.",
+      "Call out which effect hurts your side most, so that the wipe goes where it is needed.",
+      "Go to it when you are burning, slowed or marked, since it can only help those within its reach.",
+      "Have your push ready, since the wipe opens a short window before effects come back.",
       "On the other side, players stagger their effects and watch for the wave."
     ],
     "controls": [
       "Q: the wipe, around you or at the spot under the cursor, with a cooldown; one counted key.",
+      "Aura: no key; it works on the friends who are close.",
       "The universal keys work as on every unit."
     ],
     "feedback": [
@@ -303,6 +315,60 @@
       "name": "Lingering ward",
       "summary": "On a key, leave a ward for a few seconds: friends inside shed each new harmful effect as it lands, and enemies inside cannot keep a boost.",
       "min_spice": 3
+    },
+    {
+      "id": "cleansing-aura",
+      "name": "Cleansing aura",
+      "summary": "No key: friends close to you shed harmful effects by themselves, and new ones do not take hold while they stay near.",
+      "min_spice": 2,
+      "seen_in": "Universe at War Seer and Queen Altea",
+      "overrides": {
+        "kinds": ["passive"],
+        "adds_strengths": [
+          {
+            "ref": "pattern:strip-effects",
+            "why": "Friends who stay close to it shed fire, slows and marks without anyone pressing a key."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:strip-effects",
+            "why": "It helps only friends who stay close, so they have to bunch up around it."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "weapon-trait:slow",
+            "why": "It frees friends from the slows that unit lands."
+          },
+          {
+            "ref": "weapon-trait:damage-over-time",
+            "why": "It puts out the lingering harm that unit leaves on friends."
+          },
+          {
+            "ref": "pattern:mark-target",
+            "why": "It washes a mark off a friend before the shots arrive."
+          },
+          {
+            "ref": "pattern:spread-infection",
+            "why": "It takes the sickness off friends before it can jump."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "range:>=long",
+            "why": "It must stay close to the friends it keeps clean, and long-range units can shoot it from outside the group."
+          },
+          {
+            "ref": "role:assault",
+            "why": "It stops no bullets, so a plain push with raw damage goes straight through it."
+          },
+          {
+            "ref": "weapon-trait:splash",
+            "why": "Friends who huddle around it for the cleanse are a good target for a blast."
+          }
+        ]
+      }
     }
   ],
   "generator": {

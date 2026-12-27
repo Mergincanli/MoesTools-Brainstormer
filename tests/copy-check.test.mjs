@@ -466,7 +466,7 @@ describe('copy-check on rendered wiki pages', () => {
     const s = await server((req, res) => {
       const u = new URL(req.url, 'http://x')
       if (u.pathname !== '/api.php') { res.writeHead(404); res.end('no'); return }
-      asked.push({ prop: u.searchParams.get('prop'), page: u.searchParams.get('page'), agent: req.headers['user-agent'] })
+      asked.push({ prop: u.searchParams.get('prop'), page: u.searchParams.get('page'), oldid: u.searchParams.get('oldid'), agent: req.headers['user-agent'] })
       const parse = { title: u.searchParams.get('page'), wikitext: { '*': WIKI_SOURCE }, ...(withText ? { text: { '*': WIKI_RENDERED } } : {}) }
       res.writeHead(200, { 'content-type': 'application/json' })
       res.end(JSON.stringify({ parse }))
@@ -493,6 +493,13 @@ describe('copy-check on rendered wiki pages', () => {
     const again = await copyCheck(quick(root))
     assert.equal(hits.n, before, 'a page cached with both is not fetched again')
     assert.equal(again.fromCache, 1)
+  })
+
+  it('asks for the revision an address names, not for the page as it is now', async () => {
+    const { base, asked } = await wikiServer()
+    await copyCheck(quick(tempRepo([`${base}/wiki/Test_Drone?oldid=77`])))
+    const mine = asked.filter(a => a.oldid)
+    assert.deepEqual(mine.map(a => [a.oldid, a.page]), [['77', null]])
   })
 
   it('fetches a page again when the cache holds its source only, and then finds the run', async () => {

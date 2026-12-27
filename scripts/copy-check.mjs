@@ -323,7 +323,8 @@ function apiCandidates(u) {
   return [`${u.origin}/w/api.php`, `${u.origin}/api.php`]
 }
 
-/** For a wiki page URL, the page title and the API endpoints to try; null for other URLs. */
+/** For a wiki page URL, the page title and the API endpoints to try, with the revision when the address names one
+ *  (?oldid=<number>); null for other URLs. */
 export function mediaWikiTarget(url) {
   const u = new URL(url)
   // Liquipedia keeps one wiki per game, each with its own API (https://liquipedia.net/starcraft2/Page).
@@ -335,7 +336,8 @@ export function mediaWikiTarget(url) {
   else if (/\/index\.php$/.test(u.pathname) && u.searchParams.get('title')) title = u.searchParams.get('title')
   else if (ROOT_PATH_WIKIS.has(u.hostname) && u.pathname.length > 1) title = u.pathname.slice(1)
   if (!title) return null
-  return { title: safeDecode(title).replace(/_/g, ' '), apis: apiCandidates(u) }
+  const oldid = u.searchParams.get('oldid')
+  return { title: safeDecode(title).replace(/_/g, ' '), apis: apiCandidates(u), ...(/^\d+$/.test(oldid || '') ? { oldid } : {}) }
 }
 
 function safeDecode(s) {
@@ -603,7 +605,9 @@ export async function fetchPage(url, state) {
   if (wiki) {
     for (const api of wiki.apis) {
       // One request for both the page source and the rendered page (prop=wikitext|text).
-      const q = `${api}?action=parse&page=${encodeURIComponent(wiki.title)}&prop=wikitext%7Ctext&redirects=1&format=json`
+      // An address with a revision number (?oldid=) gets that revision, not the page as it is now.
+      const which = wiki.oldid ? `oldid=${wiki.oldid}` : `page=${encodeURIComponent(wiki.title)}`
+      const q = `${api}?action=parse&${which}&prop=wikitext%7Ctext&redirects=1&format=json`
       const res = await politeGet(q, state)
       if (res.status === 404) { await res.body?.cancel(); continue } // no API at this path
       if (!res.ok) throw new Error(`HTTP ${res.status} from ${api}`)

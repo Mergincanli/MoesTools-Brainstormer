@@ -1,0 +1,820 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "supcom",
+  "units": [
+    {
+      "id": "supcom.cybran.salem",
+      "game": "supcom",
+      "faction": "cybran",
+      "name": "Salem Class",
+      "flavour_affinity": ["soviet"],
+      "class": "naval",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-infantry", "anti-air"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech 2 factory",
+        "basis": "A tech 2 ship: it needs a naval factory that has been upgraded once. The data template gives tech level 2."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 2350,
+        "basis": "Mass plus energy at the registry's exchange rate comes to more than ten times the price of the tech 2 heavy tank that anchors the bands, far above the very-high line. All four factions' destroyers cost the same."
+      },
+      "mobility": {
+        "base": "naval-surface",
+        "handling": "steer",
+        "traits": ["amphibious"],
+        "speed": "medium",
+        "speed_raw": 1.25,
+        "notes": "The speed is its water speed, a quarter more than the light assault bot's, and about half as fast again as the heavy tanks drive. On land it walks on six spider-like legs and is much slower and clumsier; no page gives that speed. It goes ashore only when a move order leads onto land, with no button and no set-up. The legs can also take it over wall sections. Steering like a ship (turning while under way) is our proposal, since ships have no default handling."
+      },
+      "body": {
+        "plan": "ship",
+        "size": "large",
+        "notes": "A warship hull that stands up on six legs when it goes ashore. No page read gives its footprint."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["interceptor"],
+        "notes": "No page grades its armour, so its health decided: about five times that of the Cybran heavy tank. It is under top tech, so it cannot be super-heavy. The interceptor is its anti-torpedo defence, which works by itself: it sends a pair of countermeasures at incoming torpedoes and then has to reload, so a big salvo gets through. Its reach is well short of its own torpedoes'. It does nothing against shells or missiles. Kills raise it through ranks, as for every combat unit (game-wide)."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": ["radar"],
+        "basis": "in-game",
+        "notes": "It sees nearly twice as far as the light assault bot. It carries radar and sonar that reach only a little past its sight, and under water it sees further than it does above."
+      },
+      "armament": [
+        {
+          "name": "Proton Cannon",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["splash"],
+          "summary": "A twin-barrelled deck gun that fires explosive energy rounds in quick succession, with a small blast around each hit. It reaches several times as far as a light bot's gun and well past the ship's own sight, far enough to shell base defences that cannot answer. It hits ships, land units and buildings, on water or ashore. It cannot reach aircraft in flight or anything under water."
+        },
+        {
+          "name": "Electron Autocannon",
+          "slot": "secondary",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "A small anti-aircraft gun that fires by the same orders as the rest of the ship. It does only a small fraction of the main gun's damage, so it will not stop a serious air attack."
+        },
+        {
+          "name": "Nanite Torpedo",
+          "slot": "secondary",
+          "family": "torpedoes",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["naval"],
+          "traits": ["damage-over-time", "homing"],
+          "summary": "Homing torpedoes, two at a time, for ships and submarines; they also reach units walking on the sea bed. They keep eating at the target for a moment after they hit. They run through water, so they count only while the ship is afloat; ashore it has nothing for submarines. Enemy torpedo defences can stop them."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "An uncrewed machine. Its guns and torpedoes fire together in the source, but a ship is not among the classes that get a proposed gunner."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Destroyed units leave wreckage that builders can reclaim for mass, at sea too. It does not explode."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Its cannon outreaches point defences, so it can take a base's guns apart from where they cannot fire back."
+        },
+        {
+          "ref": "mobility-trait:amphibious",
+          "why": "It walks up the beach and keeps fighting where other warships must stop, and can leave the water to get away from submarines."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Next to land units of its own level it has a great deal of health, along with more damage, reach and rate of fire."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Strong torpedoes make it a good hunter of submarines; each one hits harder than a UEF or Seraphim destroyer's."
+        },
+        {
+          "ref": "armour-model:interceptor",
+          "why": "Its anti-torpedo defence turns away some incoming torpedoes by itself."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mobility-trait:amphibious",
+          "why": "Ashore it crawls: it is slow to reach the fight and very slow to get back out of one."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "Its only answer to aircraft is a light gun."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "The cannon reaches far past what the ship can see, so it wastes that reach without scouts, and hidden enemies can hurt it."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Heavy as it is, it has less health than the other factions' destroyers."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Its anti-air is weak, and on land it is too slow to escape an air attack."
+        },
+        {
+          "ref": "target:structure",
+          "why": "A tactical missile launcher building is deadly to it: two of its missiles sink the ship unless a missile defence covers it, and it carries nothing that stops missiles."
+        },
+        {
+          "ref": "class:naval",
+          "why": "Some of the other factions' destroyers can beat it at sea: the Aeon one with its depth charges, the Seraphim one with its hard-hitting beams."
+        },
+        {
+          "ref": "unit:supcom.aeon.exodus",
+          "why": "The Aeon destroyer's depth charges give it the edge in the fight under and on the water."
+        },
+        {
+          "ref": "unit:supcom.seraphim.uashavoh",
+          "why": "Surfaced, with the Salem in beam reach and itself beyond the Salem's torpedo reach, the Seraphim destroyer comes out ahead."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "It shells point defences and other buildings near the shore from outside their reach, and can walk inland to reach more."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Ashore it is very effective against tech 1 and tech 2 land units, thanks to its health, damage, reach and rate of fire."
+        },
+        {
+          "ref": "mobility:naval-submerged",
+          "why": "Its homing torpedoes and torpedo defence make it a good submarine killer."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:raise-shield",
+          "why": "Ashore under land shields it works as a fast-firing artillery battery."
+        },
+        {
+          "ref": "role:scout",
+          "why": "Scouts show it targets for the long cannon and find the enemies hiding just out of its sight."
+        },
+        {
+          "ref": "sensor:jammer",
+          "why": "A Cybran stealth field boat (the Mermaid) keeps the ships off enemy radar and sonar while they close in."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "It needs protection ashore, above all from aircraft, which its own gun barely troubles."
+        }
+      ],
+      "memorable": "The destroyer that does not stop at the beach: it stands up on six legs and walks inland with its long guns firing.",
+      "as_player": "Research only (naval). As a player unit you would be a fast gunboat at sea and a slow, long-reaching siege walker ashore, chosen simply by where you steer. Stepping onto land saves you from submarines but leaves you crawling, so you want friends to spot for your cannon and cover the sky.",
+      "sources": [
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_T2_Destroyer",
+          "title": "Cybran T2 Destroyer, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Forged Alliance",
+          "note": "The unit's page: weapons and roles, the six legs, land against sea, weak anti-air, shore and land bombardment, reach past point defences, and the data box.",
+          "supports": [
+            "roles/primary",
+            "roles/secondary",
+            "mobility",
+            "body",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "strengths/0",
+            "strengths/1",
+            "weaknesses/0",
+            "weaknesses/1",
+            "countered_by/0",
+            "combos/0",
+            "combos/3",
+            "strengths/4",
+            "counters/0"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_URS0201",
+          "title": "Template:Unitvalues URS0201, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "1.5.3599",
+          "note": "The unit's data: type name and one-line description (these carry the game's text), price, health, motion type, speed, sight, radar and sonar, and every weapon's category, reach and blast radius.",
+          "supports": [
+            "name",
+            "tier",
+            "cost_band",
+            "mobility/speed_raw",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "armament/2"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_weaponry",
+          "title": "Cybran weaponry, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Entries for the proton cannon (what it fires, its rate and blast), the electron autocannon (light anti-air), the nanite torpedo (lingering damage) and the anti-torpedo countermeasure.",
+          "supports": ["armament/0", "armament/1", "armament/2", "armour/models"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Destroyer",
+          "title": "Destroyer, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Compares the four destroyers: the Salem walks slowly ashore, is strong there against tech 1 and 2, has less health than the others, and its torpedoes against theirs.",
+          "supports": [
+            "cost_band",
+            "strengths/2",
+            "strengths/3",
+            "weaknesses/3",
+            "countered_by/2",
+            "countered_by/3",
+            "counters/1",
+            "counters/2"
+          ]
+        },
+        {
+          "url": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf",
+          "title": "Supreme Commander PC manual (English), THQ Nordic",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "First game, before the expansion",
+          "note": "The ship's own short paragraph, on PDF page 21: the twin proton cannon is its direct-fire gun, and it puts out legs on reaching land, where it walks very slowly.",
+          "supports": ["name", "mobility", "armament/0", "weaknesses/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The game's own words call it only an amphibious destroyer, and the manual calls its cannon a direct-fire gun. Siege rests on the wiki giving it an artillery job (shore bombardment, a land artillery battery). The same pages say it is best used against other ships and near-shore targets, and no role covers an anti-ship job."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry comes from the cannon's small blast alone. The game has no soldiers; here it stands for the light bots and other tech 1 and tech 2 land units the Destroyer page says it counters well."
+        },
+        {
+          "path": "nature",
+          "note": "Uncrewed rests on the Command unit page of the Supreme Commander Wiki (https://supcom.fandom.com/wiki/Command_unit, read, not cited), which says that only command units are manned."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "That it can pass over walls rests on the Wall section page (https://supcom.fandom.com/wiki/Wall_section, read, not cited). The Amphibious page (https://supcom.fandom.com/wiki/Amphibious, read, not cited) also says it is much less mobile on land."
+        },
+        {
+          "path": "body/size",
+          "note": "Large rests on the nearest size example (submarines). No page gives the footprint, and a warship that stands on six legs may well take twice a tank's room or more, which would make it huge."
+        },
+        {
+          "path": "armour/class",
+          "note": "Judged from health against the Rhino heavy tank (Template:Unitvalues URL0202, https://supcom.fandom.com/wiki/Template:Unitvalues_URL0202) and the Hunter light bot (Template:Unitvalues URL0106, https://supcom.fandom.com/wiki/Template:Unitvalues_URL0106), both read, not cited."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "A cannon by the game's name for it. The wiki speaks of an explosive energy round fired at a high rate, so a plasma or an autocannon reading is possible."
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "Homing rests on the Torpedo page (https://supcom.fandom.com/wiki/Torpedo, read, not cited), which says this of every torpedo."
+        },
+        {
+          "path": "armament/2/can_target",
+          "note": "No page read says whether these torpedoes damage buildings that stand in water, so structures are left out."
+        },
+        {
+          "path": "armament/2/summary",
+          "note": "That the torpedoes are no use from land rests on the wiki's table of roles and abilities (https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities, read, not cited). It lists this ship against submerged units from the water's surface but not from land. No page says so in words."
+        },
+        {
+          "path": "armour/models",
+          "note": "No page says that this ship's torpedo defence also covers ships next to it, as the Uashavoh's page does for that ship, so no covering ability is recorded. That a big salvo gets through rests on the Anti-torpedo unit page (https://supcom.fandom.com/wiki/Anti-torpedo_unit, read, not cited)."
+        },
+        {
+          "path": "strengths/0",
+          "note": "The unit page says the cannon outreaches every point defence, the UEF's tech 3 one included. The page How to build an effective army (https://supcom.fandom.com/wiki/How_to_build_an_effective_army, read, not cited) allows that that one may be an exception.",
+          "sources_disagree": true
+        },
+        {
+          "path": "weaknesses/1",
+          "note": "The unit page and the data make this gun weak. The Cybran weaponry page, which describes the gun for every unit that carries it, rates it a real danger to tech 1 and tech 2 aircraft.",
+          "sources_disagree": true
+        },
+        {
+          "path": "weaknesses/2",
+          "note": "Rests on the Cybran strategy page (https://supcom.fandom.com/wiki/Cybran_strategy, read, not cited), which finds the ship open, once ashore, to enemies it cannot see."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Rests on the Cybran T2 Amphibious Tank page (https://supcom.fandom.com/wiki/Cybran_T2_Amphibious_Tank, read, not cited), which means the launcher building, not the mobile launcher, and speaks of the game before its expansion. It still fits: by the Tactical missile launcher page (https://supcom.fandom.com/wiki/Tactical_missile_launcher, read, not cited) one missile takes off nearly all of this ship's health."
+        },
+        {
+          "path": "countered_by/4",
+          "note": "Rests on the Seraphim T2 Destroyer page (https://supcom.fandom.com/wiki/Seraphim_T2_Destroyer, read, not cited here). The Salem's cannon reaches further than that beam, so the claim leans on health and damage."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Reasoned: the Destroyer page gives the other destroyers more health and the Aeon one the better anti-submarine kit, and the Seraphim T2 Destroyer page (https://supcom.fandom.com/wiki/Seraphim_T2_Destroyer, read, not cited here) gives the beam case."
+        },
+        {
+          "path": "combos/1",
+          "note": "Rests on the Cybran strategy page (https://supcom.fandom.com/wiki/Cybran_strategy, read, not cited), which tells players to bring scouts along."
+        },
+        {
+          "path": "combos/2",
+          "note": "Rests on the Intel page (https://supcom.fandom.com/wiki/Intel) and How to build an effective army (https://supcom.fandom.com/wiki/How_to_build_an_effective_army), both read, not cited, which pair the Mermaid with this ship."
+        },
+        {
+          "path": "combos/3",
+          "note": "Reasoned: the unit page asks for protection on land and names its weak anti-air."
+        },
+        {
+          "path": "on_death",
+          "note": "Rests on the Reclaim page (https://supcom.fandom.com/wiki/Reclaim, read, not cited) for wreckage and on the Cybran Armored Command Unit page (https://supcom.fandom.com/wiki/Cybran_Armored_Command_Unit, read, not cited) for wrecks at sea."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s2-supcom",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "siege",
+          "wanted": "an anti-ship role",
+          "note": "Its sources put fighting other ships and submarines first; no role names that job."
+        },
+        {
+          "path": "mobility/base",
+          "used": "naval-surface with the amphibious trait",
+          "wanted": "a second way of moving (many legs) while ashore",
+          "note": "The unit is a ship on water and a six-legged walker on land, with no button and no mode, so the walking gait has no field. The amphibious trait is meant for land units that can swim, the reverse of this."
+        },
+        {
+          "path": "mobility/handling",
+          "used": "steer",
+          "wanted": "a default handling for naval-surface",
+          "note": "The naval mobility types have no default, so the Handling tie-break has nothing to start from."
+        },
+        {
+          "path": "mobility/traits",
+          "used": "amphibious",
+          "note": "It also steps over wall sections on its legs. The climb trait is not used: this is stepping over a low obstacle, not scaling walls or cliffs."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/traits/0",
+          "rule": "mobility-traits:amphibious classes naval",
+          "note": "A warship that walks ashore: the reverse of the usual amphibious unit, which is a land unit that can cross water."
+        },
+        {
+          "path": "armour/models/0",
+          "rule": "armour-models:interceptor classes naval",
+          "note": "Its anti-torpedo defence fires by itself, which is what this armour model describes. The word lists keep this term for classes the generator rolls, and ships are research only."
+        },
+        {
+          "path": "sensors/traits/0",
+          "rule": "sensor-traits:radar classes naval",
+          "note": "The data gives it radar and sonar. The word lists keep this term for classes the generator rolls, and ships are research only."
+        },
+        {
+          "path": "armament/0/family",
+          "rule": "weapon-families:cannon classes naval",
+          "note": "A ship's deck gun behaves like any other cannon. The word lists keep this term for classes the generator rolls, and ships are research only."
+        },
+        {
+          "path": "armament/1/family",
+          "rule": "weapon-families:autocannon classes naval",
+          "note": "A ship's light anti-aircraft gun. The word lists keep this term for classes the generator rolls, and ships are research only."
+        }
+      ]
+    },
+    {
+      "id": "supcom.seraphim.uashavoh",
+      "game": "supcom",
+      "introduced_in": "supcom-forged-alliance",
+      "faction": "seraphim",
+      "name": "Uashavoh",
+      "flavour_affinity": [],
+      "class": "naval",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech 2 factory",
+        "basis": "A tech 2 ship: it needs a naval factory that has been upgraded once. The data template gives tech level 2."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 2350,
+        "basis": "Mass plus energy at the registry's exchange rate comes to more than ten times the price of the tech 2 heavy tank that anchors the bands, far above the very-high line. All four factions' destroyers cost the same."
+      },
+      "mobility": {
+        "base": "naval-surface",
+        "handling": "steer",
+        "traits": ["burrow"],
+        "speed": "medium",
+        "speed_raw": 1.25,
+        "notes": "A quarter faster than the light assault bot, about half as fast again as the heavy tanks, and level with the other destroyers. It can dive on a button and travel under water. It cannot go ashore. Steering like a ship (turning while under way) is our proposal, since ships have no default handling."
+      },
+      "body": {
+        "plan": "ship",
+        "size": "large",
+        "notes": "A warship that can sink wholly under water. No page read gives its footprint."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["interceptor"],
+        "notes": "No page grades its armour, so its health decided: about six times that of a tech 2 heavy tank. It is under top tech, so it cannot be super-heavy. The interceptor is its anti-torpedo defence, which works by itself, one shot at a time with a wait between, so a big salvo gets through. Its reach matches that of its own torpedoes. Kills raise it through ranks, as for every combat unit (game-wide)."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": ["radar"],
+        "basis": "in-game",
+        "notes": "It sees nearly twice as far as the light assault bot. It carries radar and sonar that reach only a little past its sight, and it sees under water further than it sees above. Sonar shows submerged enemies as contacts."
+      },
+      "armament": [
+        {
+          "name": "Ultrachromatic Beam Generator",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["splash", "damage-over-time"],
+          "summary": "Two beam emitters that work only on the surface. Each shot clings to its target for a moment to deliver a heavy dose, then waits, so steady damage is modest. The beam does not miss, but hills and other terrain can block it. It reaches further than the torpedoes and past the ship's own sight. It is meant for ships and also hits hovering units, land units and buildings; it cannot touch aircraft or anything under water."
+        },
+        {
+          "name": "Ana-it Torpedo Launcher",
+          "slot": "secondary",
+          "family": "torpedoes",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["naval"],
+          "traits": ["homing"],
+          "summary": "Homing torpedoes, two at a time and quick to reload, for submarines and ships; they also reach units walking on the sea bed. They work both on the surface and under water, and they are the ship's only weapon while it is down. Enemy torpedo defences can stop them."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "An uncrewed machine."
+      },
+      "abilities": [
+        {
+          "name": "Dive / Surface",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "One button switches between two ships in one. Under water it is off radar and out of sight from above, only torpedoes and depth charges can hit it, and only its torpedoes can fire: a hidden hunter, though sonar still finds it. On the surface the beams fire too, and anything with the reach can shoot back, aircraft included, which it cannot answer. Stay down against submarines and usually against UEF destroyers. Come up against land and hovering units, torpedo launchers, torpedo boats, and Cybran or Aeon destroyers. Against those two destroyers, keep them at the far end of beam reach, beyond their torpedoes and depth charges.",
+          "patterns": ["burrow"]
+        },
+        {
+          "name": "Ajellu Anti-Torpedo Defense",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Fires by itself at incoming enemy torpedoes, those aimed at nearby friendly ships too, so it can guard a fleet. It is slow to reload and cannot stop every torpedo in a large salvo.",
+          "patterns": ["intercept-for-allies"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "submerged",
+          "name": "Submerged",
+          "via": "burrow",
+          "mobility": {
+            "base": "naval-submerged"
+          },
+          "summary": "Dived. Hidden from radar and from sight above water; found by sonar; hit only by torpedoes and depth charges. The beam emitters are silent and the torpedoes keep firing. It cannot hurt aircraft, land units or hovering units from down here."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Destroyed units leave wreckage that builders can reclaim for mass, at sea too. It does not explode."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:burrow",
+          "why": "It can slip under water, off radar and safe from nearly every weapon, then surface near a weak target or dive when a stronger fleet shows up."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "It does the work of a pair of tech 2 submarine hunters, which is why its side builds no such hunter."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "On the surface its beams hit hard with each shot and do not miss, even on small fast ships and hovering units."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "The beams reach past its torpedoes and those of other destroyers, so it can shoot from outside their torpedo reach."
+        },
+        {
+          "ref": "armour-model:interceptor",
+          "why": "Its torpedo defence knocks down incoming torpedoes, for itself and for ships beside it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:laser",
+          "why": "Steady damage from the beams is low, terrain often blocks them, and they cannot aim at aircraft."
+        },
+        {
+          "ref": "pattern:burrow",
+          "why": "Every choice gives something up: dived, the beams are silent; surfaced, the hiding is gone."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "It has less health than the Aeon and UEF destroyers."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "It has nothing against aircraft. Surfaced it can only take the attack, and torpedo bombers can reach it even when it has dived."
+        },
+        {
+          "ref": "class:naval",
+          "why": "Ships with depth charges can strike it under water while its beams are silent. It has to surface and keep them at a distance."
+        },
+        {
+          "ref": "unit:supcom.aeon.exodus",
+          "why": "The Aeon destroyer's depth charges leave a dived Uashavoh no chance. Surface, and hold it at long beam reach."
+        },
+        {
+          "ref": "armour-model:interceptor",
+          "why": "A very fast-firing torpedo defence eats the torpedoes, so one torpedo boat that has it beats a dived Uashavoh. Surface and use the beams."
+        },
+        {
+          "ref": "unit:supcom.uef.cooper",
+          "why": "The UEF torpedo boat's rapid anti-torpedo weapon wins one against one if the Uashavoh stays dived."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "mobility:naval-submerged",
+          "why": "It hunts submarines from under water, out of reach of surface guns."
+        },
+        {
+          "ref": "mobility:hover",
+          "why": "Surfaced, its accurate beams are very strong against hovering units, which torpedoes cannot hit."
+        },
+        {
+          "ref": "class:naval",
+          "why": "It picks its depth against each ship: it dives under those with weak torpedo defences, and on the surface its beams punish frigates and out-reach torpedoes."
+        },
+        {
+          "ref": "unit:supcom.uef.valiant",
+          "why": "The UEF destroyer's torpedoes and torpedo defence are weak, so a dived Uashavoh survives far better against it."
+        },
+        {
+          "ref": "unit:supcom.cybran.salem",
+          "why": "Surfaced, with beams in reach and the Cybran destroyer's torpedoes out of reach, it comes out ahead; a dived duel between them is a draw."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "It cannot shoot at aircraft, so interceptor planes or an anti-air cruiser should escort it."
+        },
+        {
+          "ref": "unit:supcom.seraphim.ithalua",
+          "why": "The Seraphim cruiser is the named escort that covers its sky."
+        },
+        {
+          "ref": "unit:supcom.seraphim.yathsou",
+          "why": "It covers the sky when it surfaces; the two sneak up together under water, then the destroyer shells land targets while the submarine shoots aircraft."
+        }
+      ],
+      "memorable": "The one destroyer that dives: a hidden torpedo hunter below, an open beam gunship above, and the player picks which.",
+      "as_player": "Research only (naval). As a player unit one button would be the whole game: dive to stalk submarines unseen, or surface to bring the long beams to bear and accept that everything, planes above all, can now shoot you. Read what the enemy brought before you choose.",
+      "sources": [
+        {
+          "url": "https://supcom.fandom.com/wiki/Seraphim_T2_Destroyer",
+          "title": "Seraphim T2 Destroyer, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Forged Alliance",
+          "note": "The unit's page: weapons, diving, no air defence, submarine hunting, when to surface against which enemy, torpedo-defence support, escorts, and the data box.",
+          "supports": [
+            "roles/primary",
+            "mobility",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "modes/0",
+            "strengths/0",
+            "strengths/1",
+            "strengths/4",
+            "weaknesses/0",
+            "countered_by/0",
+            "countered_by/1",
+            "countered_by/2",
+            "countered_by/3",
+            "countered_by/4",
+            "counters/0",
+            "counters/2",
+            "counters/3",
+            "counters/4",
+            "combos/0",
+            "combos/1"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_XSS0201",
+          "title": "Template:Unitvalues XSS0201, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "1.5.3599",
+          "note": "The unit's data: type name and one-line description (these carry the game's text), price, health, a motion type that can dive and surface, speed, sight, radar and sonar, and every weapon's category, reach, blast radius and reload.",
+          "supports": [
+            "name",
+            "tier",
+            "cost_band",
+            "mobility/speed_raw",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "roles/primary",
+            "strengths/3"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Submerged",
+          "title": "Submerged, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "What being under water does: hidden from radar and sight, found by sonar, hit only by torpedoes and depth charges, and only torpedoes and tactical missiles fire.",
+          "supports": ["abilities/0", "modes/0", "strengths/0", "weaknesses/1"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Destroyer",
+          "title": "Destroyer, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Compares the four destroyers: health and weapons, diving to meet a stronger fleet, and the pairing with the Yathsou against land and air.",
+          "supports": ["cost_band", "armament/0/can_target", "strengths/3", "weaknesses/2", "combos/2"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/How_to_build_an_effective_army",
+          "title": "How to build an effective army, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Players' advice: the ship can bombard low shores, its low beams can run into the ground on the way, and they are very good against hovering units and frigates.",
+          "supports": ["armament/0/can_target", "strengths/2", "counters/1", "counters/2", "weaknesses/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The game's own words make it a submarine killer with anti-ship beams, and no role covers ships or submarines, so it falls to the general-purpose role."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Left empty. Some pages say the beams can bombard beaches, but only in passing, so it is not given an artillery job. The blast radius would give anti-infantry, but the game's own line names ships as the beams' target."
+        },
+        {
+          "path": "nature",
+          "note": "Uncrewed rests on the Command unit page of the Supreme Commander Wiki (https://supcom.fandom.com/wiki/Command_unit, read, not cited), which says that only command units are manned."
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page read says whether a new one leaves the factory on the surface or dived; the surfaced form is taken as the base because its type name is a surface ship's. The Dive page (https://supcom.fandom.com/wiki/Dive, read, not cited) names it among the units that can dive."
+        },
+        {
+          "path": "modes/0",
+          "note": "No page says outright that the torpedo defence, radar or sonar keep working under water."
+        },
+        {
+          "path": "abilities/1",
+          "note": "That it guards other ships rests on one line of the unit page, which names torpedo-defence support as a job for it at tech 3. That it is slow to reload comes from the Anti-torpedo unit page (https://supcom.fandom.com/wiki/Anti-torpedo_unit, read, not cited)."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast radius in the data. The Seraphim weaponry page (https://supcom.fandom.com/wiki/Seraphim_weaponry, read, not cited) describes the beam locking onto one target, keeping damage on it over time and being blocked by terrain."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The game's own line calls the beams a weapon against ships. Land and hovering units are listed because the unit page has it surface to fight them. Buildings rest on the Destroyer page, which has destroyers shell targets on land, and on the Direct fire unit page (https://supcom.fandom.com/wiki/Direct_fire_unit, read, not cited), which counts structures among what such units hit. The game has no soldiers; infantry stands for its small bots."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "Homing rests on the Torpedo page (https://supcom.fandom.com/wiki/Torpedo, read, not cited), which says this of every torpedo."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "No page read says whether these torpedoes damage buildings that stand in water, so structures are left out."
+        },
+        {
+          "path": "body/size",
+          "note": "Large rests on the nearest size example (submarines). No page gives the footprint; a destroyer may well take twice a tank's room or more, which would make it huge."
+        },
+        {
+          "path": "armour/class",
+          "note": "Judged from health against the Rhino and Pillar heavy tanks (Template:Unitvalues URL0202 and UEL0202 on the Supreme Commander Wiki, read, not cited)."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "That torpedo bombers reach dived ships rests on the wiki's table of roles and abilities (https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities, read, not cited)."
+        },
+        {
+          "path": "counters/1",
+          "note": "That torpedoes cannot hit hovering units rests on the Amphibious page (https://supcom.fandom.com/wiki/Amphibious, read, not cited)."
+        },
+        {
+          "path": "counters/2",
+          "note": "Reasoned: it joins the pages' points that the UEF destroyer is weak against it, that its beams suit frigates, and that they reach past a destroyer's torpedoes."
+        },
+        {
+          "path": "on_death",
+          "note": "Rests on the Reclaim page (https://supcom.fandom.com/wiki/Reclaim, read, not cited) for wreckage and on the Cybran Armored Command Unit page (https://supcom.fandom.com/wiki/Cybran_Armored_Command_Unit, read, not cited) for wrecks at sea."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s2-supcom",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "an anti-ship or anti-submarine role",
+          "note": "The game calls it a submarine killer, but ships and submarines are no role's target, so it ends up as frontline assault."
+        },
+        {
+          "path": "mobility/handling",
+          "used": "steer",
+          "wanted": "a default handling for naval mobility",
+          "note": "The naval mobility types have no default, so the Handling tie-break has nothing to start from."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/traits/0",
+          "rule": "mobility-traits:burrow classes naval",
+          "note": "It dives on a button, which is what the submerge half of this trait means. The word lists keep this term for classes the generator rolls, and ships are research only."
+        },
+        {
+          "path": "armour/models/0",
+          "rule": "armour-models:interceptor classes naval",
+          "note": "Its anti-torpedo defence fires by itself, which is what this armour model describes. The word lists keep this term for classes the generator rolls, and ships are research only."
+        },
+        {
+          "path": "sensors/traits/0",
+          "rule": "sensor-traits:radar classes naval",
+          "note": "The data gives it radar and sonar. The word lists keep this term for classes the generator rolls, and ships are research only."
+        },
+        {
+          "path": "armament/0/family",
+          "rule": "weapon-families:laser classes naval",
+          "note": "A ship's beam weapon behaves like any other laser. The word lists keep this term for classes the generator rolls, and ships are research only."
+        }
+      ]
+    }
+  ]
+}

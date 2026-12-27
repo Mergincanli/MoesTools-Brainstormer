@@ -1,0 +1,3433 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "uaw",
+  "units": [
+    {
+      "id": "uaw.hierarchy.habitat-walker",
+      "game": "uaw",
+      "faction": "hierarchy",
+      "name": "Habitat Walker",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "engineer",
+        "secondary": ["anti-air", "siege"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Glyph Carver",
+        "basis": "The Glyph Carver can cut it from the opening of a match once an Arrival Site stands, with no research first."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 2000,
+        "basis": "Nearly three times the price of an average main battle tank, before any socket part is bought."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": ["crush", "climb", "amphibious"],
+        "speed": "very-slow",
+        "speed_raw": 0.17,
+        "notes": "One of the slowest movers in the game: about a sixth of the Ohm Robot's pace and a small fraction of what the Antimatter, Phase or Conqueror tanks manage. It goes up cliffs and mountains and wades through lakes. Every leg socket shot away slows it a little more, and late Assault research makes it walk and turn a good deal faster. Pivot is the usual handling for many legs."
+      },
+      "body": {
+        "plan": "spider-frame",
+        "size": "huge",
+        "notes": "Four long, heavy legs hold up a head and a broad upper body that carries four crown sockets and two cooling vents; each leg has a socket of its own. It is big enough to flatten buildings underfoot."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["zonal", "ablative-plates"],
+        "notes": "Walker armour by the registry map, even at the first tier. Its sockets and the coolant nodes beneath the crown ones are the parts that get shot. Armour parts bought for a socket give that spot far more to chew through, a late Quantum research halves all damage the walker takes, and Repair Chamber orbs mend it but cannot restore a socket that is gone."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "It sees half as far again as the Ohm Robot, a little past the reach of its own head cannons."
+      },
+      "armament": [
+        {
+          "name": "Plasma Blob",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Cannon barrels set on both sides of the head send short bursts of plasma bolts a long way at ground targets, with a long wait between bursts unless a Weapon Accelerator part is fitted. A Range Enhancer part stretches the reach. They do not shoot at aircraft."
+        },
+        {
+          "name": "Plasma Turret",
+          "slot": "acquired",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "condition": "Bought for one of the four leg sockets; lost if that socket is shot off.",
+          "summary": "An extra plasma gun on a leg that reaches a little past what the walker can see by itself.",
+          "patterns": ["upgrade-in-field"]
+        },
+        {
+          "name": "Arc Turret",
+          "slot": "acquired",
+          "family": "tesla",
+          "damage": "electric",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air"],
+          "condition": "Bought for a leg socket after the first Assault research suite.",
+          "summary": "An electric anti-aircraft turret. Its damage is listed as a percentage, so it seems to take a share of the target's health rather than a set amount.",
+          "patterns": ["upgrade-in-field", "deal-percent-damage"]
+        },
+        {
+          "name": "Plasma Blob with Irradiated Shots",
+          "slot": "acquired",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["damage-over-time"],
+          "condition": "After the Irradiated Shots research in the first Mutagen suite.",
+          "summary": "The head cannons' bolts also leave radiation that keeps hurting for a few seconds, and living enemies it kills sometimes get up again as Mutant Slaves. Slaves turn nearly every living victim of their own into another slave. The radiation does not spare allies from another side.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player walks the fortress, fires the head cannons and calls soldiers down. Turrets bought for sockets would give a teammate something to fire, but added weapons do not count toward the crew choice."
+      },
+      "abilities": [
+        {
+          "name": "Produce Infantry",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Beams soldiers down to the ground right by the walker from the fleet above, three of one kind at a time. It sends Grunts as bought; a Lost One Pod on a crown socket adds Lost Ones, and a Brute Pod adds Brutes once Mutagen research allows it. Leg parts can cut the price or the wait.",
+          "patterns": ["produce-unit-in-field"]
+        },
+        {
+          "name": "Death puzzle",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Enemies cannot simply wear it down. Shooting off a crown socket, with whatever part sits in it, bares a coolant node. Breaking one node sets the emergency vents off; breaking a second overheats the core and the walker blows apart. A shot-off leg socket only slows it.",
+          "patterns": ["expose-core"]
+        },
+        {
+          "name": "Radiator Artillery",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "medium",
+          "summary": "A crown socket part, unlocked by the second Mutagen suite. It lobs a radiation warhead to a chosen spot far out, past the walker's own sight, leaving a patch of radiation that hurts soldiers and machines for a while and heals Hierarchy infantry standing in it. It hurts the troops of an ally from another side too.",
+          "patterns": ["bombard-area", "leave-hazard-zone", "upgrade-in-field"]
+        },
+        {
+          "name": "Repair Chamber",
+          "kind": "passive",
+          "source": "upgrade",
+          "summary": "A leg socket part, for sale once an Assembly Walker stands. It keeps three repair orbs, like a Saucer's, working on the walker. They cannot bring back a destroyed socket.",
+          "patterns": ["launch-drones", "upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "The remains can be harvested for resources in the same match, by Novus Collectors or the Hierarchy's own gatherers. With the Volatile Reactors research it also leaves a radiation cloud."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:produce-unit-in-field",
+          "why": "A barracks that walks: fresh soldiers arrive right where the fighting is."
+        },
+        {
+          "ref": "pattern:expose-core",
+          "why": "Hard to finish off, since crown sockets must be shot away before the nodes under them can be hurt."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "Treads down most ground troops, vehicles and even buildings."
+        },
+        {
+          "ref": "mobility-trait:climb",
+          "why": "Cliffs, mountains and lakes do not stop it."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Its sockets take extra guns, repair orbs, soldier pods, plating or artillery to suit the fight."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "It can neither chase nor get away."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "A big sum before the first socket part, and the parts cost more on top."
+        },
+        {
+          "ref": "weapon:plasma",
+          "why": "Its own head cannons cannot shoot at aircraft and fire slowly without an accelerator part."
+        },
+        {
+          "ref": "armour-model:zonal",
+          "why": "Leg sockets shot away slow it further, and a lost socket takes its part with it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Air units are a known problem for the Hierarchy, and only an added Arc Turret lets the walker answer them."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Long-reaching anti-armour such as the Novus Amplifier is rated ideal against walkers, and with research its beam hits all the crown sockets together."
+        },
+        {
+          "ref": "pattern:self-destruct",
+          "why": "Massed Ohm Robots do well against slow walkers: damaged ones leap onto the socket parts and blow up while the rest keep firing."
+        },
+        {
+          "ref": "class:walker",
+          "why": "Early in a Hierarchy mirror match it is unlikely to survive an Assembly Walker with Saucers, which takes more to bring down."
+        },
+        {
+          "ref": "unit:uaw.hierarchy.assembly-walker",
+          "why": "The bigger production walker, with repairing Saucers beside it, usually wins the early fight."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Steps on ground troops as it walks over them."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Stamps buildings and base defences flat."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Treads ordinary vehicles underfoot."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Several Saucers repairing it keep the walker alive much longer in a hard fight."
+        },
+        {
+          "ref": "unit:uaw.hierarchy.saucer",
+          "why": "The repair flier advised as its escort, three or more at a time."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Escorts that shoot down fliers cover what its head cannons cannot reach."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Its Radiator Artillery radiation heals Hierarchy soldiers fighting around it."
+        },
+        {
+          "ref": "unit:uaw.hierarchy.grunt",
+          "why": "Grunts are said to work very well beside a walker carrying the artillery part."
+        }
+      ],
+      "memorable": "A barracks on four giant legs that strides over cliffs, beams troops down at its feet and dies only when its hidden coolant nodes break.",
+      "as_player": "You buy a slow walking fortress: steer it, fire the head cannons and call Grunts down where you stand. Spend on socket parts for turrets, repair orbs, tougher soldiers or artillery, and watch the crown: lose two of those sockets and their nodes and you are gone.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Habitat_Walker",
+          "title": "Habitat Walker, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": [
+            "name",
+            "class",
+            "nature",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "countered_by/3",
+            "countered_by/4",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Habitat_Walker?oldid=4891",
+          "title": "Habitat Walker, older revision, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["armament/0/range", "availability", "mobility/speed", "sensors/sight", "body", "nature"],
+          "version": "older revision of the page that still shows weapon reach and the walker limit"
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Hierarchy",
+          "title": "The Hierarchy, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["roles/secondary/1", "abilities/0", "on_death", "weaknesses/2", "countered_by/0", "combos/2"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Novus_Units",
+          "title": "Novus Units, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["countered_by/1"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Ohm_Robot",
+          "title": "Ohm Robot, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["countered_by/2"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Its type line calls it a production walker, which is not a role word, so its job comes from the soldier button. It also has a long-reaching gun, too long for the assault test."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Each of the two rests on one part bought for a socket, so list order ranks them. The Mutagen Tech Tree page of the Universe at War Wiki recommends the artillery part against tough living targets, which could also be read as anti-infantry."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The page puts barrels on both sides of the head without saying how far they turn. A patch note about walkers bringing their turrets to bear is why the main turret rule is used."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "That the stock head cannons cannot hit aircraft rests on the Science Walker page of the Universe at War Wiki, which says the other two walkers can only shoot at targets on the surface."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The current page no longer shows the reach of the head cannons; the band comes from an older revision of February 2009, after Patch 3."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The turret reaches a little past the walker's own sight by the listed figures, so it is off-screen; a teammate or other spotter would be needed for the last stretch."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "No page gives the arc turret's reach, so the family's usual band is used."
+        },
+        {
+          "path": "armament/2/damage",
+          "note": "The page gives the damage as a percentage without saying of what. It is read as a share of the target's health; no page seen says so in words."
+        },
+        {
+          "path": "armament/3",
+          "note": "That slaves rise only by chance, and that their own kills nearly always make more, is on the Mutant Slaves page of the Universe at War Wiki. The research is not stock, so no convert-on-kill link is made. The harm to allies from another side rests on a tip on the Defiler page (https://universeatwar.fandom.com/wiki/Defiler), which speaks of the Defiler's own radiation."
+        },
+        {
+          "path": "armament",
+          "note": "The infobox also names a Mass Driver for this walker, but its hardpoint list has none and the Assault Tech Tree page gives that weapon to the Assembly Walker, so it is left out.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "The page likens this radiation to that of an upgraded Spitter Turret. That it harms allies from other sides is on the Spitter Turret and Defiler pages of the Universe at War Wiki."
+        },
+        {
+          "path": "on_death",
+          "note": "That walker remains can be harvested rests on the Collector page of the Universe at War Wiki (a downed walker keeps a Novus player supplied for a long time) and on the Hierarchy page, which lists walker remains among what the Hierarchy collects."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "That the Amplifier's research lets it strike all four crown sockets at once is on the Amplifier page of the Universe at War Wiki."
+        },
+        {
+          "path": "combos",
+          "note": "The Saucer page of the Universe at War Wiki advises three or more repairing Saucers with walkers, and the Grunt page names this walker with its artillery part as a healer to pair Grunts with. The anti-air escort is reasoned from the aircraft problem the Hierarchy page names."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the pages saying its legs crush most ground units and buildings."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "The comparison is about the start of a mirror match; the same page says a later, researched Habitat Walker can be a better choice."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "note": "Bombard-area rests on the flight of the warhead to a far spot. No page read mentions harm from the landing itself or a warning to the enemy. Leaving a hazard zone, the other link, holds either way."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "armour/models",
+          "used": "zonal",
+          "wanted": "a core that cannot be hit until outer parts are gone",
+          "note": "Zonal and ablative plates describe the socket parts but not that the body itself cannot be damaged; only the expose-core pattern says that."
+        },
+        {
+          "path": "armament/2/damage",
+          "used": "electric",
+          "wanted": "damage as a share of health",
+          "note": "The arc takes a share of health; that shows only through the pattern link, not the damage type."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent u1-uaw",
+      "atypical": [
+        {
+          "path": "body/size",
+          "rule": "sizes:huge min_tier t3",
+          "note": "The production walkers are giants that are on the field from the opening of a match, so a huge body comes at the first tier."
+        },
+        {
+          "path": "armour/class",
+          "rule": "armour-classes:super-heavy min_tier t3",
+          "note": "The registry armour map puts walker armour at super-heavy, and this walker needs no research."
+        }
+      ]
+    },
+    {
+      "id": "uaw.hierarchy.orlok-the-eternal",
+      "game": "uaw",
+      "faction": "hierarchy",
+      "name": "Orlok the Eternal",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "crewed-machine",
+      "availability": "unique",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry", "siege"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Research suite 2 (hero)",
+        "basis": "The Arrival Site can only bring him after the second suite of the Assault research branch."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 2000,
+        "basis": "Nearly three times an average main battle tank, the same as a production walker."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["crush", "transform"],
+        "speed": "slow",
+        "speed_raw": 0.73,
+        "notes": "About three quarters of the Ohm Robot's pace and of the Conqueror tank's, and under half that of the Antimatter and Phase tanks. The game files his movement with infantry although he counts as a vehicle for repairs. Pivot is the usual handling for two legs."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "large",
+        "notes": "A two-legged battle platform holding the commander's mind, with a plasma turret on the shoulder and a Crusher built into the right arm."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "A hero machine: nearly three times the health of the Antimatter or Phase tank and more than half again that of the Conqueror. The registry map has no entry for the hero armour the game gives him, so he is heavy as an assault mech (step 4), and his health agrees. A Saucer's orbs can repair him, while radiation does not. Endure Mode adds a second armour with more health and lets him mend slowly."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "He sees a third farther than the Ohm Robot; in Endure Mode he sees a little less far than it."
+      },
+      "armament": [
+        {
+          "name": "Gatling Plasma Cannon",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "summary": "A turret on the shoulder that tracks targets by itself and fires quick plasma volleys at ground and air alike, good against nearly everything. It is there only in Assault Mode."
+        },
+        {
+          "name": "Crusher Device",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "A crushing arm that smashes whatever is beside him, whatever armour it wears. What it grinds up, enemy units, scrap and other resources, is turned into ammunition for the siege cannons. It keeps working in Endure Mode.",
+          "patterns": ["crush-to-reload"]
+        },
+        {
+          "name": "Siege Cannons",
+          "slot": "alternate",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "slow-turret",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "finite-ammo"],
+          "condition": "In Siege Mode, switched to from Assault Mode, with ammunition gathered by the Crusher.",
+          "summary": "Heavy blasts thrown from the shoulders onto any spot the team has in view, hitting everything around it. Shots scatter more the farther they go, and each one spends gathered ammunition.",
+          "patterns": ["switch-weapon-mode", "bombard-area", "crush-to-reload"]
+        },
+        {
+          "name": "Gatling Plasma Cannon with Irradiated Shots",
+          "slot": "acquired",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["damage-over-time"],
+          "condition": "After the Irradiated Shots research in the first Mutagen suite, in Assault Mode.",
+          "summary": "The plasma bolts also leave radiation that keeps hurting the target for some seconds. An organic enemy that the radiation kills may get up again as a Mutant Slave, and a slave's own kills nearly always make more. The radiation does not spare allies from another side.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The driver walks, fires the shoulder turret or siege cannons and switches modes. A gunner works the crushing arm, which the maker's text has busy while the plasma fires. A lone player works the arm too."
+      },
+      "abilities": [
+        {
+          "name": "Siege Mode",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "Swaps the plasma turret for the siege cannons and back again. Each shot goes to a chosen spot that the team can see, needs gathered ammunition and has no wait of its own. No page says whether he can walk while in this mode.",
+          "patterns": ["switch-weapon-mode", "bombard-area", "crush-to-reload"]
+        },
+        {
+          "name": "Endure Mode",
+          "kind": "toggle",
+          "source": "innate",
+          "cooldown": "short",
+          "summary": "Calls down extra armour in place of the plasma turret and siege cannons: more health, much less damage taken from most sources and slow self-mending, but shorter sight. The Crusher still works. Switching back returns the guns.",
+          "patterns": ["transform"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "endure",
+          "name": "Endure Mode",
+          "via": "transform",
+          "armour": {
+            "class": "heavy",
+            "models": ["self-repair"]
+          },
+          "summary": "Extra armour, more health and slow self-mending. No plasma turret and no siege fire, only the crushing arm; he sees less far."
+        }
+      ],
+      "resources": ["limited-ammo"],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "What is left of him can be gathered for resources in the same match, by Novus Collectors or the Hierarchy's own Reaper Drones. With the Volatile Reactors research he leaves a radiation cloud when destroyed."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:crush-to-reload",
+          "why": "Winning a close fight fills his siege guns: what he crushes comes back as long-range shells."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "His siege cannons can shell any spot the team can see."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Very tough for a single fighter, and tougher still while enduring."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "Tramples light vehicles and nearly all infantry in every mode."
+        },
+        {
+          "ref": "hits:low-air",
+          "why": "His plasma turret shoots at aircraft as well as ground targets."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:slow",
+          "why": "Slower than basic Novus and human infantry, so he is slow to reach a fight or leave it."
+        },
+        {
+          "ref": "resource:limited-ammo",
+          "why": "With nothing crushed there are no siege shells, and the stock runs out."
+        },
+        {
+          "ref": "pattern:transform",
+          "why": "While enduring he has no gun and no siege fire, only the arm."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Siege shots land less truly the farther away he aims."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "unit:uaw.masari.peacebringer",
+          "why": "The huge Masari tank can win a straight duel with most heroes when their abilities are not available, and he cannot run it over. No wider link holds, since his cannon is strong against nearly everything else, other heavy tanks included."
+        },
+        {
+          "ref": "weapon:railgun",
+          "why": "The stealth flyer Vertigo and its railgun are named as strong against heroes."
+        },
+        {
+          "ref": "unit:uaw.novus.vertigo",
+          "why": "The Novus flying hero, whose page counts heroes among its best targets."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Tramples nearly all soldiers and blasts groups with siege shells."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Runs over light vehicles such as the Novus Variant."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Siege shells knock buildings down from any place the team can see them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Cheap Grunts do well beside him: enemies go for the hero first, so they can keep shooting."
+        },
+        {
+          "ref": "unit:uaw.hierarchy.grunt",
+          "why": "The Hierarchy foot soldier named as pairing well with him."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "A Saucer's repair orbs can patch him up between fights."
+        },
+        {
+          "ref": "unit:uaw.hierarchy.saucer",
+          "why": "The Hierarchy repair flier that can mend his armour."
+        },
+        {
+          "ref": "role:scout",
+          "why": "A teammate who opens up the map gives his siege cannons more to shell."
+        }
+      ],
+      "memorable": "A dying commander's mind in a war machine that grinds enemies and scrap in its arm and throws them back as siege shells.",
+      "as_player": "A slow, tough front-liner: wade in with the shoulder turret while the crusher arm (a gunner's job, or yours when alone) feeds the siege guns, then shell what your team has spotted. Switch to Endure to soak fire and mend, giving up your guns for the moment.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Orlok_the_Eternal",
+          "title": "Orlok the Eternal, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": [
+            "name",
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "modes",
+            "resources",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "combos/2",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Orlok_the_Eternal?oldid=4296",
+          "title": "Orlok the Eternal, older revision, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["armament/0/range", "armament/1"],
+          "version": "older revision of the page that still shows weapon reach"
+        },
+        {
+          "url": "https://worthplaying.com/article/2007/6/22/news/42990-universe-at-war-earth-assault-x360pc-heroes-of-the-hierarchy-screens",
+          "title": "Universe at War: Heroes of the Hierarchy, Worthplaying",
+          "kind": "community",
+          "accessed": "2026-12-26",
+          "supports": ["roles", "body", "armament", "crew", "abilities", "strengths", "memorable"],
+          "note": "News post of June 2007 that carries the publisher's text from before launch; the game changed afterwards."
+        },
+        {
+          "url": "https://www.gamepressure.com/universeatwarearthassault/mission-1-part-1-hierarchy/za1009",
+          "title": "Universe at War guide, first Hierarchy mission, gamepressure.com",
+          "kind": "guide",
+          "accessed": "2026-12-26",
+          "supports": ["abilities/0", "abilities/1", "armament/2/delivery", "counters/2"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Peacebringer",
+          "title": "Peacebringer, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "supports": ["countered_by/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "availability",
+          "note": "Coded unique as a named hero; no page states that a side may only have one."
+        },
+        {
+          "path": "class",
+          "note": "His stat box gives an infantry movement type and calls him large and piloted; the unit section says his armour counts as a vehicle. A two-legged machine of this size is coded as a walker."
+        },
+        {
+          "path": "nature",
+          "note": "He is a mind burned into a machine rather than a pilot in a cockpit; crewed is used because the stat box calls him piloted and inorganic."
+        },
+        {
+          "path": "body/size",
+          "note": "Only the word large in his type line places him; no page compares him with a tank."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The reach comes from a revision of January 2008, from before Patch 3; no patch note read lists a change to it."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "An older revision gives the arm a reach far longer than the other melee arms of the game, though still within what the short band covers. It is coded as melee because the sources call the attack melee and it crushes what is beside him."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "The unit section says he can shell any revealed place on the map while the ability box says anywhere in sight. Both are read as any spot the team can see, past his own sight."
+        },
+        {
+          "path": "armament/2",
+          "note": "The text from before launch has the siege projectors burn out and be thrown off after firing; the current page shows a mode he switches into, which is what is coded."
+        },
+        {
+          "path": "armament/3",
+          "note": "The upgrades section of his page lists this research, while the stat box on the same page says he has no upgrades. The Mutagen Tech Tree page of the Universe at War Wiki gives it to walkers, the Phase Tank, Grunts and Lost Ones, without naming him. The slaves rest on the Mutant Slaves page (https://universeatwar.fandom.com/wiki/Mutant_Slaves), which speaks of Hierarchy radiation in general, and the harm to allies on a tip on the Defiler page (https://universeatwar.fandom.com/wiki/Defiler).",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/primary",
+          "note": "The maker's text from before launch calls him a front-line combat unit; no in-game role line exists."
+        },
+        {
+          "path": "crew",
+          "note": "Two seats rest on the maker's text saying he crushes while he fires. No page says whether the arm strikes by itself, in which case one seat would do."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Vertigo's strength against heroes is on the Vertigo page of the Universe at War Wiki; that the matchup holds against this hero is reasoned from it."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "The page speaks of most heroes, with their abilities unavailable, not of Orlok by name."
+        },
+        {
+          "path": "counters",
+          "note": "The trample rule is on his page; shelling groups and buildings is reasoned from the siege cannons and the guide's use of them on a building."
+        },
+        {
+          "path": "combos",
+          "note": "The Grunt page of the Universe at War Wiki names him as a good partner for Grunts; the repair pairing and the spotter are reasoned from his page (orbs repair him; siege fire needs revealed ground)."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "An older revision of his page (number 4535 on the Universe at War Wiki) names slow speed as his main drawback."
+        },
+        {
+          "path": "on_death",
+          "note": "The wreck rests on the Collector page of the Universe at War Wiki (https://universeatwar.fandom.com/wiki/Collector), which has Novus Collectors live off the scrap that enemy units leave, and on the Hierarchy page (https://universeatwar.fandom.com/wiki/Hierarchy), by which that side can gather nearly anything. No page read says it of Orlok himself, and a hero may differ."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "resources",
+          "used": "limited-ammo",
+          "wanted": "ammunition gathered by the unit's own close attacks",
+          "note": "The stock is refilled by his own crushing, not by a base or supporter; kill-charge is meant for an upgrade or an ultimate."
+        },
+        {
+          "path": "armament/1/family",
+          "used": "blades",
+          "wanted": "a crushing arm or tractor claw",
+          "note": "The arm crushes what is beside him and turns it into ammunition; blades is the melee family closest to it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent u1-uaw"
+    },
+    {
+      "id": "uaw.hierarchy.phase-tank",
+      "game": "uaw",
+      "faction": "hierarchy",
+      "name": "Phase Tank",
+      "flavour_affinity": ["soviet"],
+      "class": "hover",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["raider", "assault"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Quantum suite 2 (Phase Tank Pod)",
+        "basis": "An Assembly Walker can beam it down only after the side has researched Quantum suite 2 and fitted a Phase Tank Pod to that walker."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 800,
+        "basis": "The dearest of the three sides' main battle tanks, a little above their average price. Cost Optimizer parts make it cheaper and are not counted."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 1.67,
+        "notes": "Skims over rough ground and deep water. About two thirds faster than the Ohm Robot, the foot soldier speeds are measured against, a little faster than the Novus Antimatter Tank and much faster than the Masari Conqueror in its Light form. Handling is the hover default."
+      },
+      "body": {
+        "plan": "disc",
+        "size": "large",
+        "notes": "A hull like half a saucer, with side skirts, a head-like sensor on top and the gun slung underneath, facing forward. There is no turret. Large, as tanks are."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 1, the armour map: the game calls its armour Alien Vehicle Heavy. One health bar, a little smaller than an Antimatter Tank's and not much more than half a Conqueror's. Phasing is an ability, not part of the armour."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about a third further than the Ohm Robot. It does not detect hidden enemies."
+      },
+      "armament": [
+        {
+          "name": "Plasma Missile",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "A quick burst of five plasma missiles, each bursting over an area, then a short wait. They reach a little under half as far again as the Ohm Robot's rifle. They do more than full damage to most vehicles, buildings and walkers, a little less than full to soldiers, and far less to the tough Endure form of the hero Orlok. They cannot reach aircraft."
+        },
+        {
+          "name": "Irradiated Shots",
+          "slot": "acquired",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "damage-over-time"],
+          "summary": "The same burst made radioactive: whatever it hits goes on taking radiation damage for a while, machines too, while Hierarchy soldiers are healed by it instead. An organic enemy that the radiation kills may get up again as a Mutant Slave, and a slave's own kills nearly always make more. The radiation does not spare allies from another side. A later Gamma Radiation research only makes the radiation stronger.",
+          "condition": "Added by the Irradiated Shots research (Mutagen suite 1), which also reaches tanks already in the field.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "An RTS vehicle with one gun, so one player drives and shoots. An older stat box calls it piloted, while the current page remarks on its lack of a pilot when comparing it with a tank from another game."
+      },
+      "abilities": [
+        {
+          "name": "Phase Shift",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "For a good stretch of a fight the tank turns ghostly: it drifts through walls, buildings and units, nothing can damage it, and it cannot shoot or affect anything. The wait for the next use starts when the phase ends and is more than twice as long as the phase. If anything is inside its hull when it turns solid again (scrap, a building, another unit), it is destroyed. A Detection Drone's Pulse Scan, a Novus Hacker's Purge Systems or Queen Altea's Peace strips the phase early. The wiki also calls this ability Phase Self.",
+          "patterns": ["phase-through-walls", "become-invulnerable"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "What is left of it can be gathered for resources in the same match, by Novus Collectors or the Hierarchy's own Reaper Drones. With the Volatile Reactors research, bought for the whole side, it also leaves a radioactive cloud."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Its plasma does well over full damage to most kinds of vehicle."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "It gets to a threatened spot quickly, runs targets down and pulls back again."
+        },
+        {
+          "ref": "pattern:phase-through-walls",
+          "why": "It can cross walls and buildings to get round a turret line into an enemy base."
+        },
+        {
+          "ref": "pattern:become-invulnerable",
+          "why": "While phased it cannot be hurt, so it can leave a losing fight or sit out a superweapon blast."
+        },
+        {
+          "ref": "mobility:hover",
+          "why": "Deep water and broken ground do not stop it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:plasma",
+          "why": "Its only gun cannot reach anything that flies."
+        },
+        {
+          "ref": "pattern:phase-through-walls",
+          "why": "It cannot shoot while phased, waits a long time between uses and dies if it turns solid in a crowd or a wall."
+        },
+        {
+          "ref": "damage:energy",
+          "why": "Its shots do a little less than full damage to soldiers, and older wiki text calls it weak against them."
+        },
+        {
+          "ref": "tier:t2",
+          "why": "It needs research and a walker pod first, so Novus can field the Antimatter Tank well before it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "It has nothing that reaches them, so Novus Dervish jets can destroy it without being shot back."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "A hard-hitting tank killer such as the Field Inverter is how Novus deals with it."
+        },
+        {
+          "ref": "unit:uaw.novus.field-inverter",
+          "why": "Its long rail shot is the late-game punch the wiki names against Phase Tanks."
+        },
+        {
+          "ref": "pattern:strip-effects",
+          "why": "A pulse that strips effects, such as a Hacker's Purge Systems or a Detection Drone's scan, takes the phase away and leaves it open to fire."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:ground-vehicle",
+          "why": "Its damage bonus and splash make it strong against tanks and other vehicles."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It hurts buildings well and can phase past turrets to reach what they guard, such as Novus Flow Generators."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "The giant walkers and their parts take well over full damage from its plasma."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Phased tanks sit unharmed inside their own side's Mass Drop barrage, then turn solid and finish what is left."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "With Grunts beside it, the pair is hard to take on from the ground."
+        },
+        {
+          "ref": "class:walker",
+          "why": "The frail Defiler, a small walker, should not go out without an escort, and Phase Tanks are one the wiki names."
+        },
+        {
+          "ref": "unit:uaw.hierarchy.defiler",
+          "why": "Phase Tanks are a named escort for this fragile radiation walker."
+        }
+      ],
+      "memorable": "A quick hover tank that can turn into a ghost, slide through walls and shrug off everything, and that dies if it turns solid inside something.",
+      "as_player": "You drive a fast hover tank and fire bursts of splashing plasma at vehicles and buildings. One key turns you into a ghost: slip through a wall or out of trouble, but you cannot shoot, and you had better come out on clear ground.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Phase_Tank",
+          "title": "Phase Tank - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch 3",
+          "note": "Info box (price, armour, speed, sight, hover movement, how it is built), the general and tactics text, the ability section on phasing, the research list, the damage table and the trivia.",
+          "supports": [
+            "class",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "strengths",
+            "weaknesses/0",
+            "weaknesses/1",
+            "countered_by/0",
+            "counters",
+            "combos/0",
+            "combos/1"
+          ]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Phase_Tank?oldid=4278",
+          "title": "Phase Tank, revision of 16 January 2008 - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Before Patch Two",
+          "note": "Older stat block with the gun's reach, shots per burst and recharge, what the plasma is good and bad against, and the hit-and-run remark. Neither later patch lists a change to these.",
+          "supports": ["roles/secondary", "armament/0/range", "armament/0/can_target", "weaknesses/2", "counters/0"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Quantum_Tech_Tree",
+          "title": "Quantum Tech Tree - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Copies the game's research tooltips: suite 2 opens the Phase Tank Pod, and the suite 1 text on phasing says phased units cross solid things but cannot act on anything.",
+          "supports": ["tier", "abilities/0"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Hacker",
+          "title": "Hacker - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch 3",
+          "note": "Purge Systems removes phasing from enemies.",
+          "supports": ["abilities/0", "countered_by/3"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Detection_Drone",
+          "title": "Detection Drone - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch 3",
+          "note": "Pulse Scan removes the phase effect.",
+          "supports": ["abilities/0", "countered_by/3"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Raider rests on the phase button and on wiki prose about hit and run, since heavy armour rules it out on speed alone. Assault comes from armour and reach. The splash would give anti-infantry, but the damage table shows soldiers taking less than full damage, so it is left out."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The info box says plasma missile and the general text plasma cannon. Plasma is taken because the game's research tooltips call the shots plasma (Mutagen Tech Tree, Universe at War Wiki, the Irradiated Shots line). Nothing says the missiles steer."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Body aim rests on the info box picture, which shows the gun fixed in the front of the hull, and on a trivia remark that there is no turret. No page says whether the gun can turn."
+        },
+        {
+          "path": "armament/1",
+          "note": "What radiation does (it hurts machines, heals Hierarchy soldiers, does not spare other allies and can raise organic dead) comes from the Defiler and Mutant Slaves pages (Universe at War Wiki), which speak of Hierarchy radiation in general and not of this gun. No page says outright that the research reaches tanks already built; its tooltip (Mutagen Tech Tree) is read that way."
+        },
+        {
+          "path": "body/plan",
+          "note": "Disc follows the wiki's half-saucer description. A forward-fixed gun and no turret would also fit the fixed-gun hull."
+        },
+        {
+          "path": "nature",
+          "note": "Coded crewed: an older stat box says piloted, and no page calls it a robot or drone. Against that, the trivia says it lacks a pilot, and the Defiler page (Universe at War Wiki, general section) hints that nobody steers the side's ground vehicles, the Defiler perhaps apart.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page says whether the player can drop the phase by hand before it runs out, or whether a phase stripped inside a wall also kills. That it cannot shoot while phased comes from the research tooltip written for other units with the same phasing, and from the tank's tactics text."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "Queen Altea's page (Universe at War Wiki) lists Peace as removing phasing and says her aura does so for friendly units. The Patch 3 notes (Universe at War Wiki) fix the aura failing to strip the phase from enemies.",
+          "sources_disagree": true
+        },
+        {
+          "path": "weaknesses/2",
+          "note": "The older text calls the plasma weak against infantry, while the current page calls the tank strong against nearly anything on the ground. The damage table shows soldiers taking only slightly less than full.",
+          "sources_disagree": true
+        },
+        {
+          "path": "weaknesses/3",
+          "note": "The timing against the Antimatter Tank comes from that unit's page (Antimatter Tank, Universe at War Wiki, tactics section)."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Comes from the Field Inverter page (Universe at War Wiki, tactics section), which names the Phase Tank among the things the Inverter is needed against. It covers countered_by/1 as well."
+        },
+        {
+          "path": "countered_by/3",
+          "note": "Reasoned: the sources say these pulses strip the phase, not that doing so beats the tank."
+        },
+        {
+          "path": "combos/3",
+          "note": "The escort advice comes from the Defiler page (Universe at War Wiki, tactics section), which also gives its walker movement. It covers combos/2 as well."
+        },
+        {
+          "path": "on_death",
+          "note": "The wreck rests on the Collector page of the Universe at War Wiki (https://universeatwar.fandom.com/wiki/Collector), which has Novus Collectors live off the scrap that enemy units leave, and on the Hierarchy page (https://universeatwar.fandom.com/wiki/Hierarchy), by which that side can gather nearly anything. No page read says it of the Phase Tank itself."
+        }
+      ],
+      "review": {
+        "status": "checked",
+        "checked_by": "batch r5 checker",
+        "checked_on": "2026-12-27",
+        "checked_paths": [
+          "tier/band",
+          "tier/gate",
+          "tier/basis",
+          "cost_band/band",
+          "cost_band/raw",
+          "cost_band/basis",
+          "class",
+          "nature",
+          "availability",
+          "roles/primary",
+          "roles/secondary",
+          "mobility/base",
+          "mobility/speed",
+          "mobility/speed_raw",
+          "mobility/traits",
+          "mobility/notes",
+          "body/plan",
+          "body/size",
+          "armour/class",
+          "armour/models",
+          "armour/notes",
+          "sensors/sight",
+          "sensors/traits",
+          "armament/0/slot",
+          "armament/0/family",
+          "armament/0/damage",
+          "armament/0/mount",
+          "armament/0/delivery",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/0/traits",
+          "armament/1/slot",
+          "armament/1/family",
+          "armament/1/damage",
+          "armament/1/range",
+          "armament/1/can_target",
+          "armament/1/traits",
+          "armament/1/condition",
+          "armament/1/patterns",
+          "crew/model",
+          "abilities/0/name",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/cooldown",
+          "abilities/0/patterns",
+          "abilities/0/summary",
+          "on_death/outcomes",
+          "on_death/notes",
+          "strengths",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "sources/0/supports",
+          "sources/1/supports",
+          "sources/2/supports",
+          "sources/3/supports",
+          "sources/4/supports",
+          "confidence"
+        ],
+        "wrong_paths": [],
+        "notes": "Sampled by the batch r5 checker (seed r5-2026-12-27) and re-checked field by field against its sources; research/r5/checker/checks.json lists every field and verdict. Nothing was found wrong. Changed after the check, so left out of checked_paths: armament/0/summary (the word small is gone from the blast of its missiles, since no page gives its size). Also changed after the check, in the final review: armament/1/summary (what the slaves' own kills do, and that the radiation does not spare allies from another side)."
+      },
+      "researched_by": "batch r5, agent u2-uaw",
+      "fit_notes": [
+        {
+          "path": "armament/0/damage",
+          "used": "energy",
+          "wanted": "armour-piercing",
+          "note": "The shot has a damage bonus against vehicles, which would make it armour-piercing, but the plasma family allows only energy."
+        },
+        {
+          "path": "mobility/traits",
+          "used": "none",
+          "wanted": "a trait for passing through walls",
+          "note": "No mobility trait says a unit can cross solid walls and buildings. The ability carries it through its pattern."
+        }
+      ]
+    },
+    {
+      "id": "uaw.masari.queen-altea",
+      "game": "uaw",
+      "faction": "masari",
+      "name": "Queen Altea",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "support",
+        "secondary": ["disabler"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Research suite 2 (hero)",
+        "basis": "Called from the Citadel once the second suite of Dark Matter research is done."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 1300,
+        "basis": "The Masari price on her page times ten: nearly twice an average main battle tank, short of the very-high line."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "slow",
+        "speed_raw": 0.93,
+        "notes": "In Light Mode a little slower than the Ohm Robot, the game's reference soldier, though faster than a Grunt or a Disciple; Patch 3 cut her walking speed. Dark Mode makes her a little faster than the Ohm Robot."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small"
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Her hero armour is not in the registry map. As a hero who is a soldier she is light: the damage tables give heroes less harm than basic infantry. Her health is far above a basic soldier's but low for a hero: only the Founder's fast form has less. Her crush defence is at the hero level, so vehicles cannot run her over. Dark Mode adds a Dark Matter layer."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "A little farther than the basic infantry, the same figure in both modes."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Cleansing Aura",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": ["repair-allies", "strip-effects"],
+          "summary": "Always on, reaching a little less far than a rifle. Friendly units and buildings inside heal slowly and steadily. Radiation is taken off them, and viruses, mind control and phasing are both removed and kept from coming back. Friendly buildings inside also go up and upgrade about a fifth faster."
+        },
+        {
+          "name": "Peace",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "patterns": ["call-ceasefire"],
+          "summary": "For several seconds a field around her, about two thirds of a rifle's reach and smaller than her aura, holds every unit and building inside: they can still walk, but cannot attack or do anything else, and nothing can hurt them. Superweapon strikes there are cancelled, shots in the air are wiped out and phasing ends. The wait for the next use is several times as long as the field lasts, counted from when it ends."
+        },
+        {
+          "name": "Unmake",
+          "kind": "channel",
+          "cooldown": "medium",
+          "source": "innate",
+          "patterns": [],
+          "summary": "She picks a spot up to a third farther than a basic rifle reaches, with an area about half a rifle's reach out from its middle. Every enemy unit and building standing in that area at the moment of casting loses health for several seconds, even after walking out; one that walks in later is safe. It stops early if she moves. A full cast is enough to kill soldiers, while vehicles and buildings tend to come through it damaged. The enemy side that owns the victims is slowly paid back resources in step with what it loses. The wait for the next use is about four times as long as a full cast, counted from when it ends."
+        }
+      ],
+      "modes": [
+        {
+          "id": "dark",
+          "name": "Dark Mode",
+          "via": "transform",
+          "mobility": {
+            "base": "foot",
+            "handling": "strafe",
+            "speed": "medium"
+          },
+          "armour": {
+            "class": "light",
+            "models": ["regen-shield"]
+          },
+          "summary": "Comes with the switch of the whole side to Dark. She walks a little faster than the basic infantry and gains a Dark Matter layer about two thirds the size of her health, which starts empty, fills slowly and, without research, not while she is being hit. She still has no weapon."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Simply standing among her army she heals soldiers, vehicles and buildings and keeps them clean of radiation, viruses and mind control."
+        },
+        {
+          "ref": "pattern:call-ceasefire",
+          "why": "Peace halts all fire around her, superweapon strikes included, so one press can save a base or stop a losing fight."
+        },
+        {
+          "ref": "immune:mind-control",
+          "why": "The developers describe her as proof against mind control, and her aura blocks it."
+        },
+        {
+          "ref": "immune:toxic",
+          "why": "Radiation does not trouble her, by the developers' account, and her aura strips it."
+        },
+        {
+          "ref": "immune:crush",
+          "why": "Like the other heroes she cannot be flattened by vehicles."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Frail for a hero, with less health than any other apart from the Founder's fast form, so she has to be guarded."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "A lone soldier on foot with no weapon of any kind: whoever reaches her meets no fire back. Unmake, her only way to harm, pins her to the spot and hands resources back to the enemy."
+        },
+        {
+          "ref": "pattern:call-ceasefire",
+          "why": "Peace holds her own side as well, so friends inside it cannot fire or use abilities either."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "In Light Mode she walks a little slower than the Ohm Robot and human soldiers, which makes escaping hard."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:railgun",
+          "why": "Vertigo's railgun is strong against heroes, and he is a fast, stealthy flier that she has nothing to shoot with."
+        },
+        {
+          "ref": "unit:uaw.novus.vertigo",
+          "why": "The same reason: he is the Novus hero whose page names heroes among his targets."
+        },
+        {
+          "ref": "role:raider",
+          "why": "A flanker that slips past her escort finds a slow hero who cannot fight back."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Unmake only dents vehicles, so a tank that gets to her survives the cast and can shoot her down."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "One Unmake cast wipes out a crowd of soldiers."
+        },
+        {
+          "ref": "pattern:become-invulnerable",
+          "why": "Peace ends phasing inside its field, the trick that otherwise leaves Hierarchy units such as the Phase Tank untouchable for a while."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "Friends inside her aura lose any mind control on them and cannot be taken over."
+        },
+        {
+          "ref": "damage:toxic",
+          "why": "Her aura strips radiation from her side, so the lingering harm does not stay on them."
+        },
+        {
+          "ref": "unit:uaw.novus.corruptor",
+          "why": "Its virus cannot stick to friends inside her aura. No word-list term covers that virus."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Peace wipes out shells and strikes that come down in its field, enemy superweapons included."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:teleport",
+          "why": "Prince Zessus can jump her into a key spot, where Peace and her aura count at once."
+        },
+        {
+          "ref": "unit:uaw.masari.prince-zessus",
+          "why": "The same pairing: the developers call him the best way to get her into a fight."
+        },
+        {
+          "ref": "role:assault",
+          "why": "A melee front-liner healed by her is very hard to kill; the developers say so of Lord Charos."
+        },
+        {
+          "ref": "unit:uaw.masari.lord-charos",
+          "why": "The same pairing: Charos fights up close, where her healing keeps him standing."
+        }
+      ],
+      "memorable": "A queen with no weapon who can call a truce in the middle of a battle, or erase part of an army and leave its owner a refund.",
+      "as_player": "You are the team's guardian hero. Stay among your allies so your aura heals and cleans them, save Peace for a superweapon or a fight gone wrong, and stand still to Unmake a knot of soldiers. You have no gun, so never walk alone.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Queen_Altea",
+          "title": "Queen Altea - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Patch 3",
+          "supports": [
+            "class",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "abilities",
+            "modes",
+            "strengths",
+            "counters/0",
+            "counters/1",
+            "counters/2",
+            "counters/3",
+            "weaknesses",
+            "countered_by/3",
+            "counters/5"
+          ]
+        },
+        {
+          "url": "https://www.ign.com/articles/2007/08/31/universe-at-war-the-heroes-of-the-masari",
+          "title": "Universe at War -- The Heroes of the Masari, by Petroglyph Studios, IGN",
+          "kind": "community",
+          "accessed": "2026-12-27",
+          "version": "Pre-launch (August 2007)",
+          "note": "The developers' own article, published on IGN before release. Used for how she is meant to be used, her immunities and pairings, never for a figure; the game may have changed since.",
+          "supports": ["roles", "abilities", "strengths", "weaknesses/0", "combos", "counters/5"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Patch_3",
+          "title": "Patch 3 - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Patch 3",
+          "note": "Copies the patch notes: her walking speed and health changes and an aura fix about phasing.",
+          "supports": ["mobility", "armour", "abilities/0"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Vertigo",
+          "title": "Vertigo - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Names heroes among what he is strong against, and his railgun and stealth.",
+          "supports": ["countered_by/0", "countered_by/1"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Virus",
+          "title": "Virus - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Who plants the virus and that her aura removes it.",
+          "supports": ["counters/4"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "availability",
+          "note": "Unique because she is a named hero; no page read states a limit of one."
+        },
+        {
+          "path": "roles/primary",
+          "note": "No official role line. Support rests on step 2: the wiki files her as a support hero and the developers' pre-launch article calls her a support unit (not counted as a role line). Disabler was weighed because Peace is a button of her own, while the aura is a passive."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Disabler from Peace. Anti-infantry was weighed because a tip on her page calls Unmake deadly to crowds of infantry, but no ranking step gives it: it is no weapon and it harms every kind of unit."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "Her page limits the aura to friends, while a Patch 3 note speaks of fixing the aura so that it takes phasing off enemy units. Which field that note means is not clear.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1/summary",
+          "note": "Her page says units and buildings nearby are held, naming no side, and a tip on selecting units inside the field suggests friends are caught too. The developers' pre-launch article speaks only of enemies. Friend and foe are both coded as held."
+        },
+        {
+          "path": "abilities/2/summary",
+          "note": "The pre-launch article, copied in the Skills section of her page, says victims are frozen and cannot fire. A tip on the same page says those that leave the area keep taking the effect, and the ability box mentions no freeze. No freeze is recorded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "A tip on her page reports a bug by which the caster's side receives about half of the refund meant for the enemy; it is left out as a bug. The kill threshold rests on another tip on the same page, about a full cast and a basic builder."
+        },
+        {
+          "path": "armour/class",
+          "note": "Light rests on the soldier rule and on damage tables of the Universe at War Wiki read but not cited: the Variant, Grunt and Inquisitor pages (https://universeatwar.fandom.com/wiki/Variant and its neighbours) give the hero row less than the infantry rows, and the Ohm Robot's gun has a bonus on infantry and none on heroes."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "The health comparison uses the hero pages of the Universe at War Wiki read but not cited: Lord Charos, Prince Zessus, Mirabel and Viktor, The Founder, Orlok, Nufai and Kamal Re'x, plus the cited Vertigo page; the one lower figure is the Founder's Performance Mode. The Masari page (https://universeatwar.fandom.com/wiki/Masari) also calls Masari heroes fragile. The pre-launch article said the same before Patch 3 raised her health."
+        },
+        {
+          "path": "strengths/4",
+          "note": "Her stat box shows the hero-level crush defence; the Peacebringer page (https://universeatwar.fandom.com/wiki/Peacebringer) says heroes cannot be crushed."
+        },
+        {
+          "path": "modes/0/summary",
+          "note": "That the layer starts empty and does not fill under fire is read from the two upgrades her page lists, which change exactly that; the Dark tech tree page (https://universeatwar.fandom.com/wiki/Dark) says the same of both."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "Her page says Light Mode sees farther, but gives the same figure for both modes."
+        },
+        {
+          "path": "countered_by",
+          "note": "The raider and vehicle entries are reasoned: she has no weapon, is slow, and a tip on her page calls Unmake mild against vehicles."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from what Peace and the aura remove. The infantry entry rests on the tip on her page about crowds. That the Phase Tank phases is on its page of the Universe at War Wiki (https://universeatwar.fandom.com/wiki/Phase_Tank)."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "The aura's help to buildings is read as how fast they go up and are upgraded, which is how her page words it. If it also made them turn out units faster, boost-production would fit as a third pattern; no page read says so."
+        },
+        {
+          "path": "sources/1/kind",
+          "note": "Coded community because it was read on a news site, not on a site of the makers, although the developer studio signs it. Its text still counts as official for confidence. Whether such an article should be coded official is a question about the rule."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/2/patterns",
+          "used": "none",
+          "wanted": "a pattern that dooms every enemy in a spot to lose health over time wherever it goes, and pays the enemy side back for its losses",
+          "note": "A bombardment with a warning, a hazard zone and stasis all work differently."
+        },
+        {
+          "path": "strengths",
+          "used": "immune:mind-control, immune:toxic, immune:crush",
+          "wanted": "an immune link that can name a weapon trait such as slow",
+          "note": "The developers' pre-launch article says that slowing and burning do not work on her either. The immune link takes only damage types, patterns and mobility traits, so slowing has no link; whether the burning meant there is our fire damage type is not clear."
+        },
+        {
+          "path": "counters",
+          "used": "pattern:bombard-area",
+          "wanted": "a link for superweapon strikes",
+          "note": "Peace cancels a superweapon strike that lands in its field. The nearest link is the pattern for strikes on a chosen spot, which also covers ordinary bombardments. The enemy building link would say that she beats buildings, which holding off one strike does not do; one Hierarchy superweapon is also fired by a walker rather than a building."
+        }
+      ],
+      "atypical": [],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent u4-uaw"
+    },
+    {
+      "id": "uaw.masari.seer",
+      "game": "uaw",
+      "faction": "masari",
+      "name": "Seer",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": ["buffer"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Knowledge Vault",
+        "basis": "Trained at the Skirmisher Portal once a Knowledge Vault stands; her page also lists the Matter Engine that the Vault itself needs. The Knowledge Vault is the middle step of Masari tech."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 500,
+        "basis": "The Masari price on her page times ten, as the registry converts it: about seven tenths of an average main battle tank."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "In Light Mode she walks as fast as the basic robot infantry. Dark Mode makes her a fifth faster, which stays in the same band."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small"
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "Step 1 decided: her stat box names the Masari light infantry armour, which the registry map reads as unarmoured. She has less health than the basic soldier of any of the three playable sides. Dark Mode adds a Dark Matter layer (see the mode)."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": ["detector"],
+        "basis": "in-game",
+        "notes": "In Light Mode she sees about a third farther than the basic infantry, still medium; in Dark Mode a little less far than them. She sees through stealth. The sources do not say how far that reaches or whether teammates see what she uncovers."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Sight Link",
+          "kind": "channel",
+          "source": "innate",
+          "patterns": ["borrow-enemy-sight"],
+          "summary": "Ordered onto an enemy, she does not attack: she taps into its vision and gets its view of the map. She has to stand still, and any step she takes ends it. She can set it up from over three times a basic rifle's reach, about twice as far as she sees herself, and it holds until the target is about three times that far away. On its own it harms nothing. The Light Matter research Remote Harm, which works in Light Mode only, makes enemy units and buildings around the watched target burn slowly."
+        },
+        {
+          "name": "Cleansing Aura",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": ["strip-effects"],
+          "summary": "Always on. Friendly units and buildings within about two thirds of a rifle's reach of her have mind control and virus infections taken off them. It gives no healing."
+        },
+        {
+          "name": "Shadowed Perception",
+          "kind": "passive",
+          "source": "upgrade",
+          "patterns": ["cloak", "upgrade-in-field"],
+          "summary": "Added by Balance research. Friendly units and buildings within a distance somewhat beyond a rifle's reach become invisible, and an enemy without detection misses them on radar too until they open fire. The Seer herself vanishes while a sight link is running."
+        },
+        {
+          "name": "Methods of Deception",
+          "kind": "passive",
+          "source": "upgrade",
+          "patterns": ["upgrade-in-field"],
+          "summary": "Added by Balance research. No enemy unit starts shooting at her on its own, so the enemy player has to notice her and order the attack."
+        }
+      ],
+      "modes": [
+        {
+          "id": "dark",
+          "name": "Dark Mode",
+          "via": "transform",
+          "armour": {
+            "class": "unarmoured",
+            "models": ["regen-shield"]
+          },
+          "summary": "Comes with the switch of the whole side to Dark. A Dark Matter layer a little bigger than her own health covers her; it starts empty, fills slowly and, without research, not while she is being hit. She walks faster and sees less far. She has no weapon to change."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:borrow-enemy-sight",
+          "why": "She can watch a chosen army, hero or harvester from the safety of her own base: the link starts well beyond her own sight and holds out to about ten times a basic rifle's reach."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Stealth does not fool her."
+        },
+        {
+          "ref": "pattern:strip-effects",
+          "why": "Friends and buildings close to her shed mind control and virus infections."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "With Balance research she hides the friends around her, and herself while linked."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:borrow-enemy-sight",
+          "why": "It is the one thing she is brought for and it hurts nobody: she has no attack at all, holds the link only while standing still, and loses it the moment she moves to save herself."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Thin health even for a foot soldier: less than the basic soldier of any of the three playable sides."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "An unarmoured soldier that stands still and cannot shoot back falls quickly to anything built to kill soldiers."
+        },
+        {
+          "ref": "role:raider",
+          "why": "A fast flanker that reaches her spot behind the line either kills her or makes her move, which ends the link."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "When research has cloaked her, an enemy with detection still finds her and the friends she hides."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "pattern:cloak",
+          "why": "She sees hidden enemies, so sneaking past her does not work."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "Her aura takes mind control off nearby friends, the kind Vertigo uses on infected units included."
+        },
+        {
+          "ref": "unit:uaw.novus.corruptor",
+          "why": "The virus it plants shows a victim through the fog, slows it and opens it to being taken over; her aura wipes it off friends nearby. No word-list term covers that virus."
+        },
+        {
+          "ref": "unit:uaw.hierarchy.glyph-carver",
+          "why": "With the Remote Harm research, in Light Mode, a link to this Hierarchy builder burns up the large ground signs it draws to call down walkers. Only this builder works by drawing such signs, so no wider link fits."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:passenger-sets-weapon",
+          "why": "Riding in a Sentry, she lets that light vehicle see and shoot farther, uncover hidden enemies and carry her cleansing aura around."
+        },
+        {
+          "ref": "unit:uaw.masari.sentry",
+          "why": "The same ride: the Sentry is the Masari vehicle that gains these from a Seer on board."
+        },
+        {
+          "ref": "role:scout",
+          "why": "A forward spotter finds the target and draws its attention, so the Seer can link to an enemy harvester from far outside her own sight."
+        },
+        {
+          "ref": "unit:uaw.masari.disciple",
+          "why": "The same pairing: her page suggests a Disciple as that spotter."
+        },
+        {
+          "ref": "pattern:teleport",
+          "why": "Prince Zessus can only teleport to ground his side can see; a Seer cloaked by Balance research can give him that view of an enemy base."
+        }
+      ],
+      "memorable": "A soldier who fights by looking: she picks one enemy and sees through its eyes from far away.",
+      "as_player": "You are the team's spy. Find a quiet spot, pick one enemy and hold still while you see what it sees; step away and the link is gone. Stay near friends to clean off mind control and viruses, and remember you cannot hurt anyone.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Seer",
+          "title": "Seer - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Patch 3",
+          "supports": [
+            "roles",
+            "class",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "abilities",
+            "modes",
+            "weaknesses",
+            "counters/0",
+            "counters/1",
+            "counters/3",
+            "combos/2",
+            "combos/3",
+            "strengths",
+            "countered_by/2"
+          ]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Balanced",
+          "title": "Balanced (tech tree) - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Copies the game's research tooltips.",
+          "supports": ["abilities/2", "abilities/3", "strengths/3"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Light",
+          "title": "Light (tech tree) - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Copies the game's research tooltips; names Remote Harm and what it burns.",
+          "supports": ["abilities/0"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Sentry",
+          "title": "Sentry - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "What a Seer aboard adds to the Sentry.",
+          "supports": ["combos/0", "combos/1"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Virus",
+          "title": "Virus - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Who plants the virus, what it does and that the Seer's aura removes it.",
+          "supports": ["abilities/1", "counters/2"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No official role line was found (the wiki's own words call her an intelligence unit). Scout rests on step 2: her main action gathers information, and her detector meets the role's requirement."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer rests on research alone (step 5): with Shadowed Perception she hides the friends around her, which is read as the hiding fields of the Shroud (Halo Wars 2) and the Mothership (StarCraft II) were, although it raises no stat. Cleaning off mind control and viruses is not healing, repair or resupply. Remote Harm, also research, burns every kind of target through a link, so it gives no siege or anti role."
+        },
+        {
+          "path": "abilities/2",
+          "note": "Linked as an upgrade that reaches Seers already in the field, on the batch note's reading of the research trees; no page read says so outright. The same holds for Methods of Deception."
+        },
+        {
+          "path": "counters",
+          "note": "The first three are reasoned from her sight through stealth and from what her aura removes. The Glyph Carver entry rests on a tip on her page; it needs research and does not reach turret signs drawn far from the builder. That Vertigo can only take over infected units is on the Vertigo page of the Universe at War Wiki (https://universeatwar.fandom.com/wiki/Vertigo)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned: no page names what beats her. It rests on her having no weapon, her low health and the need to stand still, and, for detectors, on a tip on her page that a side without detection will not see her once cloaked."
+        },
+        {
+          "path": "combos/4",
+          "note": "Rests on a tip on the Prince Zessus page of the Universe at War Wiki (https://universeatwar.fandom.com/wiki/Prince_Zessus), which says he cannot aim a teleport into fog and names Seers with this research as a way to see. A pre-launch article by the developers on IGN (https://www.ign.com/articles/2007/08/31/universe-at-war-the-heroes-of-the-masari) says he could jump to unseen places; the unit page is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/traits",
+          "note": "No page says whether she can cross water or climb, so no trait is given."
+        },
+        {
+          "path": "weaknesses/1",
+          "note": "The health comparison uses the Ohm Robot, Grunt and Disciple pages of the Universe at War Wiki (https://universeatwar.fandom.com/wiki/Disciple and its neighbours), read but not cited."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/3/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "a pattern for being ignored by enemy units unless ordered",
+          "note": "No registered pattern covers being left alone by automatic targeting."
+        },
+        {
+          "path": "roles/secondary",
+          "used": "buffer",
+          "wanted": "a protector role",
+          "note": "Hiding allies is neither healing nor resupply, so buffer is the nearest job, as for the shield of the Field Inverter."
+        }
+      ],
+      "atypical": [],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent u4-uaw"
+    },
+    {
+      "id": "uaw.masari.sky-lord",
+      "game": "uaw",
+      "faction": "masari",
+      "name": "Sky Lord",
+      "flavour_affinity": ["empire"],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["anti-infantry", "disabler"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Forbidden Knowledge",
+        "basis": "Built at the Flight Machina only after the Knowledge Vault has taken both of its own upgrades, the second being Forbidden Knowledge, the top step of Masari tech."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1750,
+        "basis": "The wiki's Masari price, put on the same scale as the other sides by multiplying it by ten: about two and a half times a main battle tank. Patch Two raised it a little."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "speed": "fast",
+        "speed_raw": 1.67,
+        "notes": "This is the Light form: she flies, about two thirds faster than a basic soldier and well above the Conqueror, the Masari's main tank. Among the game's aircraft she is on the slow side, behind the Inquisitor, the Hierarchy Saucer and the Novus Dervish. The Dark form grounds her and is described under modes. She does not crush anything."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "large",
+        "notes": "A tall two-legged machine with arms, a long gun built onto one arm in place of the hand, and blade-like wings on its back, with the pilot visible in the chest. No page read shows the upper body changing shape between the two forms."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Light form wears Masari aircraft armour, which the armour map makes light. The Dark form's tougher armour and its extra Dark Matter layer are under modes. No page read names any veterancy in this game."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Light form figure: well past a basic soldier's sight. In Dark form she sees only a little further than that soldier, which is the medium band."
+      },
+      "armament": [
+        {
+          "name": "Light Bomb",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "damage-over-time", "min-range"],
+          "summary": "Light form. Sends out three bolts of light in a spread. Each one hurts a small area and sets what it hits burning for a while. It reaches very far, but not right up close, and never into the air. Once fired the bolts cannot be turned aside, not even by the Novus turret that bounces shots back."
+        },
+        {
+          "name": "Dark Fissure",
+          "slot": "alternate",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "slow"],
+          "summary": "Dark form. A burst of dark energy strung out in a line, hurting an area and slowing what it hits slightly for a few seconds. It reaches much less far than the Light shots but comes round again sooner. It does less to the Masari's own Dark Matter Armor, and it cannot hit anything in the air.",
+          "condition": "Only while the whole Masari side is switched to Dark.",
+          "patterns": ["transform"],
+          "mode": "dark"
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A Masari pilot flies her and climbs out as an Avenger, a weak foot soldier, if she is destroyed."
+      },
+      "abilities": [
+        {
+          "name": "Screech",
+          "kind": "active",
+          "cooldown": "short",
+          "summary": "Needs the second Dark Matter research step, called Aversion. A shriek pushes enemy aircraft around her away. It covers a circle a little wider than her Dark form's gun reach, and there is a short wait between uses.",
+          "patterns": ["upgrade-in-field"],
+          "source": "upgrade"
+        },
+        {
+          "name": "Phoenix",
+          "kind": "triggered",
+          "summary": "Needs the third Light Matter research step. When she is destroyed in Light form, there is an even chance that she forms again at once with half her health.",
+          "patterns": ["rise-again", "upgrade-in-field"],
+          "source": "upgrade"
+        }
+      ],
+      "modes": [
+        {
+          "id": "dark",
+          "name": "Dark Mode",
+          "via": "transform",
+          "class": "walker",
+          "mobility": {
+            "base": "legs-biped",
+            "handling": "pivot",
+            "speed": "medium"
+          },
+          "armour": {
+            "class": "heavy",
+            "models": ["regen-shield"]
+          },
+          "summary": "One switch turns the whole Masari side Dark after a short delay; she has no button for it. She lands, walks on two legs at a little over a basic soldier's pace (somewhat slower than a Dark Conqueror), and sees and reaches less far. Her armour becomes elite vehicle armour, with a Dark Matter layer worth a bit over half her health on top. In the stock game that layer is not full when she changes, fills slowly and does not refill under fire; research can change both. Her gun becomes the Dark Fissure, which fires more often and slows."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out", "wreck"],
+        "basis": "in-game",
+        "notes": "The pilot is left on the battlefield as an Avenger, a lightly armed foot soldier who fights on, and what is left of the aircraft can be gathered for resources by the harvesters of Novus and the Hierarchy. With the Phoenix research, a Sky Lord destroyed in Light form may instead re-form at once."
+      },
+      "strengths": [
+        {
+          "ref": "range:long",
+          "why": "In Light form she shoots from further than Novus Redirection Turrets and most other base guns can answer."
+        },
+        {
+          "ref": "mobility:rotor",
+          "why": "In Light form she crosses walls and cliffs, and guns that only hit the ground cannot touch her."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Both forms hurt an area with each shot; one then keeps burning, the other slows."
+        },
+        {
+          "ref": "pattern:transform",
+          "why": "When her side goes Dark she lands with elite vehicle armour and a rebuilding Dark Matter layer over her health, so she can stand her ground."
+        },
+        {
+          "ref": "sight:long",
+          "why": "In Light form she sees much further than a basic soldier and can find targets for herself and the team."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "In Light form she has only aircraft armour, and several anti-air weapons do extra damage to it."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "One of the dearest things the Masari build, so losing one hurts."
+        },
+        {
+          "ref": "tier:t3",
+          "why": "She arrives late, after both Knowledge Vault upgrades."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Her Light shots cannot hit enemies very close to her."
+        },
+        {
+          "ref": "pattern:transform",
+          "why": "When her side goes Dark she has to come down, and then moves slower, sees less and reaches less, whether that suits her or not."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Disciples, Dervish jets and Redirection Turrets all do extra damage to Masari aircraft, Disciples more than double."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Neither of her guns can reach the air, so enemy fliers can attack her freely; a researched Screech only pushes them off."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "Her Dark shots are weak against enemy Masari who wear Dark Matter Armor."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:walker",
+          "why": "Her Dark shots are good against walkers, and flying her at a walker carrying the Radiation Cascade superweapon is a recommended answer."
+        },
+        {
+          "ref": "target:structure",
+          "why": "In Light form her shots outreach most base guns, Redirection Turrets included, and can set off Matter Engines from a safe distance."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Her Dark shots are good against vehicles, and Patch Two raised the harm she does to them."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Bursting light that keeps burning catches soldiers who stand close together."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:lock-in-stasis",
+          "why": "An Inquisitor with the Destabilize research can freeze an anti-air unit or gun for a few seconds (it cannot be hurt meanwhile), letting her attack other things in safety."
+        },
+        {
+          "ref": "unit:uaw.masari.inquisitor",
+          "why": "The Inquisitor's Destabilize is what takes enemy anti-air out of her way."
+        },
+        {
+          "ref": "pattern:rally-allies",
+          "why": "With another research step, the Inquisitor's field makes nearby Dark Matter layers, hers included, rebuild faster."
+        }
+      ],
+      "memorable": "The Masari's strongest flier becomes a heavily armoured walking machine whenever her whole side turns Dark.",
+      "as_player": "You are a winged war machine that hangs back and throws bursting, burning light at the ground from very far off, but you cannot shoot fliers or anything right beside you. When your side flips to Dark you land on two legs: slower and shorter-sighted, much tougher, with a quicker slowing blast. The flip is the team's call, not your key.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Sky_Lord",
+          "title": "Sky Lord - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": [
+            "class",
+            "nature",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "modes",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "countered_by"
+          ],
+          "note": "Stat and weapon boxes for both forms, price, building gate and the upgrade list, including the Screech and Phoenix entries. Its picture shows the shape.",
+          "version": "Figures as updated after Patch Two; Patch 3 lists no change to her"
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Tactical_Dynamic",
+          "title": "Tactical Dynamic - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["modes"],
+          "note": "Light and Dark is one choice for every Masari unit, takes a moment to take effect, and grounds the fliers."
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Light_Tech_Tree",
+          "title": "Light Tech Tree - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["abilities/1"],
+          "note": "The third suite's Phoenix research: a chance for Sky Lords and Inquisitors in Light form to come back after being destroyed."
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Avenger",
+          "title": "Avenger - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["on_death", "crew", "nature"],
+          "note": "Any destroyed Masari vehicle or aircraft leaves its pilot fighting on foot."
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Inquisitor",
+          "title": "Inquisitor - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["combos", "mobility/notes"],
+          "note": "Destabilize and Facilitated Growth research, and a tip that names Sky Lords."
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Both roles follow the letter of the rules on thin grounds. Anti-infantry comes only from the area damage: no page names soldiers as her targets, while the makers' Patch Two notes (05-03-08 (Patch Two), Universe at War Wiki) speak of vehicles and buildings. Disabler comes only from the Dark gun's very slight slow. If one of them falls, scout is next, for her long sight."
+        },
+        {
+          "path": "mobility/base",
+          "note": "The page says only that she flies. No page read says whether she can hang in the air or has to keep moving. Hovering flight is chosen because none speaks of attack runs or of fliers at two heights."
+        },
+        {
+          "path": "body/plan",
+          "note": "Rests on the picture on the Sky Lord page alone (two legs, arms, a gun on one arm, wing blades). No page describes the shape in words or says which form the picture shows."
+        },
+        {
+          "path": "modes/0/mobility/base",
+          "note": "Two legs comes from the same picture. The page only says she loses flight and moves as infantry do."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The speed comparisons with other units use pages that are not among the five cited: Conqueror (also behind the mode summary), Saucer and Dervish, all on the Universe at War Wiki, each giving a speed figure."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The wiki labels it a light bomb, but describes a spread of three shots fired very far ahead, not something dropped from above. Coded as energy bolts."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "The page speaks of dark energy laid out as a line. It could be a held beam (laser); how it travels is not said, so the energy bolt family and its default delivery are used."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "No page says outright that the line hurts targets one behind another, so no pierce. The slow is slight."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "Reading the wiki's remark about redirection as immunity to the Redirection Turret is an inference; that turret's page (Redirection Turret, Universe at War Wiki) says it deflects enemy shots but not every kind, beams for one."
+        },
+        {
+          "path": "abilities/0",
+          "note": "Neither page read says which form Screech works in or whether it also hurts. The research sits in the Dark Matter tree (Dark Tech Tree, Universe at War Wiki), which names it Aversion."
+        },
+        {
+          "path": "abilities/1",
+          "note": "No page gives a limit on how often the rebirth can happen, so no cooldown is coded. The Light Tech Tree ties it to Light form; the unit page names no form."
+        },
+        {
+          "path": "availability",
+          "note": "No page states a cap on Sky Lords themselves; only the shared population limits them."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "Reasoned from damage tables, not named as a matchup: Disciple (Universe at War Wiki) more than doubles damage to Masari aircraft; Dervish and Redirection Turret on the same wiki list smaller aircraft bonuses. The same tables are behind weaknesses/0."
+        },
+        {
+          "path": "counters/0",
+          "note": "The unit page calls the Dark shots good against walkers; the advice to fly Sky Lords at a Radiation Cascade comes from the Radiation Cascade page (Universe at War Wiki)."
+        },
+        {
+          "path": "counters/1",
+          "note": "The unit page's tip covers the outranged defences; the Matter Engine page (Universe at War Wiki) lists Sky Lords among units that can hit an engine from beyond its blast."
+        },
+        {
+          "path": "counters/2",
+          "note": "The damage rise against vehicles and buildings, which the notes tie to neither form, and the small price rise in the cost basis, are from the Patch Two notes (05-03-08 (Patch Two), Universe at War Wiki)."
+        },
+        {
+          "path": "counters/3",
+          "note": "Reasoned from the splash and burn of the Light shots and the page's remark that they do well against nearly anything."
+        },
+        {
+          "path": "combos/2",
+          "note": "Reasoned: Facilitated Growth (Inquisitor page) speeds Dark Matter rebuilding for nearby friends, and the Dark Sky Lord has such a layer."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "The pilot is certain. The wreck rests on the Collector page of the Universe at War Wiki (https://universeatwar.fandom.com/wiki/Collector), which has Novus Collectors live off the scrap that enemy units leave. No page read says it of a flier, so it is less sure here than for ground machines."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent u5-uaw",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "repel-fliers",
+          "note": "A button that shoves nearby enemy aircraft away from the user; no pattern covers pushing fliers off."
+        },
+        {
+          "path": "modes/0/via",
+          "used": "transform",
+          "wanted": "side-wide form switch",
+          "note": "The unit cannot trigger the change: one choice flips every unit of the side at once, after a delay."
+        },
+        {
+          "path": "body/plan",
+          "used": "humanoid-mech",
+          "wanted": "flying humanoid mech",
+          "note": "A humanoid machine that flies in its base form; the humanoid mech plan allows walkers on two legs only."
+        },
+        {
+          "path": "armament/1/family",
+          "used": "plasma",
+          "wanted": "line attack of dark energy",
+          "note": "A burst strung along a line of dark energy is neither clearly a bolt nor a held beam."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:humanoid-mech classes aircraft",
+          "note": "The picture shows a two-legged machine with arms and wing blades, yet in its Light form it flies and is handled as an air unit. In Dark form it walks."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:humanoid-mech allowed.mobility rotor",
+          "note": "The same humanoid body hovers on anti-grav flight in the Light form and only walks in the Dark form."
+        }
+      ]
+    },
+    {
+      "id": "uaw.novus.field-inverter",
+      "game": "uaw",
+      "faction": "novus",
+      "name": "Field Inverter",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["buffer", "anti-air"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Science Center and an assembly upgrade",
+        "basis": "The Vehicle Assembly Plant builds it only with the Inversion Processor upgrade, which itself needs a Science Center."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 1000,
+        "basis": "Nearly one and a half times the average main battle tank, and a quarter more than a Phase Tank. A late research cuts the price and is not counted."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["crush", "transform"],
+        "speed": "slow",
+        "speed_raw": 0.93,
+        "notes": "A two-legged walker, a shade slower than the Ohm Robot and the Masari Conqueror in its Light form, and far slower than the hover tanks. With the shield up it becomes very slow. With the Advanced Flow research it can also ride Novus's network of linked nodes across the map. Handling is the default for two legs."
+      },
+      "body": {
+        "plan": "chicken-walker",
+        "size": "large",
+        "notes": "A round body on two jointed legs, carrying a magnetic crown: it stretches forward into a horseshoe to shoot and folds into a ring with open flaps to shield. It has no arms or torso. Large, about a tank's footprint and far taller than a soldier."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 1, the armour map: the game calls its armour Novus Vehicle Heavy. Health is half again a Phase Tank's. The shield is an ability, not part of its armour."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about a third further than the Ohm Robot. With the shield up it sees only as far as the Ohm Robot does."
+      },
+      "armament": [
+        {
+          "name": "Antimatter Railgun",
+          "slot": "primary",
+          "family": "railgun",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "One metal slug at a time, thrown by magnetism, with a short pause between shots. It reaches almost twice as far as the Ohm Robot's rifle and further than the walker can see. It does roughly half again full damage to vehicles, a little over full to soldiers, full to aircraft and less than full to the parts of walkers. It is silent while the shield is up."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A Novus machine with no person inside, so one player is the walker. A trivia note on the Ohm Robot page names Ohm Robots as its pilots."
+      },
+      "abilities": [
+        {
+          "name": "Railgun Mode/Shield Mode",
+          "kind": "toggle",
+          "source": "innate",
+          "cooldown": "short",
+          "summary": "Turns the magnetic crown from gun into shield and back. Raising the shield takes a few seconds and getting the gun back a little less, and there is a short wait before switching again. With the shield up the walker cannot shoot, moves much more slowly and sees less far. The shield protects friendly units and buildings under it from enemy fire, and a small share of what strikes it wears down the walker. An EMP brings it down. With Improved Manipulation researched (Computing suite 3), the shield sends incoming shots back at the enemy. With Stealth Upgrades researched (Signal suite 2), it hides those beneath it from sight; a shield can hide other Field Inverters too, but one of a group always stays visible.",
+          "patterns": ["raise-shield", "transform"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "What is left of it can be gathered for resources in the same match by the Hierarchy's Reaper Drones or an enemy Novus side's Collectors. It is a robot, so nobody gets out."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Its rail shot does far more than full damage to every side's vehicles."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "The wiki rates it as the best thing Novus has for shooting down aircraft."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "It shoots further than it sees, so with someone spotting it can hit targets that cannot reach it."
+        },
+        {
+          "ref": "pattern:raise-shield",
+          "why": "On demand it covers friends and buildings against enemy fire."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:raise-shield",
+          "why": "It has the gun or the shield, never both, and shielding makes it much slower and shorter-sighted while some of the harm reaches it."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "It trails the foot soldier it fights beside and cannot easily leave a fight."
+        },
+        {
+          "ref": "weapon:railgun",
+          "why": "The slug does less than full damage to the parts of walkers."
+        },
+        {
+          "ref": "cost:high",
+          "why": "It costs much more than a main battle tank and needs late tech."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "The parts of the giant Hierarchy walkers take less than full damage from its slug, and an older wiki text calls it weak against them."
+        },
+        {
+          "ref": "damage:emp",
+          "why": "An electromagnetic pulse knocks the shield down and uncovers whoever was under it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:ground-vehicle",
+          "why": "Its large damage bonus suits it to killing heavy vehicles such as the Peacebringer, the Phase Tank and the Defiler."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "The rail gun reaches fliers, and the wiki rates it Novus's best answer to them."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It can shoot Masari Matter Engines from outside the large blast they make when destroyed."
+        },
+        {
+          "ref": "unit:uaw.hierarchy.phase-tank",
+          "why": "Its damage bonus against vehicles gives Novus the punch to take on Phase Tanks."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "The shield covers a fragile siege gun such as the Amplifier while it builds up its beam."
+        },
+        {
+          "ref": "unit:uaw.novus.amplifier",
+          "why": "The wiki names the Amplifier as the partner its shield protects during that build-up."
+        },
+        {
+          "ref": "pattern:raise-shield",
+          "why": "With the stealth research, a second shield hides other Inverters, so a group shows the enemy only part of itself."
+        },
+        {
+          "ref": "unit:uaw.novus.field-inverter",
+          "why": "Like most Novus units it does best in a group of its own kind."
+        }
+      ],
+      "memorable": "A walker whose magnetic crown is either a long-range rail gun or an umbrella over its friends, never both at once.",
+      "as_player": "You are a slow two-legged gun that kills vehicles from very far off and can swat aircraft. One key turns the gun into a shield for your team: you stop shooting and crawl, so choose the moment when friends need cover more than you need a kill.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Field_Inverter",
+          "title": "Field Inverter - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch 3",
+          "note": "Info box, general and tactics text, the mode switch and its wait, the research list, the damage table and the tips.",
+          "supports": [
+            "class",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "counters/0",
+            "counters/1",
+            "counters/3",
+            "combos",
+            "modes/0"
+          ]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Field_Inverter?oldid=4682",
+          "title": "Field Inverter, revision of 13 June 2008 - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch 3",
+          "note": "Stat block with the reach, the older general text (ground and air targets, what the shield protects, the damage it passes to the walker, slower and shorter sight while shielding) and the production chain.",
+          "supports": [
+            "tier",
+            "armament/0/range",
+            "armament/0/can_target",
+            "abilities/0",
+            "sensors",
+            "mobility/traits",
+            "body/size",
+            "countered_by/0",
+            "modes/0"
+          ]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/05-03-08_%28Patch_Two%29",
+          "title": "05-03-08 (Patch Two) - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch Two",
+          "note": "Patch notes: an EMP now lowers the Inverter's shield.",
+          "supports": ["abilities/0", "countered_by/1"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Computing_Tech_Tree",
+          "title": "Computing Tech Tree - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Copies the game's research tooltips: suite 3 lets the shield turn projectiles back.",
+          "supports": ["abilities/0"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Vehicle_Assembly_Plant",
+          "title": "Vehicle Assembly Plant - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "The Inversion Processor upgrade opens the Field Inverter and needs a Science Center.",
+          "supports": ["tier"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Buffer rests on the shield covering allies, which makes them harder to hurt, not stronger in any other way. Anti-air rests on one wiki sentence naming it Novus's best anti-aircraft weapon; the damage table has no aircraft row, so no bonus."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off screen because the reach passes the listed sight. The Patch 3 notes (Universe at War Wiki) raise the walker's fog reveal by more than the listed sight rose, but even the full rise would leave its sight a little short of its reach, so the band holds."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No page says whether the slug is seen travelling, so the rail gun family's default is used."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "No page says how far the crown turns. The body has no turret in our sense, so the family's default mount is used."
+        },
+        {
+          "path": "body/plan",
+          "note": "Rests on the info box picture: a gun frame on two legs with no arms. The bend of the legs is hard to make out."
+        },
+        {
+          "path": "body/size",
+          "note": "No page gives a footprint. The older stat boxes put it in the same size group as the Phase Tank (Large Piloted), so it takes a tank's size. The current info box calls it a medium mech, which our size list also counts as large."
+        },
+        {
+          "path": "nature",
+          "note": "Novus is a side of machines (Novus page, Universe at War Wiki). The Ohm Robot page (same wiki) lists Ohm Robots as Inverter pilots in its trivia but elsewhere doubts that other Novus units have any. The type line of an older version of its page also has the word piloted.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page says whether the shield stops beams and close attacks as well as shots, or whether enemies can walk in under it. The shield mode's speed was also given lower before Patch 3; it is very slow either way."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "Stealth Upgrades sits in a research branch that the Inverter page calls Flow. The branch's own page (Signal, Universe at War Wiki) is titled Signal, the name used here."
+        },
+        {
+          "path": "counters/2",
+          "note": "Comes from the Matter Engine page (Universe at War Wiki, notes section)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned: the pages say the rail gun does less to walker parts and that an EMP drops the shield, not that either side wins the fight."
+        },
+        {
+          "path": "on_death",
+          "note": "The wreck rests on the Collector page of the Universe at War Wiki (https://universeatwar.fandom.com/wiki/Collector), which has Collectors live off the scrap that enemy units leave, and on the Reaper Drone page (https://universeatwar.fandom.com/wiki/Reaper_Drone), which counts scrap metal among what that harvester breaks down. No page read says it of the Field Inverter itself."
+        }
+      ],
+      "review": {
+        "status": "checked",
+        "checked_by": "batch r5 checker",
+        "checked_on": "2026-12-27",
+        "checked_paths": [
+          "tier/band",
+          "tier/gate",
+          "tier/basis",
+          "cost_band/band",
+          "cost_band/raw",
+          "cost_band/basis",
+          "class",
+          "nature",
+          "availability",
+          "roles/primary",
+          "roles/secondary",
+          "mobility/base",
+          "mobility/speed",
+          "mobility/speed_raw",
+          "mobility/traits",
+          "mobility/notes",
+          "body/plan",
+          "body/size",
+          "armour/class",
+          "armour/models",
+          "armour/notes",
+          "sensors/sight",
+          "sensors/traits",
+          "sensors/notes",
+          "armament/0/slot",
+          "armament/0/family",
+          "armament/0/damage",
+          "armament/0/mount",
+          "armament/0/delivery",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/0/traits",
+          "armament/0/summary",
+          "crew/model",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/cooldown",
+          "abilities/0/patterns",
+          "abilities/0/summary",
+          "modes/0/via",
+          "modes/0/mobility/speed",
+          "modes/0/summary",
+          "on_death/outcomes",
+          "strengths",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "sources/0/supports",
+          "sources/1/supports",
+          "sources/2/supports",
+          "sources/3/supports",
+          "sources/4/supports",
+          "confidence"
+        ],
+        "wrong_paths": [],
+        "notes": "Sampled by the batch r5 checker (seed r5-2026-12-27) and re-checked field by field against its sources; research/r5/checker/checks.json lists every field and verdict. Nothing was found wrong. Changed after the check, so left out of checked_paths: uncertain (the uncertain entry on its nature names the older type line too)."
+      },
+      "researched_by": "batch r5, agent u2-uaw",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "raise-shield",
+          "wanted": "a shield traded for the weapon that stays up as long as its mode",
+          "note": "The shield has no pool or timer of its own: it lasts while the walker gives up its gun and passes part of each hit to the walker. A researched upgrade also sends shots back, which no pattern covers."
+        },
+        {
+          "path": "roles/secondary",
+          "used": "buffer",
+          "wanted": "a protector role",
+          "note": "Shielding allies is neither healing nor resupply, so buffer is the nearest job."
+        }
+      ],
+      "modes": [
+        {
+          "id": "shield",
+          "name": "Shield Mode",
+          "via": "transform",
+          "mobility": {
+            "base": "legs-biped",
+            "handling": "pivot",
+            "speed": "very-slow"
+          },
+          "summary": "The magnetic crown gives up the gun to hold a shield over friendly units and buildings. The walker cannot fire, moves far more slowly and does not see as far."
+        }
+      ]
+    },
+    {
+      "id": "uaw.novus.the-founder",
+      "game": "uaw",
+      "faction": "novus",
+      "name": "The Founder",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "uncrewed-machine",
+      "availability": "unique",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["engineer"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Research suite 2 (hero)",
+        "basis": "Built at the Command Core once the second suite of the Flow research branch is done, the hero step that the registry counts as one tech step."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1400,
+        "basis": "The listed tactical price is twice the average of the three main battle tanks, exactly on the lowest price of the top band, so it takes that band."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["transform"],
+        "speed": "medium",
+        "speed_raw": 1.07,
+        "notes": "In Prowess Mode, coded as the base form, he keeps about the pace of an Ohm Robot, the game's speed reference. Performance Mode doubles the Ohm Robot's pace and lets him walk across water (see modes). He can use the Novus flow network from the start, travelling between linked nodes; the whole side shares that, so it is not listed as his own ability."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "A two-legged robot that the game sorts as a small hero moving like infantry."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["self-repair"],
+        "notes": "Step 4 of the armour-class steps decided: the game's Novus hero armour is not in the armour map, he is a machine and not a soldier, and a robot no bigger than a soldier is light. He has far more health than basic troops. Health returns by itself in Prowess Mode only; in Performance Mode it does not, and he has little more than half as much (see modes)."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "In Prowess Mode he sees noticeably further than an Ohm Robot, though not half again as far; in Performance Mode he sees exactly as far as one. Patch 3 lengthened the Prowess figure."
+      },
+      "armament": [
+        {
+          "name": "Prowess Power Fists",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Punches at touching range, on the ground only. In Prowess Mode each blow lands half again as hard as in the light form and does well against soldiers, vehicles, buildings, other heroes and the Masari Dark Matter Armor layer."
+        },
+        {
+          "name": "Performance Power Fists",
+          "slot": "alternate",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "The light form's own fists, used in place of the heavy ones. They strike as often, but each blow is weaker and reaches a touch less. They are mainly good for soldiers and light vehicles.",
+          "condition": "Only in Performance Mode; the mode button swaps them in and the Prowess fists fall silent.",
+          "patterns": ["transform"],
+          "mode": "performance"
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player is the Founder."
+      },
+      "abilities": [
+        {
+          "name": "Performance Mode / Prowess Mode",
+          "kind": "toggle",
+          "source": "innate",
+          "cooldown": "short",
+          "summary": "Switches between two bodies for one hero. Prowess Mode is the tough brawler: much more health that returns by itself, harder punches and the Rebuild button. Performance Mode trades health for speed: he has far less of it, stops healing, runs twice as fast as basic infantry, walks over water and can use Network Tap. After a switch he has to wait before switching back.",
+          "patterns": ["transform"]
+        },
+        {
+          "name": "Rebuild",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Prowess Mode only. He pays a good slice of his own health and every heap of salvage resources near him becomes a new Ohm Robot, one per heap however much it was worth. It needs free room under the population cap and never goes past it. Besides adding troops at the front, it uses up resources the enemy wanted to collect.",
+          "patterns": ["raise-from-remains"]
+        },
+        {
+          "name": "Network Tap",
+          "kind": "deploy",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Performance Mode only. Standing still, the Founder himself acts as a Flow Conduit, a node of the Novus travel network, with no power supply needed and a link that reaches very far, so his side can flow units straight to where he stands. A conduit also brings power to Novus buildings near it, so he can do that job too. It ends when he moves or goes back to Prowess Mode, and the wait before the next use starts only then. A later research in the Flow branch, Power Efficiency, stretches network reach a good deal further.",
+          "patterns": ["build-linked-exits"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "performance",
+          "name": "Performance Mode",
+          "via": "transform",
+          "mobility": {
+            "base": "foot",
+            "handling": "strafe",
+            "speed": "fast"
+          },
+          "armour": {
+            "class": "light",
+            "models": ["flat-pool"]
+          },
+          "summary": "A lighter, sprinting body: twice an Ohm Robot's pace and able to walk on water, with little more than half the health of Prowess Mode and no healing. He sees less far, punches more weakly, cannot use Rebuild and gains Network Tap."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "The sources show nothing special when he falls. Whether a dead hero can be bought back is a setting of the match."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:transform",
+          "why": "One button turns a self-healing brawler into a sprinter that crosses water, so he chooses between holding a fight and reaching one."
+        },
+        {
+          "ref": "pattern:raise-from-remains",
+          "why": "He makes Ohm Robots at the front out of salvage heaps and leaves the enemy less to collect."
+        },
+        {
+          "ref": "pattern:build-linked-exits",
+          "why": "Standing still he is a doorway of the flow network, which can bring the army up to or even inside an enemy base."
+        },
+        {
+          "ref": "armour-model:self-repair",
+          "why": "In Prowess Mode he has a large health pool that fills back up by itself."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "His Prowess fists hurt almost anything on the ground, buildings and heroes included."
+        },
+        {
+          "ref": "immune:crush",
+          "why": "Like the other heroes he cannot be run over by vehicles."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "range:melee",
+          "why": "Fists are his only weapon: he must walk up to a target and can do nothing to anything that flies."
+        },
+        {
+          "ref": "pattern:transform",
+          "why": "The fast form is much frailer and does not heal, and a wait keeps him from switching straight back."
+        },
+        {
+          "ref": "pattern:build-linked-exits",
+          "why": "The doorway lasts only while he stands still."
+        },
+        {
+          "ref": "pattern:raise-from-remains",
+          "why": "Every Rebuild costs him health, gives a single robot even from a rich heap and needs space under the population cap."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "He costs twice a battle tank and waits behind a research suite."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "His fists reach only the ground, so fliers can shoot him without being touched."
+        },
+        {
+          "ref": "unit:uaw.masari.prince-zessus",
+          "why": "The wiki rates Zessus as very strong against melee fighters and heroes, since his returning blade flies out again sooner the closer they come. No wider link holds, since this comes from his own blade."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Fast gunners can stay out of arm's reach of him while he is in his slower, tougher form."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "His punches work well on soldiers in either mode."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "In Prowess Mode he is good against vehicles; the fast form only against light ones."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The Prowess fists are good at breaking buildings."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "The Prowess fists are rated good against heroes."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "The Prowess fists do well against the refilling Dark Matter layer that Masari units carry in Dark mode."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:build-linked-exits",
+          "why": "Flow Conduits laid towards the enemy give Network Tap a chain to connect to, and the army arrives where he stands."
+        },
+        {
+          "ref": "unit:uaw.novus.constructor",
+          "why": "Constructors lay those conduits."
+        },
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "A flying carrier can set him down deep behind the lines before he taps the network."
+        },
+        {
+          "ref": "unit:uaw.novus.vertigo",
+          "why": "The unit page names Vertigo, cloaked and fast, as a good way to smuggle him in."
+        },
+        {
+          "ref": "role:support",
+          "why": "The wiki counts him in its support class of heroes and would team that class with healers; his fast form cannot heal itself."
+        },
+        {
+          "ref": "role:area-denial",
+          "why": "The same advice for that hero class: he does best with strong turrets around him."
+        }
+      ],
+      "memorable": "The machine leader who is a self-healing brawler one moment and a water-walking sprinter the next, and who can stand still and become the doorway the whole army walks through.",
+      "as_player": "You are the team's brawler and its doorway. In the heavy form you wade in, heal yourself, punch anything on the ground and spend your own health to turn salvage heaps into helper robots. Switch to the light form to race or cross water, then stand still so teammates can flow straight to you.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/The_Founder",
+          "title": "The Founder, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch 3",
+          "note": "General, Unit (both modes with stat boxes and fists), Production, Special Abilities, Upgrades and Tips sections.",
+          "supports": [
+            "roles",
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "modes/0",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "combos/0",
+            "combos/2",
+            "combos/3"
+          ]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Hero",
+          "title": "Hero, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Classes section: what the wiki says about Support heroes as a group, the Founder among them.",
+          "supports": ["roles", "combos/4", "combos/5"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Prince_Zessus",
+          "title": "Prince Zessus, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Tips at the end of the page: who Zessus is strong against.",
+          "supports": ["countered_by/1"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Flow_Conduit",
+          "title": "Flow Conduit, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "What a conduit does for the network, and the advice to have a Constructor lay a path of them towards the enemy.",
+          "supports": ["abilities/2", "combos/0", "combos/1"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Novus",
+          "title": "Novus, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Play style: how the flow network works and that infantry can use it without research.",
+          "supports": ["mobility/notes"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "availability",
+          "note": "No page states a limit of one; unique follows the registry's rule for named heroes."
+        },
+        {
+          "path": "modes/0",
+          "note": "No page says which form he is built in. Prowess is coded as the base form because the unit page gives it first and describes the other as giving up health."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The unit page and the Hero page call him a support hero, which is the wiki's own class and not official text, and he neither heals nor resupplies anyone. He has a real weapon, so the generalist step decided: assault. Reading his job as coming from his buttons would instead point to engineer."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Engineer rests on Rebuild, read as a unit that trains soldiers itself. Network Tap alone would not count, since it only opens a place where others arrive."
+        },
+        {
+          "path": "armament/1",
+          "note": "The unit page names a separate set of fists for each mode, with its own damage and reach, so there are two entries, the second swapped in by the mode button. By family, kinds of target and range band they are the same."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The page says he attacks ground targets and names what each form's punches are good against; all ground kinds are listed for both sets of fists."
+        },
+        {
+          "path": "abilities/1",
+          "note": "No page gives how near a heap must be. An older wiki revision (https://universeatwar.fandom.com/wiki/The_Founder?oldid=2864, from before release) calls the heaps scrap."
+        },
+        {
+          "path": "abilities/2",
+          "note": "Whether he can punch while the tap runs is not stated now. The same pre-release revision (oldid 2864) says he could neither move nor attack. No page says whether he is cloaked then, as built conduits are. The wiki's achievement list (https://universeatwar.fandom.com/wiki/List_of_earth_assault_achievements) has a goal of getting into an enemy's conduit network with the Founder alone, and the Novus page says flow travel can run through enemy Novus networks; no page says whether the tap links up with them. That he powers buildings is read from the Flow Conduit page, since the tap gives him a conduit's job; only the pre-release revision says it of him outright."
+        },
+        {
+          "path": "countered_by",
+          "note": "countered_by/0 and countered_by/2 are reasoned from his touching-range weapon, the ground-only attack and his ordinary pace in Prowess Mode; no page names these matchups. countered_by/1 rests on the Zessus page, which speaks of melee fighters and heroes in general and not of the Founder."
+        },
+        {
+          "path": "counters",
+          "note": "These rest on the opening lines of each mode on the unit page, which are the wiki's own words and not official text."
+        },
+        {
+          "path": "combos",
+          "note": "combos/4 and combos/5 come from the Hero page's advice for all support heroes, not for him alone. combos/2 is the carrier job that the Vertigo tip in combos/3 rests on."
+        },
+        {
+          "path": "on_death/notes",
+          "note": "That buying back a dead hero is a setting of the match comes from the Skirmish page (Universe at War Wiki), https://universeatwar.fandom.com/wiki/Skirmish."
+        }
+      ],
+      "researched_by": "batch r5, agent u3-uaw",
+      "review": {
+        "status": "checked",
+        "checked_by": "batch r5 checker",
+        "checked_on": "2026-12-27",
+        "checked_paths": [
+          "tier/band",
+          "tier/gate",
+          "tier/basis",
+          "cost_band/band",
+          "cost_band/raw",
+          "cost_band/basis",
+          "class",
+          "nature",
+          "availability",
+          "roles/primary",
+          "roles/secondary",
+          "mobility/base",
+          "mobility/speed",
+          "mobility/speed_raw",
+          "mobility/traits",
+          "mobility/notes",
+          "body/plan",
+          "body/size",
+          "armour/class",
+          "armour/models",
+          "armour/notes",
+          "sensors/sight",
+          "sensors/traits",
+          "sensors/notes",
+          "armament/0/slot",
+          "armament/0/family",
+          "armament/0/damage",
+          "armament/0/mount",
+          "armament/0/delivery",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/0/summary",
+          "armament/1/slot",
+          "armament/1/family",
+          "armament/1/damage",
+          "armament/1/range",
+          "armament/1/can_target",
+          "armament/1/patterns",
+          "armament/1/summary",
+          "crew/model",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/cooldown",
+          "abilities/0/patterns",
+          "abilities/0/summary",
+          "abilities/1/kind",
+          "abilities/1/source",
+          "abilities/1/cooldown",
+          "abilities/1/patterns",
+          "abilities/1/summary",
+          "abilities/2/kind",
+          "abilities/2/source",
+          "abilities/2/cooldown",
+          "abilities/2/patterns",
+          "abilities/2/summary",
+          "modes/0/via",
+          "modes/0/mobility/speed",
+          "modes/0/armour",
+          "modes/0/summary",
+          "on_death/outcomes",
+          "on_death/notes",
+          "strengths",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "sources/0/supports",
+          "sources/1/supports",
+          "sources/2/supports",
+          "sources/3/supports",
+          "sources/4/supports",
+          "confidence"
+        ],
+        "wrong_paths": [],
+        "notes": "Sampled by the batch r5 checker (seed r5-2026-12-27) and re-checked field by field against its sources; research/r5/checker/checks.json lists every field and verdict. Nothing was found wrong. Changed after the check, so left out of checked_paths: uncertain (an uncertain entry names the page behind the note on his death)."
+      },
+      "fit_notes": [
+        {
+          "path": "modes/0/mobility",
+          "used": "foot",
+          "wanted": "amphibious as a trait of one mode only",
+          "note": "He walks on water only in Performance Mode. A mode has no field for mobility traits, and a trait on the unit would also claim it for the base form, so it is told in the mode's summary."
+        },
+        {
+          "path": "roles",
+          "used": "assault, engineer",
+          "wanted": "transport",
+          "note": "Network Tap is how he moves teammates about, but transport asks for passenger seats."
+        }
+      ]
+    },
+    {
+      "id": "uaw.novus.vertigo",
+      "game": "uaw",
+      "faction": "novus",
+      "name": "Vertigo",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "uncrewed-machine",
+      "availability": "unique",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["scout"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Research suite 2 (hero)",
+        "basis": "Built at the Command Core once the second suite of the Computing research branch is done, the hero step that the registry counts as one tech step."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1600,
+        "basis": "The listed tactical price is more than twice the average of the three main battle tanks, well inside the top band."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "very-fast",
+        "speed_raw": 3.47,
+        "notes": "Far faster than an Ohm Robot, at between three and four times its pace. Among the game's aircraft it is at the top: level with the Dervish jet, more than twice the Corruptor and clearly ahead of the Hierarchy Saucer and the Masari Inquisitor. It cannot use the flow network at all. Strafe is the default for hovering flight."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A sleek unmanned aircraft frame that carries Vertigo's mind. The stat box sorts it as a large flying hero."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 4 of the armour-class steps decided: the game's Novus hero armour is not in the armour map, and an aircraft is light. The wiki calls the craft somewhat fragile; its health is under three quarters of the Founder's in the tough form. Patch 3 raised it a little."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a good deal further than an Ohm Robot, but just short of half again as far, which keeps it in the medium band. Patch 3 trimmed it. The cloak is recorded as an ability."
+      },
+      "armament": [
+        {
+          "name": "Plasma Railgun",
+          "slot": "primary",
+          "family": "railgun",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["min-range"],
+          "summary": "Short bursts of three shots against ground and air alike, reaching about two thirds further than an Ohm Robot's rifle, with a wait between bursts and a dead zone close in. The wiki says it does well on fliers, heroes and the Dark Masari shield layer, and badly on foot troops, gun towers and the Hierarchy walkers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 1,
+          "kind": "passenger-cargo"
+        },
+        "notes": "One player is Vertigo. The single place is the unit it has uploaded as data; that passenger can do nothing until set down."
+      },
+      "abilities": [
+        {
+          "name": "Cloaking device",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Vertigo flies silent and unseen nearly all the time, with no button to press. The sources read do not say what lifts the cloak for it. Units and scans that see through stealth do find it.",
+          "patterns": ["cloak"]
+        },
+        {
+          "name": "Upload/Download",
+          "kind": "passive",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Vertigo's one passenger place. Upload breaks a single unit down into data and takes it aboard; Download rebuilds it on the ground at a chosen spot, across any terrain. After a Download there is a wait before the next one. Common uses are planting the Founder inside a hostile base, relocating a Constructor cheaply and safely, and rescuing a hero in trouble. It cannot take another Vertigo in multiplayer.",
+          "patterns": ["carry-passengers"]
+        },
+        {
+          "name": "Viral Control",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Takes over one enemy unit that already carries the Novus virus and fights with it for a limited spell, nearly as long as the button takes to recharge, from about half again an Ohm Robot's rifle reach. Vertigo does not spread the virus itself: the Corruptor does with its Corrupt ability, and Computing research adds ways for the side to infect many units at once or to let it jump between them. Only machines and buildings can catch it, never living units. A controlled Reaper Drone earns resources for Vertigo's side.",
+          "patterns": ["mind-control"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "What is left of the aircraft can be gathered for resources in the same match by the Hierarchy's Reaper Drones or an enemy Novus side's Collectors. No page says what happens to a unit stored aboard if Vertigo is shot down. Whether a dead hero can be bought back is a setting of the match."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Unseen nearly all the time, it scouts and picks its moment."
+        },
+        {
+          "ref": "speed:very-fast",
+          "why": "Few units anywhere are faster, so it strikes and is gone."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "An infected enemy machine becomes its own for a while."
+        },
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "It puts one unit, a hero or a builder, wherever it can fly, unseen on the way."
+        },
+        {
+          "ref": "range:long",
+          "why": "A long-reaching gun that hits both ground and air."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "The hull is fragile for something so expensive."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "It can seize nothing on its own: something else must infect the target first, and living units can never be infected."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "It costs more than two battle tanks and waits behind a research suite."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "The gun cannot fire at anything very close underneath or beside it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers are a weak spot of its gun, and several kinds, Disciples and Lost Ones among them, shoot well at aircraft."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Turrets are a weak spot: anti-air defences such as the Gravitic Turret pin a flier in place, and the Novus Redirection Turret sees through cloaks."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Units that see through stealth, such as the Monolith and the Seer, take away its main protection; the Seer's aura also frees units it has seized."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "A Detection Drone's scan shows cloaked units and wipes the virus. Once its side has done the Mental Frequency research, the scan also ends mind control on that side's units."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "The wiki rates its gun strong against aircraft."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "The wiki rates its gun strong against heroes."
+        },
+        {
+          "ref": "unit:uaw.masari.prince-zessus",
+          "why": "One on one it circles Zessus, whose thrown blade does not follow a fast flying target. No wider link holds, since the tip rests on that one blade."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "Its shots do well against the refilling Dark Matter layer of Masari units in Dark mode."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:uaw.novus.corruptor",
+          "why": "The Corruptor infects the targets that Vertigo then takes over; no role or pattern link covers spreading the virus."
+        },
+        {
+          "ref": "pattern:build-linked-exits",
+          "why": "Carried in unseen, the Founder can stand still and open a way into the flow network for the army."
+        },
+        {
+          "ref": "unit:uaw.novus.the-founder",
+          "why": "The same plan: the Founder is the passenger who becomes the doorway."
+        },
+        {
+          "ref": "role:engineer",
+          "why": "Flying a builder to a far site makes new bases quick and safe."
+        },
+        {
+          "ref": "unit:uaw.novus.constructor",
+          "why": "The same plan: the Constructor is the builder to carry."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "As a hidden spotter it finds targets for the Amplifier, which shoots further than it can see."
+        }
+      ],
+      "memorable": "A cloaked machine mind in a very fast airframe that carries a teammate as data and turns the enemy's infected machines against them.",
+      "as_player": "You are an unseen, fragile flyer: fire a short burst from far off and leave before anyone finds you. Upload a teammate and set them down where they are least expected, and once the virus is on an enemy machine, take it over for a while. Keep away from detectors, turrets and massed guns.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Vertigo",
+          "title": "Vertigo, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch 3",
+          "note": "General, Stats, Weaponry, Production, Special Abilities and Tips sections.",
+          "supports": [
+            "roles",
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "crew/passengers",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Novus_Electronic_Virus",
+          "title": "Novus Electronic Virus, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "What starts an infection, what it does, that Vertigo can take over the infected and how each side removes it.",
+          "supports": ["abilities/2"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Corruptor",
+          "title": "Corruptor, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "The Corrupt ability infects one machine or building; the Viral Contagion research.",
+          "supports": ["abilities/2", "combos/0"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Detection_Drone",
+          "title": "Detection Drone, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "The scan pulse shows hidden units; with the Mental Frequency research (Quantum branch, first suite) it also frees the side's own units from takeover.",
+          "supports": ["abilities/0", "countered_by/3"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Prince_Zessus",
+          "title": "Prince Zessus, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Tips at the end of the page: how Vertigo beats Zessus one on one.",
+          "supports": ["counters/2"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "availability",
+          "note": "No page states a limit of one; unique follows the registry's rule for named heroes."
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page says whether firing, using a button or taking damage shows Vertigo. A tip on the uncited Seer page (https://universeatwar.fandom.com/wiki/Seer) speaks of cloaked units staying hidden until they uncloak and fire, which suggests firing does in this game. A pre-release revision (https://universeatwar.fandom.com/wiki/Vertigo?oldid=3850) says it may stay cloaked while controlling a unit."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The name says both plasma and railgun and the current page does not describe the shot. The same pre-release revision (oldid 3850) tells of twin railguns firing metal slugs, so railgun is coded."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "That pre-release revision also says a slug passes through several targets. No page from after release repeats it, so pierce is left off."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No source says how the shots travel; hitscan is the railgun family's default."
+        },
+        {
+          "path": "mobility/base",
+          "note": "The page says only that it flies. Hovering flight is coded since it picks up and sets down units; no page says whether it can stop in the air."
+        },
+        {
+          "path": "nature",
+          "note": "The stat box type calls it piloted, but the page says its mind was built into the airframe, and the registry note takes Novus vehicles as robots."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The page says a single unit and does not say whose. The pre-release revision (oldid 3850) says a friendly one, and the Patch Two notes (https://universeatwar.fandom.com/wiki/05-03-08_%28Patch_Two%29) speak of uploading Masari vehicles and bar uploading another Vertigo. Codex Gamicus (https://gamicus.fandom.com/wiki/Universe_at_War:_Earth_Assault) says it can store several Novus units.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "The ability text speaks of enemy units, so whether an infected building can be taken over is not clear; the virus itself can sit on buildings."
+        },
+        {
+          "path": "countered_by",
+          "note": "countered_by/0 and countered_by/1 rest on the unit page's own verdict; the anti-air facts in them come from the uncited Disciple, Lost_One, Gravitic_Turret and Redirection_Turret pages of the Universe at War Wiki. countered_by/2 and countered_by/3 are reasoned from the cloak and from detectors: the Monolith and Seer pages there say both see through stealth."
+        },
+        {
+          "path": "countered_by",
+          "note": "Walkers are left out of both lists. The unit page rates its gun weak against them, while Codex Gamicus (https://gamicus.fandom.com/wiki/Universe_at_War:_Earth_Assault) credits it with very heavy damage to walkers. The gun's summary gives the unit page's view.",
+          "sources_disagree": true
+        },
+        {
+          "path": "counters",
+          "note": "counters/0, counters/1 and counters/3 rest on the unit page's opening lines, which are the wiki's own words; its gun has no damage table."
+        },
+        {
+          "path": "counters/2",
+          "note": "Rests on one player tip on the Prince Zessus page of the Universe at War Wiki. The developers' pre-launch article on IGN (https://www.ign.com/articles/2007/08/31/universe-at-war-the-heroes-of-the-masari) says his glaive does track its target, aircraft included. The wiki describes the released game and is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "combos",
+          "note": "The Founder tip is on the uncited page https://universeatwar.fandom.com/wiki/The_Founder, the Constructor tip on the unit page, and the spotting for the Amplifier on the uncited page https://universeatwar.fandom.com/wiki/Amplifier. A tip on the Gravity_Bomb page there also has it lift Mirabel out before a blast."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The ratio to the Ohm Robot sits just under the edge of the long band."
+        },
+        {
+          "path": "on_death",
+          "note": "The wreck rests on the Collector page of the Universe at War Wiki (https://universeatwar.fandom.com/wiki/Collector), which has Collectors live off the scrap that enemy units leave, and on the Reaper Drone page (https://universeatwar.fandom.com/wiki/Reaper_Drone), which counts scrap metal among what that harvester breaks down. No page read says it of a flier or of a hero, so it is less sure here than for ground machines."
+        }
+      ],
+      "researched_by": "batch r5, agent u3-uaw",
+      "review": {
+        "status": "unchecked"
+      },
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "raider, scout",
+          "wanted": "disabler",
+          "note": "Viral Control takes an enemy out of its owner's hands, but the mind-control pattern sits under conversion, so disabler's requirement is not met."
+        },
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "wanted": "a hovering flier that only weapons made for air can reach",
+          "note": "Ground troops of this game cannot shoot fliers unless their weapon attacks air, so hovering flight's note that most guns reach it overstates the risk."
+        },
+        {
+          "path": "abilities/2",
+          "used": "mind-control",
+          "wanted": "a pattern for spreading an infection that opens targets to later abilities",
+          "note": "The virus that Viral Control needs has no pattern of its own; it belongs to the units and research that spread it."
+        }
+      ]
+    }
+  ]
+}

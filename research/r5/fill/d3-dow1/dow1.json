@@ -1,0 +1,572 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "dow1",
+  "units": [
+    {
+      "id": "dow1.chaos.hell-talon",
+      "game": "dow1",
+      "introduced_in": "dow1-soulstorm",
+      "faction": "chaos",
+      "name": "Hell Talon",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-infantry", "anti-air"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tier 2",
+        "basis": "Built at the Machine Pit, which needs the second-tier headquarters add-on. Its plague bomb also needs the top-tier add-on."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 325,
+        "basis": "Requisition and power together come to clearly less than a main battle tank. The game also caps how many a player can field."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "speed": "very-fast",
+        "speed_raw": 2.88,
+        "notes": "About twice as fast as the main battle tanks. Among aircraft it is quicker than the Marauder bomber and the Ork Fighta-Bomma, but slower than the Eldar Nightwing."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A Chaos attack aircraft, coded as a hovering airframe."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "The game's flying-vehicle armour type, with a deep pool of health for a light target. A top-tier research adds more. Melee cannot reach it."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees somewhat further than basic infantry and finds nothing hidden."
+      },
+      "armament": [
+        {
+          "name": "Autocannon",
+          "slot": "primary",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "summary": "A rapid-firing gun that hurts vehicles and buildings far more than soldiers and only scratches other fliers. It aims much worse while the aircraft is moving."
+        },
+        {
+          "name": "Lascannon (two)",
+          "slot": "secondary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "A pair of matching energy guns that can only be fired at things in the air."
+        },
+        {
+          "name": "Incendiary Bomb",
+          "slot": "secondary",
+          "family": "bombs",
+          "damage": "explosive",
+          "mount": "body-aim",
+          "delivery": "drop",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "knockback"],
+          "summary": "A firebomb with a small blast that throws soldiers about. It hits vehicles and buildings much harder than people, is slow to reload and is not accurate when dropped on the move."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The manual gives it a crew of three, all aboard one aircraft flown here by one player."
+      },
+      "abilities": [
+        {
+          "name": "Biotoxin Bomb",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Appears once the top-tier headquarters add-on stands, with nothing to research. Dropped from very close onto enemy soldiers, commanders or daemons, it gives them a poison that drains health for a while. After a moment the sickness jumps to healthy units standing nearby, your own troops included. A unit that has had it is safe from catching it again for roughly twice as long as it lasted. Vehicles and buildings are untouched, and two large Kroot beasts suffer far more.",
+          "patterns": ["spread-infection"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "Only by chance, the wreck throws nearby units about and shakes their morale without damaging their health."
+      },
+      "strengths": [
+        {
+          "ref": "speed:very-fast",
+          "why": "It can harass vehicles and buildings and be gone before ground troops catch up."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "Good punch against vehicles and buildings, and walkers built for close combat struggle to hit back."
+        },
+        {
+          "ref": "pattern:spread-infection",
+          "why": "The late plague passes from unit to unit and wears down a force squeezed into a narrow path."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:autocannon",
+          "why": "Its main gun and firebombs do poor damage to soldiers on foot."
+        },
+        {
+          "ref": "pattern:spread-infection",
+          "why": "It has to close right in to drop the plague, and infected enemies can pass it back to friendly troops."
+        },
+        {
+          "ref": "mobility:rotor",
+          "why": "It flies within reach of most ground guns."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:assault",
+          "why": "A front-line force charges in once the plague has badly weakened the enemy or worn off."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Soldiers carrying anti-vehicle weapons are very dangerous to it."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "A large group of ordinary soldiers can shoot it down while taking little harm from its guns."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Its guns and bombs are a good answer to vehicles."
+        },
+        {
+          "ref": "class:walker",
+          "why": "Walkers armed for close combat can do little against something overhead."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Its speed suits repeated raids on buildings."
+        }
+      ],
+      "memorable": "A fast Chaos bomber whose late plague jumps between nearby soldiers, your own side included if they stand too close.",
+      "as_player": "Swoop on vehicles and buildings, then leave before soldiers gather. Late on, dart in close to drop plague on a packed crowd, get out, and keep your own team back until it fades.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/manual/9450",
+          "title": "Warhammer 40,000: Dawn of War - Soulstorm manual (Steam copy)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "PDF read as text. New units section, Chaos Space Marines, Hell Talon paragraph. Describes the game at launch.",
+          "supports": ["roles", "nature", "crew"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Hell_Talon",
+          "title": "Soulstorm/Hell Talon, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Stat box, Tactics, Abilities and Weapons sections. The page carries Definitive Edition figures; it also copies the manual paragraph.",
+          "supports": [
+            "roles",
+            "availability",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "countered_by",
+            "counters",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://wiki.dawn-of-war.pro/mod/3/race/chaos/unit/43360",
+          "title": "Hell Talon (Soulstorm game data), dawn-of-war.pro Dawn of War Wiki",
+          "kind": "database",
+          "accessed": "2026-12-27",
+          "note": "Game-data listing used for what the unit needs, its weapon slots and its button, not for values.",
+          "supports": ["tier", "armament", "abilities", "on_death"]
+        },
+        {
+          "url": "https://wiki-backend.dawn-of-war.pro/api/v1/ability/3/106866",
+          "title": "Biotoxin Bomb ability record (Soulstorm game data), dawn-of-war.pro",
+          "kind": "database",
+          "accessed": "2026-12-27",
+          "note": "The data the database's unit page loads for the button: what unlocks it and which kinds of target it can infect.",
+          "supports": ["abilities/0"]
+        },
+        {
+          "url": "https://gamefragger.com/pc/real_time-strategy/warhammer-40000-dawn-of-war-soulstorm/new-information-released-for-soulstorm-air-units-a126",
+          "title": "New Information Released For Soulstorm Air Units, GameFragger",
+          "kind": "guide",
+          "accessed": "2026-12-27",
+          "note": "Reprints a THQ release from before the game came out: what each weapon is meant for and how the plague bomb behaves.",
+          "supports": ["roles", "armament", "abilities/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "The Chaos Space Marines race page of the Dawn of War Wiki (Soulstorm) and the database's unit page both list it as effective against vehicles, in wording that reads like an in-game tooltip, but neither says it is one, and the manual names only aircraft. Following the registry note on such wiki bullets, anti-armour was not given. If the wording counts as official, anti-armour would rank ahead of anti-air. Anti-infantry rests on the late plague button, which infects only living targets; the guns and firebombs hurt soldiers little."
+        },
+        {
+          "path": "countered_by",
+          "note": "The manual and the THQ release present it as able to deal with most enemy aircraft, while the wiki says it barely damages other fliers and should avoid them. Aircraft are left out of both matchup lists.",
+          "sources_disagree": true
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "The THQ release from before launch says the autocannon tears through soldiers. The wiki's Tactics section and its damage tables for the gun and the firebombs say soldiers take little from them; the entry follows the wiki.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament",
+          "note": "Figures come from today's wiki page, which shows Definitive Edition values. The official notes of patches 2.8.0 to 2.10.0 change only this unit's gun and bomb damage against commander armour, which no code here uses."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "No source calls the autocannon an anti-tank gun; the THQ release only says it can also pierce light vehicles. The family's explosive default is kept; armour-piercing is a possible reading."
+        },
+        {
+          "path": "armament/1",
+          "note": "The database's lascannon record also lists the top-tier add-on as a requirement, which no other source says. The entry treats both guns as stock weapons."
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "The database gives the firebomb a very small, brief health drain that no page describes, so no damage-over-time trait."
+        },
+        {
+          "path": "abilities/0/source",
+          "note": "The pre-release THQ text speaks of an extra investment for the bomb. The released game data lists only the top-tier headquarters add-on and no research, so the button is coded as innate."
+        },
+        {
+          "path": "mobility/base",
+          "note": "No page says whether it can stop and hover; hovering flight follows the registry's rule for this game's fliers."
+        },
+        {
+          "path": "body/plan",
+          "note": "Rotorcraft follows from coding it as hovering flight, as for this game's other fliers. The THQ release points to an aeroplane instead: it types the craft as a fighter-bomber and gives it a wingspan and a jet's speeds. Fixed-wing is a possible reading."
+        },
+        {
+          "path": "combos",
+          "note": "The wiki speaks of sending in the player's main force; reading that as front-line assault units is ours."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "spread-infection",
+          "wanted": "a contagious poison cloud that also catches friends",
+          "note": "The pattern infects one enemy that later bursts. This bomb poisons an area, never bursts, can spread to friendly troops and leaves a short immunity."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d3-dow1"
+    },
+    {
+      "id": "dow1.imperial-guard.basilisk",
+      "game": "dow1",
+      "introduced_in": "dow1-winter-assault",
+      "faction": "imperial-guard",
+      "name": "Basilisk",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-infantry", "scout"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tier 2",
+        "basis": "Needs the Basilisk Depot on the Mechanized Command, which in turn needs the second-tier Battle Command add-on. The paid shell also needs the top-tier Regimental Command add-on."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 400,
+        "basis": "Requisition and power together are a little less than a main battle tank, just under the medium band. The game also caps how many a player can field."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "slow",
+        "speed_raw": 0.94,
+        "notes": "A little slower than basic infantry and under two thirds as fast as the Leman Russ tank."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "A huge artillery gun carried on the chassis of the Chimera troop carrier."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["flat-pool"],
+        "notes": "The ordinary vehicle armour type, but the sources call it fairly fragile. Unlike most vehicles, Imperial Guard vehicles gain as much from cover as infantry do."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees more than twice as far as basic infantry and finds nothing hidden."
+      },
+      "armament": [
+        {
+          "name": "Earthshaker Cannon",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "body-aim",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "min-range", "friendly-fire", "knockback"],
+          "summary": "It must stand still and set itself up, then lobs shells across huge distances, with several seconds between shots. The blasts throw soldiers, break morale heavily and hurt friends too, but it cannot fire at anything close and aims very badly at moving targets."
+        },
+        {
+          "name": "Heavy Bolter",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "summary": "A short-reaching heavy machine gun for enemies that get close. It can also shoot at fliers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Earthshaker Round",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "summary": "Appears once Regimental Command stands, with nothing to research, and every shot is paid for from the army's requisition and power. The gun winds up, then lands a far bigger blast than usual on a chosen spot at the cannon's long reach. It can wipe out whole squads and hurts vehicles and buildings, with a very heavy blow to morale.",
+          "patterns": ["bombard-area", "pay-for-each-shot"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "Only by chance, the wreck throws nearby units about without damaging them."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "No unit in the game reaches further; on smaller maps it can often hit almost anywhere."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Area shells tear up ranged infantry lines, punish crowds in narrow passes and damage fortified positions."
+        },
+        {
+          "ref": "sight:long",
+          "why": "Its long view lets it spot targets for teammates."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "The paid shell can erase a squad or hit a production building from safety."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Fairly fragile, so it needs others in front of it."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "The big gun cannot fire at enemies that get close, leaving only the bolter."
+        },
+        {
+          "ref": "delivery:lobbed",
+          "why": "Poor accuracy against anything on the move, vehicles above all."
+        },
+        {
+          "ref": "weapon-trait:friendly-fire",
+          "why": "Its shells harm your own troops as readily as the enemy's."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "Slow to reposition and slow to get firing."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:dow1.imperial-guard.heavy-weapons",
+          "why": "The Basilisk's long view spots targets for the team's set-up guns."
+        },
+        {
+          "ref": "range:>=long",
+          "why": "Teammates whose guns outreach their own eyes gain from the Basilisk spotting for them."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "A Long Range Scanner shows it far-off targets that cannot shoot back."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "It struggles against vehicles because it aims so badly at moving targets."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Fast enemies can rush under the big gun's reach and catch a frail, slow hull."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "It devastates infantry, ranged lines and large groups above all."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Barrages break emplacements and production buildings."
+        }
+      ],
+      "memorable": "The Guard's long gun: it shells from across the map, hits friends as readily as foes and can buy a single shot that erases a squad.",
+      "as_player": "Sit far behind your team and drop shells on crowds and buildings that you or a teammate can see. Back off from anything that gets close, and pay for the big shell only when a packed squad or key building is worth it.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/manual/4570",
+          "title": "Warhammer 40,000: Dawn of War manual with Winter Assault section (Steam copy)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "PDF read as text. Winter Assault section: the Basilisk paragraph and the vehicle abilities list. Describes the game at that release.",
+          "supports": ["roles", "armament/0", "abilities/0", "mobility", "weaknesses", "counters"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Basilisk",
+          "title": "Soulstorm/Basilisk, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Stat box, lead, Tactics, Abilities and Weapons sections. The page carries Definitive Edition figures for the cannon.",
+          "supports": [
+            "roles",
+            "availability",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "countered_by",
+            "counters",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Imperial_Guard",
+          "title": "Soulstorm/Imperial Guard, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "The Basilisk line in the unit list and the tier boxes at the foot of the page.",
+          "supports": ["tier", "abilities/0"]
+        },
+        {
+          "url": "https://wiki-backend.dawn-of-war.pro/api/v1/ability/3/106545",
+          "title": "Earthshaker Round ability record (Soulstorm game data), dawn-of-war.pro",
+          "kind": "database",
+          "accessed": "2026-12-27",
+          "note": "Game data for what unlocks the button and its price per shot.",
+          "supports": ["tier", "abilities/0"]
+        },
+        {
+          "url": "https://wiki.dawn-of-war.pro/mod/3/race/guard/building/11235",
+          "title": "Mechanized Command (Soulstorm game data), dawn-of-war.pro",
+          "kind": "database",
+          "accessed": "2026-12-27",
+          "note": "Game data for what the Basilisk Depot needs.",
+          "supports": ["tier"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0",
+          "note": "The wiki page shows Definitive Edition values for the cannon. The official notes of patches 2.8.0 to 2.10.0 change only its damage, morale damage and knockback, which no code here uses."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout rests only on long sight and vehicle armour, with the wiki saying it can spot for Heavy Weapons Teams; it is a slow artillery piece, not a scout in the usual sense."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "The only warning the sources mention is the wind-up, and the wiki says squads can be wiped before the enemy notices, so the warning that bombard-area expects is weak."
+        },
+        {
+          "path": "body/plan",
+          "note": "No source says how far the gun turns. Coded as a fixed gun on the hull; an open mount is not allowed at large size."
+        },
+        {
+          "path": "armament/1",
+          "note": "No page says where the heavy bolter sits or how far it turns."
+        },
+        {
+          "path": "weaknesses/4",
+          "note": "The manual calls the cannon's set-up long, while today's wiki box gives a short one, a small part of the wait between two shells. The slow start rests on the manual.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by",
+          "note": "The fast-enemy matchup is reasoned from the cannon's dead zone, its poor aim at moving targets and the unit's frailty."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:casemate allowed.aim-models free-aim",
+          "note": "No source places the heavy bolter, so it takes its family's default mount, which a fixed-gun hull does not list."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "armament/0/traits",
+          "used": "none",
+          "wanted": "morale damage",
+          "note": "Both the cannon and the paid shell break enemy morale heavily without pinning or slowing anyone."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d3-dow1"
+    }
+  ]
+}

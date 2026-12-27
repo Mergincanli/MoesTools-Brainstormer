@@ -1,0 +1,655 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "uaw",
+  "units": [
+    {
+      "id": "uaw.masari.seer",
+      "game": "uaw",
+      "faction": "masari",
+      "name": "Seer",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Knowledge Vault",
+        "basis": "Trained at the Skirmisher Portal once a Knowledge Vault stands; her page also lists the Matter Engine that the Vault itself needs. The Knowledge Vault is the middle step of Masari tech."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 500,
+        "basis": "The Masari price on her page times ten, as the registry converts it: about seven tenths of an average main battle tank."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "In Light Mode she walks as fast as the basic robot infantry. Dark Mode makes her a fifth faster, which stays in the same band."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small"
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "Step 1 decided: her stat box names the Masari light infantry armour, which the registry map reads as unarmoured. She has less health than the basic soldier of any of the three playable sides. Dark Mode adds a Dark Matter layer (see the mode)."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": ["detector"],
+        "basis": "in-game",
+        "notes": "In Light Mode she sees about a third farther than the basic infantry, still medium; in Dark Mode a little less far than them. She sees through stealth. The sources do not say how far that reaches or whether teammates see what she uncovers."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Sight Link",
+          "kind": "channel",
+          "source": "innate",
+          "patterns": ["borrow-enemy-sight"],
+          "summary": "Ordered onto an enemy, she does not attack: she taps into its vision and gets its view of the map. She has to stand still, and any step she takes ends it. She can set it up from over three times a basic rifle's reach, about twice as far as she sees herself, and it holds until the target is about three times that far away. On its own it harms nothing. The Light Matter research Remote Harm, which works in Light Mode only, makes enemy units and buildings around the watched target burn slowly."
+        },
+        {
+          "name": "Cleansing Aura",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": ["strip-effects"],
+          "summary": "Always on. Friendly units and buildings within about two thirds of a rifle's reach of her have mind control and virus infections taken off them. It gives no healing."
+        },
+        {
+          "name": "Shadowed Perception",
+          "kind": "passive",
+          "source": "upgrade",
+          "patterns": ["cloak", "upgrade-in-field"],
+          "summary": "Added by Balance research. Friendly units and buildings within a distance somewhat beyond a rifle's reach become invisible, and an enemy without detection misses them on radar too until they open fire. The Seer herself vanishes while a sight link is running."
+        },
+        {
+          "name": "Methods of Deception",
+          "kind": "passive",
+          "source": "upgrade",
+          "patterns": ["upgrade-in-field"],
+          "summary": "Added by Balance research. No enemy unit starts shooting at her on its own, so the enemy player has to notice her and order the attack."
+        }
+      ],
+      "modes": [
+        {
+          "id": "dark",
+          "name": "Dark Mode",
+          "via": "transform",
+          "armour": {
+            "class": "unarmoured",
+            "models": ["regen-shield"]
+          },
+          "summary": "Comes with the switch of the whole side to Dark. A Dark Matter layer a little bigger than her own health covers her; it starts empty, fills slowly and, without research, not while she is being hit. She walks faster and sees less far. She has no weapon to change."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:borrow-enemy-sight",
+          "why": "She can watch a chosen army, hero or harvester from the safety of her own base: the link starts well beyond her own sight and holds out to about ten times a basic rifle's reach."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Stealth does not fool her."
+        },
+        {
+          "ref": "pattern:strip-effects",
+          "why": "Friends and buildings close to her shed mind control and virus infections."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "With Balance research she hides the friends around her, and herself while linked."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:borrow-enemy-sight",
+          "why": "It is the one thing she is brought for and it hurts nobody: she has no attack at all, holds the link only while standing still, and loses it the moment she moves to save herself."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Thin health even for a foot soldier: less than the basic soldier of any of the three playable sides."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "An unarmoured soldier that stands still and cannot shoot back falls quickly to anything built to kill soldiers."
+        },
+        {
+          "ref": "role:raider",
+          "why": "A fast flanker that reaches her spot behind the line either kills her or makes her move, which ends the link."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "When research has cloaked her, an enemy with detection still finds her and the friends she hides."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "pattern:cloak",
+          "why": "She sees hidden enemies, so sneaking past her does not work."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "Her aura takes mind control off nearby friends, the kind Vertigo uses on infected units included."
+        },
+        {
+          "ref": "unit:uaw.novus.corruptor",
+          "why": "The virus it plants shows a victim through the fog, slows it and opens it to being taken over; her aura wipes it off friends nearby. No word-list term covers that virus."
+        },
+        {
+          "ref": "unit:uaw.hierarchy.glyph-carver",
+          "why": "With the Remote Harm research, in Light Mode, a link to this Hierarchy builder burns up the large ground signs it draws to call down walkers. Only this builder works by drawing such signs, so no wider link fits."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:passenger-sets-weapon",
+          "why": "Riding in a Sentry, she lets that light vehicle see and shoot farther, uncover hidden enemies and carry her cleansing aura around."
+        },
+        {
+          "ref": "unit:uaw.masari.sentry",
+          "why": "The same ride: the Sentry is the Masari vehicle that gains these from a Seer on board."
+        },
+        {
+          "ref": "role:scout",
+          "why": "A forward spotter finds the target and draws its attention, so the Seer can link to an enemy harvester from far outside her own sight."
+        },
+        {
+          "ref": "unit:uaw.masari.disciple",
+          "why": "The same pairing: her page suggests a Disciple as that spotter."
+        },
+        {
+          "ref": "pattern:teleport",
+          "why": "Prince Zessus can only teleport to ground his side can see; a Seer cloaked by Balance research can give him that view of an enemy base."
+        }
+      ],
+      "memorable": "A soldier who fights by looking: she picks one enemy and sees through its eyes from far away.",
+      "as_player": "You are the team's spy. Find a quiet spot, pick one enemy and hold still while you see what it sees; step away and the link is gone. Stay near friends to clean off mind control and viruses, and remember you cannot hurt anyone.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Seer",
+          "title": "Seer - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Patch 3",
+          "supports": [
+            "roles",
+            "class",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "abilities",
+            "modes",
+            "weaknesses",
+            "counters/0",
+            "counters/1",
+            "counters/3",
+            "combos/2",
+            "combos/3",
+            "strengths",
+            "countered_by/2"
+          ]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Balanced",
+          "title": "Balanced (tech tree) - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Copies the game's research tooltips.",
+          "supports": ["abilities/2", "abilities/3", "strengths/3"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Light",
+          "title": "Light (tech tree) - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Copies the game's research tooltips; names Remote Harm and what it burns.",
+          "supports": ["abilities/0"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Sentry",
+          "title": "Sentry - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "What a Seer aboard adds to the Sentry.",
+          "supports": ["combos/0", "combos/1"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Virus",
+          "title": "Virus - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Who plants the virus, what it does and that the Seer's aura removes it.",
+          "supports": ["abilities/1", "counters/2"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No official role line was found (the wiki's own words call her an intelligence unit). Scout rests on step 2: her main action gathers information, and her detector meets the role's requirement."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Left empty. Cleaning off mind control and viruses is not healing, repair or resupply, and the damage of Remote Harm comes only from research, so it meets no siege or anti role."
+        },
+        {
+          "path": "abilities/2",
+          "note": "Linked as an upgrade that reaches Seers already in the field, on the batch note's reading of the research trees; no page read says so outright. The same holds for Methods of Deception."
+        },
+        {
+          "path": "counters",
+          "note": "The first three are reasoned from her sight through stealth and from what her aura removes. The Glyph Carver entry rests on a tip on her page; it needs research and does not reach turret signs drawn far from the builder. That Vertigo can only take over infected units is on the Vertigo page of the Universe at War Wiki (https://universeatwar.fandom.com/wiki/Vertigo)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned: no page names what beats her. It rests on her having no weapon, her low health and the need to stand still, and, for detectors, on a tip on her page that a side without detection will not see her once cloaked."
+        },
+        {
+          "path": "combos/4",
+          "note": "Rests on a tip on the Prince Zessus page of the Universe at War Wiki (https://universeatwar.fandom.com/wiki/Prince_Zessus), which says he cannot aim a teleport into fog and names Seers with this research as a way to see. A pre-launch article by the developers on IGN (https://www.ign.com/articles/2007/08/31/universe-at-war-the-heroes-of-the-masari) says he could jump to unseen places; the unit page is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/traits",
+          "note": "No page says whether she can cross water or climb, so no trait is given."
+        },
+        {
+          "path": "weaknesses/1",
+          "note": "The health comparison uses the Ohm Robot, Grunt and Disciple pages of the Universe at War Wiki (https://universeatwar.fandom.com/wiki/Disciple and its neighbours), read but not cited."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "strip-effects",
+          "wanted": "a standing aura that lifts harmful effects from friends",
+          "note": "The pattern reads as a one-off wipe that also strips enemy boosts; her aura works all the time and only on friends."
+        },
+        {
+          "path": "abilities/3/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "a pattern for being ignored by enemy units unless ordered",
+          "note": "No registered pattern covers being left alone by automatic targeting."
+        }
+      ],
+      "atypical": [],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent u4-uaw"
+    },
+    {
+      "id": "uaw.masari.queen-altea",
+      "game": "uaw",
+      "faction": "masari",
+      "name": "Queen Altea",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "support",
+        "secondary": ["disabler"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Research suite 2 (hero)",
+        "basis": "Called from the Citadel once the second suite of Dark Matter research is done."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 1300,
+        "basis": "The Masari price on her page times ten: nearly twice an average main battle tank, short of the very-high line."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "slow",
+        "speed_raw": 0.93,
+        "notes": "In Light Mode a little slower than the basic infantry; Patch 3 cut her walking speed. Dark Mode makes her a little faster than them."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small"
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Her hero armour is not in the registry map. As a hero who is a soldier she is light: the damage tables give heroes less harm than basic infantry. Her health is far above a basic soldier's but low for a hero: only the Founder's fast form has less. Her crush defence is at the hero level, so vehicles cannot run her over. Dark Mode adds a Dark Matter layer."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "A little farther than the basic infantry, the same figure in both modes."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Cleansing Aura",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": ["repair-allies", "strip-effects"],
+          "summary": "Always on, reaching a little less far than a rifle. Friendly units and buildings inside heal slowly and steadily. Radiation is taken off them, and viruses, mind control and phasing are both removed and kept from coming back. Friendly buildings inside also go up and upgrade about a fifth faster."
+        },
+        {
+          "name": "Peace",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "patterns": ["call-ceasefire"],
+          "summary": "For several seconds a field around her, about two thirds of a rifle's reach and smaller than her aura, holds every unit and building inside: they can still walk, but cannot attack or do anything else, and nothing can hurt them. Superweapon strikes there are cancelled, shots in the air are wiped out and phasing ends. The wait for the next use is several times as long as the field lasts, counted from when it ends."
+        },
+        {
+          "name": "Unmake",
+          "kind": "channel",
+          "cooldown": "medium",
+          "source": "innate",
+          "patterns": [],
+          "summary": "She picks a spot up to a third farther than a basic rifle reaches, with an area about half a rifle's reach out from its middle. Every enemy unit and building standing in that area at the moment of casting loses health for several seconds, even after walking out; one that walks in later is safe. It stops early if she moves. A full cast is enough to kill soldiers, while vehicles and buildings tend to come through it damaged. The owner is slowly paid back resources in step with what is destroyed. The wait for the next use is about four times as long as a full cast, counted from when it ends."
+        }
+      ],
+      "modes": [
+        {
+          "id": "dark",
+          "name": "Dark Mode",
+          "via": "transform",
+          "mobility": {
+            "base": "foot",
+            "handling": "strafe",
+            "speed": "medium"
+          },
+          "armour": {
+            "class": "light",
+            "models": ["regen-shield"]
+          },
+          "summary": "Comes with the switch of the whole side to Dark. She walks a little faster than the basic infantry and gains a Dark Matter layer about two thirds the size of her health, which starts empty, fills slowly and, without research, not while she is being hit. She still has no weapon."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Simply standing among her army she heals soldiers, vehicles and buildings and keeps them clean of radiation, viruses and mind control."
+        },
+        {
+          "ref": "pattern:call-ceasefire",
+          "why": "Peace halts all fire around her, superweapon strikes included, so one press can save a base or stop a losing fight."
+        },
+        {
+          "ref": "immune:mind-control",
+          "why": "The developers describe her as proof against mind control, and her aura blocks it."
+        },
+        {
+          "ref": "immune:toxic",
+          "why": "Radiation does not trouble her, by the developers' account, and her aura strips it."
+        },
+        {
+          "ref": "immune:crush",
+          "why": "Like the other heroes she cannot be flattened by vehicles."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Frail for a hero, with less health than any other apart from the Founder's fast form, so she has to be guarded."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "A lone soldier on foot with no weapon of any kind: whoever reaches her meets no fire back. Unmake, her only way to harm, pins her to the spot and hands resources back to the enemy."
+        },
+        {
+          "ref": "pattern:call-ceasefire",
+          "why": "Peace holds her own side as well, so friends inside it cannot fire or use abilities either."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "In Light Mode she walks slower than basic soldiers, which makes escaping hard."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:railgun",
+          "why": "Vertigo's railgun is strong against heroes, and he is a fast, stealthy flier that she has nothing to shoot with."
+        },
+        {
+          "ref": "unit:uaw.novus.vertigo",
+          "why": "The same reason: he is the Novus hero whose page names heroes among his targets."
+        },
+        {
+          "ref": "role:raider",
+          "why": "A flanker that slips past her escort finds a slow hero who cannot fight back."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Unmake only dents vehicles, so a tank that gets to her survives the cast and can shoot her down."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "One Unmake cast wipes out a crowd of soldiers."
+        },
+        {
+          "ref": "pattern:become-invulnerable",
+          "why": "Peace ends phasing inside its field, the trick that otherwise leaves Hierarchy units such as the Phase Tank untouchable for a while."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "Friends inside her aura lose any mind control on them and cannot be taken over."
+        },
+        {
+          "ref": "damage:toxic",
+          "why": "Her aura strips radiation from her side, so the lingering harm does not stay on them."
+        },
+        {
+          "ref": "unit:uaw.novus.corruptor",
+          "why": "Its virus cannot stick to friends inside her aura. No word-list term covers that virus."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:teleport",
+          "why": "Prince Zessus can jump her into a key spot, where Peace and her aura count at once."
+        },
+        {
+          "ref": "unit:uaw.masari.prince-zessus",
+          "why": "The same pairing: the developers call him the best way to get her into a fight."
+        },
+        {
+          "ref": "role:assault",
+          "why": "A melee front-liner healed by her is very hard to kill; the developers say so of Lord Charos."
+        },
+        {
+          "ref": "unit:uaw.masari.lord-charos",
+          "why": "The same pairing: Charos fights up close, where her healing keeps him standing."
+        }
+      ],
+      "memorable": "A queen with no weapon who can call a truce in the middle of a battle, or erase part of an army and leave its owner a refund.",
+      "as_player": "You are the team's guardian hero. Stay among your allies so your aura heals and cleans them, save Peace for a superweapon or a fight gone wrong, and stand still to Unmake a knot of soldiers. You have no gun, so never walk alone.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Queen_Altea",
+          "title": "Queen Altea - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Patch 3",
+          "supports": [
+            "class",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "abilities",
+            "modes",
+            "strengths",
+            "counters/0",
+            "counters/1",
+            "counters/2",
+            "counters/3",
+            "weaknesses",
+            "countered_by/3"
+          ]
+        },
+        {
+          "url": "https://www.ign.com/articles/2007/08/31/universe-at-war-the-heroes-of-the-masari",
+          "title": "Universe at War -- The Heroes of the Masari, by Petroglyph Studios, IGN",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "Pre-launch (August 2007)",
+          "note": "The developers' own article, published on IGN before release. Used for how she is meant to be used, her immunities and pairings, never for a figure; the game may have changed since.",
+          "supports": ["roles", "abilities", "strengths", "weaknesses/0", "combos"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Patch_3",
+          "title": "Patch 3 - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Patch 3",
+          "note": "Copies the patch notes: her walking speed and health changes and an aura fix about phasing.",
+          "supports": ["mobility", "armour", "abilities/0"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Vertigo",
+          "title": "Vertigo - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Names heroes among what he is strong against, and his railgun and stealth.",
+          "supports": ["countered_by/0", "countered_by/1"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Virus",
+          "title": "Virus - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Who plants the virus and that her aura removes it.",
+          "supports": ["counters/4"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "availability",
+          "note": "Unique because she is a named hero; no page read states a limit of one."
+        },
+        {
+          "path": "roles/primary",
+          "note": "No official role line. Support rests on step 2: the wiki files her as a support hero and the developers' pre-launch article calls her a support unit (not counted as a role line). Disabler was weighed because Peace is a button of her own, while the aura is a passive."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Disabler from Peace. Anti-infantry was weighed because a tip on her page calls Unmake deadly to crowds of infantry, but no ranking step gives it: it is no weapon and it harms every kind of unit."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "Her page limits the aura to friends, while a Patch 3 note speaks of fixing the aura so that it takes phasing off enemy units. Which field that note means is not clear.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1/summary",
+          "note": "Her page says units and buildings nearby are held, naming no side, and a tip on selecting units inside the field suggests friends are caught too. The developers' pre-launch article speaks only of enemies. Friend and foe are both coded as held."
+        },
+        {
+          "path": "abilities/2/summary",
+          "note": "The pre-launch article, copied in the Skills section of her page, says victims are frozen and cannot fire. A tip on the same page says those that leave the area keep taking the effect, and the ability box mentions no freeze. No freeze is recorded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "A tip on her page reports a bug by which the caster's side receives about half of the refund meant for the enemy; it is left out as a bug. The kill threshold rests on another tip on the same page, about a full cast and a basic builder."
+        },
+        {
+          "path": "armour/class",
+          "note": "Light rests on the soldier rule and on damage tables of the Universe at War Wiki read but not cited: the Variant, Grunt and Inquisitor pages (https://universeatwar.fandom.com/wiki/Variant and its neighbours) give the hero row less than the infantry rows, and the Ohm Robot's gun has a bonus on infantry and none on heroes."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "The health comparison uses the hero pages of the Universe at War Wiki read but not cited: Lord Charos, Prince Zessus, Mirabel and Viktor, The Founder, Orlok, Nufai and Kamal Re'x, plus the cited Vertigo page; the one lower figure is the Founder's Performance Mode. The Masari page (https://universeatwar.fandom.com/wiki/Masari) also calls Masari heroes fragile. The pre-launch article said the same before Patch 3 raised her health."
+        },
+        {
+          "path": "strengths/4",
+          "note": "Her stat box shows the hero-level crush defence; the Peacebringer page (https://universeatwar.fandom.com/wiki/Peacebringer) says heroes cannot be crushed."
+        },
+        {
+          "path": "modes/0/summary",
+          "note": "That the layer starts empty and does not fill under fire is read from the two upgrades her page lists, which change exactly that; the Dark tech tree page (https://universeatwar.fandom.com/wiki/Dark) says the same of both."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "Her page says Light Mode sees farther, but gives the same figure for both modes."
+        },
+        {
+          "path": "countered_by",
+          "note": "The raider and vehicle entries are reasoned: she has no weapon, is slow, and a tip on her page calls Unmake mild against vehicles."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from what Peace and the aura remove. The infantry entry rests on the tip on her page about crowds. That the Phase Tank phases is on its page of the Universe at War Wiki (https://universeatwar.fandom.com/wiki/Phase_Tank)."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "strip-effects",
+          "wanted": "a standing aura that lifts harmful effects from friends",
+          "note": "The pattern reads as a one-off wipe that also strips enemy boosts; her aura works all the time, only on friends, and keeps some effects from coming back."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "none",
+          "wanted": "a pattern that dooms every enemy in a spot to lose health over time wherever it goes, and refunds its owner",
+          "note": "A bombardment with a warning, a hazard zone and stasis all work differently."
+        },
+        {
+          "path": "strengths",
+          "used": "immune:mind-control, immune:toxic, immune:crush",
+          "wanted": "an immune link that can name a weapon trait such as slow",
+          "note": "The developers' pre-launch article says that slowing and burning do not work on her either. The immune link takes only damage types, patterns and mobility traits, so slowing has no link; whether the burning meant there is our fire damage type is not clear."
+        },
+        {
+          "path": "counters",
+          "used": "none",
+          "wanted": "a link for superweapon strikes",
+          "note": "Peace cancels a superweapon strike that lands in its field. The enemy building link does not fit, because the Hierarchy fires its superweapon from a walker; the strength for Peace says it in words."
+        }
+      ],
+      "atypical": [],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent u4-uaw"
+    }
+  ]
+}

@@ -1,0 +1,728 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "uaw",
+  "units": [
+    {
+      "id": "uaw.novus.the-founder",
+      "game": "uaw",
+      "faction": "novus",
+      "name": "The Founder",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "uncrewed-machine",
+      "availability": "unique",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["engineer"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Research suite 2 (hero)",
+        "basis": "Built at the Command Core once the second suite of the Flow research branch is done, the hero step that the registry counts as one tech step."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1400,
+        "basis": "The listed tactical price is twice the average of the three main battle tanks, exactly on the lowest price of the top band, so it takes that band."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["transform"],
+        "speed": "medium",
+        "speed_raw": 1.07,
+        "notes": "In Prowess Mode, coded as the base form, he keeps about the pace of an Ohm Robot, the game's speed reference. Performance Mode doubles the Ohm Robot's pace and lets him walk across water (see modes). He can use the Novus flow network from the start, travelling between linked nodes; the whole side shares that, so it is not listed as his own ability."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "A two-legged robot that the game sorts as a small hero moving like infantry."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["self-repair"],
+        "notes": "Step 4 of the armour-class steps decided: the game's Novus hero armour is not in the armour map, he is a machine and not a soldier, and a robot no bigger than a soldier is light. He has far more health than basic troops. Health returns by itself in Prowess Mode only; in Performance Mode it does not, and he has little more than half as much (see modes)."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "In Prowess Mode he sees noticeably further than an Ohm Robot, though not half again as far; in Performance Mode he sees exactly as far as one. Patch 3 lengthened the Prowess figure."
+      },
+      "armament": [
+        {
+          "name": "Prowess Power Fists",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Punches at touching range, on the ground only. In Prowess Mode each blow lands half again as hard as in the light form and does well against soldiers, vehicles, buildings, other heroes and the Masari Dark Matter Armor layer."
+        },
+        {
+          "name": "Performance Power Fists",
+          "slot": "alternate",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "The light form's own fists, used in place of the heavy ones. They strike as often, but each blow is weaker and reaches a touch less. They are mainly good for soldiers and light vehicles.",
+          "condition": "Only in Performance Mode; the mode button swaps them in and the Prowess fists fall silent.",
+          "patterns": ["transform"],
+          "mode": "performance"
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player is the Founder."
+      },
+      "abilities": [
+        {
+          "name": "Performance Mode / Prowess Mode",
+          "kind": "toggle",
+          "source": "innate",
+          "cooldown": "short",
+          "summary": "Switches between two bodies for one hero. Prowess Mode is the tough brawler: much more health that returns by itself, harder punches and the Rebuild button. Performance Mode trades health for speed: he has far less of it, stops healing, runs twice as fast as basic infantry, walks over water and can use Network Tap. After a switch he has to wait before switching back.",
+          "patterns": ["transform"]
+        },
+        {
+          "name": "Rebuild",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Prowess Mode only. He pays a good slice of his own health and every heap of salvage resources near him becomes a new Ohm Robot, one per heap however much it was worth. It needs free room under the population cap and never goes past it. Besides adding troops at the front, it uses up resources the enemy wanted to collect.",
+          "patterns": ["raise-from-remains"]
+        },
+        {
+          "name": "Network Tap",
+          "kind": "deploy",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Performance Mode only. Standing still, the Founder himself acts as a Flow Conduit, a node of the Novus travel network, with no power supply needed and a link that reaches very far, so his side can flow units straight to where he stands. A conduit also brings power to Novus buildings near it, so he can do that job too. It ends when he moves or goes back to Prowess Mode, and the wait before the next use starts only then. A later research in the Flow branch, Power Efficiency, stretches network reach a good deal further.",
+          "patterns": ["build-linked-exits"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "performance",
+          "name": "Performance Mode",
+          "via": "transform",
+          "mobility": {
+            "base": "foot",
+            "handling": "strafe",
+            "speed": "fast"
+          },
+          "armour": {
+            "class": "light",
+            "models": ["flat-pool"]
+          },
+          "summary": "A lighter, sprinting body: twice an Ohm Robot's pace and able to walk on water, with little more than half the health of Prowess Mode and no healing. He sees less far, punches more weakly, cannot use Rebuild and gains Network Tap."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "The sources show nothing special when he falls. Whether a dead hero can be bought back is a setting of the match."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:transform",
+          "why": "One button turns a self-healing brawler into a sprinter that crosses water, so he chooses between holding a fight and reaching one."
+        },
+        {
+          "ref": "pattern:raise-from-remains",
+          "why": "He makes Ohm Robots at the front out of salvage heaps and leaves the enemy less to collect."
+        },
+        {
+          "ref": "pattern:build-linked-exits",
+          "why": "Standing still he is a doorway of the flow network, which can bring the army up to or even inside an enemy base."
+        },
+        {
+          "ref": "armour-model:self-repair",
+          "why": "In Prowess Mode he has a large health pool that fills back up by itself."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "His Prowess fists hurt almost anything on the ground, buildings and heroes included."
+        },
+        {
+          "ref": "immune:crush",
+          "why": "Like the other heroes he cannot be run over by vehicles."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "range:melee",
+          "why": "Fists are his only weapon: he must walk up to a target and can do nothing to anything that flies."
+        },
+        {
+          "ref": "pattern:transform",
+          "why": "The fast form is much frailer and does not heal, and a wait keeps him from switching straight back."
+        },
+        {
+          "ref": "pattern:build-linked-exits",
+          "why": "The doorway lasts only while he stands still."
+        },
+        {
+          "ref": "pattern:raise-from-remains",
+          "why": "Every Rebuild costs him health, gives a single robot even from a rich heap and needs space under the population cap."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "He costs twice a battle tank and waits behind a research suite."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "His fists reach only the ground, so fliers can shoot him without being touched."
+        },
+        {
+          "ref": "unit:uaw.masari.prince-zessus",
+          "why": "The wiki rates Zessus as very strong against melee fighters and heroes, since his returning blade flies out again sooner the closer they come. No wider link holds, since this comes from his own blade."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Fast gunners can stay out of arm's reach of him while he is in his slower, tougher form."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "His punches work well on soldiers in either mode."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "In Prowess Mode he is good against vehicles; the fast form only against light ones."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The Prowess fists are good at breaking buildings."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "The Prowess fists are rated good against heroes."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "The Prowess fists do well against the refilling Dark Matter layer that Masari units carry in Dark mode."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:build-linked-exits",
+          "why": "Flow Conduits laid towards the enemy give Network Tap a chain to connect to, and the army arrives where he stands."
+        },
+        {
+          "ref": "unit:uaw.novus.constructor",
+          "why": "Constructors lay those conduits."
+        },
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "A flying carrier can set him down deep behind the lines before he taps the network."
+        },
+        {
+          "ref": "unit:uaw.novus.vertigo",
+          "why": "The unit page names Vertigo, cloaked and fast, as a good way to smuggle him in."
+        },
+        {
+          "ref": "role:support",
+          "why": "The wiki advises pairing support heroes with units that can heal them, and his fast form cannot heal itself."
+        },
+        {
+          "ref": "role:area-denial",
+          "why": "The same advice: support heroes do best with a strong set of turrets around them."
+        }
+      ],
+      "memorable": "The machine leader who is a self-healing brawler one moment and a water-walking sprinter the next, and who can stand still and become the doorway the whole army walks through.",
+      "as_player": "You are the team's brawler and its doorway. In the heavy form you wade in, heal yourself, punch anything on the ground and spend your own health to turn salvage heaps into helper robots. Switch to the light form to race or cross water, then stand still so teammates can flow straight to you.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/The_Founder",
+          "title": "The Founder, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch 3",
+          "note": "General, Unit (both modes with stat boxes and fists), Production, Special Abilities, Upgrades and Tips sections.",
+          "supports": [
+            "roles",
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "modes/0",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "combos/0",
+            "combos/2",
+            "combos/3"
+          ]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Hero",
+          "title": "Hero, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Classes section: what the wiki says about Support heroes as a group, the Founder among them.",
+          "supports": ["roles", "combos/4", "combos/5"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Prince_Zessus",
+          "title": "Prince Zessus, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Tips at the end of the page: who Zessus is strong against.",
+          "supports": ["countered_by/1"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Flow_Conduit",
+          "title": "Flow Conduit, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "What a conduit does for the network, and the advice to have a Constructor lay a path of them towards the enemy.",
+          "supports": ["abilities/2", "combos/0", "combos/1"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Novus",
+          "title": "Novus, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Play style: how the flow network works and that infantry can use it without research.",
+          "supports": ["mobility/notes"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "availability",
+          "note": "No page states a limit of one; unique follows the registry's rule for named heroes."
+        },
+        {
+          "path": "modes/0",
+          "note": "No page says which form he is built in. Prowess is coded as the base form because the unit page gives it first and describes the other as giving up health."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The unit page and the Hero page call him a support hero, which is the wiki's own class and not official text, and he neither heals nor resupplies anyone. He has a real weapon, so the generalist step decided: assault. Reading his job as coming from his buttons would instead point to engineer."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Engineer rests on Rebuild, read as a unit that trains soldiers itself. Network Tap alone would not count, since it only opens a place where others arrive."
+        },
+        {
+          "path": "armament/1",
+          "note": "The unit page names a separate set of fists for each mode, with its own damage and reach, so there are two entries, the second swapped in by the mode button. By family, kinds of target and range band they are the same."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The page says he attacks ground targets and names what each form's punches are good against; all ground kinds are listed for both sets of fists."
+        },
+        {
+          "path": "abilities/1",
+          "note": "No page gives how near a heap must be. An older wiki revision (https://universeatwar.fandom.com/wiki/The_Founder?oldid=2864, from before release) calls the heaps scrap."
+        },
+        {
+          "path": "abilities/2",
+          "note": "Whether he can punch while the tap runs is not stated now. The same pre-release revision (oldid 2864) says he could neither move nor attack. No page says whether he is cloaked then, as built conduits are. The wiki's achievement list (https://universeatwar.fandom.com/wiki/List_of_earth_assault_achievements) has a goal of getting into an enemy's conduit network with the Founder alone, and the Novus page says flow travel can run through enemy Novus networks; no page says whether the tap links up with them. That he powers buildings is read from the Flow Conduit page, since the tap gives him a conduit's job; only the pre-release revision says it of him outright."
+        },
+        {
+          "path": "countered_by",
+          "note": "countered_by/0 and countered_by/2 are reasoned from his touching-range weapon, the ground-only attack and his ordinary pace in Prowess Mode; no page names these matchups. countered_by/1 rests on the Zessus page, which speaks of melee fighters and heroes in general and not of the Founder."
+        },
+        {
+          "path": "counters",
+          "note": "These rest on the opening lines of each mode on the unit page, which are the wiki's own words and not official text."
+        },
+        {
+          "path": "combos",
+          "note": "combos/4 and combos/5 come from the Hero page's advice for all support heroes, not for him alone. combos/2 is the carrier job that the Vertigo tip in combos/3 rests on."
+        }
+      ],
+      "researched_by": "batch r5, agent u3-uaw",
+      "review": {
+        "status": "unchecked"
+      },
+      "fit_notes": [
+        {
+          "path": "modes/0/mobility",
+          "used": "foot",
+          "wanted": "amphibious as a trait of one mode only",
+          "note": "He walks on water only in Performance Mode. A mode has no field for mobility traits, and a trait on the unit would also claim it for the base form, so it is told in the mode's summary."
+        },
+        {
+          "path": "roles",
+          "used": "assault, engineer",
+          "wanted": "transport",
+          "note": "Network Tap is how he moves teammates about, but transport asks for passenger seats."
+        }
+      ]
+    },
+    {
+      "id": "uaw.novus.vertigo",
+      "game": "uaw",
+      "faction": "novus",
+      "name": "Vertigo",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "uncrewed-machine",
+      "availability": "unique",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["scout"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Research suite 2 (hero)",
+        "basis": "Built at the Command Core once the second suite of the Computing research branch is done, the hero step that the registry counts as one tech step."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1600,
+        "basis": "The listed tactical price is more than twice the average of the three main battle tanks, well inside the top band."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "very-fast",
+        "speed_raw": 3.47,
+        "notes": "Far faster than an Ohm Robot, at between three and four times its pace. Among the game's aircraft it is at the top: level with the Dervish jet, more than twice the Corruptor and clearly ahead of the Hierarchy Saucer and the Masari Inquisitor. It cannot use the flow network at all. Strafe is the default for hovering flight."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A sleek unmanned aircraft frame that carries Vertigo's mind. The stat box sorts it as a large flying hero."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 4 of the armour-class steps decided: the game's Novus hero armour is not in the armour map, and an aircraft is light. The wiki calls the craft somewhat fragile; its health is under three quarters of the Founder's in the tough form. Patch 3 raised it a little."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a good deal further than an Ohm Robot, but just short of half again as far, which keeps it in the medium band. Patch 3 trimmed it. The cloak is recorded as an ability."
+      },
+      "armament": [
+        {
+          "name": "Plasma Railgun",
+          "slot": "primary",
+          "family": "railgun",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["min-range"],
+          "summary": "Short bursts of three shots against ground and air alike, reaching about two thirds further than an Ohm Robot's rifle, with a wait between bursts and a dead zone close in. The wiki says it does well on fliers, heroes and the Dark Masari shield layer, and badly on foot troops, gun towers and the Hierarchy walkers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 1,
+          "kind": "passenger-cargo"
+        },
+        "notes": "One player is Vertigo. The single place is the unit it has uploaded as data; that passenger can do nothing until set down."
+      },
+      "abilities": [
+        {
+          "name": "Cloaking device",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Vertigo flies silent and unseen nearly all the time, with no button to press. The sources read do not say what lifts the cloak for it. Units and scans that see through stealth do find it.",
+          "patterns": ["cloak"]
+        },
+        {
+          "name": "Upload/Download",
+          "kind": "passive",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Vertigo's one passenger place. Upload breaks a single unit down into data and takes it aboard; Download rebuilds it on the ground at a chosen spot, across any terrain. After a Download there is a wait before the next one. Common uses are planting the Founder inside a hostile base, relocating a Constructor cheaply and safely, and rescuing a hero in trouble. It cannot take another Vertigo in multiplayer.",
+          "patterns": ["carry-passengers"]
+        },
+        {
+          "name": "Viral Control",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Takes over one enemy unit that already carries the Novus virus and fights with it for a limited spell, nearly as long as the button takes to recharge, from about half again an Ohm Robot's rifle reach. Vertigo does not spread the virus itself: the Corruptor does with its Corrupt ability, and Computing research adds ways for the side to infect many units at once or to let it jump between them. Only machines and buildings can catch it, never living units. A controlled Reaper Drone earns resources for Vertigo's side.",
+          "patterns": ["mind-control"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "No page says what happens to a unit stored aboard if Vertigo is shot down. Whether a dead hero can be bought back is a setting of the match."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Unseen nearly all the time, it scouts and picks its moment."
+        },
+        {
+          "ref": "speed:very-fast",
+          "why": "Few units anywhere are faster, so it strikes and is gone."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "An infected enemy machine becomes its own for a while."
+        },
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "It puts one unit, a hero or a builder, wherever it can fly, unseen on the way."
+        },
+        {
+          "ref": "range:long",
+          "why": "A long-reaching gun that hits both ground and air."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "The hull is fragile for something so expensive."
+        },
+        {
+          "ref": "pattern:mind-control",
+          "why": "It can seize nothing on its own: something else must infect the target first, and living units can never be infected."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "It costs more than two battle tanks and waits behind a research suite."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "The gun cannot fire at anything very close underneath or beside it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers are a weak spot of its gun, and several kinds, Disciples and Lost Ones among them, shoot well at aircraft."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Turrets are a weak spot: anti-air defences such as the Gravitic Turret pin a flier in place, and the Novus Redirection Turret sees through cloaks."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Units that see through stealth, such as the Monolith and the Seer, take away its main protection; the Seer's aura also frees units it has seized."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "A Detection Drone's scan shows cloaked units and wipes the virus. Once its side has done the Mental Frequency research, the scan also ends mind control on that side's units."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "The wiki rates its gun strong against aircraft."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "The wiki rates its gun strong against heroes."
+        },
+        {
+          "ref": "unit:uaw.masari.prince-zessus",
+          "why": "One on one it circles Zessus, whose thrown blade does not follow a fast flying target. No wider link holds, since the tip rests on that one blade."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "Its shots do well against the refilling Dark Matter layer of Masari units in Dark mode."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:uaw.novus.corruptor",
+          "why": "The Corruptor infects the targets that Vertigo then takes over; no role or pattern link covers spreading the virus."
+        },
+        {
+          "ref": "pattern:build-linked-exits",
+          "why": "Carried in unseen, the Founder can stand still and open a way into the flow network for the army."
+        },
+        {
+          "ref": "unit:uaw.novus.the-founder",
+          "why": "The same plan: the Founder is the passenger who becomes the doorway."
+        },
+        {
+          "ref": "role:engineer",
+          "why": "Flying a builder to a far site makes new bases quick and safe."
+        },
+        {
+          "ref": "unit:uaw.novus.constructor",
+          "why": "The same plan: the Constructor is the builder to carry."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "As a hidden spotter it finds targets for the Amplifier, which shoots further than it can see."
+        }
+      ],
+      "memorable": "A cloaked machine mind in a very fast airframe that carries a teammate as data and turns the enemy's infected machines against them.",
+      "as_player": "You are an unseen, fragile flyer: fire a short burst from far off and leave before anyone finds you. Upload a teammate and set them down where they are least expected, and once the virus is on an enemy machine, take it over for a while. Keep away from detectors, turrets and massed guns.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Vertigo",
+          "title": "Vertigo, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Patch 3",
+          "note": "General, Stats, Weaponry, Production, Special Abilities and Tips sections.",
+          "supports": [
+            "roles",
+            "class",
+            "nature",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "crew/passengers",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Novus_Electronic_Virus",
+          "title": "Novus Electronic Virus, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "What starts an infection, what it does, that Vertigo can take over the infected and how each side removes it.",
+          "supports": ["abilities/2"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Corruptor",
+          "title": "Corruptor, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "The Corrupt ability infects one machine or building; the Viral Contagion research.",
+          "supports": ["abilities/2", "combos/0"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Detection_Drone",
+          "title": "Detection Drone, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "The scan pulse shows hidden units; with the Mental Frequency research (Quantum branch, first suite) it also frees the side's own units from takeover.",
+          "supports": ["abilities/0", "countered_by/3"]
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Prince_Zessus",
+          "title": "Prince Zessus, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Tips at the end of the page: how Vertigo beats Zessus one on one.",
+          "supports": ["counters/2"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "availability",
+          "note": "No page states a limit of one; unique follows the registry's rule for named heroes."
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page says whether firing, using a button or taking damage shows Vertigo. A tip on the uncited Seer page (https://universeatwar.fandom.com/wiki/Seer) speaks of cloaked units staying hidden until they uncloak and fire, which suggests firing does in this game. A pre-release revision (https://universeatwar.fandom.com/wiki/Vertigo?oldid=3850) says it may stay cloaked while controlling a unit."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The name says both plasma and railgun and the current page does not describe the shot. The same pre-release revision (oldid 3850) tells of twin railguns firing metal slugs, so railgun is coded."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "That pre-release revision also says a slug passes through several targets. No page from after release repeats it, so pierce is left off."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No source says how the shots travel; hitscan is the railgun family's default."
+        },
+        {
+          "path": "mobility/base",
+          "note": "The page says only that it flies. Hovering flight is coded since it picks up and sets down units; no page says whether it can stop in the air."
+        },
+        {
+          "path": "nature",
+          "note": "The stat box type calls it piloted, but the page says its mind was built into the airframe, and the registry note takes Novus vehicles as robots."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The page says a single unit and does not say whose. The pre-release revision (oldid 3850) says a friendly one, and the Patch Two notes (https://universeatwar.fandom.com/wiki/05-03-08_%28Patch_Two%29) speak of uploading Masari vehicles and bar uploading another Vertigo. Codex Gamicus (https://gamicus.fandom.com/wiki/Universe_at_War:_Earth_Assault) says it can store several Novus units.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "The ability text speaks of enemy units, so whether an infected building can be taken over is not clear; the virus itself can sit on buildings."
+        },
+        {
+          "path": "countered_by",
+          "note": "countered_by/0 and countered_by/1 rest on the unit page's own verdict; the anti-air facts in them come from the uncited Disciple, Lost_One, Gravitic_Turret and Redirection_Turret pages of the Universe at War Wiki. countered_by/2 and countered_by/3 are reasoned from the cloak and from detectors: the Monolith and Seer pages there say both see through stealth."
+        },
+        {
+          "path": "countered_by",
+          "note": "Walkers are left out of both lists. The unit page rates its gun weak against them, while Codex Gamicus (https://gamicus.fandom.com/wiki/Universe_at_War:_Earth_Assault) credits it with very heavy damage to walkers. The gun's summary gives the unit page's view.",
+          "sources_disagree": true
+        },
+        {
+          "path": "counters",
+          "note": "counters/0, counters/1 and counters/3 rest on the unit page's opening lines, which are the wiki's own words; its gun has no damage table."
+        },
+        {
+          "path": "combos",
+          "note": "The Founder tip is on the uncited page https://universeatwar.fandom.com/wiki/The_Founder, the Constructor tip on the unit page, and the spotting for the Amplifier on the uncited page https://universeatwar.fandom.com/wiki/Amplifier. A tip on the Gravity_Bomb page there also has it lift Mirabel out before a blast."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The ratio to the Ohm Robot sits just under the edge of the long band."
+        }
+      ],
+      "researched_by": "batch r5, agent u3-uaw",
+      "review": {
+        "status": "unchecked"
+      },
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "raider, scout",
+          "wanted": "disabler",
+          "note": "Viral Control takes an enemy out of its owner's hands, but the mind-control pattern sits under conversion, so disabler's requirement is not met."
+        },
+        {
+          "path": "mobility/base",
+          "used": "rotor",
+          "wanted": "a hovering flier that only weapons made for air can reach",
+          "note": "Ground troops of this game cannot shoot fliers unless their weapon attacks air, so hovering flight's note that most guns reach it overstates the risk."
+        },
+        {
+          "path": "abilities/2",
+          "used": "mind-control",
+          "wanted": "a pattern for spreading an infection that opens targets to later abilities",
+          "note": "The virus that Viral Control needs has no pattern of its own; it belongs to the units and research that spread it."
+        }
+      ]
+    }
+  ]
+}

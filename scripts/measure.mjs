@@ -1,4 +1,4 @@
-// Builds docs/research/odds-and-costs.md: how often the generator picks each part, next to the 140 real units, and how
+// Builds docs/research/odds-and-costs.md: how often the generator picks each part, next to the real units, and how
 // well the cost points (rule B3) give back the real price bands. Run it after a change to the odds (S8) or the points.
 //
 //   node scripts/measure.mjs [--root <dir>] [--n <cards>] [--print]

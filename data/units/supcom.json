@@ -1,0 +1,3763 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "supcom",
+  "units": [
+    {
+      "id": "supcom.aeon.galactic-colossus",
+      "game": "supcom",
+      "faction": "aeon",
+      "name": "Galactic Colossus",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Experimental",
+        "basis": "An experimental unit, which the wiki loosely calls a fourth tech level. Only builders with tech 3 skill can raise one: tech 3 engineers, support commanders or an upgraded commander."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 29375,
+        "basis": "Mass plus energy, counted at the mass fabricator's exchange rate, comes to about eighty times an Obsidian, the Aeon's main tank, and clearly more than a Monkeylord."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["amphibious", "crush"],
+        "speed": "very-slow",
+        "speed_raw": 0.63,
+        "notes": "Two legs on a humanoid giant that wades and walks on the sea floor. It moves at the Monkeylord's pace, slower than the Obsidian tank, but faster than the Fatboy, and it turns slowly. Its feet destroy lesser units and buildings."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "huge",
+        "notes": "A towering humanoid robot that fires a beam from the eye in its head and carries two tractor claws."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["self-repair"],
+        "notes": "Check A of the armour-class order: a huge t3 experimental. It has enormous health, the most for its price of any experimental, no shield, and mends itself slowly. Ranks from kills add more health and are left off."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": ["detector"],
+        "basis": "in-game",
+        "notes": "Sees nearly three times as far as a Flare, above and under water alike. Its omni sensor reaches as far as it sees and breaks stealth, cloaking and radar jamming for its whole side."
+      },
+      "armament": [
+        {
+          "name": "Phason Laser",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "limited-arc",
+          "delivery": "beam",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["min-range"],
+          "summary": "One continuous beam from the eye that burns a single unit or building at a time. It covers the front and sides but not the rear, and reaches nearly three times as far as a Flare's gun, with a small dead zone right next to the body. Big buildings take it a while, so stamping them down is often quicker. Ground units, buildings and surface ships only."
+        },
+        {
+          "name": "Tractor Claws",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "magnetic",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "beam",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "naval"],
+          "traits": ["min-range"],
+          "summary": "Two gravity claws that act by themselves: each drags a lesser unit in and destroys it outright, while the head beam stays on a big target. They take mobile units of tech 1 to 3 whatever their health, not experimentals or buildings, and share the beam's reach and small dead zone. Dragging in a Loyalist sets off its death pulse, which stuns the Colossus. Of ships, only those on the surface.",
+          "patterns": ["pull-target", "execute-target"]
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Our proposal: the driver walks it and aims the head beam, and a gunner picks what the claws grab. Alone, the claws pass to the driver and keep snatching on their own, as in the source."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["death-blast", "wreck"],
+        "basis": "in-game",
+        "notes": "Explodes when destroyed, harder than a Monkeylord but over a smaller circle, and the falling body crushes what is under it. The wreck holds a great deal of mass for whoever reclaims it."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "Enormous health, the most for its price among experimentals: it can soak up fire so that the army behind it gets through."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "The head beam cooks one big target at a time, be it a heavy unit, a commander or a building."
+        },
+        {
+          "ref": "weapon:magnetic",
+          "why": "The claws snatch and destroy lesser units on their own, so tanks and bots melt away while the beam works elsewhere."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Its omni sensor shows hidden attackers, so stealth and cloaking do not let anyone creep up on it."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "It destroys lesser units, walls and buildings just by walking over them."
+        },
+        {
+          "ref": "mobility-trait:amphibious",
+          "why": "It can walk along the sea floor, safe from most bombers, and often steps ashore already within reach of the defences."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:laser",
+          "why": "Neither the beam nor the claws can touch aircraft, and it has no torpedoes, so it leans on an escort."
+        },
+        {
+          "ref": "mount:limited-arc",
+          "why": "It cannot fire behind it and turns slowly, so anything at its back shoots freely."
+        },
+        {
+          "ref": "speed:very-slow",
+          "why": "It lumbers, and its reach is short for an experimental, so longer guns hurt it before it can answer."
+        },
+        {
+          "ref": "weapon:magnetic",
+          "why": "The claws cannot take experimentals, and grabbing a Loyalist sets off a pulse that stuns the whole machine."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "It has no anti-air at all, so heavy gunships and bombers hit it freely."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "The Megalith and the Ythotha are the ground units that beat it one on one; the Megalith also out-reaches and outlasts it."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Only the most heavily defended bases stop it: point defences packed thick, tech 3 ones above all, kill it before it does much harm."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Squads of armoured assault bots soak the beam and give it back; Percivals massed until they match its price are said to beat it."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "A Loyalist grabbed by the claws pulses as it dies and stuns the Colossus for some seconds. Many of them, backed by Monkeylords, can pin it."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "On a long crossing under water it cannot fire back, and submarines and torpedo bombers wear it down."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:<=heavy",
+          "why": "One on one it beats any lesser ground unit, and a mixed force of tanks and bots melts to its claws and beam."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It breaches all but the most heavily defended bases, burning and stamping on buildings."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "A commander dies quickly to its beam, so a walk into the base can end the match."
+        },
+        {
+          "ref": "unit:supcom.cybran.monkeylord",
+          "why": "In a straight fight it grinds down the thinner Monkeylord. No wider link fits, as the Megalith and Ythotha beat it."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Its omni sensor uncovers a cloaked commander, and the beam then kills it."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "Anti-air gunships and fighters flying along cover its total lack of air defence."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "A submarine escort guards it against torpedo attacks while it crosses water."
+        },
+        {
+          "ref": "pattern:raise-shield",
+          "why": "Mobile shield generators walking with it make it much harder to kill."
+        },
+        {
+          "ref": "unit:supcom.aeon.galactic-colossus",
+          "why": "Sent in pairs, two of them are almost sure to destroy whatever they go after."
+        }
+      ],
+      "memorable": "A towering Aeon giant that burns one target with its eye while its claws drag in and crush whatever else comes near.",
+      "as_player": "You pilot a colossal robot: lumber forward, hold the head beam on the biggest threat ahead and stamp through walls and bases. A gunner chooses what the claws snatch; alone, they grab by themselves. Guard your back and the sky, since you can shoot neither, and bring anti-air friends.",
+      "sources": [
+        {
+          "url": "https://supcom.fandom.com/wiki/Aeon_Experimental_Assault_Bot",
+          "title": "Aeon Experimental Assault Bot, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Forged Alliance",
+          "note": "The unit page: weapons, what it lacks, how to use it and how to defend against it.",
+          "supports": [
+            "name",
+            "class",
+            "nature",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "on_death",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_UAL0401",
+          "title": "Template:Unitvalues UAL0401, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "1.5.3599",
+          "note": "The unit's data template. It copies the game's own type name and one-line description.",
+          "supports": ["roles", "tier", "cost_band", "mobility/speed", "armour", "sensors", "armament", "on_death"]
+        },
+        {
+          "url": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf",
+          "title": "Supreme Commander PC Manual (English), THQ Nordic",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "version": "The 2007 first game",
+          "note": "PDF page 27: the Aeon entry on the Colossus, its beam and its gravity claws.",
+          "supports": ["roles/primary", "armament/0", "armament/1"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Aeon_weaponry",
+          "title": "Aeon weaponry, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "The entries on the eye beam, with its arc, and on the tractor claws, with what they can take.",
+          "supports": ["armament/0", "armament/1", "weaknesses/3", "countered_by/4"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/How_to_build_an_effective_army",
+          "title": "How to build an effective army, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "A strategy page. Its Colossus paragraph gives the air and Loyalist weaknesses and its short reach against Monkeylords and Fatboys.",
+          "supports": ["weaknesses/2", "countered_by/0", "countered_by/4", "counters/0", "counters/2"]
+        }
+      ],
+      "confidence": "medium",
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s3-supcom",
+      "uncertain": [
+        {
+          "path": "armament/0/traits",
+          "note": "Splash is left off: the data template gives a small damage radius, but the unit page says the beam hits one target with no area effect.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The minimum range, here and on the claws, is a small figure in the data template and the unit page's box. No page says that it matters in play."
+        },
+        {
+          "path": "tier/basis",
+          "note": "That experimentals are loosely a fourth tech level and need tech 3 builders rests on the wiki's Experimental unit page (https://supcom.fandom.com/wiki/Experimental_unit)."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "That walking also flattens walls rests on the wiki's Massive page (https://supcom.fandom.com/wiki/Massive)."
+        },
+        {
+          "path": "body/plan",
+          "note": "In words, only the wiki's Experimental unit page (https://supcom.fandom.com/wiki/Experimental_unit) calls it a giant robot shaped like a human, so that page and the pictures on the unit page carry the body plan and the two legs."
+        },
+        {
+          "path": "on_death",
+          "note": "That the falling body crushes what is under it rests on the wiki's Death weapon page (https://supcom.fandom.com/wiki/Death_weapon). The comparison with the Monkeylord's blast comes from the two data templates."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "Gravity tractor beams that pull and destroy; magnetic is the nearest family."
+        },
+        {
+          "path": "armament/1/mount",
+          "note": "No page gives the claws' own arc. Limited arc follows the unit page's statement that the Colossus cannot shoot backwards. They work by themselves, which could also be read as auto-target, and that would leave a solo crew."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Ships are listed by the batch's rule for weapons that hit land units. No page shows a claw taking a ship or a hovering unit, and none says whether commanders can be taken; the weapon page names tech 1 to 3 units only."
+        },
+        {
+          "path": "countered_by",
+          "note": "The Ythotha also rests on its own page (https://supcom.fandom.com/wiki/Seraphim_Experimental_Assault_Bot). The stun is described on the Loyalist page too (https://supcom.fandom.com/wiki/Cybran_T3_Siege_Assault_Bot)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Left out: the unit page says in one place that a very large swarm of light bots brings it down and in another never to throw cheap units at it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by/3",
+          "note": "Also rests on the wiki's T3 armored assault bot page (https://supcom.fandom.com/wiki/T3_armored_assault_bot), for the Percival claim. The Aeon weaponry page says one claw grab kills an armoured assault bot, which cuts against it; no page read says how a massed fight plays out with the claws counted."
+        },
+        {
+          "path": "counters/3",
+          "note": "The Monkeylord page says a Colossus can whittle it down but also that a well-steered Monkeylord can circle it; the straight fight is what is listed."
+        },
+        {
+          "path": "counters/4",
+          "note": "That omni sensing breaks cloaking comes from the wiki's Intel page (https://supcom.fandom.com/wiki/Intel), and the warning to cloaked commanders from its Cybran stealth attack strategy page (https://supcom.fandom.com/wiki/Cybran_Stealth_attack_strategy)."
+        },
+        {
+          "path": "combos/1",
+          "note": "Rests on the wiki's Mixed arms page (https://supcom.fandom.com/wiki/Mixed_arms), which finds submarines good cover against naval threats."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "The unit page lists no anti-air, no torpedoes and no torpedo defence."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "armament/1/family",
+          "used": "magnetic",
+          "wanted": "a gravity or tractor grab that destroys what it pulls in",
+          "note": "The magnetic family pulls and lifts vehicles with kinetic harm; these claws kill outright and by themselves."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armament/1/family",
+          "rule": "weapon-families:magnetic allowed.target-types infantry",
+          "note": "The claws also take the small light bots, which count as infantry-sized ground targets."
+        }
+      ]
+    },
+    {
+      "id": "supcom.aeon.mercy",
+      "game": "supcom",
+      "faction": "aeon",
+      "name": "Mercy",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech 2 factory",
+        "basis": "Built like an aircraft by Aeon air factories that can make tier 2 units, not fired from a missile launcher. The Aeon carriers cannot build it."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 340,
+        "basis": "The same price as a tier 2 gunship: mass plus energy at the registry's exchange rate is about two-thirds more than the Pillar and Rhino tanks the bands are anchored on. It is energy-hungry: for its mass it costs about four times the energy the Pillar does."
+      },
+      "mobility": {
+        "base": "jet",
+        "handling": "forward-only",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.5,
+        "notes": "Two and a half times the pace of the light assault bots, which is on the edge between fast and very fast, so it takes fast. It is slower than the tier 2 gunships, and the tier 1 interceptors are half as fast again. It can land and wait on the ground."
+      },
+      "body": {
+        "plan": "fixed-wing",
+        "size": "large",
+        "notes": "A flying bomb with a rocket-shaped hull and a pod on each side, as the page's pictures show; the wiki likens its look and job to the V-1."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 4 of the armour-class steps decided: a plane is light. Its health is almost nothing, about a hundredth of a tier 2 gunship's."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little less far than the light assault bots, and its attack reaches further than it can see by itself."
+      },
+      "armament": [
+        {
+          "name": "Kamikaze",
+          "slot": "primary",
+          "family": "explosives",
+          "damage": "explosive",
+          "mount": "body-aim",
+          "delivery": "ram",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["splash"],
+          "patterns": ["self-destruct"],
+          "summary": "A one-time attack: the Mercy closes in and breaks up into a whirl of bombs, destroying itself. One very heavy blast covers a wide circle, enough to wreck a group of units or a tight row of buildings. It strikes land units, buildings and surface ships, but never aircraft."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "No pilot: the game's own text treats it as hardly anything but a steerable missile with a load on it."
+      },
+      "abilities": [
+        {
+          "name": "Fuel",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Its tank lasts only a short time in the air, and when it runs dry the Mercy blows up. It cannot dock or refuel. Landing and waiting on the ground saves what is left.",
+          "patterns": ["live-on-a-clock"]
+        }
+      ],
+      "resources": ["fuel"],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Its own attack uses it up, which is the self-destruct on its weapon rather than a death outcome. A Mercy shot down on the way is not said to deliver its blast; only a very small crash damage is listed."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:self-destruct",
+          "why": "It gives itself up for an enormous hit; six of them destroy most commanders."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "The wide blast catches moving groups and bunched buildings at once."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "It passes over basic anti-aircraft guns too quickly for them to do much."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:live-on-a-clock",
+          "why": "Its fuel runs out very soon and it then explodes, so it must strike soon after it is built or sit on the ground."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "It has hardly any health, so flak that catches it on the way in kills it."
+        },
+        {
+          "ref": "pattern:self-destruct",
+          "why": "It works only once: one that is shot down, or that spends itself on a shield, is wasted."
+        },
+        {
+          "ref": "cost:high",
+          "why": "Each strike spends a unit that costs more than a tank."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:flak",
+          "why": "Mobile flak that patrols or draws the Mercies away from their mark is the recommended answer."
+        },
+        {
+          "ref": "pattern:raise-shield",
+          "why": "A shield dome soaks up the blast: a small mobile one costs the attacker two Mercies to break."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Anti-aircraft units in numbers can shoot some down on the way, though the simplest ones are too weak to manage it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "availability:unique",
+          "why": "A handful striking together kills the enemy commander, which punishes one that pushes forward early."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "The wide blast does well against an army on the move."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Tightly packed buildings go down together."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:self-destruct",
+          "why": "Mercies are far stronger striking in a group, built at many factories or landed until enough are ready."
+        },
+        {
+          "ref": "unit:supcom.aeon.mercy",
+          "why": "More Mercies make the group that gets through and kills."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Other aircraft can draw the enemy's anti-aircraft fire one way while the Mercies come in from another."
+        }
+      ],
+      "memorable": "A flying bomb on a very short fuel clock, a handful of which can kill a commander.",
+      "as_player": "You are the missile: one short flight and one huge blast. The fuel clock runs while you are in the air, so land and wait, then strike together with your team. Look for gaps in the flak and shields, because you get one try.",
+      "sources": [
+        {
+          "url": "https://supcom.fandom.com/wiki/Aeon_T2_Guided_Missile",
+          "title": "Aeon T2 Guided Missile, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "The unit's own page: the one-use bomb cluster, fuel that cannot be refilled and explodes it when empty, landing to save fuel, group strikes, shields and flak as counters, commander kills and the V-1 comparison.",
+          "supports": [
+            "tier",
+            "body",
+            "armament/0",
+            "abilities/0",
+            "resources",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_DAA0206",
+          "title": "Template:Unitvalues DAA0206, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "1.5.3599",
+          "note": "The unit data: type name Guided Missile and its one-line description (the game's own text), price, health, speed, sight, fuel time, the Kamikaze attack with its blast area and reach, crash damage.",
+          "supports": [
+            "name",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "armour",
+            "sensors",
+            "armament/0/range",
+            "armament/0/traits",
+            "resources"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Kamikaze",
+          "title": "Kamikaze, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Names the Mercy as a suicide weapon that explodes on hitting its target, best used in numbers.",
+          "supports": ["armament/0/delivery", "armament/0/patterns", "combos"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Unique_units",
+          "title": "Unique units, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Calls it a guided suicide missile with little fuel, deadly in groups unless anti-aircraft fire downs them first.",
+          "supports": ["armament/0/delivery", "weaknesses", "countered_by", "on_death"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities",
+          "title": "Unit roles in various combat theaters & abilities, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Forged Alliance",
+          "note": "The tables list the Mercy among the air units that can attack land, water surface and hovering targets, and not among those that can attack aircraft.",
+          "supports": ["armament/0/can_target"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Raider follows the rules (light, fast, attacks only the ground) but looks wrong for a unit that is used up by its one attack."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "The unit page says the Mercy lets loose a spinning bunch of bombs, and that doing so destroys it. The Kamikaze page says it explodes on impact with the target, and the game's own line calls the whole unit a missile carrying its load. Coded as a ram; a launched shot is the other reading.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The data gives the Kamikaze attack a reach well beyond the Mercy's own sight, which makes it off-screen by the rule. In play the Mercy flies at its target, so it can also be read as a hit at close quarters."
+        },
+        {
+          "path": "mobility/base",
+          "note": "No page read says how high the Mercy flies. It is coded in high air because tier 2 gunship guns reach only gunships and transports (the wiki's T2 gunship page and table of roles), and the Mercy is neither."
+        },
+        {
+          "path": "body/size",
+          "note": "No page read gives its size or a unit to measure it by. Large follows the nearest size example, jets. The game's own line treats it as barely more than a missile, which would speak for medium, the smallest an aircraft can be."
+        },
+        {
+          "path": "nature",
+          "note": "The Mercy came after the manual, which on PDF page 6 calls the army an Aeon or other commander builds robotic (Supreme Commander PC manual, THQ Nordic)."
+        },
+        {
+          "path": "on_death",
+          "note": "The wreck rests on the wiki's Reclaim page, which says destroyed units leave wreckage that can be reclaimed; no page read says it of the Mercy. The data files its attack under the Death category, and no page says outright that a downed one fails to blast; the Unique units page only implies it."
+        },
+        {
+          "path": "countered_by",
+          "note": "The unit page says tier 1 and 2 anti-aircraft fire kills too slowly and tier 3 wastes shots, and that flak and shields work; the Unique units page says anti-aircraft fire can down them first."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The wiki's Fuel page says landed aircraft slowly refill, while the unit page says the Mercy cannot refuel and speaks of landing only as a way to save fuel. It is coded as a clock that landing stops.",
+          "sources_disagree": true
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "raider",
+          "wanted": "one-way strike",
+          "note": "The roles steps give raider to a fast light unit, but the Mercy does not hit and run: it flies once and is spent."
+        }
+      ],
+      "review": {
+        "status": "checked",
+        "checked_by": "batch r5 checker",
+        "checked_on": "2026-12-27",
+        "checked_paths": [
+          "tier/band",
+          "tier/gate",
+          "cost_band/band",
+          "cost_band/raw",
+          "class",
+          "roles/primary",
+          "mobility/speed",
+          "armour/class",
+          "armament/0/damage",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/0/family",
+          "armament/0/delivery",
+          "armament/0/traits",
+          "armament/0/patterns",
+          "armament/0/slot",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/cooldown",
+          "abilities/0/patterns",
+          "abilities/0/summary",
+          "roles/secondary",
+          "nature",
+          "availability",
+          "introduced_in",
+          "mobility/base",
+          "mobility/speed_raw",
+          "mobility/notes",
+          "body/plan",
+          "body/size",
+          "armour/models",
+          "armour/notes",
+          "sensors/sight",
+          "sensors/traits",
+          "resources",
+          "crew/model",
+          "on_death/outcomes",
+          "strengths",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "flavour_affinity",
+          "confidence",
+          "sources/0/supports",
+          "sources/1/supports",
+          "sources/2/supports",
+          "sources/3/supports",
+          "sources/4/supports"
+        ],
+        "wrong_paths": [],
+        "notes": "Sampled by the batch r5 checker (seed r5-2026-12-27) and re-checked field by field against its sources; research/r5/checker/checks.json lists every field and verdict. Nothing was found wrong."
+      },
+      "researched_by": "batch r5, agent s5-supcom"
+    },
+    {
+      "id": "supcom.cybran.loyalist",
+      "game": "supcom",
+      "faction": "cybran",
+      "name": "Loyalist",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tech 3 factory",
+        "basis": "Built at a tech 3 land factory."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 516,
+        "basis": "About two and a half times the price of the heavy tanks the bands are anchored on; the same price as the UEF Titan."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "As fast as the light assault bots, and about a fifth faster than the heavy tanks. It is a land walker: it does not cross deep water."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "large",
+        "notes": "A two-legged combat robot with a long gun on one side and a second arm on the other."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["interceptor"],
+        "notes": "Step 5 decided: its plain health is between two and three times a heavy tank's, about the same as the Titan's health and shield together. It has no shield and no self-repair, so damage stays. The interceptor is its missile deflector."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than a light assault bot."
+      },
+      "armament": [
+        {
+          "name": "Disintegrator Pulse Laser and Heavy Electron Bolter",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "summary": "Two energy guns that fire together on one order. The pulse laser is the main gun: short bursts of three shots with a pause between, good against units of every tech level, crowds and buildings. The bolter is a quick, weak second gun for light and low-tech units, and adds only a small share of the harm. Both reach nearly twice as far as a light assault bot's gun, a little past the unit's own sight and a little past a heavy tank's gun. Ground units, buildings and surface ships only."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "In the source it is a robot with nobody inside. Both guns fire together, but no source says the bolter aims on its own, so one player has both."
+      },
+      "abilities": [
+        {
+          "name": "EMP",
+          "kind": "triggered",
+          "cooldown": "per-life",
+          "source": "innate",
+          "summary": "As it is destroyed it gives off a pulse that freezes enemies close around it for a brief moment: they cannot move or shoot. The pulse reaches nearly three quarters as far as a light assault bot's gun, passes through shields and does next to no damage. Unlike most stuns in this game it also catches commanders and experimentals, though not buildings.",
+          "patterns": ["unleash-on-death", "disable-machine"]
+        },
+        {
+          "name": "Tactical Missile Defence",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "A deflector that works by itself. A tactical missile coming within a short way of the Loyalist, about a third of a light assault bot's gun range, is turned back toward the spot it was launched from. It covers friends and buildings inside that circle too, which the screen does not draw. It even returns the UEF commander's small back-mounted nuke. It does not stop strategic nukes or gunfire.",
+          "patterns": ["intercept-for-allies"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that builders can reclaim for mass. The stun pulse it gives off is listed as an ability, since it does next to no damage."
+      },
+      "strengths": [
+        {
+          "ref": "armour-model:interceptor",
+          "why": "Tactical missiles sent at it or its neighbours go back where they came from, so missile launchers are nearly useless against a Loyalist group."
+        },
+        {
+          "ref": "pattern:unleash-on-death",
+          "why": "Even its death helps: the pulse leaves attackers frozen, so your other units can strike them or pull back."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "A tough line bot that cuts through early and middle-tech armies."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "It outreaches the Titan and the heavy tanks, so it gets the first shots when something else spots for it."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "Quick for its weight, as fast as the light bots, so it keeps up with a raid."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Plain health only: with no shield that refills, it is worse at hit and run than the Titan and needs a builder to mend it."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "A tech 3 unit that needs a strong economy, so early losses hurt."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Neither gun reaches the air, and the wiki advises bringing anti-air along because siege bots fall easily to air attack."
+        },
+        {
+          "ref": "unit:supcom.seraphim.othuum",
+          "why": "One Othuum, at a little under twice the price, should beat two Loyalists. No broader link holds, since Loyalists beat most cheaper tanks."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "Experimentals that walk over units flatten lone Loyalists."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "tier:<=t2",
+          "why": "Its rapid fire and reach make it very effective against armies of the first two tech levels."
+        },
+        {
+          "ref": "weapon:rockets",
+          "why": "Tactical missiles from mobile or fixed launchers are bounced back toward whoever fired them."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "A pack can stall an experimental, since each bot it treads on or grabs freezes it for a moment; the Galactic Colossus's claws are the known case."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "An escort of Loyalists keeps tactical missiles off an advancing experimental."
+        },
+        {
+          "ref": "unit:supcom.cybran.monkeylord",
+          "why": "The same reason: the wiki advises Loyalist escorts for the Monkeylord."
+        },
+        {
+          "ref": "unit:supcom.cybran.the-brick",
+          "why": "The Brick hits harder, and a dying Loyalist's pulse can hold a target such as the Colossus still for it."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "The same reason: heavy assault bots gain from the Loyalist's death stun."
+        }
+      ],
+      "memorable": "The assault bot that mails your missiles back to you and freezes everything around it as it dies.",
+      "as_player": "A brisk two-legged line breaker: both guns fire where you point, hard enough for tough targets and quick enough for small ones. Stand by friends when missiles are coming, and pick where you fall, because your death stun can win the fight.",
+      "sources": [
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_T3_Siege_Assault_Bot",
+          "title": "Cybran T3 Siege Assault Bot, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["armament", "abilities", "armour", "strengths", "weaknesses", "counters", "body/plan"],
+          "note": "The unit's page: the deflector and its reach, the death pulse, both guns and the comparison with the Titan."
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_URL0303",
+          "title": "Template:Unitvalues URL0303, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["roles", "cost_band", "mobility/speed", "armour", "sensors", "armament", "tier"],
+          "note": "The unit's data page. Its type name and one-line description are the game's own text.",
+          "version": "Forged Alliance 1.5.3599"
+        },
+        {
+          "url": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf",
+          "title": "Supreme Commander PC manual (English), THQ Nordic",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "supports": ["nature", "armament/0"],
+          "note": "PDF page 20 has the Loyalist's paragraph; PDF page 6 says the commander leads an army of robots. It is the first game's manual.",
+          "version": "Supreme Commander (original game)"
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/EMP",
+          "title": "EMP, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["abilities/0"],
+          "note": "What a stun stops, that pulses pass shields, and that the Loyalist's death pulse reaches every unit but not buildings."
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_weaponry",
+          "title": "Cybran weaponry, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["armament", "counters"],
+          "note": "How the pulse laser and the bolter fire and what each is for."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Siege because the game's type name says siege and the guns reach just over the long edge. In play it is used as a front-line bot."
+        },
+        {
+          "path": "body/plan",
+          "note": "The legs, side gun and second arm come from the pictures in the unit page's gallery; the text only calls it a bot."
+        },
+        {
+          "path": "body/size",
+          "note": "No page read gives a footprint. It is placed with mid-weight assault mechs. In a transport it takes twice a heavy tank's clamps, which could argue for a bigger size."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The main gun's name says laser, but the data gives travelling shots, so it is coded as plasma bolts. No page puts in words what the bolter fires: its official name says electrons, and pictures on the unit page and the Cybran weaponry page show glowing energy shots, so it is plasma too and shares the entry."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The deflector is on the unit page only, not in the game data. The Tactical missile defense unit page (Supreme Commander Wiki) confirms that it returns missiles and that no other mobile land unit does this job. The reach comes from the unit page alone. The wiki's table of roles and abilities files it as a defence for itself only; that it covers others rests on the unit page's advice for bases and on the escort advice of the Cybran Experimental Spiderbot page."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "The wreck rests on the game-wide rule and the Reclaim page (Supreme Commander Wiki), not on a sentence about this unit."
+        },
+        {
+          "path": "weaknesses",
+          "note": "Being worse at hit and run than the Titan is said on two Supreme Commander Wiki pages: UEF T3 Heavy Assault Bot, and How to build an effective army."
+        },
+        {
+          "path": "countered_by",
+          "note": "Aircraft rests on the Mixed arms page and the Othuum on the Seraphim T3 Siege Tank page. Crushing rests on the Massive page. All are Supreme Commander Wiki pages."
+        },
+        {
+          "path": "countered_by",
+          "note": "The Ilshavoh is left out: the Seraphim T3 Siege Tank page says it outranges the Loyalist, while the Seraphim T2 Assault Bot page gives the range edge to the Loyalist.",
+          "sources_disagree": true
+        },
+        {
+          "path": "counters/1",
+          "note": "The unit page and the UEF T2 Mobile Missile Launcher page (Supreme Commander Wiki) say these missiles lost their homing in the expansion, while the general Mobile Missile Launcher page says they home in. The expansion is the version researched, so these missiles count as rockets, as on the Plan B.",
+          "sources_disagree": true
+        },
+        {
+          "path": "counters",
+          "note": "Stalling the Colossus rests on the Aeon Experimental Assault Bot page (Supreme Commander Wiki), which says the grabbed bot's pulse disables it for several seconds."
+        },
+        {
+          "path": "combos",
+          "note": "The Monkeylord escort rests on the Cybran Experimental Spiderbot page, the Brick pairing on the Mixed arms page (both Supreme Commander Wiki)."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s4-supcom",
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "intercept-for-allies",
+          "wanted": "a deflect-back pattern or variant",
+          "note": "The deflector does more than stop a missile: it sends it back toward its launcher, so the attacker can be hit by their own shot."
+        }
+      ]
+    },
+    {
+      "id": "supcom.cybran.monkeylord",
+      "game": "supcom",
+      "faction": "cybran",
+      "name": "Monkeylord",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry", "anti-air"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Experimental",
+        "basis": "An experimental unit, which the wiki loosely calls a fourth tech level. Only builders with tech 3 skill can raise one: tech 3 engineers, support commanders or an upgraded commander."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 20733,
+        "basis": "Mass plus energy, counted at the mass fabricator's exchange rate, comes to about a hundred times a Rhino heavy tank, far above the very high line. It is the cheapest of the walking experimentals."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": ["amphibious", "crush"],
+        "speed": "very-slow",
+        "speed_raw": 0.63,
+        "notes": "Walks on many legs and crosses water by walking along the sea floor. Slower than the Rhino, the Cybran standard tank, and well behind a Hunter bot, though the wiki calls it quick for an experimental. Walking over lesser units and walls destroys them. No page read says it cannot turn on the spot, so it keeps the default pivot."
+      },
+      "body": {
+        "plan": "spider-frame",
+        "size": "huge",
+        "notes": "A giant spider-like machine with a great laser mounted on top, plus twin bolters, missiles and torpedo tubes. Spider frame: the body is slung between visible legs, although its main beam can turn all the way round."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["self-repair"],
+        "notes": "Check A of the armour-class order: a huge t3 experimental. It is thin for one, with less than half the Colossus's health, and massed gunships cut it up quickly. It slowly mends itself and has no shield. Ranks from kills add health and are left off."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": ["radar"],
+        "basis": "in-game",
+        "notes": "Sees nearly twice as far as a Hunter, and as far under water. Its sonar, which finds only things in water, reaches more than twice its sight; it is coded as radar by the batch rule. Its own stealth hides it from radar and sonar but not from the eye."
+      },
+      "armament": [
+        {
+          "name": "Heavy Microwave Laser",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "slow-turret",
+          "delivery": "beam",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["splash", "min-range"],
+          "summary": "A huge continuous beam on top of the body that sweeps over enemies, cutting down lesser units and buildings, beating down a heavy shield and killing an unshielded commander in seconds. The turret turns all the way round, so it can fire behind while walking. It reaches about twice as far as a Hunter's gun but cannot hit things very close in. It feeds on the side's energy and fails when that runs dry. Near a coast it is tall enough to fire while still wading. Ground units, buildings and surface ships only."
+        },
+        {
+          "name": "Heavy Electron Bolter",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": [],
+          "summary": "Twin guns firing electron bolts at lesser and quicker units; on experimentals they can often pick targets of their own. They reach more than four times as far as a Hunter's gun, past the Monkeylord's own sight, so they often open up before the laser can and give away an ambush. Ground units, buildings and surface ships only."
+        },
+        {
+          "name": "Nanite Missile System",
+          "slot": "secondary",
+          "family": "guided-missiles",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "lock-on",
+          "range": "off-screen",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "Two launchers of homing nanite missiles that shoot in quick pairs at aircraft only, never at anything on the ground. A basic air defence that reaches far past the Monkeylord's own sight."
+        },
+        {
+          "name": "Meson Torpedo",
+          "slot": "secondary",
+          "family": "torpedoes",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["naval"],
+          "traits": ["homing"],
+          "condition": "Only while the Monkeylord is in water; having just its front legs wet seems to be enough.",
+          "summary": "A small torpedo launcher that works only when wet, firing salvos that home in on ships and submarines and units on the sea floor. It does little damage and is there for self-defence. Fully under water, it is the only weapon that still works."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Our proposal: the driver walks it, aims the top laser and keeps the missiles and torpedoes, since no page says those fire along with the laser. A gunner works the twin bolters, which can aim apart from the laser and fire at the same time. Alone, the bolters pass to the driver and often pick targets by themselves, as in the source."
+      },
+      "abilities": [
+        {
+          "name": "Stealth field",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "Hides the Monkeylord itself from radar and sonar. Eyes and omni sensors still find it. While on, it draws a large, steady share of the side's energy, so it can be switched off to save it, and it cuts out when the energy runs dry.",
+          "patterns": ["jam-sensors"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["death-blast", "wreck"],
+        "basis": "in-game",
+        "notes": "Blows up in a wide blast that reaches about half as far as a Hunter's gun and hurts what stands near. It also leaves wreckage that builders can turn into mass."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:laser",
+          "why": "The great beam sweeps through lesser units and buildings, beats down shields and burns an unshielded commander in seconds."
+        },
+        {
+          "ref": "mount:slow-turret",
+          "why": "The laser turns all the way round, so it can shoot behind while walking. Unlike the Colossus and the Ythotha, it is very hard to stab in the back."
+        },
+        {
+          "ref": "pattern:jam-sensors",
+          "why": "It stays off radar and sonar, so without eyes on it or an omni sensor the enemy may not learn of it until the beam opens up."
+        },
+        {
+          "ref": "mobility-trait:amphibious",
+          "why": "It walks along the sea floor to reach a coast from an unexpected side, with torpedoes for what swims."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "Walking over lesser units and walls destroys them, which can do even more harm than its guns when it strides into a base."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "It carries its own anti-air missiles, a basic defence that the Colossus lacks."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "Its health is thin for an experimental: gunships and heavy bots can bring it down quickly, so it wants an escort."
+        },
+        {
+          "ref": "pattern:jam-sensors",
+          "why": "Stealth costs a lot of the side's energy the whole time it runs, and it does nothing against eyes or omni sensors."
+        },
+        {
+          "ref": "weapon:plasma",
+          "why": "The far-reaching bolters often open fire while the laser is still out of reach, warning the target of an ambush."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Its torpedoes are only for self-defence, so a flotilla of submarines overwhelms it under water."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Gunships in numbers cut through its thin health; about seven heavy gunships are enough to kill one."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Caught on the sea floor, a handful of submarine hunters can sink it."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Massed until they match its price, the toughest and hardest-hitting assault bots beat it in a straight fight. Weaker ones, such as the Cybran Brick, tend to die first."
+        },
+        {
+          "ref": "unit:supcom.uef.percival",
+          "why": "Percivals are the named case: a group of them is tough enough to stand up to the beam and hit hard."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "Head on, the Colossus or the Ythotha beats it. Against the Colossus, circle behind: your laser turns that far and theirs cannot."
+        },
+        {
+          "ref": "unit:supcom.aeon.galactic-colossus",
+          "why": "In a straight fight it slowly grinds the Monkeylord down, though careful walking round its back can turn this."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:<=heavy",
+          "why": "Met one at a time or as a thin crowd, lesser ground units fall to the sweeping beam, the bolters and its feet."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It storms bases, burning down buildings and overwhelming shield generators."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "An unprotected commander dies to the beam in seconds, which can decide the match."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "Air-superiority fighters flying along keep off enemy bombers and gunships."
+        },
+        {
+          "ref": "armour-model:interceptor",
+          "why": "Loyalists walking with it throw back the tactical missiles fired at it."
+        },
+        {
+          "ref": "unit:supcom.cybran.loyalist",
+          "why": "The named escort against tactical missile launchers, thanks to its missile deflector."
+        },
+        {
+          "ref": "unit:supcom.cybran.monkeylord",
+          "why": "It works best in numbers: against a strong defence, players are told to send at least three."
+        }
+      ],
+      "memorable": "A giant spider that climbs out of the sea unseen by radar and sweeps a huge beam all round through the enemy base.",
+      "as_player": "You drive a towering spider: swing the top beam to the cursor, even straight behind you, tread units underfoot and switch on stealth to creep up unseen by radar. The air missiles and, when wet, the torpedoes are yours too. A gunner runs the long bolters, which give you away if they open up too soon; alone, they fire by themselves.",
+      "sources": [
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_Experimental_Spiderbot",
+          "title": "Cybran Experimental Spiderbot, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Forged Alliance",
+          "note": "The unit page: weapons, abilities and a tips section with the turret arc, the ambush warning, the water behaviour and the counters.",
+          "supports": [
+            "name",
+            "class",
+            "nature",
+            "mobility",
+            "body",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "armament/3",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_URL0402",
+          "title": "Template:Unitvalues URL0402, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "1.5.3599",
+          "note": "The unit's data template. It copies the game's own type name and one-line description.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities/0",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf",
+          "title": "Supreme Commander PC Manual (English), THQ Nordic",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "version": "The 2007 first game",
+          "note": "PDF page 20: the Cybran entry on the spider bot, its stealth system's energy use and its sweeping laser.",
+          "supports": ["roles/primary", "abilities/0", "armament/0", "weaknesses/1"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_weaponry",
+          "title": "Cybran weaponry, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "The entries on the laser, the electron bolter, the nanite missiles and the meson torpedo.",
+          "supports": ["armament/0", "armament/1", "armament/2", "armament/3"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Stealth_unit",
+          "title": "Stealth unit, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "What stealth hides from, what still finds a stealthed unit, and that it costs energy and can be switched off.",
+          "supports": ["abilities/0", "weaknesses/1"]
+        }
+      ],
+      "confidence": "high",
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s3-supcom",
+      "uncertain": [
+        {
+          "path": "tier/basis",
+          "note": "That experimentals are loosely a fourth tech level and need tech 3 builders rests on the wiki's Experimental unit page (https://supcom.fandom.com/wiki/Experimental_unit)."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "That walking also flattens walls rests on the wiki's Massive page (https://supcom.fandom.com/wiki/Massive)."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The unit page's tips give the laser a full circle. The official one-line description and the manual speak only of enemies ahead or in its way, which does not say it stops there; the full circle is followed."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the small damage radius in the data template and on the sources saying the beam sweeps. No page says it hits one target at a time, unlike the Colossus's beam."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "That the laser draws energy comes from the weapon page, and that it stops working without energy from the wiki's Energy stall page (https://supcom.fandom.com/wiki/Energy_stall). The data template lists an energy cost for the stealth but none for the laser."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Ships come from the wiki's table of units that attack the water surface (https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities) and the batch's rule on ships."
+        },
+        {
+          "path": "cost_band",
+          "note": "The unit page's prose gives a lower mass price than the data template of patch 1.5.3599. The template is followed; the band is the same either way.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/family",
+          "note": "The weapon page calls it a fast-firing bolter and the template a projectile weapon; neither describes the shot itself. Coded as energy bolts (plasma) from the electron name. Read as a machine gun it would also change the flavour score."
+        },
+        {
+          "path": "armament/2/family",
+          "note": "Guided rather than rockets: the weapon page calls it an upgraded Nano Dart, which it says homes in on aircraft, and the wiki's T2 fighter/bomber page (https://supcom.fandom.com/wiki/T2_fighter/bomber) says the Corsair's missiles home. Neither sentence is about the Monkeylord's own launchers."
+        },
+        {
+          "path": "armament/3/traits",
+          "note": "That the torpedo homes in rests on the wiki's Torpedo page (https://supcom.fandom.com/wiki/Torpedo), which describes the torpedo systems of all sides together and names this one among them. No lock step is mentioned, so it is a projectile with the homing trait."
+        },
+        {
+          "path": "armament/3/mount",
+          "note": "No page says how the launchers are mounted, and the word list gives torpedoes no default mount. The unit page calls them tubes and no page puts them on a turret, so they are taken as fixed, which gives body aim, as on the ships of this game."
+        },
+        {
+          "path": "armament/3/summary",
+          "note": "What works below the surface rests on the wiki's Submerged page (https://supcom.fandom.com/wiki/Submerged), which limits submerged units to torpedoes and tactical missiles, and on the unit page's note that it can fire the laser without leaving the water near a coast."
+        },
+        {
+          "path": "sensors/traits",
+          "note": "The radar trait stands for sonar only, by the batch's rule."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "The wreck rests on the wiki's Reclaim page (https://supcom.fandom.com/wiki/Reclaim), which speaks of destroyed units in general. That the blast hurts everything near it rests on the Death weapon page (https://supcom.fandom.com/wiki/Death_weapon), next to the blast figures in the data template."
+        },
+        {
+          "path": "countered_by",
+          "note": "The heavy bot entries rest on the wiki's T3 armored assault bot page (https://supcom.fandom.com/wiki/T3_armored_assault_bot), the Ythotha on its page (https://supcom.fandom.com/wiki/Seraphim_Experimental_Assault_Bot), the gunship count on the T3 heavy gunship page (https://supcom.fandom.com/wiki/T3_heavy_gunship) and the Colossus on the unit page. The same unit page says careful play lets the Monkeylord circle the Colossus."
+        },
+        {
+          "path": "combos",
+          "note": "The Loyalist escort is named on the unit page; that the Loyalist turns missiles back comes from its own page (https://supcom.fandom.com/wiki/Cybran_T3_Siege_Assault_Bot)."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry comes only from the splash rule; the game has no soldiers, and the units meant are light bots and other lesser machines."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "sensors/traits",
+          "used": "radar",
+          "wanted": "sonar (finds only things in water)",
+          "note": "Radar stands in for sonar and suggests a warning over land that the unit does not give."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armament/3/family",
+          "rule": "weapon-families:torpedoes classes walker",
+          "note": "A walking machine that carries torpedoes and uses them when wading or on the sea floor."
+        }
+      ]
+    },
+    {
+      "id": "supcom.cybran.plan-b",
+      "game": "supcom",
+      "faction": "cybran",
+      "name": "Plan B",
+      "flavour_affinity": [],
+      "class": "naval",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tech 3 factory",
+        "basis": "A tech 3 naval unit in the unit data, built at a factory upgraded to the third level."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 11440,
+        "basis": "Mass plus energy counted at 150 to 1 lands many times over the very-high mark. The warheads are paid for separately."
+      },
+      "mobility": {
+        "base": "naval-submerged",
+        "handling": "steer",
+        "traits": ["burrow"],
+        "speed": "very-slow",
+        "speed_raw": 0.63,
+        "notes": "A little under two thirds of a light assault bot's pace. The wiki calls the missile submarines the slowest ships of all, in top speed and in getting going; they are far slower than frigates, destroyers and attack submarines. Surfacing makes it somewhat quicker. A ship turns as it goes, so steer is proposed."
+      },
+      "body": {
+        "plan": "ship",
+        "size": "large",
+        "notes": "A missile submarine with a bay that builds warheads, missile launchers and torpedo tubes."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 5 of the armour-class steps: submarines are no kind the class list names, and it has about three times the health of the Pillar heavy tank. It is large, not huge, so it is not super-heavy. No regeneration of its own before veterancy, and no missile or torpedo defence."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": ["radar"],
+        "basis": "in-game",
+        "notes": "It sees a little less far than a light assault bot above water and about twice as far below. Its sonar reaches nearly four times as far as its eyes above water, but only finds things in the water and falls short of its torpedoes' reach."
+      },
+      "armament": [
+        {
+          "name": "Loa Tactical Missile",
+          "slot": "primary",
+          "family": "rockets",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["splash", "min-range"],
+          "summary": "Cruise missiles the boat launches by itself at no cost, one every several seconds, dived or surfaced. They strike land or surface targets from very far off, about ten times a light bot's gun reach, and burst over a small area; nothing close by can be fired on. Shields and tactical missile defences stop them, but one caught by such a defence may break into several small missiles that carry on."
+        },
+        {
+          "name": "Nanite Torpedo",
+          "slot": "secondary",
+          "family": "torpedoes",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["naval"],
+          "traits": ["homing", "damage-over-time"],
+          "summary": "Homing torpedoes fired in pairs, dived or surfaced, that keep eating into the hull for a moment after they hit. They work on ships, submarines and units on the sea bed only. Their reach is well past what the boat itself sees."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player steers, fires and spends on warheads; the game treats it as an unmanned machine."
+      },
+      "abilities": [
+        {
+          "name": "Strategic missile (EMP Flux Warhead)",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "A nuclear warhead has to be built inside the boat before each launch, taking several minutes and a very large sum of the side's mass and energy; building carries on while it moves. On order it then flies to a spot across most maps, though not to anything near, and the boat may fire it while submerged. The enemy is warned of the launch. The blast wrecks a wide area, with less force at the centre than a land silo's warhead, and survivors in and around it are stunned for some seconds. A strategic missile defence can shoot it down; a tactical missile defence cannot. Strong shields may soak up much of the blast, though the pages disagree on that.",
+          "patterns": ["bombard-area"]
+        },
+        {
+          "name": "Dive / Surface",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "Switches between running under water, hidden from sight and radar, and riding on the surface, where it is quicker but far more exposed. All its weapons work in both.",
+          "patterns": ["burrow"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "surfaced",
+          "name": "Surfaced",
+          "via": "burrow",
+          "mobility": {
+            "base": "naval-surface",
+            "handling": "steer"
+          },
+          "summary": "Moves somewhat faster, but radar and eyes now find it, and ships, bombers and land guns can all shoot at it. Missiles, warheads and torpedoes work as before, so it never has to come up to fight."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that builders can turn back into mass. No page read gives the boat a death blast."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:burrow",
+          "why": "It fires everything without surfacing, so it can bombard while off radar and out of sight."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "Its free tactical missiles fly by themselves at targets far beyond what the boat can see."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Its warhead can strike across most maps, level a wide area and leave survivors stunned."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Unlike the other factions' missile submarines it can fight ships, and its torpedoes alone can beat destroyers."
+        },
+        {
+          "ref": "weapon:rockets",
+          "why": "A tactical missile split by missile defence still delivers much of its blow."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "The slowest kind of ship, so hunters soon get it in range and it cannot slip away."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "No other faction's missile submarine has so little health, so it is frail for what it costs."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Each warhead is a large bill for the whole side and minutes of building before it can fly."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "The boat alone is a very large purchase, a little dearer than the other factions' missile submarines."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "pattern:intercept-for-allies",
+          "why": "A loaded strategic missile defence building near the target shoots the warhead down, and tactical missile defences wear down the smaller missiles."
+        },
+        {
+          "ref": "pattern:raise-shield",
+          "why": "A shield over the target soaks up its tactical missiles."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Torpedoes reach it under water, and it is too slow to leave when a fleet with many of them closes in."
+        },
+        {
+          "ref": "unit:supcom.seraphim.yathsou",
+          "why": "The Seraphim top-tier sub hunter is named as one of the few craft its torpedoes cannot overcome, being a submarine built to kill submarines."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "It has no weapon that reaches fliers, so torpedo bombers can hunt it even under water without being shot at."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "From a safe distance its missiles knock out unshielded buildings, and a warhead can flatten a base."
+        },
+        {
+          "ref": "class:naval",
+          "why": "Its torpedoes can see off destroyers, more than one of them in turn."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "Its splitting missiles break shields that missile defences guard, so that land-based missile launchers can then finish the job."
+        },
+        {
+          "ref": "role:scout",
+          "why": "It sees only a short way, so a scout that finds targets lets its long reach count."
+        }
+      ],
+      "memorable": "A slow nuclear submarine that builds its warhead while it creeps into place.",
+      "as_player": "Research only (naval). As a player unit you would steer a slow, hidden missile boat: missiles fly on their own at whatever your team can see, and torpedoes cover you. Every warhead is a team purchase you nurse for minutes, then place with care.",
+      "sources": [
+        {
+          "url": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf",
+          "title": "Supreme Commander PC manual (English), THQ Nordic",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "note": "Plan B entry on PDF page 21, read with pdftotext: a bay inside the boat makes and holds warheads one by one for large-scale destruction. Page 6 calls the armies robots, led over a virtual link by the one pilot in the command unit.",
+          "supports": ["roles/primary", "abilities/0", "nature"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_URS0304",
+          "title": "Template:Unitvalues URS0304, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Forged Alliance 1.5.3599",
+          "note": "Unit data with the game's type name and one-line description: price, health, speed, motion type, sight and sonar, the two weapons and the warhead's cost, build time, reach and blast.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/0/cooldown"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_T3_Strategic_Missile_Submarine",
+          "title": "Cybran T3 Strategic Missile Submarine, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Free automatic tactical missiles, warheads built on the move, no need to surface, slowness, which defence stops which missile, and what the torpedoes can and cannot beat.",
+          "supports": [
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "modes/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos/0"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/T3_strategic_missile_submarine",
+          "title": "T3 strategic missile submarine, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Compares the three missile submarines (the Cybran one has torpedoes and the least health), treats tactical missiles as second to the nukes and mentions the stunning effect of Cybran nukes.",
+          "supports": ["roles/primary", "weaknesses/1", "strengths/3", "abilities/0"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_weaponry",
+          "title": "Cybran weaponry, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Entries for the EMP Flux Warhead, the Loa missile (splits when missile defence hits it) and the Nanite torpedo (brief lingering damage).",
+          "supports": ["abilities/0", "armament/0", "armament/1/traits"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The type name (Strategic Missile Submarine) names no role. The wiki treats the boat as a moving silo and ranks its tactical missiles second, but every warhead is paid for, and siege's coding rule leaves out strikes bought for each use. So siege rests on step 3: the main weapon strikes the ground from very far off, and https://supcom.fandom.com/wiki/Tactical_missile_launcher (read, not cited), which counts this boat among such launchers, gives picking off key buildings as their main use."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry comes only from the rule that a splash weapon gives it; no source calls the boat or its missiles good against troops, and the game has no soldiers, only light bots."
+        },
+        {
+          "path": "armour/class",
+          "note": "The health comparison rests on the Unitvalues template UEL0202 (Pillar) on the Supreme Commander Wiki, read, not cited."
+        },
+        {
+          "path": "mobility/base",
+          "note": "Submerged as the base form because its type name is a submarine's. No page read says in which form a new one leaves its builder."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The data gives one speed figure and no page says whether it holds dived or surfaced; the wiki says only that surfacing is quicker. The comparisons with other ships rest on the Unitvalues templates URS0103, URS0201 and URS0203, read, not cited."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "No page read says that the boat's own missiles home, so they are rockets by the tie-break. https://supcom.fandom.com/wiki/Mobile_Missile_Launcher (read, not cited) says the mobile launchers' missiles do, and one of them, the Viper, fires the same Loa missile. https://supcom.fandom.com/wiki/UEF_T2_Mobile_Missile_Launcher and https://supcom.fandom.com/wiki/Cybran_T3_Siege_Assault_Bot (read, not cited) say that the expansion took homing away from the mobile launchers.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "How a caught missile splits differs: the boat's page says three small missiles, the Cybran weaponry page four, and https://supcom.fandom.com/wiki/Cybran_T2_Mobile_Missile_Launcher (read, not cited) says the boat's splits only after a second interception.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by/1",
+          "note": "That shields stop tactical missiles rests on https://supcom.fandom.com/wiki/Tactical_missile_launcher (read, not cited)."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "That torpedoes home rests on https://supcom.fandom.com/wiki/Torpedo (read, not cited)."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The stun rests on the Cybran weaponry and missile submarine pages and on https://supcom.fandom.com/wiki/EMP (read, not cited), which speaks of the land silo's warhead and says it stops everything, commanders and experimentals too. The unit data lists no stun. It is kept in the summary and no disable pattern is linked, since it comes with the strike and is no action of its own."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "Shields against the warhead: https://supcom.fandom.com/wiki/T3_strategic_missile_launcher (read, not cited) says strategic missiles go through any shield. https://supcom.fandom.com/wiki/Death_weapon (read, not cited) makes the Cybran warhead the exception and says Seraphim shields soak up all but its outer ring. https://supcom.fandom.com/wiki/Changelog (read, not cited) fits that: Cybran warheads burst high above their target until patch 1.5.3603, which is not used here.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The band uses the time to build one warhead at the boat's own rate, read as the time to regain a charge, since the boat makes and stores its own warheads. The unit data gives no reload for this weapon. Read as a round bought from the side's income, it would have no band, as with the StarCraft II Carrier's Interceptors and the Ghost's missile. Helpers can shorten the wait, and warheads already stored can follow each other."
+        },
+        {
+          "path": "abilities/1",
+          "note": "That a dived boat is off radar and out of sight, and that only torpedoes and depth charges can be aimed at it, rests on https://supcom.fandom.com/wiki/Submerged (read, not cited)."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "Also rests on https://supcom.fandom.com/wiki/T3_strategic_missile_defense and https://supcom.fandom.com/wiki/Tactical_missile_defense_unit (both read, not cited)."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned: its sight is far shorter than the reach of its missiles, so someone else has to find targets."
+        },
+        {
+          "path": "sensors/traits",
+          "note": "The boat has sonar, not radar; the radar trait stands for it."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "The wreck rests on the general rule of https://supcom.fandom.com/wiki/Reclaim (read, not cited) that destroyed units leave wreckage. No page read says what happens to a finished warhead on board."
+        },
+        {
+          "path": "countered_by/4",
+          "note": "No anti-air weapon is listed in the unit data. That torpedo bombers are the answer to submarines from the air rests on https://supcom.fandom.com/wiki/T2_Torpedo_Bomber (read, not cited). While it is dived, ordinary bombers and gunships cannot hit it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s1-supcom",
+      "fit_notes": [
+        {
+          "path": "mobility/handling",
+          "used": "steer",
+          "wanted": "a default handling for the naval mobility types",
+          "note": "Neither naval type has a default handling, so the proposal has no rule to start from."
+        },
+        {
+          "path": "sensors/traits",
+          "used": "radar",
+          "wanted": "sonar",
+          "note": "Its only sensor finds things in the water and nothing on land or in the air."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/traits",
+          "rule": "mobility-traits:burrow classes naval",
+          "note": "It has a dive order, so it takes the submerge trait, whose class list leaves out ships."
+        },
+        {
+          "path": "sensors/traits",
+          "rule": "sensor-traits:radar classes naval",
+          "note": "Its unit data gives a radar or sonar reach; the radar trait leaves out ships."
+        },
+        {
+          "path": "armament/0/family",
+          "rule": "weapon-families:rockets classes naval",
+          "note": "A submarine that fires cruise missiles; the family leaves out ships."
+        }
+      ]
+    },
+    {
+      "id": "supcom.cybran.salem",
+      "game": "supcom",
+      "faction": "cybran",
+      "name": "Salem Class",
+      "flavour_affinity": ["soviet"],
+      "class": "naval",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-infantry", "anti-air"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech 2 factory",
+        "basis": "A tech 2 ship: it needs a naval factory that has been upgraded once. The data template gives tech level 2."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 2350,
+        "basis": "Mass plus energy at the registry's exchange rate comes to more than ten times the price of the tech 2 heavy tank that anchors the bands, far above the very-high line. All four factions' destroyers cost the same."
+      },
+      "mobility": {
+        "base": "naval-surface",
+        "handling": "steer",
+        "traits": ["amphibious"],
+        "speed": "medium",
+        "speed_raw": 1.25,
+        "notes": "The speed is its water speed, a quarter more than the light assault bot's, and about half as fast again as the heavy tanks drive. On land it walks on six spider-like legs and is much slower and clumsier; no page gives that speed. It goes ashore only when a move order leads onto land, with no button and no set-up. The legs can also take it over wall sections. Steering like a ship (turning while under way) is our proposal, since ships have no default handling."
+      },
+      "body": {
+        "plan": "ship",
+        "size": "large",
+        "notes": "A warship hull that stands up on six legs when it goes ashore. No page read gives its footprint."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["interceptor"],
+        "notes": "No page grades its armour, so its health decided: about five times that of the Cybran heavy tank. It is under top tech, so it cannot be super-heavy. The interceptor is its anti-torpedo defence, which works by itself: it sends a pair of countermeasures at incoming torpedoes and then has to reload, so a big salvo gets through. Its reach is well short of its own torpedoes'. It does nothing against shells or missiles. Kills raise it through ranks, as for every combat unit (game-wide)."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": ["radar"],
+        "basis": "in-game",
+        "notes": "It sees nearly twice as far as the light assault bot. It carries radar and sonar that reach only a little past its sight, and under water it sees further than it does above."
+      },
+      "armament": [
+        {
+          "name": "Proton Cannon",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["splash"],
+          "summary": "A twin-barrelled deck gun that fires explosive energy rounds in quick succession, with a small blast around each hit. It reaches several times as far as a light bot's gun and well past the ship's own sight, far enough to shell base defences that cannot answer. It hits ships, land units and buildings, on water or ashore. It cannot reach aircraft in flight or anything under water."
+        },
+        {
+          "name": "Electron Autocannon",
+          "slot": "secondary",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "A small anti-aircraft gun that fires by the same orders as the rest of the ship. It does only a small fraction of the main gun's damage, so it will not stop a serious air attack."
+        },
+        {
+          "name": "Nanite Torpedo",
+          "slot": "secondary",
+          "family": "torpedoes",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["naval"],
+          "traits": ["damage-over-time", "homing"],
+          "summary": "Homing torpedoes, two at a time, for ships and submarines; they also reach units walking on the sea bed. They keep eating at the target for a moment after they hit. They run through water, so they count only while the ship is afloat; ashore it has nothing for submarines. Enemy torpedo defences can stop them."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "An uncrewed machine. Its guns and torpedoes fire together in the source, but a ship is not among the classes that get a proposed gunner."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Destroyed units leave wreckage that builders can reclaim for mass, at sea too. It does not explode."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Its cannon outreaches point defences, so it can take a base's guns apart from where they cannot fire back."
+        },
+        {
+          "ref": "mobility-trait:amphibious",
+          "why": "It walks up the beach and keeps fighting where other warships must stop, and can leave the water to get away from submarines."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Next to land units of its own level it has a great deal of health, along with more damage, reach and rate of fire."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Strong torpedoes make it a good hunter of submarines; each one hits harder than a UEF or Seraphim destroyer's."
+        },
+        {
+          "ref": "armour-model:interceptor",
+          "why": "Its anti-torpedo defence turns away some incoming torpedoes by itself."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mobility-trait:amphibious",
+          "why": "Ashore it crawls: it is slow to reach the fight and very slow to get back out of one."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "Its only answer to aircraft is a light gun."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "The cannon reaches far past what the ship can see, so it wastes that reach without scouts, and hidden enemies can hurt it."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Heavy as it is, it has less health than the other factions' destroyers."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Its anti-air is weak, and on land it is too slow to escape an air attack."
+        },
+        {
+          "ref": "target:structure",
+          "why": "A tactical missile launcher building is deadly to it: two of its missiles sink the ship unless a missile defence covers it, and it carries nothing that stops missiles."
+        },
+        {
+          "ref": "class:naval",
+          "why": "Some of the other factions' destroyers can beat it at sea: the Aeon one with its depth charges, the Seraphim one with its hard-hitting beams."
+        },
+        {
+          "ref": "unit:supcom.aeon.exodus",
+          "why": "The Aeon destroyer's depth charges give it the edge in the fight under and on the water."
+        },
+        {
+          "ref": "unit:supcom.seraphim.uashavoh",
+          "why": "Surfaced, with the Salem in beam reach and itself beyond the Salem's torpedo reach, the Seraphim destroyer comes out ahead."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "It shells point defences and other buildings near the shore from outside their reach, and can walk inland to reach more."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Ashore it is very effective against tech 1 and tech 2 land units, thanks to its health, damage, reach and rate of fire."
+        },
+        {
+          "ref": "mobility:naval-submerged",
+          "why": "Its homing torpedoes and torpedo defence make it a good submarine killer."
+        },
+        {
+          "ref": "class:naval",
+          "why": "Lighter warships such as frigates are out-reached by its cannon. The stronger destroyers of other factions are another matter."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:raise-shield",
+          "why": "Ashore under land shields it works as a fast-firing artillery battery."
+        },
+        {
+          "ref": "role:scout",
+          "why": "Scouts show it targets for the long cannon and find the enemies hiding just out of its sight."
+        },
+        {
+          "ref": "sensor:jammer",
+          "why": "A Cybran stealth field boat (the Mermaid) keeps the ships off enemy radar and sonar while they close in."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "It needs protection ashore, above all from aircraft, which its own gun barely troubles."
+        }
+      ],
+      "memorable": "The destroyer that does not stop at the beach: it stands up on six legs and walks inland with its long guns firing.",
+      "as_player": "Research only (naval). As a player unit you would be a fast gunboat at sea and a slow, long-reaching siege walker ashore, chosen simply by where you steer. Stepping onto land saves you from submarines but leaves you crawling, so you want friends to spot for your cannon and cover the sky.",
+      "sources": [
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_T2_Destroyer",
+          "title": "Cybran T2 Destroyer, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Forged Alliance",
+          "note": "The unit's page: weapons and roles, the six legs, land against sea, weak anti-air, shore and land bombardment, reach past point defences, and the data box.",
+          "supports": [
+            "roles/primary",
+            "roles/secondary",
+            "mobility",
+            "body",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "strengths/0",
+            "strengths/1",
+            "weaknesses/0",
+            "weaknesses/1",
+            "countered_by/0",
+            "combos/0",
+            "combos/3",
+            "strengths/4",
+            "counters/0",
+            "counters/3"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_URS0201",
+          "title": "Template:Unitvalues URS0201, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "1.5.3599",
+          "note": "The unit's data: type name and one-line description (these carry the game's text), price, health, motion type, speed, sight, radar and sonar, and every weapon's category, reach and blast radius.",
+          "supports": [
+            "name",
+            "tier",
+            "cost_band",
+            "mobility/speed_raw",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "armament/2"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_weaponry",
+          "title": "Cybran weaponry, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Entries for the proton cannon (what it fires, its rate and blast), the electron autocannon (light anti-air), the nanite torpedo (lingering damage) and the anti-torpedo countermeasure.",
+          "supports": ["armament/0", "armament/1", "armament/2", "armour/models"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Destroyer",
+          "title": "Destroyer, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Compares the four destroyers: the Salem walks slowly ashore, is strong there against tech 1 and 2, has less health than the others, and its torpedoes against theirs.",
+          "supports": [
+            "cost_band",
+            "strengths/2",
+            "strengths/3",
+            "weaknesses/3",
+            "countered_by/2",
+            "countered_by/3",
+            "counters/1",
+            "counters/2"
+          ]
+        },
+        {
+          "url": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf",
+          "title": "Supreme Commander PC manual (English), THQ Nordic",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "First game, before the expansion",
+          "note": "The ship's own short paragraph, on PDF page 21: the twin proton cannon is its direct-fire gun, and it puts out legs on reaching land, where it walks very slowly.",
+          "supports": ["name", "mobility", "armament/0", "weaknesses/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The game's own words call it only an amphibious destroyer, and the manual calls its cannon a direct-fire gun. Siege rests on the wiki giving it an artillery job (shore bombardment, a land artillery battery). The same pages say it is best used against other ships and near-shore targets, and no role covers an anti-ship job."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry comes from the cannon's small blast alone. The game has no soldiers; here it stands for the light bots and other tech 1 and tech 2 land units the Destroyer page says it counters well."
+        },
+        {
+          "path": "nature",
+          "note": "Uncrewed rests on the Command unit page of the Supreme Commander Wiki (https://supcom.fandom.com/wiki/Command_unit, read, not cited), which says that only command units are manned."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "That it can pass over walls rests on the Wall section page (https://supcom.fandom.com/wiki/Wall_section, read, not cited). The Amphibious page (https://supcom.fandom.com/wiki/Amphibious, read, not cited) also says it is much less mobile on land."
+        },
+        {
+          "path": "body/size",
+          "note": "Large rests on the nearest size example (submarines). No page gives the footprint, and a warship that stands on six legs may well take twice a tank's room or more, which would make it huge."
+        },
+        {
+          "path": "armour/class",
+          "note": "Judged from health against the Rhino heavy tank (Template:Unitvalues URL0202, https://supcom.fandom.com/wiki/Template:Unitvalues_URL0202) and the Hunter light bot (Template:Unitvalues URL0106, https://supcom.fandom.com/wiki/Template:Unitvalues_URL0106), both read, not cited."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "A cannon by the game's name for it. The wiki speaks of an explosive energy round fired at a high rate, so a plasma or an autocannon reading is possible."
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "Homing rests on the Torpedo page (https://supcom.fandom.com/wiki/Torpedo, read, not cited), which says this of every torpedo."
+        },
+        {
+          "path": "armament/2/can_target",
+          "note": "No page read says whether these torpedoes damage buildings that stand in water, so structures are left out."
+        },
+        {
+          "path": "armament/2/summary",
+          "note": "That the torpedoes are no use from land rests on the wiki's table of roles and abilities (https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities, read, not cited). It lists this ship against submerged units from the water's surface but not from land. No page says so in words."
+        },
+        {
+          "path": "armour/models",
+          "note": "No page says that this ship's torpedo defence also covers ships next to it, as the Uashavoh's page does for that ship, so no covering ability is recorded. That a big salvo gets through rests on the Anti-torpedo unit page (https://supcom.fandom.com/wiki/Anti-torpedo_unit, read, not cited)."
+        },
+        {
+          "path": "strengths/0",
+          "note": "The unit page says the cannon outreaches every point defence, the UEF's tech 3 one included. The page How to build an effective army (https://supcom.fandom.com/wiki/How_to_build_an_effective_army, read, not cited) allows that that one may be an exception.",
+          "sources_disagree": true
+        },
+        {
+          "path": "weaknesses/1",
+          "note": "The unit page and the data make this gun weak. The Cybran weaponry page, which describes the gun for every unit that carries it, rates it a real danger to tech 1 and tech 2 aircraft.",
+          "sources_disagree": true
+        },
+        {
+          "path": "weaknesses/2",
+          "note": "Rests on the Cybran strategy page (https://supcom.fandom.com/wiki/Cybran_strategy, read, not cited), which finds the ship open, once ashore, to enemies it cannot see."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Rests on the Cybran T2 Amphibious Tank page (https://supcom.fandom.com/wiki/Cybran_T2_Amphibious_Tank, read, not cited), which means the launcher building, not the mobile launcher, and speaks of the game before its expansion. It still fits: by the Tactical missile launcher page (https://supcom.fandom.com/wiki/Tactical_missile_launcher, read, not cited) one missile takes off nearly all of this ship's health."
+        },
+        {
+          "path": "countered_by/4",
+          "note": "Rests on the Seraphim T2 Destroyer page (https://supcom.fandom.com/wiki/Seraphim_T2_Destroyer, read, not cited here). The Salem's cannon reaches further than that beam, so the claim leans on health and damage."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Reasoned: the Destroyer page gives the other destroyers more health and the Aeon one the better anti-submarine kit, and the Seraphim T2 Destroyer page (https://supcom.fandom.com/wiki/Seraphim_T2_Destroyer, read, not cited here) gives the beam case."
+        },
+        {
+          "path": "combos/1",
+          "note": "Rests on the Cybran strategy page (https://supcom.fandom.com/wiki/Cybran_strategy, read, not cited), which tells players to bring scouts along."
+        },
+        {
+          "path": "combos/2",
+          "note": "Rests on the Intel page (https://supcom.fandom.com/wiki/Intel) and How to build an effective army (https://supcom.fandom.com/wiki/How_to_build_an_effective_army), both read, not cited, which pair the Mermaid with this ship."
+        },
+        {
+          "path": "combos/3",
+          "note": "Reasoned: the unit page asks for protection on land and names its weak anti-air."
+        },
+        {
+          "path": "on_death",
+          "note": "Rests on the Reclaim page (https://supcom.fandom.com/wiki/Reclaim, read, not cited) for wreckage and on the Cybran Armored Command Unit page (https://supcom.fandom.com/wiki/Cybran_Armored_Command_Unit, read, not cited) for wrecks at sea."
+        },
+        {
+          "path": "counters/3",
+          "note": "Partly reasoned: the unit page calls it best used against ships but names no kind of ship. The UEF T2 Destroyer page (https://supcom.fandom.com/wiki/UEF_T2_Destroyer, read, not cited) gives every destroyer the edge over frigates through its reach, and the Salem reaches further than the ship that page is about."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s2-supcom",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "siege",
+          "wanted": "an anti-ship role",
+          "note": "Its sources put fighting other ships and submarines first; no role names that job."
+        },
+        {
+          "path": "mobility/base",
+          "used": "naval-surface with the amphibious trait",
+          "wanted": "a second way of moving (many legs) while ashore",
+          "note": "The unit is a ship on water and a six-legged walker on land, with no button and no mode, so the walking gait has no field. The amphibious trait is meant for land units that can swim, the reverse of this."
+        },
+        {
+          "path": "mobility/handling",
+          "used": "steer",
+          "wanted": "a default handling for naval-surface",
+          "note": "The naval mobility types have no default, so the Handling tie-break has nothing to start from."
+        },
+        {
+          "path": "mobility/traits",
+          "used": "amphibious",
+          "note": "It also steps over wall sections on its legs. The climb trait is not used: this is stepping over a low obstacle, not scaling walls or cliffs."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/traits/0",
+          "rule": "mobility-traits:amphibious classes naval",
+          "note": "A warship that walks ashore: the reverse of the usual amphibious unit, which is a land unit that can cross water."
+        },
+        {
+          "path": "armour/models/0",
+          "rule": "armour-models:interceptor classes naval",
+          "note": "Its anti-torpedo defence fires by itself, which is what this armour model describes. The word lists keep this term for classes the generator rolls, and ships are research only."
+        },
+        {
+          "path": "sensors/traits/0",
+          "rule": "sensor-traits:radar classes naval",
+          "note": "The data gives it radar and sonar. The word lists keep this term for classes the generator rolls, and ships are research only."
+        },
+        {
+          "path": "armament/0/family",
+          "rule": "weapon-families:cannon classes naval",
+          "note": "A ship's deck gun behaves like any other cannon. The word lists keep this term for classes the generator rolls, and ships are research only."
+        },
+        {
+          "path": "armament/1/family",
+          "rule": "weapon-families:autocannon classes naval",
+          "note": "A ship's light anti-aircraft gun. The word lists keep this term for classes the generator rolls, and ships are research only."
+        }
+      ]
+    },
+    {
+      "id": "supcom.seraphim.uashavoh",
+      "game": "supcom",
+      "introduced_in": "supcom-forged-alliance",
+      "faction": "seraphim",
+      "name": "Uashavoh",
+      "flavour_affinity": [],
+      "class": "naval",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech 2 factory",
+        "basis": "A tech 2 ship: it needs a naval factory that has been upgraded once. The data template gives tech level 2."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 2350,
+        "basis": "Mass plus energy at the registry's exchange rate comes to more than ten times the price of the tech 2 heavy tank that anchors the bands, far above the very-high line. All four factions' destroyers cost the same."
+      },
+      "mobility": {
+        "base": "naval-surface",
+        "handling": "steer",
+        "traits": ["burrow"],
+        "speed": "medium",
+        "speed_raw": 1.25,
+        "notes": "A quarter faster than the light assault bot, about half as fast again as the heavy tanks, and level with the other destroyers. It can dive on a button and travel under water. It cannot go ashore. Steering like a ship (turning while under way) is our proposal, since ships have no default handling."
+      },
+      "body": {
+        "plan": "ship",
+        "size": "large",
+        "notes": "A warship that can sink wholly under water. No page read gives its footprint."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["interceptor"],
+        "notes": "No page grades its armour, so its health decided: about six times that of a tech 2 heavy tank. It is under top tech, so it cannot be super-heavy. The interceptor is its anti-torpedo defence, which works by itself, one shot at a time with a wait between, so a big salvo gets through. Its reach matches that of its own torpedoes. Kills raise it through ranks, as for every combat unit (game-wide)."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": ["radar"],
+        "basis": "in-game",
+        "notes": "It sees nearly twice as far as the light assault bot. It carries radar and sonar that reach only a little past its sight, and it sees under water further than it sees above. Sonar shows submerged enemies as contacts."
+      },
+      "armament": [
+        {
+          "name": "Ultrachromatic Beam Generator",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["splash", "damage-over-time"],
+          "summary": "Two beam emitters that work only on the surface. Each shot clings to its target for a moment to deliver a heavy dose, then waits, so steady damage is modest. The beam does not miss, but hills and other terrain can block it. It reaches further than the torpedoes and past the ship's own sight. It is meant for ships and also hits hovering units, land units and buildings; it cannot touch aircraft or anything under water."
+        },
+        {
+          "name": "Ana-it Torpedo Launcher",
+          "slot": "secondary",
+          "family": "torpedoes",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["naval"],
+          "traits": ["homing"],
+          "summary": "Homing torpedoes, two at a time and quick to reload, for submarines and ships; they also reach units walking on the sea bed. They work both on the surface and under water, and they are the ship's only weapon while it is down. Enemy torpedo defences can stop them."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "An uncrewed machine."
+      },
+      "abilities": [
+        {
+          "name": "Dive / Surface",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "One button switches between two ships in one. Under water it is off radar and out of sight from above, only torpedoes and depth charges can hit it, and only its torpedoes can fire: a hidden hunter, though sonar still finds it. On the surface the beams fire too, and anything with the reach can shoot back, aircraft included, which it cannot answer. Stay down against submarines and usually against UEF destroyers. Come up against land and hovering units, torpedo launchers, torpedo boats, and Cybran or Aeon destroyers. Against those two destroyers, keep them at the far end of beam reach, beyond their torpedoes and depth charges.",
+          "patterns": ["burrow"]
+        },
+        {
+          "name": "Ajellu Anti-Torpedo Defense",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Fires by itself at incoming enemy torpedoes, those aimed at nearby friendly ships too, so it can guard a fleet. It is slow to reload and cannot stop every torpedo in a large salvo.",
+          "patterns": ["intercept-for-allies"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "submerged",
+          "name": "Submerged",
+          "via": "burrow",
+          "mobility": {
+            "base": "naval-submerged"
+          },
+          "summary": "Dived. Hidden from radar and from sight above water; found by sonar; hit only by torpedoes and depth charges. The beam emitters are silent and the torpedoes keep firing. It cannot hurt aircraft, land units or hovering units from down here."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Destroyed units leave wreckage that builders can reclaim for mass, at sea too. It does not explode."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:burrow",
+          "why": "It can slip under water, off radar and safe from nearly every weapon, then surface near a weak target or dive when a stronger fleet shows up."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "It does the work of a pair of tech 2 submarine hunters, which is why its side builds no such hunter."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "On the surface its beams hit hard with each shot and do not miss, even on small fast ships and hovering units."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "The beams reach past its torpedoes and those of other destroyers, so it can shoot from outside their torpedo reach."
+        },
+        {
+          "ref": "armour-model:interceptor",
+          "why": "Its torpedo defence knocks down incoming torpedoes, for itself and for ships beside it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:laser",
+          "why": "Steady damage from the beams is low, terrain often blocks them, and they cannot aim at aircraft."
+        },
+        {
+          "ref": "pattern:burrow",
+          "why": "Every choice gives something up: dived, the beams are silent; surfaced, the hiding is gone."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "It has less health than the Aeon and UEF destroyers."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "It has nothing against aircraft. Surfaced it can only take the attack, and torpedo bombers can reach it even when it has dived."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Dived, it can still be hit by torpedoes and depth charges, so torpedo launchers and the Aeon destroyer are reasons to come up and use the beams."
+        },
+        {
+          "ref": "unit:supcom.aeon.exodus",
+          "why": "The Aeon destroyer's depth charges leave a dived Uashavoh no chance. Surface, and hold it at long beam reach."
+        },
+        {
+          "ref": "armour-model:interceptor",
+          "why": "A very fast-firing torpedo defence eats the torpedoes, so one torpedo boat that has it beats a dived Uashavoh. Surface and use the beams."
+        },
+        {
+          "ref": "unit:supcom.uef.cooper",
+          "why": "The UEF torpedo boat's rapid anti-torpedo weapon wins one against one if the Uashavoh stays dived."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "mobility:naval-submerged",
+          "why": "It hunts submarines from under water, out of reach of surface guns."
+        },
+        {
+          "ref": "mobility:hover",
+          "why": "Surfaced, its accurate beams are very strong against hovering units, which torpedoes cannot hit."
+        },
+        {
+          "ref": "class:naval",
+          "why": "It picks its depth against each ship: it dives under those with weak torpedo defences, and on the surface its beams punish frigates and out-reach torpedoes."
+        },
+        {
+          "ref": "unit:supcom.uef.valiant",
+          "why": "The UEF destroyer's torpedoes and torpedo defence are weak, so a dived Uashavoh survives far better against it."
+        },
+        {
+          "ref": "unit:supcom.cybran.salem",
+          "why": "Surfaced, with beams in reach and the Cybran destroyer's torpedoes out of reach, it comes out ahead; a dived duel between them is a draw."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "It cannot shoot at aircraft, so interceptor planes or an anti-air cruiser should escort it."
+        },
+        {
+          "ref": "unit:supcom.seraphim.ithalua",
+          "why": "The Seraphim cruiser is the named escort that covers its sky."
+        },
+        {
+          "ref": "unit:supcom.seraphim.yathsou",
+          "why": "It covers the sky when it surfaces; the two sneak up together under water, then the destroyer shells land targets while the submarine shoots aircraft."
+        }
+      ],
+      "memorable": "The one destroyer that dives: a hidden torpedo hunter below, an open beam gunship above, and the player picks which.",
+      "as_player": "Research only (naval). As a player unit one button would be the whole game: dive to stalk submarines unseen, or surface to bring the long beams to bear and accept that everything, planes above all, can now shoot you. Read what the enemy brought before you choose.",
+      "sources": [
+        {
+          "url": "https://supcom.fandom.com/wiki/Seraphim_T2_Destroyer",
+          "title": "Seraphim T2 Destroyer, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Forged Alliance",
+          "note": "The unit's page: weapons, diving, no air defence, submarine hunting, when to surface against which enemy, torpedo-defence support, escorts, and the data box.",
+          "supports": [
+            "roles/primary",
+            "mobility",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "modes/0",
+            "strengths/0",
+            "strengths/1",
+            "strengths/4",
+            "weaknesses/0",
+            "countered_by/0",
+            "countered_by/1",
+            "countered_by/2",
+            "countered_by/3",
+            "countered_by/4",
+            "counters/0",
+            "counters/2",
+            "counters/3",
+            "counters/4",
+            "combos/0",
+            "combos/1"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_XSS0201",
+          "title": "Template:Unitvalues XSS0201, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "1.5.3599",
+          "note": "The unit's data: type name and one-line description (these carry the game's text), price, health, a motion type that can dive and surface, speed, sight, radar and sonar, and every weapon's category, reach, blast radius and reload.",
+          "supports": [
+            "name",
+            "tier",
+            "cost_band",
+            "mobility/speed_raw",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "roles/primary",
+            "strengths/3"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Submerged",
+          "title": "Submerged, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "What being under water does: hidden from radar and sight, found by sonar, hit only by torpedoes and depth charges, and only torpedoes and tactical missiles fire.",
+          "supports": ["abilities/0", "modes/0", "strengths/0", "weaknesses/1"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Destroyer",
+          "title": "Destroyer, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Compares the four destroyers: health and weapons, diving to meet a stronger fleet, and the pairing with the Yathsou against land and air.",
+          "supports": ["cost_band", "armament/0/can_target", "strengths/3", "weaknesses/2", "combos/2"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/How_to_build_an_effective_army",
+          "title": "How to build an effective army, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Players' advice: the ship can bombard low shores, its low beams can run into the ground on the way, and they are very good against hovering units and frigates.",
+          "supports": ["armament/0/can_target", "strengths/2", "counters/1", "counters/2", "weaknesses/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The game's own words make it a submarine killer with anti-ship beams, and no role covers ships or submarines, so it falls to the general-purpose role."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Left empty. Some pages say the beams can bombard beaches, but only in passing, so it is not given an artillery job. The blast radius would give anti-infantry, but the game's own line names ships as the beams' target."
+        },
+        {
+          "path": "nature",
+          "note": "Uncrewed rests on the Command unit page of the Supreme Commander Wiki (https://supcom.fandom.com/wiki/Command_unit, read, not cited), which says that only command units are manned."
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page read says whether a new one leaves the factory on the surface or dived; the surfaced form is taken as the base because its type name is a surface ship's. The Dive page (https://supcom.fandom.com/wiki/Dive, read, not cited) names it among the units that can dive."
+        },
+        {
+          "path": "modes/0",
+          "note": "No page says outright that the torpedo defence, radar or sonar keep working under water."
+        },
+        {
+          "path": "abilities/1",
+          "note": "That it guards other ships rests on one line of the unit page, which names torpedo-defence support as a job for it at tech 3. That it is slow to reload comes from the Anti-torpedo unit page (https://supcom.fandom.com/wiki/Anti-torpedo_unit, read, not cited)."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast radius in the data. The Seraphim weaponry page (https://supcom.fandom.com/wiki/Seraphim_weaponry, read, not cited) describes the beam locking onto one target, keeping damage on it over time and being blocked by terrain."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The game's own line calls the beams a weapon against ships. Land and hovering units are listed because the unit page has it surface to fight them. Buildings rest on the Destroyer page, which has destroyers shell targets on land, and on the Direct fire unit page (https://supcom.fandom.com/wiki/Direct_fire_unit, read, not cited), which counts structures among what such units hit. The game has no soldiers; infantry stands for its small bots."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "Homing rests on the Torpedo page (https://supcom.fandom.com/wiki/Torpedo, read, not cited), which says this of every torpedo."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "No page read says whether these torpedoes damage buildings that stand in water, so structures are left out."
+        },
+        {
+          "path": "body/size",
+          "note": "Large rests on the nearest size example (submarines). No page gives the footprint; a destroyer may well take twice a tank's room or more, which would make it huge."
+        },
+        {
+          "path": "armour/class",
+          "note": "Judged from health against the Rhino and Pillar heavy tanks (Template:Unitvalues URL0202 and UEL0202 on the Supreme Commander Wiki, read, not cited)."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "That torpedo bombers reach dived ships rests on the wiki's table of roles and abilities (https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities, read, not cited)."
+        },
+        {
+          "path": "counters/1",
+          "note": "That torpedoes cannot hit hovering units rests on the Amphibious page (https://supcom.fandom.com/wiki/Amphibious, read, not cited)."
+        },
+        {
+          "path": "counters/2",
+          "note": "Reasoned: it joins the pages' points that the UEF destroyer is weak against it, that its beams suit frigates, and that they reach past a destroyer's torpedoes."
+        },
+        {
+          "path": "on_death",
+          "note": "Rests on the Reclaim page (https://supcom.fandom.com/wiki/Reclaim, read, not cited) for wreckage and on the Cybran Armored Command Unit page (https://supcom.fandom.com/wiki/Cybran_Armored_Command_Unit, read, not cited) for wrecks at sea."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s2-supcom",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "an anti-ship or anti-submarine role",
+          "note": "The game calls it a submarine killer, but ships and submarines are no role's target, so it ends up as frontline assault."
+        },
+        {
+          "path": "mobility/handling",
+          "used": "steer",
+          "wanted": "a default handling for naval mobility",
+          "note": "The naval mobility types have no default, so the Handling tie-break has nothing to start from."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/traits/0",
+          "rule": "mobility-traits:burrow classes naval",
+          "note": "It dives on a button, which is what the submerge half of this trait means. The word lists keep this term for classes the generator rolls, and ships are research only."
+        },
+        {
+          "path": "armour/models/0",
+          "rule": "armour-models:interceptor classes naval",
+          "note": "Its anti-torpedo defence fires by itself, which is what this armour model describes. The word lists keep this term for classes the generator rolls, and ships are research only."
+        },
+        {
+          "path": "sensors/traits/0",
+          "rule": "sensor-traits:radar classes naval",
+          "note": "The data gives it radar and sonar. The word lists keep this term for classes the generator rolls, and ships are research only."
+        },
+        {
+          "path": "armament/0/family",
+          "rule": "weapon-families:laser classes naval",
+          "note": "A ship's beam weapon behaves like any other laser. The word lists keep this term for classes the generator rolls, and ships are research only."
+        }
+      ]
+    },
+    {
+      "id": "supcom.seraphim.ythotha",
+      "game": "supcom",
+      "introduced_in": "supcom-forged-alliance",
+      "faction": "seraphim",
+      "name": "Ythotha",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry", "anti-air"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Experimental",
+        "basis": "An experimental unit, the game's top grade. Only builders with tech 3 construction skill can put one up, and the registry maps experimentals to t3."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 21667,
+        "basis": "Mass plus energy counted at the registry rate comes to roughly a hundred times the heavy tank the price bands are anchored on."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["crush", "amphibious"],
+        "speed": "very-slow",
+        "speed_raw": 0.63,
+        "notes": "About three quarters of the pace of the heavy tanks, and the same as the Galactic Colossus and the Monkeylord. It flattens lesser land units by walking over them, though not commanders or other experimentals. It walks along the sea bed."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "huge",
+        "notes": "A towering two-legged robot with a torso, arm guns and a glowing eye that fires the main bolt."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["self-repair"],
+        "notes": "Check A decided: a huge experimental. Its health is dozens of times a heavy tank's, yet clearly lower than the Galactic Colossus's. It mends slowly on its own. It has no shield."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Its view reaches nearly three times the distance a light assault bot sees. It has no radar and no omni sensor, so cloaked units can shoot it unseen unless a friendly omni sensor is near."
+      },
+      "armament": [
+        {
+          "name": "Experimental Phason Beam Generator",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["splash", "min-range"],
+          "summary": "The eye fires one very slow, very heavy bolt that bursts over a small area, then waits several seconds. It is meant for big targets such as other experimentals: small ones are often already dead from the other guns before it lands. It cannot hit anything very close. It reaches ground units, buildings and surface ships. In shallow water it can be the only gun still firing."
+        },
+        {
+          "name": "Gatling Plasma Cannon",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "summary": "A rapid stream of plasma shots that does about as much harm over time as the main bolt. It chews through groups of smaller units and is weaker against experimentals. Ground units, buildings and surface ships only."
+        },
+        {
+          "name": "Heavy Sinn Unthe Cannon",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "cannon",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["splash"],
+          "summary": "One heavy shot every few seconds that bursts over a wider area than the main bolt, though it hits far less hard. Ground units, buildings and surface ships only."
+        },
+        {
+          "name": "Olaris AA Artillery Cannon",
+          "slot": "secondary",
+          "family": "flak",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["splash", "anti-air"],
+          "summary": "Two flak guns firing short volleys of slow shells with a small burst. They are weak and badly placed, so most aircraft dodge or ignore them, even scout planes. They stop working under water."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "In the source it is a robot with nobody inside. Our proposal: the driver walks, aims the head bolt and has the flak, which only picks aircraft, and a gunner runs the two arm guns. A lone driver takes over the gunner's guns."
+      },
+      "abilities": [
+        {
+          "name": "Unidentified Residual Energy Signature (Othuy)",
+          "kind": "triggered",
+          "cooldown": "per-life",
+          "source": "innate",
+          "summary": "When the bot is destroyed, a being of raw energy comes out of it. Nothing can target or hurt it. It drifts slowly with no set direction for about half a minute and lashes everything a short way around it with lightning, friend and foe alike, doing even more harm over time than the main bolt. Its reach is nearly half as long again as a light assault bot's gun, with a small blind spot right around itself. If the bot dies in water the being cannot attack. If the bot is being reclaimed as it dies, no being appears.",
+          "patterns": ["unleash-on-death"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out", "death-blast"],
+        "basis": "in-game",
+        "notes": "The body blows up, with a blast that hits a little harder than the main bolt and reaches a bit over half a light assault bot's gun range. It leaves a wreck that can be reclaimed. Only when it is being reclaimed as it dies does no Othuy appear, and the wreck then stays standing in its last pose. The Othuy that comes out counts as the fighter leaving the wreck."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "Huge health that slowly comes back, so ordinary units need great numbers to bring it down."
+        },
+        {
+          "ref": "range:long",
+          "why": "Its ground guns reach about three times as far as a light assault bot's, so it opens fire first on most land units."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Two of its guns burst over an area, and together with the fast plasma gun they level groups and bases."
+        },
+        {
+          "ref": "pattern:unleash-on-death",
+          "why": "Killing it is not the end: the Othuy it leaves can finish a base or an army it had not yet broken."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "Lesser land units and walls in its path are simply trodden flat."
+        },
+        {
+          "ref": "sight:long",
+          "why": "It sees very far for a land unit and can scout its own targets."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "Slower than tanks, so enemies can keep their distance or rush something else."
+        },
+        {
+          "ref": "mount:limited-arc",
+          "why": "It turns slowly and cannot fire behind itself, and many of its guns stop while it changes direction."
+        },
+        {
+          "ref": "delivery:projectile",
+          "why": "The main bolt, a large share of its firepower, crawls and is easily wasted on small targets."
+        },
+        {
+          "ref": "mobility-trait:amphibious",
+          "why": "Under water it has nothing to answer attackers with, and even in the shallows most of its guns can go quiet."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "It takes a strong economy to build one, and its death can then hit your own units."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Its flak barely works, so heavy gunships or large bomber groups can wear it down; it needs escorts."
+        },
+        {
+          "ref": "unit:supcom.uef.percival",
+          "why": "A group of Percivals costing as much as the bot can beat it with some care. No broader link holds, since most other walkers lose to it."
+        },
+        {
+          "ref": "unit:supcom.cybran.megalith",
+          "why": "On land the Megalith wins a straight duel. No broader link holds, since the Ythotha can beat the other experimental walkers."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Massed torpedoes hit it while it is under water and it cannot shoot back."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The heaviest base defences, such as the Ravager point defence, can stop a lone bot."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "It has no omni sensor, so a cloaked attacker such as an upgraded Cybran commander can hit it with impunity."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "It excels against other experimentals: the sources have it winning or drawing duels with the Fatboy, the Monkeylord and the Colossus."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It breaks buildings and ordinary base defences, and the Othuy carries on the damage after it falls."
+        },
+        {
+          "ref": "armour-class:<=heavy",
+          "why": "Its mix of guns and the Othuy destroy most ordinary land units."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:raise-shield",
+          "why": "Mobile shield generators keep it alive against other experimentals; several are advised against a Megalith."
+        },
+        {
+          "ref": "unit:supcom.seraphim.athanah",
+          "why": "The same reason: the Athanah is the Seraphim mobile shield generator, and it hovers so it can follow."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Flak units or air superiority fighters cover the gap left by its own feeble flak."
+        }
+      ],
+      "memorable": "Kill this giant and a storm of living energy walks out of it, wrecking whatever is near, yours or theirs.",
+      "as_player": "You stride a towering war walker, lining up the slow head bolt while a partner sweeps the arm guns. You are too slow to run, so push deep: when you fall, your storm being finishes the job and your team had better step back.",
+      "sources": [
+        {
+          "url": "https://supcom.fandom.com/wiki/Seraphim_Experimental_Assault_Bot",
+          "title": "Seraphim Experimental Assault Bot, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": [
+            "armament",
+            "abilities/0",
+            "on_death",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "mobility/traits",
+            "body/plan",
+            "sensors/notes",
+            "strengths"
+          ],
+          "note": "The unit's page: its guns, the Othuy, the poor anti-air, water limits and matchups."
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0401",
+          "title": "Template:Unitvalues XSL0401, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": [
+            "roles",
+            "cost_band",
+            "mobility/speed",
+            "armour",
+            "sensors",
+            "armament",
+            "on_death/outcomes",
+            "tier",
+            "mobility/traits"
+          ],
+          "note": "The unit's data page. Its type name and one-line description are the game's own text.",
+          "version": "Forged Alliance 1.5.3599"
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Seraphim_Unidentified_Residual_Energy_Signature",
+          "title": "Seraphim Unidentified Residual Energy Signature, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["abilities/0", "on_death/notes"],
+          "note": "The Othuy: how long it lasts, how it drifts, water and reclaiming, and its beam's figures."
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Seraphim",
+          "title": "Seraphim, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["counters", "countered_by", "weaknesses", "strengths"],
+          "note": "The faction page's entry on the experimental: land targets, friendly harm, water and weak anti-air."
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_Experimental_Spiderbot",
+          "title": "Cybran Experimental Spiderbot, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["armament/0/mount", "weaknesses"],
+          "note": "Compares the experimentals: the Ythotha turns slowly and cannot fire behind itself."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Anti-air stands by rule, because the flak can hit nothing but aircraft. The unit page and the faction page say it cannot be relied on for that job. Anti-infantry rests on the burst of two guns; the game has no soldiers, only small bots."
+        },
+        {
+          "path": "nature",
+          "note": "Rests on the Experimental unit page (Supreme Commander Wiki), which calls it a giant robot, and on the batch's game-wide rule that only commanders carry a pilot."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The Seraphim faction page says it outruns all other ground experimentals, but the wiki's unit data gives the Galactic Colossus and the Monkeylord the same speed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/traits",
+          "note": "Crushing rests on the page's Massive category, explained on the Massive page. The sea-bed walk is confirmed on the Amphibious page. Both are Supreme Commander Wiki pages."
+        },
+        {
+          "path": "body/plan",
+          "note": "The two legs, torso and arms come from the pictures in the unit page's gallery; the text only calls it a bot."
+        },
+        {
+          "path": "body/size",
+          "note": "No page gives a footprint. Huge rests on the Experimental unit page (Supreme Commander Wiki), which calls it a giant robot, and on the gallery picture where it towers over a tank."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The game's one-line description calls it a laser, but the data and the unit page show a slow travelling shot, so it is coded as a plasma bolt."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "No page read says what it fires beyond its name and its travelling shots. What it is good against comes from the Seraphim weaponry page (Supreme Commander Wiki)."
+        },
+        {
+          "path": "armament/2/family",
+          "note": "No page read says what this gun fires. A single heavy shot with a pause is coded as a cannon."
+        },
+        {
+          "path": "armament/3/family",
+          "note": "That these guns are flak rests on the Flak page (Supreme Commander Wiki), which lists the Ythotha among the units that carry it. The unit page only compares them with other flak."
+        },
+        {
+          "path": "armament/3/traits",
+          "note": "The unit page calls the flak's burst area slight, not tiny; splash is kept."
+        },
+        {
+          "path": "armament/3",
+          "note": "The unit page and the faction page call the anti-air nearly useless. The How to build an effective army page (Supreme Commander Wiki) calls it the best among land experimentals.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by",
+          "note": "The Percival entry rests on the T3 armored assault bot page (Supreme Commander Wiki), which has mass-matched Percivals beating the Ythotha with some micro. The Seraphim strategy page also has a Fatboy and Percival pair usually beating it."
+        },
+        {
+          "path": "armament/3/mount",
+          "note": "No page says how far the flak guns turn. Limited arc rests on the Cybran Experimental Spiderbot page (Supreme Commander Wiki, https://supcom.fandom.com/wiki/Cybran_Experimental_Spiderbot), which says this giant cannot fire behind itself, without naming the flak. Free aim is the other choice."
+        },
+        {
+          "path": "crew/model",
+          "note": "No page says outright that the eye, the arm guns and the quicker guns turn apart from each other. If they share one mount, the unit is solo and the bolt of the eye and the quick guns are one entry."
+        }
+      ],
+      "review": {
+        "status": "checked",
+        "checked_by": "batch r5 checker",
+        "checked_on": "2026-12-27",
+        "checked_paths": [
+          "tier/band",
+          "tier/gate",
+          "cost_band/band",
+          "cost_band/raw",
+          "class",
+          "roles/primary",
+          "mobility/speed",
+          "armour/class",
+          "armament/0/damage",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/1/damage",
+          "armament/1/range",
+          "armament/1/can_target",
+          "armament/2/damage",
+          "armament/2/range",
+          "armament/2/can_target",
+          "armament/3/damage",
+          "armament/3/range",
+          "armament/3/can_target",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/cooldown",
+          "abilities/0/patterns",
+          "abilities/0/summary",
+          "armament/0/family",
+          "armament/0/delivery",
+          "armament/0/traits",
+          "armament/1/family",
+          "armament/1/delivery",
+          "armament/1/traits",
+          "armament/2/family",
+          "armament/2/delivery",
+          "armament/2/traits",
+          "armament/3/family",
+          "armament/3/delivery",
+          "armament/3/traits",
+          "armament/3/summary",
+          "armament/0/mount",
+          "roles/secondary",
+          "introduced_in",
+          "nature",
+          "availability",
+          "mobility/base",
+          "mobility/traits",
+          "mobility/speed_raw",
+          "mobility/notes",
+          "body/plan",
+          "body/size",
+          "armour/models",
+          "armour/notes",
+          "sensors/sight",
+          "sensors/traits",
+          "crew/model",
+          "on_death/outcomes",
+          "on_death/notes",
+          "strengths",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "flavour_affinity",
+          "confidence",
+          "sources/0/supports",
+          "sources/1/supports",
+          "sources/2/supports",
+          "sources/3/supports",
+          "sources/4/supports"
+        ],
+        "wrong_paths": [],
+        "notes": "Sampled by the batch r5 checker (seed r5-2026-12-27) and re-checked field by field against its sources; research/r5/checker/checks.json lists every field and verdict. Nothing was found wrong."
+      },
+      "researched_by": "batch r5, agent s4-supcom",
+      "fit_notes": [
+        {
+          "path": "on_death/outcomes",
+          "used": "bail-out, death-blast",
+          "wanted": "an outcome for a fighting thing let loose on death, with room for the wreck too",
+          "note": "The bot leaves a blast, a wreck and the Othuy. The list holds two, so the wreck is left to the notes, and bail-out stands in for a being that is no crew."
+        }
+      ]
+    },
+    {
+      "id": "supcom.uef.atlantis",
+      "game": "supcom",
+      "faction": "uef",
+      "name": "Atlantis",
+      "flavour_affinity": ["allied"],
+      "class": "naval",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "transport",
+        "secondary": ["support", "engineer"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Experimental",
+        "basis": "An experimental (tech level 4 in the unit data), raised by builders with top-level construction; the game's tier map puts experimentals in the top band."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 13000,
+        "basis": "Mass plus energy counted at 150 to 1 lands many times over the very-high mark, although it is the least expensive of the game's experimentals."
+      },
+      "mobility": {
+        "base": "naval-surface",
+        "handling": "steer",
+        "traits": ["burrow"],
+        "speed": "very-slow",
+        "speed_raw": 0.63,
+        "notes": "A little under two thirds of a light assault bot's pace, and slower than the Pillar tank. Among ships it is far slower than frigates, destroyers and attack submarines, and about level with the strategic missile submarines. It dives and surfaces on an order. A ship turns as it goes, so steer is proposed."
+      },
+      "body": {
+        "plan": "ship",
+        "size": "huge",
+        "notes": "A giant submarine hull with room for a whole air force, four missile turrets and torpedo tubes."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["flat-pool"],
+        "notes": "Step 4 of the armour-class steps: experimental units are a super-heavy kind, and check A agrees for a huge unit at the top tier. It has far more health than any tank and no regeneration of its own; like other units it gains some only with veterancy, which is shared by the whole game."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": ["radar"],
+        "basis": "in-game",
+        "notes": "Sight is more than five times a light assault bot's, and it sees just as far under water. Radar and sonar reach about two and a half times further than its own eyes. It has no omni sensor."
+      },
+      "armament": [
+        {
+          "name": "Angler Torpedo",
+          "slot": "primary",
+          "family": "torpedoes",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["naval"],
+          "traits": ["homing"],
+          "summary": "Homing torpedoes in quick salvos of four, fired dived or surfaced and the only weapon that works under water. They hit ships, submarines and units walking on the sea bed, never anything on land, in the air or hovering. They reach nearly six times as far as a light assault bot's gun, a little short of what the carrier can see."
+        },
+        {
+          "name": "Flayer SAM Launcher",
+          "slot": "secondary",
+          "family": "guided-missiles",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "lock-on",
+          "range": "long",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "Four turrets of homing surface-to-air missiles that swat low and high fliers. They work only while the carrier is on the surface and cannot touch ships or ground units. Reach is three quarters of the torpedoes' and about four times a light bot's gun."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 150,
+          "kind": "passenger-cargo"
+        },
+        "notes": "One player steers and fires; the game treats it as an unmanned machine. The seats are hangar places for friendly aircraft, not for soldiers: up to 150 planes or gunships, fewer when they are big ones. Transport planes and the Aeon Mercy cannot dock."
+      },
+      "abilities": [
+        {
+          "name": "Dive / Surface",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "Switches between riding on the water and running under it. Dived, it is hidden from sight and radar and most weapons cannot reach it, but its anti-air missiles and aircraft servicing stop. It moves in both forms.",
+          "patterns": ["burrow"]
+        },
+        {
+          "name": "Build aircraft",
+          "kind": "active",
+          "source": "innate",
+          "summary": "While it stands still it can build any UEF aircraft except transports, much quicker than a top-tier air factory. Each plane draws on the side's mass and energy, which drain about four times as fast as at such a factory. One wiki page says it can do this under water too.",
+          "patterns": ["produce-unit-in-field"]
+        },
+        {
+          "name": "Air staging",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Friendly aircraft that dock are mended and have their fuel filled at once, apart from transports and the Mercy. This stops while the carrier is dived.",
+          "patterns": ["repair-allies", "resupply-allies"]
+        },
+        {
+          "name": "Aircraft storage",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Holds a large air wing inside, friendly planes included, and lets it out where it is needed. Planes docked before a dive travel hidden with it.",
+          "patterns": ["carry-passengers"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "submerged",
+          "name": "Submerged",
+          "via": "burrow",
+          "mobility": {
+            "base": "naval-submerged",
+            "handling": "steer"
+          },
+          "summary": "Under water it drops off radar and out of sight, though sonar still finds it. Torpedoes and depth charges can aim at it, and a strategic missile, or a tactical missile in shallow water, can catch it in a blast. Torpedoes keep firing; the anti-air launchers fall silent and aircraft can no longer dock for repair or fuel."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that builders can turn back into mass. It does not explode. No page read says what becomes of aircraft still inside."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:burrow",
+          "why": "Dived, it can be hurt by only a few kinds of weapon, so it picks when to show itself."
+        },
+        {
+          "ref": "range:long",
+          "why": "Its torpedoes out-reach nearly every torpedo launcher and submarine, so it often shoots first; the Cybran top-tier launcher and the Aeon Tempest are the named exceptions."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "A vast health pool that makes it a grave threat to any fleet."
+        },
+        {
+          "ref": "pattern:produce-unit-in-field",
+          "why": "A factory afloat: it can raise a fresh air wing just off an enemy shore."
+        },
+        {
+          "ref": "weapon:guided-missiles",
+          "why": "On the surface its homing missile turrets clear the sky around it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:burrow",
+          "why": "Anti-air fire and aircraft repair work only on the surface, where ships, bombers and land guns can all reach it."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Torpedoes only swim: it has no weapon of its own for targets on land."
+        },
+        {
+          "ref": "armour-model:flat-pool",
+          "why": "No torpedo defence and no healing before veterancy, so torpedo damage adds up."
+        },
+        {
+          "ref": "speed:very-slow",
+          "why": "It crawls, so once enemies close in it has little chance of getting away."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "A huge purchase, and building planes then drains the side's economy very fast."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Torpedo bombers and lines of torpedo launchers are the named ways to beat a dived one, and it cannot shoot torpedoes down."
+        },
+        {
+          "ref": "unit:supcom.seraphim.yathsou",
+          "why": "The Seraphim top-tier sub hunter fires torpedoes and is cheap enough to field in numbers that overwhelm the carrier; it is named its best naval answer."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "A strategic missile hurts it even under water, and tactical missiles can too in the shallows."
+        },
+        {
+          "ref": "unit:supcom.aeon.czar",
+          "why": "The Aeon flying fortress makes it dive with the great beam, then drops depth charges on it."
+        },
+        {
+          "ref": "target:ground-vehicle",
+          "why": "Surfaced near a coast it can be shot by land units, and it has no weapon that reaches them; it has to dive or stay away."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:naval",
+          "why": "Its torpedoes can sink whole groups of ships and submarines."
+        },
+        {
+          "ref": "unit:supcom.aeon.tempest",
+          "why": "Staying under, its torpedoes sink the Aeon diving battleship, a unit that costs well over twice as much."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Surfaced, its missile turrets shoot down the torpedo bombers and other planes that come for it."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "A UEF battleship beside it bombards ships and shore targets while the carrier handles submarines and aircraft."
+        },
+        {
+          "ref": "unit:supcom.uef.summit",
+          "why": "The named partner for that job: the battleship's big guns cover what the carrier's torpedoes and missiles cannot."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Friendly planes use it as a hidden forward base, docking for repair and fuel and riding along under water."
+        }
+      ],
+      "memorable": "A giant diving aircraft carrier that hides an air force under the sea and builds more of it.",
+      "as_player": "Research only (naval). As a player unit you would drive a huge, slow carrier: stay under and hunt ships with homing torpedoes. Surface to launch and mend planes and to swat fliers, and stop to build more. Teammates who fly would use you as their forward base.",
+      "sources": [
+        {
+          "url": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf",
+          "title": "Supreme Commander PC manual (English), THQ Nordic",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "note": "Atlantis entry on PDF page 14, read with pdftotext: an experimental diving carrier that moves aircraft over long distances while under water and serves as a moving repair and refuel pad. Manual of the first game. Page 6 calls the armies robots, led over a virtual link by the one pilot in the command unit.",
+          "supports": ["roles/primary", "abilities/0", "abilities/2", "abilities/3", "nature"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_UES0401",
+          "title": "Template:Unitvalues UES0401, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Forged Alliance 1.5.3599",
+          "note": "Unit data with the game's own type name and one-line description: tech level, price, health, speed, motion type, sight, radar, sonar and both weapons with their categories and reach.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "roles/secondary",
+            "roles/primary"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/UEF_Experimental_Aircraft_Carrier",
+          "title": "UEF Experimental Aircraft Carrier, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Overview and Tips: storage size, building while stationary, what can hurt it dived, no healing or torpedo defence, the counters, reach against other torpedoes and the battleship pairing.",
+          "supports": [
+            "abilities/1",
+            "crew/passengers",
+            "modes/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Dive",
+          "title": "Dive, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "The dive and surface order, with this carrier's air staging given as a function that is lost while dived.",
+          "supports": ["abilities/0", "abilities/2", "modes/0"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/UEF_weaponry",
+          "title": "UEF weaponry, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Says the Flayer missiles home in on fliers and that the Angler is the only torpedo of this side; both entries name the Atlantis among their users.",
+          "supports": ["armament/0", "armament/1"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The type name (Experimental Aircraft Carrier) names no role. Step 2 is read as applying because the official one-liner and manual give its job through carrying aircraft, not through its guns, although the wiki also praises its torpedoes. Both put carrying before mending, and https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities (read, not cited) files it under Transport too. If its guns were read as its job, step 5 would still give transport, since the one-liner uses that word. The role's class list leaves out ships, which is recorded in atypical."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Support rests on the official one-liner, which says it repairs aircraft (step 1). Engineer rests on the build button (step 2), read as training units the way a barracks does. Anti-air, from missile turrets that can hit only fliers, comes at step 3 and finds no free place."
+        },
+        {
+          "path": "body/size",
+          "note": "No size example covers a diving carrier (ordinary submarines are listed as large) and no page read gives a footprint. Coded huge for an experimental that holds a whole air force; the super-heavy class depends on this."
+        },
+        {
+          "path": "mobility/base",
+          "note": "Surface ship as the base form because the type name is a surface ship's. No page read says in which form a new one leaves its builder."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The data gives one speed figure and no page says whether it holds dived or surfaced; https://supcom.fandom.com/wiki/T3_strategic_missile_submarine (read, not cited) says every submarine is quicker on the surface. The comparisons with other ships and the tank rest on the Unitvalues templates UES0103, UES0203, URS0201, URS0304 and UEL0202 on the Supreme Commander Wiki, read, not cited."
+        },
+        {
+          "path": "abilities/1",
+          "note": "Building under water rests only on https://supcom.fandom.com/wiki/Aeon_Experimental_Battleship (read, not cited), which contrasts the Atlantis with the Tempest on this. The carrier's own page asks only that it stand still."
+        },
+        {
+          "path": "abilities/2",
+          "note": "That docking fills an aircraft's fuel at once rests on https://supcom.fandom.com/wiki/Fuel (read, not cited). That transports and the Mercy cannot dock rests on the table of roles and abilities named under roles/primary."
+        },
+        {
+          "path": "modes/0",
+          "note": "https://supcom.fandom.com/wiki/Submerged (read, not cited) names only torpedoes and depth charges as able to target a dived unit and says radar cannot find it while sonar can. The carrier's page adds strategic and shallow-water tactical missiles, which reach it through their blast."
+        },
+        {
+          "path": "crew/passengers/seats",
+          "note": "150 rests on the wiki's prose; the data template has no storage field. https://supcom.fandom.com/wiki/United_Earth_Federation (read, not cited) says the figure depends on the size of the planes, and https://supcom.fandom.com/wiki/Aircraft_carrier (read, not cited) repeats 150."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "That torpedoes home on their target rests on https://supcom.fandom.com/wiki/Torpedo (read, not cited), which says so of all torpedoes."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Naval only, from the data's anti-navy category. That units walking on the sea bed can be hit follows from the Submerged and Dive pages. No page read says these torpedoes harm buildings standing in water; https://supcom.fandom.com/wiki/Changelog (read, not cited) lets torpedoes hit naval factories only from patch 1.5.3603, which is not used here."
+        },
+        {
+          "path": "sensors/traits",
+          "note": "The radar trait stands for both the radar and the sonar figures."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "The wreck rests on the general rule of https://supcom.fandom.com/wiki/Reclaim (read, not cited) that destroyed units leave wreckage."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Numbers of the Seraphim sub hunter overwhelming it is also said on https://supcom.fandom.com/wiki/Seraphim_T3_Submarine_Hunter (read, not cited). https://supcom.fandom.com/wiki/Cybran_Experimental_Megabot (read, not cited) says the Megalith alone can sink an Atlantis one on one but loses to three, which cost as much, so it is left out."
+        },
+        {
+          "path": "counters/1",
+          "note": "The win also rests on https://supcom.fandom.com/wiki/Aeon_Experimental_Battleship (read, not cited). That page calls the Atlantis slightly the dearer of the two, but the unit data (https://supcom.fandom.com/wiki/Template:Unitvalues_UAS0401, read, not cited) prices the Tempest at well over twice the Atlantis. The data is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by/3",
+          "note": "The CZAR as a deadly enemy is in the tips of the unit page. That it makes every naval experimental dive is also said on https://supcom.fandom.com/wiki/Aeon_Experimental_Flying_Fortress (read, not cited). The depth charges fall under the torpedo entry; the CZAR has its own entry because the beam and the charges work together."
+        }
+      ],
+      "review": {
+        "status": "checked",
+        "checked_by": "batch r5 checker",
+        "checked_on": "2026-12-27",
+        "checked_paths": [
+          "tier/band",
+          "tier/gate",
+          "cost_band/band",
+          "cost_band/raw",
+          "class",
+          "roles/primary",
+          "mobility/speed",
+          "armour/class",
+          "armament/0/damage",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/1/damage",
+          "armament/1/range",
+          "armament/1/can_target",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/cooldown",
+          "abilities/0/patterns",
+          "abilities/1/kind",
+          "abilities/1/source",
+          "abilities/1/cooldown",
+          "abilities/1/patterns",
+          "abilities/2/kind",
+          "abilities/2/source",
+          "abilities/2/cooldown",
+          "abilities/2/patterns",
+          "abilities/3/kind",
+          "abilities/3/source",
+          "abilities/3/cooldown",
+          "abilities/3/patterns",
+          "roles/secondary",
+          "nature",
+          "availability",
+          "introduced_in",
+          "mobility/base",
+          "mobility/traits",
+          "mobility/speed_raw",
+          "mobility/notes",
+          "body/plan",
+          "body/size",
+          "armour/models",
+          "sensors/sight",
+          "sensors/traits",
+          "armament/0/family",
+          "armament/0/delivery",
+          "armament/0/traits",
+          "armament/1/family",
+          "armament/1/delivery",
+          "armament/1/traits",
+          "armament/1/summary",
+          "crew/passengers",
+          "crew/notes",
+          "abilities/0/summary",
+          "abilities/1/summary",
+          "modes/0",
+          "on_death/outcomes",
+          "strengths",
+          "weaknesses",
+          "countered_by/0",
+          "countered_by/1",
+          "countered_by/2",
+          "countered_by/3/ref",
+          "countered_by/3/why",
+          "countered_by/4",
+          "counters",
+          "combos",
+          "flavour_affinity",
+          "atypical",
+          "confidence",
+          "sources/0/supports",
+          "sources/1/supports",
+          "sources/2/supports",
+          "sources/3/supports",
+          "sources/4/supports"
+        ],
+        "wrong_paths": [],
+        "notes": "Sampled by the batch r5 checker (seed r5-2026-12-27) and re-checked field by field against its sources; research/r5/checker/checks.json lists every field and verdict. Nothing was found wrong."
+      },
+      "researched_by": "batch r5, agent s1-supcom",
+      "fit_notes": [
+        {
+          "path": "mobility/handling",
+          "used": "steer",
+          "wanted": "a default handling for the naval mobility types",
+          "note": "Neither naval type has a default handling, so the proposal has no rule to start from."
+        },
+        {
+          "path": "mobility/traits",
+          "used": "burrow",
+          "wanted": "a mark for a job done only while standing still",
+          "note": "It builds only when stationary. The halt has no set-up button, so deploy-anchor is not given."
+        },
+        {
+          "path": "crew/passengers/kind",
+          "used": "passenger-cargo",
+          "wanted": "a hangar place for docked aircraft",
+          "note": "The seats hold whole aircraft that are repaired and refuelled there, not riders."
+        },
+        {
+          "path": "sensors/traits",
+          "used": "radar",
+          "wanted": "sonar",
+          "note": "It has radar and sonar. The list has no word for a sensor that finds things only in the water, so the radar trait stands for both."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/primary",
+          "rule": "roles:transport classes naval",
+          "note": "A ship that carries a whole air force; the transport role leaves out ships."
+        },
+        {
+          "path": "mobility/traits",
+          "rule": "mobility-traits:burrow classes naval",
+          "note": "It has a dive order, so it takes the submerge trait, whose class list leaves out ships."
+        },
+        {
+          "path": "sensors/traits",
+          "rule": "sensor-traits:radar classes naval",
+          "note": "Its unit data gives a radar or sonar reach; the radar trait leaves out ships."
+        },
+        {
+          "path": "armament/1/family",
+          "rule": "weapon-families:guided-missiles classes naval",
+          "note": "A ship with homing anti-air missiles; the family leaves out ships."
+        }
+      ]
+    },
+    {
+      "id": "supcom.uef.stinger",
+      "game": "supcom",
+      "faction": "uef",
+      "name": "Stinger",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["scout"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tech 2 factory",
+        "basis": "The UEF tier 2 gunship, built at an air factory once it has been upgraded to the second tech level."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 340,
+        "basis": "Mass plus energy at the registry's exchange rate comes to about two-thirds more than the Pillar and Rhino tanks the bands are anchored on. All four tier 2 gunships cost the same. It is energy-hungry: for its mass it costs about four times the energy the Pillar does."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "very-fast",
+        "speed_raw": 3,
+        "notes": "Three times the pace of the light assault bots and several times faster than the Pillar tank. Among aircraft it is quicker than the first transports but slower than the fighters: even a tier 1 interceptor outpaces it by about a quarter. It crosses water and other obstacles that stop land units."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A hovering gunship with its gun slung underneath and one clamp that holds a small land unit below it."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["crew-casualties"],
+        "notes": "Step 4 of the armour-class steps decided: a gunship is the helicopter kind, so it is light, although the wiki calls it the toughest of the tier 2 gunships. Kills raise its health and give it slow healing, as for every unit in the game. A bot hanging from the clamp can be shot dead while the gunship flies on, which is why crew casualties is coded instead of a plain health bar."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees nearly twice as far as the light assault bots. It has no radar of its own."
+      },
+      "armament": [
+        {
+          "name": "Hells Fury Riot Gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "structure", "naval"],
+          "traits": [],
+          "summary": "A single rapid-firing gun under the hull that pours a stream of shots into one target. It has no blast, so it works through a group one unit at a time. It reaches over half as far again as the light assault bots' guns. It hits land units, buildings and surface ships, and in the air only other gunships and transports."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 1,
+          "kind": "passenger-firing"
+        },
+        "notes": "The source shows no pilot. The one clamp lifts one land unit: the manual says a light vehicle or bot, and the wiki's pages add units of up to tier 2, such as a flak unit. Only the light assault bots can shoot while they hang from it; anything else, such as an engineer or a flak unit, just rides until it is set down."
+      },
+      "abilities": [
+        {
+          "name": "Transportation clamp",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "One clamp under the gunship picks up a single land unit and flies it into the fight. A light assault bot keeps firing while it hangs there, adding its gun to the Stinger's.",
+          "patterns": ["passenger-sets-weapon"]
+        }
+      ],
+      "resources": ["fuel"],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "A rider that has not been set down is lost with it. The falling hulk does a little damage where it lands, which does not count as a death blast."
+      },
+      "strengths": [
+        {
+          "ref": "passengers:1",
+          "why": "It can lift an engineer, a flak unit or a gun-toting bot straight across water and rough ground into the fight."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its fast, heavy stream of shots wears down whatever it picks, above all targets that move slowly."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Among the tier 2 gunships of all four sides it has the toughest hull."
+        },
+        {
+          "ref": "speed:very-fast",
+          "why": "It can fly off when ground defences threaten it and strike again where the enemy is weak."
+        },
+        {
+          "ref": "sight:long",
+          "why": "It sees far past a ground unit's view, so it spots trouble for the team."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "It hurts one target at a time, and its gun cannot reach any aircraft except gunships and transports, so fighters can attack it without reply."
+        },
+        {
+          "ref": "resource:fuel",
+          "why": "Flying drains its tank; once empty it crawls until it has refuelled on the ground or at a pad."
+        },
+        {
+          "ref": "armour-model:crew-casualties",
+          "why": "Whatever hangs from the clamp is out in the open and can be destroyed while the gunship lives."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Fighters are faster and it has nothing to answer them with, and anti-aircraft units and turrets shoot it down or keep it away."
+        },
+        {
+          "ref": "weapon:flak",
+          "why": "Flak turrets deny it the airspace, and the bursts also kill a bot hanging from the clamp before it does much."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "speed:<=slow",
+          "why": "Its rapid single-target fire is very effective against anything that moves slowly."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It raids undefended buildings, mass extractors above all."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "About ten of them, with fighters for cover, can fly in and kill the enemy commander, as long as flak and shields around it are thin."
+        },
+        {
+          "ref": "pattern:raise-shield",
+          "why": "It can slip in under the edge of a large shield dome and shoot the generator."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A bot with its own machine gun, hung from the clamp, adds steady extra fire."
+        },
+        {
+          "ref": "unit:supcom.uef.mech-marine",
+          "why": "The UEF light assault bot that the sources hang from the clamp for more firepower."
+        },
+        {
+          "ref": "role:engineer",
+          "why": "Lift an engineer in, shoot away the defences around a target and let the engineer capture it."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Fighters that clear the sky first let it work, and it can set a flak unit down where cover is needed."
+        },
+        {
+          "ref": "role:assault",
+          "why": "Over an advancing ground army it picks off the key targets."
+        }
+      ],
+      "memorable": "A gunship with one clamp that carries a little friend into battle, who keeps shooting from underneath.",
+      "as_player": "You fly a quick, sturdy gunship and pour fire into one target at a time. Clip a teammate's light bot under you and its gun joins yours, or drop an engineer behind the lines. Stay clear of flak and fighters, and watch your fuel.",
+      "sources": [
+        {
+          "url": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf",
+          "title": "Supreme Commander PC manual (English), THQ Nordic",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "First game (2007)",
+          "note": "PDF page 13, the T2 Gunship entry: one rapid-firing gun and a clamp that lifts one light vehicle or bot. PDF page 6 calls the army the commander builds robotic, and PDF page 9 says aircraft low on fuel slow down but can still shoot.",
+          "supports": ["name", "nature", "armament/0", "abilities/0", "crew/passengers", "resources"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/UEF_T2_Gunship",
+          "title": "UEF T2 Gunship, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "The unit's own page: single-target gun with no damage radius, good against slow targets, close cover for armies, and a hook for one tier 1 or 2 unit, with a Mech Marine or an engineer as tips.",
+          "supports": ["armament/0", "abilities/0", "crew/passengers", "strengths", "weaknesses", "counters", "combos"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_UEA0203",
+          "title": "Template:Unitvalues UEA0203, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "1.5.3599",
+          "note": "The unit data: type name Gunship and its one-line description (the game's own text), price, health, speed, sight, fuel time, gun category and reach, crash damage.",
+          "supports": [
+            "name",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "armour",
+            "sensors",
+            "armament/0/delivery",
+            "armament/0/range",
+            "resources"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/T2_gunship",
+          "title": "T2 gunship, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Compares the four tier 2 gunships: gun under the hull, fire at other gunships but not planes, fighters and flak as answers, raids on mass extractors, and the Stinger as the toughest with a clamp.",
+          "supports": [
+            "armament/0/can_target",
+            "armour",
+            "cost_band",
+            "mobility",
+            "strengths",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Transport",
+          "title": "Transport, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Clamp table with the Stinger's single clamp, the rule that only light assault bots can fire while carried, and the loss of the cargo when a carrier is destroyed.",
+          "supports": ["crew/passengers", "abilities/0", "on_death"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "crew/passengers",
+          "note": "What the clamp can lift. The manual limits the lift to one small vehicle or robot. The unit page, the T2 gunship page and the Transport page's table say one tier 1 or tier 2 unit, although the Transport page's own clamp rule says a tier 2 unit needs two clamps.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/family",
+          "note": "No page read says whether the gun fires bullets or shells. The wiki's UEF weaponry page has it shooting projectiles in a fast, unbroken run at its target, so it is coded as a machine gun; autocannon is the other reading."
+        },
+        {
+          "path": "mobility/base",
+          "note": "The wiki's Aircraft page says gunships hover while they attack, and the table of roles and abilities (Unit roles in various combat theaters, Supreme Commander Wiki) lets tier 2 gunships shoot other gunships and transports only, which is the low air layer."
+        },
+        {
+          "path": "counters",
+          "note": "The shield entry rests on the wiki's Shield page, which says a gunship is able to pass beneath the rim of a big dome and shoot what makes it."
+        },
+        {
+          "path": "armour/models",
+          "note": "The wiki's Ghetto Gunship page says that from tier 2 on, the area damage of flak soon wipes out bots that are still being carried. That is why the riders can die while the gunship lives, and why flak is listed against it."
+        },
+        {
+          "path": "resources",
+          "note": "The wiki's Fuel page says an aircraft out of fuel slows right down without crashing, refills slowly on the ground and at once on a pad or carrier."
+        },
+        {
+          "path": "on_death",
+          "note": "The wreck rests on the wiki's Reclaim page, which says destroyed units leave wreckage that can be reclaimed; no page read says it of the Stinger itself."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout comes only from its long sight, by the roles rule. No page read has the Stinger scouting; the sources give it raids, support for armies and strikes on the enemy commander."
+        },
+        {
+          "path": "counters/2",
+          "note": "The commander entry: the cited T2 gunship page names this use, and the wiki's Gunship kill strategy page gives the numbers, the fighter cover and the warning about flak and shields."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s5-supcom",
+      "fit_notes": [
+        {
+          "path": "crew/passengers/kind",
+          "used": "passenger-firing",
+          "wanted": "a rider slung outside who keeps firing",
+          "note": "The rider does not sit inside and use a port; it dangles under the hull, shoots with its own gun and can be hit there."
+        }
+      ]
+    }
+  ]
+}

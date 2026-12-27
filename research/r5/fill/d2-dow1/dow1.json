@@ -1,0 +1,682 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "dow1",
+  "units": [
+    {
+      "id": "dow1.chaos.bloodthirster",
+      "game": "dow1",
+      "faction": "chaos",
+      "name": "Bloodthirster",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "organic",
+      "availability": "limited",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tier 3",
+        "basis": "A relic unit (the game's biggest end-game units). It needs the Bloodthirster Research at the Daemon Pit, which itself needs the last headquarters step, the Unholy Monastery, and the side must hold a relic."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 800,
+        "basis": "Requisition and power paid for the summoning, added together: about one and three quarter times what a main battle tank costs. The research that unlocks it is left out, and so is the leader it uses up. It also fills part of the squad cap, though it can be summoned when the cap is full."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["leap"],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "It strides at a main battle tank's pace, half again that of basic infantry, and flies over walls with its Jump button."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "large",
+        "notes": "A winged greater daemon about as tall as a three-storey house, with a huge axe. No page gives the ground it takes up."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "The top daemon armour grade, which most guns do little to, with well over twice a main battle tank's health. Step 5 (comparison with the tank) gave heavy. Heavy cover cuts the ranged damage it takes. The 2004 manual also lists Invulnerability among its abilities without saying what that does."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than basic infantry. It cannot detect hidden units."
+      },
+      "armament": [
+        {
+          "name": "Axe of Khorne",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A giant daemon axe swung at soldiers, vehicles and buildings. Every blow is very heavy and shakes the morale of enemy soldiers. By chance a swing turns into a stronger special blow that sweeps a small area and throws enemies about."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A single daemon, played by one person."
+      },
+      "abilities": [
+        {
+          "name": "Jump",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Beats its wings and flies over walls or any other ground to a chosen spot, up to about twice a basic rifle's reach away. It stores two flights, and each one takes a long wait to come back.",
+          "patterns": ["leap"]
+        },
+        {
+          "name": "Bloodlust",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Its health runs down while it is not fighting hand to hand and climbs back while it is. Just being shot does not count. Foes that cannot fight back up close, such as vehicles and the Tau Crisis and Broadside battlesuits, do not feed it. With nothing to fight it wastes away and leaves the battle.",
+          "patterns": ["live-on-a-clock"]
+        },
+        {
+          "name": "Possession",
+          "kind": "triggered",
+          "source": "innate",
+          "summary": "It is not built. Once the research is done, a Chaos Sorcerer or an Aspiring Champion (the leader of a Chaos Space Marine, Raptor or Cultist squad) can give their body to it. That leader dies and the daemon bursts out on the spot. The burst throws back everyone close by, friend or foe, hurting them only slightly but shaking their morale.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "Once killed or starved it is gone. Another needs a living Sorcerer or champion and a new payment."
+      },
+      "strengths": [
+        {
+          "ref": "hits:structure",
+          "why": "No other single unit in the game tears down buildings as fast, headquarters and turrets included."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "It takes enormous punishment before it falls, so it can wade into an army."
+        },
+        {
+          "ref": "pattern:leap",
+          "why": "Two stored wing flights carry it past walls and defences to the softer buildings behind."
+        },
+        {
+          "ref": "immune:sap-enemy-fire",
+          "why": "It has no morale to break, so morale damage does nothing to it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:live-on-a-clock",
+          "why": "Its health drains whenever it is not trading blows, so it cannot wait or guard a spot, and vehicles give it nothing back."
+        },
+        {
+          "ref": "range:melee",
+          "why": "It has no ranged attack and has to walk or fly into reach while guns work on it."
+        },
+        {
+          "ref": "cost:high",
+          "why": "Each one costs a large sum and uses up a Sorcerer or champion."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "unit:dow1.space-marines.grey-knights",
+          "why": "A squad made to hunt daemons; the wiki calls it the best close fighter to use on this one, while ordinary close fighters mostly just feed it."
+        },
+        {
+          "ref": "unit:dow1.imperial-guard.vindicare-assassin",
+          "why": "This one sniper rifle bites deep into great daemons and helps the team finish it sooner, where ordinary sniper rifles barely scratch it."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "It detects nothing, so it cannot strike units or buildings that stay hidden."
+        },
+        {
+          "ref": "weapon-trait:stun",
+          "why": "A Space Marine Terminator squad beside its target can keep it stunned and unable to act."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "No attack of its own reaches the air, so fliers can shoot it while its health drains."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "It levels bases quickly once it is among the buildings."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "The official manual says its axe does extra damage to vehicles."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers it reaches die fast, and cutting down packed squads slows its own drain."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:cloak",
+          "why": "A hidden champion can slip behind the enemy and call it out on their flank."
+        },
+        {
+          "ref": "role:transport",
+          "why": "A Chaos Rhino carries the champion's squad into the thick of the fight; even if the Rhino is wrecked there, the squad is left in place to summon it."
+        },
+        {
+          "ref": "pattern:teleport",
+          "why": "A Sorcerer can teleport into the middle of an army and then summon it there."
+        }
+      ],
+      "memorable": "A winged daemon that bursts out of one of your own leaders, scatters everyone around, and starves unless it keeps killing.",
+      "as_player": "You burst into the fight where a leader stood, throwing friend and foe aside. Your health then runs out unless you are cutting something down, so pick your next victim early. Keep a wing flight for a wall or for a target that runs.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/manual/4570",
+          "title": "Warhammer 40,000: Dawn of War manual (with the Winter Assault section), Steam",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "launch versions, 2004 and 2005",
+          "note": "PDF. The Chaos unit entry (printed page 25), the Daemon Pit entry (page 23) and the axe's weapon entry.",
+          "supports": ["tier", "roles", "body", "armament/0", "abilities/1", "abilities/2", "counters"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Bloodthirster",
+          "title": "Soulstorm/Bloodthirster, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Unit box, abilities, weapon and tactics. The box was added in July 2026 and states no version; the Definitive Edition patch notes from 2.8.0 to 2.10.0 change none of its figures.",
+          "supports": [
+            "availability",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "combos",
+            "tier",
+            "abilities/2",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Chaos_Sorcerer",
+          "title": "Soulstorm/Chaos Sorcerer, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "The Summon Bloodthirster ability and the advice on using the Sorcerer for it.",
+          "supports": ["abilities/2", "combos"]
+        },
+        {
+          "url": "https://dawnofwar2.wiki.gg/wiki/Soulstorm/Grey_Knights",
+          "title": "Soulstorm/Grey Knights, Dawn of War Wiki (wiki.gg)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "1.2",
+          "supports": ["countered_by"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Dawn_of_War/Bloodthirster",
+          "title": "Dawn of War/Bloodthirster, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "1.51",
+          "note": "The first game's page: same health and drain as the Soulstorm box, and the same summoning.",
+          "supports": ["abilities/1", "abilities/2", "counters"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The manual says the axe does extra damage to vehicles, which would make anti-armour the main role at the bonus step. A melee weapon cannot carry a damage type that anti-armour requires, so that role is skipped and the general front-line role is used."
+        },
+        {
+          "path": "armament/0",
+          "note": "The manual says the axe does extra damage to vehicles. The wiki's weapon box shows vehicles taking no larger share of its damage than soldiers in armour do.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1",
+          "note": "The pages differ on what stops the drain. The manual speaks of any combat. The Soulstorm page asks for a hand-to-hand fight with a foe that can fight back. The first game's page says the drain only pauses for a moment when it finishes off infantry. The name Bloodlust comes from the manual's ability list, which does not say which effect it labels.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "The Soulstorm box lets the Sorcerer and three kinds of Aspiring Champion summon it. The Daemon Pit page (https://dow.fandom.com/wiki/Daemon_Pit), written for the first game, also names the Chaos Lord. The name Possession comes from the manual's ability list.",
+          "sources_disagree": true
+        },
+        {
+          "path": "tier",
+          "note": "The unlock chain (Unholy Monastery, then Daemon Pit) is read from the Daemon Pit page (https://dow.fandom.com/wiki/Daemon_Pit), and the need for a relic from the manual's entry for that building. The Soulstorm box names only the research."
+        },
+        {
+          "path": "cost_band",
+          "note": "The first game's page says every new summoning costs more than the last; the Soulstorm box gives one flat price. The research price on the Daemon Pit page is left out, being an upgrade.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The figure comes from a box written in the Definitive Edition's time. No patch note from 2.8.0 to 2.10.0 (https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0) changes it, but no version 1.2 box exists to confirm it. The same holds for sight and price."
+        },
+        {
+          "path": "mobility/base",
+          "note": "No page says in words that it walks on two legs. This is read from a tall winged daemon that carries an axe and walks."
+        },
+        {
+          "path": "body/size",
+          "note": "Coded large, as a big war beast. If it took as much ground as two tanks it would be huge, and then super-heavy. No page settles this."
+        },
+        {
+          "path": "armour/class",
+          "note": "Its armour grade has no class of its own in the map, so it was compared with the Predator tank's version 1.2 health (https://dawnofwar2.wiki.gg/wiki/Soulstorm/Predator)."
+        },
+        {
+          "path": "strengths",
+          "note": "The Necron Lord page (https://dow.fandom.com/wiki/Soulstorm/Necron_Lord) says the Lord's Nightmare Shroud breaks the morale of even this daemon, while its own box calls it immune to morale.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by",
+          "note": "The Vindicare entry rests on the Assassin's page (https://dow.fandom.com/wiki/Soulstorm/Vindicare_Assassin). The stun entry comes from a note on a campaign base that Terminators guard. The aircraft entry is reasoned: it has only a melee weapon."
+        },
+        {
+          "path": "countered_by",
+          "note": "That ordinary sniper rifles barely hurt it is read from the Ranger and Scout weapon boxes (https://dow.fandom.com/wiki/Soulstorm/Ranger_Squad, https://dow.fandom.com/wiki/Soulstorm/Scout_Marine_Squad)."
+        },
+        {
+          "path": "countered_by",
+          "note": "The first game's page says at one point that enemies cannot damage it, and elsewhere advises shooting it down together. The first remark is not used.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities",
+          "note": "The manual's ability list also names a Wing Clap, a Foot Stomp and a Furious Assault, with no word of what they do. The Soulstorm page has no such buttons, only stronger blows that come by chance, so they are read as those and stay in the axe's summary."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d2-dow1",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "assault",
+          "wanted": "anti-armour",
+          "note": "The manual says its axe does extra damage to vehicles, but a melee weapon cannot meet the damage requirement of anti-armour."
+        },
+        {
+          "path": "roles",
+          "used": "assault",
+          "wanted": "a role for a building breaker that fights up close",
+          "note": "It is the game's quickest destroyer of buildings, but the siege role needs long reach."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "empty",
+          "wanted": "arrive-by-sacrifice",
+          "note": "The unit enters play by using up one of its own side's leaders where that leader stands, bursting out in a blast that throws everyone back."
+        },
+        {
+          "path": "armament/0/traits",
+          "used": "none",
+          "wanted": "a morale-damage trait",
+          "note": "The manual rates the harm its axe does to morale as high, and it pins nobody. No weapon trait says that, so it stands only in the summary."
+        }
+      ]
+    },
+    {
+      "id": "dow1.orks.squiggoth",
+      "game": "dow1",
+      "faction": "orks",
+      "name": "Squiggoth",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "organic",
+      "availability": "limited",
+      "roles": {
+        "primary": "transport",
+        "secondary": ["anti-armour", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tier 3",
+        "basis": "A relic unit (the game's biggest end-game units). Da Mek Shop builds it only with the Orky Fort standing, Extra Vehicle Armor researched, enough Ork population from Waaagh! Banners and a relic held."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 800,
+        "basis": "Requisition and power added together: about one and three quarter times what a main battle tank costs. The required armour research and the vehicle cap it takes are not counted."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": ["boost"],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "It strides at a main battle tank's pace, half again that of basic infantry. Rampage is faster still. Heavy or rough ground slows it, and it turns sluggishly (patch 2.9.0 of the Definitive Edition quickened its turning, which is not used here)."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "huge",
+        "notes": "A giant war beast with a tower of guns on its back. It needs so much room that it can get stuck among its own side's buildings."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["flat-pool"],
+        "notes": "The same top daemon armour grade as the great relic daemons. The comparison step gives heavy, and check A lifts it to super-heavy because it is huge and tier 3. The research needed to build it also adds a little health, so in play it has nearly twice a main battle tank's. The game treats it as a vehicle, so it can be repaired. Cover lowers the ranged damage it takes."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as a main battle tank, further than basic infantry. It cannot detect hidden units."
+      },
+      "armament": [
+        {
+          "name": "Zzzap Gun",
+          "slot": "primary",
+          "family": "tesla",
+          "damage": "electric",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": [],
+          "summary": "The big gun: an Ork energy cannon that throws a burst like lightning. It fires slowly and its damage swings from shot to shot. It is meant for killing vehicles, also hurts most soldiers badly, does less to buildings and great daemons, and can hit fliers. It reaches further than a basic rifle and misses far more on the move."
+        },
+        {
+          "name": "Twin Big Shoota",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": [],
+          "summary": "Two paired heavy machine guns for cutting down soldiers, with the same reach as the big gun. They fire fast but often miss, especially on the move. In version 1.2 they barely scratch power-armoured troops or buildings."
+        },
+        {
+          "name": "Squiggoth Gore",
+          "slot": "secondary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["stun"],
+          "summary": "The beast gores whatever it reaches. A hit is huge, badly shakes morale and stuns most victims. By chance it makes a special blow instead, such as a sweep all around that throws enemies down."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 2,
+          "kind": "passenger-cargo"
+        },
+        "notes": "One player walks the beast, fires its guns and gores. Each passenger place holds a whole squad, who cannot shoot while aboard. Heavy infantry may ride, but Stormboyz may not."
+      },
+      "abilities": [
+        {
+          "name": "Transport Vehicle",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Has room for two friendly squads and lets them off where they are wanted.",
+          "patterns": ["carry-passengers"]
+        },
+        {
+          "name": "Rampage",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Charges in a straight line, faster than it walks, up to about twice a basic rifle's reach. Whatever is in the way takes a little damage, loses morale and is flung aside, its own side included.",
+          "patterns": ["dash"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "No page says what becomes of the squads aboard when it dies."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "A vast health pool behind daemon armour, and it can be repaired, so it stays on the field a very long time."
+        },
+        {
+          "ref": "passengers:2",
+          "why": "Takes two squads, heavy infantry too, into the middle of the fight."
+        },
+        {
+          "ref": "damage:electric",
+          "why": "The Zzzap Gun is deadly and, for an Ork gun, fairly accurate."
+        },
+        {
+          "ref": "pattern:dash",
+          "why": "Rampage breaks into a line and scatters whoever stands there."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "size:huge",
+          "why": "It is easily walled in by buildings and units, friendly ones too."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its shootas miss a lot, and so does its goring."
+        },
+        {
+          "ref": "tier:t3",
+          "why": "It arrives only after a long unlock: the Orky Fort, the armour research, banners for population and a relic."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Vehicles can ring it and block its way."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Once it is blocked, a mass of shooting soldiers behind the blockers can pour fire into it."
+        },
+        {
+          "ref": "unit:dow1.space-marines.grey-knights",
+          "why": "The game counts it as a daemon, and this squad is built to beat daemons, which ordinary close fighters are not."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its shootas are there to cut soldiers down, and its goring deals with crowds up close."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "The Zzzap Gun is its anti-vehicle weapon."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The official manual counts siege among its jobs, and both the big gun and the goring damage buildings."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "It hauls two squads, heavy ones included, to the front, where they can guard it."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Ork builders can patch it up like any vehicle."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Parked near Looted Tanks in its shooting stance, it punishes enemies who keep dancing around."
+        },
+        {
+          "ref": "unit:dow1.orks.looted-tank",
+          "why": "Parked near Looted Tanks in its shooting stance, it punishes enemies who keep dancing around."
+        }
+      ],
+      "memorable": "A walking fortress of a beast that carries two squads and a big zap gun, and charges straight through friend and foe.",
+      "as_player": "You steer a slow-turning giant, zapping vehicles at range, raking soldiers with the shootas and goring what comes close. Load two squads, then Rampage into the line, checking that your own side is not in the way.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/manual/4570",
+          "title": "Warhammer 40,000: Dawn of War manual (with the Winter Assault section), Steam",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "launch versions, 2004 and 2005",
+          "note": "PDF. The Squiggoth unit entry with its picture (printed page 38) and the Ork weapon entries for the Big Shoota, the Zzap Gun and the gore.",
+          "supports": ["roles", "body", "armament/0", "armament/1", "armament/2", "counters"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Squiggoth",
+          "title": "Soulstorm/Squiggoth, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Unit box, abilities, weapons, the armour research and tactics. The page was made in June 2026; its Twin Big Shoota values include a 2.10.0 change that is undone here.",
+          "supports": [
+            "availability",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Dawn_of_War/Squiggoth",
+          "title": "Dawn of War/Squiggoth, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "1.51",
+          "note": "The first game's page: who can ride, the room it needs and how to pin it down.",
+          "supports": ["crew/passengers", "body", "weaknesses", "countered_by", "counters"]
+        },
+        {
+          "url": "https://dawnofwar2.wiki.gg/wiki/Soulstorm/Grey_Knights",
+          "title": "Soulstorm/Grey Knights, Dawn of War Wiki (wiki.gg)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "1.2",
+          "supports": ["countered_by"]
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0",
+          "title": "Dawn of War Definitive Edition news and patch notes, Steam news feed",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "patches 2.8.0 to 2.11.1",
+          "note": "Used only to undo later changes: 2.10.0 gave the Twin Big Shootas armour piercing against some targets, and 2.9.0 changed turning speed.",
+          "supports": ["armament/1", "mobility"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0",
+          "note": "The wiki lists the Zzzap Gun first and the manual lists the Big Shootas first. The wiki's order is followed, as the big gun is what the unit is known for.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "Coded as an instant hit from the manual's note that the gun hits by itself, though the box gives it an accuracy below full.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1",
+          "note": "The manual calls the Big Shoota an anti-infantry gun, yet the box's figures show these guns biting harder into vehicles than into soldiers.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Patch note 2.10.0 says that before it the guns had no armour piercing against the two power armour grades and all three building grades, so there they did only their smallest damage; buildings are still listed. The wiki page as of June 2026 (https://dow.fandom.com/wiki/Soulstorm/Squiggoth?oldid=43113) shows the same for all of these but light buildings.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "Stun rests on the manual, written for the first release. The Soulstorm box gives the ordinary gore no knockdown figure."
+        },
+        {
+          "path": "mobility/base",
+          "note": "No page about the game says how many legs it has, and the small unit picture in the manual shows only some of them. Four legs rests on the Alien Species wiki (https://aliens.fandom.com/wiki/Squiggoth), which describes the beast across the whole setting, not this game."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The figure comes from a page written after patch 2.8.0. No note from 2.8.0 to 2.10.0 changes speed, sight or price, but no version 1.2 box exists to confirm them."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "The manual lists Trample among its abilities and says it tramples whatever is ahead. No crush trait is given: the batch reads this as the Rampage charge, the only listed damage from moving."
+        },
+        {
+          "path": "abilities",
+          "note": "The manual also lists an Unbearable Roar. The Soulstorm box shows no such button or effect, so it is not recorded."
+        },
+        {
+          "path": "body/size",
+          "note": "Coded huge. No page gives its footprint; the first game's page says it takes more room than anything else."
+        },
+        {
+          "path": "crew/model",
+          "note": "Solo because no page says the Zzzap Gun and the Big Shootas fire at the same moment, or where each sits, so the crew rule counts them as firing one at a time. If they do fire together from separate mounts, the Big Shootas would go to a gunner, and a lone driver would keep full control."
+        },
+        {
+          "path": "crew/passengers",
+          "note": "Who may ride comes from the first game's page. The Soulstorm page only gives room for two squads."
+        },
+        {
+          "path": "countered_by",
+          "note": "The Grey Knights entry rests on that page naming Squiggoths among the daemons its squad hunts."
+        },
+        {
+          "path": "combos",
+          "note": "That the carried infantry can guard it is reasoned; the Dark Crusade page (https://dow.fandom.com/wiki/Dark_Crusade/Squiggoth) advises fielding infantry to support it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d2-dow1",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "transport",
+          "wanted": "siege",
+          "note": "The official role line names siege, but no stock weapon reaches long, which the role requires."
+        },
+        {
+          "path": "armament/2/traits",
+          "used": "stun",
+          "wanted": "a morale-damage trait",
+          "note": "A gore hit badly shakes the morale of enemy soldiers, besides stunning them. No weapon trait covers the morale part, so it stands only in the summary."
+        }
+      ]
+    }
+  ]
+}

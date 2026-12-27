@@ -86,7 +86,10 @@ describe('changing a unit by hand', () => {
     }
   })
   it('the only part for a place takes its next weapon, fired by who fired the last', () => {
-    const mine = setHand(app, start('probe-51', { class: 'hover', parts: 5 }), 'coax', true)
+    // The first unit with a gun beside the main one: that place has one part, with several weapons.
+    const first = [...Array(40).keys()].map(i => start(`probe-${i}`, { class: 'hover', parts: 5 })).find(b => b.now.build.parts.some(p => p.at === 'coax'))
+    assert.equal(new Set(optionsAt(app.shop, first.now.card, first.now.build, 'coax').map(o => o.id)).size, 1)
+    const mine = setHand(app, first, 'coax', true)
     const was = mine.now.build.parts.find(p => p.at === 'coax'), now = refit(app, mine, 'coax').now.build.parts.find(p => p.at === 'coax')
     assert.deepEqual([was.hand, now.id, now.family === was.family, !!now.hand], [true, was.id, false, true])
   })
