@@ -1,0 +1,855 @@
+{
+ "game": "renegade",
+ "notes": {
+  "role_line": "### Command & Conquer: Renegade (`renegade`)\n\nWritten in the batch R2 preparation, before any unit of this game was coded.\n\n- **Play itself names no jobs.** The buy screen shows a name, a price and a picture, nothing else ([dlgcncpurchasemenu.cpp](https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/dlgcncpurchasemenu.cpp), released engine code).\n- **The manual has no entry per character or vehicle.** It sends players to the in-game EVA Data Link for those. Its weapon pages (PDF page 11) do give some weapons a use: railgun (called Mass Driver there) anti-vehicle; ramjet against material; flamethrower and chemical sprayer against personnel; remote C4 for structures; proximity C4 for targets that move. [Manual scan](https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest), cite as official. The copy-check cannot read it: check by hand with `pdftotext`.\n- **The official website had entries for part of the roster.** The wiki keeps a copy: [Renegade Files](https://cnc.fandom.com/wiki/Renegade_Files). Cite it as kind wiki, with a note that it copies the official site.\n  - Characters with an entry: Havoc, Dr. Mobius, Gunner, Rocket Soldier, Engineer, Raveshaw, Mendoza, Sakura, Stealth Soldier, Chem Trooper.\n  - Vehicles with an entry: Harvester, Humvee, MRLS, Mammoth Tank, Buggy, Flame Tank, Stealth Tank.\n  - Weapon entries also help: Man Portable Ion Cannon, Chaingun, Rocket Launcher, Chem Sprayer, Shotgun, Sniper Rifle, Nuke Beacon.\n  - The Dead-6 backstory on the same page calls Deadeye a marksman and Hotwire an electronics expert. It is all the official job text those two have.\n- **No entry at all:** both free soldiers, Shotgun Trooper, Grenadier, Flamethrower, both sides' officers, both Sydneys, Patch, the Black Hand sniper and laser chaingun trooper, Technician, both APCs, Medium Tank, Light Tank, Mobile Artillery, Orca, Apache, Transport Helicopter, Recon Bike.\n- **Roles step 1 reads the unit's entry** as its official description. What the entries say, in our words (coders still apply the role tests):\n  - Humvee: beats infantry and lightly armoured targets. Buggy: the same, with hit-and-run driving.\n  - MRLS: a long-range attacker that can wear down any kind of unit, helpless up close.\n  - Mammoth Tank: soaks heavy fire and keeps firing.\n  - Flame Tank: good against armour, soft targets and light vehicles.\n  - Stealth Tank: ambushes passing groups.\n  - Rocket Soldier: the quickest answer to a Flame Tank inside the base.\n  - Engineer: repair comes first, then disarming and sabotage. Repair is our `support`; the `engineer` role needs structures built or taken over, which this unit never does.\n  - Stealth Soldier: plants C4 unseen and catches snipers from behind.\n  - Sniper Rifle entry: thins out base guards and gathers information. Chem Sprayer entry: good against bunched troops.\n- **Step 4** may treat a use named for a unit's main weapon (manual or website) as official strong-against text.\n- **Strong and weak lines:** there is no list, only phrases inside the entries: Humvee weak to explosives; MRLS needs an escort; Rocket Soldier has limited ammo and needs support; Mammoth is slow; the Stealth Tank's cloak shows flaws up close.\n- **Not official:** the infobox role field on wiki unit pages, the wiki's own prose, and player guides.",
+  "game_wide": "### Command & Conquer: Renegade (`renegade`)\n\nWritten in the batch R2 preparation, before any unit of this game was coded, from the manual (scan under Official role lines), the wiki pages linked below, two Steam community guides ([characters](https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799), [vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495)) and the released engine code (files are under https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/). All of it is about multiplayer C&C mode. Server options can change several of these; defaults are given.\n\n- **Moving and using** (no pattern): every character walks, runs, crouches, jumps and climbs ladders, and one key gets in and out of vehicles and works terminals (manual, controls). Universal keys: leave them off.\n- **Sidearm and timed charge** (leave both off): every character has the automatic pistol plus a single timed charge ([C-4](https://cnc.fandom.com/wiki/C-4), character guide).\n  - Code other charges on the units that have them: Engineer 2 remote C4 (`throw-explosive`); Hotwire and Technician 2 remote C4, 6 proximity C4 (`lay-mines`) and, by some pages, a second timed C4 (the Technician page and the guide say two; the Barracks, Hand of Nod and Hotwire pages say one). Record the disagreement; an extra charge belongs in strengths, not in abilities.\n- **Buying and refills** (no pattern): terminals in a team's buildings sell characters, vehicles and beacons, even in a destroyed building, and refill health, armour and ammo free. Buying a character swaps who you are. Paid characters need the Barracks or Hand; vehicles need the factory or airstrip; free characters need nothing (Commando/vendor.cpp).\n- **Superweapon beacon** (never a unit ability): any character can buy one (1000 credits) and keeps it after changing class. The player must hold still to arm it, and an interrupted arming returns it. Only repair guns disarm it. It wrecks buildings near the blast; placed on the enemy pedestal it wins the match (Combat/beacongameobj.cpp; manual; [C&C mode](https://cnc.fandom.com/wiki/Command_%26_Conquer_mode)). Countdown figures differ between sources; do not quote one.\n- **Pick-ups and crates** (no pattern): health and armour pick-ups work on foot or in a vehicle ([Power-up](https://cnc.fandom.com/wiki/Power-up)); C&C crates give random goods.\n- **No veterancy and no garrisons.** Officer and similar names are class names, not ranks a unit earns. No `earn-veterancy`.\n- **Armour bar** (an armour model, not an ability): beside health, each unit has an armour gauge (manual HUD diagram, PDF page 9, labelled Armour). It takes a share of each hit until it is empty (Combat/damage.cpp). Pick-ups, terminals and repair guns (once health is full) refill it. Code `charge-shield` for every character and vehicle with armour above 0; add `self-repair` for the Mammoth Tank and Harvester; the Recon Bike (armour 0) is `flat-pool`. No cited page states the bar's colour.\n- **Repair** (`repair-allies`, on the Engineer, Hotwire and Technician only): repair guns restore friendly soldiers, vehicles and buildings and defuse C4 and beacons. Some maps add a repair facility. The guide says a Mammoth slowly heals itself only when below half health.\n- **Who can use a vehicle** (no pattern): any soldier can board a vehicle with no enemy inside. Once empty, a vehicle belongs to nobody and either side can take it, so theft needs no `hijack-vehicle` (Combat/vehicle.cpp). A new vehicle is locked to its buyer for about half a minute (warfactorygameobj.cpp, airstripgameobj.cpp). An empty Stealth Tank is visible.\n- **Seats** (vehicle guide, infoboxes):\n  - One seat (`solo`): Stealth Tank, Orca, Apache, Recon Bike.\n  - Two (driver and gunner, `driver-gunner`): Humvee, Buggy, Medium, Light, Mammoth and Flame Tanks, Mobile Artillery, MRLS.\n  - Four: both APCs (driver, gunner, 2 riders) and the Transport Helicopter (pilot and 3 riders, no gun).\n- **Who fires** (manual): the gunner fires, and the driver fires when no gunner is aboard. Follow docs/fields.md: the main gun's seat is gunner, `solo_fallback` full-control, and crew.notes says the gun passes to the driver. Also say in crew.notes that the released code has a server option, on by default, under which the driver keeps the gun until they let a second player take it (Commando/gamedata.cpp, DriverIsAlwaysGunner; the Q key from [patch 1.012](https://cnc.fandom.com/wiki/Renegade_patch_1.012)).\n- **Passenger seats:** APC and Transport Helicopter seats are passenger-cargo (riders cannot shoot). Each carrier has one passive `carry-passengers` (Paired entries), never the riders. The APCs have 2 such seats and the helicopter 3.\n- **When a vehicle dies** (on_death): everyone aboard is put down around the wreck alive, aircraft included (Combat/vehicle.cpp; soldier.cpp, Exit_Destroyed_Vehicle). Code `bail-out`, basis in-game, for every vehicle players ride. Characters: `respawn`, basis in-game.\n- **Running over** (mobility trait, not an ability): a vehicle moving fast enough kills enemy soldiers it drives into, never friends (Combat/soldier.cpp). Code `crush` on ground vehicles that meet the trait's size rule.\n- **Cloaking** (`cloak`, passive): only the Black Hand stealth soldier and the Stealth Tank. They stay invisible until close; firing shows them for 5 seconds; damage makes them shimmer; badly hurt ones flicker (below a quarter health in the code). Enemy radar never shows them. The powered Advanced Guard Tower sees through it (Combat/smartgameobj.cpp, radar.cpp; [Stealth soldier](https://cnc.fandom.com/wiki/Stealth_soldier_(Black_Hand))). No unit a player can buy is a detector.\n- **Radar and sight** (no trait): there is no fog of war. By default every player's radar shows nearby units of both sides, except cloaked enemies (the vehicle guide hints otherwise for the Stealth Tank; the code hides it). Do not give any unit the `radar` sensor; every sight band is a medium proposal.\n- **Fire rules:** friendly fire is off by default. Head hits do far more damage than body hits (guides).\n- **Tiberium fields** hurt soldiers who walk in them; the Chem Warrior is immune ([Chemical warrior](https://cnc.fandom.com/wiki/Chemical_warrior_(Renegade))). Note it on that unit; no pattern.\n- **Buildings** (no unit mechanic): most guns barely scratch them from outside. Damage at the Master Control Terminal inside counts far more, and C4 there works best (Combat/building.cpp; manual). A lost Barracks or Hand leaves only free characters; a lost factory or airstrip stops vehicle sales and harvester replacement; a lost refinery stops the harvest income; a lost Power Plant doubles prices (not the beacon) and switches off base defences.\n- **Money and caps:** the team shares harvester income, and players also earn from damage, kills and repairs; only the Harvester gathers (`gather-resources` on it alone). The server limits vehicles per team (8 by default, harvester not counted). No type has its own cap, heroes included: availability `open`.\n- **No side-wide powers.**",
+  "registry_findings": [
+   {
+    "path": "speed_reference",
+    "current": "The two free soldiers, with a remark that no source gives speed figures, so bands rest on descriptions and footage",
+    "proposed": "\"GDI soldier and Nod soldier (each side's free default rifle class), 6 m/s, the figure a Steam character guide gives for every class. speed_raw is a vehicle's forward m/s from the Steam vehicle guide divided by 6. Standard tanks for comparison in notes: Medium Tank 8.53 m/s, Light Tank 10.02 m/s.\"",
+    "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799 (key section at the top): one run speed, 6 m/s, for all character classes. https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495 (each vehicle table, speed row): m/s figures for every bought vehicle; it also remarks that soldiers are a little quicker than a Mammoth at full speed, which fits 6 against 5.18. https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp: soldier speed is read from the game data, which the code release does not include, so no engine figure can confirm the guides.",
+    "severity": "wrong"
+   },
+   {
+    "path": "sources",
+    "current": "Four wiki pages; none gives a speed figure, although the Barracks page is listed as supporting speed_reference",
+    "proposed": "[{\"url\":\"https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495\",\"title\":\"Vehicle Stats, Steam Community guide\",\"kind\":\"guide\",\"accessed\":\"2026-12-27\",\"supports\":[\"speed_reference\",\"cost_thresholds\"]},{\"url\":\"https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799\",\"title\":\"Character Stats, Steam Community guide\",\"kind\":\"guide\",\"accessed\":\"2026-12-27\",\"supports\":[\"speed_reference\"]}] (add these two to the list)",
+    "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495 and https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799: m/s figures, and buy-screen icons with prices that agree with the anchor tanks (Medium 800, Light 600).",
+    "severity": "missing"
+   },
+   {
+    "path": "armour_map/Fire Suits and armour_map/Hazmat Suits",
+    "current": "\"unarmoured\" for both",
+    "proposed": "\"light\" for both, so the map agrees with the soldier rule; or keep the map and add a registry note saying which of the two wins",
+    "evidence": "https://cnc.fandom.com/wiki/Renegade_weapons (damage types table): fire suits take a tenth of flame damage; hazmat suits take very little Tiberium damage. https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799 (Flamethrower entry): that suit also halves C4. The soldier rule under Armour classes in docs/vocabularies.md lifts a soldier whose armour type is tougher than basic rifle infantry to light, and says it wins over every step, the map included. So the Flamethrower and the Chem Warrior get two answers today.",
+    "severity": "unclear"
+   },
+   {
+    "path": "armour_map",
+    "current": "Only the five guide categories; none of the internal names that unit infoboxes show",
+    "proposed": "{\"CNCVehicleHeavy\": \"heavy\", \"SkinFlesh\": \"unarmoured\", \"SkinKevlar\": \"unarmoured\"} added to the map (ShieldKevlar is the armour bar, not a class)",
+    "evidence": "https://cnc.fandom.com/wiki/Light_tank_(Renegade) and https://cnc.fandom.com/wiki/Mammoth_tank_(Renegade) (infobox armour type): CNCVehicleHeavy. https://cnc.fandom.com/wiki/GDI_soldier_(Renegade): SkinFlesh with ShieldKevlar. https://cnc.fandom.com/wiki/Engineer_(Renegade) and most other character pages: SkinKevlar. No page or published file found gives what SkinKevlar resists, so it should not lift a class.",
+    "severity": "missing"
+   }
+  ],
+  "other_notes": "- **Prices to use** (credits; icons of the in-game buy screen as shown in the two Steam guides):\n  - Free: GDI Soldier, Nod Soldier, Shotgun Trooper, Grenadier, Flamethrower, Engineer.\n  - 150: Sydney, Chem Warrior. 175: both officers. 225: Rocket Soldier Officer. 350: Hotwire, Technician.\n  - 400: Gunner, Black Hand stealth soldier. 450: Patch, Black Hand laser chaingun. 500: Deadeye, Black Hand sniper.\n  - 1000: Havoc, Sakura, Sydney with the ion cannon, Raveshaw, Mobius, Mendoza. Beacon 1000 (not a unit).\n  - Vehicles: Buggy 300, Humvee 350, Mobile Artillery 450, MRLS 450, APCs 500, Light Tank 600, Transport Helicopter 700, Medium Tank 800, Flame Tank 800, Stealth Tank 900, Orca 900, Apache 900, Mammoth 1500.\n- **Cost bands from these:** under 350 very low (so the Buggy is very low); 350 to 629 low; 630 to 979 medium; 980 to 1399 high (the 1000-credit characters); Mammoth very high.\n- **Wrong prices to ignore:** the wiki's Airstrip page swaps Light Tank with Flame Tank, and Apache with Transport. The Transport Helicopter infobox says 900. CNCNZ's vehicle pages are off for the Humvee, Orca, Apache and Transport.\n- **Health / armour** (infoboxes and character guide): free classes 100/100; officers, Rocket Soldier Officer, Sydney and Chem Warrior 150/100; Gunner, Deadeye, Black Hand sniper, Patch, laser chaingun, Hotwire and Technician 200/100; the 1000-credit characters 250/100. Stealth soldier: the infobox says 100/200, the guide 200/100 (record the disagreement). Vehicles have equal health and armour: Buggy 125; Humvee, Orca, Apache 150; Artillery, MRLS, Stealth Tank, Transport 200; APCs, Light 300; Medium, Flame 400; Mammoth 600. Recon Bike 125/0.\n- **Speed** (guides): every character 6 m/s, so medium, speed_raw 1. Vehicles, forward m/s, then speed_raw and band:\n\n  | Vehicle | m/s | raw | band |\n  |---|---|---|---|\n  | Orca, Apache | 19.66 | 3.28 | very-fast |\n  | Transport Helicopter | 17.02 | 2.84 | very-fast |\n  | Buggy | 14.96 | 2.49 | fast |\n  | Humvee | 13.74 | 2.29 | fast |\n  | GDI APC | 13.26 | 2.21 | fast |\n  | Nod APC | 12.93 | 2.16 | fast |\n  | Light Tank | 10.02 | 1.67 | fast |\n  | Stealth Tank | 9.97 | 1.66 | fast |\n  | Flame Tank | 8.98 | 1.50 | medium (on the edge) |\n  | Medium Tank | 8.53 | 1.42 | medium |\n  | MRLS | 7.23 | 1.21 | medium |\n  | Mobile Artillery | 6.36 | 1.06 | medium |\n  | Mammoth | 5.18 | 0.86 | slow |\n\n  In mobility.notes compare vehicles with the standard tanks (Medium Tank, Light Tank) and aircraft with each other. Harvester and Recon Bike: no figure; the Harvester is described as slow.\n- **Range table** ([Renegade weapons](https://cnc.fandom.com/wiki/Renegade_weapons), from the Prima guide). Columns: damage type (row of the resist table), damage per shot (\"x 5\" or \"x 8\" is per spray; \"+ 80\" is the blast), range (furthest a shot reaches; the reticle turns red inside it), projectile speed, shots per second, clip, spare ammo, reload seconds. Band = range / 100.\n  - Short: pistol 50, shotgun 15, flamethrower 30, chemical sprayer 30, Volt rifle 50, repair guns 10 and 15.\n  - Medium: automatic rifle 100, chaingun, laser rifle, laser chaingun, personal ion cannon, Tiberium rifle, flechette gun (all 100), grenade launcher 150 (on the edge, so medium).\n  - Long: rocket launcher 200, railgun 200, sniper rifle 300, ramjet 300.\n- **Who carries what:** automatic rifle: both soldiers. Chaingun: officers. Shotgun: Shotgun Trooper. Rocket launcher: Rocket Soldier Officer, Gunner (stronger). Grenade launcher: Grenadier. Sniper rifle: Deadeye, Black Hand sniper. Ramjet: Havoc, Sakura. Flamethrower: Flamethrower. Chemical sprayer: Chem Warrior. Laser rifle: stealth soldier. Laser chaingun: heavy Black Hand. Volt rifle: Mobius, Mendoza. Personal ion cannon: armoured Sydney. Railgun: Raveshaw. Tiberium rifle: Sydney. Flechette gun: Patch. Repair gun: Engineer. Advanced repair gun: Hotwire, Technician.\n- **Vehicle guns are not in the table.** Use the infobox words: long for the machine guns of Humvee, Buggy and APCs and the Medium, Light and Mammoth cannons; long for Artillery and MRLS (called extreme; off-screen only if the range rules are met); medium for Mammoth missiles, Stealth Tank rockets, Orca and Apache; the Flame Tank's short-medium flame needs the range fallback. Recon Bike: very long, so long.\n- **Damage-type trap:** the resist table gives Steel double damage on soldiers (chaingun, ramjet, rocket and grenade launchers). Read by roles step 4, that is a data bonus against infantry. Rocket users also have official anti-tank text (Rocket Launcher and Rocket Soldier entries), which the step ranks first. The table has one type per weapon; in the engine a blast has its own damage type (Combat/explosion.cpp), so do not judge rockets' effect on tanks from the Steel row. Steel stays out of damage_map: pick explosive for rockets and grenades, kinetic for bullets by the usual steps.\n- **Armour class of characters:** the map makes flesh and both suits unarmoured. The soldier rule in Armour classes wins over the map where a soldier's armour type is tougher than a rifleman's: the Flamethrower's fire suit and the Chem Warrior's hazmat suit are, so code light (check the main session's ruling). \"SkinKevlar\" on most other characters has no published multipliers: do not lift them for it.\n- **Armour class of vehicles:** only the Light and Mammoth Tank infoboxes name an internal type (CNCVehicleHeavy, so heavy). For the rest use the armour-class steps (Medium Tank is an anchor tank: heavy; APCs, buggy-sized cars and helicopters by kind). For the Mammoth, settle body size first: if huge, check A makes it super-heavy.\n- **Unit list:** leave out what needs the server's \"extras\" switch (Maus, Petrova, Logan, Locke, Chef, Initiate, Acolyte, Templar, Kane, Pickup, Sedan, Chameleon and the like). The SSM Launcher is campaign only. The Recon Bike is a map add-on, not on the standard buy list. Rocket Soldier (not the officer) is campaign only, although one line on the Barracks page suggests otherwise.\n- **Shared buy-screen names:** all three Black Hand specialists appear as \"Black Hand\" and both Sydneys as \"Sydney\", so give each its own id.\n- **Page titles** (wiki, \"(Renegade)\" suffix unless a person or codename): GDI_soldier, Nod_soldier, Shotgun_trooper (no suffix), Grenadier, Flamethrower_infantry, Engineer, Officer, Rocket_soldier_officer (no suffix), Chemical_warrior, Technician; Sydney_Mobius, Dariel_MacInnis, Nigel_Grant, Shai_Aviv, Erich_Wulfe, Sakura_Obata, Ignatio_Mobius, Carlos_Mendoza, Gideon_Raveshaw, Nick_Seymour_Parker (no infobox); Sniper_(Black_Hand), Stealth_soldier_(Black_Hand), Heavy_weapons_soldier_(Black_Hand); vehicles: Humvee, Buggy, GDI_armored_personnel_carrier, Nod_armored_personnel_carrier, Medium_tank, Light_tank, Mammoth_tank, Flame_tank, Artillery, Mobile_Rocket_Launcher_System, Stealth_tank, Orca, Apache, Transport_helicopter, Recon_bike, Harvester. Weapon pages use codenames (Raptor automatic rifle and so on).\n- **Seat counts that conflict:** the Weapons factory page gives the GDI APC 2 and the MRLS 4; the Transport Helicopter infobox says 2; CNCNZ gives APCs 6 and the Transport 5. Use 4, 2 and 4.\n- **Lore is not play:** the Transport Helicopter page talks of guns and lifting; in multiplayer it is unarmed.\n- **Vehicle quirks worth coding:** MRLS rockets curve toward the aim point (vehicle guide) and can lock on (MRLS page); Stealth Tank fires two rockets; the Orca's main weapon is its rockets and the Apache's is its gun (guide). Aircraft are only on maps made for flying.\n- **Sources:** the EA code holds rules and defaults, not unit numbers. Cite it as official. A Steam guide is kind guide. CNCNZ and GameFAQs may block bots; leave them alone if they do.",
+  "pages_read": [
+   "https://cnc.fandom.com/wiki/Renegade_weapons",
+   "https://cnc.fandom.com/wiki/Barracks_(Renegade)",
+   "https://cnc.fandom.com/wiki/Hand_of_Nod_(Renegade)",
+   "https://cnc.fandom.com/wiki/Weapons_factory_(Renegade)",
+   "https://cnc.fandom.com/wiki/Airstrip_(Renegade)",
+   "https://cnc.fandom.com/wiki/Command_%26_Conquer_mode",
+   "https://cnc.fandom.com/wiki/C-4",
+   "https://cnc.fandom.com/wiki/GS-2_beacon",
+   "https://cnc.fandom.com/wiki/Nuclear_strike_beacon",
+   "https://cnc.fandom.com/wiki/Power-up",
+   "https://cnc.fandom.com/wiki/Security_card",
+   "https://cnc.fandom.com/wiki/Command_%26_Conquer:_Renegade_manual",
+   "https://cnc.fandom.com/wiki/Renegade_Files",
+   "https://cnc.fandom.com/wiki/Renegade_patch_1.037",
+   "https://cnc.fandom.com/wiki/Renegade_patch_1.035",
+   "https://cnc.fandom.com/wiki/Renegade_patch_1.034",
+   "https://cnc.fandom.com/wiki/Renegade_patch_1.033",
+   "https://cnc.fandom.com/wiki/Renegade_patch_1.030",
+   "https://cnc.fandom.com/wiki/Renegade_patch_1.012",
+   "https://cnc.fandom.com/wiki/GDI_soldier_(Renegade)",
+   "https://cnc.fandom.com/wiki/Nod_soldier_(Renegade)",
+   "https://cnc.fandom.com/wiki/Shotgun_trooper",
+   "https://cnc.fandom.com/wiki/Grenadier_(Renegade)",
+   "https://cnc.fandom.com/wiki/Flamethrower_infantry_(Renegade)",
+   "https://cnc.fandom.com/wiki/Engineer_(Renegade)",
+   "https://cnc.fandom.com/wiki/Officer_(Renegade)",
+   "https://cnc.fandom.com/wiki/Rocket_soldier_officer",
+   "https://cnc.fandom.com/wiki/Rocket_soldier_(Renegade)",
+   "https://cnc.fandom.com/wiki/Chemical_warrior_(Renegade)",
+   "https://cnc.fandom.com/wiki/Sydney_Mobius",
+   "https://cnc.fandom.com/wiki/Dariel_MacInnis",
+   "https://cnc.fandom.com/wiki/Sniper_(Black_Hand)",
+   "https://cnc.fandom.com/wiki/Nigel_Grant",
+   "https://cnc.fandom.com/wiki/Heavy_weapons_soldier_(Black_Hand)",
+   "https://cnc.fandom.com/wiki/Erich_Wulfe",
+   "https://cnc.fandom.com/wiki/Stealth_soldier_(Black_Hand)",
+   "https://cnc.fandom.com/wiki/Nick_Seymour_Parker",
+   "https://cnc.fandom.com/wiki/Sakura_Obata",
+   "https://cnc.fandom.com/wiki/Ignatio_Mobius",
+   "https://cnc.fandom.com/wiki/Carlos_Mendoza",
+   "https://cnc.fandom.com/wiki/Gideon_Raveshaw",
+   "https://cnc.fandom.com/wiki/Shai_Aviv",
+   "https://cnc.fandom.com/wiki/Technician_(Renegade)",
+   "https://cnc.fandom.com/wiki/Humvee_(Renegade)",
+   "https://cnc.fandom.com/wiki/Buggy_(Renegade)",
+   "https://cnc.fandom.com/wiki/GDI_armored_personnel_carrier_(Renegade)",
+   "https://cnc.fandom.com/wiki/Nod_armored_personnel_carrier_(Renegade)",
+   "https://cnc.fandom.com/wiki/Medium_tank_(Renegade)",
+   "https://cnc.fandom.com/wiki/Light_tank_(Renegade)",
+   "https://cnc.fandom.com/wiki/Mammoth_tank_(Renegade)",
+   "https://cnc.fandom.com/wiki/Flame_tank_(Renegade)",
+   "https://cnc.fandom.com/wiki/Artillery_(Renegade)",
+   "https://cnc.fandom.com/wiki/Mobile_Rocket_Launcher_System_(Renegade)",
+   "https://cnc.fandom.com/wiki/Stealth_tank_(Renegade)",
+   "https://cnc.fandom.com/wiki/Orca_(Renegade)",
+   "https://cnc.fandom.com/wiki/Apache_(Renegade)",
+   "https://cnc.fandom.com/wiki/Transport_helicopter_(Renegade)",
+   "https://cnc.fandom.com/wiki/Recon_bike_(Renegade)",
+   "https://cnc.fandom.com/wiki/Harvester_(Renegade)",
+   "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest",
+   "https://strategywiki.org/wiki/Command_%26_Conquer:_Renegade/Multiplayer",
+   "https://strategywiki.org/wiki/Command_%26_Conquer:_Renegade/Power-ups",
+   "https://steamcommunity.com/app/2229890/guides/",
+   "https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495",
+   "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799",
+   "https://steamcommunity.com/sharedfiles/filedetails/?id=3174978239",
+   "https://steamcommunity.com/sharedfiles/filedetails/?id=3174879977",
+   "https://steamcommunity.com/sharedfiles/filedetails/?id=3176273526",
+   "https://steamcommunity.com/sharedfiles/filedetails/?id=3176295273",
+   "https://cncnz.com/games/renegade/gdi-vehicles/",
+   "https://cncnz.com/games/renegade/nod-vehicles/",
+   "https://w3dhub.com/forum/documentation/w3d-engine-documentation/inis/armorini-r17",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehicle.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehicle.h",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/smartgameobj.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/building.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/c4.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/beacongameobj.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/explosion.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/radar.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/globalsettings.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehiclefactorygameobj.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/airstripgameobj.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/warfactorygameobj.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/powerplantgameobj.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/physicalgameobj.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/hud.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/vendor.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/gamedata.cpp",
+   "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/dlgcncpurchasemenu.cpp"
+  ],
+  "tool_problems": [
+   "page reader: asked for a GameFAQs weapons and armour FAQ; HTTP 403, left alone",
+   "page reader: asked for the Neoseeker copy of that FAQ; HTTP 403, left alone",
+   "page reader: asked for a naguide.com page; got HTTP 404 (the fetch tool returned a stored copy, used only as a minor check)",
+   "GitHub API: asked for the file listing of EA's Renegade code release; refused (403, access not enabled); read raw file addresses instead and added no repository"
+  ]
+ },
+ "verdicts": {
+  "verdicts": [
+   {
+    "claim": "role_line: the buy screen shows only a name, a price and a picture, so play names no jobs",
+    "real": true,
+    "reason": "The buy-screen code fills three things per entry: name, cost and texture. Nothing describes a job.",
+    "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/dlgcncpurchasemenu.cpp (lines 157-170: name, cost and texture are set on each button). The buy icons in both Steam guides show the same three things (https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799, https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495)."
+   },
+   {
+    "claim": "role_line: the manual has no entry per unit, and its weapon pages give some weapons a use",
+    "real": true,
+    "reason": "The weapon uses listed in the notes are all there, on PDF page 11 (printed pages 20-21). Two more uses are printed there and were left out.",
+    "evidence": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest, PDF page 11, weapon list: railgun under its other name against vehicles, ramjet against material, flame and chemical weapons against people, remote charges for structures, proximity charges for moving targets.",
+    "correction": "Add: the manual also says the Tiberium auto rifle and the shotgun do well at close range, and that the repair gun mends vehicles and base defences."
+   },
+   {
+    "claim": "role_line: the wiki page Renegade Files keeps the official website entries for the listed characters, vehicles and weapons; the listed units have no entry there",
+    "real": true,
+    "reason": "Every listed entry is on the page and each paraphrase of an entry matches it. The units listed as having none have no entry of their own.",
+    "evidence": "https://cnc.fandom.com/wiki/Renegade_Files: character, vehicle and weapon sections read in full; it also has an entry for the C-130 delivery plane, which no player drives.",
+    "correction": "Small additions: the Dead Six text also says something of Patch (a trained grenadier with a good aim), and the Green Machine text concerns Sydney in her powered suit. The Flame Tank entry also says its guns are fixed, which bears on the mount."
+   },
+   {
+    "claim": "role_line: the Dead-6 backstory is all the official job text Deadeye and Hotwire have",
+    "real": false,
+    "reason": "The game itself has official character entries for them in the in-game EVA Data Link. The wiki pages cite those entries and retell them.",
+    "evidence": "https://cnc.fandom.com/wiki/Shai_Aviv (Background, with its reference to the EVA Data Link): Hotwire as a tactical engineer who repairs, captures and demolishes. https://cnc.fandom.com/wiki/Dariel_MacInnis (same place): Deadeye as a field sniper. https://cnc.fandom.com/wiki/Erich_Wulfe: Patch has one too.",
+    "correction": "The in-game EVA Data Link has official entries for Deadeye, Hotwire and Patch. No page found prints their text; the wiki only retells it, so cite the wiki page (kind wiki) and say in the note that it retells the in-game entry. In short: Deadeye a sniper, Hotwire a repair, capture and demolition specialist. Do not write that no other official text exists."
+   },
+   {
+    "claim": "role_line: strong and weak lines, step 4 use of weapon text, and the list of what is not official",
+    "real": true,
+    "reason": "The phrases named (Humvee and explosives, MRLS escort, rocket ammunition, slow Mammoth, imperfect cloak up close) are all in the entries. Infobox roles and wiki prose are not official.",
+    "evidence": "https://cnc.fandom.com/wiki/Renegade_Files, the entries for Humvee, MRLS, Rocket Soldier, Mammoth Tank and Stealth Tank; docs/fields.md, row roles.primary.",
+    "correction": "Two page details need care: the Gizmo repair gun page (https://cnc.fandom.com/wiki/Gizmo_repair_gun) also copies an official Westwood text; and the trivia on the chemical sprayer page says the in-game database rates that weapon almost worthless on vehicles, while the resist table and the Steam guide rate it usable. Record it as a disagreement on the Chem Warrior."
+   },
+   {
+    "claim": "game_wide: universal movement and use keys are left off",
+    "real": true,
+    "reason": "The control list in the manual applies to every character.",
+    "evidence": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest, controls pages."
+   },
+   {
+    "claim": "game_wide: every character has the pistol and one timed charge, sourced to the C-4 page and the character guide",
+    "real": false,
+    "reason": "The fact is right but one of its two sources does not carry it: the C-4 page is a general text on the explosive and gives no Renegade loadout.",
+    "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799 (general remarks near the top): pistol and one timed charge for all classes. https://cnc.fandom.com/wiki/C-4: nothing on who carries what in Renegade.",
+    "correction": "Cite the character guide and the unit infoboxes (for example https://cnc.fandom.com/wiki/Engineer_(Renegade)), and drop the C-4 page."
+   },
+   {
+    "claim": "game_wide: timed C4 on Hotwire and Technician: the Hotwire page says one",
+    "real": false,
+    "reason": "The Hotwire page contradicts itself, so it cannot be counted on one side only.",
+    "evidence": "https://cnc.fandom.com/wiki/Shai_Aviv: the infobox gives 1, the Multiplayer paragraph gives 2. https://cnc.fandom.com/wiki/Technician_(Renegade): 2. https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799 (Hotwire and Technician): an extra one, so 2. https://cnc.fandom.com/wiki/Barracks_(Renegade) and https://cnc.fandom.com/wiki/Hand_of_Nod_(Renegade): 1.",
+    "correction": "Two timed C4: the character guide, the Technician page and the Multiplayer paragraph of the Hotwire page. One: the Hotwire infobox, and the pages of the two infantry buildings. Use two and record the disagreement."
+   },
+   {
+    "claim": "game_wide: Engineer 2 remote C4; Hotwire and Technician 2 remote and 6 proximity C4",
+    "real": true,
+    "reason": "Guide and infoboxes agree.",
+    "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799 (Engineer, Hotwire, Technician entries); https://cnc.fandom.com/wiki/Engineer_(Renegade) infobox."
+   },
+   {
+    "claim": "game_wide: buying, free refills, what each building allows, terminals in destroyed buildings",
+    "real": true,
+    "reason": "The vendor code checks that the Barracks or Hand still stands for paid characters, and the factory or airstrip for vehicles; the free ones pass without a check.",
+    "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/vendor.cpp (purchase checks and Grant_Supplies); https://cnc.fandom.com/wiki/Command_%26_Conquer_mode and https://strategywiki.org/wiki/Command_%26_Conquer:_Renegade/Multiplayer (terminals keep working in a dead building); https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest, PDF page 7 (free refill).",
+    "correction": "Add: the refill works on the soldier only, never on a vehicle (Grant_Supplies takes a soldier)."
+   },
+   {
+    "claim": "game_wide: superweapon beacon (1000 credits, stand still, returned if interrupted, repair guns disarm it, pedestal wins)",
+    "real": true,
+    "reason": "Each part has a source. The win by beacon is a server option that is on by default.",
+    "evidence": "https://cnc.fandom.com/wiki/Nuclear_strike_beacon (Gameplay: price 1000; engineers can disarm it); https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/beacongameobj.cpp (lines 607-640: a broken-off arming gives it back; lines 965-985: base destroyed if the option is on and it stood on enemy ground); https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/gdcnc.cpp line 62 (option on by default); https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest (no moving or shooting while arming)."
+   },
+   {
+    "claim": "game_wide: health and armour pick-ups work on foot or in a vehicle (Power-up page)",
+    "real": false,
+    "reason": "The cited page says nothing of vehicles. The code lets a vehicle touch a pick-up, but the goods go to its driver as a soldier: the vehicle itself gains nothing.",
+    "evidence": "https://cnc.fandom.com/wiki/Power-up: pick-ups restore the player who walks over them. https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/powerup.cpp lines 780-806: for a vehicle the code takes its driver and grants the item to that soldier.",
+    "correction": "Health and armour pick-ups restore the soldier who touches them. Touched by a vehicle, they fill the driver's own bars, not the vehicle's. Cite powerup.cpp for the second part."
+   },
+   {
+    "claim": "game_wide: no veterancy and no garrisons",
+    "real": true,
+    "reason": "No page, guide or code file read shows ranks earned by a unit or soldiers firing from a building as a unit mechanic.",
+    "evidence": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest, https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799, https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495, https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp: nothing of the kind."
+   },
+   {
+    "claim": "game_wide: the armour bar is our charge-shield for everything with armour above 0; Recon Bike flat-pool; add self-repair for Mammoth Tank and Harvester",
+    "real": true,
+    "reason": "This is the right reading. The bar is a second pool that takes a set part of each hit until it is empty, does not come back alone, and is refilled by an item or at a station: that is what charge-shield means in our word list. flat-pool may be used only when no other model fits, so it is out for all but the bike.",
+    "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp lines 896-917 (a share per damage type goes to the shield value until it is gone); https://cnc.fandom.com/wiki/Power-up (armour lessens what health loses; vests refill it); https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest, PDF page 9 (armour and health shown apart); docs/vocabularies.md, Armour models, charge-shield and flat-pool; research/registry-notes/games-r6.md line 127 (ARC Raiders coded the same way). Recon Bike: https://cnc.fandom.com/wiki/Recon_bike_(Renegade) infobox, armour 0. Mammoth: https://cnc.fandom.com/wiki/Mammoth_tank_(Renegade). Harvester: https://cnc.fandom.com/wiki/Harvester_(Renegade).",
+    "correction": "Add two limits. Self-repair on the Mammoth and Harvester restores health only, never armour. The bar never lifts the armour class: every character has the same 100, and the class is about what the body resists."
+   },
+   {
+    "claim": "game_wide: pick-ups, terminals and repair guns refill the armour bar (written for soldiers and vehicles alike)",
+    "real": false,
+    "reason": "True for soldiers. For vehicles only repair does it: terminals and pick-ups reach the soldier alone.",
+    "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/vendor.cpp (Grant_Supplies acts on the soldier); https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/powerup.cpp lines 780-806 (the driver gets the item); https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp lines 857-877 (repair fills health first, then armour); https://strategywiki.org/wiki/Command_%26_Conquer:_Renegade/Multiplayer (repair facility on some maps).",
+    "correction": "Soldiers refill armour from vests, terminals and friendly repair guns. Vehicles refill it only from repair guns (health first, then armour) and from the repair facility on maps that have one."
+   },
+   {
+    "claim": "game_wide: repair-allies on Engineer, Hotwire and Technician only; repair guns also defuse; Mammoth heals below half health",
+    "real": true,
+    "reason": "Guide, manual and code agree.",
+    "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799 (Engineer entry); https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495 (Medium and Mammoth paragraph: below 50 percent, 2 health per second); https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest, PDF page 11.",
+    "correction": "Add: the advanced repair gun of Hotwire and Technician works twice as fast and reaches 15 against 10 (character guide; Renegade weapons table)."
+   },
+   {
+    "claim": "game_wide: who may board a vehicle, empty vehicles are neutral, short buyer lock, an empty Stealth Tank is visible",
+    "real": true,
+    "reason": "All in the code.",
+    "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehicle.cpp (entry refused with an enemy aboard; side reset when empty; line 1446 cloak off when empty); https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/warfactorygameobj.cpp (26 s lock); https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/airstripgameobj.cpp (30 s)."
+   },
+   {
+    "claim": "game_wide: seats: one for Stealth Tank, Orca, Apache, Recon Bike; two for cars, tanks and artillery; four for APCs and Transport",
+    "real": true,
+    "reason": "Guide capacity rows and unit infoboxes agree, apart from the conflicts the notes list.",
+    "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495, capacity row of each table; infoboxes, for example https://cnc.fandom.com/wiki/Medium_tank_(Renegade).",
+    "correction": "Two more conflicts to list: the Airstrip page gives the Transport Helicopter 1 seat, and a line on the Stealth Tank page speaks of passengers. Keep 4 and 1."
+   },
+   {
+    "claim": "game_wide: who fires: gunner seat, solo_fallback full-control, crew.notes on the driver and the server option",
+    "real": true,
+    "reason": "The coding is what the approved field rule asks for: docs/fields.md names Renegade under armament.seat. But the facts under it differ by source. The manual lets the gunner fire and the driver only when alone. In the released code, with the default option, the driver keeps the gun even with a second player aboard, until the driver presses the toggle key. So the notes should not call the manual version simply how the game plays at 1.037.",
+    "evidence": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest, PDF page 9 (printed 16-17): gunner has the weapon, driver has it if nobody else sits there. https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/gamedata.cpp line 174 (option on by default) and line 2044 (passed to all vehicles); https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehicle.cpp lines 442-501, 1267, 1332, 1375, 1818 (set again when a driver sits down; while it is on the driver has the gun); https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp lines 1634-1641 (only the driver can toggle); https://cnc.fandom.com/wiki/Renegade_patch_1.012 (the key was added there). docs/fields.md, row armament[].seat.",
+    "correction": "Code: crew.model driver-gunner, gun on seat gunner, solo_fallback full-control. crew.notes: the manual gives the gun to the gunner, and to the driver when alone; with the default server setting of the released code the driver keeps it until they hand it over with a key. Flag for the main session: the field rule says to write the seat that fires with every seat full, and under the default setting that is the driver, so the rule's wording and its Renegade example pull apart. The example decides until the owner of the rules says otherwise."
+   },
+   {
+    "claim": "game_wide: APC and Transport riders cannot shoot; one carry-passengers on the carrier; 2 and 3 riders",
+    "real": true,
+    "reason": "The manual says passengers just ride; the numbers follow from the seat counts.",
+    "evidence": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest, PDF page 9; https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495, capacity rows of APCs and Transport."
+   },
+   {
+    "claim": "game_wide: when a vehicle dies, everyone aboard is put down alive around it, aircraft included",
+    "real": true,
+    "reason": "The code places each rider beside the wreck in a normal standing state and takes no health from them.",
+    "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehicle.cpp lines 446-460; https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp lines 4058-4088."
+   },
+   {
+    "claim": "game_wide: code bail-out for every vehicle players ride",
+    "real": false,
+    "reason": "Not settled by the written rules, and the closer reading is the other word. bail-out means basic infantry with low health or ordinary soldiers. Here the driver steps out unhurt as the character they bought, can board any empty vehicle and take pick-ups at once: that is the wording of pilot-eject and of its tie-break.",
+    "evidence": "docs/vocabularies.md, On death: the coding rule of pilot-eject and the tie-break between the two. https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehicle.cpp (any soldier may board an empty vehicle) and https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp lines 4058-4088 (put down unhurt). Library precedents: iron-harvest.usonia.william-mason (pilot-eject), cnc-td.nod.stealth-tank (bail-out: a hurt basic soldier).",
+    "correction": "Needs one ruling for the whole game, written in the registry note. Recommended: pilot-eject, basis in-game, for the driver or pilot of every vehicle; for APCs and the Transport add bail-out for the riders, since they are other people; on_death.notes says all of them get out unhurt. If the main session prefers bail-out everywhere, the note must say why the tie-break does not apply."
+   },
+   {
+    "claim": "game_wide: characters: respawn only",
+    "real": false,
+    "reason": "Right for all but one. The wiki says the Chem Warrior's supply blows up when he dies and hurts those near him, which meets the rule for death-blast.",
+    "evidence": "https://cnc.fandom.com/wiki/Chemical_warrior_(Renegade), Gameplay section, last sentence of the paragraph on his strengths and weaknesses. https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp lines 3943-3949: the engine has a death explosion slot for soldiers, so it is possible; the value itself is in unpublished data. No guide mentions it.",
+    "correction": "Characters: respawn, basis in-game. Chem Warrior: respawn and death-blast, with an uncertain entry (one wiki sentence, no second source)."
+   },
+   {
+    "claim": "game_wide: running over enemies: crush for ground vehicles of the right size",
+    "real": true,
+    "reason": "Only enemies, only above a set speed.",
+    "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp lines 854-905.",
+    "correction": "The trait is limited to sizes medium, large and huge (docs/vocabularies.md, crush), so a car coded small gets a note, not the trait."
+   },
+   {
+    "claim": "game_wide: cloaking: who has it, 5 seconds after firing, shimmer, below a quarter health, radar, guard tower, no detector for sale",
+    "real": true,
+    "reason": "Confirmed in code and guides, with one shade: radar hides them while they are cloaked, not always.",
+    "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/smartgameobj.cpp lines 77 and 772; https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/radar.cpp (enemies in cloak are skipped); https://cnc.fandom.com/wiki/Stealth_soldier_(Black_Hand); https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495 (Stealth Tank paragraph: the guard tower is not fooled; a moving icon can show on servers with enemy radar).",
+    "correction": "Write: enemy radar does not show them while they are cloaked. Once firing or damage has uncovered them, they can show like anyone else."
+   },
+   {
+    "claim": "game_wide: no fog of war, radar for all, no radar sensor, sight bands medium proposals",
+    "real": true,
+    "reason": "Matches the registry and the code default.",
+    "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/radar.cpp; data/games.json, renegade, sight_reference."
+   },
+   {
+    "claim": "game_wide: friendly fire off by default; head hits do far more",
+    "real": true,
+    "reason": "Both hold.",
+    "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/gamedata.cpp (default options); https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495 (Orca and Apache paragraph: 40 to the body, 200 to the head)."
+   },
+   {
+    "claim": "game_wide: Tiberium fields hurt walkers; the Chem Warrior is immune",
+    "real": true,
+    "reason": "The page says so.",
+    "evidence": "https://cnc.fandom.com/wiki/Chemical_warrior_(Renegade), Gameplay.",
+    "correction": "The same page calls him weak to fire, while the resist table gives flame its normal 1.0 on hazmat suits. Do not code a fire weakness; mention the disagreement."
+   },
+   {
+    "claim": "game_wide: buildings: outside fire barely counts, terminal inside counts far more, effects of each lost building",
+    "real": true,
+    "reason": "Confirmed for normal guns.",
+    "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/building.cpp lines 590-621 (another armour type at the terminal); https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest, PDF page 7; https://cnc.fandom.com/wiki/Renegade_weapons, structures column (0.001 to 0.05 for guns).",
+    "correction": "Add one exception: the character guide says the Grenadier is the only free soldier who can bring down a building alone, and that grenades hurt it more on its outer walls than on the terminal."
+   },
+   {
+    "claim": "game_wide: money, vehicle cap 8 without the harvester, no cap per type, availability open, no side powers",
+    "real": true,
+    "reason": "Confirmed.",
+    "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehiclefactorygameobj.cpp line 60 (8) and lines 505-535 (harvester skipped); https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp lines 1022-1050 (points for damage and kills, half rate for repair); https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest (shared income)."
+   },
+   {
+    "claim": "registry finding 1: speed_reference is out of date; use 6 m/s and the vehicle guide",
+    "real": true,
+    "reason": "The registry text says no source gives numbers; two Steam guides do, on one scale, so vehicle speed divided by 6 is allowed. One sentence of the evidence is wrong: the code does hold a hint. It tunes engine sound to a top speed of 10 for tracked vehicles and 20 for aircraft, close to the Light Tank at 10.02 and the Orca at 19.66.",
+    "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799 (general remarks: all classes 6 m/s); https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495 (speed row of each table; the Mammoth remark fits 5.18 against 6); https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehicle.cpp lines 1755-1772 (the two sound constants). Web searches found no second source.",
+    "correction": "Use the proposed text and add: both guides are by one author, so they count as one witness, supported only indirectly by the engine's sound constants. A coder may rely on the figures for speed_raw and the band if the unit cites the vehicle guide itself in sources (a guide counts only when cited). Add an uncertain entry where a small error flips the band: Flame Tank 1.50 and Buggy 2.49."
+   },
+   {
+    "claim": "registry finding 2: add the two Steam guides to sources",
+    "real": true,
+    "reason": "They are the only pages with speed figures. Other games in the registry already list more than four sources (ra1 has 6, cnc-td 9), so six is no obstacle.",
+    "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495; https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799; data/games.json (renegade: four wiki pages; Barracks page listed for speed_reference). https://cnc.fandom.com/wiki/Barracks_(Renegade) gives no speed.",
+    "correction": "Also take speed_reference off the Barracks page's supports list. Add a note to each guide: same author, one witness, marked by the author as a first draft."
+   },
+   {
+    "claim": "registry finding 3: Fire Suits and Hazmat Suits: the map and the soldier rule disagree",
+    "real": true,
+    "reason": "They do disagree, and the written rules settle it: the soldier rule says it wins over every step, and the armour map is one of those steps. Both suits resist more than plain flesh in at least one damage type and less in none, so both soldiers are light. The map should follow.",
+    "evidence": "https://cnc.fandom.com/wiki/Renegade_weapons, damage types table: fire suits equal flesh except flame 0.1; hazmat suits equal flesh except Tiberium shrapnel 0.05 and Tiberium bullet 0.1. Infoboxes of https://cnc.fandom.com/wiki/Flamethrower_infantry_(Renegade) and https://cnc.fandom.com/wiki/Chemical_warrior_(Renegade) show armour types of their own. https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799: both suits halve C4 damage, but the table gives C4 the same 2.0 on flesh and on both suits, so this one is disputed. docs/vocabularies.md, Armour classes, tie-breaks, soldier rule. Precedents: tempest-rising.dynasty.line-officer and the Red Alert 3 Tanya.",
+    "correction": "Set both map values to \"light\" (the owner of the rules need not change any rule; it is registry data). Until then coders write light and cite the soldier rule. Do not rest the class on C4: the guide says both suits halve it (the notes name only the Flamethrower's), the table shows no difference. The flame and Tiberium rows carry it alone."
+   },
+   {
+    "claim": "registry finding 4: add CNCVehicleHeavy, SkinFlesh and SkinKevlar to the armour map; ShieldKevlar is only the bar",
+    "real": false,
+    "reason": "The names given are real, but the list is not complete, so a coder would still meet unknown names. SkinKevlar as unarmoured is a sensible choice, not something a source shows.",
+    "evidence": "Infobox armour type rows: https://cnc.fandom.com/wiki/Chemical_warrior_(Renegade) (SkinChemWarrior, ShieldChemWarrior), https://cnc.fandom.com/wiki/Flamethrower_infantry_(Renegade) (ShieldFlamethrower), https://cnc.fandom.com/wiki/Light_tank_(Renegade) (SkinVehicleHeavy and ShieldVehicleHeavy for the campaign version), https://cnc.fandom.com/wiki/GDI_soldier_(Renegade) (SkinFlesh, ShieldKevlar). https://w3dhub.com/forum/documentation/w3d-engine-documentation/inis/armorini-r17 explains the file format only and gives no Renegade values.",
+    "correction": "{\"CNCVehicleHeavy\":\"heavy\",\"SkinVehicleHeavy\":\"heavy\",\"SkinFlesh\":\"unarmoured\",\"SkinKevlar\":\"unarmoured\",\"SkinChemWarrior\":\"light\"}, with a note: names starting with Shield belong to the armour bar and give no class (a ShieldFlamethrower owner is light through the fire suit row); SkinKevlar has no published multipliers, so unarmoured is our choice."
+   },
+   {
+    "claim": "other_notes: prices",
+    "real": true,
+    "reason": "Every price was read off the buy icons in the two guides and matches. The unit infoboxes agree, apart from the errors the notes list.",
+    "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799 and https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495, buy icons (all 28 character and 15 vehicle icons viewed); data/games.json cost thresholds 350, 630, 980, 1400.",
+    "correction": "Prices are safe to use: they are pictures of the game's own screen. They do not rest on the guide author's measuring, as the speeds do."
+   },
+   {
+    "claim": "other_notes: cost bands and wrong prices to ignore",
+    "real": true,
+    "reason": "The bands follow the registry thresholds. The swaps and errors are on the pages named.",
+    "evidence": "https://cnc.fandom.com/wiki/Airstrip_(Renegade) (price table); https://cnc.fandom.com/wiki/Transport_helicopter_(Renegade) (infobox 900); https://cncnz.com/games/renegade/gdi-vehicles/ and https://cncnz.com/games/renegade/nod-vehicles/."
+   },
+   {
+    "claim": "other_notes: health and armour figures",
+    "real": true,
+    "reason": "Guide and infoboxes agree, with the one Stealth Soldier conflict the notes record.",
+    "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799; https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495; https://cnc.fandom.com/wiki/Stealth_soldier_(Black_Hand) infobox (100 and 200)."
+   },
+   {
+    "claim": "other_notes: speed table, ratios and bands",
+    "real": true,
+    "reason": "All figures copied right and all divisions recomputed. Bands follow the speed limits in docs/vocabularies.md.",
+    "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495, speed row of each table; https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799, general remarks.",
+    "correction": "Mark the Flame Tank (1.497) and the Buggy (2.493) as edge cases, and the Artillery (1.06) as equal to a soldier in practice. The wiki calls the Apache slower than the Orca (https://cnc.fandom.com/wiki/Apache_(Renegade)); the guide gives both 19.66: use the guide and record it."
+   },
+   {
+    "claim": "other_notes: range table and bands, except the railgun",
+    "real": true,
+    "reason": "All other figures match the table, which the wiki takes from the Prima guide, and the weapon pages agree with it.",
+    "evidence": "https://cnc.fandom.com/wiki/Renegade_weapons, weapons table; weapon pages such as https://cnc.fandom.com/wiki/Kestrel_grenade_launcher.",
+    "correction": "These are safe to use. The grenade launcher at 150 sits exactly on the edge (medium includes 1.5) and lobs its shot."
+   },
+   {
+    "claim": "other_notes: railgun range 200, so long",
+    "real": false,
+    "reason": "200 is its damage. Its range is 100, the same as the automatic rifle.",
+    "evidence": "https://cnc.fandom.com/wiki/Renegade_weapons, railgun row: damage 200, range 100. https://cnc.fandom.com/wiki/Scorpion_railgun, infobox: range 100.",
+    "correction": "Railgun (Raveshaw): range 100, ratio 1.0, band medium. Long: rocket launcher 200, sniper rifle 300, ramjet 300. The railgun page also says the shot goes through several people: weapon trait pierce."
+   },
+   {
+    "claim": "other_notes: who carries what",
+    "real": true,
+    "reason": "Matches the icons, the guide and the infoboxes.",
+    "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799, entries and icons; infoboxes of the character pages."
+   },
+   {
+    "claim": "other_notes: vehicle gun ranges come from infobox words only",
+    "real": true,
+    "reason": "The table has hand weapons only; the infobox words are as the notes give them.",
+    "evidence": "https://cnc.fandom.com/wiki/Renegade_weapons; infoboxes of https://cnc.fandom.com/wiki/Humvee_(Renegade), https://cnc.fandom.com/wiki/Artillery_(Renegade), https://cnc.fandom.com/wiki/Mobile_Rocket_Launcher_System_(Renegade), https://cnc.fandom.com/wiki/Flame_tank_(Renegade), https://cnc.fandom.com/wiki/Orca_(Renegade).",
+    "correction": "These words are the wiki's own, not the Prima guide's: give each such range band an uncertain entry. They must not be turned into range_raw figures."
+   },
+   {
+    "claim": "other_notes: damage-type trap: Steel does double damage to soldiers; Steel stays out of the damage map",
+    "real": true,
+    "reason": "The row reads 2.0 for flesh and both suits, and the engine lets a blast carry its own type.",
+    "evidence": "https://cnc.fandom.com/wiki/Renegade_weapons, Steel row; https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/explosion.cpp.",
+    "correction": "Add: by the registry's damage map the railgun (type Laser) and the Volt rifle and personal ion cannon (type Ion cannon) are energy weapons."
+   },
+   {
+    "claim": "other_notes: characters: Flamethrower and Chem Warrior light, SkinKevlar does not lift",
+    "real": true,
+    "reason": "See registry finding 3: the soldier rule wins over the map. A type with no known multipliers gives no ground to lift a class.",
+    "evidence": "docs/vocabularies.md, soldier rule; https://cnc.fandom.com/wiki/Renegade_weapons, damage types table."
+   },
+   {
+    "claim": "other_notes: armour class of vehicles: only two infoboxes name a type, use the steps for the rest",
+    "real": true,
+    "reason": "True, but the pages hold more to go on than the notes pass on.",
+    "evidence": "Infoboxes of all vehicle pages; https://cnc.fandom.com/wiki/Light_tank_(Renegade), https://cnc.fandom.com/wiki/Mammoth_tank_(Renegade).",
+    "correction": "Pass on these words: MRLS light armour (its page); artillery and aircraft lightly armoured (character guide; the Artillery page calls it weak in one place, moderate in another, heavy in a third); Apache light armour (its page); Nod APC heavy armour (its page), while its kind points to medium, so an uncertain entry; Harvester same armour and health as the Mammoth, so heavy (its page)."
+   },
+   {
+    "claim": "other_notes: unit list: extras, campaign-only and add-on units left out",
+    "real": true,
+    "reason": "The pages say so.",
+    "evidence": "https://cnc.fandom.com/wiki/SSM_launcher_(Renegade) (campaign section only); https://cnc.fandom.com/wiki/Recon_bike_(Renegade) (not in the standard game, can be added to maps); https://cnc.fandom.com/wiki/Rocket_soldier_(Renegade) (campaign).",
+    "correction": "The campaign Rocket Soldier infobox also shows 225 credits. That is the officer's price: do not read it as a sign that the plain soldier is for sale."
+   },
+   {
+    "claim": "other_notes: shared buy-screen names and page titles",
+    "real": true,
+    "reason": "The icons read Black Hand three times and Sydney twice. The page titles open.",
+    "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799, icons; the wiki pages named."
+   },
+   {
+    "claim": "other_notes: seat counts that conflict",
+    "real": true,
+    "reason": "Each figure is on the page named.",
+    "evidence": "https://cnc.fandom.com/wiki/Weapons_factory_(Renegade); https://cnc.fandom.com/wiki/Transport_helicopter_(Renegade); both CNCNZ vehicle pages."
+   },
+   {
+    "claim": "other_notes: the Transport Helicopter is unarmed in multiplayer",
+    "real": true,
+    "reason": "The guide shows no weapon and the infobox none.",
+    "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495, Transport table."
+   },
+   {
+    "claim": "other_notes: MRLS curves and can lock on; Stealth Tank fires two rockets; Orca main weapon rockets, Apache main weapon gun",
+    "real": true,
+    "reason": "Supported, with two conflicts to record.",
+    "evidence": "https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495 (MRLS paragraph; Orca and Apache paragraph); https://cnc.fandom.com/wiki/Mobile_Rocket_Launcher_System_(Renegade), Multiplayer: about two in three rockets follow a locked target; https://cnc.fandom.com/wiki/Stealth_tank_(Renegade) infobox; https://cncnz.com/games/renegade/gdi-vehicles/ (Orca listed with the machine gun first).",
+    "correction": "Orca: CNCNZ names the machine gun as primary fire; follow the guide (rockets) and record it. MRLS: the guide only describes rockets bending to the aimed point, the wiki describes a lock; code lock-on with an uncertain entry. The Apache page and the Recon Bike page give lock-on to the Mammoth missiles and the bike as well."
+   },
+   {
+    "claim": "other_notes: how to cite the code, the guides and the sites that block bots",
+    "real": true,
+    "reason": "Fits the source rules; the released code holds rules and defaults only.",
+    "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp; docs/fields.md, sources.",
+    "correction": "Add: a guide carries a code only when the unit's own sources list cites it."
+   },
+   {
+    "claim": "House rule: no run of six or more words copied from a page",
+    "real": true,
+    "reason": "A six-word check of every text field in the notes found four hits, all chains of unit names and wiki page titles (the Black Hand soldiers). No sentence is copied.",
+    "evidence": "Own script over the notes against 1027 texts: all cached pages of cnc.fandom.com, steamcommunity.com, strategywiki.org, cncnz.com, w3dhub.com and raw.githubusercontent.com, the text of the manual, and the engine files. It used the word splitting of scripts/copy-check.mjs."
+   }
+  ],
+  "missing": [
+   "The vehicle columns of the resist table are in doubt for ordinary bullets. By the table, the soldiers' rifle (Shrapnel, 7 a bullet) should hurt heavy vehicles more than light ones and the officers' chaingun (Steel, 5 a bullet) the other way round; the character guide reports the exact opposite, with the officer better against heavy armour and the soldier against light. Coders should give no soldier or officer a bonus against a vehicle class from these two rows. Evidence: https://cnc.fandom.com/wiki/Renegade_weapons, damage types table (Shrapnel: 0.1 against light and 0.25 against heavy; Steel: 0.2 against light and 0.15 against heavy) and weapons table; https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799, Officer entry.",
+   "On-death ruling: bail-out or pilot-eject is open for every vehicle, and it will differ from coder to coder unless the registry note settles it once. See the verdict on bail-out. Evidence: docs/vocabularies.md, On death tie-breaks; https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp lines 4058-4088.",
+   "Rule problem for the owner of the rules: docs/fields.md, armament[].seat, asks for the seat that fires with every seat full and names Renegade as a gunner case, but with the default setting of the released code the driver fires with every seat full. Evidence: https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/gamedata.cpp lines 174 and 2044; https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehicle.cpp lines 1332 and 1375. Nothing needs to change for this batch: follow the named example and explain in crew.notes.",
+   "Fixed guns: the GDI APC must turn its whole hull to aim (https://cnc.fandom.com/wiki/GDI_armored_personnel_carrier_(Renegade), Overview), the Flame Tank has fixed guns (https://cnc.fandom.com/wiki/Renegade_Files, Flame Tank), and the MRLS must face where it fires (https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495, MRLS paragraph). The Nod Artillery has a turning turret (https://cnc.fandom.com/wiki/Artillery_(Renegade)). By the aim and mount rule a fixed gun fired by a seat other than the driver is free-aim, so say in the notes that the hull does the aiming.",
+   "The Mammoth cannot hit what stands right at its tracks, and most tanks cannot aim at an aircraft straight above them (https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495, tanks section and Orca and Apache paragraph).",
+   "Free soldiers are not twins: by the guide, GDI's automatic rifle hits 40 percent harder than Nod's (https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799, soldier entries), so they need two records, one per side. The weapons table fits this: it prints 7 damage per bullet, and 7 against 5 is that 40 percent, so its rifle row is the GDI one.",
+   "Units both sides field with the same parts belong to faction shared: Shotgun Trooper, Engineer, Rocket Soldier Officer, Officer, Transport Helicopter, Harvester (https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799 and https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495, matching icons and tables for both sides). The two APCs differ in speed and body, so they stay separate.",
+   "Damage over time: the pages of several weapons say the target goes on burning or being poisoned after the hit: flamethrower, laser rifle, laser chaingun, chemical sprayer, flechette gun and Volt rifle (for example https://cnc.fandom.com/wiki/Dragonfly_flamethrower, https://cnc.fandom.com/wiki/Firefly_laser_rifle, https://cnc.fandom.com/wiki/Black_Widow_Volt_auto_rifle). Weapon trait damage-over-time. The engine has such a special damage state (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp lines 2431-2438).",
+   "The Stealth Tank still leaves tracks and engine noise while cloaked (https://cnc.fandom.com/wiki/Stealth_tank_(Renegade), Counters). Good text for its weaknesses.",
+   "Speeds and most guide remarks come from one author in two guides. Two citations of them are one witness, so they cannot confirm each other (https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495 and https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799, author box).",
+   "Which figures a coder may rely on: prices yes (pictures of the buy screen); hand-weapon ranges yes (Prima table, with the railgun put right); health and armour yes (guide and infoboxes agree); vehicle and character speeds yes for bands and speed_raw when the vehicle guide is cited, with uncertain entries for Flame Tank and Buggy; vehicle gun ranges only as words, always uncertain; no speed for Harvester and Recon Bike, so no speed_raw.",
+   "The registry entry's version text speaks of the wiki in October 2026; after adding the guides and the code it should name them too (data/games.json, renegade, version_researched)."
+  ],
+  "tool_problems": [
+   "Plain request to raw.githubusercontent.com: guessed names in the Renegade code release (Commando: playerdata, cheatmgr, input, basecontroller; Combat: stealtheffect, vehicledazzle, humanphys, armorini, all .cpp) gave HTTP 404; the right files were found under other paths or not needed.",
+   "Page reader: a gamenguides.com page on the game gave HTTP 404; left alone.",
+   "Web search: no second source for speeds and no published multipliers for the internal armour types were found, so neither could be checked twice.",
+   "scripts/copy-check.mjs cannot read a prep answer or the PDF manual; a small script of my own with its word splitting did the six-word check, with the manual as extracted text."
+  ]
+ },
+ "candidates": {
+  "candidates": [
+   {
+    "id": "renegade.gdi.hotwire",
+    "name": "Hotwire",
+    "faction": "gdi",
+    "class": "infantry",
+    "role_guess": "support; secondary area-denial",
+    "teaches": "A field engineer who is both the team mender and its base breaker: a faster, longer-reaching repair beam than the free Engineer, plus timed, remote and proximity C4. Planted on the control terminal inside a building, the charges bring it down; the mines guard your own doors, with a team-wide cap that drops the oldest.",
+    "patterns": [
+     "repair-allies",
+     "capture-structure",
+     "throw-explosive",
+     "lay-mines"
+    ],
+    "new_mechanics": [
+     {
+      "id": "disarm-charges",
+      "summary": "Use a repair tool on a planted enemy charge or strike beacon to remove it before it goes off."
+     }
+    ],
+    "pages": [
+     "https://cnc.fandom.com/wiki/Shai_Aviv",
+     "https://cnc.fandom.com/wiki/Gizmo_repair_gun",
+     "https://cnc.fandom.com/wiki/Feather_proximity_C4",
+     "https://cnc.fandom.com/wiki/Hair-Trigger_remote_C4",
+     "https://cnc.fandom.com/wiki/Master_Control_Terminal",
+     "https://cnc.fandom.com/wiki/Technician_(Renegade)",
+     "https://cnc.fandom.com/wiki/Barracks_(Renegade)",
+     "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest"
+    ],
+    "skirmish": "Standard C&C Mode sells it at the Barracks for 350. The Nod Technician at the Hand of Nod is the same job for the same price; its page box lists two timed charges, while Hotwire and the Hand of Nod box list one.",
+    "shooter_note": "No real gun, only a pistol: you live behind tanks holding the beam on them, then slip indoors to wreck a building or defuse the enemy beacon.",
+    "repeats": "TD Engineer (takes buildings), RA1 Field Mechanic (mends). The twist is one unit doing repair, demolition from inside, mines and defusing. The repair-allies summary names vehicles and soldiers only, while this beam also mends buildings."
+   },
+   {
+    "id": "renegade.nod.black-hand-stealth-soldier",
+    "name": "Black Hand Stealth Soldier",
+    "faction": "nod",
+    "class": "infantry",
+    "role_guess": "infiltrator; secondary raider",
+    "teaches": "A cloaked man on foot with readable tells: a ripple up close, the cloak drops for a while on firing or taking damage, the laser rifle is loud, and a powered Advanced Guard Tower sees through it from any distance. Cutting enemy power therefore opens the door for it.",
+    "patterns": [
+     "cloak",
+     "throw-explosive"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://cnc.fandom.com/wiki/Stealth_soldier_(Black_Hand)",
+     "https://cnc.fandom.com/wiki/Firefly_laser_rifle",
+     "https://cnc.fandom.com/wiki/Hand_of_Nod_(Renegade)",
+     "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest"
+    ],
+    "skirmish": "Standard C&C Mode sells it at the Hand of Nod for 400. The campaign has it as an enemy.",
+    "shooter_note": "Sneak in unseen, hold fire, then place a bought nuke beacon or take an unattended vehicle.",
+    "repeats": "cloak is on several units (Jarmen Kell, Dark Templar); the added value is the close-range tell, the power-dependent detector and the noisy gun. Beacon carrying and vehicle taking are open to every player, so they are not unit links."
+   },
+   {
+    "id": "renegade.gdi.havoc",
+    "name": "Havoc",
+    "faction": "gdi",
+    "class": "infantry",
+    "role_guess": "marksman; secondary anti-infantry",
+    "teaches": "The premium sniper: the ramjet rifle hits far harder than the ordinary sniper rifle, drops soldiers, and can also bring down the thin-skinned aircraft, but does almost nothing to heavy armour and buildings. It gives a strong long gun a clear blind spot.",
+    "patterns": [
+     "throw-explosive"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://cnc.fandom.com/wiki/Nick_Seymour_Parker",
+     "https://cnc.fandom.com/wiki/Hawkeye_ramjet_rifle",
+     "https://cnc.fandom.com/wiki/Pierce_sniper_rifle",
+     "https://cnc.fandom.com/wiki/Apache_(Renegade)",
+     "https://cnc.fandom.com/wiki/Barracks_(Renegade)",
+     "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest"
+    ],
+    "skirmish": "Standard C&C Mode sells it at the Barracks for 1000; he is also the campaign hero, where this rifle is not normally within his reach. Sakura is the Nod twin with the same rifle.",
+    "shooter_note": "Hold a sightline, take heads and swat helicopters; run when a tank arrives.",
+    "repeats": "Jarmen Kell and Gil-E are marksmen already. The Deadeye and Black Hand Sniper at 500 are the cheap version of this and are not proposed. The Pierce rifle page says players rate that gun higher because its shots leave no trail."
+   },
+   {
+    "id": "renegade.gdi.armored-sydney",
+    "name": "Armored Sydney",
+    "faction": "gdi",
+    "class": "infantry",
+    "role_guess": "anti-armour",
+    "teaches": "A hand-held ion cannon: one very heavy shot, then a reload that leaves the carrier open if the target survives. Also shows one character sold twice, a cheap Tiberium rifle version and an armoured, costly anti-vehicle version.",
+    "patterns": [
+     "throw-explosive"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://cnc.fandom.com/wiki/Sydney_Mobius",
+     "https://cnc.fandom.com/wiki/Merlin_personal_ion_cannon",
+     "https://cnc.fandom.com/wiki/Barracks_(Renegade)",
+     "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest"
+    ],
+    "skirmish": "Standard C&C Mode sells the armoured version at the Barracks for 1000 (basic Sydney is 150). In the campaign she is mostly someone to escort.",
+    "shooter_note": "Peek, fire the big shot, duck back to reload; each shot is an event that tanks and pilots respect.",
+    "repeats": "Raveshaw is the Nod single-shot big gun. Keep both only if the pierce line and the two-version character are each wanted."
+   },
+   {
+    "id": "renegade.nod.raveshaw",
+    "name": "Raveshaw",
+    "faction": "nod",
+    "class": "infantry",
+    "role_guess": "anti-armour; secondary anti-infantry",
+    "teaches": "A one-round railgun whose line passes through several characters, so lining enemies up in a corridor pays. Long wait between shots makes him poor in a close scramble.",
+    "patterns": [
+     "throw-explosive"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://cnc.fandom.com/wiki/Gideon_Raveshaw",
+     "https://cnc.fandom.com/wiki/Scorpion_railgun",
+     "https://cnc.fandom.com/wiki/Hand_of_Nod_(Renegade)",
+     "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest"
+    ],
+    "skirmish": "Standard C&C Mode sells him at the Hand of Nod for 1000, with an alternative mutated look that the wiki says is an easier sniper target. A campaign boss with a very different kit.",
+    "shooter_note": "Line up the tunnel, pierce a column, then find cover for the reload.",
+    "repeats": "Armored Sydney (heavy single shot). Mechanically the pierce trait is what sets him apart. The manual calls the gun a mass driver and rates it against vehicles; the wiki files its damage as laser."
+   },
+   {
+    "id": "renegade.gdi.mobius",
+    "name": "Mobius",
+    "faction": "gdi",
+    "class": "infantry",
+    "role_guess": "assault; secondary anti-infantry, anti-armour",
+    "teaches": "The costly all-rounder in a suit: the volt auto rifle has about the top damage rate in the game against anything and leaves a burn-like damage over time, but reaches only half as far as the basic rifle. Power balanced by reach.",
+    "patterns": [
+     "throw-explosive"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://cnc.fandom.com/wiki/Ignatio_Mobius",
+     "https://cnc.fandom.com/wiki/Black_Widow_Volt_auto_rifle",
+     "https://cnc.fandom.com/wiki/Barracks_(Renegade)",
+     "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest"
+    ],
+    "skirmish": "Standard C&C Mode sells him at the Barracks for 1000. The volt rifle also shocks and holds infantry in the campaign; the page ties that stun to the campaign, so do not carry it into multiplayer without a source.",
+    "shooter_note": "A walking brawler that melts whatever gets close and must close the gap to do it.",
+    "repeats": "Mendoza is the Nod twin with the same gun, health and price."
+   },
+   {
+    "id": "renegade.nod.black-hand-heavy-weapons-soldier",
+    "name": "Black Hand Heavy Weapons Soldier",
+    "faction": "nod",
+    "class": "infantry",
+    "role_guess": "assault; secondary anti-infantry, anti-armour",
+    "teaches": "The bargain middle tier: a laser chaingun that works on soldiers and vehicles alike, at under half the hero price. Shows what a mid-price generalist gets compared with a hero and a free soldier.",
+    "patterns": [
+     "throw-explosive"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://cnc.fandom.com/wiki/Heavy_weapons_soldier_(Black_Hand)",
+     "https://cnc.fandom.com/wiki/Tarantula_laser_chaingun",
+     "https://cnc.fandom.com/wiki/Hand_of_Nod_(Renegade)",
+     "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest"
+    ],
+    "skirmish": "Standard C&C Mode sells it at the Hand of Nod for 450. In the campaign the same enemy type may carry other heavy guns.",
+    "shooter_note": "The easy pick for base defence and pushes: hose down anything with an accurate beam stream.",
+    "repeats": "No new mechanic; it is here for the price ladder. First one to trim."
+   },
+   {
+    "id": "renegade.nod.flamethrower-infantry",
+    "name": "Flamethrower Infantry",
+    "faction": "nod",
+    "class": "infantry",
+    "role_guess": "anti-infantry",
+    "teaches": "A free class with a built-in counter: the fire-resistant suit takes fire far better, a captured flame tank included, while the burning stream is deadly up close, useless out of reach and needs numbers against vehicles and buildings. Free classes stay buyable after the barracks is gone.",
+    "patterns": [
+     "throw-explosive"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://cnc.fandom.com/wiki/Flamethrower_infantry_(Renegade)",
+     "https://cnc.fandom.com/wiki/Dragonfly_flamethrower",
+     "https://cnc.fandom.com/wiki/Hand_of_Nod_(Renegade)",
+     "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest"
+    ],
+    "skirmish": "Standard C&C Mode gives it free on the Nod side, even with the Hand of Nod destroyed.",
+    "shooter_note": "The free tunnel fighter: ambush around corners, set people alight, respawn and repeat.",
+    "repeats": "TD Chem Warrior is another short-range spray; no flame soldier is coded from these games yet."
+   },
+   {
+    "id": "renegade.shared.rocket-soldier-officer",
+    "name": "Rocket Soldier Officer",
+    "faction": "shared",
+    "class": "infantry",
+    "role_guess": "anti-armour",
+    "teaches": "The cheap counter to vehicles: unguided rockets with splash and long reach that fast vehicles can dodge and that barely scratch buildings. Gives the price floor for hurting a tank.",
+    "patterns": [
+     "throw-explosive"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://cnc.fandom.com/wiki/Rocket_soldier_officer",
+     "https://cnc.fandom.com/wiki/Locust_rocket_launcher",
+     "https://cnc.fandom.com/wiki/Nigel_Grant",
+     "https://cnc.fandom.com/wiki/Barracks_(Renegade)",
+     "https://cnc.fandom.com/wiki/Hand_of_Nod_(Renegade)"
+    ],
+    "skirmish": "Standard C&C Mode sells it on both sides for 225 at the infantry building. GDI also has Gunner at 400, who fires the same launcher faster.",
+    "shooter_note": "Lead your shots, stay at range and near a corner; a whole squad of these melts a lone tank.",
+    "repeats": "Rocket infantry is a common idea in the genre; kept as the low-price counter."
+   },
+   {
+    "id": "renegade.nod.mobile-artillery",
+    "name": "Mobile Artillery",
+    "faction": "nod",
+    "class": "vehicle",
+    "role_guess": "siege; secondary anti-infantry",
+    "teaches": "Steered artillery: huge splash at extreme range from a thin, slow hull, and each impact shakes the screen of people nearby so they cannot aim back. Also guards a tunnel mouth.",
+    "patterns": [],
+    "new_mechanics": [],
+    "pages": [
+     "https://cnc.fandom.com/wiki/Artillery_(Renegade)",
+     "https://cnc.fandom.com/wiki/Airstrip_(Renegade)",
+     "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest"
+    ],
+    "skirmish": "Standard C&C Mode sells it at the Airstrip for 450.",
+    "shooter_note": "Sit back and walk shells onto base doors and harvesters; anyone who gets behind you wins.",
+    "repeats": "Siege units are common (Catapult, Nakovalnya, SSM Launcher); the new twist is the aim-shaking hit, close to the suppress weapon trait. TD Mobile Artillery is not coded."
+   },
+   {
+    "id": "renegade.gdi.mobile-rocket-launcher-system",
+    "name": "Mobile Rocket Launcher System",
+    "faction": "gdi",
+    "class": "vehicle",
+    "role_guess": "siege; secondary anti-armour, anti-air",
+    "teaches": "A long-range volley with a soft lock: most, not all, of the six rockets follow the target, then a long reload. Good against fast vehicles and helicopters from cover, helpless up close, and usually the loser in a straight duel with the Nod artillery.",
+    "patterns": [],
+    "new_mechanics": [],
+    "pages": [
+     "https://cnc.fandom.com/wiki/Mobile_Rocket_Launcher_System_(Renegade)",
+     "https://cnc.fandom.com/wiki/Weapons_factory_(Renegade)",
+     "https://cnc.fandom.com/wiki/Apache_(Renegade)",
+     "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest"
+    ],
+    "skirmish": "Standard C&C Mode sells it at the Weapons Factory for 450.",
+    "shooter_note": "Fire the volley from behind a ridge, pull back, reload, repeat.",
+    "repeats": "Pairs with Mobile Artillery as the other side's long gun but plays differently (tracking versus splash). The unit page box and the factory page disagree on the seat count (2 or 4)."
+   },
+   {
+    "id": "renegade.nod.flame-tank",
+    "name": "Flame Tank",
+    "faction": "nod",
+    "class": "vehicle",
+    "role_guess": "assault; secondary anti-infantry",
+    "teaches": "A brawler with no reload at all: a never-ending twin flame stream that eats vehicles, soldiers and, in pairs or more, base defences and buildings, but only at short reach. The tank that makes a rush a plan.",
+    "patterns": [],
+    "new_mechanics": [],
+    "pages": [
+     "https://cnc.fandom.com/wiki/Flame_tank_(Renegade)",
+     "https://cnc.fandom.com/wiki/Airstrip_(Renegade)",
+     "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest"
+    ],
+    "skirmish": "Standard C&C Mode sells it at the Airstrip for 800 (the Airstrip page box swaps its price with the Light Tank).",
+    "shooter_note": "Close the distance behind cover and hold the trigger; caught in the open you die.",
+    "repeats": "Firestarter (walker with fire) is coded; this differs as a heavy rush tank with no reload."
+   },
+   {
+    "id": "renegade.shared.armored-personnel-carrier",
+    "name": "Armored Personnel Carrier",
+    "faction": "shared",
+    "class": "vehicle",
+    "role_guess": "transport",
+    "teaches": "The delivery truck for infantry attacks: tough hull, four seats, a machine gun and the weight to run people over. Its value is getting engineers and C4 carriers into the enemy base alive.",
+    "patterns": [
+     "carry-passengers"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://cnc.fandom.com/wiki/GDI_armored_personnel_carrier_(Renegade)",
+     "https://cnc.fandom.com/wiki/Nod_armored_personnel_carrier_(Renegade)",
+     "https://cnc.fandom.com/wiki/Weapons_factory_(Renegade)",
+     "https://cnc.fandom.com/wiki/Airstrip_(Renegade)",
+     "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest"
+    ],
+    "skirmish": "Standard C&C Mode sells it on both sides for 500; the two models look different and play the same. The GDI factory page box says two seats, the unit pages say four.",
+    "shooter_note": "Load the team, drive through the gate, everyone piles out at the door.",
+    "repeats": "Battle Bus, Technical and Combat Chinook carry teammates; here riders cannot shoot, only the gunner seat does."
+   },
+   {
+    "id": "renegade.gdi.humvee",
+    "name": "Humvee",
+    "faction": "gdi",
+    "class": "vehicle",
+    "role_guess": "raider; secondary anti-infantry, scout",
+    "teaches": "The cheap early car and the clearest example of the game's seat rule: alone you drive and shoot, with a mate the gun moves to them. Shoots and runs over soldiers, and falls to almost anything heavier.",
+    "patterns": [],
+    "new_mechanics": [],
+    "pages": [
+     "https://cnc.fandom.com/wiki/Humvee_(Renegade)",
+     "https://cnc.fandom.com/wiki/Buggy_(Renegade)",
+     "https://cnc.fandom.com/wiki/Weapons_factory_(Renegade)",
+     "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest"
+    ],
+    "skirmish": "Standard C&C Mode sells it at the Weapons Factory for 350. The Nod Buggy at 300 is its slightly faster, weaker twin.",
+    "shooter_note": "Early-game dash across the map, harassing walkers and ferrying a second player to the gun.",
+    "repeats": "Technical and Jackrabbit are fast light cars; the Humvee adds little beyond the driver/gunner split. An early trim choice."
+   },
+   {
+    "id": "renegade.nod.apache",
+    "name": "Apache",
+    "faction": "nod",
+    "class": "aircraft",
+    "role_guess": "raider; secondary anti-infantry",
+    "teaches": "A one-pilot gunship flown by hand: machine gun plus rockets with no ammunition stock to run out, very thin armour, and ground answers that a player can learn (chainguns, rockets, the ion cannon rifle, a ramjet, even a tank barrel raised at it).",
+    "patterns": [],
+    "new_mechanics": [],
+    "pages": [
+     "https://cnc.fandom.com/wiki/Apache_(Renegade)",
+     "https://cnc.fandom.com/wiki/Orca_(Renegade)",
+     "https://cnc.fandom.com/wiki/Medium_tank_(Renegade)",
+     "https://cnc.fandom.com/wiki/Airstrip_(Renegade)",
+     "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest"
+    ],
+    "skirmish": "Standard C&C Mode sells it only on flying maps, for 900 (added by patch 1.030). The Airstrip page box mixes up its price and seats with the transport helicopter.",
+    "shooter_note": "Hit and run from the air: catch lone soldiers, strafe, leave before the rockets find you.",
+    "repeats": "TD Orca is coded and is the GDI twin here; the Apache is proposed for the untouched Nod side. The wiki pages disagree on whether it carries rockets as sold (the background text doubts it, the box lists them)."
+   },
+   {
+    "id": "renegade.gdi.mammoth-tank",
+    "name": "Mammoth Tank",
+    "faction": "gdi",
+    "class": "vehicle",
+    "role_guess": "assault; secondary anti-armour, anti-air",
+    "teaches": "The top of the price list: twin cannons and Tusk missiles that can be aimed at aircraft with practice, and a slow self-repair that restores health but never the armour layer, so it still needs a mender and an escort.",
+    "patterns": [],
+    "new_mechanics": [],
+    "pages": [
+     "https://cnc.fandom.com/wiki/Mammoth_tank_(Renegade)",
+     "https://cnc.fandom.com/wiki/Weapons_factory_(Renegade)",
+     "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest"
+    ],
+    "skirmish": "Standard C&C Mode sells it at the Weapons Factory for 1500.",
+    "shooter_note": "A team's big investment: one driver, one gunner, a Hotwire walking alongside.",
+    "repeats": "The RA1 Mammoth Tank already teaches twin weapons and self-repair; keep only to fill the very-high price band or for the health-versus-armour split."
+   }
+  ],
+  "coverage_note": "Spread: 9 infantry, 6 ground vehicles, 1 aircraft. Standard C&C Mode sells no walker, hovercraft, ship or drone. Sides: GDI 7, Nod 7, shared 2. Price bands: very low (Flamethrower free, Rocket Soldier Officer 225), low (Hotwire, Stealth Soldier, Heavy Weapons Soldier, Artillery, MRLS, APC, Humvee, 350-500), medium (Flame Tank, Apache), high (Havoc, Sydney, Raveshaw, Mobius, 1000), very high (Mammoth 1500). Roles: support, infiltrator, marksman, anti-armour, anti-infantry, assault, siege, transport, raider. If trimming to about 9: Hotwire, Stealth Soldier, Havoc, Raveshaw or Sydney, Flamethrower Infantry, Mobile Artillery, MRLS, Flame Tank, APC. Game-wide rules for the game-level notes, not unit reasons: every character carries at least one timed C4 (so every infantry record would link throw-explosive) and a pistol. Beacons (ion strike, nuke) are bought at a purchase terminal by any character, link bombard-area, cannot be placed while moving or shooting, can be disarmed, and end the match from the enemy pedestal; the manual names only the Engineer as disarmer, the wiki adds technicians and Hotwire. Sources give the countdown differently (about a minute, or 30 and 48 seconds by side). Vehicles seat driver, then gunner, then passengers, and a lone driver fires (manual), which fits the driver-gunner crew model. Empty vehicles can be taken by others (Stealth Soldier page, and a manual line in its general section); the registry pattern hijack-vehicle is not linked per unit for that. Infantry have a health layer and an armour layer. Losing the power plant raises purchase prices according to the manual and StrategyWiki, while CNCNZ puts that on the refinery. Left out on purpose: Stealth Tank (Tiberian Dawn gave it; steering adds only tracks and engine noise as tells and a one-seat cockpit), Chem Warrior (Tiberian Dawn gave it; Renegade adds a blast on death and Tiberium immunity, worth a look if a death-blast infantry is wanted), Engineer and Grenadier (Tiberian Dawn; the free Engineer is a weaker Hotwire), twins Technician, Mendoza, Sakura, Buggy and Orca, Gunner, Deadeye and Black Hand Sniper, Patch (Tiberium flechettes), officers, shotgun and rifle soldiers, Medium and Light Tank (baseline tanks; the Medium gun can be raised at low aircraft), transport helicopter (a flying carrier like several already coded; sources disagree on its seats). Not in standard C&C Mode: Recon Bike (only on maps that add it), SSM Launcher (campaign only), Chameleon and the extra characters (only with a server extras setting), Harvester (never bought).",
+  "tool_problems": [
+   "page-text.mjs: asked for https://www.gamerevolution.com/?p=29231 (a Renegade FAQ found by web search); the site answered HTTP 403, so it was left alone and not used."
+  ]
+ }
+}
