@@ -41,7 +41,7 @@ This is the record of the pattern phase for batch R5 (runbook, section 5).
 
 ## Pairs that look alike
 
-A card should not hold the same play twice. `same_mechanic` in `data/generator/rules.json` is the list of pairs that never share a card. The writers and skeptics propose the first 13. The final review added number 14, and the check after batch R2 came in added 15 and 16. All would be "repeat": two abilities that stay apart, but not on one card.
+A card should not hold the same play twice. `same_mechanic` in `data/generator/rules.json` is the list of pairs that never share a card. The writers and skeptics proposed the first 13. The final review added number 14, and the check after batch R2 came in added 15 and 16. **Mustafa said yes to all 16** on 27 December 2026 ("Yes, all 16", on a decision card), so they are in the list, with the notes R5-01 to R5-16. All are "repeat": two abilities that stay apart, but not on one card. A pair counts only for the versions named in it.
 
 | # | New | Other | Why |
 |---|---|---|---|

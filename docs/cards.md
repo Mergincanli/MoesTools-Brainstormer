@@ -10,7 +10,7 @@ and so will the units.
 Roll your own: `npm run roll -- --seed <any text>`. Add `--flavour soviet`, `--tier t2`, `--class walker`, `--role scout`, `--spice 4` or `--parts 8` to steer it,
 and `--count 5` for five at once.
 
-Rolled on data version `f480b3fd6008b9046721e907e7c125a90a420f35b89286a98b28c04c951901a7` with generator version 0.5.1.
+Rolled on data version `cf289f7bf9ffe8fdcd05101e79ad65195e14fb3a22375d3a31319b03aaf584aa` with generator version 0.5.1.
 
 Spice runs from 1 (grounded: common parts that fit the flavour) to 5 (wild: rare mixes).
 
@@ -535,8 +535,8 @@ Infantry · T2 · Allies · role: Anti-air · spice 3 · seed `allied-t2-33~2`
 #### Abilities
 
 - **Parhelion Kennel** (signature): Toggle / mode switch, Spammable cooldown, key Q. The owner stays put and steers one drone by hand inside a leash. It can scout over cliffs and walls, mark targets or strike from beyond the enemy's reach; the owner stands still and exposed, and losing the drone or taking damage hands control back.
-- **Reinforce a squad**: Triggered. AI followers come with it, and each one lost comes back by itself after a delay, free, up to a cap. They are workers or an escort, and the whole crew ends when it dies.
-- **Hold a beam that builds up**: Channel, Medium cooldown, key R. Holds a beam that also hurts and slows whatever stands right beside its target, and grows stronger every second it is held.
+- **Relay a shot off an ally**: Passive. While you stand still, teammates' direct shots that reach you leave again toward where you aim, so their fire carries far past its own reach.
+- **Spread favoured ground**: Active, Medium cooldown, key R. Your team's ground slowly heals anyone on your side who stands on it. It is a place to fall back to between fights instead of going home, and it stops helping the moment you are drawn off it.
 
 #### Team play
 
@@ -544,19 +544,19 @@ Spotter: Move up with its drones or minions and follow up while they work, so th
 
 #### How it plays
 
-- As the player: Press Q to send out your drones or minions: they work apart from you and can be shot down. There is no key for the refill: lost squad members or followers come back after a wait, so your job is to stay alive. Pick a target that can't leave and stay on it: the beam is weak at first and deadly after a few seconds.
+- As the player: Press Q to send out your drones or minions: they work apart from you and can be shot down. You make one long shot with a teammate: one of you holds still as the relay and the other fires into them. Lay your ground before the fight and where the fight will be: a lane to the objective, a flank route, the spot your side falls back to.
 - Facing it: You can shoot its drones or minions, catch them with splash, or get out of their path, sight and reach.
 - For teammates: Guard the unit itself: if it dies, its drones or minions usually go with it.
 - What others see: Its drones or minions carry a team-coloured light and cast a shadow, so they read over terrain from above.
-- Controls: LMB Sniper, RMB Small arms, Q Parhelion Kennel, R Hold a beam that builds up
+- Controls: LMB Sniper, RMB Small arms, Q Parhelion Kennel, R Spread favoured ground
 
 #### Strong against
 
 - Structures (target): Its drones or minions help it against buildings and fixed defences, so it need not face them alone.
 - Deploy a turret (ability): Its drones or minions can make a turret waste its fire on them.
-- Marksman / overwatch (role): Picking off one member at a time barely dents a squad that refills between shots.
-- Heavy or more (armour): A big health pool gives the beam the time it needs to reach full heat.
-- Deploy / anchor (movement trait): An anchored enemy has to pack up before it can get away, and the beam is hot by then.
+- Medium or less (range): Shots passed on through it arrive from farther off than these can answer.
+- Medium (armour): Its weapons deal damage that is strong against this armour.
+- Heavy (armour): Its weapons deal damage that is strong against this armour.
 
 #### Countered by
 
@@ -564,36 +564,36 @@ Spotter: Move up with its drones or minions and follow up while they work, so th
 - Splash (weapon trait): Area damage clears its drones or minions, several at once where they bunch up.
 - EMP (weapon): EMP can destroy its drones or minions, and hacking can shut them off for a moment.
 - Raider / flanker (role): A fast flanker can go straight for the unit itself, and its drones or minions usually fall when it dies.
-- Anti-infantry (role): Fast-firing anti-infantry weapons keep the soft followers down and stop their work.
+- Marksman / overwatch (role): Can pick it off from afar while it holds still.
 
 #### Strengths
 
 - Launch drones (ability): Its drones or minions can work round corners and soak a few shots, so one player can press two places at once. Paid for by: Launch drones (ability).
-- Reinforce a squad (ability): Its followers come back by themselves and for free, so killing them only buys a delay. Paid for by: Reinforce a squad (ability).
-- Hold a beam that builds up (ability): Its beam slows what it burns, so the target finds it harder to leave before the heat is up. Paid for by: Hold a beam that builds up (ability).
+- Relay a shot off an ally (ability): Teammates can pass shots through it and hit places far past their own reach. Paid for by: Relay a shot off an ally (ability).
+- Spread favoured ground (ability): Gives its side a place near the front to mend between fights, with no healer standing by. Paid for by: Spread favoured ground (ability).
 - Long (range): You can open fire before they are close enough to answer. Paid for by: Long (range).
 
 #### Weaknesses
 
 - Launch drones (ability): While flying its drone it can't move and is left exposed, and the drone can't leave a short leash.
-- Reinforce a squad (ability): Its followers are soft and work or fight away from it, and its own death ends the whole crew.
-- Hold a beam that builds up (ability): It has to stay on one target in plain view, and a broken hold throws the build-up away.
+- Relay a shot off an ally (ability): It does its part only while standing still, which makes it an easy mark.
+- Spread favoured ground (ability): The edge stays on the ground it covers: lured elsewhere, or with the patch cleared, it counts for nothing.
 - Long (range): Cluttered ground hides targets, and then the extra reach buys nothing.
 
 #### Balance hints
 
-Cost Medium, power 7 of 10, complexity 5 of 10, 3 keys. Without its parts: cost Low, power 5.
+Cost High, power 7 of 10, complexity 6 of 10, 3 keys. Without its parts: cost Medium, power 5.
 
 #### Counterplay
 
 - Shoot its drones or minions: each has its own health, so steady fire brings it down.
 - Use splash: area damage hits its drones or minions, and clears several at once where they bunch up.
-- Killing a few only buys time, so finish the whole group or destroy what keeps refilling it.
-- Break the stream early, with a wall, with distance or with a shove at its user: what it has built up is lost, at once or step by step.
+- Kill whoever is holding still as the relay: without them the shot reaches no farther than the gun that fired it.
+- Fight it elsewhere: the ground helps only the side that spread it, so draw the fight off the patch or wait until they leave it.
 
 #### Inspiration
 
-- Patterns: `launch-drones`, `reinforce-squad`, `channel-ramping-damage`
+- Patterns: `launch-drones`, `relay-off-ally`, `spread-favoured-ground`
 - Source units: `hw1.prophet-of-regret.prophet-of-regret`, `sc2.protoss.carrier`, `tempest-rising.gdf.drone-operator`
 
 ### Icefall R3
@@ -1127,7 +1127,7 @@ Drone / support · T3 · Soviets · role: Anti-infantry, Frontline assault (also
 - **Rivet Wall** (signature): Channel, Medium cooldown, key Q. Keep a beam on the target until the strike lands; it is called off if you let go, are stunned or die, and you cannot fire meanwhile.
 - **Draw fire**: Active, Long cooldown, key R. On R, enemies around you are marked for a few seconds: they do full damage to you and much less to everyone else.
 - **Slam the ground**: Active, Short cooldown, key Shift. Slam the ground: every enemy in the ring around you is hurt and shoved away from you.
-- **Become invulnerable**: Triggered. For a few seconds every hit heals it instead of hurting it; it starts on a key or by itself when health drops low, then has to recharge.
+- **Fortify on death**: Triggered. A lethal blow turns it into a helpless shell, and it comes back if the shell survives a few seconds. It returns whole or with the health the shell has left, and the cooldown is long.
 
 #### Team play
 
@@ -1135,7 +1135,7 @@ Needs an escort: A teammate's stun, slow or pull keeps enemies in the circle unt
 
 #### How it plays
 
-- As the player: Press Q, mark the target spot and confirm; the strike lands there after a set delay. Press R when a teammate is in trouble: for a few seconds the fire meant for them hurts them less or comes to you. Get in among several enemies on the ground, then slam: the ring hits all of them at once, and you do not have to aim. No key: each attack run is a commitment, and aimed fire can't stop it.
+- As the player: Press Q, mark the target spot and confirm; the strike lands there after a set delay. Press R when a teammate is in trouble: for a few seconds the fire meant for them hurts them less or comes to you. Get in among several enemies on the ground, then slam: the ring hits all of them at once, and you do not have to aim. Where you fall matters, because what is left stays there: when you are nearly gone, pick your spot.
 - Facing it: A warning appears at the spot with a rising sound; leave it or get behind hard cover. Something is clinging to you: hold F to throw it off.
 - For teammates: Spotters matter: a scout or a reveal finds targets beyond the caster's own sight.
 - What others see: A team-coloured marker on the ground at the target that both teams see, with a shrinking ring or countdown and a rising sound.
@@ -1162,7 +1162,7 @@ Needs an escort: A teammate's stun, slow or pull keeps enemies in the circle unt
 - Bombard an area (ability): Lands a heavy hit on a chosen spot, hard enough to clear a point or wreck a deployed vehicle. Paid for by: Bombard an area (ability).
 - Draw fire (ability): For a few seconds it takes the heat off its teammates, who can shoot, heal or get away. Paid for by: Draw fire (ability).
 - Slam the ground (ability): Hits every enemy on the ground around it at once, with no need to aim. Paid for by: Slam the ground (ability).
-- Become invulnerable (ability): For a few seconds every hit heals it, and the window can start by itself to save it at low health. Paid for by: Become invulnerable (ability).
+- Fortify on death (ability): Comes back from a lethal blow if its shell survives a few seconds. Paid for by: Fortify on death (ability).
 
 #### Weaknesses
 
@@ -1170,11 +1170,11 @@ Needs an escort: A teammate's stun, slow or pull keeps enemies in the circle unt
 - Bombard an area (ability): It must stand exposed and hold the beam until impact, unable to fight, and the strike is lost if it is interrupted.
 - Draw fire (ability): It asks to be shot at, and afterwards it has to recharge while the enemies are still close.
 - Slam the ground (ability): The ring starts right under it, so it has to get in among the enemy before the slam does anything.
-- Become invulnerable (ability): Outside its short window it has no protection, and one blow that takes it from healthy to dead beats the automatic start.
+- Fortify on death (ability): Helpless in the shell, so enemies who keep shooting finish it, and the long cooldown means the next death is final.
 
 #### Balance hints
 
-Cost Very high, power 9 of 10, complexity 7 of 10, 3 keys. Without its parts: cost High, power 5.
+Cost Very high, power 8 of 10, complexity 7 of 10, 3 keys. Without its parts: cost High, power 4.
 
 #### Counterplay
 
@@ -1182,11 +1182,11 @@ Cost Very high, power 9 of 10, complexity 7 of 10, 3 keys. Without its parts: co
 - Keep moving and spread out; strikes punish stationary and clumped targets.
 - Wait it out: it lasts only a few seconds, so step out of reach or hold your fire, then pick your targets again.
 - Stay out of its reach: the ring has a fixed edge, and nothing beyond that edge is touched.
-- Stop wasting fire and wait it out: back off, reposition and save your burst for the moment it ends.
+- Plan past the first kill: the wreck or shell it leaves has health of its own, so be ready to keep shooting after it falls.
 
 #### Inspiration
 
-- Patterns: `bombard-area`, `draw-fire`, `ground-slam`, `become-invulnerable`
+- Patterns: `bombard-area`, `draw-fire`, `ground-slam`, `fortify-on-death`
 - Source units: `iron-harvest.rusviet.nakovalnya`, `supcom.cybran.plan-b`, `uaw.hierarchy.orlok-the-eternal`
 
 ### Aster A2

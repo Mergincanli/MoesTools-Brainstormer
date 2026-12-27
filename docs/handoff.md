@@ -220,6 +220,11 @@ CI runs four check jobs on every push; it was green on each head it has finished
 
 **Decided on 26 December 2026,** on a decision card: **the full generator, plan step 5** (pull request #20): "Yes, start it" (25 December, 21:49 Amsterdam), and after the exact words of every new rule, schema line and sentence: "Yes, all of it, and merge" (26 December, 12:42 Amsterdam). Two things differ from what he approved before, and he was told of both: a remix never breaks a rule (the plan said that it shows a warning), and one-of-a-kind units are now more common than limited ones (`counts.availability`; on 13 November it was the other way around).
 
+**Decided on 27 December 2026,** on decision cards:
+
+1. **Batches R2 (part 1) and R5 go into the app** (pull requests #24 and #25): "Yes, put them in", once for each.
+2. **The 16 look-alike pairs of batch R5** ([table](../research/r5/patterns/README.md)): "Yes, all 16". They are in `same_mechanic` in `data/generator/rules.json`, so no card holds both halves of a pair.
+
 **Still open:**
 
 1. The five questions from R3's prep (pull request #6, items 3 to 7). He gave no other answer, so the units stay coded by the recommended answers:
