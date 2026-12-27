@@ -10,7 +10,7 @@ and so will the units.
 Roll your own: `npm run roll -- --seed <any text>`. Add `--flavour soviet`, `--tier t2`, `--class walker`, `--role scout`, `--spice 4` or `--parts 8` to steer it,
 and `--count 5` for five at once.
 
-Rolled on data version `bff08a653d7cec18f35ec88288f08d08aaf8fc8c3e767caac52c7c17c3c06178` with generator version 0.5.0.
+Rolled on data version `942b2bd31d53555fbd07ba3275f01268879b30a6d0ee402d6bf493655336893a` with generator version 0.5.0.
 
 Spice runs from 1 (grounded: common parts that fit the flavour) to 5 (wild: rare mixes).
 
@@ -62,8 +62,7 @@ Infantry · T1 · Soviets · role: Anti-air, Anti-infantry (also) · spice 2 · 
 
 1. Find them with the loud radio before they find you.
 2. Sweep the flamethrower across the whole group.
-3. Then use Piston Breaker for the big hit.
-4. Leave the shoulder flak gun between you and them.
+3. Leave the shoulder flak gun between you and them.
 
 #### At the first rank, choose one
 
@@ -178,8 +177,7 @@ Walker / mech · T2 · Soviets · role: Frontline assault, Anti-armour (also) ·
 
 1. Get close behind the hidden hatch before anyone looks your way.
 2. Open up with the laser and keep it on them.
-3. Then use Boar Grow at the moment they all shoot back.
-4. Leave behind the smoke tubes.
+3. Leave behind the smoke tubes.
 
 #### At the first rank, choose one
 
@@ -292,8 +290,7 @@ Walker / mech · T3 · Soviets · role: Anti-armour · spice 3 · seed `soviet-t
 
 1. Find them with the probe arm before they find you.
 2. Pick the wall, not the enemy, and let the machine gun do the corner.
-3. Then use Elk Breaker for the big hit.
-4. Leave the rockets between you and them.
+3. Leave the rockets between you and them.
 
 #### At the first rank, choose one
 

@@ -85,6 +85,16 @@ describe('changing a unit by hand', () => {
       good(next); good(off)
     }
   })
+  it('the only part for a place takes its next weapon, fired by who fired the last', () => {
+    const mine = setHand(app, start('probe-51', { class: 'hover', parts: 5 }), 'coax', true)
+    const was = mine.now.build.parts.find(p => p.at === 'coax'), now = refit(app, mine, 'coax').now.build.parts.find(p => p.at === 'coax')
+    assert.deepEqual([was.hand, now.id, now.family === was.family, !!now.hand], [true, was.id, false, true])
+  })
+  it('goes on giving another part after a full round of a place', () => {
+    let b = start('probe-0', { class: 'infantry', parts: 2 })
+    const at = 'sides', part = () => b.now.build.parts.find(p => p.at === at)?.id
+    for (let i = 0; i < 20; i++) { const was = part(); b = refit(app, b, at); assert.notEqual(part(), was, `swap ${i}`) }
+  })
   it('puts a picked part on its place', () => {
     for (const b of some) for (const at of placesOf(app.shop, b.now.card).slice(0, 4)) {
       const o = optionsAt(app.shop, b.now.card, b.now.build, at)[0]

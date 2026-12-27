@@ -298,7 +298,7 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Warp Prism (StarCraft II) | Transport | a role for a unit that is itself a spawn point |
 | Overlord (StarCraft II) | Logistics | a role for units that hold up the team's unit cap |
 | Tempest Sphere (Tempest Rising) | Anti-infantry, Frontline assault | a base-breaking (anti-structure) role |
-| Spartan Tank (Command & Conquer 4: Tiberian Twilight) | Anti-armour, Frontline assault | Area denial *(another term won)* |
+| Spartan (Command & Conquer 4: Tiberian Twilight) | Anti-armour, Frontline assault | Area denial *(another term won)* |
 | Spider Tank (Command & Conquer 4: Tiberian Twilight) | Anti-armour | Raider / flanker *(another term won)* |
 | Battle Bus (Command & Conquer: Generals) | Transport, Anti-infantry, Anti-armour | Area denial *(another term won)* |
 | Brute Chieftain (Halo Wars) | Frontline assault, Disabler / control, Anti-infantry | Anti-armour *(another term won)* |
@@ -493,7 +493,7 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 
 | Unit | Got | Wanted |
 |---|---|---|
-| Spartan Tank (Command & Conquer 4: Tiberian Twilight) | bail-out (proposal) | a second-life outcome: the first deadly blow leaves a fixed gun with its own health that fights until it falls too |
+| Spartan (Command & Conquer 4: Tiberian Twilight) | bail-out (proposal) | a second-life outcome: the first deadly blow leaves a fixed gun with its own health that fights until it falls too |
 | Cyborg Commando (Command & Conquer 4: Tiberian Twilight) | respawn (proposal) | a second-life outcome: the first deadly blow leaves a crippled form that fights on until it falls too |
 | Battle Bus (Command & Conquer: Generals) | bail-out (proposal) | a second-life outcome: the lethal hit turns the hull into a static bunker with fresh health whose riders survive hurt and keep fighting until it falls |
 | M.A.D. Tank (Command & Conquer: Red Alert) | Bail out | crew that leave when a self-destruct starts |
@@ -503,7 +503,7 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 
 | Unit | Got | Wanted |
 |---|---|---|
-| Spartan Tank (Command & Conquer 4: Tiberian Twilight) | Directional armour | a second-life armour model: a deadly hit starts another, smaller health bar in a new form |
+| Spartan (Command & Conquer 4: Tiberian Twilight) | Directional armour | a second-life armour model: a deadly hit starts another, smaller health bar in a new form |
 | Cyborg Commando (Command & Conquer 4: Tiberian Twilight) | Directional armour, Self-repair | a second-life armour model: a deadly hit starts another health bar in a new form |
 | Battle Bus (Command & Conquer: Generals) | Single health bar | a second-life armour model: a lethal hit starts one more, larger health pool in a new form |
 | William Mason (Iron Harvest) | Downed, revivable | an outer shell with its own health over a pilot who fights on when it breaks |
@@ -536,7 +536,7 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | `mobility/traits` | Sentry Drone (Command & Conquer: Generals) | none | an automatic deploy step: the unit stops and unpacks before its weapon can fire and packs up before it moves, with no button |
 | `mobility/traits` | Mammoth Tank (Command & Conquer: Red Alert) | Crush | crush that runs over infantry only |
 | `mobility/traits` | Submarine (Command & Conquer: Red Alert) | none | burrow, as an automatic dive |
-| `modes` | Spartan Tank (Command & Conquer 4: Tiberian Twilight) | no class or body change | a structure class and body plan for a vehicle's fixed gun form |
+| `modes` | Spartan (Command & Conquer 4: Tiberian Twilight) | no class or body change | a structure class and body plan for a vehicle's fixed gun form |
 | `modes` | Battle Bus (Command & Conquer: Generals) | no class or body change | a structure class and body plan for a vehicle's static bunker form |
 | `modes` | Skitterer (Halo Wars 2) | (none) | an attached mode |
 | `modes` | Slave Miner (Command & Conquer: Red Alert 2) | no class or body change | a structure class and body for a deployed building form |

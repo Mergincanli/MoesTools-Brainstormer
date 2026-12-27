@@ -115,7 +115,7 @@ You drop a cloud that blinds both sides, then spend those hidden seconds crossin
 
 ### 18. Prime, then set it off
 
-You lay something harmless, wait for the enemy to forget it, and then you or a teammate sets it off. The best moments need two people who talk. Enemies can clear out before the spark, spread out, or hunt whoever is about to give it. Build Shoot to burst first, then Primed cloud once clouds are easy to read. Watch chains of set-ups: keep each one small and short-lived, or one spark wipes a whole team.
+You lay something that does little by itself, and once it has caught enemies, you or a teammate sets it off. The best moments need two people who talk. Enemies can clear out before the spark, spread out, or hunt whoever is about to give it. Build Shoot to burst first, then Primed cloud once clouds are easy to read. Watch chains of set-ups: keep each one small and short-lived, or one spark wipes a whole team.
 
 ### 19. Throw an explosive
 

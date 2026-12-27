@@ -12,7 +12,7 @@
 // 2. Ids: every pattern, variant, word-list term and typed link the files name exists (x-vocab terms are already
 //    checked by the schema; this adds patterns, variants, links and map keys).
 // 3. Cross-checks against the data and the sheet: sets that must equal a word list, the sheet's own counts
-//    (hard-control list 59 = 48 stun + 11 latch, 849 working names, 3,016 signature names, 110 bank words), the
+//    (hard-control list 64 = 52 stun + 12 latch, 849 working names, 3,016 signature names, 110 bank words), the
 //    pattern points table of section 10 and the example card's scores. The Soviet, Allied and Empire words stand in the
 //    order of section 11; a sheet without those lists fails.
 // 4. Texts: every template's card fields exist in the card schema, every placeholder has a fill, every derived link
@@ -272,7 +272,7 @@ for (const [i, e] of HC.entries.entries()) {
 }
 const nListed = listed.stun + listed.latch
 if (nListed !== 64 || listed.stun !== 52 || listed.latch !== 12) err(`rules hard_control: ${nListed} variants listed (${listed.stun} stun, ${listed.latch} latch); the sheet counts 64 (52 stun, 12 latch)`)
-else say('rules hard_control: 64 variants listed, 52 stun and 12 latch, as the sheet counts (hard-control.mjs)')
+else say('rules hard_control: 64 variants listed, 52 stun and 12 latch, as the sheet counts')
 if (!eqSet(noEscape, ['confuse-enemies/curse-one-ally', 'passenger-sets-weapon/tool-seat', 'dash/pin-charge'])) err(`rules hard_control: variants with no escape ${noEscape.join(', ')}; the sheet names curse-one-ally, tool-seat and pin-charge`)
 // the sheet: 3 variants are kept off cards (those with no escape)
 const usesKey = k => terms['ability-kinds'][k].uses_key
