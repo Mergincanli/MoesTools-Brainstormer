@@ -1,6 +1,6 @@
-# R2 merge pass: Tiberian Dawn and Command & Conquer 4
+# R2 merge pass
 
-The record of the merge pass for the first part of batch R2 (runbook, section 4).
+The record of the merge pass of batch R2 (runbook, section 4). Parts 1 and 2 are about Tiberian Dawn and Command & Conquer 4, part 3 about Renegade and part 4 about Kane's Wrath.
 
 ## Part 1: joining the 19 units
 
@@ -51,4 +51,4 @@ The five checked jobs `j15-cnc3` to `j19-cnc3` are joined in `data/units/cnc3.js
 | Mechapede, Devourer Tank, Venom | the lasers' delivery: beam becomes hitscan | in the game data each shot lands at once and does its harm in one lump; the Avatar's checker had read it so, and the same reading now holds for the whole game |
 | Avatar | countered_by: weapon:explosives becomes pattern:execute-target | a Commando's charge is an ability with its own button, and grenades barely scratch the walker (consistency check) |
 
-One finder then read the 11 units side by side, with the notes, the pages, the released game data and like units of other games: 4 findings, all confirmed against the game data and fixed ([consistency-cnc3.json](consistency-cnc3.json)). Besides the link above they are facts in notes: what the Avatar can run over, which donors outrun it, and whose Obelisks a Beam Cannon can charge.
+One finder then read the 11 units side by side, with the notes, the pages, the released game data and like units of other games: 4 findings, all put in after a look at the game data ([consistency-cnc3.json](consistency-cnc3.json)). One of them (KW-04) was wrong: a second data file limits a Beam Cannon's charge to its owner's Obelisks. The sample check found it, and the old text is back ([checker/result.json](../checker/result.json)). Besides the link above, the other two are facts in notes: what the Avatar can run over, and which donors outrun it.

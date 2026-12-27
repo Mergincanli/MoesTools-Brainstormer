@@ -58,9 +58,9 @@ Recodes: Beam Cannon loses buffer.
 
 **305. Magazine from a number in a table** (medium)
 
-The rule now (weapon traits): its first half says that a reload time in a table does not count. Its last half says that a clip in the sources makes it a magazine. Shooters list a clip for every gun, so coders split on almost all of them. The batch notes now say: only when a page tells the pause as part of the fight.
+The rule now (weapon traits): magazine is set only when the sources show the reload as part of how the weapon fights, and a reload time in a table does not count. A later sentence is about bursts that repeat. It says that only a clip or an ammunition count makes such a burst a magazine. Shooters list a clip for nearly every gun, and several coders read that sentence as "any listed clip counts". So they split.
 
-Proposed: put that sentence in the rule.
+Proposed: say in the rule that a clip size in a table is not enough by itself either.
 
 Recodes: none.
 
@@ -138,9 +138,9 @@ Recodes: none.
 
 **315. Two sight figures** (medium)
 
-The rule now (range): off-screen means that the weapon reaches past what the unit sees. Kane's Wrath gives each unit two figures, one for seeing and a smaller one for clearing the fog. The registry takes the smaller one, so the Beam Cannon is off-screen, although its beam needs a clear line to the target.
+The rule now (range): off-screen means that the weapon reaches past what the unit sees. The data of Kane's Wrath gives each unit two figures: how far it clears the fog, and a vision figure. The registry takes the fog figure, which is the larger one for most units. The Beam Cannon is the other way round: it clears the fog half as far as it shoots, and its vision figure equals its reach. So it is coded off-screen, although its beam needs a clear line to the target.
 
-Proposed: take the larger figure where a game gives two, and keep off-screen for guns that really need a spotter.
+Proposed: for the off-screen test in this game, use the larger of the two figures. Off-screen is then kept for guns that really need a spotter.
 
 Recodes: Beam Cannon, off-screen to long.
 
@@ -162,7 +162,7 @@ Recodes: the Mechapede has to be worked out again.
 
 **318. What a unit gains from riders, donors and bought parts** (low)
 
-The rule now (armour models) names only choices at the start of a match. The MARV repairs itself with an engineer aboard, and the Mechapede's bought segments have health of their own. The batch codes the unit as it is bought and tells the rest in a note.
+The rule now (armour models) names only the parts that a player picks before the fight. The MARV repairs itself with an engineer aboard, and the Mechapede's bought segments have health of their own. The batch codes the unit as it is bought and tells the rest in a note.
 
 Proposed: write that sentence in the rule.
 
@@ -191,6 +191,9 @@ Recodes: none.
 | Weapon trait: a blast that shakes the view of those nearby | Mobile Artillery | no (same family as R4 195) |
 | Two looks with a different size | Raveshaw | no |
 | Tag for a large health pool | Mobius | no |
+| Pattern: harvest on the move, with no drop-off | MARV | no |
+| Pattern: charge the weapon at a resource field | Devourer Tank | no |
+| Role: anti-air only through a teammate's mirror | Beam Cannon | no |
 | Pattern: call an airlift for yourself | Saboteur, Beam Cannon, Zone Shatterer | no |
 | Pattern: mend a building or bridge at once | Saboteur | no |
 | Pattern: disarm a planted charge | Hotwire | covered by versions of repair-allies and throw-explosive |

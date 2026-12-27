@@ -63,7 +63,7 @@ Four pattern files, in two groups. Each had a writer, then a skeptic of the othe
 | `brace` | planned since the start, never had an example | defence | Titan (Steel Talons) | 5 | 2 + 3 | 4 | high |
 
 - **What the corrections changed.** A beacon is an active ability, not a deploy; dropping flat is a deploy, not a toggle. Two kinds of brace said that they beat fast raiders and that fast enemies beat them. Five lines were not true for every unit that can print them.
-- **What the generator had to learn:** the four rows of the points table and the workshop words. No hard control among them. `brace` is a plain mechanic, so it stays out of the top 30; the top 30 is the same as before.
+- **What the generator had to learn:** the four rows of the points table and the workshop words. No hard control among them. `brace` is a plain mechanic, so it stays out of the top 30; the top 30 holds the same patterns as before, with places 3 and 4 swapped.
 - **Two fit notes went** from the units (Venom and Titan): the variants carry-the-mirror and unshakeable now say what they asked for.
 - **Left for the rule-fix round:** `tether-to-target`, variant nearest-first, has the same clash as `brace` had (it beats raiders, and fast enemies beat it). The Raven's Narc and TAG (MechWarrior) could link `spot-for-artillery` too.
 

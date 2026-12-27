@@ -9,7 +9,7 @@ Three short names are used below. A **tag** is a short matchup label, such as "h
 | Item | The problem | What I recommend |
 | --- | --- | --- |
 | 228 | A soldier who throws grenades is coded as artillery. | A thrown grenade should not give siege. |
-| 229 | A truck that unpacks into a base could be read as anti-tank and anti-air through the turrets it builds. | A turret or wall that a unit builds gives area denial only; mines stay as they are. Decide it together with R3 item 9, which advised the opposite. |
+| 229 | A truck that unpacks into a base could be read as an answer to tanks and aircraft, through the turrets it builds. | A turret or wall that a unit builds gives area denial only; mines stay as they are. Decide it together with R3 item 9, which advised the opposite. |
 | 230 | Second roles depend on whether a comment in game code counts as a label. | Comments count. A line that names both ground and air gives no role. |
 | 232 | Coders split on whether a bought cloak makes a unit a raider. | It does, on a unit with light or no armour, when a source shows it raiding with the cloak. |
 | 233 | A flamethrower soldier gets no anti-infantry because lingering fire is not "splash". | Count lingering fire like splash for this role. |

@@ -1,6 +1,6 @@
 # Batch R2, second part: Renegade and Kane's Wrath
 
-This is the report on the last two games of the batch: Command & Conquer: Renegade (11 units) and Command & Conquer 3: Kane's Wrath (11 units). It ran on 27 December 2026 by [the runbook](../../docs/research-runbook.md), under word lists 1.3.0. The first part, Tiberian Dawn and Command & Conquer 4, has [its own report](README.md).
+This is the report on the last two games of the batch, with 11 units each: Renegade and Kane's Wrath. It ran on 27 December 2026 by [the runbook](../../docs/research-runbook.md), under word lists 1.3.0. The first part, Tiberian Dawn and Command & Conquer 4, has [its own report](README.md).
 
 Kane's Wrath is the entry `cnc3` in the games list. It covers Tiberium Wars too, as Mustafa asked: there is no separate Tiberium Wars.
 
@@ -10,13 +10,13 @@ Kane's Wrath is the entry `cnc3` in the games list. It covers Tiberium Wars too,
 - **4 new patterns,** all from Kane's Wrath. The library has 107 live ones. Cards and the app's unit builder use them.
 - **The word lists and the field rules did not change.**
 - **The sample check passed.** Renegade: 137 fields read again, none wrong. Kane's Wrath: 170 fields, 1 wrong. Three of the four patterns: 119 fields, 1 wrong. The limit is 15%. Both are corrected.
-- **The final review** made 5 remarks on the units and the patterns. 4 were real, and all are corrected.
+- **The final review** made 5 remarks on the units and the patterns. 4 were real, and all are corrected. A reader of this report and the record then found 9 more faults in the texts, also corrected.
 - **Rule questions:** 19 new ones, and 5 of them matter most ([rule-problems-2.md](rule-problems-2.md)).
 
 ## How it ran
 
 1. **Prep.** Kane's Wrath had notes from October. Renegade had none, so it got new notes. An editor worked in the corrections of the second reader. Then 11 units per game were picked ([trim-renegade.json](prep/trim-renegade.json), [trim-cnc3.json](prep/trim-cnc3.json)). There was no new opening check: the rules had not changed since the first part.
-2. **Fill.** Ten jobs of one to three units. One agent researched and coded the units. A second agent, of another model family, read the job again at the sources. Their doubts are in [fill/hesitations.md](fill/hesitations.md), jobs j10 to j19.
+2. **Fill.** Ten jobs of two or three units. One agent researched and coded the units. A second agent, of another model family, read the job again at the sources. Their doubts are in [fill/hesitations.md](fill/hesitations.md), jobs j10 to j19.
 3. **Settling.** After each game's first round, the questions that its agents shared were settled once for the whole game and written in [the game notes](../registry-notes/games-r2.md).
 4. **Merge pass.** The 11 units of each game were compared with each other. Renegade gave 2 findings and Kane's Wrath 4 ([merge/README.md](merge/README.md), parts 3 and 4).
 5. **Patterns.** Two groups, each with a writer and a skeptic, who confirmed 10 corrections ([patterns/README.md](patterns/README.md#kanes-wrath)).
@@ -83,7 +83,7 @@ All four are `proposed`, like the older ones: Mustafa approves them in a pattern
 | `grow-segments` | you buy body parts one by one, and a lost one takes all behind it | Mechapede |
 | `brace` | you take less harm for a moment and pay for it in speed or fire | Titan |
 
-`brace` was planned since the start and had no example until now. It is a plain mechanic, so it stays out of the top 30, which did not change. Renegade needed no new pattern.
+`brace` was planned since the start and had no example until now. It is a plain mechanic, so it stays out of the top 30. That list holds the same patterns as before, and places 3 and 4 swapped. Renegade needed no new pattern.
 
 ## Units that break rules, and gaps
 
@@ -93,7 +93,11 @@ All four are `proposed`, like the older ones: Mustafa approves them in a pattern
 
 ## Copied wording
 
-The rule: never six or more words in a row from a page. COPYCHECK
+The rule: never six or more words in a row from a page.
+
+- **The full comparison** of 27 December 2026 went over all units, all patterns, this record and the game notes. It took every page of the Command & Conquer Wiki, GameReplays, CNCNZ, StrategyWiki, Steam, W3D Hub and the published game code that the library names, and the pages that the four new patterns cite: about 1,350 addresses. No unit and no pattern shares a run of words with them. About a dozen short matches came up in the record, such as lists of unit names. They are reworded, in text only.
+- **11 addresses could not be read:** folders, misspelt addresses in the record, a page that answered with an error, and two that asked us to slow down. No unit and no new pattern of this part cites any of them.
+- **The manuals** were compared by hand, because the tool can't read a PDF: one for Renegade and three for Kane's Wrath and Tiberium Wars. No shared runs. The scan of the 2007 manual has some garbled words, so that comparison is weaker.
 
 ## What went wrong
 
@@ -108,7 +112,10 @@ The rule: never six or more words in a row from a page. COPYCHECK
 **Left for Mustafa.** Until he answers, the current rules hold, and nothing waits for it.
 
 1. **When to take the 19 rule questions?** Each has its own advice in [rule-problems-2.md](rule-problems-2.md). Advice: one round for the whole batch, together with the 18 of the first part and those of batch R5.
-2. **Open questions in the pattern files.** Two matter most for the game. What does a mark do when nobody on the team has a far gun? And does any teammate's shot bend off a mirror, or only that of a player who has the ability? They can wait until a card with these patterns is built.
+2. **What does a mark do when nobody on the team has a far gun?** It only shows the ground, or the card is offered only beside such a gun. Advice: it only shows the ground.
+3. **Whose shots bend off a mirror?** Any teammate's, or only those of a player who has the ability. Advice: only that player's, which is easier to balance. Questions 2 and 3 can wait until such a card is built into the game.
+
+The first part left three more questions about patterns. They are in [its report](README.md#decisions).
 
 **Taken in the batch** (each can be reversed):
 - A weapon or a button that only one subfaction has is told on the main side's unit.
