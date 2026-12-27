@@ -1,0 +1,697 @@
+{
+  "batch": "r5",
+  "review_run": "Eight reviewers on 27 December 2026: three for the units (one per game), one for the units side by side, two for the 12 pattern files, one for the record and one for the tools. A second reader of another model family tried to refute each finding. Then one agent checked that every fix had landed and one looked for new faults.",
+  "counts": {
+    "found": 40,
+    "confirmed": 38,
+    "refuted": 2,
+    "without_verdict": 0,
+    "fixed": 38,
+    "for_mustafa": 0,
+    "open": 0
+  },
+  "note": "Local folder names are replaced by plain words. Page text in the evidence is paraphrased.",
+  "findings": [
+    {
+      "dimension": "consistency",
+      "id": "CONS-01",
+      "severity": "minor",
+      "file": "data/units/supcom.json",
+      "summary": "The Supreme Commander note asks every gun that lists naval to say in its summary that it reaches only ships on the surface. Six gun summaries on four units leave this out, while every other gun of the batch that lists naval says it (Loyalist, Ythotha's three guns, Salem, Uashavoh, Plan B's missiles).",
+      "evidence": "Rule: research/registry-notes/games-r5.md, line 210 (Supreme Commander, Game-wide mechanics, Ships and water, the bullet on units below the surface). Page behind it: https://supcom.fandom.com/wiki/Submerged, second paragraph: a unit fully under water can be aimed at only by torpedoes and the harmonic depth charge. I printed every supcom weapon whose can_target holds naval. No limit to the surface stands in the summaries of supcom.aeon.galactic-colossus armament/0 and armament/1, supcom.cybran.monkeylord armament/0 and armament/1, supcom.aeon.mercy armament/0 (it says ships, with no limit) and supcom.uef.stinger armament/0 (the same).",
+      "fix": "Text only, no coded value. (1) galactic-colossus armament/0/summary: add at the end 'Ground units, buildings and surface ships only.' (2) galactic-colossus armament/1/summary: add at the end 'Of ships, only those on the surface.' (3) monkeylord armament/0/summary and armament/1/summary: add at the end 'Ground units, buildings and surface ships only.' (4) mercy armament/0/summary: change 'It strikes land units, buildings and ships, but never aircraft.' to 'It strikes land units, buildings and surface ships, but never aircraft.' (5) stinger armament/0/summary: change 'It hits land units, buildings and ships,' to 'It hits land units, buildings and surface ships,'.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The Supreme Commander rule in the notes asks a gun that lists naval to say in its summary that only surface ships are in reach. Six summaries on the four units named do not (Galactic Colossus 0 and 1, Monkeylord 0 and 1, Mercy 0, Stinger 0); the other naval-listing guns in data/units/supcom.json say it, leaving aside the torpedoes, which are meant for things under water. The proposed text is correct, changes no coded value, and no length limit on these summaries stands in the way.",
+        "evidence": "research/registry-notes/games-r5.md, Supreme Commander, bullet 'Ships and water', the sub-bullet on units below the surface. https://supcom.fandom.com/wiki/Submerged, second paragraph: once fully under water a unit is open only to torpedoes and the harmonic depth charge. A node script printed every supcom weapon whose can_target has naval, with its summary. schemas/source-unit.schema.json sets no maximum on a weapon summary."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "consistency",
+      "id": "CONS-02",
+      "severity": "minor",
+      "file": "research/r5/README.md",
+      "summary": "The report says that two of the new warships dive. Three do: Plan B, Uashavoh and Atlantis. The batch's own rule-problem list says three as well.",
+      "evidence": "research/r5/README.md, Coverage gained, the bullet 'What is new in the library' (line 86) counts one ship that walks ashore, two that dive and one carrier. In data/units/supcom.json the ability 'Dive / Surface' (toggle, linking burrow) and a mode with via burrow stand on supcom.cybran.plan-b, supcom.seraphim.uashavoh and supcom.uef.atlantis. research/r5/rule-problems.md, problem 242, 'What would change', counts three ships that dive.",
+      "fix": "In line 86 change '(one walks ashore, two dive, one is a carrier)' to '(one walks ashore and three dive, one of them a carrier)'.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, though small. Three of the four ships dive: Plan B, Uashavoh and Atlantis. Line 86 can be read as sorting the four ships into one group each (with Atlantis counted only as the carrier), but a reader takes 'two dive' as the count, and rule problem 242 in the same batch says three.",
+        "evidence": "research/r5/README.md line 86; research/r5/rule-problems.md, problem 242, 'What would change'. A node script over data/units/supcom.json shows a 'Dive / Surface' toggle and a burrow mode on supcom.cybran.plan-b, supcom.seraphim.uashavoh and supcom.uef.atlantis, and neither on supcom.cybran.salem."
+      },
+      "status": "fixed",
+      "commit": "1c0b724",
+      "note": "the same point as RR-07"
+    },
+    {
+      "dimension": "consistency",
+      "id": "CONS-03",
+      "severity": "minor",
+      "file": "research/r5/merge/README.md",
+      "summary": "The table of changed values compares the Field Inverter's shield state with the wrong form of Orlok, and says that this form slows him. His siege form is only a weapon swap with no mode, and nothing in the entry says that it slows him. The form that is coded the same way is Endure Mode.",
+      "evidence": "research/r5/merge/README.md, 'Coded values that changed', row Field Inverter (line 28). In data/units/uaw.json, uaw.hierarchy.orlok-the-eternal has one mode, 'endure' (via transform), whose summary puts away both guns and shortens his sight but names no loss of speed. 'Siege Mode' is a toggle linking switch-weapon-mode, and its summary says that no page tells whether he can walk in it. research/r5/merge/consistency.json, point OP-56, names Endure Mode on Orlok as the like case. https://universeatwar.fandom.com/wiki/Orlok_the_Eternal, the first stat box, lists one speed and two sight figures, the second for Endure. Its older revision (?oldid=4296) gives the same speed in the stat blocks of both modes.",
+      "fix": "Replace the 'Why' cell of the row with: 'it silences the gun, slows the walker and shortens its sight; Orlok's Endure Mode, which also puts his guns away, is coded as a mode too'.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Orlok's siege form is not coded as a mode: it is a weapon-swap toggle, and neither the entry nor the page says it slows him. His one mode is Endure Mode, which point OP-56 in consistency.json names as the like case. Endure Mode does not slow him either, so the replacement cell is right to claim only that his guns are put away. The proposed wording is accurate.",
+        "evidence": "research/r5/merge/README.md, 'Coded values that changed', row Field Inverter; research/r5/merge/consistency.json, OP-56; data/units/uaw.json, the modes and abilities of Orlok and the Field Inverter. https://universeatwar.fandom.com/wiki/Orlok_the_Eternal?oldid=4296, the stat blocks of Assault and Endure Mode: speed 1.1 in both, sight 245 against 170."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "consistency",
+      "id": "CONS-04",
+      "severity": "minor",
+      "file": "data/units/uaw.json",
+      "summary": "The game note says that vehicles cannot run over any hero. Queen Altea and The Founder list this as a strength (immune:crush, 'like the other heroes'), but Orlok, the third hero of the batch who stands on the ground, does not. The same fact is coded in two ways.",
+      "evidence": "research/registry-notes/games-r5.md, line 227 (Universe at War, Game-wide mechanics, Heroes). data/units/uaw.json: immune:crush stands in the strengths of uaw.masari.queen-altea and uaw.novus.the-founder only. Orlok has the same figure: https://universeatwar.fandom.com/wiki/Orlok_the_Eternal?oldid=4296 (a source his entry already cites), stat blocks: crush defence 99 in each block that gives one. https://universeatwar.fandom.com/wiki/Peacebringer, General: the big tank's crushing leaves out the Hierarchy walkers and the heroes. Vertigo flies, so it does not need the entry.",
+      "fix": "In uaw.hierarchy.orlok-the-eternal add at the end of strengths: {\"ref\": \"immune:crush\", \"why\": \"Like the other heroes he cannot be run over by vehicles.\"}, and add \"strengths/5\" to the supports list of the source with ?oldid=4296. Then add to the Heroes bullet of the note: 'Say so in the strengths of a hero who stands on the ground, as immune:crush.'",
+      "verdict": {
+        "real": false,
+        "reason": "Refuted: the difference follows the body class, so it is not one fact coded two ways. Altea and the Founder are infantry, which vehicles would normally run over, so their immunity says something. Orlok is a walker with heavy armour, which the crush trait in the word list never reaches (it takes infantry and small drones, and light vehicles under a super-heavy). docs/fields.md gives immune:crush as the link for a soldier that cannot be run over. No walker in the whole library lists it, not even the Habitat Walker in the same file, which the Peacebringer page exempts together with the heroes; by the finding's own logic it would need the link too. The Heroes bullet in the notes states a game fact and asks for no strength link, and Orlok already has five strengths against a guide of about two to five.",
+        "evidence": "docs/fields.md line 10 (the immune kind); data/vocab/mobility-traits.json, entry crush; research/registry-notes/games-r5.md, the Heroes bullet. A node script over data/units/*.json lists immune:crush only on infantry, one hover unit and one vehicle, never on a walker. https://universeatwar.fandom.com/wiki/Peacebringer, opening section: its crushing spares both the Hierarchy walkers and the heroes."
+      },
+      "status": "answered"
+    },
+    {
+      "dimension": "consistency",
+      "id": "CONS-05",
+      "severity": "minor",
+      "file": "data/units/uaw.json",
+      "summary": "Three units carry the same research weapon, Irradiated Shots. The Habitat Walker and the Phase Tank say that a living enemy killed by its radiation may rise as a Mutant Slave. Orlok's entry leaves this out, so a reader takes his version for a weaker one.",
+      "evidence": "data/units/uaw.json: uaw.hierarchy.habitat-walker armament/3/summary and uaw.hierarchy.phase-tank armament/1/summary name the slaves; uaw.hierarchy.orlok-the-eternal armament/3/summary names only the lasting harm. https://universeatwar.fandom.com/wiki/Mutant_Slaves, opening lines: it ties the slaves to any death of a living thing by Hierarchy radiation, with the Defiler only as an example. research/registry-notes/games-r5.md, line 254 (Radiation), says the same for every unit. That no weapon links convert-on-kill is right by that note and stays.",
+      "fix": "In uaw.hierarchy.orlok-the-eternal armament/3/summary add at the end: 'An organic enemy that the radiation kills may get up again as a Mutant Slave.' In the uncertain entry at armament/3 add: 'The slaves rest on the Mutant Slaves page (https://universeatwar.fandom.com/wiki/Mutant_Slaves), which speaks of Hierarchy radiation in general.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The same research sits on three units, and only Orlok's weapon leaves out that its radiation can raise slaves. Nothing read suggests his version differs. The notes also ask to describe the slaves on the unit that makes them and to say that their own kills nearly always make more: the proposed text for Orlok leaves out that second half, and so does the Phase Tank's summary today (only the Habitat Walker's has it).",
+        "evidence": "data/units/uaw.json: habitat-walker armament/3, phase-tank armament/1, orlok armament/3 and their uncertain entries. https://universeatwar.fandom.com/wiki/Mutant_Slaves, the lead and the tactics and trivia parts: living things killed by any Hierarchy radiation can rise, the Defiler being given as an example, and slaves nearly always turn what they kill. https://universeatwar.fandom.com/wiki/Orlok_the_Eternal, Upgrades section: his bolts take radiation damage over time from Mutagen suite 1. research/registry-notes/games-r5.md, the Radiation bullets.",
+        "better_fix": "uaw.hierarchy.orlok-the-eternal armament/3/summary, add at the end: 'An organic enemy that the radiation kills may get up again as a Mutant Slave, and a slave's own kills nearly always make more.' uaw.hierarchy.phase-tank armament/1/summary, after its sentence on the Mutant Slave, add: 'A slave's own kills nearly always make more.' Add the proposed sentence on the Mutant Slaves page to the uncertain entry at Orlok's armament/3. Seen beside this and not part of the finding: the same notes ask radiation summaries to say that allies from another side are not spared (https://universeatwar.fandom.com/wiki/Defiler, tips), and none of these three summaries says so."
+      },
+      "status": "fixed",
+      "commit": "1c0b724",
+      "note": "also on the Phase Tank; the three radiation texts now say that allies from another side are not spared"
+    },
+    {
+      "dimension": "data-dow1",
+      "id": "DOW1-01",
+      "severity": "major",
+      "file": "data/units/dow1.json",
+      "summary": "dow1.space-marines.librarian, roles/secondary: the merge decision X-04 set [scout, buffer], but by the written rule the second slot is anti-armour. Both roles come in at step 5 with one option each, and the tie goes by the order of the roles list, where anti-armour stands before buffer. X-04 never weighed anti-armour, although question OP-21 had named it as the open alternative, and the unit's uncertain entry does not mention it.",
+      "evidence": "Rule: docs/fields.md, roles.secondary. A weapon gives anti-armour when official text calls it strong against that target. Step 5 covers upgrades and acquired weapons and ranks roles by how many options give them. Inside a step the roles list decides (docs/vocabularies.md, Roles: anti-armour comes well before buffer). Registry: research/registry-notes/games-r5.md, dow1, Official role lines: the Role line of a weapon entry in the first manual is official text about that weapon, read in the race's own chapter. Page: https://store.steampowered.com/manual/4570, PDF page 11 (printed page 20), Space Marine weapons, the shared entry for the plasma pistol and plasma gun: its Role line is Anti-Armor, and the text praises plasma against thick armour. The Librarian has this pistol as armament/2 (slot acquired, damage energy, which meets what anti-armour requires). Buffer rests on one option too, the researched Word of the Emperor (abilities/2); X-04 itself ruled that the passive morale boost gives no rank. I found no official text that calls vehicles a weak target of the pistol or of the unit, so nothing drops the role. Scout at step 4 is right. Test: in a scratch copy of the repository with [scout, anti-armour], scripts/validate.mjs ends with OK and prints no new line, so no atypical entry is needed.",
+      "fix": "In data/units/dow1.json set roles.secondary of the Librarian to [\"scout\", \"anti-armour\"]. Rewrite the note of the uncertain entry at roles/secondary: 'Scout ranks first, at step 4, on his long sight, his detection and light armour. Two roles tie at step 5 with one option each: anti-armour from the researched Plasma Pistol, which the launch manual labels as an anti-armour weapon, and buffer from the researched Word of the Emperor. The order of the roles list puts anti-armour first. The wiki's damage table shows the pistol doing little to heavy vehicles, so buffer is the other reading. The morale boost to a joined squad is a passive and gives no rank; Weaken Resolve stops nobody from acting, so it gives no disabler.' Correct the texts that repeat the old result: the Librarian row in research/r5/merge/README.md (line 26), the X-04 decision in research/r5/merge/consistency.json, and problem 250 in research/r5/rule-problems.md (it says he gets buffer as a second job). Then rebuild the docs, manifest, cards, coverage and top 30. If buffer is wanted because it fits his play better, that is an exception to the field rule and needs Mustafa's yes; name it in problem 250.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. By the written rule two roles tie at step 5 with one option each: anti-armour from the researched Plasma Pistol (an official anti-armour label on that weapon, energy damage meets the requirement) and buffer from the researched Word of the Emperor. Anti-armour stands before buffer in the roles list, and Scout at step 4 takes the first slot, so the second is anti-armour. I found no official text that calls vehicles a weak point. The checker had left anti-armour out only because it then ranked third; X-04 moved buffer down to step 5 and never weighed it again, although OP-21 had named both.",
+        "evidence": "https://store.steampowered.com/manual/4570 (cached PDF, pdftotext): PDF page 11, Space Marine weapons, the shared plasma pistol and plasma gun entry has the role label Anti-Armor and says plasma gets through very thick armour; the Librarian's unit entry lists the plasma pistol as an upgrade and says nothing against him and vehicles. docs/fields.md, roles.secondary (weapon rule, step 5, list order); data/vocab/roles.json (order and requirements); research/registry-notes/games-r5.md, dow1 (that label counts as anti-armour and is official text). research/r5/fill/d1-dow1/check.json, settled entry for roles/secondary; research/r5/merge/consistency.json, X-04 and OP-21. https://dawnofwar2.wiki.gg/wiki/Soulstorm/Librarian, Weapon Upgrades and Researchable Upgrades: no other research gives buffer; the pistol table is highest on heavy infantry, lower on light vehicles and very low on heavy ones. Scratch copy with scout then anti-armour: validate.mjs output identical to before and OK, check-generator-data.mjs passes, and a rebuild changes only data/manifest.json and docs/cards.md besides dow1.json.",
+        "better_fix": "Apply the proposed data change and note. In the note, add to the caveat that the pistol's damage table is highest against heavy infantry, so the manual's word armour may well mean body armour; the written rule still follows the label. Also correct the texts that repeat the old pair: research/r5/merge/README.md line 26; consistency.json X-04 decision and reason, and the OP-21 decision, which says buffer and scout stay; rule-problems.md problem 250, where buffer is no longer a second job at all. Only the manifest and cards change on rebuild."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "data-dow1",
+      "id": "DOW1-02",
+      "severity": "minor",
+      "file": "data/units/dow1.json",
+      "summary": "dow1.tau.kroot-carnivores, uncertain entry at armament/0: it says that no page read gives the close-combat weapon a name or its figures, and that its targets are only the melee defaults. That was overtaken by the merge pass: the game data it read, which the unit now cites for this very weapon, has both. The weapon's summary repeats the claim about the name.",
+      "evidence": "https://wiki.dawn-of-war.pro/mod/3/race/tau/unit/43610 (the unit's fifth source, which lists armament/0 under supports), Weapon slot 2: the attack is listed as the melee form of the Kroot rifle. https://wiki-backend.dawn-of-war.pro/api/v1/weapon/3/177176: damage 33 to 45, a value for every armour type (50 to 60 against soldiers, 5 to 20 against vehicles, 0 against aircraft), and marked as unable to attack air. The merge decision OP-33 in research/r5/merge/consistency.json quotes this same record. The coded values (blades, melee, no air targets) stand.",
+      "fix": "Replace the note of the uncertain entry at armament/0 with: 'The Dark Crusade manual speaks of claws, so the hand-to-hand attack is coded under that word. The game data (https://wiki-backend.dawn-of-war.pro/api/v1/weapon/3/177176) files it as the melee form of the rifle, works on soldiers far better than on vehicles and cannot attack fliers, which backs the targets. Family and damage are the melee defaults.' In the summary of armament/0 replace the sentence about the missing name with: 'The manual speaks of claws; the game data calls it the melee attack of the rifle.'",
+      "verdict": {
+        "real": true,
+        "reason": "Partly right, and enough to act on. The note is out of date: the unit's fifth source and the record behind it give the close-combat attack figures and mark it as unable to hit air, so it has figures and the targets rest on more than the melee defaults. The claim about the name still holds: the record's name field is empty, and the label on the page only mirrors the game's file name. So the summary sentence about the name is not wrong.",
+        "evidence": "https://wiki-backend.dawn-of-war.pro/api/v1/weapon/3/177176 (cached): file tau_kroot_rifle_melee, name null, damage 33 to 45, a value per armour type (soldiers 50 to 60, vehicles 5 to 20, air 0), melee flag set, air attack flag off. https://wiki.dawn-of-war.pro/mod/3/race/tau/unit/43610, Weapon slot 2: labelled as the melee form of the Kroot rifle. data/units/dow1.json: that page supports armament/0; research/r5/merge/consistency.json OP-33 cites the record.",
+        "better_fix": "Change only the note at armament/0 and leave the summary as it is: 'No page read gives the attack a name of its own: the Dark Crusade manual speaks of claws, so it is coded under that word. The game data lists it only as the melee side of the rifle, with the name field empty (https://wiki-backend.dawn-of-war.pro/api/v1/weapon/3/177176). Its figures are much higher on soldiers than on vehicles and it cannot hit fliers, which backs the targets. Family and damage are the melee defaults.'"
+      },
+      "status": "fixed",
+      "commit": "1c0b724",
+      "note": "only the note was out of date; the summary stays"
+    },
+    {
+      "dimension": "data-dow1",
+      "id": "DOW1-03",
+      "severity": "minor",
+      "file": "data/units/dow1.json",
+      "summary": "dow1.chaos.bloodthirster: the texts write the health drain as an urgent clock and never say that it is slow. From full health it takes nearly an hour. weaknesses/0 says that it cannot wait or guard a spot, memorable says that it starves unless it keeps killing, and as_player tells the player to choose the next victim early. The coded pattern (live-on-a-clock) is right; the texts give the wrong pace.",
+      "evidence": "https://dow.fandom.com/wiki/Soulstorm/Bloodthirster, unit box, Hitpoints: 14000 with a change of -4; the note under the box gives the loss as 4 points each second out of melee and the gain as 5 in it. 14000 divided by 4 is 3500 seconds, about 58 minutes. The Strategy text on the same page calls the loss gradual. https://dow.fandom.com/wiki/Bloodthirster (first game), description list: the loss outside combat is called slow. No text or uncertain entry of the unit mentions the pace.",
+      "fix": "abilities/1 summary: after the first sentence add 'The drain is slow: from full health it would last most of an hour, so it matters most once the daemon is hurt.' weaknesses/0 why: 'Its health slowly drains whenever it is not trading blows, so damage never mends while it waits, and vehicles give it nothing back.' memorable: end with '... scatters everyone around, and slowly wastes away between fights.' as_player, second sentence: 'Your health ebbs slowly between fights and comes back only while you trade blows, so once you are hurt, look for the next melee.'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The drain is 4 points a second on 14000 health, so a full bar lasts nearly an hour, and the sources call the loss gradual or slow. No text or uncertain entry of the unit says so, and weaknesses/0 (cannot wait or guard a spot) overstates what that pace means. The coded pattern stays right. The pattern's own risk note says the drain rate decides how the mechanic plays, so the pace belongs in the unit's texts.",
+        "evidence": "https://dow.fandom.com/wiki/Soulstorm/Bloodthirster (cached): unit box health line 14000 with minus 4; the note below gives the loss out of melee and a gain of 5 a second in melee; the strategy section calls the loss gradual. https://dow.fandom.com/wiki/Bloodthirster, short description list: the loss outside combat is described as slow. data/units/dow1.json, Bloodthirster: abilities/1, weaknesses/0, memorable, as_player and the uncertain list give no pace. data/patterns/live-on-a-clock.json, risks, balance.",
+        "better_fix": "The proposed texts are sound and keep the meaning of the pattern link; apply them as written."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "data-supcom",
+      "id": "SUP-01",
+      "severity": "major",
+      "file": "data/units/supcom.json",
+      "summary": "Plan B is coded with high confidence although its own uncertain entry marks a disagreement between pages on the point that decides its main weapon's family. The confidence tie-break then asks for medium.",
+      "evidence": "Rule: docs/vocabularies.md, Confidence levels, tie-break High or Medium: when pages of one site contradict each other on a point the entry uses and no official text settles it, the level drops to medium if that point decides a term the entry codes; the rule's first example is a weapon's family. Data: supcom.cybran.plan-b, confidence is high (line 1609), and the uncertain entry at armament/0/family has sources_disagree true. That entry turns on whether these missiles home, which is exactly what picks rockets or guided-missiles. Pages read: https://supcom.fandom.com/wiki/Mobile_Missile_Launcher, first paragraph: the mobile launchers' missiles are said to home; one of those launchers, the Viper, shares the Loa missile with this boat. https://supcom.fandom.com/wiki/UEF_T2_Mobile_Missile_Launcher: the opening says they home, the last line of the text says the expansion took that away. https://supcom.fandom.com/wiki/Cybran_T3_Siege_Assault_Bot, tips: missiles stopped tracking in the expansion. https://supcom.fandom.com/wiki/UEF_weaponry, Long Range Cruise Missile: some variants home and others do not. https://supcom.fandom.com/wiki/Cybran_T3_Strategic_Missile_Submarine: a search for homing and tracking finds nothing, so the boat's page is silent. The manual (PDF page 21, Plan B entry) speaks only of the warhead bay, so no official text settles it. Same batch, same rule: the Mercy is medium for its marked disagreement at armament/0/delivery, and research/r5/merge/consistency.json (ROLE-01 and the ruling on OP-29 and X-07) lets the Harlequin go to high only because its tier entry loses the mark. The merge pass set the Plan B family to rockets (LINK-02) but its confidence sweep lists only the Harlequin as changed and the Founder as open.",
+      "fix": "In data/units/supcom.json, supcom.cybran.plan-b: change \"confidence\": \"high\" to \"confidence\": \"medium\". Then run npm run format, docs, manifest, cards, coverage and top30, and lower the high count by one and raise the medium count by one in research/r5/README.md line 70 (20 and 9 today). If the merge pass prefers to read the pages as a difference between the first game and the expansion and not as a contradiction, the other consistent fix is to delete sources_disagree from that uncertain entry and keep high; the mark and high together break the rule.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Plan B is high while its entry marks a disagreement at armament/0/family, and no official text settles it. I tried the counter-argument that the boat's own pages are silent, so silence alone gives rockets and the clash about mobile launchers decides nothing. It does not hold well: the Viper fires the same Loa missile, the first coding took guided missiles from the launcher page, the merge pass turned it back on the two pages about the expansion, and its LINK-02 verdict says the mark is right. So the clashing point does bear on the family, the tie-break's own first example. The merge pass changed the value and did not revisit the level. One detail cuts against reading the general launcher page as first-game text only: it also lists expansion units.",
+        "evidence": "docs/vocabularies.md, Confidence levels, the High or Medium tie-break: a contradicted point that decides a coded term drops the entry to medium. data/units/supcom.json: confidence high at line 1609, sources_disagree true at armament/0/family. https://supcom.fandom.com/wiki/Mobile_Missile_Launcher, opening paragraph: these launchers' missiles home; the unit box list includes the Seraphim launcher, and Notes names the UEF T3 platform. https://supcom.fandom.com/wiki/UEF_T2_Mobile_Missile_Launcher, main text: homing at first, then its last sentence says the expansion removed it. https://supcom.fandom.com/wiki/Cybran_T3_Siege_Assault_Bot, deflector passage: launcher missiles no longer track in the expansion. https://supcom.fandom.com/wiki/Cybran_weaponry, Loa Tactical Missile: used by the Viper, Plan B and TML-4. https://supcom.fandom.com/wiki/Cybran_T3_Strategic_Missile_Submarine: a search for homing, tracking, seeking and guided finds nothing. Manual text copy made with pdftotext: PDF page 21 speaks only of the warhead bay, and a search finds no homing statement for the Loa missile. research/r5/merge/consistency.json, LINK-02 and OP-29: the mark is kept for Plan B, and the Harlequin goes to high only once its mark is gone.",
+        "better_fix": "Set \"confidence\": \"medium\" on supcom.cybran.plan-b and keep the uncertain entry with its mark. Do not take the finding's other option of deleting the mark: the merge pass ruled it right and the pages do differ. Run format, docs, manifest, cards, coverage and top30. In research/r5/README.md line 70, 20 high and 9 medium become 19 and 10, or 18 and 11 with SUP-02. The Loyalist has the same homing clash at counters/1; I would leave it high, since marks on matchup links do not drop other high entries (14 high-confidence units in data/units carry one)."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "data-supcom",
+      "id": "SUP-02",
+      "severity": "minor",
+      "file": "data/units/supcom.json",
+      "summary": "The Galactic Colossus has the same clash in a softer form: high confidence, with a marked disagreement that decides whether its main beam has the splash trait and, through it, whether anti-infantry is a secondary role.",
+      "evidence": "Rule: the same tie-break in docs/vocabularies.md, Confidence levels (a contradicted point that decides a coded term, a role included, drops the entry to medium). Data: supcom.aeon.galactic-colossus, confidence high; uncertain entry at armament/0/traits with sources_disagree true: splash is left off. Pages read: https://supcom.fandom.com/wiki/Template:Unitvalues_UAL0401, first weapon: DamageRadius1 is 0.5. https://supcom.fandom.com/wiki/Aeon_Experimental_Assault_Bot, section on using the unit: full damage goes to one target and there is no area effect. The one-line description in the template and the manual (PDF page 27) name no radius and no single target, so official text does not settle it. It decides terms: the Monkeylord's main beam has the same radius of 0.5 (https://supcom.fandom.com/wiki/Template:Unitvalues_URL0402, first weapon), and there it gives both splash and the secondary role anti-infantry. On the Colossus the wiki sentence removes both. It is minor because so small a radius may be no more than the width of the beam, and the batch rule (a radius is splash unless a source says single target) already picks the value.",
+      "fix": "Decide it together with SUP-01, so that both follow one reading. Either set \"confidence\": \"medium\" on supcom.aeon.galactic-colossus and correct the counts in research/r5/README.md line 70, or, if the tiny radius is read as the beam's width and not as a contradiction, delete \"sources_disagree\": true from its first uncertain entry at armament/0/traits and keep high. I recommend the second for this unit.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, minor. The data template gives the main beam a damage radius of 0.5 and the unit page says it hits one target with no area effect. The point decides the splash trait and, with it, anti-infantry as a secondary role, and no official text settles it. The batch note already picks the coded value (no splash), so only the level is wrong. That note chooses which page to code; it does not make the two pages agree.",
+        "evidence": "https://supcom.fandom.com/wiki/Template:Unitvalues_UAL0401, first weapon: DamageRadius1 0.5; its copied game description names no radius and no single target. https://supcom.fandom.com/wiki/Aeon_Experimental_Assault_Bot, main text and the list of ways to defend against it: damage goes to one target, with no area effect. Manual PDF page 27: the laser burns units close by, with nothing on area or single target. https://supcom.fandom.com/wiki/Template:Unitvalues_URL0402, first weapon: the same 0.5, and the Monkeylord record codes splash with anti-infantry second. research/registry-notes/games-r5.md line 391: any radius counts as splash unless the sources say single target, with the Colossus beam as the example. data/units/supcom.json: confidence high, sources_disagree true at armament/0/traits.",
+        "better_fix": "Set \"confidence\": \"medium\" on supcom.aeon.galactic-colossus and keep the mark, the same reading as SUP-01. Do not delete sources_disagree as the finding recommends: the batch counts a 0.5 radius as splash (the Monkeylord), so the two pages do disagree, and calling the radius only the beam's width rests on no source. Coded values stay. Correct the counts in research/r5/README.md line 70 (18 high and 11 medium with both fixes) and rerun the generated files."
+      },
+      "status": "fixed",
+      "commit": "1c0b724",
+      "note": "fixed by the second reader's better fix: the entry goes to medium"
+    },
+    {
+      "dimension": "data-uaw",
+      "id": "UAW-1",
+      "severity": "minor",
+      "file": "data/units/uaw.json (uaw.novus.vertigo, counters/2 and uncertain)",
+      "summary": "Vertigo is said to beat Prince Zessus because his thrown blade cannot follow a fast flier. That is stated as plain fact, but it rests on one player tip, and the developers' own article says the opposite. The entry records no doubt, although the rules ask for one, and the Seer entry does record a conflict between the same two pages.",
+      "evidence": "For: https://universeatwar.fandom.com/wiki/Prince_Zessus, last tip before the Unit Quotes heading: Vertigo can circle him because the thrown weapon does not home. Against: https://www.ign.com/articles/2007/08/31/universe-at-war-the-heroes-of-the-masari, Zessus's abilities, Glaive paragraph: the glaive is guided, can be thrown at fliers too, and tracks what it was thrown at (a text from before release). The Vertigo page itself does not name Zessus. Rule: docs/vocabularies.md, confidence tie-break for High or Medium: a point the entry uses on which sites contradict each other goes in uncertain with sources_disagree. Vertigo's uncertain list has two entries at countered_by and one at counters; the last names counters/0, counters/1 and counters/3 and skips counters/2. Compare uaw.masari.seer uncertain/5, which sets the Zessus page against the same article with sources_disagree true.",
+      "fix": "Keep the counter. Add to uaw.novus.vertigo uncertain: {\"path\": \"counters/2\", \"note\": \"Rests on one player tip on the Prince Zessus page of the Universe at War Wiki. The developers' pre-launch article on IGN (https://www.ign.com/articles/2007/08/31/universe-at-war-the-heroes-of-the-masari) says his glaive does track its target, aircraft included; the wiki describes the released game and is followed.\", \"sources_disagree\": true}. Confidence stays as it is, since no coded band, role or tier hangs on this point.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. counters/2 (Prince Zessus) stands on one tip about the thrown blade not homing. The makers' pre-launch article says the opposite about that blade, and Vertigo's uncertain list has nothing at counters/2. The High or Medium tie-break asks for an uncertain entry with sources_disagree when pages clash on a point an entry uses; the article is older than the release, so it does not settle the point. The batch already records a clash between this same pair of pages on the Seer (uncertain/5). The counter itself can stay: the article names no winner between the two, so Matchups rule 6 (leave an enemy out when sources disagree on who wins) does not bite. Confidence is already medium and no coded band, role or tier hangs on it. The proposed fix is right as it stands. An uncertain note is also the only place for the article, since Vertigo already cites five pages, the maximum.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Prince_Zessus (cache), Tips, last item: a player holds that Zessus cannot cope one on one with Vertigo, which circles and shoots while the blade does not chase its target. The same page's Tactical Application section also speaks of the blade as remote controlled. https://www.ign.com/articles/2007/08/31/universe-at-war-the-heroes-of-the-masari (cache), Zessus's abilities, Glaive paragraph: the blade is guided, follows what it is thrown at, and works against air as well as ground; the article is dated August 2007 and signed by Petroglyph Studios. https://universeatwar.fandom.com/wiki/Vertigo (cache): a search of the whole page finds Zessus only in the unit list at its foot. node dump of data/units/uaw.json: Vertigo has two uncertain entries at countered_by and one at counters, the last covering counters/0, 1 and 3 only; counters/2 has none. I added the proposed note in a scratch copy: scripts/validate.mjs ended OK."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "data-uaw",
+      "id": "UAW-2",
+      "severity": "minor",
+      "file": "data/units/uaw.json (uaw.masari.queen-altea, sources/1/kind)",
+      "summary": "The IGN article cited for Queen Altea is coded official, but it was read on a news site, not on a site of the developer or publisher. The same batch codes publisher text read on Worthplaying (Orlok) and on GameFragger (Hell Talon) as community. The merge decision OP-50 excuses the difference by the byline, but the written rule goes by the site, not the author.",
+      "evidence": "docs/vocabularies.md, Source kinds: official needs the maker's own site, an archived copy of it, or the game; the tie-break below the table says to code the site that was actually read. The page is https://www.ign.com/articles/2007/08/31/universe-at-war-the-heroes-of-the-masari: IGN's site, with Petroglyph Studios in the byline. In data/units/uaw.json, uaw.hierarchy.orlok-the-eternal sources/2 (Worthplaying) is community. I scanned every source in data/units for official pages: the others sit on makers' sites, Steam, archived maker pages, EA's released code, or are scans of printed manuals. Only this one is an article on a third-party news site.",
+      "fix": "Set uaw.masari.queen-altea sources/1/kind to \"community\". The source note already says that it is the developers' own article, and it can stay. Confidence can stay high, because the confidence rule counts a maker's text read through a faithful copy, and a paragraph of its own in a maker's article counts as an entry about the unit. If the byline reading is preferred instead, it is a change to the source-kind rule and needs Mustafa's approval.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed as a departure from the written rule, with small effect. Source kind official is for the publisher or developer read on their own site, an archived copy of it, or the game. IGN is none of these, signed article or not, and the byline exception in OP-50 is not in the text. The other official sources on third-party hosts are scans of printed manuals or EA's released code; this is the only news article. The batch codes publisher text on two other news sites as community. The question is already on Mustafa's list (research/r5/rule-problems.md, problem 236), but that does not handle the entry: its proposed change is not approved, the runbook says to code by the current rules meanwhile and mark the unit, and Queen Altea has no uncertain entry about it. No game value and no confidence level changes. 'community' (described as forums) is a poor label for a signed developer article, which is the gap problem 236 describes, but it is the batch's own reading for maker text on a news site.",
+        "evidence": "docs/vocabularies.md, Source kinds: the official row and the tie-break (code the site actually read). data/units/uaw.json: queen-altea sources/1 is the IGN address coded official; orlok-the-eternal sources/2 (worthplaying.com) is community; data/units/dow1.json: the Hell Talon's gamefragger.com source is community. A script over data/units listing the hosts of every official source found one news article, the IGN one. https://www.ign.com/articles/2007/08/31/universe-at-war-the-heroes-of-the-masari (cache): IGN page, byline Petroglyph Studios. research/r5/merge/consistency.json OP-50 and rule-problems.md item 236 read. Confidence stays high: https://universeatwar.fandom.com/wiki/Queen_Altea (cache), Skills section, copies parts of the article and footnotes it by title and link, and the article has its own paragraphs on her. Scratch copy with the kind changed and both notes added: scripts/validate.mjs ended OK.",
+        "better_fix": "Set uaw.masari.queen-altea sources/1/kind to community and keep confidence high. Add to its uncertain list: {\"path\": \"sources/1/kind\", \"note\": \"Coded community because it was read on a news site, not on a site of the makers, although the developer studio signs it. Its text still counts as official for confidence. Whether such an article should be coded official is a rule question for Mustafa.\"}. In research/r5/rule-problems.md, item 236, reword what happened and what would change: the proposed rule would then turn three sources official (Queen Altea's, one of Orlok's, one of the Hell Talon's), not two. Then run npm run format and the generated-file steps (docs, manifest, cards, coverage, top30)."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "patterns-a",
+      "id": "PA-1",
+      "severity": "major",
+      "file": "research/r5/README.md",
+      "summary": "The report's table of new patterns (line 99), which Mustafa reads before he accepts them, says of live-on-a-clock that your life runs down unless you keep fighting, and names the Bloodthirster and the Mercy. That is false for the Mercy and for two of the four twists.",
+      "evidence": "https://supcom.fandom.com/wiki/Aeon_T2_Guided_Missile, main text about its fuel: the Mercy has a small tank, cannot be refuelled, blows up when the tank is dry, and saves fuel by landing. Fighting does nothing for its clock. data/patterns/live-on-a-clock.json, variants: kept-by-healing is topped up only by a teammate, short-flight is stopped only by setting down. The pattern's own summary names four acts (hitting, downing, resting on the ground, being patched).",
+      "fix": "Line 99: replace 'your life runs down unless you keep fighting' by 'your life runs down, and only one thing holds it off: fighting for one unit, landing for the other'.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The row describes the pattern by the Bloodthirster alone and names the Mercy beside it. The Mercy's clock is a fuel tank that fighting does nothing for, and only two of the four twists are about fighting (fed-by-fighting, fed-by-kills). The pattern file itself is right, so the fault is one table cell; 'minor' would fit it better than 'major', but Mustafa reads this table before accepting the patterns.",
+        "evidence": "research/r5/README.md line 99 read. https://supcom.fandom.com/wiki/Aeon_T2_Guided_Missile, main text above the Strategy heading: a very small tank, no refuelling or docking, it blows up once the tank is dry, and setting down spares fuel; nothing ties the clock to combat. data/units/supcom.json (the Mercy's Fuel ability) and data/patterns/live-on-a-clock.json (short-flight, kept-by-healing) agree.",
+        "better_fix": "The proposed wording is right. Line 99, middle cell: 'your life runs down, and only one thing holds it off: fighting for one unit, landing for the other'."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "patterns-a",
+      "id": "PA-2",
+      "severity": "minor",
+      "file": "data/patterns/unleash-on-death.json",
+      "summary": "The Halo example (other_examples/0) states two facts that stand only in a hidden comment of the cited page: that the burst sets off other carriers close by, and that a direct explosion kills the parasites too. A reader of the page sees neither. The source note points to the gameplay and tactics text, which is that hidden section. The batch R4 notes say never to rest a code on commented-out text.",
+      "evidence": "node scripts/page-text.mjs https://www.halopedia.org/Carrier_Form: the whole Gameplay section (output lines 49 to 64) is marked HIDDEN COMMENT, not shown to readers; it was taken off the page until a separate gameplay page exists. In the rendered half nothing speaks of a chain of bursts or of a direct explosion. What a reader does see, under Production notes: four to six parasites in the first two games, dozens with a smaller blast in the third, and that in the third game a firebomb kills carrier and parasites while a flamethrower lets the parasites out. The rule: research/registry-notes/games-r4.md, the entry 'Halopedia pages for units'. The skeptic (research/r5/patterns/result.json, line 363) accepted the facts from the hidden section.",
+      "fix": "other_examples/0/note: replace the last two sentences ('Its burst can set off other carriers close by. A direct explosion kills the parasites along with it.') by 'There a firebomb destroys carrier and parasites together, while a flamethrower still lets them out.' other_examples/0/sources/0/note: 'The overview and the production notes.' (Tried in a scratch copy: validate OK; no run of six words shared with the page.)",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Both facts are only in text a reader of the page never sees, which the batch R4 note says not to rest a code on. The rest of the example holds on the visible page.",
+        "evidence": "node scripts/page-text.mjs https://www.halopedia.org/Carrier_Form: the whole Gameplay section sits inside the hidden-comment marker. The visible parts (overview, the carrier types, Production notes) speak of the sac bursting and scattering parasites, the counts for each game, and the third game's firebomb and flamethrower; none speaks of one burst setting off another, or of a direct explosion destroying the parasites. Rule: research/registry-notes/games-r4.md line 553. The skeptic's line in research/r5/patterns/result.json accepted the facts from the Gameplay section.",
+        "better_fix": "The proposed fix is right. Tried in a scratch copy: validate OK, and the new sentence shares no run of six words with the page."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "patterns-a",
+      "id": "PA-3",
+      "severity": "minor",
+      "file": "data/patterns/live-on-a-clock.json",
+      "summary": "live-on-a-clock bars heal-self and drain-health from the same card, because its text says that only one act tops the clock up, but not feed-to-grow, which this batch also wrote and which gives health back with every meal. A card can hold both and then contradicts itself. It is rare.",
+      "evidence": "generator.conflicts_with is [drain-health, heal-self]; excludes names self-repair, heal-on-hit and the drain weapon, all other ways to heal oneself. Rolled with src/core/roll.ts, signature locked to feed-to-grow/eat-and-grow (infantry, T2, spice 3, 1,500 seeds): 7 cards also took live-on-a-clock. Seed s539, twist kept-by-healing, prints that every fallen enemy it feeds on heals it, and also that without someone to tend it, it wastes away however well it fights. That twist's own summary says only a teammate's healing or repairs can top it up, and fed-by-fighting says that no healer can help. In 6,000 free rolls at spice 5 the pair did not come up.",
+      "fix": "generator.conflicts_with: [\"drain-health\", \"feed-to-grow\", \"heal-self\"]. Then npm run manifest, npm run cards. (Tried in a scratch copy: validate OK, check-generator-data PASSED.)",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: a rolled card can hold both, and it then says that meals heal the unit and that only a teammate can top it up. It is rare, but the fix is one entry, in line with heal-self and drain-health already being barred.",
+        "evidence": "Script with roll() from src/core/roll.ts: signature locked to feed-to-grow/eat-and-grow with no other input, spice 3, seeds s0 to s1500: 7 cards take live-on-a-clock (s539, s616, s782, s956, s1190, s1222, s1466). With class infantry and tier t2 given as inputs as well it is 3 (s232, s426, s782). The s539 card (kept-by-healing) prints the eating heal and also that the unit wastes away without a friend tending it.",
+        "better_fix": "Add feed-to-grow to conflicts_with, then npm run manifest and npm run cards (tried in a scratch copy: validate OK, check-generator-data PASSED). One gap stays: the twists become-invulnerable/frozen-shell (heals while encased) and burrow/mend-below (faster healing while buried) can also share a card with kept-by-healing (locked rolls at spice 4: 10 and 9 of 1,501 took the clock, both including kept-by-healing). A twist cannot override conflicts_with, and barring those two whole patterns would be too wide, so name this under Loose points or leave it to Mustafa."
+      },
+      "status": "fixed",
+      "commit": "1c0b724",
+      "note": "two twists of other abilities that heal a little stand under Loose points"
+    },
+    {
+      "dimension": "patterns-a",
+      "id": "PA-4",
+      "severity": "minor",
+      "file": "data/patterns/rise-again.json",
+      "summary": "The twist rise-on-call says that the return spends a charge which fills again after a very long time. It is an ultimate, and one ultimate in three gets the cooldown Per life, which means back only at a resupply point or on respawn. Such a card says both. The summary of this twist is not among the fields the checker read.",
+      "evidence": "docs/generator-rules.md A4: an ultimate rolls long 2, per-life 1. data/vocab/cooldown-bands.json, per-life. A card with signature rise-again/rise-on-call and that cooldown rolls, and prints 'Ultimate, Per life cooldown' right before the sentence about the charge that fills again. In 600 free T3 rolls 6 of 21 ultimates were per-life. The weakness of the same twist also speaks of the charge.",
+      "fix": "variants/3/summary: 'After you fall, press a key within a few seconds to get up where you lie; that uses the return up, so a death soon after it is final.' variants/3/overrides/adds_weaknesses/0/why: 'Getting up uses the return up, and an enemy who stays by the body is waiting when it stands.' Both are true for either cooldown. The weakness is a checked path (variants/3 overrides), so take it out of review.checked_paths and name it in review.notes. (Tried in a scratch copy: validate and tests/pattern-lines.test.mjs pass.)",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. A Per life cooldown means the use is back only at a resupply point or on respawn, while the twist's summary and weakness speak of a charge that fills over a very long time; one card prints both. Some older ultimate twists are loose in a similar way (bombard-area/earned-charge says it has no cooldown), but that does not make this one right.",
+        "evidence": "Script roll: signature rise-again/rise-on-call, cooldown per-life, spice 5, tier t3: the card prints 'Ultimate, Per life cooldown' directly before the sentence about the refilling charge, and the weakness line speaks of a very long charge. data/vocab/cooldown-bands.json, term per-life; docs/generator-rules.md A4 (ultimate: long 2, per-life 1). 6,000 free t3 rolls gave 23 per-life and 43 long rise-again ultimates. variants/3/summary is not in review.checked_paths.",
+        "better_fix": "The two proposed sentences are right (tried: validate OK, pattern-lines 4 of 4). In review.checked_paths do not just drop the whole overrides entry: replace 'variants/3 (rise-on-call) overrides' by variants/3/overrides/kinds, variants/3/overrides/min_tier and variants/3/overrides/adds_strengths, and name the changed weakness in review.notes. This also settles that entry for PA-7."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "patterns-a",
+      "id": "PA-5",
+      "severity": "minor",
+      "file": "research/r5/patterns/README.md",
+      "summary": "Loose points (line 67) warns that self-destruct and rise-again on the same card do not agree. No card can hold both: rise-again bars self-destruct. It is a false statement in the record, though no decision hangs on it.",
+      "evidence": "data/patterns/rise-again.json, generator.conflicts_with: crawl-on-after-death, fortify-on-death, self-destruct. docs/generator-rules.md A7: no card holds both, whichever side lists it. A roll with self-destruct as the signature and rise-again as an extra is refused: 'rise-again cannot join: conflicts with self-destruct (A7)'. The pair that really can share a card is rise-again with unleash-on-death: its writer noted (result.json, line 139) that it is not barred and that a build must let the release fire only on the final death. The README leaves that out.",
+      "fix": "Replace line 67 by: '- **`rise-again` with `unleash-on-death`:** both may stand on one card. The game then has to let the release go only at the final death. (`self-destruct` and `rise-again` never share a card.)'",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: the two patterns cannot share a card. The line also calls it a self-destruct line, while the only 'gone for good' line is rise-again's own matchup line about an enemy that blows itself up. One nuance that does not rescue it: a remix can put the Mercy's ram weapon on a rise-again card, but that does not put the self-destruct pattern or its lines on the card.",
+        "evidence": "research/r5/patterns/README.md line 67; data/patterns/rise-again.json conflicts_with; mayJoin in src/core/patterns.ts checks both directions. Script: self-destruct as signature with rise-again as an extra is refused under A7; a remix of the two patterns is refused; in 1,500 rolls with rise-again locked as signature, 30 took unleash-on-death as well. grep for 'for good' in data/patterns finds it only in the counters of rise-again.json, not in self-destruct.json.",
+        "better_fix": "The proposed replacement line is right."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "patterns-a",
+      "id": "PA-6",
+      "severity": "minor",
+      "file": "research/consolidation/top-30-reasons.json",
+      "summary": "The paragraph for live-on-a-clock says that the bar is always draining and that only one thing tops it up. Both are false for some twists, the recommended first one included. The integrator wrote this paragraph (patterns README, line 36), so no skeptic read it; the skeptic had the same fault corrected in four lines of the pattern file.",
+      "evidence": "data/patterns/live-on-a-clock.json: fed-by-fighting drains only while you strike nobody and climbs while your blows land; short-flight stands still on the ground, and nothing ever tops its tank up. research/r5/patterns/result.json, lines 309 to 340: counterplay/0, as_target/0, as_user/1 and the summary were changed for this reason. The paragraph is printed in docs/research/top-30-patterns.md, place 30.",
+      "fix": "Replace the first sentence by: 'A bar over your head runs down, and only one thing holds it off, so every fight becomes a choice between going in now and running dry.' Then npm run top30.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. 'Always draining' is false for fed-by-fighting, which the same paragraph recommends first, and for short-flight on the ground; short-flight's tank is never topped up. The text is printed for Mustafa in the top 30. The second sentence already says 'can' and may stay.",
+        "evidence": "research/consolidation/top-30-reasons.json line 38 and docs/research/top-30-patterns.md, place 30, read against variants fed-by-fighting and short-flight in data/patterns/live-on-a-clock.json. research/r5/patterns/README.md line 36 says the integrator wrote the paragraph; the skeptic's corrections in result.json fixed the same claim in the pattern file.",
+        "better_fix": "The proposed sentence is right; then npm run top30 (tried in a scratch copy, it builds)."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "patterns-a",
+      "id": "PA-7",
+      "severity": "minor",
+      "file": "data/patterns/rise-again.json",
+      "summary": "Nine entries of review.checked_paths are remarks, not paths, such as 'counterplay (other four entries)' and 'variants[]/seen_in'. The runbook has people take paths out of this list when a field changes, and these match no field. sap-enemy-fire.json has eight more. No other record in the data has any.",
+      "evidence": "A script tested every entry of checked_paths and wrong_paths in data/patterns and data/units against the form name/number/name: only rise-again (9) and sap-enemy-fire (8) fail. docs/research-runbook.md, section 5 (last point) and section 6 (point 5), work with these paths one by one. The entries were copied from research/r5/checker/checks.json as the checker wrote them.",
+      "fix": "In rise-again.json: 'counterplay (other four entries)' becomes counterplay/0, counterplay/1, counterplay/2, counterplay/4; 'other_examples/0 (Tauren Chieftain)' and '/1 (Wraith King)' become other_examples/0/note and other_examples/1/note; 'shooter_analogues/0 (Guardian Angel)' and '/1 (Sunsinger: Fireborn)' become shooter_analogues/0/note and shooter_analogues/1/note; 'variants[]/seen_in' becomes variants/0/seen_in to variants/3/seen_in; 'variants/1 (lucky-rise) summary' becomes variants/1/summary; 'variants/3 (rise-on-call) overrides' becomes variants/3/overrides; 'generator/excludes and conflicts_with' becomes generator/excludes and generator/conflicts_with. In sap-enemy-fire.json do the same: drop 'summary (what sets it apart)' (summary is listed), other_examples/0 to 2 and shooter_analogues/0 take /note, variants/<i>/seen_in for each twist, generator/counters/0 and generator/counters/1, and related/<i> for each entry but related/5, which is listed by itself.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, as record hygiene only: the schema allows any text and no script reads the list, so nothing breaks. But the runbook has people take a changed field's path out of it, and these 17 entries match none, unlike all the others.",
+        "evidence": "Script over every checked_paths and wrong_paths entry in data/patterns and data/units (5,176 entries): only rise-again.json (9) and sap-enemy-fire.json (8) fail the path form. The same strings are in research/r5/checker/checks.json. docs/research-runbook.md line 175 and section 6 point 5; schemas/common.schema.json takes plain strings.",
+        "better_fix": "The proposed expansion matches the files (rally-allies is related/5). If PA-4 is fixed too, write variants/3/overrides/kinds, /min_tier and /adds_strengths instead of variants/3/overrides, so that the changed weakness is left out."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "patterns-a",
+      "id": "PA-8",
+      "severity": "minor",
+      "file": "data/patterns/feed-to-grow.json",
+      "summary": "The summary and the third counterplay line say that the unit stops beside a body to eat. The twist scoop-the-essence takes a drop by passing over it and never stops. raise-from-remains has the same fault: its fourth counterplay line speaks of a unit busy taking in remains, but raise-where-it-lies and raise-them-all are one press.",
+      "evidence": "feed-to-grow.json: summary, first sentence, and counterplay/2 against variants/1/summary (kind triggered, no key). raise-from-remains.json: counterplay/3 against variants/1 and variants/2 (kind active). The rule: docs/generator-rules.md section 18, 'How a line that a card prints is written': true for every variant that can print it, or it says 'can'. Today a card takes only the first two counterplay lines (src/core/text.ts, line 315) and no pattern summary, so no card shows the fault yet.",
+      "fix": "feed-to-grow.json: the summary starts 'Go to the fallen and eat them, or take up what they drop: a small heal now ...'; counterplay/2: 'If it has to stop over a body to eat, it stands still for a moment: rush it then.' raise-from-remains.json, counterplay/3: 'If it has to stop and take in remains, catch it then: it cannot shoot back.' (Tried in a scratch copy: validate and tests/pattern-lines.test.mjs pass.)",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, minor. No card prints these lines, but the finding understates where they show: the app's library lists every counterplay line of a pattern under 'How to stop it', so a player can read both. The summary is only searched there, not shown. The raise-from-remains line is the clearer fault, since two of its four twists are one press with nothing to be busy with.",
+        "evidence": "data/patterns/feed-to-grow.json (summary, counterplay/2, scoop-the-essence) and raise-from-remains.json (counterplay/3, the two active twists) read. src/core/text.ts line 315: a card takes counterplay 0 and 1 of the signature and 0 of each extra. scripts/lib/app-data.mjs, libraryAbility, passes all of p.counterplay; src/app/ui/library.tsx line 84 shows it. Both files are review status unchecked.",
+        "better_fix": "Take the two feed-to-grow edits as proposed. For raise-from-remains, counterplay/3, do not say it cannot shoot back: only gather-then-raise says so, not pile-into-one, which is also a hold. Use: 'If it has to stop and take in remains, catch it then, before it is done.' (Tried in a scratch copy with the other fixes: validate OK, pattern-lines 4 of 4.)"
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "patterns-b",
+      "id": "PB-1",
+      "severity": "major",
+      "file": "data/workshop/words.json (patterns.chain-leap.gives)",
+      "summary": "Chain leap carries the workshop tag \"area\", which makes every built unit with it say things that are false for this ability: that it holds ground, that it can be left between you and the enemy, and that it guards you while you use another part. The pattern says the opposite: the ride takes the controls away and ends beside the last victim, often deep among enemies.",
+      "evidence": "I built 200 units with chain-leap as the signature (forge in src/core/workshop.ts, 40 seeds for each of the 5 twists, repository only read). 200 of 200 print \"Then use <signature> to make that ground yours.\" (fight.turn.area), 80 of 200 print \"Leave <signature> between you and them.\" (fight.out.area), and there are 86 uses (some repeated in a unit's pitch) of \"<signature> covers the ground around you while <part> needs your attention.\" (the link area > guard). One seed to repeat it: seed x1, spice 3, signature lock chain-leap / wild-dance / active / long gives both fight lines. Against that, data/patterns/chain-leap.json: the summary (it ends beside the last victim, often deep among enemies), controls[2] (movement and fire keys do nothing while it runs) and adds_weaknesses[0]. The skeptic replaced the tag \"hold\" by \"area\" for the same kind of fault, and research/r5/patterns/result.json records no run with the new tag. With \"burst\" set in memory instead, the same 200 units print \"Then use <signature> for the big hit.\" and, now and then, that it makes the wrecks another part lives off; I found no false line that comes from the tag.",
+      "fix": "In data/workshop/words.json set \"chain-leap\": { \"gives\": [\"burst\"], \"wants\": [\"reach\", \"crowd\"] }. Then npm run format, npm run manifest, npm run cards, and node --test tests/workshop.test.mjs.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The tag area makes every built unit with chain leap print a line that treats the ride as ground you can hold, and many also print that it can be left between you and the enemy, or that it covers you while you are busy with another part. The pattern file says the ride takes away movement and fire and carries the unit to its last victim, so these lines are false. The counts differ a little from the finding (70, not 80, of 200 for the leave-it-behind line), which changes nothing.",
+        "evidence": "Built 200 units in memory with src/core/workshop.ts forge() (spice 3, 40 seeds for each of the 5 twists, signature locked, repository only read). Ground line fight.turn.area on 200 of 200; fight.out.area on 70 of 200; the area-to-guard link on 60 units (90 lines counting repeats in the pitch). Seed x1 with wild-dance prints both fight lines. data/patterns/chain-leap.json, summary and player_translation.controls: it chooses the next victim by itself and movement and fire keys do nothing. research/r5/patterns/result.json, groups/2/verify/verdicts/18: the skeptic swapped hold for area. Rebuilt with burst set in memory: the turn line becomes the big-hit one, the only new link is the wrecks one (loose but not false), and the walk-away weak point never appeared.",
+        "better_fix": "The proposed fix is right: \"chain-leap\": { \"gives\": [\"burst\"], \"wants\": [\"reach\", \"crowd\"] }. On a scratch copy with this and the PB-2 and PB-3 changes below, tests/workshop.test.mjs passed 25 of 25 once npm run manifest had been run."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "patterns-b",
+      "id": "PB-2",
+      "severity": "minor",
+      "file": "data/workshop/words.json (patterns.crush-to-reload.gives)",
+      "summary": "Crush to reload carries the tag \"burst\", so the workshop calls its key the big hit. The key (Q) is the grinder that loads the long gun; the big hit is the long gun's own shot. The tag also makes the workshop say that the grinder makes wrecks for another part, while it uses wrecks up.",
+      "evidence": "200 built units (40 seeds for each of the 5 twists): 200 of 200 print \"Then use <signature> (Q) for the big hit.\", for the drive-over twist without a key; 8 lines say that <signature> makes the wrecks and another part, such as the spare-parts rack, lives off them. data/patterns/crush-to-reload.json, controls[0]: hold Q to work the grinder on what stands at touching range; controls[1]: the long gun has its own fire button. With \"stream\" set in memory, the units print \"Then use <signature> (Q) and do not let go.\", which is what a held grinder asks for, and that it finishes enemies off so that the other part turns each kill into something.",
+      "fix": "In data/workshop/words.json set \"crush-to-reload\": { \"gives\": [\"stream\"], \"wants\": [\"reach\", \"scrap\"] }. Then npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: the turn line tells the player to use the grinder key for the big hit, but that key only loads; the hard shot comes from the long gun's own fire button (on the drive-over twist there is no key at all). The proposed swap to stream is not good enough: it prints a line about not letting go on the drive-over twist, which has nothing to hold.",
+        "evidence": "200 units built in memory (spice 3, 40 for each of 5 twists): the big-hit turn line on 200 of 200; the line where the signature makes the wrecks for another part on 10 lines in 9 units. data/patterns/crush-to-reload.json, player_translation.controls: Q works the grinder, the long gun fires with its own button, the drive-over form has no key. With stream set in memory the do-not-let-go line shows on all 200, including all 40 drive-over units. With gives empty no unit prints any use or wrecks line for the signature, and 199 of 200 still have four links.",
+        "better_fix": "In data/workshop/words.json set \"crush-to-reload\": { \"gives\": [], \"wants\": [\"reach\", \"scrap\"] } (an empty list is already used for unleash-on-death and live-on-a-clock). The card then has no turn step, which is better than a wrong one. Then npm run format, npm run manifest and npm run cards."
+      },
+      "status": "fixed",
+      "commit": "1c0b724",
+      "note": "fixed by the second reader's better fix: no tag"
+    },
+    {
+      "dimension": "patterns-b",
+      "id": "PB-3",
+      "severity": "minor",
+      "file": "data/workshop/words.json (patterns.call-ceasefire.gives)",
+      "summary": "Call a ceasefire carries the tag \"tough\", so the workshop says that the truce keeps you alive while one of your own guns keeps you busy. In four of the five twists the caller is under the truce too, and nobody under it can fire.",
+      "evidence": "200 built units (40 seeds for each twist): 90 lines of the form \"<signature> (Q) keeps you alive while the machine gun keeps you busy.\" in twists that hold the caller (66 first seen with truce-around-you, 14 with moving-truce, 10 with held-truce), and 29 more first seen with thrown-truce, where the caller may stand outside. data/patterns/call-ceasefire.json: the summary and as_user[0] say that whoever the truce holds, the caller included, can neither shoot nor use abilities. With \"crew\" set in memory the 200 units say that the others can go in with you, that friends stay near, and none says that you fire under the truce. The older become-invulnerable has the same tag and the same fault; it is not part of this batch.",
+      "fix": "In data/workshop/words.json set \"call-ceasefire\": { \"gives\": [\"crew\"], \"wants\": [\"friends\"] }. Then npm run format, npm run manifest and npm run cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: the tough tag makes the workshop say the truce keeps you alive while one of your own guns keeps you busy, but whoever the truce holds cannot fire, the caller included in every twist except one thrown far enough to leave the caller outside. The proposed swap to crew trades this for another false claim: that the truce brings teammates close and keeps friends near, while it moves nobody.",
+        "evidence": "200 units built in memory (spice 3, all 5 twists with their own ability kinds): that keeps-you-alive line in 83 units (122 lines counting the pitch), in every twist. data/patterns/call-ceasefire.json, summary and player_translation.as_user: everyone held can neither attack nor use abilities. With crew set in memory the lines saying the signature brings teammates close (125 lines) and that friends stay near appear. With gives empty the signature never speaks as the giver; it still gets sentences where another part brings teammates to it.",
+        "better_fix": "In data/workshop/words.json set \"call-ceasefire\": { \"gives\": [], \"wants\": [\"friends\"] }. helps_team already lists it, so the no-friends weak point stays off. One trade-off: without tough, a lightly armoured caller can be given the weak point that nothing on it stops a hit (30 of 200 units; 22 of 200 with crew). Then npm run format, npm run manifest and npm run cards."
+      },
+      "status": "fixed",
+      "commit": "1c0b724",
+      "note": "fixed by the second reader's better fix: no tag"
+    },
+    {
+      "dimension": "patterns-b",
+      "id": "PB-4",
+      "severity": "minor",
+      "file": "data/patterns/phase-through-walls.json (open_questions/3, other_examples/0/note)",
+      "summary": "The open question asks Mustafa whether it is right to leave fliers out, because walls do not stop them. It does not tell him that one of the pattern's own examples, the Monolith, is a flier with exactly this ghost walk, and the example's note does not say so either. The rule for generator.classes asks for every class the pattern is physically possible for, so this is the fact his answer turns on.",
+      "evidence": "https://universeatwar.fandom.com/wiki/Monolith: the General section describes a slow flying scout, and the Stats box gives both its type and its movement as flying, with aircraft armour; the Upgrades section on the same page gives it Phase Self, with destruction if it turns solid inside something. In the pattern, generator.classes has no aircraft, other_examples[0] and the ghost-walk twist's seen_in name the Monolith, and no text says that it flies. The skeptic who had the class taken out (research/r5/patterns/result.json, path generator.classes) reasoned that fliers have no use for the ability and did not mention this unit.",
+      "fix": "open_questions[3]: \"Fliers are left out, because walls do not stop them. Universe at War does give this ghost walk to one flier, the Monolith. Is it right to leave them out?\" And begin other_examples[0].note with: \"Two more Hierarchy units, the Monolith (which flies) and the Lost One, can get the same ghost walk by research: ...\" (the rest unchanged). generator.classes stays as it is until he answers.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The Monolith flies and can research the same phase ability, and neither the open question nor the example note says that it flies. docs/fields.md asks for every class a pattern is physically possible for, so Mustafa should have this fact when he answers. The Lost One is infantry, so only the Monolith is the counter-case.",
+        "evidence": "node scripts/page-text.mjs https://universeatwar.fandom.com/wiki/Monolith (cache): the Stats box gives its type and movement as flying, with aircraft armour; the Upgrades section gives it Phase Self, a timed immunity to harm and to collision that kills it if it turns solid inside an object. https://universeatwar.fandom.com/wiki/Lost_One, info box: infantry movement. data/patterns/phase-through-walls.json: generator.classes has no aircraft, and open_questions[3] and other_examples[0].note do not mention flight. docs/fields.md, the generator.classes row.",
+        "better_fix": "The proposed wording is fine. After the edit run npm run format, npm run manifest and the other generated-file commands that CLAUDE.md lists for a data change."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "patterns-b",
+      "id": "PB-5",
+      "severity": "minor",
+      "file": "research/r5/patterns/README.md (Pairs that look alike)",
+      "summary": "One look-alike pair is missing from the list for Mustafa: Phase through walls (Ghost walk, Thrown clear, Burst out) with Dash (Untouchable dash). An approved pair already keeps Untouchable dash apart from Phase out for a reason that fits the ghost walk just as well, and pair 3 puts the ghost walk beside Phase out.",
+      "evidence": "data/generator/rules.json, same_mechanic, note L2-11 (dash / untouchable-dash with become-invulnerable / phase-out, \"repeat\"): two keys that make the unit untouchable while it slips through or away, answered by waiting it out, silencing it first and punishing the end. The three twists of phase-through-walls do the same and have the same answers (counterplay[0] and [1]). Both can stand on one card: with the two abilities locked, 30 of 30 rolls succeed for each of the three twists. It takes a lock or a remix: in 6,000 free rolls with the ghost walk the dash never came up, so the effect is small.",
+      "fix": "Add a row 14 to the table: \"Phase through walls (Ghost walk, Thrown clear, Burst out) | Dash (Untouchable dash) | Two keys that make you untouchable while you slip through or away. The rules already keep the dash apart from Phase out for this reason.\" and change \"these 13\" and \"13 pairs\" to 14 in this file, and in the pull request text (workspace r5/pr-body.md, lines 23 and 24, gives 13 twice).",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, small. The ghost walk and the untouchable dash can stand on one card, and the rules already call the dash a repeat of Phase out for the same play and the same answers, yet the README table put to Mustafa has no such row. Free rolls do not produce the pair, so it needs a lock or a remix.",
+        "evidence": "data/generator/rules.json, same_mechanic, note L2-11 (untouchable-dash with phase-out, repeat). roll() with both abilities locked: 30 of 30 succeeded for ghost-walk, thrown-clear and burst-out at spice 3 and at spice 5. 6,000 free rolls with a phase-through-walls signature gave dash 0 times. research/r5/patterns/README.md, Pairs that look alike: 13 rows, none with dash. workspace r5/pr-body.md lines 23 and 24 give the figure 13."
+      },
+      "status": "fixed",
+      "commit": "1c0b724",
+      "note": "pair 14 waits for Mustafa with the others"
+    },
+    {
+      "dimension": "record",
+      "id": "RR-01",
+      "severity": "major",
+      "file": "research/r5/README.md",
+      "summary": "Step 2 of \"How it ran\" gives a false reason for having no opening check: it says the rules had not changed since the last batch. They did change, after batch R4, and the prep had even picked two units for an opening check.",
+      "evidence": "Command: git log --date=short -- data/vocab schemas scripts/build-docs.mjs scripts/validate.mjs. It prints c90be2f (25 December 2026, word lists 1.2.0), 67f718b, 206fef4, 7a01681, b8528e4 and 81637f7 (26 December 2026, word lists 1.3.0), all later than the R4 report (last commit f5e27eb, 24 December 2026). Section 2 of docs/research-runbook.md asks for the check when such a commit is newer than the last agreement report; the newest one in the repository is R3's. research/r5/prep/trim.json, opening_check, names the Uashavoh and the Librarian for it. What did happen: commit 5fcfa02 and research/registry-notes/games-r2.md line 313 say that batch R2 ran an opening check. No agreement report of it is on this branch (git ls-files research/r2 shows only README.md and prep/).",
+      "fix": "Replace the item by: \"2. **No opening check of its own.** The word lists had changed since batch R4 (1.2.0 and 1.3.0), so a check was due. Batch R2, which ran beside this one, did it that night on the same word lists. The prep had picked the Uashavoh and the Librarian for one here; they were not coded twice.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The reason given in step 2 is false: the word lists and rule files changed after batch R4, the last finished batch. The part about batch R2 is supported by its notes.",
+        "evidence": "git log --date=iso -- data/vocab schemas scripts/build-docs.mjs scripts/validate.mjs: c90be2f (word lists 1.2.0, 25 December) and 81637f7 (1.3.0, 26 December) are later than f5e27eb, the last R4 report commit (24 December). git ls-files: the newest opening/agreement.md is R3's; research/r2 has only README.md and prep/. Runbook section 2 ties the check to such commits; it also says that rules never change at night, which is not the reason the report gives. research/registry-notes/games-r2.md line 313 and commit 5fcfa02 record an R2 opening check. research/r5/prep/trim.json opening_check names the Uashavoh and the Librarian.",
+        "better_fix": "The proposed text is right. No new run is implied: it only replaces the false reason."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "record",
+      "id": "RR-02",
+      "severity": "minor",
+      "file": "research/r5/fill/d3-dow1/check.json; research/r5/merge/consistency.json; research/r5/fill/d4-dow1/check.json",
+      "summary": "The offline copy-check fails on three passages of the record: six words in a row shared with a page (paraphrase rule).",
+      "evidence": "Command: npm run copy-check -- --offline --also research/r5 (and once more with --also research/registry-notes: the same three). It ends with FAILED, 3 shared runs. (1) fill/d3-dow1/check.json /still_open/0/note and (2) merge/consistency.json /0/settled/3/question (point OP-27, the same text) share a run with the description line on https://wiki.dawn-of-war.pro/mod/3/race/dark_eldar/unit/43669. (3) fill/d4-dow1/check.json /changes/5/evidence shares the full title of a patch post with the Steam news feed https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0 . The run is also INCOMPLETE offline (pages not in the cache), so the online run is still needed. An earlier run minutes before found only one of the three, because the pages were not all cached yet.",
+      "fix": "In (1) and (2), change the clause after \"and it says\" to: \"that the unit does well against vehicles and against buildings\". In (3), name the post as \"the patch notes of 1 December 2026 (version 2.11.0)\". Then run the check again.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The offline copy-check fails on exactly the three places named. CLAUDE.md asks for this check on the batch's research text. The report still has its placeholder for this section, so nothing has handled it yet.",
+        "evidence": "npm run copy-check -- --offline --also research/r5 ends FAILED with 3 shared runs: fill/d3-dow1/check.json /still_open/0/note and merge/consistency.json /0/settled/3/question (one sentence about what the unit does well against, shared with https://wiki.dawn-of-war.pro/mod/3/race/dark_eldar/unit/43669 and by chance with https://cnc.fandom.com/wiki/C4), and fill/d4-dow1/check.json /changes/5/evidence (a patch post's title, shared with the Steam news feed of app 3556750). 1157 pages were not cached, so the run is also incomplete. I applied the three proposed rewordings to a scratch copy and ran the check there with research/r5 and research/registry-notes: no shared run in the 926 pages checked.",
+        "better_fix": "The proposed rewordings work. Run the check online afterwards."
+      },
+      "status": "fixed",
+      "commit": "1c0b724",
+      "note": "the same three passages as tooling-2"
+    },
+    {
+      "dimension": "record",
+      "id": "RR-03",
+      "severity": "minor",
+      "file": "research/r5/README.md",
+      "summary": "\"89 points were settled, and 151 edits went into 27 units\" is wrong twice: only 124 of the 151 edits are in units, and 28 of the 89 points are still open.",
+      "evidence": "research/r5/merge/fixes.json has 151 entries: 124 with a unit (27 different units), 24 in research/registry-notes/games-r5.md and 3 in data/pattern-registry.json. research/r5/merge/consistency.json marks 28 of the 89 points still_open (12 + 10 + 0 + 6 + 0), as research/r5/merge/README.md (\"Open, with the value kept\") and research/r5/rule-problems.md say. The report itself never mentions the 28.",
+      "fix": "Write: \"**Merge pass.** The 29 units were compared with each other. Of 89 points, 61 were settled and 28 keep their value for want of a source or a rule. 151 edits followed: 124 in 27 units, 24 in the game notes and 3 in the pattern registry ([merge/README.md](merge/README.md)).\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Only 124 of the 151 edits are in units; the rest are in the game notes and the registry. 'Settled' is the merge record's own word and includes the 28 kept values, but the report never says that any point stayed open, so a reader takes all 89 as resolved.",
+        "evidence": "A script over research/r5/merge/fixes.json: 151 entries, 124 with a unit (27 units), 24 in research/registry-notes/games-r5.md, 3 in data/pattern-registry.json. consistency.json: 89 points, 28 marked still_open (12, 10, 0, 6, 0). merge/README.md shows the same 28.",
+        "better_fix": "**Merge pass.** The 29 units were compared with each other. 89 points were decided; in 28 of them the value stays for want of a source or a rule. 151 edits followed: 124 in 27 units, 24 in the game notes and 3 in the pattern registry ([merge/README.md](merge/README.md))."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "record",
+      "id": "RR-04",
+      "severity": "minor",
+      "file": "research/r5/merge/README.md; research/r5/tool-problems.md",
+      "summary": "The number of decisions that the second agent overturned is 11, not 12. The total does not match its own column.",
+      "evidence": "The column \"Overturned by the second agent\" reads 1, 4, 5, 0 and 1, which makes 11, but the Total row says 12. In merge/consistency.json exactly 11 settled points have right: false: X-04; OP-19, OP-31, OP-33, OP-40; OP-03, OP-07, OP-15, OP-49, OP-68; X-07. The twelfth is probably the refuted finding LINK-03, which the table counts elsewhere (16 findings, 15 confirmed). tool-problems.md, Merge pass, second bullet, repeats the twelve.",
+      "fix": "merge/README.md, Total row: change 12 to 11. tool-problems.md: \"Eleven points were decided that way.\" (The message of commit 4703b05 also says 12; leave it, history is not rewritten.)",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The column adds to 11 and the record holds 11 overturned points. The other five columns add up to their totals.",
+        "evidence": "research/r5/merge/README.md table: 1, 4, 5, 0, 1 against a total of 12. consistency.json: right is false for X-04; OP-19, 31, 33, 40; OP-03, 07, 15, 49, 68; X-07, and true for the other 78. The one refuted finding (LINK-03) is counted in the findings columns. tool-problems.md, Merge pass, second bullet, says twelve."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "record",
+      "id": "RR-05",
+      "severity": "minor",
+      "file": "the draft pull-request text",
+      "summary": "The TL;DR says \"The word lists and the rules did not change\". The word lists and field rules did not, but the generator's rules did: two abilities joined the hard-control list.",
+      "evidence": "git diff --name-only 58f4ecf...HEAD -- data/vocab schemas scripts/build-docs.mjs scripts/validate.mjs prints nothing, so the narrow claim holds. But data/generator/rules.json gains two hard_control entries (unleash-on-death: stun-pulse, and chain-leap: wild-dance), and docs/generator-rules.md section 6 goes from 59 to 61 variants. research/r5/patterns/README.md says so; the report names only the armed pulse (Decisions, 4), not the wild dance.",
+      "fix": "In the pull-request text write: \"The word lists and the field rules did not change. Two of the new abilities stun, so they joined the generator's list of stuns, which only come from tier 2 up and always have a way out.\" In research/r5/README.md, Decisions, item 4, add: \"The wild dance of `chain-leap` is on the same list of stuns.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed as a wording slip of low weight. Word lists and field rules are unchanged, and no hard-control rule changed either. But the generator's rules file did: two new abilities went onto its hard-control list, so a bare 'the rules did not change' says more than is true.",
+        "evidence": "git diff --name-only 58f4ecf...HEAD -- data/vocab schemas scripts/build-docs.mjs scripts/validate.mjs prints nothing. git diff of data/generator/rules.json adds hard_control entries for unleash-on-death (stun-pulse) and chain-leap (wild-dance); docs/generator-rules.md section 6 goes from 59 to 61 variants. research/r5/patterns/README.md says so; the report's decision 4 names only the armed pulse.",
+        "better_fix": "The proposed sentence overstates the tier limit: docs/generator-rules.md section 6 says three borderline stuns are open at tier 1. Write: 'The word lists and the field rules did not change. Two of the new abilities stun, so they joined the generator's list of stuns, under the same limits as the others.' Adding the wild dance to decision 4 of the report is optional."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "record",
+      "id": "RR-06",
+      "severity": "minor",
+      "file": "the draft pull-request text",
+      "summary": "Decision 2, option A says the 13 pairs \"never share a card\". The pairs only hold for the named versions of each ability, so most of these abilities can still meet on a card. Mustafa would approve something other than what he reads.",
+      "evidence": "research/r5/patterns/README.md, \"Pairs that look alike\", names versions in every row. Row 3, the example in the text, covers three of the five versions of Phase through walls (not Walk through walls, not Laid path) and two of the ten versions of Become invulnerable (counted in data/patterns/phase-through-walls.json and become-invulnerable.json). same_mechanic in data/generator/rules.json works per version too (the variants field), and src/core/patterns.ts line 113 blocks only those.",
+      "fix": "Before the options add: \"Each pair counts only for the versions of the two abilities that are alike. Other versions can still share a card.\" Option A: \"Put all 13 on the list. Those versions never share a card.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The pairs are by version, and the generator blocks by version. Option A as written, with its example, reads as if whole abilities could no longer meet.",
+        "evidence": "research/r5/patterns/README.md, 'Pairs that look alike': every row names versions. src/core/patterns.ts, sideMatches (lines 91-93) and sameMechanic (97-99), match the listed variants. A script over data/patterns: Phase through walls has 3 of 5 versions in the pair, Become invulnerable 2 of 10 in row 3 (and 1 more in row 4)."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "record",
+      "id": "RR-07",
+      "severity": "minor",
+      "file": "research/r5/README.md",
+      "summary": "\"Two dive\" under \"What is new in the library\" is wrong: three of the four ships dive.",
+      "evidence": "data/units/supcom.json: the Plan B, the Uashavoh and the Atlantis each have the trait burrow (which covers diving) and a second form reached by diving or surfacing. The Atlantis is also the carrier. The Salem walks ashore. rule-problems.md, 242, also says three ships dive.",
+      "fix": "Write: \"warships that change (one walks ashore, three dive, and one of those is a carrier)\".",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Three of the four ships change between surface and under water. The list in brackets reads as a split of the four ships, but the carrier dives too.",
+        "evidence": "data/units/supcom.json: Plan B (base under water, mode 'surfaced'), Uashavoh and Atlantis (mode 'submerged') each have the trait burrow and a Dive / Surface button; the Salem is amphibious. research/r5/rule-problems.md, problem 242, counts three diving ships."
+      },
+      "status": "fixed",
+      "commit": "1c0b724",
+      "note": "the same point as CONS-02"
+    },
+    {
+      "dimension": "record",
+      "id": "RR-08",
+      "severity": "minor",
+      "file": "research/r5/README.md",
+      "summary": "\"A second reader tested every claim\" does not hold for all 46 problems: number 281 was added after that reading.",
+      "evidence": "research/r5/rule-problems.md: the second reader read 52 entries, corrected 31 and took out 7, which leaves 45. Its last section puts 281 under \"Added after the sample check\"; it came in with commit b1b7553, after the list (b7a3cc4). I checked the figures of 281 myself with a script over data/patterns and the order in docs/vocabularies.md, Pattern categories: 18 older files and 4 new ones, as it says.",
+      "fix": "Write: \"has 46 problems (229 to 281, with gaps). A second reader tested the first 52 entries, corrected 31 and took out 7. Number 281 came later, from the sample check.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, a small one. The second reader saw 52 entries; 281 was added later and is not among them.",
+        "evidence": "research/r5/rule-problems.md: the 'Checked' line gives 52 entries, 31 corrected, 7 taken out; 281 stands under 'Added after the sample check'. 52 - 7 + 1 = 46.",
+        "better_fix": "'has 46 problems (229 to 281, with gaps). A second reader tested 52 entries, corrected 31 and took out 7. Number 281 came later, from the sample check.' ('the first 52' next to 46 problems would confuse.)"
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "record",
+      "id": "RR-09",
+      "severity": "minor",
+      "file": "research/r5/README.md; research/registry-notes/games-r5.md",
+      "summary": "\"Nothing rests on it\" (the fan guide to Universe at War) is not quite true, and the game notes contradict themselves about whether it was read.",
+      "evidence": "data/games.json, uaw, cost_thresholds.basis (added in this batch) quotes the exchange rate of a fan FAQ for the global map, about 16 to 1. games-r5.md uses the FAQ twice (Virus: heroes are safe; Prices: the global-map tables), yet its last bullet under Research notes, Universe at War, says that it could not be opened. tool-problems.md, Prep, says that two agents did read it through a tool that answers second-hand, and that it could not be copy-checked.",
+      "fix": "Report: \"A fan guide to Universe at War refuses a program (HTTP 403). It was read only second-hand. No value of a unit rests on it; the registry quotes one exchange rate from it, for a map that we do not use.\" games-r5.md: \"**The fan FAQ could only be read second-hand** in the preparation (its site refuses a program). A fact that rests on it alone is uncertain, with that reason.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, minor. The report's sentence holds for unit values: none cites the guide. But the registry quotes one rate from it, and the game notes use two of its claims and also say that it could not be opened, while the tool record says it was read second-hand.",
+        "evidence": "research/registry-notes/games-r5.md lines 271 and 479 use the guide; line 498 says it could not be opened. research/r5/tool-problems.md, Prep: the page reader got HTTP 403 and the agents read it with WebFetch. data/games.json, uaw cost_thresholds.basis, quotes about 16 to 1 for the global map. A grep of data/units finds no use of the guide.",
+        "better_fix": "The proposed texts are right. For the same reason, data/games.json could say in the basis that the guide was read only second-hand (then run npm run manifest and the format step)."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "record",
+      "id": "RR-10",
+      "severity": "minor",
+      "file": "research/r5/README.md",
+      "summary": "\"A fit note says that no word fitted\" is not true for all 54: in several the word exists, and the field rules chose another.",
+      "evidence": "In data/units/, the wanted field of these fit notes is a term that the word lists have: Bloodthirster (anti-armour), Harlequin, Kroot Carnivores and Vertigo (disabler), Tomb Spyder (support), Squiggoth (siege), Living Saint (raider), The Founder (transport) and Phase Tank (armour-piercing). docs/research/coverage.md, TL;DR, makes the same split for the whole library: 183 with no such term, 63 where the rules chose another. The report also lists \"a disabler\" among the missing roles, although that role exists.",
+      "fix": "Write: \"A fit note says that no word fitted, or that the word exists but its rule kept it out.\" In the Roles group: \"a job against ships and a unit that protects its friends have no word; disabler exists, but its rule left out three units (rule problem 234).\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Several fit notes want a term that exists and that a rule kept out, so 'no word fitted' is wrong for them, and the missing disabler is a rule matter, not a missing word.",
+        "evidence": "The 54 fit_notes on 27 units in data/units: the wanted field names anti-armour, armour-piercing, support, siege, raider, transport and, three times (Harlequin, Kroot Carnivores, Vertigo), disabler, all terms in data/vocab. docs/vocabularies.md, Roles, says that a role the rule keeps out goes into fit_notes. docs/research/coverage.md makes the same split (no such term, or another term won). research/r5/rule-problems.md, problem 234, is about these disabler cases."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "record",
+      "id": "RR-11",
+      "severity": "minor",
+      "file": "research/r5/patterns/README.md",
+      "summary": "\"12 pattern files were written, all with new ids\": the id sap-enemy-fire is not from this batch.",
+      "evidence": "git log -S\"sap-enemy-fire\" -- data/pattern-registry.json gives 3317467, the prep of batch R2, and the entry is in the registry at 58f4ecf. This batch widened its line and wrote its file. The prep commit of R5 (8a8e191) added twelve ids, one of which (pay-for-each-shot) was dropped, so 11 of the 12 are new here.",
+      "fix": "Write: \"12 pattern files were written. 11 have ids that this batch added; `sap-enemy-fire` had its id from the prep of batch R2. There were 13 planned ids.\"",
+      "verdict": {
+        "real": false,
+        "reason": "The facts hold, but it is not a problem in practice. 'All with new ids' reads as: none of the 12 files replaces an ability that already had one, which is true. sap-enemy-fire had only a registry line, added on this same branch by the R2 prep, and no file. The counts of 12 files and 13 planned ids are right, and the report itself says that this id was kept and widened.",
+        "evidence": "git log -S'sap-enemy-fire' -- data/pattern-registry.json: first added in 3317467 (R2 prep). The diff of 8a8e191 (R5 prep) adds 12 ids, pay-for-each-shot among them. data/patterns/sap-enemy-fire.json is new in this batch.",
+        "better_fix": "Optional, if the record is to be exact: '12 pattern files were written. This batch added 11 of the ids; sap-enemy-fire had its id from the prep of batch R2.'"
+      },
+      "status": "answered",
+      "note": "not a problem in practice, but the sentence is exact now"
+    },
+    {
+      "dimension": "tooling",
+      "id": "tooling-1",
+      "severity": "major",
+      "file": "docs/research/odds-and-costs.md",
+      "summary": "The odds and costs page was not rebuilt for this batch, and the test that would say so is hidden. tests/measure.test.mjs is one of the four tests said to wait only for batch R2, but it will still fail after the merge, for this second reason. The runbook does not name the command that rebuilds the page.",
+      "evidence": "The page still says 140 real units, 131 with a price, and data version 15dda96d8ad1. The library has 169 units (npm run validate) and data/manifest.json has version 73d38f29. Today tests/measure.test.mjs stops while loading, because the Hell Talon links spread-infection and that pattern has no file. In a copy of the repository outside the repo I added stand-in files for strip-effects and spread-infection and ran that one test file: it loads, its first six tests pass, and the seventh (the page on disk has the odds and the prices of the data as it is now) fails with \"out of date: run npm run measure and commit the result (the prices)\". In the same copy the row for all units came out as 160 priced, 49 / 91 / 44 / 90, against 131, 50 / 92 / 44 / 91 on the page (the stand-ins may move these slightly). The commit message of b7a3cc4 says the four tests wait for the two patterns of R2. In the repo npm run measure now ends in the error \"no pattern spread-infection\", so the page cannot be rebuilt before R2 is in. docs/research-runbook.md section 8, step 2, and CLAUDE.md list docs, manifest, cards, coverage and top30, but not measure.",
+      "fix": "1. After batch R2 is merged in, run npm run measure (about a minute and a half) and commit docs/research/odds-and-costs.md, then npm run check:merge. 2. Say in research/r5/README.md that this page still has to be rebuilt after the merge, and that the measure test needs it as well as the two patterns. 3. In docs/research-runbook.md, section 8, step 2, add after npm run top30: \"and `npm run measure` (the odds and costs page; its test fails when the units or the odds changed)\". 4. In scripts/measure.mjs, line 2, change \"next to the 140 real units\" to \"next to the real units\".",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The odds and costs page is stale for this batch, its test cannot load today because a planned pattern has no file, and once both R2 patterns exist it fails on the price row. The runbook step that lists the rebuild commands leaves out measure, and the batch report says nothing about the page. I would rate it minor, not major: the failing test names the command to run, and the page cannot be rebuilt before R2's patterns are in.",
+        "evidence": "node --test tests/measure.test.mjs in the repo stops while loading on the missing pattern spread-infection, and node scripts/measure.mjs --print ends in the same error. docs/research/odds-and-costs.md still shows 140 real units, 131 priced, 92 abilities and data version 15dda96d8ad1, while npm run validate counts 169 units and data/manifest.json starts 73d38f29. In a copy outside the repo with two stand-in pattern files, tests 1 to 6 passed and test 7 failed, naming the prices. The script run on that copy gave 169 units, 160 priced, 49 / 91 / 44 / 90 and 106 abilities. docs/research-runbook.md section 8 step 2 and the matching line of CLAUDE.md list docs, manifest, cards, coverage and top30 only. No mention of the page was found in research/r5.",
+        "better_fix": "Take the proposed steps: rebuild after R2 is merged in, note this in research/r5/README.md, add npm run measure to section 8 step 2 of the runbook, and drop the number 140 from the comment at the top of scripts/measure.mjs. docs/handoff.md line 134 has the same number and can lose it too. CLAUDE.md has the same command list; leave a change there to Mustafa."
+      },
+      "status": "fixed",
+      "commit": "1c0b724",
+      "note": "the page was rebuilt with the merge of batch R2 (99b78f3)"
+    },
+    {
+      "dimension": "tooling",
+      "id": "tooling-2",
+      "severity": "major",
+      "file": "research/r5/merge/consistency.json; research/r5/fill/d3-dow1/check.json; research/r5/fill/d4-dow1/check.json",
+      "summary": "The copy-check finds three places in the R5 record that share a run of six words with a page. The house rule allows none, and the runbook wants zero FOUND lines before the push.",
+      "evidence": "Command: npm run copy-check -- --offline --also research/r5 --also research/registry-notes. It ends FAILED with 3 shared runs: (1) research/r5/merge/consistency.json, /0/settled/3/question, and (2) research/r5/fill/d3-dow1/check.json, /still_open/0/note: the same sentence, on what the unit is good against, shared with https://wiki.dawn-of-war.pro/mod/3/race/dark_eldar/unit/43669 (the description of the unit) and, by chance, https://cnc.fandom.com/wiki/C4; (3) research/r5/fill/d4-dow1/check.json, /changes/5/evidence: the version number and title of a patch-note post, shared with the Steam news feed of app 3556750. The run was offline, and 1,371 pages were not in the cache, so this is a lower bound for the pages it read. The report still has the placeholder COPY_CHECK, so the final online run is still to come.",
+      "fix": "Reword text only, no coded value. In (1) and (2) replace the clause after \"and it says\" with \"that it does well against vehicles, and against buildings too\". In (3) replace the name of the post by \"the patch notes for version 2.11.0 (1 December 2026)\". Then run the copy-check online as section 8, step 4 of the runbook says, and write its result in the report.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: the offline copy-check fails with exactly the three shared runs named, and the runbook asks for none before the push. The report still holds the COPY_CHECK placeholder, so the final run was still to come, but the three strings are unfixed now.",
+        "evidence": "npm run copy-check -- --offline --also research/r5 --also research/registry-notes: FAILED with 3 shared runs, 926 pages checked and 1371 not cached. The places are /still_open/0/note in fill/d3-dow1/check.json, /0/settled/3/question in merge/consistency.json (the same sentence) and /changes/5/evidence in fill/d4-dow1/check.json (the name of a patch-note post). For the first two, the cached page https://wiki.dawn-of-war.pro/mod/3/race/dark_eldar/unit/43669 is the Ravager's, and the shared words sit in the unit description in its page header. In a copy outside the repo I applied the proposed rewording to all three strings and ran the same command: no FOUND line in the 926 pages (the run stays incomplete only because of the uncached ones).",
+        "better_fix": "The proposed rewording works as written. Then run the copy-check online (section 8, step 4), since 1371 pages were not compared, and put the result in the report."
+      },
+      "status": "fixed",
+      "commit": "1c0b724",
+      "note": "the same three passages as RR-02"
+    },
+    {
+      "dimension": "tooling",
+      "id": "tooling-3",
+      "severity": "minor",
+      "file": "src/core/card.ts (line 21), for the change in src/core/abilities.ts",
+      "summary": "The remix fix changes which card a request gives, but the generator version stays 0.5.0. Rule I2 says the same request, generator version and data version always rebuild the same card. Two different cards now have the same id.",
+      "evidence": "I rolled one request with the old and the new src/core/abilities.ts on the same data: seed a, spice 1, tier t2, remix of pattern:sacrifice-for-allies and the body of unit:sc2.terran.banshee. Both give the id card-ffdaa62ce98e9672ed0ba1ed8271229c, generator 0.5.0 and the same data version, but the parts differ (old: variant spend-self, new: spend-minion). Seed b does the same. The practical effect is small, because the data version changed in the same commit (b7a3cc4). docs/generator-rules.md, I2 (line 35), has the rule, and its history (lines 631 and 632) raised the version for earlier changes of this kind. That history does not mention the remix fix. The fix itself is right: without it tests/remix.test.mjs fails 2 tests, with it all 45 pass. Of all patterns named as a source at spice 1, only sacrifice-for-allies changed.",
+      "fix": "In src/core/card.ts set GENERATOR_VERSION = '0.5.1', then run npm run cards. Add as item 11 of the list under \"What comes next\" in docs/generator-rules.md (after line 633): \"Fixed on 27 December 2026, with batch R5: in a remix, what an ability from a source needs may stand above the spice gate too (RM3, G5). Generator version 0.5.1.\"",
+      "verdict": {
+        "real": true,
+        "reason": "The behaviour change and the unchanged version are confirmed, and the comment on the constant in src/core/card.ts says the version is raised when the code changes a card. It is small, and the claim that two cards now share an id is overstated: that needs the old code together with the new data version, a pairing no commit ever had. So no two real cards collide and rule I2 is not broken in practice.",
+        "evidence": "Rolled the request in a copy outside the repo with abilities.ts from before b7a3cc4 and from after it, on the same data: for seeds a and b the card id was equal, the version 0.5.0, and the ability parts differed. The data version is 62491cf5e109 on origin/main, 1966fd58487d at b7a3cc4 and 73d38f29b505 at HEAD, so the data moved together with the code. git log -G shows the constant was raised at four earlier changes (0.2.0 to 0.5.0). With 0.5.1 set in the copy, tests/remix.test.mjs and tests/card-texts.test.mjs passed, and tests/roll-command.test.mjs passed once docs/cards.md had been rebuilt with scripts/build-cards.mjs. The one failure each in roll-card and check-cards was the same without the bump.",
+        "better_fix": "As proposed: GENERATOR_VERSION 0.5.1, then npm run cards (without it the sample-page test in tests/roll-command.test.mjs fails), and the history line in docs/generator-rules.md. Record it as a tidy-up of the version rule, not as two cards colliding."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    },
+    {
+      "dimension": "tooling",
+      "id": "tooling-4",
+      "severity": "minor",
+      "file": "docs/generator-rules.md (line 233); scripts/check-generator-data.mjs (line 360)",
+      "summary": "Both still speak of four stored point values. There are seven since this batch, so the check prints a false number and the sheet contradicts its own table.",
+      "evidence": "Seven pattern files have generator.points: dampen-missile-fire, fire-power-shot, lay-smoke and suppress-with-fire from before, and borrow-enemy-sight, call-ceasefire and sap-enemy-fire from this batch. All seven equal the formula (the three new ones are 1/2/2), so no score is wrong. The table in section 10 marks all seven as stored, while line 233 above it says four. npm run check:generator prints that the formula gives the table with the 4 stored values winning: the 4 is typed into the message at line 360, not counted.",
+      "fix": "In docs/generator-rules.md, line 233, write: \"The seven stored values win. Four were set before the ratings of step 4, and three came with batch R5 (borrow-enemy-sight, call-ceasefire, sap-enemy-fire); all seven equal the formula\", and keep the note in brackets on dampen-missile-fire. In scripts/check-generator-data.mjs, line 360, replace \"the 4 stored values\" by \"the ${live.filter(p => p.generator.points).length} stored values\".",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: seven pattern files now store points, the rule sheet still says four, and the check prints a 4 that is typed into its message. No score is wrong. Minor.",
+        "evidence": "Files with generator.points: borrow-enemy-sight, call-ceasefire, dampen-missile-fire, fire-power-shot, lay-smoke, sap-enemy-fire, suppress-with-fire. The three new ones are borrow-enemy-sight, call-ceasefire and sap-enemy-fire, and all seven equal the formula from their risk levels. docs/generator-rules.md line 233 says four, and the section 10 table marks seven as stored. scripts/check-generator-data.mjs line 360 has the number written in, and npm run check:generator prints it beside 105 patterns. The proposed replacement, tried in a copy outside the repo, runs cleanly and prints 7.",
+        "better_fix": "As proposed."
+      },
+      "status": "fixed",
+      "commit": "1c0b724"
+    }
+  ]
+}
