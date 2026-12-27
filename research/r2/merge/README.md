@@ -29,3 +29,15 @@ What changed in coded values:
 | Spanner | System Restore links strip-effects alone (settled with the pattern) |
 
 The other fixes are words and notes. One habit is now written down for the whole game: a link that rests on Command & Conquer 4's counter table follows the registry's armour map, so Medium ground is `armour-class:medium` and Heavy is `armour-class:>=heavy`. The battle tanks wear the word Medium but are coded heavy by an earlier decision, so both links miss their mark for those four tanks, and an uncertain entry says so wherever it matters.
+
+## Part 3: Renegade
+
+The five checked jobs `j10-renegade` to `j14-renegade` are joined in `data/units/renegade.json` (11 units). What changed in coded values on the way:
+
+| Unit | Change | Why |
+|---|---|---|
+| Mobile Rocket Launcher System | guided missiles with lock-on become rockets, projectile, homing | the released code has no hold step and no warning, and the tie-break for piloted games makes that homing |
+| Shotgun Trooper | anti-infantry becomes assault, with anti-infantry second | the official words on his gun name no kind of target |
+| Hotwire, Rocket Soldier Officer | confidence high becomes medium | the guides beside the wiki are first drafts, and no official text is about these two units |
+
+One finder then read the 11 units side by side, with the notes, the pages and like units of other games: 2 findings, both about notes and both fixed ([consistency-renegade.json](consistency-renegade.json)). No new pattern was needed: the five links of the game go to patterns that exist, and the wish for a pattern that disarms charges is covered by variants of `repair-allies` and `throw-explosive`.
