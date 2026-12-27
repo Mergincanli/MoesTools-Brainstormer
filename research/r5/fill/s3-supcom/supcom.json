@@ -1,0 +1,743 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "supcom",
+  "units": [
+    {
+      "id": "supcom.cybran.monkeylord",
+      "game": "supcom",
+      "faction": "cybran",
+      "name": "Monkeylord",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry", "anti-air"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Experimental",
+        "basis": "An experimental unit, which the wiki loosely calls a fourth tech level. Only builders with tech 3 skill can raise one: tech 3 engineers, support commanders or an upgraded commander."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 20733,
+        "basis": "Mass plus energy, counted at the mass fabricator's exchange rate, comes to about a hundred times a Rhino heavy tank, far above the very high line. It is the cheapest of the walking experimentals."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": ["amphibious", "crush"],
+        "speed": "very-slow",
+        "speed_raw": 0.63,
+        "notes": "Walks on many legs and crosses water by walking along the sea floor. Slower than the Rhino, the Cybran standard tank, and well behind a Hunter bot, though the wiki calls it quick for an experimental. Walking over lesser units and walls destroys them. No page read says it cannot turn on the spot, so it keeps the default pivot."
+      },
+      "body": {
+        "plan": "spider-frame",
+        "size": "huge",
+        "notes": "A giant spider-like machine with a great laser mounted on top, plus twin bolters, missiles and torpedo tubes. Spider frame: the body is slung between visible legs, although its main beam can turn all the way round."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["self-repair"],
+        "notes": "Check A of the armour-class order: a huge t3 experimental. It is thin for one, with less than half the Colossus's health, and massed gunships cut it up quickly. It slowly mends itself and has no shield. Ranks from kills add health and are left off."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": ["radar"],
+        "basis": "in-game",
+        "notes": "Sees nearly twice as far as a Hunter, and as far under water. Its sonar, which finds only things in water, reaches more than twice its sight; it is coded as radar by the batch rule. Its own stealth hides it from radar and sonar but not from the eye."
+      },
+      "armament": [
+        {
+          "name": "Heavy Microwave Laser",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "slow-turret",
+          "delivery": "beam",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["splash", "min-range"],
+          "summary": "A huge continuous beam on top of the body that sweeps over enemies, cutting down lesser units and buildings, beating down a heavy shield and killing an unshielded commander in seconds. The turret turns all the way round, so it can fire behind while walking. It reaches about twice as far as a Hunter's gun but cannot hit things very close in. It feeds on the side's energy and fails when that runs dry. Near a coast it is tall enough to fire while still wading."
+        },
+        {
+          "name": "Heavy Electron Bolter",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": [],
+          "summary": "Twin guns firing electron bolts at lesser and quicker units; on experimentals they can often pick targets of their own. They reach more than four times as far as a Hunter's gun, past the Monkeylord's own sight, so they often open up before the laser can and give away an ambush."
+        },
+        {
+          "name": "Nanite Missile System",
+          "slot": "secondary",
+          "family": "guided-missiles",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "lock-on",
+          "range": "off-screen",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "Two launchers of homing nanite missiles that shoot in quick pairs at aircraft only, never at anything on the ground. A basic air defence that reaches far past the Monkeylord's own sight."
+        },
+        {
+          "name": "Meson Torpedo",
+          "slot": "secondary",
+          "family": "torpedoes",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["naval"],
+          "traits": ["homing"],
+          "condition": "Only while the Monkeylord is in water; having just its front legs wet seems to be enough.",
+          "summary": "A small torpedo launcher that works only when wet, firing salvos that home in on ships and submarines and units on the sea floor. It does little damage and is there for self-defence. Fully under water, it is the only weapon that still works."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Our proposal: the driver walks it, aims the top laser and keeps the missiles and torpedoes, since no page says those fire along with the laser. A gunner works the twin bolters, which can aim apart from the laser and fire at the same time. Alone, the bolters pass to the driver and often pick targets by themselves, as in the source."
+      },
+      "abilities": [
+        {
+          "name": "Stealth field",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "Hides the Monkeylord itself from radar and sonar. Eyes and omni sensors still find it. While on, it draws a large, steady share of the side's energy, so it can be switched off to save it, and it cuts out when the energy runs dry.",
+          "patterns": ["jam-sensors"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["death-blast", "wreck"],
+        "basis": "in-game",
+        "notes": "Blows up in a wide blast that reaches about half as far as a Hunter's gun and hurts what stands near. It also leaves wreckage that builders can turn into mass."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:laser",
+          "why": "The great beam sweeps through lesser units and buildings, beats down shields and burns an unshielded commander in seconds."
+        },
+        {
+          "ref": "mount:slow-turret",
+          "why": "The laser turns all the way round, so it can shoot behind while walking. Unlike the Colossus and the Ythotha, it is very hard to stab in the back."
+        },
+        {
+          "ref": "pattern:jam-sensors",
+          "why": "It stays off radar and sonar, so without eyes on it or an omni sensor the enemy may not learn of it until the beam opens up."
+        },
+        {
+          "ref": "mobility-trait:amphibious",
+          "why": "It walks along the sea floor to reach a coast from an unexpected side, with torpedoes for what swims."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "Walking over lesser units and walls destroys them, which can do even more harm than its guns when it strides into a base."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "It carries its own anti-air missiles, a basic defence that the Colossus lacks."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "Its health is thin for an experimental: gunships and heavy bots can bring it down quickly, so it wants an escort."
+        },
+        {
+          "ref": "pattern:jam-sensors",
+          "why": "Stealth costs a lot of the side's energy the whole time it runs, and it does nothing against eyes or omni sensors."
+        },
+        {
+          "ref": "weapon:plasma",
+          "why": "The far-reaching bolters often open fire while the laser is still out of reach, warning the target of an ambush."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Its torpedoes are only for self-defence, so a flotilla of submarines overwhelms it under water."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Gunships in numbers cut through its thin health; about seven heavy gunships are enough to kill one."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Caught on the sea floor, a handful of submarine hunters can sink it."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Massed until they match its price, the toughest and hardest-hitting assault bots beat it in a straight fight. Weaker ones, such as the Cybran Brick, tend to die first."
+        },
+        {
+          "ref": "unit:supcom.uef.percival",
+          "why": "Percivals are the named case: a group of them is tough enough to stand up to the beam and hit hard."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "Head on, the Colossus or the Ythotha beats it. Against the Colossus, circle behind: your laser turns that far and theirs cannot."
+        },
+        {
+          "ref": "unit:supcom.aeon.galactic-colossus",
+          "why": "In a straight fight it slowly grinds the Monkeylord down, though careful walking round its back can turn this."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:<=heavy",
+          "why": "Met one at a time or as a thin crowd, lesser ground units fall to the sweeping beam, the bolters and its feet."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It storms bases, burning down buildings and overwhelming shield generators."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "An unprotected commander dies to the beam in seconds, which can decide the match."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "Air-superiority fighters flying along keep off enemy bombers and gunships."
+        },
+        {
+          "ref": "armour-model:interceptor",
+          "why": "Loyalists walking with it throw back the tactical missiles fired at it."
+        },
+        {
+          "ref": "unit:supcom.cybran.loyalist",
+          "why": "The named escort against tactical missile launchers, thanks to its missile deflector."
+        },
+        {
+          "ref": "unit:supcom.cybran.monkeylord",
+          "why": "It works best in numbers: against a strong defence, players are told to send at least three."
+        }
+      ],
+      "memorable": "A giant spider that climbs out of the sea unseen by radar and sweeps a huge beam all round through the enemy base.",
+      "as_player": "You drive a towering spider: swing the top beam to the cursor, even straight behind you, tread units underfoot and switch on stealth to creep up unseen by radar. The air missiles and, when wet, the torpedoes are yours too. A gunner runs the long bolters, which give you away if they open up too soon; alone, they fire by themselves.",
+      "sources": [
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_Experimental_Spiderbot",
+          "title": "Cybran Experimental Spiderbot, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Forged Alliance",
+          "note": "The unit page: weapons, abilities and a tips section with the turret arc, the ambush warning, the water behaviour and the counters.",
+          "supports": [
+            "name",
+            "class",
+            "nature",
+            "mobility",
+            "body",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "armament/3",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_URL0402",
+          "title": "Template:Unitvalues URL0402, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "1.5.3599",
+          "note": "The unit's data template. It copies the game's own type name and one-line description.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities/0",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf",
+          "title": "Supreme Commander PC Manual (English), THQ Nordic",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "version": "The 2007 first game",
+          "note": "PDF page 20: the Cybran entry on the spider bot, its stealth system's energy use and its sweeping laser.",
+          "supports": ["roles/primary", "abilities/0", "armament/0", "weaknesses/1"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_weaponry",
+          "title": "Cybran weaponry, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "The entries on the laser, the electron bolter, the nanite missiles and the meson torpedo.",
+          "supports": ["armament/0", "armament/1", "armament/2", "armament/3"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Stealth_unit",
+          "title": "Stealth unit, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "What stealth hides from, what still finds a stealthed unit, and that it costs energy and can be switched off.",
+          "supports": ["abilities/0", "weaknesses/1"]
+        }
+      ],
+      "confidence": "high",
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s3-supcom",
+      "uncertain": [
+        {
+          "path": "tier/basis",
+          "note": "That experimentals are loosely a fourth tech level and need tech 3 builders rests on the wiki's Experimental unit page (https://supcom.fandom.com/wiki/Experimental_unit)."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "That walking also flattens walls rests on the wiki's Massive page (https://supcom.fandom.com/wiki/Massive)."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The unit page's tips give the laser a full circle. The official one-line description and the manual speak only of enemies ahead or in its way, which does not say it stops there; the full circle is followed."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the small damage radius in the data template and on the sources saying the beam sweeps. No page says it hits one target at a time, unlike the Colossus's beam."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "That the laser draws energy comes from the weapon page, and that it stops working without energy from the wiki's Energy stall page (https://supcom.fandom.com/wiki/Energy_stall). The data template lists an energy cost for the stealth but none for the laser."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Ships come from the wiki's table of units that attack the water surface (https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities) and the batch's rule on ships."
+        },
+        {
+          "path": "cost_band",
+          "note": "The unit page's prose gives a lower mass price than the data template of patch 1.5.3599. The template is followed; the band is the same either way.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/family",
+          "note": "The weapon page calls it a fast-firing bolter and the template a projectile weapon; neither describes the shot itself. Coded as energy bolts (plasma) from the electron name. Read as a machine gun it would also change the flavour score."
+        },
+        {
+          "path": "armament/2/family",
+          "note": "Guided rather than rockets: the weapon page calls it an upgraded Nano Dart, which it says homes in on aircraft, and the wiki's T2 fighter/bomber page (https://supcom.fandom.com/wiki/T2_fighter/bomber) says the Corsair's missiles home. Neither sentence is about the Monkeylord's own launchers."
+        },
+        {
+          "path": "armament/3/traits",
+          "note": "That the torpedo homes in rests on the wiki's Torpedo page (https://supcom.fandom.com/wiki/Torpedo), which describes the torpedo systems of all sides together and names this one among them. No lock step is mentioned, so it is a projectile with the homing trait."
+        },
+        {
+          "path": "armament/3/mount",
+          "note": "No page says how the tubes are mounted, and the word list gives torpedoes no default mount. Free aim is our guess."
+        },
+        {
+          "path": "armament/3/summary",
+          "note": "What works below the surface rests on the wiki's Submerged page (https://supcom.fandom.com/wiki/Submerged), which limits submerged units to torpedoes and tactical missiles, and on the unit page's note that it can fire the laser without leaving the water near a coast."
+        },
+        {
+          "path": "sensors/traits",
+          "note": "The radar trait stands for sonar only, by the batch's rule."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "The wreck rests on the wiki's Reclaim page (https://supcom.fandom.com/wiki/Reclaim), which speaks of destroyed units in general. That the blast hurts everything near it rests on the Death weapon page (https://supcom.fandom.com/wiki/Death_weapon), next to the blast figures in the data template."
+        },
+        {
+          "path": "countered_by",
+          "note": "The heavy bot entries rest on the wiki's T3 armored assault bot page (https://supcom.fandom.com/wiki/T3_armored_assault_bot), the Ythotha on its page (https://supcom.fandom.com/wiki/Seraphim_Experimental_Assault_Bot), the gunship count on the T3 heavy gunship page (https://supcom.fandom.com/wiki/T3_heavy_gunship) and the Colossus on the unit page. The same unit page says careful play lets the Monkeylord circle the Colossus."
+        },
+        {
+          "path": "combos",
+          "note": "The Loyalist escort is named on the unit page; that the Loyalist turns missiles back comes from its own page (https://supcom.fandom.com/wiki/Cybran_T3_Siege_Assault_Bot)."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry comes only from the splash rule; the game has no soldiers, and the units meant are light bots and other lesser machines."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "sensors/traits",
+          "used": "radar",
+          "wanted": "sonar (finds only things in water)",
+          "note": "Radar stands in for sonar and suggests a warning over land that the unit does not give."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armament/3/family",
+          "rule": "weapon-families:torpedoes classes walker",
+          "note": "A walking machine that carries torpedoes and uses them when wading or on the sea floor."
+        }
+      ]
+    },
+    {
+      "id": "supcom.aeon.galactic-colossus",
+      "game": "supcom",
+      "faction": "aeon",
+      "name": "Galactic Colossus",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Experimental",
+        "basis": "An experimental unit, which the wiki loosely calls a fourth tech level. Only builders with tech 3 skill can raise one: tech 3 engineers, support commanders or an upgraded commander."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 29375,
+        "basis": "Mass plus energy, counted at the mass fabricator's exchange rate, comes to about eighty times an Obsidian, the Aeon's main tank, and clearly more than a Monkeylord."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["amphibious", "crush"],
+        "speed": "very-slow",
+        "speed_raw": 0.63,
+        "notes": "Two legs on a humanoid giant that wades and walks on the sea floor. It moves at the Monkeylord's pace, slower than the Obsidian tank, but faster than the Fatboy, and it turns slowly. Its feet destroy lesser units and buildings."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "huge",
+        "notes": "A towering humanoid robot that fires a beam from the eye in its head and carries two tractor claws."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["self-repair"],
+        "notes": "Check A of the armour-class order: a huge t3 experimental. It has enormous health, the most for its price of any experimental, no shield, and mends itself slowly. Ranks from kills add more health and are left off."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": ["detector"],
+        "basis": "in-game",
+        "notes": "Sees nearly three times as far as a Flare, above and under water alike. Its omni sensor reaches as far as it sees and breaks stealth, cloaking and radar jamming for its whole side."
+      },
+      "armament": [
+        {
+          "name": "Phason Laser",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "limited-arc",
+          "delivery": "beam",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["min-range"],
+          "summary": "One continuous beam from the eye that burns a single unit or building at a time. It covers the front and sides but not the rear, and reaches nearly three times as far as a Flare's gun, with a small dead zone right next to the body. Big buildings take it a while, so stamping them down is often quicker."
+        },
+        {
+          "name": "Tractor Claws",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "magnetic",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "beam",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "naval"],
+          "traits": ["min-range"],
+          "summary": "Two gravity claws that act by themselves: each drags a lesser unit in and destroys it outright, while the head beam stays on a big target. They take mobile units of tech 1 to 3 whatever their health, not experimentals or buildings, and share the beam's reach and small dead zone. Dragging in a Loyalist sets off its death pulse, which stuns the Colossus.",
+          "patterns": ["pull-target", "execute-target"]
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Our proposal: the driver walks it and aims the head beam, and a gunner picks what the claws grab. Alone, the claws pass to the driver and keep snatching on their own, as in the source."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["death-blast", "wreck"],
+        "basis": "in-game",
+        "notes": "Explodes when destroyed, harder than a Monkeylord but over a smaller circle, and the falling body crushes what is under it. The wreck holds a great deal of mass for whoever reclaims it."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "Enormous health, the most for its price among experimentals: it can soak up fire so that the army behind it gets through."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "The head beam cooks one big target at a time, be it a heavy unit, a commander or a building."
+        },
+        {
+          "ref": "weapon:magnetic",
+          "why": "The claws snatch and destroy lesser units on their own, so tanks and bots melt away while the beam works elsewhere."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Its omni sensor shows hidden attackers, so stealth and cloaking do not let anyone creep up on it."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "It destroys lesser units, walls and buildings just by walking over them."
+        },
+        {
+          "ref": "mobility-trait:amphibious",
+          "why": "It can walk along the sea floor, safe from most bombers, and often steps ashore already within reach of the defences."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:laser",
+          "why": "Neither the beam nor the claws can touch aircraft, and it has no torpedoes, so it leans on an escort."
+        },
+        {
+          "ref": "mount:limited-arc",
+          "why": "It cannot fire behind it and turns slowly, so anything at its back shoots freely."
+        },
+        {
+          "ref": "speed:very-slow",
+          "why": "It lumbers, and its reach is short for an experimental, so longer guns hurt it before it can answer."
+        },
+        {
+          "ref": "weapon:magnetic",
+          "why": "The claws cannot take experimentals, and grabbing a Loyalist sets off a pulse that stuns the whole machine."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "It has no anti-air at all, so heavy gunships and bombers hit it freely."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "The Megalith and the Ythotha are the ground units that beat it one on one; the Megalith also out-reaches and outlasts it."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Only the most heavily defended bases stop it: point defences packed thick, tech 3 ones above all, kill it before it does much harm."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Squads of armoured assault bots soak the beam and give it back; Percivals massed until they match its price are said to beat it."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "A Loyalist grabbed by the claws pulses as it dies and stuns the Colossus for some seconds. Many of them, backed by Monkeylords, can pin it."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "On a long crossing under water it cannot fire back, and submarines and torpedo bombers wear it down."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:<=heavy",
+          "why": "One on one it beats any lesser ground unit, and a mixed force of tanks and bots melts to its claws and beam."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It breaches all but the most heavily defended bases, burning and stamping on buildings."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "A commander dies quickly to its beam, so a walk into the base can end the match."
+        },
+        {
+          "ref": "unit:supcom.cybran.monkeylord",
+          "why": "In a straight fight it grinds down the thinner Monkeylord. No wider link fits, as the Megalith and Ythotha beat it."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Its omni sensor uncovers a cloaked commander, and the beam then kills it."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-air",
+          "why": "Anti-air gunships and fighters flying along cover its total lack of air defence."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "A submarine escort guards it against torpedo attacks while it crosses water."
+        },
+        {
+          "ref": "pattern:raise-shield",
+          "why": "Mobile shield generators walking with it make it much harder to kill."
+        },
+        {
+          "ref": "unit:supcom.aeon.galactic-colossus",
+          "why": "Sent in pairs, two of them are almost sure to destroy whatever they go after."
+        }
+      ],
+      "memorable": "A towering Aeon giant that burns one target with its eye while its claws drag in and crush whatever else comes near.",
+      "as_player": "You pilot a colossal robot: lumber forward, hold the head beam on the biggest threat ahead and stamp through walls and bases. A gunner chooses what the claws snatch; alone, they grab by themselves. Guard your back and the sky, since you can shoot neither, and bring anti-air friends.",
+      "sources": [
+        {
+          "url": "https://supcom.fandom.com/wiki/Aeon_Experimental_Assault_Bot",
+          "title": "Aeon Experimental Assault Bot, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Forged Alliance",
+          "note": "The unit page: weapons, what it lacks, how to use it and how to defend against it.",
+          "supports": [
+            "name",
+            "class",
+            "nature",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "on_death",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_UAL0401",
+          "title": "Template:Unitvalues UAL0401, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "1.5.3599",
+          "note": "The unit's data template. It copies the game's own type name and one-line description.",
+          "supports": ["roles", "tier", "cost_band", "mobility/speed", "armour", "sensors", "armament", "on_death"]
+        },
+        {
+          "url": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf",
+          "title": "Supreme Commander PC Manual (English), THQ Nordic",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "version": "The 2007 first game",
+          "note": "PDF page 27: the Aeon entry on the Colossus, its beam and its gravity claws.",
+          "supports": ["roles/primary", "armament/0", "armament/1"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Aeon_weaponry",
+          "title": "Aeon weaponry, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "The entries on the eye beam, with its arc, and on the tractor claws, with what they can take.",
+          "supports": ["armament/0", "armament/1", "weaknesses/3", "countered_by/4"]
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/How_to_build_an_effective_army",
+          "title": "How to build an effective army, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "A strategy page. Its Colossus paragraph gives the air and Loyalist weaknesses and its short reach against Monkeylords and Fatboys.",
+          "supports": ["weaknesses/2", "countered_by/0", "countered_by/4", "counters/0", "counters/2"]
+        }
+      ],
+      "confidence": "high",
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s3-supcom",
+      "uncertain": [
+        {
+          "path": "armament/0/traits",
+          "note": "Splash is left off: the data template gives a small damage radius, but the unit page says the beam hits one target with no area effect.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The minimum range, here and on the claws, is a small figure in the data template and the unit page's box. No page says that it matters in play."
+        },
+        {
+          "path": "tier/basis",
+          "note": "That experimentals are loosely a fourth tech level and need tech 3 builders rests on the wiki's Experimental unit page (https://supcom.fandom.com/wiki/Experimental_unit)."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "That walking also flattens walls rests on the wiki's Massive page (https://supcom.fandom.com/wiki/Massive)."
+        },
+        {
+          "path": "body/plan",
+          "note": "In words, only the wiki's Experimental unit page (https://supcom.fandom.com/wiki/Experimental_unit) calls it a giant robot shaped like a human, so that page and the pictures on the unit page carry the body plan and the two legs."
+        },
+        {
+          "path": "on_death",
+          "note": "That the falling body crushes what is under it rests on the wiki's Death weapon page (https://supcom.fandom.com/wiki/Death_weapon). The comparison with the Monkeylord's blast comes from the two data templates."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "Gravity tractor beams that pull and destroy; magnetic is the nearest family."
+        },
+        {
+          "path": "armament/1/mount",
+          "note": "No page gives the claws' own arc. Limited arc follows the unit page's statement that the Colossus cannot shoot backwards. They work by themselves, which could also be read as auto-target, and that would leave a solo crew."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Ships are listed by the batch's rule for weapons that hit land units. No page shows a claw taking a ship or a hovering unit, and none says whether commanders can be taken; the weapon page names tech 1 to 3 units only."
+        },
+        {
+          "path": "countered_by",
+          "note": "The Ythotha also rests on its own page (https://supcom.fandom.com/wiki/Seraphim_Experimental_Assault_Bot). The stun is described on the Loyalist page too (https://supcom.fandom.com/wiki/Cybran_T3_Siege_Assault_Bot)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Left out: the unit page says in one place that a very large swarm of light bots brings it down and in another never to throw cheap units at it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by/3",
+          "note": "Also rests on the wiki's T3 armored assault bot page (https://supcom.fandom.com/wiki/T3_armored_assault_bot), for the Percival claim. The Aeon weaponry page says one claw grab kills an armoured assault bot, which cuts against it; no page read says how a massed fight plays out with the claws counted."
+        },
+        {
+          "path": "counters/3",
+          "note": "The Monkeylord page says a Colossus can whittle it down but also that a well-steered Monkeylord can circle it; the straight fight is what is listed."
+        },
+        {
+          "path": "counters/4",
+          "note": "That omni sensing breaks cloaking comes from the wiki's Intel page (https://supcom.fandom.com/wiki/Intel), and the warning to cloaked commanders from its Cybran stealth attack strategy page (https://supcom.fandom.com/wiki/Cybran_Stealth_attack_strategy)."
+        },
+        {
+          "path": "combos/1",
+          "note": "Rests on the wiki's Mixed arms page (https://supcom.fandom.com/wiki/Mixed_arms), which finds submarines good cover against naval threats."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "The unit page lists no anti-air, no torpedoes and no torpedo defence."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "armament/1/family",
+          "used": "magnetic",
+          "wanted": "a gravity or tractor grab that destroys what it pulls in",
+          "note": "The magnetic family pulls and lifts vehicles with kinetic harm; these claws kill outright and by themselves."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armament/1/family",
+          "rule": "weapon-families:magnetic allowed.target-types infantry",
+          "note": "The claws also take the small light bots, which count as infantry-sized ground targets."
+        }
+      ]
+    }
+  ]
+}

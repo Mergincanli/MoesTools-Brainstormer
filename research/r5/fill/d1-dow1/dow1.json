@@ -1,0 +1,636 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "dow1",
+  "units": [
+    {
+      "id": "dow1.space-marines.librarian",
+      "game": "dow1",
+      "faction": "space-marines",
+      "name": "Librarian",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["buffer", "scout"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tier 2",
+        "basis": "Bought at the Sacred Artifact, a building that needs the Monastery upgrade of the headquarters, the second step; the Librarian's own box also says tier two. Word of the Emperor additionally waits for research that needs the third step, the Fortress Monastery."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 325,
+        "basis": "Requisition and power counted together come to about seven tenths of a main battle tank's price, which is the low band. Research for his powers and weapons is paid on top and not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the same pace as the basic Space Marine Squad. Like other Space Marine soldiers he can also be dropped by pod once the Orbital Relay stands, a power of the whole side that is left off here."
+      },
+      "body": {
+        "plan": "power-suit",
+        "size": "small",
+        "notes": "One man in power armour."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["self-repair"],
+        "notes": "The soldier rule decided: the game gives him its commander armour, which most weapons hurt less than any soldier armour, and he is a soldier-sized man in power armour. He heals slowly by himself. Cover protects him like other soldiers. Two later leader researches raise his health and healing, shorten the waits of his powers and strengthen the Force Weapon."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": ["detector"],
+        "basis": "in-game",
+        "notes": "He sees much further than the basic squad and reveals hidden units around him, out to a little beyond what a basic squad can see at all."
+      },
+      "armament": [
+        {
+          "name": "Bolt Pistol",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": [],
+          "summary": "His weapon in the ranged stance, the one he starts in: a pistol with the same reach as the basic squad's rifles. It is decent against soldiers and weak against vehicles, hardly scratching heavy ones; the damage table also lets it hurt aircraft and buildings. It wears down enemy morale only slightly."
+        },
+        {
+          "name": "Power Sword",
+          "slot": "secondary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "His weapon up close. It hits armoured soldiers about twice as hard as the pistol does, does fair harm to vehicles and takes a solid bite out of enemy morale. Now and then he strikes a stronger blow that can throw enemies about. Research at the Armory (Wargear: Power Weapons) swaps it for the Force Weapon, which only shifts the damage: a little more against soldiers, much more against heavy vehicles and the biggest daemons."
+        },
+        {
+          "name": "Plasma Pistol",
+          "slot": "acquired",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": [],
+          "summary": "Takes the Bolt Pistol's place for good: the same reach and about twice the damage against soldiers and light vehicles, though heavy vehicles still shrug it off.",
+          "condition": "Wargear: Plasma Pistols research at the Armory, shared by the commanders and sergeants.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player is the Librarian. In the game he can join a friendly infantry squad and move with it, a rule all attachable commanders share."
+      },
+      "abilities": [
+        {
+          "name": "Smite",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "His only power that needs no research. Aim at a spot or a squad at about rifle reach and a psychic blast hurts every enemy in a small circle, enough to kill or badly maim a squad of light soldiers. It works on soldiers, vehicles and lesser daemons, not on commanders, the biggest daemons, aircraft or buildings, and it shakes morale only a little. The wait afterwards is long.",
+          "patterns": ["fire-power-shot"]
+        },
+        {
+          "name": "Weaken Resolve",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "upgrade",
+          "summary": "Needs research at the Sacred Artifact. Aimed at enemy soldiers or daemons at about rifle reach, it all but stops them winning back morale for a good while, so a squad that breaks stays broken far longer and fights badly meanwhile. It does no damage, and machines ignore it.",
+          "patterns": ["sap-enemy-fire", "upgrade-in-field"]
+        },
+        {
+          "name": "Word of the Emperor",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "upgrade",
+          "summary": "Needs research that opens with the Fortress Monastery. For a short time, friendly soldiers in a wide circle around him still lose health but cannot die, and recover morale twice as fast. He is not covered himself, and killing him ends the effect at once. Whoever was beaten down to the last sliver of health is easy to kill when it runs out. It has by far the longest wait of his powers.",
+          "patterns": ["become-invulnerable", "rally-allies", "upgrade-in-field"]
+        },
+        {
+          "name": "Morale boost when attached",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "A squad he has joined as its leader holds more morale and wins it back a little faster, so it is slower to break. It needs no key and no research.",
+          "patterns": ["rally-allies"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "Word of the Emperor stops the moment he dies, and a squad he had joined takes a blow to its morale."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:become-invulnerable",
+          "why": "Once researched, Word of the Emperor stops the friendly soldiers around him from dying for a short while, however hard they are hit."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "Smite blasts a small area from rifle reach and can wipe out or cripple a whole squad, with nothing to research first."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "He uncovers hidden enemies near him for the team and sees much further than a basic squad."
+        },
+        {
+          "ref": "pattern:rally-allies",
+          "why": "The squad he joins holds its nerve better and gets it back sooner."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "He is one man in power armour and no front-line brawler: he can hold on hand to hand for a while, but squads built for melee wear him down."
+        },
+        {
+          "ref": "pattern:become-invulnerable",
+          "why": "His best power leaves him out, dies with him, and does not stop the damage, so battered soldiers can drop as soon as it ends."
+        },
+        {
+          "ref": "tier:t2",
+          "why": "He arrives with Smite alone; the two other powers are paid research, and Word of the Emperor waits for the top headquarters upgrade."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "A side has only one, so his death takes every one of his powers with it until he is bought again."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:blades",
+          "why": "Troops built for hand-to-hand fighting beat him if the melee drags on."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "A sniper assassin can take down lesser commanders in a shot or two, and the Librarian's death also cuts off Word of the Emperor."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Smite catches everyone bunched in its circle, so crowds of soldiers such as Imperial Guardsmen suffer badly."
+        },
+        {
+          "ref": "class:drone",
+          "why": "The same blast deals well with Tau drone swarms, which the basic squad's slow missile launchers handle poorly."
+        },
+        {
+          "ref": "cost:>=high",
+          "why": "His wiki page rates him very effective against relic units, the costly top units that need a captured relic."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Joined to a large squad, such as Space Marines or Terminators, he is harder to pick off and Word of the Emperor keeps the whole squad standing."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Healers such as the Chaplain or the Apothecary restore the soldiers left barely alive when Word of the Emperor ends."
+        },
+        {
+          "ref": "pattern:sap-enemy-fire",
+          "why": "The Chaplain's demoralising shout on the same squad as Weaken Resolve leaves it nearly useless while it lasts."
+        },
+        {
+          "ref": "unit:dow1.space-marines.chaplain",
+          "why": "The same pairing: the Chaplain brings the shout that goes with Weaken Resolve and healing for afterwards."
+        }
+      ],
+      "memorable": "A battle psyker whose Word of the Emperor keeps the soldiers around him from dying for a short while, as long as he himself stays alive.",
+      "as_player": "You are one armoured psyker on foot: a pistol at range, a sword up close, and one key that drops the Smite blast on a knot of enemies. Buy two more powers during the match: one keeps an enemy squad from getting its nerve back, one keeps your teammates from dying for a short while, so stand with them and stay alive.",
+      "sources": [
+        {
+          "url": "https://dawnofwar2.wiki.gg/wiki/Soulstorm/Librarian",
+          "title": "Soulstorm/Librarian, Dawn of War Wiki (wiki.gg)",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Soulstorm, pre-Definitive Edition figures",
+          "note": "Unit box (tier, price, speed, sight and detection, armour, health regeneration, morale), tactics, the three power tables with research needs, reaches and waits, and the weapon damage tables. The box states no version number.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://store.steampowered.com/manual/4570",
+          "title": "Warhammer 40,000: Dawn of War manual (with the Winter Assault section), Steam copy of the official PDF",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "version": "Launch version (2004)",
+          "note": "Librarian entry in the Space Marine units: its role line (headquarters unit and psyker), one per side, can join squads, Smite and Word of the Emperor. It describes the launch game, which gave him the Force Weapon from the start. Its weapon pages give bolt pistols an anti-infantry role line, and its Howling Banshee entry mentions the power armour of Space Marines. Paraphrases checked by hand against the extracted text.",
+          "supports": ["roles", "body", "availability", "armament/0", "abilities/0", "abilities/2"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Sacred_Artifact",
+          "title": "Soulstorm/Sacred Artifact, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "The building that makes the Librarian and needs the Monastery, with the limit of one and the list of his researches. The page was last edited in 2026, after the Definitive Edition's balance patches; only the requirements and the limit are used.",
+          "supports": ["tier", "availability", "abilities/1", "abilities/2"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Vindicare_Assassin",
+          "title": "Soulstorm/Vindicare Assassin, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Tactics: the sniper assassin removes lesser enemy commanders in very few scoped shots.",
+          "supports": ["countered_by/1"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Librarian",
+          "title": "Soulstorm/Librarian, Dawn of War Wiki (fandom.com)",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Used for the chance of a stronger melee blow, the cover rules of the unit box and the list of who gets the plasma pistols. The page was edited after the Definitive Edition's balance patches and shows some of their figures, which are not used.",
+          "supports": ["armament/1", "armament/2", "armour"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Anti-infantry by the step that reads official strong-against text: the launch manual gives bolt pistols an anti-infantry role line. The wiki says his powers, not his gun, make him worth buying, but the only one every copy has is Smite, a blast that fits no role on the list for such units, and Word of the Emperor needs research. The morale boost to a joined squad would point to buffer, but it is not his own: the wiki.gg box of the Force Commander (https://dawnofwar2.wiki.gg/wiki/Soulstorm/Force_Commander) and those of other commanders describe the same one."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer rests on the morale boost to a squad he has joined, which the batch note counts among a leader's auras, and, once researched, on Word of the Emperor. Without the batch note it would rank below scout."
+        },
+        {
+          "path": "abilities/0",
+          "note": "Figures are the wiki.gg page's. The Dawn of War Wiki on fandom.com (https://dow.fandom.com/wiki/Soulstorm/Librarian) now shows a longer wait, more damage and damage to commanders and high daemons, and lower morale; the official patch notes of 2026 (https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0) record the longer Smite wait as a later change.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1/patterns",
+          "note": "Weaken Resolve does not itself make enemies shoot worse: it stops their morale coming back, which matters once they are broken. It is linked as sap-enemy-fire after the batch note on buttons against morale."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The doubled morale recovery is in the wiki.gg power table only; the fandom page's effect text does not mention it."
+        },
+        {
+          "path": "abilities/3",
+          "note": "The boost is two figures in the unit box and a line of the box description. It is coded as an entry because the batch note treats what a commander does for his squad as his own ability."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "The damage table gives the sword a tiny value against aircraft. It is left out because melee units do not reach fliers in this game (batch note). The same holds for the researched Force Weapon, whose value against aircraft is larger."
+        },
+        {
+          "path": "armament/1",
+          "note": "The launch manual lists the Force Weapon as his starting weapon and gives it a chance to kill outright; the wiki's Soulstorm pages make it a research swap for the Power Sword and name no such effect. By those pages only figures change, so it has no entry of its own.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned: the Vindicare page speaks of weaker enemy commanders in general, not of the Librarian."
+        },
+        {
+          "path": "counters/2",
+          "note": "The wiki's tactics line names relic units; it may rest on the Force Weapon, which is research, more than on his starting sword."
+        },
+        {
+          "path": "lineage",
+          "note": "Dawn of War II: Retribution has a Librarian too, a Space Marine psyker with a Smite of his own (Retribution/Librarian, Dawn of War Wiki, https://dawnofwar2.wiki.gg/wiki/Retribution/Librarian). That page is not cited here, and no Dawn of War II unit is coded yet."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d1-dow1",
+      "lineage": "librarian",
+      "fit_notes": [
+        {
+          "path": "armament",
+          "used": "the weapons' summaries",
+          "wanted": "a morale-damage trait",
+          "note": "His weapons, the blades above all, wear down enemy morale without pinning anyone, and no weapon trait says so."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "used": "sap-enemy-fire",
+          "wanted": "a pattern for stopping enemy morale from recovering",
+          "note": "The nearest pattern is about enemies shooting worse; this button only keeps a squad from recovering."
+        },
+        {
+          "path": "abilities/3",
+          "used": "a passive entry of his own",
+          "wanted": "a ruling on whether this boost is a game-wide mechanic",
+          "note": "The boxes of other commanders who can join squads (Force Commander, Chaplain, Warboss, Big Mek, Farseer) show the same kind of boost, but the game's list of shared mechanics does not name it."
+        }
+      ]
+    },
+    {
+      "id": "dow1.sisters-of-battle.living-saint",
+      "game": "dow1",
+      "introduced_in": "dow1-soulstorm",
+      "faction": "sisters-of-battle",
+      "name": "Living Saint",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "limited",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tier 3",
+        "basis": "Built at her own shrine, a tier-three building, and only while the side holds a captured relic."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 800,
+        "basis": "Requisition and power together are about one and three quarter times a main battle tank's price, the high band, like other relic units."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["leap"],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "Half as fast again as the basic squads, right at the top of the medium band and level with a Space Marine main tank. Her wings give her a jump over ground others cannot cross."
+      },
+      "body": {
+        "plan": "power-suit",
+        "size": "small",
+        "notes": "A single armoured woman with large wings."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["self-repair"],
+        "notes": "The soldier rule decided: she is soldier-sized and the game gives her the armour type of the greatest daemons, far tougher than any infantry armour and about as hard to hurt as a battle tank against most weapons. Her health is nonetheless low for a relic unit. She heals slowly by herself."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "She sees a little further than the basic squad and cannot find hidden units."
+      },
+      "armament": [
+        {
+          "name": "Ardent Blade",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["damage-over-time"],
+          "summary": "A burning sword and her only ordinary weapon. It does about twice as much to most soldiers, power armour included, as to vehicles and buildings, which it still hurts badly, and leaves whatever it struck burning for a while. It also wears down morale."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player is the Living Saint."
+      },
+      "abilities": [
+        {
+          "name": "Fly (Jump)",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Her wings carry her to a chosen spot well beyond rifle reach, over walls, cliffs and units. She stores a little over two such jumps, and each one comes back after a long wait.",
+          "patterns": ["leap"]
+        },
+        {
+          "name": "Flame of the Ardent Blade",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Point in a direction and a narrow fan of holy flame shoots out to about rifle reach. It burns every enemy ground unit and building in its path and badly shakes their morale, spares her own side and does not touch fliers. The wait afterwards is several times that of a jump.",
+          "patterns": ["fire-power-shot"]
+        },
+        {
+          "name": "Miraculous Intervention",
+          "kind": "triggered",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Fires by itself the moment she dies: she rises again with most of her health, at no price. It then needs a very long recharge, far longer than her other powers, and a death before it is ready is final. Two bugs are reported: until she finally dies or the power has recharged, the limits of several Sisters units drop by one and two of their leaders cannot be built; and a returned Saint may run after enemies although told to fall back.",
+          "patterns": ["rise-again"]
+        },
+        {
+          "name": "Faith income",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "While she lives she brings her side faith, the stock that pays for the Sisters' special powers.",
+          "patterns": ["earn-while-active"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "While Miraculous Intervention is ready she gets up again. A death that sticks shows nothing special, except that the Martyr's Gift research, bought for several Sisters units at once, then hands the side a lump of faith."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:rise-again",
+          "why": "Cut her down and she stands up again by herself with most of her health, so the enemy has to beat her twice."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "Her flame sweeps a whole group of soldiers ahead of her, hurting and unnerving them without harming friends."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "Her burning sword cuts through soldiers, power armour included, very fast and still hurts vehicles and buildings badly."
+        },
+        {
+          "ref": "pattern:leap",
+          "why": "Her jumps take her over walls and cliffs, to raid the back of a base or to get out of trouble."
+        },
+        {
+          "ref": "immune:sap-enemy-fire",
+          "why": "Morale does not apply to her, so fire and powers that break a squad's nerve do nothing to her aim."
+        },
+        {
+          "ref": "pattern:earn-while-active",
+          "why": "Just by living she keeps the faith coming that the Sisters' powers are paid with."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "She is frail next to other relic units, tough as her armour type is, and can be brought down far sooner than they can."
+        },
+        {
+          "ref": "range:melee",
+          "why": "Apart from a flame with a long wait, she has to walk or jump into contact to do harm, and her sword, like other melee weapons in this game, does not reach aircraft."
+        },
+        {
+          "ref": "pattern:rise-again",
+          "why": "The return has a very long recharge, so a second death soon after the first is final, and coming back can set off bugs that hamper her own side."
+        },
+        {
+          "ref": "cost:high",
+          "why": "She costs almost twice as much as a main battle tank, needs a captured relic and the top shrine, and a side may field only one."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Her flame does not hit fliers and her sword is a melee weapon, so aircraft can wear her down without an answer."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The flame is at its best against large groups of soldiers, breaking their nerve as it burns them, and the sword finishes off soldiers quickly."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:walker",
+          "why": "Penitent Engines make up a quick raiding force with her that pulls the enemy away from the main army."
+        },
+        {
+          "ref": "unit:dow1.sisters-of-battle.penitent-engine",
+          "why": "The same pairing: the Sisters' walking flamer engine is the partner named for that raiding force."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Lightning Fighters join the same raiding force and add strikes from the air."
+        },
+        {
+          "ref": "unit:dow1.sisters-of-battle.lightning-fighter",
+          "why": "The same pairing: the Sisters' fighter is the aircraft named for that force."
+        }
+      ],
+      "memorable": "A winged champion who burns a swathe through the enemy and, when she is cut down, gets straight back up.",
+      "as_player": "You are a winged sword fighter on foot: left mouse swings the burning blade, one key sweeps holy flame ahead of you and another jumps you over walls. The first death is free, since you rise on your own, so spend it boldly and then play carefully until the return is ready again.",
+      "sources": [
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Living_Saint",
+          "title": "Soulstorm/Living Saint, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "1.2.0",
+          "note": "Unit box for version 1.2.0 (tier, price, armour, health, speed, sight, limit), the sword's damage table, the three power tables, tactics (she is frail next to other relic units; two bugs of the return) and the Martyr's Gift research. Last edited in 2016.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "availability",
+            "armament",
+            "abilities",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://store.steampowered.com/manual/9450",
+          "title": "Warhammer 40,000: Dawn of War - Soulstorm manual, Steam copy of the official PDF",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "version": "Launch version (2008)",
+          "note": "Living Saint unit entry and the list of her abilities: the flame fired in a chosen direction, the return used automatically when she dies, and the jump on wings. It also says Sisters warriors wear power armour. Paraphrases checked by hand against the extracted text.",
+          "supports": ["roles", "body", "abilities/0", "abilities/1", "abilities/2", "abilities/3"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Shrine_of_the_Living_Saint",
+          "title": "Soulstorm/Shrine of the Living Saint, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "1.2.0",
+          "note": "The shrine is the tier-three building that produces her and she needs a captured relic.",
+          "supports": ["tier"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Penitent_engine",
+          "title": "Soulstorm/Penitent engine, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Names her, Lightning Fighters and Rhino-borne troops as partners in a mobile strike force, and repeats the unit-limit bug after her return.",
+          "supports": ["combos", "abilities/2"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Assault by the generalist step: no official line names a role, and she is neither fast nor able to cloak or teleport, so raider is out. The wiki's tactics advise using her to harass rather than to attack head on."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The sword's damage table gives a value against aircraft as high as against vehicles. It is left out because melee units do not reach fliers in this game (batch note); no page says whether she is an exception."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "Partly reasoned: the page says that her flame misses fliers but not that her sword does, and the sword's damage table holds a value against aircraft (see armament/0/can_target)."
+        },
+        {
+          "path": "mobility/base",
+          "note": "Both wikis and the manual speak of flying or soaring, but what the game gives her is a jump with charges, and she is hit as a ground unit, so she is coded on foot with leap rather than as a flier."
+        },
+        {
+          "path": "armour/class",
+          "note": "Her armour type takes about as little from most weapons as a main battle tank, which would read as heavy; the soldier rule makes a soldier-sized unit with tougher armour light."
+        },
+        {
+          "path": "body/size",
+          "note": "Small as one soldier. Her wings make her look wider than other soldiers and no source gives a footprint."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The bug of running after enemies rests on the unit page; the Definitive Edition's official patch notes (https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0) later list a fix for revived units, the Living Saint among them, chasing the enemy that last fought them hand to hand."
+        },
+        {
+          "path": "availability",
+          "note": "The box limits her to one. She is coded limited, not unique, after the batch note that relic units capped at one are limited."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d1-dow1",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "assault",
+          "wanted": "raider",
+          "note": "The wiki calls her a harassment unit rather than a direct attacker, which fits raider. That role needs a fast pace, a cloak, a teleport or flight, and she walks, just on the medium side of the speed edge."
+        },
+        {
+          "path": "armament",
+          "used": "the sword's summary",
+          "wanted": "a morale-damage trait",
+          "note": "The sword and the flame wear down enemy morale without pinning anyone, and no weapon trait says so."
+        }
+      ]
+    }
+  ]
+}

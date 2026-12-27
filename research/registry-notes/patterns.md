@@ -138,7 +138,7 @@ Folded into one of the new ids:
 | Slowing field | StarCraft II Time Warp | leave-hazard-zone |
 | Blinding cloud | StarCraft II Viper | lay-smoke |
 | Lift a unit | StarCraft II Graviton Beam, Red Alert 3 Uprising Yuriko | pull-target (lift variant) |
-| Morale break, fear | Dawn of War | suppress-with-fire |
+| Morale break, fear | Dawn of War | sap-enemy-fire (since batch R5); suppress-with-fire only when the fire itself pins |
 | Force field that blocks movement | StarCraft II Sentry | build-cover (energy-wall variant) |
 
 Not added for now (no duplicate, but thin evidence in the starting scope): merge two units into one (StarCraft II Archon), spread ground that favours your side (StarCraft II creep), shrink a target (Red Alert 3, to check). Research agents can propose them if they find more examples.

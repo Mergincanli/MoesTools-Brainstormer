@@ -1,0 +1,611 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "dow1",
+  "units": [
+    {
+      "id": "dow1.eldar.harlequin",
+      "game": "dow1",
+      "introduced_in": "dow1-dark-crusade",
+      "faction": "eldar",
+      "name": "Harlequin",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "limited",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["scout"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tier 2",
+        "basis": "The version 1.2 unit box puts it in the second tier: it is trained at the Webway Assembly once a Soul Shrine stands."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 250,
+        "basis": "Requisition and power in equal parts, counted at par: a little over half the price of a main battle tank, which puts it in the low band."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "Half again as fast as basic infantry and level with the Space Marine battle tank, the Predator, so it sits right on the upper edge of medium."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "A single Eldar fighter, one of the travelling performers who serve their Laughing God."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["self-repair"],
+        "notes": "It wears the armour type the game keeps for commanders, which the armour map does not cover; as a soldier-sized fighter tougher than basic infantry it is light. Health creeps back slowly on its own. Two Farseer upgrade researches at the Soul Shrine also raise its health. Cover and hand-to-hand fighting cut the ranged damage it takes, as they do for other infantry."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": ["detector"],
+        "basis": "in-game",
+        "notes": "Sees somewhat further than basic infantry, not enough to count as long. It picks out hidden enemies anywhere inside its sight, with no research."
+      },
+      "armament": [
+        {
+          "name": "Shrieker Cannon",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "summary": "A light hand-held gun with the same reach as the basic Space Marine rifle. It does its best work on soldiers, less on commanders and daemons, and only scratches vehicles, aircraft and buildings. It costs its victims a little morale as well."
+        },
+        {
+          "name": "Riveblade",
+          "slot": "secondary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "The blade used at touching distance, far harder hitting than the gun. It strikes commanders with its full force, ordinary soldiers with much less, and barely marks vehicles and buildings. Its quick blows also wear down morale."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One fighter under its own orders. Unlike many commander-type units it cannot join a squad."
+      },
+      "abilities": [
+        {
+          "name": "Dance of Death",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "patterns": ["chain-leap"],
+          "summary": "Once it starts close to a victim, it springs by itself from one enemy soldier to the next for a long spell, hurting each and throwing them down, commanders and daemons included. Squads end up scattered, and while dancing it is much harder to hit with guns. The wait before the next dance is about three times as long as the dance itself."
+        },
+        {
+          "name": "Harlequin's Kiss",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "patterns": ["execute-target"],
+          "summary": "A strike at touching distance that kills the chosen enemy soldier outright, lighter daemons included, and splashes those standing around with a much smaller wound. It cannot be used on vehicles, buildings, the toughest daemons or any commander, alone or leading a squad, and it cannot pick which member of a squad dies. It has a long recharge."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:chain-leap",
+          "why": "The dance scatters a group of soldiers so they stop firing together, and it is hard to shoot while it goes on."
+        },
+        {
+          "ref": "pattern:execute-target",
+          "why": "Its special strike removes one soldier at once, however healthy, and wounds those beside them; lone heavy-weapon or battlesuit soldiers are prime targets."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Spots hidden enemies for the Eldar with nothing to research."
+        },
+        {
+          "ref": "immune:sap-enemy-fire",
+          "why": "It has no morale to break, so fire that shatters the nerve of ordinary squads does not spoil its fighting."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Frail for a unit of its price and kind: it has to be delivered into the enemy, or it is shot down on the way."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "Neither the blade nor the gun does real harm to vehicles, and no ability of its works on them."
+        },
+        {
+          "ref": "pattern:execute-target",
+          "why": "The killing strike takes one soldier at a time, may waste itself on one already dying, and then needs a long recharge."
+        },
+        {
+          "ref": "availability:limited",
+          "why": "Only a few can be fielded at once, three at most."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Any vehicle can fight it safely, because none of its weapons or abilities does real work against one."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Mortar shells knock it off its feet and slow its approach, and it can be shot while it gets up."
+        },
+        {
+          "ref": "range:>=long",
+          "why": "Hold it up with a cheap squad at close quarters and pour massed long-range fire on it."
+        },
+        {
+          "ref": "role:disabler",
+          "why": "Effects that hold it in place, such as the Chaos Sorcerer’s chains, stop its approach."
+        },
+        {
+          "ref": "unit:dow1.chaos.chaos-sorcerer",
+          "why": "The chains of the Chaos Sorcerer can hold it where it stands."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Scatters soldier squads with the dance and kills single soldiers with its special strike."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "Several together make good commander hunters, and the blade hits commanders with its full force."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:transport",
+          "why": "A carrier can drop it into the middle of enemy shooters, sparing it the walk under fire."
+        },
+        {
+          "ref": "unit:dow1.eldar.falcon-grav-tank",
+          "why": "The Falcon can jump it into the middle of a ranged army and let it out there."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "A melee squad can lead it in, or close on soldiers the dance has scattered."
+        },
+        {
+          "ref": "unit:dow1.eldar.howling-banshee",
+          "why": "Howling Banshees can lead the way, or reach the scattered squads while the dance keeps them apart."
+        },
+        {
+          "ref": "pattern:chain-leap",
+          "why": "A few dancers started together break up a much larger crowd and hunt commanders better."
+        },
+        {
+          "ref": "unit:dow1.eldar.harlequin",
+          "why": "Works well in a small pack of its own kind, started together."
+        }
+      ],
+      "memorable": "A lone jester-warrior who bounds through a squad flinging soldiers aside, then finishes one with a single ghastly strike.",
+      "as_player": "You are one fragile duellist who wants to be in the thick of it. Get dropped close, start the dance to bowl a squad over while it is hard to hit, then spend the killing strike on a soldier who matters. Keep well away from vehicles.",
+      "sources": [
+        {
+          "url": "https://dawnofwar2.wiki.gg/wiki/Soulstorm/Harlequin",
+          "title": "Soulstorm/Harlequin, Dawn of War Wiki (wiki.gg)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Soulstorm 1.2",
+          "note": "Version 1.2 unit box (price, tier, limit, health, speed, sight and detection, armour type) and the Specials, Tactics and Counter Tactics sections, whose splash figure for the special strike is the pre-2.8.0 one. The footer says the prose comes from an archived Relic community wiki.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "availability",
+            "mobility",
+            "armour",
+            "sensors",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Harlequin",
+          "title": "Soulstorm/Harlequin, Dawn of War Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Unit box (no morale field; marked as unable to join squads), the boxes of both weapons and both abilities, and the Farseer researches. Its ability figures are those of the Definitive Edition balance patches, so they are not used where a patch note changes them.",
+          "supports": ["armament/0", "armament/1", "abilities/0", "abilities/1", "crew", "armour/notes"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Dark_Crusade/Eldar",
+          "title": "Dark Crusade/Eldar, Dawn of War Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Dark Crusade",
+          "note": "Short bullets for the Harlequin, which call it a close-combat commander-type unit that is good at disrupting enemy soldiers.",
+          "supports": ["roles/primary", "introduced_in"]
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0",
+          "title": "Dawn of War Definitive Edition news feed: 2.8.0 Update Patch Notes (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "Definitive Edition 2.8.0",
+          "note": "Lists what 2.8.0 changed on the dance damage and on the splash and area of the special strike, and the added Aspect Portal requirement of the Soul Shrine; all are undone here.",
+          "supports": ["abilities/0", "abilities/1", "tier"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No official description could be read (the unit arrived with Dark Crusade, whose manual was not readable). Anti-infantry rests on a wiki bullet, which may copy the in-game text, saying it is good at disrupting enemy soldiers; that is about breaking them up more than killing them. Without it the rules would give assault."
+        },
+        {
+          "path": "tier/band",
+          "note": "The version 1.2 box says second tier, and the Soul Shrine page of the Dawn of War Wiki (https://dow.fandom.com/wiki/Soulstorm/Soul_Shrine) calls that building the step up to it. But the Webway Assembly page (https://dow.fandom.com/wiki/Soulstorm/Webway_Assembly) leaves the Harlequin off the list of units that Mobilize for War opens, and the batch registry note takes that research as the Eldar second step. The box is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/family",
+          "note": "No source describes the shot. Coded small arms from its light damage that does little to vehicles, not from the word cannon in its name."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No source says how the shot travels, so the family default is used."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Air targets rest on a small share in the air column of the weapon box; the game has one air layer, so both air kinds are listed."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The reduced chance to hit it while dancing comes from strategy prose on the unit page, not from an ability box."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The unit pages disagree on the splash damage because the Fandom box shows the Definitive Edition value; the 2.8.0 notes explain the difference.",
+          "sources_disagree": true
+        },
+        {
+          "path": "strengths",
+          "note": "Neither copy of the unit page gives it a morale figure, unlike ordinary infantry and most commanders; it is read as having no morale, as the batch registry note does."
+        },
+        {
+          "path": "sources",
+          "note": "The wiki.gg page is a copy of the Fandom page with the older box, so the two wikis are not counted as independent confirmation."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d4-dow1",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "scout",
+          "wanted": "disabler",
+          "note": "The dance scatters and throws down whole squads, which is its advertised job, but no stun, slow or control pattern stands behind it, so the disabler role cannot be claimed."
+        },
+        {
+          "path": "strengths",
+          "used": "immune:sap-enemy-fire",
+          "wanted": "a term for having no morale",
+          "note": "The unit cannot be broken by morale damage; no immunity link names morale, so the nearest pattern stands for it."
+        }
+      ]
+    },
+    {
+      "id": "dow1.tau.kroot-carnivores",
+      "game": "dow1",
+      "introduced_in": "dow1-dark-crusade",
+      "faction": "tau",
+      "name": "Kroot Carnivores",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tier 1",
+        "basis": "Trained at the Tau Barracks as soon as it stands, with no further tech; the version 1.2 unit box lists the first tier."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 200,
+        "basis": "Requisition only, for the starting squad of four: under half the price of a main battle tank. Adding members later is not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["leap"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks as fast as basic infantry, although its pages call it quick. The leap trait stands for the Feral Leap research; the squad cannot leap without it."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Alien fighters on foot. The squad starts at four and can be built up to ten."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["self-repair"],
+        "notes": "The version 1.2 unit box gives the heavy-medium infantry armour type, which the armour map reads as light. Health comes back slowly on its own, and eating bodies raises the maximum (see the ability)."
+      },
+      "sensors": {
+        "sight": "short",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees well short of basic infantry and finds no hidden units."
+      },
+      "armament": [
+        {
+          "name": "Close-combat attack",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "The squad's main way to fight: it charges in and fights hand to hand. The sources give this attack no name, so this one is our description. It is rated effective against light and heavy infantry and cannot reach aircraft."
+        },
+        {
+          "name": "Kroot Carnivore rifle",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "The rifle the squad fires when it is not fighting hand to hand. Its shots wear down morale as well as health, and early in a match it can win kills whose bodies then feed the squad."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The members move and take orders as one unit. A Kroot Shaper can be attached to lead them. The Devilfish transport cannot carry them."
+      },
+      "abilities": [
+        {
+          "name": "Cannibalize",
+          "kind": "active",
+          "source": "innate",
+          "patterns": ["feed-to-grow"],
+          "summary": "The squad eats a fallen enemy for a small heal and a rise in the top health of every member for as long as the squad lasts; members added later get it too. Any enemy body counts, whoever made the kill, but never a friendly one, and a body only stays usable for a limited while after death. The rise stops at a cap, and the sources disagree on how high it lies."
+        },
+        {
+          "name": "Feral Leap",
+          "kind": "active",
+          "source": "upgrade",
+          "patterns": ["leap", "upgrade-in-field"],
+          "summary": "Once researched, the squad can spring a long way onto enemies and knock most of them off their feet."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:feed-to-grow",
+          "why": "Every enemy body eaten makes the squad harder to kill; fully fed, each member outlasts a Space Marine of the basic squad."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap melee squad on the field as soon as the barracks is up."
+        },
+        {
+          "ref": "pattern:leap",
+          "why": "With the leap researched they cross a long gap onto shooters and knock them down before the fight starts."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Rated effective against both light and heavy infantry at close quarters."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:feed-to-grow",
+          "why": "Before they have fed they are quite weak for early melee troops, and the growth depends on reaching enemy bodies in time."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "Late in a match their damage cannot keep up with elite melee squads, so they turn into a back-up force."
+        },
+        {
+          "ref": "sight:short",
+          "why": "They see less far than basic infantry, so trouble can be close before they notice it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:blades",
+          "why": "Stronger hand-to-hand squads beat them: Slugga Boys can handle them early, and Howling Banshees and Possessed far out-damage them later."
+        },
+        {
+          "ref": "unit:dow1.orks.slugga-boy",
+          "why": "The basic Ork melee squad can handle early melee troops such as these."
+        },
+        {
+          "ref": "unit:dow1.eldar.howling-banshee",
+          "why": "Out-damages them by far in the late game."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Lightly armoured and forced to walk in, the squad suffers from anti-soldier gunfire on the way, above all before it has fed."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Rated effective against light and heavy infantry once it closes."
+        },
+        {
+          "ref": "range:>=long",
+          "why": "Can leap onto long-range shooters who outrange the Tau and keep them busy."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "range:long",
+          "why": "Waiting just behind long-range shooters, the squad jumps whoever charges them and can act as their eyes ahead."
+        },
+        {
+          "ref": "unit:dow1.tau.fire-warrior",
+          "why": "Fire Warriors hit from very far but are helpless hand to hand; the Kroot guard them and spot for them."
+        },
+        {
+          "ref": "pattern:rally-allies",
+          "why": "A leader attached to the squad adds health and speed and shares what the squad has eaten."
+        },
+        {
+          "ref": "unit:dow1.tau.kroot-shaper",
+          "why": "The Shaper joins the squad, adds health and speed and brings a stronger attack."
+        }
+      ],
+      "memorable": "Cheap alien hunters who eat the enemy dead and grow tougher with every meal.",
+      "as_player": "You lead a small hunting pack that has to get its hands dirty. Win a skirmish, feed to grow for the rest of the life, then, once the leap is bought, pounce on shooters. The rifles are for the walk in.",
+      "sources": [
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Kroot_Carnivores",
+          "title": "Soulstorm/Kroot Carnivores, Dawn of War Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Soulstorm 1.2",
+          "note": "Version 1.2 unit box (tier, price, squad size, health, speed, sight, armour type), the short description bullets and the Strategy section (feeding, cap, leap, early and late game).",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Dark_Crusade/Tau_Empire",
+          "title": "Dark Crusade/Tau Empire, Dawn of War Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Dark Crusade",
+          "note": "Bullets for the Kroot Carnivores and the Kroot Shaper: the light infantry label, feeding on bodies, the upgrade that lets them leap at enemies, and the Shaper leading the squad.",
+          "supports": ["introduced_in", "abilities/1", "crew", "armour/class"]
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0",
+          "title": "Dawn of War Definitive Edition news feed: 2.11.0 and 2.11.1 Update Patch Notes (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "Definitive Edition 2.11.0 and 2.11.1",
+          "note": "2.11.0 lowers the ranged damage of the Kroot Carnivores and 2.11.1 corrects that cut, naming their rifle, so the squad has a ranged weapon; 2.11.0 also states the cap on the health won from bodies. An older fix in the same feed mentions their melee charge. Only the facts are used, no figure of the Definitive Edition.",
+          "supports": ["armament/0", "armament/1", "abilities/0"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Fire_Warrior_Team",
+          "title": "Soulstorm/Fire Warrior Team, Dawn of War Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Strategy advice pairing Fire Warriors with Kroot as spotters and as leaping guards.",
+          "supports": ["combos"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Slugga_Boy_Squad",
+          "title": "Soulstorm/Slugga Boy Squad, Dawn of War Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Strategy section naming the Kroot Carnivores as a squad Slugga Boys can deal with.",
+          "supports": ["countered_by"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No official description could be read (a Dark Crusade unit whose manual was not readable). Anti-infantry rests on a wiki bullet, which may copy the in-game text."
+        },
+        {
+          "path": "armament/0",
+          "note": "No page read names the weapon or gives its figures. One hand-to-hand weapon is coded because the pages call it a melee squad; its family, damage and targets are the melee defaults."
+        },
+        {
+          "path": "armament/1",
+          "note": "The wiki pages of the unit describe only close combat. The rifle, and the name used here, are known from official notes for the Definitive Edition, and no note in that feed says the edition added it, so it is taken to exist in version 1.2 too. No source read gives its reach, its way of hitting or its target list: range and delivery are the family defaults, and no air target is listed because no source says it can shoot at fliers."
+        },
+        {
+          "path": "armour/class",
+          "note": "The version 1.2 unit box says heavy-medium infantry armour (light). The Armor types page of the Dawn of War Wiki (https://dow.fandom.com/wiki/Soulstorm/Armor_types) lists the squad under high infantry, which would be unarmoured, and the Dark Crusade/Tau Empire page calls it light infantry. The box of the unit itself is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0",
+          "note": "The Strategy section of the unit page has a fully fed member at more than double its starting health. The official 2.11.0 notes for the Definitive Edition put the cap on the gain at well under half that starting figure and say it did not change. No cap is given in the summary; the first strength follows the unit page.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "No source says whether feeding is a button, an order on a body or automatic; coded as a one-off order."
+        },
+        {
+          "path": "abilities/1",
+          "note": "No page read says where the leap is researched or whether it has charges or a recharge; it is taken to reach squads already in the field, as squad research usually does."
+        },
+        {
+          "path": "countered_by",
+          "note": "The anti-infantry line is our reasoning from light armour, melee reach and the advice that the squad starts out weak. The Howling Banshee line is reasoned from a comparison of late-game damage, not from a named fight; only the Slugga Boy matchup is named."
+        },
+        {
+          "path": "crew/notes",
+          "note": "That the transport cannot carry Kroot comes from the Soulstorm/Devilfish Troop Carrier page of the Dawn of War Wiki (https://dow.fandom.com/wiki/Soulstorm/Devilfish_Troop_Carrier)."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d4-dow1",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "anti-infantry",
+          "wanted": "disabler",
+          "note": "The researched leap knocks most enemies down, but the leap pattern is movement and no stun or control part backs a disabler role."
+        },
+        {
+          "path": "armament/1/traits",
+          "used": "none",
+          "wanted": "a morale-damage trait",
+          "note": "The official notes list the morale damage of the rifle apart from its ordinary damage. Nobody is pinned or slowed by it, so the suppress trait does not fit."
+        }
+      ]
+    }
+  ]
+}

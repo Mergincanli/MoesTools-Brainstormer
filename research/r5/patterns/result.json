@@ -1,0 +1,2566 @@
+{
+  "batch": "r5",
+  "what": "The 12 pattern files of batch R5: four groups, each with a writer, a skeptic of the other model family and a fix round",
+  "counts": {
+    "patterns": 12,
+    "confirmed_corrections": 98,
+    "applied": 103,
+    "not_applied": 0
+  },
+  "groups": [
+    {
+      "group": "death",
+      "patterns": [
+        {
+          "id": "rise-again",
+          "kind": "registered in this batch, no file yet",
+          "summary": "Rise again, category defence: When you are killed you stand up again on the spot by yourself with part of your health, by luck or once per very long recharge, so the enemy must beat you twice",
+          "units": [
+            "dow1.sisters-of-battle.living-saint (Miraculous Intervention)",
+            "dow1.sisters-of-battle.living-saint (strengths only)",
+            "dow1.sisters-of-battle.living-saint (weaknesses only)",
+            "uaw.masari.sky-lord (Phoenix)"
+          ],
+          "hint": "Another batch is writing crawl-on-after-death at the same time (the first deadly blow leaves a different, crippled second body that crawls on); yours is the same body standing up again whole. Name it in confused_with style where the schema has room, in words, and link the id only if the validator accepts it. The Living Saint rises by a research with a limit, the Sky Lord by luck."
+        },
+        {
+          "id": "unleash-on-death",
+          "kind": "registered in this batch, no file yet",
+          "summary": "Unleash on death, category defence: When you are destroyed something breaks loose where you fell: a drifting killer nobody can stop, or a pulse that stuns the machines close by",
+          "units": [
+            "supcom.cybran.loyalist (EMP)",
+            "supcom.cybran.loyalist (strengths only)",
+            "supcom.seraphim.ythotha (Unidentified Residual Energy Signature (Othuy))",
+            "supcom.seraphim.ythotha (strengths only)"
+          ],
+          "hint": "The Ythotha leaves a wandering storm nobody controls; the Loyalist lets off a pulse that stuns machines. The death blast that only hurts is an on_death outcome of the word lists, not this. Watch the border with self-destruct (you choose it) and with fortify-on-death."
+        },
+        {
+          "id": "live-on-a-clock",
+          "kind": "registered in this batch, no file yet",
+          "summary": "Live on a clock, category defence: Your life runs down by itself and only one act stops or refills it, such as fighting hand to hand; when it is empty you die, so the enemy keeps away and waits",
+          "units": [
+            "dow1.chaos.bloodthirster (Bloodlust)",
+            "dow1.chaos.bloodthirster (weaknesses only)",
+            "supcom.aeon.mercy (Fuel)",
+            "supcom.aeon.mercy (weaknesses only)"
+          ],
+          "hint": "The Bloodthirster loses health all the time unless it fights; the Mercy has fuel for one short flight."
+        }
+      ],
+      "write": {
+        "files": [
+          "data/patterns/rise-again.json",
+          "data/patterns/unleash-on-death.json",
+          "data/patterns/live-on-a-clock.json",
+          "data/workshop/words.json"
+        ],
+        "registry_entries": [
+          {
+            "id": "rise-again",
+            "name": "Rise again",
+            "category": "defence",
+            "summary": "When you are killed you stand up again on the spot by yourself with some or all of your health, by luck or once per very long recharge, so the enemy must beat you twice.",
+            "why": "Not every version returns with only part of its health: the Wraith King example comes back with full health."
+          },
+          {
+            "id": "unleash-on-death",
+            "name": "Unleash on death",
+            "category": "defence",
+            "summary": "When you are destroyed something breaks loose where you fell and acts on its own for a short while, such as a drifting killer nobody can stop, a pulse that stops machines or small hunters that run at the enemy.",
+            "why": "The pattern file also holds hunters and a blinding burst, so the two shapes named now read as the only ones."
+          }
+        ],
+        "unit_links": [],
+        "workshop_words": [
+          {
+            "id": "rise-again",
+            "gives": [
+              "tough"
+            ],
+            "wants": [
+              "reach"
+            ]
+          },
+          {
+            "id": "unleash-on-death",
+            "gives": [
+              "area"
+            ],
+            "wants": [
+              "reach"
+            ]
+          },
+          {
+            "id": "live-on-a-clock",
+            "gives": [
+              "mend"
+            ],
+            "wants": [
+              "reach"
+            ]
+          }
+        ],
+        "top30_reasons": {},
+        "hard_control": [
+          {
+            "pattern": "unleash-on-death",
+            "variant": "stun-pulse",
+            "class": "stun",
+            "escape": 1
+          }
+        ],
+        "look_alikes": [
+          {
+            "a": {
+              "pattern": "rise-again",
+              "variants": [
+                "long-recharge",
+                "lucky-rise",
+                "rise-behind-a-slow",
+                "rise-on-call"
+              ]
+            },
+            "b": {
+              "pattern": "fortify-on-death",
+              "variants": [
+                "timed-rebirth"
+              ]
+            },
+            "why": "Both are one more life: you go down, come back on the same spot and then wait out a long recharge or trust to luck. The only difference is that the timed shell can be shot before you return."
+          }
+        ],
+        "open_points": [
+          "fortify-on-death/timed-rebirth sits close to rise-again. It needs no riders, and its difference is a shell that the enemy can destroy. Recommendation: the merge pass moves it into rise-again as a breakable-body version, or else keeps the two apart with the look_alikes entry. The StarCraft II Sentinel's reconstruction (starcraft.fandom.com/wiki/Sentinel, ability box: the wreckage can be destroyed while it repairs) is an example of that breakable shape; I did not add it to rise-again.",
+          "The brief's line that the Living Saint rises by a research does not match the page: the Miraculous Intervention box on dow.fandom.com/wiki/Soulstorm/Living_Saint names no requirement, a 600 s cooldown and two thirds of its health. The unit record (innate) is right, so nothing needs changing there.",
+          "Stun on death: the Loyalist's pulse needs no key, but HC2 and HC3 ask for T2, a key and a medium or long cooldown. I made stun-pulse an armed version (kind active) and added jam-pulse, an automatic soft-control version. An exception for an automatic death stun would be Mustafa's call.",
+          "stun-pulse still needs its entry in data/generator/rules.json hard_control.entries (and the table and count in docs/generator-rules.md section 6). Until then the generator gives it the ordinary active cooldowns and no escape line.",
+          "live-on-a-clock is close to a price, and the approved clean-up says a price is never a pattern or a version. I kept it because it changes what both sides do (keep fighting against keep away and wait). If the merge pass reads it as a price, it would have to become a weakness instead.",
+          "Conflicts I set: rise-again with crawl-on-after-death, fortify-on-death and self-destruct; unleash-on-death with fortify-on-death and self-destruct; live-on-a-clock with heal-self and drain-health. rise-again with unleash-on-death is not barred; a build would have to say that the release fires only on the final death.",
+          "Orlok the Eternal's radiation cloud on death (Volatile Reactors research) stands only in on_death notes and only hurts, so I did not link it to unleash-on-death.",
+          "Sion's Glory in Death, used as a live-on-a-clock example, is also a second body after death, so the batch writing crawl-on-after-death may want it too.",
+          "Destiny Fireborn is coded medium: the Sunsinger page does not say how much super charge the self-revive needs; the recharge time comes from the Super Ability page.",
+          "data/manifest.json is out of date once these files are added, so one workshop test (the data version on a built card) fails until npm run manifest is run. With a fresh manifest tests/workshop.test.mjs passed 25 of 25; I then put the old manifest back. The merge pass also needs sync-patterns, docs and the other build commands."
+        ],
+        "checks": "format-json: run on the three pattern files and data/workshop/words.json. validate.mjs: exit 0, no errors; from my files only warnings that crawl-on-after-death is planned and not filled in yet (related and conflicts_with). tests/pattern-lines.test.mjs: 4 of 4 pass. tests/workshop.test.mjs: 25 of 25 with a temporary rebuilt manifest, 24 of 25 with the old one. copy-check --only on the 11 cited pages: exit 0, no shared runs; my own six-word check of the three files against all the pages I read found none. A test roll with a lock on each of the 13 variants gave a card for each (without the new hard-control entry).",
+        "tool_problems": [
+          "node scripts/page-text.mjs on https://classic.battle.net/war3/orc/units/taurenchieftain.shtml and on https://classic.battle.net/war3/human/units/phoenix.shtml: both ended with 'network error: fetch failed'. I read the warcraft.wiki.gg pages instead."
+        ]
+      },
+      "verify": {
+        "verdicts": [
+          {
+            "pattern": "rise-again",
+            "path": "other_examples/0/confidence",
+            "real": true,
+            "reason": "High needs text from the game or its maker, or two sites that agree. The Tauren Chieftain example rests on one wiki page, and that page does not say that its ability line copies the game or the manual.",
+            "evidence": "https://warcraft.wiki.gg/wiki/Tauren_Chieftain_(Warcraft_III), section on the ultimate: a line, a table and the editors' own tactics, with no word on where the line comes from. (The same wiki's Phoenix page does have a section for manual and editor text, which is why that example may stay high.) Rule: data/vocab/confidence.json, terms high and medium.",
+            "correction": "medium"
+          },
+          {
+            "pattern": "rise-again",
+            "path": "other_examples/1/confidence",
+            "real": true,
+            "reason": "Same rule: one wiki, and the page does not say that its ability box copies the in-game text.",
+            "evidence": "https://dota2.fandom.com/wiki/Wraith_King, Reincarnation ability box and notes: searched the whole page for a statement that a text is taken from the game and found none. data/vocab/confidence.json, terms high and medium.",
+            "correction": "medium"
+          },
+          {
+            "pattern": "rise-again",
+            "path": "shooter_analogues/0/confidence",
+            "real": true,
+            "reason": "Same rule: one wiki, and the page does not say that the item text copies the game.",
+            "evidence": "https://leagueoflegends.fandom.com/wiki/Guardian_Angel, item box and patch history: no such statement anywhere on the page. data/vocab/confidence.json, terms high and medium.",
+            "correction": "medium"
+          },
+          {
+            "pattern": "rise-again",
+            "path": "generator/counters/0",
+            "real": true,
+            "reason": "The reason contradicts the pattern's own lines. It says a sniper's long reload leaves the second life alone, but the unit lies still for a few seconds before it gets up, and changes_from_rts says that this wait is there to give the enemy time to aim. For rise-behind-a-slow a card then says that it beats marksmen and, in the next list, that long guns catch it as it gets up. For lucky-rise the line is false half the time, because the first death is often final. No variant has counters of its own, so all four print it.",
+            "evidence": "data/patterns/rise-again.json: player_translation.changes_from_rts/1, counterplay/0, variants/2 overrides.countered_by/0. A test roll with rise-behind-a-slow locked (node .progress/verify/air.mjs) printed both lines on one card.",
+            "correction": {
+              "ref": "pattern:self-destruct",
+              "why": "An enemy that blows itself up to kill it is gone for good, while it can still get up again."
+            }
+          },
+          {
+            "pattern": "rise-again",
+            "path": "variants/1/summary",
+            "real": true,
+            "reason": "This version says that you form again at once, while the pattern decides for every version that a short visible wait comes first (changes_from_rts/0 and /1). The marker over the body (feedback/1), the look around while down (as_user/3) and holding the spot for a few seconds (teammates/0, which the card prints) only make sense with that wait. That the source does it at once is already in the Sky Lord's record.",
+            "evidence": "data/patterns/rise-again.json, the fields named. https://universeatwar.fandom.com/wiki/Sky_Lord, upgrades list, Phoenix: an even chance, at once, with half the health. So the source fact is right, and only the player version contradicts itself.",
+            "correction": "Each time you are killed there is an even chance that you get up where you fell a few seconds later with half your health, though never twice running; nobody can count on it."
+          },
+          {
+            "pattern": "rise-again",
+            "path": "variants/2/overrides/adds_strengths/0/why",
+            "real": true,
+            "reason": "The timing is wrong. The version's summary and its source slow enemies at the moment of death, not when the unit gets up. So whoever stood close at the kill is slowed; somebody who comes to wait at the body afterwards is not.",
+            "evidence": "https://dota2.fandom.com/wiki/Wraith_King, Reincarnation box: the slow starts on death and lasts 5 seconds, the return comes after 3. data/patterns/rise-again.json, variants/2/summary says the same order.",
+            "correction": "It gets up once more, and whoever stood close when it fell is still slowed by then."
+          },
+          {
+            "pattern": "unleash-on-death",
+            "path": "category",
+            "real": true,
+            "reason": "Defence is the group for units that survive in special ways, and nothing in this pattern helps the unit survive. The word list says to take the first group that fits in its fixed order, and summon (a storm and hunters that come out and act alone) and control (stun, jam, blind) both stand before defence there. The wrong group shows on cards: the signature gets a name like Bulwark or Shell, and block-abilities counts it among the units that stay alive with a key. Side effect to know: section 7 of the rule sheet lets a support, transport, infiltrator, engineer or logistics unit with a summon or control signature roll without a gun.",
+            "evidence": "data/vocab/pattern-categories.json, the description (the order) and the terms defence, summon and control; docs/generator-rules.md section 11, signature nouns by category, and section 7, unarmed; data/patterns/block-abilities.json, the counters entry for category:defence.",
+            "correction": {
+              "category": "summon",
+              "also_in": [
+                "control"
+              ]
+            }
+          },
+          {
+            "pattern": "unleash-on-death",
+            "path": "registry_entries/unleash-on-death/category",
+            "real": true,
+            "reason": "The registry entry has to follow the category of the pattern file (verdict above).",
+            "evidence": "data/vocab/pattern-categories.json, as above; data/pattern-registry.json holds defence now.",
+            "correction": "summon"
+          },
+          {
+            "pattern": "unleash-on-death",
+            "path": "player_translation/feedback/1",
+            "real": true,
+            "reason": "The ring comes too late. This line draws it only as the unit goes down, but as_target/1 tells the enemy to finish it from outside the ring drawn around it, and teammates/0 tells friends to stay out of the ring when its health runs low. Both need the ring before the last shot. as_target/1 is also the escape line of the stun, so on a card it must be true.",
+            "evidence": "data/patterns/unleash-on-death.json: player_translation.feedback/1 against as_target/1 and teammates/0; docs/generator-rules.md, HC4 (the stun's escape line goes on the card).",
+            "correction": "When it is badly hurt or has its charge ready, a ring on the ground shows how far its death will reach; as it goes down, a short warning sound comes before anything breaks loose."
+          },
+          {
+            "pattern": "unleash-on-death",
+            "path": "player_translation/changes_from_rts/1",
+            "real": true,
+            "reason": "The comparison is false. The Othuy reaches 20. That is a little more than the light tank and the hover tank (18 each) and the scout (16), but less than the other seven Seraphim ground units looked up, from 25 to 90, the Ythotha included.",
+            "evidence": "https://supcom.fandom.com/wiki/Seraphim_Unidentified_Residual_Energy_Signature, unit box, range 5 to 20. The MaxRadius fields of https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0201 (18), and in the same way XSL0101 (16), XSL0203 (18), XSL0202 (26), XSL0303 (25 and 32), XSL0103 (30), XSL0401 (45), XSL0111 (60), XSL0305 (65 and 75), XSL0304 (90).",
+            "correction": "The wandering storm of the source lasts half a minute and reaches a little further than a light tank's gun; here it lasts a few seconds and stays small enough to walk out of."
+          },
+          {
+            "pattern": "unleash-on-death",
+            "path": "other_examples/1/confidence",
+            "real": true,
+            "reason": "The page quotes the game's own line about this strain and names the speaker and the game. That is official text through a faithful copy, so the example meets the rule for high.",
+            "evidence": "https://starcraft.fandom.com/wiki/Splitterling, the quote at the top (Abathur, Heart of the Swarm): it splits into smaller ones, and only once. The unit box agrees: two small ones when killed. data/vocab/confidence.json, term high.",
+            "correction": "high"
+          },
+          {
+            "pattern": "unleash-on-death",
+            "path": "hard_control",
+            "real": true,
+            "reason": "The escape line (as_target/1) says how to avoid the pulse, not how to end the stun. The rule sheet marks such entries, and the data has a field for it that the proposed entry leaves out. The field for the version is also a list called variants.",
+            "evidence": "docs/generator-rules.md section 6, the table with (avoid) and the note under HC7; data/generator/rules.json hard_control.entries: become-invulnerable/lock-and-pulse and retaliate-on-hit/reflect-window have the same shape with escape_avoids true.",
+            "correction": {
+              "pattern": "unleash-on-death",
+              "class": "stun",
+              "variants": [
+                "stun-pulse"
+              ],
+              "escape": 1,
+              "escape_avoids": true
+            }
+          },
+          {
+            "pattern": "unleash-on-death",
+            "path": "workshop_words",
+            "real": true,
+            "reason": "The tag area makes the workshop say untrue things about an ability that works only when the unit dies. Every unit with it as signature gets the step that tells the player to use it to make the ground theirs, and many get one that tells them to leave it between themselves and the enemy, or that it covers the ground while they are busy. No tag of the list fits an effect that comes after death. An empty list is allowed (burn-energy, jam-sensors).",
+            "evidence": "node .progress/verify/shop.mjs, 40 built units for each of three versions: the ground line on 40 of 40, the leave-it-behind line on 7 to 9 of 40, and the cover line on several. data/workshop/words.json, fight.turn.area, fight.out.area and the link from area to guard. With gives empty, none of these lines came up.",
+            "correction": {
+              "id": "unleash-on-death",
+              "gives": [],
+              "wants": [
+                "reach"
+              ]
+            }
+          },
+          {
+            "pattern": "rise-again",
+            "path": "workshop_words",
+            "real": true,
+            "reason": "The tag reach says that the ability needs the player close to the enemy. Getting up again does not: as_user/0 even says to go down behind cover or among friends, not in front of their guns. The nearest pattern, fortify-on-death, wants friends, and here too friends hold the spot (teammates/0).",
+            "evidence": "node .progress/verify/shop.mjs, 40 built units with long-recharge: sentences such as one saying that this ability needs you close and a dash closes the gap. data/workshop/words.json, links to reach, and the entry of fortify-on-death.",
+            "correction": {
+              "id": "rise-again",
+              "gives": [
+                "tough"
+              ],
+              "wants": [
+                "friends"
+              ]
+            }
+          },
+          {
+            "pattern": "rise-again",
+            "path": "look_alikes",
+            "real": true,
+            "reason": "The entry does nothing. rise-again already lists fortify-on-death in conflicts_with, so rule A7 keeps the whole pattern, timed-rebirth included, off the same card. None of the 28 pairs in same_mechanic repeats a conflicts_with pair. The likeness itself is real, so it belongs in the open points for the merge pass, not in this list.",
+            "evidence": "data/patterns/rise-again.json, generator.conflicts_with; docs/generator-rules.md, A7; a comparison of data/generator/rules.json same_mechanic with every conflicts_with found no pair in both.",
+            "correction": []
+          },
+          {
+            "pattern": "live-on-a-clock",
+            "path": "other_examples/1/confidence",
+            "real": true,
+            "reason": "High needs text from the game or its maker, or two sites that agree. The Sion example rests on one wiki page, and that page does not say that its text copies the game.",
+            "evidence": "https://leagueoflegends.fandom.com/wiki/Template:Data_Sion/I: ability text and details list, with no statement on where the wording comes from. data/vocab/confidence.json, terms high and medium.",
+            "correction": "medium"
+          },
+          {
+            "pattern": "live-on-a-clock",
+            "path": "counterplay/0",
+            "real": true,
+            "reason": "Every card with this pattern prints this line, and it is false for two of the four versions. With kept-by-healing a friend tops the bar up while the enemy waits, and that version's own strength says it can stay in as long as the friend lasts. With short-flight the unit sets down and its tank stops, and its own strength says it can wait on the ground.",
+            "evidence": "data/patterns/live-on-a-clock.json: counterplay/0 against variants/2 and variants/3, overrides.adds_strengths/0. A test roll with kept-by-healing locked (node .progress/verify/air.mjs) printed the line. Rule: docs/generator-rules.md section 18, a printed line is true for every variant that can print it.",
+            "correction": "Stay out of its reach and keep it from the one thing that stops its clock: then waiting works for you."
+          },
+          {
+            "pattern": "live-on-a-clock",
+            "path": "player_translation/as_target/0",
+            "real": true,
+            "reason": "The same fault: staying out of reach is not enough when a friend is healing it or when it has set down.",
+            "evidence": "data/patterns/live-on-a-clock.json: as_target/0 against variants/2 and variants/3, summary and adds_strengths.",
+            "correction": "Its bar runs down where you can see it: keep it from the one thing that stops the clock, and you may not have to fire at all."
+          },
+          {
+            "pattern": "live-on-a-clock",
+            "path": "player_translation/as_user/1",
+            "real": true,
+            "reason": "It says that waiting costs life, but in short-flight waiting on the ground costs nothing, and that is the version's strength.",
+            "evidence": "data/patterns/live-on-a-clock.json: as_user/1 against variants/3 (summary and adds_strengths/0). https://supcom.fandom.com/wiki/Aeon_T2_Guided_Missile, fuel text: it can land to save fuel.",
+            "correction": "While the clock runs, waiting and guarding cost you life: join when there is something to do."
+          },
+          {
+            "pattern": "live-on-a-clock",
+            "path": "summary",
+            "real": true,
+            "reason": "The sentence that it can't wait, guard or wander is false for short-flight, for the same reason. The rest of the summary, with sitting on the ground among the acts that hold the clock off, is right.",
+            "evidence": "data/patterns/live-on-a-clock.json: summary against variants/3/overrides/adds_strengths/0; the Mercy page's fuel text, as above.",
+            "correction": "Replace the sentence that begins with \"So it can't wait\" by: So it can't wait, guard or wander while the clock runs, and the enemy's best answer is often to keep it from that one act and let the clock run."
+          },
+          {
+            "pattern": "live-on-a-clock",
+            "path": "workshop_words",
+            "real": true,
+            "reason": "The tag mend says that the ability gives lost health back and keeps a group standing. This one takes health or time away all the time. Only fed-by-fighting gives health back by itself; fed-by-kills and short-flight have no healing, and kept-by-healing needs somebody else's. The pattern is only ever an extra ability, so no sentence is printed, but the tag gives points to cards whose parts do not match.",
+            "evidence": "data/workshop/words.json, the links from mend to friends and from mend to time; src/core/workshop.ts, fitScore (extra abilities count there); data/patterns/live-on-a-clock.json, the four variant summaries.",
+            "correction": {
+              "id": "live-on-a-clock",
+              "gives": [],
+              "wants": [
+                "reach"
+              ]
+            }
+          }
+        ],
+        "checked": [
+          "rise-again, source units: the Living Saint's Miraculous Intervention box (https://dow.fandom.com/wiki/Soulstorm/Living_Saint) names no requirement, a 600-second wait and two thirds of her health; the Sky Lord's Phoenix (https://universeatwar.fandom.com/wiki/Sky_Lord, upgrades list) is an even chance with half the health. Both links are right, and so is the writer's point that the Saint needs no research.",
+          "rise-again, example facts: Tauren Chieftain (5 s, 240 s, full mana, killed again while the enemy waits), Wraith King (180/150/120 s, 3 s, full health and mana, slow and skeletons, other cooldowns stay), Guardian Angel (4 s in stasis, half of base health, 300 s) and Fireborn (used after death, shorter super; a super takes 5 and a half minutes) all match their pages. Same mechanic each time. Fireborn at medium is right.",
+          "rise-again, generator: classes, class_rarity, min_tier t2, triggered, the ultimate at t3 for rise-on-call, the exclusion of downed-revive and the three conflicts hold. The registry change (some or all of the health) is right.",
+          "rise-again against the other patterns: not a double of rewind-self (a key, before death), become-invulnerable (prevents the death) or repair-allies/revive (needs a teammate). Only fortify-on-death/timed-rebirth is close; the writer says so.",
+          "unleash-on-death, source units: the Othuy cannot be hurt or steered, hits friends too and lasts 30 seconds (its own page and https://supcom.fandom.com/wiki/Seraphim_Experimental_Assault_Bot); the Loyalist's pulse on death stops nearby units for a moment (https://supcom.fandom.com/wiki/Cybran_T3_Siege_Assault_Bot and https://supcom.fandom.com/wiki/EMP). Both links are right.",
+          "unleash-on-death, Flood carrier form: four to six parasites in the first two games, dozens with a smaller blast in the third, chain bursts, and a direct explosion that kills the parasites too: all on https://www.halopedia.org/Carrier_Form (Gameplay and Production notes). High can stay: the page quotes, with a reference, a passage of the official novel about four parasites inside a carrier that burst.",
+          "unleash-on-death, Boomer: the bile, the horde, the shove that hits its own side too and the advice to spread out are on https://left4dead.fandom.com/wiki/The_Boomer; its Official Description section cites the maker's site, so high is right.",
+          "unleash-on-death, the stun: an armed version on a key and an automatic one that only slows and jams is a sound reading of HC2 and HC3; T2 comes from the base. The jam and the blinding burst are not hard control. The entry is needed.",
+          "unleash-on-death, borders: self-destruct (own key, or a blast that only hurts) and fortify-on-death (the hull stays) are kept apart in the text and by conflicts_with. disable-machine/charged-burst is close to stun-pulse, but that one works while the unit lives, so it is no double.",
+          "live-on-a-clock, source units: the Bloodthirster loses health outside hand-to-hand combat and gains it inside, and vehicles or Crisis and Broadside suits do not feed it (https://dow.fandom.com/wiki/Soulstorm/Bloodthirster, note above the tactics); the Mercy can't refuel, explodes when empty and can land to save fuel (https://supcom.fandom.com/wiki/Aeon_T2_Guided_Missile). Both links are right.",
+          "live-on-a-clock, example facts: the Warcraft III Phoenix (25 health a second, healing keeps it alive, an egg for 10 seconds; the page has a section with manual and editor text, so high is right), Sion (health lost faster and faster, only life steal heals, 60 seconds at most) and Cranked (30 seconds, reset by a kill or an assist, explodes; the page quotes the game's description, so high is right) all match.",
+          "live-on-a-clock, short-flight on a jet: tried to break it with rule A12, but the source unit is a jet that lands to save fuel, so the version is possible as written.",
+          "live-on-a-clock, fed-by-fighting on an aircraft card: the line about fliers still holds, because the one melee family, blades, hits only ground targets.",
+          "live-on-a-clock as a price: whether a draining life is an ability or a price is a fair open question, and the file asks it. It changes what both sides do, so I found no rule that it breaks.",
+          "All three: shooter_fit 3 sits right beside fortify-on-death (3) and rage-when-wounded (2), so no top-30 paragraph is needed. Costs are not filled in, as in most pattern files.",
+          "All three: node --test tests/pattern-lines.test.mjs passes 4 of 4; node scripts/validate.mjs . gives no error for these files, only the warnings that crawl-on-after-death is not filled in yet; copy-check with --only on 18 pages (the 11 cited and the source units' pages) finds no shared run.",
+          "Unit links: searched the summaries of all abilities and weapons and all on_death notes in data/units/ by keywords for returns from death, releases on death and draining life; no further link is needed. The Inquisitor shares the Sky Lord's Phoenix upgrade but is not in the database. The death blasts, the Hierarchy's radiation cloud and the side-wide doctrines that release a unit are rightly left out.",
+          "The corrections above were tried together in a scratch copy of the workspace: node scripts/validate.mjs gives no error, tests/pattern-lines.test.mjs passes 4 of 4, and tests/workshop.test.mjs passes 25 of 25 with a rebuilt manifest (24 of 25 with the old one, before and after, as the writer says)."
+        ],
+        "tool_problems": []
+      },
+      "fix": {
+        "applied": [
+          {
+            "pattern": "rise-again",
+            "path": "other_examples/0/confidence"
+          },
+          {
+            "pattern": "rise-again",
+            "path": "other_examples/1/confidence"
+          },
+          {
+            "pattern": "rise-again",
+            "path": "shooter_analogues/0/confidence"
+          },
+          {
+            "pattern": "rise-again",
+            "path": "generator/counters/0"
+          },
+          {
+            "pattern": "rise-again",
+            "path": "variants/1/summary"
+          },
+          {
+            "pattern": "rise-again",
+            "path": "variants/2/overrides/adds_strengths/0/why"
+          },
+          {
+            "pattern": "unleash-on-death",
+            "path": "category",
+            "note": "also_in already held control."
+          },
+          {
+            "pattern": "unleash-on-death",
+            "path": "registry_entries/unleash-on-death/category",
+            "note": "In the list below only; data/pattern-registry.json is left for the integrator."
+          },
+          {
+            "pattern": "unleash-on-death",
+            "path": "player_translation/feedback/1"
+          },
+          {
+            "pattern": "unleash-on-death",
+            "path": "player_translation/changes_from_rts/1",
+            "note": "One wording change: the line says the gun of its army's first tank, not a light tank's gun. The 18-range tier 1 tank (Template:Unitvalues XSL0201, Description field) is named a medium tank there."
+          },
+          {
+            "pattern": "unleash-on-death",
+            "path": "other_examples/1/confidence"
+          },
+          {
+            "pattern": "unleash-on-death",
+            "path": "hard_control",
+            "note": "In the list below."
+          },
+          {
+            "pattern": "unleash-on-death",
+            "path": "workshop_words",
+            "note": "In data/workshop/words.json and in the list below."
+          },
+          {
+            "pattern": "rise-again",
+            "path": "workshop_words",
+            "note": "In data/workshop/words.json and in the list below."
+          },
+          {
+            "pattern": "rise-again",
+            "path": "look_alikes",
+            "note": "List is now empty. The likeness to fortify-on-death timed-rebirth (one more life on the same spot, behind a long recharge or luck; only the shell can be shot first) is an open point for the merge pass."
+          },
+          {
+            "pattern": "live-on-a-clock",
+            "path": "other_examples/1/confidence"
+          },
+          {
+            "pattern": "live-on-a-clock",
+            "path": "counterplay/0"
+          },
+          {
+            "pattern": "live-on-a-clock",
+            "path": "player_translation/as_target/0"
+          },
+          {
+            "pattern": "live-on-a-clock",
+            "path": "player_translation/as_user/1"
+          },
+          {
+            "pattern": "live-on-a-clock",
+            "path": "summary"
+          },
+          {
+            "pattern": "live-on-a-clock",
+            "path": "workshop_words",
+            "note": "In data/workshop/words.json and in the list below."
+          },
+          {
+            "pattern": "live-on-a-clock",
+            "path": "player_translation/summary",
+            "note": "Same claim elsewhere: \"you can't hang back\" and \"keep the clock fed\" were false for short-flight. Now: hang back is ruled out only while the clock runs, and the last clause no longer speaks of feeding."
+          },
+          {
+            "pattern": "live-on-a-clock",
+            "path": "generator/adds_weaknesses/0/why",
+            "note": "Same claim elsewhere (staying out of reach is enough). No card prints it, because all four variants override the list."
+          },
+          {
+            "pattern": "live-on-a-clock",
+            "path": "generator/countered_by/0/why",
+            "note": "Same claim elsewhere; now says \"can\". No card prints it, for the same reason."
+          }
+        ],
+        "not_applied": [],
+        "registry_entries": [
+          {
+            "id": "rise-again",
+            "name": "Rise again",
+            "category": "defence",
+            "summary": "When you are killed you stand up again on the spot by yourself with some or all of your health, by luck or once per very long recharge, so the enemy must beat you twice.",
+            "why": "Not every version returns with only part of its health: the Wraith King example comes back with full health."
+          },
+          {
+            "id": "unleash-on-death",
+            "name": "Unleash on death",
+            "category": "summon",
+            "summary": "When you are destroyed something breaks loose where you fell and acts on its own for a short while, such as a drifting killer nobody can stop, a pulse that stops machines or small hunters that run at the enemy.",
+            "why": "The pattern file also holds hunters and a blinding burst, so the two shapes named now read as the only ones. The category follows the word list's order, where summon and control stand before defence."
+          }
+        ],
+        "unit_links": [],
+        "workshop_words": [
+          {
+            "id": "rise-again",
+            "gives": [
+              "tough"
+            ],
+            "wants": [
+              "friends"
+            ]
+          },
+          {
+            "id": "unleash-on-death",
+            "gives": [],
+            "wants": [
+              "reach"
+            ]
+          },
+          {
+            "id": "live-on-a-clock",
+            "gives": [],
+            "wants": [
+              "reach"
+            ]
+          }
+        ],
+        "top30_reasons": {},
+        "hard_control": [
+          {
+            "pattern": "unleash-on-death",
+            "class": "stun",
+            "variants": [
+              "stun-pulse"
+            ],
+            "escape": 1,
+            "escape_avoids": true
+          }
+        ],
+        "look_alikes": [],
+        "checks": "format-json: run on the three pattern files and words.json. validate.mjs: one error, category 'summon' of unleash-on-death differs from the registry's 'defence'; it goes when the integrator writes the registry entry above (a scratch copy with that one change passed with OK). tests/pattern-lines.test.mjs: 4 of 4 pass. copy-check with --only for the cited pages: 25 pages, no shared runs, exit 0. Extra: tests/workshop.test.mjs 24 of 25, the one failure (stale data version in data/manifest.json) also happens with the old words.json. Open observations, not changed: (1) the tag tough on rise-again makes the workshop print a step telling the player to use it when the enemy shoots back (40 of 40 sample builds), though nobody uses it; fortify-on-death prints the same. (2) The new self-destruct counter says the enemy is gone for good; in that pattern's eject-and-blow version the pilot survives on foot.",
+        "tool_problems": []
+      }
+    },
+    {
+      "group": "remains",
+      "patterns": [
+        {
+          "id": "feed-to-grow",
+          "kind": "registered in this batch, no file yet",
+          "summary": "Feed to grow, category progression: Stop beside a fallen body and eat it: a small heal now and a higher top health for the rest of this life, up to a cap",
+          "units": [
+            "dow1.tau.kroot-carnivores (Cannibalize)",
+            "dow1.tau.kroot-carnivores (strengths only)",
+            "dow1.tau.kroot-carnivores (weaknesses only)"
+          ],
+          "hint": "The Kroot Carnivores eat bodies for a higher top health. Border: drain-health takes from the living, convert-on-kill works by the kill itself."
+        },
+        {
+          "id": "raise-from-remains",
+          "kind": "registered in this batch, no file yet",
+          "summary": "Raise from remains, category summon: Gather bodies or scrap left on the field and turn them into new, lasting fighters for your side, paid with the remains or with your own health",
+          "units": [
+            "dow1.necrons.tomb-spyder (Harvest)",
+            "dow1.necrons.tomb-spyder (Spawn a squad (Necron Warriors, Flayed Ones, Immortals))",
+            "dow1.necrons.tomb-spyder (strengths only)",
+            "dow1.necrons.tomb-spyder (weaknesses only)",
+            "uaw.novus.the-founder (Rebuild)",
+            "uaw.novus.the-founder (strengths only)",
+            "uaw.novus.the-founder (weaknesses only)"
+          ],
+          "hint": "The Tomb Spyder gathers bodies and spends them on new squads; the Founder makes soldiers from scrap and pays for them with his health. Another batch is writing recover-wreck at the same time (one wreck becomes that same vehicle again, for your side): say the border in words. In a game with one player per unit the raised fighters are minions, or a team-mate's next life: say which."
+        },
+        {
+          "id": "expose-core",
+          "kind": "registered in this batch, no file yet",
+          "summary": "Expose the core, category defence: Nothing can hurt your core until enough outer parts are shot off, and those parts are also the guns and modules you bought",
+          "units": [
+            "uaw.hierarchy.habitat-walker (Death puzzle)",
+            "uaw.hierarchy.habitat-walker (strengths only)"
+          ],
+          "hint": "The Habitat Walker cannot be killed until enough of its bought outer parts are shot off. The armour models zonal, layered and ablative-plates in docs/vocabularies.md say where damage goes; this pattern is about the fight around the parts. No bosses-only text: a player is the unit."
+        }
+      ],
+      "write": {
+        "files": [
+          "data/patterns/feed-to-grow.json",
+          "data/patterns/raise-from-remains.json",
+          "data/patterns/expose-core.json",
+          "data/workshop/words.json"
+        ],
+        "registry_entries": [],
+        "unit_links": [],
+        "workshop_words": [
+          {
+            "id": "expose-core",
+            "gives": [
+              "tough"
+            ],
+            "wants": [
+              "friends"
+            ]
+          },
+          {
+            "id": "feed-to-grow",
+            "gives": [
+              "tough",
+              "mend"
+            ],
+            "wants": [
+              "scrap"
+            ]
+          },
+          {
+            "id": "raise-from-remains",
+            "gives": [
+              "drones"
+            ],
+            "wants": [
+              "scrap"
+            ]
+          }
+        ],
+        "top30_reasons": {},
+        "hard_control": [],
+        "look_alikes": [
+          {
+            "a": {
+              "pattern": "raise-from-remains",
+              "variants": [
+                "raise-them-all"
+              ]
+            },
+            "b": {
+              "pattern": "convert-on-kill",
+              "variants": [
+                "raise-the-latest"
+              ]
+            },
+            "why": "Both are one press that gives you several minions made from those who died. The differences: raise-the-latest copies your own last kills wherever you are, and its minions wither; raise-them-all uses whatever lies close, costs health and has no timer."
+          },
+          {
+            "a": {
+              "pattern": "feed-to-grow",
+              "variants": [
+                "eat-and-grow"
+              ]
+            },
+            "b": {
+              "pattern": "heal-self",
+              "variants": [
+                "eat-the-map"
+              ]
+            },
+            "why": "Both stop beside something on the ground and use it up to get health back. Only the first eats the fallen and raises top health."
+          }
+        ],
+        "open_points": [
+          "The points table in docs/generator-rules.md, section 10, needs three rows (power / complexity / cost, by the formula): expose-core 2/2/1, feed-to-grow 2/1/1, raise-from-remains 3/2/2. I did not edit the docs. Until the rows are in, check-generator-data reports 93 patterns against 96.",
+          "raise-from-remains can be read as produce-unit-in-field paid in another coin, and the clean-up says a price is never a pattern. I wrote it as its own pattern, as briefed: the player must go where something died, and the enemy can deny the material.",
+          "Raised fighters are AI minions, not a team-mate's next life. A next-life version would repeat produce-unit-in-field/build-for-a-teammate with only another price, so there is none.",
+          "Three rules in raise-from-remains are my proposals, not taken from a source: any body or wreck counts (the Tomb Spyder uses only its own side's dead), the fighters fall apart when the raiser dies, and only a few stand at once.",
+          "Eating bodies only to heal, with no growth (the Warcraft III Ghoul), sits closer to heal-self/eat-the-map. I kept it as an example on feed-to-grow and made no variant of it.",
+          "feed-to-grow requires an organic unit. A machine version that feeds on wrecks would come close to the salvage ideas the clean-up folded, so I left it out.",
+          "expose-core requires size large or bigger and implies zonal armour; both are my choice. The variants bolt-on-refit (expose-core) and pile-into-one (raise-from-remains) are original ideas with no source.",
+          "The Assembly Walker is used as an example on expose-core and is not coded in data/units/. If it is coded later, it should link expose-core.",
+          "I found no further unit ability that should link these three patterns, and no wrong link. The Talos's Harvest Soul Essence stays gather-resources, and the Tomb Spyder's Scarab squad stays produce-unit-in-field.",
+          "The registry entries need no change."
+        ],
+        "checks": "format-json --check on the four files: exit 0. validate.mjs: exit 0, no errors; on my files only two warnings that a related pattern is planned but not written (shed-weapons-for-speed, recover-wreck). tests/pattern-lines.test.mjs: 4 of 4 pass. copy-check with --only on all 16 cited pages: exit 0, no shared runs. Beyond the brief: check-generator-data reports 1 error (the points table rows above). Eight related test files: 132 of 143 pass; 7 failures also happen without my files, and the other 4 come from the missing points rows.",
+        "tool_problems": [
+          "page-text on diablo.fandom.com/wiki/Raise_Skeleton_(Diablo_II): the wiki answered that the page title does not exist. Used diablo.fandom.com/wiki/Raise_Skeleton and the diablo-archive page.",
+          "page-text on diablo2.diablowiki.net/Raise_Skeleton: HTTP 403. Left alone.",
+          "page-text on www.purediablo.com/d2wiki/Raise_Skeleton: HTTP 403. Left alone.",
+          "page-text on theamazonbasin.com/wiki/index.php/Raise_Skeleton: the site's certificate has expired. Left alone.",
+          "page-text on en.wikipedia.org/wiki/Evolve_(video_game): HTTP 429. Not retried; used the Evolve wikis.",
+          "page-text on a classic.battle.net page about the Warcraft III Necromancer: no text about the skill came back. Used warcraft.wiki.gg."
+        ]
+      },
+      "verify": {
+        "verdicts": [
+          {
+            "pattern": "feed-to-grow",
+            "path": "generator.kinds",
+            "real": true,
+            "reason": "Every twist that uses this base list tells the player to hold a key, but the list also offers the kind active, which the word list describes as a press. A card can so be labelled a press and tell the player to hold. The sister file raise-from-remains separates the two: channel for its hold twists, active for its press twists.",
+            "evidence": "data/vocab/ability-kinds.json (active is a press, channel a hold). node .progress/verify/lines.mjs (40 locked rolls for each variant): 20 of 40 cards of eat-and-grow, shared-meal, swell-with-each-meal and feed-and-molt had the kind active while the effect line began with holding Q.",
+            "correction": "[\"channel\"]"
+          },
+          {
+            "pattern": "feed-to-grow",
+            "path": "variants[scoop-the-essence].overrides.kinds",
+            "real": true,
+            "reason": "Passive means always on. Here something happens at an event: the player moves over a drop and is healed once. That is the kind triggered, which leech-weapon-on-kill already uses for its two pickup twists (wreck-crate, kit-swap).",
+            "evidence": "data/vocab/ability-kinds.json (passive, triggered); data/patterns/leech-weapon-on-kill.json, overrides of wreck-crate and kit-swap. With triggered in place the twist still rolls and still takes the line that says no key.",
+            "correction": "[\"triggered\"]"
+          },
+          {
+            "pattern": "feed-to-grow",
+            "path": "variants[scoop-the-essence].summary",
+            "real": true,
+            "reason": "The line tells a flying unit to walk. docs/generator-rules.md, section 18, says a printed line gives away nothing about the unit's other parts.",
+            "evidence": "node .progress/verify/scoop.mjs: on 40 of 40 aircraft cards with this twist the text said to walk. The pattern lists aircraft in generator.classes, and an organic aircraft is a flying creature (mobility rotor).",
+            "correction": "Fallen enemies drop a glowing morsel that you take by passing over it: a little healing and a step of top health, lost if you are slow."
+          },
+          {
+            "pattern": "feed-to-grow",
+            "path": "player_translation.as_user[2]",
+            "real": true,
+            "reason": "The same fault: this is the first as_user line on every card with the pickup twist, and it tells a flying unit to walk.",
+            "evidence": "node .progress/verify/scoop.mjs: on 40 of 40 aircraft cards with this twist the text said to walk. The pattern lists aircraft in generator.classes, and an organic aircraft is a flying creature (mobility rotor).",
+            "correction": "No key: pass over what a fallen enemy drops, and you heal a little and raise your top health for this life."
+          },
+          {
+            "pattern": "feed-to-grow",
+            "path": "player_translation.controls[1]",
+            "real": true,
+            "reason": "Keeps the controls in step with the two lines above (small; this line is not printed on a card).",
+            "evidence": "node .progress/verify/scoop.mjs: on 40 of 40 aircraft cards with this twist the text said to walk. The pattern lists aircraft in generator.classes, and an organic aircraft is a flying creature (mobility rotor).",
+            "correction": "With drops instead of bodies there is no key: passing over one takes it."
+          },
+          {
+            "pattern": "feed-to-grow",
+            "path": "generator.countered_by[2]",
+            "real": true,
+            "reason": "The reason holds only for a small, soft eater. The pattern also rolls on organic walkers and aircraft of every size and armour, where anti-soldier fire is no counter. The other patterns whose base list has this link are for infantry and drones (hijack-vehicle, join-ally-crew), or mean the soft helpers and not the unit itself (sacrifice-for-allies). The two links that stay are true for every eater.",
+            "evidence": "node .progress/verify/ai.mjs: 200 locked rolls; the link stood on every card, huge and large walkers with super-heavy armour among them.",
+            "correction": "Delete this entry (role:anti-infantry); keep nature:uncrewed-machine and role:marksman."
+          },
+          {
+            "pattern": "feed-to-grow",
+            "path": "shooter_analogues[0].note",
+            "real": true,
+            "reason": "Small: the page says that food the monster has eaten is a trace for the hunters. It does not say that the food is left half eaten.",
+            "evidence": "https://evolve.fandom.com/wiki/Hunt_Mode, section Hunting and Evolving, second entry of the list of ways to find the monster.",
+            "correction": "The lone monster player eats wildlife for armour and evolution points, and each of its two later stages is bigger, with more health and armour. Human bodies give armour but no evolution points. To evolve it has to sit in a shell for several seconds, taking extra damage, and the remains of its meals help the hunters follow it."
+          },
+          {
+            "pattern": "feed-to-grow",
+            "path": "look_alikes",
+            "real": true,
+            "reason": "The entry names only eat-and-grow, but its reason fits the other three hold twists just as well: each stops beside something on the ground and uses it up for health. As written, a card could still hold swell-with-each-meal and eat-the-map. Only scoop-the-essence, which has no key and no stop, is different.",
+            "evidence": "Summaries of the variants in data/patterns/feed-to-grow.json next to eat-the-map in data/patterns/heal-self.json (slot extra, kinds active and channel, open to infantry, walkers and aircraft).",
+            "correction": "{\"a\":{\"pattern\":\"feed-to-grow\",\"variants\":[\"eat-and-grow\",\"shared-meal\",\"swell-with-each-meal\",\"feed-and-molt\"]},\"b\":{\"pattern\":\"heal-self\",\"variants\":[\"eat-the-map\"]},\"why\":\"Both stop beside something on the ground and use it up to get health back. Only the first eats the fallen and raises top health.\"}"
+          },
+          {
+            "pattern": "feed-to-grow",
+            "path": "workshop_words",
+            "real": true,
+            "reason": "The tag scrap brings a sentence that says the opposite of the pattern: that the unit lives off the wrecks another part makes. Here a wrecked machine is no meal. Of the tags in use, guard fits: its sentences are about a part that keeps the player safe or hidden during a busy moment, which is what a meal is. (convert-on-kill, which cannot tag machines, has the same fault already. Rewording the shared burst and scrap sentence so that it speaks of kills would mend both, and scrap could then stay.)",
+            "evidence": "node scripts/roll.mjs --class infantry --spice 5 --fit best with the signature locked to eat-and-grow, seeds w1 to w12: the wrecks sentence came 9 times, the fitting sentence about kills 2 times. data/workshop/words.json, links.",
+            "correction": "{\"id\":\"feed-to-grow\",\"gives\":[\"tough\",\"mend\"],\"wants\":[\"guard\"]}"
+          },
+          {
+            "pattern": "raise-from-remains",
+            "path": "variants[pile-into-one].overrides.countered_by[1].why",
+            "real": true,
+            "reason": "The hulk grows on bodies as well as wrecks, and a salvager takes only wrecks. So the hulk is not left with nothing. The base line of the same matchup is careful about this; the twist's line is not.",
+            "evidence": "data/patterns/raise-from-remains.json: generator.countered_by[2] next to this line, and as_user[0], which names both kinds of material.",
+            "correction": "A salvager that strips the wrecks first leaves its hulk only the bodies to grow on."
+          },
+          {
+            "pattern": "raise-from-remains",
+            "path": "variants[raise-them-all].summary",
+            "real": true,
+            "reason": "It promises a fighter from every body and wreck close by, while the pattern's summary, as_user[0] and changes_from_rts[1] allow only a few at once. The source has a limit too: it makes nothing past the population cap.",
+            "evidence": "https://universeatwar.fandom.com/wiki/The_Founder, section Special Abilities, Rebuild, the line marked Special.",
+            "correction": "Press a key to turn the bodies and wrecks close by into fighters at once, as many as the cap allows, at the price of a slice of your own health."
+          },
+          {
+            "pattern": "raise-from-remains",
+            "path": "variants[pile-into-one].summary",
+            "real": true,
+            "reason": "Small: nothing stops the growth, while the pattern's summary says the raised are weaker than any player and the balance note wants them clearly weaker. The one cap the lines name is on the number, and this twist has only one fighter, so it needs a limit on its size.",
+            "evidence": "data/patterns/raise-from-remains.json: summary, risks.balance.notes[0] and this variant.",
+            "correction": "Hold a key to feed remains into one hulking fighter that grows bigger and tougher with each, up to a limit. Only that one can stand."
+          },
+          {
+            "pattern": "raise-from-remains",
+            "path": "counterplay[0]",
+            "real": true,
+            "reason": "The line tells every enemy to be at the bodies and wrecks first, but an ordinary unit can do nothing with them there: in this file only a salvager can take material away, and only wrecks. What anybody can do is fight elsewhere, or hold the ground where they lie. The line is printed on every card with this pattern.",
+            "evidence": "data/patterns/raise-from-remains.json: generator.countered_by[2] and team_play.notes are the only places that say how material is removed. node .progress/verify/lines.mjs (40 locked rolls for each variant): printed on 40 of 40.",
+            "correction": "Starve it: fight where little lies about, and hold the ground where bodies and wrecks lie so that it cannot reach them."
+          },
+          {
+            "pattern": "raise-from-remains",
+            "path": "player_translation.as_target[0]",
+            "real": true,
+            "reason": "The same advice that an ordinary unit cannot follow. It is the first as_target line on the cards.",
+            "evidence": "As for counterplay[0].",
+            "correction": "It makes fighters out of what a battle leaves: shoot the raiser, and keep it away from the bodies and wrecks."
+          },
+          {
+            "pattern": "raise-from-remains",
+            "path": "shooter_analogues[0].sources",
+            "real": true,
+            "reason": "The note says that the sentry gun fights by itself, the part that makes this an example of raising a fighter. The cited page is about the metal and says nothing on how the gun behaves. The fact is right, but it needs its page.",
+            "evidence": "https://wiki.teamfortress.com/wiki/Metal, sections Sources and Uses: only what gives metal and what it buys. https://wiki.teamfortress.com/wiki/Sentry_Gun, the paragraphs on scanning: the gun looks for enemies in reach and picks its target without the player.",
+            "correction": "Add a second source: {\"url\":\"https://wiki.teamfortress.com/wiki/Sentry_Gun\",\"title\":\"Sentry Gun, Official Team Fortress Wiki\",\"kind\":\"wiki\",\"accessed\":\"2026-12-27\"}. The confidence stays medium (one site)."
+          },
+          {
+            "pattern": "expose-core",
+            "path": "counterplay[1]",
+            "real": true,
+            "reason": "It is printed on every card but is false for two twists. With hatch-on-the-back one part covers the core, so there is no choice and breaking other parts opens nothing. With generators-first the number of broken parts does not count either: both generators have to be destroyed.",
+            "evidence": "node .progress/verify/lines.mjs (40 locked rolls for each variant): printed on 40 of 40 cards of both twists. https://universeatwar.fandom.com/wiki/Assembly_Walker, section Hardpoints and the entry for the shield generators, shows the same order for the source of generators-first.",
+            "correction": "Go for the parts that guard the core: whatever a broken part carried is lost with it, and once the guard is gone the core can be hurt."
+          },
+          {
+            "pattern": "expose-core",
+            "path": "variants[hatch-on-the-back].summary",
+            "real": true,
+            "reason": "The pattern is defined by outer parts that are also the bought guns and modules, and the shared lines say so (as_user[0], teammates[0]). Here the guard is a plain armoured hatch, so the owner loses no gun and the enemy makes no choice. That is only armour with a soft back. Let the hatch carry a bought part, and the twist and the shared lines agree.",
+            "evidence": "data/pattern-registry.json, expose-core, summary; data/patterns/expose-core.json, player_translation.as_user[0] and teammates[0], both used by this twist.",
+            "correction": "Your core hides behind one part on your back, an armoured hatch that carries a gun or module; only hits there tear it off, so the enemy has to get behind you."
+          },
+          {
+            "pattern": "expose-core",
+            "path": "variants[hatch-on-the-back].overrides.countered_by[1].why",
+            "real": true,
+            "reason": "It says how fast the unit turns. Handling and speed are rolled apart, and the pattern rolls on aircraft too, so the line is false for a nimble unit. docs/generator-rules.md, section 18, says a printed line gives away nothing about the unit's other parts.",
+            "evidence": "node .progress/verify/lines.mjs (40 locked rolls for each variant): 16 of the 40 cards with this line were aircraft themselves.",
+            "correction": "Fliers can come over walls and cover to get behind it."
+          },
+          {
+            "pattern": "expose-core",
+            "path": "summary",
+            "real": true,
+            "reason": "The summary rules out that repair restores a part, while the twist bolt-on-refit is about a teammate who does just that with a repair tool.",
+            "evidence": "data/patterns/expose-core.json: summary, second sentence, next to variants[bolt-on-refit].summary.",
+            "correction": "Nothing can hurt your core until enough outer parts are shot off, and those parts are also the guns and modules you bought. Each part has its own health; when it breaks, it is gone with what it carried, and ordinary repair does not bring it back. Once enough have fallen, the core is open and can be destroyed, which kills you however much else still stands. So the enemy picks which of your guns to take first, and you lose firepower before you lose your life. Unlike the armour models zonal and ablative plates, which say where damage goes, here no damage at all reaches the core while its guard holds."
+          },
+          {
+            "pattern": "expose-core",
+            "path": "player_translation.changes_from_rts[2]",
+            "real": true,
+            "reason": "The same contradiction: it says broken parts stay broken for the life, which bolt-on-refit changes.",
+            "evidence": "As for summary.",
+            "correction": "Ordinary repair never brings a broken part back: the walker’s repair orbs cannot restore a lost socket either. Only the bolt-on twist lets a teammate fit one again, slowly."
+          },
+          {
+            "pattern": "expose-core",
+            "path": "shooter_analogues[0].note",
+            "real": true,
+            "reason": "The note leaves out what sets this case apart from the pattern: with its shield gone, the missiles keep hurting the ship and can destroy it with every console standing. Both cited pages say so. As written, the consoles look like the only way.",
+            "evidence": "https://battlefield.fandom.com/wiki/Titan_(Game_Mode), Stage 1 (last two paragraphs) and Stage 2 (the paragraph on the core's toughness). https://www.gamepressure.com/battlefield2142/titan-mode-assumptions/z367f, the answers on why to capture silos and on what to do when the shield is off.",
+            "correction": "Each team’s flying fortress keeps its reactor core behind layers: first missile silos on the ground must batter its shield down, then boarders destroy control consoles in four corridors, and only then does the door to the core open. The guard has a gap: with the shield gone, more missiles from the silos can finish the ship without any boarders, only more slowly. When the hull goes, the round is over."
+          }
+        ],
+        "checked": [
+          "feed-to-grow, Dehaka example: the page has the essence of the fallen (allied units too) giving health, damage and points for new powers, a hero that grows in size, weakest early and strongest late. Medium is right (one wiki).",
+          "feed-to-grow, Ghoul example: heals only, after an upgrade, about twenty seconds for a body, no group orders meanwhile, the body is lost if the meal is cut short, and it cannot be raised afterwards. Medium is right (one wiki). The note says plainly that it does not grow.",
+          "feed-to-grow, Evolve example: armour and evolution points from wildlife, armour alone from human bodies, three stages with more health, a shell of several seconds with extra damage taken. Medium is a safe value: all three pages are on Fandom wikis.",
+          "feed-to-grow, Reyna example: the orb after recent damage, its few seconds, the borrowed health and the exception in the ultimate are on the page. Medium is right (one wiki).",
+          "feed-to-grow against the Kroot Carnivores: the official Dark Crusade manual (store.steampowered.com/manual/4580, the unit's entry and the ability list) and the wiki page both have the heal and the higher top health; the wiki has the minute-long window, enemies only and any killer; the official 2.11.0 patch notes have the cap. High is right. The manual words the gain as one for all Kroot Carnivores, the wiki as one for the squad; the pattern follows the wiki, which does no harm here.",
+          "feed-to-grow is no duplicate: drain-health needs a living victim, convert-on-kill gives minions, earn-veterancy fills by fighting. trophy-steal and the power cubes in earn-veterancy come closest to scoop-the-essence, but neither heals, and one card cannot hold two abilities without a key.",
+          "feed-to-grow: requires nature:organic fits its three classes; min_tier, rarity and slot are sound. The walker entry in class_rarity repeats the base rarity, which many accepted patterns do.",
+          "raise-from-remains, Diablo II example: aimed at a monster's body, follows, heals over time, number and strength rise with points, weak later without many points. Medium is a safe value: the second wiki shares a long passage with the first.",
+          "raise-from-remains, Yorick example: graves from enemies that die close by, a walker from each grave in reach, at most four, a new one takes an old one's place, they push on in a lane. Medium is right.",
+          "raise-from-remains, Necromancer example: two skeletons for a body, under a minute without the upgrade, a cap that drops the oldest, bodies from Meat Wagons, and the three answers. Medium is right. The note says that it is timed.",
+          "raise-from-remains against the Tomb Spyder: gathers the bodies of its own side's infantry one by one, cannot attack meanwhile, holds a store and makes squads from it (wiki page, Harvest). The official manual also has it bringing fallen infantry back into use.",
+          "raise-from-remains against the Founder: a share of his health turns each heap close by into one robot, within the population cap (The_Founder, Special Abilities).",
+          "raise-from-remains: the borders with recover-wreck, convert-on-kill and produce-unit-in-field are in the summary, and it says that a simple AI runs the raised. I tried to fold it into produce-unit-in-field and could not: the material, the way the enemy denies it and the tier differ.",
+          "expose-core, Assembly Walker example: the front panel covers the core, the arm sockets cover the two generators, both must go first, and the repair orbs cannot restore sockets. Medium is right (one wiki).",
+          "expose-core, Scarab example: the leg plates, the gun flaps, the rear crest that slows the turret, the glowing plate over the core, the blast and the kneeling are on the page. It also says that boarders can get at the core from inside, so the plate is not the only way in; the note mentions the boarding but not this. Medium is right.",
+          "expose-core, Teralyst example: only the four joints can be hurt once the shield is off, a fifth of its health for each, the pulse, the retreat and the partly refilled shield, and a killable body only at the end. Medium is right.",
+          "expose-core, Titan example: high is right, because two different sites each have a page on the mode and agree.",
+          "expose-core against the Habitat Walker: crown sockets first, then two of the coolant nodes beneath them; a lost socket takes its part along. Medium for the pattern is right (one wiki).",
+          "expose-core against the armour models zonal, ablative-plates and weak-point, and against untouchable-tether, fortify-on-death and shed-weapons-for-speed: no duplicate. requires size large or more, implies zonal and min_tier t2 fit the word lists; naval in the class list does no harm (the generator never rolls it).",
+          "All three: categories, hooks, risks, build difficulty, spice, variant ids and overrides fit the schema and the word lists. node scripts/validate.mjs gives no error, only warnings for planned related patterns.",
+          "All three: no pattern ids, no he or she, no team-play labels, and the first two teammates lines speak to the unit's own team. node --test tests/pattern-lines.test.mjs: 4 of 4 pass. All 14 variants roll.",
+          "All three: no shared run of six words with any cited page (node scripts/copy-check.mjs . --offline --only, for each cited address and the unit pages).",
+          "All corrections above were put into a copy of the data in memory: every variant still rolls.",
+          "hard_control: the empty list is right; no variant stuns, holds or latches onto anybody.",
+          "look_alikes, raise-them-all with raise-the-latest: holds. I also weighed gather-then-raise with salvage-wrecks in gather-resources (both hold a key on a wreck): one makes money and the other fighters, so I do not propose it.",
+          "top30_reasons: the empty list is right; by the formula feed-to-grow ranks 47th, expose-core 58th and raise-from-remains 78th.",
+          "workshop_words for expose-core and raise-from-remains: they match their neighbours (fortify-on-death, convert-on-kill), and the wrecks sentence is true for raise-from-remains.",
+          "Unit links and registry: no change needed. A search of all unit summaries for bodies, scrap, wrecks and guarded cores found no further unit that should link one of the three.",
+          "Points for docs/generator-rules.md, section 10: the writer's values follow the formula. In the table's own order (cost/power/complexity) the rows are expose-core 1/2/2, feed-to-grow 1/2/1 and raise-from-remains 2/3/2. The missing rows are the only error check-generator-data gives."
+        ],
+        "tool_problems": [
+          {
+            "tool": "page cache of node scripts/page-text.mjs",
+            "asked": "the text of the Dark Crusade manual from the cached copy of store.steampowered.com/manual/4580",
+            "happened": "the PDF was cached as if it were text, so the copy cannot be read. I downloaded the PDF again with a plain User-Agent and read it with pdftotext."
+          }
+        ]
+      },
+      "fix": {
+        "applied": [
+          {
+            "pattern": "feed-to-grow",
+            "path": "generator.kinds",
+            "note": "as given"
+          },
+          {
+            "pattern": "feed-to-grow",
+            "path": "variants[scoop-the-essence].overrides.kinds",
+            "note": "as given"
+          },
+          {
+            "pattern": "feed-to-grow",
+            "path": "variants[scoop-the-essence].summary",
+            "note": "as given"
+          },
+          {
+            "pattern": "feed-to-grow",
+            "path": "player_translation.as_user[2]",
+            "note": "as given"
+          },
+          {
+            "pattern": "feed-to-grow",
+            "path": "player_translation.controls[1]",
+            "note": "as given"
+          },
+          {
+            "pattern": "feed-to-grow",
+            "path": "generator.countered_by[2]",
+            "note": "entry deleted"
+          },
+          {
+            "pattern": "feed-to-grow",
+            "path": "shooter_analogues[0].note",
+            "note": "as given"
+          },
+          {
+            "pattern": "feed-to-grow",
+            "path": "look_alikes",
+            "note": "in the list in this answer"
+          },
+          {
+            "pattern": "feed-to-grow",
+            "path": "workshop_words",
+            "note": "in the list in this answer, and in the workspace copy of data/workshop/words.json"
+          },
+          {
+            "pattern": "raise-from-remains",
+            "path": "variants[pile-into-one].overrides.countered_by[1].why",
+            "note": "as given"
+          },
+          {
+            "pattern": "raise-from-remains",
+            "path": "variants[raise-them-all].summary",
+            "note": "as given"
+          },
+          {
+            "pattern": "raise-from-remains",
+            "path": "variants[pile-into-one].summary",
+            "note": "as given"
+          },
+          {
+            "pattern": "raise-from-remains",
+            "path": "counterplay[0]",
+            "note": "as given"
+          },
+          {
+            "pattern": "raise-from-remains",
+            "path": "player_translation.as_target[0]",
+            "note": "as given"
+          },
+          {
+            "pattern": "raise-from-remains",
+            "path": "shooter_analogues[0].sources",
+            "note": "as given"
+          },
+          {
+            "pattern": "expose-core",
+            "path": "counterplay[1]",
+            "note": "as given"
+          },
+          {
+            "pattern": "expose-core",
+            "path": "variants[hatch-on-the-back].summary",
+            "note": "as given"
+          },
+          {
+            "pattern": "expose-core",
+            "path": "variants[hatch-on-the-back].overrides.countered_by[1].why",
+            "note": "as given"
+          },
+          {
+            "pattern": "expose-core",
+            "path": "summary",
+            "note": "as given"
+          },
+          {
+            "pattern": "expose-core",
+            "path": "player_translation.changes_from_rts[2]",
+            "note": "as given"
+          },
+          {
+            "pattern": "expose-core",
+            "path": "shooter_analogues[0].note",
+            "note": "as given"
+          }
+        ],
+        "not_applied": [],
+        "registry_entries": [],
+        "unit_links": [],
+        "workshop_words": [
+          {
+            "id": "expose-core",
+            "gives": [
+              "tough"
+            ],
+            "wants": [
+              "friends"
+            ]
+          },
+          {
+            "id": "feed-to-grow",
+            "gives": [
+              "tough",
+              "mend"
+            ],
+            "wants": [
+              "guard"
+            ]
+          },
+          {
+            "id": "raise-from-remains",
+            "gives": [
+              "drones"
+            ],
+            "wants": [
+              "scrap"
+            ]
+          }
+        ],
+        "top30_reasons": {},
+        "hard_control": [],
+        "look_alikes": [
+          {
+            "a": {
+              "pattern": "raise-from-remains",
+              "variants": [
+                "raise-them-all"
+              ]
+            },
+            "b": {
+              "pattern": "convert-on-kill",
+              "variants": [
+                "raise-the-latest"
+              ]
+            },
+            "why": "Both are one press that gives you several minions made from those who died. The differences: raise-the-latest copies your own last kills wherever you are, and its minions wither; raise-them-all uses whatever lies close, costs health and has no timer."
+          },
+          {
+            "a": {
+              "pattern": "feed-to-grow",
+              "variants": [
+                "eat-and-grow",
+                "shared-meal",
+                "swell-with-each-meal",
+                "feed-and-molt"
+              ]
+            },
+            "b": {
+              "pattern": "heal-self",
+              "variants": [
+                "eat-the-map"
+              ]
+            },
+            "why": "Both stop beside something on the ground and use it up to get health back. Only the first eats the fallen and raises top health."
+          }
+        ],
+        "checks": "format-json run on the three pattern files. validate.mjs: exit 0, no errors (two WARN lines name these files: related patterns that are planned, not filled in yet). tests/pattern-lines.test.mjs: 4 of 4 pass. copy-check --only for all 17 cited addresses: exit 0, no shared runs. Extra: 40 locked rolls for each of the 14 variants gave 560 cards with no card-check fault, leaving out the data-version mismatch (data/manifest.json is stale after a data edit; not regenerated here). Still loose, not in the corrections and left as is: expose-core counterplay[0] says to shoot the outer parts first, though with hatch-on-the-back only the hatch matters; the strength reason of pile-into-one does not mention the new size limit; convert-on-kill still wants the tag scrap although it cannot tag machines.",
+        "tool_problems": []
+      }
+    },
+    {
+      "group": "motion",
+      "patterns": [
+        {
+          "id": "phase-through-walls",
+          "kind": "registered in this batch, no file yet",
+          "summary": "Phase through walls, category mobility: Turn ghostly for a while: you pass through walls and units and nothing hurts you, but you cannot fire, and you die if you turn solid inside something",
+          "units": [
+            "uaw.hierarchy.phase-tank (Phase Shift)",
+            "uaw.hierarchy.phase-tank (strengths only)",
+            "uaw.hierarchy.phase-tank (weaknesses only)"
+          ],
+          "hint": "The Phase Tank. Border: become-invulnerable has variants that make a unit untouchable (phase-out and others): there you stay outside walls. Here the way through solid things is the point, with the risk of turning solid inside one."
+        },
+        {
+          "id": "chain-leap",
+          "kind": "registered in this batch, no file yet",
+          "summary": "Chain leap, category mobility: For several seconds you spring by yourself from one enemy to the next, striking each and throwing it down, until nobody is close enough",
+          "units": [
+            "dow1.eldar.harlequin (Dance of Death)",
+            "dow1.eldar.harlequin (strengths only)"
+          ],
+          "hint": "The Harlequin's Dance of Death. Border: become-invulnerable has an untouchable flurry on one spot; leap is one jump you aim. Here you are carried from victim to victim and give up the steering."
+        },
+        {
+          "id": "crush-to-reload",
+          "kind": "registered in this batch, no file yet",
+          "summary": "Crush to reload, category weapon-behaviour: Your long-range gun fires only ammunition you make by grinding up what is at touching range, enemies or salvage alike, so you must go in close before you can shell from afar",
+          "units": [
+            "uaw.hierarchy.orlok-the-eternal (Siege Mode)",
+            "uaw.hierarchy.orlok-the-eternal (Crusher Device)",
+            "uaw.hierarchy.orlok-the-eternal (Siege Cannons)",
+            "uaw.hierarchy.orlok-the-eternal (strengths only)"
+          ],
+          "hint": "Orlok: his siege guns hold only what he took in by crushing at touching range, and from salvage. The registry line says that only what you destroy at touching range fills the gun: correct the line if the unit's pages say more. Border: leech-weapon-on-kill, refill-on-ally-buff and fuel-weapon-with-energy."
+        }
+      ],
+      "write": {
+        "files": [
+          "data/patterns/phase-through-walls.json",
+          "data/patterns/chain-leap.json",
+          "data/patterns/crush-to-reload.json",
+          "data/workshop/words.json"
+        ],
+        "registry_entries": [],
+        "unit_links": [],
+        "workshop_words": [
+          {
+            "id": "chain-leap",
+            "gives": [
+              "area",
+              "hold"
+            ],
+            "wants": [
+              "reach",
+              "crowd"
+            ]
+          },
+          {
+            "id": "crush-to-reload",
+            "gives": [
+              "far",
+              "burst"
+            ],
+            "wants": [
+              "reach",
+              "scrap"
+            ]
+          },
+          {
+            "id": "phase-through-walls",
+            "gives": [
+              "fast",
+              "tough"
+            ],
+            "wants": [
+              "reach"
+            ]
+          }
+        ],
+        "top30_reasons": {
+          "phase-through-walls": "You walk through the wall everyone else has to go round, and the skill is judging where you will turn solid. Enemies can watch the far side, crowd your way out, strip the ghost or silence you before it starts. Try Thrown clear first, then Ghost walk for players who want the deadly ending. Watch the way out: if it is not plain to see from above, a death inside a wall will look like a bug.",
+          "crush-to-reload": "You wade in to grind down what is in reach, then back off and spend what you earned as heavy shells from far away. Enemies can stay out of reach, clear the wrecks you would feed on, or jump you while you load. Try Charged shots first, so you are never left without a gun, then Grinder arm for the full loop. Watch the stock cap and the shell warnings, so a full hopper cannot shut down an area from safety."
+        },
+        "hard_control": [
+          {
+            "pattern": "chain-leap",
+            "variant": "wild-dance",
+            "class": "stun",
+            "escape": 1
+          }
+        ],
+        "look_alikes": [
+          {
+            "a": {
+              "pattern": "phase-through-walls",
+              "variants": [
+                "ghost-walk",
+                "thrown-clear"
+              ]
+            },
+            "b": {
+              "pattern": "become-invulnerable",
+              "variants": [
+                "phase-out",
+                "shell"
+              ]
+            },
+            "why": "On one card both read as a few untouchable seconds without firing, used to slip away. Only the way through walls sets the ghost apart."
+          },
+          {
+            "a": {
+              "pattern": "chain-leap",
+              "variants": [
+                "wild-dance",
+                "quick-chain",
+                "run-up",
+                "marked-chain",
+                "endless-dance"
+              ]
+            },
+            "b": {
+              "pattern": "become-invulnerable",
+              "variants": [
+                "untouchable-flurry"
+              ]
+            },
+            "why": "Both carry the unit from enemy to enemy, striking by itself until nobody is left in reach. The flurry only adds full protection."
+          }
+        ],
+        "open_points": [
+          "Phase Tank: abilities/0 and one strength also link become-invulnerable. By the stated border (that pattern keeps you outside walls), phase-through-walls now covers both, so the old links could be dropped. I left data/units as it is and recommend dropping them.",
+          "become-invulnerable's untouchable-flurry is a chain leap in all but name, and both patterns cite Juggernaut's Omnislash. A later clean-up could fold that variant into chain-leap.",
+          "phase-through-walls names pattern:strip-effects in countered_by. That id is registered but has no file in this workspace, so validate warns until it is written.",
+          "With the three new files, check:generator reports one ERROR: the sheet's table counts 93 unmerged patterns and the data now holds 96. The merge must update the counts in docs/generator-rules.md. It must also add the chain-leap hard-control entry to data/generator/rules.json, which takes the listed variants from 59 to 60 (stuns 48 to 49). I edited neither.",
+          "No unit links added: in data/units only the Phase Tank, the Harlequin and Orlok play these. The wiki pages give the Monolith and the Lost One the same ghost walk by research; neither unit is in data/units yet, so link phase-through-walls when they are researched.",
+          "Registry lines left as they are. The phase line states the strong form (turning solid inside something kills), which the gentler variants soften. The crush line holds: the Orlok page speaks of units and resources. No page read says running things over feeds the gun, so the drive-over variant is marked as our own twist.",
+          "chain-leap is rolled as an active only: an ultimate needs t3 and its min_tier is t2.",
+          "crush-to-reload excludes weapon-trait:magazine for the whole card, because its stock is the only supply of the long gun (the Charged shots variant lifts that)."
+        ],
+        "checks": "format-json run on the three patterns and words.json. validate.mjs ends OK with no errors; the one warning kept from my files is the planned strip-effects. tests/pattern-lines.test.mjs: 4 of 4 pass. copy-check with --only on the 18 pages the patterns cite: exit 0, no shared runs. A separate six-word check of the three files against the 15 cached pages of the batch units: 0 hits. All 15 variants roll as a locked signature at spice 5. check:generator (not asked for) reports only the pattern-count ERROR described in open_points.",
+        "tool_problems": [
+          "WebSearch: one Shadowrun (2007) teleport query restricted to chosen domains was rejected with PROXY_REJECTED (HTTP 400). Other searches worked.",
+          "page-text: HTTP 403 for one Shadowrun or teleport page each on siliconera.com, giantbomb.com and gamespot.com. I left them alone and cited other pages."
+        ]
+      },
+      "verify": {
+        "verdicts": [
+          {
+            "pattern": "phase-through-walls",
+            "path": "player_translation.as_user[0]",
+            "real": true,
+            "reason": "Every card with this signature prints this line, and it says you cannot fire while ghostly. That is false for two variants. Wall-walker can fire (its own summary says firing ends the walk, and controls[1] says so too), and shadow-path says nothing against firing on the trail.",
+            "evidence": "A rolled wall-walker card (script .progress/verify/t/b.mjs) prints this line under a signature effect that says firing ends the walk. The rule is in docs/generator-rules.md section 18: a printed line is true for every variant that can print it.",
+            "correction": "Press the key to go where walls stop everyone else: behind their line, or out of a room with no way out. Do your shooting once you are out."
+          },
+          {
+            "pattern": "phase-through-walls",
+            "path": "player_translation.as_target[0]",
+            "real": true,
+            "reason": "The same fault on the enemy side: it promises that the shape crossing the wall cannot shoot yet. A wall-walker can, by dropping the walk, and a unit on a laid path can too. An enemy who trusts the line gets shot.",
+            "evidence": "The wall-walker and shadow-path summaries, controls[1], and the rolled wall-walker card (b.mjs), which prints the line as its only as_target line.",
+            "correction": "A shape passing through the wall is on its way somewhere: watch where it heads and be ready there."
+          },
+          {
+            "pattern": "phase-through-walls",
+            "path": "counterplay[1]",
+            "real": true,
+            "reason": "The first two counterplay lines are printed for a signature. This one tells enemies to crowd the spot where the ghost turns solid. Against burst-out that is the wrong answer: that variant hurts and throws back whoever stands there, and its counters list says so.",
+            "evidence": "A rolled burst-out card (b.mjs) prints the crowding advice beside the matchup reason that turning solid among soldiers throws them back and hurts them.",
+            "correction": "Put this line second: \"Silence it before it starts: a key that can't be pressed opens no walls.\" (now counterplay[3]). Move the crowding line to where that one stood, and end it with an exception: \"Crowd the spot where it has to turn solid: caught inside anything then, it can die or be thrown out off balance. Stay clear if this one bursts out with a shove.\""
+          },
+          {
+            "pattern": "phase-through-walls",
+            "path": "player_translation.teammates",
+            "real": true,
+            "reason": "A card prints teammates[0] as the text of its team-play hook, and the first hook here is spotter (information for the team). The line under it is about pushing from the front, which is no spotting. The line that fits stands third, where it is never printed.",
+            "evidence": "A rolled card shows the hook spotter with the push line (b.mjs). docs/generator-rules.md section 11: the hook text is teammates[0]. data/vocab/team-play-hooks.json: spotter reveals or marks.",
+            "correction": "New order: 1 \"Let it look behind the wall first: it can ping what waits there before the rest of you commit.\" 2 \"Push from the front as it slips behind them, so that the enemy has to choose which way to turn.\" 3 \"Give it room when it turns solid: standing in its spot can cost it dearly.\" 4 the line about the other team, unchanged."
+          },
+          {
+            "pattern": "phase-through-walls",
+            "path": "generator.classes",
+            "real": true,
+            "reason": "Fliers have no use for it. By the word lists a jet and an airship fly in the high layer above the fight, and walls mean nothing to a hovering flier or stand only a short hop in the way of a jetpack. Such a card has no wall to cross and nothing to turn solid in. What is left is a few untouchable seconds, which this pattern's own border gives to become-invulnerable, and the lines about walls and the deadly end are wrong on it. The pattern leap leaves aircraft out, and its trait excludes the same movements.",
+            "evidence": "docs/vocabularies.md, rows rotor, jet, airship and jetpack. 150 rolled aircraft cards with this signature (c.mjs): 71 jets, 59 rotor craft, 20 airships. With the correction set in memory (e.mjs) the other five classes still roll every variant I tried, 250 of 250.",
+            "correction": "\"classes\": [\"infantry\", \"vehicle\", \"walker\", \"hover\", \"drone\"], no \"class_rarity\", and \"excludes\": [\"mobility:rotor\", \"mobility:jetpack\"]. Take out the fourth open question (about a flying unit), or turn it into: \"Fliers are left out, because walls do not stop them. Is that right?\""
+          },
+          {
+            "pattern": "phase-through-walls",
+            "path": "shooter_analogues[0]",
+            "real": true,
+            "reason": "Neither half is this mechanic by the pattern's own summary. The Teleport skill is an instant hop, which the summary gives to teleport. The Smoke skill is an untouchable moment that nowhere passes a wall, which it gives to become-invulnerable. The entry would count Shadowrun as a franchise that uses the pattern. A shooter that really has it is Fortnite.",
+            "evidence": "https://shadowrun.fandom.com/wiki/Shadowrun_(2007_video_game), skills table: Teleport is an immediate warp of 8 metres, and the Smoke row says nothing of walls. https://fortnite.fandom.com/wiki/Shadow_Stone, Functionality and Stats: 45 seconds in a shadow form that cannot use weapons, moves faster, and on the fire key is thrown forward through walls, trees and player builds; the aim key ends it.",
+            "correction": "{\"game\":\"extra:Fortnite\",\"franchise\":\"Fortnite\",\"unit\":\"Shadow Stone (Shadow Form)\",\"note\":\"A stone eaten off the ground turns the player into a shadow for 45 seconds: nearly invisible, faster and unable to use any weapon. The fire key now throws the player forward through walls, trees and buildings that others put up. Holding the aim key ends it early. The page names no protection except against falls.\",\"sources\":[{\"url\":\"https://fortnite.fandom.com/wiki/Shadow_Stone\",\"title\":\"Shadow Stone, Fortnite Wiki\",\"kind\":\"wiki\",\"accessed\":\"2026-12-27\",\"note\":\"Functionality and Stats.\"}],\"confidence\":\"medium\"}"
+          },
+          {
+            "pattern": "phase-through-walls",
+            "path": "workshop_words",
+            "real": true,
+            "reason": "The tag tough makes the workshop write that this ability takes the hits on the way in or keeps you alive. Two of the five variants give no protection at all: wall-walker (a hit ends it) and shadow-path. The words are given per pattern and not per variant, so they must fit all of them. Teleport and dash, the nearest patterns, give fast alone.",
+            "evidence": "Forged units (w.mjs): wall-walker and shadow-path cards got sentences saying that the ability keeps you alive, takes the hits on the way in, or makes the fight longer. data/workshop/words.json, links tough>reach, tough>guard and tough>time.",
+            "correction": "{\"id\": \"phase-through-walls\", \"gives\": [\"fast\"], \"wants\": [\"reach\"]}"
+          },
+          {
+            "pattern": "phase-through-walls",
+            "path": "look_alikes",
+            "real": true,
+            "reason": "burst-out is missing from the first pair. It is untouchable, cannot fire and slips through units and walls just like ghost-walk; it only adds a shove at the end. The reason given for the pair fits it word for word. The rules already keep dash's untouchable-dash apart from phase-out for that reason (entry L2-11).",
+            "evidence": "The summaries of burst-out and ghost-walk; data/generator/rules.json, same_mechanic, the entry dash untouchable-dash with become-invulnerable phase-out.",
+            "correction": "{\"a\": {\"pattern\": \"phase-through-walls\", \"variants\": [\"ghost-walk\", \"thrown-clear\", \"burst-out\"]}, \"b\": {\"pattern\": \"become-invulnerable\", \"variants\": [\"phase-out\", \"shell\"]}, \"why\": \"On one card both read as a few untouchable seconds without firing, used to slip away. Only the way through walls sets the ghost apart.\"}"
+          },
+          {
+            "pattern": "phase-through-walls",
+            "path": "unit_links",
+            "real": true,
+            "reason": "The writer's first open point recommends dropping become-invulnerable from the Phase Tank (abilities/0 and one strength). The batch's registry note asks for both links side by side, and the double link passes the test for a second pattern: while phased the tank also plays like the untouchable shell, and enemies wait it out in the same way.",
+            "evidence": "research/registry-notes/games-r5.md, Universe at War, the Phasing bullet (line 261): walking through walls is linked beside become-invulnerable where a phased unit can pass solid things. docs/fields.md, Conventions, Pattern links.",
+            "correction": "Keep both links on uaw.hierarchy.phase-tank; drop that recommendation. No change to data/units."
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "player_translation.teammates[0]",
+            "real": true,
+            "reason": "A card prints this line as its team-play hook, and it says that enemies are knocked about. Only wild-dance knocks anyone down; the quick-chain summary says outright that there is no knockdown, and run-up, marked-chain and endless-dance only strike.",
+            "evidence": "A rolled quick-chain card (b.mjs) prints a signature effect without knockdown and right beside it the hook text about knocked-about enemies.",
+            "correction": "Follow the ride in: while it keeps a group busy, pick off the ones it has struck."
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "generator.counters[0].why",
+            "real": true,
+            "reason": "The same fault in a matchup reason: a squad loses its shape and its fire only when its soldiers are thrown down, so only for wild-dance. For the other four variants a squad that is struck keeps standing and shooting.",
+            "evidence": "The variant summaries; the rolled quick-chain card (b.mjs) prints this reason under class:infantry.",
+            "correction": "It springs from soldier to soldier, so a tight squad hands it one strike after another."
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "variants[3].summary",
+            "real": true,
+            "reason": "counterplay[0] and as_target[0] are printed for every variant and say that spreading out ends the ride, because it goes on only while somebody else is near. Marked-chain as written does not work that way: it goes through its marks in a fixed order, however far apart they are by then. So its answer is false.",
+            "evidence": "counterplay[0] and as_target[0] against the summary of marked-chain (\"in that order\"). Neither line can be overridden for one variant, so the variant has to obey the rule.",
+            "correction": "It first tags a few enemies in view, then springs to them by itself in that order, striking each once, and stops when the next one is out of reach."
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "player_translation.as_user[0]",
+            "real": true,
+            "reason": "It tells the player to press the key close to the target. For run-up that wastes the ability: there the key starts a fast run toward enemies who are still far off, as controls[3] says and as the source works.",
+            "evidence": "The run-up summary and controls[3]; https://clashroyale.fandom.com/wiki/Golden_Knight, Ability: Dashing Dash: the speed boost comes only while no enemy is within 5.5 tiles.",
+            "correction": "Press the key when several of them stand ahead of you: once the first spring goes, the unit carries you by itself, and you don't steer or shoot."
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "player_translation.controls[1] and as_user[3]",
+            "real": true,
+            "reason": "Breaking off sits on Space, a second button that is not counted, although controls[0] says one counted key. In the layout Space is the key for a movement ability and counts by itself, so on a card with a dash there it does two things. The card code also reads \"with Space\" as the ability's own key and prints Q or R, so the printed line and the design disagree. Every other pattern that ends early does it with a second press of its own key.",
+            "evidence": "docs/generator-rules.md K-a, K-f; src/core/fit.ts, NAMED_KEY; compare the controls of dash, burrow, cloak and leap, and phase-through-walls itself (Q again).",
+            "correction": "controls[1]: \"Q again: break off after the current strike and take back control where you stand.\" as_user[3]: \"Break off when it turns bad: a second press drops you out after the strike you are on, and the key still has to recharge.\""
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "generator.implies",
+            "real": true,
+            "reason": "It is missing. Rule A5 (Mustafa, 25 December 2026) keeps abilities that move the unit with the driver, and the code knows them by an implied movement trait that uses a key. Without one, the commander can own this ability and send the driver's vehicle springing through the enemy, which is what he ruled out.",
+            "evidence": "docs/generator-rules.md A5; src/core/keys.ts, seatPlan. 600 rolled vehicle and walker cards with this signature (c.mjs): on 10 it sits on the commander's seat. With the trait set in memory (e.mjs): 0 of 400, all 800 cards of the four classes still roll, and it stays one key (on Space). The trait allows exactly the four classes of this pattern.",
+            "correction": "\"implies\": [\"mobility-trait:leap\"]"
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "shooter_analogues[0].note and variants[1].seen_in",
+            "real": true,
+            "reason": "Slash Dash is named as the origin of quick-chain, the variant without a knockdown. Its page says the opposite: every strike knocks the enemy down. It also makes the player invulnerable during the dash. The note leaves both out, although this makes it the shooter closest to the Harlequin's dance.",
+            "evidence": "https://wiki.warframe.com/w/Slash_Dash, Info section, first paragraph: each strike carries a forced Slash effect and a Knockdown, and Excalibur is invulnerable while dashing.",
+            "correction": "End of the note: \"Slash Dash locks on to a target, dashes there and carries on by itself to enemies close by, knocking down each one it strikes, and nothing hurts the player on the way; a melee attack, a jump or a roll cuts the chain short.\" variants[1].seen_in: \"World of Warcraft Rogue's Killing Spree in its older form\". variants[0].seen_in: \"Dawn of War Harlequin (Dance of Death); Warframe Excalibur's Slash Dash also knocks down each enemy it strikes\"."
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "summary",
+            "real": true,
+            "reason": "The border sentence contradicts the file's own examples. It says that an untouchable flurry is become-invulnerable, yet Omnislash (invulnerable throughout, says its note) and Golden Knight (no damage during a dash) are listed as examples of this pattern. They do belong here, because the unit is carried from victim to victim; the sentence is too wide.",
+            "evidence": "other_examples[0] and [2] against the summary. https://dota2.fandom.com/wiki/Juggernaut, Omnislash box: invulnerable for the whole duration. docs/fields.md, Pattern links: one ability may be an example of two patterns when it passes both tests.",
+            "correction": "Replace the sentence that starts \"An untouchable flurry is become-invulnerable\" with: \"A flurry played for the protection it gives is become-invulnerable, a single aimed jump is leap, and a burst along the ground that the player steers is dash.\""
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "shooter_fit.reason",
+            "real": true,
+            "reason": "It calls the ability an ultimate. The generator block allows the kind active only, and the writer's own open point says it is never an ultimate.",
+            "evidence": "generator.kinds is [\"active\"]; open point 7 of the writer.",
+            "correction": "A loud, readable ride that breaks up a group, but the player mostly watches while it runs, so it lives on the choice of when to start and break off. Knockdowns on real players must stay very short."
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "workshop_words",
+            "real": true,
+            "reason": "The tag hold makes the workshop write that the ability holds a target still or has a grip on them. Only wild-dance knocks anyone down, and only for a second; the other four variants hold nobody.",
+            "evidence": "Forged units (w.mjs): quick-chain and marked-chain cards got sentences saying that the ability holds a target still, has a grip on them, or stops them from backing away.",
+            "correction": "{\"id\": \"chain-leap\", \"gives\": [\"area\"], \"wants\": [\"reach\", \"crowd\"]}"
+          },
+          {
+            "pattern": "crush-to-reload",
+            "path": "generator.requires",
+            "real": true,
+            "reason": "Range alone lets anything be the long gun: the range is then set on whatever weapon was rolled. Cards come out with a blade, a repair beam, a flamethrower, a shotgun or a ramming charge as the long gun that fires shells. Two groups (range and family) do not cure it, because two different weapons can meet them. Two families reach far by default and fire shells or slugs, so naming those two is enough.",
+            "evidence": "352 rolled cards (cnt.mjs): on 61 of them the only far-reaching weapon is a blade, a repair tool, a flamethrower, a shotgun or a charge. With range and family as two groups (d.mjs) about 4 cards in 10 still had a far-reaching weapon of another family and a shell gun of medium range. With the correction (e.mjs): 432 of 432 cards in all six classes have the right gun. docs/generator-rules.md G4, G11; data/vocab/weapon-families.json, default_range.",
+            "correction": "\"requires\": [[\"weapon:artillery\", \"weapon:railgun\"]]; in variants[4].overrides: \"requires\": [[\"weapon:artillery\", \"weapon:railgun\"], [\"mobility-trait:crush\"]]"
+          },
+          {
+            "pattern": "crush-to-reload",
+            "path": "generator.excludes",
+            "real": true,
+            "reason": "Aircraft may roll it, and most of those are jets and airships. They fly in the high layer, and a jet can never stop. Neither can grind what lies at touching range, wade in or ram a wreck, so the gun could never be loaded. A craft that hovers low can reach down, so aircraft may stay as a rare class.",
+            "evidence": "80 rolled aircraft cards (c.mjs): 36 jets, 14 airships, 30 rotor craft. docs/vocabularies.md, rows jet and airship. The sibling leech-weapon-on-kill leaves aircraft out. With the correction (e.mjs) aircraft still roll, all as rotor craft.",
+            "correction": "\"excludes\": [\"weapon-trait:magazine\", \"mobility:jet\", \"mobility:airship\"]; in variants[2] (ground-charge) overrides: \"excludes\": [\"mobility:jet\", \"mobility:airship\"]"
+          },
+          {
+            "pattern": "crush-to-reload",
+            "path": "counterplay[1]",
+            "real": true,
+            "reason": "This pattern is always a signature, so the second line is printed on every card with it. It tells enemies to clear wrecks and scrap. Against finish-to-load that does nothing: only finished enemies load it, and its summary says that nothing else fills the gun.",
+            "evidence": "A rolled finish-to-load card (b.mjs) prints that nothing else fills the gun and, in its counterplay, the advice to clear the wrecks.",
+            "correction": "Swap it with counterplay[3]. New [1]: \"Hit it on the way in and while it loads, when it is close and busy.\" New [3]: \"Clear the wrecks and scrap around it where you can: anything it can grind may come back at you as a shell.\""
+          },
+          {
+            "pattern": "crush-to-reload",
+            "path": "variants[3].overrides",
+            "real": true,
+            "reason": "swallow-and-spit takes the base counters, and those say that soldiers who get close each become a shell. By its own summary it sucks up only crates, scrap, drones and small minions, so a player soldier is no load for it.",
+            "evidence": "The summary of swallow-and-spit against generator.counters[0]; it has no overrides.",
+            "correction": "\"overrides\": {\"counters\": [{\"ref\": \"pattern:launch-drones\", \"why\": \"It sucks up helper drones that come close and fires them back.\"}, {\"ref\": \"target:structure\", \"why\": \"Once loaded it can shell buildings from far off.\"}]}"
+          },
+          {
+            "pattern": "crush-to-reload",
+            "path": "player_translation.teammates[0]",
+            "real": true,
+            "reason": "It is printed as the team-play hook and says that the unit has to fight up close first. For grinder-arm, ground-charge, swallow-and-spit and drive-over-hopper a pile of scrap is enough, and teammates[2] recommends just that: loading where no enemy is.",
+            "evidence": "The variant summaries and teammates[2].",
+            "correction": "Cover it while it goes in: it has to get close before its best shots exist."
+          },
+          {
+            "pattern": "crush-to-reload",
+            "path": "other_examples[0].note",
+            "real": true,
+            "reason": "The charged shots of the Devourer are not \"much stronger\". The page gives 650 damage for a plain shot and 800 for a charged one, about a quarter more, and a shorter wait between shots.",
+            "evidence": "https://cnc.fandom.com/wiki/Devourer_tank, info box: 650 and 800 cannon damage, 2.75 and 2 seconds.",
+            "correction": "The Scrin main battle tank can soak up Tiberium from a field close by, or from a friendly refinery, to charge its long-range gun: a limited number of harder shots that also follow each other faster, each paid from the stored charge, and an upgrade doubles the store. Without a charge it still fires its ordinary shots."
+          },
+          {
+            "pattern": "crush-to-reload",
+            "path": "shooter_analogues[1].note",
+            "real": true,
+            "reason": "\"Holds only a few things\" is right only for the first game. In the later games the gun holds from 8 up to 20.",
+            "evidence": "https://ratchetandclank.fandom.com/wiki/Suck_Cannon, info box: ammo cap 5 in the 2002 game, 10 to 20 in Up Your Arsenal, 8 to 16 in Size Matters.",
+            "correction": "A vacuum gun that draws in small enemies and, in later games, crates, and fires them back as explosive shots. It has no ammunition to buy or pick up, holds a limited number of things (five in the first game, more later), and cannot suck again until everything stored has been fired."
+          },
+          {
+            "pattern": "crush-to-reload",
+            "path": "workshop_words",
+            "real": true,
+            "reason": "The tag far has one sentence in the workshop, and it says that the giver sees further than you do. A grinder gives no sight, and the reach is the gun's own. As the first word it also leaves the card without the sentence on when to use the signature, because that table has no entry for far.",
+            "evidence": "Forged grinder-arm units (w.mjs): 9 sentences saying that the signature sees further than you do. data/workshop/words.json, links far>sight and fight.turn; src/core/workshop.ts, fightOf reads gives[0].",
+            "correction": "{\"id\": \"crush-to-reload\", \"gives\": [\"burst\"], \"wants\": [\"reach\", \"scrap\"]}"
+          }
+        ],
+        "checked": [
+          "phase-through-walls, source unit: the Phase Tank page gives 15 seconds of phase, immunity to damage and collision, 36 seconds of wait counted from the end, and death when it ends inside an object; the summary, ghost-walk and changes_from_rts agree. The Hacker and Detection Drone pages confirm that both strip the phase.",
+          "phase-through-walls, other_examples[0]: the Monolith and Lost One pages have the same boxes (15 seconds, destroyed inside an object), the Quantum Tech Tree gives the modules to both, and the fourth mission sends Lost Ones past the defences. One site, so medium is right.",
+          "phase-through-walls, other_examples[1] XCOM 2: two uses a mission, two turns, straight through obstacles, set on top of a hill or cliff; the ability names no protection. Medium is right.",
+          "phase-through-walls, other_examples[2] Kayn: 7 to 9 seconds, cut to 1.5 by damage given or taken, ended by an attack or an immobilising effect, unseen inside terrain, set on the nearest free space. Medium is right.",
+          "phase-through-walls, other_examples[3] Spectre: trail pieces last 12 seconds, enemies slowed, Spectre faster and unobstructed on it, 1 second of grace. Medium is right.",
+          "phase-through-walls, border: the patterns become-invulnerable, teleport, burrow, leap and dash have no variant that walks through walls for seconds, so it is no duplicate. Risk ratings, rarity, tier, slot, flavour lean and shooter_fit 4 fit beside teleport and become-invulnerable. Confidence medium equals the unit's.",
+          "phase-through-walls, overrides of thrown-clear, wall-walker, shadow-path and burst-out: strengths, weaknesses and counters are true for each variant; the missing file of strip-effects gives a warning only.",
+          "chain-leap, source unit: the Harlequin box gives 20 seconds of leaping from unit to unit with a knockback on each strike and a 60 second recharge; the prose says it is harder to hit while dancing and scatters squads. That the very toughest keep their feet stands in the unit entry; I did not find it on the two wiki pages I read, and I did not read the manual.",
+          "chain-leap, other_examples: Golden Knight (one second of delay, ten dashes, never the same troop twice, stops at a tower, cheap bodies use it up), Killing Spree (the older boxes: five or seven strikes in about 2 seconds, area damage still hurts, hidden enemies are skipped, the current form is another move) and Omnislash (3 to 3.5 seconds, ends early without a target, items and abilities stay usable) are the same mechanic, and the notes are right. One wiki each, so medium is right.",
+          "chain-leap, Blade Storm half of the analogue: marks near the reticle for energy, clones strike each mark, the player joins for free and is invulnerable meanwhile. Right.",
+          "chain-leap, hard_control: wild-dance is the only variant that takes a player's control away; as_target[1] is the right escape line, the tier is T2 and the kind uses a key. Right as given. Leaving chain-leap out of top30_reasons is right too (shooter_fit 3).",
+          "chain-leap, look_alikes with untouchable-flurry for all five variants: right. No other existing variant plays the same.",
+          "crush-to-reload, registry line: the Orlok page speaks of resources and units, and the publisher's text on Worthplaying of enemy objects, scrap and resources, so \"enemies or salvage alike\" holds. The same text ties reach and number of shots to what was collected, as changes_from_rts says.",
+          "crush-to-reload, other examples: Tiny (tree within 165 reach, five attacks with more reach, or thrown), Doom Eternal (three fuel units, one comes back, one for small and three for big demons, the biggest cannot be sawn, meant for every fight) and Grendel (25 metres, five enemies, first in first out, no bosses) are told rightly as looser relatives. Medium is right.",
+          "crush-to-reload, border: leech-weapon-on-kill takes a weapon, gather-resources pays money, refill-on-ally-buff and fuel-weapon-with-energy have another supply; no duplicate. implies limited-ammo, the emptied overrides of ground-charge, slot signature, rarity and shooter_fit 4 are sound.",
+          "top30_reasons for phase-through-walls and crush-to-reload: both follow the form of the existing reasons and agree with the variants.",
+          "unit links: a search of all abilities and weapons in data/units for walking through walls, chains of springs and guns fed by grinding finds only the Phase Tank, the Harlequin and Orlok. The Kroot Carnivores' Feral Leap is one leap, and no link is missing.",
+          "All three: node --test tests/pattern-lines.test.mjs 4 of 4; node scripts/validate.mjs . ends OK; copy-check with --only on each of the 20 addresses (18 cited pages, the Phase Tank and Orlok pages) exits 0 with no shared runs. No he or she, no pattern ids and no stray real names in the lines a card can print.",
+          "Four more test files (workshop, core-offer, core-abilities, check-cards): 189 pass and 6 fail in the workspace, and the same 6 fail with my corrections applied. None is a fault in the pattern text. Four go away once data/manifest.json is rebuilt. Two stay, and are pinned to the data without these three patterns (without them all 195 pass): check-cards N3 counts 71 countered_by links and now finds 72 (the new one is pattern:strip-effects, from phase-through-walls), and core-abilities A13 uses the seed 'leader-236', which now rolls sacrifice-for-allies in place of lose-match-on-death. Whoever merges the patterns has to update that count and pick another seed."
+        ],
+        "tool_problems": []
+      },
+      "fix": {
+        "applied": [
+          {
+            "pattern": "phase-through-walls",
+            "path": "player_translation.as_user[0]",
+            "how": "as given"
+          },
+          {
+            "pattern": "phase-through-walls",
+            "path": "player_translation.as_target[0]",
+            "how": "as given"
+          },
+          {
+            "pattern": "phase-through-walls",
+            "path": "counterplay[1]",
+            "how": "as given; also, in top30_reasons, \"crowd your way out\" became \"wait at your way out\" (same advice, wrong against burst-out)"
+          },
+          {
+            "pattern": "phase-through-walls",
+            "path": "player_translation.teammates",
+            "how": "as given (new order). Also removed \"No firing meanwhile\" from player_translation.summary: the same false claim as as_user[0]"
+          },
+          {
+            "pattern": "phase-through-walls",
+            "path": "generator.classes",
+            "how": "as given; the fourth open question now says fliers are left out and asks if that is right"
+          },
+          {
+            "pattern": "phase-through-walls",
+            "path": "shooter_analogues[0]",
+            "how": "Shadowrun replaced by Fortnite Shadow Stone; page re-read (Functionality, Stats)"
+          },
+          {
+            "pattern": "phase-through-walls",
+            "path": "workshop_words",
+            "how": "applied in data/workshop/words.json"
+          },
+          {
+            "pattern": "phase-through-walls",
+            "path": "look_alikes",
+            "how": "applied in the list below"
+          },
+          {
+            "pattern": "phase-through-walls",
+            "path": "unit_links",
+            "how": "both links stay on uaw.hierarchy.phase-tank (seen in data/units); the recommendation to drop one is withdrawn; no data change"
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "player_translation.teammates[0]",
+            "how": "as given; also \"scatters and topples a group\" in team_play.notes became \"harries a group\" (same claim)"
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "generator.counters[0].why",
+            "how": "as given"
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "variants[3].summary",
+            "how": "as given"
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "player_translation.as_user[0]",
+            "how": "as given"
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "player_translation.controls[1] and as_user[3]",
+            "how": "as_user[3] as given. In controls, the key is Space and not Q, because the implied leap trait puts the ability on Space (800 of 800 rolled cards): controls[0], [1] (\"Space again\"), [3] and [4] now say Space"
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "generator.implies",
+            "how": "as given"
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "shooter_analogues[0].note and variants[1].seen_in",
+            "how": "as given, with variants[0].seen_in; Slash Dash page re-read (Info)"
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "summary",
+            "how": "as given"
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "shooter_fit.reason",
+            "how": "as given"
+          },
+          {
+            "pattern": "chain-leap",
+            "path": "workshop_words",
+            "how": "applied in data/workshop/words.json"
+          },
+          {
+            "pattern": "crush-to-reload",
+            "path": "generator.requires",
+            "how": "as given, also in variants[4].overrides"
+          },
+          {
+            "pattern": "crush-to-reload",
+            "path": "generator.excludes",
+            "how": "as given, also in variants[2].overrides"
+          },
+          {
+            "pattern": "crush-to-reload",
+            "path": "counterplay[1]",
+            "how": "swapped with counterplay[3]"
+          },
+          {
+            "pattern": "crush-to-reload",
+            "path": "variants[3].overrides",
+            "how": "as given"
+          },
+          {
+            "pattern": "crush-to-reload",
+            "path": "player_translation.teammates[0]",
+            "how": "as given"
+          },
+          {
+            "pattern": "crush-to-reload",
+            "path": "other_examples[0].note",
+            "how": "as given; Devourer info box re-read"
+          },
+          {
+            "pattern": "crush-to-reload",
+            "path": "shooter_analogues[1].note",
+            "how": "as given; Suck Cannon info box re-read"
+          },
+          {
+            "pattern": "crush-to-reload",
+            "path": "workshop_words",
+            "how": "applied in data/workshop/words.json"
+          }
+        ],
+        "not_applied": [],
+        "registry_entries": [],
+        "unit_links": [],
+        "workshop_words": [
+          {
+            "id": "chain-leap",
+            "gives": [
+              "area"
+            ],
+            "wants": [
+              "reach",
+              "crowd"
+            ]
+          },
+          {
+            "id": "crush-to-reload",
+            "gives": [
+              "burst"
+            ],
+            "wants": [
+              "reach",
+              "scrap"
+            ]
+          },
+          {
+            "id": "phase-through-walls",
+            "gives": [
+              "fast"
+            ],
+            "wants": [
+              "reach"
+            ]
+          }
+        ],
+        "top30_reasons": {
+          "phase-through-walls": "You walk through the wall everyone else has to go round, and the skill is judging where you will turn solid. Enemies can watch the far side, wait at your way out, strip the ghost or silence you before it starts. Try Thrown clear first, then Ghost walk for players who want the deadly ending. Watch the way out: if it is not plain to see from above, a death inside a wall will look like a bug.",
+          "crush-to-reload": "You wade in to grind down what is in reach, then back off and spend what you earned as heavy shells from far away. Enemies can stay out of reach, clear the wrecks you would feed on, or jump you while you load. Try Charged shots first, so you are never left without a gun, then Grinder arm for the full loop. Watch the stock cap and the shell warnings, so a full hopper cannot shut down an area from safety."
+        },
+        "hard_control": [
+          {
+            "pattern": "chain-leap",
+            "variant": "wild-dance",
+            "class": "stun",
+            "escape": 1
+          }
+        ],
+        "look_alikes": [
+          {
+            "a": {
+              "pattern": "phase-through-walls",
+              "variants": [
+                "ghost-walk",
+                "thrown-clear",
+                "burst-out"
+              ]
+            },
+            "b": {
+              "pattern": "become-invulnerable",
+              "variants": [
+                "phase-out",
+                "shell"
+              ]
+            },
+            "why": "On one card both read as a few untouchable seconds without firing, used to slip away. Only the way through walls sets the ghost apart."
+          },
+          {
+            "a": {
+              "pattern": "chain-leap",
+              "variants": [
+                "wild-dance",
+                "quick-chain",
+                "run-up",
+                "marked-chain",
+                "endless-dance"
+              ]
+            },
+            "b": {
+              "pattern": "become-invulnerable",
+              "variants": [
+                "untouchable-flurry"
+              ]
+            },
+            "why": "Both carry the unit from enemy to enemy, striking by itself until nobody is left in reach. The flurry only adds full protection."
+          }
+        ],
+        "checks": "format-json --check: the 3 patterns and words.json formatted. validate.mjs: exit 0; the only warning on these files is that strip-effects is planned. tests/pattern-lines.test.mjs: 4 of 4 pass. copy-check --only for all 18 cited addresses: exit 0. Rolls with each variant locked: phase 1000/1000, chain 800/800 (all on Space, none on a commander seat), crush 1080/1080 (all with a long-range artillery or railgun). check:generator: one ERROR, the known one (rules sheet counts 93 patterns, data has 96). Full node --test, 1016 tests: 41 fail with the three patterns as written and before these fixes, 42 after. The one extra is app-bench 'keeps what is kept': the narrower crush requires shifts the dice, and on one seed a kept workshop part (mirror-skin) is dropped when the movement rerolls. The same loss happens on the unfixed data with another seed (1 of 150 units, against 2 of 150 now), so it is an app fault that was already there; the merge should expect this test to fail. Left as they are, for the integrator: (1) phase-through-walls cards of the Empire flavour take the hook bait-and-trap, and teammates[0] is now a spotting line; Soviet and Allied cards take spotter. (2) as_user[0] of phase-through-walls mentions shooting, although a printed line should not speak of the unit's weapons.",
+        "tool_problems": []
+      }
+    },
+    {
+      "group": "mind",
+      "patterns": [
+        {
+          "id": "borrow-enemy-sight",
+          "kind": "registered in this batch, no file yet",
+          "summary": "Borrow enemy sight, category support: Pick one enemy and see what it sees for as long as you stand still, even from very far away",
+          "units": [
+            "uaw.masari.seer (Sight Link)",
+            "uaw.masari.seer (strengths only)",
+            "uaw.masari.seer (weaknesses only)"
+          ],
+          "hint": "The Seer sees what one far-off enemy sees while she stands still. Border: reveal-area, mark-target, disguise."
+        },
+        {
+          "id": "call-ceasefire",
+          "kind": "registered in this batch, no file yet",
+          "summary": "Call a ceasefire, category control: For a few seconds nobody in a field around you, friend or foe, can attack, use abilities or be hurt; everybody may still walk",
+          "units": [
+            "uaw.masari.queen-altea (Peace)",
+            "uaw.masari.queen-altea (strengths only)",
+            "uaw.masari.queen-altea (weaknesses only)"
+          ],
+          "hint": "Queen Altea: for a few seconds nobody in a field can attack or be hurt, friend or foe. Border: block-abilities, lock-in-stasis, become-invulnerable."
+        },
+        {
+          "id": "sap-enemy-fire",
+          "kind": "registered in this batch, no file yet",
+          "summary": "Sap enemy fire, category control: Enemies near you, or at a spot you pick, fight worse for a while: you break their morale or keep it from recovering, or make them shoot slower, weaker or less accurately",
+          "units": [
+            "dow1.chaos.bloodthirster (strengths only)",
+            "dow1.eldar.harlequin (strengths only)",
+            "dow1.sisters-of-battle.living-saint (strengths only)",
+            "dow1.space-marines.librarian (Weaken Resolve)"
+          ],
+          "hint": "Its core is an enemy who fights worse for a while. In Dawn of War that is morale: a second bar that fire and shocks wear down; a squad whose morale breaks hits far less and is easier to hurt until it recovers. The Librarian's Weaken Resolve keeps morale from coming back; three other units are immune to morale harm, so the pattern must make sense as something one can be immune to. Slower, weaker or less accurate fire by other means are further variants. Border: suppress-with-fire (pins and slows by the volume of fire), dampen-missile-fire (acts on missiles in an area), confuse-enemies, block-abilities. For a player: never take the aim away for long; say what the player on the receiving end still can do."
+        }
+      ],
+      "write": {
+        "files": [
+          "data/patterns/borrow-enemy-sight.json",
+          "data/patterns/call-ceasefire.json",
+          "data/patterns/sap-enemy-fire.json"
+        ],
+        "registry_entries": [
+          {
+            "id": "call-ceasefire",
+            "name": "Call a ceasefire",
+            "category": "control",
+            "summary": "For a few seconds nobody in a field, around you or on a spot you pick, friend or foe, can attack, use abilities or be hurt; everybody may still move.",
+            "why": "The pattern has twists that lay the field on a spot (and one over the whole map), so \"around you\" is too narrow, and \"walk\" reads wrongly on a flying or hovering unit. The border with the other patterns is unchanged."
+          }
+        ],
+        "unit_links": [
+          {
+            "unit": "hw2.yapyap.methane-wagon",
+            "path": "abilities/0",
+            "pattern": "sap-enemy-fire",
+            "remove_fit_note": "abilities/0/patterns (wanted: buff-and-curse-aura)"
+          },
+          {
+            "unit": "hw2.yapyap.methane-wagon",
+            "path": "abilities/1",
+            "pattern": "sap-enemy-fire",
+            "remove_fit_note": ""
+          }
+        ],
+        "workshop_words": [
+          {
+            "id": "borrow-enemy-sight",
+            "gives": [
+              "mark",
+              "far"
+            ],
+            "wants": [
+              "friends",
+              "guard"
+            ]
+          },
+          {
+            "id": "call-ceasefire",
+            "gives": [
+              "tough",
+              "hold"
+            ],
+            "wants": [
+              "friends"
+            ]
+          },
+          {
+            "id": "sap-enemy-fire",
+            "gives": [
+              "slow",
+              "tough"
+            ],
+            "wants": [
+              "friends",
+              "crowd"
+            ]
+          }
+        ],
+        "top30_reasons": {},
+        "hard_control": [],
+        "look_alikes": [
+          {
+            "a": {
+              "pattern": "borrow-enemy-sight",
+              "variants": [
+                "held-link",
+                "hop-link"
+              ]
+            },
+            "b": {
+              "pattern": "reveal-area",
+              "variants": [
+                "tracking-reveal"
+              ]
+            },
+            "why": "Both let the team see around chosen enemies as they move. One card would hold the same play twice, though one asks the user to stay still."
+          },
+          {
+            "a": {
+              "pattern": "borrow-enemy-sight",
+              "variants": [
+                "all-eyes"
+              ]
+            },
+            "b": {
+              "pattern": "reveal-area",
+              "variants": [
+                "global-class-ping"
+              ]
+            },
+            "why": "One rare press that shows enemies anywhere on the map."
+          },
+          {
+            "a": {
+              "pattern": "call-ceasefire",
+              "variants": [
+                "truce-around-you",
+                "thrown-truce",
+                "held-truce"
+              ]
+            },
+            "b": {
+              "pattern": "lock-in-stasis",
+              "variants": [
+                "stasis-field"
+              ]
+            },
+            "why": "Both hold friend and foe in an area out of the fight, unhurtable, for a few seconds; only whether they can move differs."
+          },
+          {
+            "a": {
+              "pattern": "sap-enemy-fire",
+              "variants": [
+                "weakening-curse",
+                "dread-aura"
+              ]
+            },
+            "b": {
+              "pattern": "draw-fire",
+              "variants": [
+                "soften-them-all",
+                "blunt-their-fire"
+              ]
+            },
+            "why": "In both, enemies hit more softly for a while."
+          },
+          {
+            "a": {
+              "pattern": "sap-enemy-fire",
+              "variants": [
+                "dread-aura"
+              ]
+            },
+            "b": {
+              "pattern": "dampen-missile-fire",
+              "variants": [
+                "slow-all-attacks"
+              ]
+            },
+            "why": "Both are a small field with no key in which enemies do less damage."
+          },
+          {
+            "a": {
+              "pattern": "sap-enemy-fire",
+              "variants": [
+                "concussing-blast"
+              ]
+            },
+            "b": {
+              "pattern": "leave-hazard-zone",
+              "variants": [
+                "slow-field"
+              ]
+            },
+            "why": "Both are put on a place so that enemies there shoot more slowly."
+          },
+          {
+            "a": {
+              "pattern": "sap-enemy-fire",
+              "variants": [
+                "concussing-blast",
+                "weakening-curse"
+              ]
+            },
+            "b": {
+              "pattern": "lay-smoke",
+              "variants": [
+                "blinding-cloud"
+              ]
+            },
+            "why": "Both are thrown onto a gun line to make its fire count for little for a while."
+          }
+        ],
+        "open_points": [
+          "source_units holds only ability links, as sync-patterns counts them: sap-enemy-fire lists only dow1.space-marines.librarian. Bloodthirster, Harlequin and Living Saint only name it as immune in strengths. Once the Methane Wagon links are applied, sync-patterns adds that unit.",
+          "At the merge: scripts/check-generator-data.mjs fails on \"rules points\" (its table has 93 patterns, this workspace 96). Add the three ids to that table and to section 10 of docs/generator-rules.md, each 1/2/2 (cost/power/complexity).",
+          "At the merge: data/manifest.json must be rebuilt (npm run manifest). Until then tests/workshop.test.mjs fails one subtest on the data version. With a rebuilt manifest it passes; I then restored the old file.",
+          "words.json helps_team was not touched. I suggest \"borrow-enemy-sight\": \"all\" and \"call-ceasefire\": \"all\", since both act for teammates.",
+          "draw-fire already holds soften-them-all, blunt-their-fire and loud-call, where enemies hit more softly. These are close to sap-enemy-fire. For that reason I wrote no press-and-shout twist around the user (the Warcraft III Howl of Terror is only an example). The merge could decide whether the softening twists move here.",
+          "Not linked: ra1.allied.spy abilities/1 (infiltrating a Radar Dome shows what the enemy sees; one outcome of many). tempest-rising.veti.vimana abilities/4 (a doctrine also slows victims' attacks) and sc2.protoss.mothership abilities/2 Time Warp (slows attacks) keep their present homes, convert-on-kill and leave-hazard-zone.",
+          "dow1.eldar.harlequin has a fit_note asking for a term for having no morale. The pattern now speaks of units that are immune, so the note could be dropped.",
+          "Left out as twists: sight that stays while the user moves (StarCraft Parasite), too close to reveal-area tracking-reveal and to mark-target; and a web that disarms without protecting (StarCraft Disruption Web), close to lay-smoke blinding-cloud. Both are kept as examples.",
+          "call-ceasefire is not listed in hard_control: it takes weapons and keys away but not movement, and its as_target lines say how to get out or use the time.",
+          "Queen Altea's page does not say whether the Peace field moves with her. The base twist stays where it was called; moving-truce is a twist of its own, without a seen_in.",
+          "The two Command & Conquer Wiki pages word the Generals Intelligence power differently (what enemy units see, or where all enemy units are), so that example has medium confidence."
+        ],
+        "checks": "format-json: the three pattern files and data/workshop/words.json are formatted. node scripts/validate.mjs . : exit 0, OK, no error or warning names these files. node --test tests/pattern-lines.test.mjs: 4 pass, 0 fail. tests/workshop.test.mjs: passes with a rebuilt manifest (not kept). copy-check --only on all 14 cited pages: no shared runs. A separate six-word check against those pages and the Seer, Queen Altea and Librarian pages: no shared runs. 4,000 test rolls: every variant of the three patterns came up at least once; a sample of card texts was read. check-generator-data.mjs: 1 error, the points table (see open_points).",
+        "tool_problems": [
+          "scripts/page-text.mjs: asked for https://age-of-mythology-retold.progameguides.com/wiki/Ceasefire; it was not read (network error: fetch failed). I used the Age of Empires Series Wiki page instead."
+        ]
+      },
+      "verify": {
+        "verdicts": [
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "top30_reasons",
+            "real": true,
+            "reason": "The writer's list is empty, but this pattern enters the top 30 as soon as the two proposed Methane Wagon links are applied: Halo becomes its fifth franchise, so its score goes from 18 to 19 and it takes place 29. npm run top30 stops when a pattern in the list has no paragraph.",
+            "evidence": "scripts/build-top30.mjs (it throws for a top pattern with no paragraph) and its ranking() run in memory on the workspace data. As it stands: place 42, score 18, four franchises. With the two links added: place 29, score 19, five franchises. research/consolidation/top-30-reasons.json has no entry for it. The place can shift with the other new patterns of the batch.",
+            "correction": "Add to the reasons: \"sap-enemy-fire\": \"You curse a knot of enemies just before your team pushes, and for a few seconds their guns count for less. They can still move, shoot and use every key, so they fall back, sit it out behind cover or send in someone you missed. Try Weakening curse first, then Dread aura for a unit that fights up close. Watch the size of the cut: keep it modest and never let two of them add up, or the victims feel as helpless as in a stun.\""
+          },
+          {
+            "pattern": "call-ceasefire",
+            "path": "workshop_words",
+            "real": true,
+            "reason": "The tag \"hold\" is false for a truce. The workshop turns it into sentences that say the ability pins a target or keeps enemies from backing away, but under a truce everybody can walk and nobody can be shot. It also hides the weak point that nothing on the unit stops you from walking away.",
+            "evidence": "data/workshop/words.json (links that give \"hold\") and 60 units built with src/core/workshop.ts, signature truce-around-you: they say that the signature holds a target still so that the laser can't miss, has a grip on them, keeps them from backing away, and keeps them inside a spot. src/core/workshop.ts drops the 'no-control' weak point for any unit with \"hold\".",
+            "correction": "{\"id\":\"call-ceasefire\",\"gives\":[\"tough\"],\"wants\":[\"friends\"]}"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "workshop_words",
+            "real": true,
+            "reason": "The tag \"slow\" is false: the pattern says it stops nobody from moving, and no twist slows movement (the blast slows the rate of fire only). The tag \"crowd\" makes the workshop say that the ability hurts most where enemies are pushed together, while the pattern says it kills nothing by itself.",
+            "evidence": "The same run with signature weakening-curse, 60 units: they say that it slows them down just enough for the laser to hit, that enemies slowed by it can't get out of the way of the prism beam, and that something shoves them together right where it hurts most. 'slow' also hides the 'no-control' weak point.",
+            "correction": "{\"id\":\"sap-enemy-fire\",\"gives\":[\"tough\"],\"wants\":[\"friends\"]}"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "workshop_words",
+            "real": true,
+            "reason": "Missing entry in helps_team. The writer suggests it for the other two patterns but not for this one. Every twist makes enemies fight worse against the whole team, so a card must not say that the unit does nothing for its team. dampen-missile-fire, which helps in the same way, is listed with \"all\".",
+            "evidence": "src/core/workshop.ts (the weak point 'no-friends' shows unless a tag or helps_team says otherwise) and the same run: 16 of 60 units with weakening-curse say that they do nothing for their team. 14 of 60 with a truce say it too, so the writer's two suggested entries are needed as well.",
+            "correction": "helps_team in data/workshop/words.json: \"borrow-enemy-sight\": \"all\", \"call-ceasefire\": \"all\", \"sap-enemy-fire\": \"all\""
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "look_alikes",
+            "real": true,
+            "reason": "Missing pair. The piloted drone is the same moment in play: the user stands still and exposed while the screen follows something far away, to show the team what is there. The list already keeps the scout drone and reveal-area apart for a weaker likeness.",
+            "evidence": "data/patterns/launch-drones.json, variant piloted-drone (summary and its own weakness), next to held-link and hop-link here; data/generator/rules.json, same_mechanic, entry L2-27.",
+            "correction": "{\"a\":{\"pattern\":\"borrow-enemy-sight\",\"variants\":[\"held-link\",\"hop-link\"]},\"b\":{\"pattern\":\"launch-drones\",\"variants\":[\"piloted-drone\"]},\"why\":\"In both the user stands still and exposed while the screen is far away, to show the team what is there.\"}"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "look_alikes",
+            "real": true,
+            "reason": "Missing pair. The blast and suppression are both a key that spoils the aim of the enemies it catches for a moment so that teammates win the exchange. The pattern's own readability note says that players must be able to tell the two apart.",
+            "evidence": "data/patterns/suppress-with-fire.json (summary: enemies in the fire aim badly; variants raking-burst, rooted-sweep, single-target-pin) next to concussing-blast here; risks.readability.notes[1] of this pattern.",
+            "correction": "{\"a\":{\"pattern\":\"sap-enemy-fire\",\"variants\":[\"concussing-blast\"]},\"b\":{\"pattern\":\"suppress-with-fire\",\"variants\":[\"raking-burst\",\"rooted-sweep\",\"single-target-pin\"]},\"why\":\"Both are a key that spoils the aim of the enemies it catches for a moment, so that teammates win the exchange.\"}"
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "generator/counters/0",
+            "real": true,
+            "reason": "It says that the unit beats raiders. Its own countered_by says that a fast unit reaches the still watcher in time, and every rolled raider is fast. The source unit says the reverse too: a raider beats the Seer. So one card tells the player both.",
+            "evidence": "data/generator/rules.json, role_fit.raider (needs speed fast or more and light armour or less); generator/countered_by/0 of this pattern (speed:>=fast); data/units/uaw.json, uaw.masari.seer, countered_by role:raider.",
+            "correction": "{\"ref\":\"role:transport\",\"why\":\"Watching through a transport shows where its riders are about to get out.\"}"
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "generator/countered_by/1",
+            "real": true,
+            "reason": "The first half says that hidden units never show in the borrowed view. The pattern says that you see what the enemy sees, its Parasite example says that a detecting host shows hidden units, and build_difficulty leaves the point open. The second half holds by itself.",
+            "evidence": "summary, other_examples/0/note and build_difficulty.notes[2] of this pattern; https://starcraft.fandom.com/wiki/Parasite, Game Effect, the StarCraft box: a host that detects shows cloaked and burrowed units to the player who infected it.",
+            "correction": "{\"ref\":\"pattern:cloak\",\"why\":\"The watcher's mind is on a far-off enemy, so a hidden attacker can walk right up to the still body.\"}"
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "variants/2/overrides/countered_by/1",
+            "real": true,
+            "reason": "The same line as in generator/countered_by/1. The first half says that hidden units never show in the borrowed view. The pattern says that you see what the enemy sees, its Parasite example says that a detecting host shows hidden units, and build_difficulty leaves the point open. The second half holds by itself.",
+            "evidence": "summary, other_examples/0/note and build_difficulty.notes[2] of this pattern; https://starcraft.fandom.com/wiki/Parasite, Game Effect, the StarCraft box: a host that detects shows cloaked and burrowed units to the player who infected it.",
+            "correction": "{\"ref\":\"pattern:cloak\",\"why\":\"The watcher's mind is on a far-off enemy, so a hidden attacker can walk right up to the still body.\"}"
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "player_translation/controls/0",
+            "real": true,
+            "reason": "The only kind of three twists is channel, which the word list defines as holding the key. The line has a press to start and a second press to end. In every other pattern that is only a channel the key is held.",
+            "evidence": "docs/vocabularies.md, Ability kinds, Channel; the controls of steer-orbital-beam, channel-ramping-damage and consume-ally-for-energy.",
+            "correction": "Hold Q with the cursor on an enemy your team can see, on screen or on the minimap, and the view lasts while you hold it; letting go or any movement key ends it. The view through every eye at once starts with one press. One counted key."
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "confidence",
+            "real": true,
+            "reason": "The level says how sure we are that the source unit does this. The one source unit is itself medium, and what the link does (its view, the standing still, the reach) is told by one wiki page only. The research tooltips copied on other pages of that wiki only name the link or what Remote Harm burns.",
+            "evidence": "data/units/uaw.json, uaw.masari.seer, confidence medium; https://universeatwar.fandom.com/wiki/Seer, General, is the only text on the link itself; https://universeatwar.fandom.com/wiki/Balanced and https://universeatwar.fandom.com/wiki/Light mention it in passing; the developers' IGN article covers the three heroes only.",
+            "correction": "medium"
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "other_examples/0/confidence",
+            "real": true,
+            "reason": "The rule asks for the game's or maker's own text, a box that says it copies it, or two sites that agree. This example rests on one wiki page, and nothing on it says that it copies the game. One wiki by itself is medium. The page takes its facts from the manual in its own words, which is no copy.",
+            "evidence": "https://starcraft.fandom.com/wiki/Parasite: the Overview has footnotes to the manuals, and the boxes under Game Effect carry no word on where their text comes from.",
+            "correction": "medium"
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "other_examples/2/sources",
+            "real": true,
+            "reason": "High needs a second site: the wiki's spell box does not say that it copies the game. Wowhead shows the same tooltip and agrees on the length, the reach and the limit to one continent, so with that page cited high is right. Without it the level is medium.",
+            "evidence": "https://warcraft.wiki.gg/wiki/Mind_Vision, spell box; https://nether.wowhead.com/tooltip/spell/2096 (read with page-text.mjs): a one-minute channel, reach without limit, not across continents, and a visible effect on the target.",
+            "correction": "Add a second source and keep confidence high: {\"url\":\"https://nether.wowhead.com/tooltip/spell/2096\",\"title\":\"Mind Vision (spell 2096), Wowhead tooltip\",\"kind\":\"database\",\"accessed\":\"2026-12-27\",\"note\":\"The game's tooltip: a one-minute channel of unlimited reach that stops at the edge of the continent, and the effect the target carries.\"}"
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "shooter_analogues/0/confidence",
+            "real": true,
+            "reason": "The rule asks for the game's or maker's own text, a box that says it copies it, or two sites that agree. This example rests on one wiki page, and nothing on it says that it copies the game. One wiki by itself is medium.",
+            "evidence": "https://strategywiki.org/wiki/Siren/Gameplay, sections Sightjack and Sightjacking: the wiki's own description, with no quote from the game or its manual.",
+            "correction": "medium"
+          },
+          {
+            "pattern": "call-ceasefire",
+            "path": "player_translation/teammates/1",
+            "real": true,
+            "reason": "A card prints this as its line for teammates, but it tells the caller what to do. The first two lines must speak to the unit's own team.",
+            "evidence": "data/generator/texts.json, templates.teammates (it prints teammates[1]); a rolled card with this signature shows \"Say you are calling it...\" under For teammates; docs/generator-rules.md, section 18, How a line that a card prints is written.",
+            "correction": "Listen for the call and hold your big abilities back, because anything you spend into the truce is wasted."
+          },
+          {
+            "pattern": "call-ceasefire",
+            "path": "team_play/hooks",
+            "real": true,
+            "reason": "\"rescue\" means that teammates can undo an enemy effect on a victim (take off a parasite, unfreeze, revive). A truce is nothing of the kind, and because it stands first a card shows it as the unit's team-play label. \"protector\" is the nearest term, as in become-invulnerable.",
+            "evidence": "docs/vocabularies.md, Team-play hooks; data/generator/texts.json, templates.team_play_hook; all five twists rolled as the signature of an Allied card showed the hook rescue.",
+            "correction": "[\"protector\", \"counter-pick\"]"
+          },
+          {
+            "pattern": "call-ceasefire",
+            "path": "other_examples/1",
+            "real": true,
+            "reason": "Not the same mechanic, as its own note says (half of this pattern). The web only disarms: whoever stands in it can be shot at will, so the play and the answer are the reverse of a truce, where nobody can be hurt. An example also counts as a franchise that uses the pattern, so it raises the score in the top list.",
+            "evidence": "https://starcraft.fandom.com/wiki/Corsair_(StarCraft), Abilities, Disruption Web: ground units and buildings under it cannot attack but can still take damage from outside. scripts/build-coverage.mjs, patternUse(), adds the franchise of every example.",
+            "correction": "Remove the example, and with it variants/1/seen_in (no source then stands behind it). If the merge keeps it, its confidence is medium: one wiki, with no word that it copies the game."
+          },
+          {
+            "pattern": "call-ceasefire",
+            "path": "other_examples/2",
+            "real": true,
+            "reason": "Not the same mechanic, as its own note says (the other half). Everybody goes on fighting and only cannot die, because health stops at a floor. That is what become-invulnerable already has as cant-die. It too counts as a franchise here.",
+            "evidence": "https://leagueoflegends.fandom.com/wiki/Kindred/LoL, the Lamb's Respite box: units in the zone get a lowest health they cannot fall below, and a heal at the end; nothing stops them from attacking. data/patterns/become-invulnerable.json, variant cant-die.",
+            "correction": "Remove the example (it fits become-invulnerable, twist cant-die). If the merge keeps it, its confidence is medium: one wiki, with no word that it copies the game."
+          },
+          {
+            "pattern": "call-ceasefire",
+            "path": "confidence",
+            "real": true,
+            "reason": "The core of the pattern is that friend and foe are both held. The two sources of its one unit differ on that: the wiki page names no side, and the developers' article says only that enemies cannot attack. The unit has an uncertain entry on it. A point that decides the coded mechanic drops the level.",
+            "evidence": "https://universeatwar.fandom.com/wiki/Queen_Altea, Special Abilities, Peace (units and buildings nearby, no side named) and Tips; https://www.ign.com/articles/2007/08/31/universe-at-war-the-heroes-of-the-masari, Queen Altea's Abilities, Peace (enemies in the radius cannot attack while they are in it); data/units/uaw.json, uaw.masari.queen-altea, uncertain abilities/1/summary; docs/vocabularies.md, Confidence levels, High or Medium.",
+            "correction": "medium"
+          },
+          {
+            "pattern": "call-ceasefire",
+            "path": "other_examples/0/sources/0/note",
+            "real": true,
+            "reason": "The level high is right only because the page quotes the description in the game. The note does not say so, and an earlier check of the patterns corrected such notes.",
+            "evidence": "https://ageofempires.fandom.com/wiki/Ceasefire: two quote boxes at the top, marked as the in-game description, one for Retold and one for the original. research/r1/README.md, What was wrong on the patterns.",
+            "correction": "Quotes the in-game descriptions of Retold and of the original; also the infobox and the sections Effect and Strategy."
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "player_translation/feedback/0",
+            "real": true,
+            "reason": "Printed on every card, but dread-aura has no time left to show: it works for as long as the enemy stays near.",
+            "evidence": "variants/4/summary of this pattern; data/generator/texts.json, templates.tells (feedback[0]); a rolled dread-aura card shows this line.",
+            "correction": "Sapped units carry a drooping-flag icon that both teams can see for as long as their fire is weak."
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "player_translation/teammates/0",
+            "real": true,
+            "reason": "Printed on every card. For dread-aura there is no short window: the aura is always on.",
+            "evidence": "variants/4/summary of this pattern; data/generator/texts.json, templates.team_play_hook (teammates[0]); a rolled dread-aura card shows this line.",
+            "correction": "Strike while the enemy's fire is weak: that is when your team wins the exchange."
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "player_translation/teammates/1",
+            "real": true,
+            "reason": "Printed on every card. An aura does not end, so \"before it ends\" is false for dread-aura.",
+            "evidence": "variants/4/summary of this pattern; data/generator/texts.json, templates.teammates (teammates[1]); a rolled dread-aura card shows this line.",
+            "correction": "Step up with your front line while their guns are sapped, and fall back once they shoot at full strength again."
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "generator/counters/0/why",
+            "real": true,
+            "reason": "\"Hits far less hard\" goes against the pattern's own size of the cut (a quarter to a third, modest) and against dread-aura (a little softer). For miss-curse, concussing-blast and broken-nerve the hits are no softer at all.",
+            "evidence": "player_translation.changes_from_rts[1] and the summaries of variants 1 to 4 of this pattern; a rolled dread-aura card shows \"a little softer\" and \"far less hard\" together.",
+            "correction": "A front-line brawler does less damage under it, so its push stalls."
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "variants/3/summary",
+            "real": true,
+            "reason": "The twist takes a little more aim with every hit and gives no limit and no length, so under focused fire the victim's aim is gone. The brief says never to take the aim away for long, and the pattern says such a hold lasts a few seconds, but the card's text does not.",
+            "evidence": "player_translation.summary (nobody loses their aim for good), changes_from_rts[2] and risks.balance.notes[0] of this pattern; the brief's line on sap-enemy-fire.",
+            "correction": "Curse a spot for a few seconds: every hit the enemies there take spoils their aim a little more, up to a limit, and none of it comes back until the curse ends."
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "other_examples/0/confidence",
+            "real": true,
+            "reason": "The rule asks for the game's or maker's own text, a box that says it copies it, or two sites that agree. This example rests on one wiki page, and nothing on it says that it copies the game. One wiki by itself is medium. The page cites the maker's old site for its opening text, not for this ability.",
+            "evidence": "https://warcraft.wiki.gg/wiki/Pit_Lord_(Warcraft_III), section Howl of Terror and the footnote of the first paragraph. The maker's old page could not be opened (see tool_problems).",
+            "correction": "medium"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "other_examples/1/confidence",
+            "real": true,
+            "reason": "The rule asks for the game's or maker's own text, a box that says it copies it, or two sites that agree. This example rests on one wiki page, and nothing on it says that it copies the game. One wiki by itself is medium.",
+            "evidence": "https://warcraft.wiki.gg/wiki/Banshee_(Warcraft_III), section Curse: a description and a table with no source named.",
+            "correction": "medium"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "other_examples/2/confidence",
+            "real": true,
+            "reason": "The rule asks for the game's or maker's own text, a box that says it copies it, or two sites that agree. This example rests on one wiki page, and nothing on it says that it copies the game. One wiki by itself is medium.",
+            "evidence": "https://leagueoflegends.fandom.com/wiki/Exhaust, the spell box, Notes and Strategy: no word that the box copies the client.",
+            "correction": "medium"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "shooter_analogues/0/sources/0/note",
+            "real": true,
+            "reason": "The level high is right only because this page quotes the description in the game. The note does not say so (same case as the Ceasefire note).",
+            "evidence": "https://valorant.fandom.com/wiki/Fault_Line, Description: a quote box marked as the in-game description, which says that everyone in the zone is concussed.",
+            "correction": "Quotes the in-game description; also the text under it and the Stats table."
+          }
+        ],
+        "checked": [
+          "borrow-enemy-sight, example facts: Parasite, Generals Intelligence, Mind Vision and Sightjack each say what the notes say; Intelligence is rightly medium, since the quoted manual and the wiki's own text differ.",
+          "borrow-enemy-sight, Seer facts: the link breaks when she moves, is set up well beyond her sight and holds about ten rifle ranges out; Remote Harm hurts enemy units and buildings near the target.",
+          "borrow-enemy-sight, rules: classes, t2, rare, channel, the jet exclusion on the base (every twist stands still), t3 for the ultimate, points 1/2/2.",
+          "borrow-enemy-sight against reveal-area, mark-target and disguise: no duplicate; the view follows one enemy and shows only what that enemy sees.",
+          "call-ceasefire, Ceasefire (god power): map-wide, half a minute in Retold and a minute before, building of towers slowed or stopped, hostile god powers still land; high holds. TF2 Truce: facts and medium hold, and the note says that it is a rule of the map.",
+          "call-ceasefire, Queen Altea facts: ten seconds, movement stays, no actions and no harm inside, superweapons wiped out. The article speaks of leaving the area, so the edge is sourced.",
+          "call-ceasefire, hard_control: rightly empty. The rule sheet counts stun, freeze and attach, and a field that leaves movement free is none of them (lock-in-stasis other-plane is left out for the same reason).",
+          "call-ceasefire, rules: signature only, t2, rare, held-truce excludes jets, map-wide-truce t3 with its own countered_by; the lines with \"Where the truce has an edge\" stay true for the map-wide twist.",
+          "call-ceasefire against lock-in-stasis, block-abilities and become-invulnerable: a pattern of its own.",
+          "call-ceasefire, registry change: the new sentence covers the field around you and the field on a spot, and flying units; the border does not move. Right.",
+          "sap-enemy-fire, example facts: Howl of Terror, Curse, Exhaust, Fault Line and the Concuss effect each say what the notes say; high for Fault Line holds because the page quotes the game.",
+          "sap-enemy-fire, Librarian facts: Weaken Resolve cuts the return of morale by most for the better part of a minute; two wikis show the ability. Pattern confidence high left alone.",
+          "sap-enemy-fire, immunity: the pattern reads as something a unit can be immune to, so the three immune: links of the Dawn of War units make sense. On a card the immune: entry in countered_by is dropped (rule N2), and the two that stay can be met; stack-to-overload does the same.",
+          "sap-enemy-fire, unit links: the Phoenix Log on https://www.halopedia.org/Methane_Wagon says that the cloud lowers the damage of enemies inside it and that the keg brings the same cloud, so both links hold and the fit note can go. https://halowars2.com/methane-wagon.html lists slowing and more damage taken instead, but the game's own text wins.",
+          "sap-enemy-fire, other links: no other unit in data/units has an ability that this pattern should take; the writer's reasons for leaving out the Spy, the Vimana and Time Warp hold.",
+          "sap-enemy-fire, reserve lines counterplay[3], counterplay[4] and as_target[1] speak of an aura, a curse and a blast at once. A card never reaches them, because the lines before them always pass, so this is no fault.",
+          "All three, the other look-alike pairs: every pattern and twist named exists, and the reasons match the twists' summaries.",
+          "All three, aliases that repeat a source term (sight link, sightjack, truce): common in the repository (over 25 patterns), no fault.",
+          "borrow-enemy-sight, workshop words mark, far, friends and guard: the sentences they give are true for a still, far-seeing watcher.",
+          "All three: node scripts/validate.mjs says OK; tests/pattern-lines.test.mjs passes 4 of 4; copy-check with --only finds no shared run on any of the 14 cited pages, nor on the Seer and Queen Altea pages.",
+          "All three: every twist rolled as a signature gives a card. The one failing subtest of tests/workshop.test.mjs is the old data version in data/manifest.json, and check-generator-data.mjs fails only on the missing rows of the points table, as the writer says."
+        ],
+        "tool_problems": [
+          {
+            "tool": "curl through the proxy",
+            "asked": "The maker's old unit pages on classic.battle.net (Pit Lord, Banshee, Queen, Corsair), as official sources for the examples",
+            "happened": "Host not found over http and a 502 from the proxy over https, so no example could be raised to high that way."
+          },
+          {
+            "tool": "scripts/page-text.mjs",
+            "asked": "https://www.wowhead.com/spell=2096/mind-vision",
+            "happened": "It printed only the address line and an empty page; the site's tooltip address (nether.wowhead.com) worked instead."
+          }
+        ]
+      },
+      "fix": {
+        "applied": [
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "top30_reasons",
+            "where": "this answer, top30_reasons"
+          },
+          {
+            "pattern": "call-ceasefire",
+            "path": "workshop_words",
+            "where": "data/workshop/words.json and this answer"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "workshop_words",
+            "where": "data/workshop/words.json and this answer"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "workshop_words",
+            "where": "data/workshop/words.json and this answer (helps_team is in the file only)"
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "look_alikes",
+            "where": "this answer, look_alikes"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "look_alikes",
+            "where": "this answer, look_alikes"
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "generator/counters/0",
+            "where": "data/patterns/borrow-enemy-sight.json"
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "generator/countered_by/1",
+            "where": "data/patterns/borrow-enemy-sight.json"
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "variants/2/overrides/countered_by/1",
+            "where": "data/patterns/borrow-enemy-sight.json"
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "player_translation/controls/0",
+            "where": "data/patterns/borrow-enemy-sight.json"
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "confidence",
+            "where": "data/patterns/borrow-enemy-sight.json"
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "other_examples/0/confidence",
+            "where": "data/patterns/borrow-enemy-sight.json"
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "other_examples/2/sources",
+            "where": "data/patterns/borrow-enemy-sight.json"
+          },
+          {
+            "pattern": "borrow-enemy-sight",
+            "path": "shooter_analogues/0/confidence",
+            "where": "data/patterns/borrow-enemy-sight.json"
+          },
+          {
+            "pattern": "call-ceasefire",
+            "path": "player_translation/teammates/1",
+            "where": "data/patterns/call-ceasefire.json"
+          },
+          {
+            "pattern": "call-ceasefire",
+            "path": "team_play/hooks",
+            "where": "data/patterns/call-ceasefire.json"
+          },
+          {
+            "pattern": "call-ceasefire",
+            "path": "other_examples/1",
+            "where": "data/patterns/call-ceasefire.json"
+          },
+          {
+            "pattern": "call-ceasefire",
+            "path": "other_examples/2",
+            "where": "data/patterns/call-ceasefire.json"
+          },
+          {
+            "pattern": "call-ceasefire",
+            "path": "confidence",
+            "where": "data/patterns/call-ceasefire.json"
+          },
+          {
+            "pattern": "call-ceasefire",
+            "path": "other_examples/0/sources/0/note",
+            "where": "data/patterns/call-ceasefire.json"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "player_translation/feedback/0",
+            "where": "data/patterns/sap-enemy-fire.json"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "player_translation/teammates/0",
+            "where": "data/patterns/sap-enemy-fire.json"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "player_translation/teammates/1",
+            "where": "data/patterns/sap-enemy-fire.json"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "generator/counters/0/why",
+            "where": "data/patterns/sap-enemy-fire.json"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "variants/3/summary",
+            "where": "data/patterns/sap-enemy-fire.json"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "other_examples/0/confidence",
+            "where": "data/patterns/sap-enemy-fire.json"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "other_examples/1/confidence",
+            "where": "data/patterns/sap-enemy-fire.json"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "other_examples/2/confidence",
+            "where": "data/patterns/sap-enemy-fire.json"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "shooter_analogues/0/sources/0/note",
+            "where": "data/patterns/sap-enemy-fire.json"
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "counterplay/0",
+            "where": "data/patterns/sap-enemy-fire.json",
+            "extra": "Same claim as teammates/0 and /1: a dread aura does not pass while you wait behind cover. Now: while your fire is weak."
+          },
+          {
+            "pattern": "sap-enemy-fire",
+            "path": "generator/counters/1/why",
+            "where": "data/patterns/sap-enemy-fire.json",
+            "extra": "Same claim as counters/0/why: several twists soften no hit. 'softened stream' is now 'weakened stream'."
+          }
+        ],
+        "not_applied": [],
+        "registry_entries": [
+          {
+            "id": "call-ceasefire",
+            "name": "Call a ceasefire",
+            "category": "control",
+            "summary": "For a few seconds nobody in a field, around you or on a spot you pick, friend or foe, can attack, use abilities or be hurt; everybody may still move.",
+            "why": "The pattern has twists that lay the field on a spot (and one over the whole map), so \"around you\" is too narrow, and \"walk\" reads wrongly on a flying or hovering unit. The border with the other patterns is unchanged."
+          }
+        ],
+        "unit_links": [
+          {
+            "unit": "hw2.yapyap.methane-wagon",
+            "path": "abilities/0",
+            "pattern": "sap-enemy-fire",
+            "remove_fit_note": "abilities/0/patterns (wanted: buff-and-curse-aura)"
+          },
+          {
+            "unit": "hw2.yapyap.methane-wagon",
+            "path": "abilities/1",
+            "pattern": "sap-enemy-fire",
+            "remove_fit_note": ""
+          }
+        ],
+        "workshop_words": [
+          {
+            "id": "borrow-enemy-sight",
+            "gives": [
+              "mark",
+              "far"
+            ],
+            "wants": [
+              "friends",
+              "guard"
+            ]
+          },
+          {
+            "id": "call-ceasefire",
+            "gives": [
+              "tough"
+            ],
+            "wants": [
+              "friends"
+            ]
+          },
+          {
+            "id": "sap-enemy-fire",
+            "gives": [
+              "tough"
+            ],
+            "wants": [
+              "friends"
+            ]
+          }
+        ],
+        "top30_reasons": {
+          "sap-enemy-fire": "You curse a knot of enemies just before your team pushes, and for a few seconds their guns count for less. They can still move, shoot and use every key, so they fall back, sit it out behind cover or send in someone you missed. Try Weakening curse first, then Dread aura for a unit that fights up close. Watch the size of the cut: keep it modest and never let two of them add up, or the victims feel as helpless as in a stun."
+        },
+        "hard_control": [],
+        "look_alikes": [
+          {
+            "a": {
+              "pattern": "borrow-enemy-sight",
+              "variants": [
+                "held-link",
+                "hop-link"
+              ]
+            },
+            "b": {
+              "pattern": "reveal-area",
+              "variants": [
+                "tracking-reveal"
+              ]
+            },
+            "why": "Both let the team see around chosen enemies as they move. One card would hold the same play twice, though one asks the user to stay still."
+          },
+          {
+            "a": {
+              "pattern": "borrow-enemy-sight",
+              "variants": [
+                "all-eyes"
+              ]
+            },
+            "b": {
+              "pattern": "reveal-area",
+              "variants": [
+                "global-class-ping"
+              ]
+            },
+            "why": "One rare press that shows enemies anywhere on the map."
+          },
+          {
+            "a": {
+              "pattern": "call-ceasefire",
+              "variants": [
+                "truce-around-you",
+                "thrown-truce",
+                "held-truce"
+              ]
+            },
+            "b": {
+              "pattern": "lock-in-stasis",
+              "variants": [
+                "stasis-field"
+              ]
+            },
+            "why": "Both hold friend and foe in an area out of the fight, unhurtable, for a few seconds; only whether they can move differs."
+          },
+          {
+            "a": {
+              "pattern": "sap-enemy-fire",
+              "variants": [
+                "weakening-curse",
+                "dread-aura"
+              ]
+            },
+            "b": {
+              "pattern": "draw-fire",
+              "variants": [
+                "soften-them-all",
+                "blunt-their-fire"
+              ]
+            },
+            "why": "In both, enemies hit more softly for a while."
+          },
+          {
+            "a": {
+              "pattern": "sap-enemy-fire",
+              "variants": [
+                "dread-aura"
+              ]
+            },
+            "b": {
+              "pattern": "dampen-missile-fire",
+              "variants": [
+                "slow-all-attacks"
+              ]
+            },
+            "why": "Both are a small field with no key in which enemies do less damage."
+          },
+          {
+            "a": {
+              "pattern": "sap-enemy-fire",
+              "variants": [
+                "concussing-blast"
+              ]
+            },
+            "b": {
+              "pattern": "leave-hazard-zone",
+              "variants": [
+                "slow-field"
+              ]
+            },
+            "why": "Both are put on a place so that enemies there shoot more slowly."
+          },
+          {
+            "a": {
+              "pattern": "sap-enemy-fire",
+              "variants": [
+                "concussing-blast",
+                "weakening-curse"
+              ]
+            },
+            "b": {
+              "pattern": "lay-smoke",
+              "variants": [
+                "blinding-cloud"
+              ]
+            },
+            "why": "Both are thrown onto a gun line to make its fire count for little for a while."
+          },
+          {
+            "a": {
+              "pattern": "borrow-enemy-sight",
+              "variants": [
+                "held-link",
+                "hop-link"
+              ]
+            },
+            "b": {
+              "pattern": "launch-drones",
+              "variants": [
+                "piloted-drone"
+              ]
+            },
+            "why": "In both the user stands still and exposed while the screen is far away, to show the team what is there."
+          },
+          {
+            "a": {
+              "pattern": "sap-enemy-fire",
+              "variants": [
+                "concussing-blast"
+              ]
+            },
+            "b": {
+              "pattern": "suppress-with-fire",
+              "variants": [
+                "raking-burst",
+                "rooted-sweep",
+                "single-target-pin"
+              ]
+            },
+            "why": "Both are a key that spoils the aim of the enemies it catches for a moment, so that teammates win the exchange."
+          }
+        ],
+        "checks": "format-json: clean. validate.mjs .: exit 0, no line names the three patterns. pattern-lines test: 4/4. copy-check --only on all 13 cited addresses: 13 pages from cache, no shared runs, exit 0. workshop test: 24/25 with the old data/manifest.json (data version only), 25/25 with a rebuilt one; the old manifest is restored. check-generator-data.mjs still fails on 'rules points' (table has 93 patterns, data 96), a merge step. In memory, with the two Methane Wagon links, sap-enemy-fire ranks 29 with five franchises and call-ceasefire 59.",
+        "tool_problems": []
+      }
+    }
+  ]
+}

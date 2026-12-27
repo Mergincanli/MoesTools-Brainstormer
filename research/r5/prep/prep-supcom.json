@@ -1,0 +1,851 @@
+{
+ "game": "supcom",
+ "notes": {
+  "role_line": "### Supreme Commander (`supcom`)\n\nWritten in batch R5 preparation, before any Supreme Commander unit is coded, from the wiki's unit data templates and unit pages and the publisher's two manuals.\n\n- **Official text: the game's type name and one-line description.** Each unit has a type name (Medium Tank, Combat Scout, Mobile Light Artillery) and a short description, and most also a nickname (the two commanders have none). The wiki keeps them in the `Description`, `Description2` and `Nickname` fields of each `Template:Unitvalues <code>` page (for example [Template:Unitvalues UEL0201](https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0201)). The Seraphim entries of the German [Forged Alliance manual](https://manuals.thqnordic.com/SupremeCommander/SupremeCommanderFA_OnlineManual_DE.pdf) (from PDF page 11) say the same as their one-liners, so read `Description2` as game text. Cite the template as kind wiki, with a note that it carries the game's text.\n- **The manuals.** The [English manual of the original game](https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf) gives each launch unit a nickname and a short paragraph (UEF from PDF page 12, Cybran from 19, Aeon from 25). It has no Seraphim and none of the expansion's new units. The only [Forged Alliance manual](https://manuals.thqnordic.com/SupremeCommander/SupremeCommanderFA_OnlineManual_DE.pdf) on the publisher's site is in German and its unit entries cover Seraphim alone, so a new unit of another faction has just its type name and one-liner. Wiki pages repeat the older paragraphs in boxes marked as the vanilla description; cite those as kind wiki. Where the expansion replaced a unit (the Harbinger became the Harbinger Mark IV), the old paragraph describes the old unit. The copy-check cannot read a PDF: check paraphrases of the manuals by hand.\n- **Roles step 1 reads the type name**, since every unit has one. The one-liner and the manual paragraph feed roles steps 4 and 5 and roles.secondary, not step 1.\n  - Names a role: Mobile Anti-Air Gun (anti-air); Mobile Light Artillery and Mobile Heavy Artillery (siege); Attack Bomber and Strategic Bomber (bomber, so siege); Siege Tank and Siege Assault Bot (siege only where the stock weapon meets siege's description); Combat Scout, Land Scout and Air Scout (scout); Sniper Bot (marksman, given a long sniper weapon); Light Air Transport and the other air transports (transport, with two or more seats); Engineer and Field Engineer (engineer).\n  - Named but does not fit: Spy Plane (spy is an infiltrator alias, but the plane only watches; later steps make it scout); Torpedo Bomber (it drops torpedoes on ships and submarines, not bombs on defences).\n  - Names none: Medium Tank, Heavy Tank, Light Assault Bot, Heavy Assault Bot (assault alone names nothing), Interceptor (step 4 gives anti-air if it can hit nothing else), Air-Superiority Fighter, Frigate, Destroyer, Attack Submarine, Submarine Hunter, Mobile Missile Launcher, Mobile Shield Generator, Mobile Stealth Field System, Mobile Bomb, Guided Missile.\n  - Commanders (recommendation): in Support Armored Command Unit, \"Support\" marks a second commander and not healing, so neither commander's type name names a role. Their one-liners give the job as building, repair and command (the support commander is likened to a tier 3 engineer), so step 2 gives engineer, the primary batch R4 coded for Planetary Annihilation's commander.\n- **Strong-against and weak-against lines: none.** Neither the game text nor the manual sets them apart. Where a manual paragraph says in passing what a unit is good or poor against, read it for roles step 4 and the secondary drop rule when it names a kind of target (tanks or armour, aircraft, infantry). Ships, submarines, structures and experimentals match none of the three anti roles.",
+  "game_wide": "### Supreme Commander (`supcom`)\n\nWritten in batch R5 preparation, before any Supreme Commander unit is coded, from the Supreme Commander Wiki's mechanic pages and unit data templates and the original game's English manual. Everything here is Forged Alliance skirmish and multiplayer.\n\n- **Basic orders** (move, attack, attack ground, patrol, stop, assist or guard, hold or return fire, pause, queued waypoints): every unit that can act on them. No pattern ([manual](https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf), PDF page 8). The Ctrl+K key destroys your own units and works on any of them, so it gives no unit a self-destruct ability ([Reclaim](https://supcom.fandom.com/wiki/Reclaim)).\n- **Builders' orders are not game-wide** (engineers, both commanders and a few others): record them per unit, as batch R4 did for Planetary Annihilation. Build menu: build-structure for factories, economy, shield and sensor buildings; deploy-turret for defence turrets; build-cover for walls. Assisting another builder or a factory is part of build-structure; guarding a unit is a basic order ([Assist](https://supcom.fandom.com/wiki/Assist)). Repair: repair-allies ([Repair](https://supcom.fandom.com/wiki/Repair); also the Cybran Mantis and the Harbinger Mark IV). Reclaim: gather-resources; only engineers, both commanders, engineering drones, the Megalith and the Harbinger can ([Reclaim](https://supcom.fandom.com/wiki/Reclaim)). Capture takes enemy units and buildings over time for energy: link mind-control and capture-structure and add a fit_note for what they miss; commanders cannot be captured ([Capture](https://supcom.fandom.com/wiki/Capture); [Unit roles](https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities)). Aeon engineers, and Aeon support commanders with the sacrifice upgrade, can spend themselves to add to a build: an ability of their own, with no pattern that fits, so add a fit_note ([Engineer](https://supcom.fandom.com/wiki/Engineer); [Sacrifice](https://supcom.fandom.com/wiki/Sacrifice)).\n- **Veterancy** (earn-veterancy): in Forged Alliance armed units and attack buildings rank up five times, by kills alone; a rank raises health and regeneration and heals part of it once, with no extra damage. The data's `Veteran` field holds the kills per rank; where it is blank the unit never ranks (engineers other than the armed Sparky, transports, spy planes, mobile shield generators, the Deceiver) ([Veteran status](https://supcom.fandom.com/wiki/Veteran_status)). Leave earn-veterancy off every unit and give no ability the source veterancy.\n- **Wrecks** (on_death wreck, basis in-game): destroyed units leave wreckage that reclaimers turn back into mass, unless further damage wears it away ([Reclaim](https://supcom.fandom.com/wiki/Reclaim); [Mass](https://supcom.fandom.com/wiki/Mass)). So never add the respawn or bail-out default. No page read says whether a commander leaves a wreck: its coder checks the unit's own pages and codes wreck only if they say so.\n- **Death blasts** (on_death death-blast): per unit, from a weapon of category Death in its data. Both commanders explode, the armoured commander like a nuclear warhead ([Death Nuke](https://supcom.fandom.com/wiki/Death_Nuke)), and so do the Monkeylord, Megalith, Fatboy, Galactic Colossus and Ythotha ([Death weapon](https://supcom.fandom.com/wiki/Death_weapon); their Unitvalues pages). The CZAR, Soul Ripper and Ahwassa fall with a wide crash explosion, which I would count too. The small Air Crash of other aircraft only hurts what it lands on and does not count ([Air Crash](https://supcom.fandom.com/wiki/Air_Crash)). The Tempest and Atlantis data show no death weapon. The Loyalist lets off a stunning EMP as it dies that does next to no damage: not a death-blast; record it as a triggered ability ([Cybran T3 Siege Assault Bot](https://supcom.fandom.com/wiki/Cybran_T3_Siege_Assault_Bot)). Code death-blast and wreck together only where the sources show both.\n- **Crewed commanders, robot army**: the ACU and support commander carry a human pilot; every other unit is unmanned ([manual](https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf), PDF page 6; [Command unit](https://supcom.fandom.com/wiki/Command_unit)). Commanders are crewed-machine and solo; all else is uncrewed-machine, with no bail-out default. The game has no soldiers, and its assault bots are machines.\n- **Transports**: load, unload, ferry (a standing route that other transports can join) and lifting units straight from a factory are orders: leave them off ([Ferry](https://supcom.fandom.com/wiki/Ferry); [manual](https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf), PDF page 9). Units hang from clamps: a tier 1 unit takes one, tier 2 two, tier 3 or a commander four; put the number of clamps in crew.passengers.seats and what fits in crew.notes. Only the tier 1 assault bots of the UEF, Cybran and Aeon can fire while carried (the \"ghetto gunship\"; the Seraphim build none) ([Ghetto Gunship](https://supcom.fandom.com/wiki/Ghetto_Gunship); [Transport](https://supcom.fandom.com/wiki/Transport)). Because those riders can be aboard any air transport, code its seats passenger-firing, with one passive linking passenger-sets-weapon (not carry-passengers as well), and say in the summary that only those bots shoot. Their guns give no weapon entries. A downed transport loses its riders: say so in on_death.notes. The one-clamp UEF tier 2 gunship (Stinger) takes the same passive and no transport role.\n- **No garrisons, crates or side-wide powers**: none of the pages or manual parts read mentions any. Upgrades bought on a commander (weapons, shields, stealth, cloak, teleport, engineering suites) are its own: source upgrade, linking upgrade-in-field, never commander-power.\n- **Assassination mode** (lose-match-on-death): a player whose ACU dies loses and the rest of the army blows up ([Command unit](https://supcom.fandom.com/wiki/Command_unit); [manual](https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf)). As on Planetary Annihilation's commander, record on the ACU a triggered, innate ability linking lose-match-on-death. Support commanders have none.\n- **Team economy** (no pattern, no unit resource): mass and energy are the side's stock. Shields, radar, stealth and jamming fields, energy weapons (the Monkeylord's laser, overcharge) and built missiles all draw on it: say so in summaries, armour.notes and sensors.notes. When energy runs out, shields and powered intel, fields and weapons cut out, though land scouts' and other units' radar keeps working ([Energy stall](https://supcom.fandom.com/wiki/Energy_stall)). The commanders also make a little mass and energy themselves: a passive, innate, linking earn-while-active ([Mass](https://supcom.fandom.com/wiki/Mass); [Template:Unitvalues UEL0001](https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0001); [Template:Unitvalues UEL0301](https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0301)).\n- **Overcharge** (fire-power-shot; every ACU, and the Seraphim support commander once upgraded): a shot from the main gun on its own order, with a short cooldown, paid in team energy, hitting an area. It reaches land units, surface ships and shields but not aircraft or submerged units, and does little to commanders and buildings ([Overcharge Cannon](https://supcom.fandom.com/wiki/Overcharge_Cannon)). One active ability.\n- **Shields**: a personal shield is a recharging layer over health: armour model regen-shield (Titan, Obsidian, the Harbinger Mark IV, whose bubble covers little but itself, and commander shield upgrades). A dome over an area (Parashield, Asylum, Athanah, the UEF shield boat, Fatboy, Continental, UEF commander bubble upgrades) is an ability linking raise-shield: the owner's units fire out through it, enemies can walk inside, it collapses when drained and returns after a rebuild, engineers can assist it to recharge faster, and it needs energy ([Shield](https://supcom.fandom.com/wiki/Shield); [manual](https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf), PDF page 10). The Cybran have no mobile shields.\n- **Sight and intel** (sensor traits, per unit): sight identifies what it sees; radar shows unnamed blips much further out; sonar is radar for water; water vision shows what is submerged; omni beats stealth, cloak and jamming ([Intel](https://supcom.fandom.com/wiki/Intel)). From the unit data, a RadarRadius or SonarRadius gives radar (as batch R4 does) and an OmniRadius gives detector (both commanders, the tier 3 spy planes, the Galactic Colossus). Put water vision in sensors.notes. Submarines are out of radar and sight because they are under water, not through a trait of their own.\n- **Stealth** (no radar or sonar blip, still visible to the eye): apart from the Selen (see Cloak), every mobile stealth unit is Cybran ([Unit roles](https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities)). Self only: sensor trait stealth (Monkeylord, tier 2 submarine killer, tier 3 spy plane and air-superiority fighter; commander upgrades go in sensors.notes). Fields that hide allies while powered: the Deceiver and the tier 2 counter-intelligence boat get the sensor trait jammer, not the jam-sensors pattern ([Deceiver page](https://supcom.fandom.com/wiki/Cybran_T2_Mobile_Stealth_Field_System); [Cybran T2 Counter-Intelligence Boat](https://supcom.fandom.com/wiki/Cybran_T2_Counter-Intelligence_Boat)).\n- **Cloak** (pattern cloak: unseen by eye, still on radar, omni reveals): the Cybran commanders' upgrades; the Mole (its page says cloak only, though one wiki table files it under stealth); the Selen, hidden from eye and radar only while it stands still, as a passive linking cloak with no stealth trait ([Cloaking](https://supcom.fandom.com/wiki/Cloaking); [Cybran T1 Land Scout](https://supcom.fandom.com/wiki/Cybran_T1_Land_Scout); [Seraphim T1 Combat Scout](https://supcom.fandom.com/wiki/Seraphim_T1_Combat_Scout)).\n- **Radar jamming** (jam-sensors, not the jammer trait): it plants false blips on enemy radar and hides nothing. Only the UEF tier 1 frigate, the Sparky, the Cybran tier 3 heavy gunship and the UEF support commander with its jammer upgrade have it ([Radar Jamming](https://supcom.fandom.com/wiki/Radar_Jamming)). A passive (a toggle where a page shows a button) linking jam-sensors.\n- **Missiles and defences**: tactical missiles can be stopped in flight by tactical missile defences and are stopped by shields; strategic missiles only by the tier 3 defence building ([Tactical missile defense unit](https://supcom.fandom.com/wiki/Tactical_missile_defense_unit); [T3 strategic missile defense](https://supcom.fandom.com/wiki/T3_strategic_missile_defense)). A unit's own automatic defence against missiles or torpedoes (cruisers, battleships, destroyers, some submarines, the Loyalist, which turns missiles back) is not a weapon: armour model interceptor, plus a passive linking intercept-for-allies where it also covers others nearby ([Torpedo defense](https://supcom.fandom.com/wiki/Torpedo_defense)). A missile the player builds and launches by its own order (commander launcher upgrades, missile submarines) is an ability linking bombard-area; building it costs the team's stock.\n- **Air**: two effective layers. Gunships and transports fly low; some guns that reach the air (Cybran tier 1 gunship, the tier 2 gunships) hit only those, so list low-air without high-air. An anti-air weapon that reaches planes lists both ([Unit roles](https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities)).\n- **Aircraft fuel** (resource fuel, on aircraft with a FuelUseTime): an empty one crawls but can still shoot, refills slowly on the ground and at once on an air staging facility, a carrier, the Siren cruiser or the Fatboy; Forged Alliance's air experimentals need none ([Fuel](https://supcom.fandom.com/wiki/Fuel); [manual](https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf), PDF page 9). Storing, repairing and refuelling aircraft belong to the carrier's own entry.\n- **Water**: surface ships are hit like other targets. A submerged unit (submarines, and seabed walkers in water, commanders included) is hidden from radar and sight and can be hit by torpedoes and depth charges only, though area shots at the water can reach shallow ones; under water only torpedoes and tactical missiles fire ([Submerged](https://supcom.fandom.com/wiki/Submerged); [Attack-ground page](https://supcom.fandom.com/wiki/Attack_Submersibles_using_Attack_Ground_Command)). Torpedoes list naval; say in the summary that they also hit land units on the seabed. Submarines, the Seraphim tier 2 destroyer, the Tempest and the Atlantis can dive and surface on an order, losing some functions while under ([Dive](https://supcom.fandom.com/wiki/Dive)): a toggle linking burrow.\n- **Amphibious, hover and seabed**: hover units use mobility base hover and torpedoes miss them (Riptide; Aurora, Ascendant, Asylum, Blaze, Absolver; Zthuee, Iashavoh, Yenzyne, Athanah; Aeon and Seraphim engineers; the Aeon land scout by its movement type) ([Hover](https://supcom.fandom.com/wiki/Hover); [Template:Unitvalues UAL0101](https://supcom.fandom.com/wiki/Template:Unitvalues_UAL0101)). Seabed walkers take the trait amphibious (both commanders, Wagner, Brick, Percival, Othuum, Galactic Colossus, Fatboy, Monkeylord, Megalith, Ythotha), as do the floating UEF and Cybran engineers. The Salem is a destroyer that walks ashore, slowly ([Amphibious](https://supcom.fandom.com/wiki/Amphibious)).\n- **Crushing**: the land experimentals except the Fatboy flatten walls and ordinary land units (not commanders or experimentals): trait crush. No ordinary vehicle does ([Massive](https://supcom.fandom.com/wiki/Massive)).\n- **Regeneration** (armour model self-repair): per unit, where the data's RegenRate is above zero (both commanders and several experimentals). Veterancy's extra regeneration does not count.\n- **Adjacency** bonuses are between buildings only: nothing to code on units ([Adjacency bonus](https://supcom.fandom.com/wiki/Adjacency_bonus)).",
+  "registry_findings": [
+   {
+    "path": "cost_thresholds/basis",
+    "current": "\"... (T1 bombers in low, T1 frigates in high, T1 attack submarines in very high) ...\"",
+    "proposed": "\"Price = mass + energy / 150, the rate at which a Forged Alliance tech 2 mass fabricator turns energy into mass, so energy adds only a few per cent. Anchor: the UEF Pillar and Cybran Rhino, the T2 heavy tanks the wiki calls each faction's mainstay land unit, 198 mass and 990 energy each, about 205; thresholds at 0.5, 0.9, 1.4 and 2 times the anchor, rounded to the nearest 10. All T1 land units fall in very low (T1 bombers in low, T1 frigates in high except the Cybran Trident at 288 in medium, T1 attack submarines in very high), the Aeon Obsidian (360 mass) in high, and most T3 units and every experimental in very high, but the T3 spy planes (about 230) are medium.\"",
+    "evidence": "The data templates give the Cybran Trident (https://supcom.fandom.com/wiki/Template:Unitvalues_URS0103) 270 mass and 2700 energy, which is 288 by the registry formula and under the high threshold of 290; scripts/validate.mjs would map it to medium. The other three T1 frigates do land in high: https://supcom.fandom.com/wiki/Template:Unitvalues_UES0103 (280 and 2800, about 299), https://supcom.fandom.com/wiki/Template:Unitvalues_UAS0103 (290 and 2900, about 309), https://supcom.fandom.com/wiki/Template:Unitvalues_XSS0103 (300 and 3000, 320). Only the basis sentence is off; the thresholds themselves need no change.",
+    "severity": "wrong"
+   },
+   {
+    "path": "version_researched",
+    "current": "\"Forged Alliance patch 1.5.3599, the version recorded in the Supreme Commander Wiki's unit data (its SupComVersion field), as described there in October 2026. Forged Alliance Forever balance changes are not used unless a unit's notes say so.\"",
+    "proposed": "\"Forged Alliance patch 1.5.3599, the version recorded in the Supreme Commander Wiki's unit data (its SupComVersion field), as described there in October 2026. Forged Alliance Forever balance changes are not used unless a unit's notes say so. A later patch, 1.5.3603 (August 2009), stayed in beta, although the Steam build is reported to be based on it; its value changes are not used.\"",
+    "evidence": "https://supcom.fandom.com/wiki/Changelog, section 1.5.3603: it was the last official patch made for Forged Alliance, never left beta, was not switched on in GPGNet, and the Steam version was built on it. Its list changes, among other things, tier 2 tank speed and health, bomber, frigate and submarine costs, overcharge energy and the commander's death blast, so a Steam player may see other figures than the data templates (tagged 3599). Forum posts differ on what the shops ship (https://www.gog.com/forum/supreme_commander_series/fa_version_number/page1 shows 3599 on GOG; https://steamcommunity.com/app/9420/discussions/0/305509857565440871 reports 1.6.6 on Steam). Keeping 3599 is the sound choice, as the data templates are recorded at it; the note only records the difference. Choosing 3603 instead would be Mustafa's call.",
+    "severity": "unclear"
+   }
+  ],
+  "other_notes": "- **The commander needs a cost band.** games-r5.md says the ACU has none, but scripts/validate.mjs rejects a null band in a game with costs. Follow batch R4's Planetary Annihilation commander: band very-high, no raw price, the reason in cost_band.basis and an uncertain entry at cost_band. Availability is unique; support commanders are open and are priced like other units.\n- **Take values from the Unitvalues pages, not from prose.** Some mechanic pages quote later-patch figures (for example the energy cost on the Overcharge Cannon page).\n- **What the templates do not hold:** no list of the tooltip abilities and no target layers. Work out can_target from each weapon's WeaponCategory (Direct Fire, Direct Fire Naval, Direct Fire Experimental, Anti Air, Anti Navy, Artillery, Bomb, Missile, Defense, Death), the unit page and the roles-and-abilities table. That table is the wiki's own summary: check it against the unit page.\n- **Sensor fields** in the templates: RadarRadius, SonarRadius, OmniRadius, WaterVisionRadius, VisionRadius and StealthRadius (Self for a personal one, a number for a field). Jamming has no field there; take it from the Radar Jamming page.\n- **Unit codes** seen: UEL, UEA, UES (UEF); URL, URA, URS (Cybran); UAL, UAA, UAS (Aeon); XSL, XSA, XSS (Seraphim). Some units added by the expansion start with X or D (XRL0302 Fire Beetle, XRL0403 Megalith, XAS0204 Vesper, DAL0310 Absolver, DAA0206 Mercy).\n- **Manual-only mechanics to treat with care:** wiki boxes marked vanilla, and the English manual, describe the game before the expansion; check the unit's data before using a claim from them.\n- **Self-killing units:** the Fire Beetle (set off by hand; it does not explode when merely destroyed) and the Aeon Mercy guided missile are self-destruct abilities, not death outcomes (https://supcom.fandom.com/wiki/Cybran_T2_Mobile_Bomb, https://supcom.fandom.com/wiki/Kamikaze).",
+  "pages_read": [
+   "https://supcom.fandom.com/wiki/Veteran_status",
+   "https://supcom.fandom.com/wiki/Reclaim",
+   "https://supcom.fandom.com/wiki/Repair",
+   "https://supcom.fandom.com/wiki/Assist",
+   "https://supcom.fandom.com/wiki/Transport",
+   "https://supcom.fandom.com/wiki/Ferry",
+   "https://supcom.fandom.com/wiki/Shield",
+   "https://supcom.fandom.com/wiki/Intel",
+   "https://supcom.fandom.com/wiki/Radar_Jamming",
+   "https://supcom.fandom.com/wiki/Engineer",
+   "https://supcom.fandom.com/wiki/Tactical_missile_defense_unit",
+   "https://supcom.fandom.com/wiki/T3_strategic_missile_defense",
+   "https://supcom.fandom.com/wiki/Tactical_missile_launcher",
+   "https://supcom.fandom.com/wiki/Strategic_missile_launcher",
+   "https://supcom.fandom.com/wiki/Torpedo_defense",
+   "https://supcom.fandom.com/wiki/Overcharge_Cannon",
+   "https://supcom.fandom.com/wiki/Adjacency_bonus",
+   "https://supcom.fandom.com/wiki/Fuel",
+   "https://supcom.fandom.com/wiki/Air_staging_facility",
+   "https://supcom.fandom.com/wiki/Aircraft_carrier",
+   "https://supcom.fandom.com/wiki/Amphibious",
+   "https://supcom.fandom.com/wiki/Hover",
+   "https://supcom.fandom.com/wiki/Death_Nuke",
+   "https://supcom.fandom.com/wiki/Death_weapon",
+   "https://supcom.fandom.com/wiki/Energy_stall",
+   "https://supcom.fandom.com/wiki/Submarine_unit",
+   "https://supcom.fandom.com/wiki/Capture",
+   "https://supcom.fandom.com/wiki/Command_unit",
+   "https://supcom.fandom.com/wiki/Stealth_unit",
+   "https://supcom.fandom.com/wiki/Cloaking",
+   "https://supcom.fandom.com/wiki/Naval_units",
+   "https://supcom.fandom.com/wiki/Torpedo",
+   "https://supcom.fandom.com/wiki/Dive",
+   "https://supcom.fandom.com/wiki/Attack_Submersibles_using_Attack_Ground_Command",
+   "https://supcom.fandom.com/wiki/Air_Crash",
+   "https://supcom.fandom.com/wiki/Debris",
+   "https://supcom.fandom.com/wiki/Massive",
+   "https://supcom.fandom.com/wiki/Submerged",
+   "https://supcom.fandom.com/wiki/Sacrifice",
+   "https://supcom.fandom.com/wiki/Range",
+   "https://supcom.fandom.com/wiki/Changelog",
+   "https://supcom.fandom.com/wiki/Tech",
+   "https://supcom.fandom.com/wiki/Cybran_Nation",
+   "https://supcom.fandom.com/wiki/Aeon_Illuminate",
+   "https://supcom.fandom.com/wiki/Seraphim",
+   "https://supcom.fandom.com/wiki/United_Earth_Federation",
+   "https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities",
+   "https://supcom.fandom.com/wiki/Aeon_T3_Heavy_Assault_Bot",
+   "https://supcom.fandom.com/wiki/Mass",
+   "https://supcom.fandom.com/wiki/T1_light_assault_bot",
+   "https://supcom.fandom.com/wiki/T2_air_transport",
+   "https://supcom.fandom.com/wiki/Ghetto_Gunship",
+   "https://supcom.fandom.com/wiki/Kamikaze",
+   "https://supcom.fandom.com/wiki/UEF_T1_Medium_Tank",
+   "https://supcom.fandom.com/wiki/UEF_Armored_Command_Unit",
+   "https://supcom.fandom.com/wiki/UEF_T2_Field_Engineer",
+   "https://supcom.fandom.com/wiki/UEF_Experimental_Mobile_Factory",
+   "https://supcom.fandom.com/wiki/UEF_T3_Support_Armored_Command_Unit",
+   "https://supcom.fandom.com/wiki/Cybran_T1_Land_Scout",
+   "https://supcom.fandom.com/wiki/Cybran_T2_Destroyer",
+   "https://supcom.fandom.com/wiki/Cybran_T2_Mobile_Bomb",
+   "https://supcom.fandom.com/wiki/Cybran_T2_Mobile_Stealth_Field_System",
+   "https://supcom.fandom.com/wiki/Cybran_T2_Counter-Intelligence_Boat",
+   "https://supcom.fandom.com/wiki/Cybran_T3_Heavy_Gunship",
+   "https://supcom.fandom.com/wiki/Cybran_T3_Siege_Assault_Bot",
+   "https://supcom.fandom.com/wiki/Seraphim_T1_Combat_Scout",
+   "https://supcom.fandom.com/wiki/Seraphim_T2_Destroyer",
+   "https://supcom.fandom.com/wiki/T3_spy_plane",
+   "https://supcom.fandom.com/wiki/Template:Unitbox",
+   "https://supcom.fandom.com/wiki/Template:Unitbox_heavy",
+   "https://supcom.fandom.com/wiki/Template:Mergebox",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0201",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_URL0402",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UAL0401",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0001",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UAL0202",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0106",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0105",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEA0107",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEA0102",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_URS0201",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEA0302",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_URL0306",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0101",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_URL0106",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UAL0106",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0202",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_URL0202",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0202",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0201",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UES0103",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UES0203",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEA0103",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XSA0302",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_URA0302",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XSS0103",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_URS0203",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UAS0203",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XSS0203",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UAS0103",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_URS0103",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UAA0103",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XSA0103",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_URA0103",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UAA0302",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0103",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UAL0101",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UAS0102",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0307",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_DAL0310",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEA0303",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0303",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UAL0303",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0305",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0307",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_URL0303",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XRL0302",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0401",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0401",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XRL0403",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UAA0310",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_URA0401",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XSA0402",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UAS0401",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UES0401",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_DAA0206",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0301",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0104",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEA0101",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEA0304",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0304",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0303",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0209",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEA0204",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0103",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0111",
+   "https://supcom.fandom.com/wiki/Template:Unitvalues_XAS0204",
+   "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf",
+   "https://manuals.thqnordic.com/SupremeCommander/SupremeCommanderFA_OnlineManual_DE.pdf",
+   "https://www.gog.com/forum/supreme_commander_series/fa_version_number/page1",
+   "https://steamcommunity.com/app/9420/discussions/0/305509857565440871"
+  ],
+  "tool_problems": [
+   "curl: asked for the manuals at store.steampowered.com/manual/9420 and /manual/9350; both redirected to the store home page, so no manual came from Steam.",
+   "Publisher manual site (manuals.thqnordic.com): no English Forged Alliance manual is listed, only a German one.",
+   "grep in the shell (ugrep): refused a bounded-repeat search pattern as too complex; reran it as a Perl-style search."
+  ]
+ },
+ "verdicts": {
+  "verdicts": [
+   {
+    "claim": "Role line, Official text: the Description, Description2 and Nickname fields of the Unitvalues templates hold the game text; \"the two commanders have none\" (nickname)",
+    "real": false,
+    "reason": "The fields are right. The nickname remark is incomplete: the engineers of the UEF, Cybran and Aeon have no nickname either, at every tier. Only the Seraphim engineers have one.",
+    "evidence": "https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0105 has an empty Nickname; reading the templates of all 183 mobile units through the wiki API shows the same for UEL0208, UEL0309, URL0105, URL0208, URL0309, UAL0105, UAL0208, UAL0309 and the Aeon sonar platform, while https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0105 has one.",
+    "correction": "Each unit has a type name and a short description, and most also a nickname (the commanders, the UEF, Cybran and Aeon engineers and the Aeon sonar platform have none)."
+   },
+   {
+    "claim": "Role line: the Seraphim entries of the German Forged Alliance manual say the same as the one-liners, so Description2 is game text",
+    "real": false,
+    "reason": "Mostly the same, not always. The conclusion (read Description2 as game text) still stands.",
+    "evidence": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommanderFA_OnlineManual_DE.pdf PDF pages 10 to 14 against the XSL, XSA and XSS templates: the manual line for the Suthanus adds an energy being that attacks nearby units, the one for the Athanah adds wide cover, and the transport lines leave out the capacity that Description2 gives.",
+    "correction": "The Seraphim entries of the German manual (from PDF page 11) match their one-liners closely, with small differences (Suthanus, Athanah, transports), so read Description2 as game text and cite the manual only for what it adds."
+   },
+   {
+    "claim": "Role line: English manual entries start at PDF page 12 (UEF), 19 (Cybran) and 25 (Aeon)",
+    "real": false,
+    "reason": "UEF and Cybran are right. Page 25 holds only Aeon background text; the Aeon units start on page 26.",
+    "evidence": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf read page by page with pdftotext: page 25 has no unit entry, page 26 starts the Aeon units.",
+    "correction": "UEF from PDF page 12, Cybran from 19, Aeon from 26."
+   },
+   {
+    "claim": "Role line: the English manual has no Seraphim, and the German one is the only Forged Alliance manual on the publisher site",
+    "real": true,
+    "reason": "Confirmed.",
+    "evidence": "The folder list at https://manuals.thqnordic.com (SupremeCommander) names three files: a German and an English manual of the first game and a German one of the expansion. A text search of the English one finds no Seraphim unit."
+   },
+   {
+    "claim": "Role line: wiki pages repeat the older manual paragraphs in boxes marked as the vanilla description",
+    "real": false,
+    "reason": "Not reliable. For the Mole the box and the printed manual say opposite things, and the Harbinger wording differs too, so a coder cannot take the box for the manual.",
+    "evidence": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf PDF page 19 has the Mole hidden from radar and open to view; the box on https://supcom.fandom.com/wiki/Cybran_T1_Land_Scout has it the other way round. The Harbinger entry of the manual and the box on https://supcom.fandom.com/wiki/Aeon_T3_Heavy_Assault_Bot differ on whether the repair is for itself or for others.",
+    "correction": "Wiki pages carry boxes marked as the vanilla description. They are close to the printed manual but not always the same (the Mole box even reverses it). Quote the manual from the PDF, and cite a box as kind wiki."
+   },
+   {
+    "claim": "Role line: where the expansion replaced a unit (Harbinger to Harbinger Mark IV), the old paragraph describes the old unit",
+    "real": true,
+    "reason": "Confirmed.",
+    "evidence": "https://supcom.fandom.com/wiki/Aeon_T3_Heavy_Assault_Bot gives the older Harbinger its own section; https://supcom.fandom.com/wiki/Template:Unitvalues_UAL0303 names the Mark IV."
+   },
+   {
+    "claim": "Role line: Roles step 1 reads the type name; the list of names that do and do not name a role",
+    "real": false,
+    "reason": "The rulings given are sound, but the printed manual uses other type names than the game data, and the note does not say which one decides. Several type names that hold a role word are not ruled on either.",
+    "evidence": "The manual (https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf) calls the Titan and the Harbinger Siege Assault Bot, the Mantis Heavy Assault Bot, the Colossus Sacred Assault Bot and the CZAR Flying Fortress; the Description fields of UEL0303, UAL0303, URL0107, UAL0401 and UAA0310 say otherwise (Heavy Assault Bot for the first two, Assault Bot for the Mantis). Not ruled on: Fighter/Bomber (DEA0202, DRA0202), Experimental Bomber (XSA0402), AA Gunship (XAA0305), Mobile AA Flak Artillery and Mobile Anti-Air Cannon (tier 2), the Scathis artillery (URL0401), Experimental Aircraft Carrier (UES0401).",
+    "correction": "Add: the Description field of the Forged Alliance data decides, not the type line of the 2007 manual (which has Siege Assault Bot for the Titan and the old Harbinger). Add to names a role: Fighter/Bomber and Experimental Bomber (bomber, so siege; Fighter alone names nothing), AA Gunship, Mobile AA Flak Artillery and Mobile Anti-Air Cannon (anti-air; in the flak name, artillery is only the kind of gun), and the type name of the Scathis, a rapid-fire artillery piece (siege)."
+   },
+   {
+    "claim": "Role line, Commanders: engineer as primary role",
+    "real": true,
+    "reason": "Confirmed. Planetary Annihilation's commander is coded engineer first, with support and area-denial as secondary roles, and the one-liners here fit.",
+    "evidence": "https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0001 and https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0301 (Description2); the Commander entry in data/units/pa.json."
+   },
+   {
+    "claim": "Role line, Strong-against and weak-against lines: none; only manual paragraphs say in passing what a unit is good or poor against",
+    "real": false,
+    "reason": "There are no set-apart lines, that part holds. But the one-line descriptions of the current game also name targets, and Seraphim and expansion units have nothing else.",
+    "evidence": "Description2 of UEL0104 (Archer) and XSL0104 (Ia-istle) names cheap aircraft; UEL0106 (Mech Marine) and URL0106 (Hunter) name weak units; XAS0204 (Vesper) names ships above and below the water; XAA0202 (Swift Wind) names gunships and bombers; XEL0305 (Percival) names defences and buildings; https://supcom.fandom.com/wiki/Template:Unitvalues_DAL0310 (Absolver) is said to do little to units.",
+    "correction": "Where a one-liner (Description2) or a manual paragraph says in passing what a unit is good or poor against, read it for roles step 4 and the secondary drop rule when it names a kind of target."
+   },
+   {
+    "claim": "Basic orders are universal keys; the Ctrl+K key gives no unit a self-destruct ability",
+    "real": true,
+    "reason": "Confirmed.",
+    "evidence": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf PDF page 8 lists the orders; https://supcom.fandom.com/wiki/Reclaim describes the key as a way to kill your own units."
+   },
+   {
+    "claim": "Builders: which units reclaim, repair and capture; commanders cannot be captured; assisting is part of build-structure",
+    "real": true,
+    "reason": "The lists hold. Two facts are missing from them (see the list of missing points: reclaiming live enemies).",
+    "evidence": "https://supcom.fandom.com/wiki/Reclaim, https://supcom.fandom.com/wiki/Repair, https://supcom.fandom.com/wiki/Assist, https://supcom.fandom.com/wiki/Capture; the same coding as batch R4 used for Planetary Annihilation (research/registry-notes/games-r4.md, line 344)."
+   },
+   {
+    "claim": "Sacrifice (Aeon engineers): an ability with no pattern that fits, so add a fit_note",
+    "real": false,
+    "reason": "The pattern library already has it twice, with Supreme Commander as the example: sacrifice-for-allies (an example entry for the Aeon engineers, and the variant spend-self names them) and boost-production (its engineer example ends with the same act, and the variant spend-yourself names them).",
+    "evidence": "grep of supcom in data/patterns/sacrifice-for-allies.json and data/patterns/boost-production.json; https://supcom.fandom.com/wiki/Sacrifice; https://supcom.fandom.com/wiki/Engineer.",
+    "correction": "Aeon engineers, and Aeon support commanders with the sacrifice upgrade, can spend themselves to add to a build: an active ability of their own linking sacrifice-for-allies and boost-production. No fit_note."
+   },
+   {
+    "claim": "Veterancy: ranks by kills alone, five ranks, more health and regeneration, one heal, no extra damage; leave earn-veterancy off",
+    "real": true,
+    "reason": "Confirmed.",
+    "evidence": "https://supcom.fandom.com/wiki/Veteran_status."
+   },
+   {
+    "claim": "Veterancy: units with a blank Veteran field are engineers other than the Sparky, transports, spy planes, mobile shield generators and the Deceiver",
+    "real": false,
+    "reason": "Transports is wrong as written: every tier 2 transport and the Continental are armed and have a value of 3. Only the four tier 1 light transports are blank. The list also leaves out many blank units.",
+    "evidence": "https://supcom.fandom.com/wiki/Template:Unitvalues_UEA0104, https://supcom.fandom.com/wiki/Template:Unitvalues_UAA0104, https://supcom.fandom.com/wiki/Template:Unitvalues_URA0104, https://supcom.fandom.com/wiki/Template:Unitvalues_XSA0104 and https://supcom.fandom.com/wiki/Template:Unitvalues_XEA0306 all show 3; https://supcom.fandom.com/wiki/Template:Unitvalues_UEA0107 is blank. Reading all 183 mobile units through the API shows blanks too for the air scouts, the Mole, the Bulwark, the Mermaid, the Aeon and Cybran sonar platforms, the Fire Beetle, the Mercy, the engineering drones and the Othuy.",
+    "correction": "Where Veteran is blank the unit shows no ranks: engineers other than the armed Sparky, engineering drones, the tier 1 light transports (tier 2 transports and the Continental do rank), air scouts, spy planes, the Mole, mobile shield generators, the Bulwark, the Deceiver, the Mermaid, the Aeon and Cybran sonar platforms, the Fire Beetle, the Mercy and the Othuy."
+   },
+   {
+    "claim": "Wrecks: destroyed units leave wreckage that can be reclaimed; no page says whether a commander leaves one",
+    "real": true,
+    "reason": "Confirmed as far as checked: the commander pages read and the pages on death say nothing about a wreck.",
+    "evidence": "https://supcom.fandom.com/wiki/Reclaim; https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf PDF page 7; a search for wreck in https://supcom.fandom.com/wiki/Command_unit, https://supcom.fandom.com/wiki/Death_Nuke and the commander pages of three factions (UEF, Cybran, Seraphim; the Aeon one was not read) finds nothing on it."
+   },
+   {
+    "claim": "Wrecks: \"So never add the respawn or bail-out default\"",
+    "real": false,
+    "reason": "Right as a rule on defaults, but as worded it would also stop a coder from recording the one real case. The death of a Ythotha lets out a fighting energy being, the Othuy. The bail-out rule in docs/fields.md counts a fighting unit that comes out of the wreck.",
+    "evidence": "https://supcom.fandom.com/wiki/Seraphim_Experimental_Assault_Bot and https://supcom.fandom.com/wiki/Seraphim_Unidentified_Residual_Energy_Signature: it appears when the Ythotha dies, cannot be hurt, shoots for about half a minute, hurts both sides and then goes; it does not come if the Ythotha was being reclaimed at that moment. https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0402.",
+    "correction": "So never add the respawn or bail-out default. One unit has a real bail-out: the Ythotha releases the Othuy, an energy being that cannot be hurt and fights for about 30 seconds. Code bail-out beside death-blast and wreck, and name the Othuy in on_death.notes."
+   },
+   {
+    "claim": "Death blasts: both commanders, Monkeylord, Megalith, Fatboy, Galactic Colossus and Ythotha; none in the Tempest and Atlantis data; the Loyalist EMP is not a death-blast",
+    "real": true,
+    "reason": "Confirmed in the data: each has a named weapon of category Death with a wide radius, and the Tempest and Atlantis have none.",
+    "evidence": "https://supcom.fandom.com/wiki/Template:Unitvalues_URL0402, https://supcom.fandom.com/wiki/Template:Unitvalues_XRL0403, https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0401, https://supcom.fandom.com/wiki/Template:Unitvalues_UAL0401, https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0401, https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0001, https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0301, https://supcom.fandom.com/wiki/Template:Unitvalues_UAS0401, https://supcom.fandom.com/wiki/Template:Unitvalues_UES0401; https://supcom.fandom.com/wiki/Cybran_T3_Siege_Assault_Bot."
+   },
+   {
+    "claim": "Death blasts: the CZAR, Soul Ripper and Ahwassa crash explosions, \"which I would count too\"",
+    "real": false,
+    "reason": "The facts hold, but this is an opinion in the first person and not a rule a coder can follow. The Novax satellite also comes down hard, and the note does not say how to treat it.",
+    "evidence": "Air Crash rows: UAA0310 15000 damage over radius 15, XSA0402 10000 over 8, URA0401 5000 over 4, XEA0002 (satellite) 3000 over 2; ordinary aircraft 10 to 500 over about 1. https://supcom.fandom.com/wiki/Air_Crash.",
+    "correction": "The CZAR, Ahwassa and Soul Ripper fall with a wide, heavy crash explosion: code death-blast. The Novax satellite crash is as strong but narrow (radius 2): name it in on_death.notes, no death-blast. The Air Crash of all other aircraft only hurts what it lands on and does not count."
+   },
+   {
+    "claim": "Crewed commanders: the ACU and support commander carry a human pilot; every other unit is unmanned",
+    "real": false,
+    "reason": "The pilot and the robot army are right. \"Human\" is wrong for the Seraphim, who are aliens.",
+    "evidence": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf PDF page 6 (one pilot, an army of robots); https://supcom.fandom.com/wiki/Command_unit; https://supcom.fandom.com/wiki/Seraphim (an alien race).",
+    "correction": "The ACU and support commander carry a pilot (human, or an alien for the Seraphim); every other unit is unmanned."
+   },
+   {
+    "claim": "Transports: loading, ferry and lifting from a factory are orders; clamps 1, 2 and 4 by tier; riders die with the transport",
+    "real": true,
+    "reason": "Confirmed as rules of thumb. Three exceptions are in the list of missing points.",
+    "evidence": "https://supcom.fandom.com/wiki/Transport; https://supcom.fandom.com/wiki/Ferry; https://supcom.fandom.com/wiki/T2_air_transport."
+   },
+   {
+    "claim": "Transports: \"Only the tier 1 assault bots of the UEF, Cybran and Aeon can fire while carried\"",
+    "real": false,
+    "reason": "The set is too wide. Only the light assault bots do (Mech Marine, Hunter, Flare). The Cybran Mantis is also a tier 1 unit whose type name is Assault Bot, and it is not one of them.",
+    "evidence": "https://supcom.fandom.com/wiki/Ghetto_Gunship; https://supcom.fandom.com/wiki/T1_light_assault_bot; https://supcom.fandom.com/wiki/Transport; the table on https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities; https://supcom.fandom.com/wiki/Template:Unitvalues_URL0107 (Description: Assault Bot).",
+    "correction": "Only the light assault bots (Mech Marine, Hunter, Flare) can fire while carried; the Mantis, an Assault Bot, cannot."
+   },
+   {
+    "claim": "Stinger: one clamp, same passive, no transport role",
+    "real": true,
+    "reason": "Confirmed; the transport role needs two or more seats.",
+    "evidence": "https://supcom.fandom.com/wiki/UEF_T2_Gunship; the coding rule of transport in docs/vocabularies.md."
+   },
+   {
+    "claim": "No garrisons, crates or side-wide powers; commander upgrades are source upgrade with upgrade-in-field",
+    "real": true,
+    "reason": "Confirmed as a negative: a text search of the English manual and the pages read finds none.",
+    "evidence": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf; https://supcom.fandom.com/wiki/UEF_Armored_Command_Unit."
+   },
+   {
+    "claim": "Assassination mode: triggered, innate ability linking lose-match-on-death on the ACU only",
+    "real": true,
+    "reason": "Confirmed; the pattern file already has this example and Planetary Annihilation's commander is coded this way.",
+    "evidence": "https://supcom.fandom.com/wiki/Command_unit; https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf PDF page 32; data/patterns/lose-match-on-death.json."
+   },
+   {
+    "claim": "Team economy, energy stall, and the commanders' own income as earn-while-active",
+    "real": true,
+    "reason": "Confirmed.",
+    "evidence": "https://supcom.fandom.com/wiki/Energy_stall; https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0001 (10 energy, 1 mass a second); https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0301 (200 and 2)."
+   },
+   {
+    "claim": "Overcharge: fire-power-shot on every ACU and the upgraded Seraphim support commander; what it hits",
+    "real": true,
+    "reason": "Confirmed.",
+    "evidence": "https://supcom.fandom.com/wiki/Overcharge_Cannon; https://supcom.fandom.com/wiki/Changelog (a 3598 fix concerns the Seraphim support commander using it before the upgrade)."
+   },
+   {
+    "claim": "Shields: which units have a personal shield or a dome; the Cybran have no mobile shields",
+    "real": true,
+    "reason": "Confirmed against the ShieldMaxHealth and ShieldRadius fields of all mobile units.",
+    "evidence": "UEL0303, UAL0202, UAL0303 (radius 2.5), UEL0307, UAL0307, XSL0307, XES0205, UEL0401, XEA0306 in the Unitvalues templates; https://supcom.fandom.com/wiki/Shield; https://supcom.fandom.com/wiki/Cybran_T2_Counter-Intelligence_Boat."
+   },
+   {
+    "claim": "Sight and intel: RadarRadius or SonarRadius gives radar, OmniRadius gives detector; who has omni",
+    "real": true,
+    "reason": "Confirmed. The table and the data agree on the omni units.",
+    "evidence": "https://supcom.fandom.com/wiki/Intel; OmniRadius read in all mobile unit templates."
+   },
+   {
+    "claim": "Stealth, self only: sensor trait stealth",
+    "real": false,
+    "reason": "This breaks two rulings already made. Our stealth trait also hides a unit from sight. A unit hidden only from radar got no trait and a fit_note in batch R1 (RA2 NightHawk) and again in R4 (PA Kraken). The trait is also for things that are always on, while this stealth costs most units energy and can then be switched off (the Spook has it free and always on), and the word list never gives it to a huge unit such as the Monkeylord.",
+    "evidence": "research/registry-notes/games-r1.md line 386; research/registry-notes/games-r4.md line 412; docs/vocabularies.md, stealth; https://supcom.fandom.com/wiki/Stealth_unit; https://supcom.fandom.com/wiki/Template:Unitvalues_URL0402 (250 energy a second); https://supcom.fandom.com/wiki/Template:Unitvalues_URA0302 (no upkeep, and its one-liner calls the stealth permanent).",
+    "correction": "**Stealth** (no radar or sonar blip, still visible to the eye). Self only: give no sensor trait, because our stealth trait also hides a unit from sight. Say in sensors.notes that it is hidden from radar and sonar, and that this draws energy and can be switched off (not on the Spook, whose stealth is free and permanent), and add a fit_note at sensors/traits, as for RA2's NightHawk and PA's Kraken."
+   },
+   {
+    "claim": "Stealth, self only: the units are the Monkeylord, tier 2 submarine killer, tier 3 spy plane and air-superiority fighter",
+    "real": false,
+    "reason": "The Cybran tier 3 strategic bomber (Revenant) has it too. The wiki abilities table leaves it out, which is probably why it was missed.",
+    "evidence": "https://supcom.fandom.com/wiki/Template:Unitvalues_URA0304 (StealthRadius Self, 60 energy a second); https://supcom.fandom.com/wiki/Cybran_T3_Strategic_Bomber says every tier 3 Cybran aircraft but the Wailer has it.",
+    "correction": "Self only: Monkeylord, Barracuda, Spook, Gemini and Revenant, and the Cybran commanders once upgraded."
+   },
+   {
+    "claim": "Stealth fields: the Deceiver and the tier 2 counter-intelligence boat get the sensor trait jammer",
+    "real": true,
+    "reason": "The coding fits Planetary Annihilation's Nyx. One more mobile unit has such a field: the Cybran tier 3 sonar platform (Flood XR), which can sail.",
+    "evidence": "https://supcom.fandom.com/wiki/Template:Unitvalues_URL0306 (radius 18), https://supcom.fandom.com/wiki/Template:Unitvalues_XRS0205 (40), https://supcom.fandom.com/wiki/Template:Unitvalues_URS0305 (45, MotionType Water, speed 4.5); research/registry-notes/games-r4.md line 411.",
+    "correction": "Add the tier 3 sonar platform (Flood XR). Say in sensors.notes that the field costs energy, stops when power runs out, and in the Deceiver's case does not hide aircraft."
+   },
+   {
+    "claim": "Cloak: Cybran commander upgrades, the Mole (cloak only), the Selen while it stands still",
+    "real": true,
+    "reason": "Confirmed, with a wider disagreement than the note says about the Mole: the printed manual is on the side of the table (radar stealth, visible), while its page, the Cloaking and Intel pages, the data and the one-liner of the current game say cloak.",
+    "evidence": "https://supcom.fandom.com/wiki/Template:Unitvalues_URL0101 (Self, cloak only, 10 energy a second; Description2 names a cloaking field); https://supcom.fandom.com/wiki/Cloaking; https://supcom.fandom.com/wiki/Seraphim_T1_Combat_Scout; https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf PDF page 19.",
+    "correction": "The Mole: its page, the Cloaking page and the unit data say cloak only; the abilities table and the 2007 manual (page 19) say hidden from radar. Follow the data and the one-liner, link cloak, and add an uncertain entry."
+   },
+   {
+    "claim": "Radar jamming: only the UEF frigate, Sparky, Wailer and the upgraded UEF support commander; jam-sensors",
+    "real": true,
+    "reason": "Confirmed.",
+    "evidence": "https://supcom.fandom.com/wiki/Radar_Jamming; the abilities table."
+   },
+   {
+    "claim": "Missiles and defences: tactical and strategic missiles; a unit's own automatic defence is the armour model interceptor",
+    "real": true,
+    "reason": "The rules hold, but the list in brackets is far from complete, and the Loyalist's missile deflector is on its page only, not in its data.",
+    "evidence": "Weapons of category Defense in the templates: UAS0103 (Aeon frigate), XES0102 (Cooper), XRS0205 (Mermaid), XES0307 (Neptune, against both kinds), XAS0306 (Torrent), URS0303 (Cybran carrier), XRL0305 (Brick), XRL0403 (Megalith), UAS0401 (Tempest), XSS0203 (Seraphim tier 1 submarine), besides the ships named; https://supcom.fandom.com/wiki/Cybran_T3_Siege_Assault_Bot.",
+    "correction": "A unit has it when its data shows a weapon of category Defense. Beside cruisers, battleships, destroyers and some submarines these are the Aeon frigate, the Cooper, the Mermaid, the Neptune, the Torrent, the Cybran carrier, the Brick, the Megalith and the Tempest. The Loyalist's deflector is on its page only."
+   },
+   {
+    "claim": "Missiles built and launched on an order are bombard-area (commander upgrades, missile submarines)",
+    "real": true,
+    "reason": "Confirmed; the Seraphim battleship also belongs here.",
+    "evidence": "https://supcom.fandom.com/wiki/Template:Unitvalues_XSS0302 shows a strategic missile launcher with reach 1024; https://supcom.fandom.com/wiki/T3_strategic_missile_submarine.",
+    "correction": "Add the Seraphim battleship (Hauthuum), which carries a strategic missile launcher."
+   },
+   {
+    "claim": "Air: gunships and transports are low; guns that reach only them list low-air without high-air",
+    "real": true,
+    "reason": "Confirmed for the four gunships named in the table.",
+    "evidence": "https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities."
+   },
+   {
+    "claim": "Aircraft fuel: an empty aircraft crawls but still shoots, and refills on the ground or at a staging unit",
+    "real": false,
+    "reason": "True in general, but two groups break the rule and the note says nothing of them. A Mercy that runs dry blows up, and it cannot dock or refuel. Transports cannot use staging units or carriers; they refill quickly on the ground instead.",
+    "evidence": "https://supcom.fandom.com/wiki/Aeon_T2_Guided_Missile; https://supcom.fandom.com/wiki/Template:Unitvalues_DAA0206 (fuel for 1:10); https://supcom.fandom.com/wiki/Fuel.",
+    "correction": "Add: transports cannot use staging facilities or carriers and refill quickly once landed. The Mercy has about a minute of fuel, cannot refuel or dock, and explodes when it runs out."
+   },
+   {
+    "claim": "Water: submerged units are hidden from radar and sight and only torpedoes and depth charges reach them",
+    "real": true,
+    "reason": "Confirmed.",
+    "evidence": "https://supcom.fandom.com/wiki/Submerged; https://supcom.fandom.com/wiki/Attack_Submersibles_using_Attack_Ground_Command."
+   },
+   {
+    "claim": "Water: submarines, the Seraphim destroyer, the Tempest and the Atlantis dive and surface on an order: a toggle linking burrow",
+    "real": false,
+    "reason": "The pattern is right, but two things are missing. The tier 1 submarine page says the Aeon Sylph can never come up, against the Dive page, which gives the order to all submarines. And docs/fields.md says a burrow button brings a mode, so a toggle alone is not enough.",
+    "evidence": "https://supcom.fandom.com/wiki/Dive; https://supcom.fandom.com/wiki/Submarine_unit; https://supcom.fandom.com/wiki/T1_attack_submarine; docs/fields.md, modes[].",
+    "correction": "Submarines, the Seraphim tier 2 destroyer, the Tempest and the Atlantis dive and surface on an order: a toggle linking burrow, and a mode with via burrow that gives the other mobility type (naval-surface or naval-submerged). The Sylph is the exception: its page says it never comes up, so give it one passive linking burrow, as RA1's Submarine has, and no mode; add an uncertain entry, since the Dive page says all submarines can."
+   },
+   {
+    "claim": "Amphibious, hover and seabed lists; the Salem walks ashore",
+    "real": true,
+    "reason": "Confirmed: the MotionType field of all mobile units gives exactly these groups.",
+    "evidence": "https://supcom.fandom.com/wiki/Hover; https://supcom.fandom.com/wiki/Amphibious; MotionType values Hover, Amphibious and AmphibiousFloating in the templates."
+   },
+   {
+    "claim": "Crushing: all land experimentals but the Fatboy",
+    "real": true,
+    "reason": "Confirmed.",
+    "evidence": "https://supcom.fandom.com/wiki/Massive."
+   },
+   {
+    "claim": "Regeneration by RegenRate; adjacency is for buildings only",
+    "real": true,
+    "reason": "Confirmed.",
+    "evidence": "https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0401 (20), https://supcom.fandom.com/wiki/Template:Unitvalues_XRL0403 (0.5); https://supcom.fandom.com/wiki/Adjacency_bonus; https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf PDF page 8."
+   },
+   {
+    "claim": "Registry finding 1: cost_thresholds/basis should say that the Trident frigate is medium",
+    "real": true,
+    "reason": "Confirmed. The rest of the proposed sentence also holds: tier 1 land units come to 8 to 58, bombers to 115, submarines to 421, the Obsidian to 372, the spy planes to 228, and every experimental that is bought is above 410.",
+    "evidence": "https://supcom.fandom.com/wiki/Template:Unitvalues_URS0103 (270 mass, 2700 energy, so 288, under 290); https://supcom.fandom.com/wiki/Template:Unitvalues_UES0103, https://supcom.fandom.com/wiki/Template:Unitvalues_UAS0103 and https://supcom.fandom.com/wiki/Template:Unitvalues_XSS0103 come to about 299, 309 and 320. The price of all 183 mobile units was worked out from the templates."
+   },
+   {
+    "claim": "Registry finding 2: version_researched should mention patch 1.5.3603",
+    "real": true,
+    "reason": "The facts and the advice to keep 3599 hold. One detail of the evidence is off: not every template is tagged 3599.",
+    "evidence": "https://supcom.fandom.com/wiki/Changelog, section 1.5.3603; https://www.gog.com/forum/supreme_commander_series/fa_version_number/page1 and page2 (the shop copy shows 3599); https://steamcommunity.com/app/9420/discussions/0/305509857565440871 (a player reports 1.6.6). The bombers UAA0103, URA0103 and XSA0103 are tagged 1.5.3603, although their price (100 mass, 2250 energy) is still the old one; 3603 made it 80 and 1400.",
+    "correction": "Proposed text unchanged. In the evidence say: 180 of the 183 mobile unit templates are tagged 3599; the Shimmer, Zeus and Sinnve bombers are tagged 3603 but still show the 3599 price. Their coders should say so in an uncertain entry."
+   },
+   {
+    "claim": "Other notes: the commander needs a cost band (very-high, no raw, uncertain entry); support commanders are priced normally",
+    "real": true,
+    "reason": "Confirmed. The data also shows a nominal price for the ACU (18000 mass and 5000000 energy) that nobody pays: it must not be recorded as raw.",
+    "evidence": "scripts/validate.mjs lines 645 to 651; research/registry-notes/games-r4.md line 355; https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0001."
+   },
+   {
+    "claim": "Other notes: take values from the templates, not from prose",
+    "real": true,
+    "reason": "Confirmed: the Overcharge page quotes figures that fit the later patch.",
+    "evidence": "https://supcom.fandom.com/wiki/Overcharge_Cannon against https://supcom.fandom.com/wiki/Changelog."
+   },
+   {
+    "claim": "Other notes: the list of WeaponCategory values",
+    "real": false,
+    "reason": "One value is missing: Experimental, used for the tractor claws of the Galactic Colossus. The note should also warn that Death is used for the Air Crash of every aircraft, so the category alone does not make a death-blast.",
+    "evidence": "https://supcom.fandom.com/wiki/Template:Unitvalues_UAL0401; all WeaponCategory values of the 183 mobile unit templates counted.",
+    "correction": "Add Experimental (the Colossus tractor claws), and say that Air Crash is of category Death too."
+   },
+   {
+    "claim": "Other notes: sensor field names; jamming has no field",
+    "real": true,
+    "reason": "Confirmed.",
+    "evidence": "Field names of all mobile unit templates; https://supcom.fandom.com/wiki/Radar_Jamming."
+   },
+   {
+    "claim": "Other notes: units with an X or D code were added by the expansion (among them DAL0310 Absolver, DAA0206 Mercy)",
+    "real": false,
+    "reason": "Wrong for the D codes. All six (Mercy, Absolver, Corsair, Janus, Mongoose, Hoplite) came with free patches of the original game before the expansion. It matters because introduced_in is filled only for units that first appear in an expansion.",
+    "evidence": "https://supcom.fandom.com/wiki/Changelog: patch 3260 (July 2007) brought the Mercy and the UEF and Cybran tier 2 bombers, and 3269 one more unit for each faction; https://supcom.fandom.com/wiki/Aeon_T3_Shield_Disruptor names 3269 for the Absolver; https://supcom.fandom.com/wiki/UEF_T2_Gatling_Bot says a patch added the Mongoose. The Hoplite as the third unit of 3269 is my inference.",
+    "correction": "Codes that start with X are units of the expansion (all Seraphim units, and for example the Fire Beetle, Megalith and Vesper): introduced_in supcom-forged-alliance. Codes that start with D (Mercy, Corsair, Janus, Mongoose, Hoplite, Absolver) came with patches of the original game in 2007: leave introduced_in empty."
+   },
+   {
+    "claim": "Other notes: treat the vanilla boxes and the English manual with care",
+    "real": true,
+    "reason": "Confirmed, and needed (see the Mole and the Harbinger).",
+    "evidence": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf PDF pages 19 and 27."
+   },
+   {
+    "claim": "Other notes: the Fire Beetle and the Mercy are self-destruct abilities, not death outcomes",
+    "real": true,
+    "reason": "Confirmed.",
+    "evidence": "https://supcom.fandom.com/wiki/Cybran_T2_Mobile_Bomb; https://supcom.fandom.com/wiki/Kamikaze; https://supcom.fandom.com/wiki/Aeon_T2_Guided_Missile."
+   },
+   {
+    "claim": "House rule: no run of six or more words copied from a page",
+    "real": true,
+    "reason": "A six-word check of every text in the notes against the pages found no run.",
+    "evidence": "Own script over the cached Supreme Commander pages (source and rendered text), all 183 mobile unit templates, both manuals and the three forum pages: 0 hits."
+   }
+  ],
+  "missing": [
+   "Units that build other units are not mentioned. The Fatboy builds any UEF land unit (only on land and standing still, with its ground guns off meanwhile), the Megalith lays eggs that become land units, and the CZAR, Atlantis, Tempest and the three tier 3 carriers build aircraft or ships. Record it on each of them: an ability linking produce-unit-in-field, whose file already uses the Fatboy, Megalith and CZAR as examples. Evidence: https://supcom.fandom.com/wiki/UEF_Experimental_Mobile_Factory, https://supcom.fandom.com/wiki/Cybran_Experimental_Megabot, https://supcom.fandom.com/wiki/Aeon_Experimental_Aircraft_Carrier, https://supcom.fandom.com/wiki/Aircraft_carrier, and the Build row of https://supcom.fandom.com/wiki/Unit_roles_in_various_combat_theaters_%26_abilities.",
+   "Reclaim also works on living units, the enemy's too. It eats their health and gives no mass, and an ACU is safe from it. So an engineer has a short-range way to hurt enemies: say it in the summary of the gather-resources ability. Evidence: https://supcom.fandom.com/wiki/Reclaim, https://supcom.fandom.com/wiki/Engineer.",
+   "Clamp exceptions. The Hoplite and the Fire Beetle are tier 2 but take one clamp (https://supcom.fandom.com/wiki/Transport, https://supcom.fandom.com/wiki/Cybran_T2_Mobile_Bomb; patch 3603 later changed the Hoplite, https://supcom.fandom.com/wiki/Changelog). Tier 1 transports cannot lift an ACU at 3599: the Transport page gives that to tier 2 and up, and the 3603 list gives it back to tier 1. The abilities table instead ties it to the campaign, so the sources disagree.",
+   "Tier 2 transports and the Continental carry guns of their own, so they need weapon entries, while tier 1 transports have none. Evidence: https://supcom.fandom.com/wiki/T2_air_transport, https://supcom.fandom.com/wiki/Template:Unitvalues_UEA0104, https://supcom.fandom.com/wiki/Template:Unitvalues_XEA0306.",
+   "The commander templates mix stock and bought parts. The Cybran ACU and support commander show StealthRadius Self, and the UEF ACU shows missile and nuclear warheads, although all of these are upgrades. Tell coders to check the unit page for what is stock before they code a weapon, sensor or armour model. Evidence: https://supcom.fandom.com/wiki/Template:Unitvalues_URL0001, https://supcom.fandom.com/wiki/Template:Unitvalues_URL0301, https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0001, https://supcom.fandom.com/wiki/Cybran_Armored_Command_Unit.",
+   "Energy use of the hiding units: the Mole's cloak, the Deceiver, the Mermaid, the Gemini, the Revenant, the Barracuda and the Monkeylord all have an upkeep in the data, while the Selen and the Spook show none, and the Spook's one-liner calls its stealth permanent. The Deceiver keeps its field while carried in a transport, which hides the transport and its load. Evidence: MaintenanceConsumptionPerSecondEnergy in https://supcom.fandom.com/wiki/Template:Unitvalues_URL0101, https://supcom.fandom.com/wiki/Template:Unitvalues_URL0306, https://supcom.fandom.com/wiki/Template:Unitvalues_XRS0205, https://supcom.fandom.com/wiki/Template:Unitvalues_URA0304; https://supcom.fandom.com/wiki/Transport, https://supcom.fandom.com/wiki/Cybran_T2_Mobile_Stealth_Field_System.",
+   "Mobility type of ships is not stated. Units with MotionType SurfacingSub (all submarines, the Uashavoh, Tempest and Atlantis) and Water map to naval-submerged and naval-surface; the note should say which one is the base form of the three big divers. Suggestion: naval-surface for the Uashavoh, Tempest and Atlantis, naval-submerged for submarines. No page read says in which form a new one leaves the yard, so this needs an uncertain entry. Evidence: MotionType in the templates; docs/vocabularies.md.",
+   "The engineering suite of the Mantis does more than repair: it mends itself and others and also lends build speed to engineers, at about a fifth of a tier 1 engineer. The builders bullet names it for repair only. Say that its assisting is part of the same ability (repair-allies) and note its self-mending there, not as armour model self-repair, since its RegenRate is empty. Evidence: https://supcom.fandom.com/wiki/Cybran_T1_Assault_Bot, https://supcom.fandom.com/wiki/Repair, https://supcom.fandom.com/wiki/Template:Unitvalues_URL0107.",
+   "The manual names two more victory modes (Annihilation and Supremacy). Say that they put nothing on a unit. Evidence: https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf PDF page 32.",
+   "Some units in the data are not bought and need a word if they are ever coded: the Othuy (a leftover of the Ythotha, nominal price of 1), the engineering drones (upgrades of the UEF ACU or parts of a building) and the Novax satellite (comes with its centre). Evidence: https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0402, https://supcom.fandom.com/wiki/Template:Unitvalues_UEA0001, https://supcom.fandom.com/wiki/Template:Unitvalues_XEA0002, https://supcom.fandom.com/wiki/UEF_Experimental_Satellite_System.",
+   "Registry: research_bucket of supcom still reads later in data/games.json, so batch R5 has to change it, with approval. The speed, sight and range references (4, 18 and 14) match https://supcom.fandom.com/wiki/Template:Unitvalues_UEL0106, and the four factions and the tier map match https://supcom.fandom.com/wiki/Tech."
+  ],
+  "tool_problems": []
+ },
+ "candidates": {
+  "candidates": [
+   {
+    "id": "supcom.uef.atlantis",
+    "name": "Atlantis (UEF Experimental Aircraft Carrier)",
+    "faction": "uef",
+    "class": "naval",
+    "role_guess": "support, secondary anti-air",
+    "teaches": "A diving mobile air base. Under water it hides from most weapons, stores planes, builds them while standing still, and fires long torpedoes. It has to surface to use its missile launchers against aircraft, which opens it to surface fire. Source: Overview section.",
+    "patterns": [
+     "burrow",
+     "produce-unit-in-field",
+     "carry-passengers",
+     "repair-allies"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://supcom.fandom.com/wiki/UEF_Experimental_Aircraft_Carrier"
+    ],
+    "skirmish": "Yes: experimental, skirmish and multiplayer (vanilla, kept in Forged Alliance).",
+    "shooter_note": "A submarine carrier for a commander-style player: dive to travel and rearm friendly fliers, surface for a short, exposed anti-air window.",
+    "repeats": "ra1.soviet.submarine already teaches hiding under water; sc2 carrier and tempest-rising.veti.vimana teach carried craft or field production. The twist is the dive or surface choice on an air base."
+   },
+   {
+    "id": "supcom.cybran.salem",
+    "name": "Salem Class (Cybran T2 Destroyer)",
+    "faction": "cybran",
+    "class": "naval",
+    "role_guess": "siege, secondary anti-armour",
+    "teaches": "A warship that walks ashore on six legs. At sea it is nimble; on land it is a slow, tough gun platform whose cannon outranges point defences but has little to answer aircraft. It only leaves the water when ordered to a land point. Source: main description of the unit page.",
+    "patterns": [],
+    "new_mechanics": [],
+    "pages": [
+     "https://supcom.fandom.com/wiki/Cybran_T2_Destroyer"
+    ],
+    "skirmish": "Yes: a factory or engineer build in skirmish and multiplayer (Forged Alliance).",
+    "shooter_note": "Beach the ship to become a walking fort, then wade back when threatened; the legs are the whole fantasy.",
+    "repeats": "Amphibious movement is a mobility trait, so no pattern is needed (link transform only if a researcher finds that the two states differ by more than movement; torpedoes work only in water)."
+   },
+   {
+    "id": "supcom.seraphim.uashavoh",
+    "name": "Uashavoh (Seraphim T2 Destroyer)",
+    "faction": "seraphim",
+    "class": "naval",
+    "role_guess": "anti-armour",
+    "teaches": "A destroyer that can dive on order. Submerged it drops off radar, dodges land and air weapons and keeps only its torpedoes; surfaced it gains its beam gun. The page lists which enemies to surface against and which to stay under from. Source: Overview, submarine hunter and When to surface sections.",
+    "patterns": [
+     "burrow",
+     "switch-weapon-mode"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://supcom.fandom.com/wiki/Seraphim_T2_Destroyer"
+    ],
+    "skirmish": "Yes: a factory or engineer build in skirmish and multiplayer (Forged Alliance).",
+    "shooter_note": "One key swaps between hidden torpedo hunter and exposed beam gunboat: a clear risk choice.",
+    "repeats": "Shares the dive with ra1.soviet.submarine; the twist is that depth is a player toggle that trades one weapon for another. Check switch-weapon-mode against the pattern-link rules."
+   },
+   {
+    "id": "supcom.uef.bulwark",
+    "name": "Bulwark (UEF T2 Shield Boat)",
+    "faction": "uef",
+    "class": "naval",
+    "role_guess": "support, secondary buffer",
+    "teaches": "A floating dome generator with no weapon box on its page. The bubble is very wide, also reaches under water against torpedoes, and can be beaten by getting inside it, submarines above all. It is quick enough to outrun its own fleet. Source: unit description and the paragraph on shields over water.",
+    "patterns": [
+     "raise-shield"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://supcom.fandom.com/wiki/UEF_T2_Shield_Boat"
+    ],
+    "skirmish": "Yes: a factory or engineer build in skirmish and multiplayer (Forged Alliance).",
+    "shooter_note": "A pure support ship: stay with teammates so the dome covers them, and fear anyone who slips inside the edge.",
+    "repeats": "sc2.protoss.immortal links raise-shield for a brief personal shield; this is an always-on area dome with its own hit points. patterns.md already maps SupCom shield generators to raise-shield, but the registry summary says short time, so record a fit note."
+   },
+   {
+    "id": "supcom.cybran.plan-b",
+    "name": "Plan B (Cybran T3 Strategic Missile Submarine)",
+    "faction": "cybran",
+    "class": "naval",
+    "role_guess": "siege",
+    "teaches": "A hidden nuclear silo. Each strategic missile has to be built over a long time at a resource cost before it can be fired, from under water; only strategic missile defence stops it, while tactical missile defence stops its other, free missiles. It is slow and weak to submarine hunters. Source: unit description and the faction differences section.",
+    "patterns": [
+     "bombard-area",
+     "burrow"
+    ],
+    "new_mechanics": [
+     {
+      "id": "stockpile-costly-ammo",
+      "summary": "A super-weapon has no shot until you spend resources and time building each round into a stock; the enemy has that window to find you or raise the one defence that stops it."
+     }
+    ],
+    "pages": [
+     "https://supcom.fandom.com/wiki/Cybran_T3_Strategic_Missile_Submarine",
+     "https://supcom.fandom.com/wiki/T3_strategic_missile_submarine"
+    ],
+    "skirmish": "Yes: a factory or engineer build in skirmish and multiplayer (Forged Alliance).",
+    "shooter_note": "Creep into range, hold still and hidden while a shot is paid for, then fire one warned blast anywhere on the map.",
+    "repeats": "bombard-area is taught by several units (ra2 Boris, Iron Harvest Nakovalnya); the new part is paying for and storing each round. The UEF Ace and Aeon versions are near copies, so take only one."
+   },
+   {
+    "id": "supcom.cybran.wagner",
+    "name": "Wagner (Cybran T2 Amphibious Tank)",
+    "faction": "cybran",
+    "class": "vehicle",
+    "role_guess": "assault",
+    "teaches": "The one amphibious tank of the four that does not hover: it crawls along the sea floor, hidden from anyone without sonar but open to submarines and torpedo launchers, with secondary torpedoes too weak to answer them. Source: Factional Differences section.",
+    "patterns": [
+     "burrow"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://supcom.fandom.com/wiki/T2_amphibious_tank"
+    ],
+    "skirmish": "Yes: a factory or engineer build in skirmish and multiplayer (Forged Alliance).",
+    "shooter_note": "Cross water unseen and come up behind the enemy, at the price of being helpless if a submarine finds you on the bottom.",
+    "repeats": "Underwater hiding overlaps Plan B and Atlantis; this is the land-to-water flanking case. The page is shared by all four factions, so check the Wagner box for weapons and whether it counts as tracked or legged."
+   },
+   {
+    "id": "supcom.cybran.monkeylord",
+    "name": "Monkeylord (Cybran Experimental Spiderbot)",
+    "faction": "cybran",
+    "class": "walker",
+    "role_guess": "assault, secondary anti-armour",
+    "teaches": "A giant spider robot that walks the sea floor, treads on smaller units and buildings, and is stealthed against radar and sonar (omni sensors still see it). Its top-mounted continuous beam is the main threat; its lighter guns can give the ambush away early. Source: lead, weapons paragraph and Tips.",
+    "patterns": [
+     "jam-sensors"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://supcom.fandom.com/wiki/Cybran_Experimental_Spiderbot"
+    ],
+    "skirmish": "Yes: experimental, built by tech 3 builders in skirmish and multiplayer.",
+    "shooter_note": "A boss-sized player body that sneaks under the sea and then burns a line through a base; hold fire on small guns to keep the surprise.",
+    "repeats": "Stealth is taught by mechwarrior Raven and RA1 gap generator; crush and seabed walking are mobility traits. An iconic pick for the set."
+   },
+   {
+    "id": "supcom.aeon.galactic-colossus",
+    "name": "Galactic Colossus (Aeon Experimental Assault Bot)",
+    "faction": "aeon",
+    "class": "walker",
+    "role_guess": "assault",
+    "teaches": "Tractor claws snatch small enemy units and destroy them by themselves while the main beam works on one big target. No anti-air and no torpedoes: it walks in from a beach and must be answered from the sky. Source: Using a Galactic Colossus section and the claw weapon boxes.",
+    "patterns": [
+     "pull-target",
+     "execute-target"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://supcom.fandom.com/wiki/Aeon_Experimental_Assault_Bot"
+    ],
+    "skirmish": "Yes: experimental, skirmish and multiplayer.",
+    "shooter_note": "Claws clear anyone who comes close while you aim the beam; air players and long range are its counter.",
+    "repeats": "pull-target appears on ra2.yuri.magnetron and the SC2 viper and phoenix; the twist is automatic grab-and-kill of small units as a second weapon."
+   },
+   {
+    "id": "supcom.seraphim.ythotha",
+    "name": "Ythotha (Seraphim Experimental Assault Bot)",
+    "faction": "seraphim",
+    "class": "walker",
+    "role_guess": "assault, secondary anti-armour",
+    "teaches": "Killing it is not the end: the wreck releases an indestructible energy being that drifts without direction and keeps firing for a short time, so the place and moment of the kill matter. Dying in water stops the being from attacking. Source: Ythotha section and the Othuy page.",
+    "patterns": [],
+    "new_mechanics": [
+     {
+      "id": "unleash-hazard-on-death",
+      "summary": "When you die you release a roaming attacker that cannot be killed or steered and lasts a short time, so enemies must plan where they finish you off."
+     }
+    ],
+    "pages": [
+     "https://supcom.fandom.com/wiki/Seraphim_Experimental_Assault_Bot",
+     "https://supcom.fandom.com/wiki/Seraphim_Unidentified_Residual_Energy_Signature"
+    ],
+    "skirmish": "Yes: experimental, Forged Alliance skirmish and multiplayer. The being is not bought; it only comes from this death.",
+    "shooter_note": "Your death is a weapon: die inside the enemy group and leave a storm behind.",
+    "repeats": "On-death blast is a word-list term; a lasting wandering hazard goes beyond it. The page does not say whether the being also harms allies, so check."
+   },
+   {
+    "id": "supcom.aeon.czar",
+    "name": "CZAR (Aeon Experimental Aircraft Carrier)",
+    "faction": "aeon",
+    "class": "aircraft",
+    "role_guess": "siege, secondary support",
+    "teaches": "A flying saucer carrier whose main beam only hurts what it gets on top of, and whose fall is itself a heavy blow to whatever lies underneath, so shooting it down over your own base is a mistake. It stores, repairs and builds aircraft. Source: Overview section and the weapon boxes.",
+    "patterns": [
+     "produce-unit-in-field",
+     "carry-passengers",
+     "repair-allies"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://supcom.fandom.com/wiki/Aeon_Experimental_Aircraft_Carrier",
+     "https://supcom.fandom.com/wiki/Air_Crash"
+    ],
+    "skirmish": "Yes: experimental, skirmish and multiplayer.",
+    "shooter_note": "Drift over the target to burn it; if you are going down, aim the crash.",
+    "repeats": "Shares carrier and factory duties with the Atlantis; if only one carrier is wanted, keep this for the air layer and the aimed crash (death-blast on-death term). Decide the air layer from how it flies."
+   },
+   {
+    "id": "supcom.aeon.mercy",
+    "name": "Mercy (Aeon T2 Guided Missile)",
+    "faction": "aeon",
+    "class": "aircraft",
+    "role_guess": "raider, secondary anti-infantry",
+    "teaches": "A missile built in an air factory: a one-use flyer with very little fuel that explodes when the tank runs dry and cannot dock again. It can be landed to save fuel before a mass strike, and also serves to snipe a commander. Shields and mobile flak are the named counters. Source: main description, Strategy and Countering the Mercy.",
+    "patterns": [
+     "self-destruct"
+    ],
+    "new_mechanics": [
+     {
+      "id": "expire-on-fuel-timer",
+      "summary": "Your body has a short fuel clock that runs while you move; you get one strike before it runs out, and resting stops the drain."
+     }
+    ],
+    "pages": [
+     "https://supcom.fandom.com/wiki/Aeon_T2_Guided_Missile"
+    ],
+    "skirmish": "Yes: an air factory build added by a patch (3260), skirmish and multiplayer. The page says carriers cannot build it.",
+    "shooter_note": "You are the missile: wait grounded, then spend your fuel on one dive at the right moment.",
+    "repeats": "self-destruct already sits on ra1.soviet.mad-tank and sc2 baneling; the new parts are flight and the fuel clock. The fuel pattern may be dropped if the fuel is judged a flat lifetime."
+   },
+   {
+    "id": "supcom.uef.stinger",
+    "name": "Stinger (UEF T2 Gunship)",
+    "faction": "uef",
+    "class": "aircraft",
+    "role_guess": "anti-infantry, secondary transport",
+    "teaches": "A low-flying gunship with a clamp that lifts one tech 1 or 2 unit into battle; a carried Mech Marine keeps shooting, so the cargo adds firepower. The gun hits one target at a time. Source: Factional Differences and Tier Differences sections.",
+    "patterns": [
+     "carry-passengers",
+     "passenger-sets-weapon"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://supcom.fandom.com/wiki/UEF_T2_Gunship"
+    ],
+    "skirmish": "Yes: a factory or engineer build in skirmish and multiplayer (Forged Alliance).",
+    "shooter_note": "A gunship that picks a teammate up and hangs them under itself as an extra gun.",
+    "repeats": "sc2 medivac and the Generals combat chinook already carry units; the twist is one exposed rider on a gun platform. Under the link rules pick one of the two passenger patterns, not both, after checking how other riders behave on the clamp."
+   },
+   {
+    "id": "supcom.aeon.absolver",
+    "name": "Absolver (Aeon T3 Shield Disruptor)",
+    "faction": "aeon",
+    "class": "hover",
+    "role_guess": "disabler, secondary support",
+    "teaches": "A long-range specialist that tears down energy shields, both domes and personal ones, and does close to nothing against anything else. A hard counter that needs friends to follow up. Source: unit description.",
+    "patterns": [],
+    "new_mechanics": [
+     {
+      "id": "break-shields",
+      "summary": "Your shot wipes out energy shields at long reach and is useless against bare health, so a teammate must do the killing."
+     }
+    ],
+    "pages": [
+     "https://supcom.fandom.com/wiki/Aeon_T3_Shield_Disruptor"
+    ],
+    "skirmish": "Yes: a factory build added by patch 3269, skirmish and multiplayer.",
+    "shooter_note": "A support sniper for bubbles: strip the enemy shield on call, then hide behind your team.",
+    "repeats": "burn-energy mentions stripping shields only as a side effect of draining energy, so it is a poor fit."
+   },
+   {
+    "id": "supcom.cybran.loyalist",
+    "name": "Loyalist (Cybran T3 Siege Assault Bot)",
+    "faction": "cybran",
+    "class": "walker",
+    "role_guess": "assault, secondary disabler",
+    "teaches": "Two twists on a line bot: its missile defence sends tactical missiles back toward where they came from, and when it dies it fires an electric pulse that briefly freezes nearby enemies. No regenerating shield, unlike its UEF rival the Titan. Source: main description and Tips.",
+    "patterns": [
+     "intercept-for-allies",
+     "disable-machine"
+    ],
+    "new_mechanics": [
+     {
+      "id": "reflect-missiles",
+      "summary": "Incoming missiles near you are turned back at whoever fired them instead of just being shot down."
+     }
+    ],
+    "pages": [
+     "https://supcom.fandom.com/wiki/Cybran_T3_Siege_Assault_Bot"
+    ],
+    "skirmish": "Yes: a factory or engineer build in skirmish and multiplayer (Forged Alliance).",
+    "shooter_note": "A bodyguard against rocket players: stand close to friends, and fall among your enemies for the stun.",
+    "repeats": "pa.shared.gil-e and hw2 shroud teach interception; the return shot and death stun are new. The page gives a deflection radius of only 5, so check how far it covers allies."
+   },
+   {
+    "id": "supcom.seraphim.usha-ah",
+    "name": "Usha-Ah (Seraphim T3 Sniper Bot)",
+    "faction": "seraphim",
+    "class": "walker",
+    "role_guess": "marksman, secondary anti-armour",
+    "teaches": "A fragile long-range bot with two firing modes: a faster ordinary shot and a much heavier, slower sniper shot that easily wastes damage on small targets. Source: Uses section and the Seraphim entry under Factional differences.",
+    "patterns": [
+     "switch-weapon-mode"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://supcom.fandom.com/wiki/T3_sniper_bot"
+    ],
+    "skirmish": "Yes: a factory or engineer build in skirmish and multiplayer (Forged Alliance).",
+    "shooter_note": "Classic overwatch: choose quick shots for troops or one huge shot for a big target, and keep a screen in front.",
+    "repeats": "sc2.terran.thor also links switch-weapon-mode; no other listed unit is a two-speed sniper. The page is shared with the Aeon Sprite Striker (single mode, so not proposed)."
+   },
+   {
+    "id": "supcom.seraphim.selen",
+    "name": "Selen (Seraphim T1 Combat Scout)",
+    "faction": "seraphim",
+    "class": "walker",
+    "role_guess": "scout, secondary area-denial",
+    "teaches": "Invisible and off radar only while standing completely still; moving or firing drops it until it halts again, at no energy cost. Only omni sensors see it. It can sit on a resource spot to block building there. Source: lead paragraph and the Sneaky tip section.",
+    "patterns": [
+     "cloak"
+    ],
+    "new_mechanics": [],
+    "pages": [
+     "https://supcom.fandom.com/wiki/Seraphim_T1_Combat_Scout"
+    ],
+    "skirmish": "Yes: a tech 1 factory build, skirmish and multiplayer.",
+    "shooter_note": "A living trap: stop to vanish, watch the path, strike when someone walks past.",
+    "repeats": "Many units link cloak (GLA Jarmen Kell, sc2 ghost); the twist is stillness as the price of invisibility."
+   }
+  ],
+  "coverage_note": "Sixteen candidates. Factions: UEF 3 (Atlantis, Bulwark, Stinger), Cybran 5 (Salem, Plan B, Wagner, Monkeylord, Loyalist), Aeon 4 (Galactic Colossus, CZAR, Mercy, Absolver), Seraphim 4 (Uashavoh, Ythotha, Usha-Ah, Selen). Tiers: t1 Selen; t2 Salem, Uashavoh, Bulwark, Wagner, Mercy, Stinger; t3 Plan B, Absolver, Loyalist, Usha-Ah; experimentals (t3) Atlantis, Monkeylord, Galactic Colossus, Ythotha, CZAR. Water: five ships or submarines (Atlantis, Salem, Uashavoh, Bulwark, Plan B) plus Wagner and the seabed-walking Monkeylord and Colossus. Air: three aircraft; Stinger is low air, CZAR and Mercy need their layer decided by the researcher (I have not verified a flight height for either). No infantry, because the game has none. A trim to 9 or 10 that keeps the most new teaching: Atlantis, Salem, Uashavoh, Plan B, Galactic Colossus, Ythotha, Mercy, Absolver, Loyalist, plus Stinger or Bulwark. Left out on purpose: the four commanders (pa.shared.commander already teaches the commander set; add the Cybran or UEF one if the game signature unit is wanted for its exclusive upgrade slots), the Fire Beetle (another walking bomb), Fatboy and Aeon Tempest (second and third mobile factory), Novax satellite (steered orbital beam and building dependency are already coded; its twist is that only the ground building can be attacked, apart from a nuke), the Deceiver and Mermaid stealth carriers (stealth fields already coded), torpedo bombers (a clear anti-submarine counter but no distinct player mechanic), Percival, Brick, Ahwassa and Soul Ripper (mainly bigger guns).",
+  "tool_problems": []
+ }
+}

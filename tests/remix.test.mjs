@@ -222,6 +222,20 @@ describe('the separate checker on remixed cards', () => {
   })
 })
 
+describe('what an ability from a source needs', () => {
+  it('may stand above the spice gate too, so the ability comes in its least wild version (G5, S6, RM3)', () => {
+    // sacrifice-for-allies has no variant at spice 1. The least wild (spice 2) needs a squad or drones, and a flier can only
+    // have the drones, which are above the gate at spice 1. The generator used to skip to the variant of spice 3.
+    for (const from of ['unit:ra1.soviet.yak', 'unit:sc2.terran.banshee']) for (const seed of seeds(4)) {
+      const r = roll(data, { seed, spice: 1, inputs: { flavour: 'soviet', tier: 't2' }, remix: sources('pattern:sacrifice-for-allies', from) })
+      assert.ok(r.ok, r.reason)
+      assert.deepEqual(codes(r.card), [], `${from} ${seed}`)
+      const spent = [r.card.parts.signature, ...r.card.parts.abilities].find(a => a.pattern === 'sacrifice-for-allies')
+      assert.ok(data.patterns.find(p => p.id === 'sacrifice-for-allies').variants.find(v => v.id === spent.variant).min_spice === 2, spent.variant)
+    }
+  })
+})
+
 describe('many remixes', () => {
   it('300 random ones, units and patterns, two and three sources: no rule broken, and most of them blend', () => {
     const res = crossCheck(requestsRemix(inputLists(), 300))

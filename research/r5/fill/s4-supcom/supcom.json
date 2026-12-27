@@ -1,0 +1,643 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "supcom",
+  "units": [
+    {
+      "id": "supcom.seraphim.ythotha",
+      "game": "supcom",
+      "introduced_in": "supcom-forged-alliance",
+      "faction": "seraphim",
+      "name": "Ythotha",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry", "anti-air"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Experimental",
+        "basis": "An experimental unit, the game's top grade. Only builders with tech 3 construction skill can put one up, and the registry maps experimentals to t3."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 21667,
+        "basis": "Mass plus energy counted at the registry rate comes to roughly a hundred times the heavy tank the price bands are anchored on."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["crush", "amphibious"],
+        "speed": "very-slow",
+        "speed_raw": 0.63,
+        "notes": "About three quarters of the pace of the heavy tanks, and the same as the Galactic Colossus and the Monkeylord. It flattens lesser land units by walking over them, though not commanders or other experimentals. It walks along the sea bed."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "huge",
+        "notes": "A towering two-legged robot with a torso, arm guns and a glowing eye that fires the main bolt."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["self-repair"],
+        "notes": "Check A decided: a huge experimental. Its health is dozens of times a heavy tank's, yet clearly lower than the Galactic Colossus's. It mends slowly on its own. It has no shield."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Its view reaches nearly three times the distance a light assault bot sees. It has no radar and no omni sensor, so cloaked units can shoot it unseen unless a friendly omni sensor is near."
+      },
+      "armament": [
+        {
+          "name": "Experimental Phason Beam Generator",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["splash", "min-range"],
+          "summary": "The eye fires one very slow, very heavy bolt that bursts over a small area, then waits several seconds. It is meant for big targets such as other experimentals: small ones are often already dead from the other guns before it lands. It cannot hit anything very close. It reaches ground units, buildings and surface ships. In shallow water it can be the only gun still firing."
+        },
+        {
+          "name": "Gatling Plasma Cannon",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "summary": "A rapid stream of plasma shots that does about as much harm over time as the main bolt. It chews through groups of smaller units and is weaker against experimentals. Ground units, buildings and surface ships only."
+        },
+        {
+          "name": "Heavy Sinn Unthe Cannon",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "cannon",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "traits": ["splash"],
+          "summary": "One heavy shot every few seconds that bursts over a wider area than the main bolt, though it hits far less hard. Ground units, buildings and surface ships only."
+        },
+        {
+          "name": "Olaris AA Artillery Cannon",
+          "slot": "secondary",
+          "family": "flak",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["splash", "anti-air"],
+          "summary": "Two flak guns firing short volleys of slow shells with a small burst. They are weak and badly placed, so most aircraft dodge or ignore them, even scout planes. They stop working under water."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "In the source it is a robot with nobody inside. Our proposal: the driver walks, aims the head bolt and has the flak, which only picks aircraft, and a gunner runs the two arm guns. A lone driver takes over the gunner's guns."
+      },
+      "abilities": [
+        {
+          "name": "Unidentified Residual Energy Signature (Othuy)",
+          "kind": "triggered",
+          "cooldown": "per-life",
+          "source": "innate",
+          "summary": "When the bot is destroyed, a being of raw energy comes out of it. Nothing can target or hurt it. It drifts slowly with no set direction for about half a minute and lashes everything a short way around it with lightning, friend and foe alike, doing even more harm over time than the main bolt. Its reach is nearly half as long again as a light assault bot's gun, with a small blind spot right around itself. If the bot dies in water the being cannot attack. If the bot is being reclaimed as it dies, no being appears.",
+          "patterns": ["unleash-on-death"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out", "death-blast"],
+        "basis": "in-game",
+        "notes": "The body blows up, with a blast that hits a little harder than the main bolt and reaches a bit over half a light assault bot's gun range. It leaves a wreck that can be reclaimed. Only when it is being reclaimed as it dies does no Othuy appear, and the wreck then stays standing in its last pose. The Othuy that comes out counts as the fighter leaving the wreck."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "Huge health that slowly comes back, so ordinary units need great numbers to bring it down."
+        },
+        {
+          "ref": "range:long",
+          "why": "Its ground guns reach about three times as far as a light assault bot's, so it opens fire first on most land units."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Two of its guns burst over an area, and together with the fast plasma gun they level groups and bases."
+        },
+        {
+          "ref": "pattern:unleash-on-death",
+          "why": "Killing it is not the end: the Othuy it leaves can finish a base or an army it had not yet broken."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "Lesser land units and walls in its path are simply trodden flat."
+        },
+        {
+          "ref": "sight:long",
+          "why": "It sees very far for a land unit and can scout its own targets."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "Slower than tanks, so enemies can keep their distance or rush something else."
+        },
+        {
+          "ref": "mount:limited-arc",
+          "why": "It turns slowly and cannot fire behind itself, and many of its guns stop while it changes direction."
+        },
+        {
+          "ref": "delivery:projectile",
+          "why": "The main bolt, a large share of its firepower, crawls and is easily wasted on small targets."
+        },
+        {
+          "ref": "mobility-trait:amphibious",
+          "why": "Under water it has nothing to answer attackers with, and even in the shallows most of its guns can go quiet."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "It takes a strong economy to build one, and its death can then hit your own units."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Its flak barely works, so heavy gunships or large bomber groups can wear it down; it needs escorts."
+        },
+        {
+          "ref": "unit:supcom.uef.percival",
+          "why": "A group of Percivals costing as much as the bot can beat it with some care. No broader link holds, since most other walkers lose to it."
+        },
+        {
+          "ref": "unit:supcom.cybran.megalith",
+          "why": "On land the Megalith wins a straight duel. No broader link holds, since the Ythotha can beat the other experimental walkers."
+        },
+        {
+          "ref": "weapon:torpedoes",
+          "why": "Massed torpedoes hit it while it is under water and it cannot shoot back."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The heaviest base defences, such as the Ravager point defence, can stop a lone bot."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "It has no omni sensor, so a cloaked attacker such as an upgraded Cybran commander can hit it with impunity."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "It excels against other experimentals: the sources have it winning or drawing duels with the Fatboy, the Monkeylord and the Colossus."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It breaks buildings and ordinary base defences, and the Othuy carries on the damage after it falls."
+        },
+        {
+          "ref": "armour-class:<=heavy",
+          "why": "Its mix of guns and the Othuy destroy most ordinary land units."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:raise-shield",
+          "why": "Mobile shield generators keep it alive against other experimentals; several are advised against a Megalith."
+        },
+        {
+          "ref": "unit:supcom.seraphim.athanah",
+          "why": "The same reason: the Athanah is the Seraphim mobile shield generator, and it hovers so it can follow."
+        },
+        {
+          "ref": "role:anti-air",
+          "why": "Flak units or air superiority fighters cover the gap left by its own feeble flak."
+        }
+      ],
+      "memorable": "Kill this giant and a storm of living energy walks out of it, wrecking whatever is near, yours or theirs.",
+      "as_player": "You stride a towering war walker, lining up the slow head bolt while a partner sweeps the arm guns. You are too slow to run, so push deep: when you fall, your storm being finishes the job and your team had better step back.",
+      "sources": [
+        {
+          "url": "https://supcom.fandom.com/wiki/Seraphim_Experimental_Assault_Bot",
+          "title": "Seraphim Experimental Assault Bot, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": [
+            "armament",
+            "abilities/0",
+            "on_death",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "mobility/traits",
+            "body/plan",
+            "sensors/notes",
+            "strengths"
+          ],
+          "note": "The unit's page: its guns, the Othuy, the poor anti-air, water limits and matchups."
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_XSL0401",
+          "title": "Template:Unitvalues XSL0401, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": [
+            "roles",
+            "cost_band",
+            "mobility/speed",
+            "armour",
+            "sensors",
+            "armament",
+            "on_death/outcomes",
+            "tier",
+            "mobility/traits"
+          ],
+          "note": "The unit's data page. Its type name and one-line description are the game's own text.",
+          "version": "Forged Alliance 1.5.3599"
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Seraphim_Unidentified_Residual_Energy_Signature",
+          "title": "Seraphim Unidentified Residual Energy Signature, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["abilities/0", "on_death/notes"],
+          "note": "The Othuy: how long it lasts, how it drifts, water and reclaiming, and its beam's figures."
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Seraphim",
+          "title": "Seraphim, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["counters", "countered_by", "weaknesses", "strengths"],
+          "note": "The faction page's entry on the experimental: land targets, friendly harm, water and weak anti-air."
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_Experimental_Spiderbot",
+          "title": "Cybran Experimental Spiderbot, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["armament/0/mount", "weaknesses"],
+          "note": "Compares the experimentals: the Ythotha turns slowly and cannot fire behind itself."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Anti-air stands by rule, because the flak can hit nothing but aircraft. The unit page and the faction page say it cannot be relied on for that job. Anti-infantry rests on the burst of two guns; the game has no soldiers, only small bots."
+        },
+        {
+          "path": "nature",
+          "note": "Rests on the Experimental unit page (Supreme Commander Wiki), which calls it a giant robot, and on the batch's game-wide rule that only commanders carry a pilot."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The Seraphim faction page says it outruns all other ground experimentals, but the wiki's unit data gives the Galactic Colossus and the Monkeylord the same speed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/traits",
+          "note": "Crushing rests on the page's Massive category, explained on the Massive page. The sea-bed walk is confirmed on the Amphibious page. Both are Supreme Commander Wiki pages."
+        },
+        {
+          "path": "body/plan",
+          "note": "The two legs, torso and arms come from the pictures in the unit page's gallery; the text only calls it a bot."
+        },
+        {
+          "path": "body/size",
+          "note": "No page gives a footprint. Huge rests on the Experimental unit page (Supreme Commander Wiki), which calls it a giant robot, and on the gallery picture where it towers over a tank."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The game's one-line description calls it a laser, but the data and the unit page show a slow travelling shot, so it is coded as a plasma bolt."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "No page read says what it fires beyond its name and its travelling shots. What it is good against comes from the Seraphim weaponry page (Supreme Commander Wiki)."
+        },
+        {
+          "path": "armament/2/family",
+          "note": "No page read says what this gun fires. A single heavy shot with a pause is coded as a cannon."
+        },
+        {
+          "path": "armament/3/family",
+          "note": "That these guns are flak rests on the Flak page (Supreme Commander Wiki), which lists the Ythotha among the units that carry it. The unit page only compares them with other flak."
+        },
+        {
+          "path": "armament/3/traits",
+          "note": "The unit page calls the flak's burst area slight, not tiny; splash is kept."
+        },
+        {
+          "path": "armament/3",
+          "note": "The unit page and the faction page call the anti-air nearly useless. The How to build an effective army page (Supreme Commander Wiki) calls it the best among land experimentals.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by",
+          "note": "The Percival entry rests on the T3 armored assault bot page (Supreme Commander Wiki), which has mass-matched Percivals beating the Ythotha with some micro. The Seraphim strategy page also has a Fatboy and Percival pair usually beating it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s4-supcom",
+      "fit_notes": [
+        {
+          "path": "on_death/outcomes",
+          "used": "bail-out, death-blast",
+          "wanted": "an outcome for a fighting thing let loose on death, with room for the wreck too",
+          "note": "The bot leaves a blast, a wreck and the Othuy. The list holds two, so the wreck is left to the notes, and bail-out stands in for a being that is no crew."
+        }
+      ]
+    },
+    {
+      "id": "supcom.cybran.loyalist",
+      "game": "supcom",
+      "faction": "cybran",
+      "name": "Loyalist",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tech 3 factory",
+        "basis": "Built at a tech 3 land factory."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 516,
+        "basis": "About two and a half times the price of the heavy tanks the bands are anchored on; the same price as the UEF Titan."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "As fast as the light assault bots, and about a fifth faster than the heavy tanks. It is a land walker: it does not cross deep water."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "large",
+        "notes": "A two-legged combat robot with a long gun on one side and a second arm on the other."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["interceptor"],
+        "notes": "Step 5 decided: its plain health is between two and three times a heavy tank's, about the same as the Titan's health and shield together. It has no shield and no self-repair, so damage stays. The interceptor is its missile deflector."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than a light assault bot."
+      },
+      "armament": [
+        {
+          "name": "Disintegrator Pulse Laser and Heavy Electron Bolter",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
+          "summary": "Two energy guns that fire together on one order. The pulse laser is the main gun: short bursts of three shots with a pause between, good against units of every tech level, crowds and buildings. The bolter is a quick, weak second gun for light and low-tech units, and adds only a small share of the harm. Both reach nearly twice as far as a light assault bot's gun, a little past the unit's own sight and a little past a heavy tank's gun. Ground units, buildings and surface ships only."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "In the source it is a robot with nobody inside. Both guns fire together, but no source says the bolter aims on its own, so one player has both."
+      },
+      "abilities": [
+        {
+          "name": "EMP",
+          "kind": "triggered",
+          "cooldown": "per-life",
+          "source": "innate",
+          "summary": "As it is destroyed it gives off a pulse that freezes enemies close around it for a brief moment: they cannot move or shoot. The pulse reaches nearly three quarters as far as a light assault bot's gun, passes through shields and does next to no damage. Unlike most stuns in this game it also catches commanders and experimentals, though not buildings.",
+          "patterns": ["unleash-on-death", "disable-machine"]
+        },
+        {
+          "name": "Tactical Missile Defence",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "A deflector that works by itself. A tactical missile coming within a short way of the Loyalist, about a third of a light assault bot's gun range, is turned back toward the spot it was launched from. It covers friends and buildings inside that circle too, which the screen does not draw. It even returns the UEF commander's small back-mounted nuke. It does not stop strategic nukes or gunfire.",
+          "patterns": ["intercept-for-allies"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that builders can reclaim for mass. The stun pulse it gives off is listed as an ability, since it does next to no damage."
+      },
+      "strengths": [
+        {
+          "ref": "armour-model:interceptor",
+          "why": "Tactical missiles sent at it or its neighbours go back where they came from, so missile launchers are nearly useless against a Loyalist group."
+        },
+        {
+          "ref": "pattern:unleash-on-death",
+          "why": "Even its death helps: the pulse leaves attackers frozen, so your other units can strike them or pull back."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "A tough line bot that cuts through early and middle-tech armies."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "It outreaches the Titan and the heavy tanks, so it gets the first shots when something else spots for it."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "Quick for its weight, as fast as the light bots, so it keeps up with a raid."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Plain health only: with no shield that refills, it is worse at hit and run than the Titan and needs a builder to mend it."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "A tech 3 unit that needs a strong economy, so early losses hurt."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Neither gun reaches the air, and the wiki advises bringing anti-air along because siege bots fall easily to air attack."
+        },
+        {
+          "ref": "unit:supcom.seraphim.othuum",
+          "why": "One Othuum, at a little under twice the price, should beat two Loyalists. No broader link holds, since Loyalists beat most cheaper tanks."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "Experimentals that walk over units flatten lone Loyalists."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "tier:<=t2",
+          "why": "Its rapid fire and reach make it very effective against armies of the first two tech levels."
+        },
+        {
+          "ref": "weapon:guided-missiles",
+          "why": "Tactical missiles from mobile or fixed launchers are bounced back toward whoever fired them."
+        },
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "A pack can stall an experimental, since each bot it treads on or grabs freezes it for a moment; the Galactic Colossus's claws are the known case."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "An escort of Loyalists keeps tactical missiles off an advancing experimental."
+        },
+        {
+          "ref": "unit:supcom.cybran.monkeylord",
+          "why": "The same reason: the wiki advises Loyalist escorts for the Monkeylord."
+        },
+        {
+          "ref": "unit:supcom.cybran.the-brick",
+          "why": "The Brick hits harder, and a dying Loyalist's pulse can hold a target such as the Colossus still for it."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "The same reason: heavy assault bots gain from the Loyalist's death stun."
+        }
+      ],
+      "memorable": "The assault bot that mails your missiles back to you and freezes everything around it as it dies.",
+      "as_player": "A brisk two-legged line breaker: both guns fire where you point, hard enough for tough targets and quick enough for small ones. Stand by friends when missiles are coming, and pick where you fall, because your death stun can win the fight.",
+      "sources": [
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_T3_Siege_Assault_Bot",
+          "title": "Cybran T3 Siege Assault Bot, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["armament", "abilities", "armour", "strengths", "weaknesses", "counters", "body/plan"],
+          "note": "The unit's page: the deflector and its reach, the death pulse, both guns and the comparison with the Titan."
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Template:Unitvalues_URL0303",
+          "title": "Template:Unitvalues URL0303, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["roles", "cost_band", "mobility/speed", "armour", "sensors", "armament", "tier"],
+          "note": "The unit's data page. Its type name and one-line description are the game's own text.",
+          "version": "Forged Alliance 1.5.3599"
+        },
+        {
+          "url": "https://manuals.thqnordic.com/SupremeCommander/SupremeCommander_PC_Manual_EN.pdf",
+          "title": "Supreme Commander PC manual (English), THQ Nordic",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "supports": ["nature", "armament/0"],
+          "note": "PDF page 20 has the Loyalist's paragraph; PDF page 6 says the commander leads an army of robots. It is the first game's manual.",
+          "version": "Supreme Commander (original game)"
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/EMP",
+          "title": "EMP, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["abilities/0"],
+          "note": "What a stun stops, that pulses pass shields, and that the Loyalist's death pulse reaches every unit but not buildings."
+        },
+        {
+          "url": "https://supcom.fandom.com/wiki/Cybran_weaponry",
+          "title": "Cybran weaponry, Supreme Commander Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["armament", "counters"],
+          "note": "How the pulse laser and the bolter fire and what each is for."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Siege because the game's type name says siege and the guns reach just over the long edge. In play it is used as a front-line bot."
+        },
+        {
+          "path": "body/plan",
+          "note": "The legs, side gun and second arm come from the pictures in the unit page's gallery; the text only calls it a bot."
+        },
+        {
+          "path": "body/size",
+          "note": "No page read gives a footprint. It is placed with mid-weight assault mechs. In a transport it takes twice a heavy tank's clamps, which could argue for a bigger size."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The main gun's name says laser, but the data gives travelling shots, so it is coded as plasma bolts. No page puts in words what the bolter fires: its official name says electrons, and pictures on the unit page and the Cybran weaponry page show glowing energy shots, so it is plasma too and shares the entry."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The deflector is on the unit page only, not in the game data. The Tactical missile defense unit page (Supreme Commander Wiki) confirms that it returns missiles and that no other mobile land unit does this job. The reach comes from the unit page alone. The wiki's table of roles and abilities files it as a defence for itself only; that it covers others rests on the unit page's advice for bases and on the escort advice of the Cybran Experimental Spiderbot page."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "The wreck rests on the game-wide rule and the Reclaim page (Supreme Commander Wiki), not on a sentence about this unit."
+        },
+        {
+          "path": "weaknesses",
+          "note": "Being worse at hit and run than the Titan is said on two Supreme Commander Wiki pages: UEF T3 Heavy Assault Bot, and How to build an effective army."
+        },
+        {
+          "path": "countered_by",
+          "note": "Aircraft rests on the Mixed arms page and the Othuum on the Seraphim T3 Siege Tank page. Crushing rests on the Massive page. All are Supreme Commander Wiki pages."
+        },
+        {
+          "path": "countered_by",
+          "note": "The Ilshavoh is left out: the Seraphim T3 Siege Tank page says it outranges the Loyalist, while the Seraphim T2 Assault Bot page gives the range edge to the Loyalist.",
+          "sources_disagree": true
+        },
+        {
+          "path": "counters/1",
+          "note": "The unit page and the UEF T2 Mobile Missile Launcher page (Supreme Commander Wiki) say these missiles lost their homing in the expansion, while the general Mobile Missile Launcher page says they home in. If the launchers are coded as rockets, this link should follow.",
+          "sources_disagree": true
+        },
+        {
+          "path": "counters",
+          "note": "Stalling the Colossus rests on the Aeon Experimental Assault Bot page (Supreme Commander Wiki), which says the grabbed bot's pulse disables it for several seconds."
+        },
+        {
+          "path": "combos",
+          "note": "The Monkeylord escort rests on the Cybran Experimental Spiderbot page, the Brick pairing on the Mixed arms page (both Supreme Commander Wiki)."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent s4-supcom",
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "intercept-for-allies",
+          "wanted": "a deflect-back pattern or variant",
+          "note": "The deflector does more than stop a missile: it sends it back toward its launcher, so the attacker can be hit by their own shot."
+        }
+      ]
+    }
+  ]
+}

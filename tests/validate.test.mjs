@@ -999,6 +999,9 @@ describe('copy-check matching (offline)', () => {
       { title: 'Command & Conquer: Red Alert 3/Soviet units', apis: ['https://strategywiki.org/w/api.php'] })
     assert.deepEqual(mediaWikiTarget('https://cnc.fandom.com/wiki/Hammer_tank').apis, ['https://cnc.fandom.com/api.php'])
     assert.equal(mediaWikiTarget('https://www.halopedia.org/Red_Team').title, 'Red Team')
+    assert.deepEqual(mediaWikiTarget('https://cnc.fandom.com/wiki/Hammer_tank?oldid=123'),
+      { title: 'Hammer tank', apis: ['https://cnc.fandom.com/api.php'], oldid: '123' })
+    assert.equal('oldid' in mediaWikiTarget('https://cnc.fandom.com/wiki/Hammer_tank?oldid=prev'), false, 'only a number is a revision')
     assert.equal(mediaWikiTarget('https://cncnz.com/games/red-alert-2/soviet-units/'), null)
     assert.deepEqual(mediaWikiTarget('https://www.sarna.net/wiki/Atlas').apis, ['https://www.sarna.net/wiki/api.php'])
     assert.deepEqual(mediaWikiTarget('https://liquipedia.net/starcraft2/Siege_Tank_(Legacy_of_the_Void)'),

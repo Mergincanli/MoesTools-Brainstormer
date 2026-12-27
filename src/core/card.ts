@@ -18,7 +18,7 @@ import type { Build } from './workshop.ts'
 import type { AbilityDraft, ConditionalDraft, Deal, Draft, DraftParts, Give, Inputs, LockValues, ModeDraft, RollRequest, TraceEntry, WeaponDraft } from './types.ts'
 
 /** The generator's version (generator.version on every card): one constant, raised when the code changes a card. */
-export const GENERATOR_VERSION = '0.5.0'
+export const GENERATOR_VERSION = '0.5.1'
 /** The card schema's version the cards follow (schemas/concept-card.schema.json). */
 export const CARD_SCHEMA_VERSION = '1.0.0'
 

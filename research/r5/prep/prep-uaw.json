@@ -1,0 +1,1045 @@
+{
+  "game": "uaw",
+  "notes": {
+    "role_line": "**Official text: the game's own tooltips, as some wiki pages quote them.** No official manual was found online. The wiki marks a quoted line with a reference that names a tooltip. Combat-unit pages that carry one (the hero ones are biography and name no job):\n\n- [Marine Squad](https://universeatwar.fandom.com/wiki/Marine_Squad), [Rocket Soldier](https://universeatwar.fandom.com/wiki/Rocket_Soldier), [Flamethrower Squad](https://universeatwar.fandom.com/wiki/Flamethrower_Infantry), [M1A1](https://universeatwar.fandom.com/wiki/M1A1_Battle_Tank) (a generic tank tooltip), [Apache](https://universeatwar.fandom.com/wiki/Apache), [Colonel Moore](https://universeatwar.fandom.com/wiki/Colonel_Moore), [Sergeant Woolard](https://universeatwar.fandom.com/wiki/Sergeant_Woolard);\n- [Conqueror](https://universeatwar.fandom.com/wiki/Conqueror), [Inquisitor](https://universeatwar.fandom.com/wiki/Inquisitor), [Prince Zessus](https://universeatwar.fandom.com/wiki/Prince_Zessus).\n\nSome buildings and neutral structures have one too. No quoted job line was found for any Hierarchy or Novus combat unit; the Defiler page only points to tooltips in footnotes about its radiation.\n\n- **Strong-against wording** exists in only a few of these. Rocket Soldier: extra damage to vehicles, and it can shoot at fliers. Flamethrower Squad: very good against infantry. Apache: can hit ground and air. No separate strong or weak lines, and no official weak-against wording, were found.\n- **Roles step 1** reads only such a quoted line. Cite the unit page as kind wiki and note that it copies the in-game tooltip. The infobox Type line (labels such as main battle tank, tank hunter, scout unit, siege unit, direct artillery, basic infantry) is not credited to the game on any page read, so treat it as the wiki's words, not as a designation. This is a judgement the coordinator may overturn; it changes step 1 for most units.\n- **Roles step 4 rests mainly on game data.** Most combat-unit pages have a Damage vs. Armor table: one table per weapon, one modifier per armour type. A modifier of 1.25 or more against a kind of target is a bonus. Examples for main weapons: [Ohm Robot](https://universeatwar.fandom.com/wiki/Ohm_Robot) rifle against infantry and aircraft; [Variant](https://universeatwar.fandom.com/wiki/Variant) against infantry (double); [Field Inverter](https://universeatwar.fandom.com/wiki/Field_Inverter) against vehicles; [Phase Tank](https://universeatwar.fandom.com/wiki/Phase_Tank) against vehicles and walkers; [Monolith](https://universeatwar.fandom.com/wiki/Monolith) against aircraft (about double); [Disciple](https://universeatwar.fandom.com/wiki/Disciple) Light bolt against vehicles and aircraft, although it is the basic infantry. Rows for Dark Matter Armor describe a defence layer, not a kind of target; structure rows give no step 4 role. Some Masari tables split the Dark Matter Armor row into Light and Dark; the armour-type rows are what count. The tables name no patch.\n- **Not official:** unattributed opening paragraphs that say what a unit is good or weak against; the infobox Type line; the fan FAQ and the guides (gamepressure, gamesradar). The wiki's Dragoon MLRS page quotes a tooltip that comes from a mod; never use it.",
+    "game_wide": "### Universe at War (`uaw`)\n\nWritten in batch R5 preparation, before any unit of this game is coded, from the Universe at War Wiki pages linked below and one fan FAQ (https://gopherproxy.meulie.net/tilde.pink/0/~bencollver/gamefaqs/text/pc/universe-at-war-earth-assault/universe-at-war-earth-assault-faqs-53240.txt). No manual was found, so basic orders are not listed from an official source.\n\n- **Basic orders** (move, attack, stop and the like): every unit. No pattern. Leave off.\n- **No veterancy:** no page read mentions experience or ranks. No `earn-veterancy`, no ability with source veterancy.\n- **No garrisons:** no building that soldiers enter to fight was found. No pattern.\n- **Population and build limits** ([Patch 3](https://universeatwar.fandom.com/wiki/Patch_3), [Science Walker](https://universeatwar.fandom.com/wiki/Science_Walker)): every unit takes population; the lobby sets the cap. Walkers count against a separate limit of three in total, whichever mix of the three kinds. The Detection Drone stops at five and the Reaper Drone at seven (their pages). Code those as limited. Heroes: no page read states a limit of one per hero, so record an uncertain entry if you code unique on that basis.\n- **Research suites** ([Tactical Dynamic](https://universeatwar.fandom.com/wiki/Tactical_Dynamic)): three branches of four suites per side, six at most (DEFCON mode grants all). Not an ability. Code the stock unit. A button a suite adds is an ability with source upgrade, linking `upgrade-in-field` when it reaches units already on the map. A research that adds an effect to a stock weapon (irradiated shots, quantum ordnance) is an acquired weapon under the Conventions.\n- **Heroes** (each built at the Arrival Site, Command Core or Citadel after suite 2 of one branch): record hero abilities on the hero. They cannot be crushed, infected or mind controlled (FAQ, kind guide). Kamal's Abduct does not take heroes, walkers or aircraft ([Kamal](https://universeatwar.fandom.com/wiki/Kamal_Re%27x_the_Abductor)). Coming back after death is a match setting ([Skirmish](https://universeatwar.fandom.com/wiki/Skirmish) has a hero respawn toggle) and, on the global map, a paid recall (FAQ): not a unit mechanic, so not `downed-revive` and not on_death respawn.\n- **Capturing neutral buildings:** basic infantry (Grunt, Ohm Robot, Disciple; their pages) take over neutral structures. The buildings are neutral, so this is not `capture-structure`. Shared mechanic: leave off.\n- **Crushing** (unit pages give Crush Power and Crush Defense): not universal. Give the `crush` trait by unit: the walkers, Orlok, Brute, Reaper Drone, Detection Drone, Conqueror, Peacebringer, Amplifier, Humvee and M1A1 are the ones noticed; check each page's crush figure against the infantry figure. The Antimatter Tank page says it cannot crush. Grunts resist all but walkers, Orlok and the Peacebringer ([Grunt](https://universeatwar.fandom.com/wiki/Grunt)).\n- **Repair and healing:** not game-wide. Masari Architect, Novus Constructor (costs resources), Hierarchy Saucer and Defiler, Queen Altea, the walkers' Repair Chamber and some research or patches each do it their own way; the Glyph Carver cannot. Record on the unit.\n- **Novus flow network** ([The Flow](https://universeatwar.fandom.com/wiki/The_Flow), [Novus](https://universeatwar.fandom.com/wiki/Novus), [Flow Conduit](https://universeatwar.fandom.com/wiki/Flow_Conduit), [Signal](https://universeatwar.fandom.com/wiki/Signal)): Flow Generators and cloaked Conduits power buildings and carry units between nodes; a unit in transit dies if the node ahead is destroyed. Travel is a shared mechanic for Novus infantry: leave it off them. Vehicles and aircraft gain it only with Flow suite 3: where the unit page lists it (the Variant does), record an ability with source upgrade linking `upgrade-in-field`; no pattern covers the travel itself. Exceptions that never use it: Mirabel and Viktor, Vertigo, Blade Trooper clones. The Flow page says only Collectors and Constructors can use it at the start, against the faction and unit pages that give it to infantry: follow the unit pages and add an uncertain entry. The Constructor's building of Conduits is its `build-linked-exits` entry.\n- **Novus patches** ([Patches](https://universeatwar.fandom.com/wiki/Patches_(Novus))): twelve side-wide bonuses, one active, two with a Science Center, with a delay to change. Side-wide power: leave off every unit.\n- **Novus virus** ([Virus](https://universeatwar.fandom.com/wiki/Virus)): a status that shows the victim through fog, slows its movement and fire and lets Vertigo take control of it. The Corruptor, a patch and a researched EMP effect spread it. Record the spreading on the unit that does it; patch and superweapon effects stay off. Purge, scan pulse and some auras remove it; the Corruptor is immune, and so are heroes (FAQ) and the Brute ([Brute](https://universeatwar.fandom.com/wiki/Brute)).\n- **Phasing** (Phase Tank stock; Lost One and Monolith after Quantum suite 1): 15 seconds immune to damage and collision; no page read says whether a phased unit can still fire. Link `become-invulnerable`; say in the summary that it passes through obstacles. Detection Drone scan and Hacker purge end it.\n- **Detection and cloaking:** no free detection for all; only named units, upgrades and one patch. Code per unit.\n- **Hierarchy radiation** (several weapons and hardpoints; [Mutant Slaves](https://universeatwar.fandom.com/wiki/Mutant_Slaves), [Defiler](https://universeatwar.fandom.com/wiki/Defiler)): damage over time that heals Hierarchy infantry and can raise a dead organic (human, Masari, cattle) as a Mutant Slave. It harms Novus machines too (a patch softens it), so do not treat robots as immune. Weapon trait `damage-over-time`; `convert-on-kill` on a unit whose own stock attack irradiates. Slaves are spawned, not bought.\n- **Reaping and harvesting:** not universal. Reaper Drone and Novus Collector gather (`gather-resources`); Masari earn from Matter Engine buildings and have no harvester.\n- **Masari light and dark** ([Tactical Dynamic](https://universeatwar.fandom.com/wiki/Tactical_Dynamic), [Masari](https://universeatwar.fandom.com/wiki/Masari), [Dark](https://universeatwar.fandom.com/wiki/Dark)): one side-wide switch with a delay. Light: longer sight and weapon reach, some units fly, shots burn. Dark: faster movement and fire, shots slow their targets, less sight and reach, every unit gains Dark Matter Armor that regrows, and all fliers come down and fight on the ground. No page read says which mode a match starts in; take Light as the base form and add an uncertain entry. Proposed coding (the coordinator should confirm): no ability for the switch (side-wide, not the unit's button). Light-mode shots burn, so stock Masari weapons carry `damage-over-time` unless a unit page shows otherwise. Each Masari unit gets a mode `dark`, via `transform`, holding what changes: movement for fliers, the `regen-shield` armour model, and an alternate weapon with that mode and a condition where its page describes a Dark weapon apart (trait `slow`; see [Conqueror](https://universeatwar.fandom.com/wiki/Conqueror)). Leave the `transform` mobility trait off unless the unit has a button of its own.\n- **Masari vehicle pilots** ([Avenger](https://universeatwar.fandom.com/wiki/Avenger)): a destroyed Masari vehicle or aircraft releases its pilot as an Avenger on foot. This is built in: on_death `bail-out`, basis in-game, on every Masari vehicle and aircraft whose page does not say otherwise.\n- **Passengers:** not universal. The Sentry carries one foot soldier who changes what it does (`passenger-sets-weapon`); Vertigo can take up one unit and set it down (`carry-passengers` or the closest fit).",
+    "registry_findings": [
+      {
+        "path": "",
+        "current": "missing",
+        "severity": "missing",
+        "proposed": "A whole entry for `uaw`. It went into data/games.json as proposed; editors.json holds the 15 corrections that were then applied to it.",
+        "evidence": "data/games.json has no uaw entry. How each part was chosen: Identity, version: Wikipedia article (developer, 2007); https://universeatwar.fandom.com/wiki/Patch_3 (third patch notes) with https://worthplaying.com/article/2008/6/8/news/51905-universe-at-war-earth-assault-patch-3-available-now/ (dated June 2008) and PCGamingWiki (three official patches). The wiki's game page still shows the Patch Two build number, which is out of date. Scope added: docs/brief.md does not list the game. Factions: the Hierarchy, Novus, Masari and Humans pages; no expansion or subfaction. Only Hierarchy got a flavour (walkers, mass, crushing); it is a proposal and the other sides fit none clearly. Tier map: production buildings are t1 (walkers and drones need only the start building or a Reaper Drone). One tech step is t2: Detection Drone for the Science Walker, a suite-2 pod, a hero's suite 2, the Science Center, the Blade Trooper upgrade, the Knowledge Vault. Top tech is t3: Forbidden Knowledge for Masari; Science Center plus an assembly upgrade for Novus (two steps). Hierarchy has no t3 unit gate. Costs: thresholds computed at 0.5, 0.9, 1.4 and 2 times the mean of the three tanks (550, 800, 750). Masari times 10 follows from hero prices on the hero pages: Founder 1400, Mirabel 2000, Vertigo 1600; Orlok 2000, Nufai 1400, Kamal 1600; Charos 180, Altea 130, Zessus 160. Speed and sight: Ohm Robot and Marine Squad stat boxes. Range: stand-in, see the range_reference finding. Armour map: names taken from unit infoboxes and damage tables. The game's own Light and Heavy words are kept for vehicles; infantry Heavy is read as tougher soldiers (light). Reaper and light structure as medium, and walkers as super-heavy, are judgements. Two things for the registry notes, not the map: step Conqueror up to heavy (it is a cost-anchor tank but carries Masari Vehicle Light), and Thumper's armour is named super heavy but it is one tank, so it is kept heavy. Walkers built at t1 or t2 will break the super-heavy from T3 rule; record it in atypical. No damage_map: the pages give damage names per weapon (for example on the Humvee and M1A1 pages), not a small set of damage categories."
+      },
+      {
+        "path": "range_reference",
+        "current": "missing",
+        "severity": "unclear",
+        "proposed": "Keep the stand-in (Lost One Plasma Pistol, 175), or use \"None: no page read gives a reach for the Ohm Robot, the speed reference unit.\" Recommend the stand-in.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Ohm_Robot and https://universeatwar.fandom.com/wiki/Marine_Squad give no reach for the reference units' guns, so the field wording (the reference unit's main weapon) gives None. https://universeatwar.fandom.com/wiki/Lost_One gives 175 for its pistol. With 175 the bands come out sensibly: Antimatter Tank 180 and Conqueror 240 medium, Amplifier 280 long and beyond its own sight of 270. With None, range bands would have to come from words alone although nearly every unit page lists a reach."
+      },
+      {
+        "path": "tier_map",
+        "current": "missing",
+        "severity": "unclear",
+        "proposed": "Keep the Novus gate 'Science Center and an assembly upgrade' at t3, or set it to t2 and fold it into 'Science Center'.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Science_Center, https://universeatwar.fandom.com/wiki/Amplifier and https://universeatwar.fandom.com/wiki/Dervish show Amplifier, Field Inverter and Dervish need the Science Center and then a separate assembly upgrade. Read as two steps they are t3. Read by the highest tech building, as batch r1 did, they are t2 and Novus has no t3 unit."
+      },
+      {
+        "path": "cost_thresholds",
+        "current": "missing",
+        "severity": "unclear",
+        "proposed": "Keep Masari prices times 10 and the thresholds 350 / 630 / 980 / 1400.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Conqueror (75), https://universeatwar.fandom.com/wiki/Disciple (25) and https://universeatwar.fandom.com/wiki/Lord_Charos (180) show Masari prices about a tenth of the others; https://universeatwar.fandom.com/wiki/Patch_3 and the patch two notes use the same small figures. No page read states an exchange rate, and Masari income differs, so the factor 10 is inferred from hero prices."
+      }
+    ],
+    "other_notes": "- **Unit list traps** ([List of units](https://universeatwar.fandom.com/wiki/List_of_earth_assault_units)): the Cut Units there (among them Manipulator, Reflector, Storm Chaser, Science Team) and the Dragoon MLRS exist only as cut content or mods; skip them. The Purifier is built only on the global map and has no tactical stats. Turrets and production buildings are structures, not units.\n- **Duplicate pages:** Sergeant Willard and Sergeant Woolard are one unit; Marines and Marine Squad are one unit.\n- **Page titles:** Kamal is at Kamal_Re%27x_the_Abductor; Sergeant Woolard's page is really about the Thumper tank he drives.\n- **Patches:** check figures against [Patch 3](https://universeatwar.fandom.com/wiki/Patch_3) and [Patch Two](https://universeatwar.fandom.com/wiki/05-03-08_(Patch_Two)). Known clashes: Kamal's page shows 1000 health where the patch note says 900; the Knowledge Vault page still ties Figments to a Vault upgrade that Patch Two removed. Patch 3 moved the Amplifier to heavy armour and made Hackers lock down on their own.\n- **The Maverick Jet is not a unit** (cutscenes only, per its page). The Apache page lists no price; it is a campaign unit, so do not invent one.\n- **Masari stat boxes** give Light and Dark figures (L and D); bands use the Light figures; cost_band.raw is in the registry currency (the listed price times 10), with the listed figure named in the basis.\n- **Armour names** differ by page (M1A1 shows both Heavy Human Vehicle and Military Vehicle Heavy; walker boxes write Alien Hardpoint). Orlok has a second armour, Alien Endure, in one of his modes; code that mode by the ordinary armour steps. Conqueror steps up to heavy (see the registry finding).\n- **Walkers** ([Habitat](https://universeatwar.fandom.com/wiki/Habitat_Walker), [Assembly](https://universeatwar.fandom.com/wiki/Assembly_Walker), [Science](https://universeatwar.fandom.com/wiki/Science_Walker)): body damage cannot kill them. Habitat: each broken body socket bares a coolant node, and losing two nodes kills it. Assembly: front panel bares the core, and both arm sockets' shield generators must die before the core. Science: core bare but under a shield that regenerates while a horn socket stands. Code `zonal` plus `ablative-plates` (Science also `regen-shield`); `weak-point` only if a source says a spot takes extra damage, which none read does. Losing leg sockets slows them. Hardpoints are upgrades bought onto the walker (`upgrade-in-field`; weapons they add are acquired and never decide roles.primary); producing units is `produce-unit-in-field`. They cross cliffs and water and crush.\n- **Novus machines** are robots (nature uncrewed-machine) even where Ohm Robots are seen as pilots; Mirabel is a person in a mech suit.\n- **Insignificant:** the Hacker (stock) and the Seer (after research) are not auto-targeted; that is a unit property, record on the unit.\n- **Page reader:** the FAQ text host refuses it (403), so claims from the FAQ cannot be copy-checked; cite it sparingly and prefer wiki pages. The gamepressure guide is copyrighted text: paraphrase with extra care.",
+    "pages_read": [
+      "https://en.wikipedia.org/wiki/Universe_at_War:_Earth_Assault",
+      "https://gopherproxy.meulie.net/tilde.pink/0/~bencollver/gamefaqs/text/pc/universe-at-war-earth-assault/universe-at-war-earth-assault-faqs-53240.txt",
+      "https://universeatwar.fandom.com/wiki/05-03-08_(Patch_Two)",
+      "https://universeatwar.fandom.com/wiki/1.00.88419",
+      "https://universeatwar.fandom.com/wiki/1.00.90977",
+      "https://universeatwar.fandom.com/wiki/Aircraft_Assembly_Plant",
+      "https://universeatwar.fandom.com/wiki/Aircraft_Pad",
+      "https://universeatwar.fandom.com/wiki/Amplifier",
+      "https://universeatwar.fandom.com/wiki/Antimatter_Tank",
+      "https://universeatwar.fandom.com/wiki/Apache",
+      "https://universeatwar.fandom.com/wiki/Architect",
+      "https://universeatwar.fandom.com/wiki/Arrival_Site",
+      "https://universeatwar.fandom.com/wiki/Assault",
+      "https://universeatwar.fandom.com/wiki/Assembly_Walker",
+      "https://universeatwar.fandom.com/wiki/Avenger",
+      "https://universeatwar.fandom.com/wiki/Balanced",
+      "https://universeatwar.fandom.com/wiki/Blade_Trooper",
+      "https://universeatwar.fandom.com/wiki/Brute",
+      "https://universeatwar.fandom.com/wiki/Citadel",
+      "https://universeatwar.fandom.com/wiki/Collector",
+      "https://universeatwar.fandom.com/wiki/Colonel_Moore",
+      "https://universeatwar.fandom.com/wiki/Command_Core",
+      "https://universeatwar.fandom.com/wiki/Computing",
+      "https://universeatwar.fandom.com/wiki/Conqueror",
+      "https://universeatwar.fandom.com/wiki/Constructor",
+      "https://universeatwar.fandom.com/wiki/Corruptor",
+      "https://universeatwar.fandom.com/wiki/Dark",
+      "https://universeatwar.fandom.com/wiki/Defcon_Mode",
+      "https://universeatwar.fandom.com/wiki/Defense_Turrets",
+      "https://universeatwar.fandom.com/wiki/Defiler",
+      "https://universeatwar.fandom.com/wiki/Dervish",
+      "https://universeatwar.fandom.com/wiki/Detection_Drone",
+      "https://universeatwar.fandom.com/wiki/Disciple",
+      "https://universeatwar.fandom.com/wiki/Dragoon_MRV",
+      "https://universeatwar.fandom.com/wiki/Field_Inverter",
+      "https://universeatwar.fandom.com/wiki/Figment",
+      "https://universeatwar.fandom.com/wiki/Flamethrower_Infantry",
+      "https://universeatwar.fandom.com/wiki/Flight_Machina",
+      "https://universeatwar.fandom.com/wiki/Flow_Conduit",
+      "https://universeatwar.fandom.com/wiki/Flow_Generator",
+      "https://universeatwar.fandom.com/wiki/Fusion_Reactor",
+      "https://universeatwar.fandom.com/wiki/Glossary",
+      "https://universeatwar.fandom.com/wiki/Glyph_Carver",
+      "https://universeatwar.fandom.com/wiki/Gravitic_Turret",
+      "https://universeatwar.fandom.com/wiki/Grunt",
+      "https://universeatwar.fandom.com/wiki/Guardian",
+      "https://universeatwar.fandom.com/wiki/Habitat_Walker",
+      "https://universeatwar.fandom.com/wiki/Hacker",
+      "https://universeatwar.fandom.com/wiki/Hero",
+      "https://universeatwar.fandom.com/wiki/Hierarchy",
+      "https://universeatwar.fandom.com/wiki/Hierarchy_Outpost",
+      "https://universeatwar.fandom.com/wiki/Human_Laser_Turret",
+      "https://universeatwar.fandom.com/wiki/Humans",
+      "https://universeatwar.fandom.com/wiki/Humvee",
+      "https://universeatwar.fandom.com/wiki/Hydraulic_Pump",
+      "https://universeatwar.fandom.com/wiki/Infantry_Barracks",
+      "https://universeatwar.fandom.com/wiki/Inquisitor",
+      "https://universeatwar.fandom.com/wiki/Jet",
+      "https://universeatwar.fandom.com/wiki/Kamal_Re%27x_the_Abductor",
+      "https://universeatwar.fandom.com/wiki/Knowledge_Vault",
+      "https://universeatwar.fandom.com/wiki/Light",
+      "https://universeatwar.fandom.com/wiki/List_of_earth_assault_heroes",
+      "https://universeatwar.fandom.com/wiki/List_of_earth_assault_units",
+      "https://universeatwar.fandom.com/wiki/Lord_Charos",
+      "https://universeatwar.fandom.com/wiki/Lost_One",
+      "https://universeatwar.fandom.com/wiki/M1A1_Battle_Tank",
+      "https://universeatwar.fandom.com/wiki/Machina",
+      "https://universeatwar.fandom.com/wiki/Marine_Squad",
+      "https://universeatwar.fandom.com/wiki/Marines",
+      "https://universeatwar.fandom.com/wiki/Masari",
+      "https://universeatwar.fandom.com/wiki/Materials_Factory",
+      "https://universeatwar.fandom.com/wiki/Matter_Controller",
+      "https://universeatwar.fandom.com/wiki/Matter_Engine",
+      "https://universeatwar.fandom.com/wiki/Maverick_Jet",
+      "https://universeatwar.fandom.com/wiki/Military_Laser_Turret",
+      "https://universeatwar.fandom.com/wiki/Mirabel_and_Viktor",
+      "https://universeatwar.fandom.com/wiki/Monolith",
+      "https://universeatwar.fandom.com/wiki/Motor_Pool",
+      "https://universeatwar.fandom.com/wiki/Mutagen",
+      "https://universeatwar.fandom.com/wiki/Mutant_Slaves",
+      "https://universeatwar.fandom.com/wiki/Nanocenter",
+      "https://universeatwar.fandom.com/wiki/Nanotech",
+      "https://universeatwar.fandom.com/wiki/Novus",
+      "https://universeatwar.fandom.com/wiki/Novus_Repair_Bay",
+      "https://universeatwar.fandom.com/wiki/Nufai",
+      "https://universeatwar.fandom.com/wiki/Ohm_Robot",
+      "https://universeatwar.fandom.com/wiki/Ohm_Robot?oldid=4258",
+      "https://universeatwar.fandom.com/wiki/Oracle",
+      "https://universeatwar.fandom.com/wiki/Orlok_the_Eternal",
+      "https://universeatwar.fandom.com/wiki/Patch_3",
+      "https://universeatwar.fandom.com/wiki/Patches_(Novus)",
+      "https://universeatwar.fandom.com/wiki/Peacebringer",
+      "https://universeatwar.fandom.com/wiki/Phase_Tank",
+      "https://universeatwar.fandom.com/wiki/Prince_Zessus",
+      "https://universeatwar.fandom.com/wiki/Purifier",
+      "https://universeatwar.fandom.com/wiki/Quantum",
+      "https://universeatwar.fandom.com/wiki/Queen_Altea",
+      "https://universeatwar.fandom.com/wiki/Reaper_Drone",
+      "https://universeatwar.fandom.com/wiki/Recycling_Center",
+      "https://universeatwar.fandom.com/wiki/Redirection_Turret",
+      "https://universeatwar.fandom.com/wiki/Reflector",
+      "https://universeatwar.fandom.com/wiki/Robotic_Assembly_Plant",
+      "https://universeatwar.fandom.com/wiki/Rocket_Soldier",
+      "https://universeatwar.fandom.com/wiki/Saucer",
+      "https://universeatwar.fandom.com/wiki/Science_Center",
+      "https://universeatwar.fandom.com/wiki/Science_Walker",
+      "https://universeatwar.fandom.com/wiki/Seer",
+      "https://universeatwar.fandom.com/wiki/Sentry",
+      "https://universeatwar.fandom.com/wiki/Sergeant_Willard",
+      "https://universeatwar.fandom.com/wiki/Sergeant_Woolard",
+      "https://universeatwar.fandom.com/wiki/Signal",
+      "https://universeatwar.fandom.com/wiki/Skirmish",
+      "https://universeatwar.fandom.com/wiki/Skirmisher_Portal",
+      "https://universeatwar.fandom.com/wiki/Sky_Guardian",
+      "https://universeatwar.fandom.com/wiki/Sky_Lord",
+      "https://universeatwar.fandom.com/wiki/Spitter_Turret",
+      "https://universeatwar.fandom.com/wiki/Tactical_Dynamic",
+      "https://universeatwar.fandom.com/wiki/The_Flow",
+      "https://universeatwar.fandom.com/wiki/The_Founder",
+      "https://universeatwar.fandom.com/wiki/The_President",
+      "https://universeatwar.fandom.com/wiki/Universe_at_War:_Earth_Assault",
+      "https://universeatwar.fandom.com/wiki/Variant",
+      "https://universeatwar.fandom.com/wiki/Vehicle_Assembly_Plant",
+      "https://universeatwar.fandom.com/wiki/Vertigo",
+      "https://universeatwar.fandom.com/wiki/Victory_Conditions",
+      "https://universeatwar.fandom.com/wiki/Virus",
+      "https://worthplaying.com/article/2008/6/8/news/51905-universe-at-war-earth-assault-patch-3-available-now/",
+      "https://www.gamepressure.com/download/universe-at-war-earth-assault-patch-3/z14e08",
+      "https://www.gamepressure.com/universeatwarearthassault/game-guide/z48c5d",
+      "https://www.gamepressure.com/universeatwarearthassault/masari-tree/z51022",
+      "https://www.gamepressure.com/universeatwarearthassault/masari/z61014",
+      "https://www.gamepressure.com/universeatwarearthassault/technology-trees/z31020",
+      "https://www.gamesradar.com/universe-at-war-earth-assault-field-guide/",
+      "https://www.gamesradar.com/universe-at-war-earth-assault-field-guide/4/",
+      "https://www.pcgamingwiki.com/wiki/Universe_at_War:_Earth_Assault"
+    ],
+    "tool_problems": [
+      "page reader (scripts/page-text.mjs): the fan FAQ on gopherproxy.meulie.net returned HTTP 403; read it with WebFetch instead, which answers through a small model, so its claims are second-hand and cannot be copy-checked.",
+      "curl on the Wikipedia API: refused with a too-many-requests message; the page reader read the article instead.",
+      "WebFetch on segaretro.org: access-denied bot page; not used.",
+      "Official manual: none found online (the Steam manual link redirected to the store front, a CDN manual address returned 404)."
+    ]
+  },
+  "verdicts": {
+    "verdicts": [
+      {
+        "claim": "range_reference: no page gives a reach for the Ohm Robot, Marine Squad, Grunt or Disciple, so use a stand-in (Lost One pistol, 175) or None",
+        "real": false,
+        "reason": "The current pages lack it, but older revisions of the same wiki pages list it for three of the four. The field asks for the speed reference unit's own main weapon, and that value exists, so neither the stand-in nor None is right. It moves bands: Conqueror 240, Inquisitor 255, Vertigo 250 and the two production walkers (250) go from medium to long.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Ohm_Robot?oldid=4680 (revision of 12 June 2008, four days after Patch 3 was reported), weaponry box: flechette rifle 0-150; the January and February 2008 revisions (oldid 4258, 4332) show 0-125, and Patch 3 (https://universeatwar.fandom.com/wiki/Patch_3) raised Ohm reach by a quarter. https://universeatwar.fandom.com/wiki/Grunt?oldid=4277: 0-100. https://universeatwar.fandom.com/wiki/Disciple?oldid=4338: 225 in Light, 160 in Dark. Marine Squad: none in any revision seen. Read through the wiki API (prop=revisions), because the page reader ignores oldid.",
+        "correction": "range_reference: \"Ohm Robot's flechette rifle: reach 150, from the stat box in the wiki page's revision of 12 June 2008, just after Patch 3 (125 before it; the patch note's quarter would give about 156). The current page no longer shows the reach.\" Medium is then 105 to 225. Medium: Antimatter Tank 180, Phase Tank 215, Defiler 180, Sentry 215, Figment 220, Dervish 220, Humvee 200, M1A1 190, Lost One 175, Disciple Light 225 (exactly 1.5). Long: Conqueror, Inquisitor, Vertigo, both production walkers, Science Walker 270, Sky Lord 280. Off-screen: Amplifier 280 (sight 270) and Field Inverter 275 (sight 240). Source to add: Ohm_Robot?oldid=4680, supports range_reference; drop Lost One as the range source."
+      },
+      {
+        "claim": "range_reference evidence: with 175 the bands come out sensibly; Conqueror 240 is medium, Amplifier 280 is long and beyond its sight of 270",
+        "real": false,
+        "reason": "The Amplifier part is right with either figure. The Conqueror is 1.6 times the true reference (150), which is long, not medium.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Conqueror and https://universeatwar.fandom.com/wiki/Amplifier, stat and weapon boxes (240; 280 with sight 270), against 150 from https://universeatwar.fandom.com/wiki/Ohm_Robot?oldid=4680.",
+        "correction": "Conqueror 240 / 150 = 1.6: long. Amplifier 280 / 150 = 1.87 and past its own sight: off-screen."
+      },
+      {
+        "claim": "speed_reference: Ohm Robot 1.5, Marine Squad 1.5, Grunt 1.0, Disciple 1.2",
+        "real": true,
+        "reason": "All four figures stand in the stat boxes.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Ohm_Robot, https://universeatwar.fandom.com/wiki/Marines, https://universeatwar.fandom.com/wiki/Grunt, https://universeatwar.fandom.com/wiki/Disciple, stat boxes, speed row."
+      },
+      {
+        "claim": "speed_reference: it is unknown whether 1.5 already includes the Patch 3 speed increase",
+        "real": false,
+        "reason": "The page history settles it: speed and health both change in the first revision after the patch.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Ohm_Robot: revisions of January and February 2008 (oldid 4258, 4332) show speed 1.4 and health 200; the one of 12 June 2008 (oldid 4680) shows 1.5 and 230. Patch 3 (https://universeatwar.fandom.com/wiki/Patch_3, Novus part) raised speed by a tenth and health by 15 percent.",
+        "correction": "Replace the last sentence with: \"The figure already includes the Patch 3 increase: the page showed 1.4 before the patch.\""
+      },
+      {
+        "claim": "sight_reference: Ohm Robot 180 (Marine Squad also 180); use the Light figure for Masari",
+        "real": true,
+        "reason": "Both figures confirmed; the Light choice is a sensible convention because Light is the base form.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Ohm_Robot and https://universeatwar.fandom.com/wiki/Marines, stat boxes, sight row; Ohm_Robot?oldid=4680 shows the same 180 after Patch 3."
+      },
+      {
+        "claim": "Registry entry: identity, year 2007, Petroglyph, Patch 3 (June 2008) as the last official patch, wiki game page still on the Patch Two build",
+        "real": true,
+        "reason": "Confirmed. The proposed entry also passes schemas/game.schema.json when checked with ajv, and data/games.json has no uaw entry.",
+        "evidence": "https://en.wikipedia.org/wiki/Universe_at_War:_Earth_Assault (infobox: developer, December 2007 on PC, 2008 on Xbox 360); https://worthplaying.com/article/2008/6/8/news/51905-universe-at-war-earth-assault-patch-3-available-now/ (dated 8 June 2008); https://www.pcgamingwiki.com/wiki/Universe_at_War:_Earth_Assault (three patches); https://universeatwar.fandom.com/wiki/Universe_at_War:_Earth_Assault (infobox shows 1.00.90977, which is Patch Two)."
+      },
+      {
+        "claim": "Registry entry: four factions; the human military is playable only in the campaign and has no research; no subfactions",
+        "real": true,
+        "reason": "Confirmed. The soviet flavour for the Hierarchy is a judgement with no source, as the notes say.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Humans, opening section and research remark; https://universeatwar.fandom.com/wiki/Tactical_Dynamic (three sides with research)."
+      },
+      {
+        "claim": "Registry sources: page title \"Marine Squad\"",
+        "real": false,
+        "reason": "Marine_Squad only redirects; the page is called Marines. Several other addresses in the notes are redirects too.",
+        "evidence": "Wiki API, action=query with redirects: Marine_Squad goes to Marines; M1A1_Battle_Tank to M1A2 Battle Tank; Flamethrower_Infantry to Flamethrower Squad; Colonel_Moore to Randal Moore; Sergeant_Willard to Sergeant Woolard; Virus to Novus Electronic Virus; Light, Dark, Balanced, Assault, Mutagen, Quantum, Nanotech, Signal and Computing to the same word plus Tech Tree; 1.00.90977 to 05-03-08 (Patch Two); Human_Laser_Turret to Military Laser Turret; Jet to Maverick Jet; List_of_earth_assault_heroes to Hero.",
+        "correction": "Source title: \"Marines - Universe at War Wiki\" (address https://universeatwar.fandom.com/wiki/Marines). Use the real titles for the other redirected pages when they are cited."
+      },
+      {
+        "claim": "tier_map: the listed gates and what each unit needs",
+        "real": true,
+        "reason": "The facts behind the listed gates hold. The list is not complete, though: see the next verdict.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Science_Center (Hacker directly; Amplifier, Field Inverter and Dervish through an assembly upgrade); https://universeatwar.fandom.com/wiki/Blade_Trooper (plant upgrade, 800, no prerequisite); https://universeatwar.fandom.com/wiki/Knowledge_Vault (Seer, Conqueror, Inquisitor; Ancient then Forbidden Knowledge, the latter for Peacebringer and Sky Lord); https://universeatwar.fandom.com/wiki/Glyph_Carver (Science Walker needs a Detection Drone; Assembly Walker and Detection Drone need a Reaper Drone); https://universeatwar.fandom.com/wiki/Brute and https://universeatwar.fandom.com/wiki/Phase_Tank (suite 2 and a pod); hero pages (suite 2 of one branch each, all nine)."
+      },
+      {
+        "claim": "tier_map: every Hierarchy unit gate is covered (Habitat Walker and Assembly Walker at t1, only the Brute Pod and Phase Tank Pod at t2)",
+        "real": false,
+        "reason": "The Lost One and the Defiler do not come from a bare walker. Each needs its own pod hardpoint bought onto the walker, without research. That is the same kind of step as the Blade Trooper plant upgrade, which the map puts at t2. With no gate for them they would fall under the walker at t1, by silence rather than by decision, and the validator wants a unit's gate string to match the map exactly.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Habitat_Walker, hardpoint list: Lost One Pod, 400, no research; https://universeatwar.fandom.com/wiki/Assembly_Walker, hardpoint list: Defiler Pod, 500, no research; https://universeatwar.fandom.com/wiki/Lost_One and https://universeatwar.fandom.com/wiki/Defiler, production part. scripts/validate.mjs (tier check) compares gate, band and faction. Precedent: the tempest-rising entry in data/games.json names pod gates.",
+        "correction": "Add two hierarchy gates: \"Habitat Walker with Lost One Pod\" and \"Assembly Walker with Defiler Pod\". Recommended band t2, to match the Blade Trooper upgrade (docs/fields.md: one tech building or upgrade past the basics is t2). If the coordinator prefers t1 for cheap add-ons, change the Blade Trooper gate as well, so that both follow one rule."
+      },
+      {
+        "claim": "tier_map finding: Novus gate 'Science Center and an assembly upgrade' at t3, or fold it into t2",
+        "real": true,
+        "reason": "The two steps are real; the band is a judgement. Both steps are open early and neither is the side's top research, so t3 is generous; still, t3 treats Novus like the Masari two-step (Vault, then knowledge upgrades). Keeping t3 is defensible as long as the basis is written down.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Science_Center (list of what it opens), https://universeatwar.fandom.com/wiki/Amplifier (Wave Processor upgrade), https://universeatwar.fandom.com/wiki/Field_Inverter (Inversion Processor upgrade), https://universeatwar.fandom.com/wiki/Dervish (aircraft plant upgrade)."
+      },
+      {
+        "claim": "cost_thresholds: Masari prices are about a tenth of the others, so multiply by 10",
+        "real": true,
+        "reason": "The factor is right for tactical battles, and there is better proof than the hero prices.",
+        "evidence": "Hero pages: 5,000 / 5,000 / 470. Research suites: 1000, 1500, 2000 and 3000 on https://universeatwar.fandom.com/wiki/Assault, Mutagen, Quantum, Nanotech, Signal and Computing, against 100, 150, 200 and 300 on https://universeatwar.fandom.com/wiki/Light, Dark and Balanced: exactly ten to one.",
+        "correction": "Basis text: \"... No page states the rate. The four research suites cost 1000 to 3000 for Hierarchy and Novus and 100 to 300 for the Masari, exactly ten to one, and the three heroes of each side come to 5,000, 5,000 and 470.\""
+      },
+      {
+        "claim": "cost_thresholds: the only evidence is the hero prices, and one factor of 10 covers Masari prices",
+        "real": false,
+        "reason": "Two gaps: the research-suite prices (exact ratio) were missed, and the Conquer the World map uses another scale, near 16 to 1. A coder who takes a Masari price from the FAQ's global tables would be wrong by more than half.",
+        "evidence": "the fan FAQ on gopherproxy.meulie.net (read through a small model, so second-hand), global structure prices given in pairs: 188 and 3000, 175 and 2800, 1750 and 28000, modules 125 and 2000, all near 1 to 16; suite prices on https://universeatwar.fandom.com/wiki/Light and https://universeatwar.fandom.com/wiki/Assault.",
+        "correction": "Add to the basis: \"The factor holds for tactical prices only; on the global map the fan FAQ pairs Masari and other prices at about 1 to 16, so never take a price from there.\""
+      },
+      {
+        "claim": "cost_thresholds: anchor tanks 550, 800 and 750 (75), mean 700; thresholds 350 / 630 / 980 / 1400",
+        "real": true,
+        "reason": "Prices and arithmetic are right, and the wiki itself sets the three tanks side by side.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Antimatter_Tank (stat box 550; the text names the Conqueror and Phase Tank as its counterparts), https://universeatwar.fandom.com/wiki/Phase_Tank (800), https://universeatwar.fandom.com/wiki/Conqueror (75)."
+      },
+      {
+        "claim": "armour_map: the 26 mapped names",
+        "real": true,
+        "reason": "The names exist on the pages. Reaper and light structure as medium, walkers as super-heavy and the Conqueror stepping up to heavy are judgements, and the notes say so.",
+        "evidence": "Armour rows of the unit stat boxes and the row names of the damage tables on https://universeatwar.fandom.com/wiki/Antimatter_Tank, https://universeatwar.fandom.com/wiki/Disciple, https://universeatwar.fandom.com/wiki/Habitat_Walker, https://universeatwar.fandom.com/wiki/M1A1_Battle_Tank and https://universeatwar.fandom.com/wiki/Humvee."
+      },
+      {
+        "claim": "armour_map: it covers the armour names used by the game's units",
+        "real": false,
+        "reason": "Several names that coders will meet are absent, among them the armour of a human unit and of all nine heroes.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Flamethrower_Infantry, stat box: Human Infantry Heavy. Hero stat boxes, for example https://universeatwar.fandom.com/wiki/Orlok_the_Eternal, https://universeatwar.fandom.com/wiki/Prince_Zessus and https://universeatwar.fandom.com/wiki/The_Founder: an Alien, Novus or Masari Hero armour, and Orlok's Endure armour. Damage tables, for example https://universeatwar.fandom.com/wiki/Disciple: Masari Vehicle Heavy. https://universeatwar.fandom.com/wiki/Habitat_Walker: the hardpoint names also appear with the word Armor behind them.",
+        "correction": "Add: Human Infantry Heavy = light (same logic as the other heavy infantry); Masari Vehicle Heavy = heavy (only seen in damage tables). State in the registry notes that Alien, Novus and Masari Hero and the Endure armour are not mapped, because one name covers bodies of very different kinds: code each hero by the ordinary armour steps. Note that Alien Hardpoint Armor and Alien Walker Hardpoint Armor are the same names with a suffix. Turret armours can stay out."
+      },
+      {
+        "claim": "Role line: ten unit pages quote an in-game tooltip, and the hero ones are biography that name no job",
+        "real": false,
+        "reason": "All ten quotes are there, with a reference naming a tooltip. But the second half fails. Prince Zessus's page quotes his loading-screen description, which says his teleporting suits hit-and-run work. That is a job line.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Prince_Zessus, quoted description with a loading-screen reference; tooltip references on Marines, Apache, Rocket_Soldier, M1A1_Battle_Tank, Flamethrower_Infantry, Colonel_Moore, Sergeant_Woolard, Conqueror and Inquisitor (same wiki).",
+        "correction": "\"Prince Zessus's quoted loading-screen text names a job (hit-and-run by teleport); the tooltips of Colonel Moore and Sergeant Woolard are mostly biography (Moore's adds that the gun hurts more the longer it fires). The Conqueror's tooltip (main combat vehicle) and the Inquisitor's (light flying attacker) name a job.\""
+      },
+      {
+        "claim": "Role line: no quoted job line exists for any Hierarchy or Novus combat unit; the Defiler page only points to tooltips about its radiation",
+        "real": false,
+        "reason": "The Defiler footnote says more: going by the tooltips, the radiation work (turning organics into slaves, healing its own infantry) is the unit's main purpose. That is the official job in paraphrase, fit for step 1. The three Hierarchy heroes also have a publisher text with a paragraph on how each is meant to be used.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Defiler, footnote on the radiation ability. https://worthplaying.com/article/2007/6/22/news/42990-universe-at-war-earth-assault-x360pc-heroes-of-the-hierarchy-screens (press text carried on 22 June 2007), usage paragraphs: Kamal a long-distance support unit behind the front, Nufai a quick infiltrator, Orlok a medium-range front-line fighter.",
+        "correction": "\"Defiler: the page's footnote reports that the tooltips make its radiation (mutating organics, healing Hierarchy infantry) the main function; use it at step 1. Hierarchy heroes: the press text of June 2007 on worthplaying gives each one's intended use (Kamal support, Nufai infiltration, Orlok front line). It is from before release, so check its ability details against the wiki. No quoted job line was found for the other Hierarchy units or for any Novus combat unit.\""
+      },
+      {
+        "claim": "Role line: the only official text is the unit tooltips quoted with a reference",
+        "real": false,
+        "reason": "Two more kinds of official text are on the wiki: loading-screen descriptions, and the research tooltips copied on the tech-tree pages. Some of the latter say what a weapon is for.",
+        "evidence": "Loading-screen references on https://universeatwar.fandom.com/wiki/Architect, https://universeatwar.fandom.com/wiki/Lord_Charos and https://universeatwar.fandom.com/wiki/Prince_Zessus. Research texts on https://universeatwar.fandom.com/wiki/Assault, Mutagen, Quantum, Light, Dark, Balanced, Nanotech, Signal and Computing: https://universeatwar.fandom.com/wiki/Kamal_Re%27x_the_Abductor credits his title to the research tooltip of Quantum suite 2, and the same title stands on https://universeatwar.fandom.com/wiki/Quantum, which shows that those pages copy the game. Jobs named there: Grunt grenades are anti-vehicle, the Arc Turret is anti-aircraft, the Mass Driver is mainly for structures.",
+        "correction": "Add: \"Loading-screen descriptions (Architect, Lord Charos, Prince Zessus) and the suite texts on the nine tech-tree pages also carry the game's words. The suite texts speak of upgrades, so they describe acquired weapons and do not settle a stock unit's role by themselves.\""
+      },
+      {
+        "claim": "Role line: strong-against wording for Rocket Soldier, Flamethrower Squad and Apache",
+        "real": true,
+        "reason": "All three tooltips say this.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Rocket_Soldier (bonus against vehicles, may fire at aircraft), https://universeatwar.fandom.com/wiki/Flamethrower_Infantry (very effective on infantry), https://universeatwar.fandom.com/wiki/Apache (air and ground targets), quoted tooltips."
+      },
+      {
+        "claim": "Role line: the infobox Type line is not credited to the game, so treat it as the wiki's words",
+        "real": true,
+        "reason": "No Type row on any cached unit page carries a reference or names a tooltip. Treating it as fan wording is the careful reading.",
+        "evidence": "Search of the Type rows in the source of all cached pages of the wiki: none has a reference. Example: https://universeatwar.fandom.com/wiki/Antimatter_Tank, stat box, three labels in one row."
+      },
+      {
+        "claim": "Role line: most combat-unit pages have a Damage vs. Armor table, so step 4 rests mainly on game data",
+        "real": false,
+        "reason": "Only 18 of about 47 unit pages have one. For the rest, step 4 has no game data and must rest on wording and weapon targets.",
+        "evidence": "Count over the cached unit pages. With a table: Grunt, Lost One, Phase Tank, Saucer, Monolith, Ohm Robot, Blade Trooper, Antimatter Tank, Field Inverter, Variant, Corruptor, Dervish, Disciple, Conqueror, Sentry, Figment, Peacebringer, Inquisitor. Without: for example https://universeatwar.fandom.com/wiki/Brute, https://universeatwar.fandom.com/wiki/Defiler, https://universeatwar.fandom.com/wiki/Amplifier, https://universeatwar.fandom.com/wiki/Sky_Lord, https://universeatwar.fandom.com/wiki/Habitat_Walker, all nine heroes and every human unit.",
+        "correction": "\"Eighteen combat-unit pages have such a table (list them). Brute, Defiler, Amplifier, Sky Lord, Hacker, Seer, Avenger, Reaper Drone, the three walkers, the nine heroes, the human units and the Mutant Slaves have none: for those step 4 has only the wording and what the weapon can target.\""
+      },
+      {
+        "claim": "Role line: the damage-table examples (Ohm, Variant, Field Inverter, Phase Tank, Monolith, Disciple)",
+        "real": true,
+        "reason": "All six hold for the main weapon. Two limits: the Phase Tank's bonus on walkers is about 1.3 but it drops to 1.2 on heavy Alien vehicles and 0.85 on Masari Elite, so not every vehicle; the Disciple is weak on infantry (under 0.5).",
+        "evidence": "https://universeatwar.fandom.com/wiki/Ohm_Robot (1.25 infantry, 1.3 aircraft), https://universeatwar.fandom.com/wiki/Variant (2.0 infantry), https://universeatwar.fandom.com/wiki/Field_Inverter (1.4 to 1.48 vehicles), https://universeatwar.fandom.com/wiki/Phase_Tank (about 1.3), https://universeatwar.fandom.com/wiki/Monolith (2.0 to 2.2 aircraft), https://universeatwar.fandom.com/wiki/Disciple (1.45 to 1.48 vehicles, 2.0 or more aircraft), damage tables."
+      },
+      {
+        "claim": "Role line: the tables name no patch",
+        "real": true,
+        "reason": "True, but the page history dates them, which is worth recording.",
+        "evidence": "Wiki API, revision lists: the tables first appear in April 2008 (https://universeatwar.fandom.com/wiki/Disciple?oldid=4532, https://universeatwar.fandom.com/wiki/Blade_Trooper?oldid=4502, https://universeatwar.fandom.com/wiki/Ohm_Robot?oldid=4508), after Patch Two of 5 March 2008. https://universeatwar.fandom.com/wiki/Patch_3 lists changes to base damage and none to a modifier per armour type.",
+        "correction": "Add: \"They were added in April 2008, so they show Patch Two; the Patch 3 notes list no change to a modifier.\""
+      },
+      {
+        "claim": "Role line: only the Dragoon page quotes a mod tooltip",
+        "real": false,
+        "reason": "Defender APC does too, and more pages are about mod units.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Defender_APC, quoted tooltip whose reference names the Human Resurgence mod; https://universeatwar.fandom.com/wiki/Human_Mod_Units.",
+        "correction": "\"The Dragoon MLRS and Defender APC pages quote tooltips from a mod, and Human Mod Units and the jamming vehicle page are mod content: never use them.\""
+      },
+      {
+        "claim": "Game-wide: no manual found, so basic orders are not listed from an official source",
+        "real": false,
+        "reason": "I found no manual either, but the Patch 3 notes are official and name several orders. The conclusion (leave basic orders off) stands.",
+        "evidence": "https://worthplaying.com/article/2008/6/8/news/51905-universe-at-war-earth-assault-patch-3-available-now/ and https://universeatwar.fandom.com/wiki/Patch_3: Guard and Patrol modes added to the command set, and a fix about double-click movement. https://universeatwar.fandom.com/wiki/Quotes, opening: a single click moves, a double click moves fast, a double click on an enemy focuses fire.",
+        "correction": "\"Basic orders (move, fast move by double click, attack, guard, patrol): every unit. Leave off. Named in the Patch 3 notes; no manual was found.\""
+      },
+      {
+        "claim": "Game-wide: no veterancy",
+        "real": true,
+        "reason": "No page of the wiki treats ranks or experience, and the FAQ names none.",
+        "evidence": "Search over all cached pages of the wiki, the wiki's full page list, and the fan FAQ on gopherproxy.meulie.net (read through a small model, so second-hand)."
+      },
+      {
+        "claim": "Game-wide: no garrisons",
+        "real": true,
+        "reason": "Confirmed, with a direct source the notes did not have: the feature was cut.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Civilian_Structures, Trivia section: entering buildings was planned and dropped.",
+        "correction": "Cite https://universeatwar.fandom.com/wiki/Civilian_Structures (Trivia) for this."
+      },
+      {
+        "claim": "Game-wide: every unit takes population",
+        "real": false,
+        "reason": "Walkers use only their own cap of three, and a Mutant Slave takes a tenth of a point.",
+        "evidence": "Population rows on https://universeatwar.fandom.com/wiki/Habitat_Walker, https://universeatwar.fandom.com/wiki/Assembly_Walker, https://universeatwar.fandom.com/wiki/Science_Walker (walker cap) and https://universeatwar.fandom.com/wiki/Mutant_Slaves (0.1).",
+        "correction": "\"Most units take population from the cap set in the lobby. Walkers do not: they count only against a cap of three, all kinds together. A Mutant Slave takes a tenth of a point.\""
+      },
+      {
+        "claim": "Game-wide: walker limit of three in total; Detection Drone five; Reaper Drone seven; no page states one per hero",
+        "real": true,
+        "reason": "All confirmed. The FAQ states no one-per-hero limit either, so the uncertain entry is right.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Science_Walker (production, shared limit), https://universeatwar.fandom.com/wiki/Detection_Drone, https://universeatwar.fandom.com/wiki/Reaper_Drone, https://universeatwar.fandom.com/wiki/Hero, https://universeatwar.fandom.com/wiki/Patch_3 (lobby population setting)."
+      },
+      {
+        "claim": "Game-wide: research suites (three branches of four, six at most, DEFCON grants all)",
+        "real": true,
+        "reason": "Confirmed.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Tactical_Dynamic, research part; https://universeatwar.fandom.com/wiki/Defcon_Mode."
+      },
+      {
+        "claim": "Game-wide: heroes need suite 2 of one branch; cannot be crushed, infected or mind controlled; Kamal's Abduct limits; hero respawn is a match setting",
+        "real": true,
+        "reason": "Confirmed. The crush part also has wiki support, so it need not rest on the FAQ alone.",
+        "evidence": "Hero pages (production row); the fan FAQ on gopherproxy.meulie.net (read through a small model, so second-hand); https://universeatwar.fandom.com/wiki/Peacebringer (cannot trample walkers or heroes); older stat boxes give heroes a crush defence of 99, for example https://universeatwar.fandom.com/wiki/Orlok_the_Eternal?oldid=4296; https://universeatwar.fandom.com/wiki/Kamal_Re%27x_the_Abductor (Abduct); https://universeatwar.fandom.com/wiki/Skirmish (respawn toggle)."
+      },
+      {
+        "claim": "Game-wide: Grunt, Ohm Robot and Disciple capture neutral buildings; shared, leave off",
+        "real": true,
+        "reason": "Confirmed; it takes about ten seconds.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Grunt, https://universeatwar.fandom.com/wiki/Ohm_Robot, https://universeatwar.fandom.com/wiki/Disciple, ability parts."
+      },
+      {
+        "claim": "Game-wide: crush list (walkers, Orlok, Brute, Reaper Drone, Detection Drone, Conqueror, Peacebringer, Amplifier, Humvee, M1A1)",
+        "real": false,
+        "reason": "Those named do crush, but the list lacks the Field Inverter, Mirabel and the Mutant Cow (the cow form of the slaves). The current pages dropped most crush figures; old revisions still have them.",
+        "evidence": "Crush power: https://universeatwar.fandom.com/wiki/Field_Inverter?oldid=4682 (25); https://universeatwar.fandom.com/wiki/Mirabel_and_Viktor?oldid=4688 (21), and https://universeatwar.fandom.com/wiki/Lost_One and https://universeatwar.fandom.com/wiki/Disciple name her as a trampler; Orlok 35 (oldid 4296), Brute 11 (oldid 4280), production walkers 65 (oldid 4891, 4889), Amplifier 21, Conqueror 25, Peacebringer 35, Humvee 15, M1A1 25. The cow tramples small soldiers, Ohm Robots for one (https://universeatwar.fandom.com/wiki/Mutant_Slaves). Crush defence: Ohm 9, Lost One 9, slaves 9, Disciple, Architect, Seer and Hacker 10, Glyph Carver 20, Grunt, Constructor and Blade Trooper 30, Brute 36.",
+        "correction": "\"Crushers: the walkers, Orlok (light vehicles such as Variants too), Mirabel and Viktor, Brute, Reaper Drone, Detection Drone, Field Inverter, Amplifier, Conqueror, Peacebringer, Humvee, M1A1, and the Mutant Cow (light infantry only). Not crushers (power below 9 or 10, the weakest infantry defence): Phase Tank 8, Sentry 8, Antimatter Tank 6, Variant 6, Figment 6, Glyph Carver 6; Defiler 9 is at the edge.\""
+      },
+      {
+        "claim": "Game-wide: the Antimatter Tank cannot crush; Grunts resist all but walkers, Orlok and the Peacebringer",
+        "real": true,
+        "reason": "Both stand on the pages, and the figures agree (power 6; Grunt defence 30 against 65, 35 and 35).",
+        "evidence": "https://universeatwar.fandom.com/wiki/Antimatter_Tank (tactics), https://universeatwar.fandom.com/wiki/Grunt (tactics), old stat boxes as above."
+      },
+      {
+        "claim": "Game-wide: repair and healing are per unit; the Glyph Carver cannot repair",
+        "real": true,
+        "reason": "Confirmed for each unit named.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Architect, https://universeatwar.fandom.com/wiki/Constructor, https://universeatwar.fandom.com/wiki/Saucer, https://universeatwar.fandom.com/wiki/Defiler, https://universeatwar.fandom.com/wiki/Queen_Altea, https://universeatwar.fandom.com/wiki/Habitat_Walker and https://universeatwar.fandom.com/wiki/Assembly_Walker (Repair Chamber), https://universeatwar.fandom.com/wiki/Glyph_Carver."
+      },
+      {
+        "claim": "Game-wide: Novus flow network (who may travel, transit death, Flow suite 3 for vehicles and aircraft, exceptions, the clash on The Flow page)",
+        "real": true,
+        "reason": "Confirmed. The Founder can also travel. Every Novus vehicle and aircraft page except Vertigo's lists the advanced flow upgrade, not only the Variant's. Novus can also use an enemy Novus network.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Novus (flow part), https://universeatwar.fandom.com/wiki/The_Flow, https://universeatwar.fandom.com/wiki/Signal (suite 3), https://universeatwar.fandom.com/wiki/The_Founder, https://universeatwar.fandom.com/wiki/Hacker, https://universeatwar.fandom.com/wiki/Constructor, https://universeatwar.fandom.com/wiki/Antimatter_Tank (upgrades row), https://universeatwar.fandom.com/wiki/Mirabel_and_Viktor, https://universeatwar.fandom.com/wiki/Vertigo, https://universeatwar.fandom.com/wiki/Blade_Trooper; the fan FAQ on gopherproxy.meulie.net (read through a small model, so second-hand) agrees on infantry."
+      },
+      {
+        "claim": "Game-wide: Novus patches are twelve side-wide bonuses",
+        "real": false,
+        "reason": "Twelve, one active, two with a Science Center, and the delay are right. But at least two of them strike the enemy instead of helping the owner. Leaving them off units is still correct.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Patches_(Novus): Viral Cascade and Viral Reboot act on infected enemies; https://universeatwar.fandom.com/wiki/Tactical_Dynamic (number that can run).",
+        "correction": "\"twelve side-wide powers, most of them bonuses, some aimed at infected enemies\""
+      },
+      {
+        "claim": "Game-wide: Novus virus; the Corruptor is immune, and so are heroes and the Brute",
+        "real": false,
+        "reason": "The immune list is far too short: the virus takes only machines and structures, so every organic unit is out of reach. The rest of the note (fog, slower movement and fire, Vertigo's control, who spreads it) holds.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Corruptor (Corrupt ability) and https://universeatwar.fandom.com/wiki/Novus_Units (Corruptor entry): only inorganic targets; https://universeatwar.fandom.com/wiki/Virus: ways to remove it, stopped upgrade production, extra Hacker bomb damage.",
+        "correction": "\"It infects only inorganic units and structures: all organic units (Brute included), the Corruptor and heroes (FAQ) are immune. It also stops upgrades from being produced, and Hacker bombs hurt infected units more. Purge, scan pulse, some auras, the Reboot patch and, after Flow suite 3, flow travel remove it.\""
+      },
+      {
+        "claim": "Game-wide: phasing; no page says whether a phased unit can still fire",
+        "real": false,
+        "reason": "Two pages answer it: it cannot. The list of things that end phasing is also short, and one risk is missing.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Quantum, suite 1, Phase Modules: a phased unit has no effect on anything around it. https://universeatwar.fandom.com/wiki/Phase_Tank, tactical part: it must leave phase before it can do damage again; also there and on https://universeatwar.fandom.com/wiki/Lost_One and https://universeatwar.fandom.com/wiki/Monolith: a unit that reappears inside an object is destroyed. https://universeatwar.fandom.com/wiki/Queen_Altea and https://universeatwar.fandom.com/wiki/Patch_3: her aura and Peace field end or block phasing.",
+        "correction": "\"15 seconds immune to damage and collision, but a phased unit cannot fire or affect anything; if the time runs out inside a solid object it dies. Detection Drone scan, Hacker purge and Queen Altea's aura or Peace field end it.\" Nufai also phases during Consumption (Nufai page): record that on him."
+      },
+      {
+        "claim": "Game-wide: phasing is stock on the Phase Tank, and comes to Lost One and Monolith after Quantum suite 1",
+        "real": true,
+        "reason": "Confirmed.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Phase_Tank, https://universeatwar.fandom.com/wiki/Lost_One, https://universeatwar.fandom.com/wiki/Monolith, https://universeatwar.fandom.com/wiki/Quantum (suite 1)."
+      },
+      {
+        "claim": "Game-wide: detection and cloaking are per unit",
+        "real": true,
+        "reason": "Confirmed. The Variant must stand still to cloak, and Defiler radiation uncovers hidden units; both belong on the unit.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Detection_Drone, https://universeatwar.fandom.com/wiki/Variant and https://universeatwar.fandom.com/wiki/Novus_Units, https://universeatwar.fandom.com/wiki/Defiler."
+      },
+      {
+        "claim": "Game-wide: Hierarchy radiation damages over time, heals Hierarchy infantry, harms Novus machines, and can raise organics as slaves",
+        "real": true,
+        "reason": "Confirmed, with limits the note should carry: raising happens only by chance on a radiation kill, and bodies that were already dead rise only after Mutagen suite 3.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Mutant_Slaves, https://universeatwar.fandom.com/wiki/Defiler, https://universeatwar.fandom.com/wiki/Mutagen (suite 3), https://universeatwar.fandom.com/wiki/Patches_(Novus).",
+        "correction": "Add: \"Only a chance on each kill by radiation; bodies already on the ground need Mutagen suite 3 (acquired).\""
+      },
+      {
+        "claim": "Game-wide: convert-on-kill on a unit whose own stock attack irradiates",
+        "real": true,
+        "reason": "Supported by the general rule on the slaves' page: any friendly Hierarchy radiation that kills an enemy or neutral organic has a chance to make a slave. Only the Defiler page describes it as the unit's own trait; the Monolith page is silent, and the Science Walker page speaks of slaves only under the suite 3 research, so those two should cite the slaves' page.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Mutant_Slaves, stat part, method row, and its opening lines; https://universeatwar.fandom.com/wiki/Defiler; https://universeatwar.fandom.com/wiki/Science_Walker, upgrades (Advanced Mutagens).",
+        "correction": "Add: \"Cite Mutant_Slaves for units other than the Defiler. The slaves convert too: the same page says their own kills nearly always make another slave.\""
+      },
+      {
+        "claim": "Game-wide: Reaper Drone and Collector gather; Masari have Matter Engines and no harvester",
+        "real": true,
+        "reason": "Confirmed.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Reaper_Drone, https://universeatwar.fandom.com/wiki/Collector, https://universeatwar.fandom.com/wiki/Matter_Engine, https://universeatwar.fandom.com/wiki/Architect (speeds up an Engine)."
+      },
+      {
+        "claim": "Game-wide: no page says which mode a Masari match starts in",
+        "real": false,
+        "reason": "One page implies it clearly: it advises switching to Dark at the start, which makes sense only if the side begins in Light. So Light as the base form is supported.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Architect, Tips part: an early change to Dark gets Architects to their sites sooner, as Light brings nothing at that point.",
+        "correction": "\"The Architect page's tip to switch to Dark at the start implies that a match begins in Light. Base form: Light.\" The uncertain entry can go, or cite this page."
+      },
+      {
+        "claim": "Game-wide: Dark gives faster movement and fire, less sight and reach; every unit gains armour that regrows",
+        "real": false,
+        "reason": "The broad picture is right, but three parts fail as general rules. Dark also lowers damage. Fliers get slower on the ground. Some units keep the same sight or reach. And the armour starts empty and does not regrow in a fight without research.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Tactical_Dynamic (Dark: weaker shots); https://universeatwar.fandom.com/wiki/Inquisitor (speed 3.0 to 1.5) and https://universeatwar.fandom.com/wiki/Sky_Lord (2.5 to 1.8); https://universeatwar.fandom.com/wiki/Peacebringer (same sight and reach in both), https://universeatwar.fandom.com/wiki/Queen_Altea (same sight); recharge figures in the Masari stat boxes are equal in both modes; https://universeatwar.fandom.com/wiki/Dark, suites 3 and 4, and https://www.gamepressure.com/universeatwarearthassault/masari-tree/z51022 (armour fills over time until suite 3, regrows in combat only with suite 4).",
+        "correction": "\"Dark: weaker shots that slow, less sight and reach for most units, faster movement for ground units (fliers land and become slower), and Dark Matter Armor, which starts empty and regrows only out of combat until Dark suites 3 and 4. Take each unit's figures from its own stat box. The wiki also says faster fire, but the stat boxes show the same recharge in both modes: uncertain entry if used.\""
+      },
+      {
+        "claim": "Game-wide: Light and Dark are one side-wide switch with a delay; fliers come down in Dark; no unit ability for it",
+        "real": true,
+        "reason": "Confirmed. The coding (mode dark through transform, no ability, no transform mobility trait) is a fair proposal for the coordinator. The gamesradar guide says Light is the fast mode, which clashes with the wiki; prefer the wiki.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Tactical_Dynamic, https://universeatwar.fandom.com/wiki/Masari, https://universeatwar.fandom.com/wiki/Matter_Controller (the timer starts again on a switch); https://www.gamesradar.com/universe-at-war-earth-assault-field-guide/4/."
+      },
+      {
+        "claim": "Game-wide: all stock Masari weapons carry damage-over-time in Light, and Dark shots slow",
+        "real": false,
+        "reason": "The Sentry is an exception on both sides. The notes allow for exceptions but name none.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Sentry, weapon figures: no burn on the Light beam and no slowing on the Dark missile; https://universeatwar.fandom.com/wiki/Disciple and https://universeatwar.fandom.com/wiki/Conqueror list both (for the Disciple the slow is a 6 percent chance).",
+        "correction": "Add: \"Known exception: the Sentry's own weapon lists neither the burn nor the slow; code neither unless another source shows it.\""
+      },
+      {
+        "claim": "Game-wide: every destroyed Masari vehicle or aircraft releases an Avenger; code on_death bail-out",
+        "real": true,
+        "reason": "The fact holds. The exception is a vehicle taken up by Vertigo, and the choice of word needs a stated reason: the vocabulary gives pilot-eject to a pilot who can take a new vehicle, and the page calls the Avenger the pilot. Stock Avengers cannot get a vehicle back (only an Architect with Balance suite 2 can rebuild it), so bail-out fits the stock unit.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Avenger; https://universeatwar.fandom.com/wiki/05-03-08_(Patch_Two) (no Avenger when Vertigo uploads the vehicle); https://universeatwar.fandom.com/wiki/Balanced (suite 2, Architect); https://universeatwar.fandom.com/wiki/Light (suite 3: Inquisitor and Sky Lord may re-form); data/vocab on-death terms.",
+        "correction": "Add: \"bail-out, not pilot-eject, because the stock Avenger fights on and cannot take a new vehicle; the Balance suite 2 rebuild and the Light suite 3 re-forming are research, so notes only. No Avenger when Vertigo uploads the vehicle.\""
+      },
+      {
+        "claim": "Game-wide: the Sentry carries one foot soldier who changes what it does; Vertigo can take up and set down one unit",
+        "real": true,
+        "reason": "Confirmed. The Sentry has a different effect for each kind of passenger, and the passenger dies with it.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Sentry (passenger part), https://universeatwar.fandom.com/wiki/Vertigo (upload and download)."
+      },
+      {
+        "claim": "Other notes: the Apache page lists no price",
+        "real": false,
+        "reason": "It lists one.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Apache, stat box: 850 (health 200, sight 200, speed 2.2).",
+        "correction": "\"The Apache page lists 850; code it as a campaign price.\" It is medium on the proposed thresholds (630 to 980)."
+      },
+      {
+        "claim": "Other notes: Kamal's health clashes, 1000 on the page and 900 in the patch note",
+        "real": false,
+        "reason": "The history shows an ordinary increase. The patch line has lost a word: 900 is the old value, not the new one.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Kamal_Re%27x_the_Abductor: 900 in January 2008 (oldid 4285), 1,000 from 12 June 2008 (oldid 4675), right after the patch; https://worthplaying.com/article/2008/6/8/news/51905-universe-at-war-earth-assault-patch-3-available-now/: the line names one figure only, while the health lines for Zessus and Altea give an old and a new one.",
+        "correction": "\"Kamal: 1000 health. The patch note's 900 is the figure before the patch, as the page history shows.\""
+      },
+      {
+        "claim": "Other notes: the Knowledge Vault page still ties Figments to an upgrade that Patch Two removed",
+        "real": true,
+        "reason": "Confirmed.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Knowledge_Vault (Ancient Knowledge) against https://universeatwar.fandom.com/wiki/05-03-08_(Patch_Two), Masari part."
+      },
+      {
+        "claim": "Other notes: Patch 3 moved the Amplifier to heavy armour and made Hackers lock down on their own",
+        "real": true,
+        "reason": "Confirmed.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Patch_3, Novus part, and the copy at https://worthplaying.com/article/2008/6/8/news/51905-universe-at-war-earth-assault-patch-3-available-now/."
+      },
+      {
+        "claim": "Other notes: cut units, Dragoon, Purifier, Maverick Jet and turrets are not units to code; Willard and Woolard are one unit",
+        "real": true,
+        "reason": "Confirmed. The Purifier page has no tactical figures and the jet appears only in cutscenes.",
+        "evidence": "https://universeatwar.fandom.com/wiki/List_of_earth_assault_units, https://universeatwar.fandom.com/wiki/Purifier, https://universeatwar.fandom.com/wiki/Maverick_Jet, https://universeatwar.fandom.com/wiki/Sergeant_Woolard; redirect of Sergeant_Willard in the wiki API."
+      },
+      {
+        "claim": "Other notes: armour names differ by page; Orlok has a second armour in Endure mode",
+        "real": true,
+        "reason": "Confirmed.",
+        "evidence": "https://universeatwar.fandom.com/wiki/M1A1_Battle_Tank (two names on one page), https://universeatwar.fandom.com/wiki/Habitat_Walker, https://universeatwar.fandom.com/wiki/Orlok_the_Eternal (Endure)."
+      },
+      {
+        "claim": "Other notes: body damage cannot kill any of the three walkers",
+        "real": false,
+        "reason": "True for the Habitat and Assembly Walkers. The Science Walker's core can be shot directly, once its shield is down.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Habitat_Walker, https://universeatwar.fandom.com/wiki/Assembly_Walker and https://universeatwar.fandom.com/wiki/Science_Walker, parts on destroying the walker.",
+        "correction": "\"Body damage cannot kill the Habitat or Assembly Walker. The Science Walker's core is open to fire, but a shield covers it and comes back while a horn socket stands.\""
+      },
+      {
+        "claim": "Other notes: how each walker dies, and lost leg sockets slow it",
+        "real": true,
+        "reason": "The three procedures match the pages; each lost leg costs a tenth of speed. No page read gives a spot that takes extra damage.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Habitat_Walker (two coolant nodes), https://universeatwar.fandom.com/wiki/Assembly_Walker (both shield generators, then the core), https://universeatwar.fandom.com/wiki/Science_Walker (shield tied to the horns)."
+      },
+      {
+        "claim": "Other notes: Novus are robots with Mirabel a person in a suit; Hacker (stock) and Seer (after research) are not auto-targeted",
+        "real": true,
+        "reason": "Confirmed.",
+        "evidence": "https://universeatwar.fandom.com/wiki/Novus, https://universeatwar.fandom.com/wiki/Mirabel_and_Viktor, https://universeatwar.fandom.com/wiki/Hacker, https://universeatwar.fandom.com/wiki/Seer."
+      },
+      {
+        "claim": "Tool notes: the FAQ host refuses the page reader; no official manual online",
+        "real": true,
+        "reason": "Same result here: 403 from the FAQ host, and no manual in my own searches. One lead stays open: a developer-written article on the Masari heroes, which this place cannot open.",
+        "evidence": "node scripts/page-text.mjs on the FAQ address (403). https://universeatwar.fandom.com/wiki/Queen_Altea, source list: IGN article of 31 August 2007, http://www.ign.com/articles/2007/08/31/universe-at-war-the-heroes-of-the-masari (blocked for the fetch tool)."
+      },
+      {
+        "claim": "House rule: no run of six or more words copied in the notes",
+        "real": true,
+        "reason": "Clean against every cached page; the only hits were the game's title. The FAQ could not be checked, since its text cannot be fetched raw.",
+        "evidence": "Six-word comparison of every string in the notes with all cached pages of the wiki, worthplaying, gamepressure, gamesradar, Wikipedia and PCGamingWiki."
+      }
+    ],
+    "missing": [
+      "Old revisions of the wiki pages hold reach and crush figures that a stat-box rewrite removed. Cite them with ?oldid= : Ohm_Robot 4680 (150, after Patch 3), Field_Inverter 4682 (275, crush power 25), Mirabel_and_Viktor 4688 (200, crush power 21), Phase_Tank 4278 (215), Variant 4341 (165), Orlok_the_Eternal 4296 (220), Nufai 4284 (40), Kamal_Re%27x_the_Abductor 4285 (200), Grunt 4277 (100), Disciple 4338 (225 and 160), Blade_Trooper 4395 (15), Habitat_Walker 4891 and Assembly_Walker 4889 (250). Those from January and February 2008 are older than Patch 3: check each against https://universeatwar.fandom.com/wiki/Patch_3 before use.",
+      "Fast move by double click is a game-wide order (Quotes page, opening; a Patch 3 fix mentions it). Where a page gives two speeds, such as Blade Trooper 1.3 and 2.08 or Mirabel 1.5 and 2.4, use the normal speed for the ratio and put the second in the mobility notes. Flow travel is ordered the same way (https://universeatwar.fandom.com/wiki/Novus).",
+      "Pod gates: Lost One and Defiler need a pod bought onto the walker (https://universeatwar.fandom.com/wiki/Habitat_Walker, https://universeatwar.fandom.com/wiki/Assembly_Walker, hardpoint lists). The tier map needs a gate string for each; see the verdict on the tier map.",
+      "Units with no production gate: no way to build Colonel Moore or the Presidential Ambulance is shown, and Avengers and Mutant Slaves are never bought (https://universeatwar.fandom.com/wiki/Colonel_Moore, https://universeatwar.fandom.com/wiki/The_President, https://universeatwar.fandom.com/wiki/Avenger, https://universeatwar.fandom.com/wiki/Mutant_Slaves). The registry notes should say how to code tier and cost for them, for example no gate and no price with the reason.",
+      "The global map has its own price scale (about 1 to 16 between Masari and the others in the fan FAQ), so prices from its tables must never be mixed with tactical ones.",
+      "Mind control has immune units outside the heroes: Hacker, Constructor and Architect (https://universeatwar.fandom.com/wiki/Hacker, https://universeatwar.fandom.com/wiki/Constructor, https://universeatwar.fandom.com/wiki/Architect). Queen Altea's aura also blocks phasing, virus and mind control near her (https://universeatwar.fandom.com/wiki/Queen_Altea). Record on the unit.",
+      "Mutant Slaves turn most of their own victims into more slaves (https://universeatwar.fandom.com/wiki/Mutant_Slaves, trivia), so if a slave is coded, convert-on-kill belongs on it as well.",
+      "Defiler radiation spares no ally outside the Hierarchy: an allied organic can be turned and an allied machine destroyed (https://universeatwar.fandom.com/wiki/Defiler, tips). A friendly-fire fact for the unit's summary.",
+      "Dark Matter Armor starts empty and grows only out of combat in the stock game (https://universeatwar.fandom.com/wiki/Dark, suites 3 and 4; gamepressure masari-tree page). The regen-shield model should say so.",
+      "Matter Controller: a mode switch restarts its timer (https://universeatwar.fandom.com/wiki/Matter_Controller). Minor, but it shows that the switch has a cost.",
+      "The first patch also changed rules and is not in the notes: https://universeatwar.fandom.com/wiki/1.00.88419 (Day One, 11 or 12 December 2007) has Orlok healing in Endure mode and the Assembly Walker core protected until both arms and their shields are gone.",
+      "Pre-release press text on the Hierarchy heroes (https://worthplaying.com/article/2007/6/22/news/42990-universe-at-war-earth-assault-x360pc-heroes-of-the-hierarchy-screens) gives the intended use of Kamal, Nufai and Orlok. It is the closest thing to official job text for them; ability details may have changed before release.",
+      "The human stat boxes point to price reductions explained in the article, but the articles hold no such text (https://universeatwar.fandom.com/wiki/M1A1_Battle_Tank, https://universeatwar.fandom.com/wiki/Humvee, stat box price rows). Take the listed price and do not go looking for more.",
+      "Production buildings have their own caps (https://universeatwar.fandom.com/wiki/Flow_Conduit and the production building pages). Not a unit limit: do not code a unit as limited because of it."
+    ],
+    "tool_problems": [
+      "scripts/page-text.mjs with an address that has ?oldid= : it returns the current page, not the old revision (the cached copy of Ohm_Robot?oldid=4258 equals the current page). Old revisions had to be read through the wiki API (prop=revisions).",
+      "scripts/page-text.mjs on the fan FAQ (gopherproxy.meulie.net): HTTP 403. Read with WebFetch, so its claims are second-hand and could not be copy-checked.",
+      "WebFetch on ign.com (developer article on the Masari heroes, cited on the Queen Altea page): site blocked, not read.",
+      "grep (ugrep) with a wide wildcard pattern over the page texts: refused as too complex; a small python script did the search instead."
+    ]
+  },
+  "candidates": {
+    "candidates": [
+      {
+        "id": "uaw.hierarchy.habitat-walker",
+        "name": "Habitat Walker",
+        "faction": "hierarchy",
+        "class": "walker",
+        "role_guess": "assault; support",
+        "teaches": "The clearest giant walker with a buy-your-own loadout: crown and leg sockets take unit pods, extra turrets, armour or a radiation launcher. It dies only when two coolant nodes, exposed under destroyed crown sockets, are broken; losing leg sockets slows it.",
+        "patterns": [
+          "upgrade-in-field",
+          "produce-unit-in-field",
+          "leave-hazard-zone",
+          "bombard-area"
+        ],
+        "new_mechanics": [
+          {
+            "id": "destroy-parts-to-kill",
+            "summary": "The body cannot be hurt straight away: enemies shoot off outer parts to reach a vital part, and bought modules on the same sockets are lost with them."
+          }
+        ],
+        "pages": [
+          "https://universeatwar.fandom.com/wiki/Habitat_Walker",
+          "https://universeatwar.fandom.com/wiki/List_of_earth_assault_units"
+        ],
+        "skirmish": "Skirmish and multiplayer: yes, built from a Glyph Carver glyph, under the shared walker cap. Also appears in the campaigns.",
+        "shooter_note": "A slow moving fortress and spawn hub: the driver picks which sockets to fill and turns to keep a broken socket away from the enemy.",
+        "repeats": "Module purchase repeats upgrade-in-field (Overlord, Cyclops, Elephant); the shoot-off-to-kill rule is new."
+      },
+      {
+        "id": "uaw.hierarchy.science-walker",
+        "name": "Science Walker",
+        "faction": "hierarchy",
+        "class": "walker",
+        "role_guess": "support; area-denial",
+        "teaches": "A second, different weak-point rule: an exposed core behind a shield that the horn sockets keep refilling. Sockets take machine or organic mind-control magnets, a full-map sight module, a targeting jammer or three reactors that together make a superweapon.",
+        "patterns": [
+          "mind-control",
+          "raise-shield",
+          "reveal-area",
+          "upgrade-in-field",
+          "leave-hazard-zone"
+        ],
+        "new_mechanics": [
+          {
+            "id": "destroy-parts-to-kill",
+            "summary": "The body cannot be hurt straight away: enemies shoot off outer parts to reach a vital part, and bought modules on the same sockets are lost with them."
+          },
+          {
+            "id": "make-area-untargetable",
+            "summary": "For a set time enemies cannot aim at the unit or at friends around it."
+          },
+          {
+            "id": "assemble-superweapon",
+            "summary": "A strike that works only while every one of several bought parts survives, so losing one part switches it off."
+          }
+        ],
+        "pages": [
+          "https://universeatwar.fandom.com/wiki/Science_Walker"
+        ],
+        "skirmish": "Skirmish and multiplayer: yes, needs a Detection Drone first; Radiation Cascade and the magnets need high research.",
+        "shooter_note": "A support colossus whose loadout sets its job (stealer, spotter, shield, strike); enemies strip horns to stop the shield refilling.",
+        "repeats": "Mind control repeats Mastermind and Infestor. If only one walker is kept, keep the Habitat Walker."
+      },
+      {
+        "id": "uaw.hierarchy.defiler",
+        "name": "Defiler",
+        "faction": "hierarchy",
+        "class": "walker",
+        "role_guess": "area-denial; support",
+        "teaches": "One toggle flips a tripod from a sweeping beam to a bleeding cloud that heals Hierarchy infantry while hurting everyone else, allies from other factions included, and raises dead organics as slaves. It can also throw a radiation patch.",
+        "patterns": [
+          "switch-weapon-mode",
+          "repair-allies",
+          "convert-on-kill",
+          "leave-hazard-zone"
+        ],
+        "new_mechanics": [],
+        "pages": [
+          "https://universeatwar.fandom.com/wiki/Defiler",
+          "https://universeatwar.fandom.com/wiki/Mutant_Slaves",
+          "https://universeatwar.fandom.com/wiki/Patch_3"
+        ],
+        "skirmish": "Skirmish and multiplayer: yes, from an Assembly Walker that carries the Defiler Pod. Patch 3 changed its cost and population.",
+        "shooter_note": "A risk-reward medic-poisoner: stand in your own brutes to heal them, or wade into enemies and leave zombies behind.",
+        "repeats": "convert-on-kill is taught by Enlightened and Vimana; the heal-and-harm toggle is the twist."
+      },
+      {
+        "id": "uaw.hierarchy.phase-tank",
+        "name": "Phase Tank",
+        "faction": "hierarchy",
+        "class": "hover",
+        "role_guess": "raider; anti-armour",
+        "teaches": "Phase Self: a long spell immune to damage and able to pass through solid objects, with death if the spell ends inside one. Enemy detection pulses can strip it.",
+        "patterns": [
+          "become-invulnerable"
+        ],
+        "new_mechanics": [
+          {
+            "id": "phase-through",
+            "summary": "Turn intangible to pass through units and buildings and take no damage, at the risk of dying if you turn solid inside something."
+          }
+        ],
+        "pages": [
+          "https://universeatwar.fandom.com/wiki/Phase_Tank",
+          "https://universeatwar.fandom.com/wiki/Detection_Drone"
+        ],
+        "skirmish": "Skirmish and multiplayer: yes, after Quantum research, with the matching pod fitted to an Assembly Walker.",
+        "shooter_note": "A skater that ghosts through a wall line, shoots from behind, and must pick a clear spot to reappear.",
+        "repeats": "Invulnerability repeats Scarab and Aurora; walking through solids with a lethal exit is new. Lost Ones share the ability."
+      },
+      {
+        "id": "uaw.hierarchy.saucer",
+        "name": "Saucer",
+        "faction": "hierarchy",
+        "class": "aircraft",
+        "role_guess": "raider; support",
+        "teaches": "Its weapon is a set of homing plasma orbs that stick to a target and keep working while the craft flies around within leash range; one toggle turns them from damage to repair, and the orbs can be shot down and regrow.",
+        "patterns": [
+          "tether-to-target",
+          "switch-weapon-mode",
+          "repair-allies",
+          "launch-drones"
+        ],
+        "new_mechanics": [
+          {
+            "id": "attach-working-orbs",
+            "summary": "Send small destroyable orbs that cling to a target to hurt or mend it until it leaves your leash or the orbs run out."
+          }
+        ],
+        "pages": [
+          "https://universeatwar.fandom.com/wiki/Saucer"
+        ],
+        "skirmish": "Skirmish and multiplayer: yes, built by an Assembly Walker with no pod needed.",
+        "shooter_note": "Tag a friend or foe, then dodge freely while staying close enough to hold the link.",
+        "repeats": "Attack-or-heal toggle and tether echo Cyclone and repair units; the clinging, killable orbs are the twist."
+      },
+      {
+        "id": "uaw.hierarchy.orlok-the-eternal",
+        "name": "Orlok the Eternal",
+        "faction": "hierarchy",
+        "class": "walker",
+        "role_guess": "assault; siege",
+        "teaches": "Melee crushing feeds the siege gun: what the crusher arm destroys becomes ammunition. A second mode drops the plasma gun and the siege option for much more toughness and slow regeneration.",
+        "patterns": [
+          "switch-weapon-mode",
+          "brace",
+          "bombard-area",
+          "upgrade-in-field"
+        ],
+        "new_mechanics": [
+          {
+            "id": "crush-to-reload",
+            "summary": "Destroying units or scrap up close fills the ammunition of a long-range strike that is otherwise empty."
+          }
+        ],
+        "pages": [
+          "https://universeatwar.fandom.com/wiki/Orlok_the_Eternal"
+        ],
+        "skirmish": "Skirmish and multiplayer: yes, the Hierarchy assault hero (Assault research), one of its kind.",
+        "shooter_note": "A brawler who has to eat before he can shell: push in, crush, fall back and fire on anything the team can see.",
+        "repeats": "Siege and toughness modes resemble deploy-siege-mode units; the ammo-from-crushing loop is new. The class is a judgement call: the wiki box lists infantry movement for a large armoured platform. Skip its upgrade link if research upgrades count as side-wide."
+      },
+      {
+        "id": "uaw.hierarchy.kamal-rex-the-abductor",
+        "name": "Kamal Re'x the Abductor",
+        "faction": "hierarchy",
+        "class": "hover",
+        "role_guess": "support; area-denial",
+        "teaches": "A one-way energy wall (allies walk and shoot through it, enemies cannot) and Abduct, a delayed circle that removes every non-hero land unit in it, friend or foe, for resources.",
+        "patterns": [
+          "build-cover"
+        ],
+        "new_mechanics": [
+          {
+            "id": "one-way-barrier",
+            "summary": "A temporary wall that stops enemy movement and fire but lets your own side through."
+          },
+          {
+            "id": "abduct-from-area",
+            "summary": "After a short warning, remove every eligible unit in a circle outright, friend or foe, and collect some of its value."
+          }
+        ],
+        "pages": [
+          "https://universeatwar.fandom.com/wiki/Kamal_Re%27x_the_Abductor"
+        ],
+        "skirmish": "Skirmish and multiplayer: yes, the Hierarchy support hero (Quantum research).",
+        "shooter_note": "A zoning caster: cut the lane with a wall, then make the enemy run out of the circle or be taken.",
+        "repeats": "Wall partly repeats build-cover. Class is a judgement call: the box says infantry movement, the trivia says he rides a hovering machine."
+      },
+      {
+        "id": "uaw.novus.ohm-robot",
+        "name": "Ohm Robot",
+        "faction": "novus",
+        "class": "infantry",
+        "role_guess": "anti-armour; anti-infantry",
+        "teaches": "The cheapest body in the game with a last act: leap onto a ground machine, including walker hardpoints, and blow up. Infantry, heroes and fliers are not valid targets.",
+        "patterns": [
+          "self-destruct",
+          "leap",
+          "capture-structure"
+        ],
+        "new_mechanics": [
+          {
+            "id": "ride-power-network",
+            "summary": "Travel almost instantly between points of your side network of relays; infantry by default and vehicles after research."
+          }
+        ],
+        "pages": [
+          "https://universeatwar.fandom.com/wiki/Ohm_Robot",
+          "https://universeatwar.fandom.com/wiki/Novus",
+          "https://universeatwar.fandom.com/wiki/Flow_Conduit"
+        ],
+        "skirmish": "Skirmish and multiplayer: yes.",
+        "shooter_note": "A very low price pick: flechette plinking until you are hurt, then spend yourself on a walker part.",
+        "repeats": "Self-destruct repeats MAD Tank and Baneling; leap-onto-a-part is the twist. The flow network is faction-wide, so it may belong in game-wide notes."
+      },
+      {
+        "id": "uaw.novus.field-inverter",
+        "name": "Field Inverter",
+        "faction": "novus",
+        "class": "walker",
+        "role_guess": "anti-armour; anti-air",
+        "teaches": "Railgun or magnetic shield, never both: the shield covers nearby units, and research makes it throw shots back or hide those under it.",
+        "patterns": [
+          "switch-weapon-mode",
+          "raise-shield",
+          "cloak"
+        ],
+        "new_mechanics": [
+          {
+            "id": "reflect-projectiles",
+            "summary": "A shield or field that sends incoming shots back at whoever fired them."
+          }
+        ],
+        "pages": [
+          "https://universeatwar.fandom.com/wiki/Field_Inverter"
+        ],
+        "skirmish": "Skirmish and multiplayer: yes, needs the Inversion Processor upgrade at the vehicle plant.",
+        "shooter_note": "A tank hunter that turns into the team umbrella, slower while shielding.",
+        "repeats": "Shield raising repeats Immortal; reflecting and team cover are new."
+      },
+      {
+        "id": "uaw.novus.amplifier",
+        "name": "Amplifier",
+        "faction": "novus",
+        "class": "hover",
+        "role_guess": "siege; disabler",
+        "teaches": "A sonic beam that climbs through three damage stages on one target and stops it firing or using abilities; research spreads it to nearby objects of the same kind. The other mode is a stationary ring pulse that knocks back infantry.",
+        "patterns": [
+          "channel-ramping-damage",
+          "block-abilities",
+          "switch-weapon-mode",
+          "ground-slam"
+        ],
+        "new_mechanics": [
+          {
+            "id": "chain-to-like-targets",
+            "summary": "An attack on one target also hits others of the same type close by."
+          }
+        ],
+        "pages": [
+          "https://universeatwar.fandom.com/wiki/Amplifier"
+        ],
+        "skirmish": "Skirmish and multiplayer: yes, needs the Wave Processor upgrade.",
+        "shooter_note": "Hold the beam on a building or heavy to cook and silence it; switch to the pulse when swarmed.",
+        "repeats": "Ramping beam repeats Corruptor (sc2) and lockdown repeats Sentinel; the combination and the two shapes are the value."
+      },
+      {
+        "id": "uaw.novus.the-founder",
+        "name": "The Founder",
+        "faction": "novus",
+        "class": "infantry",
+        "role_guess": "support; assault",
+        "teaches": "A melee hero with two bodies: a tough regenerating one, or a much faster water-walking one paid for in health. Stationary, it can serve as a mobile network relay so armies arrive beside it; it can also turn scrap piles into Ohm Robots at a health cost.",
+        "patterns": [
+          "transform",
+          "build-linked-exits",
+          "host-spawn-point",
+          "reinforce-squad"
+        ],
+        "new_mechanics": [
+          {
+            "id": "turn-scrap-into-troops",
+            "summary": "Spend some of your health to turn nearby resource piles into weak allied soldiers."
+          }
+        ],
+        "pages": [
+          "https://universeatwar.fandom.com/wiki/The_Founder",
+          "https://universeatwar.fandom.com/wiki/Flow_Conduit"
+        ],
+        "skirmish": "Skirmish and multiplayer: yes, the Novus support hero (Flow research).",
+        "shooter_note": "The team doorway: sprint in fast, root yourself, and let friends flow to you.",
+        "repeats": "Deploy-to-let-friends-arrive is near Warp Prism; corpse-and-scrap raising is new."
+      },
+      {
+        "id": "uaw.novus.vertigo",
+        "name": "Vertigo",
+        "faction": "novus",
+        "class": "aircraft",
+        "role_guess": "infiltrator; transport",
+        "teaches": "A two-step team combo: it can seize only enemies already carrying the virus. It also uploads one unit into itself and drops it elsewhere, all from a fast cloaked frame.",
+        "patterns": [
+          "cloak",
+          "mind-control",
+          "carry-passengers"
+        ],
+        "new_mechanics": [
+          {
+            "id": "infect-with-virus",
+            "summary": "A spreading infection on enemy machines and buildings that reveals and slows them and lets certain allies exploit them until it is cleansed."
+          }
+        ],
+        "pages": [
+          "https://universeatwar.fandom.com/wiki/Vertigo",
+          "https://universeatwar.fandom.com/wiki/Virus",
+          "https://universeatwar.fandom.com/wiki/Corruptor",
+          "https://universeatwar.fandom.com/wiki/Computing"
+        ],
+        "skirmish": "Skirmish and multiplayer: yes, the Novus stealth hero (Computing research).",
+        "shooter_note": "Fly a teammate behind the line, or wait for an infection and borrow the infected machine for a while.",
+        "repeats": "Cloaked air repeats Banshee and Shroud; borrowing only tagged machines and carrying a friend in one flier is the twist."
+      },
+      {
+        "id": "uaw.masari.seer",
+        "name": "Seer",
+        "faction": "masari",
+        "class": "infantry",
+        "role_guess": "scout; support",
+        "teaches": "Instead of attacking, she links to an enemy and sees what it sees from very far off, as long as she stands still. Her aura cleanses viruses and mind control; research adds cloaking or damage around the watched target.",
+        "patterns": [
+          "reveal-area",
+          "mark-target",
+          "tether-to-target",
+          "cloak"
+        ],
+        "new_mechanics": [
+          {
+            "id": "borrow-enemy-sight",
+            "summary": "Link to one enemy and get its field of view until you move or the link breaks."
+          }
+        ],
+        "pages": [
+          "https://universeatwar.fandom.com/wiki/Seer"
+        ],
+        "skirmish": "Skirmish and multiplayer: yes, from the Skirmisher Portal after Knowledge Vault.",
+        "shooter_note": "An unarmed recon pick that hides at home and watches through an enemy eyes, feeding the team.",
+        "repeats": "Nothing in data/units/ borrows enemy sight."
+      },
+      {
+        "id": "uaw.masari.sky-lord",
+        "name": "Sky Lord",
+        "faction": "masari",
+        "class": "aircraft",
+        "role_guess": "assault; anti-armour",
+        "teaches": "The faction mode switch at its sharpest: in light it flies and lobs burning area shots; in dark it must walk, with heavy armour, a regenerating dark-matter layer and a slowing line attack. Research gives a chance to reform on death and a screech that pushes air units away.",
+        "patterns": [
+          "transform",
+          "upgrade-in-field"
+        ],
+        "new_mechanics": [
+          {
+            "id": "reform-on-death",
+            "summary": "On destruction, a chance to come back at once on the spot with part of your health."
+          },
+          {
+            "id": "swap-side-wide-mode",
+            "summary": "A side flips between two energy states that change movement, weapon effects and protection for every unit."
+          }
+        ],
+        "pages": [
+          "https://universeatwar.fandom.com/wiki/Sky_Lord",
+          "https://universeatwar.fandom.com/wiki/Masari"
+        ],
+        "skirmish": "Skirmish and multiplayer: yes, late tech (Flight Machina with Forbidden Knowledge).",
+        "shooter_note": "Fly to strike, land to tank: the switch is the whole skill, and air weapons lose you once you walk.",
+        "repeats": "Flyer-walker swap repeats Mecha Tengu, Viking and LAM; the armour change and chance rebirth are new. Inquisitor is the cheaper stand-in."
+      },
+      {
+        "id": "uaw.masari.conqueror",
+        "name": "Conqueror",
+        "faction": "masari",
+        "class": "vehicle",
+        "role_guess": "assault; anti-armour",
+        "teaches": "The baseline Masari tank whose pilot survives it: a destroyed vehicle leaves an Avenger on foot, and research lets an Architect rebuild a vehicle around that pilot by repairing the pilot. Light mode burns and reaches further, dark mode is faster with a regenerating shield and slows targets.",
+        "patterns": [
+          "switch-weapon-mode"
+        ],
+        "new_mechanics": [
+          {
+            "id": "eject-pilot-on-death",
+            "summary": "When your vehicle dies you carry on as its pilot on foot."
+          },
+          {
+            "id": "rebuild-vehicle-around-pilot",
+            "summary": "A builder restores the lost vehicle around a surviving pilot for free."
+          }
+        ],
+        "pages": [
+          "https://universeatwar.fandom.com/wiki/Conqueror",
+          "https://universeatwar.fandom.com/wiki/Avenger",
+          "https://universeatwar.fandom.com/wiki/Architect"
+        ],
+        "skirmish": "Skirmish and multiplayer: yes, from Machina after Knowledge Vault.",
+        "shooter_note": "A second life on foot: run the pilot to a friendly builder to get the tank back.",
+        "repeats": "Near fortify-on-death (Battle Bus) but the player keeps moving. It is the one plain wheeled tank in this list."
+      },
+      {
+        "id": "uaw.masari.queen-altea",
+        "name": "Queen Altea",
+        "faction": "masari",
+        "class": "infantry",
+        "role_guess": "support; disabler",
+        "teaches": "A hero with no attack button: a healing and cleansing aura, a Peace field where nothing but movement happens and nothing can be hurt (superweapons included), and Unmake, a standing channel that wears an area down while refunding the enemy.",
+        "patterns": [
+          "repair-allies",
+          "block-abilities",
+          "become-invulnerable"
+        ],
+        "new_mechanics": [
+          {
+            "id": "ceasefire-field",
+            "summary": "For a short time nobody inside an area, friend or foe, can attack, use abilities or be harmed; they can still move."
+          }
+        ],
+        "pages": [
+          "https://universeatwar.fandom.com/wiki/Queen_Altea"
+        ],
+        "skirmish": "Skirmish and multiplayer: yes, the Masari support hero (Dark Matter research).",
+        "shooter_note": "A pacifist anchor who stops a push or a superweapon at the right second.",
+        "repeats": "Healing aura repeats support units; the two-sided ceasefire is new."
+      }
+    ],
+    "coverage_note": "Sixteen candidates: Hierarchy 7, Novus 5, Masari 4. Classes: walker 5, infantry 4, hover 3, aircraft 3, vehicle 1. No ships (the unit list has none) and no drone-class pick (the Ohm Robot is soldier sized; Saucer orbs and Detection Drones are the small machines). Jobs covered: front line, anti-armour, anti-air, siege, area denial, healing, scouting, infiltration, transport, disabling. Weak on marksman and pure anti-infantry. Price spans from the Ohm Robot to walkers and late Masari units; wiki prices for Masari are on a much smaller scale than the other two factions, which the cost bands must handle (see the game-level notes task). Suggested core of 9 to 10: Habitat Walker, Defiler, Phase Tank, Orlok, Ohm Robot, Field Inverter, Vertigo, Seer, Sky Lord, then Conqueror or Queen Altea. Left out on purpose: Assembly Walker (same socket system as the Habitat Walker, though its rule of arms and front panel, then shield generators, then core is a good alternate); Purifier (built only in the global scenario game); Nufai (strong alternate: latches onto vehicles while untouchable, drags aircraft to the ground, turns enemies on each other); Prince Zessus (teleports friends and foes together, pays health for a blast); Lord Charos, Mirabel and Viktor (mostly known patterns); Kamal is kept for the wall and abduction; Grunt, Brute, Lost One, Disciple (basic or repeated); Reaper Drone and Collector (economy); Monolith (sight that grows while still; alternate scout), Hacker (lockdown, turret takeover, ignored by auto-fire; alternate disabler); Blade Trooper (clones, command blackout); Antimatter Tank (stacking charges); Variant, Corruptor, Dervish, Sentry (passenger sets weapon, already taught), Figment, Inquisitor, Peacebringer. Humans: none proposed, because the Humans page says they are playable only in the campaign, so no human unit or hero is buildable in skirmish; if one is wanted, Colonel Moore or Sergeant Willard and his triple-barrel tank would be campaign-only entries. Proposed new pattern ids are suggestions only; several (destroy-parts-to-kill, the Masari mode switch, the Novus flow network, the virus) may belong in game-wide notes instead. data/games.json had no uaw entry when this was written, so faction ids follow the sister notes brief: hierarchy, novus, masari, humans.",
+    "tool_problems": []
+  }
+}

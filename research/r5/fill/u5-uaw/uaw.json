@@ -1,0 +1,398 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "uaw",
+  "units": [
+    {
+      "id": "uaw.masari.sky-lord",
+      "game": "uaw",
+      "faction": "masari",
+      "name": "Sky Lord",
+      "flavour_affinity": ["empire"],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["anti-infantry", "disabler"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Forbidden Knowledge",
+        "basis": "Built at the Flight Machina only after the Knowledge Vault has taken both of its own upgrades, the second being Forbidden Knowledge, the top step of Masari tech."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1750,
+        "basis": "The wiki's Masari price, put on the same scale as the other sides by multiplying it by ten: about two and a half times a main battle tank. Patch Two raised it a little."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "speed": "fast",
+        "speed_raw": 1.67,
+        "notes": "This is the Light form: she flies, about two thirds faster than a basic soldier and well above the Conqueror, the Masari's main tank. Among the game's aircraft she is on the slow side, behind the Inquisitor, the Hierarchy Saucer and the Novus Dervish. The Dark form grounds her and is described under modes. She does not crush anything."
+      },
+      "body": {
+        "plan": "humanoid-mech",
+        "size": "large",
+        "notes": "A tall two-legged machine with arms, a long gun built onto one arm in place of the hand, and blade-like wings on its back, with the pilot visible in the chest. No page read shows the upper body changing shape between the two forms."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Light form wears Masari aircraft armour, which the armour map makes light. The Dark form's tougher armour and its extra Dark Matter layer are under modes. No page read names any veterancy in this game."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Light form figure: well past a basic soldier's sight. In Dark form she sees only a little further than that soldier, which is the medium band."
+      },
+      "armament": [
+        {
+          "name": "Light Bomb",
+          "slot": "primary",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "damage-over-time", "min-range"],
+          "summary": "Light form. Sends out three bolts of light in a spread. Each one hurts a small area and sets what it hits burning for a while. It reaches very far, but not right up close, and never into the air. Once fired the bolts cannot be turned aside, not even by the Novus turret that bounces shots back."
+        },
+        {
+          "name": "Dark Fissure",
+          "slot": "alternate",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "slow"],
+          "summary": "Dark form. A burst of dark energy strung out in a line, hurting an area and slowing what it hits slightly for a few seconds. It reaches much less far than the Light shots but comes round again sooner. It does less to the Masari's own Dark Matter Armor, and it cannot hit anything in the air.",
+          "condition": "Only while the whole Masari side is switched to Dark.",
+          "patterns": ["transform"],
+          "mode": "dark"
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A Masari pilot flies her and climbs out as an Avenger, a weak foot soldier, if she is destroyed."
+      },
+      "abilities": [
+        {
+          "name": "Screech",
+          "kind": "active",
+          "cooldown": "short",
+          "summary": "Needs the second Dark Matter research step, called Aversion. A shriek pushes enemy aircraft around her away. It covers a circle a little wider than her Dark form's gun reach, and there is a short wait between uses.",
+          "patterns": ["upgrade-in-field"],
+          "source": "upgrade"
+        },
+        {
+          "name": "Phoenix",
+          "kind": "triggered",
+          "summary": "Needs the third Light Matter research step. When she is destroyed in Light form, there is an even chance that she forms again at once with half her health.",
+          "patterns": ["rise-again", "upgrade-in-field"],
+          "source": "upgrade"
+        }
+      ],
+      "modes": [
+        {
+          "id": "dark",
+          "name": "Dark Mode",
+          "via": "transform",
+          "class": "walker",
+          "mobility": {
+            "base": "legs-biped",
+            "handling": "pivot",
+            "speed": "medium"
+          },
+          "armour": {
+            "class": "heavy",
+            "models": ["regen-shield"]
+          },
+          "summary": "One switch turns the whole Masari side Dark after a short delay; she has no button for it. She lands, walks on two legs at a little over a basic soldier's pace (somewhat slower than a Dark Conqueror), and sees and reaches less far. Her armour becomes elite vehicle armour, with a Dark Matter layer worth a bit over half her health on top. In the stock game that layer is not full when she changes, fills slowly and does not refill under fire; research can change both. Her gun becomes the Dark Fissure, which fires more often and slows."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "in-game",
+        "notes": "The pilot is left on the battlefield as an Avenger, a lightly armed foot soldier who fights on. With the Phoenix research, a Sky Lord destroyed in Light form may instead re-form at once."
+      },
+      "strengths": [
+        {
+          "ref": "range:long",
+          "why": "In Light form she shoots from further than Novus Redirection Turrets and most other base guns can answer."
+        },
+        {
+          "ref": "mobility:rotor",
+          "why": "In Light form she crosses walls and cliffs, and guns that only hit the ground cannot touch her."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Both forms hurt an area with each shot; one then keeps burning, the other slows."
+        },
+        {
+          "ref": "pattern:transform",
+          "why": "When her side goes Dark she lands with elite vehicle armour and a rebuilding Dark Matter layer over her health, so she can stand her ground."
+        },
+        {
+          "ref": "sight:long",
+          "why": "In Light form she sees much further than a basic soldier and can find targets for herself and the team."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "In Light form she has only aircraft armour, and several anti-air weapons do extra damage to it."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "One of the dearest things the Masari build, so losing one hurts."
+        },
+        {
+          "ref": "tier:t3",
+          "why": "She arrives late, after both Knowledge Vault upgrades."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Her Light shots cannot hit enemies very close to her."
+        },
+        {
+          "ref": "pattern:transform",
+          "why": "When her side goes Dark she has to come down, and then moves slower, sees less and reaches less, whether that suits her or not."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Disciples, Dervish jets and Redirection Turrets all do extra damage to Masari aircraft, Disciples more than double."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Neither of her guns can reach the air, so enemy fliers can attack her freely; a researched Screech only pushes them off."
+        },
+        {
+          "ref": "armour-model:regen-shield",
+          "why": "Her Dark shots are weak against enemy Masari who wear Dark Matter Armor."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:walker",
+          "why": "Her Dark shots are good against walkers, and flying her at a walker carrying the Radiation Cascade superweapon is a recommended answer."
+        },
+        {
+          "ref": "target:structure",
+          "why": "In Light form her shots outreach most base guns, Redirection Turrets included, and can set off Matter Engines from a safe distance."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Her Dark shots are good against vehicles, and Patch Two raised the harm she does to them."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Bursting light that keeps burning catches soldiers who stand close together."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:lock-in-stasis",
+          "why": "An Inquisitor with the Destabilize research can freeze an anti-air unit or gun for a few seconds (it cannot be hurt meanwhile), letting her attack other things in safety."
+        },
+        {
+          "ref": "unit:uaw.masari.inquisitor",
+          "why": "The Inquisitor's Destabilize is what takes enemy anti-air out of her way."
+        },
+        {
+          "ref": "pattern:rally-allies",
+          "why": "With another research step, the Inquisitor's field makes nearby Dark Matter layers, hers included, rebuild faster."
+        }
+      ],
+      "memorable": "The Masari's strongest flier becomes a heavily armoured walking machine whenever her whole side turns Dark.",
+      "as_player": "You are a winged war machine that hangs back and throws bursting, burning light at the ground from very far off, but you cannot shoot fliers or anything right beside you. When your side flips to Dark you land on two legs: slower and shorter-sighted, much tougher, with a quicker slowing blast. The flip is the team's call, not your key.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Sky_Lord",
+          "title": "Sky Lord - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": [
+            "class",
+            "nature",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "modes",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "countered_by"
+          ],
+          "note": "Stat and weapon boxes for both forms, price, building gate and the upgrade list, including the Screech and Phoenix entries. Its picture shows the shape.",
+          "version": "Figures as updated after Patch Two; Patch 3 lists no change to her"
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Tactical_Dynamic",
+          "title": "Tactical Dynamic - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["modes"],
+          "note": "Light and Dark is one choice for every Masari unit, takes a moment to take effect, and grounds the fliers."
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Light_Tech_Tree",
+          "title": "Light Tech Tree - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["abilities/1"],
+          "note": "The third suite's Phoenix research: a chance for Sky Lords and Inquisitors in Light form to come back after being destroyed."
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Avenger",
+          "title": "Avenger - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["on_death", "crew", "nature"],
+          "note": "Any destroyed Masari vehicle or aircraft leaves its pilot fighting on foot."
+        },
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Inquisitor",
+          "title": "Inquisitor - Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["combos", "mobility/notes"],
+          "note": "Destabilize and Facilitated Growth research, and a tip that names Sky Lords."
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Both roles follow the letter of the rules on thin grounds. Anti-infantry comes only from the area damage: no page names soldiers as her targets, while the makers' Patch Two notes (05-03-08 (Patch Two), Universe at War Wiki) speak of vehicles and buildings. Disabler comes only from the Dark gun's very slight slow. If one of them falls, scout is next, for her long sight."
+        },
+        {
+          "path": "mobility/base",
+          "note": "The page says only that she flies. No page read says whether she can hang in the air or has to keep moving. Hovering flight is chosen because none speaks of attack runs or of fliers at two heights."
+        },
+        {
+          "path": "body/plan",
+          "note": "Rests on the picture on the Sky Lord page alone (two legs, arms, a gun on one arm, wing blades). No page describes the shape in words or says which form the picture shows."
+        },
+        {
+          "path": "modes/0/mobility/base",
+          "note": "Two legs comes from the same picture. The page only says she loses flight and moves as infantry do."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The speed comparisons with other units use pages that are not among the five cited: Conqueror (also behind the mode summary), Saucer and Dervish, all on the Universe at War Wiki, each giving a speed figure."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The wiki labels it a light bomb, but describes a spread of three shots fired very far ahead, not something dropped from above. Coded as energy bolts."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "The page speaks of dark energy laid out as a line. It could be a held beam (laser); how it travels is not said, so the energy bolt family and its default delivery are used."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "No page says outright that the line hurts targets one behind another, so no pierce. The slow is slight."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "Reading the wiki's remark about redirection as immunity to the Redirection Turret is an inference; that turret's page (Redirection Turret, Universe at War Wiki) says it deflects enemy shots but not every kind, beams for one."
+        },
+        {
+          "path": "abilities/0",
+          "note": "Neither page read says which form Screech works in or whether it also hurts. The research sits in the Dark Matter tree (Dark Tech Tree, Universe at War Wiki), which names it Aversion."
+        },
+        {
+          "path": "abilities/1",
+          "note": "No page gives a limit on how often the rebirth can happen, so no cooldown is coded. The Light Tech Tree ties it to Light form; the unit page names no form."
+        },
+        {
+          "path": "availability",
+          "note": "No page states a cap on Sky Lords themselves; only the shared population limits them."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "Reasoned from damage tables, not named as a matchup: Disciple (Universe at War Wiki) more than doubles damage to Masari aircraft; Dervish and Redirection Turret on the same wiki list smaller aircraft bonuses. The same tables are behind weaknesses/0."
+        },
+        {
+          "path": "counters/0",
+          "note": "The unit page calls the Dark shots good against walkers; the advice to fly Sky Lords at a Radiation Cascade comes from the Radiation Cascade page (Universe at War Wiki)."
+        },
+        {
+          "path": "counters/1",
+          "note": "The unit page's tip covers the outranged defences; the Matter Engine page (Universe at War Wiki) lists Sky Lords among units that can hit an engine from beyond its blast."
+        },
+        {
+          "path": "counters/2",
+          "note": "The damage rise against vehicles and buildings, which the notes tie to neither form, and the small price rise in the cost basis, are from the Patch Two notes (05-03-08 (Patch Two), Universe at War Wiki)."
+        },
+        {
+          "path": "counters/3",
+          "note": "Reasoned from the splash and burn of the Light shots and the page's remark that they do well against nearly anything."
+        },
+        {
+          "path": "combos/2",
+          "note": "Reasoned: Facilitated Growth (Inquisitor page) speeds Dark Matter rebuilding for nearby friends, and the Dark Sky Lord has such a layer."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent u5-uaw",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "repel-fliers",
+          "note": "A button that shoves nearby enemy aircraft away from the user; no pattern covers pushing fliers off."
+        },
+        {
+          "path": "modes/0/via",
+          "used": "transform",
+          "wanted": "side-wide form switch",
+          "note": "The unit cannot trigger the change: one choice flips every unit of the side at once, after a delay."
+        },
+        {
+          "path": "body/plan",
+          "used": "humanoid-mech",
+          "wanted": "flying humanoid mech",
+          "note": "A humanoid machine that flies in its base form; the humanoid mech plan allows walkers on two legs only."
+        },
+        {
+          "path": "armament/1/family",
+          "used": "plasma",
+          "wanted": "line attack of dark energy",
+          "note": "A burst strung along a line of dark energy is neither clearly a bolt nor a held beam."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:humanoid-mech classes aircraft",
+          "note": "The picture shows a two-legged machine with arms and wing blades, yet in its Light form it flies and is handled as an air unit. In Dark form it walks."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:humanoid-mech allowed.mobility rotor",
+          "note": "The same humanoid body hovers on anti-grav flight in the Light form and only walks in the Dark form."
+        }
+      ]
+    }
+  ]
+}
