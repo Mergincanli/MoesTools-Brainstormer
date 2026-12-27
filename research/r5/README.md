@@ -153,7 +153,7 @@ Eight fresh agents read the batch: one per game, one for the units side by side,
 | Tools | 4 | 4 | 0 |
 
 All 38 that held are fixed. What changed in the data:
-- **The Librarian's** other second job, beside scout, is anti-armour now, not buffer. The two tie, and the order of the roles list decides.
+- **The Librarian's** other second job, beside scout, is anti-armour now, not buffer. Anti-armour and buffer tie, and the order of the roles list decides.
 - **Plan B and the Galactic Colossus** went from high to medium confidence, because pages disagree on a point that decides how a weapon is coded.
 - **Three workshop tags** of new abilities made the app say false things, such as that chain leap holds ground. They are corrected.
 - **`live-on-a-clock`** no longer shares a card with eating the fallen.
