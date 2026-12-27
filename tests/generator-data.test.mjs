@@ -45,9 +45,9 @@ describe('check of the generator data', () => {
     assert.equal(r.stdout.trim().split('\n').at(-1), 'PASSED')
   })
 
-  it('A11: the pairs that never share a card, after the pattern cleanup of step 4: the same mechanic, mostly a repeat', () => {
+  it('A11: the pairs that never share a card, after the pattern cleanup of step 4 and batch R5: the same mechanic, mostly a repeat', () => {
     const { same_mechanic: list } = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/generator/rules.json'), 'utf8'))
-    assert.deepEqual(['same', 'repeat'].map(v => list.filter(e => e.verdict === v).length), [5, 23])
+    assert.deepEqual(['same', 'repeat'].map(v => list.filter(e => e.verdict === v).length), [5, 39])
   })
 
   const SHEET = 'docs/generator-rules.md'
