@@ -387,7 +387,7 @@
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
           "traits": ["splash", "anti-air"],
-          "summary": "A turret that throws volleys of five plasma discs, each bursting over a small area. Against aircraft they do four times their damage, and no other segment has a way to shoot upward. It reaches about as far as the Shard segment. A guide reports a fault: if the first segment behind the head is a shard or toxin one, the disc segments do not fire at aircraft.",
+          "summary": "A turret that throws volleys of five plasma discs, each bursting over a small area. Against aircraft they do four times their damage, and no other segment has a way to shoot upward. It reaches about as far as the Shard segment. A guide reports a fault: with a shard or toxin segment first behind the head, the disc segments do not fire at aircraft; it names no trouble with a disintegrator one there.",
           "condition": "Bought on the Mechapede as a Disc segment.",
           "patterns": ["grow-segments"]
         }
@@ -419,7 +419,7 @@
         },
         {
           "ref": "speed:fast",
-          "why": "Moves far faster than the main battle tanks, which lets so long a unit reach a fight quickly."
+          "why": "Moves far faster than the main tank of GDI, and a little faster than that of Nod, which lets so long a unit reach a fight quickly."
         },
         {
           "ref": "sensor:detector",
@@ -589,7 +589,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Anti-armour rests on the Shard bonus against vehicles and anti-air on the Disc bonus against aircraft. Support (Toxin healing) is a third candidate and is dropped by the limit of two."
+          "note": "Anti-armour rests on the Shard bonus against vehicles and anti-air on the Disc bonus against aircraft. Support (Toxin healing) is a third candidate and is dropped by the limit of two. Anti-infantry is none: the Toxin splash takes the grenade category, which most soldiers resist a little."
         },
         {
           "path": "armament/0/mount",
@@ -632,7 +632,74 @@
         }
       ],
       "review": {
-        "status": "unchecked"
+        "status": "checked",
+        "checked_by": "batch r2 checker",
+        "checked_on": "2026-12-27",
+        "checked_paths": [
+          "introduced_in",
+          "tier/band",
+          "tier/gate",
+          "cost_band/band",
+          "cost_band/raw",
+          "class",
+          "nature",
+          "availability",
+          "roles/primary",
+          "roles/secondary",
+          "mobility/base",
+          "mobility/traits",
+          "mobility/speed",
+          "mobility/speed_raw",
+          "mobility/handling",
+          "body/plan",
+          "body/size",
+          "armour/class",
+          "armour/models",
+          "sensors/sight",
+          "sensors/traits",
+          "armament/0/family",
+          "armament/0/damage",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/0/delivery",
+          "armament/0/mount",
+          "armament/1/family",
+          "armament/1/damage",
+          "armament/1/range",
+          "armament/1/can_target",
+          "armament/1/delivery",
+          "armament/1/slot",
+          "armament/2/family",
+          "armament/2/damage",
+          "armament/2/range",
+          "armament/2/can_target",
+          "armament/2/affects",
+          "armament/2/traits",
+          "armament/2/patterns",
+          "armament/3/family",
+          "armament/3/damage",
+          "armament/3/range",
+          "armament/3/can_target",
+          "armament/3/delivery",
+          "armament/4/family",
+          "armament/4/damage",
+          "armament/4/range",
+          "armament/4/can_target",
+          "armament/4/traits",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/cooldown",
+          "abilities/0/patterns",
+          "crew/model",
+          "on_death/outcomes",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "confidence"
+        ],
+        "wrong_paths": [],
+        "notes": "Sampled by the batch r2 checker (seed r2-2026-12-27) and re-checked field by field against its sources; research/r2/checker/checks.json lists every field and verdict. Reworded after the check, on the checker's own advice or by the final review, and so left out of checked_paths: armament/4/summary, strengths."
       },
       "researched_by": "batch r2, agent k2",
       "fit_notes": [
@@ -722,7 +789,7 @@
           "kind": "channel",
           "cooldown": "medium",
           "source": "innate",
-          "summary": "Instead of firing, the cannon moves fairly close to a friendly Obelisk of Light and feeds its beam into it. While the feed lasts, the Obelisk fires faster, reaches farther and sees farther, about a tenth of each for every cannon, up to four cannons. After the cannon stops it has to wait before it can charge again.",
+          "summary": "Instead of firing, the cannon moves fairly close to one of its owner's Obelisks of Light and feeds its beam into it. While the feed lasts, the Obelisk fires faster, reaches farther and sees farther, about a tenth of each for every cannon, up to four cannons. After the cannon stops it has to wait before it can charge again.",
           "patterns": ["rally-allies"]
         }
       ],
@@ -750,7 +817,7 @@
         },
         {
           "ref": "pattern:rally-allies",
-          "why": "It can stop shooting to make friendly Obelisks of Light quicker and longer in reach."
+          "why": "It can stop shooting to make its owner's Obelisks of Light quicker and longer in reach."
         }
       ],
       "weaknesses": [
@@ -903,7 +970,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Buffer rests on Charge Defenses, which strengthens an allied base defence rather than a teammate's unit."
+          "note": "Buffer rests on Charge Defenses, which strengthens its owner's own base defence, not a teammate's unit."
         },
         {
           "path": "body/plan",
@@ -931,7 +998,7 @@
         },
         {
           "path": "abilities/1",
-          "note": "The wiki's Obelisk of Light page says charging raises damage and fire rate. The Beam Cannon page and GlobalData/AttributeModifier.xml give fire rate, reach and sight instead, which this entry follows. The wait is also in GlobalData/SpecialPowerTemplates.xml. The power's filter in SpecialPowerTemplates.xml takes any allied Obelisk, so a teammate's should serve.",
+          "note": "The wiki's Obelisk of Light page says charging raises damage and fire rate. The Beam Cannon page and GlobalData/AttributeModifier.xml give fire rate, reach and sight instead, which this entry follows. The wait is also in GlobalData/SpecialPowerTemplates.xml. SpecialPowerTemplates.xml lets the power pick allied Obelisks, but the unit's own file (NOD/Units/NODBeamCannon.xml, TargetSamePlayerOnly) limits it to the player's own, so a teammate's does not serve.",
           "sources_disagree": true
         },
         {
@@ -954,10 +1021,63 @@
           "used": "siege, buffer",
           "wanted": "anti-air",
           "note": "Nod and Marked of Kane cannons burn aircraft through a Venom mirror, but the gun alone cannot and Black Hand lacks the button, so the anti-air requirement fails."
+        },
+        {
+          "path": "abilities",
+          "used": "(none)",
+          "wanted": "a pattern for calling an airlift for yourself",
+          "note": "For a fee the unit can call a transport aircraft that carries it elsewhere (Call for Transport). No pattern says this, so the button is left off for every unit that has it."
         }
       ],
       "review": {
-        "status": "unchecked"
+        "status": "checked",
+        "checked_by": "batch r2 checker",
+        "checked_on": "2026-12-27",
+        "checked_paths": [
+          "tier/band",
+          "tier/gate",
+          "cost_band/band",
+          "cost_band/raw",
+          "class",
+          "nature",
+          "availability",
+          "roles/primary",
+          "roles/secondary",
+          "mobility/base",
+          "mobility/speed",
+          "mobility/speed_raw",
+          "body/plan",
+          "body/size",
+          "armour/class",
+          "armour/models",
+          "sensors/sight",
+          "sensors/traits",
+          "armament/0/family",
+          "armament/0/damage",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/0/delivery",
+          "armament/0/mount",
+          "armament/0/patterns",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/patterns",
+          "abilities/1/kind",
+          "abilities/1/source",
+          "abilities/1/cooldown",
+          "abilities/1/patterns",
+          "abilities/1/summary",
+          "uncertain/7/note",
+          "crew/model",
+          "on_death/outcomes",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "confidence"
+        ],
+        "wrong_paths": ["uncertain/8/note"],
+        "notes": "Sampled by the batch r2 checker (seed r2-2026-12-27) and re-checked field by field against its sources; research/r2/checker/checks.json lists every field and verdict. Reworded after the check, on the checker's own advice or by the final review, and so left out of checked_paths: strengths."
       },
       "researched_by": "batch r2, agent k3"
     },
@@ -2006,7 +2126,68 @@
         }
       ],
       "review": {
-        "status": "unchecked"
+        "status": "checked",
+        "checked_by": "batch r2 checker",
+        "checked_on": "2026-12-27",
+        "checked_paths": [
+          "tier/band",
+          "tier/gate",
+          "cost_band/band",
+          "cost_band/raw",
+          "class",
+          "nature",
+          "availability",
+          "roles/primary",
+          "roles/secondary",
+          "mobility/base",
+          "mobility/traits",
+          "mobility/speed",
+          "mobility/speed_raw",
+          "body/plan",
+          "body/size",
+          "body/count",
+          "armour/class",
+          "armour/models",
+          "sensors/sight",
+          "sensors/traits",
+          "armament/0/family",
+          "armament/0/damage",
+          "armament/0/range",
+          "armament/0/can_target",
+          "armament/0/delivery",
+          "armament/0/traits",
+          "armament/0/mount",
+          "atypical/0",
+          "abilities/0/kind",
+          "abilities/0/source",
+          "abilities/0/patterns",
+          "abilities/1/kind",
+          "abilities/1/source",
+          "abilities/1/patterns",
+          "abilities/2/kind",
+          "abilities/2/source",
+          "abilities/2/cooldown",
+          "abilities/2/patterns",
+          "abilities/3/kind",
+          "abilities/3/source",
+          "abilities/3/cooldown",
+          "abilities/3/patterns",
+          "abilities/3/summary",
+          "modes/0/mobility/base",
+          "modes/0/mobility/speed",
+          "modes/0/mobility/handling",
+          "modes/0/summary",
+          "crew/model",
+          "on_death/outcomes",
+          "strengths",
+          "weaknesses",
+          "countered_by",
+          "counters",
+          "combos",
+          "confidence"
+        ],
+        "wrong_paths": [],
+        "notes": "Sampled by the batch r2 checker (seed r2-2026-12-27) and re-checked field by field against its sources; research/r2/checker/checks.json lists every field and verdict."
       },
       "researched_by": "batch r2, agent k5",
       "atypical": [
@@ -2317,6 +2498,12 @@
           "used": "hover",
           "wanted": "a hover drive that stays on land",
           "note": "The unit skims on a hover drive but the game gives it no passage over water, which the hover term promises."
+        },
+        {
+          "path": "abilities",
+          "used": "(none)",
+          "wanted": "a pattern for calling an airlift for yourself",
+          "note": "For a fee the unit can call a transport aircraft that carries it elsewhere (Call for Transport). No pattern says this, so the button is left off for every unit that has it."
         }
       ]
     },
@@ -2855,6 +3042,12 @@
           "used": "no pattern",
           "wanted": "a restore-structure pattern: give up the unit, or send it, to mend a friendly building or bridge at once",
           "note": "The repair pattern covers mending vehicles and soldiers in the field, not a building restored in one go."
+        },
+        {
+          "path": "abilities",
+          "used": "(none)",
+          "wanted": "a pattern for calling an airlift for yourself",
+          "note": "For a fee the unit can call a transport aircraft that carries it elsewhere (Call for Transport). No pattern says this, so the button is left off for every unit that has it."
         }
       ],
       "atypical": [

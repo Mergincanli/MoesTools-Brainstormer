@@ -11,7 +11,7 @@ What the research covers so far, and where it is thin. Every number is counted f
 - **Thinnest classes:** Naval (research only) (1 unit), Drone / support (7 units) and Hovercraft (10 units).
 - **No tier:** 20 units. **No price:** 9 units.
 - **Rule breaks:** 72, on 54 units. These are real units that do something our rules call unusual.
-- **Vocabulary gaps:** 237 notes on 136 units. The most are on roles (70), body plans (31) and mobility types (29). In 174 of them the word lists have no such term; in the other 63 they have it, and the field rules chose another.
+- **Vocabulary gaps:** 240 notes on 136 units. The most are on roles (70), body plans (31) and mobility types (29). In 177 of them the word lists have no such term; in the other 63 they have it, and the field rules chose another.
 
 ## 1. Games by class
 
@@ -292,7 +292,7 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Unit classes | 4 | 4 |  |
 | What happens on death | 5 | 5 |  |
 | Armour models and classes | 6 | 5 | 1 |
-| Everything else | 43 | 42 | 1 |
+| Everything else | 46 | 45 | 1 |
 
 ### Roles
 
@@ -542,6 +542,9 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 
 | Field | Unit | Got | Wanted |
 |---|---|---|---|
+| `abilities` | Beam Cannon (Command & Conquer 3: Tiberium Wars) | (none) | a pattern for calling an airlift for yourself |
+| `abilities` | Saboteur (Command & Conquer 3: Tiberium Wars) | (none) | a pattern for calling an airlift for yourself |
+| `abilities` | Zone Shatterer (Command & Conquer 3: Tiberium Wars) | (none) | a pattern for calling an airlift for yourself |
 | `abilities/source` | Avatar (Command & Conquer 3: Tiberium Wars) | upgrade | a source for gear taken in play from another unit |
 | `armament` | Methane Wagon (Halo Wars 2) | no weapon | the wagon's weak plain attack |
 | `armament/can_target` | Bluehawk (Planetary Annihilation) | infantry, ground vehicles, structures, naval | an orbital target kind |

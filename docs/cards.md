@@ -10,7 +10,7 @@ and so will the units.
 Roll your own: `npm run roll -- --seed <any text>`. Add `--flavour soviet`, `--tier t2`, `--class walker`, `--role scout`, `--spice 4` or `--parts 8` to steer it,
 and `--count 5` for five at once.
 
-Rolled on data version `265535f4c51c6aa044062ac955cb2b39f7da1683c2bcb8eef15abc06cda25748` with generator version 0.5.0.
+Rolled on data version `089e0695e9a0c882dbd4565566896125aa6b8ce269e284223a51ef1316e570ae` with generator version 0.5.0.
 
 Spice runs from 1 (grounded: common parts that fit the flavour) to 5 (wild: rare mixes).
 
@@ -828,7 +828,7 @@ Cost Low, power 5 of 10, complexity 5 of 10, 2 keys. Without its parts: cost Ver
 
 ### Heron Grace
 
-An Empire raiding mech with a set of blades, a machine gun and a shoulder flak gun. The dozer blade keeps you alive while Hare Breaker (Q) keeps you busy.
+An Empire raiding mech with a set of blades, a machine gun and a shoulder flak gun. The dozer blade keeps you alive while Hare Breaker keeps you busy.
 
 *A medium Empire walker: While you stand still, teammates' direct shots that reach you leave again toward where you aim*
 
@@ -860,10 +860,10 @@ Walker / mech · T2 · Empire · role: Raider / flanker, Anti-infantry (also) ·
 
 #### How the parts work together
 
-- The dozer blade keeps you alive while Hare Breaker (Q) keeps you busy.
+- The dozer blade keeps you alive while Hare Breaker keeps you busy.
 - The felt soles hide the last stretch, so the blades start at arm's length.
 - The second head shows you where they are, and the machine gun only needs a clear line.
-- The shoulder flak gun covers the ground around you while Hare Breaker (Q) needs your attention.
+- The shoulder flak gun covers the ground around you while Hare Breaker needs your attention.
 
 #### One fight
 
@@ -878,8 +878,8 @@ Walker / mech · T2 · Empire · role: Raider / flanker, Anti-infantry (also) ·
 
 #### Abilities
 
-- **Hare Breaker** (signature): Toggle / mode switch, Short cooldown, key Q. While you stand still, teammates' direct shots that reach you leave again toward where you aim, so their fire carries far past its own reach.
-- **Merge two units into one**: Active, Short cooldown, key R. You and a partner join into one stronger unit for a fight and, after a short lock, can part again, each with the share of health the pair had.
+- **Hare Breaker** (signature): Passive. While you stand still, teammates' direct shots that reach you leave again toward where you aim, so their fire carries far past its own reach.
+- **Mark a target**: Active, Short cooldown, key R. On R, tag one enemy under the cursor: your team sees it and hits it harder until the tag runs out.
 
 #### Team play
 
@@ -887,15 +887,16 @@ Needs an escort: Call the shot: one of you names the spot they will hold, and th
 
 #### How it plays
 
-- As the player: You make one long shot with a teammate: one of you holds still as the relay and the other fires into them. Pick the moment: once you have changed you fight with a different job, so do it when your old job is done or going badly.
+- As the player: You make one long shot with a teammate: one of you holds still as the relay and the other fires into them. Tag an enemy your team is about to shoot: the mark pays off most when everyone hits it at once.
 - Facing it: A bright line runs into a still enemy and out again: shoot the one standing still, or step off the second leg.
 - For teammates: Guard whoever holds still: they are the easy target, and the whole long shot hangs on them.
 - What others see: A bright line runs from the shooter to the still relay and on to the target, with a ring under whoever is holding still.
-- Controls: LMB Melee weapon, RMB Machine gun, Q Hare Breaker, R Merge two units into one
+- Controls: LMB Melee weapon, RMB Machine gun, R Mark a target
 
 #### Strong against
 
 - Medium or less (range): Shots passed on through it arrive from farther off than these can answer.
+- Heavy or more (armour): A tagged heavy target takes more from every hit, so a whole team can bring it down.
 - Unarmoured (armour): Its weapons deal damage that is strong against this armour.
 - Light (armour): Its weapons deal damage that is strong against this armour.
 
@@ -904,36 +905,34 @@ Needs an escort: Call the shot: one of you names the spot they will hold, and th
 - Marksman / overwatch (role): Can pick it off from afar while it holds still.
 - Raider / flanker (role): Fast attackers rush the spot, and the link ends with it.
 - Splash (weapon trait): Blasts catch it easily, because it cannot dodge without ending the relay.
-- Long or more (range): Long guns reach it while the change holds it in place and it cannot shoot back.
-- Kinetic (damage): This kind of damage works well against this unit's armour, shields or body.
+- Stealth (sensor): Stealthy enemies are hard to pick out, so they can close in without being tagged.
+- Fast or more (speed): A fast enemy gets into cover before the team can focus the tag.
 
 #### Strengths
 
 - Relay a shot off an ally (ability): Teammates can pass shots through it and hit places far past their own reach. Paid for by: Relay a shot off an ally (ability).
-- Merge two units into one (ability): It can join a partner for the stronger form and part again when the fight changes. Paid for by: Merge two units into one (ability).
-- Fast (speed): Fights that turn sour are easy to leave before they finish you. Paid for by: Fast (speed).
-- Self-repair (armour model): Survive a scrap and your health creeps back without any help. Paid for by: Self-repair (armour model).
+- Mark a target (ability): Tagging one enemy makes every teammate's hits on it count for more. Paid for by: Mark a target (ability).
 
 #### Weaknesses
 
 - Relay a shot off an ally (ability): It does its part only while standing still, which makes it an easy mark.
-- Merge two units into one (ability): It needs a partner and a few exposed seconds, and the new unit is one target where there were two.
-- Fast (speed): Racing ahead of your team leaves you alone when trouble comes.
-- Self-repair (armour model): Healing is slow, so a second attack catches you still hurt.
+- Mark a target (ability): The tag does little harm by itself and is wasted if nobody shoots the marked enemy.
+- Melee (range): Landing a close blow means crossing all their fire first.
+- Light (armour): Drawn out shootouts rarely end well for you.
 
 #### Balance hints
 
-Cost Medium, power 6 of 10, complexity 5 of 10, 3 keys. Without its parts: cost Low, power 5.
+Cost Medium, power 6 of 10, complexity 3 of 10, 2 keys. Without its parts: cost Low, power 5.
 
 #### Counterplay
 
 - Kill whoever is holding still as the relay: without them the shot reaches no farther than the gun that fired it.
 - Make the still one move: a grenade or a rush at the spot breaks the link even without a kill.
-- Strike during the change: for a few seconds the changing unit cannot fight back but can still be hurt, so pour fire on it before the new form is ready.
+- Break away and get into cover until the tag is gone, before the whole team can focus you.
 
 #### Inspiration
 
-- Patterns: `relay-off-ally`, `merge-into-unit`
+- Patterns: `relay-off-ally`, `mark-target`
 - Source units: `cnc3.nod.beam-cannon`, `cnc3.nod.venom`
 
 ### Maple Grace
@@ -1125,7 +1124,7 @@ Drone / support · T3 · Soviets · role: Anti-infantry, Frontline assault (also
 - **Rivet Strike** (signature): Toggle / mode switch, Spammable cooldown, key Q. Switch it on and it pounds the ground at a slow, steady beat until you switch it off; each blow hurts every enemy in the ring but stuns nobody.
 - **Throw an explosive**: Active, Long cooldown, key R. Run up and set a charge by hand on a vehicle, ship or building. It hits harder than a thrown one, and the risk is the approach.
 - **Leap**: Passive. It hops up and down one level of ledge by itself whenever it meets one, but it can't clear walls or energy barriers.
-- **Set up the big hit**: Active, Medium cooldown, key Shift. Its hits fill a meter on an enemy vehicle. When the meter is full the vehicle bursts, which hurts it and everything near it, and the meter starts again.
+- **Ride on a teammate's unit**: Active, Medium cooldown, key Shift. Climb onto a mount on a teammate's big unit and fire your own weapon from there as one of its turrets. Several riders fit at once, and together they cover what the host can't hit.
 
 #### Team play
 
@@ -1133,11 +1132,11 @@ Setup and finisher: Fire into the group the moment the slam lands, while those e
 
 #### How it plays
 
-- As the player: Get in among several enemies on the ground, then slam: the ring hits all of them at once, and you do not have to aim. Hold R to line up your charge, and release to use it. There is no key to press: move into a ledge and you hop up or down one level. It takes two steps: first an enemy is set up, then a hit cashes it in.
+- As the player: Get in among several enemies on the ground, then slam: the ring hits all of them at once, and you do not have to aim. Hold R to line up your charge, and release to use it. There is no key to press: move into a ledge and you hop up or down one level. Run up to a teammate's unit and press Shift: from then on they do the driving, and you go where they go.
 - Facing it: The blow takes a moment to come down, and a ring on the ground shows how far the wave will reach: be outside that ring, or in the air, when it lands. Something is clinging to you: hold F to throw it off.
 - For teammates: Hold enemies close to it with a pull, a root or a slow, so that the ring catches them all.
 - What others see: While the blow is raised, a ring in team colour lights up on the ground around it; then dust and cracks run out to the edge of that ring.
-- Controls: LMB Melee weapon, Q Rivet Strike, R Throw an explosive, Shift Set up the big hit
+- Controls: LMB Melee weapon, Q Rivet Strike, R Throw an explosive, Shift Ride on a teammate's unit
 
 #### Strong against
 
@@ -1160,18 +1159,18 @@ Setup and finisher: Fire into the group the moment the slam lands, while those e
 - Slam the ground (ability): Hits every enemy on the ground around it at once, with no need to aim. Paid for by: Slam the ground (ability).
 - Throw an explosive (ability): A blast on a key that punishes enemies who stand still, bunch up or hide behind cover. Paid for by: Throw an explosive (ability).
 - Leap (ability): Hops up and down ledges at will, so it raids and escapes where pursuers must walk round. Paid for by: Leap (ability).
-- Set up the big hit (ability): When the meter is full the target bursts by itself and hurts everything near it, so no finisher is needed. Paid for by: Set up the big hit (ability).
+- Ride on a teammate's unit (ability): Fires its own weapon from a teammate's hull and covers targets that the host can't reach. Paid for by: Ride on a teammate's unit (ability).
 
 #### Weaknesses
 
 - Slam the ground (ability): The beat never changes, so enemies learn to step in and out between two blows.
 - Throw an explosive (ability): Each charge is slow to land or to go off, its warning gives the target time to move, and the next one has to wait.
 - Leap (ability): Only one level at a time and never over walls or barriers, so a closed position still stops it.
-- Set up the big hit (ability): The burst comes only after many hits on one target, and one that gets away in time takes none of it.
+- Ride on a teammate's unit (ability): Needs a teammate to climb onto, and hangs there in plain view for the whole ride.
 
 #### Balance hints
 
-Cost Very high, power 7 of 10, complexity 6 of 10, 3 keys. Without its parts: cost High, power 3.
+Cost Very high, power 6 of 10, complexity 6 of 10, 3 keys. Without its parts: cost High, power 2.
 
 #### Counterplay
 
@@ -1179,11 +1178,11 @@ Cost Very high, power 7 of 10, complexity 6 of 10, 3 keys. Without its parts: co
 - Spread out, so that one slam catches one of you and not the whole group.
 - Move: once you see a charge, get clear of its blast before it goes off.
 - Work out where it will land: step away, aim at the spot first, or put a mine or hazard on it.
-- Break contact early: in cover or out of reach, nothing more builds up on you.
+- Go for the host: once it is destroyed the ride is over, and the rider is lost with it or left standing among your guns.
 
 #### Inspiration
 
-- Patterns: `ground-slam`, `throw-explosive`, `leap`, `freeze-and-shatter`
+- Patterns: `ground-slam`, `throw-explosive`, `leap`, `ride-on-ally`
 - Source units: `hw2.johnson.colossus`, `pa.shared.atlas`
 
 ### Nimbus A6
