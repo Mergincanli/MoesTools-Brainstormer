@@ -60,12 +60,12 @@ A unit counts once in a category, however many of its patterns it uses.
 | Category | Patterns | Also in | Units that use one |
 |---|---:|---:|---:|
 | Support | 19 | 17 | 33 |
-| Weapon behaviour | 14 | 9 | 38 |
 | Control | 13 | 8 | 24 |
+| Weapon behaviour | 13 | 10 | 38 |
 | Defence | 12 | 11 | 24 |
+| Conversion | 7 | 4 | 12 |
 | Mobility | 7 | 8 | 41 |
 | Summon | 7 | 3 | 23 |
-| Conversion | 6 | 5 | 11 |
 | Stealth and deception | 6 | 2 | 21 |
 | Transport and garrison | 6 | 2 | 23 |
 | Area | 5 | 8 | 24 |
@@ -164,7 +164,7 @@ games that the pattern file names as examples, so it says how far the idea has s
 | Raise the team's unit cap (`raise-team-cap`) | Support | 2 | 1 | 6 |
 | Spread favoured ground (`spread-favoured-ground`) | Support | 2 | 1 | 6 |
 | Block abilities (`block-abilities`) | Control | 1 | 1 | 6 |
-| Crush to reload (`crush-to-reload`) | Weapon behaviour | 1 | 1 | 6 |
+| Crush to reload (`crush-to-reload`) | Conversion | 1 | 1 | 6 |
 | A weapon that runs on energy (`fuel-weapon-with-energy`) | Weapon behaviour | 1 | 1 | 6 |
 | Rage when wounded (`rage-when-wounded`) | Weapon behaviour | 1 | 1 | 6 |
 | Steer a beam from orbit (`steer-orbital-beam`) | Area | 1 | 1 | 6 |

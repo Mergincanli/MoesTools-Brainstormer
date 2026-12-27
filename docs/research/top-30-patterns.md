@@ -28,7 +28,7 @@ Which of the 105 ability patterns fit best when one player is the unit, in a top
 | 16 | [Slam the ground](../../data/patterns/ground-slam.json) | Weapon behaviour | **20** | 4 of 5 | low | low | low | 7 |
 | 17 | [Lay smoke](../../data/patterns/lay-smoke.json) | Stealth and deception | **20** | 4 of 5 | medium | medium | low | 7 |
 | 18 | [Throw an explosive](../../data/patterns/throw-explosive.json) | Weapon behaviour | **20** | 4 of 5 | low | low | low | 7 |
-| 19 | [Crush to reload](../../data/patterns/crush-to-reload.json) | Weapon behaviour | **20** | 4 of 5 | medium | medium | low | 6 |
+| 19 | [Crush to reload](../../data/patterns/crush-to-reload.json) | Conversion | **20** | 4 of 5 | medium | medium | low | 6 |
 | 20 | [Steer a beam from orbit](../../data/patterns/steer-orbital-beam.json) | Area | **20** | 4 of 5 | medium | medium | low | 6 |
 | 21 | [Mark a target](../../data/patterns/mark-target.json) | Support | **20** | 3 of 5 | high | low | low | 7 |
 | 22 | [Build cover](../../data/patterns/build-cover.json) | Area | **19** | 4 of 5 | high | high | medium | 12 |

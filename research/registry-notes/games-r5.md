@@ -523,7 +523,7 @@ Written in the batch R5 preparation (26 December 2026). The first three bullets 
   | Space Marines | Monastery (HQ add-on) | Fortress Monastery | Stronghold page |
   | Chaos | Desecrated Fortress | Unholy Monastery | navigation box of https://dow.fandom.com/wiki/Daemon_Pit; first manual, Chaos buildings. Khorne Berzerkers and the Sorcerer need the first, Possessed and Obliterators the second |
   | Orks | Pile O Gunz! | Orky Fort (Settlement add-on) | Settlement page |
-  | Eldar | Mobilize for War (Webway Assembly research, needs the Support Portal) | Annihilate the Enemy (Soul Shrine research) | their pages |
+  | Eldar | Mobilize for War (Webway Assembly research, needs the Support Portal); the Soul Shrine page names its building instead, and the Harlequin follows that | Annihilate the Enemy (Soul Shrine research) | their pages |
   | Imperial Guard | Battle Command | Regimental Command | navigation box of https://dow.fandom.com/wiki/Soulstorm/Imperial_Guard |
   | Necrons | Awakened Monolith | Engaged Monolith | Necron Monolith page |
   | Tau | Path to Enlightenment | Mont'ka or Kauyon Command Post, then the Coalition Center (Ethereal, Greater Knarloc) | Dark Crusade manual, Tau buildings; the boxes' tier numbers agree |

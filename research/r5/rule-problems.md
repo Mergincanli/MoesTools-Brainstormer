@@ -12,6 +12,7 @@ Nothing in the word lists, the schemas or [docs/fields.md](../../docs/fields.md)
 - **11 reports** belong to 7 small problems that the second reader took out. The rules or a game note already answer them. They are named at the end.
 - **48 reports were dropped** before that. For 30, the written rules already answer them. For 15, a game note or the merge pass (the step that joined the coders' work) already settles the point for these games. 3 were not rule problems.
 - The merge pass left **28 points open**. 20 are inside the problems below. 8 are about missing facts, which no rule can settle. They are listed near the end.
+- One more, **281**, came from the sample check. It stands on its own at the end.
 - The three problems that matter most are **280** (no body plan for a floating machine), **230** (straight guns counted as off-screen) and **234** (buttons that stop or take over enemies give no disabler job). My advice is to change all three.
 - Only **280** changes what new cards can be. All the others are about how researched units are coded.
 
@@ -320,6 +321,12 @@ A disabler is a unit that keeps enemies from acting. Now a weapon that slows a l
 | 279 | No role names a shield over friends (item 145 of batch R4, left out of the last round because it changes values). | Field Inverter, Nyx, Raven (MechWarrior) | Let buffer also cover "harder to hit or see". The Nyx and the Raven hide friends from radar, so "harder to hit" alone is not enough. | Nyx and the MechWarrior Raven gain buffer. The Field Inverter has it already. |
 | 280 | No body plan for a floating war machine (item 11 of batch R3, which batch R4 widened). See decision 1. | Tomb Spyder, Talos, and 11 older units | Add a plan for a floating hull, for hover and hovering flight, medium to huge. The Archon and the Disruptor float too, but they are a figure and a ball. | Up to 13 units get the new plan. New cards can roll it. |
 
+## Added after the sample check
+
+- **281. Which category does a pattern take when a second one comes earlier in the list?** The list says to take the first category that fits. A pattern may also name up to two more "for filtering". In 18 older pattern files and 4 of this batch, one of those extra categories stands earlier in the list than the main one, such as control for the ground slam. Read strictly, all 22 would change their main category. Read loosely, an extra category is one that fits only in part.
+  - **Proposed wording:** "An extra category is one that fits only a side of the pattern. It does not count for the order."
+  - **What would change:** nothing. The strict reading would move up to 22 patterns, and with them the words that their signature names can take.
+
 ## Points no rule can settle
 
 The merge pass left these open because a fact is missing. A picture, a video or the game's files would decide them.
@@ -334,10 +341,10 @@ The merge pass left these open because a fact is missing. A picture, a video or 
 
 ## Two tidy-ups seen on the way
 
-These need no decision on a rule.
+Both are done. They needed no decision on a rule.
 
-- research/registry-notes/patterns.md still files breaking morale under the pattern for suppressing fire. The units use the newer morale pattern, as the merge pass decided.
-- The Dawn of War tier table names a research as the Eldar's second step. The Harlequin's page names the building. The table could name both.
+- research/registry-notes/patterns.md filed breaking morale under the pattern for suppressing fire. It names the newer morale pattern now.
+- The Dawn of War tier table named a research as the Eldar's second step. The Harlequin's page names the building. The table names both now.
 
 ## Taken out
 

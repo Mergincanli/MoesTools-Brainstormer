@@ -23,7 +23,7 @@ This is the record of the pattern phase for batch R5 (runbook, section 5).
 | `expose-core` | defence | habitat-walker | 5 | 3 + 1 | medium | rare, T2 |
 | `phase-through-walls` | mobility | phase-tank | 5 | 4 + 1 | medium | rare, T2 |
 | `chain-leap` | mobility | harlequin | 5 | 3 + 1 | high | rare, T2 |
-| `crush-to-reload` | weapon-behaviour | orlok-the-eternal | 5 | 2 + 3 | high | rare, T2 |
+| `crush-to-reload` | conversion | orlok-the-eternal | 5 | 2 + 3 | high | rare, T2 |
 | `borrow-enemy-sight` | support | seer | 4 | 3 + 1 | medium | rare, T2 |
 | `call-ceasefire` | control | queen-altea | 5 | 1 + 1 | medium | rare, T2 |
 | `sap-enemy-fire` | control | librarian, methane-wagon | 5 | 3 + 1 | high | uncommon, T1 |
@@ -37,6 +37,7 @@ This is the record of the pattern phase for batch R5 (runbook, section 5).
 - **The Phase Tank** has both `phase-through-walls` and `become-invulnerable`. While it is phased nothing can hurt it, and that is a job of its own.
 - **An example's name changed its form.** "Breach: Fault Line" made the name check read the plain word Breach as a real name, and one of the generator's naming words is Breach. One card in a hundred was rolled twice for it. The example is called "Breach's Fault Line" now, and the approved name words stay as they are.
 - **A fault in the generator came to light and is fixed.** In a remix, an ability from a source could not bring what it needs when that stood above the spice. So at spice 1 a flier with "Spend a life for allies" got the wild version, not the mildest. It was there before this batch: 354 of 372 such cards had it. `src/core/abilities.ts` follows rule RM3 now, and `tests/remix.test.mjs` watches it.
+- **`crush-to-reload` is a conversion.** It was filed under weapon behaviour. The sample check found that the order of the categories puts conversion first, because the gun lives on what the unit grinds up. `raise-from-remains` stays a summon, although conversion is its second category: what it raises can be your own dead as well, so it does not always turn the enemy's strength into yours. The library is not of one mind here ([rule problem 281](../rule-problems.md)).
 
 ## Pairs that look alike
 
