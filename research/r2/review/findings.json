@@ -1,0 +1,401 @@
+{
+  "batch": "r2",
+  "part": "Tiberian Dawn and Command & Conquer 4",
+  "review_run": "27 December 2026. Four reviewers: one for the units of each game, one for the ten pattern files and their cards, one for the tools and the generator. A skeptic of another model family tested the remarks on the units, and another one those on the patterns. The integrator, who is of another family than the tools' reviewer, tested those on the tools.",
+  "counts": {
+    "found": 23,
+    "real": 21,
+    "not_real": 2,
+    "fixed": 20,
+    "answered": 2,
+    "for_mustafa": 1
+  },
+  "note": "Local folder names are replaced by plain words. Page text in the evidence is paraphrased.",
+  "findings": [
+    {
+      "dimension": "data",
+      "group": "cnc-td",
+      "id": "DTD-01",
+      "severity": "minor",
+      "file": "data/units/cnc-td.json",
+      "summary": "cnc-td.gdi.orca, tier/basis: it leaves out that a captured GDI Helipad goes on building the Orca for its new owner. The batch's own note asks for that line in tier.basis. The other five one-side units (Stealth Tank, Recon Bike, SSM Launcher, Chem Warrior, Grenadier) all have it. No coded value changes.",
+      "evidence": "Rule: research/registry-notes/games-r2.md, line 279 (Tiberian Dawn, what does not make a unit shared): a captured factory keeps building the units of its first owner, and tier.basis has to say so. Pages, all in https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/ : AADATA.CPP, AircraftTypeClass::Who_Can_Build_Me, looks for a pad the player owns now, but tests the aircraft's allowed owners against the side stored on the building (ActLike), not against the player's side. BUILDING.CPP, the part that refreshes the build list, passes the same stored side to Can_Build for aircraft, as it does for vehicles and soldiers. BDATA.CPP marks the Helipad as capturable. The entry's tier/basis names the Helipad, the Barracks, the wiki's tier, the lobby level and the manual's table, and nothing about a captured pad.",
+      "fix": "Append to cnc-td.gdi.orca tier/basis: \"A captured GDI Helipad goes on building it for its new owner.\" Then append to the note of its existing uncertain entry with path \"tier\": \"That a captured pad keeps its first owner's list is read from the code (AADATA.CPP, Who_Can_Build_Me; BUILDING.CPP, the build-list update).\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The registry note asks tier.basis to say that a captured factory keeps its first owner's list; the five other one-side units do and the Orca does not. The code bears the claim out. No coded value changes. The proposed sentence is right; the code-reading note is better as its own entry at tier/basis (as on the Chem Warrior) than appended to the tier entry, which is flagged sources_disagree for another matter.",
+        "better_fix": "data/units/cnc-td.json, cnc-td.gdi.orca. tier/basis old: \"Built at the Helipad, which in the game code needs only the Barracks, so under our rule it is basic tech. The wiki labels it tier 2, the code opens it at multiplayer level 6 of 7, and the manual's table also asks for a Weapons Factory.\" New: the same text followed by \" A captured GDI Helipad goes on building it for its new owner.\" In uncertain, leave the path tier entry as it is and add: {\"path\": \"tier/basis\", \"note\": \"That a captured pad keeps its first owner's list is read from the code (AADATA.CPP, Who_Can_Build_Me; BUILDING.CPP, https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BUILDING.CPP, the build-list update; read, not cited).\"}. Then npm run format, docs, manifest, cards, coverage and top30."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "data",
+      "group": "cnc4",
+      "id": "DC4-01",
+      "severity": "major",
+      "file": "data/units/cnc4.json",
+      "summary": "cnc4.nod.scorpion-tank, countered_by/0: the link is damage:armour-piercing, but the reason and both sources name cannons only. In this game the damage map also files Rocket under armour-piercing, so the link takes in every rocket unit, which the reason does not cover. The Spartan codes the same fact as weapon:cannon.",
+      "evidence": "Rule: docs/fields.md, Matchups (1): name the enemy by what it fires when the sources name a weapon; a link should not cover units its reason is false for. data/games.json, cnc4 damage_map: Cannon and Rocket both give armour-piercing. research/registry-notes/games-r2.md, Damage types: Rocket is this game's anti-aircraft category and is never proof of anti-armour. Pages: https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236, Scorpion entry: armour word Medium, with Cannon as the one weakness listed. https://store.steampowered.com/manual/47700, printed page 14, counter table: Cannon is Good against Medium ground, Rocket only Neutral. Same fact elsewhere in the file: cnc4.gdi.spartan countered_by/0 is weapon:cannon; cnc4.gdi.refractor counters/1 is weapon:cannon; cnc4.gdi.firehawk countered_by/0 is weapon:rockets. Against this finding: Tip of the Week 9 (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc4-tip-of-the-week-9-guerilla-warfare, Orca and Venom parts) praises both rocket fliers as tank hunters, so the wide link is not absurd in play; but the unit cites no such page for this entry and its reason speaks of cannons alone.",
+      "fix": "In cnc4.nod.scorpion-tank set countered_by/0/ref from \"damage:armour-piercing\" to \"weapon:cannon\". The reason and the sources stay as they are.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The entry's reason and its two sources speak of cannons only, but damage:armour-piercing also takes in every rocket unit, for which that reason is false. Matchups rule 1 says to name the enemy by what it fires when the sources name a weapon; rules 2 to 4 change nothing here. The Spartan and the Refractor already code this game's cannon row as weapon:cannon. The wide link also lets rocket fliers in by the back door, although the entry's uncertain note at countered_by says aircraft are left out on purpose. The proposed fix is right. One limit, shared with the Spartan's link: a gun later coded as family railgun (the manual says the Hunter fires one) falls outside weapon:cannon.",
+        "better_fix": "data/units/cnc4.json, cnc4.nod.scorpion-tank countered_by/0/ref: old \"damage:armour-piercing\", new \"weapon:cannon\". why and sources unchanged. Then npm run format, docs, manifest, cards, coverage and top30."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "data",
+      "group": "cnc4",
+      "id": "DC4-02",
+      "severity": "minor",
+      "file": "data/units/cnc4.json",
+      "summary": "cnc4.nod.hijacker, counters/1 (armour-class:>=heavy): no uncertain entry says that the link also takes in the four battle tanks, which are coded heavy by the named step up. The other four units with this link all have one. The reason (slow, easy to reach) is also untrue for two of those tanks, by the guide it cites.",
+      "evidence": "Printed from the file: armour-class:>=heavy stands on Refractor counters/3, Spider Tank counters/0, Cyborg Commando counters/1, Scorpion Tank counters/1 and Hijacker counters/1; only the Hijacker has no uncertain entry at that path. research/r2/merge/README.md, last paragraph, wants such an entry wherever the gap matters; games-r2.md, Armour words in matchups, gives the same habit for links that rest on the counter table (this one rests on the guide, so the case is the reason, not the table). Pages: https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=unit-guide-hijacker, speed section: advises going for slower, heavier machines instead of Bulldogs. https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=unit-guide-hijacker&st=1, Demoralize section: counts the Hunter and the Sheppard as fast, to be slowed first. https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=unit-guide-hijacker&st=2, planning-mode example: eight Spartans are targeted and six are taken, so the link itself holds for battle tanks and should stay.",
+      "fix": "Keep the link. Add to cnc4.nod.hijacker uncertain: {\"path\": \"counters/1\", \"note\": \"The link also takes in the game's battle tanks: they wear the word Medium, while this research codes them as heavy by a named step up. They can be stolen too, and the guide shows it with Spartans, but it calls the Hunter and the Sheppard fast and wants them slowed first, so easy to reach is not true of those two.\"}",
+      "verdict": {
+        "real": false,
+        "reason": "The facts stand (no uncertain entry at counters/1; the guide calls the Hunter and the Sheppard fast), but no coded harm follows, so no note is required. The other four units' notes exist because their link rests on a counter-table word and then takes in tanks their weapon does badly against. The Hijacker's link rests on the guide's advice about heavier, slower machines, and she can take the battle tanks: counters/0 (class:vehicle) covers them already, so the heavy link adds no tank she does not beat. Fast targets are handled in countered_by/2 (speed:>=fast), and counters/1 gives its reason for slow ones only. Adding the note would be harmless but is optional."
+      },
+      "status": "answered",
+      "answer": "The skeptic did not confirm it; the verdict gives the reason. Nothing changed."
+    },
+    {
+      "dimension": "data",
+      "group": "cnc4",
+      "id": "DC4-03",
+      "severity": "minor",
+      "file": "data/units/cnc4.json",
+      "summary": "cnc4.nod.black-hand, combos/1: the reason says Nod soldiers can shoot out of the carrier once it is deployed. That is the pre-release state. Since patch 1.02 they also fire while it drives, and the version researched is 1.03. The Cyborg Commando and Engineer entries, and his own uncertain entry, already say so.",
+      "evidence": "games-r2.md, Which version: Patch 1.03, and it names the 1.02 change to the Reckoner's riders. https://cnc.fandom.com/wiki/Reckoner_(Tiberian_Twilight), background text under the infobox: from patch 1.02 on, passengers can fire during movement. The limit comes from older texts: https://www.gamereplays.org/commandandconquer4/portals.php?show=news&news_id=569751, Reckoner paragraph (January 2010, before release), and the launch manual (https://store.steampowered.com/manual/47700, Reckoner paragraph), which rules out firing on the move. In the file: cnc4.nod.cyborg-commando combos/0 and its uncertain entry at combos, and cnc4.shared.engineer combos/1 with its uncertain entry, follow the later state; cnc4.nod.black-hand uncertain at combos/1 mentions it, but the reason was left as it was.",
+      "fix": "In cnc4.nod.black-hand set combos/1/why to: \"A carrier takes him up to the enemy and spares him the walk under fire, and Nod soldiers can shoot out of it, since patch 1.02 also while it drives (official class overview; wiki, Reckoner page).\" The uncertain entry can stay.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The version researched is patch 1.03, and since 1.02 the Reckoner's riders also fire on the move. The reason still gives the launch state, while the Cyborg Commando and Engineer entries follow the later one. His uncertain entry at combos/1 records the change and can stay. The proposed wording is right. The wiki Reckoner page stays read and not cited (the entry already has five sources), as for the Cyborg Commando's combos.",
+        "better_fix": "data/units/cnc4.json, cnc4.nod.black-hand combos/1/why. Old: \"A carrier takes him up to the enemy and spares him the walk under fire, and Nod soldiers can shoot out of it once it is deployed (official class overview).\" New: \"A carrier takes him up to the enemy and spares him the walk under fire, and Nod soldiers can shoot out of it, since patch 1.02 also while it drives (official class overview; wiki, Reckoner page).\""
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "data",
+      "group": "cnc4",
+      "id": "DC4-04",
+      "severity": "minor",
+      "file": "research/registry-notes/games-r2.md",
+      "summary": "cnc4.gdi.spanner has an empty fit_notes list, while the registry note (Spanner, Weapon Dampeners) still orders a fit_note saying that the dampen-missile-fire summary speaks of missiles only. The two disagree. The note looks out of date, not the unit.",
+      "evidence": "games-r2.md, line 373: link the slow-all-attacks variant, with that fit_note. git diff c6bdcd2 HEAD -- data/units/cnc4.json: the fit_note was there after the merge and was taken out in f8851a3, the commit that widened the variant. data/patterns/dampen-missile-fire.json: the slow-all-attacks variant now covers every weapon, allows a pressed version and names the Spanner in seen_in, so there is no gap left to report; the main summary still leaves other weapons untouched. research/r2/patterns/README.md, What the integrator settled, records the widening but not the dropped fit_note. The Hijacker's and the Firehawk's pattern fit_notes went in the same commit, and no registry line asks for those by that name now.",
+      "fix": "In research/registry-notes/games-r2.md, Weapon Dampeners line, replace \": link it, with a fit_note that the pattern's summary speaks of missiles only.\" by \": link it. The variant was worded for the Spanner in the pattern phase, so no fit_note is needed.\" If the note is meant to stand instead, put the old fit_note back at abilities/1/patterns from commit c6bdcd2.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, documentation only. The note still orders a fit_note that was dropped on purpose when the slow-all-attacks variant was widened to fit the Spanner. The unit is right and the note line is out of date, so the note should change and the fit_note should not come back. The Refractor's fit_note, asked for by the same section, is still in place.",
+        "better_fix": "research/registry-notes/games-r2.md line 373. Old: \": link it, with a fit_note that the pattern's summary speaks of missiles only.\" New: \": link it. The variant was widened for the Spanner in the pattern phase, so no fit_note is needed.\""
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "data",
+      "group": "cnc4",
+      "id": "DC4-05",
+      "severity": "minor",
+      "file": "data/units/cnc4.json",
+      "summary": "cnc4.gdi.spartan: the name is \"Spartan Tank\" but the id ends in \"spartan\". By the Ids rule the slug is the in-game name, and only words like Squad or Team are dropped. The Scorpion Tank and the Spider Tank keep the word in their ids.",
+      "evidence": "docs/fields.md, Ids. A script over all data/units files turned each name into a slug by that rule: apart from this one, the mismatches are model codes and nicknames (Iron Harvest, MechWarrior) and one plural (Engineers); no other unit drops the word Tank. Pages: https://store.steampowered.com/manual/47700, printed page 16, heads its paragraph with Spartan alone; https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight/Achievements, the Defense class lists of both sides, also has plain Spartan. The wiki page title and https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012822 add Tank. The id is linked from data/patterns/fortify-on-death.json and from the batch records, so the name is the cheaper side to change.",
+      "fix": "In cnc4.gdi.spartan set name from \"Spartan Tank\" to \"Spartan\" (the manual's name), then rebuild the generated files. The other way is to rename the id to cnc4.gdi.spartan-tank everywhere it is linked.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: name and id disagree under the Ids rule, which drops words like Squad or Team, not Tank. Changing the name is both the smaller and the right fix. The publisher's manual and the game's achievement texts call the unit Spartan, so the id already is the in-game slug and only the name field is off. Renaming the id would touch the unit, a pattern's source_units and many batch records. The manual also shortens the Scorpion Tank to Scorpion, but that unit's name and id agree and the official profile adds Tank, so leave it.",
+        "better_fix": "data/units/cnc4.json, cnc4.gdi.spartan name: old \"Spartan Tank\", new \"Spartan\"; id unchanged. Then npm run format, docs, manifest, cards, coverage and top30."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "data",
+      "group": "cnc4",
+      "id": "DC4-06",
+      "severity": "minor",
+      "file": "data/units/cnc4.json",
+      "summary": "The GDI Support guide of 14 June 2010 carries two version labels: \"after patch 1.03\" on the Spanner, \"after launch\" on the Firehawk and the Avatar. The Spanner and the Firehawk cite the very same page.",
+      "evidence": "Printed from the file: cnc4.gdi.spanner sources/3 and sources/4 have \"14 June 2010, after patch 1.03\"; cnc4.gdi.firehawk sources/3 (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=gdi-support-class-guide&st=1, the same address as Spanner sources/4) and cnc4.nod.avatar sources/4 (st=2 of the guide) have \"14 June 2010, after launch\". https://cnc.fandom.com/wiki/Tiberian_Twilight_patch_1.03, infobox: the patch came out in April 2010, before the guide.",
+      "fix": "Set version to \"14 June 2010, after patch 1.03\" at cnc4.gdi.firehawk sources/3 and cnc4.nod.avatar sources/4.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, cosmetic. One page address carries two labels on two units. Both are true, but the guide is dated after the last patch and the label should say which patch, as the Spanner's does. No coded value depends on it. The proposed fix is complete.",
+        "better_fix": "data/units/cnc4.json, cnc4.gdi.firehawk sources/3/version and cnc4.nod.avatar sources/4/version: old \"14 June 2010, after launch\", new \"14 June 2010, after patch 1.03\"."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patterns",
+      "id": "PAT-01",
+      "severity": "major",
+      "file": "data/patterns/dampen-missile-fire.json",
+      "summary": "Variant slow-all-attacks now slows every weapon, but its cards still tell players that only rockets and missiles are slowed. The card contradicts itself.",
+      "evidence": "Cards made with the workshop code itself (forge in src/core/workshop.ts), with the signature locked. Seed rp-slow-all-attacks-0~2 (walker, active). The ability line says: \"It slows the attack rate of every enemy close by, whatever their weapon.\" The line for the target says: \"Inside the field your rockets and missiles do far less\" (player_translation.as_target[0]). The team line says: \"Allies holding ground inside the field take much less rocket and missile fire\" (teammates[0]). Counted over 50 cards of this variant (25 active, 25 passive): both false lines on 50 of 50. The branch already made as_user[1] neutral for this variant, but not these. Three more base lines are false for it too, for the same reason: as_target[2] and counterplay[2] (kill it with weapons \"it does not affect\": there are none) and teammates[2] (bring guns instead of rockets). A variant cannot replace player_translation or counterplay, so the base lines must fit all four variants.",
+      "fix": "In player_translation: as_target[0] -> \"Inside its reach the weapons it slows fire far less often, and an interference icon on your HUD warns you.\"; as_target[2] -> \"Push the field unit to make it move, or kill it from outside its reach.\"; teammates[0] -> \"Allies close to it take less of the fire it slows.\"; teammates[2] -> \"Counter-pick: once a field unit shows up, the enemy team has to fight from outside its reach, or bring weapons it does not slow, if there are any.\". In counterplay: [0] -> \"Fire from outside the field, where nothing slows you. If it slows only rockets and missiles, guns, cannons and artillery work inside it too.\"; [2] -> \"Fire missiles from outside the field's edge at targets outside it, or kill the field unit first from out of its reach.\". Then run format, docs, manifest and cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, but smaller than stated (minor): the two card lines are too narrow rather than false. Both print on every card of the variant next to 'whatever their weapon'. The other three base lines cited (as_target[2], counterplay[2], teammates[2]) never print on a signature card, so they need no change. counterplay[0] does print and is still true. The batch had noticed this and left it.",
+        "better_fix": "Two lines only. as_target[0]: 'Inside the field the fire it slows does far less, and an interference icon on your HUD warns you.' teammates[0]: 'Allies holding ground inside the field take much less of the fire it slows.' Then format, manifest, docs, cards. Tried in the workspace: all checks pass."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patterns",
+      "id": "PAT-02",
+      "severity": "major",
+      "file": "data/patterns/prime-and-detonate.json",
+      "summary": "Variant second-shell tells the player to press the key again to land a second shell on the first. With its cooldown that cannot be done, so the best part of the variant never happens.",
+      "evidence": "variants[3].summary: \"...pressing again to land a second shell on it makes a far bigger blast.\" The kind is active with one cooldown. In data/vocab the bands are medium 15 to 45 seconds and long 45 seconds or more. The pattern itself wants the set-up to be short-lived (changes_from_rts[1]; risks.balance.notes[0]: short life, medium cooldown). So the first shell is gone before the key is ready. In 6000 free rolls, 11 of 12 second-shell cards had a medium or long cooldown (free-4612 medium, free-596 long). Card rp-second-shell-0~5 prints \"Active, Medium cooldown, key Q\" next to \"pressing again\". On the cited C&C 4 Shockwave page the second shell is only the unit's next normal shot, with no ability cooldown between.",
+      "fix": "variants[3].summary -> \"On a key, fire two shells, one after the other. The first only hums where it lands, and any hit from your team sets it off. Land the second on it for a far bigger blast.\" Then run format, docs, manifest and cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The kind is active; rule A4 gives medium or long (15 s or more) in 3 draws of 4, while the pattern wants a short-lived set-up, so a second press cannot land on the first shell. Only a short cooldown might allow it.",
+        "better_fix": "Keep the first sentence, because it is the card's pitch (the proposed text would make the pitch only announce two shells): 'On a key, fire a shell that only hums where it lands. Any hit from your team sets it off, and a second shell from the same press, landed on it, makes a far bigger blast.' Tried in the workspace: all checks pass."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patterns",
+      "id": "PAT-03",
+      "severity": "major",
+      "file": "data/workshop/words.json",
+      "summary": "shed-weapons-for-speed has the tag gives \"fast\". Cards then tell the player to use it to rush in. But four of its five variants have no key, and the speed comes only after the guns are shot off.",
+      "evidence": "patterns[\"shed-weapons-for-speed\"] = {\"gives\":[\"fast\"],\"wants\":[\"friends\"]}. Printed lines: \"Boiler Strike gets you there before they turn around, and up close the cannon wins.\" and \"Then use Boiler Strike to be somewhere else at once.\" (seed rp-gun-by-gun-0~2); \"The sound cannon needs you close, and Whiteout Breaker closes the gap.\" (seed rp-strip-and-run-1~5). Counted over 100 cards of the triggered variants: 88 print one of the two rush-in lines, and on 36 of them it is in the headline (pitch). The unit is fast only when hurt and disarmed, so it cannot carry a gun into range. Of the \"fast\" lines only \"Leave on X, before they reload.\" is true. strip-effects was left without a \"gives\" tag for this very reason.",
+      "fix": "Best: a new tag \"flee\". Set gives to [\"flee\"]; add fight.out.flee = \"Leave on {a}, before they reload.\"; add no link and no fight.turn or fight.in line for it; and in holesOf (src/core/workshop.ts) let the no-exit test also accept has('flee'). Quick fix: gives [] . I tried that: no false line is left, but 25 of 50 gun-by-gun cards then print \"Once it is in, it can't get out: cut it off.\", which is not true for it. So the new tag is better.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Four of five variants have no key and are fast only once shot up, yet cards say the ability carries the unit in. A plain gives [] is not enough (it prints that the unit can't get out). The wants 'friends' is also wrong here: cards say the ability pays nearby friends back.",
+        "better_fix": "Yes, it solves all four, with two limits. (a) Only removing tags creates new false weak points (walking away, can't get out, nothing stops a hit), hence flee, grip and second-life. (b) With these tags PAT-03 and PAT-10 do not need the no-key turn rule; that rule (5) repairs the older patterns (and web-between-allies pack-net).\nOLDER PATTERNS: (1) to (4) change no line of theirs by themselves (none has a variants entry). Rule (5) on 600 rolled cards: 113 of 578 older-signature cards lose the turn line (37 of the 96 patterns on origin/main, 144 variants, can roll that way); on the one card per pattern I read, nearly all told the player to use something that has no key (rage, cloak, rally aura, riders healing, thorns). The drones line reads fine and is kept. New tags also change which of the candidate cards forge() takes on a few seeds (7 of 600).\nCODE, src/core/workshop.ts (full diff: <scratch>):\n(1) type: patterns: Record<string, Tagged & { variants?: Record<string, Partial<Tagged>> }>\n(2) add: function tagsOf(w, a: CardAbility): Tagged | undefined { const t = w.words.patterns[a.pattern], v = t?.variants?.[a.variant ?? '']; return t && { gives: v?.gives ?? t.gives, wants: v?.wants ?? t.wants } }\n(3) use tagsOf(w, c.parts.signature) in ownPieces and tagsOf(w, a) for the extras in fitScore.\n(4) holesOf: no-exit also needs !has('flee'); no-armour also !has('second-life'); no-control also !has('grip'). These three tags have no links: they only stop a false weak point.\n(5) optional, for passive and triggered signatures: fightOf takes keyed (pass !!keyOf(c, c.text.signature.name)) and: const turn = sig && Object.keys(F.turn).find(t => sig.gives[0] === t && (keyed || t === 'drones'))\nDATA, data/workshop/words.json (full diff: <scratch>):\ncrawl-on-after-death: {\"gives\":[\"second-life\"],\"wants\":[]}\ngrab-and-hold: {\"gives\":[\"hold\"],\"wants\":[\"reach\",\"friends\"],\"variants\":{\"drag-off\":{\"gives\":[\"grip\"]},\"living-shield\":{\"gives\":[\"grip\"]},\"swallow-whole\":{\"gives\":[\"grip\"]}}}\nshed-weapons-for-speed: {\"gives\":[\"flee\"],\"wants\":[],\"variants\":{\"drop-by-choice\":{\"gives\":[\"fast\"]}}}\nstrip-effects: {\"gives\":[],\"wants\":[\"friends\"],\"variants\":{\"boost-breaker\":{\"wants\":[]}}}\nrecover-wreck: {\"gives\":[],\"wants\":[\"scrap\",\"guard\"],\"variants\":{\"friendly-salvage\":{\"wants\":[\"guard\"]},\"crane-rebuild\":{\"wants\":[\"guard\"]}}}\nunpack-into-base: {\"gives\":[],\"wants\":[\"guard\"]}\nhelps_team: add \"recover-wreck\": [\"claim-any-wreck\",\"friendly-salvage\",\"crane-rebuild\"] and \"unpack-into-base\": \"all\"\nfight.turn: add \"grip\": \"Then use {a} and take one of them out of the fight.\"\nfight.out: add after \"fast\": \"flee\": \"Once you are badly hurt, {a} gets you out.\"\nTEST, tests/workshop.test.mjs: assert that every variant under words.patterns[id].variants is a variant of that pattern.\nTHEN: npm run format, manifest, cards. With (5), rule 12 of docs/workshop-rules.md should say three or four steps."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patterns",
+      "id": "PAT-04",
+      "severity": "minor",
+      "file": "data/workshop/words.json",
+      "summary": "recover-wreck has the tag gives \"mend\", so cards say it heals. Working on a wreck, manning a dead gun or raising a helper heals nobody.",
+      "evidence": "patterns[\"recover-wreck\"] = {\"gives\":[\"mend\"],\"wants\":[\"scrap\",\"guard\"]}. Counted over 100 cards of all five variants: 100 print \"Then use X to stay in it.\", and 8 name it as the way out. Examples: \"Fall back a street, let Parhelion Siphon (Q) work, and come again.\" (seed rp-claim-any-wreck-3~4); \"... keeps the group standing while the plasma gun gives it a reason to stay together\" (seed rp-man-the-gun-1~5).",
+      "fix": "Set gives to [] and keep wants (the scrap and guard lines are true). Add to helps_team: \"recover-wreck\": [\"claim-any-wreck\",\"friendly-salvage\",\"crane-rebuild\"], so those cards do not print that the unit does nothing for its team. Then run manifest and cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: no variant heals the unit. There is a second false line the finding missed (it calls the scrap lines true): friendly-salvage and crane-rebuild raise only friendly wrecks, yet cards say your own gun makes the wrecks and the ability lives off them.",
+        "better_fix": "gives []; variants friendly-salvage and crane-rebuild wants ['guard']; helps_team for claim-any-wreck, friendly-salvage and crane-rebuild as proposed. Included in the change under PAT-03 and tested."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patterns",
+      "id": "PAT-05",
+      "severity": "minor",
+      "file": "data/workshop/words.json",
+      "summary": "unpack-into-base has the tag gives \"crew\", so its cards say the others can go in with you. But the unit has just turned into a standing building.",
+      "evidence": "patterns[\"unpack-into-base\"] = {\"gives\":[\"crew\"],\"wants\":[\"guard\"]}. Counted over 60 cards of for-good, crewed-post and resource-site: 60 print \"Then use X so the others can go in with you.\" Example: \"Then use Zenith Mend (Q) so the others can go in with you.\" (seed rp-for-good-0~4). In these three variants the unit stays a building for good and goes nowhere. (Older patterns build-structure and host-spawn-point carry the same tag.)",
+      "fix": "Set gives to [] and add to helps_team: \"unpack-into-base\": \"all\", so the card does not print that the unit does nothing for its team. Then run manifest and cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, and wider than stated: it prints for pack-and-move too, not only the three one-way variants, so emptying the tag for the whole pattern is right.",
+        "better_fix": "As proposed: gives [] and helps_team 'unpack-into-base': 'all'. Included in the change under PAT-03 and tested."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patterns",
+      "id": "PAT-06",
+      "severity": "minor",
+      "file": "data/workshop/words.json",
+      "summary": "grab-and-hold has the tag gives \"hold\" for every variant. For drag-off and swallow-whole the printed lines are false: the victim is dragged along or is inside the unit, and does not stand still to be shot.",
+      "evidence": "Counted over 50 cards of the two variants: 29 print a hold-and-shoot line. \"Squall Bind (Q) holds a target still, so the cannon can't miss.\" (seed rp-drag-off-0~3), while the same card says the unit cannot shoot until the rope lets go. \"Aster Bind (Q) holds a target still, so the laser can't miss\" (seed rp-swallow-whole-2), while the victim is inside the unit. The turn line \"whoever is caught stays where they are\" is false for drag-off too.",
+      "fix": "Let words.json name variants, as helps_team already does: for example a key \"not_for\": {\"grab-and-hold\": {\"hold\": [\"drag-off\",\"swallow-whole\"]}}, which src/core/workshop.ts reads when it collects the signature's tags. If that is too much for this batch, write the limit in one line in research/r2/patterns/README.md.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, also for living-shield (the victim is carried in front and the unit fires past it). The proposed removal of 'hold' alone would newly print that nothing stops you from walking away, which is false for a grab.",
+        "better_fix": "Per-variant gives ['grip'] for drag-off, swallow-whole and living-shield, with a turn line for grip. claw-clamp keeps 'hold'. Full change under PAT-03."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patterns",
+      "id": "PAT-07",
+      "severity": "minor",
+      "file": "data/workshop/words.json",
+      "summary": "strip-effects has the tag wants \"friends\" for every variant, but boost-breaker only hits enemies. Its card says it works best with teammates close by.",
+      "evidence": "patterns[\"strip-effects\"] = {\"gives\":[],\"wants\":[\"friends\"]}. Printed: \"The shared magazines bring teammates close, and that is where Sleet Mend (Q) works best.\" (seed rp-boost-breaker-0~5). helps_team in the same file already leaves boost-breaker out, so the file disagrees with itself.",
+      "fix": "Use the same per-variant list as for grab-and-hold: \"not_for\": {\"strip-effects\": {\"friends\": [\"boost-breaker\"]}}. Or note the limit in one line in research/r2/patterns/README.md.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: boost-breaker only strips enemies.",
+        "better_fix": "words.patterns['strip-effects'].variants {'boost-breaker': {'wants': []}}. It then has no link line, like other untagged abilities. Full change under PAT-03."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patterns",
+      "id": "PAT-08",
+      "severity": "minor",
+      "file": "data/patterns/spread-infection.json",
+      "summary": "Three of the five variants never say what the sickness does. Players are not told that the infected enemy loses health.",
+      "evidence": "The base summary says the victim loses health over time, but a card prints only the variant's summary. ripe-and-burst: \"On a key, infect one enemy. When the sickness runs out, or they die, they burst...\"; toxic-remains: \"On a key, infect one enemy. If they die while sick...\"; forked-plague: \"On a key, infect one enemy. Each time a sick enemy dies...\". I printed the full card text of two cards for each (seeds such as rp-ripe-and-burst-1~2, rp-toxic-remains-0~1, rp-forked-plague-1~1): no line about the infection says that it costs health. jumping-sickness says it (\"They lose health for a while\"), and poppable-spores says it in its own way.",
+      "fix": "In variants ripe-and-burst, toxic-remains and forked-plague, change \"On a key, infect one enemy.\" to \"On a key, infect one enemy, who loses health while sick.\" Then run format, docs, manifest and cards.",
+      "verdict": {
+        "real": false,
+        "reason": "The cards do say it. Every card of the three variants has the fight step telling you to use the ability and let it eat away at them, and its counterplay tells the victim to get repaired or healed before dying. It is true only that the three variant summaries themselves do not mention the harm: an optional clarity edit, not a fault.",
+        "better_fix": "Optional: add ', who loses health while sick' after 'infect one enemy' in the three summaries."
+      },
+      "status": "answered",
+      "answer": "The skeptic did not confirm it; the verdict gives the reason. Nothing changed."
+    },
+    {
+      "dimension": "patterns",
+      "group": "patterns",
+      "id": "PAT-09",
+      "severity": "minor",
+      "file": "research/consolidation/top-30-reasons.json",
+      "summary": "The top-30 text for prime-and-detonate says to wait until the enemy forgets the set-up. The pattern says the opposite: it is visible, lives shortly, and must be set off before they walk out.",
+      "evidence": "Entry \"prime-and-detonate\": \"You lay something harmless, wait for the enemy to forget it, and then you or a teammate sets it off.\" Its own last line says \"keep each one small and short-lived\". The pattern file asks for a clearly visible set-up with a short life, and warns that enemies walk out of it. The line is printed in docs/research/top-30-patterns.md under \"18. Prime, then set it off\".",
+      "fix": "First sentence -> \"You lay something that does little by itself, wait until the enemy stands in it, and then you or a teammate sets it off.\" Then run npm run top30.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: the sentence contradicts the pattern, which wants a visible, short-lived set-up sparked before the enemy walks out.",
+        "better_fix": "Cover the coating variant too: 'You lay something that does little by itself, and once it has caught enemies, you or a teammate sets it off.' Then npm run top30. Tried: all checks pass."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patterns",
+      "id": "PAT-10",
+      "severity": "minor",
+      "file": "data/workshop/words.json",
+      "summary": "crawl-on-after-death has the tag gives \"tough\", so its cards say \"Then use X at the moment they all shoot back\". It has no key and starts only after the unit has died.",
+      "evidence": "patterns[\"crawl-on-after-death\"] = {\"gives\":[\"tough\"],\"wants\":[\"friends\"]}. Counted over 100 cards of its five variants: 100 print that turn line, and 75 also print a line saying that it takes the hits on the way in (example: seed rp-crawl-to-steal-0). Before it dies it takes no hits for anyone. The kind is triggered, with no key and no cooldown. The older fortify-on-death prints the same kind of line, so the cause is general: the turn step in src/core/workshop.ts says \"Then use\" for abilities that have no key.",
+      "fix": "In the fight steps of src/core/workshop.ts, leave the turn step out when the signature's kind is triggered or passive. That repairs crawl-on-after-death, shed-weapons-for-speed and the older patterns in one place. For the way-in line, set gives of crawl-on-after-death to [].",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The tag change alone fixes it (no turn rule needed). Two things to add: gives [] alone lets light units print that nothing stops a hit and the first shot wins, and wants 'friends' makes cards say the ability pays friends back.",
+        "better_fix": "crawl-on-after-death: gives ['second-life'] (no links; counts only against the no-armour weak point) and wants []. Full change under PAT-03."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "patterns",
+      "group": "patterns",
+      "id": "PAT-11",
+      "severity": "minor",
+      "file": "research/r2/patterns/README.md",
+      "summary": "Three unpack-into-base variants are one-way (the unit becomes a building for good), yet their cards show \"Deploy, Short cooldown\". The owner is not told about this limit.",
+      "evidence": "for-good, resource-site and crewed-post. Free rolls free-1298, free-379 and free-323 show \"Deploy, Short cooldown\". Rule A4 gives a deploy ability only spam or short, while the cooldown word list keeps per-life for an action that uses up the unit. The older self-destruct has the same fault. A4 is an approved rule, so it is the owner's choice.",
+      "fix": "Add one line for Mustafa: \"Abilities that use up the unit (self-destruct, and unpack-into-base for-good, crewed-post and resource-site) still get a short cooldown on cards. Option 1, recommended: let rule A4 give those one-way abilities per-life. Option 2: leave it, and read the cooldown as meaningless there.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. No rule covers it: A4 gives deploy only spammable or short, and per-life is reached only through the ultimate kind (tier 3 only) or a hard-control ultimate. The cooldown word list names a use-up action under per-life, but no generator rule applies that. research/r2 does not tell the owner. A4 is approved, so it is the owner's choice.",
+        "better_fix": "Add the proposed line to the batch report. Say 'a short or spammable cooldown', since deploy can roll either. self-destruct rolls short, medium or long."
+      },
+      "status": "for Mustafa",
+      "answer": "A question for Mustafa: decision 4 of the report. The rule gives such an ability a cooldown until he answers."
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "TOO-01",
+      "severity": "major",
+      "file": "src/app/bench.ts",
+      "summary": "The new one-part branch of refit drops who fires the gun: a hand-fired gun that takes its next weapon on a swap silently becomes self-firing, and the 'fired by you' choice (picks.self) changes with it.",
+      "evidence": "bench.ts lines 228-232: the branch calls refit(app, b, at, choice[(i + 1) % choice.length]). A choice from optionsAt (src/core/workshop.ts, optionsAt/builtOf) carries no `hand`, and asKept turns a missing hand into hand:false for a gun. The function's own comment says another gun is fired by whoever fired the last one, and src/app/slots.ts (about line 102) passes `hand` through for the same reason. Probe over 600 rolled units: 138 swaps reach a place where one part fits; in 30 of them the gun was hand-fired before and self-firing after (example: seed probe-51, class hover, 5 parts, coax: coaxial laser set to hand, swap gives coaxial shotgun, self-fired, picks.self 0 -> null). No test fails: tests/app-bench.test.mjs only checks that the place does not become empty (removing the branch makes it fail with 'Mallet-7: coax became empty').",
+      "fix": "Replace the branch's return line with: `const x = choice[(i + 1) % choice.length]!` then `return choice.length > 1 ? refit(app, b, at, { ...x, ...(x.kind === 'gun' ? { hand: !!old.hand } : {}) }) : b`. Add to tests/app-bench.test.mjs, in 'changing a unit by hand': `it('the next weapon of the only part for a place is fired by who fired the last', () => { const mine = setHand(app, start('probe-51', { class: 'hover', parts: 5 }), 'coax', true); const was = mine.now.build.parts.find(p => p.at === 'coax'), now = refit(app, mine, 'coax').now.build.parts.find(p => p.at === 'coax'); assert.deepEqual([was.hand, now.id, now.family === was.family, !!now.hand], [true, was.id, false, true]) })`. Tried in a copy: the test fails on HEAD, passes with the fix; app-bench and typecheck pass.",
+      "verdict": {
+        "real": true,
+        "reason": "Read in the code and put right; a new test fails on the old code."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "TOO-02",
+      "severity": "minor",
+      "file": "src/app/bench.ts",
+      "summary": "In the same function, the swap button stops working after one full round of a place: the same part comes back on every later click (older than this batch: origin/main does the same).",
+      "evidence": "Seed probe-0, class infantry, 2 parts, place 'sides' (7 parts fit): 20 refit calls give the six others once, then shoulder-plates 14 times in a row; same output from an origin/main copy. Cause: when every part is in `had`, make() cannot swap, and fitOut's general loop then puts the old part back on the same place, so the test 'no part at this place' (line 227, 'begin again') is never true. The test 'goes through all of a place before one comes back' stops at 6 clicks.",
+      "fix": "Line 227: `if (to === undefined && old && !next.parts.some(p => p.at === at && !had!.includes(p.id))) { ... }`; line 229: `if (to === undefined && old && !next.parts.some(p => p.at === at && p.id !== old.id)) {`. Add a test: start('probe-0', { class: 'infantry', parts: 2 }), 20 calls of refit(app, b, 'sides'), assert each gives another id than the one before. Tried in a copy together with TOO-01: the rounds repeat, app-bench, app-board, app-slots and typecheck pass.",
+      "verdict": {
+        "real": true,
+        "reason": "Read in the code and put right; a new test fails on the old code."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "TOO-03",
+      "severity": "minor",
+      "file": "scripts/check-generator-data.mjs",
+      "summary": "The hard-control count 64 (52 stun, 12 latch) is said to be what hard-control.mjs counts, but that script prints 66 (56 stun, 10 latch); the file's header comment still says 59 = 48 + 11.",
+      "evidence": "Line 275 prints 'as the sheet counts (hard-control.mjs)' and docs/generator-rules.md line 183 says the result comes from `hard-control.mjs`, counted again on 27 December. Ran node research/generator/rule-sheet/scripts/hard-control.mjs: 66 listed (stun 56, latch 10). Its input hard-control.json was not changed by the batch. Expanding both lists: data/generator/rules.json gives 64 (the number is right) and has lay-mines/mine-latch, four grab-and-hold variants and crawl-on-after-death/crawl-to-steal that the script's list lacks; the script's list has seven more freeze-and-shatter variants and stack-to-overload/stagger-window. Line 15 of the check: '(hard-control list 59 = 48 stun + 11 latch'.",
+      "fix": "Line 275: end the message at 'as the sheet counts' (drop '(hard-control.mjs)'). Line 15: 'hard-control list 64 = 52 stun + 12 latch'. docs/generator-rules.md line 183: name only `npm run check:generator` as the source of 64, or bring research/generator/rule-sheet/scripts/hard-control.json in line with rules.json so the script prints 64.",
+      "verdict": {
+        "real": true,
+        "reason": "True: the script prints another count than the rules file. The three places now name the check that counts it."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "TOO-04",
+      "severity": "minor",
+      "file": "docs/generator-rules.md",
+      "summary": "Counts that the changed checks rest on were not all brought along in the rule sheet: the spread of pattern points still adds to 93 patterns, and N3 still says 70 countered_by links with 1 never satisfiable.",
+      "evidence": "Line 266: power 1/2/3 for 20/53/20 patterns and cost 1/2 for 73/20. The table above it (and SHEET_POINTS) now holds 103; counted over the 103 live pattern files: power 20/60/23, cost 80/23. Line 222: 70 distinct links, 1 unsatisfiable. node research/generator/rule-sheet/scripts/counters.mjs: 72 distinct, 2 unsatisfiable (weapon-trait:stun 4 uses, immune:stack-to-overload 1 use); tests/check-cards.test.mjs N3 now asserts 72 and 2. The N3 line was already behind on origin/main.",
+      "fix": "Line 266: 'power is 1 for 20 patterns, 2 for 60 and 3 for 23; the pattern cost is 1 (80 patterns) or 2 (23)'. Line 222: '72 distinct links in the patterns' countered_by; 2 cannot be satisfied (weapon-trait:stun, 4 uses, because of HC1; immune:stack-to-overload, 1 use)'. Check the cost-sum ranges in line 266 again while there.",
+      "verdict": {
+        "real": true,
+        "reason": "True, counted again over the 103 live pattern files. The ranges of the cost sums stay, because no pattern costs more than 2."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    },
+    {
+      "dimension": "tooling",
+      "group": "tooling",
+      "id": "TOO-05",
+      "severity": "minor",
+      "file": "docs/handoff.md",
+      "summary": "The handoff still says the workflow scripts name the old folder and must be set right before the next batch; this batch already did that.",
+      "evidence": "docs/handoff.md line 292 ends with that instruction about MoesTools-Brainstormer. git diff origin/main...HEAD -- research/workflows shows every such path now  (mkws.sh and tests/workflows.test.mjs too); grep for MoesTools in research/workflows, scripts and tests finds nothing.",
+      "fix": "Replace the last sentence of line 292 with: 'The scripts in `research/workflows/` name the new folder, ``, since batch R2.'",
+      "verdict": {
+        "real": true,
+        "reason": "True, the sentence was out of date."
+      },
+      "status": "fixed",
+      "commit": "13c0ae1"
+    }
+  ]
+}

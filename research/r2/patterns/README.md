@@ -47,5 +47,6 @@ These change something he approved or confirmed, so they wait. Until then the cu
    - crawl-to-steal with `hijack-vehicle`: both steal vehicles.
    - the cleanse variant of `repair-allies` with the friend-cleanse variant of `strip-effects`: both clean friends.
 3. **Who holds the retreat key?** On a vehicle with a separate driver, a retreat key should stay with the driver. No rule says so for this pattern, so it is kept off vehicles with a commander.
+4. **What cooldown for an ability that uses up the unit?** A unit that blows itself up, or that becomes a building for good, can press its key once. A card still gives it a cooldown, often a short one, because no generator rule covers this. It touches `self-destruct` and three versions of `unpack-into-base` (for-good, crewed-post and resource-site). Recommended: rule A4 gives such one-way abilities "once per life". The other choice is to leave it.
 
 Each pattern file also has its own open questions for the game design.
