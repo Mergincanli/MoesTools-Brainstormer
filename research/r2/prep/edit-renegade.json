@@ -1,0 +1,102 @@
+{
+ "game": "renegade",
+ "registry_edits": [
+  {
+   "path": "/version_researched",
+   "op": "replace",
+   "reason": "The entry now rests on the guides, the manual and the released code as well as the wiki.",
+   "value": "Patch 1.037, multiplayer C&C mode at default server settings, as the Command & Conquer Wiki, the manual and EA's released code describe it, with unit figures and speeds from two Steam community guides by one author (read October and December 2026)"
+  },
+  {
+   "path": "/speed_reference",
+   "op": "replace",
+   "reason": "The old text says no source gives speed figures; two guides do, on one scale.",
+   "value": "GDI soldier and Nod soldier (each side's free default rifle class): 6 m/s, the run speed a Steam character guide gives for every class. speed_raw is a vehicle's forward speed in m/s from the Steam vehicle guide divided by 6; characters are 1. The two guides are by one author, so they count as one witness, and a unit that uses a figure cites the guide. Standard tanks for comparison in notes: Medium Tank 8.53 m/s, Light Tank 10.02 m/s"
+  },
+  {
+   "path": "/armour_map/Fire Suits",
+   "op": "replace",
+   "reason": "The soldier rule wins over the map: the suit resists flame far better than flesh and nothing worse.",
+   "value": "light"
+  },
+  {
+   "path": "/armour_map/Hazmat Suits",
+   "op": "replace",
+   "reason": "Same rule: the suit resists both Tiberium types far better than flesh and nothing worse.",
+   "value": "light"
+  },
+  {
+   "path": "/armour_map/CNCVehicleHeavy",
+   "op": "add",
+   "reason": "Internal armour name in the Light and Mammoth Tank infoboxes.",
+   "value": "heavy"
+  },
+  {
+   "path": "/armour_map/SkinVehicleHeavy",
+   "op": "add",
+   "reason": "Internal armour name in the Light Tank infobox (campaign version).",
+   "value": "heavy"
+  },
+  {
+   "path": "/armour_map/SkinFlesh",
+   "op": "add",
+   "reason": "Internal armour name of the free soldiers.",
+   "value": "unarmoured"
+  },
+  {
+   "path": "/armour_map/SkinKevlar",
+   "op": "add",
+   "reason": "Internal armour name of most characters. No multipliers are published for it, so lifting nobody is our choice.",
+   "value": "unarmoured"
+  },
+  {
+   "path": "/armour_map/SkinChemWarrior",
+   "op": "add",
+   "reason": "Internal armour name of the Chem Warrior; agrees with the hazmat suit.",
+   "value": "light"
+  },
+  {
+   "path": "/sources/2/supports",
+   "op": "replace",
+   "reason": "The Barracks page gives no speed figure.",
+   "value": [
+    "has_tiers"
+   ]
+  },
+  {
+   "path": "/sources/-",
+   "op": "add",
+   "reason": "The only pages found with vehicle speed figures; its buy screen pictures also show prices.",
+   "value": {
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495",
+    "title": "Vehicle Stats, Steam Community guide for Command & Conquer: Renegade",
+    "kind": "guide",
+    "accessed": "2026-12-27",
+    "supports": [
+     "speed_reference",
+     "cost_thresholds"
+    ],
+    "note": "Forward speed of each bought vehicle in m/s, buy screen pictures with prices, and health, armour and seats. Same author as the character guide, so one witness; marked by the author as a first draft."
+   }
+  },
+  {
+   "path": "/sources/-",
+   "op": "add",
+   "reason": "Gives the run speed of the reference soldiers.",
+   "value": {
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799",
+    "title": "Character Stats, Steam Community guide for Command & Conquer: Renegade",
+    "kind": "guide",
+    "accessed": "2026-12-27",
+    "supports": [
+     "speed_reference"
+    ],
+    "note": "One run speed for every character class, with each character's health, armour and weapons. Same author as the vehicle guide, so one witness; marked by the author as a first draft."
+   }
+  }
+ ],
+ "open_questions": [
+  "Head hits. In Renegade every soldier takes far more damage from a hit to the head (two Steam guides). Do soldiers then get the armour model weak-point? The coding rule asks for a spot the shooter must aim at, which a head is, so the Renegade notes code it on every character for now. Options: (A) keep that: true to the source, but every Renegade soldier carries the same model. (B) Leave ordinary head hits out of weak-point, mention them in armour.notes, and keep the model for spots that set a unit apart; this adds one sentence to the coding rule. Recommendation: B, because it is the same for every soldier and a top-down view gives no head to aim at. Changing later only removes one model from each Renegade soldier."
+ ],
+ "changes": "Worked in all nine claims the skeptic rejected, the twelve missing points and the five integrator rulings. Main fixes to the draft: pilot-eject (bail-out too for riders); the railgun is medium, not long; terminals and pick-ups never serve a vehicle; EVA Data Link entries exist for Deadeye, Hotwire and Patch; fuller armour map, both suits light; Hotwire timed C4 recorded as split; Chem Warrior death-blast; C-4 page dropped as a source.\nOwn calls, past both first texts:\n- Rocket launcher is armour-piercing, not explosive (damage step 5: official anti-tank wording; anti-armour also needs it).\n- Extra charges are weapon entries, not abilities (number-key weapons in the manual; RA3 Tanya).\n- Head hits coded weak-point (coding rule), with an open question.\n- Repairers are support, though their charges make step 2's only-a-tool wording inexact: please confirm.\n- Mammoth stays heavy (size large). RA1's note made its Mammoth super-heavy; change one line if that is wanted here.\n- Flame Tank gun short; its infobox grade names two bands.\n- APCs one entry per side (tracks and hull-aimed gun against wheels), although the candidate list has one shared APC.\n- Added Tiberium rifle damage-over-time, the manual's class names, ids, and no capture in multiplayer.\n- Armored Sydney coded power-suit and light by a registry-note step (neither first text saw it). The website backstory names no suit, unlike what the skeptic wrote; the ion cannon entry and the character guide do.\n- Left out: Recon Bike armour model and lost-building effects (rules or unit list already cover them).\nRule problem for the rules' owner (no change made): fields.md asks for the seat that fires with every seat full and names Renegade's gunner, but by default the released code lets the driver fire. The named example was followed."
+}

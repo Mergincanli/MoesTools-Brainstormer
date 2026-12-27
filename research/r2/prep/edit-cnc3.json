@@ -1,0 +1,64 @@
+{
+ "game": "cnc3",
+ "registry_edits": [
+  {
+   "path": "/cost_thresholds/basis",
+   "op": "replace",
+   "value": "Anchor: the GDI Predator tank, 1,100 credits. Nod's Scorpion (800 in the Kane's Wrath 1.02 game data; the wiki infobox's 700 is wrong) is cheaper, and the Scrin have no tier 1 main battle tank (Seeker 800; Devourer 1,600, tier 2). Thresholds at about 0.5, 0.9, 1.4 and 2 times the anchor, rounded to the nearest 50.",
+   "reason": "NOD/Units/NODRaiderTank.xml gives 800. Anchor and thresholds do not change."
+  },
+  {
+   "path": "/speed_reference",
+   "op": "replace",
+   "value": "Rifleman squad (GDI basic infantry): 57, the squad object's normal speed in the Kane's Wrath 1.02 data and in the wiki's unit data, against 60 for the Predator tank. Use the squad's figure for every squad and the flying speed for aircraft, at full health and unsuppressed. The faster infantry of Tiberium Wars patch 1.05 is already in these figures.",
+   "reason": "The XML settles the old mixed-patch doubt: squad 57, lone member 62."
+  },
+  {
+   "path": "/sight_reference",
+   "op": "replace",
+   "value": "Rifleman squad: shroud clearing 400 (vision 350), in the wiki infobox and the EA data. The sight band uses the shroud-clearing figure (ShroudClearingRange), never the vision figure; read the squad object, not a squad member.",
+   "reason": "The old line compared units with a single figure against vision 350. The data gives shroud clearing for every unit, and bands use how far fog is cleared."
+  },
+  {
+   "path": "/version_researched",
+   "op": "replace",
+   "value": "Kane's Wrath patch 1.02 skirmish and multiplayer, for all nine factions (the three main factions and six subfactions), from the Command & Conquer Wiki and EA's released 1.02 XML; the XML decides where the wiki is silent or differs. No Tiberium Wars 1.09 values.",
+   "reason": "The released data fills every gap the wiki left, so the Tiberium Wars fallback is no longer needed."
+  },
+  {
+   "path": "/sources/-",
+   "op": "add",
+   "value": {
+    "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GDI/Units/GDIRifleSoldierSquad.xml",
+    "title": "GDIRifleSoldierSquad.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+    "kind": "official",
+    "accessed": "2026-12-27",
+    "note": "Squad object: normal speed 57, shroud clearing 400, vision 350.",
+    "supports": [
+     "speed_reference",
+     "sight_reference"
+    ],
+    "version": "Kane's Wrath 1.02"
+   },
+   "reason": "Official source for both reference figures."
+  },
+  {
+   "path": "/sources/-",
+   "op": "add",
+   "value": {
+    "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODRaiderTank.xml",
+    "title": "NODRaiderTank.xml (Scorpion), EA CnC_Modding_Support, Kane's Wrath XML",
+    "kind": "official",
+    "accessed": "2026-12-27",
+    "note": "Build cost 800.",
+    "supports": [
+     "cost_thresholds"
+    ],
+    "version": "Kane's Wrath 1.02"
+   },
+   "reason": "Official source for the corrected Scorpion price."
+  }
+ ],
+ "open_questions": [],
+ "changes": "Applied the skeptic's rejections and missing points and rechecked against the EA XML and current field rules. Main fixes: Stealth Tank is anti-armour; Sniper Team goes to marksman; Wolverine and Ravager fail their named roles; walkers and tripods have armour facing; heavy crushers flatten main tanks; epics are availability limited, not unique; one squad per seat, so one-squad carriers are no transports; broader energy/sonic/fire/toxic exception; Scorpion 800; stale XML copies and the right Mechapede object named; Mothership treated as a call-in (earlier games do not research call-ins). Decided myself: harvesters record their factory (as cnc-td), so no Refinery or Extractor gate is added to tier_map; Return to Airfield is a basic order (it adds no speed or protection, unlike retreat-to-base); the Rig's 'heavy support' names no role. Left out because the field rules already cover it: stock-unit bands, weapon slots for upgrades, matchup form, and cosmetic effects (damaged slowdown, crates detail)."
+}

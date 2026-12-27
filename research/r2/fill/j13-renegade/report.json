@@ -1,0 +1,332 @@
+{
+ "file_written": "data/units/renegade.json",
+ "units": [
+  "renegade.nod.black-hand-stealth-soldier",
+  "renegade.nod.flame-tank"
+ ],
+ "validator_result": "OK. No errors. One ATYPICAL line for these units, recorded in the unit's atypical list: bodies:casemate allowed.aim-models free-aim (flame tank). WARN only: the cloak pattern's source_units is out of date for the stealth soldier (expected).",
+ "copy_check_result": "Exit 0 on the cited pages after rewriting three runs; the pages read but not cited were also compared through --also with no shared runs. The manual PDF was also compared by hand on a pdftotext dump: no run of six words.",
+ "hesitations": [
+  {
+   "unit": "renegade.nod.black-hand-stealth-soldier",
+   "path": "roles/primary",
+   "chosen": "infiltrator",
+   "alternatives": [
+    "raider",
+    "assault"
+   ],
+   "reason": "No role word in official text (the buy button has none; the website entry names no label). Step 2's last trigger (job given through passives rather than the gun) was applied to an armed fighter: the sources have him get in unseen, plant charges or a beacon and take empty vehicles. The rule leaves open whether step 2 may catch a unit with a real gun; if not, step 5 gives raider for the cloak."
+  },
+  {
+   "unit": "renegade.nod.black-hand-stealth-soldier",
+   "path": "roles/secondary",
+   "chosen": "scout, raider",
+   "alternatives": [
+    "raider only",
+    "raider, scout"
+   ],
+   "reason": "Both qualify at step 4 on the always-on cloak; order follows the roles list. Scout's description (finds and spots) is supported only by one wiki remark about spying, which also fits infiltrator."
+  },
+  {
+   "unit": "renegade.nod.black-hand-stealth-soldier",
+   "path": "armament/0/delivery",
+   "chosen": "hitscan",
+   "alternatives": [
+    "projectile",
+    "beam"
+   ],
+   "reason": "The wiki states the hit is instant, yet the weapon table lists a muzzle speed, which armament[].delivery reads as travel. The released code (Combat/bullet.cpp) treats that speed as instant. The delivery rule does not say whether a velocity figure beats an explicit instant-hit statement. Family default beam rejected: single semi-automatic shots."
+  },
+  {
+   "unit": "renegade.nod.black-hand-stealth-soldier",
+   "path": "armament/0/traits",
+   "chosen": "damage-over-time, magazine",
+   "alternatives": [
+    "damage-over-time only",
+    "plus pierce"
+   ],
+   "reason": "Magazine: the clip and reload appear in the guide's stat block and the wiki praises the quick reload; the rule excludes stat-table reload times but admits a named reload strength or a clip count. Pierce: the wiki's background text speaks of going through bodies and plating, not of hurting a second target."
+  },
+  {
+   "unit": "renegade.nod.black-hand-stealth-soldier",
+   "path": "resources",
+   "chosen": "limited-ammo",
+   "alternatives": [
+    "leave out"
+   ],
+   "reason": "Spare rounds are finite and only terminals or pickups refill them, which fits the term. The registry notes do not mention it and nearly every Renegade soldier would qualify, so the batch should decide once. finite-ammo not added, per that trait's coding rule."
+  },
+  {
+   "unit": "renegade.nod.black-hand-stealth-soldier",
+   "path": "crew/basis",
+   "chosen": "in-game",
+   "alternatives": [
+    "proposal"
+   ],
+   "reason": "The rule's list of proposals includes 'lone soldier', which I read as strategy-game soldiers; here the player is the soldier."
+  },
+  {
+   "unit": "renegade.nod.black-hand-stealth-soldier",
+   "path": "armour/notes",
+   "chosen": "record the split",
+   "alternatives": [
+    "wiki split",
+    "guide split"
+   ],
+   "reason": "Wiki infobox and character guide swap health and armour; same total, and no coded term depends on it."
+  },
+  {
+   "unit": "renegade.nod.black-hand-stealth-soldier",
+   "path": "armour/models",
+   "chosen": "charge-shield, weak-point",
+   "alternatives": [
+    "charge-shield only"
+   ],
+   "reason": "Rule clear from the registry notes; the head-hit claim rests on the guide's headshot remarks, which mostly speak of other weapons and characters."
+  },
+  {
+   "unit": "renegade.nod.black-hand-stealth-soldier",
+   "path": "flavour_affinity",
+   "chosen": "allied",
+   "alternatives": [
+    "empty"
+   ],
+   "reason": "Mechanical result of the scoring (infiltrator plus laser); Nod has no flavour in this game entry."
+  },
+  {
+   "unit": "renegade.nod.black-hand-stealth-soldier",
+   "path": "abilities/0/name",
+   "chosen": "Stealth suit",
+   "alternatives": [
+    "Lazarus shield",
+    "Cloak"
+   ],
+   "reason": "No button and no in-game ability name seen; the wiki uses both suit and Lazarus wording."
+  },
+  {
+   "unit": "renegade.nod.black-hand-stealth-soldier",
+   "path": "name",
+   "chosen": "Black Hand Stealth Soldier",
+   "alternatives": [
+    "Black Hand",
+    "Stealth Soldier"
+   ],
+   "reason": "Task's name; the game's buy screen calls it Black Hand and the website Stealth Soldier."
+  },
+  {
+   "unit": "renegade.nod.black-hand-stealth-soldier",
+   "path": "countered_by/2",
+   "chosen": "weapon:small-arms",
+   "alternatives": [
+    "class:infantry"
+   ],
+   "reason": "The weapon page speaks of riflemen outgunning him; matchup rule 1 takes what they fire. Kept apart from the sniper entry."
+  },
+  {
+   "unit": "renegade.nod.black-hand-stealth-soldier",
+   "path": "counters/1",
+   "chosen": "target:structure",
+   "alternatives": [
+    "leave out"
+   ],
+   "reason": "The building kills come from the shared timed C4 and beacon, which are left off every unit; the wiki still names him for it. Same link as countered_by/0 but a different situation (rule 6)."
+  },
+  {
+   "unit": "renegade.nod.black-hand-stealth-soldier",
+   "path": "combos",
+   "chosen": "pattern:cloak plus unit:self",
+   "alternatives": [
+    "empty"
+   ],
+   "reason": "The wiki says three can cripple a structure; it does not literally say he works best in numbers, which rule 3 asks for a self link."
+  },
+  {
+   "unit": "renegade.nod.black-hand-stealth-soldier",
+   "path": "weaknesses",
+   "chosen": "weapon:laser for the noise",
+   "alternatives": [
+    "armament trait (none exists)",
+    "armour-model:weak-point as a fourth entry"
+   ],
+   "reason": "No term for a weapon that gives away its user; hung on the weapon family."
+  },
+  {
+   "unit": "renegade.nod.flame-tank",
+   "path": "roles/primary",
+   "chosen": "anti-infantry",
+   "alternatives": [
+    "anti-armour",
+    "assault"
+   ],
+   "reason": "Official website text names armour, soldiers and light vehicles. Anti-armour fails its requires (fire damage), so step 4 leaves anti-infantry. Rule was clear; recorded as a fit_note."
+  },
+  {
+   "unit": "renegade.nod.flame-tank",
+   "path": "roles/secondary",
+   "chosen": "assault",
+   "alternatives": [
+    "assault, area-denial"
+   ],
+   "reason": "Area denial needs a lingering zone and no source says the ground stays alight."
+  },
+  {
+   "unit": "renegade.nod.flame-tank",
+   "path": "armament/0/traits",
+   "chosen": "splash, damage-over-time",
+   "alternatives": [
+    "damage-over-time only",
+    "plus pierce or zone"
+   ],
+   "reason": "Splash rests only on the infobox projectile line about a wide area; the splash rule asks that the hit hurt everything around an impact, and a stream has no clear impact. No source on pierce or burning ground."
+  },
+  {
+   "unit": "renegade.nod.flame-tank",
+   "path": "armament/0/can_target",
+   "chosen": "infantry, ground-vehicle, structure",
+   "alternatives": [
+    "plus low-air"
+   ],
+   "reason": "Piloted game rule adds low air only when the family allows it (flamethrower does not); no source says whether the flames touch a low helicopter."
+  },
+  {
+   "unit": "renegade.nod.flame-tank",
+   "path": "armament/0/damage",
+   "chosen": "fire",
+   "alternatives": [
+    "energy (website calls the guns charged-plasma)"
+   ],
+   "reason": "Step 5: no category given for this vehicle gun. The website's plasma wording clashes with its own flame wording; flame wins for family and damage."
+  },
+  {
+   "unit": "renegade.nod.flame-tank",
+   "path": "armament/0/range",
+   "chosen": "short",
+   "alternatives": [
+    "medium"
+   ],
+   "reason": "Infobox grade spans two bands, so family default; guide says it lacks reach."
+  },
+  {
+   "unit": "renegade.nod.flame-tank",
+   "path": "mobility/speed",
+   "chosen": "medium",
+   "alternatives": [
+    "fast"
+   ],
+   "reason": "Guide speed over soldier speed rounds onto the edge value, which counts as medium."
+  },
+  {
+   "unit": "renegade.nod.flame-tank",
+   "path": "on_death/outcomes",
+   "chosen": "pilot-eject",
+   "alternatives": [
+    "pilot-eject, death-blast"
+   ],
+   "reason": "The website's mini-nuke remark is not confirmed for play: no page read says the blast hurts anyone and the released code puts riders out unharmed. The code can set off a data-defined explosion whose damage it does not hold."
+  },
+  {
+   "unit": "renegade.nod.flame-tank",
+   "path": "name",
+   "chosen": "Flame Tank",
+   "alternatives": [
+    "Devil's Tongue Flame Tank"
+   ],
+   "reason": "Website entry and task use the short name; the wiki infobox the long one."
+  },
+  {
+   "unit": "renegade.nod.flame-tank",
+   "path": "lineage",
+   "chosen": "flame-tank",
+   "alternatives": [
+    "leave out"
+   ],
+   "reason": "cnc-td has a Nod Flame Tank that is not yet coded in this copy; the id follows the rule for an unresearched earliest unit."
+  },
+  {
+   "unit": "renegade.nod.flame-tank",
+   "path": "counters/1",
+   "chosen": "class:vehicle",
+   "alternatives": [
+    "armour-class:light",
+    "armour-class:heavy"
+   ],
+   "reason": "Website names light vehicles and thick armour, the wiki vehicles that come close; one entry for the up-close case, with armour-class:heavy in countered_by for the open field (rule 6)."
+  },
+  {
+   "unit": "renegade.nod.flame-tank",
+   "path": "countered_by/2",
+   "chosen": "range:>=long",
+   "alternatives": [
+    "range:>=medium",
+    "leave out"
+   ],
+   "reason": "The guide speaks of being seen and shot from a distance without naming a reach; it partly overlaps the range weakness."
+  },
+  {
+   "unit": "renegade.nod.flame-tank",
+   "path": "countered_by/3",
+   "chosen": "class:aircraft (reasoned)",
+   "alternatives": [
+    "leave out"
+   ],
+   "reason": "Rule 5: no source says the flames cannot reach a low flier; reasoned from reach, fixed guns and the guide's remark on tanks aiming upward."
+  }
+ ],
+ "gaps": [
+  {
+   "unit": "renegade.nod.flame-tank",
+   "path": "roles",
+   "used": "anti-infantry",
+   "wanted": "anti-armour",
+   "note": "Official text has it burn through thick armour, but the role requires a damage type that fire is not."
+  },
+  {
+   "unit": "renegade.nod.black-hand-stealth-soldier",
+   "path": "weaknesses/1",
+   "used": "weapon:laser",
+   "wanted": "a term for a weapon whose noise or tracer gives its user away",
+   "note": "The loud report is the main thing the wiki holds against the rifle."
+  }
+ ],
+ "unclear_rules": [
+  {
+   "topic": "roles step 2 for armed infiltrators",
+   "note": "It is open whether the last trigger (job given through passives) applies to a unit whose gun is a real weapon; the Stealth Black Hand turns on it."
+  },
+  {
+   "topic": "delivery: muzzle speed against an instant-hit statement",
+   "note": "Shooter weapon tables give a speed for every gun, instant ones included; the delivery rule would turn them all into projectiles unless an explicit instant-hit statement, or the code's threshold, wins. The batch should treat rifles and machine guns alike."
+  },
+  {
+   "topic": "magazine in shooters",
+   "note": "Clip size and reload come mainly from stat blocks; whether that alone sets magazine decides it for almost every Renegade gun."
+  },
+  {
+   "topic": "limited-ammo for Renegade soldiers",
+   "note": "Finite spare ammunition is common to most characters and is not mentioned in the game notes."
+  },
+  {
+   "topic": "crew.basis for shooter characters",
+   "note": "The field text lists a lone soldier among proposals without saying it means strategy games only."
+  }
+ ],
+ "new_mechanics": [],
+ "pages_read_not_cited": [
+  "https://cnc.fandom.com/wiki/Renegade_weapons",
+  "https://cnc.fandom.com/wiki/GDI_guard_tower_(Renegade)",
+  "https://cnc.fandom.com/wiki/Guard_tower_(Renegade)",
+  "https://cnc.fandom.com/wiki/Advanced_guard_tower_(Renegade)",
+  "https://cnc.fandom.com/wiki/Power_plant_(Renegade)",
+  "https://strategywiki.org/wiki/Command_%26_Conquer:_Renegade/Multiplayer",
+  "https://w3dhub.com/forum/documentation/game-guides/renegade/cc-renegade-r100",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/radar.cpp",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/weapons.cpp",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/gamedata.cpp"
+ ],
+ "source_problems": "(1) Game notes, Cloaking: they name only the powered Advanced Guard Tower as seeing through the cloak. The GDI guard tower (Renegade) wiki page, Overview, says GDI's small multiplayer guard tower also detects cloaked Black Hands and stealth tanks and works with the power plant destroyed; worth adding to the notes and checking on the Stealth Tank. 'No unit for sale is a detector' still holds. (2) Stealth soldier health and armour: wiki infobox and character guide are swapped. (3) The Guard tower (Renegade) page is a different thing, the campaign's unarmed watchtower. (4) The website's Rocket Soldier entry used for the Flame Tank counter describes the campaign soldier. (5) The website's fiery end for the Flame Tank is not borne out for multiplayer by any page read. (6) The W3D Hub page is only an index; its Stealth Black Hand and Flame Tank articles sit on web.archive.org links, which were not opened.",
+ "tool_problems": [
+  "page-text.mjs: asked for https://w3dhub.com/forum/documentation/game-guides/renegade/cc-renegade-r100/ (trailing slash), got HTTP 500; the address without the slash was read from the cache."
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "file_written": "data/units/renegade.json",
+ "units": [
+  "renegade.nod.mobile-artillery",
+  "renegade.gdi.mobile-rocket-launcher-system",
+  "renegade.gdi.armored-personnel-carrier"
+ ],
+ "validator_result": "OK (no errors, no ATYPICAL lines on these three units; one expected WARN: carry-passengers source_units does not yet list the GDI carrier until npm run sync-patterns)",
+ "copy_check_result": "Exit 0 on all 9 cited web pages, none unfetched. The manual PDF is not read by copy-check: compared by script against its pdftotext dump, no 6-word run. A further --also run against other pages read (Nod carrier, Weapons factory, EA code, character guide, weapon and tank pages) found no shared run.",
+ "hesitations": [
+  {
+   "unit": "renegade.nod.mobile-artillery",
+   "path": "armament/0/family",
+   "chosen": "cannon (delivery projectile)",
+   "alternatives": [
+    "artillery with lobbed delivery"
+   ],
+   "reason": "Wiki names the role artillery, but no source read says the shell arcs."
+  },
+  {
+   "unit": "renegade.nod.mobile-artillery",
+   "path": "armament/0/damage",
+   "chosen": "explosive",
+   "alternatives": [
+    "armour-piercing"
+   ],
+   "reason": "No source gives the gun a damage type; taken from the wide blast."
+  },
+  {
+   "unit": "renegade.nod.mobile-artillery",
+   "path": "armament/0/traits",
+   "chosen": "splash only",
+   "alternatives": [
+    "splash + damage-over-time",
+    "splash + suppress"
+   ],
+   "reason": "The infobox projectile label says burning on every cannon and rocket, so no burn trait; the screen shake neither pins nor slows."
+  },
+  {
+   "unit": "renegade.nod.mobile-artillery",
+   "path": "roles/secondary",
+   "chosen": "anti-infantry",
+   "alternatives": [
+    "anti-infantry, anti-armour"
+   ],
+   "reason": "Guides use it against tanks when a technician repairs it, but explosive damage does not meet the anti-armour requirement."
+  },
+  {
+   "unit": "renegade.nod.mobile-artillery",
+   "path": "armament/0/can_target",
+   "chosen": "infantry, ground-vehicle, low-air, structure",
+   "alternatives": [
+    "without low-air",
+    "with naval"
+   ],
+   "reason": "Low-air by the player-aimed gun rule; boats only outside the multiplayer mode."
+  },
+  {
+   "unit": "renegade.nod.mobile-artillery",
+   "path": "armour/class",
+   "chosen": "light",
+   "alternatives": [
+    "medium",
+    "heavy"
+   ],
+   "reason": "Wiki page says heavy, moderate and weak in three places; health decides (step 5)."
+  },
+  {
+   "unit": "renegade.nod.mobile-artillery",
+   "path": "body/size",
+   "chosen": "large",
+   "alternatives": [
+    "medium"
+   ],
+   "reason": "A wheeled self-propelled gun: the large examples name self-propelled guns, the medium ones trucks."
+  },
+  {
+   "unit": "renegade.nod.mobile-artillery",
+   "path": "lineage",
+   "chosen": "artillery",
+   "alternatives": [
+    "mobile-artillery",
+    "none"
+   ],
+   "reason": "Wiki says it replaces the Tiberian Dawn M110 piece; slug of that unit is a guess until it is coded."
+  },
+  {
+   "unit": "renegade.nod.mobile-artillery",
+   "path": "countered_by/3/ref",
+   "chosen": "class:vehicle",
+   "alternatives": [
+    "armour-class:heavy"
+   ],
+   "reason": "Wiki warns against tanks in general."
+  },
+  {
+   "unit": "renegade.gdi.mobile-rocket-launcher-system",
+   "path": "armament/0/delivery",
+   "chosen": "lock-on",
+   "alternatives": [
+    "rockets family/projectile with homing trait"
+   ],
+   "reason": "Follows the registry note. EA code tracks whatever non-building unit is under the sights at launch, with no hold-to-lock step seen; the guide shows only a bend."
+  },
+  {
+   "unit": "renegade.gdi.mobile-rocket-launcher-system",
+   "path": "armament/0/traits",
+   "chosen": "magazine",
+   "alternatives": [
+    "magazine, splash",
+    "magazine, min-range"
+   ],
+   "reason": "No source states a blast area for these rockets or a dead zone; soldiers rocket launcher does take splash in the registry note."
+  },
+  {
+   "unit": "renegade.gdi.mobile-rocket-launcher-system",
+   "path": "armament/0/damage",
+   "chosen": "armour-piercing",
+   "alternatives": [
+    "explosive"
+   ],
+   "reason": "No category given; official text stresses killing armoured units."
+  },
+  {
+   "unit": "renegade.gdi.mobile-rocket-launcher-system",
+   "path": "armament/0/range",
+   "chosen": "long",
+   "alternatives": [
+    "off-screen"
+   ],
+   "reason": "Called extreme, but nothing says it fires past the view or needs spotters; hits behind cover are about line of sight."
+  },
+  {
+   "unit": "renegade.gdi.mobile-rocket-launcher-system",
+   "path": "roles/secondary",
+   "chosen": "anti-armour",
+   "alternatives": [
+    "anti-armour, anti-infantry",
+    "none"
+   ],
+   "reason": "Official text says it takes apart any unit, armoured or not; that could be read for soldiers too, though the wiki calls its effect on infantry only moderate."
+  },
+  {
+   "unit": "renegade.gdi.mobile-rocket-launcher-system",
+   "path": "mobility/base",
+   "chosen": "tracks",
+   "alternatives": [
+    "wheels"
+   ],
+   "reason": "Rests on the wiki picture alone."
+  },
+  {
+   "unit": "renegade.gdi.mobile-rocket-launcher-system",
+   "path": "countered_by/4/ref",
+   "chosen": "class:vehicle (also in counters)",
+   "alternatives": [
+    "armour-class:heavy",
+    "speed:>=fast",
+    "leave out"
+   ],
+   "reason": "Light tanks rushing it up close versus its fire at range: read as two situations under matchup rule 6."
+  },
+  {
+   "unit": "renegade.gdi.mobile-rocket-launcher-system",
+   "path": "lineage",
+   "chosen": "rocket-launcher",
+   "alternatives": [
+    "multiple-launch-rocket-system",
+    "mobile-rocket-launcher-system"
+   ],
+   "reason": "Uses the planned Tiberian Dawn name for the same unit (the registry note calls it Rocket Launcher)."
+  },
+  {
+   "unit": "renegade.gdi.armored-personnel-carrier",
+   "path": "roles/secondary",
+   "chosen": "anti-infantry, assault",
+   "alternatives": [
+    "anti-infantry"
+   ],
+   "reason": "Meets the assault step by armour and reach, but the guide says it is for carrying more than fighting, which could count as no front-line fighter."
+  },
+  {
+   "unit": "renegade.gdi.armored-personnel-carrier",
+   "path": "armament/0/traits",
+   "chosen": "none",
+   "alternatives": [
+    "magazine"
+   ],
+   "reason": "Clip and reload appear only in stat listings."
+  },
+  {
+   "unit": "renegade.gdi.armored-personnel-carrier",
+   "path": "crew/passengers/seats",
+   "chosen": "2",
+   "alternatives": [
+    "4 (CNCNZ: six places)",
+    "0 (Weapons factory page: two places)"
+   ],
+   "reason": "Infobox and guide give four places including driver and gunner."
+  },
+  {
+   "unit": "renegade.gdi.armored-personnel-carrier",
+   "path": "armour/class",
+   "chosen": "medium",
+   "alternatives": [
+    "heavy"
+   ],
+   "reason": "The Nod carrier page calls its armour heavy; the troop-carrier step and registry note give medium."
+  },
+  {
+   "unit": "renegade.gdi.armored-personnel-carrier",
+   "path": "countered_by/2/ref",
+   "chosen": "damage:armour-piercing",
+   "alternatives": [
+    "leave out"
+   ],
+   "reason": "Reasoned from the Nod carrier page only."
+  },
+  {
+   "unit": "renegade.gdi.armored-personnel-carrier",
+   "path": "combos/1/ref",
+   "chosen": "unit:renegade.shared.engineer",
+   "alternatives": [
+    "leave out"
+   ],
+   "reason": "Id of an engineer entry not yet coded, built by the id rules."
+  },
+  {
+   "unit": "renegade.gdi.armored-personnel-carrier",
+   "path": "lineage",
+   "chosen": "armored-personnel-carrier",
+   "alternatives": [
+    "apc"
+   ],
+   "reason": "Built from the name; Tiberian Dawn unit not yet coded."
+  }
+ ],
+ "gaps": [
+  {
+   "unit": "renegade.nod.mobile-artillery",
+   "path": "armament/0/traits",
+   "used": "splash",
+   "wanted": "aim-shaking blast",
+   "note": "Impacts shake nearby players view and spoil aim; no trait says this."
+  },
+  {
+   "unit": "renegade.gdi.mobile-rocket-launcher-system",
+   "path": "roles",
+   "used": "siege, anti-armour",
+   "wanted": "anti-air",
+   "note": "Praised against helicopters, but anti-air needs high air and this game has only low fliers."
+  },
+  {
+   "unit": "renegade.gdi.mobile-rocket-launcher-system",
+   "path": "armament/0/delivery",
+   "used": "lock-on",
+   "wanted": "steers to the aim point",
+   "note": "Rockets also steer to the aimed point when nothing is under the sights; only the summary holds this."
+  },
+  {
+   "unit": "renegade.nod.mobile-artillery",
+   "path": "armament/0/range",
+   "used": "long",
+   "note": "No reach figure for any vehicle gun; infobox words only."
+  },
+  {
+   "unit": "renegade.gdi.mobile-rocket-launcher-system",
+   "path": "armament/0/range",
+   "used": "long",
+   "note": "No reach figure; infobox words only."
+  },
+  {
+   "unit": "renegade.gdi.armored-personnel-carrier",
+   "path": "armament/0/range",
+   "used": "long",
+   "note": "No reach figure; infobox word only."
+  }
+ ],
+ "unclear_rules": [
+  {
+   "topic": "assault exception at roles.secondary step 4",
+   "note": "Unclear whether a guide saying a carrier is used for transport more than fighting means it is no front-line fighter."
+  },
+  {
+   "topic": "matchup rules 1 and 6",
+   "note": "Tanks in general are class:vehicle, but a unit that beats vehicles at range and loses to tanks up close then has class:vehicle in both lists."
+  },
+  {
+   "topic": "lock-on versus homing for piloted shooters",
+   "note": "Code that locks whatever is under the sights at launch, without a hold step, fits neither description cleanly."
+  },
+  {
+   "topic": "can_target naval",
+   "note": "Unclear whether boats seen only outside the researched mode count."
+  }
+ ],
+ "new_mechanics": [
+  {
+   "unit": "renegade.nod.mobile-artillery",
+   "path": "armament/0/traits",
+   "proposed_id": "shake-enemy-aim",
+   "summary": "Heavy shell impacts shake the view of nearby players and spoil their aim. May be a game-wide explosion effect; only this page brings it up.",
+   "pages": [
+    "https://cnc.fandom.com/wiki/Artillery_(Renegade)"
+   ]
+  }
+ ],
+ "pages_read_not_cited": [
+  "https://cnc.fandom.com/wiki/Nod_armored_personnel_carrier_(Renegade)",
+  "https://cnc.fandom.com/wiki/Weapons_factory_(Renegade)",
+  "https://cnc.fandom.com/wiki/Airstrip_(Renegade)",
+  "https://cnc.fandom.com/wiki/Renegade_weapons",
+  "https://cnc.fandom.com/wiki/Apache_(Renegade)",
+  "https://cnc.fandom.com/wiki/Recon_bike_(Renegade)",
+  "https://cnc.fandom.com/wiki/Medium_tank_(Renegade)",
+  "https://cnc.fandom.com/wiki/Light_tank_(Renegade)",
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/weapons.cpp",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/vehicle.cpp",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/soldier.cpp",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/gamedata.cpp"
+ ],
+ "source_problems": "Artillery wiki page calls its armour heavy, moderate and weak. Seat counts clash: the Weapons factory page gives the GDI carrier two places and the launcher four (apparently swapped); CNCNZ gives the carrier six. GDI carrier page has the driver working the gun (manual: gunner) and calls the Nod carrier four-wheeled (its own page: six). Carrier reload differs between the two infoboxes, not in the guide. The W3D Hub Field and Volcano guides share an opening passage and one author, so are one witness, as are the two Steam guides. The Steam vehicle guide page text carries a hidden removed-from-community template block. Some uncertain notes name EA code, the manual or the Weapons factory page rather than listing them as sources. No registry note was found wrong.",
+ "tool_problems": [
+  "grep (ugrep) in Bash: asked a long pattern, answered \"exceeds complexity limits\"; redone with simpler patterns.",
+  "The session server stopped once near the end and resumed; state was checked and nothing was lost."
+ ]
+}

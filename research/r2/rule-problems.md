@@ -1,6 +1,6 @@
 # Batch R2: rule problems (Tiberian Dawn and Command & Conquer 4)
 
-This file lists where a rule was unclear, silent or gave an odd result while the 19 units were coded: 18 new items, numbered between 228 and 252. The missing numbers were settled by the rules as they are: they moved to "Left out" or to an older item. Every unit is coded by the current rule meanwhile. No word list or rule has been changed.
+This file lists where a rule was unclear, silent or gave an odd result while the 19 units were coded: 18 new items, numbered between 228 and 252. The missing numbers were settled by the rules as they are: they moved to "Left out" or to an older item. Every unit is coded by the current rule meanwhile. No word list or rule has been changed. The questions from Renegade and Kane's Wrath are in [rule-problems-2.md](rule-problems-2.md).
 
 Three short names are used below. A **tag** is a short matchup label, such as "heavy armour". A **gap note** is a unit's note that a word was missing, and a **doubt note** is its note that a point is not certain. The **batch notes** are the working notes for this batch, which are not approved rules.
 
@@ -9,7 +9,7 @@ Three short names are used below. A **tag** is a short matchup label, such as "h
 | Item | The problem | What I recommend |
 | --- | --- | --- |
 | 228 | A soldier who throws grenades is coded as artillery. | A thrown grenade should not give siege. |
-| 229 | A truck that unpacks into a base could be read as anti-tank and anti-air through the turrets it builds. | A turret or wall that a unit builds gives area denial only; mines stay as they are. Decide it together with R3 item 9, which advised the opposite. |
+| 229 | A truck that unpacks into a base could be read as an answer to tanks and aircraft, through the turrets it builds. | A turret or wall that a unit builds gives area denial only; mines stay as they are. Decide it together with R3 item 9, which advised the opposite. |
 | 230 | Second roles depend on whether a comment in game code counts as a label. | Comments count. A line that names both ground and air gives no role. |
 | 232 | Coders split on whether a bought cloak makes a unit a raider. | It does, on a unit with light or no armour, when a source shows it raiding with the cloak. |
 | 233 | A flamethrower soldier gets no anti-infantry because lingering fire is not "splash". | Count lingering fire like splash for this role. |

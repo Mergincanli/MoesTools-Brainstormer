@@ -1,0 +1,375 @@
+{
+ "file_written": "data/units/cnc3.json",
+ "units": [
+  "cnc3.steel-talons.titan",
+  "cnc3.gdi.mammoth-armored-reclamation-vehicle"
+ ],
+ "validator_result": "OK (no ERROR lines and no ATYPICAL lines for cnc3; only the expected warnings about planned patterns, pattern source_units and unresearched link targets)",
+ "copy_check_result": "Exit 0, no shared runs, for each of the seven cited web pages (Titan wiki, MARV wiki, Intelligence Database, SteelTalonsTitan.xml, GDIMARV.xml, Weapon.xml, AttributeModifier.xml). The cited manual PDF was compared by my own six-word script against the three manual texts, with no hits; the same script found no hits against the uncited XML and wiki pages I leaned on.",
+ "hesitations": [
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "id",
+   "chosen": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "alternatives": [
+    "cnc3.gdi.marv"
+   ],
+   "reason": "The id in the brief does not follow the id rules, as I read them. The slug is the in-game name with full stops dropped, and the Kane's Wrath manual (official, printed pages 12 and 13, PDF page 8) heads the entry M.A.R.V., which gives marv. The long form is what the Intelligence Database entry title and the wiki page title use. The string file (Name:GDIMARV) is not released, so the on-screen name is not proven. I kept the id from the brief as told, set name to MARV and noted it in uncertain. No other link in my file points at this id."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "roles.primary",
+   "chosen": "logistics",
+   "alternatives": [
+    "assault"
+   ],
+   "reason": "roles.primary step 1: the manual paragraph is the only official one-line text; it says the vehicle can harvest Tiberium, a word form of the logistics alias harvester, and names no other role. A reader who treats harvesting as a side ability would reach assault through step 5. The rule is clear on the word but odd for a 5000-credit super-heavy."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "roles.secondary",
+   "chosen": "assault, anti-infantry",
+   "alternatives": [
+    "anti-infantry, assault",
+    "assault, transport",
+    "assault, anti-armour"
+   ],
+   "reason": "Assault comes at step 4. Anti-infantry comes only at step 5 (machine gun, grenade and sniper turrets). The main gun's splash does not give it at step 3 because the game data types the shell as cannon, which soldiers resist heavily. Transport left out: the four places are stock seats, but riders never get out, so the role description does not fit."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "armour.models",
+   "chosen": "directional, self-repair",
+   "alternatives": [
+    "directional"
+   ],
+   "reason": "Self-repair exists only with an engineer aboard. The armour-models text speaks of loadout picks; a rider-given repair module is my reading of the same thing."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "armament/0/family",
+   "chosen": "sonic",
+   "alternatives": [
+    "cannon"
+   ],
+   "reason": "A three-shell sonic gun: the sonic family text speaks of waves that push and pass through, which these shells are not shown to do, but the registry note makes every sonic weapon sonic damage and cannon does not allow that type."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "armament/0/traits",
+   "chosen": "splash, friendly-fire (no magazine)",
+   "alternatives": [
+    "splash",
+    "splash, magazine"
+   ],
+   "reason": "Friendly fire rests on the warhead hitting allies in Weapon.xml. No magazine: the three-shell volley repeats at the normal rate (the magazine rule's fixed-burst clause), though the data and the wiki infobox call it a clip."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "armament/2/family",
+   "chosen": "rockets",
+   "alternatives": [
+    "guided-missiles"
+   ],
+   "reason": "No page or manual read says the missiles steer, so the rockets or guided missiles tie-break gives rockets, with projectile delivery. They still list low and high air from the AntiMask; the validator accepts that in a commanded game. The projectile object is not in the released XML."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "armament/2/traits",
+   "chosen": "splash, friendly-fire",
+   "alternatives": [
+    "splash"
+   ],
+   "reason": "Small blast radius in the data, which counts as saying an area is hurt; no source calls it tiny. The warhead hurts allies other than copies of the shooter."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "armament/3/delivery",
+   "chosen": "projectile",
+   "alternatives": [
+    "lobbed"
+   ],
+   "reason": "No source says the grenades arc over cover."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "armament/4/range",
+   "chosen": "off-screen",
+   "alternatives": [
+    "long"
+   ],
+   "reason": "The sniper nest reaches past the MARV's own shroud-clearing figure and is long by reach, so the off-screen rule applies to the add-on."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "armament/1..6/mount",
+   "chosen": "free-aim",
+   "alternatives": [
+    "limited-arc"
+   ],
+   "reason": "Corner turrets with no deflection limit in the data: read as turrets (aim tie-break step 5), not as guns on the side of a hull (step 3)."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "armament/6/family",
+   "chosen": "sonic",
+   "alternatives": [
+    "explosives"
+   ],
+   "reason": "The wiki calls it a sonic grenade launcher. Sonic by the registry note's damage exception; the grenade tie-break would point to explosives for fragmenting grenades."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "armament/1..6/when",
+   "chosen": "unit:cnc3.gdi.rifleman, gdi.missile, gdi.grenadier, gdi.sniper, gdi.zone-trooper, zocom.zone-raider",
+   "alternatives": [
+    "gdi.riflemen",
+    "gdi.missile-squad",
+    "gdi.sniper-team",
+    "gdi.zone-troopers"
+   ],
+   "reason": "Built from the manual names (Zone Raider, Sniper Team, Rifleman Squad, Grenadier Squad, Zone Trooper and Missile Squad) with Squad or Team dropped. One entry per rider type, with the Steel Talons and ZOCOM copies folded into the GDI one. Other agents should use the same ids. Engineers give no weapon, so no entry."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "abilities/1/patterns",
+   "chosen": "gather-resources",
+   "alternatives": [
+    "empty list",
+    "earn-while-active"
+   ],
+   "reason": "The MARV is paid on the spot, so there is no haul to carry home. earn-while-active pays without pause; this pays only on Tiberium."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "on_death.outcomes",
+   "chosen": "bail-out (proposal)",
+   "alternatives": [
+    "respawn"
+   ],
+   "reason": "3C default for a crewed machine. The data kills the riders with the vehicle, which is a note and not an outcome."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "flavour_affinity",
+   "chosen": "empty",
+   "alternatives": [
+    "allied"
+   ],
+   "reason": "GDI has no flavour; allied scores one point (sonic family) and needs two."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "strengths/5",
+   "chosen": "immune:mind-control",
+   "alternatives": [
+    "leave out"
+   ],
+   "reason": "Rests on the wiki patch 1.02 page, not one of the five cited; recorded in uncertain."
+  },
+  {
+   "unit": "cnc3.steel-talons.titan",
+   "path": "body.plan",
+   "chosen": "chicken-walker",
+   "alternatives": [
+    "humanoid-mech"
+   ],
+   "reason": "A turreted gun pod on two legs. hull-turret is barred on two legs by the bodies list. The pictures on the wiki page show knees set behind the hips; there are no arms. Rests on pictures, recorded in uncertain."
+  },
+  {
+   "unit": "cnc3.steel-talons.titan",
+   "path": "roles",
+   "chosen": "primary assault, secondary anti-armour",
+   "alternatives": [
+    "primary anti-armour"
+   ],
+   "reason": "No official role word and no data bonus, so step 5 gives assault. Anti-armour comes from the wiki infobox label anti-tank at roles.secondary step 3."
+  },
+  {
+   "unit": "cnc3.steel-talons.titan",
+   "path": "armament/0/can_target",
+   "chosen": "infantry, ground-vehicle, structure",
+   "alternatives": [
+    "ground-vehicle only"
+   ],
+   "reason": "The anti-tank label makes can_target step 3 apply. I took the EA data (no target filter, scatter against infantry, cannon percentages on infantry and structure armour) as another source saying it hurts them. Whether data counts as saying so is not written."
+  },
+  {
+   "unit": "cnc3.steel-talons.titan",
+   "path": "armament/1",
+   "chosen": "railgun, hitscan, no pierce",
+   "alternatives": [
+    "pierce"
+   ],
+   "reason": "Data shows one instant damage hit with no line effect. The wiki says damage nearly doubles; the data gives much less (sources_disagree)."
+  },
+  {
+   "unit": "cnc3.steel-talons.titan",
+   "path": "abilities/0/kind",
+   "chosen": "active",
+   "alternatives": [
+    "toggle"
+   ],
+   "reason": "Pressed once, runs out by itself."
+  },
+  {
+   "unit": "cnc3.steel-talons.titan",
+   "path": "abilities/0/cooldown",
+   "chosen": "short",
+   "alternatives": [
+    "medium",
+    "leave out"
+   ],
+   "reason": "Reload equals the effect length and is read as counted from the press."
+  },
+  {
+   "unit": "cnc3.steel-talons.titan",
+   "path": "abilities/0/patterns",
+   "chosen": "brace, upgrade-in-field",
+   "alternatives": [
+    "brace, upgrade-in-field, shrug-off-control"
+   ],
+   "reason": "shrug-off-control is a standing passive; here the immunity is timed (fit_note)."
+  },
+  {
+   "unit": "cnc3.steel-talons.titan",
+   "path": "armour.class",
+   "chosen": "heavy",
+   "alternatives": [
+    "medium",
+    "super-heavy"
+   ],
+   "reason": "Step 4: a main battle walker read as an assault mech. Not huge, so check A does not apply."
+  },
+  {
+   "unit": "cnc3.steel-talons.titan",
+   "path": "body.size",
+   "chosen": "large",
+   "alternatives": [
+    "huge"
+   ],
+   "reason": "Its footprint in the data is well over the Predator's, but medium to assault mechs are large by the examples, which win over measurement."
+  },
+  {
+   "unit": "cnc3.steel-talons.titan",
+   "path": "variant_of",
+   "chosen": "left out",
+   "alternatives": [
+    "cnc3.gdi.predator"
+   ],
+   "reason": "It takes the Predator's place but is its own design, not a version of it."
+  },
+  {
+   "unit": "cnc3.steel-talons.titan",
+   "path": "lineage",
+   "chosen": "titan",
+   "alternatives": [
+    "leave out"
+   ],
+   "reason": "Tiberian Sun, a registry game, has a Titan (data/games.json names it); it is not coded yet. Whether Tiberian Twilight has one was not checked."
+  },
+  {
+   "unit": "cnc3.steel-talons.titan",
+   "path": "weaknesses/2",
+   "chosen": "class:walker",
+   "alternatives": [
+    "pattern:execute-target only in countered_by"
+   ],
+   "reason": "The weakness to leg charges belongs to walkers; class is the link that names that part."
+  },
+  {
+   "unit": "cnc3.steel-talons.titan",
+   "path": "countered_by/2",
+   "chosen": "pattern:execute-target",
+   "alternatives": [
+    "pattern:throw-explosive",
+    "weapon:explosives"
+   ],
+   "reason": "A det-pack destroys a walker outright, which is the execute-target interaction; the delivery is also a placed charge."
+  },
+  {
+   "unit": "cnc3.steel-talons.titan",
+   "path": "combos/2",
+   "chosen": "role:anti-air",
+   "alternatives": [
+    "leave out"
+   ],
+   "reason": "The wiki suggests squads inside the repair transport for cover; the air half is reasoned and marked."
+  }
+ ],
+ "gaps": [
+  {
+   "unit": "cnc3.steel-talons.titan",
+   "path": "abilities/0/patterns",
+   "used": "brace",
+   "wanted": "timed immunity to EMP or control",
+   "note": "Adaptive Armor adds a timed EMP immunity; only the standing shrug-off-control exists."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "abilities/1/patterns",
+   "used": "gather-resources",
+   "wanted": "harvest on the move with no drop-off",
+   "note": "No return trip to ambush."
+  },
+  {
+   "unit": "cnc3.steel-talons.titan",
+   "path": "body/plan",
+   "used": "chicken-walker",
+   "wanted": "turret on two legs",
+   "note": "hull-turret allows only many legs, so a two-legged turreted walker has no exact body term."
+  },
+  {
+   "unit": "cnc3.gdi.mammoth-armored-reclamation-vehicle",
+   "path": "abilities",
+   "used": "not coded",
+   "wanted": "carried spotter for allied bombardment",
+   "note": "GDIMARV.xml gives a Sniper Team aboard the spot-for-bombard status used with the Juggernaut; no page read describes it in play, so it is only an uncertain entry."
+  }
+ ],
+ "unclear_rules": [
+  {
+   "topic": "roles.primary step 1 on a capability sentence",
+   "note": "A one-line description that lists what a unit can also do (harvest) names a role and so beats its evident fighting job. The coders of the other epic units may meet the same pattern."
+  },
+  {
+   "topic": "splash and soldiers resisting a damage type",
+   "note": "It is not said whether the type meant is the data's (here cannon) or the coded one (sonic), nor how small a resistance counts (grenades do about three quarters on rifle soldiers)."
+  },
+  {
+   "topic": "armour models given by riders",
+   "note": "Only loadout picks are named; a passenger that grants self-repair is not covered."
+  },
+  {
+   "topic": "can_target under a label when only game data speaks",
+   "note": "It is not said whether armour percentages and weapon filters in the data count as a source saying a labelled gun hurts infantry or structures. Other cnc3 coders will meet this with every wiki useguns label."
+  },
+  {
+   "topic": "transport for riders who never get out",
+   "note": "Added seats give transport by themselves, but the role description speaks of carrying teammates around."
+  }
+ ],
+ "new_mechanics": [],
+ "pages_read_not_cited": [
+  "https://cnc.fandom.com/wiki/Adaptive_armour",
+  "https://cnc.fandom.com/wiki/Kane%27s_Wrath_patch_1.02",
+  "https://cnc.fandom.com/wiki/GDI_commando_(Tiberium_Wars) (cached copy, searched for det-packs only)",
+  "https://cnc.fandom.com/wiki/Mammoth_tank_(Tiberium_Wars) (searched for missile behaviour)",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Armor.xml",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/SpecialPowerTemplate.xml",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/upgrade.xml",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/LogicCommandSet.xml",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GDI/Units/GDIPredator.xml",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GDI/Units/GDIMammoth.xml",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/SteelTalons/Units/SteelTalonsMARV.xml",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/ZOCOM/Units/ZOCOMMARV.xml",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GDI/GDI.xml",
+  "Ultimate Collection manual (local text), rider unit names and Zone Trooper, Juggernaut and Mammoth lines",
+  "Wiki pictures of the Titan and the MARV, viewed and then deleted from the workspace"
+ ],
+ "source_problems": "MARV wiki page says no other epic unit has directional armour, but GlobalData/Armor.xml also gives side and rear scalars to the set named NODRedeemerArmor: whoever codes the Redeemer should go by the data. Titan wiki page says the railgun nearly doubles damage per shot; the 1.02 data gives under one and a half times. The released XML lacks the projectile object for the rocket pods, so homing cannot be read from data. GDIMARV.xml has a second, much faster upgraded locomotor line with no trigger found in the file; ignored. The registry notes matched what I read (MARV four places, rear-only facing, heavy crushers, no Titan husk); Titan and MARV command sets carry no call-for-transport button.",
+ "tool_problems": [
+  "page-text: asked for https://cncnz.com/games/kanes-wrath/gdi-units/; the site answered with a bot check, the tool printed only the verification line, exited 0 and cached it. Page left alone.",
+  "curl: asked api.github.com for the file tree of the EA repository to find the rocket projectile file; refused with 403 (repository not enabled for this session). Not pursued."
+ ]
+}

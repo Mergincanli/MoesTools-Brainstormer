@@ -10,7 +10,7 @@ and so will the units.
 Roll your own: `npm run roll -- --seed <any text>`. Add `--flavour soviet`, `--tier t2`, `--class walker`, `--role scout`, `--spice 4` or `--parts 8` to steer it,
 and `--count 5` for five at once.
 
-Rolled on data version `f264b7b539f65c661900d7953f5c988966a9cdb9bde9129dc97a8826ff71851a` with generator version 0.5.1.
+Rolled on data version `f480b3fd6008b9046721e907e7c125a90a420f35b89286a98b28c04c951901a7` with generator version 0.5.1.
 
 Spice runs from 1 (grounded: common parts that fit the flavour) to 5 (wild: rare mixes).
 
@@ -21,15 +21,15 @@ has five extra parts, as many as it gets when nobody chooses.
 
 ### Bellows-12
 
-A small Soviet powered suit that hunts aircraft with a flamethrower, a charge launcher and a shoulder flak gun. The flamethrower needs you close, and Piston Convoy (Q) closes the gap.
+A small Soviet powered suit that hunts aircraft with a flamethrower, a charge launcher and a shoulder flak gun. Whoever rushes you while you use the flamethrower gets thrown back by Piston Skip (Space).
 
-*A small Soviet soldier: Hang on the back of a teammate's unit, so that its hull takes the shots from the front*
+*A small Soviet soldier: While airborne it takes much less ranged damage and ignores suppression, but it can't fire until it lands.*
 
 Infantry · T1 · Soviets · role: Anti-air, Anti-armour (also), Area denial (also) · spice 2 · seed `soviet-t1-6~1`
 
 #### Body
 
-- Moves: On foot (Strafe), Slow speed; Amphibious
+- Moves: On foot (Strafe), Slow speed; Leap, Amphibious
 - Body: Power suit, Small; Organic; Open
 - Armour: Unarmoured (Evasive)
 - Sensors: Medium sight
@@ -43,57 +43,58 @@ Infantry · T1 · Soviets · role: Anti-air, Anti-armour (also), Area denial (al
 
 #### Parts
 
-- Main gun: **Wide close, narrow far**. A wide fan when you move, a long thin jet when you stand still. In a fight: in between it does neither well.
-- Helmet: **Tall crest**. Teammates who can see your crest hold their aim under fire. In a fight: so do enemies, on you. Costs: +5% price.
+- Main gun: **Runs hot**. Glowing barrels do double damage. Glow too long and they lock up. In a fight: you play with the red zone.
+- Helmet: **Drone pad**. A small drone circles you and points at the nearest hidden enemy. In a fight: one stray shot takes it down for twenty seconds. Costs: +10% price.
 - Shoulders: **Shoulder flak gun** (fires by itself). Locks on to what you keep hitting and fires on the third hit. In a fight: you carry the weight on one side. Costs: +10% price, 5% slower.
-- Backpack: **Anchor cable**. Fires a hook into the nearest wall by itself when you fall or get pushed. In a fight: someone can cut the cable. Costs: +5% price.
+- Backpack: **Cable pack**. Leaves a thin wire behind you that trips whoever runs after you. In a fight: teammates trip as well. Costs: +5% price.
 - Boots: **Spring heels**. Jump from a roof and you bounce back up from whoever you land on. In a fight: you land hard when nobody is there. Costs: +5% price.
 - Belt: **Folding tripod**. Stand still for a second and the gun hits further and tighter. In a fight: you can only turn a quarter circle. Costs: +5% price, 5% slower.
-- All parts together: +30% price, 10% slower.
+- All parts together: +35% price, 10% slower.
 
 #### How the parts work together
 
-- The flamethrower needs you close, and Piston Convoy (Q) closes the gap.
-- The charges cover the ground around you while the folding tripod needs your attention.
-- With the tall crest your friends stay near, and Piston Convoy (Q) pays them back.
-- The anchor cable holds a target still, so the shoulder flak gun can't miss.
+- Whoever rushes you while you use the flamethrower gets thrown back by Piston Skip (Space).
+- Piston Skip (Space) shoves them together, right where the charges hurt most.
+- Wait until the cable pack has a grip on them. Then use the shoulder flak gun.
+- The drone pad keeps watch while the folding tripod keeps you busy.
 
 #### One fight
 
-1. Let the anchor cable carry you in before they can set up.
-2. Sweep the flamethrower across the whole group.
-3. Then use Piston Convoy (Q) so the others can go in with you.
-4. Leave on Piston Convoy (Q), before they reload.
+1. Let the spring heels carry you in before they can set up.
+2. Open up with the flamethrower and keep it on them.
+3. Then use Piston Skip (Space) to be somewhere else at once.
+4. Leave on Piston Skip (Space), before they reload.
 
 #### At the first rank, choose one
 
 - Belt: **Flare belt**. A flare drops where you were hit from and lights up the shooter. In a fight: it lights you up as well. Costs: +5% price.
-- Helmet: **Night visor**. You see people in smoke and in the dark as bright shapes. In a fight: fire and flashes blind you. Costs: +5% price.
+- Helmet: **Loud radio**. What you look at while you kneel shows on the team's map. In a fight: enemies close by hear the radio. Costs: +5% price.
 
 #### What it cannot do
 
 - Its reach is short. Stay two houses away.
 - It is slow. Make it come to you, then go around.
-- It sees no more than you do: come from the side.
+- Nothing on it stops a hit. Whoever shoots first wins.
 
 #### Abilities
 
-- **Piston Convoy** (signature): Active, Short cooldown, key Q. Hang on the back of a teammate's unit, so that its hull takes the shots from the front, then let go when it stops and clear the ground around it.
+- **Piston Skip** (signature): Active, Short cooldown, key Space. While airborne it takes much less ranged damage and ignores suppression, but it can't fire until it lands.
 
 #### Team play
 
-Seat synergy: Wait for them to climb on before you roll out: you bring the pace, they bring a second pair of eyes.
+Setup and finisher: A jumper gets a higher view for its team and pings what it sees.
 
 #### How it plays
 
-- As the player: Run up to a teammate's unit and press Q: from then on they do the driving, and you go where they go.
-- Facing it: You see a smaller figure on the outside of an enemy unit, so you know that two players are coming, not one.
-- For teammates: Drive for two while someone hangs on you: if you go down, the ride is over for both of you.
-- What others see: The rider's body is always visible on a fixed place of the host, and a second, smaller name stands under the host's name.
-- Controls: LMB Flamethrower, RMB Explosives, Q Piston Convoy
+- As the player: Press Space to get up, over or across what stands in your way. Pick your moment, as it has to recharge.
+- Facing it: It can leave the ground and come from above, so look up, and have your aim or a mine ready where it can come down.
+- For teammates: It can open a fight from a new angle, so be ready to follow it in.
+- What others see: The take-off is plain to see, with a shadow under the unit while it is in the air.
+- Controls: LMB Flamethrower, RMB Explosives, Space Piston Skip
 
 #### Strong against
 
+- Marksman / overwatch (role): Gets up and over the ledges and cover that snipers rely on.
 - Organic (nature): Its weapons deal damage that works well on this kind of unit.
 - Medium (armour): Its weapons deal damage that is strong against this armour.
 - Heavy (armour): Its weapons deal damage that is strong against this armour.
@@ -101,152 +102,155 @@ Seat synergy: Wait for them to climb on before you roll out: you bring the pace,
 
 #### Countered by
 
-- Raider / flanker (role): Fast flankers get behind the hull, where it hangs without any cover.
-- Splash (weapon trait): A blast at the back of its host reaches it however thick the hull is.
+- Lay mines (ability): Mines and traps on the likely landing spots punish a predictable jump.
+- Root / pin (weapon trait): A root holds it where it stands, so it can't jump away.
 - Kinetic (damage): This kind of damage works well against this unit's armour, shields or body.
 - Explosive (damage): This kind of damage works well against this unit's armour, shields or body.
 - Fire (damage): This kind of damage works well against this unit's armour, shields or body.
 
 #### Strengths
 
-- Ride on a teammate's unit (ability): Travels behind a teammate's hull, which takes whatever is fired from the front. Paid for by: Ride on a teammate's unit (ability).
+- Leap (movement trait): Gets up over cover or obstacles that stop others, so it finds new angles of attack. Paid for by: Leap (movement trait).
 - Lingering zone (weapon trait): Ground you hit stays dangerous, forcing enemies to go another way. Paid for by: Lingering zone (weapon trait).
 - Evasive (armour model): Shots that looked certain sometimes miss you altogether. Paid for by: Evasive (armour model).
 
 #### Weaknesses
 
-- Ride on a teammate's unit (ability): Only the front is covered: from the side and from behind it hangs there with both hands full.
+- Leap (movement trait): Its way through the air is easy to read, and each use has to recharge afterwards.
 - Slow (speed): Anyone who turns to run will likely get away from you.
 - Lingering zone (weapon trait): Patient enemies simply wait it out and lose very little.
 - Evasive (armour model): Counting on a dodge that does not come gets you caught.
 
 #### Balance hints
 
-Cost Very low, power 3 of 10, complexity 3 of 10, 2 keys. Without its parts: cost Very low, power 2.
+Cost Low, power 2 of 10, complexity 3 of 10, 2 keys. Without its parts: cost Very low, power 1.
 
 #### Counterplay
 
-- Go for the host: once it is destroyed the ride is over, and the rider is lost with it or left standing among your guns.
-- Catch the rider early: they have to reach a teammate and climb up in the open before any of this helps them.
+- Work out where it will land: step away, aim at the spot first, or put a mine or hazard on it.
+- Watch the high ground and the far side of cover: it can come at you from a ledge or over the top.
 
 #### Inspiration
 
-- Patterns: `ride-on-ally`
-- Source units: `hw2.colony.skitterer`, `mechwarrior.clan.elemental`
+- Patterns: `leap`
+- Source units: `dow1.tau.kroot-carnivores`, `mechwarrior.clan.elemental`, `mechwarrior.steiner.hatchetman`
 
-### Bellows-7
+### Piston
 
-A large Soviet breakthrough walking tank with a rifle, a magnet beam and a roof laser. Wait until Crank Bind (Q) has a grip on them. Then use the rifle.
+A large Soviet breakthrough walking tank with a laser, a repair arm and a chest machine gun. Everything near you gets heavy: people wade, shells drop short, fliers sink.
 
-*A large Soviet walker: After a visible charge-up you release a pulse that stops machines around you.*
+*A large Soviet walker: On Q, you harden for a few seconds: hits hurt you less, but you move and fire more slowly.*
 
-Walker / mech · T2 · Soviets · role: Frontline assault, Anti-infantry (also) · spice 3 · seed `soviet-t2-26~2`
+Walker / mech · T2 · Soviets · role: Frontline assault, Anti-armour (also) · spice 3 · seed `soviet-t2-26`
 
 #### Body
 
-- Moves: Many legs (Pivot (tank controls)), Medium speed; Climb
+- Moves: Many legs (Pivot (tank controls)), Fast speed; Amphibious, Crush
 - Body: Hull with turret, Large; Crewed machine; Open
-- Armour: Heavy (Damage reduction)
+- Armour: Medium (Damage reduction)
 - Sensors: Long sight
-- Crew: Solo
-- On death: Respawn
+- Crew: Driver + gunner; alone: Full control
+- On death: Bail out, Wreck
 
 #### Weapons
 
-- Main: Small arms, Kinetic damage, Hitscan, Medium range, Limited arc mount; hits Infantry, Ground vehicles, Low air, Structures; fired from the Driver / pilot seat
-- Second: Magnetic, Kinetic damage, Beam, Medium range, Free aim mount; hits Ground vehicles, Low air; fired from the Driver / pilot seat
+- Main: Laser, Energy damage, Beam, Medium range, Free aim mount; hits Infantry, Ground vehicles, Low air, Structures; fired from the Driver / pilot seat
+- Second: Repair tool, Repair damage, Beam, Short range, Free aim mount; hits Infantry, Ground vehicles, Low air, High air, Structures; traits: Friendly fire, Anti-air; fired from the Gunner seat
 
 #### Parts
 
-- Main gun: **Wait for it**. Stand still for one second and the next shot does double. In a fight: everyone knows where a still unit is.
-- Head: **Roof laser** (fires by itself). Looks up: it shoots drones and aircraft for you. In a fight: it ignores everything on the ground. Costs: +10% price, 5% slower.
-- Chest: **Battering knee**. Walk into a wall or a hull and it gives way. In a fight: you stop for a moment after each kick. Costs: +5% price.
-- Back: **Spare-parts rack**. Every wreck you pass gives you a crate. A crate mends the last hit you took. In a fight: room for three crates. Costs: +5% price.
-- Inside: **Trophy hooks**. Hang a piece of each kill on the hull. Every piece blocks one small hit. In a fight: you lose them all with the hull. Costs: +5% price.
-- Inside: **Hidden hatch**. When the hull dies you get out on the far side, unseen. In a fight: you are on foot with a pistol. Costs: +5% price.
-- All parts together: +30% price, 5% slower.
+- Main gun: **Runs hot**. Glowing barrels do double damage. Glow too long and they lock up. In a fight: you play with the red zone.
+- Head: **Drone pad**. A small drone circles you and points at the nearest hidden enemy. In a fight: one stray shot takes it down for twenty seconds. Costs: +10% price.
+- Chest: **Chest machine gun** (fires by itself). Goes off by itself when someone gets within arm's length. In a fight: then it needs ten seconds. Costs: +10% price.
+- Shoulders: **Spare plates**. Bolt themselves over the last hole after five quiet seconds. In a fight: four plates for a whole life. Costs: +5% price, 5% slower.
+- Back: **Field generator**. Stand still and a dome of light covers you and two teammates. In a fight: goes out the moment you fire the main gun. Costs: +15% price, 5% slower.
+- Legs and feet: **Stilt legs**. You stand high enough to shoot over teammates, and they can shelter under you. In a fight: knock out a leg and you fall over. Costs: +5% price, 5% slower.
+- Breaks a rule: **Heavy as a hill**. Everything near you gets heavy: people wade, shells drop short, fliers sink. In a fight: your friends too. Costs: +20% price, 10% slower.
+- All parts together: +65% price, 25% slower.
 
 #### How the parts work together
 
-- Wait until Crank Bind (Q) has a grip on them. Then use the rifle.
-- The trophy hooks take the hits on the way in, so the magnet beam gets there.
-- The spare-parts rack keeps the group standing while Crank Bind (Q) gives it a reason to stay together.
-- The hidden hatch hides the last stretch, so the battering knee starts at arm's length.
+- Boar Mantle (Q) takes the hits on the way in, so the weight gets there.
+- The field generator keeps you alive while the laser keeps you busy.
+- With the stilt legs your friends stay near, and the repair arm pays them back.
+- The weight keeps them from backing away while the chest machine gun gets close.
 
 #### One fight
 
-1. Get close behind the hidden hatch before anyone looks your way.
-2. Make the one shot of the rifle count.
-3. Then use Crank Bind (Q): whoever is caught stays where they are.
-4. Throw them off with the magnet beam and back away.
+1. Find them with the drone pad before they find you.
+2. Open up with the laser and keep it on them.
+3. Then use Boar Mantle (Q) at the moment they all shoot back.
+4. Back out slowly. Boar Mantle (Q) covers you.
 
 #### At the first rank, choose one
 
-- Shoulders: **Blast bricks**. Bricks blow outwards when a shell hits them. The shell fizzles, and anyone beside you is thrown back. In a fight: your own infantry should not walk next to you. Costs: +10% price, 5% slower.
-- Back: **Burning exhaust**. A jet of fire comes out of the back whenever you pull away hard. In a fight: it lights you up at night. Costs: +5% price.
+- Shoulders: **Spark fence**. Anyone who touches your flanks gets a shock and stumbles. In a fight: it drains while you stand in water or rain. Costs: +10% price.
+- Inside: **Hidden hatch**. When the hull dies you get out on the far side, unseen. In a fight: you are on foot with a pistol. Costs: +5% price.
+
+#### What it cannot do
+
+- Once it is in, it can't get out: cut it off.
 
 #### Abilities
 
-- **Crank Bind** (signature): Active, Medium cooldown, key Q. After a visible charge-up you release a pulse that stops machines around you. You can carry the charge while you close in, and your own burst does not affect you.
-- **Heal yourself**: Active, Medium cooldown, key R. The heal can be used on yourself, thrown down as a pickup for a teammate, or given to one directly. Enemies may grab a dropped one.
-- **Strike back when hit**: Triggered. Hits taken set off a burst around the unit that hurts every enemy nearby, not only the attacker.
+- **Boar Mantle** (signature): Active, Medium cooldown, key Q. On Q, you harden for a few seconds: hits hurt you less, but you move and fire more slowly.
+- **Strike back when hit**: Triggered. Each attack from within a short radius draws one bolt of fixed damage back at the attacker.
+- **Raise the team's unit cap**: Channel, Medium cooldown, key R. Hold still and call a muster: your team's limit rises while you keep it up, and by a step more for each teammate who stands with you. Buy what you need, then break up before the enemy comes.
 
 #### Team play
 
-Needs an escort: The disabler opens a window and anti-armour teammates make the kill; it also sets up infesters and boarders.
+Bait and trap: It is slower or shooting less while braced, so cover it and add your fire to its own.
 
 #### How it plays
 
-- As the player: Be in place with your team for the moment the enemy machine stops: that is when you can catch it or kill it. Press R to mend yourself without a healer. There is no key to press: you strike back automatically when enemies attack you up close, so brawlers take a risk.
-- Facing it: Your machine visibly sparks or smokes, and a banner says what is wrong, with a marker pointing at the source. A full shutdown stops you moving and firing. It is short, and you can bail out (hold X) and fight on foot. Get out of its beam and you drop free.
-- For teammates: Watch for passengers: soldiers in a stalled enemy transport can still shoot from it or jump out and fight.
-- What others see: Crackling sparks and a stalled-engine sound mark the affected machine.
-- Controls: LMB Small arms, RMB Magnetic, Q Crank Bind, R Heal yourself
+- As the player: Brace when fire is really coming and not before: each braced second costs you speed or firepower. There is no key to press: you strike back automatically when enemies attack you up close, so brawlers take a risk. You make room: as long as the room you give stands, your side can field more than its limit, so keeping it safe comes before any kill.
+- Facing it: You see it hunker down and your hits bite less: hold your big shots, or move where it can't follow.
+- For teammates: Use the seconds it holds: enemies busy shooting at it are not shooting at you.
+- What others see: Plates slam shut or the unit drops into a stance, with a heavy sound and a rim of colour both teams read from above.
+- Controls: Driver / pilot: LMB Laser, Q Boar Mantle, R Raise the team's unit cap · Gunner: LMB Repair tool
 
 #### Strong against
 
-- Crewed machine (nature): Tanks, walkers and other crewed machines are crippled while the effect lasts.
-- Uncrewed machine (nature): Drones, robots and turrets are machines through and through, and it works on them just the same.
-- Transform (movement trait): A transforming machine is crippled in whichever form it is caught in.
 - Short or less (range): Melee and short-range attackers have to come close to it, where attacking it can backfire.
-- Unarmoured (armour): Its weapons deal damage that is strong against this armour.
+- Medium (armour): Its weapons deal damage that is strong against this armour.
 
 #### Countered by
 
-- Infantry (class): Soldiers are immune, so they can go straight for the disabler without fear of its effect.
-- Aircraft (class): Aircraft that stay high are hard to affect and can attack the disabler freely.
-- Silence / disarm (weapon trait): A silenced unit cannot press its heal key, so it has to back off or keep fighting hurt.
-- Raider / flanker (role): Fast hit-and-run units catch it alone while it heals, then leave before help arrives.
-- Long or more (range): Long-range attackers can wait at a distance and strike when it has no answer.
+- Long or more (range): A shooter far off can wait out the brace and hit once it ends.
+- Damage over time (weapon trait): Lingering damage goes on hurting after the brace is over.
+- Heavy (armour): Tough attackers can take whatever it strikes back with and fight on.
+- Splash (weapon trait): A muster is a group standing still, and area damage hits all of it at once.
+- Raider / flanker (role): A quick raid scatters the muster before the team has bought what it wanted.
 
 #### Strengths
 
-- Disable a machine (ability): Cripples an enemy machine for a few seconds, so the team can catch it or kill it. Paid for by: Disable a machine (ability).
-- Heal yourself (ability): Can recover health in the field without a healer or a trip back to base. Paid for by: Heal yourself (ability).
+- Brace (ability): A well-timed brace can let it live through a burst that would have killed it. Paid for by: Brace (ability).
 - Strike back when hit (ability): It can strike back at enemies who attack it up close, so brawlers and flankers take a real risk. Paid for by: Strike back when hit (ability).
+- Raise the team's unit cap (ability): Its team can field more heavy units, turrets or helpers than the other side for as long as the room it gives lasts. Paid for by: Raise the team's unit cap (ability).
+- Long (sight): You spot danger far off screen and give your team early warning. Paid for by: Long (sight).
 
 #### Weaknesses
 
-- Disable a machine (ability): Does nothing to soldiers and little damage to anything, so it needs teammates to turn the window into a kill.
-- Heal yourself (ability): Healing costs it time, safety or supplies, so it can't simply mend whenever it likes.
+- Brace (ability): While braced it pays for the protection in speed or firepower.
 - Strike back when hit (ability): It answers only attacks from close by; anything firing from far off hits it freely.
-- Large (size): Stray shots that would miss a smaller body tend to find you.
+- Raise the team's unit cap (ability): Has to hold still to make the room, and the teammates who join it are missing from the fight.
+- Long (sight): Your team leans on your eyes, so losing you blinds them.
 
 #### Balance hints
 
-Cost Medium, power 4 of 10, complexity 5 of 10, 3 keys. Without its parts: cost Medium, power 3.
+Cost High, power 6 of 10, complexity 7 of 10, 3 keys. Without its parts: cost Low, power 4.
 
 #### Counterplay
 
-- Kill or drive off the disabler: it has to come within range of your machines to cripple them.
-- Keep soldiers beside your machines: its effect does nothing to soldiers, so they can cover a machine that is hit.
-- Punish the heal: it costs this unit time, safety or supplies, so burst it or flank it before it has recovered.
+- Don't spend your big hits on it while it is braced: wait for the stance to drop, then strike.
+- Make it pay the price: braced, it is slower or shoots less, so move away, get round it or take the ground.
 - Test it before you commit: see how it answers an attack, then strike from where or when it can't.
+- Take out the source of the extra room when their team is at its limit: from then on nothing new can join until they replace it.
 
 #### Inspiration
 
-- Patterns: `disable-machine`, `heal-self`, `retaliate-on-hit`
-- Source units: `cnc4.nod.scorpion-tank`, `mechwarrior.inner-sphere.firestarter`, `ra3.soviet.terror-drone`
+- Patterns: `brace`, `retaliate-on-hit`, `raise-team-cap`
+- Source units: `cnc3.steel-talons.titan`
 
 ### Furnace
 
@@ -305,8 +309,8 @@ Walker / mech · T3 · Soviets · role: Transport, Anti-armour (also) · spice 3
 #### Abilities
 
 - **Hail Haven** (signature): Passive. Picking a teammate up is near-instant while letting riders out is staggered, so a well-timed pickup saves a teammate from a lethal shot.
-- **Set up the big hit**: Active, Short cooldown, key R. A finishing strike that does little to normal targets but shatters frozen ones for heavy damage.
-- **Snare an area**: Active, Medium cooldown, key Shift, Commander seat. On Shift, a spat burst splashes an area: everyone it touches is slowed to a crawl for a few seconds, cannot use escape moves and can still shoot.
+- **Block abilities**: Channel, Medium cooldown, key R. Hold a link on one enemy at short range through a short wind-up to lock its abilities briefly and reveal it to your team for longer; damage interrupts you, and the same link shuts down enemy devices such as turrets.
+- **Disable a machine**: Active, Medium cooldown, key Shift, Commander seat. A missile or hack stops one machine from firing and using abilities for a few seconds; it can still drive away.
 
 #### Team play
 
@@ -314,62 +318,62 @@ Needs an escort: Ping the driver when you need moving, meet it after a respawn, 
 
 #### How it plays
 
-- As the player: Your skill is routing and timing: a safe path, and a drop that lands with your team's push. It takes two steps: first an enemy is set up, then a hit cashes it in. Press Shift to snare a spot where enemies are bunched or about to run; what counts is how many you catch and whether your team shoots them while they cannot leave.
+- As the player: Your skill is routing and timing: a safe path, and a drop that lands with your team's push. Your block shuts off enemy abilities for a time; the skill is landing it just before your team strikes. Be in place with your team for the moment the enemy machine stops: that is when you can catch it or kill it.
 - Facing it: Watch where it is heading: it is bringing teammates that way, so you know what is coming.
 - For teammates: Escorts keep anti-armour off the carrier, and the carrier repays them by pulling hurt teammates out of fights.
 - What others see: Any riders show as seat pips on its nameplate, with their class icons for the carrier's own team.
-- Controls: Driver / pilot: LMB Cannon, R Set up the big hit · Gunner: LMB Sniper · Commander: Shift Snare an area
+- Controls: Driver / pilot: LMB Cannon, R Block abilities · Gunner: LMB Sniper · Commander: Shift Disable a machine
 
 #### Strong against
 
 - Structures (target): Can move teammates past turrets and fixed defences and set them down behind them.
-- Heavy or more (armour): Cold plus a heavy follow-up hit can break heavy tanks and walkers, and no amount of armour stops the cold.
-- Artillery / siege (role): A cold setup and a heavy hit take out artillery, stopping a siege gun before it reaches the defences.
-- Mobility (ability type): A unit that lives by dashing, jumping or digging away can lose its way out.
-- Fast or more (speed): Quick units that count on speed to dodge are hit hardest once slowed.
+- Mobility (ability type): A unit that gets away with an ability on a key finds that key locked and is stuck in the fight.
+- Defence (ability type): A unit that stays alive with an ability on a key can't use it for a while.
+- Support (role): For a while, healers and casters can't use the keys that keep their team going.
+- Crewed machine (nature): Tanks, walkers and other crewed machines are crippled while the effect lasts.
 
 #### Countered by
 
 - Anti-armour (role): A loaded carrier is a prize: killing it leaves whoever it was moving stranded right there.
 - Splash (weapon trait): Splash catches it and the teammates beside it as it lets them go.
-- Aircraft (class): Fliers are hard to catch in its cold combo, and can attack it from above.
-- Long or more (range): Long-range weapons can pick it off from a distance before its cold combo comes off.
-- Shrug off control (ability): A unit that shrugs off slows walks through it.
+- Long or more (range): The block has a limited reach, so long-range units can hit the blocker from outside it.
+- Become invulnerable (ability): Phasing out or turning immune sheds the block or keeps it from landing.
+- Infantry (class): Soldiers are immune, so they can go straight for the disabler without fear of its effect.
 
 #### Strengths
 
 - 2 or more (passenger seats): Moves several teammates faster than they walk, protected inside, and puts them down where the team needs them. Paid for by: 2 or more (passenger seats).
-- Set up the big hit (ability): Its strike breaks frozen enemies for heavy damage, turning any teammate's freeze into a kill. Paid for by: Set up the big hit (ability).
-- Snare an area (ability): It slows or holds a whole group at once and shuts off their escapes, so the team can finish them. Paid for by: Snare an area (ability).
+- Block abilities (ability): Shuts off enemy abilities for a time so the team can finish the target. Paid for by: Block abilities (ability).
+- Disable a machine (ability): Cripples an enemy machine for a few seconds, so the team can catch it or kill it. Paid for by: Disable a machine (ability).
 
 #### Weaknesses
 
 - 2 or more (passenger seats): Riders can't fight from inside, so a loaded carrier caught in the open takes several players out of the fight, and if it dies they are thrown out hurt.
-- Set up the big hit (ability): The strike does little to targets that aren't frozen, so it depends on a freezer working beside it.
-- Snare an area (ability): It stops feet and not guns, and a missed throw leaves nothing while it recharges.
+- Block abilities (ability): Leaves enemy weapons alone, so a target with a strong gun still fights back, and units with few abilities lose little.
+- Disable a machine (ability): Does nothing to soldiers and little damage to anything, so it needs teammates to turn the window into a kill.
 - Critical burn (armour model): Badly hurt, you seize up and burn unless a teammate saves you.
 
 #### Balance hints
 
-Cost Very high, power 10 of 10, complexity 7 of 10, 3 keys. Without its parts: cost Very high, power 9.
+Cost Very high, power 8 of 10, complexity 8 of 10, 3 keys. Without its parts: cost Very high, power 7.
 
 #### Counterplay
 
 - Catch it loaded: kill it while it is moving teammates, before it gets them where they are going.
 - Cover the drop: teammates are easiest to hit just as it lets them go, so have splash and pre-aimed fire ready there.
-- Break contact early: in cover or out of reach, nothing more builds up on you.
-- Spread out, so that one throw catches one of you and not the whole group.
+- Keep your distance from the blocker: the block has to land on you first.
+- Kill or drive off the disabler: it has to come within range of your machines to cripple them.
 
 #### Inspiration
 
-- Patterns: `carry-passengers`, `freeze-and-shatter`, `snare-in-area`
-- Source units: `sc2.protoss.warp-prism`, `sc2.terran.medivac`, `uaw.novus.vertigo`
+- Patterns: `carry-passengers`, `block-abilities`, `disable-machine`
+- Source units: `dow1.orks.squiggoth`, `ra3.empire.sudden-transport`, `tempest-rising.veti.thunderhead`
 
 ### Polar E7
 
-An Allied powered suit that clears out soldiers with a laser and a shoulder flak gun. Glint Kennel (Q) slows them down just enough for the laser to hit.
+An Allied powered suit that clears out soldiers with a repair arm and a chest plasma gun. The repair arm brings teammates close, and that is where Glint Relay works best.
 
-*A medium Allied soldier: The companion waits out of sight; called, it carries its master, faster and tougher but unable to hide or shoot.*
+*A medium Allied soldier: Repair is slow on an ally under fire and fast on one that has pulled back, so retreating to the repairer pays.*
 
 Infantry · T1 · Allies · role: Anti-infantry · spice 2 · seed `allied-t1-7`
 
@@ -384,570 +388,566 @@ Infantry · T1 · Allies · role: Anti-infantry · spice 2 · seed `allied-t1-7`
 
 #### Weapons
 
-- Main: Laser, Energy damage, Beam, Medium range, Auto-target mount; hits Infantry, Ground vehicles, Low air, Structures; traits: Splash; fired from the Driver / pilot seat
+- Main: Repair tool, Repair damage, Beam, Short range, Auto-target mount; hits Infantry, Ground vehicles, Low air, Structures; traits: Splash; fired from the Driver / pilot seat
 
 #### Parts
 
-- Main gun: **Jumps between them**. The arc jumps to two more enemies, further when they stand close together. In a fight: weak against one target alone.
-- Helmet: **Loud radio**. What you look at while you kneel shows on the team's map. In a fight: enemies close by hear the radio. Costs: +5% price.
-- Shoulders: **Shoulder flak gun** (fires by itself). Locks on to what you keep hitting and fires on the third hit. In a fight: you carry the weight on one side. Costs: +10% price, 5% slower.
-- Backpack: **Spare-parts rack**. Every wreck you pass gives you a crate. A crate mends the last hit you took. In a fight: room for three crates. Costs: +5% price.
-- Belt: **Flare belt**. A flare drops where you were hit from and lights up the shooter. In a fight: it lights you up as well. Costs: +5% price.
-- Belt: **Shared magazines**. Reload next to a teammate and theirs fills up too. In a fight: you reload a little slower. Costs: +5% price.
-- All parts together: +30% price, 5% slower.
+- Main gun: **One beam, two friends**. Mends the teammate you point at and the one closest to them. In a fight: you see no enemies on your screen edge.
+- Helmet: **Tall crest**. Teammates who can see your crest hold their aim under fire. In a fight: so do enemies, on you. Costs: +5% price.
+- Chest: **Chest plasma gun** (fires by itself). Goes off by itself when someone gets within arm's length. In a fight: then it needs ten seconds. Costs: +10% price.
+- Shoulders: **Forearm shield**. Raise your arm while you run and bullets from the front glance off. In a fight: you can't shoot with that arm up. Costs: +5% price, 5% slower.
+- Backpack: **Medic pack**. Teammates who stand still next to you heal. In a fight: enemies see the green light too. Costs: +10% price, 5% slower.
+- Belt: **Tool belt**. You open doors, mend machines and dig out mines twice as fast. In a fight: both hands are full while you do it. Costs: +5% price.
+- All parts together: +35% price, 10% slower.
 
 #### How the parts work together
 
-- Glint Kennel (Q) slows them down just enough for the laser to hit.
-- The flare belt finds them first, and Glint Kennel (Q) reaches them behind a wall.
-- The spare-parts rack keeps the group standing while the loud radio gives it a reason to stay together.
-- The flare belt shows you where they are, and the shoulder flak gun only needs a clear line.
+- The repair arm brings teammates close, and that is where Glint Relay works best.
+- The medic pack keeps the group standing while Glint Relay gives it a reason to stay together.
+- The forearm shield takes the hits on the way in, so the chest plasma gun gets there.
+- With the tall crest your friends stay near, and the repair arm pays them back.
 
 #### One fight
 
-1. Find them with the flare belt before they find you.
-2. Hook the laser onto someone and keep moving.
-3. Then let Glint Kennel (Q) finish the work.
-4. Leave the shoulder flak gun between you and them.
+1. Go in front first and let the tall crest take what they throw.
+2. Hook the repair arm onto someone and keep moving.
+3. Throw them off with the forearm shield and back away.
 
 #### At the first rank, choose one
 
-- Boots: **Spring heels**. Jump from a roof and you bounce back up from whoever you land on. In a fight: you land hard when nobody is there. Costs: +5% price.
+- Belt: **Folding spade**. Kneel for three seconds and you have a hole that hides all but your head. In a fight: it stays there for the enemy too. Costs: +5% price.
 - Shoulders: **Hook gloves**. You climb walls and hulls, also those of the enemy. In a fight: both hands are busy while you hang. Costs: +5% price.
 
 #### What it cannot do
 
-- Once it is in, it can't get out: cut it off.
+- Its reach is short. Stay two houses away.
+- Nothing on it stops you from simply walking away.
+- It sees no more than you do: come from the side.
 
 #### Abilities
 
-- **Glint Kennel** (signature): Toggle / mode switch, Spammable cooldown, key Q. The companion waits out of sight; called, it carries its master, faster and tougher but unable to hide or shoot. Attacking drops the master off and the animal fights beside them for a short time before slipping away.
+- **Glint Relay** (signature): Passive. Repair is slow on an ally under fire and fast on one that has pulled back, so retreating to the repairer pays.
 
 #### Team play
 
-Spotter: When the companion keeps an enemy busy, take the free shot.
+Protector: Protect your repairer and stay inside its range, so it can follow your push.
 
 #### How it plays
 
-- As the player: You play two bodies with one hand: the companion looks after itself, and your skill is in when and where you use it.
-- Facing it: You see an AI partner in its owner's colour with a small health bar of its own, and you choose: kill it, kite it out of its leash, or go through to the owner.
-- For teammates: Cover the owner while the companion is down: they have to do without its help until it returns.
-- What others see: The companion wears its owner's team colour and a marker that only AI bodies have, so nobody takes it for a player.
-- Controls: LMB Laser, Q Glint Kennel
+- As the player: Positioning is the skill: stay close behind the allies you mend, out of the enemy's sight lines, and break off when they focus you.
+- Facing it: Every repairer is a priority target: its patient starts losing again once it falls.
+- For teammates: A natural protector pair: repairers make tanks last, and tanks shield repairers.
+- What others see: Mending shows as sparks on vehicles or crosses on soldiers, with green numbers on the patient.
+- Controls: LMB Repair tool
 
 #### Strong against
 
-- Infantry (class): A lone soldier has to deal with the companion as well as its master.
-- Medium (armour): Its weapons deal damage that is strong against this armour.
-- Heavy (armour): Its weapons deal damage that is strong against this armour.
+- Infest a vehicle (ability): Its repair can pull infesters out of their host.
 
 #### Countered by
 
-- Splash (weapon trait): Splash hurts master and companion together whenever they stand close.
-- Machine gun (weapon): Sustained anti-infantry fire cuts the companion down before it reaches its target.
-- Tank / ground vehicle (class): The companion does little against armour, so a vehicle can ignore it and go for its master.
+- Marksman / overwatch (role): Snipers pick off the repairer standing behind the line.
+- Raider / flanker (role): Flankers reach the support player at the back and kill it before it can run.
+- Splash (weapon trait): Splash hits the repairer standing next to its patient.
 - Armour-piercing (damage): This kind of damage works well against this unit's armour, shields or body.
 - Fire (damage): This kind of damage works well against this unit's armour, shields or body.
 
 #### Strengths
 
-- Command a companion (ability): Adds a second body: a lasting AI partner with its own health and attack that helps its master. Paid for by: Command a companion (ability).
-- Jetpack / wings (movement): Walls that hold others back are a short hop for you. Paid for by: Jetpack / wings (movement).
+- Repair tool (weapon): Keeps teammates fighting at the front by mending them in the field instead of sending them back to base. Paid for by: Repair tool (weapon).
 - Heavy (armour): You can hold a spot under fire while your team sets up. Paid for by: Heavy (armour).
-- Laser (weapon): The beam lands the instant you aim, so nobody dodges it. Paid for by: Laser (weapon).
+- Jetpack / wings (movement): Walls that hold others back are a short hop for you. Paid for by: Jetpack / wings (movement).
+- Charged shield (armour model): With a full charge you can take the first volley without worry. Paid for by: Charged shield (armour model).
 
 #### Weaknesses
 
-- Command a companion (ability): Is much weaker for a long time when the companion dies.
-- Jetpack / wings (movement): In mid hop there is nothing at all to hide behind.
+- Repair tool (weapon): Its healing does nothing to enemies, and it has to stay close behind the allies it mends.
 - Heavy (armour): Enemies expect you to lead the push, and they prepare for it.
-- Laser (weapon): Its glare draws a line right back to where you stand.
+- Jetpack / wings (movement): In mid hop there is nothing at all to hide behind.
+- Charged shield (armour model): Once drained, you need a refill before you can be bold again.
 
 #### Balance hints
 
-Cost Low, power 3 of 10, complexity 2 of 10, 1 key. Without its parts: cost Low, power 2.
+Cost Medium, power 3 of 10, complexity 1 of 10, 0 keys. Without its parts: cost Low, power 2.
 
 #### Counterplay
 
-- Kill the companion when it is sent in alone: it stays away for a long time, and its master has to fight on without it.
-- Or go past it: a unit that can reach the master ends the pair.
+- Kill the repairer first: once it falls, its patient starts losing ground again.
+- Out-damage the repair: burst the patient faster than it is mended, or finish it before the repairer arrives.
 
 #### Inspiration
 
-- Patterns: `command-companion`
-- Source units: `iron-harvest.polania.anna-kos`, `iron-harvest.rusviet.olga-morozova`
+- Patterns: `repair-allies`
+- Source units: `cnc3.scrin.mechapede`, `sc2.zerg.queen`, `tempest-rising.gdf.shieldmaiden`
 
-### Meridian A4
+### Sleetlight R7
 
-A large Allied long-range gunship with a prism beam, a plasma gun and a paired laser. The prism beam slows them down just enough for the plasma gun to hit.
+An Allied powered suit that hunts aircraft with a long rifle, a rifle and a backpack mortar. You pull yourself along with a harpoon: slow to start, very fast in a straight line.
 
-*A large Allied aircraft: Two pads: step on the entrance and appear at the exit; the pair recharges between travellers, so it moves one teammate at a time.*
+*A medium Allied soldier: The owner stays put and steers one drone by hand inside a leash.*
 
-Aircraft · T2 · Allies · role: Marksman / overwatch, Anti-armour (also), Area denial (also) · spice 3 · seed `allied-t2-33~1`
-
-#### Body
-
-- Moves: Hovering flight (Strafe), Medium speed
-- Body: Rotorcraft, Large; Crewed machine; Open
-- Armour: Heavy (Penetration check, Recharging shield)
-- Sensors: Short sight
-- Crew: Driver + gunner; alone: Full control
-- On death: Bail out
-
-#### Weapons
-
-- Main: Prism, Energy damage, Beam, Long range, Radial mount; hits Infantry, Ground vehicles, Low air, Structures; fired from the Driver / pilot seat
-- Second: Plasma / energy bolt, Energy damage, Projectile, Medium range, Free aim mount; hits Infantry, Ground vehicles, Low air, Structures; traits: Overheat, Lingering zone, Spin-up; fired from the Gunner seat
-
-#### Parts
-
-- Main gun: **Jumps between them**. The arc jumps to two more enemies, further when they stand close together. In a fight: weak against one target alone.
-- Beside the gun: **Paired laser** (fires by itself). A second gun that repeats your last shot half a second later. In a fight: it repeats your misses too. Costs: +10% price, 5% slower.
-- Spine: **Rain tank**. Sprays water around you: fires go out, and electric weapons jump twice as far. In a fight: that goes for their electric weapons too. Costs: +5% price, 5% slower.
-- Nose: **Nose camera**. Whatever you fly over stays on the map for ten seconds. In a fight: you have to fly over it. Costs: +5% price.
-- Wings: **Flares**. Hot decoys drop by themselves when a missile comes for you. In a fight: two bunches, then you land for more. Costs: +5% price.
-- Hold: **Spotter's window**. Sees people hiding under roofs and trees. In a fight: only when you fly slowly. Costs: +5% price.
-- All parts together: +30% price, 10% slower.
-
-#### How the parts work together
-
-- The prism beam slows them down just enough for the plasma gun to hit.
-- The nose camera shows you where they are, and the paired laser only needs a clear line.
-- The prism beam sees further than you do, and the spotter's window uses every metre of it.
-- Slowed by the prism beam, they can't get out of the way of the rain tank.
-
-#### One fight
-
-1. Get close behind the flares before anyone looks your way.
-2. Hook the prism beam onto someone and keep moving.
-3. Then use Rime Haven (Q) so the others can go in with you.
-4. Leave on Rime Haven (Q), before they reload.
-
-#### At the first rank, choose one
-
-- Spine: **Command antenna**. What you aim at is marked for everyone within earshot. In a fight: loses the mark as soon as you look away. Costs: +5% price.
-- Nose: **Hunter's lamp**. Follows one runner on the ground and keeps them lit. In a fight: shows everyone where you hang. Costs: +5% price.
-
-#### Abilities
-
-- **Rime Haven** (signature): Active, Short cooldown, key Q. Two pads: step on the entrance and appear at the exit; the pair recharges between travellers, so it moves one teammate at a time.
-- **Shrink a target**: Active, Long cooldown, key R. It shrinks an enemy vehicle for a while. The shrink lasts longer on enemies who are doing better, such as higher-tier vehicles or players on a kill streak.
-- **Set up the big hit**: Passive. A pulse or field around the unit charges every enemy vehicle inside it, so it sets up a whole column without aiming.
-
-#### Team play
-
-Carry: Teammates choose to use it; a ping on the entrance shows where it leads.
-
-#### How it plays
-
-- As the player: You build the team's shortcut: teammates step in at one place and come out at another, far quicker than on foot. You pick the biggest threat on the field and turn it into a nuisance: the super-heavy tank about to break your line suddenly fires pebbles. It takes two steps: first an enemy is set up, then a hit cashes it in.
-- Facing it: Each entrance is a structure you can destroy: break it and that end of the link closes.
-- For teammates: Defenders guard the entrances, and engineers repair them.
-- What others see: Each entrance shows its team's colour to anyone who can see it, and the owner's team sees the link on the minimap.
-- Controls: Driver / pilot: LMB Prism, Q Rime Haven, R Shrink a target · Gunner: LMB Plasma / energy bolt
-
-#### Strong against
-
-- Area denial (role): Moves teammates past minefields, hazard zones and held chokepoints instead of through them.
-- Heavy or more (armour): Cuts the heaviest tanks down to a fraction of their firepower and makes them easy prey for crushers.
-- Crush (movement trait): A shrunk crusher loses its crushing, and other crushers can run it over instead.
-- Tank / ground vehicle (class): Charged enemy vehicles are set up to be punished, so the whole team can focus them down.
-- Medium (armour): Its weapons deal damage that is strong against this armour.
-
-#### Countered by
-
-- Splash (weapon trait): Arrivals can only come out at an exit, so splash there can catch them, several at once if they bunch up.
-- Infiltrator / saboteur (role): Infiltrators can sabotage its entrances, or use them to get in among its team.
-- Infantry (class): Soldiers are immune to the shrink, so a team on foot gives it nothing to work on.
-- Fast or more (speed): A fast vehicle gets faster still when shrunk and drives out of the fight until the effect wears off.
-- Armour-piercing (damage): This kind of damage works well against this unit's armour, shields or body.
-
-#### Strengths
-
-- Build linked exits (ability): Gives teammates a fast lane between points it chooses, so reinforcements reach the front in seconds. Paid for by: Build linked exits (ability).
-- Shrink a target (ability): Makes one enemy vehicle feeble and fragile for a while: it hits far softer, sees and reaches less, takes double damage and can be run over. Paid for by: Shrink a target (ability).
-- Set up the big hit (ability): Charges a whole column of vehicles at once, without aiming at any of them. Paid for by: Set up the big hit (ability).
-- Overheat (weapon trait): You can hold the pressure on without stopping to reload. Paid for by: Overheat (weapon trait).
-
-#### Weaknesses
-
-- Build linked exits (ability): Its ends are fragile structures the enemy can find and break, and arrivals come out at a known spot that can be camped.
-- Shrink a target (ability): The shrink does no damage itself and nothing to infantry, and the shrunk vehicle moves faster, so without a follow-up it simply gets away.
-- Set up the big hit (ability): It has to get in among the vehicles it wants to charge, and soldiers and buildings feel nothing.
-- Overheat (weapon trait): Push too long and you stand there waiting for it to cool.
-
-#### Balance hints
-
-Cost High, power 8 of 10, complexity 7 of 10, 3 keys. Without its parts: cost High, power 7.
-
-#### Counterplay
-
-- Find and break the ends: each entrance is a structure that ordinary fire destroys, and losing one closes that end of the link.
-- Shoot travellers as they arrive: they flash and glow for a few seconds, which makes them easy to spot.
-- Pull the shrunk vehicle back: it is faster while small, so it can drive out of the fight until the effect wears off.
-- Break contact early: in cover or out of reach, nothing more builds up on you.
-
-#### Inspiration
-
-- Patterns: `build-linked-exits`, `shrink-target`, `freeze-and-shatter`
-- Source units: `pa.shared.commander`, `tempest-rising.veti.thunderhead`, `uaw.novus.the-founder`
-
-### Rime A8
-
-A large Allied breakthrough tank with a machine gun, a mortar and a second turret with a laser. Lumen Berth (Q) brings teammates close, and that is where the machine gun works best.
-
-*A large Allied vehicle: Passengers can only shoot once the vehicle deploys into a static bunker, trading mobility for firepower.*
-
-Tank / ground vehicle · T3 · Allies · role: Frontline assault, Area denial (also) · spice 3 · seed `allied-t3-17`
+Infantry · T2 · Allies · role: Anti-air · spice 3 · seed `allied-t2-33~2`
 
 #### Body
 
-- Moves: Wheels (Steer), Medium speed
-- Body: Hull with turret, Large; Crewed machine; Open
-- Armour: Super-heavy (Recharging shield)
-- Sensors: Short sight; Detector, Radar
-- Crew: Driver + gunner; alone: Auto-gunner; 5 passenger seats (Passenger (module))
-- On death: Bail out
+- Moves: Jetpack / wings (Strafe), Medium speed
+- Body: Power suit, Medium; Organic; Open
+- Armour: Medium (Zonal damage)
+- Sensors: Medium sight; Stealth, Detector
+- Crew: Solo
+- On death: Respawn
 
 #### Weapons
 
-- Main: Machine gun, Kinetic damage, Hitscan, Medium range, Slow turret mount; hits Infantry, Ground vehicles, Low air, Structures; traits: Slow, Damage over time; fired from the Driver / pilot seat
-- Second: Artillery / mortar, Explosive damage, Lobbed, Long range, Limited arc mount; hits Infantry, Ground vehicles, Structures; fired from the Gunner seat
+- Main: Sniper, Energy damage, Hitscan, Long range, Free aim mount; hits Infantry, Ground vehicles, Low air; traits: Charge-up, Heals on hit, Slow; fired from the Driver / pilot seat
+- Second: Small arms, Kinetic damage, Hitscan, Medium range, Free aim mount; hits Infantry, Ground vehicles, Low air, High air, Structures; traits: Anti-air; fired from the Driver / pilot seat
 
 #### Parts
 
 - Main gun: **Marks what it hits**. Whatever you hit glows for your team for three seconds. In a fight: it does a little less damage by itself.
-- Roof: **Second turret with a laser** (fires by itself). Picks the enemy you are not aiming at and shoots that one. In a fight: slow to turn, and heavy. Costs: +20% price, 10% slower.
-- Sides: **Side mine racks**. Drop a small mine left and right every few metres while you turn hard. In a fight: you leave a trail that shows where you went. Costs: +10% price.
-- Rear: **Mine chute**. Drops a mine behind you whenever someone chases you closely. In a fight: carries five, and it never checks for teammates. Costs: +5% price.
-- Inside: **Shell press**. Presses a heavy shell from every wreck you drive over. In a fight: holds two. The third is wasted. Costs: +5% price.
-- Inside: **Trophy hooks**. Hang a piece of each kill on the hull. Every piece blocks one small hit. In a fight: you lose them all with the hull. Costs: +5% price.
-- All parts together: +45% price, 10% slower.
+- Helmet: **Loud radio**. What you look at while you kneel shows on the team's map. In a fight: enemies close by hear the radio. Costs: +5% price.
+- Shoulders: **Shoulder camera**. Peeks over walls for you and shows who is behind them. In a fight: it sticks out, and people see it. Costs: +5% price.
+- Backpack: **Backpack mortar** (fires by itself). Unfolds over your shoulder when you kneel, and covers you. In a fight: only while you kneel. Costs: +15% price, 5% slower.
+- Boots: **Spike boots**. You run over ice, rubble and roofs at full speed. In a fight: on metal they ring like a bell. Costs: +5% price.
+- Belt: **Tool belt**. You open doors, mend machines and dig out mines twice as fast. In a fight: both hands are full while you do it. Costs: +5% price.
+- Breaks a rule: **Moves by cable**. You pull yourself along with a harpoon: slow to start, very fast in a straight line. In a fight: without a wall to hook, you are stuck. Costs: +10% price.
+- All parts together: +45% price, 5% slower.
 
 #### How the parts work together
 
-- Lumen Berth (Q) brings teammates close, and that is where the machine gun works best.
-- The mortar sees further than you do, and the second turret uses every metre of it.
-- Lumen Berth (Q) makes the wrecks, and the shell press lives off them.
-- The machine gun finishes them off, and the trophy hooks turn each kill into something.
+- The long rifle sees further than you do, and Parhelion Kennel (Q) uses every metre of it.
+- Wait until the harpoon has a grip on them. Then use the rifle.
+- Parhelion Kennel (Q) keeps watch while the backpack mortar keeps you busy.
+- The tool belt keeps the group standing while the loud radio gives it a reason to stay together.
 
 #### One fight
 
-1. Stay back and start from as far as the mortar reaches.
-2. Open up with the machine gun and keep it on them.
-3. Then use Lumen Berth (Q) so the others can go in with you.
-4. Leave the mine chute between you and them.
+1. Let the harpoon carry you in before they can set up.
+2. Open up with the long rifle and keep it on them.
+3. Then let Parhelion Kennel (Q) finish the work.
+4. Leave on the spike boots, before they reload.
 
 #### At the first rank, choose one
 
-- Front: **Foam bar**. Lays a strip of foam that puts out fires and hides tracks. In a fight: holds enough for ten seconds, refilled at base. Costs: +5% price.
-- Rear: **Burning exhaust**. A jet of fire comes out of the back whenever you pull away hard. In a fight: it lights you up at night. Costs: +5% price.
-
-#### What it cannot do
-
-- Once it is in, it can't get out: cut it off.
+- Chest: **Folding gun shield**. Stand still for a second and two plates fold out in front of you. In a fight: your back stays bare, and the plates fold in when you move. Costs: +5% price, 5% slower.
+- Shoulders: **Shoulder plates**. Turn a shoulder to a shot and it takes half. In a fight: you aim worse while you do. Costs: +5% price, 5% slower.
 
 #### Abilities
 
-- **Lumen Berth** (signature): Deploy, Spammable cooldown, key Q. Passengers can only shoot once the vehicle deploys into a static bunker, trading mobility for firepower.
-- **Mark a target**: Active, Medium cooldown, key R. On R, tag one enemy under the cursor: your team sees it and hits it harder until the tag runs out.
-- **Leave a hazard zone**: Active, Long cooldown, key Shift. Pick a spot at range; a storm hurts every unit inside it, ground and air, friend and foe (not buildings), for a few seconds. Storms on the same spot do not stack.
+- **Parhelion Kennel** (signature): Toggle / mode switch, Spammable cooldown, key Q. The owner stays put and steers one drone by hand inside a leash. It can scout over cliffs and walls, mark targets or strike from beyond the enemy's reach; the owner stands still and exposed, and losing the drone or taking damage hands control back.
+- **Reinforce a squad**: Triggered. AI followers come with it, and each one lost comes back by itself after a delay, free, up to a cap. They are workers or an escort, and the whole crew ends when it dies.
+- **Hold a beam that builds up**: Channel, Medium cooldown, key R. Holds a beam that also hurts and slows whatever stands right beside its target, and grows stronger every second it is held.
 
 #### Team play
 
-Seat synergy: Call for a ride or for anti-tank help: climbing in answers a new threat without anyone re-buying.
+Spotter: Move up with its drones or minions and follow up while they work, so the whole team gains.
 
 #### How it plays
 
-- As the player: Your power spikes when teammates climb in: who boards decides what you can do. Pick up whoever answers the threat in front of you. Tag an enemy your team is about to shoot: the mark pays off most when everyone hits it at once. Read where the enemy has to walk (a choke, a capture point, the lane behind a retreating tank) and cover it with your zone.
-- Facing it: Check the colour of its shots and the loadout icon before committing, then fight it with what it lacks.
-- For teammates: Squads rotate specialists through it as the enemy changes: anti-air when aircraft appear, anti-tank when armour pushes.
-- What others see: Colour-coded shots and a loadout icon on its nameplate show what it can do, readable from above.
-- Controls: Driver / pilot: LMB Machine gun, Q Lumen Berth, R Mark a target, Shift Leave a hazard zone · Gunner: LMB Artillery / mortar
+- As the player: Press Q to send out your drones or minions: they work apart from you and can be shot down. There is no key for the refill: lost squad members or followers come back after a wait, so your job is to stay alive. Pick a target that can't leave and stay on it: the beam is weak at first and deadly after a few seconds.
+- Facing it: You can shoot its drones or minions, catch them with splash, or get out of their path, sight and reach.
+- For teammates: Guard the unit itself: if it dies, its drones or minions usually go with it.
+- What others see: Its drones or minions carry a team-coloured light and cast a shadow, so they read over terrain from above.
+- Controls: LMB Sniper, RMB Small arms, Q Parhelion Kennel, R Hold a beam that builds up
 
 #### Strong against
 
-- Infantry (class): Brings its riders' firepower to soldiers who can't outrun it.
-- Heavy or more (armour): A tagged heavy target takes more from every hit, so a whole team can bring it down.
-- Slow or less (speed): Slow units cannot get out of a zone before it has done its work.
+- Structures (target): Its drones or minions help it against buildings and fixed defences, so it need not face them alone.
+- Deploy a turret (ability): Its drones or minions can make a turret waste its fire on them.
+- Marksman / overwatch (role): Picking off one member at a time barely dents a squad that refills between shots.
+- Heavy or more (armour): A big health pool gives the beam the time it needs to reach full heat.
+- Deploy / anchor (movement trait): An anchored enemy has to pack up before it can get away, and the beam is hot by then.
+
+#### Countered by
+
+- Anti-air (role): Anti-air guns and flak can shoot down whatever it sends into the air.
+- Splash (weapon trait): Area damage clears its drones or minions, several at once where they bunch up.
+- EMP (weapon): EMP can destroy its drones or minions, and hacking can shut them off for a moment.
+- Raider / flanker (role): A fast flanker can go straight for the unit itself, and its drones or minions usually fall when it dies.
+- Anti-infantry (role): Fast-firing anti-infantry weapons keep the soft followers down and stop their work.
+
+#### Strengths
+
+- Launch drones (ability): Its drones or minions can work round corners and soak a few shots, so one player can press two places at once. Paid for by: Launch drones (ability).
+- Reinforce a squad (ability): Its followers come back by themselves and for free, so killing them only buys a delay. Paid for by: Reinforce a squad (ability).
+- Hold a beam that builds up (ability): Its beam slows what it burns, so the target finds it harder to leave before the heat is up. Paid for by: Hold a beam that builds up (ability).
+- Long (range): You can open fire before they are close enough to answer. Paid for by: Long (range).
+
+#### Weaknesses
+
+- Launch drones (ability): While flying its drone it can't move and is left exposed, and the drone can't leave a short leash.
+- Reinforce a squad (ability): Its followers are soft and work or fight away from it, and its own death ends the whole crew.
+- Hold a beam that builds up (ability): It has to stay on one target in plain view, and a broken hold throws the build-up away.
+- Long (range): Cluttered ground hides targets, and then the extra reach buys nothing.
+
+#### Balance hints
+
+Cost Medium, power 7 of 10, complexity 5 of 10, 3 keys. Without its parts: cost Low, power 5.
+
+#### Counterplay
+
+- Shoot its drones or minions: each has its own health, so steady fire brings it down.
+- Use splash: area damage hits its drones or minions, and clears several at once where they bunch up.
+- Killing a few only buys time, so finish the whole group or destroy what keeps refilling it.
+- Break the stream early, with a wall, with distance or with a shove at its user: what it has built up is lost, at once or step by step.
+
+#### Inspiration
+
+- Patterns: `launch-drones`, `reinforce-squad`, `channel-ramping-damage`
+- Source units: `hw1.prophet-of-regret.prophet-of-regret`, `sc2.protoss.carrier`, `tempest-rising.gdf.drone-operator`
+
+### Icefall R3
+
+A large Allied carrier that hunts aircraft with a laser, a sound cannon and a rear autocannon. The laser buys you the extra second that Aster Mend (Q) needs.
+
+*A large Allied vehicle: Stay still and watch through one enemy, then jump your view to another enemy close to the first, and on to the next*
+
+Tank / ground vehicle · T3 · Allies · role: Anti-air · spice 3 · seed `allied-t3-17~2`
+
+#### Body
+
+- Moves: Wheels (Steer), Medium speed
+- Body: Troop carrier, Large; Crewed machine; Open
+- Armour: Light (Self-repair)
+- Sensors: Medium sight
+- Crew: Solo
+- On death: Respawn
+
+#### Weapons
+
+- Main: Laser, Energy damage, Beam, Medium range, Free aim mount; hits Infantry, Ground vehicles, Low air, High air, Structures; traits: Anti-air; fired from the Driver / pilot seat
+- Second: Sonic, Sonic damage, Beam, Short range, Slow turret mount; hits Infantry, Ground vehicles, Structures; fired from the Driver / pilot seat
+
+#### Parts
+
+- Main gun: **Winds up**. The longer you hold, the faster it fires, until people can't walk against it. In a fight: letting go starts it from zero.
+- Front: **Magnet plate**. Shells aimed at teammates beside you bend towards your front plate. In a fight: you take hits that were not meant for you. Costs: +10% price, 5% slower.
+- Sides: **Blast bricks**. Bricks blow outwards when a shell hits them. The shell fizzles, and anyone beside you is thrown back. In a fight: your own infantry should not walk next to you. Costs: +10% price, 5% slower.
+- Rear: **Rear autocannon** (fires by itself). A small turret that watches your back and shoots at chasers. In a fight: it only turns through the rear half. Costs: +10% price, 5% slower.
+- Running gear: **Electric motor**. No engine noise at all below half speed. In a fight: you charge it by driving fast, and then you are loud. Costs: +10% price, 5% slower.
+- Inside: **Spare gunner**. If a hit knocks out your gun, someone inside gets it going again in two seconds. In a fight: takes the room of a passenger. Costs: +5% price.
+- All parts together: +45% price, 20% slower.
+
+#### How the parts work together
+
+- The laser buys you the extra second that Aster Mend (Q) needs.
+- Whoever rushes you while you use Aster Mend (Q) gets thrown back by the sound cannon.
+- The magnet plate makes the fight longer, and the spare gunner gets better the longer it lasts.
+- The rear autocannon covers the ground around you while the laser needs your attention.
+
+#### One fight
+
+1. Get close behind the electric motor before anyone looks your way.
+2. Open up with the laser and keep it on them.
+3. Then use Aster Mend (Q) so everyone sees what is left.
+4. Throw them off with the sound cannon and back away.
+
+#### At the first rank, choose one
+
+- Front: **Wreck scoop**. Picks up a wreck and carries it in front of you as a second layer of armour. In a fight: the wreck burns away in twenty seconds. Costs: +5% price, 5% slower.
+- Sides: **Folding outriggers**. Stand still and they drop: the gun stops kicking and hits a fifth harder. In a fight: it takes a moment to pull them in again. Costs: +5% price, 5% slower.
+
+#### Abilities
+
+- **Aster Mend** (signature): Channel, Short cooldown, key Q. Stay still and watch through one enemy, then jump your view to another enemy close to the first, and on to the next, to walk your sight down their line.
+- **Spawn a decoy**: Active, Medium cooldown, key R. Send out a copy of yourself that marks whoever shoots it, so your team sees them for a few seconds.
+
+#### Team play
+
+Spotter: Use what the borrowed view lights up at once: call targets, time your push and aim at what you could not see before.
+
+#### How it plays
+
+- As the player: Get somewhere safe before you look: your body stays still and your screen is elsewhere while the view lasts. Make a fake when you need the enemy's eyes off you, and use that moment to flank or get away.
+- Facing it: An eye icon and a low hum tell you your sight is being borrowed: you can still move, shoot and use every ability.
+- For teammates: Keep a guard near the watcher, or make sure nobody can reach them, because they cannot leave without dropping the view.
+- What others see: An eye symbol floats over a watching unit's body, so an enemy who finds it knows what it is doing.
+- Controls: LMB Laser, RMB Sonic, Q Aster Mend, R Spawn a decoy
+
+#### Strong against
+
+- Transport (role): Watching through a transport shows where its riders are about to get out.
+- Artillery / siege (role): Watching through a far gun shows where it sits and what it is aiming at.
+- Lay mines (ability): Watch the one who plants traps and your team can learn where they go.
+- Marksman / overwatch (role): A careful shot spent on a fake is one that misses the real target.
+- Medium (armour): Its weapons deal damage that is strong against this armour.
+
+#### Countered by
+
+- Fast or more (speed): A fast unit reaches the still watcher before they can drop the view and get away.
+- Cloak (ability): The watcher's mind is on a far-off enemy, so a hidden attacker can walk right up to the still body.
+- Lobbed (delivery): Grenades and shells can be dropped on a watcher who stays put behind cover.
+- Detector (sensor): A detector tells its fakes from real units, so they draw no fire.
+- Reveal an area (ability): A scan over the area shows which units are real.
+
+#### Strengths
+
+- Borrow enemy sight (ability): Sees far beyond its own sight through the eyes of an enemy, and passes the view to its team. Paid for by: Borrow enemy sight (ability).
+- Spawn a decoy (ability): An enemy who shoots its fake is marked for a moment and gives away where they are. Paid for by: Spawn a decoy (ability).
+- Sonic (weapon): Its waves roll through one enemy into the friends behind. Paid for by: Sonic (weapon).
+- Anti-air (weapon trait): Aircraft overhead are no longer safe from you. Paid for by: Anti-air (weapon trait).
+
+#### Weaknesses
+
+- Borrow enemy sight (ability): Has to stay still while it looks, so anyone who finds it has an easy target.
+- Spawn a decoy (ability): A scan or a detector tells its fakes from real units without a shot, and then nobody gets marked.
+- Sonic (weapon): The waves push enemies away, sometimes right out of your reach.
+- Anti-air (weapon trait): Enemy pilots often make getting rid of you their first job.
+
+#### Balance hints
+
+Cost Very high, power 3 of 10, complexity 6 of 10, 3 keys. Without its parts: cost High, power 2.
+
+#### Counterplay
+
+- Find the watcher: they cannot move while they look, so hunt down where they are hiding and shoot.
+- Once you know you are watched, change your plan: the view shows only what you can see, so your next move can still surprise them.
+- Test it with a few shots from far off, then move: a fake is frail and never answers like the real thing.
+
+#### Inspiration
+
+- Patterns: `borrow-enemy-sight`, `spawn-decoy`
+- Source units: `uaw.masari.seer`
+
+### Willow Current
+
+An Empire scouting walking tank with a cannon, a rifle and a second turret with a pulse gun. The cannon shoves them together, right where Swallow Moat (Q) hurts most.
+
+*A medium Empire walker: On Q, link to a teammate with a sticky strand that stings a little and slows every enemy who touches it, so your team can catch them.*
+
+Walker / mech · T1 · Empire · role: Scout / recon · spice 2 · seed `empire-t1-6`
+
+#### Body
+
+- Moves: Many legs (Pivot (tank controls)), Very fast speed; Amphibious
+- Body: Hull with turret, Medium; Crewed machine; Open
+- Armour: Light (Evasive, Self-repair)
+- Sensors: Long sight
+- Crew: Solo
+- On death: Bail out
+
+#### Weapons
+
+- Main: Cannon, Explosive damage, Projectile, Medium range, Auto-target mount; hits Infantry, Ground vehicles, Low air, Structures; traits: Charge-up; fired from the Driver / pilot seat
+- Second: Small arms, Kinetic damage, Hitscan, Medium range, Auto-target mount; hits Infantry, Ground vehicles, Low air, Structures; fired from the Driver / pilot seat
+
+#### Parts
+
+- Main gun: **One heavy shell**. One big shell that knocks light vehicles sideways, then a long reload. In a fight: miss, and you have nothing for three seconds.
+- Head: **Second turret with a pulse gun** (fires by itself). Picks the enemy you are not aiming at and shoots that one. In a fight: slow to turn, and heavy. Costs: +20% price, 10% slower.
+- Chest: **Probe arm**. Feels around corners: what stands behind the next wall shows as an outline. In a fight: reaches one wall deep and no further. Costs: +5% price.
+- Back: **Field generator**. Stand still and a dome of light covers you and two teammates. In a fight: goes out the moment you fire the main gun. Costs: +15% price, 5% slower.
+- Inside: **Trophy hooks**. Hang a piece of each kill on the hull. Every piece blocks one small hit. In a fight: you lose them all with the hull. Costs: +5% price.
+- Inside: **Shell press**. Presses a heavy shell from every wreck you drive over. In a fight: holds two. The third is wasted. Costs: +5% price.
+- All parts together: +50% price, 15% slower.
+
+#### How the parts work together
+
+- The cannon shoves them together, right where Swallow Moat (Q) hurts most.
+- Swallow Moat (Q) wears them down while the rifle chips at the armour.
+- The shell press makes the wrecks, and the trophy hooks live off them.
+- The probe arm finds them first, and the second turret reaches them behind a wall.
+
+#### One fight
+
+1. Find them with the probe arm before they find you.
+2. Make the one shot of the cannon count.
+3. Then use Swallow Moat (Q) to make that ground yours.
+4. Leave Swallow Moat (Q) between you and them.
+
+#### At the first rank, choose one
+
+- Head: **Heat sinks**. The gun cools twice as fast, so you fire in longer bursts. In a fight: they glow, and heat-seeking shots prefer them. Costs: +10% price.
+- Legs and feet: **Stilt legs**. You stand high enough to shoot over teammates, and they can shelter under you. In a fight: knock out a leg and you fall over. Costs: +5% price, 5% slower.
+
+#### Abilities
+
+- **Swallow Moat** (signature): Toggle / mode switch, Spammable cooldown, key Q. On Q, link to a teammate with a sticky strand that stings a little and slows every enemy who touches it, so your team can catch them.
+- **Block abilities**: Passive. Your weapon's hits block the target's abilities for a moment.
+
+#### Team play
+
+Setup and finisher: Call out where your lines lie, so your team can chase, knock or lure enemies into them.
+
+#### How it plays
+
+- As the player: Think in lines: stand so that the strand from you to its far end cuts the way your enemy wants to go. Your block shuts off enemy abilities for a time; the skill is landing it just before your team strikes.
+- Facing it: Bright lines show where it hurts: go round them or get back out, and break the link by taking down whatever holds one end.
+- For teammates: Guard the far end of each line, since breaking it ends the damage.
+- What others see: Each strand is a bright line in team colour, thick enough to read from above, that sparks where an enemy touches it.
+- Controls: LMB Cannon, RMB Small arms, Q Swallow Moat
+
+#### Strong against
+
+- Fast or more (speed): Quick units that run through a strand are slowed where your team can reach them.
+- Short or less (range): Short-range attackers have to come through the strands to reach you.
+- Mobility (ability type): A unit that gets away with an ability on a key finds that key locked and is stuck in the fight.
+- Defence (ability type): A unit that stays alive with an ability on a key can't use it for a while.
+- Support (role): For a while, healers and casters can't use the keys that keep their team going.
+
+#### Countered by
+
+- Splash (weapon trait): A short line keeps its two ends close together, so one blast can hurt both.
+- Long or more (range): Long-range units can pick off an end without ever touching a line.
+- Become invulnerable (ability): Phasing out or turning immune sheds the block or keeps it from landing.
+- Kinetic (damage): This kind of damage works well against this unit's armour, shields or body.
+- Explosive (damage): This kind of damage works well against this unit's armour, shields or body.
+
+#### Strengths
+
+- Web between allies (ability): It turns the ground between you and its far end into a hazard that enemies must cross or go round. Paid for by: Web between allies (ability).
+- Block abilities (ability): Shuts off enemy abilities for a time so the team can finish the target. Paid for by: Block abilities (ability).
+- Amphibious (movement trait): Water that others must walk around becomes your way in. Paid for by: Amphibious (movement trait).
+
+#### Weaknesses
+
+- Web between allies (ability): It needs a partner close by, and players who stay together are easy for blasts to hit.
+- Block abilities (ability): Leaves enemy weapons alone, so a target with a strong gun still fights back, and units with few abilities lose little.
+- Light (armour): Drawn out shootouts rarely end well for you.
+- Amphibious (movement trait): Out on the water there is nowhere to duck for cover.
+
+#### Balance hints
+
+Cost Low, power 6 of 10, complexity 4 of 10, 2 keys. Without its parts: cost Very low, power 5.
+
+#### Counterplay
+
+- Break one end: a line dies with whoever or whatever holds it.
+- Blast the ends: the shorter the line, the easier one blast hurts both.
+- Keep your distance from the blocker: the block has to land on you first.
+
+#### Inspiration
+
+- Patterns: `web-between-allies`, `block-abilities`
+- Source units: `cnc4.nod.spider-tank`
+
+### Heron Grace
+
+An Empire raiding mech with a set of blades, a machine gun and a shoulder flak gun. The second head shows you where they are, and Hare Breaker (Q) only needs a clear line.
+
+*A medium Empire walker: The kill is a long finishing move that locks both units in place; if the attacker is killed before the blow lands*
+
+Walker / mech · T2 · Empire · role: Raider / flanker, Anti-infantry (also) · spice 3 · seed `empire-t2-35`
+
+#### Body
+
+- Moves: Two legs (Pivot (tank controls)), Fast speed; Amphibious
+- Body: Humanoid mech, Medium; Crewed machine; Open
+- Armour: Light (Weak point, Self-repair)
+- Sensors: Short sight; Lingering sight, Jammer
+- Crew: Solo
+- On death: Respawn, Death blast
+
+#### Weapons
+
+- Main: Melee weapon, Melee damage, Melee, Melee range, Radial mount; hits Infantry, Ground vehicles, Structures; traits: Spin-up; fired from the Driver / pilot seat
+- Second: Machine gun, Kinetic damage, Hitscan, Medium range, Body aim mount; hits Infantry, Ground vehicles, Low air, Structures; traits: Mark; fired from the Driver / pilot seat
+
+#### Parts
+
+- Main gun: **One, two, three**. Two quick cuts, and the third one goes through any armour. In a fight: stop after two and you start over.
+- Head: **Second head**. Looks the other way and shouts when it sees something. In a fight: shoot the head and you are dizzy. Costs: +5% price.
+- Chest: **Dozer blade**. Drive into wrecks, crates and small units and they slide ahead of you as moving cover. In a fight: you can't shoot low over the blade while it is down. Costs: +10% price, 10% slower.
+- Shoulders: **Shoulder flak gun** (fires by itself). Locks on to what you keep hitting and fires on the third hit. In a fight: you carry the weight on one side. Costs: +10% price, 5% slower.
+- Back: **Field generator**. Stand still and a dome of light covers you and two teammates. In a fight: goes out the moment you fire the main gun. Costs: +15% price, 5% slower.
+- Inside: **Gyro core**. Pushes, pulls and blasts no longer move you. In a fight: a flash of electricity stops it for a while. Costs: +10% price.
+- All parts together: +50% price, 20% slower.
+
+#### How the parts work together
+
+- The second head shows you where they are, and Hare Breaker (Q) only needs a clear line.
+- The gyro core takes the hits on the way in, so the blades get there.
+- Whoever rushes you while you use the field generator gets thrown back by the dozer blade.
+- The shoulder flak gun covers the ground around you while the field generator needs your attention.
+
+#### One fight
+
+1. Find them with the second head before they find you.
+2. Go through them with the blades, not up to them.
+3. Then use Hare Breaker (Q) for the big hit.
+4. Throw them off with the dozer blade and back away.
+
+#### At the first rank, choose one
+
+- Shoulders: **Cage bars**. Rockets and thrown charges go off too early and do half damage. In a fight: bullets and beams pass straight through. Costs: +5% price, 5% slower.
+- Head: **Drone pad**. A small drone circles you and points at the nearest hidden enemy. In a fight: one stray shot takes it down for twenty seconds. Costs: +10% price.
+
+#### What it cannot do
+
+- It does nothing for its team, so catch it when the team is far away.
+
+#### Abilities
+
+- **Hare Breaker** (signature): Active, Medium cooldown, key Q. The kill is a long finishing move that locks both units in place; if the attacker is killed before the blow lands, the victim walks away unhurt.
+- **Spawn a decoy**: Active, Short cooldown, key R. On R, send a copy of yourself running to a spot you choose. It waits there until it is broken or fades.
+
+#### Team play
+
+Setup and finisher: Set up the kill for it: pin, slow or scatter enemies so that a target is left on its own.
+
+#### How it plays
+
+- As the player: You pick prey, not fights: your strike kills outright only the right target at the right moment. Make a fake when you need the enemy's eyes off you, and use that moment to flank or get away.
+- Facing it: If you are its prey, a distinct sound and a 'hunted' marker warn you once it commits to you, so turn, back into your teammates or shoot it. The lunge has a readable tell and can be sidestepped, and damage or knockback during the wind-up cancels it.
+- For teammates: Guard it as it lines up its strike and just after, when the victim's friends turn on it.
+- What others see: Targets the strike would kill glow in the hunter's colour on the hunter's screen when they are within reach.
+- Controls: LMB Melee weapon, RMB Machine gun, Q Hare Breaker, R Spawn a decoy
+
+#### Strong against
+
+- Infantry (class): Can kill soldiers outright, so even the toughest infantry can fall to a single strike.
+- Marksman / overwatch (role): A careful shot spent on a fake is one that misses the real target.
+- Artillery / siege (role): Long guns pick targets far off, where a fake is hardest to tell from the real thing.
 - Unarmoured (armour): Its weapons deal damage that is strong against this armour.
 - Light (armour): Its weapons deal damage that is strong against this armour.
 
 #### Countered by
 
-- Anti-armour (role): Anti-armour fire can destroy it, throwing everyone inside out hurt.
-- Splash (weapon trait): Splash and burst damage can wreck it and then catch the hurt players it throws out.
-- Stealth (sensor): Stealthy enemies are hard to pick out, so they can close in without being tagged.
-- Fast or more (speed): A fast enemy gets into cover before the team can focus the tag.
-- Lay smoke (ability): Smoke cuts the sight a tag needs and hides the target from the team's guns.
-
-#### Strengths
-
-- 1 or more (passenger seats): Changes role mid-match depending on who climbs in. Paid for by: 1 or more (passenger seats).
-- Mark a target (ability): Tagging one enemy makes every teammate's hits on it count for more. Paid for by: Mark a target (ability).
-- Area denial (role): Denies ground: enemies must leave the zone, go round it or pay to cross. Paid for by: Leave a hazard zone (ability).
-- Damage over time (weapon trait): Hit once and duck away while the hurt keeps working. Paid for by: Damage over time (weapon trait).
-
-#### Weaknesses
-
-- 1 or more (passenger seats): Much of its worth depends on who climbs in, and losing it leaves everyone inside hurt and on foot.
-- Mark a target (ability): The tag does little harm by itself and is wasted if nobody shoots the marked enemy.
-- Leave a hazard zone (ability): The zone is fixed to the ground and shows its edge, so alert enemies simply walk round it; its value depends on placement.
-- Damage over time (weapon trait): Full harm takes a while, so they can still shoot back.
-
-#### Balance hints
-
-Cost Very high, power 8 of 10, complexity 8 of 10, 4 keys. Without its parts: cost Very high, power 7.
-
-#### Counterplay
-
-- Watch who climbs in: the riders set what it can do, so fight it with what they lack.
-- Destroy it: everyone inside is thrown out hurt and on foot, so keep anti-infantry fire ready for the follow-up.
-- Break away and get into cover until the tag is gone, before the whole team can focus you.
-- Step out or go round: the zone is fixed to the ground and shows its edge, so leaving it ends the harm.
-
-#### Inspiration
-
-- Patterns: `passenger-sets-weapon`, `mark-target`, `leave-hazard-zone`
-- Source units: `generals.gla.battle-bus`, `ra3.allied.multigunner-ifv`, `supcom.uef.stinger`
-
-### Wisteria Mist
-
-An Empire gun truck that holds ground with an autocannon, a repair arm and a rocket rack. The repair arm keeps the group standing while Heron Mask (Q) gives it a reason to stay together.
-
-*A medium Empire vehicle: On Q, send a copy of yourself running to a spot you choose.*
-
-Tank / ground vehicle · T1 · Empire · role: Area denial, Raider / flanker (also) · spice 2 · seed `empire-t1-6~1`
-
-#### Body
-
-- Moves: Wheels (Steer), Very fast speed
-- Body: Open mount, Medium; Crewed machine; Open
-- Armour: Light (Evasive)
-- Sensors: Medium sight; Detector
-- Crew: Driver + gunner; alone: Auto-gunner
-- On death: Bail out
-
-#### Weapons
-
-- Main: Autocannon, Armour-piercing damage, Projectile, Medium range, Free aim mount; hits Infantry, Ground vehicles, Low air, High air, Structures; fired from the Driver / pilot seat
-- Second: Repair tool, Repair damage, Beam, Short range, Free aim mount; hits Infantry, Ground vehicles, Low air, Structures; traits: Homing; fired from the Gunner seat
-
-#### Parts
-
-- Main gun: **Marks what it hits**. Whatever you hit glows for your team for three seconds. In a fight: it does a little less damage by itself.
-- Roof: **Shell catcher**. A small launcher shoots the first rocket or missile out of the air. In a fight: two shots, then it reloads for a long time. Costs: +15% price, 5% slower.
-- Front: **Foam bar**. Lays a strip of foam that puts out fires and hides tracks. In a fight: holds enough for ten seconds, refilled at base. Costs: +5% price.
-- Sides: **Blast bricks**. Bricks blow outwards when a shell hits them. The shell fizzles, and anyone beside you is thrown back. In a fight: your own infantry should not walk next to you. Costs: +10% price, 5% slower.
-- Rear: **Rocket rack** (fires by itself). Throws a volley over your roof at every target you hit three times in a row. In a fight: nothing happens until you land the third hit. Costs: +15% price, 5% slower.
-- Running gear: **Sideways steering**. All wheels turn: you can slide sideways out of a shot. In a fight: sideways you go half as fast. Costs: +10% price.
-- All parts together: +55% price, 15% slower.
-
-#### How the parts work together
-
-- The repair arm keeps the group standing while Heron Mask (Q) gives it a reason to stay together.
-- The autocannon finds them first, and the rocket rack reaches them behind a wall.
-- The blast bricks make the fight longer, and the shell catcher gets better the longer it lasts.
-- With the repair arm your friends stay near, and the autocannon pays them back.
-
-#### One fight
-
-1. Let the sideways steering carry you in before they can set up.
-2. Open up with the autocannon and keep it on them.
-3. Then use Heron Mask (Q) at the moment they all shoot back.
-4. Leave behind Heron Mask (Q).
-
-#### At the first rank, choose one
-
-- Roof: **Drone pad**. A small drone circles you and points at the nearest hidden enemy. In a fight: one stray shot takes it down for twenty seconds. Costs: +10% price.
-- Front: **Dozer blade**. Drive into wrecks, crates and small units and they slide ahead of you as moving cover. In a fight: you can't shoot low over the blade while it is down. Costs: +10% price, 10% slower.
-
-#### Abilities
-
-- **Heron Mask** (signature): Active, Short cooldown, key Q. On Q, send a copy of yourself running to a spot you choose. It waits there until it is broken or fades.
-- **Launch drones**: Passive. It buys one drone that follows it until shot down. The drone can be a gun, scout or repair drone, is bought again when lost, and falls when its owner dies.
-
-#### Team play
-
-Bait and trap: Act as if the fakes were real and fight around them, so that the enemy cannot tell which is which.
-
-#### How it plays
-
-- As the player: Make a fake when you need the enemy's eyes off you, and use that moment to flank or get away. There is no key: you buy one drone of a type at a depot or on the spawn screen, it follows you until it is shot down, and you buy it again.
-- Facing it: Fire a few shots from cover before you commit, then move: a fake soaks them up and does not fight back like the real thing.
-- For teammates: Watch where a fake gets shot from and call out the shooter.
-- What others see: Your own side sees a fake with a faint outline and a decoy icon; the enemy sees none of this.
-- Controls: Driver / pilot: LMB Autocannon, Q Heron Mask · Gunner: LMB Repair tool
-
-#### Strong against
-
-- Marksman / overwatch (role): A careful shot spent on a fake is one that misses the real target.
-- Artillery / siege (role): Long guns pick targets far off, where a fake is hardest to tell from the real thing.
-- Structures (target): Its drones or minions help it against buildings and fixed defences, so it need not face them alone.
-- Deploy a turret (ability): Its drones or minions can make a turret waste its fire on them.
-- Medium (armour): Its weapons deal damage that is strong against this armour.
-
-#### Countered by
-
+- Small arms (weapon): Fast-firing rifles in a group can shoot the hunter down before it reaches anyone.
+- Tank / ground vehicle (class): Machines are not its prey, so they ignore the strike and can kill the hunter.
 - Detector (sensor): A detector tells its fakes from real units, so they draw no fire.
 - Reveal an area (ability): A scan over the area shows which units are real.
 - Splash (weapon trait): Area damage clears fakes and real units alike, with no need to tell them apart.
-- Anti-air (role): Anti-air guns and flak can shoot down whatever it sends into the air.
-- EMP (weapon): EMP can destroy its drones or minions, and hacking can shut them off for a moment.
 
 #### Strengths
 
+- Infantry (can hit): Its strike can kill a soldier outright, whatever their health or armour. Paid for by: Execute one kind of target (ability).
 - Spawn a decoy (ability): Its fakes draw fire and attention, so the enemy cannot be sure what is real. Paid for by: Spawn a decoy (ability).
-- Launch drones (ability): Its drones or minions can work round corners and soak a few shots, so one player can press two places at once. Paid for by: Launch drones (ability).
-- Driver + gunner (crew): Two players can split steering and shooting, and cover more at once. Paid for by: Driver + gunner (crew).
-- Repair tool (weapon): Teammates who would have limped home stay in the fight. Paid for by: Repair tool (weapon).
+- Fast (speed): Fights that turn sour are easy to leave before they finish you. Paid for by: Fast (speed).
 
 #### Weaknesses
 
+- Execute one kind of target (ability): The strike works only on one kind of target and only up close; against anything else it is useless.
+- Execute one kind of target (ability): Stands locked in a long finishing move, and if it dies before the blow lands, the victim survives.
 - Spawn a decoy (ability): The fakes do little or no harm and break easily, so an enemy who checks them loses little.
-- Launch drones (ability): Its drones or minions can be shot down, usually fall if their owner dies, and take time or money to replace.
-- Driver + gunner (crew): Alone at the controls, you miss what a partner would catch.
-- Repair tool (weapon): It cannot hurt anyone, however badly you want it to.
+- Fast (speed): Racing ahead of your team leaves you alone when trouble comes.
 
 #### Balance hints
 
-Cost Medium, power 5 of 10, complexity 6 of 10, 2 keys. Without its parts: cost Very low, power 4.
+Cost Medium, power 4 of 10, complexity 6 of 10, 3 keys. Without its parts: cost Low, power 3.
 
 #### Counterplay
 
+- Shoot it before it strikes: turn the whole group's fire on it the moment it shows itself, so it never gets its chance.
+- Stay together: it takes one victim at a time, and the victim's friends can turn on it right after its strike.
 - Test it with a few shots from far off, then move: a fake is frail and never answers like the real thing.
-- Before you answer a suspicious push, sweep it with a scan or a detector to see what is real.
-- Shoot its drones or minions: each has its own health, so steady fire brings it down.
 
 #### Inspiration
 
-- Patterns: `spawn-decoy`, `launch-drones`
-- Source units: `sc2.protoss.sentry`
-
-### Koi Grace
-
-A small Empire powered suit that hunts armour with a cannon and side plasma guns. The anchor cable keeps them from backing away while Bamboo Veil gets close.
-
-*A small Empire walker: A field hides it and nearby allies from the enemy and keeps renewing itself.*
-
-Walker / mech · T2 · Empire · role: Anti-armour · spice 3 · seed `empire-t2-35~1`
-
-#### Body
-
-- Moves: Two legs (Pivot (tank controls)), Fast speed
-- Body: Power suit, Small; Crewed machine; Open
-- Armour: Light (Single health bar)
-- Sensors: Medium sight; Detector
-- Crew: Solo
-- On death: Pilot eject
-
-#### Weapons
-
-- Main: Cannon, Armour-piercing damage, Projectile, Medium range, Slow turret mount; hits Infantry, Ground vehicles, Low air, Structures; traits: Overheat; fired from the Driver / pilot seat
-
-#### Parts
-
-- Main gun: **Twin barrels**. Two barrels fire in turn. Hold the trigger for a second and both go at once. In a fight: after both at once, both are empty.
-- Head: **Drone pad**. A small drone circles you and points at the nearest hidden enemy. In a fight: one stray shot takes it down for twenty seconds. Costs: +10% price.
-- Chest: **Folding gun shield**. Stand still for a second and two plates fold out in front of you. In a fight: your back stays bare, and the plates fold in when you move. Costs: +5% price, 5% slower.
-- Shoulders: **Side plasma guns** (fires by itself). One on each flank. They shoot whatever comes close on their own side. In a fight: short reach, and they never look ahead. Costs: +15% price, 5% slower.
-- Back: **Anchor cable**. Fires a hook into the nearest wall by itself when you fall or get pushed. In a fight: someone can cut the cable. Costs: +5% price.
-- Legs and feet: **Stomping soles**. Every heavy step makes small units stumble. In a fight: everyone can feel you coming. Costs: +5% price, 5% slower.
-- All parts together: +40% price, 15% slower.
-
-#### How the parts work together
-
-- The anchor cable keeps them from backing away while Bamboo Veil gets close.
-- The drone pad shows you where they are, and the cannon only needs a clear line.
-- The folding gun shield takes the hits on the way in, so Bamboo Veil gets there.
-- The stomping soles slow them down just enough for the cannon to hit.
-
-#### One fight
-
-1. Let the anchor cable carry you in before they can set up.
-2. Hold on until both barrels of the cannon are ready.
-3. Leave behind Bamboo Veil.
-
-#### At the first rank, choose one
-
-- Inside: **Hidden hatch**. When the hull dies you get out on the far side, unseen. In a fight: you are on foot with a pistol. Costs: +5% price.
-- Back: **Cable drum**. Unrolls a tripwire between you and the last corner. Wheels and legs get tangled in it. In a fight: one cable at a time. Costs: +5% price.
-
-#### Abilities
-
-- **Bamboo Veil** (signature): Passive. A field hides it and nearby allies from the enemy and keeps renewing itself. Scans and spotting passes show what is inside for only a moment.
-- **Drain health**: Active, Medium cooldown, key R. The link takes firepower instead of health: the longer it holds, the softer the enemy hits and the harder you do, and you keep the gain for a while. Your team sees who is on the link.
-- **Snare an area**: Active, Short cooldown, key Shift. On Shift, a spat burst splashes an area: everyone it touches is slowed to a crawl for a few seconds, cannot use escape moves and can still shoot.
-
-#### Team play
-
-Bait and trap: Protect it, and move while it keeps the enemy guessing.
-
-#### How it plays
-
-- As the player: Park beside a flank, an objective or a revive to hide what is there; the field is always on, with no key to press. Press R with an enemy in reach: what they lose comes to you. Press Shift to snare a spot where enemies are bunched or about to run; what counts is how many you catch and whether your team shoots them while they cannot leave.
-- Facing it: Lost sight is itself a warning: where your view or map suddenly tells you nothing, something is being hidden.
-- For teammates: Use their doubt: what they can't see may be your full squad or nothing at all, so they must send someone to check.
-- What others see: What it hides is not drawn on the enemy's screen or minimap.
-- Controls: LMB Cannon, R Drain health, Shift Snare an area
-
-#### Strong against
-
-- Scout / recon (role): It robs enemy scouts of what they would have reported.
-- Artillery / siege (role): Long-range guns that rely on spotters lose track of their targets.
-- Long (sight): Seeing far is little help against it.
-- Frontline assault (role): An enemy who counts on firepower loses the most when it is taken away.
-- Slow or less (speed): A slow enemy can't get out of its reach, so the link takes from them for its full time.
-
-#### Countered by
-
-- Reveal an area (ability): A scan shows what is there again, at least for a moment.
-- Raider / flanker (role): Fast flankers get close, see what is there for themselves and hunt it down.
-- Splash (weapon trait): Area fire can hit hidden targets without needing to see them.
-- Long or more (range): Long-range attackers hurt it from beyond its reach, so it has nobody to feed on.
-- Fast or more (speed): Fast enemies can be out of its reach before the drain has paid off.
-
-#### Strengths
-
-- Shroud an area (ability): Hides teammates from enemies watching from outside, so the enemy cannot read a push until it arrives. Paid for by: Shroud an area (ability).
-- Drain health (ability): It grows stronger while the enemy on its link grows weaker, which turns an even duel. Paid for by: Drain health (ability).
-- Snare an area (ability): It slows or holds a whole group at once and shuts off their escapes, so the team can finish them. Paid for by: Snare an area (ability).
-- Detector (sensor): Hidden and disguised enemies near you are exposed to your whole team. Paid for by: Detector (sensor).
-
-#### Weaknesses
-
-- Shroud an area (ability): A moving dark patch tells the enemy that something is coming, and anyone who walks in sees what is there.
-- Drain health (ability): The link needs time: broken early, it has stolen next to nothing.
-- Snare an area (ability): It stops feet and not guns, and a missed throw leaves nothing while it recharges.
-- Detector (sensor): To reveal anyone you must get close to where they wait.
-
-#### Balance hints
-
-Cost Medium, power 6 of 10, complexity 4 of 10, 2 keys. Without its parts: cost Low, power 5.
-
-#### Counterplay
-
-- Send a scout, or any unit, to look in person: it sees everything within its own sight.
-- Find and kill the unit behind it, and its team loses this advantage.
-- Keep your distance or put cover between you: its drain reaches only so far.
-- Spread out, so that one throw catches one of you and not the whole group.
-
-#### Inspiration
-
-- Patterns: `shroud-area`, `drain-health`, `snare-in-area`
-- Source units: `ra1.allied.mobile-gap-generator`
+- Patterns: `execute-target`, `spawn-decoy`
+- Source units: `ra1.soviet.attack-dog`, `supcom.aeon.galactic-colossus`, `tempest-rising.dynasty.voltaic-tank`
 
 ### Pine Mist
 
-A small Empire scouting robot with a set of blades and side lasers. Gale Leap (Space) gets you there before they turn around, and up close the blades win.
+A small Empire scouting robot with a set of blades and a paired plasma gun. The signal relay finds them first, and Gale Mend (Q) reaches them behind a wall.
 
-*A small Empire drone: The charge smashes through light cover and props, leaving gaps the team can use, knocks enemies aside and slows those near where it stops*
+*A small Empire drone: A short sweep in a wide cone ahead of you, through walls, that highlights everyone it finds for a moment.*
 
 Drone / support · T3 · Empire · role: Scout / recon · spice 3 · seed `empire-t3-26~2`
 
 #### Body
 
-- Moves: Tracks (Pivot (tank controls)), Medium speed; Boost
+- Moves: Tracks (Pivot (tank controls)), Medium speed
 - Body: Micro-bot, Small; Uncrewed machine; Open
 - Armour: Medium (Evasive, Directional armour)
 - Sensors: Short sight; Detector
@@ -962,101 +962,100 @@ Drone / support · T3 · Empire · role: Scout / recon · spice 3 · seed `empir
 #### Parts
 
 - Main gun: **One, two, three**. Two quick cuts, and the third one goes through any armour. In a fight: stop after two and you start over.
-- Top: **Blinker lamp**. Flickers so fast that homing shots lose you. In a fight: hurts the eyes of teammates who stand too close. Costs: +5% price.
-- Rim: **Side lasers** (fires by itself). Fire outwards while you circle a target. In a fight: nothing happens when you hang still. Costs: +10% price, 5% slower.
-- Rear: **Cable drum**. Unrolls a tripwire between you and the last corner. Wheels and legs get tangled in it. In a fight: one cable at a time. Costs: +5% price.
+- Beside the gun: **Paired plasma gun** (fires by itself). A second gun that repeats your last shot half a second later. In a fight: it repeats your misses too. Costs: +10% price, 5% slower.
+- Front: **Glare lamps**. Whoever you shine on shows up for your whole team, and can't see past the light. In a fight: the light gives you away at any distance. Costs: +5% price.
+- Rear: **Signal relay**. Teammates in reach share what they see through you. In a fight: cut off by smoke. Costs: +5% price.
 - Motors: **Magnet feet**. Stick to walls and hulls, also to the enemy's. In a fight: they can brush you off against a wall. Costs: +5% price, 5% slower.
-- Core: **Crumple frame**. The hit that should break you leaves you with a sliver of health, once. In a fight: afterwards you fly crooked. Costs: +5% price.
+- Core: **Black box**. Whoever destroys you stays visible to your team for half a minute. In a fight: it only works once you are gone. Costs: +5% price.
 - All parts together: +30% price, 10% slower.
 
 #### How the parts work together
 
-- Gale Leap (Space) gets you there before they turn around, and up close the blades win.
-- The blinker lamp hides the last stretch, so Gale Leap (Space) starts at arm's length.
-- The crumple frame takes the hits on the way in, so the side lasers get there.
-- The cable drum keeps them from backing away while the blades get close.
+- The signal relay finds them first, and Gale Mend (Q) reaches them behind a wall.
+- The magnet feet hide the last stretch, so the blades start at arm's length.
+- Gale Mend (Q) shows you where they are, and the paired plasma gun only needs a clear line.
+- The glare lamps slow them down just enough for the paired plasma gun to hit.
 
 #### One fight
 
-1. Get close behind the blinker lamp before anyone looks your way.
+1. Get close behind the magnet feet before anyone looks your way.
 2. Go through them with the blades, not up to them.
-3. Then use Gale Leap (Space) to be somewhere else at once.
-4. Leave behind the magnet feet.
+3. Then use Gale Mend (Q) so everyone sees what is left.
+4. There is no way out. Win it, or do not start it.
 
 #### At the first rank, choose one
 
-- Motors: **Electric motor**. No engine noise at all below half speed. In a fight: you charge it by driving fast, and then you are loud. Costs: +10% price, 5% slower.
+- Top: **Loudspeaker**. Teammates close by reload faster as long as you keep firing. In a fight: your position shows on the enemy map while it plays. Costs: +5% price.
 - Front: **Folding gun shield**. Stand still for a second and two plates fold out in front of you. In a fight: your back stays bare, and the plates fold in when you move. Costs: +5% price, 5% slower.
 
 #### What it cannot do
 
 - Its reach is short. Stay two houses away.
 - It can't touch anything that flies.
-- It sees no more than you do: come from the side.
 
 #### Abilities
 
-- **Gale Leap** (signature): Active, Long cooldown, key Space. The charge smashes through light cover and props, leaving gaps the team can use, knocks enemies aside and slows those near where it stops; it can be shot the whole way, and knockback doesn't stop it, but a stun does.
-- **Shrug off control**: Passive. No key: the unit cannot be taken over, so takeovers fail on it, while slows and stuns still work.
-- **Lay smoke**: Active, Short cooldown, key R. The smoke follows you as you move for its duration, a moving cover for you and those beside you.
+- **Gale Mend** (signature): Active, Long cooldown, key Q. A short sweep in a wide cone ahead of you, through walls, that highlights everyone it finds for a moment.
+- **A shield that absorbs damage**: Active, Medium cooldown, key R. On R, wrap the teammate under the cursor in a shield for a few seconds, to save them from a burst or let them finish what they started.
+- **Execute one kind of target**: Triggered. Its close-range strike kills a soldier outright but can't hit anything else.
 
 #### Team play
 
-Setup and finisher: A dasher opens fights by reaching the back line first, and teammates follow up while the enemy turns to face it.
+Setup and finisher: The scanner finds targets for snipers, artillery and called strikes beyond their own sight.
 
 #### How it plays
 
-- As the player: Press Space to surge ahead far faster than your normal pace. Once it is spent you are back at that pace until the dash returns, so pick the moment. No key: whatever you shrug off fails on you or bites far less, so do not let those effects hold you back, but watch your health, as ordinary damage still gets through. Use your smoke to shut out enemy guns while your team moves up, or to break off a losing fight.
-- Facing it: A dash has a short tell (an engine rev, a crouch, a flare), so you can get out of its path or put something in the way. Something is clinging to you: hold F to throw it off.
-- For teammates: It can bait: it dashes in to draw fire, then falls back and leads the enemy into your guns.
-- What others see: A clear tell at the start (engine rev, dust kick, exhaust flare) and a streak or after-image along the path, readable from above.
-- Controls: LMB Melee weapon, RMB Melee weapon, Space Gale Leap, R Lay smoke
+- As the player: Scan when your team needs eyes: before a push, when a flank has gone quiet, or when a hidden enemy is about. Press R to raise the shield just before the big hit lands: too early and it is waited out or shot away, too late and it saves nothing. You pick prey, not fights: your strike kills outright only the right target at the right moment.
+- Facing it: A visible pulse or sweeping ring and a sound tell you that you have been revealed; you have a few seconds before the enemy team reacts. Something is clinging to you: hold F to throw it off.
+- For teammates: The scan is the team's answer to enemies that hide, so act on it while it shows them.
+- What others see: A team-coloured pulse or sweep shows the scan going out, visible to both teams.
+- Controls: LMB Melee weapon, RMB Melee weapon, Q Gale Mend, R A shield that absorbs damage
 
 #### Strong against
 
-- Lobbed (delivery): Shells that take a while to land on a point miss a unit that bursts out of the impact area.
-- Take control (ability): A unit that relies on seizing its enemies gets nothing from it.
-- Marksman / overwatch (role): A marksman needs a clear line of sight to a target, which the cloud takes away.
-- Medium (armour): Its weapons deal damage that is strong against this armour.
-- Heavy (armour): Its weapons deal damage that is strong against this armour.
+- Stealth (sensor): Stealthy units are shown to the whole team for as long as the reveal lasts.
+- Cloak (ability): Cloaked units inside the scan are uncovered for the team.
+- Burrow or submerge (ability): Burrowed or submerged units inside the scan are uncovered for the team.
+- Shroud an area (ability): A scan lights up what hides under a shroud field, at least for a moment.
+- Marksman / overwatch (role): A shield up in time eats a sniper's one big shot.
 
 #### Countered by
 
-- Root / pin (weapon trait): A root can stop a dash or a charge where it stands and keeps the unit from bursting away.
-- Slow (weapon trait): A slow can cut its bursts of speed short.
-- Set up the big hit (ability): A hard freeze stops it like anything else.
-- Long or more (range): Long-range fire never needs to take control of it.
-- Splash (weapon trait): Area fire lands in the cloud without needing to see.
+- Fast or more (speed): Fast units are out of the scanned area before the team can act on what it showed.
+- Heavy or more (armour): A head-on armoured push does not rely on hiding, so the scan has little to uncover.
+- Shield-breaker (weapon trait): Weapons made to break shields strip the shield in a fraction of the time.
+- Damage over time (weapon trait): Lingering damage eats into the shield and goes on after it is gone.
+- Small arms (weapon): Fast-firing rifles in a group can shoot the hunter down before it reaches anyone.
 
 #### Strengths
 
-- Dash (ability): Its charge breaks through light cover and opens new routes for the whole team. Paid for by: Dash (ability).
-- Shrug off control (ability): Nobody can take control of it and turn it against its own side. Paid for by: Shrug off control (ability).
-- Lay smoke (ability): The cloud moves with you, so it covers a whole advance or retreat instead of one spot. Paid for by: Lay smoke (ability).
+- Scout / recon (role): Finds hidden enemies and targets for the team beyond its own sight. Paid for by: Reveal an area (ability).
+- A shield that absorbs damage (ability): It can put the shield on a teammate, saving them from a burst that would have killed them. Paid for by: A shield that absorbs damage (ability).
+- Infantry (can hit): Its strike can kill a soldier outright, whatever their health or armour. Paid for by: Execute one kind of target (ability).
 - Detector (sensor): Hidden and disguised enemies near you are exposed to your whole team. Paid for by: Detector (sensor).
 
 #### Weaknesses
 
-- Dash (ability): It can be shot all along its charge, and a stun stops it halfway.
-- Shrug off control (ability): Only takeovers are blocked; it can still be slowed, stunned and destroyed.
-- Lay smoke (ability): The cloud is no shield: fire aimed at the ground still lands, and enemies who walk in see what is right beside them.
+- Reveal an area (ability): Information only: the scan deals no damage, so it is wasted unless the team acts on it.
+- A shield that absorbs damage (ability): The shield holds only so much for only so long, and while it recharges there is nothing in the way.
+- Execute one kind of target (ability): The strike works only on one kind of target and only up close; against anything else it is useless.
 - Detector (sensor): To reveal anyone you must get close to where they wait.
 
 #### Balance hints
 
-Cost Medium, power 3 of 10, complexity 5 of 10, 3 keys. Without its parts: cost Medium, power 2.
+Cost Medium, power 4 of 10, complexity 5 of 10, 3 keys. Without its parts: cost Medium, power 3.
 
 #### Counterplay
 
-- Read the tell and get out of its path, or put a wall, a barrier or a heavy teammate in the way.
-- Slow, root or stun it: a slow shortens the burst, and a root or stun stops a charge where it stands.
-- Read its mark before you spend an ability on it: whatever it shrugs off is wasted or weakened there, so keep that for its friends and use what still works.
-- If someone hides in the cloud, fire blind into it with grenades, mortars or other area weapons; they need no line of sight.
+- A scan does no damage by itself: get into hard cover or move before their team can act on it.
+- Hunt the unit that scans: with it gone, their team gets no new scans.
+- Stop firing into it: a shield holds only so much for only so long, so wait it out and spend your burst once it is gone.
+- Shoot it before it strikes: turn the whole group's fire on it the moment it shows itself, so it never gets its chance.
 
 #### Inspiration
 
-- Patterns: `dash`, `shrug-off-control`, `lay-smoke`
-- Source units: `dow1.orks.squiggoth`, `sc2.terran.medivac`, `tempest-rising.dynasty.tempest-sphere`
+- Patterns: `reveal-area`, `raise-shield`, `execute-target`
+- Source units: `ra1.allied.spy`, `sc2.protoss.oracle`
 
 ## One wild card per flavour
 
@@ -1065,11 +1064,11 @@ of which you fire two yourself, and the third seven parts that match as well as 
 
 ### Hail-3
 
-A small Soviet spider drone that clears out soldiers with a machine gun, a paired plasma gun, side tesla coils and a sting. You can never take more than one hit. Each kill gives you one more.
+A small Soviet spider drone that clears out soldiers with a set of blades, a paired machine gun, side tesla coils and a sting. You never stand still. The faster you go, the less each hit does.
 
-*A small Soviet drone: While its weapon is tied to an enemy, the link also draws the two of them together, so running away takes real speed or a jump.*
+*A small Soviet drone: Keep a beam on the target until the strike lands; it is called off if you let go, are stunned or die, and you cannot fire meanwhile.*
 
-Drone / support · T3 · Soviets · role: Anti-infantry, Engineer / builder (also), Area denial (also) · spice 5 · seed `soviet-wild-7~2`
+Drone / support · T3 · Soviets · role: Anti-infantry, Frontline assault (also) · spice 5 · seed `soviet-wild-7~2`
 
 #### Body
 
@@ -1082,339 +1081,352 @@ Drone / support · T3 · Soviets · role: Anti-infantry, Engineer / builder (als
 
 #### Weapons
 
-- Main: Machine gun, Fire damage, Projectile, Medium range, Free aim mount; hits Infantry, Ground vehicles, Low air, Structures; traits: Mark, Root / pin; fired from the Driver / pilot seat
+- Main: Melee weapon, Melee damage, Attach, Melee range, Free aim mount; hits Infantry, Ground vehicles, Structures; traits: Splash, Silence / disarm; fired from the Driver / pilot seat
 
 #### Parts
 
-- Main gun: **Marks what it hits**. Whatever you hit glows for your team for three seconds. In a fight: it does a little less damage by itself.
-- Beside the gun: **Paired plasma gun** (fires by itself). A second gun that repeats your last shot half a second later. In a fight: it repeats your misses too. Costs: +10% price, 5% slower.
+- Main gun: **Bites and holds**. Grips one target. As long as you hold on, neither of you moves. In a fight: neither of you moves.
+- Beside the gun: **Paired machine gun** (fires by itself). A second gun that repeats your last shot half a second later. In a fight: it repeats your misses too. Costs: +10% price, 5% slower.
 - Top: **Blinker lamp**. Flickers so fast that homing shots lose you. In a fight: hurts the eyes of teammates who stand too close. Costs: +5% price.
 - Front: **Search eye**. One bright eye: what it looks at for a second stays marked. In a fight: the eye is a weak spot. Costs: +5% price.
 - Rim: **Side tesla coils** (fires by itself). Fire outwards while you circle a target. In a fight: nothing happens when you hang still. Costs: +10% price, 5% slower.
 - Rear: **Sting** (fires by itself). Pokes the first enemy that touches you. In a fight: one poke every eight seconds. Costs: +5% price.
-- Motors: **Magnet feet**. Stick to walls and hulls, also to the enemy's. In a fight: they can brush you off against a wall. Costs: +5% price, 5% slower.
+- Motors: **Burst motor**. The first second after standing still is twice as fast. In a fight: you have to stand still for it. Costs: +5% price.
 - Core: **Step memory**. Along a path you walked before you go a third faster. In a fight: predictable: they can put a mine on it. Costs: +5% price.
 - Core: **Overflow valve**. Take three hits in two seconds and steam blasts everyone away from you. In a fight: then it needs half a minute. Costs: +5% price.
-- Breaks a rule: **Always one hit from death**. You can never take more than one hit. Each kill gives you one more. In a fight: there is no second chance. Costs: free.
-- All parts together: +50% price, 15% slower.
+- Breaks a rule: **Can't stop**. You never stand still. The faster you go, the less each hit does. In a fight: you can't wait, hide or guard anything. Costs: +5% price.
+- All parts together: +55% price, 10% slower.
 
 #### How the parts work together
 
-- Rivet Strike (Q) finishes them off, and the last hit turns each kill into something.
-- The sting slows them down just enough for the machine gun to hit.
-- The search eye shows you where they are, and the paired plasma gun only needs a clear line.
-- The side tesla coils need you close, and the step memory closes the gap.
+- The blades keep them inside the spot that Rivet Wall (Q) covers.
+- The endless run shoves them together, right where Rivet Wall (Q) hurts most.
+- The blinker lamp hides the last stretch, so the side tesla coils start at arm's length.
+- The sting slows them down just enough for the search eye to hit.
 
 #### One fight
 
-1. Get close behind the magnet feet before anyone looks your way.
-2. Open up with the machine gun and keep it on them.
-3. Then use Rivet Strike (Q) and do not let go.
-4. Leave behind the blinker lamp.
+1. Get close behind the blinker lamp before anyone looks your way.
+2. Go through them with the blades, not up to them.
+3. Then use Rivet Wall (Q) to make that ground yours.
+4. Leave on the endless run, before they reload.
 
 #### At the first rank, choose one
 
 - Rear: **Cable drum**. Unrolls a tripwire between you and the last corner. Wheels and legs get tangled in it. In a fight: one cable at a time. Costs: +5% price.
-- Rim: **Bumper ring**. You bounce off walls and people without taking harm. In a fight: you also bounce where you don't want to go. Costs: +5% price.
+- Front: **Folding gun shield**. Stand still for a second and two plates fold out in front of you. In a fight: your back stays bare, and the plates fold in when you move. Costs: +5% price, 5% slower.
 
 #### What it cannot do
 
+- Its reach is short. Stay two houses away.
+- It can't touch anything that flies.
 - It does nothing for its team, so catch it when the team is far away.
 
 #### Abilities
 
-- **Rivet Strike** (signature): Active, Medium cooldown, key Q. While its weapon is tied to an enemy, the link also draws the two of them together, so running away takes real speed or a jump.
-- **Capture or sabotage a structure**: Channel, Medium cooldown, key R. Hold in contact to turn an enemy turret, device or building to your team; it keeps its health and works for you until it is retaken.
-- **Leave a hazard zone**: Active, Short cooldown, key Shift. Throw or fire a canister at a spot within reach; it bursts into a burning or toxic pool that lasts a few seconds.
-- **Disable a machine**: Passive. Its hits heat an enemy vehicle to just below its limit, so the vehicle shuts down only if its own firing adds the rest. One that stops shooting in time stays safe.
+- **Rivet Wall** (signature): Channel, Medium cooldown, key Q. Keep a beam on the target until the strike lands; it is called off if you let go, are stunned or die, and you cannot fire meanwhile.
+- **Draw fire**: Active, Long cooldown, key R. On R, enemies around you are marked for a few seconds: they do full damage to you and much less to everyone else.
+- **Slam the ground**: Active, Short cooldown, key Shift. Slam the ground: every enemy in the ring around you is hurt and shoved away from you.
+- **Become invulnerable**: Triggered. For a few seconds every hit heals it instead of hurting it; it starts on a key or by itself when health drops low, then has to recharge.
 
 #### Team play
 
-Setup and finisher: Slow or pin whoever its automatic fire has picked, so that they can't get away, and finish them while they try.
+Needs an escort: A teammate's stun, slow or pull keeps enemies in the circle until impact.
 
 #### How it plays
 
-- As the player: Press Q for fire that aims itself once it has an enemy: give your attention to where you stand and what is coming. Pick a target: a turret or device an enemy player placed, a deployed spawn beacon, or one of the team structures the map provides (a generator, a supply depot, a terminal). Read where the enemy has to walk (a choke, a capture point, the lane behind a retreating tank) and cover it with your zone. Be in place with your team for the moment the enemy machine stops: that is when you can catch it or kill it.
-- Facing it: A bright line shows that fire which aims itself has picked you: move away from it at once, because standing still only feeds it.
-- For teammates: Stay close and guard it, because fire that aims itself can't deal with everybody at once.
-- What others see: A bright line runs from the gun that aims itself to the enemy it has picked, seen by both teams; it thins and flickers as that enemy nears the edge of its reach.
-- Controls: LMB Machine gun, Q Rivet Strike, R Capture or sabotage a structure, Shift Leave a hazard zone
+- As the player: Press Q, mark the target spot and confirm; the strike lands there after a set delay. Press R when a teammate is in trouble: for a few seconds the fire meant for them hurts them less or comes to you. Get in among several enemies on the ground, then slam: the ring hits all of them at once, and you do not have to aim. No key: each attack run is a commitment, and aimed fire can't stop it.
+- Facing it: A warning appears at the spot with a rising sound; leave it or get behind hard cover. Something is clinging to you: hold F to throw it off.
+- For teammates: Spotters matter: a scout or a reveal finds targets beyond the caster's own sight.
+- What others see: A team-coloured marker on the ground at the target that both teams see, with a shrinking ring or countdown and a rising sound.
+- Controls: LMB Melee weapon, Q Rivet Wall, R Draw fire, Shift Slam the ground
 
 #### Strong against
 
-- Long or more (range): Long-range shooters lose the distance they live on.
-- Slow or less (speed): A slow enemy can't pull free, so the tether runs for its full time.
-- Deploy a turret (ability): Enemy turrets and devices are its targets: it can get at them up close without having to shoot them down.
-- Host a spawn point (ability): A deployed spawn point is a prize for it: getting at one can spoil the enemy's way back to the front.
-- Crewed machine (nature): Tanks, walkers and other crewed machines are crippled while the effect lasts.
+- Structures (target): Buildings, turrets and deployables cannot dodge the strike.
+- Deploy / anchor (movement trait): Deployed units cannot pack up and leave before impact.
+- Slow or less (speed): Slow units cannot clear the marked area in time.
+- Marksman / overwatch (role): A marksman picking off weak teammates finds that those shots hardly hurt while the call lasts.
+- Squad (crew): Soldiers who move as a group stand inside one ring together, and all of them are hit.
 
 #### Countered by
 
-- Frontline assault (role): It draws a brawler right to where a brawler wants to be.
-- Teleport (movement trait): One jump past the end of the leash breaks the link and wins the distance back.
-- Infantry (class): Several soldiers at once: it is dragged into the group while its weapon is on one of them.
-- Machine gun (weapon): Sustained fire around the structure can kill the capturer while it works.
-- Lay mines (ability): Mines around key structures catch capturers on the way in.
+- Fast or more (speed): Fast units are out of the circle long before impact and can close on the caster.
+- Raider / flanker (role): Flankers reach the caster while it is busy aiming at a far target.
+- Long or more (range): Long-range enemies stand outside its call and shoot whom they like.
+- Deal damage as a share of health (ability): Damage that takes a share of its health makes soaking up fire a bad bargain.
+- Aircraft (class): Fliers feel nothing of the wave and can shoot from above it all day.
 
 #### Strengths
 
-- Tether your guns to a target (ability): Its victim cannot simply run: the link reels them in while the weapon keeps firing. Paid for by: Tether your guns to a target (ability).
-- Engineer / builder (role): Takes enemy turrets and structures over and keeps them working for its own team until they are retaken. Paid for by: Capture or sabotage a structure (ability).
-- Area denial (role): Denies ground: enemies must leave the zone, go round it or pay to cross. Paid for by: Leave a hazard zone (ability).
-- Disable a machine (ability): Heats enemy machines to the brink, so one that keeps on firing shuts itself down. Paid for by: Disable a machine (ability).
+- Bombard an area (ability): Lands a heavy hit on a chosen spot, hard enough to clear a point or wreck a deployed vehicle. Paid for by: Bombard an area (ability).
+- Draw fire (ability): For a few seconds it takes the heat off its teammates, who can shoot, heal or get away. Paid for by: Draw fire (ability).
+- Slam the ground (ability): Hits every enemy on the ground around it at once, with no need to aim. Paid for by: Slam the ground (ability).
+- Become invulnerable (ability): For a few seconds every hit heals it, and the window can start by itself to save it at low health. Paid for by: Become invulnerable (ability).
 
 #### Weaknesses
 
-- Tether your guns to a target (ability): The link pulls it toward its victim as well, and so toward the friends of its victim.
-- Capture or sabotage a structure (ability): It has to reach the structure and stay next to it while the work runs, exposed and unable to shoot.
-- Leave a hazard zone (ability): The zone is fixed to the ground and shows its edge, so alert enemies simply walk round it; its value depends on placement.
-- Disable a machine (ability): A machine that holds its fire for a moment never shuts down, and the heat does nothing to soldiers.
+- Bombard an area (ability): The strike lands only after a warning, so alert, mobile enemies step out of it; it pays off mostly on slow or stationary targets.
+- Bombard an area (ability): It must stand exposed and hold the beam until impact, unable to fight, and the strike is lost if it is interrupted.
+- Draw fire (ability): It asks to be shot at, and afterwards it has to recharge while the enemies are still close.
+- Slam the ground (ability): The ring starts right under it, so it has to get in among the enemy before the slam does anything.
+- Become invulnerable (ability): Outside its short window it has no protection, and one blow that takes it from healthy to dead beats the automatic start.
 
 #### Balance hints
 
-Cost Very high, power 7 of 10, complexity 6 of 10, 3 keys. Without its parts: cost High, power 3.
+Cost Very high, power 9 of 10, complexity 7 of 10, 3 keys. Without its parts: cost High, power 5.
 
 #### Counterplay
 
-- Open the distance: out of its reach, fire that aims itself can't touch you.
-- Go for its user: the fire takes only a few of you at a time, so the others are free to close in.
-- Guard the structures that matter: cover the way in with fire, mines or a turret, since it has to get close to work.
-- Step out or go round: the zone is fixed to the ground and shows its edge, so leaving it ends the harm.
-- Kill or drive off the disabler: it has to come within range of your machines to cripple them.
+- Watch for the warning and leave the marked area before impact.
+- Keep moving and spread out; strikes punish stationary and clumped targets.
+- Wait it out: it lasts only a few seconds, so step out of reach or hold your fire, then pick your targets again.
+- Stay out of its reach: the ring has a fixed edge, and nothing beyond that edge is touched.
+- Stop wasting fire and wait it out: back off, reposition and save your burst for the moment it ends.
 
 #### Inspiration
 
-- Patterns: `tether-to-target`, `capture-structure`, `leave-hazard-zone`, `disable-machine`
-- Source units: `sc2.terran.cyclone`
+- Patterns: `bombard-area`, `draw-fire`, `ground-slam`, `become-invulnerable`
+- Source units: `iron-harvest.rusviet.nakovalnya`, `supcom.cybran.plan-b`, `uaw.hierarchy.orlok-the-eternal`
 
-### Icefall E7
+### Aster A2
 
-A small Allied soldier that clears out soldiers with an autocannon, an under-barrel freeze ray, a helmet sound cannon and a backpack laser. You pull yourself along with a harpoon: slow to start, very fast in a straight line.
+A small Allied support soldier with a laser, a missile launcher, an under-barrel freeze ray, a helmet sound cannon and a backpack tesla coil. You can never take more than one hit. Each kill gives you one more.
 
-*A small Allied soldier: On Q, plant a small node.*
+*A small Allied soldier: On Q, tag one enemy under the cursor: your team sees it and hits it harder until the tag runs out.*
 
-Infantry · T1 · Allies · role: Anti-infantry, Anti-air (also), Scout / recon (also) · spice 5 · seed `allied-wild-38~1`
+Infantry · T3 · Allies · role: Support · spice 5 · seed `allied-wild-38`
 
 #### Body
 
 - Moves: Jetpack / wings (Strafe), Fast speed
-- Body: Humanoid, Small, 4 bodies; Organic; Open
-- Armour: Unarmoured (Interceptor)
-- Sensors: Long sight; Lingering sight
-- Crew: Squad
-- On death: Respawn
-
-#### Weapons
-
-- Main: Autocannon, Explosive damage, Projectile, Medium range, Limited arc mount; hits Infantry, Ground vehicles, Low air, High air, Structures; traits: Splash; fired from the Driver / pilot seat
-
-#### Parts
-
-- Main gun: **Twin barrels**. Two barrels fire in turn. Hold the trigger for a second and both go at once. In a fight: after both at once, both are empty.
-- Under the barrel: **Under-barrel freeze ray** (fires by itself). Every tenth shot fires this one as well. In a fight: you have to keep count. Costs: +10% price.
-- Helmet: **Helmet sound cannon** (you fire it). Fires along at whatever you look at. In a fight: small shots: they only finish the job. Costs: +10% price.
-- Chest: **Shaped chest plate**. Shots from the front slide off as long as you walk forwards. In a fight: it does nothing when you back away. Costs: +10% price, 5% slower.
-- Shoulders: **Rolled blanket**. Sit still in cover for five seconds and you mend a little. In a fight: you are fast asleep to anyone who sneaks up. Costs: +5% price.
-- Backpack: **Backpack laser** (you fire it). Kneel, and it fires over your shoulder at your cursor. In a fight: only while you kneel. Costs: +15% price, 5% slower.
-- Boots: **Slide pads**. Let go of the keys while you run and you slide behind the next cover. In a fight: you can't stop halfway. Costs: +5% price.
-- Breaks a rule: **Moves by cable**. You pull yourself along with a harpoon: slow to start, very fast in a straight line. In a fight: without a wall to hook, you are stuck. Costs: +10% price.
-- All parts together: +65% price, 10% slower.
-
-#### How the parts work together
-
-- The harpoon holds a target still, so the autocannon can't miss.
-- The rolled blanket keeps the group standing while Aster Aid (Q) gives it a reason to stay together.
-- The under-barrel freeze ray slows them down just enough for the helmet sound cannon to hit.
-- Aster Aid (Q) covers the ground around you while the backpack laser needs your attention.
-
-#### One fight
-
-1. Get close behind the slide pads before anyone looks your way.
-2. Hold on until both barrels of the autocannon are ready.
-3. Then use Aster Aid (Q) to make that ground yours.
-4. Leave on the harpoon, before they reload.
-
-#### At the first rank, choose one
-
-- Belt: **Shell mixer**. Every fourth shot is a sharp one that weakens the armour it hits. In a fight: you have to count. Costs: +5% price.
-- Helmet: **Tall crest**. Teammates who can see your crest hold their aim under fire. In a fight: so do enemies, on you. Costs: +5% price.
-
-#### Abilities
-
-- **Aster Aid** (signature): Active, Medium cooldown, key Q. On Q, plant a small node. The ground around it slowly turns into your team's ground, where teammates move faster and enemies who cross it are seen. Break the node and the patch shrinks away.
-
-#### Team play
-
-Spotter: Pick your fights near the ground it has spread: there it has the edge and the enemy does not.
-
-#### How it plays
-
-- As the player: Lay your ground before the fight and where the fight will be: a lane to the objective, a flank route, the spot your side falls back to.
-- Facing it: Ground in the enemy team's colour means they have the edge there: step off it, draw them away, or clear it before you fight.
-- For teammates: Say early which route or spot the team will use next, so it can have its ground ready there.
-- What others see: The patch spreads in its team's colour with a clear rim, so both sides can read where it ends and which way it grows.
-- Controls: LMB Autocannon, Q Aster Aid
-
-#### Strong against
-
-- Unarmoured (armour): Its weapons deal damage that is strong against this armour.
-- Light (armour): Its weapons deal damage that is strong against this armour.
-- Structures (target): Its weapons deal damage that is strong against this kind of target.
-
-#### Countered by
-
-- Raider / flanker (role): Quick raiders clear the patches that nobody is watching.
-- Artillery / siege (role): Long-range fire wins the fight from outside the patch, so nobody has to step onto it.
-- Kinetic (damage): This kind of damage works well against this unit's armour, shields or body.
-- Explosive (damage): This kind of damage works well against this unit's armour, shields or body.
-- Fire (damage): This kind of damage works well against this unit's armour, shields or body.
-
-#### Strengths
-
-- Spread favoured ground (ability): Gives its side ground to fight on where it has the edge and the enemy gains nothing. Paid for by: Spread favoured ground (ability).
-- Lingering sight (sensor): Anyone you glimpse stays marked, so your team can hunt them down. Paid for by: Lingering sight (sensor).
-- Fast (speed): Fights that turn sour are easy to leave before they finish you. Paid for by: Fast (speed).
-- Splash (weapon trait): Bunched enemies all pay for standing close to each other. Paid for by: Splash (weapon trait).
-
-#### Weaknesses
-
-- Spread favoured ground (ability): The edge stays on the ground it covers: lured elsewhere, or with the patch cleared, it counts for nothing.
-- Lingering sight (sensor): Marks fade within moments, so slow teammates miss their chance.
-- Fast (speed): Racing ahead of your team leaves you alone when trouble comes.
-- Splash (weapon trait): Against a single target, the wide blast is mostly wasted.
-
-#### Balance hints
-
-Cost Medium, power 4 of 10, complexity 3 of 10, 1 key. Without its parts: cost Very low, power 1.
-
-#### Counterplay
-
-- Fight it elsewhere: the ground helps only the side that spread it, so draw the fight off the patch or wait until they leave it.
-- Clear the ground before you push: once its hold on a spot is broken, the patch fades and so does the advantage.
-
-#### Inspiration
-
-- Patterns: `spread-favoured-ground`
-- Source units: `sc2.zerg.queen`, `sc2.zerg.overlord`
-
-### Maple Current
-
-A small Empire breakthrough war beast with a shotgun, an autocannon and a chest sound cannon. You fold into a ball and roll over anything in the way.
-
-*A small Empire soldier: It springs by itself from enemy to enemy, and every one it finishes off buys another spring, so a crowd of weak targets keeps it going.*
-
-Infantry · T3 · Empire · role: Frontline assault, Anti-air (also), Scout / recon (also) · spice 5 · seed `empire-wild-23~5`
-
-#### Body
-
-- Moves: On foot (Strafe), Slow speed; Leap
-- Body: Creature, Small; Organic; Unique
-- Armour: Medium (Recharging shield, Evasive)
-- Sensors: Short sight; Radar
+- Body: Humanoid, Small; Organic; Open
+- Armour: Unarmoured (Weak point)
+- Sensors: Medium sight; Radar
 - Crew: Solo
 - On death: Respawn
 
 #### Weapons
 
-- Main: Shotgun, Kinetic damage, Hitscan, Short range, Free aim mount; hits Infantry, Ground vehicles, Low air, Structures; traits: Friendly fire; fired from the Driver / pilot seat
-- Second: Autocannon, Kinetic damage, Projectile, Medium range, Free aim mount; hits Infantry, Ground vehicles, Low air, High air, Structures; fired from the Driver / pilot seat
+- Main: Laser, Energy damage, Beam, Medium range, Free aim mount; hits Infantry, Ground vehicles, Low air, Structures; fired from the Driver / pilot seat
+- Second: Guided missiles, Armour-piercing damage, Lock-on, Long range, Free aim mount; hits Infantry, Ground vehicles, Low air, High air, Structures; fired from the Driver / pilot seat
 
 #### Parts
 
-- Main gun: **Scatters small ones**. Breaks open in the air and covers a room. In a fight: a single target catches only a few.
-- Crown: **Head fan**. Opens wide when you stand still, and hides who is behind you. In a fight: it makes you a bigger target. Costs: +5% price.
-- Chest and head: **Chest sound cannon** (fires by itself). Goes off by itself when someone gets within arm's length. In a fight: then it needs ten seconds. Costs: +10% price.
-- Flanks: **Hide plates**. Plates sewn over the flanks: the first hit on each side does nothing. In a fight: one hit per side, then the plate hangs loose. Costs: +5% price, 5% slower.
-- Tail: **Spare-parts rack**. Every wreck you pass gives you a crate. A crate mends the last hit you took. In a fight: room for three crates. Costs: +5% price.
-- Feet: **Soft paws**. You make no sound until you attack. In a fight: hot ground hurts them. Costs: +5% price.
-- Belly: **Second heart**. The hit that should end you leaves you standing, once. In a fight: after that you run a little slower. Costs: +10% price.
-- Belly: **Big stomach**. Swallow a wreck and spit it out as a shot. In a fight: you walk slowly while it is in there. Costs: +5% price, 5% slower.
-- Breaks a rule: **Rolls itself up**. You fold into a ball and roll over anything in the way. In a fight: no brakes, no guns, no view. Costs: +10% price.
-- All parts together: +55% price, 10% slower.
+- Main gun: **Winds up**. The longer you hold, the faster it fires, until people can't walk against it. In a fight: letting go starts it from zero.
+- Under the barrel: **Under-barrel freeze ray** (fires by itself). Every tenth shot fires this one as well. In a fight: you have to keep count. Costs: +10% price.
+- Helmet: **Helmet sound cannon** (you fire it). Fires along at whatever you look at. In a fight: small shots: they only finish the job. Costs: +10% price.
+- Chest: **Dead man's vest**. When you go down, a charge rolls away from you and goes off. In a fight: it makes no difference between sides. Costs: +5% price.
+- Shoulders: **Shoulder camera**. Peeks over walls for you and shows who is behind them. In a fight: it sticks out, and people see it. Costs: +5% price.
+- Backpack: **Backpack tesla coil** (you fire it). Kneel, and it fires over your shoulder at your cursor. In a fight: only while you kneel. Costs: +15% price, 5% slower.
+- Boots: **Spike boots**. You run over ice, rubble and roofs at full speed. In a fight: on metal they ring like a bell. Costs: +5% price.
+- Breaks a rule: **Always one hit from death**. You can never take more than one hit. Each kill gives you one more. In a fight: there is no second chance. Costs: free.
+- All parts together: +50% price, 5% slower.
 
 #### How the parts work together
 
-- Constancy Rush (Space) needs you close, and the roll closes the gap.
-- The shotgun slows them down just enough for the autocannon to hit.
-- The chest sound cannon shoves them together, right where Constancy Rush (Space) hurts most.
-- The stomach makes the wrecks, and the spare-parts rack lives off them.
+- Parhelion Aid (Q) shows you where they are, and the laser only needs a clear line.
+- The missiles make the wrecks, and the last hit lives off them.
+- Parhelion Aid (Q) finds them first, and the shoulder camera reaches them behind a wall.
+- The under-barrel freeze ray slows them down just enough for the helmet sound cannon to hit.
 
 #### One fight
 
-1. Get close behind the soft paws before anyone looks your way.
-2. Put the shotgun where they are going, not where they are.
-3. Then use Constancy Rush (Space) for the big hit.
-4. Leave behind the head fan.
+1. Let the last hit carry you in before they can set up.
+2. Open up with the laser and keep it on them.
+3. Then use Parhelion Aid (Q) so everyone sees what is left.
+4. Leave on the spike boots, before they reload.
 
 #### At the first rank, choose one
 
-- Chest and head: **Steel horns**. Lower your head and run: whoever you hit flies aside. In a fight: you see only the ground while your head is down. Costs: +10% price.
-- Crown: **Tall ears**. You hear engines and footsteps through walls, drawn as rings. In a fight: loud bangs leave you deaf for a while. Costs: +5% price.
+- Backpack: **Shell carrier**. Stand next to a teammate's gun and it reloads twice as fast. In a fight: it goes off when you burn. Costs: +5% price, 5% slower.
+- Shoulders: **Forearm shield**. Raise your arm while you run and bullets from the front glance off. In a fight: you can't shoot with that arm up. Costs: +5% price, 5% slower.
 
 #### What it cannot do
 
-- It is slow. Make it come to you, then go around.
-- It sees no more than you do: come from the side.
+- Nothing on it stops a hit. Whoever shoots first wins.
 
 #### Abilities
 
-- **Constancy Rush** (signature): Active, Medium cooldown, key Space. It springs by itself from enemy to enemy, and every one it finishes off buys another spring, so a crowd of weak targets keeps it going.
-- **Merge two units into one**: Active, Long cooldown, key R. With a partner of the set kind beside you, both give yourselves up for one stronger unit with a new job. There is no way back.
-- **Shoot down shots aimed at allies**: Passive. No key: a quick beam burns missiles and rockets out of the air around it, one after another. Shells and bullets go past it, and a big enough volley swamps it.
+- **Parhelion Aid** (signature): Active, Long cooldown, key Q. On Q, tag one enemy under the cursor: your team sees it and hits it harder until the tag runs out.
+- **Resupply allies**: Active, Medium cooldown, key R. Drop a crate or pack that lies on the ground for a while and refills everyone standing near it.
+- **Heal from a harmful effect**: Passive. While a poison or other lingering damage is on it, it regains health instead of losing it, for as long as the effect lasts.
 
 #### Team play
 
-Setup and finisher: Follow the ride in: while it keeps a group busy, pick off the ones it has struck.
+Setup and finisher: Shoot the marked enemy first; the bonus is wasted on anyone else.
 
 #### How it plays
 
-- As the player: Press Space when several of them stand ahead of you: once the first spring goes, the unit carries you by itself, and you don't steer or shoot. Pick the moment: once you have changed you fight with a different job, so do it when your old job is done or going badly. Bring your cover between your team and the enemy's launchers: every shot it catches is a hit that a teammate doesn't take.
-- Facing it: You see it springing between your friends with a streak behind it: move apart, so it has nowhere to go next.
-- For teammates: Watch where it lands: it often ends among enemies and needs covering fire or a way home.
-- What others see: A bright streak joins each spring to the last, with a sharp sound at every strike.
-- Controls: LMB Shotgun, RMB Autocannon, Space Constancy Rush, R Merge two units into one
+- As the player: Tag an enemy your team is about to shoot: the mark pays off most when everyone hits it at once. Press R to resupply teammates: they get back ammo and charges they have used up. Some harm heals you instead: know what feeds you, use it, and stay wary of everything else.
+- Facing it: A bright mark over you means the whole other team sees you as the target: get into cover or break away until it fades.
+- For teammates: Protect the marker and leave them a clear line of sight, so they can tag the next one.
+- What others see: A bright icon and outline over the marked enemy in the marking team's colour, with a short sound for both sides.
+- Controls: LMB Laser, RMB Guided missiles, Q Parhelion Aid, R Resupply allies
 
 #### Strong against
 
-- Infantry (class): It springs from soldier to soldier, so a tight squad hands it one strike after another.
-- Artillery / siege (role): Once among long-range units it springs from one to the next, and they can't fight up close.
-- Guided missiles (weapon): Picks missiles out of the air before they reach it or its teammates.
-- Rockets (weapon): A lone rocket bursts in the air; only several at once get past the cover.
-- Unarmoured (armour): Its weapons deal damage that is strong against this armour.
+- Heavy or more (armour): A tagged heavy target takes more from every hit, so a whole team can bring it down.
+- Damage over time (weapon trait): Weapons that poison or burn it over time heal it for as long as the effect lasts.
+- Medium (armour): Its weapons deal damage that is strong against this armour.
+- Heavy (armour): Its weapons deal damage that is strong against this armour.
+- Super-heavy (armour): Its weapons deal damage that is strong against this armour.
 
 #### Countered by
 
-- Root / pin (weapon trait): A root holds it where it stands, and the chain breaks off.
-- Heavy or more (armour): Heavy targets soak its strikes and are slow to fall, so the ride gains little against them.
-- Become invulnerable (ability): A protected target takes nothing from its strikes, and the ride is wasted on it.
-- Splash (weapon trait): Units that join gather in one spot, so a single blast catches them together.
-- Long or more (range): Long guns reach it while the change holds it in place and it cannot shoot back.
+- Stealth (sensor): Stealthy enemies are hard to pick out, so they can close in without being tagged.
+- Fast or more (speed): A fast enemy gets into cover before the team can focus the tag.
+- Lay smoke (ability): Smoke cuts the sight a tag needs and hides the target from the team's guns.
+- Raider / flanker (role): Fast flankers get to the source of supply behind the line and cut the refills off.
+- Artillery / siege (role): From beyond the fight, artillery can shell the spot where the supplies are handed out.
 
 #### Strengths
 
-- Chain leap (ability): Carries itself through a group, striking one after another, and is hard to pin down on the way. Paid for by: Chain leap (ability).
-- Merge two units into one (ability): With a partner it can turn into a stronger unit with a new job once its old one is done. Paid for by: Merge two units into one (ability).
-- Shoot down shots aimed at allies (ability): Missiles and rockets burst in the air before they reach it or the teammates beside it. Paid for by: Shoot down shots aimed at allies (ability).
+- Mark a target (ability): Tagging one enemy makes every teammate's hits on it count for more. Paid for by: Mark a target (ability).
+- Support (role): Keeps teammates' ammo and charges topped up at the front, so they need not go back to base. Paid for by: Resupply allies (ability).
+- Heal from a harmful effect (ability): Some harm that would hurt or slow another unit gives it health back instead. Paid for by: Heal from a harmful effect (ability).
+- Guided missiles (weapon): Dodging will not save anyone once your missile is on its way. Paid for by: Guided missiles (weapon).
 
 #### Weaknesses
 
-- Chain leap (ability): Once started it gives up the steering and ends beside its last victim, often among enemies, with a long wait before the next.
-- Merge two units into one (ability): It needs a partner and a few exposed seconds, and the new unit is one target where there were two.
-- Shoot down shots aimed at allies (ability): It takes shots one after another, so a big enough volley swamps it, and bullets always get through.
-- Short (range): Closing in to fire means longer guns get the first shots.
+- Mark a target (ability): The tag does little harm by itself and is wasted if nobody shoots the marked enemy.
+- Resupply allies (ability): Its supply is held back by a stock, a cooldown or a single spot, and enemies who get to it stop the refills for everyone.
+- Heal from a harmful effect (ability): The healing has a limit, and damage it doesn't feed on hits it normally.
+- Guided missiles (weapon): A crowd closing in is more than single missiles can handle.
 
 #### Balance hints
 
-Cost Very high, power 7 of 10, complexity 6 of 10, 3 keys. Without its parts: cost High, power 5.
+Cost Very high, power 7 of 10, complexity 5 of 10, 3 keys. Without its parts: cost High, power 4.
 
 #### Counterplay
 
-- Spread out: it goes on only while another enemy stands close enough, so distance ends it early.
-- Wait where it stops: it ends up standing among you, with its ride spent and recharging.
-- Strike during the change: for a few seconds the changing unit cannot fight back but can still be hurt, so pour fire on it before the new form is ready.
-- Don't send your one big shot first: test the cover with a cheap one, and keep the big one for the moment the cover is down or busy.
+- Break away and get into cover until the tag is gone, before the whole team can focus you.
+- Rush or pick off the marker: with it gone, no new tags go up.
+- Kill the supplier or cut off its supplies, and the teammates it feeds soon run dry.
+- When you see it heal, take away what feeds it: stop that attack, or fight it somewhere else.
 
 #### Inspiration
 
-- Patterns: `chain-leap`, `merge-into-unit`, `intercept-for-allies`
-- Source units: `dow1.eldar.harlequin`
+- Patterns: `mark-target`, `resupply-allies`, `heal-from-debuff`
+- Source units: `sc2.terran.raven`
+
+### Bamboo Patience
+
+An Empire breakthrough walking launcher with a shotgun, a set of blades, a chest plasma gun and a rear charge launcher. Enemy shots nearby bend towards you instead of your team.
+
+*A medium Empire walker: Each capture costs the controller something large, such as its whole shield or a long rest, so it must be protected after every take.*
+
+Walker / mech · T3 · Empire · role: Frontline assault · spice 5 · seed `empire-wild-23`
+
+#### Body
+
+- Moves: Many legs (Pivot (tank controls)), Very slow speed; Amphibious, Climb
+- Body: Launcher rack, Medium; Crewed machine; Open
+- Armour: Medium (Interceptor, Single health bar)
+- Sensors: Short sight
+- Crew: Solo
+- On death: Pilot eject
+
+#### Weapons
+
+- Main: Shotgun, Kinetic damage, Hitscan, Short range, Free aim mount; hits Infantry, Ground vehicles, Low air, Structures; fired from the Driver / pilot seat
+- Second: Melee weapon, Melee damage, Melee, Melee range, Free aim mount; hits Infantry, Ground vehicles, Structures; traits: Homing; fired from the Driver / pilot seat
+
+#### Parts
+
+- Main gun: **Wide close, narrow far**. A wide fan when you move, a long thin jet when you stand still. In a fight: in between it does neither well.
+- Head: **Blinker lamp**. Flickers so fast that homing shots lose you. In a fight: hurts the eyes of teammates who stand too close. Costs: +5% price.
+- Chest: **Chest plasma gun** (fires by itself). Goes off by itself when someone gets within arm's length. In a fight: then it needs ten seconds. Costs: +10% price.
+- Shoulders: **Blast bricks**. Bricks blow outwards when a shell hits them. The shell fizzles, and anyone beside you is thrown back. In a fight: your own infantry should not walk next to you. Costs: +10% price, 5% slower.
+- Back: **Rear charge launcher** (fires by itself). A small turret that watches your back and shoots at chasers. In a fight: it only turns through the rear half. Costs: +10% price, 5% slower.
+- Legs and feet: **Spiked soles**. Anything you step over keeps limping for a while. In a fight: they tear up the ground, so your path stays visible. Costs: +5% price, 5% slower.
+- Inside: **Trophy hooks**. Hang a piece of each kill on the hull. Every piece blocks one small hit. In a fight: you lose them all with the hull. Costs: +5% price.
+- Inside: **Shell press**. Presses a heavy shell from every wreck you drive over. In a fight: holds two. The third is wasted. Costs: +5% price.
+- Breaks a rule: **Pulls shells in**. Enemy shots nearby bend towards you instead of your team. In a fight: all of them. Costs: +15% price, 5% slower.
+- All parts together: +65% price, 20% slower.
+
+#### How the parts work together
+
+- The shell magnet keeps you alive while Constancy Turn (Q) keeps you busy.
+- Whoever rushes you while you use Constancy Turn (Q) gets thrown back by the shotgun.
+- The blades make the wrecks, and the shell press lives off them.
+- The blast bricks shove them together, right where the spiked soles hurt most.
+
+#### One fight
+
+1. Get close behind the blinker lamp before anyone looks your way.
+2. Sweep the shotgun across the whole group.
+3. Then let Constancy Turn (Q) finish the work.
+4. Throw them off with the blast bricks and back away.
+
+#### At the first rank, choose one
+
+- Inside: **Overflow valve**. Take three hits in two seconds and steam blasts everyone away from you. In a fight: then it needs half a minute. Costs: +5% price.
+- Back: **Anchor cable**. Fires a hook into the nearest wall by itself when you fall or get pushed. In a fight: someone can cut the cable. Costs: +5% price.
+
+#### What it cannot do
+
+- Its reach is short. Stay two houses away.
+- It is slow. Make it come to you, then go around.
+
+#### Abilities
+
+- **Constancy Turn** (signature): Channel, Medium cooldown, key Q. Each capture costs the controller something large, such as its whole shield or a long rest, so it must be protected after every take.
+- **Become invulnerable**: Active, Short cooldown, key R. Encase yourself: no moving, firing or abilities, but nothing hurts you and you heal and shed status effects; you can break out early, and the shell blocks sight both ways, so healers can't reach you either.
+
+#### Team play
+
+Setup and finisher: Escort the controller: pull or stun the enemy that it wants, and keep the rest of the crowd off it.
+
+#### How it plays
+
+- As the player: You turn enemies against their own side: your worth is what you take. Press R at the right moment: when the enemy commits its burst, or to buy the seconds your teammates need to arrive.
+- Facing it: Get out of the controller's reach, or burst it down before it takes you. Hold F to struggle free; the bar fills faster while your team hurts the controller. If your unit has a crew, you can also hold X to bail out and deny the gun.
+- For teammates: Attack while a captive fights for you: the enemy then has one of its own guns turned against it.
+- What others see: A pulsing link line in the controller's colour from controller to victim, readable from above.
+- Controls: LMB Shotgun, RMB Melee weapon, Q Constancy Turn, R Become invulnerable
+
+#### Strong against
+
+- Tank / ground vehicle (class): A heavy vehicle in the middle of its escort is the best prize: its gun turns on its own side.
+- Heavy or more (armour): Armour does not stop the takeover, so the toughest units are as easy to take as the weakest.
+- Bombard an area (ability): A bombardment gives warning, so it can get its protection up or get clear before the strike lands.
+- Unarmoured (armour): Its weapons deal damage that is strong against this armour.
+- Light (armour): Its weapons deal damage that is strong against this armour.
+
+#### Countered by
+
+- Uncrewed machine (nature): Crewless machines cannot be mind-controlled, so they can hunt the controller freely.
+- Aircraft (class): Fliers can stay out of its reach and pick off the controller.
+- Long or more (range): Long-range fire can kill the controller from outside its reach.
+- Silence / disarm (weapon trait): Silenced before it starts, it can't put up its protection at all.
+- Knockback (weapon trait): Knockback still moves a protected unit, pushing it out of position or away from its protector.
+
+#### Strengths
+
+- Take control (ability): Turns an enemy's own weapon against its team for a few seconds, so the enemy's best gun becomes its problem. Paid for by: Take control (ability).
+- Become invulnerable (ability): For a few seconds nothing can hurt the protected unit, so it rides out a burst or keeps a push alive. Paid for by: Become invulnerable (ability).
+- Interceptor (armour model): Incoming missiles and rockets often never reach you. Paid for by: Interceptor (armour model).
+- Melee weapon (weapon): Get within arm's reach and most targets fall in a few blows. Paid for by: Melee weapon (weapon).
+
+#### Weaknesses
+
+- Take control (ability): Immune targets ignore it, and its death frees whatever it has taken.
+- Become invulnerable (ability): Its protection is never free: it costs actions while it lasts or a slump afterwards, and then it has to recharge.
+- Interceptor (armour model): Plain gunfire ignores your defence, and a big volley can swamp it.
+- Melee weapon (weapon): While you swing at one enemy, the others shoot you in the back.
+
+#### Balance hints
+
+Cost Very high, power 8 of 10, complexity 5 of 10, 3 keys. Without its parts: cost High, power 5.
+
+#### Counterplay
+
+- Kill the controller: its death frees the victim at once.
+- Stay out of the controller's range so it can't take you; if it does, struggle free.
+- Stop wasting fire and wait it out: back off, reposition and save your burst for the moment it ends.
+
+#### Inspiration
+
+- Patterns: `mind-control`, `become-invulnerable`
+- Source units: `pa.shared.commander`, `ra2.yuri.mastermind`, `uaw.novus.vertigo`

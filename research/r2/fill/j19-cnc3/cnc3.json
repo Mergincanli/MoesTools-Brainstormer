@@ -1,0 +1,707 @@
+{
+ "$schema": "../../schemas/source-unit.schema.json",
+ "schema_version": "1.0.0",
+ "vocab_version": "1.3.0",
+ "game": "cnc3",
+ "units": [
+  {
+   "id": "cnc3.nod.shadow",
+   "game": "cnc3",
+   "faction": "nod",
+   "name": "Shadow Team",
+   "flavour_affinity": [
+    "allied"
+   ],
+   "class": "infantry",
+   "nature": "organic",
+   "availability": "open",
+   "roles": {
+    "primary": "infiltrator",
+    "secondary": [
+     "scout",
+     "anti-infantry"
+    ]
+   },
+   "tier": {
+    "band": "t2",
+    "gate": "Secret Shrine",
+    "basis": "The Hand of Nod trains it only once a Secret Shrine stands (the Marked of Kane copy needs that side's own Shrine), one step past the basics. The wiki's infobox calls it tier 3, but the registry's tier map puts the Shrine in the second band."
+   },
+   "cost_band": {
+    "band": "low",
+    "raw": 800,
+    "basis": "The data prices the four-strong team at about three quarters of the Predator tank that anchors the bands: above the lowest threshold and below the middle one."
+   },
+   "mobility": {
+    "base": "foot",
+    "handling": "strafe",
+    "traits": [
+     "transform"
+    ],
+    "speed": "fast",
+    "speed_raw": 1.58,
+    "notes": "On the ground the team runs a bit more than half again as fast as the Rifleman squad, which also makes it quicker than the Predator tank. Patch 1.02 raised both its running and its gliding speed. The gliders are a second way of moving (modes/0)."
+   },
+   "body": {
+    "plan": "humanoid",
+    "size": "small",
+    "count": 4,
+    "notes": "Four lightly clad soldiers, each with a folding powered hang-glider."
+   },
+   "armour": {
+    "class": "unarmoured",
+    "models": [
+     "flat-pool"
+    ],
+    "notes": "The soldier rule decided: each member's armour set matches the GDI rifleman's set value for value, with no side or rear lines. Each soldier has about twice a rifleman's health, which does not lift the class. Fire that would suppress soldiers can do so on the ground but not while the team is aloft."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "in-game",
+    "notes": "The squad clears the same ground as the Rifleman squad. Its data holds only the very short stealth-spotting field that ordinary squads also carry, so no detector trait is coded."
+   },
+   "armament": [
+    {
+     "name": "Dual machine pistols",
+     "slot": "primary",
+     "family": "sniper",
+     "damage": "kinetic",
+     "mount": "free-aim",
+     "delivery": "hitscan",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "traits": [],
+     "summary": "Each of the four fires a pair of pistols, and the team cuts down soldiers quickly. The data files the shots as sniper damage, so they barely scratch vehicles or buildings. They reach a touch less than the Rifleman squad's rifles, never hit aircraft, and stay silent while the team glides."
+    }
+   ],
+   "crew": {
+    "model": "squad",
+    "basis": "in-game",
+    "notes": "Four soldiers bought and ordered as one team."
+   },
+   "abilities": [
+    {
+     "name": "Activate Glider / Land",
+     "kind": "toggle",
+     "source": "innate",
+     "summary": "One button lifts the team into the air on hang-gliders; the other brings it down at a chosen spot on the ground. Aloft it passes over walls and cliffs and moves faster, but cannot shoot or plant a charge. Each change takes a moment, and no wait follows before the next.",
+     "patterns": [
+      "transform"
+     ]
+    },
+    {
+     "name": "Stealth",
+     "kind": "passive",
+     "source": "innate",
+     "summary": "The team stays invisible while running, standing or gliding, shows itself when it attacks, and is exposed to any detector close enough.",
+     "patterns": [
+      "cloak"
+     ]
+    },
+    {
+     "name": "Explosive Charge",
+     "kind": "active",
+     "cooldown": "medium",
+     "source": "innate",
+     "summary": "Ordered at an enemy or neutral building, the team walks right up to it, plants a charge with a heavy blast and then backs away. One charge brings down weaker buildings; sturdier ones need several charges or several teams. It cannot be used from the air and takes no other kind of target.",
+     "patterns": [
+      "throw-explosive"
+     ]
+    },
+    {
+     "name": "Deploy Artillery Beacon",
+     "kind": "active",
+     "cooldown": "long",
+     "source": "innate",
+     "summary": "New in Kane's Wrath. The team goes to a chosen spot and one member leaves a very fragile beacon there. While it lasts, a couple of minutes at most, friendly Specter artillery can shell any point within about a squad's sight of it, from anywhere on the map. The beacon gives sight of its surroundings; destroying it ends the link, and the Specter's own shells can do that by mistake.",
+     "patterns": [
+      "spot-for-artillery"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "glide",
+     "name": "Glider",
+     "via": "transform",
+     "mobility": {
+      "base": "jetpack",
+      "handling": "forward-only",
+      "speed": "fast"
+     },
+     "summary": "The team flies low on powered hang-gliders at about twice the Rifleman squad's pace, over any terrain. It keeps its cloak and cannot be suppressed, but holds its fire and cannot use the charge. It counts as an air target, so weapons that only strike the ground cannot touch it; anything able to shoot aircraft can, once it is seen. The team cannot hang still up there and circles until told to land."
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "respawn"
+    ],
+    "basis": "proposal",
+    "notes": "A killed soldier is simply gone; one shot down while gliding drops out of the sky first."
+   },
+   "strengths": [
+    {
+     "ref": "pattern:cloak",
+     "why": "Unseen until it attacks, on the ground or aloft, it can pick its way to the back of a base."
+    },
+    {
+     "ref": "pattern:transform",
+     "why": "Gliders carry it over walls, cliffs and defence lines to places ground troops cannot reach."
+    },
+    {
+     "ref": "pattern:throw-explosive",
+     "why": "Its charge can take down key buildings such as power plants."
+    },
+    {
+     "ref": "role:anti-infantry",
+     "why": "Its pistols kill soldiers quickly."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "armour-class:unarmoured",
+     "why": "Very frail for a raider: once spotted, most anti-infantry weapons finish it fast."
+    },
+    {
+     "ref": "range:medium",
+     "why": "Its pistols reach less far than a plain rifle, so many enemies can open fire first."
+    },
+    {
+     "ref": "mobility-trait:transform",
+     "why": "In the air it can do nothing but move, and it has to come down before it can hurt anything."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "role:anti-infantry",
+     "why": "Guns built to mow down soldiers kill the frail team as soon as it can be seen."
+    },
+    {
+     "ref": "sensor:detector",
+     "why": "Detectors strip the cloak, which lets defenders shoot it before it reaches its target."
+    },
+    {
+     "ref": "role:anti-air",
+     "why": "While gliding it is an air target that cannot shoot back, so anti-air cover around a base catches it on the way in."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:infantry",
+     "why": "The pistols make short work of soldiers."
+    },
+    {
+     "ref": "target:structure",
+     "why": "The explosive charge wrecks buildings such as power plants and factories from behind the defences."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "role:siege",
+     "why": "Its beacon lets long-range artillery shell a spot from anywhere on the map while the guns stay safe at home."
+    },
+    {
+     "ref": "unit:cnc3.nod.specter",
+     "why": "The beacon works with the Specter, which can then fire around it from any distance."
+    }
+   ],
+   "memorable": "Nod's gliding ninjas: unseen until they strike, they shoot soldiers, blow up buildings and mark ground for artillery half a map away.",
+   "as_player": "You are a four-strong cloaked team. Run or glide to get behind the lines, then gun down soldiers, plant your charge on a building or drop a beacon for a friendly Specter; firing gives you away, and in the air you have no weapon at all.",
+   "sources": [
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/8/8b/CCUC-CNC3-pcMANOLeUS.pdf/revision/latest",
+     "title": "Command & Conquer: The Ultimate Collection manual, Command & Conquer 3 (PDF), EA",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "EA's manual, hosted by the Command & Conquer Wiki. Nod infantry entry for the Shadow Team (PDF page 14), the Glider Pack and Explosive Charge entries (page 17) and the Deploy Artillery Beacon and Bombard Beacon entries (pages 23 and 24).",
+     "supports": [
+      "roles/primary",
+      "tier",
+      "abilities/0",
+      "abilities/1",
+      "abilities/2",
+      "abilities/3",
+      "combos"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Shadow_team",
+     "title": "Shadow team, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Infobox, the Game unit, Abilities and Usage sections and the Changelog.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility",
+      "body",
+      "armament/0",
+      "abilities",
+      "strengths",
+      "weaknesses",
+      "countered_by/0",
+      "counters",
+      "combos"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODShadow.xml",
+     "title": "NODShadow.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "The single soldier: armour set, health, both locomotors, pistols, cloak, the no-attack state set on lift-off and cleared on landing, suppression skipped while airborne, and the beacon and charge modules. The Marked of Kane file inherits from it.",
+     "supports": [
+      "armour",
+      "mobility",
+      "armament/0",
+      "abilities",
+      "modes/0",
+      "body"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODShadowSquad.xml",
+     "title": "NODShadowSquad.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "The team object: price, Secret Shrine requirement, ground and glider speeds, sight, four members, ground-only weapon and the short detection field.",
+     "supports": [
+      "tier/gate",
+      "cost_band/raw",
+      "mobility/speed_raw",
+      "sensors",
+      "crew",
+      "body/count",
+      "armament/0/can_target"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Intelligence_Database",
+     "title": "Intelligence Database, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Copies EA's in-game database. The Shadow Team entry describes infiltration, stealth, pistols that are deadly to soldiers, gliders and a building-killing bomb; a field report in it shows a Shadow team on a scouting mission.",
+     "supports": [
+      "roles",
+      "strengths",
+      "countered_by/1",
+      "counters"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "roles/primary",
+     "note": "Step 2: the manual paragraph names no role and gives the job through stealth, the gliders and the charge, not the guns, so infiltrator (charges set while hidden). If the pistols count as part of the job, step 4 would give anti-infantry from the database's words."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Scout ranks at step 2 through the beacon, which spots ground for the Specter (the wiki likens the team to snipers that spot for artillery); if the beacon is not a scouting button, scout still ranks at step 4 on the permanent cloak, behind anti-infantry. Raider also fits (fast, cloaked, hit and run, per the wiki) and is left out by the two-slot cap."
+    },
+    {
+     "path": "armament/0/family",
+     "note": "Sniper by the small-arms or sniper tie-break, because the wiki's infobox and GlobalData/Weapon.xml (EA XML) put the pistols in the game's sniper damage category. In play they are quick-firing pistols with a little less reach than a rifle, and the database calls them rapid-fire weapons. Small arms would also take away the flavour and the atypical entry."
+    },
+    {
+     "path": "armament/0/range",
+     "note": "Banded from the data's reach against the Rifleman squad's rifles; the wiki's Usage section calls the reach short."
+    },
+    {
+     "path": "armament/0/delivery",
+     "note": "The data gives the pistol shot a practically instant travel speed (GlobalData/Weapon.xml, EA XML), so hitscan."
+    },
+    {
+     "path": "armour/class",
+     "note": "Compared from GlobalData/Armor.xml and the rifleman's own file, GDIRifleSoldier.xml (EA XML)."
+    },
+    {
+     "path": "sensors/traits",
+     "note": "The squad object has a stealth detector of very short reach (NODShadowSquad.xml), the same as the GDI Rifleman and Nod Militant squad objects. The wiki's Stealth page does not list the Shadow Team among detectors, so it is not coded."
+    },
+    {
+     "path": "modes/0/mobility/handling",
+     "note": "GlobalData/Locomotor.xml (EA XML) gives the gliding team a minimum speed and a circling radius, so it cannot stop: forward-only. The single soldier's flying locomotor in the same file has no minimum speed, and no wiki page says whether the team can hover."
+    },
+    {
+     "path": "abilities/3",
+     "note": "The wiki's Specter page has the beacon in plain sight of all sides; the beacon's own data file (NOD/Props/NODShadowSquadBeacon.xml, EA XML) gives it an always-on cloak. The data is followed.",
+     "sources_disagree": true
+    },
+    {
+     "path": "abilities/3/summary",
+     "note": "Sight comes from the beacon's own file (no detector in it), the lifetime and the firing radius from the Shadow team page."
+    },
+    {
+     "path": "abilities/2/cooldown",
+     "note": "From GlobalData/SpecialPowerTemplates.xml (EA XML), which agrees with the wiki's ability box; the same file gives the beacon's longer wait."
+    },
+    {
+     "path": "countered_by/2",
+     "note": "Reasoned: the data makes the gliding team an air target that cannot shoot, and the wiki's Usage section says defenders answer Shadow Teams with anti-air units behind the base."
+    },
+    {
+     "path": "countered_by/0",
+     "note": "The wiki names anti-infantry weapons as the quick killer once the team is spotted."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent k5",
+   "atypical": [
+    {
+     "path": "armament/0/family",
+     "rule": "weapon-families:sniper allowed.target-types structure",
+     "note": "The pistols carry the game's sniper damage category, yet the wiki says that the team can fire them at buildings, for very little damage."
+    }
+   ]
+  },
+  {
+   "id": "cnc3.zocom.zone-shatterer",
+   "game": "cnc3",
+   "introduced_in": "cnc3-kanes-wrath",
+   "faction": "zocom",
+   "name": "Zone Shatterer",
+   "flavour_affinity": [],
+   "class": "hover",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "anti-infantry",
+    "secondary": []
+   },
+   "tier": {
+    "band": "t2",
+    "gate": "Command Post",
+    "basis": "ZOCOM's War Factory builds it once a Command Post stands, one step past the basics."
+   },
+   "cost_band": {
+    "band": "high",
+    "raw": 1600,
+    "basis": "The data prices it at nearly half again the Predator tank that anchors the bands, and a little above the plain Shatterer: past the upper threshold, short of the top one."
+   },
+   "mobility": {
+    "base": "hover",
+    "handling": "drift",
+    "traits": [
+     "crush"
+    ],
+    "speed": "medium",
+    "speed_raw": 1.05,
+    "notes": "A hover drive that keeps the Predator tank's pace, a shade above the Rifleman squad's. The data lets it move over ground only, so it does not take to water. It can crush basic soldiers. Drift is the hover default."
+   },
+   "body": {
+    "plan": "hull-turret",
+    "size": "large",
+    "notes": "A tank-sized hover hull carrying the sonic emitter. The data mounts the emitter on a turret that turns all the way round (see uncertain)."
+   },
+   "armour": {
+    "class": "medium",
+    "models": [
+     "directional"
+    ],
+    "notes": "Step 5 decided: the data gives it the Predator tank's health, but its armour set takes half again as much from tank shells and more from rockets and grenades, so it is weaker than a battle tank. Side hits do a little more and rear hits half again. Small arms barely mark it."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "in-game",
+    "notes": "It clears the same ground as the Rifleman squad, a little further than its own wave reaches."
+   },
+   "armament": [
+    {
+     "name": "Sonic emitter",
+     "slot": "primary",
+     "family": "sonic",
+     "damage": "sonic",
+     "mount": "slow-turret",
+     "delivery": "projectile",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "traits": [
+      "pierce",
+      "splash"
+     ],
+     "summary": "Sends a narrow wave of sound crawling out along a straight line; everything it sweeps through is badly hurt, so one shot can cross a clump of soldiers, a row of vehicles or one building and whatever stands behind it. It fires only from a standstill and reloads for a few seconds between waves. It reaches a third further than the Rifleman squad's rifles and cannot touch aircraft."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "One weapon, so one player drives and fires."
+   },
+   "abilities": [
+    {
+     "name": "Overload Beam",
+     "kind": "active",
+     "source": "innate",
+     "summary": "A charged shot at a chosen spot after a short wind-up: it hits about half again as hard as the normal wave and reaches a little further. The tank then shuts itself down for several seconds, unable to move or fire. No separate cooldown is given; the shutdown is the price. The plain GDI Shatterer has no such button.",
+     "patterns": [
+      "fire-power-shot"
+     ]
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "bail-out"
+    ],
+    "basis": "proposal",
+    "notes": "In the source it blows apart into debris and is gone; no blast damage is coded in its data."
+   },
+   "strengths": [
+    {
+     "ref": "weapon-trait:pierce",
+     "why": "One wave runs through several targets in a line, buildings included, and reaches what hides behind them."
+    },
+    {
+     "ref": "weapon-trait:splash",
+     "why": "Packed soldiers, light vehicles and closely built structures all take the same hit."
+    },
+    {
+     "ref": "pattern:fire-power-shot",
+     "why": "It can trade a few seconds of helplessness for one harder, slightly longer shot when that decides a fight."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "armour-class:medium",
+     "why": "Thinly armoured for its price, so it belongs behind sturdier units rather than at the front."
+    },
+    {
+     "ref": "delivery:projectile",
+     "why": "The wave is slow, so quick enemies can get out of its line."
+    },
+    {
+     "ref": "weapon:sonic",
+     "why": "The hull has to stop to send a wave, and no wave ever reaches up to aircraft."
+    },
+    {
+     "ref": "pattern:fire-power-shot",
+     "why": "After an Overload Beam it sits helpless for several seconds."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "class:aircraft",
+     "why": "It has no answer to anything in the air."
+    },
+    {
+     "ref": "speed:>=fast",
+     "why": "Fast units slip the slow wave and close on a tank that must stop to fire."
+    },
+    {
+     "ref": "weapon:cannon",
+     "why": "Tank shells are its weak spot: its armour takes half again as much from them as a battle tank's does."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:infantry",
+     "why": "A wave mows down the soldiers it crosses, so massed infantry melts."
+    },
+    {
+     "ref": "target:structure",
+     "why": "The manual names buildings among its best targets, and one wave can cut several of them."
+    },
+    {
+     "ref": "speed:<=slow",
+     "why": "Slow vehicles and troops cannot step out of the crawling wave."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "armour-class:heavy",
+     "why": "Sturdy tanks in front soak fire and keep fast attackers off while the waves go over the line."
+    },
+    {
+     "ref": "role:anti-air",
+     "why": "It needs someone else to watch the sky."
+    },
+    {
+     "ref": "unit:cnc3.zocom.zone-shatterer",
+     "why": "Several can take turns overloading so that some are always ready while others recover."
+    }
+   ],
+   "memorable": "A hover tank whose slow sonic wave hurts everything along its line, and which can overdrive its emitter at the price of switching itself off.",
+   "as_player": "You drive a thinly armoured hover tank: stop, line up as many targets as you can and send the wave through them. Overload buys a harder, longer shot but leaves you frozen, so use it when a teammate is covering you.",
+   "sources": [
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/1/19/CC3KWpcMANfinal.pdf/revision/latest",
+     "title": "Command & Conquer 3: Kane's Wrath manual (PDF), EA",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "EA's manual, hosted by the Command & Conquer Wiki. Shatterer entry (PDF page 8: what it is best used against, and that one blast goes through several targets) and Zone Shatterer entry (page 11: the Overload Beam and the pause after it).",
+     "supports": [
+      "roles",
+      "armament/0/traits",
+      "abilities/0",
+      "strengths/0",
+      "counters/1",
+      "counters/2"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Zone_Shatterer",
+     "title": "Zone Shatterer, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Infobox, Game Unit, Abilities and Changelog.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility",
+      "armour",
+      "armament/0",
+      "abilities/0",
+      "strengths",
+      "countered_by/0",
+      "counters",
+      "combos/2"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Shatterer",
+     "title": "Shatterer, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Game Unit section on the shared weapon: slow wave, no firing on the move, no anti-air, thin armour, escorts against fast units.",
+     "supports": [
+      "armament/0",
+      "weaknesses",
+      "countered_by",
+      "counters",
+      "combos/0",
+      "memorable"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/ZOCOM/Units/ZOCOMImprovedSonicTank.xml",
+     "title": "ZOCOMImprovedSonicTank.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "Price, Command Post requirement, speed, sight, health, armour set name, the turret and its limits, the line-damage module, the Overload Beam and self-shutdown modules.",
+     "supports": [
+      "tier/gate",
+      "cost_band/raw",
+      "mobility/speed_raw",
+      "sensors",
+      "body/plan",
+      "armament/0/mount",
+      "abilities/0"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://www.gamereplays.org/kaneswrath/portals.php?show=news&news_id=348981",
+     "title": "Unit Spotlight: The Shatterer, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-27",
+     "note": "A 2008 post that passes on EA's unit spotlight for the Shatterer and Zone Shatterer. EA's part, set in italics: the wave proved very effective against massed Nod militants and alien troops, and the tank is lightly armoured. The poster's own lines after it: a support unit that belongs behind tougher ones, and Zone Shatterers that take turns overloading.",
+     "supports": [
+      "roles/primary",
+      "weaknesses/0",
+      "counters/0",
+      "combos/0",
+      "combos/2"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "roles/primary",
+     "note": "The manual names buildings and slower vehicles, which would give anti-armour, but that role's requires fail on sonic damage. EA's unit spotlight says that the wave is very effective against massed militants, so anti-infantry at step 4. The spotlight was read in a GameReplays post, which names EA as its source and sets EA's text in italics, so it counts as official text; without it step 5 would give assault."
+    },
+    {
+     "path": "body/plan",
+     "note": "The wiki's Shatterer page calls the turret fixed, so that the whole vehicle must turn to aim, which would make it casemate with body aim. The data gives the emitter a turret with no limit on its arc, so hull with turret is coded.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0/mount",
+     "note": "Same conflict: the data's full turret (slow-turret, as the main turret of a large ground unit) against the wiki's fixed one. That it cannot fire while moving is not disputed: unlike tank guns, this weapon carries no fire-on-the-move flag in GlobalData/Weapon.xml (EA XML).",
+     "sources_disagree": true
+    },
+    {
+     "path": "body/size",
+     "note": "No page gives a size. The wiki calls the plain Shatterer a hovertank, and the data gives this hull about as much ground as the Predator tank's (GDIPredator.xml, EA XML), so large."
+    },
+    {
+     "path": "mobility/base",
+     "note": "Hover by what it is (the wiki and the spotlight call it a hover platform), although the hover term says such units cross water and GlobalData/Locomotor.xml (EA XML) gives this one no water surface."
+    },
+    {
+     "path": "armour/class",
+     "note": "Compared from GlobalData/Armor.xml and the Predator's and this unit's object files (EA XML)."
+    },
+    {
+     "path": "armament/0/traits",
+     "note": "No friendly-fire: the wave's damage weapon in GlobalData/Weapon.xml affects only enemies and neutrals, although the wiki says it damages all it hits. The Overload Beam's extra projectile there does also hurt allies."
+    },
+    {
+     "path": "armament/0/range",
+     "note": "Banded from the data's reach against the Rifleman squad's rifles. The same data starts the line's damage a short way ahead of the hull, and a comment in GlobalData/GlobalDefines.xml (EA XML), written for a GDI building with the same kind of line, says that nothing closer is hurt. The weapon itself has no minimum range and no page speaks of a blind spot, so no minimum-range trait."
+    },
+    {
+     "path": "abilities/0",
+     "note": "The GameReplays post's own closing lines describe the overload as a burst of much faster fire, and EA's text in the same post as one more wave; the manual, the wiki and the data describe one stronger shot followed by a shutdown. The latter is followed.",
+     "sources_disagree": true
+    },
+    {
+     "path": "abilities/0/summary",
+     "note": "GlobalData/SpecialPowerTemplates.xml (EA XML) aims the button at a spot, not at a unit. In GlobalData/Weapon.xml the overload weapon both sets off the usual line wave and fires a heavier projectile of its own; whether the two hits add up is not shown."
+    },
+    {
+     "path": "abilities/0/cooldown",
+     "note": "The button's power has no reload time in GlobalData/SpecialPowerTemplates.xml, so only the self-shutdown holds it back."
+    },
+    {
+     "path": "countered_by/2",
+     "note": "Reasoned from GlobalData/Armor.xml: tank guns do extra damage to its armour set."
+    },
+    {
+     "path": "combos/1",
+     "note": "Reasoned from the gap: the wiki says it has no defence against aircraft."
+    },
+    {
+     "path": "mobility/speed",
+     "note": "The Intelligence Database (its GDI Shatterer entry) and the wiki's prose call the design slow or only tank-paced; the data figure equals the Predator's, so medium."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent k5",
+   "variant_of": "cnc3.gdi.shatterer",
+   "fit_notes": [
+    {
+     "path": "roles",
+     "used": "anti-infantry",
+     "wanted": "anti-armour",
+     "note": "The manual recommends it against slower vehicles, but the anti-armour role requires a damage type the sonic wave does not have."
+    },
+    {
+     "path": "mobility/base",
+     "used": "hover",
+     "wanted": "a hover drive that stays on land",
+     "note": "The unit skims on a hover drive but the game gives it no passage over water, which the hover term promises."
+    }
+   ]
+  }
+ ]
+}

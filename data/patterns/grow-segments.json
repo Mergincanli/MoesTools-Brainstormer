@@ -1,0 +1,364 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "id": "grow-segments",
+  "status": "proposed",
+  "name": "Grow segments",
+  "aliases": ["buy body sections", "modular tail", "grow a longer body", "add segments", "segmented body"],
+  "source_terms": ["Spawn Shard Segment", "Spawn Toxin Segment", "Spawn Disintegrator Segment", "Spawn Disc Segment"],
+  "category": "progression",
+  "also_in": ["weapon-behaviour"],
+  "summary": "During one life the unit gains extra body parts one at a time, usually by buying them, and they join on behind it. Each part brings a weapon or a job of its own and has health of its own. Shoot one off and every part behind it is lost with it, while the front lives on and can grow them again; when the front dies, the whole chain goes. The price is money paid in the middle of a fight, and a longer body that is easier to hit. An add-on that dies only with its unit is upgrade-in-field, guns that break off and buy speed are shed-weapons-for-speed, and a single body whose parts are each hit on their own is the zonal armour model. The levers are how many parts, what kinds, what each costs, and whether a lost part can be bought back.",
+  "counterplay": [
+    "Shoot off the part nearest the front that you can reach: everything behind it goes with it.",
+    "Hit it early, while its chain is still short and has little to shoot you with.",
+    "Use shots that pass through or burst wide: a body strung out in a line gives them several parts at once.",
+    "Catch the long body in a narrow gap or a tight turn, where its parts can't easily get out of your fire.",
+    "If you can reach the front, finish it: the whole chain goes with it, however long it has grown."
+  ],
+  "source_units": ["cnc3.scrin.mechapede"],
+  "other_examples": [
+    {
+      "game": "extra:Universe at War: Earth Assault",
+      "franchise": "Universe at War",
+      "unit": "Hierarchy Habitat Walker (hardpoint modules)",
+      "note": "A giant walker with empty sockets on its crown and its legs. During the match its owner pays to fit modules into them: extra plasma and arc guns on the legs, and artillery, troop pods, boosters or armour plates. Each module has health of its own and can be destroyed. A lost leg socket slows the walker, and breaking crown sockets open lays bare coolant nodes whose loss blows it up. The modules are not chained, so losing one does not take the others.",
+      "sources": [
+        {
+          "url": "https://universeatwar.fandom.com/wiki/Habitat_Walker",
+          "title": "Habitat Walker, Universe at War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "The Tactical Application and Hardpoints sections, with cost, time and health for each module."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "game": "extra:SNKRX",
+      "franchise": "SNKRX",
+      "unit": "The hero snake",
+      "note": "An arcade shooter in which the player steers a line of heroes that attack by themselves. Between arenas, gold hires more heroes at a shop, and each joins with its own attacks and health. When one falls the others close the gap, and if the leader falls the next one takes its place. A body is grown from weapon-carrying parts, but the tail is not lost.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/915310/SNKRX/",
+          "title": "SNKRX, Steam store page",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "The developer's description of the snake, the automatic attacks and the shop."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/a327ex/SNKRX/master/player.lua",
+          "title": "player.lua, SNKRX source code published by its developer",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "The functions that handle a hit, a death and the re-ordering of the line."
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "shooter_analogues": [
+    {
+      "game": "extra:TerraTech",
+      "franchise": "TerraTech",
+      "unit": "Vehicles built from blocks",
+      "note": "Players bolt blocks, guns among them, onto a vehicle around its cab, and trading stations out in the world sell more blocks. Any group of blocks that loses its link to the cab comes loose, so destroying the right block can strip away what hung on it.",
+      "sources": [
+        {
+          "url": "https://terratech.fandom.com/wiki/Control_Blocks",
+          "title": "Control Blocks, TerraTech Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "The opening text on cabs: what happens to blocks cut off from them."
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/TerraTech",
+          "title": "TerraTech, Wikipedia",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "The Gameplay section: blocks, the cab, weapons and trading stations."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "game": "extra:Crossout",
+      "franchise": "Crossout",
+      "unit": "Guns mounted on other parts",
+      "note": "Players build their own combat cars out of parts, and guns rest on other parts. The developers' building advice says it is easier to disarm a car by shooting away the part a gun stands on than the gun itself, so a gun should rest on several parts and not drop when one goes.",
+      "sources": [
+        {
+          "url": "https://old.crossout.net/en/diary/21/",
+          "title": "Structural Tricks: Part 3, Crossout developer diary",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "The ninth tip, on where to mount weapons."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "game": "extra:Enter the Gungeon",
+      "franchise": "Enter the Gungeon",
+      "unit": "Ammoconda (boss)",
+      "note": "A snake boss built of segments that can each fire. Small turrets pop up in the fight, and each one the snake eats adds a segment just behind its head; players can destroy a turret before it gets there. A segment that takes enough damage stops attacking; the page tells of no loss beyond that.",
+      "sources": [
+        {
+          "url": "https://enterthegungeon.fandom.com/wiki/Ammoconda",
+          "title": "Ammoconda, Enter the Gungeon Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "The behaviour text on attacks, segment damage and the turrets."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "player_translation": {
+    "summary": "You are the front of a chain that you grow yourself. Each new section joins at your tail, with its own gun or job and its own health. The longer you get, the more you can do and the more you stand to lose: when a section is shot off, everything behind it falls away.",
+    "as_user": [
+      "Guard the front of your chain: a section lost there takes far more with it than one lost at the end.",
+      "If you buy your sections, do it in a quiet moment and pick each for the fight you can see coming.",
+      "Steer wide: your tail follows your path, and a sharp turn in a doorway can leave it hanging in the open.",
+      "When your chain is cut, fall back to your team until it has grown again."
+    ],
+    "as_target": [
+      "You see its whole chain with a health bar on each section: break one near the front and the rest fall away.",
+      "The front is what matters most: bring that down and every section goes with it.",
+      "While its chain is short there is little to it but the front: that is the time to rush it."
+    ],
+    "teammates": [
+      "Cover its flanks as it moves: a section lost near the front costs it everything behind.",
+      "Give it room to turn, and don't stand on the path its tail is about to follow.",
+      "A healer or repairer that follows it can keep the front sections standing and the chain whole.",
+      "On the other side, pick one section together and burn it down: the nearer the front, the better."
+    ],
+    "controls": [
+      "Q: open a small wheel of section kinds; the mouse picks one and it joins at your tail a moment later. One counted key, paid from your match money.",
+      "Kill-fed form: no key; sections join by themselves.",
+      "Move with WASD and the sections follow your path. Each aims and fires by itself at what is near, and takes the target you point at first."
+    ],
+    "feedback": [
+      "Each new section clanks into place at your tail with a small health bar of its own, so both sides can count them.",
+      "A cut plays out as a run of breaks from the lost section to the tail, with wreckage left on the ground.",
+      "The front is drawn bigger and brighter than the sections, so shooters know where its heart is.",
+      "The buy wheel shows the price and job of each section and how many places are left."
+    ],
+    "changes_from_rts": [
+      "The source holds eight sections. A team shooter needs a lower cap, about four, so that one player does not fill the street and box in friends (Kane's Wrath).",
+      "The source walker cannot back up. Give the player a slow crawl backwards, so that a long body is clumsy but never stuck (Mechapede).",
+      "A side with money to spare can regrow a chain almost at once. Give each section a short growing time, so that cutting it buys the enemy something.",
+      "The sections aim and fire by themselves, as in the source. The player steers the front and marks targets by pointing.",
+      "In the source the price comes from the whole side's money; here it comes from one player's purse, so each section must be cheap against a new unit."
+    ]
+  },
+  "team_play": {
+    "potential": "medium",
+    "hooks": ["escort-dependency", "counter-pick"],
+    "notes": "A long, paid-for body wants friends watching its sides. The enemy answers with shots that pass through or burst along it, and by agreeing on one section and focusing it."
+  },
+  "build_difficulty": {
+    "level": "high",
+    "notes": [
+      "A body that follows its own path: each section needs movement, collision, a hitbox and health, and must get round corners without snagging.",
+      "A cut removes several parts at once, so the server must settle it once and show every player the same result.",
+      "Network traffic grows with every section, and several such units in one match multiply it, so the length needs a cap.",
+      "Each kind of section needs its own model, weapon or effect and icon, and the buy wheel on top."
+    ]
+  },
+  "risks": {
+    "balance": {
+      "level": "high",
+      "notes": [
+        "A player with money to spare can become a walking fortress: cap the sections, raise the price of each next one and keep each one's health low.",
+        "If one lucky burst near the front wipes out most of the chain, a fight turns on luck: armour the first section a little or make regrowing quick.",
+        "Several guns that aim by themselves add up fast, so each section must do far less harm than a normal unit."
+      ]
+    },
+    "readability": {
+      "level": "medium",
+      "notes": [
+        "From above a long body covers much of the screen and hides what is under it, so sections should stay small and low.",
+        "Each section has to show its health without a wall of bars: a glow or a bar only on damaged ones."
+      ]
+    }
+  },
+  "variants": [
+    {
+      "id": "bought-tail",
+      "name": "Bought tail",
+      "min_spice": 1,
+      "summary": "On a key, you buy a gun section that joins your tail; each has its own health, and when one is shot off, every section behind it goes too.",
+      "seen_in": "Command & Conquer 3: Kane's Wrath Mechapede"
+    },
+    {
+      "id": "guns-and-menders",
+      "name": "Guns and menders",
+      "min_spice": 2,
+      "summary": "On a key, you buy a section and pick its job, a gun or a mender that heals you and friends close by; a section shot off takes every one behind it.",
+      "seen_in": "The toxin section of the Kane's Wrath Mechapede, which heals as well as harms",
+      "overrides": {
+        "adds_strengths": [
+          {
+            "ref": "pattern:grow-segments",
+            "why": "It can grow gun sections to fight with and mending sections to patch itself and friends."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fed-by-kills",
+      "name": "Fed by kills",
+      "min_spice": 3,
+      "summary": "No key: your kills grow new gun sections onto your tail, up to a set number; when one is shot off, every section behind it goes too.",
+      "seen_in": "Our own idea, after the way the Ammoconda in Enter the Gungeon grows by eating",
+      "overrides": {
+        "kinds": ["triggered"],
+        "adds_strengths": [
+          {
+            "ref": "pattern:grow-segments",
+            "why": "Its kills grow new gun sections for free, so a good run makes it steadily stronger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "live-wreckage",
+      "name": "Live wreckage",
+      "min_spice": 4,
+      "summary": "On a key, you buy a gun section; one shot off takes all behind it, but the lost ones keep firing where they lie for a few seconds.",
+      "seen_in": "Our own idea; no source does it",
+      "overrides": {
+        "adds_strengths": [
+          {
+            "ref": "pattern:grow-segments",
+            "why": "It grows extra gun sections, and those it loses keep firing for a moment where they fall."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "range:>=long",
+            "why": "A shooter far off cuts its chain and stays out of reach of the guns left lying."
+          },
+          {
+            "ref": "weapon-trait:pierce",
+            "why": "A shot that passes through a line of sections can hurt several at once."
+          },
+          {
+            "ref": "weapon-trait:splash",
+            "why": "A blast along the body catches several sections in one go."
+          }
+        ]
+      }
+    }
+  ],
+  "generator": {
+    "classes": ["vehicle", "walker", "hover", "drone", "naval"],
+    "min_tier": "t2",
+    "kinds": ["active"],
+    "slot": "signature",
+    "rarity": "rare",
+    "excludes": ["body:humanoid-mech", "body:chicken-walker"],
+    "conflicts_with": ["upgrade-in-field", "shed-weapons-for-speed", "transform", "merge-into-unit"],
+    "adds_strengths": [
+      {
+        "ref": "pattern:grow-segments",
+        "why": "It can grow extra gun sections during a life, each adding fire of its own."
+      }
+    ],
+    "adds_weaknesses": [
+      {
+        "ref": "pattern:grow-segments",
+        "why": "A section shot off takes every section behind it, so one well-placed burst can undo most of its growth."
+      }
+    ],
+    "countered_by": [
+      {
+        "ref": "weapon-trait:pierce",
+        "why": "A shot that passes through a line of sections can hurt several at once."
+      },
+      {
+        "ref": "weapon-trait:splash",
+        "why": "A blast along the body catches several sections in one go."
+      },
+      {
+        "ref": "range:>=long",
+        "why": "A shooter far off can take its time picking a section near the front, where one kill strips the most."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "upgrade-in-field",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "shed-weapons-for-speed",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "repair-allies",
+      "kind": "combos-with"
+    }
+  ],
+  "open_questions": [
+    "How long may the chain get in a five-player game? (Recommended: four sections at most.)",
+    "Should the sections behind a lost one fall, or close the gap as the heroes in SNKRX do? (Recommended: fall, because that is what makes cutting it the answer.)",
+    "May a teammate climb onto a section and aim its gun? It would make this a seat pattern as well. (Recommended: not in the first version.)"
+  ],
+  "shooter_fit": {
+    "score": 3,
+    "reason": "Cutting a grown chain near the front is a clear and satisfying answer, and its length shows at a glance what its player has put in. But a long body is hard to steer on tight maps, crowds a top-down screen and is costly to build."
+  },
+  "confidence": "high",
+  "review": {
+    "status": "checked",
+    "checked_by": "batch r2 checker",
+    "checked_on": "2026-12-27",
+    "checked_paths": [
+      "source_units",
+      "source_terms",
+      "category",
+      "also_in",
+      "summary",
+      "confidence",
+      "other_examples/0/game",
+      "other_examples/0/note",
+      "other_examples/0/sources/0/note",
+      "other_examples/0/confidence",
+      "other_examples/1/game",
+      "other_examples/1/note",
+      "other_examples/1/sources/0/kind",
+      "other_examples/1/sources/1/note",
+      "other_examples/1/confidence",
+      "shooter_analogues/0/note",
+      "shooter_analogues/0/sources/0/note",
+      "shooter_analogues/0/sources/1/note",
+      "shooter_analogues/0/confidence",
+      "shooter_analogues/1/note",
+      "shooter_analogues/1/sources/0/note",
+      "shooter_analogues/1/confidence",
+      "shooter_analogues/2/note",
+      "shooter_analogues/2/sources/0/note",
+      "shooter_analogues/2/confidence",
+      "player_translation/changes_from_rts/0",
+      "player_translation/changes_from_rts/1",
+      "player_translation/changes_from_rts/2",
+      "player_translation/changes_from_rts/3",
+      "player_translation/changes_from_rts/4",
+      "counterplay/0",
+      "counterplay/4",
+      "variants/0/seen_in",
+      "variants/1/seen_in",
+      "variants/2/seen_in",
+      "variants/3/seen_in",
+      "generator/kinds",
+      "generator/countered_by",
+      "related"
+    ],
+    "wrong_paths": [],
+    "notes": "Sampled by the batch r2 checker (seed r2-2026-12-27) and re-checked field by field against its sources; research/r2/checker/checks.json lists every field and verdict."
+  }
+}

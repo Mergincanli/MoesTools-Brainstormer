@@ -1,0 +1,722 @@
+{
+ "$schema": "../../schemas/source-unit.schema.json",
+ "schema_version": "1.0.0",
+ "vocab_version": "1.3.0",
+ "game": "cnc3",
+ "units": [
+  {
+   "id": "cnc3.nod.beam-cannon",
+   "game": "cnc3",
+   "faction": "nod",
+   "name": "Beam Cannon",
+   "flavour_affinity": [],
+   "class": "vehicle",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "siege",
+    "secondary": [
+     "buffer"
+    ]
+   },
+   "tier": {
+    "band": "t2",
+    "gate": "Operations Center",
+    "basis": "Kane's Wrath 1.02 data asks for the faction's Operations Center before the War Factory can build it: one tech step."
+   },
+   "cost_band": {
+    "band": "medium",
+    "raw": 1000,
+    "basis": "A little under the price of a Predator tank; it sits exactly on the lowest price of the medium band, so it takes that band."
+   },
+   "mobility": {
+    "base": "wheels",
+    "handling": "steer",
+    "speed": "medium",
+    "speed_raw": 1.32,
+    "notes": "A six-wheeled vehicle. It is about a quarter faster than the Predator tank and about a third faster than the rifle squad. The sources praise its mobility for an artillery piece."
+   },
+   "body": {
+    "plan": "hull-turret",
+    "size": "large",
+    "notes": "An enclosed wheeled hull with one swivelling beam emitter on top. Coded large as a self-propelled gun, although its collision box in the data is smaller than a Predator's."
+   },
+   "armour": {
+    "class": "medium",
+    "models": [
+     "directional"
+    ],
+    "notes": "Step 5 of the armour-class order decided, as no class description names a wheeled artillery piece. Its health is a little under a Predator's, and rockets and cannon shells do it the same share as they do that tank. Bullets and grenades do twice the tank's share, but still only half their full damage. So it stands just below a battle tank, far above any soldier and level with the GDI APC: medium. Hits from the side do a tenth more and hits from behind half as much again. Sniper fire barely marks it."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "in-game",
+    "notes": "It clears the fog three quarters as far as the rifle squad, and its beam reaches twice as far as that. It detects no hidden units."
+   },
+   "armament": [
+    {
+     "name": "Particle beam cannon",
+     "slot": "primary",
+     "family": "laser",
+     "damage": "energy",
+     "mount": "slow-turret",
+     "delivery": "beam",
+     "range": "off-screen",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "summary": "After a short warm-up it holds a beam on one ground target and does damage for as long as it stays there; moving on to a new target costs a moment too. Beam Cannons that stand close together and fire on the same target merge their beams into one. The merged beam grows roughly with the square of the number in it, so each extra cannon adds more than the one before. It reaches well over twice as far as the rifle squad's rifles. On its own it cannot touch aircraft.",
+     "patterns": [
+      "band-together"
+     ]
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "The sources imply a crew inside: stripping the gun for an Avatar costs those aboard their lives."
+   },
+   "abilities": [
+    {
+     "name": "Reflector Beam",
+     "kind": "channel",
+     "source": "innate",
+     "summary": "The button belongs to Nod and its Marked subfaction; Black Hand's copy lacks it. The cannon sends its beam to the mirrors under a Venom that is holding still within the cannon's own reach, and the beam carries on from there to a target farther off. Each mirror adds a little less than the cannon's own reach, and a line of parked Venoms can pass the beam on a very long way. Relayed this way it can also burn aircraft, and cannons on one target still merge. The Venom has to stay put and alive for the relay to hold.",
+     "patterns": [
+      "relay-off-ally"
+     ]
+    },
+    {
+     "name": "Charge Defenses",
+     "kind": "channel",
+     "cooldown": "medium",
+     "source": "innate",
+     "summary": "Instead of firing, the cannon moves fairly close to one of its owner's Obelisks of Light and feeds its beam into it. While the feed lasts, the Obelisk fires faster, reaches farther and sees farther, about a tenth of each for every cannon, up to four cannons. After the cannon stops it has to wait before it can charge again.",
+     "patterns": [
+      "rally-allies"
+     ]
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "bail-out"
+    ],
+    "basis": "proposal",
+    "notes": "The game shows it simply blowing apart; it leaves no husk to take back."
+   },
+   "strengths": [
+    {
+     "ref": "range:off-screen",
+     "why": "It burns ground targets from farther than it can clear the fog, as long as a teammate shows them."
+    },
+    {
+     "ref": "pattern:band-together",
+     "why": "Several beams on one target hit far harder than the same cannons firing apart, enough to wear down buildings and the heaviest tanks."
+    },
+    {
+     "ref": "pattern:relay-off-ally",
+     "why": "With a still Venom as a mirror, Nod's and the Marked of Kane's beam reaches much farther and can strike aircraft."
+    },
+    {
+     "ref": "delivery:beam",
+     "why": "It lands on a moving target at once, while an artillery shell needs time to arrive."
+    },
+    {
+     "ref": "pattern:rally-allies",
+     "why": "It can stop shooting to make its owner's Obelisks of Light quicker and longer in reach."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "armour-class:medium",
+     "why": "Less armour than a battle tank: bullets and grenades bite twice as deep, and the sides and rear are softer still."
+    },
+    {
+     "ref": "pattern:band-together",
+     "why": "A lone cannon does modest damage and is poor in a straight fight with armour; the merged beam shrinks as its partners are killed or drawn away."
+    },
+    {
+     "ref": "pattern:relay-off-ally",
+     "why": "The extra reach and the shots at aircraft hang on a fragile Venom that must hold still, and Black Hand has neither."
+    },
+    {
+     "ref": "sight:medium",
+     "why": "It cannot clear the fog as far as it shoots, so someone else has to do the looking."
+    },
+    {
+     "ref": "delivery:beam",
+     "why": "The beam needs a clear line to its target, so a base on high ground or a building in between stops it unless a Venom lends a mirror."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "class:aircraft",
+     "why": "Without a mirror the beam cannot reach fliers, so they can attack it freely."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "A battle tank that closes on a lone cannon should win, since the cannon is not meant to duel armour head on."
+    },
+    {
+     "ref": "role:raider",
+     "why": "Quick flankers can slip past the front line and catch a gun with less armour than a tank that works from behind it."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "target:structure",
+     "why": "A group focused on one building brings it down given time, from farther off than an Obelisk of Light can answer."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "Many beams joined on one heavy tank cut through it, unlike a single one."
+    },
+    {
+     "ref": "class:infantry",
+     "why": "The beam does fair damage to soldiers as well."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "pattern:relay-off-ally",
+     "why": "A still Venom between cannon and target lends reach and lets the beam hit aircraft."
+    },
+    {
+     "ref": "unit:cnc3.nod.venom",
+     "why": "The Venom is the mirror the beam bounces from."
+    },
+    {
+     "ref": "pattern:band-together",
+     "why": "More cannons on the same target make one beam that is far stronger than their sum."
+    },
+    {
+     "ref": "unit:cnc3.nod.beam-cannon",
+     "why": "It works best in numbers, all on one target."
+    },
+    {
+     "ref": "role:scout",
+     "why": "A spotter out ahead shows targets that lie past the cannon's own view."
+    }
+   ],
+   "memorable": "A wheeled beam gun whose beam grows out of all proportion when friends add theirs, and can be bounced across the map off hovering mirrors.",
+   "as_player": "You drive a mid-priced beam truck, less armoured than a tank, and hold your aim on one target from far back. Stack your beam with other Beam Cannons, ask a Venom pilot to hover still as your mirror, or park by your own Obelisk and feed it.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODBeamCannon.xml",
+     "title": "NODBeamCannon.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "Price, gate, speed, sight, health, turret, the three beam modules and the mirror's extra reach. Both subfactions' files inherit this object.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility",
+      "body",
+      "armour",
+      "sensors",
+      "armament/0",
+      "abilities",
+      "on_death",
+      "weaknesses"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Beam_cannon_(Tiberium_Wars)",
+     "title": "Beam cannon (Tiberium Wars), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Infobox, Background and Abilities sections.",
+     "supports": [
+      "roles",
+      "mobility",
+      "body",
+      "armour",
+      "armament/0",
+      "abilities",
+      "strengths",
+      "weaknesses",
+      "counters",
+      "combos",
+      "memorable"
+     ]
+    },
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/8/8b/CCUC-CNC3-pcMANOLeUS.pdf/revision/latest",
+     "title": "Command & Conquer: The Ultimate Collection, Tiberium Wars manual (PDF), EA",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "Nod vehicle entry on PDF page 14 and the Reflector Attack entry on page 17.",
+     "supports": [
+      "roles",
+      "abilities",
+      "strengths",
+      "weaknesses",
+      "countered_by",
+      "counters"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Intelligence_Database",
+     "title": "Intelligence Database, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Copies the in-game database: the Beam Cannon, Obelisk of Light and Avatar entries. The first calls the unit artillery.",
+     "supports": [
+      "roles",
+      "nature",
+      "abilities",
+      "strengths",
+      "combos"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Weapon.xml",
+     "title": "Weapon.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "Entries NODBeamCannonLaser (the beam's attack range) and NODObeliskLaser (the Obelisk's shorter one).",
+     "supports": [
+      "armament/0/range",
+      "counters"
+     ],
+     "version": "Kane's Wrath 1.02"
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "tier",
+     "note": "The reprinted manual names the Tech Lab as the requirement. The 1.02 data and the wiki infobox give the Operations Center, which this entry follows.",
+     "sources_disagree": true
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Buffer rests on Charge Defenses, which strengthens an allied base defence rather than a teammate's unit."
+    },
+    {
+     "path": "body/plan",
+     "note": "Coded from the turret module in the unit data and the picture on the wiki page, which shows an emitter on a swivel above a closed hull. An exposed emitter could also be read as a launcher rack."
+    },
+    {
+     "path": "armour/class",
+     "note": "Judged by comparison. The damage shares are in the wiki infobox and in GlobalData/Armor.xml; the health of the Predator and the APC is in GDI/Units/GDIPredator.xml and GDIAPC.xml, all EA's Kane's Wrath XML. Light is the other reading, since guns hurt it more than they hurt a tank and the wiki says it traded heavy armour for mobility."
+    },
+    {
+     "path": "armour/models",
+     "note": "The side and rear figures are the NODBeamCannonArmor entry of GlobalData/Armor.xml in EA's Kane's Wrath XML."
+    },
+    {
+     "path": "armament/0/range",
+     "note": "Off-screen because the reach passes the fog-clearing figure. The data also gives a separate vision figure as large as the reach, so whether a spotter is needed in play is not certain."
+    },
+    {
+     "path": "armament/0/summary",
+     "note": "The square growth of merged beams, and that the cannons must be close together, come from the wiki page alone; the unit data only flags that the beams may join."
+    },
+    {
+     "path": "abilities/0",
+     "note": "The sources say the Venom must be stationary; that the relay breaks when it moves or dies is read from that. The reach each mirror adds is read from the unit data's extend distance. SpecialPowerTemplates.xml accepts any allied Venom, so a teammate's should serve. LogicCommandSet.xml has the button commented out for Black Hand. All these files are EA's Kane's Wrath XML."
+    },
+    {
+     "path": "abilities/1",
+     "note": "The wiki's Obelisk of Light page says charging raises damage and fire rate. The Beam Cannon page and GlobalData/AttributeModifier.xml give fire rate, reach and sight instead, which this entry follows. The wait is also in GlobalData/SpecialPowerTemplates.xml.",
+     "sources_disagree": true
+    },
+    {
+     "path": "counters",
+     "note": "The manual says the cannon is not meant for attacking armour directly, while the wiki says it does very well against vehicles, above all in groups. The entry reads the first as the lone cannon and the second as the group.",
+     "sources_disagree": true
+    },
+    {
+     "path": "countered_by",
+     "note": "The raider entry is reasoned from its armour, weaker than a tank's, and the wiki's advice to keep it behind the lines. The battle tank entry is reasoned from the manual's remark on armour."
+    },
+    {
+     "path": "combos",
+     "note": "The scout entry is reasoned: the beam reaches farther than the cannon clears the fog."
+    }
+   ],
+   "fit_notes": [
+    {
+     "path": "roles",
+     "used": "siege, buffer",
+     "wanted": "anti-air",
+     "note": "Nod and Marked of Kane cannons burn aircraft through a Venom mirror, but the gun alone cannot and Black Hand lacks the button, so the anti-air requirement fails."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent k3"
+  },
+  {
+   "id": "cnc3.nod.venom",
+   "game": "cnc3",
+   "faction": "nod",
+   "name": "Venom",
+   "lineage": "venom",
+   "flavour_affinity": [],
+   "class": "aircraft",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "anti-infantry",
+    "secondary": [
+     "scout",
+     "anti-air"
+    ]
+   },
+   "tier": {
+    "band": "t2",
+    "gate": "Air Tower",
+    "basis": "Built at the Air Tower, an aircraft building that itself needs the second-tier building. Only Nod and its Marked subfaction field it."
+   },
+   "cost_band": {
+    "band": "low",
+    "raw": 900,
+    "basis": "About four fifths of a Predator tank's price."
+   },
+   "mobility": {
+    "base": "rotor",
+    "handling": "strafe",
+    "speed": "very-fast",
+    "speed_raw": 3.16,
+    "notes": "A VTOL that flies low and can hang still. It moves about three times as fast as the rifle squad, a shade faster than the Orca and the Stormrider and a little faster than the Vertigo."
+   },
+   "body": {
+    "plan": "rotorcraft",
+    "size": "medium",
+    "notes": "A slim VTOL with an engine pod on each side and guns under the nose, taken as a light scout helicopter."
+   },
+   "armour": {
+    "class": "light",
+    "models": [
+     "flat-pool"
+    ],
+    "notes": "Step 4 of the armour-class order decided: helicopters are light. Cannon, rocket, grenade and bullet damage all land in full, sniper fire barely at all, and no side is weaker than another. Its health matches the Orca's and is about half a Predator's."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [
+     "detector"
+    ],
+    "basis": "in-game",
+    "notes": "It clears the fog a quarter farther than the rifle squad. It detects hidden units as bought: Nod's out to the distance the rifle squad sees, the Marked of Kane's a quarter farther."
+   },
+   "armament": [
+    {
+     "name": "Machine guns",
+     "slot": "primary",
+     "family": "machine-gun",
+     "damage": "kinetic",
+     "mount": "free-aim",
+     "delivery": "hitscan",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure",
+      "low-air",
+      "high-air"
+     ],
+     "traits": [
+      "anti-air"
+     ],
+     "summary": "A pair of turreted guns under the nose that fire on the move. Deadly to soldiers, useful against aircraft and light vehicles and poor against bigger ones. They reach about three quarters as far as the rifle squad's rifles."
+    },
+    {
+     "name": "Spitfire laser",
+     "slot": "acquired",
+     "option_group": "tech-weapon",
+     "family": "laser",
+     "damage": "energy",
+     "mount": "free-aim",
+     "delivery": "beam",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure",
+      "low-air",
+      "high-air"
+     ],
+     "condition": "Nod only: after Laser Capacitors are researched at the Tech Lab, it takes the place of the machine guns.",
+     "summary": "A laser that fires in quick bursts, hits much harder than the guns and reaches a quarter farther. Larger vehicles still shrug much of the craft's fire off.",
+     "patterns": [
+      "upgrade-in-field"
+     ]
+    },
+    {
+     "name": "Supercharged particle beam",
+     "slot": "acquired",
+     "option_group": "tech-weapon",
+     "family": "laser",
+     "damage": "energy",
+     "mount": "free-aim",
+     "delivery": "beam",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure",
+      "low-air",
+      "high-air"
+     ],
+     "condition": "Marked of Kane only: after Supercharged Particle Beams are researched at the faction's tech building, it takes the place of the machine guns.",
+     "summary": "A white-hot particle beam fired in rapid short shots, doing more damage than the guns and reaching a quarter farther.",
+     "patterns": [
+      "upgrade-in-field"
+     ]
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal"
+   },
+   "abilities": [
+    {
+     "name": "Reflector Beam",
+     "kind": "passive",
+     "source": "innate",
+     "summary": "Mirrors under the craft let a Beam Cannon that has it within reach bounce its beam onward, to targets much farther off and to aircraft. It works only while the Venom holds still; flying away or being shot down ends the relay. The Beam Cannon gives the order, and several parked Venoms can hand the beam along.",
+     "patterns": [
+      "relay-off-ally"
+     ]
+    },
+    {
+     "name": "Signature Generators",
+     "kind": "active",
+     "cooldown": "spam",
+     "source": "upgrade",
+     "summary": "Needs a cheap upgrade bought at the Air Tower, which fits every Venom. The button plants five false contacts on enemy radar, tight around the craft, for a long while, so a lone Venom reads like a squadron. Nothing false appears on the battlefield itself: anyone who looks at the spot finds a single aircraft, wearing the generator pod. It hides nothing and can be pressed again almost at once.",
+     "patterns": [
+      "jam-sensors",
+      "upgrade-in-field"
+     ]
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "bail-out"
+    ],
+    "basis": "proposal",
+    "notes": "The game shows it bursting into debris."
+   },
+   "strengths": [
+    {
+     "ref": "speed:very-fast",
+     "why": "Among the quickest aircraft, it can check any corner of the map and leave again."
+    },
+    {
+     "ref": "sensor:detector",
+     "why": "It uncovers hidden enemies near it for its side."
+    },
+    {
+     "ref": "weapon:machine-gun",
+     "why": "Sustained gunfire cuts down soldiers."
+    },
+    {
+     "ref": "hits:low-air",
+     "why": "Its guns can fight other aircraft, which the GDI Orca cannot do in return."
+    },
+    {
+     "ref": "cost:low",
+     "why": "Cheaper than the Orca and far cheaper than the Stormrider, so losing one hurts less."
+    },
+    {
+     "ref": "pattern:jam-sensors",
+     "why": "With the upgrade one craft looks like a large force on radar and draws defenders to the wrong place."
+    },
+    {
+     "ref": "pattern:relay-off-ally",
+     "why": "Hanging still, it lets a Beam Cannon shoot much farther and reach the sky."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "armour-class:light",
+     "why": "Very fragile: anti-air fire of any sort brings it down fast."
+    },
+    {
+     "ref": "weapon:machine-gun",
+     "why": "Its guns, and even the upgraded weapons, make little impression on larger vehicles."
+    },
+    {
+     "ref": "pattern:relay-off-ally",
+     "why": "Serving as a mirror pins it to one spot, an easy mark, and moving drops the relayed shot."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "role:anti-air",
+     "why": "Anti-air weapons shred it, the GDI AA Battery above all."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "Fliers that can shoot back, such as the Stormrider and the Firehawk, quickly get the better of it."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:infantry",
+     "why": "Its guns are lethal to foot soldiers."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "Fliers with no answer in the air, such as the GDI Orca, can be shot down at no risk."
+    },
+    {
+     "ref": "armour-class:light",
+     "why": "It does respectable damage to light vehicles."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "pattern:relay-off-ally",
+     "why": "A Beam Cannon that bounces its beam off the hovering craft gains reach and can hit fliers."
+    },
+    {
+     "ref": "unit:cnc3.nod.beam-cannon",
+     "why": "The one gun in Nod's army that uses the Venom as its mirror."
+    },
+    {
+     "ref": "role:anti-armour",
+     "why": "Heavy walkers that break vehicles, such as the Avatar, are weak against soldiers and fliers and get a flying escort that handles both. The Redeemer gains in the same way."
+    }
+   ],
+   "memorable": "A cheap gunship that doubles as a flying mirror for beam artillery and can pose as a whole air fleet on radar.",
+   "as_player": "A fast, frail flyer: strafe soldiers and other aircraft and sniff out hidden enemies for your team. Hover still to bounce a friendly Beam Cannon's shot, or buy the generator and fake an air raid on the enemy minimap.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/NOD/Units/NODVenom.xml",
+     "title": "NODVenom.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "Price, speed, sight, health, turret, detector, the radar trick's false contacts and length, and the weapons it switches between.",
+     "supports": [
+      "cost_band",
+      "mobility",
+      "armour",
+      "sensors",
+      "armament",
+      "abilities/1",
+      "on_death"
+     ],
+     "version": "Kane's Wrath 1.02"
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Venom_(Tiberium_Wars)",
+     "title": "Venom (Tiberium Wars), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Infobox, Game unit, Abilities and Upgrades sections.",
+     "supports": [
+      "tier",
+      "body",
+      "armament",
+      "abilities",
+      "strengths",
+      "weaknesses",
+      "countered_by",
+      "counters",
+      "combos"
+     ]
+    },
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/8/8b/CCUC-CNC3-pcMANOLeUS.pdf/revision/latest",
+     "title": "Command & Conquer: The Ultimate Collection, Tiberium Wars manual (PDF), EA",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "Nod aircraft entry on PDF page 14, upgrades on page 16 and abilities on page 17.",
+     "supports": [
+      "roles",
+      "armament/0",
+      "abilities/1",
+      "strengths",
+      "counters"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Intelligence_Database",
+     "title": "Intelligence Database, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-27",
+     "note": "Copies the in-game database: the Venom entry and the Nod aircraft briefing call it a scout.",
+     "supports": [
+      "roles",
+      "body",
+      "strengths"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/GlobalData/Weapon.xml",
+     "title": "Weapon.xml, EA CnC_Modding_Support, Kane's Wrath XML",
+     "kind": "official",
+     "accessed": "2026-12-27",
+     "note": "The minigun, laser and Marked of Kane particle beam entries: reach, damage type and air targeting.",
+     "supports": [
+      "armament"
+     ],
+     "version": "Kane's Wrath 1.02"
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "body/size",
+     "note": "Medium as a light scout helicopter, after the database's scout label. The wiki also calls it a gunship, which would read as an attack helicopter and so large."
+    },
+    {
+     "path": "armament/0/family",
+     "note": "The wiki infobox names an auto-cannon; the manual and the wiki's text say machine guns, and the data's damage type is gunfire. Machine gun is coded.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/1/delivery",
+     "note": "No page says how the laser bursts travel, so the laser family's beam delivery is used, here and on the Marked of Kane beam. Weapon.xml gives both separate shots with an effectively instant speed and a laser line that shows for a moment, which would also fit hitscan."
+    },
+    {
+     "path": "armament/2",
+     "note": "The Kane's Wrath manual (PDF page 14) names the Tech Center for this research and the wiki the Tech Lab. Weapon.xml also gives the beam a strong suppression effect that no page mentions, so no suppress trait is set.",
+     "sources_disagree": true
+    },
+    {
+     "path": "sensors/traits",
+     "note": "The Marked of Kane copy's longer detection is from MarkedOfKane/Units/MarkedOfKaneVenom.xml in EA's Kane's Wrath XML."
+    },
+    {
+     "path": "abilities/0",
+     "note": "The wiki says the Venom must be stationary; that moving or dying breaks a shot already running is read from that. Black Hand has a Venom file in the data but no building that makes it."
+    },
+    {
+     "path": "abilities/1",
+     "note": "The manual lists the Tech Lab for the upgrade; the wiki and LogicCommandSet.xml put it at the Air Tower in Kane's Wrath. Its price is in GlobalData/upgrade.xml and the short reload in GlobalData/SpecialPowerTemplates.xml, all EA's Kane's Wrath XML.",
+     "sources_disagree": true
+    },
+    {
+     "path": "mobility/notes",
+     "note": "The other aircraft speeds are from GDIOrca.xml, AlienStormrider.xml and NODVertigo.xml in EA's Kane's Wrath XML."
+    },
+    {
+     "path": "combos/2",
+     "note": "That the Avatar's part in the pair is killing vehicles comes from the Game unit section of the Avatar (Tiberium Wars) page on the Command & Conquer Wiki, which is not cited. The Venom page names the Avatar and the Redeemer only as units it escorts well."
+    }
+   ],
+   "fit_notes": [
+    {
+     "path": "abilities/0/patterns",
+     "used": "relay-off-ally",
+     "note": "The planned pattern is written from the shooter's side; here the unit is the teammate who holds still and passes the shot on."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent k3"
+  }
+ ]
+}

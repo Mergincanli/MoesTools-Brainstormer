@@ -1,6 +1,6 @@
-# R2 patterns: Tiberian Dawn and Command & Conquer 4
+# R2 patterns
 
-This is the record of the pattern phase for the first part of batch R2 (runbook, section 5).
+This is the record of the pattern phase of batch R2 (runbook, section 5). The first part is about Tiberian Dawn and Command & Conquer 4. Renegade needed no new pattern. [Kane's Wrath](#kanes-wrath) brought four.
 
 ## TL;DR
 
@@ -50,3 +50,23 @@ These change something he approved or confirmed, so they wait. Until then the cu
 3. **What cooldown for an ability that uses up the unit?** A unit that blows itself up, or that becomes a building for good, can press its key once. A card still gives it a cooldown, often a short one, because no generator rule covers this. It touches `self-destruct` and three versions of `unpack-into-base` (for-good, crewed-post and resource-site). Recommended: rule A4 gives such one-way abilities "once per life". The other choice is to leave it.
 
 Each pattern file also has its own open questions for the game design.
+
+## Kane's Wrath
+
+Four pattern files, in two groups. Each had a writer, then a skeptic of the other model family. The skeptics gave 42 verdicts and confirmed 10 corrections. All 10 are applied, and [result-cnc3.json](result-cnc3.json) holds reports and verdicts.
+
+| Pattern | New or planned | Category | Linked by | Variants | Examples (RTS + shooter) | Shooter fit | Confidence |
+|---|---|---|---|---|---|---|---|
+| `relay-off-ally` | new | weapon-behaviour | Beam Cannon, Venom | 4 | 1 + 3 | 3 | high |
+| `spot-for-artillery` | new | support | Shadow Team | 4 | 1 + 3 | 3 | high |
+| `grow-segments` | new | progression | Mechapede | 4 | 2 + 3 | 3 | high |
+| `brace` | planned since the start, never had an example | defence | Titan (Steel Talons) | 5 | 2 + 3 | 4 | high |
+
+- **What the corrections changed.** A beacon is an active ability, not a deploy; dropping flat is a deploy, not a toggle. Two kinds of brace said that they beat fast raiders and that fast enemies beat them. Five lines were not true for every unit that can print them.
+- **What the generator had to learn:** the four rows of the points table and the workshop words. No hard control among them. `brace` is a plain mechanic, so it stays out of the top 30; the top 30 holds the same patterns as before, with places 3 and 4 swapped.
+- **Two fit notes went** from the units (Venom and Titan): the variants carry-the-mirror and unshakeable now say what they asked for.
+- **Left for the rule-fix round:** `tether-to-target`, variant nearest-first, has the same clash as `brace` had (it beats raiders, and fast enemies beat it). The Raven's Narc and TAG (MechWarrior) could link `spot-for-artillery` too.
+
+### Open questions for the game design
+
+They stand in the pattern files. The two that matter most: what does a mark do when nobody on the team has an arcing gun, and may any teammate's shot bounce off a mirror?

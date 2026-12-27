@@ -29,7 +29,6 @@ Entries: `cnc-td`, `cnc-ts`, `cnc3`, `renegade` in `games_r2.json`. `check_games
 
 - **TD and Renegade:** the anchor is 700, the mean of the GDI Medium Tank (800) and the Nod Light Tank (600). The Light Tank therefore falls in "low", and the Mammoth (1,500) in "very high".
 - **TS:** the anchor is 800 (Titan and Tick tank).
-- **TW:** the anchor is 1,100 (the Predator). The mean of the three main battle tanks is about the same: Scorpion 700, Devourer 1,600, the latter needing the Nerve Center. Thresholds are rounded to the nearest 50. The Devourer's 1,600 comes from the wiki only; I did not cross-check it.
 - **Renegade price errors on the wiki:**
   - The Airstrip page swaps the Light Tank and Flame Tank prices, and the Apache and Transport helicopter prices. The unit pages give Light 600, Flame 800 and Apache 900.
   - The Transport helicopter is 700 on the Weapons factory page but 900 on its own page.
@@ -39,14 +38,10 @@ Entries: `cnc-td`, `cnc-ts`, `cnc3`, `renegade` in `games_r2.json`. `check_games
 ## Speeds
 
 - **TS:** Light infantry 5 comes from the wiki infobox only. I could not reach a copy of rules.ini to check it.
-- **TW:** patch 1.05 made all infantry about 20% faster, and the infoboxes may mix values from before and after it. The Rifleman squad is 57 and the Militant squad 43, which looks inconsistent. Compare only values the page ties to one version, and lower confidence otherwise.
-- **Renegade:** no source gives speeds as numbers. The archived renegadewiki.com, linked from the unit pages, could not be reached from here.
 
 ## Damage and armour maps
 
-- **TW:** lasers (Avatar, Obelisk, Tripod), the Shatterer's sonic beam and the Devourer's shot are all of type "Cannon", and flamethrowers are "Grenade". Lasers (Avatar, Obelisk, Tripod) are energy, the Shatterer's beam is sonic and flamethrowers are fire, whatever their category. Named exception (step 3 under armament[].damage).
 - **TS:** the warhead names are rules.ini names shown in the infoboxes. RailShot and RailShot2 are mapped to armour-piercing as a judgement call. Warheads I could not match to a clear meaning were left out: Super (the Obelisk), TankOGas, Organic, Shard, Slimer, RPG and Fire2.
-- **Renegade:** "Steel" is left out. It covers both bullets (chaingun, ramjet) and explosives (rockets, grenades), and the guide's multipliers make it look anti-infantry. The armour map uses the strategy guide's categories. Unit infoboxes show internal names instead (SkinFlesh, CNCVehicleHeavy), and the Light Tank counts as a heavy vehicle.
 - **No armour_map for TD, TS or TW.** Their categories cut across our classes:
   - TD's Steel covers the Light tank, APC, Orca, Apache and Mammoth.
   - TS's Light covers the Tick tank, Cyborgs and the Banshee.
@@ -161,6 +156,70 @@ Written in the batch R2 preparation, before any unit of this game was coded, and
   - The GameReplays tabs. They look like copies of the in-game tooltips but do not say so. Cite them as kind guide.
   - The CNCNZ class pages. They repeat most manual paragraphs, but not all. Cite the manual instead.
 
+### Command & Conquer: Renegade (`renegade`)
+
+Written in the batch R2 preparation, before any unit of this game was coded, and checked by a second researcher.
+
+- **Play names no jobs.** A buy button carries just a name, a price and a picture ([buy screen code](https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Commando/dlgcncpurchasemenu.cpp)).
+- **Official text sits in three places.**
+  1. The official website's entries, kept on [Renegade Files](https://cnc.fandom.com/wiki/Renegade_Files). Cite as kind wiki and note that it copies the official site. Only part of the roster has one.
+  2. The [manual scan](https://static.wikia.nocookie.net/cnc_gamepedia_en/images/c/cd/Renegade_-_English.pdf/revision/latest), kind official. It has no entry per unit, but its weapon pages (PDF pages 10 and 11) give some weapons a use. The copy-check cannot read it: check by hand with `pdftotext`.
+  3. The in-game EVA Data Link. No page read prints it. The wiki retells three entries: Hotwire as a tactical engineer for repair, capture and demolition ([Shai Aviv](https://cnc.fandom.com/wiki/Shai_Aviv)), Deadeye as a field sniper ([Dariel MacInnis](https://cnc.fandom.com/wiki/Dariel_MacInnis)), and only Patch's past ([Erich Wulfe](https://cnc.fandom.com/wiki/Erich_Wulfe)). Cite the wiki page and say it retells the in-game entry.
+- **Manual class names** (PDF page 7): class lines called Engineers, Heavy Weapons, Minigunner and Specialists, and ranks called Boss, Special Forces, Officer and Enlisted. None gives a role: an Engineer here builds and takes over nothing.
+- **Roles step 1** reads a unit's website entry as its official description. The entries, in our words (still apply the role tests):
+  - Humvee: clears out soldiers and thinly armoured targets; explosives are its danger.
+  - Buggy: a quick hit-and-run car against soldiers and thinly armoured targets.
+  - MRLS: rockets from far off that wear down any unit; helpless up close; needs friends near.
+  - Mammoth Tank: soaks almost anything and keeps firing at both dug-in and unarmoured foes; slow.
+  - Flame Tank: burns through armour; soldiers and light vehicles have no chance; fixed guns. Its blowing up is likened to a small nuke, but nothing says it hurts others: no `death-blast`.
+  - Stealth Tank: ambushes passing columns; up close the cloak shows flaws.
+  - Engineer: disarms, sabotages and above all repairs. Repair is `support`. `engineer` needs structures built or taken over, which he never does.
+  - Stealth Soldier: sets C4 unseen, or shoots an unwary sniper from behind.
+  - Gunner: a life story that calls him a rocket soldier. Chem Trooper: carries the Tiberium sprayer and names no target.
+  - Rocket Soldier: the fastest answer to a Flame Tank inside the base; short of ammunition. This is the campaign soldier. Multiplayer sells the Rocket Soldier Officer instead, who has no entry of his own.
+  - Havoc, Mendoza, Mobius, Raveshaw and Sakura: life stories that name none of our roles. Sakura's stealth is background; her unit has no cloak. Sydney appears only inside Mobius's story.
+  - A shared backstory of the Dead-6 squad calls Deadeye a sniper and marksman, Hotwire an electronics expert and Patch a grenadier. Patch is sold with a flechette gun, so read nothing into grenadier.
+  - No entry of their own: Apache, Orca, Transport Helicopter, the APCs, Medium and Light Tanks, Artillery, the free classes, officers, Sydney, Deadeye, Hotwire, Patch, the Black Hand sniper and laser chaingunner, and the Technician.
+- **Roles step 4** treats a use named for a unit's main weapon, on the website or in the manual, as official strong-against text.
+  - Website: the rocket launcher fires anti-tank rounds; the chemical sprayer suits bunched troops; the shotgun, lone foes up close (no kind of target is named, so it gives no role at step 4); the sniper rifle thins base guards and gathers intelligence. The ion cannon and chaingun entries name no target.
+  - Manual: the railgun (called Mass Driver there) against vehicles; the ramjet against material; flamethrower and chemical sprayer against people; remote C4 for structures; proximity C4 for moving targets; shotgun and Tiberium rifle good close up. The repair gun mends vehicles and base defences and also disarms.
+- **Chemical sprayer on vehicles:** [its page](https://cnc.fandom.com/wiki/Venom_chemical_sprayer) says the in-game database rates it almost useless; the resist table and the character guide rate it usable. Record the disagreement on the Chem Warrior.
+- **Not official:** the wiki's infobox role field and prose, and player guides. Some weapon pages reprint Westwood lore (Gizmo repair gun): say so in the source note.
+
+### Command & Conquer 3: Tiberium Wars (`cnc3`)
+
+Written in the batch R2 preparation, before any unit of this game was coded, and checked by a second researcher.
+
+- **No type line.** A unit's in-game type and description sit in a string file EA did not release (the XML holds only `Type:` and `Desc:` keys). So roles step 1 reads the unit's manual paragraph.
+- **Official text.** The manuals are kind official. The copy-check cannot read a PDF, so check those paraphrases by hand.
+  1. [Kane's Wrath manual](https://static.wikia.nocookie.net/cnc_gamepedia_en/images/1/19/CC3KWpcMANfinal.pdf/revision/latest), with a text layer: the units new in Kane's Wrath, PDF pages 8 to 17, all but the Rocket Harvester.
+  2. [Tiberium Wars manual](https://static.wikia.nocookie.net/cnc_gamepedia_en/images/5/51/Command_and_Conquer_3_Tiberium_Wars_Manual.pdf/revision/latest), an image scan: GDI units on PDF pages 16 and 17, Nod on 20 and 21, Scrin on 24 and 25. The [transcript](https://cnc.fandom.com/wiki/Command_%26_Conquer_3:_Tiberium_Wars_manual) stops after the GDI infantry.
+  3. [Ultimate Collection manual](https://static.wikia.nocookie.net/cnc_gamepedia_en/images/8/8b/CCUC-CNC3-pcMANOLeUS.pdf/revision/latest): both games with a text layer, so the easiest to search. It never shipped, rewrites a few paragraphs (the Seeker's) and gets some requirements wrong (Annihilator Tripod, Devastator).
+  4. [Intelligence Database](https://cnc.fandom.com/wiki/Intelligence_Database), kind wiki (note that it copies the in-game database): longer entries for most GDI and Nod units of Tiberium Wars and most Kane's Wrath additions. It has none for Titan, Wolverine, Mobile Repair Transport, Zone Shatterer, ZOCOM Orca, Reckoner, Mantis, Ravager or Mechapede, and of the Scrin units of Tiberium Wars it covers only the Mastermind and the Annihilator Tripod.
+- **What each step reads.** Step 1 reads the manual paragraph. Step 4, roles.secondary and the drop rule read the manual and the database: the database often adds a target (the Stealth Tank's and Avatar's entries name armour).
+- **Not official:** the wiki's infobox `role`, `useguns` and `usearmor` fields and its prose (a label on a weapon still counts at roles.secondary and can_target step 3), StrategyWiki, CNCNZ, and voice lines.
+- **Step 1 names** (still apply each role's requires):
+  - scout: Pitbull and Attack Bike (both detect stealth), Orca, Seeker (the 2007 manual only says it seems built for scouting, the reprint calls it well suited: keep scout and note both in uncertain).
+  - Sniper Team: its name gives marksman and its reconnaissance training gives scout. Neither has a target, so step 3 decides: marksman.
+  - Wolverine: called a scout, but speed 70 and sight 500 are both medium and it detects nothing, so scout's requires fail.
+  - siege: Juggernaut, Specter, Behemoth, Vertigo (its name says bomber).
+  - anti-armour: Missile Squad. anti-air: Mantis.
+  - Shard Walker: names infantry and air defence; its air bonus picks anti-air.
+  - raider: the Ravager is named, but 75 against 57 is only medium, so skip it.
+  - transport: the GDI APC's paragraph names no role, and one squad seat fails transport anyway. The Reckoner is called an APC, which is no alias, but step 2 gives it transport (its gun is a dummy).
+  - engineer: Engineer, Combat Engineer. infiltrator: Saboteur. logistics: harvesters.
+  - Repairing buildings (Engineer, Saboteur, Assimilator) is not support, whose requires ask for repairing vehicles or soldiers.
+  - The Rig's "heavy support" does not say repair or firepower: read no role from it. The mobile Rig has no weapon and no repair (commented out in `GDIRig.xml`); guns, repair drones and detector belong to its deployed Battle Base.
+- **Database labels for roles.secondary step 1**, in our words: Venom, a scout; Zone Raider, a scouting unit; Beam Cannon, artillery; Flame Tank, anti-infantry; Slingshot, anti-air only. The 2007 manual's Mortars upgrade text (PDF page 19) gives the Pitbull scouting and anti-air.
+- **Reading strong and weak text.** Infantry, squads, humans, flesh and enemy Engineers mean infantry. Vehicles, armour and walkers mean armour. Structures name no role, and neither does light armour (as for Tiberian Dawn).
+- **Data bonuses** (XML `DamageScalar` lines on a stock main weapon):
+  - Air: Gun Walker, Shard Walker and Raider Buggy guns (200%); Pitbull, Stealth Tank and Mantis rockets (150%).
+  - Armour: Ravager shards (225%).
+  - Not stock: the Attack Bike's 200% against air needs Tiberium Core Missiles; Mechapede segments and epic-unit hardpoints are added. Flame's 150% is against buildings only.
+  - Extra damage written on the target's side (`GlobalData/Armor.xml`) hits particular units, such as rocket soldiers or the sonic tanks, not a kind of target: no step 4 role. Use it in matchups.
+- **Text against data.** Stealth Tank: text names armour, only the data shows air, so anti-armour, then anti-air. Raider Buggy: text names infantry, so anti-infantry, then anti-air. Gun Walker: text names infantry and air, the bonus is air, so anti-air.
+- **Subfaction copies** differ. A base paragraph counts for a copy only as far as the copy keeps what it describes (the Black Hand Commando has no stealth, its Specter no cloak). Compare the XML files too: of the three Raider Buggies, only the two subfaction ones detect stealth.
+
 ## Game-wide mechanics
 
 ### Command & Conquer (Tiberian Dawn) (`cnc-td`)
@@ -259,6 +318,99 @@ Written in the batch R2 preparation, before any unit of this game was coded, and
 - **Bought class upgrades** (source upgrade) that add a button, a weapon or a cloak are recorded on the unit.
   - In the batch: Mirror Plating (Refractor), Weapon Dampeners (Spanner), Infiltration Module (Cyborg Commando), Dark Armaments (Black Hand), Data Worm (Hijacker).
   - No page says whether units already on the field get them. As for Halo Wars 2, do not link `upgrade-in-field`; add an uncertain entry at the ability instead.
+
+### Command & Conquer: Renegade (`renegade`)
+
+Written in the batch R2 preparation, before any unit of this game was coded, and checked by a second researcher. All of it is multiplayer C&C mode at default server settings. Sources: the manual and the wiki, the [character guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3185233799) and [vehicle guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3182484495) (one author, so one witness), and EA's released code (file paths below are under https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/).
+
+**Leave off every unit** (no weapon, no ability):
+
+- **Moving and using** (no pattern): walking, running, crouching, jumping, ladders, and the use key for vehicles and terminals (manual).
+- **Automatic pistol** (no pattern) **and one timed C4** (`throw-explosive`): every character has both (character guide; unit infoboxes).
+  - Hotwire and Technician carry a second timed C4: name it in strengths. Sources split: two in the guide, on the [Technician](https://cnc.fandom.com/wiki/Technician_(Renegade)) page and in the Hotwire page's multiplayer text; one in the Hotwire infobox and on both infantry buildings' pages. Use two and record it.
+- **Superweapon beacon** (`bombard-area`): any character can buy one and keeps it after changing class. Arming needs standing still, and a broken-off arming gives it back. Only repair guns disarm it. It wrecks nearby buildings, and on the enemy pedestal it wins the match, a server option that is on by default (Combat/beacongameobj.cpp; manual; [C&C mode](https://cnc.fandom.com/wiki/Command_%26_Conquer_mode)). Sources differ on the countdown: quote none.
+- **Buying and refills** (no pattern): terminals sell characters, vehicles and beacons, even in a wrecked building, and refill a soldier's health, armour and ammunition free. Never a vehicle's (Commando/vendor.cpp).
+- **Pick-ups and crates** (no pattern): health and armour pick-ups serve the soldier who touches them. Touched by a vehicle, they fill the driver's own bars (Combat/powerup.cpp).
+- **No veterancy, garrisons or side-wide powers.** No `earn-veterancy`; a rank name such as Officer is a class.
+
+**Code on the units:**
+
+- **Other charges are weapons, not abilities.** They are picked with the number keys and used with the fire button (manual, PDF pages 10 and 11).
+  - Engineer: 2 remote C4, a secondary weapon, family explosives, delivery place, `throw-explosive` (as Red Alert 3's Tanya).
+  - Hotwire and Technician: the same entry, and 6 proximity C4 as a second entry with `lay-mines`.
+- **Repair** (`repair-allies`): Engineer, Hotwire and Technician only. The repair gun is a repair-tool weapon, their primary. It mends soldiers, vehicles and buildings and defuses C4 and beacons (say so in its summary). Hotwire's and the Technician's works twice as fast and reaches further.
+  - Roles: `support` for all three; their charges do not make them fighters. The Engineer gets it at step 1. For Hotwire and Technician it is step 2 (the job is the repair gun's), with an uncertain entry, since step 2 speaks of a tool as the only weapon.
+- **Armour bar: `charge-shield`** on every character and vehicle with armour above 0. It is a second gauge beside health (manual, PDF page 9). It takes a share of each hit until empty and does not fill by itself; an item or a station fills it (Combat/damage.cpp). That is what the model's words ask, so `flat-pool` (only when nothing else fits) is out. The bar never lifts the armour class.
+  - Soldiers refill it from vests, terminals and friendly repair guns.
+  - Vehicles refill it only from repair guns (health first, then armour) and from the repair facility on some maps ([StrategyWiki](https://strategywiki.org/wiki/Command_%26_Conquer:_Renegade/Multiplayer)).
+  - Add `self-repair` to the Mammoth Tank. It restores health, never armour ([Mammoth Tank](https://cnc.fandom.com/wiki/Mammoth_tank_(Renegade))), and by the vehicle guide it starts below half health.
+- **Head hits: `weak-point`** on every character, on no vehicle. The guides report far more damage from a head hit, and the coding rule asks for a spot the shooter must aim at. Say in armour.notes that every soldier has it, and cite a guide. The Chem Warrior's big domed helmet is easier to hit: a weakness.
+- **When a unit dies** (`on_death`, basis in-game):
+  - Characters: `respawn`.
+  - Vehicles: `pilot-eject`. The driver or pilot comes out of the wreck unhurt as the fighter they bought and can take another vehicle, which is what that word's coding rule describes.
+  - APCs and Transport Helicopter: also `bail-out`, for the riders, who are other people.
+  - on_death.notes: everyone aboard gets out unhurt, from aircraft too (Combat/vehicle.cpp; Combat/soldier.cpp).
+  - Chem Warrior: `respawn` and `death-blast`. The wiki says the Tiberium supply blows up and hurts those near ([Chemical warrior](https://cnc.fandom.com/wiki/Chemical_warrior_(Renegade))). One sentence only: add an uncertain entry. No other page read gives a unit a death blast.
+- **Running over** (trait `crush`, not an ability): a vehicle moving fast enough kills enemy soldiers it hits, never friends (Combat/soldier.cpp). Code `crush` on ground vehicles of medium size or bigger.
+- **Cloaking** (`cloak`, passive): the Black Hand stealth soldier and the Stealth Tank only. No `stealth` sensor trait. They are unseen until someone is close. Firing shows them for 5 seconds, damage makes them shimmer, and badly hurt ones flicker (below a quarter health in the code). Enemy radar does not show them while cloaked. GDI's towers see through it: the Advanced Guard Tower while it has power, and the small [guard tower](https://cnc.fandom.com/wiki/GDI_guard_tower_(Renegade)) without a power plant ([Stealth soldier](https://cnc.fandom.com/wiki/Stealth_soldier_(Black_Hand)); Combat/smartgameobj.cpp, radar.cpp). No unit for sale is a detector. The Stealth Tank still leaves tracks and engine noise ([its page](https://cnc.fandom.com/wiki/Stealth_tank_(Renegade))): a weakness.
+- **Friendly fire** is off by default: no weapon takes `friendly-fire`.
+- **Tiberium and suits** (resist table on [Renegade weapons](https://cnc.fandom.com/wiki/Renegade_weapons)):
+  - Tiberium fields hurt soldiers who walk in them. The Chem Warrior is unharmed there and takes very little from Tiberium weapons: strength `immune:toxic`.
+  - The Flamethrower's fire suit takes a tenth of flame damage: strength `immune:fire`.
+  - The Chem Warrior's page calls him weak to fire, but the table gives flame its normal effect on his suit. Code no fire weakness and add an uncertain entry.
+
+**Vehicles:**
+
+- **Boarding and theft** (no pattern): any soldier boards a vehicle that holds no enemy. An empty one belongs to nobody, so no `hijack-vehicle` (Combat/vehicle.cpp). A new one is locked to its buyer for about half a minute. An empty Stealth Tank is visible. Nobody takes over a building in multiplayer: no `capture-structure`, although Hotwire's retold entry speaks of capturing.
+- **Seats** (vehicle guide, infoboxes):
+  - One (`solo`): Apache, Orca, Stealth Tank.
+  - Two (`driver-gunner`): every car, tank and artillery vehicle.
+  - APCs: driver, gunner and 2 riders (`driver-gunner`).
+  - Transport Helicopter: pilot and 3 riders, no gun (`solo`).
+- **Who fires:** put the gun on seat `gunner`, solo fallback `full-control`, because docs/fields.md and docs/vocabularies.md name Renegade as the case of a gun that passes to the driver only when the gunner seat is empty; the manual (PDF page 9) says the same. Say in crew.notes that the released code, by default, lets the driver keep the gun until they allow a second player to take it: a server option (DriverIsAlwaysGunner, Commando/gamedata.cpp; Q key since [patch 1.012](https://cnc.fandom.com/wiki/Renegade_patch_1.012)).
+- **Riders** cannot shoot: passenger-cargo seats and one `carry-passengers` on the carrier (manual, PDF page 9).
+
+**Also:**
+
+- **Radar** (no trait): by default every player's radar shows nearby units of both sides, cloaked enemies aside. No unit takes `radar`.
+- **Buildings:** every gun does at least a little damage from outside, so can_target includes structures. The Master Control Terminal inside takes far more, and C4 works best there (manual; Combat/building.cpp). By the character guide, grenades hurt the outer walls more than the terminal, and the Grenadier is the one free soldier able to bring a building down alone.
+- **Money and caps:** the team shares harvester income, and players earn from damage, kills and repairs (no bought unit takes `gather-resources`). A server option caps a team's vehicles (8 by default, harvester aside). No type has a cap of its own: availability `open`, heroes included.
+
+### Command & Conquer 3: Tiberium Wars (`cnc3`)
+
+Written in the batch R2 preparation, before any unit of this game was coded, and checked by a second researcher. It covers Kane's Wrath 1.02 skirmish and multiplayer. "XML" is EA's released data (research notes).
+
+- **Basic orders** (no pattern): move, attack, attack move, assault move, reverse, force move, force attack, formation move, stop, scatter, waypoints, rally points, four stances ([Stance](https://cnc.fandom.com/wiki/Stance)) and Return to Airfield. None is an ability. There is no retreat or reinforce order. A unit's other buttons are its own abilities.
+- **Veterancy** (`earn-veterancy`): units gain three ranks from the damage they deal, or from crates ([Veterancy](https://cnc.fandom.com/wiki/Veterancy)).
+  - Never rank (XML `GlobalData/ExperienceLevels.xml`): Nod and Scrin harvesters, all MCVs, Surveyor, Emissary, Explorer, GDI and ZOCOM Engineers, Assimilator, Fanatics, Cultists, Ox, Carryall. GDI-side harvesters do rank. Fanatics and Cultists say so in weaknesses, unarmed units in notes.
+  - Rank effects stay off; bands use the unranked unit. Elite is +25% damage and +40% health. Heroic adds health, double fire rate and self-healing, but in the data no damage over elite (the manual says it hits harder: data wins). Leave out the extra speed and range the wiki claims.
+  - Black Hand flame units arrive veteran and Black Hand Commandos heroic: say so in notes.
+- **Suppression** (no pattern, not an armour model): human infantry under heavy fire go prone, slower and harder to hurt ([Infantry Suppression](https://cnc.fandom.com/wiki/Infantry_Suppression)). Never suppressed in the data: Zone Troopers, Zone Raiders, Awakened, Enlightened, Scrin infantry, Confessors and the Confessor Cabal. The manual and page add Fanatics, but the data lets them be suppressed (as hard as Grenadiers): uncertain. Cover near objects is also off. Mention in armour.notes where it matters. The Confessor Cabal and Purifier suppress enemies and steady allies: record that on them.
+- **Garrisons** (`carry-passengers` on the building, which is not researched; nothing on the riders): up to three squads fire out of a civilian building ([Garrisoning](https://cnc.fandom.com/wiki/Garrisoning)). Zone Troopers, Zone Raiders, Shock Troopers, Disintegrators and Ravagers cannot (XML `BaseObjects/BaseCivilianStructure.xml`). The page also bars Mastermind, Prodigy and Assimilator: uncertain.
+  - A weapon that clears a garrison says so in its summary (flame weapons, Grenadier grenades and the like).
+- **Transports** (enter, leave and unload are universal keys). One transport slot holds one squad, so count seats in squads and give the soldier number in crew.notes. A one-squad carrier never gets the transport role.
+  - APC, Hammerhead, Mobile Repair Transport, Heavy Harvester, Behemoth: one squad, firing from inside: `passenger-sets-weapon`, no passenger weapon entries. Riders die with the carrier.
+  - Reckoner: two squads, three once deployed; riders fire only when deployed: `passenger-sets-weapon`. It deploys by button, or once when it takes a killing blow. The XML lets riders out alive when it dies, the wiki says they die: XML wins, uncertain.
+  - Epic units (MARV four, Redeemer two, Eradicator three): infantry go in for good and become turrets: `passenger-sets-weapon`.
+- **Call for transport** (off; pattern wanted: call an airlift for yourself): for a fee, most infantry and lighter vehicles on the GDI side, and Nod's and its Marked subfaction's, can summon a V-35 Ox or Carryall ([Call for transport](https://cnc.fandom.com/wiki/Call_for_transport)). Black Hand, Scrin, heavy units, harvesters, MCVs and aircraft cannot; `GlobalData/LogicCommandSet.xml` shows who has the button. Manuals list it for the Shadow Team and Heavy Harvester, the XML does not. The two carriers come only this way and are not researched.
+- **Repair and rearming** (no pattern): repair drones from vehicle and air buildings, and other healing buildings, stay off and are never self-repair. The Mobile Repair Transport and the Rig's Battle Base carry their own: `repair-allies`. Orca, ZOCOM Orca, Firehawk and Vertigo fly home to reload (`limited-ammo`); the Hammerhead does not.
+- **Husks** (on_death `wreck`): Juggernaut, Behemoth, Avatar (Marked of Kane's too), Purifier and both Scrin tripods (Annihilator, Reaper) leave one. It decays, and heavy or epic units can crush it ([Husk](https://cnc.fandom.com/wiki/Husk)). Titan, Gun Walker, Redeemer, Eradicator and Mechapede leave none.
+- **Engineers** (not game-wide): Engineer, Combat Engineer, Saboteur and Assimilator take enemy buildings (`capture-structure`) and husks (`recover-wreck`), and repair friendly buildings and bridges. Record it on each.
+- **Crushing** (mobility trait `crush`): a unit runs over any whose crushable level is below its own crusher level (XML `CrusherInfo`). Most ground vehicles crush basic infantry.
+  - No trait: APC, Pitbull, Wolverine, Mobile Repair Transport, Attack Bike, Raider Buggy, Beam Cannon, Seeker, Explorer, Scrin harvester. Mechapede: its parts and body disagree; leave it off, uncertain.
+  - Heavy crushers (Mammoth, Juggernaut, Behemoth, Titan, Avatar, Purifier, both tripods) also flatten ordinary vehicles, main tanks included, and heavy infantry. Titans slow while doing so and cannot crush each other. Epic units flatten all but epics. Dozer Blades raise the Scorpion and Reckoner one level: notes.
+  - Heavy infantry (Zone Troopers, Zone Raiders, Enlightened, Shock Troopers, Ravagers) are safe from ordinary vehicles: say so in armour.notes.
+  - Only epic units can crush Commandos, Mastermind, Prodigy, Buzzers, Scrin harvesters and the Drone Ship: strength `immune:crush`, with that exception in the reason (as Generals).
+  - A crusher smaller than medium still gets the trait, with the size break in atypical.
+- **Armour facing** (armour model `directional`): read the unit's armour set in XML `GlobalData/Armor.xml`. Side 110% and rear 150% (Titan 110 and 120, MARV 100 and 125) means directional, walkers included. No side or rear lines: harvesters, Attack Bike, Seeker, Corrupter, Wolverine, Nod MCV, Emissary, Drone Ship, all aircraft. The Nod-side Commando and Saboteur have them although the manual speaks of vehicles: code it, uncertain. Mechapede: none in the XML, 110 and 150 in the infobox: XML wins, uncertain.
+- **Tiberium** (off): fields hurt infantry except Scrin, Zone Raiders, Zone Troopers and Tiberium Troopers: strength `immune:toxic` on those. Protection from an upgrade is notes. Healing that Scrin get from Tiberium goes in armour.notes, not self-repair.
+- **Upgrades**: bought at a building, one reaches every unit of its type at once, fielded ones too: `upgrade-in-field` (Paired entries). An upgrade that only changes numbers is notes.
+- **Support powers** (off; none gives a unit a new button, so never source commander-power). Call-ins add no unit to research. That includes the Scrin Mothership, which is summoned at the Signal Transmitter, not built ([Mothership](https://cnc.fandom.com/wiki/Mothership)). A power that only changes numbers, such as the [Railgun accelerator](https://cnc.fandom.com/wiki/Railgun_accelerator), is named in the weapon's summary.
+- **Stealth and detection** (per unit): `cloak`, and the stealth and detector traits. Cover from a Cloaking Field or Disruption Tower is no cloak of the unit's. A cloak bought by upgrade (the Vertigo's pods) is an upgrade ability.
+- **EMP** (per unit): each EMP weapon or button links `disable-machine`: Grenadier EMP grenades (upgrade), the Raider Buggy's EMP Burst (upgrade), the EMP Blast of the Awakened and Enlightened. Shields against EMP from upgrades are notes.
+- **Mind control**: since patch 1.02 it cannot take epic units or Commandos ([patch 1.02](https://cnc.fandom.com/wiki/Kane%27s_Wrath_patch_1.02)): strength `immune:mind-control`.
+- **Build limits**: availability unique for the GDI Commando, the Nod and Marked of Kane Commandos, the Mastermind and the Prodigy; limited for the Black Hand Commando (two) and the epic units (XML `MaxSimultaneousOfType`).
+- **Fog and sight**: skirmish has fog of war, so sight bands come from figures. Nothing depends on power or a relay. Crates are off.
 
 ## Research notes
 
@@ -391,3 +543,126 @@ Written in the batch R2 preparation, before any unit of this game was coded.
   - **Scorpion Tank.** Class vehicle, mobility tracks: no text says so, but the pictures on its page show them.
     - The claw grab is one active ability, letting go included. It takes light and medium targets. The profile has the claws shut a medium vehicle down with a current, so link `disable-machine`; soldiers and light units are lifted and dragged. Link `grab-and-hold` as well. The `disable-machine` link also meets the disabler role's requires.
     - The tail laser is the only weapon. The claws add none.
+
+### Command & Conquer: Renegade (`renegade`)
+
+Written in the batch R2 preparation, before any unit of this game was coded.
+
+- **Which units.** Standard C&C mode only. Leave out the units behind the server's extras switch, the campaign-only SSM Launcher and plain Rocket Soldier (the price on its page is the officer's), the Recon Bike (only on maps that add it) and the Harvester (never bought).
+- **Harvester,** if it is coded anyway: faction shared, armour heavy (the Mammoth's health and armour, by [its page](https://cnc.fandom.com/wiki/Harvester_(Renegade))), `gather-resources`, `self-repair`, `crush`; no speed figure.
+- **Faction.**
+  - `shared`, with the same parts on both sides (guides): Engineer, Officer, Rocket Soldier Officer, Shotgun Trooper, Transport Helicopter.
+  - One per side: the free soldiers (GDI's rifle hits about two fifths harder than Nod's) and the APCs (GDI's is tracked and aims with its hull, Nod's is wheeled).
+  - The Grenadier is GDI's, the Flamethrower Nod's.
+- **Ids.** The buy screen calls three units Black Hand and two Sydney. Use `black-hand-sniper` for the marksman, `black-hand-stealth-soldier` for the cloaked one and `black-hand-heavy-weapons-soldier` for the laser chaingunner; `sydney` carries the Tiberium rifle and `armored-sydney` the ion cannon.
+- **Page titles** on the Command & Conquer Wiki:
+  - Most units are the name plus (Renegade). No suffix: Shotgun_trooper, Rocket_soldier_officer. The three Black Hand pages end in (Black_Hand): Sniper, then likewise Heavy_weapons_soldier and Stealth_soldier.
+  - Characters sit under their own names: Shai_Aviv (Hotwire), Dariel_MacInnis (Deadeye), Erich_Wulfe (Patch), Nigel_Grant (Gunner), Nick_Seymour_Parker (Havoc, no infobox), and so on.
+  - Weapon pages use codenames (Raptor automatic rifle).
+- **Prices** (credits, from the buy screen as both guides picture it):
+  - Free: both soldiers, Shotgun Trooper, Grenadier, Flamethrower, Engineer.
+  - Characters: 150 Sydney, Chem Warrior. 175 Officer. 225 Rocket Soldier Officer. 350 Hotwire, Technician. 400 Gunner, stealth soldier. 450 Patch, laser chaingunner. 500 Deadeye, Black Hand sniper. 1000 Havoc, Mendoza, Mobius, Raveshaw, Sakura, Armored Sydney.
+  - Vehicles: 300 Buggy. 350 Humvee. 450 Artillery, MRLS. 500 APCs. 600 Light Tank. 700 Transport Helicopter. 800 Flame and Medium Tanks. 900 Apache, Orca, Stealth Tank. 1500 Mammoth.
+  - CNCNZ's vehicle pages are wrong for the Humvee, Orca, Apache and Transport.
+- **Health and armour** (infoboxes and guides):
+  - Characters, health then armour: free classes 100 and 100. Officer, Rocket Soldier Officer, Sydney, Chem Warrior 150 and 100. Gunner, Deadeye, Black Hand sniper, Patch, laser chaingunner, Hotwire, Technician 200 and 100. The 1000-credit characters 250 and 100.
+  - Vehicles, each figure for both: Buggy 125; Apache, Humvee, Orca 150; Artillery, MRLS, Stealth Tank, Transport 200; APCs and Light Tank 300; Flame and Medium Tanks 400; Mammoth 600.
+  - Stealth soldier: the infobox gives 100 and 200, the guide 200 and 100. Record it.
+- **Armour class.**
+  - Map (step 1): the Light and Mammoth Tank infoboxes name CNCVehicleHeavy, so heavy. SkinFlesh and SkinKevlar soldiers are unarmoured. Names starting with Shield belong to the armour bar and give no class.
+  - Flamethrower and Chem Warrior are light. The soldier rule wins over every step, the map included, and both suits resist more than flesh against one damage type and less against none. The registry map now agrees. Do not rest it on C4: the guide says both suits halve it, the table shows no difference.
+  - SkinKevlar alone lifts nobody (no figures published), Mobius included.
+  - Armored Sydney is the exception: **body `power-suit`, armour light**, one step above the map. The character guide calls this unit the PIC suit Sydney, the website's ion cannon entry names a Prototype Mobius suit used with the cannon, and [the suit's page](https://cnc.fandom.com/wiki/Mobius_Suit) describes armour on a hydraulic frame. A soldier's power suit is light. The suit's Tiberium protection is campaign lore: code no `immune:toxic`.
+  - Medium Tank heavy (step 3). Flame Tank heavy (step 4, a battle tank). APCs medium; Apache, Buggy, Humvee, Orca and Transport Helicopter light (step 4). Artillery, MRLS and Stealth Tank light (step 5: half the Medium Tank's health).
+  - The Nod APC's page calls its armour heavy: keep medium and add an uncertain entry.
+  - The Mammoth is size large (a tank; nothing read shows it twice a tank's footprint), so it stays heavy, not super-heavy.
+- **Damage.**
+  - Steel is left out of damage_map, since bullets and blasts share it: step 5. Rocket launcher: armour-piercing with `splash` (official text calls its rounds anti-tank). Grenade launcher: explosive. Chaingun and ramjet: kinetic (the manual's material remark is none of the wordings that make a shot armour-piercing).
+  - By the map the railgun, Volt rifle and personal ion cannon are energy.
+  - Only two rows go above full damage: Steel (double on soldiers) and C4 (double on soldiers and vehicles). Official anti-tank text outranks the Steel bonus at roles step 4. A blast can carry its own type (Combat/explosion.cpp), so the Steel row does not show what a rocket does to a tank.
+  - Do not rank the soldier's rifle against the officer's chaingun on vehicles from the table: the character guide reports the opposite.
+- **Range** ([Renegade weapons](https://cnc.fandom.com/wiki/Renegade_weapons), table from the Prima guide; compare with the automatic rifle's 100):
+  - Short: shotgun, flamethrower, chemical sprayer, Volt rifle, repair guns.
+  - Medium: automatic rifle, chaingun, laser rifle, laser chaingun, personal ion cannon, Tiberium rifle, flechette gun, railgun (its 200 is damage, not reach), grenade launcher (on the edge).
+  - Long: rocket launcher, sniper rifle, ramjet.
+  - Vehicle guns are not in the table. Use the infobox words with an uncertain entry, never range_raw. Long: Humvee, Buggy and APC machine guns; Light, Medium and Mammoth cannons; Artillery and MRLS (called extreme; off-screen only if that test holds). Medium: Mammoth missiles, Stealth Tank, Orca, Apache. Short: Flame Tank (its two-word grade picks no band, so the family default; the guide says it lacks reach).
+- **Settled after the first coding round** (five coders met the same questions):
+  - **Delivery.** Every gun in the weapons table has a velocity figure, and the field rule reads such a figure as a travelling shot. The released code is the better witness: from 400 m/s up it settles the hit at once (Combat/bullet.cpp, the instant-bullet limit), and the table gives its fastest guns exactly 400. So 400 and up lands at once: shotgun, sniper rifle, ramjet, laser rifle, laser chaingun, Volt rifle, personal ion cannon, railgun, repair guns. Below 400 it is `projectile`: automatic rifle, chaingun, flechette gun, Tiberium rifle, rockets, grenades, flame, chemicals. Among the instant ones a stream held on its target whose effect goes on or builds is `beam` (repair guns; the Volt rifle, which its page shows as a held stream), the rest `hitscan`. Vehicle guns have no figure: a shell or rocket is `projectile`, a machine gun takes the family default. Cite the code page and add an uncertain entry with sources_disagree.
+  - **`magazine`.** Clip sizes and reload times in tables, boxes and the guides' figure lists give no trait. Set it when a page tells it as part of the fight: how long the Volt rifle fires on one load, the laser rifle's quick reload as a strength, the MRLS's six rockets and then a long wait. The ramjet, shotgun, repair guns and machine guns do not get it unless a page does so.
+  - **`limited-ammo`.** Every character whose bought gun has a finite reserve takes this resource, since only terminals and pick-ups refill it; that it is true of most of them does not matter ('Mechs have it too). When only some weapons draw on it (Hotwire's charges beside the endless repair gun), those weapons take `finite-ammo` as well. No vehicle has it.
+  - **`crew.basis`** is in-game for characters too: the player is that soldier. The lone soldier in the field rule's list of proposals is one in a game where nobody plays him.
+  - **Confidence.** The Steam guides are marked as first drafts by their author, so they are no second established site. High needs an official website entry about the unit itself (Humvee, Buggy, MRLS, Mammoth, Flame Tank, Stealth Tank, Engineer, stealth soldier, Gunner, Chem Warrior) or CNCNZ or another established site beside the wiki; the other characters are medium.
+  - **The armour bar** and the way crews leave a wreck rest on the released code: one uncertain entry on each unit names the file. Naming the page there is enough; it need not take a source slot.
+  - **Low air for repair guns:** in, because the pages call helicopters vehicles and nothing excludes them; uncertain entry.
+  - **Roles.** A label such as anti-personnel on the main gun counts for a secondary role like anti-tank and anti-aircraft do. Anti-air needs reach to high air, which this game does not have: no unit gets it, and a fit note says so where a page praises the gun against helicopters.
+- **Weapon traits.**
+  - `damage-over-time`: flamethrower, laser rifle, laser chaingun, chemical sprayer, Tiberium rifle, flechette gun, Volt rifle (their wiki pages). The Volt rifle's stun is campaign only.
+  - `pierce`: railgun ([Scorpion railgun](https://cnc.fandom.com/wiki/Scorpion_railgun)).
+  - `splash`: rocket launcher, grenade launcher, Tiberium rifle, C4 (blast radius in the table).
+- **Speed.** Every character runs 6 m/s: medium, speed_raw 1 (character guide). Vehicles: forward m/s from the vehicle guide, divided by 6. Cite the guide in the unit's own sources.
+
+  | Vehicle | m/s | speed_raw | Band |
+  |---|---|---|---|
+  | Orca, Apache | 19.66 | 3.28 | very-fast |
+  | Transport Helicopter | 17.02 | 2.84 | very-fast |
+  | Buggy | 14.96 | 2.49 | fast |
+  | Humvee | 13.74 | 2.29 | fast |
+  | GDI APC | 13.26 | 2.21 | fast |
+  | Nod APC | 12.93 | 2.16 | fast |
+  | Light Tank | 10.02 | 1.67 | fast |
+  | Stealth Tank | 9.97 | 1.66 | fast |
+  | Flame Tank | 8.98 | 1.50 | medium |
+  | Medium Tank | 8.53 | 1.42 | medium |
+  | MRLS | 7.23 | 1.21 | medium |
+  | Artillery | 6.36 | 1.06 | medium |
+  | Mammoth | 5.18 | 0.86 | slow |
+
+  - Flame Tank and Buggy sit on or near a band edge: add an uncertain entry.
+  - The [Apache](https://cnc.fandom.com/wiki/Apache_(Renegade)) page calls it slower than the Orca; the guide gives both one figure. Use the guide and record it.
+  - The two guides are one witness. The engine sound code assumes about the same top speeds (Combat/vehicle.cpp), an indirect check.
+- **Vehicle quirks.**
+  - Fixed guns: GDI APC, Flame Tank, MRLS. The hull does the aiming; the gunner fires, so mount `free-aim`, and say it in the summary. The Nod Artillery's turret turns.
+  - Rockets that follow a target (MRLS, and by the same code any other vehicle rocket the pages give a lock): family rockets, delivery `projectile`, trait `homing`, with an uncertain entry. The wiki speaks of a lock, but the released code has no hold step and no warning: a tracking rocket goes after the unit under the sights as it leaves, never a building, and else bends to the aimed point (Combat/weapons.cpp, Combat/bullet.cpp). The tie-break for piloted games makes that homing.
+  - Mammoth: cannons and Tusk missiles (the Apache page gives them a lock: homing by the line above, uncertain). The vehicle guide says it cannot hit what stands right beside it: `min-range` on its guns, and a weakness.
+  - Orca: rockets first, gun second; Apache the reverse (vehicle guide). CNCNZ puts the Orca's gun first: follow the guide and record it.
+  - Aircraft appear only on flying maps and have no ammunition limit.
+  - Most tanks cannot aim up at an aircraft straight above them (vehicle guide): use it in matchups.
+  - The Transport Helicopter is unarmed in multiplayer, whatever its page says about guns and lifting.
+- **Seat figures that clash:** the Weapons factory page (GDI APC, MRLS), the Transport Helicopter infobox, the Airstrip page (Transport), CNCNZ (APCs, Transport) and a passenger remark on the Stealth Tank page. Use the seats under Game-wide mechanics.
+- **Citing.** EA's code is kind official; it holds rules and defaults, not unit figures. A guide carries a code only when the unit cites it. CNCNZ and GameFAQs may block bots: leave them then.
+
+### Command & Conquer 3: Tiberium Wars (`cnc3`)
+
+- **EA's data** (kind official): https://github.com/electronicarts/CnC_Modding_Support, folder `Kanes Wrath/Xml`. Read branch main only (commit 3aad8e4; `GlobalData/TheVersion.xml` says 114, patch 1.02). Other branches hold unreleased patches. Raw prefix: https://raw.githubusercontent.com/electronicarts/CnC_Modding_Support/main/Kanes%20Wrath/Xml/
+  - Who builds what: `GlobalData/LogicCommandSet.xml` lists each factory's build buttons; `LogicCommand.xml` gives each button's object id.
+  - A unit's file: `<Faction>/Units/<id>.xml`, in GDI, NOD, Alien, SteelTalons, ZOCOM, BlackHand, MarkedOfKane, Reaper17 or Traveler59. `<Faction>/<Faction>.xml` lists what is compiled. Missing values are inherited (`inheritFrom`, `BaseObjects/`).
+  - Squads: the squad object holds speed and sight and names its members (`InitialPayload`); weapons sit in the member's file.
+  - Weapons: the `Template=` name under `WeaponSetUpdate`, then `GlobalData/Weapon.xml` (`AttackRange`, `AntiMask`, damage type and scalars). Armour: `ArmorSet Armor=`, then `GlobalData/Armor.xml`. Speed: the NORMAL `LocomotorSet`. Sight: `ShroudClearingRange`.
+  - Stale files that nothing compiles: `ZOCOM/Units/GDIRifleSoldierSquad.xml` and `GDIMissileSoldierSquad.xml` (wrong speeds; ZOCOM uses the GDI files) and `BlackHand/Units/NODMetaUnit.xml` (the Redeemer is `NOD/Units/NODMetaUnit.xml`). Go by the command sets, not by which files exist.
+  - XML beats the wiki and manual where they differ: record sources_disagree.
+- **Internal names that mislead.** NODRaiderTank Scorpion, NODScorpionBuggy Raider Buggy, NODMobileArtillery Specter, NODBunkerTruck Reckoner, NODMetaUnit Redeemer, BlackHandStealthTank Mantis, BlackHandCustomWarmech Purifier, MOKCyborgInfantry Awakened, MarkedOfKaneImprovedCyborgInfantry Enlightened, GDISonicTank Shatterer, GDIAAScout Slingshot, SteelTalonsRepairAPC Mobile Repair Transport, AlienStalker Ravager, AlienRazorDrones Disintegrators, AlienBlinkMastermind Prodigy, AlienCustomizableVehicle Mechapede, AlienMCV Drone Ship. Buildings: GDIMedicalBay Armory, GDIArmory Tech Center, NODTechAssemblyPlant Tech Lab, AlienGateway Warp Sphere, AlienWarpBeacon Gravity Stabilizer.
+- **Roster traps.** Marked of Kane has no Militant squad or Flame Tank. Reaper-17 has the Stormrider but no Mastermind, Devastator or Planetary Assault Carrier. Traveler-59 has no Devourer. Black Hand has no aircraft, Shadow Team, Avatar or Stealth Tank. Confessor (as a Militant squad leader) and Black Disciple are upgrade members, not units.
+- **Tiers.** Titan, Wolverine, Mobile Repair Transport, Gun Walker and Shard Walker are t1 with no extra building. Shadow Team and Enlightened are labelled tier 3 but need only the Secret Shrine (t2). The wiki's tier 4 is t3. Harvesters need the Refinery or Extractor but record the factory (War Factory, Warp Sphere), as cnc-td does; name the other in tier.basis. Manual requirement lines predate patches (1.02 swaps the 2007 gates of Beam Cannon and Stealth Tank): use the infobox or XML.
+- **Speed and sight.** Aircraft use flying speed. Jumps, gliders, blinks and teleports are abilities, not speed. Read sight from the squad, not a member (the Ravager page gives a member's). Stormrider sight: XML 400, wiki 500. Ignore the undocumented height vision bonus keys.
+- **Targets.** An `AntiMask` with an airborne entry hits air: list low-air and high-air (the game has one air layer). No ships, so never naval.
+- **Damage types, named exceptions (step 3 under armament[].damage):** every laser, particle beam, proton, disintegrator or plasma weapon is energy; every sonic weapon sonic; flamethrowers fire; Tiberium sprays and pools toxic. The wiki's category often says otherwise (lasers as Cannon, plasma as Rocket or Grenade). All else follows damage_map. Upgraded weapons follow the same rule.
+- **Prices.** The Scorpion costs 800 (XML); its infobox says 700. Never take a Tiberium Wars price where 1.02 changed it.
+- **Other gaps.** The Kane's Wrath manual leaves the Attack Bike out of Tiberium Core Missiles; the wiki and XML include it.
+- **Settled after the first coding round:**
+  - **Close-up stealth detection** is game-wide for infantry: the data gives most of them a detector of 100, less than half a rifle's reach (their squad files; the wiki's [Stealth](https://cnc.fandom.com/wiki/Stealth) page lists only the real detectors). It earns no `detector` trait and no scout role; say it in sensors.notes. The trait is for a longer reach (400 on the Sniper Team and the Venom), or for a vehicle or walker whose own page or manual text names it.
+  - **What riders, donors and bought parts add** is no armour model: `armour.models` tells of the unit as it is bought. The MARV's repairs with Engineers aboard and the Mechapede's separate segments go in armour.notes; weapons gained this way stay passenger or acquired entries.
+  - **A turret in the data** counts when its key names a part of the model (the Shatterers' cannon: `slow-turret`, although the wiki calls it fixed). The Devourer's key names the whole model, so its hull does the aiming, as the wiki says: `body-aim`. Add an uncertain entry on both.
+  - **MARV:** the manual heads its entry M.A.R.V., so the id is `cnc3.gdi.marv`; the long name goes in the first source note. Its manual sentence says that it can harvest, so roles step 1 gives logistics, however odd that reads on the biggest tank of the game: keep it, with an uncertain entry (reported as a rule problem), and assault second.
+  - **Orders of the engineers** (Engineer, Combat Engineer, Saboteur, Assimilator): one entry for the capture button, linking `capture-structure` and `recover-wreck` (as `cnc-td` joins capture and vehicles), and one for repairing a building or bridge, without a pattern and with a fit note.
+  - **Mechapede:** buying segments is one active ability with `grow-segments`; the segments' weapons are acquired entries that link it too; no `upgrade-in-field`, because the new pattern says it more exactly.
+  - **Avatar:** each donor gives one known part, so the flamethrower is its own acquired entry; the second beam is of the laser's family and stays in the laser's summary.
+  - **Artillery Beacon** (Shadow Team; the Sniper Team spots for the Juggernaut in the same way): pattern `spot-for-artillery`.
+  - **Lasers and particle beams** all have the same very high speed value in `Weapon.xml`, which lands the shot at once. So the delivery is `hitscan` where a shot does its harm in one lump (Avatar, Devourer, Venom, Mechapede, and by the same file Raider Buggy, Obelisk, Disintegrators), and `beam` only where the harm goes on while the beam stays on the target (Beam Cannon).
+  - **Clip sizes and reload times** in the data or an infobox give no `magazine`; a page must tell the pause as part of the fight.
+  - **Homing:** almost every shell and missile file has a key that bends its path a little towards the target, tank shells too. It is no sign of homing. A page must say that the missile steers.
+  - **Shards** (Mechapede, and the same for Shard Walker, Ravager and Seeker) are `autocannon` with a note; the discs are `plasma`.
+  - **Buzzers riding on a Scrin unit** can be ordered off with a button. That is our key for getting out, no ability: tell it in crew.notes.
+  - **Spotting from a carrier:** every vehicle that carries the Sniper Team keeps its spotting. Tell it in the summary; `spot-for-artillery` stays with the team.
+  - **A weapon only one subfaction can research** is an own entry in the option group, with the subfaction in its condition.
+  - **Official text on a fan site** (EA's unit spotlights) counts as official when the page says what it copies.
+- **Wiki titles.** Units from Tiberium Wars mostly end "(Tiberium Wars)"; Kane's Wrath additions are bare or end "(Kane's Wrath)". Check each title.

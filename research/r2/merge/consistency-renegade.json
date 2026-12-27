@@ -1,0 +1,43 @@
+{
+  "dimension": "all",
+  "checked": [
+    "All coded fields printed side by side for the 11 renegade units; cost bands, crew, mobility, speed_raw, armour, sensors, on_death, availability, confidence and lineage compared with rules, notes and each other",
+    "roles.primary, roles.secondary and flavour_affinity worked out again for all 11 units; all match the coded values (items the checkers settled or left open were not reported again)",
+    "Notes and registry entry (renegade parts) compared with the units; more than 20 statements of fact checked against wiki pages, the two Steam guides, the manual text and EA released code",
+    "About 45 comparisons in words worked out again from readable figures (price, health, speed, reach, rate, reload); all correct",
+    "173 strengths, weaknesses, counters, countered_by and combos entries: link target, described part, mutual pairs and own values; page support checked for the doubtful ones",
+    "No text left over from the old guided-missile reading of the Mobile Rocket Launcher System, on it or on other units; no text calls the Shotgun Trooper by another role",
+    "Paths of supports, uncertain, fit_notes and atypical entries all exist; scripts/validate.mjs ends OK",
+    "Like units of other games (Tiberian Dawn, Red Alert, Generals, StarCraft and others present in data/units) compared for stealth, repair, artillery, transport, flame and character kinds; no unlike coding found that needs a change"
+  ],
+  "findings": [
+    {
+      "id": "REN-01",
+      "severity": "minor",
+      "units": [
+        "renegade.gdi.hotwire",
+        "renegade.shared.rocket-soldier-officer"
+      ],
+      "path": "uncertain (path armour/models)",
+      "summary": "Two units lack the uncertain entry on the armour bar that the settled notes ask of every unit.",
+      "evidence": "research/registry-notes/games-r2.md, Research notes, settled part (line 528): the armour bar rests on the released code and one uncertain entry on each unit names the file. Printed all uncertain entries naming damage.cpp or the armour bar: the other 9 units have one at armour/models. Hotwire (uncertain/6, armament/0) and the Rocket Soldier Officer (uncertain/5, combos/3) name the file only for the repair gun refilling the bar, not for the bar taking a share of each hit. Both code charge-shield.",
+      "fix": "Add to uncertain on both units: {\"path\":\"armour/models\",\"note\":\"That the armour bar takes a share of each hit until it is empty comes from EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp, read, not cited).\"}"
+    },
+    {
+      "id": "REN-02",
+      "severity": "minor",
+      "units": [
+        "renegade.nod.black-hand-stealth-soldier",
+        "renegade.gdi.hotwire",
+        "renegade.shared.rocket-soldier-officer"
+      ],
+      "path": "renegade.nod.black-hand-stealth-soldier uncertain/9 (armour/models)",
+      "summary": "The stealth soldier states that the code has repairs fill a soldier's health before the bar, without the caveat from the same file that two other units record.",
+      "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp, the repair branch of DefenseObjectClass::Apply_Damage: the statements put a repair into health while it is below maximum and the multiplier is not zero, otherwise into the bar, but the comment just above the branch says that, unlike vehicles, people get no health back. Hotwire uncertain/6 and Rocket Soldier Officer uncertain/5 record that comment against the basics guide. The stealth soldier is a soldier and its note cites only the order in the statements. No coded value depends on it.",
+      "fix": "uncertain/9 note, old ending: \"and that repairs fill health before it, is from the released code (Code/Combat/damage.cpp).\" New: \"is from the released code (Code/Combat/damage.cpp). There a repair goes to health before the bar, but a comment in the same place says soldiers get only armour back this way.\""
+    }
+  ],
+  "tool_problems": [
+    "grep (ugrep): asked for a search with a long bounded-repetition pattern; it refused the pattern as too complex. A small node script did the search instead."
+  ]
+}
