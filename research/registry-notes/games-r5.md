@@ -95,7 +95,7 @@ Method for all six: price as stated in each basis, anchor on the main battle tan
   - Vehicle Low and Vehicle Air map to light.
   - Vehicle High (Land Raider, Killa Kan, Baneblade, Restored Monolith) maps to heavy. Lift the Baneblade and Restored Monolith to super-heavy by size.
   - DoW1 has no named damage types: each weapon lists damage per armour type, so there is no damage_map.
-- **No map for SupCom.**
+- **No map for SupCom.** The Heavy Electron Bolter is family `plasma` on every unit that carries it: it joins another plasma gun's entry when both sit on one seat and fire on one order, and otherwise has its own.
 
 ## Flavour affinity (a proposal, not a sourced fact)
 
@@ -163,17 +163,17 @@ Written in the batch R5 preparation (26 December 2026), before any `supcom` unit
   - Both make some mass and energy: a passive, innate, linking `earn-while-active`.
   - Bought parts have source upgrade and link `upgrade-in-field`, never commander-power. Each of the three places (back, left arm, right arm) holds one part at a time: give its choices one exclusive_group.
 - **Team economy** (no resource on the unit). Mass and energy are the side's stock. Shields, fields, jammers, some weapons and built missiles draw on it: say so in the summary, armour.notes or sensors.notes. When energy runs out they cut out ([Energy stall](https://supcom.fandom.com/wiki/Energy_stall)).
-  - Link `drain-team-funds` only on the Cybran commanders' cloak, whose bill decides when it is used. Other upkeep stays in the text.
+  - Never link `drain-team-funds`: it is merged into `overclock-self`. The Cybran commanders' cloak, whose bill decides when it is used, links `cloak` (its paid-cloak variant). All upkeep stays in the text.
 - **What a unit leaves behind** (on_death, basis in-game).
   - Wreck: destroyed units leave wreckage that builders turn into mass ([Reclaim](https://supcom.fandom.com/wiki/Reclaim)). So never add the respawn or bail-out default.
   - Commanders: death-blast alone. No page read says whether one leaves a wreck: add an uncertain entry.
   - Death-blast beside wreck: Monkeylord, Megalith, Fatboy, Galactic Colossus, and the CZAR, Ahwassa and Soul Ripper, whose crash is wide and heavy. The data files the [Air Crash](https://supcom.fandom.com/wiki/Air_Crash) of every aircraft under Death too: all others hurt only what they land on and do not count. The Tempest and the Atlantis have no blast.
-  - Ythotha: bail-out and death-blast. Its death frees the Othuy, an energy being that cannot be hurt, fires for about half a minute and harms both sides. The list holds two outcomes, so name the wreck and the Othuy in on_death.notes ([Othuy](https://supcom.fandom.com/wiki/Seraphim_Unidentified_Residual_Energy_Signature)).
-  - Loyalist: wreck, plus a triggered ability linking `disable-machine`. The pulse it gives off as it dies stuns and does next to no damage.
+  - Ythotha: bail-out and death-blast. Its death frees the Othuy, an energy being that cannot be hurt, fires for about half a minute and harms both sides. The Othuy is a triggered ability linking `unleash-on-death`. The list holds two outcomes, so name the wreck and the Othuy in on_death.notes ([Othuy](https://supcom.fandom.com/wiki/Seraphim_Unidentified_Residual_Energy_Signature)).
+  - Loyalist: wreck, plus a triggered ability linking `unleash-on-death` and `disable-machine`. The pulse it gives off as it dies stuns and does next to no damage.
   - Fire Beetle and Mercy: blowing up is their attack, so `self-destruct`, not an outcome. A Beetle that is shot does not explode.
 - **Transports.** Units hang from clamps: a tier 1 unit takes one, tier 2 two, tier 3 or a commander four. The Hoplite and the Fire Beetle take one ([Transport](https://supcom.fandom.com/wiki/Transport)).
   - crew.passengers.seats is the number of clamps; crew.notes says what fits.
-  - Only the light assault bots (Mech Marine, Hunter, Flare) can fire while carried, not the Mantis ([Ghetto Gunship](https://supcom.fandom.com/wiki/Ghetto_Gunship)). Any transport can lift them, so its seats are passenger-firing, with one passive linking `passenger-sets-weapon` alone. Their guns give no weapon entries.
+  - Only the light assault bots (Mech Marine, Hunter, Flare) can fire while carried, not the Mantis ([Ghetto Gunship](https://supcom.fandom.com/wiki/Ghetto_Gunship)). Any transport can lift them, so its seats are passenger-firing, with one passive linking `passenger-sets-weapon` alone. Their guns give no weapon entries. Riders hang in the open and can be killed while the transport flies on, so its armour model is `crew-casualties` (a Continental's shield covers them while it holds).
   - The Stinger has one clamp: same passive, no transport role.
   - Riders die with the transport: on_death.notes. Tier 1 transports have no guns; tier 2 ones and the Continental do.
   - Sources disagree on whether a tier 1 transport can lift an ACU: say so in an uncertain entry.
@@ -197,11 +197,12 @@ Written in the batch R5 preparation (26 December 2026), before any `supcom` unit
 - **Radar jamming** (`jam-sensors`, not the jammer trait): false blips on enemy radar; it hides nothing. One passive on the Thunderhead frigate, the Sparky and the Wailer, and on the UEF support commander when bought ([Radar Jamming](https://supcom.fandom.com/wiki/Radar_Jamming)).
 - **Missiles.**
   - Tactical missiles are stopped by shields and by tactical missile defence, strategic ones only by the tier 3 defence building ([missile defence](https://supcom.fandom.com/wiki/Tactical_missile_defense_unit)).
+  - Tactical missiles fired at the ground: family `rockets`, delivery projectile, unless the unit's own page says that its missile homes. The expansion took homing from the mobile launchers ([UEF launcher](https://supcom.fandom.com/wiki/UEF_T2_Mobile_Missile_Launcher)), though the [general page](https://supcom.fandom.com/wiki/Mobile_Missile_Launcher) still has it: add an uncertain entry. Missiles against aircraft home and stay `guided-missiles`.
   - A weapon of category Defense in the data shoots down missiles or torpedoes by itself: armour model interceptor, no weapon entry. Add a passive linking `intercept-for-allies` where it also covers others.
   - The Loyalist's missile deflector is on its page only, not in its data: code it the same way.
   - A missile built first and launched on its own order is an ability linking `bombard-area`: the missile submarines, the Hauthuum battleship and the commanders' launcher parts. Building it costs the side's stock.
 - **Air.** Gunships and transports fly low; other aircraft count as high air. The guns of the Jester and the four tier 2 gunships reach only gunships and transports in the air: low-air without high-air. An anti-air weapon lists both (table).
-  - Fuel: resource fuel on every aircraft with a `FuelUseTime`. An empty one crawls but still shoots, refills slowly on the ground and at once on a pad or carrier. Transports refill quickly on the ground. The Mercy has about a minute, cannot refuel and blows up when it runs dry ([Mercy](https://supcom.fandom.com/wiki/Aeon_T2_Guided_Missile)).
+  - Fuel: resource fuel on every aircraft with a `FuelUseTime`. An empty one crawls but still shoots, refills slowly on the ground and at once on a pad or carrier. Transports refill quickly on the ground. The Mercy has about a minute, cannot refuel and blows up when it runs dry, so it also gets a passive linking `live-on-a-clock` ([Mercy](https://supcom.fandom.com/wiki/Aeon_T2_Guided_Missile)).
 - **Ships and water.** The data's `MotionType` decides.
   - Water: naval-surface. SurfacingSub: it can dive.
   - Submarines have the base form naval-submerged. The Uashavoh, Tempest and Atlantis have naval-surface, since their type names are those of surface ships. Each gets a toggle linking `burrow` and a mode with via `burrow` for the other form. Say in the mode which weapons and functions stop. No page says in which form a new one leaves the yard: add an uncertain entry ([Dive](https://supcom.fandom.com/wiki/Dive)).
@@ -234,7 +235,9 @@ Written in the batch R5 preparation (26 December 2026), before any `uaw` unit is
   - Grunts and Blade Troopers are too heavy for all but the walkers, Orlok and the Peacebringer.
 - **Detection and cloaking:** by unit. No side detects for free.
 - **Repair and healing** (`repair-allies`): by unit. Architect, Constructor, Saucer, Defiler (infantry only) and Queen Altea have it, each in its own way. The Glyph Carver cannot repair.
+- **Cleansing auras** (Seer, Queen Altea): the cleansing links `strip-effects`; `repair-allies` only where the aura also heals (Queen Altea).
 - **Harvesting** (`gather-resources`): Reaper Drone and Collector. The Masari earn from Matter Engine buildings, which is no unit's job.
+- **Scrap** (on_death; [Collector](https://universeatwar.fandom.com/wiki/Collector), Info; [Hierarchy](https://universeatwar.fandom.com/wiki/Hierarchy), Strengths): Collectors live off the scrap that enemy units leave, and Reaper Drones take nearly anything, so a destroyed machine is worth resources in the same match. Code `wreck`, basis in-game, on every machine outside the infantry class, with an uncertain entry unless a page says it of that unit. Never on infantry or on anything organic.
 
 **Hierarchy**
 
@@ -242,7 +245,7 @@ Written in the batch R5 preparation (26 December 2026), before any `uaw` unit is
   - Habitat: each crown socket shot off bares a coolant node, and losing two nodes kills it.
   - Assembly: the front panel covers the core and the two arm sockets cover shield generators. Both generators must go before the core can be hurt.
   - Science: the core is open to fire from the start, behind a shield that refills while a horn socket stands.
-  - Models: `zonal` on all three (a lost leg socket slows the walker, and a lost socket takes its part with it), plus `ablative-plates` on Habitat and Assembly and `regen-shield` on Science. No `weak-point`: no page gives a spot that takes extra damage.
+  - Models: `zonal` on all three (a lost leg socket slows the walker, and a lost socket takes its part with it), plus `ablative-plates` on Habitat and Assembly and `regen-shield` on Science. No `weak-point`: no page gives a spot that takes extra damage. The way to the core is one passive linking `expose-core` on Habitat and Assembly; the Science Walker's core is open from the start, so it gets none.
   - Armour is super-heavy by the armour map, at t1 and t2 too: record the break in atypical.
   - Parts bought for a socket link `upgrade-in-field`. A weapon among them is slot acquired and never decides roles.primary. Making units on the move is `produce-unit-in-field` (Habitat and Assembly).
   - All three crush, climb cliffs and cross water: traits `crush`, `climb`, `amphibious`.
@@ -255,7 +258,7 @@ Written in the batch R5 preparation (26 December 2026), before any `uaw` unit is
   - For a short time nothing can hurt or block the unit, but it cannot fire or affect anything. If it turns solid inside an object, it dies.
   - A Detection Drone scan, a Hacker's purge and Queen Altea's Peace end it. Her aura takes it off her own side's units.
   - Nufai also phases while he clings to a vehicle and drains it (his page, Consumption): record that on him.
-  - No pattern covers walking through walls: say it in the summary and add a fit_note.
+  - Walking through walls is `phase-through-walls`: link it beside `become-invulnerable` where the phased unit can pass through solid things, and say it in the summary.
 
 **Novus**
 
@@ -282,8 +285,8 @@ Written in the batch R5 preparation (26 December 2026), before any `uaw` unit is
   - Sight and reach drop in Dark for most units, not all (the Peacebringer keeps both). Read each stat box.
   - The two pages named above say that Dark units fire faster. The stat boxes show it only for the Sky Lord (3 seconds between shots against 5): leave it out for the others.
 - **Pilots** ([Avenger](https://universeatwar.fandom.com/wiki/Avenger)): a destroyed Masari vehicle or aircraft leaves its pilot on foot, an Avenger with a weak gun who fights on.
-  - Code on_death `bail-out`, basis in-game, on every Masari vehicle and aircraft, and name the Avenger in on_death.notes. Not `pilot-eject`: the stock Avenger cannot take a new vehicle.
-  - Rebuilding the vehicle around the pilot (Balanced suite 2) and fliers that re-form (Light suite 3) are research: the first belongs to the Architect, the second to the notes of Inquisitor and Sky Lord.
+  - Code on_death `bail-out` and `wreck` (see Scrap), basis in-game, on every Masari vehicle and aircraft, and name the Avenger in on_death.notes. Not `pilot-eject`: the stock Avenger cannot take a new vehicle.
+  - Rebuilding the vehicle around the pilot (Balanced suite 2) and fliers that re-form (Light suite 3) are research. The first belongs to the Architect. The second is a triggered ability on the Sky Lord and the Inquisitor, source upgrade, linking `rise-again` and `upgrade-in-field`; name it in their on_death.notes too.
   - The Avenger is never bought: do not code it as a unit.
 
 ### Warhammer 40,000: Dawn of War (`dow1`)
@@ -293,10 +296,10 @@ Written in the batch R5 preparation, before any `dow1` unit is coded, for skirmi
 - **Basic orders** (no pattern): move, attack, attack-move, attack ground, stop, queued orders (Shift), scuttle, load and unload, the stances for chasing and holding fire, and the ranged or assault stance (Soulstorm manual, hot key list). The ranged or assault stance only picks which stock weapon is used, so it is no switch-weapon-mode. Overwatch makes a building repeat its production.
 - **What the game does not have:** a retreat order (no `retreat-to-base`), experience or ranks (no `earn-veterancy`; "veteran" in a name or in research is only a name), and crates.
 - **Morale** (no pattern): infantry and commanders have a morale pool beside health. At zero the squad breaks until it recovers: it hits far less often and runs a little faster, and the player keeps control. Losing members or an attached commander costs morale too.
-  - **Weapons.** Breaking morale is not the trait `suppress`: nobody is pinned or slowed. Say it in the weapon's summary. Where a source makes it a main job of the weapon (flamers, the Whirlwind), add a fit_note (wanted: a morale-damage trait).
+  - **Weapons.** Breaking morale is not the trait `suppress`: nobody is pinned or slowed. Say it in the weapon's summary. Where a source makes it a main job of the weapon (flamers, the Whirlwind), add a fit_note (wanted: a morale-damage trait). A morale figure or rating, or a remark that a hit can also break morale, does not make it a main job: the summary only.
   - **Real slowing fire** does get the trait: the Pathfinders' carbine (the Dark Crusade manual calls it suppression) and the Eldar Shuriken Cannon Platform (its page).
-  - **Abilities.** A button whose main effect is to break enemy morale links `sap-enemy-fire`, since a broken squad shoots badly. One that restores or lifts the morale of others (a sergeant's rally, a commander's cry) links `rally-allies`.
-  - **Immune units** say so in strengths, as `immune:sap-enemy-fire` with morale named in the reason: Khorne Berzerkers, Obliterators, Possessed, Grey Knights, Bloodthirster and Daemon Prince (box: immune); Flayed Ones, Pariahs, Wraith, Skull Probe and Confessor (box: not applicable); Harlequin and Avatar (no morale given). Read the box's Morale field. Vehicles have no morale; do not list that.
+  - **Abilities.** A button whose main effect is to break enemy morale, or to keep it from coming back, links `sap-enemy-fire`, since a broken squad fights badly. One that restores or lifts the morale of others (a sergeant's rally, a commander's cry) links `rally-allies`.
+  - **Immune units** say so in strengths, as `immune:sap-enemy-fire` with morale named in the reason: Khorne Berzerkers, Obliterators, Possessed, Grey Knights, Bloodthirster, Daemon Prince and Living Saint (box: immune); Flayed Ones, Pariahs, Wraith, Skull Probe and Confessor (box: not applicable); Harlequin and Avatar (no morale given). Read the box's Morale field. Vehicles have no morale; do not list that.
   - **Odd breaks** go in weaknesses: Horrors take more damage while broken, Warp Beasts run wild and attack friends.
 - **Squads** (crew model squad, decision 7B): the box gives a starting and a full size. Code body.count and the price for the starting size; give the full size in notes. Most commanders, vehicles and relic units are single. Exceptions: Attack Scarabs and Drone Squad (vehicle armour), Seer Council and Mega Armored Nobz (commander armour), and a commander's retinue (the Archon's Incubi).
 - **Reinforcing** (`reinforce-squad`, left off the squads): a squad in the field buys members one at a time. Buildings that shorten the wait (Slave Chamber, Obelisk) stay off. Record it only on a unit that speeds up others' reinforcing or gets bodies back free.
@@ -319,16 +322,16 @@ Written in the batch R5 preparation, before any `dow1` unit is coded, for skirmi
   - One place, `passenger-sets-weapon`: Raider (up to six riders fire their own weapons). One place is no transport role.
   - Imperial Guard buildings and Webway Gates take infantry: record nothing on the riders.
 - **Repair** (`repair-allies`) and building (`build-structure`): not game-wide. Record both on each builder, and repair on any other unit whose page has the button (the Big Mek).
-- **Slow healing** (armour model `self-repair`): code it on each unit whose own box gives a regeneration figure above zero (the second Hitpoints figure, or `health_regen`), and say in armour.notes that it is slow. Nearly all infantry and commanders have one. Most vehicles have none; Destroyers, Heavy Destroyers and the Restored Monolith do. The Bloodthirster loses health instead. Sisters vehicles show a very high figure: code it, with an uncertain entry.
+- **Slow healing** (armour model `self-repair`): code it on each unit whose own box gives a regeneration figure above zero (the second Hitpoints figure, or `health_regen`), and say in armour.notes that it is slow. Nearly all infantry and commanders have one. Most vehicles have none; Destroyers, Heavy Destroyers and the Restored Monolith do. The Bloodthirster loses health instead: a passive linking `live-on-a-clock`. Sisters vehicles show a very high figure: code it, with an uncertain entry.
 - **Caps** (availability): the squad and vehicle caps are shared, so they do not count. A Limit on the unit's own box does: limited. Commander units allowed once are unique; when the validator prints `availability:unique min_tier t2` for one from the first tier, record that string in atypical. Relic units capped at one are limited; the manual's word unique there means one at a time.
-- **Fliers** (Land Speeder Tempest, Hell Talon, Fighta-Bomma, Nightwing, Marauder Bomber, Lightning Fighter, Barracuda, Raven, Attack Scarabs: armour Vehicle Air). One air layer, which most guns reach and melee does not. Code hovering flight, with an uncertain entry: no page says whether they can stop in the air. Falcons, jetbikes and the plain Land Speeder are ground skimmers (hover).
-- **What a weapon can hit:** the weapon box has a column per armour type. A column above zero lists that kind of target, even where the manual labels the weapon by one target only. The air column (VA) above zero gives low air and high air; zero or blank leaves air out. A box with no air column is a gap: follow the text, with an uncertain entry.
+- **Fliers** (Land Speeder Tempest, Hell Talon, Fighta-Bomma, Nightwing, Marauder Bomber, Lightning Fighter, Barracuda, Raven, Attack Scarabs: armour Vehicle Air). One air layer, which most guns reach and melee does not. Code hovering flight, with an uncertain entry: no page says whether they can stop in the air. Their body plan is then `rotorcraft` (a hovering airframe), winged ones included, since `fixed-wing` is only for jets. Falcons, jetbikes and the plain Land Speeder are ground skimmers (hover).
+- **What a weapon can hit:** the weapon box has a column per armour type. A column above zero lists that kind of target, even where the manual labels the weapon by one target only. For a ranged weapon that shoots straight, the air column (VA) above zero gives low air and high air; zero or blank leaves air out. A melee weapon and a lobbed or dropped shot never list air, whatever the column shows: the figure is damage, and the game data (wiki.dawn-of-war.pro, weapon field canAttackAir) marks them as unable to attack air. A straight-shooting weapon's box with no air column is a gap: follow that field or the text, with an uncertain entry.
 - **Knockback:** trait `knockback` when the weapon's own box has a Knock figure. Vehicles can shove or topple squads they drive into, but no page says it hurts, so no `crush` from that. The Squiggoth's charge is its own ability.
 - **Set-up weapons:** a heavy weapon that must stand still before firing says so in its summary; it is no deploy ability. An entrench button is a mode (`deploy-siege-mode`).
 - **Vehicle explosions** (on_death): many vehicle pages have a Death Explosion section. Code `death-blast`, basis in-game, only where it lists damage to health; it often comes by chance, so say that in on_death.notes. That is the three Rhinos, Land Raider, Falcon, Wartrukk, Killa Kan and Lightning Fighter. Where it only throws units or costs morale, keep the default outcome as a proposal and put the blast in on_death.notes. No section: say nothing.
 - **Race-wide mechanics.**
   - **Ork mob bonus** (`band-together`): not left off. Each Ork infantry and commander page with a Waaagh! section gets one innate passive: members of a crowd recover faster and, in a big enough crowd, stop losing morale. The parts that need Pile O Gunz go in its summary. The Warboss's own power of the same name is a separate ability.
-  - **Necrons that get up again** (pattern wanted: rise after death by chance): not left off. Units whose box has a Get Back Up chance (Necron Warriors, Immortals, Flayed Ones, Wraith) get one innate passive with empty patterns and a fit_note. It is not `downed-revive`, which needs a teammate. The Necron Lord's orb raises the chance; his mass revive is his own (`repair-allies`, revive variant). He and the Tomb Spyder leave remains where they come back when bought again: on_death.notes.
+  - **Necrons that get up again** (`rise-again`): not left off. Units whose box has a Get Back Up chance (Necron Warriors, Immortals, Flayed Ones, Wraith) get one innate triggered ability linking `rise-again`. It is not `downed-revive`, which needs a teammate. The Necron Lord's orb raises the chance; his mass revive is his own (`repair-allies`, revive variant). He and the Tomb Spyder leave remains where they come back when bought again: on_death.notes.
   - **Sisters' faith:** a side stock, not a resources term. A unit that yields faith while it lives (Canoness, Seraphim, Living Saint) gets one passive linking `earn-while-active`. Acts of Faith are the unit's own buttons; say that they spend the side's faith.
   - **Dark Eldar soul essence:** a side stock too. Gathering it is recorded on Tortured Slaves and the Talos (`gather-resources`). The soul powers are cast from the side's bar: leave them off.
   - **Tau command posts:** a player builds the Mont'ka or the Kauyon post, never both. Name the one a unit needs in tier.basis. The Ethereal's boost for the whole army is its own passive (`rally-allies`).
@@ -385,6 +388,7 @@ Written in the batch R5 preparation (26 December 2026), before any `supcom` unit
 - **Roles step 4: no separate strong-against or weak-against lines, and no damage bonus by kind of target in the templates.** Read the one-liner and the manual paragraph for words that name a kind of target.
   - They count for step 4 and for dropping a secondary role. Examples: the Archer and Ia-istle (cheap aircraft), the Swift Wind (gunships and bombers), the Absolver (does little to units).
   - Ships, submarines, structures and experimentals match none of the three anti roles (Vesper, Percival). Low-end units names no kind (Mech Marine, Hunter).
+- **Splash and anti-infantry.** The game has no soldiers, so anti-infantry from splash stands for small, light units. Any damage radius in the data counts as splash, however small, unless the sources say the weapon strikes a single target (the Colossus's beam). Splash then gives anti-infantry unless official text says the weapon is meant for other targets (the Uashavoh, for ships).
 
 ### Universe at War (`uaw`)
 
@@ -428,7 +432,7 @@ Written in the batch R5 preparation (26 December 2026), before any `dow1` unit i
 - **How the Role words read.**
   - These name a role: Transport; Scout; Builder (engineer); Healer (support); Artillery and Siege (siege); Anti-Infantry; Anti-Vehicle and Anti-Armor (anti-armour).
   - These name none, so step 1 goes on: Basic troops, Elite troops, Versatile, Fast Attack, Close-Combat Specialists, Fire Support, Infantry Support, Troop Support, Heavy Support, HQ, Leader, Psyker, Powerful Character, Helper, and the lines of the Bloodthirster and the Avatar, which name no job.
-  - Enhances Infantry (many leaders) names none either: it is neither the label nor an alias of buffer. A leader gets buffer from the buttons and auras on its page (roles.primary step 2, roles.secondary step 2).
+  - Enhances Infantry (many leaders) names none either: it is neither the label nor an alias of buffer. A leader can get buffer from the buttons and auras on its page at roles.primary step 2. At roles.secondary step 2 only a button or mode of every copy counts: an aura or a standing boost is a passive and gives no rank there, and a researched button counts at step 5.
   - Anti-heavy weapons (Assault Marines, Raptors, Stormboyz) means squads that carry heavy weapons. It is not anti-armour.
   - Some lines name more than one role: Gretchin (builder, scout), Bonesinger (builder, support), Whirlwind (artillery, anti-infantry), Squiggoth (transport, siege), Land Raider (transport, anti-vehicle, siege). Settle them as step 1 says. Both builders come out as engineer.
   - Siege is used freely. The short-ranged siege of the Dreadnought, Killa Kan and Wraithlord fails the role's requires. The long-range siege note on the Predator, Chaos Predator, Looted Leman Russ, Fire Prism, Land Raider and Defiler counts only when the stock main weapon passes siege's coding rule and its range band.
@@ -436,7 +440,7 @@ Written in the batch R5 preparation (26 December 2026), before any `dow1` unit i
 - **Roles step 4 and the anti roles.**
   - Weapon entries in the first manual have a Role line too. It is official text about that weapon: on the unit's main weapon it counts at step 4, on any other weapon at roles.secondary step 3. Read the entry in the unit's own race chapter. Versatile and Anti-Everything name no target.
   - No manual has strong-against or weak-against lines. Read the paragraphs for targets.
-  - The wiki's unit and weapon-upgrade sections have short bullets saying what something is effective or less effective against (for example https://dow.fandom.com/wiki/Soulstorm/Predator, Weapon Upgrades). They read like the in-game tooltips, but no page says so: cite them as kind wiki. Use them at step 4 and for the drop rule of roles.secondary only where the manual names no target, with an uncertain entry.
+  - The wiki's unit and weapon-upgrade sections have short bullets saying what something is effective or less effective against (for example https://dow.fandom.com/wiki/Soulstorm/Predator, Weapon Upgrades). They read like the in-game tooltips, but no page says so: cite them as kind wiki. The database at wiki.dawn-of-war.pro (kind database) prints such lines too, without saying where they come from, so they are not official text there either. Use them at step 4 and for the drop rule of roles.secondary only where the manual names no target, with an uncertain entry.
   - The `description` field of the wiki's Dow1UnitData boxes is an editor's summary, not official text.
   - The damage figures never give a bonus. The weapon boxes give the share of damage that gets through each armour type, and it stops at about full damage. They do show small arms that do little to vehicles (anti-infantry under roles.secondary).
 
@@ -506,6 +510,7 @@ Written in the batch R5 preparation (26 December 2026). The first three bullets 
   - Grey Knights: 180 + 90 in the version 1.2 box, 180 + 60 today, and no patch note explains it. Keep the older price, with an uncertain entry.
   - Terminator Squad: the version 1.2 box has speed 26 and sight 13, far from its Assault Terminator twin (12 and 30). Today's page gives 12 and 30, and no patch note changes them: use those, with an uncertain entry.
   - Pathfinders: the box says tier 1, but the Fire Warrior page ties them to the Path to Enlightenment. Write the building in tier.basis, with an uncertain entry.
+  - Kroot Carnivores: the version 1.2 box still holds the armour, mass, speed and sight of the Fire Warriors, whose page it was made from. Take these from the game data (wiki.dawn-of-war.pro: armour type Infantry High; sight 25; speed 20), with uncertain entries.
   - The Guardsmen page names Kasrkin Quarters as a requirement, and the Chaos Predator and Defiler pages name none.
 - **Boxes.**
   - Dow1UnitData (DoWSSUnit is much the same, with `detect` for `keen`): tier, requisition, power, squad_def and squad_max, health, health_regen, morale, speed, sight, keen (detection), mass, limit, version, and armour in short forms (infantry heavy med).

@@ -72,7 +72,7 @@ Fields with the most hesitations:
 - **mobility.speed**: chose medium (water speed); alternatives a slower band for land. The rule is clear (boats use water speed). The source gives no land speed.
 - **body.size**: chose large; alternatives huge. No size example names a warship and no footprint data was found, so the nearest example (submarines) decided. A destroyer may well be twice a tank or more; huge would also break huge's t3 minimum.
 - **armour.class**: chose heavy; alternatives light; super-heavy. Step 4 names small boats as light but no larger ship, so step 5 compared health. Super-heavy fails check A at t2.
-- **armament.family**: chose cannon; alternatives autocannon; plasma. Official text gives only the name proton cannon. The wiki speaks of an explosive energy round and a very high rate of fire, so the two tie-breaks can be read different ways.
+- **armament.family**: chose cannon; alternatives autocannon; plasma. Official text gives only the name proton cannon. The wiki speaks of an explosive energy round and a very quick rate of fire, so the two tie-breaks can be read different ways.
 - **armament.damage**: chose explosive; alternatives armour-piercing. The step 5 exception for a blast that hurts an area, resting on a small radius; armour-piercing is the cannon default.
 - **armament.traits**: chose splash; alternatives none. A radius figure counts. The unit page calls the area smaller than tech 2 artillery's, which is not the same as tiny.
 - **armament.mount**: chose free-aim; alternatives slow-turret. No text says it is on a turret and the ship body plan implies none, so the family default. Slow-turret would fit a large unit's main turret on land. Pictures were not viewed.

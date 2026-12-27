@@ -1,0 +1,3114 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "dow1",
+  "units": [
+    {
+      "id": "dow1.chaos.bloodthirster",
+      "game": "dow1",
+      "faction": "chaos",
+      "name": "Bloodthirster",
+      "flavour_affinity": [],
+      "class": "walker",
+      "nature": "organic",
+      "availability": "limited",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tier 3",
+        "basis": "A relic unit (the game's biggest end-game units). It needs the Bloodthirster Research at the Daemon Pit, which itself needs the last headquarters step, the Unholy Monastery, and the side must hold a relic."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 800,
+        "basis": "Requisition and power paid for the summoning, added together: about one and three quarter times what a main battle tank costs. The research that unlocks it is left out, and so is the leader it uses up. It also fills part of the squad cap, though it can be summoned when the cap is full."
+      },
+      "mobility": {
+        "base": "legs-biped",
+        "handling": "pivot",
+        "traits": ["leap"],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "It strides at a main battle tank's pace, half again that of basic infantry, and flies over walls with its Jump button."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "large",
+        "notes": "A winged greater daemon about as tall as a three-storey house, with a huge axe. No page gives the ground it takes up."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["flat-pool"],
+        "notes": "The top daemon armour grade, which most guns do little to, with well over twice a main battle tank's health. Step 5 (comparison with the tank) gave heavy. Heavy cover cuts the ranged damage it takes. The 2004 manual also lists Invulnerability among its abilities without saying what that does."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than basic infantry. It cannot detect hidden units."
+      },
+      "armament": [
+        {
+          "name": "Axe of Khorne",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A giant daemon axe swung at soldiers, vehicles and buildings. Every blow is very heavy and shakes the morale of enemy soldiers. By chance a swing turns into a stronger special blow that sweeps a small area and throws enemies about."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A single daemon, played by one person."
+      },
+      "abilities": [
+        {
+          "name": "Jump",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Beats its wings and flies over walls or any other ground to a chosen spot, up to about twice a basic rifle's reach away. It stores two flights, and each one takes a long wait to come back.",
+          "patterns": ["leap"]
+        },
+        {
+          "name": "Bloodlust",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Its health runs down while it is not fighting hand to hand and climbs back while it is. Just being shot does not count. Foes that cannot fight back up close, such as vehicles and the Tau Crisis and Broadside battlesuits, do not feed it. With nothing to fight it wastes away and leaves the battle.",
+          "patterns": ["live-on-a-clock"]
+        },
+        {
+          "name": "Possession",
+          "kind": "triggered",
+          "source": "innate",
+          "summary": "It is not built. Once the research is done, a Chaos Sorcerer or an Aspiring Champion (the leader of a Chaos Space Marine, Raptor or Cultist squad) can give their body to it. That leader dies and the daemon bursts out on the spot. The burst throws back everyone close by, friend or foe, hurting them only slightly but shaking their morale.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "Once killed or starved it is gone. Another needs a living Sorcerer or champion and a new payment."
+      },
+      "strengths": [
+        {
+          "ref": "hits:structure",
+          "why": "No other single unit in the game tears down buildings as fast, headquarters and turrets included."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "It takes enormous punishment before it falls, so it can wade into an army."
+        },
+        {
+          "ref": "pattern:leap",
+          "why": "Two stored wing flights carry it past walls and defences to the softer buildings behind."
+        },
+        {
+          "ref": "immune:sap-enemy-fire",
+          "why": "It has no morale to break, so morale damage does nothing to it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:live-on-a-clock",
+          "why": "Its health drains whenever it is not trading blows, so it cannot wait or guard a spot, and vehicles give it nothing back."
+        },
+        {
+          "ref": "range:melee",
+          "why": "It has no ranged attack and has to walk or fly into reach while guns work on it."
+        },
+        {
+          "ref": "cost:high",
+          "why": "Each one costs a large sum and uses up a Sorcerer or champion."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "unit:dow1.space-marines.grey-knights",
+          "why": "A squad made to hunt daemons; the wiki calls it the best close fighter to use on this one, while ordinary close fighters mostly just feed it."
+        },
+        {
+          "ref": "unit:dow1.imperial-guard.vindicare-assassin",
+          "why": "This one sniper rifle bites deep into great daemons and helps the team finish it sooner, where ordinary sniper rifles barely scratch it."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "It detects nothing, so it cannot strike units or buildings that stay hidden."
+        },
+        {
+          "ref": "weapon-trait:stun",
+          "why": "A Space Marine Terminator squad beside its target can keep it stunned and unable to act."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "No attack of its own reaches the air, so fliers can shoot it while its health drains."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "It levels bases quickly once it is among the buildings."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "The official manual says its axe does extra damage to vehicles."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers it reaches die fast, and cutting down packed squads slows its own drain."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:cloak",
+          "why": "A hidden champion can slip behind the enemy and call it out on their flank."
+        },
+        {
+          "ref": "role:transport",
+          "why": "A Chaos Rhino carries the champion's squad into the thick of the fight; even if the Rhino is wrecked there, the squad is left in place to summon it."
+        },
+        {
+          "ref": "pattern:teleport",
+          "why": "A Sorcerer can teleport into the middle of an army and then summon it there."
+        }
+      ],
+      "memorable": "A winged daemon that bursts out of one of your own leaders, scatters everyone around, and starves unless it keeps killing.",
+      "as_player": "You burst into the fight where a leader stood, throwing friend and foe aside. Your health then runs out unless you are cutting something down, so pick your next victim early. Keep a wing flight for a wall or for a target that runs.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/manual/4570",
+          "title": "Warhammer 40,000: Dawn of War manual (with the Winter Assault section), Steam",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "launch versions, 2004 and 2005",
+          "note": "PDF. The Chaos unit entry (printed page 25), the Daemon Pit entry (page 23) and the axe's weapon entry.",
+          "supports": ["tier", "roles", "body", "armament/0", "abilities/1", "abilities/2", "counters"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Bloodthirster",
+          "title": "Soulstorm/Bloodthirster, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Unit box, abilities, weapon and tactics. The box was added in July 2026 and states no version; the Definitive Edition patch notes from 2.8.0 to 2.10.0 change none of its figures.",
+          "supports": [
+            "availability",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "combos",
+            "tier",
+            "abilities/2",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Chaos_Sorcerer",
+          "title": "Soulstorm/Chaos Sorcerer, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "The Summon Bloodthirster ability and the advice on using the Sorcerer for it.",
+          "supports": ["abilities/2", "combos"]
+        },
+        {
+          "url": "https://dawnofwar2.wiki.gg/wiki/Soulstorm/Grey_Knights",
+          "title": "Soulstorm/Grey Knights, Dawn of War Wiki (wiki.gg)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "1.2",
+          "supports": ["countered_by"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Dawn_of_War/Bloodthirster",
+          "title": "Dawn of War/Bloodthirster, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "1.51",
+          "note": "The first game's page: same health and drain as the Soulstorm box, and the same summoning.",
+          "supports": ["abilities/1", "abilities/2", "counters"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The manual says the axe does extra damage to vehicles, which would make anti-armour the main role at the bonus step. A melee weapon cannot carry a damage type that anti-armour requires, so that role is skipped and the general front-line role is used."
+        },
+        {
+          "path": "armament/0",
+          "note": "The manual says the axe does extra damage to vehicles. The wiki's weapon box shows vehicles taking no larger share of its damage than soldiers in armour do.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1",
+          "note": "The pages differ on what stops the drain. The manual speaks of any combat. The Soulstorm page asks for a hand-to-hand fight with a foe that can fight back. The first game's page says the drain only pauses for a moment when it finishes off infantry. The name Bloodlust comes from the manual's ability list, which does not say which effect it labels.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "The Soulstorm box lets the Sorcerer and three kinds of Aspiring Champion summon it. The Daemon Pit page (https://dow.fandom.com/wiki/Daemon_Pit), written for the first game, also names the Chaos Lord. The name Possession comes from the manual's ability list.",
+          "sources_disagree": true
+        },
+        {
+          "path": "tier",
+          "note": "The unlock chain (Unholy Monastery, then Daemon Pit) is read from the Daemon Pit page (https://dow.fandom.com/wiki/Daemon_Pit), and the need for a relic from the manual's entry for that building. The Soulstorm box names only the research."
+        },
+        {
+          "path": "cost_band",
+          "note": "The first game's page says every new summoning costs more than the last; the Soulstorm box gives one flat price. The research price on the Daemon Pit page is left out, being an upgrade.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The figure comes from a box written in the Definitive Edition's time. No patch note from 2.8.0 to 2.10.0 (https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0) changes it, but no version 1.2 box exists to confirm it. The same holds for sight and price."
+        },
+        {
+          "path": "mobility/base",
+          "note": "No page says in words that it walks on two legs. This is read from a tall winged daemon that carries an axe and walks."
+        },
+        {
+          "path": "body/size",
+          "note": "Coded large, as a big war beast. If it took as much ground as two tanks it would be huge, and then super-heavy. No page settles this."
+        },
+        {
+          "path": "armour/class",
+          "note": "Its armour grade has no class of its own in the map, so it was compared with the Predator tank's version 1.2 health (https://dawnofwar2.wiki.gg/wiki/Soulstorm/Predator)."
+        },
+        {
+          "path": "strengths",
+          "note": "The Necron Lord page (https://dow.fandom.com/wiki/Soulstorm/Necron_Lord) says the Lord's Nightmare Shroud breaks the morale of even this daemon, while its own box calls it immune to morale.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by",
+          "note": "The Vindicare entry rests on the Assassin's page (https://dow.fandom.com/wiki/Soulstorm/Vindicare_Assassin). The stun entry comes from a note on a campaign base that Terminators guard. The aircraft entry is reasoned: it has only a melee weapon."
+        },
+        {
+          "path": "countered_by",
+          "note": "That ordinary sniper rifles barely hurt it is read from the Ranger and Scout weapon boxes (https://dow.fandom.com/wiki/Soulstorm/Ranger_Squad, https://dow.fandom.com/wiki/Soulstorm/Scout_Marine_Squad)."
+        },
+        {
+          "path": "countered_by",
+          "note": "The first game's page says at one point that enemies cannot damage it, and elsewhere advises shooting it down together. The first remark is not used.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities",
+          "note": "The manual's ability list also names a Wing Clap, a Foot Stomp and a Furious Assault, with no word of what they do. The Soulstorm page has no such buttons, only stronger blows that come by chance, so they are read as those and stay in the axe's summary."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d2-dow1",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "assault",
+          "wanted": "anti-armour",
+          "note": "The manual says its axe does extra damage to vehicles, but a melee weapon cannot meet the damage requirement of anti-armour."
+        },
+        {
+          "path": "roles",
+          "used": "assault",
+          "wanted": "a role for a building breaker that fights up close",
+          "note": "It is the game's quickest destroyer of buildings, but the siege role needs long reach."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "empty",
+          "wanted": "arrive-by-sacrifice",
+          "note": "The unit enters play by using up one of its own side's leaders where that leader stands, bursting out in a blast that throws everyone back."
+        }
+      ]
+    },
+    {
+      "id": "dow1.chaos.hell-talon",
+      "game": "dow1",
+      "introduced_in": "dow1-soulstorm",
+      "faction": "chaos",
+      "name": "Hell Talon",
+      "flavour_affinity": [],
+      "class": "aircraft",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-infantry", "anti-air"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tier 2",
+        "basis": "Built at the Machine Pit, which needs the second-tier headquarters add-on. Its plague bomb also needs the top-tier add-on."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 325,
+        "basis": "Requisition and power together come to clearly less than a main battle tank. The game also caps how many a player can field."
+      },
+      "mobility": {
+        "base": "rotor",
+        "handling": "strafe",
+        "speed": "very-fast",
+        "speed_raw": 2.88,
+        "notes": "About twice as fast as the main battle tanks. Among aircraft it is quicker than the Marauder bomber and the Ork Fighta-Bomma, but slower than the Eldar Nightwing."
+      },
+      "body": {
+        "plan": "rotorcraft",
+        "size": "large",
+        "notes": "A Chaos attack aircraft, coded as a hovering airframe."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "The game's flying-vehicle armour type, with a deep pool of health for a light target. A top-tier research adds more. Melee cannot reach it."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees somewhat further than basic infantry and finds nothing hidden."
+      },
+      "armament": [
+        {
+          "name": "Autocannon",
+          "slot": "primary",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "summary": "A rapid-firing gun that hurts vehicles and buildings far more than soldiers and only scratches other fliers. It aims much worse while the aircraft is moving."
+        },
+        {
+          "name": "Lascannon (two)",
+          "slot": "secondary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["low-air", "high-air"],
+          "traits": ["anti-air"],
+          "summary": "A pair of matching energy guns that can only be fired at things in the air."
+        },
+        {
+          "name": "Incendiary Bomb",
+          "slot": "secondary",
+          "family": "bombs",
+          "damage": "explosive",
+          "mount": "body-aim",
+          "delivery": "drop",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "knockback"],
+          "summary": "A firebomb with a small blast that throws soldiers about. It hits vehicles and buildings much harder than people, is slow to reload and is not accurate when dropped on the move."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The manual gives it a crew of three, all aboard one aircraft flown here by one player."
+      },
+      "abilities": [
+        {
+          "name": "Biotoxin Bomb",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Appears once the top-tier headquarters add-on stands, with nothing to research. Dropped from very close onto enemy soldiers, commanders or daemons, it gives them a poison that drains health for a while. After a moment the sickness jumps to healthy units standing nearby, your own troops included. A unit that has had it is safe from catching it again for roughly twice as long as it lasted. Vehicles and buildings are untouched, and two large Kroot beasts suffer far more.",
+          "patterns": ["spread-infection"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "Only by chance, the wreck throws nearby units about and shakes their morale without damaging their health."
+      },
+      "strengths": [
+        {
+          "ref": "speed:very-fast",
+          "why": "It can harass vehicles and buildings and be gone before ground troops catch up."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "Good punch against vehicles and buildings, and walkers built for close combat struggle to hit back."
+        },
+        {
+          "ref": "pattern:spread-infection",
+          "why": "The late plague passes from unit to unit and wears down a force squeezed into a narrow path."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:autocannon",
+          "why": "Its main gun and firebombs do poor damage to soldiers on foot."
+        },
+        {
+          "ref": "pattern:spread-infection",
+          "why": "It has to close right in to drop the plague, and infected enemies can pass it back to friendly troops."
+        },
+        {
+          "ref": "mobility:rotor",
+          "why": "It flies within reach of most ground guns."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:assault",
+          "why": "A front-line force charges in once the plague has badly weakened the enemy or worn off."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Soldiers carrying anti-vehicle weapons are very dangerous to it."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "A large group of ordinary soldiers can shoot it down while taking little harm from its guns."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Its guns and bombs are a good answer to vehicles."
+        },
+        {
+          "ref": "class:walker",
+          "why": "Walkers armed for close combat can do little against something overhead."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Its speed suits repeated raids on buildings."
+        }
+      ],
+      "memorable": "A fast Chaos bomber whose late plague jumps between nearby soldiers, your own side included if they stand too close.",
+      "as_player": "Swoop on vehicles and buildings, then leave before soldiers gather. Late on, dart in close to drop plague on a packed crowd, get out, and keep your own team back until it fades.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/manual/9450",
+          "title": "Warhammer 40,000: Dawn of War - Soulstorm manual (Steam copy)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "PDF read as text. New units section, Chaos Space Marines, Hell Talon paragraph. Describes the game at launch.",
+          "supports": ["roles", "nature", "crew"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Hell_Talon",
+          "title": "Soulstorm/Hell Talon, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Stat box, Tactics, Abilities and Weapons sections. The page carries Definitive Edition figures; it also copies the manual paragraph.",
+          "supports": [
+            "roles",
+            "availability",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "countered_by",
+            "counters",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://wiki.dawn-of-war.pro/mod/3/race/chaos/unit/43360",
+          "title": "Hell Talon (Soulstorm game data), dawn-of-war.pro Dawn of War Wiki",
+          "kind": "database",
+          "accessed": "2026-12-27",
+          "note": "Game-data listing used for what the unit needs, its weapon slots and its button, not for values.",
+          "supports": ["tier", "armament", "abilities", "on_death"]
+        },
+        {
+          "url": "https://wiki-backend.dawn-of-war.pro/api/v1/ability/3/106866",
+          "title": "Biotoxin Bomb ability record (Soulstorm game data), dawn-of-war.pro",
+          "kind": "database",
+          "accessed": "2026-12-27",
+          "note": "The data the database's unit page loads for the button: what unlocks it and which kinds of target it can infect.",
+          "supports": ["abilities/0"]
+        },
+        {
+          "url": "https://gamefragger.com/pc/real_time-strategy/warhammer-40000-dawn-of-war-soulstorm/new-information-released-for-soulstorm-air-units-a126",
+          "title": "New Information Released For Soulstorm Air Units, GameFragger",
+          "kind": "community",
+          "accessed": "2026-12-27",
+          "note": "Reprints a THQ release from before the game came out: what each weapon is meant for and how the plague bomb behaves.",
+          "supports": ["roles", "armament", "abilities/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "The Chaos Space Marines race page of the Dawn of War Wiki (Soulstorm) and the database's unit page both list it as effective against vehicles, in wording that reads like an in-game tooltip, but neither says it is one, and the manual names only aircraft. Following the registry note on such wiki bullets, anti-armour was not given. If the wording counts as official, anti-armour would rank ahead of anti-air. Anti-infantry rests on the late plague button, which infects only living targets; the guns and firebombs hurt soldiers little."
+        },
+        {
+          "path": "countered_by",
+          "note": "The manual and the THQ release present it as able to deal with most enemy aircraft, while the wiki says it barely damages other fliers and should avoid them. Aircraft are left out of both matchup lists.",
+          "sources_disagree": true
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "The THQ release from before launch says the autocannon tears through soldiers. The wiki's Tactics section and its damage tables for the gun and the firebombs say soldiers take little from them; the entry follows the wiki.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament",
+          "note": "Figures come from today's wiki page, which shows Definitive Edition values. The official notes of patches 2.8.0 to 2.10.0 change only this unit's gun and bomb damage against commander armour, which no code here uses."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "No source calls the autocannon an anti-tank gun; the THQ release only says it can also pierce light vehicles. The family's explosive default is kept; armour-piercing is a possible reading."
+        },
+        {
+          "path": "armament/1",
+          "note": "The database's lascannon record also lists the top-tier add-on as a requirement, which no other source says. The entry treats both guns as stock weapons."
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "The database gives the firebomb a very small, brief health drain that no page describes, so no damage-over-time trait."
+        },
+        {
+          "path": "abilities/0/source",
+          "note": "The pre-release THQ text speaks of an extra investment for the bomb. The released game data lists only the top-tier headquarters add-on and no research, so the button is coded as innate."
+        },
+        {
+          "path": "mobility/base",
+          "note": "No page says whether it can stop and hover; hovering flight follows the registry's rule for this game's fliers."
+        },
+        {
+          "path": "body/plan",
+          "note": "Rotorcraft follows from coding it as hovering flight, as for this game's other fliers. The THQ release points to an aeroplane instead: it types the craft as a fighter-bomber and gives it a wingspan and a jet's speeds. Fixed-wing is a possible reading."
+        },
+        {
+          "path": "combos",
+          "note": "The wiki speaks of sending in the player's main force; reading that as front-line assault units is ours."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "spread-infection",
+          "wanted": "a contagious poison cloud that also catches friends",
+          "note": "The pattern infects one enemy that later bursts. This bomb poisons an area, never bursts, can spread to friendly troops and leaves a short immunity."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d3-dow1"
+    },
+    {
+      "id": "dow1.dark-eldar.talos",
+      "game": "dow1",
+      "introduced_in": "dow1-soulstorm",
+      "faction": "dark-eldar",
+      "name": "Talos",
+      "flavour_affinity": [],
+      "class": "hover",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "logistics",
+        "secondary": ["assault"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tier 2",
+        "basis": "Built at the Dark Foundry and needs the Wych-Cult Arena, a tech building beyond the basics; the wiki counts it among the second-tier purchases."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 500,
+        "basis": "Requisition and power together come to a little more than a main battle tank."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.13,
+        "notes": "Floats on anti-gravity motors. A little faster than a Space Marine, the reference, and about three quarters of the pace of the Predator, the main tank. A later Definitive Edition patch made it faster; that is not used. Drift is the hover default."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "large",
+        "notes": "A floating torture engine; its icon shows a scorpion-like shape with claws and a raised tail."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["flat-pool"],
+        "notes": "Step 1 of the armour-class order: its armour type is Vehicle Medium. Health is high for the Dark Eldar. The Night Shields and Shadow Fields research add more health. It takes less ranged damage in cover and while fighting hand to hand."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as a Space Marine and detects no hidden units."
+      },
+      "armament": [
+        {
+          "name": "Talos Stinger",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "summary": "A light gun that fires a very fast stream of weak hits, at about rifle reach. It does a little to soldiers, vehicles, fliers and buildings alike, and is much less accurate on the move."
+        },
+        {
+          "name": "Talos Claw",
+          "slot": "secondary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "The real weapon: bladed claws that hit very hard up close and wear down morale. Far weaker against buildings than against units, and it cannot reach fliers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player is the engine. No source mentions a crew."
+      },
+      "abilities": [
+        {
+          "name": "Harvest Soul Essence",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "Draws Soul Essence from corpses lying on the battlefield into the side's shared store, which pays for Dark Eldar soul powers. It does this much faster than a Tortured Slave.",
+          "patterns": ["gather-resources"]
+        },
+        {
+          "name": "Wildfire",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "upgrade",
+          "summary": "Needs research at the Dark Foundry. Throws 20 small blasts in random directions around the Talos over a few seconds, to a short reach. They hurt ground units and buildings and knock soldiers down; nothing in the air is touched.",
+          "patterns": ["upgrade-in-field", "ground-slam"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "weapon:blades",
+          "why": "A very strong melee fighter, hitting harder up close than the Tau's Krootox."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Plenty of health behind vehicle armour; the wiki rates it the best Dark Eldar unit for soaking up fire."
+        },
+        {
+          "ref": "pattern:gather-resources",
+          "why": "Gathers souls from the dead far faster than a slave, filling the side's power store between fights."
+        },
+        {
+          "ref": "pattern:ground-slam",
+          "why": "With Wildfire researched, it can blast off a crowd of strong infantry that has it pinned in melee."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "range:melee",
+          "why": "Its heavy hits need touching distance, so it has to close in first."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its only ranged weapon does very little damage, to aircraft too."
+        },
+        {
+          "ref": "pattern:ground-slam",
+          "why": "Wildfire comes only with late research, takes very long to return and helps little when vehicles are what hold the Talos."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "It is a vehicle that must float into melee, so anti-vehicle guns get long shots at it on the way."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "The claws cannot reach fliers and the stinger barely hurts them."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "It tears through soldiers in melee, and Wildfire throws off the strong squads that tie it up."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "A Tortured Slave can mend it and leave the soul gathering to it, since it gathers far better."
+        }
+      ],
+      "memorable": "A floating torture engine that brawls first and then cleans the field, turning the fallen into fuel for its side's dark powers.",
+      "as_player": "You are the hovering melee bruiser: soak fire, rip apart whatever you reach, and set off Wildfire when a mob swarms you. When the fight ends, work over the fallen to fill the team's soul store. Stay wary of anti-tank guns and planes.",
+      "sources": [
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Talos",
+          "title": "Soulstorm/Talos, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Definitive Edition figures for speed; page created July 2026",
+          "note": "Unit, ability, weapon and research boxes and tactics. Its opening paragraph repeats the manual's. The speed is the newer figure and is undone with the 2.8.0 notes.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://store.steampowered.com/manual/9450",
+          "title": "Dawn of War: Soulstorm manual, Steam",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Official entry for the Talos and for soul harvesting and Wildfire; launch version.",
+          "supports": ["roles", "mobility", "body", "abilities"]
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0",
+          "title": "Dawn of War Definitive Edition patch notes, Steam news (app 3556750)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "The 2.8.0 notes give the Talos's old and new speed; the old one is used.",
+          "supports": ["mobility"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Dark_Eldar",
+          "title": "Soulstorm/Dark Eldar, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["tier", "abilities/0", "strengths"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Raider",
+          "title": "Soulstorm/Raider, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Its tactics speak of the Wych-Cult Arena and the Talos as a second-tier purchase.",
+          "supports": ["tier"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The manual's paragraph is the only official description. Its one role word is the soul harvesting, which names logistics, so the first step stops there, although the unit is clearly brought to fight. Assault is the other reading."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Assault by its armour and short-to-medium main reach. Anti-infantry was not taken: the stinger does nearly as much to vehicles as to soldiers, and Wildfire hurts every ground kind alike."
+        },
+        {
+          "path": "armament/0/slot",
+          "note": "The wiki box lists the ranged weapon first, so it is the main weapon by the order rule, though the claws do most of the harm and the manual speaks only of the melee attack."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "No page read describes the shot. Machine gun rests on its very fast, unbroken fire; small arms, as a dart gun, is the other choice."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "Family default; no page says how the shot travels."
+        },
+        {
+          "path": "tier",
+          "note": "No page read lists what the Wych-Cult Arena itself needs. The Raider page speaks of it among second-tier buildings (https://dow.fandom.com/wiki/Soulstorm/Raider)."
+        },
+        {
+          "path": "nature",
+          "note": "No page says whether anyone is inside or calls it a robot, so a hover unit counts as crewed. Uncrewed machine is the other choice."
+        },
+        {
+          "path": "on_death",
+          "note": "Follows from the crewed default; a crew getting out of a torture engine is only our proposal."
+        },
+        {
+          "path": "class",
+          "note": "It floats, so it is a hovercraft by movement, though it fights like a creature or walker."
+        },
+        {
+          "path": "body/plan",
+          "note": "Creature rests on the scorpion-like shape in the unit icon; no body plan is made for a floating war engine."
+        },
+        {
+          "path": "body/size",
+          "note": "No footprint is given and no size example names it."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "Today's wiki price. No patch note from 2.8.0 to 2.10.0 changes it, so it is taken as the 1.2.0 price."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The wiki box shows the newer, faster figure. The 2.8.0 notes give the old one, which falls in the same band."
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "No page says whether the gathering is held or runs on by itself once ordered."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "note": "Ground slam is the nearest match: a burst all round that spares fliers. It is made of scattered random blasts, not one shock wave."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from the unit's vehicle armour and its weapons; no page names what beats it."
+        },
+        {
+          "path": "counters",
+          "note": "The wiki's race page says it does well against all kinds; only the infantry case is described."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned from the Tortured Slave page (https://dow.fandom.com/wiki/Soulstorm/Tortured_Slave), read, not cited: the slave repairs vehicles, and the page says the Talos is the better gatherer."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d5-dow1",
+      "fit_notes": [
+        {
+          "path": "body/plan",
+          "used": "beast",
+          "wanted": "a floating war engine with claws and a tail",
+          "note": "No body plan for a hovercraft fits a shape like this."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "used": "ground-slam",
+          "wanted": "a random burst of blasts all round",
+          "note": "Wildfire is a scatter of blasts over a few seconds, not a single ring."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:beast classes hover",
+          "note": "A creature-like torture engine that floats, so it is classed as a hovercraft."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:beast allowed.mobility hover",
+          "note": "It rides on anti-gravity motors, which the creature body plan does not list."
+        }
+      ]
+    },
+    {
+      "id": "dow1.eldar.harlequin",
+      "game": "dow1",
+      "introduced_in": "dow1-dark-crusade",
+      "faction": "eldar",
+      "name": "Harlequin",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "limited",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["scout"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tier 2",
+        "basis": "The version 1.2 unit box puts it in the second tier: it is trained at the Webway Assembly once a Soul Shrine stands."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 250,
+        "basis": "Requisition and power in equal parts, counted at par: a little over half the price of a main battle tank, which puts it in the low band."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "Half again as fast as basic infantry and level with the Space Marine battle tank, the Predator, so it sits right on the upper edge of medium."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "A single Eldar fighter, one of the travelling performers who serve their Laughing God."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["self-repair"],
+        "notes": "It wears the armour type the game keeps for commanders, which the armour map does not cover; as a soldier-sized fighter tougher than basic infantry it is light. Health creeps back slowly on its own. Two Farseer upgrade researches at the Soul Shrine also raise its health. Cover and hand-to-hand fighting cut the ranged damage it takes, as they do for other infantry."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": ["detector"],
+        "basis": "in-game",
+        "notes": "Sees somewhat further than basic infantry, not enough to count as long. It picks out hidden enemies anywhere inside its sight, with no research."
+      },
+      "armament": [
+        {
+          "name": "Shrieker Cannon",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "summary": "A light hand-held gun with the same reach as the basic Space Marine rifle. It does its best work on soldiers, less on commanders and daemons, and only scratches vehicles, aircraft and buildings. It costs its victims a little morale as well."
+        },
+        {
+          "name": "Riveblade",
+          "slot": "secondary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "The blade used at touching distance, far harder hitting than the gun. It strikes commanders with its full force, ordinary soldiers with much less, and barely marks vehicles and buildings. Its quick blows also wear down morale."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One fighter under its own orders. Unlike many commander-type units it cannot join a squad."
+      },
+      "abilities": [
+        {
+          "name": "Dance of Death",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "patterns": ["chain-leap"],
+          "summary": "Once it starts close to a victim, it springs by itself from one enemy soldier to the next for a long spell, hurting each and throwing them down, commanders and daemons among its targets; only the very toughest keep their feet. Squads end up scattered, and while dancing it is much harder to hit with guns. The wait before the next dance is about three times as long as the dance itself."
+        },
+        {
+          "name": "Harlequin's Kiss",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "patterns": ["execute-target"],
+          "summary": "A strike at touching distance that kills the chosen enemy soldier outright, lighter daemons included, and splashes those standing around with a much smaller wound. It cannot be used on vehicles, buildings, the toughest daemons or any commander, alone or leading a squad, and it cannot pick which member of a squad dies. It has a long recharge."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:chain-leap",
+          "why": "The dance scatters a group of soldiers so they stop firing together, and it is hard to shoot while it goes on."
+        },
+        {
+          "ref": "pattern:execute-target",
+          "why": "Its special strike removes one soldier at once, however healthy, and wounds those beside them; lone heavy-weapon or battlesuit soldiers are prime targets."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Spots hidden enemies for the Eldar with nothing to research."
+        },
+        {
+          "ref": "immune:sap-enemy-fire",
+          "why": "It has no morale to break, so fire that shatters the nerve of ordinary squads does not spoil its fighting."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Frail for a unit of its price and kind: it has to be delivered into the enemy, or it is shot down on the way."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "Neither the blade nor the gun does real harm to vehicles, and no ability of its works on them."
+        },
+        {
+          "ref": "pattern:execute-target",
+          "why": "The killing strike takes one soldier at a time, may waste itself on one already dying, and then needs a long recharge."
+        },
+        {
+          "ref": "availability:limited",
+          "why": "Only a few can be fielded at once, three at most."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Any vehicle can fight it safely, because none of its weapons or abilities does real work against one."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Mortar shells knock it off its feet and slow its approach, and it can be shot while it gets up."
+        },
+        {
+          "ref": "range:>=long",
+          "why": "Hold it up with a cheap squad at close quarters and pour massed long-range fire on it."
+        },
+        {
+          "ref": "role:disabler",
+          "why": "Effects that hold it in place, such as the Chaos Sorcerer’s chains, stop its approach."
+        },
+        {
+          "ref": "unit:dow1.chaos.chaos-sorcerer",
+          "why": "The chains of the Chaos Sorcerer can hold it where it stands."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Scatters soldier squads with the dance and kills single soldiers with its special strike."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "Several together make good commander hunters, and the blade hits commanders with its full force."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:transport",
+          "why": "A carrier can drop it into the middle of enemy shooters, sparing it the walk under fire."
+        },
+        {
+          "ref": "unit:dow1.eldar.falcon-grav-tank",
+          "why": "The Falcon can jump it into the middle of a ranged army and let it out there."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "A melee squad can lead it in, or close on soldiers the dance has scattered."
+        },
+        {
+          "ref": "unit:dow1.eldar.howling-banshee",
+          "why": "Howling Banshees can lead the way, or reach the scattered squads while the dance keeps them apart."
+        },
+        {
+          "ref": "pattern:chain-leap",
+          "why": "A few dancers started together break up a much larger crowd and hunt commanders better."
+        },
+        {
+          "ref": "unit:dow1.eldar.harlequin",
+          "why": "Works well in a small pack of its own kind, started together."
+        }
+      ],
+      "memorable": "A lone jester-warrior who bounds through a squad flinging soldiers aside, then finishes one with a single ghastly strike.",
+      "as_player": "You are one fragile duellist who wants to be in the thick of it. Get dropped close, start the dance to bowl a squad over while it is hard to hit, then spend the killing strike on a soldier who matters. Keep well away from vehicles.",
+      "sources": [
+        {
+          "url": "https://dawnofwar2.wiki.gg/wiki/Soulstorm/Harlequin",
+          "title": "Soulstorm/Harlequin, Dawn of War Wiki (wiki.gg)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Soulstorm 1.2",
+          "note": "Version 1.2 unit box (price, tier, limit, health, speed, sight and detection, armour type) and the Specials, Tactics and Counter Tactics sections, whose splash figure for the special strike is the pre-2.8.0 one. The footer says the prose comes from an archived Relic community wiki.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "availability",
+            "mobility",
+            "armour",
+            "sensors",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Harlequin",
+          "title": "Soulstorm/Harlequin, Dawn of War Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Unit box (no morale field; marked as unable to join squads), the boxes of both weapons and both abilities, and the Farseer researches. Its ability figures are those of the Definitive Edition balance patches, so they are not used where a patch note changes them.",
+          "supports": ["armament/0", "armament/1", "abilities/0", "abilities/1", "crew", "armour/notes"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Dark_Crusade/Eldar",
+          "title": "Dark Crusade/Eldar, Dawn of War Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Dark Crusade",
+          "note": "Short bullets for the Harlequin, which call it a close-combat commander-type unit that is good at disrupting enemy soldiers.",
+          "supports": ["roles/primary", "introduced_in"]
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0",
+          "title": "Dawn of War Definitive Edition news feed: 2.8.0 Update Patch Notes (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "Definitive Edition 2.8.0",
+          "note": "Lists what 2.8.0 changed on the dance damage and on the splash and area of the special strike, and the added Aspect Portal requirement of the Soul Shrine; all are undone here.",
+          "supports": ["abilities/0", "abilities/1", "tier"]
+        },
+        {
+          "url": "https://store.steampowered.com/manual/4580",
+          "title": "Dawn of War: Dark Crusade manual, Steam",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "Launch version (2006)",
+          "note": "PDF read as text, page 13: the official entry for the Harlequin among the new units, naming enemy infantry as what it breaks up, and the lines on its two abilities.",
+          "supports": ["roles/primary", "abilities/0", "abilities/1", "introduced_in"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The Dark Crusade manual names no role. It says how readily the Harlequin breaks up enemy infantry and how much it hurts, which is read as calling it strong against infantry. Breaking soldiers up is not the same as killing them; without that reading the rules would give assault."
+        },
+        {
+          "path": "tier/band",
+          "note": "The version 1.2 box says second tier. The Soul Shrine page of the Dawn of War Wiki (https://dow.fandom.com/wiki/Soulstorm/Soul_Shrine) calls that building the step up to it, and the Webway Assembly page (https://dow.fandom.com/wiki/Soulstorm/Webway_Assembly) asks the Harlequin for nothing else. The batch registry note takes a different step, the Mobilize for War research, as the Eldar second one. No page puts the Harlequin in another tier, so the box is followed."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "No source describes the shot. Coded small arms from its light damage that does little to vehicles, not from the word cannon in its name."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No source says how the shot travels, so the family default is used."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Air targets rest on a small share in the air column of the weapon box; the game has one air layer, so both air kinds are listed."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The reduced chance to hit it while dancing comes from strategy prose on the unit page, not from an ability box."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The unit pages disagree on the splash damage because the Fandom box shows the Definitive Edition value; the 2.8.0 notes explain the difference.",
+          "sources_disagree": true
+        },
+        {
+          "path": "strengths",
+          "note": "Neither copy of the unit page gives it a morale figure, unlike ordinary infantry and most commanders; it is read as having no morale, as the batch registry note does."
+        },
+        {
+          "path": "sources",
+          "note": "The wiki.gg page is a copy of the Fandom page with the older box, so the two wikis are not counted as independent confirmation."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d4-dow1",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "scout",
+          "wanted": "disabler",
+          "note": "The dance scatters and throws down whole squads, which is its advertised job, but no stun, slow or control pattern stands behind it, so the disabler role cannot be claimed."
+        },
+        {
+          "path": "strengths",
+          "used": "immune:sap-enemy-fire",
+          "wanted": "a term for having no morale",
+          "note": "The unit cannot be broken by morale damage; no immunity link names morale, so the nearest pattern stands for it."
+        }
+      ]
+    },
+    {
+      "id": "dow1.imperial-guard.basilisk",
+      "game": "dow1",
+      "introduced_in": "dow1-winter-assault",
+      "faction": "imperial-guard",
+      "name": "Basilisk",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-infantry", "scout"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tier 2",
+        "basis": "Needs the Basilisk Depot on the Mechanized Command, which in turn needs the second-tier Battle Command add-on. The paid shell also needs the top-tier Regimental Command add-on."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 400,
+        "basis": "Requisition and power together are a little less than a main battle tank, just under the medium band. The game also caps how many a player can field."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "slow",
+        "speed_raw": 0.94,
+        "notes": "A little slower than basic infantry and under two thirds as fast as the Leman Russ tank."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "A huge artillery gun carried on the chassis of the Chimera troop carrier."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["flat-pool"],
+        "notes": "The ordinary vehicle armour type, but the sources call it fairly fragile. Unlike most vehicles, Imperial Guard vehicles gain as much from cover as infantry do."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees more than twice as far as basic infantry and finds nothing hidden."
+      },
+      "armament": [
+        {
+          "name": "Earthshaker Cannon",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "body-aim",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "min-range", "friendly-fire", "knockback"],
+          "summary": "It must stand still and set itself up, then lobs shells across huge distances, with several seconds between shots. The blasts throw soldiers, break morale heavily and hurt friends too, but it cannot fire at anything close and aims very badly at moving targets."
+        },
+        {
+          "name": "Heavy Bolter",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "summary": "A short-reaching heavy machine gun for enemies that get close. It can also shoot at fliers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Earthshaker Round",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "summary": "Appears once Regimental Command stands, with nothing to research, and every shot is paid for from the army's requisition and power. The gun winds up, then lands a far bigger blast than usual on a chosen spot at the cannon's long reach. It can wipe out whole squads and hurts vehicles and buildings, with a very heavy blow to morale.",
+          "patterns": ["bombard-area"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["bail-out"],
+        "basis": "proposal",
+        "notes": "Only by chance, the wreck throws nearby units about without damaging them."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "No unit in the game reaches further; on smaller maps it can often hit almost anywhere."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Area shells tear up ranged infantry lines, punish crowds in narrow passes and damage fortified positions."
+        },
+        {
+          "ref": "sight:long",
+          "why": "Its long view lets it spot targets for teammates."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "The paid shell can erase a squad or hit a production building from safety."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Fairly fragile, so it needs others in front of it."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "The big gun cannot fire at enemies that get close, leaving only the bolter."
+        },
+        {
+          "ref": "delivery:lobbed",
+          "why": "Poor accuracy against anything on the move, vehicles above all."
+        },
+        {
+          "ref": "weapon-trait:friendly-fire",
+          "why": "Its shells harm your own troops as readily as the enemy's."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "Slow to reposition and slow to get firing."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:dow1.imperial-guard.heavy-weapons",
+          "why": "The Basilisk's long view spots targets for the team's set-up guns."
+        },
+        {
+          "ref": "range:>=long",
+          "why": "Teammates whose guns outreach their own eyes gain from the Basilisk spotting for them."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "A Long Range Scanner shows it far-off targets that cannot shoot back."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "It struggles against vehicles because it aims so badly at moving targets."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Fast enemies can rush under the big gun's reach and catch a frail, slow hull."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "It devastates infantry, ranged lines and large groups above all."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Barrages break emplacements and production buildings."
+        }
+      ],
+      "memorable": "The Guard's long gun: it shells from across the map, hits friends as readily as foes and can buy a single shot that erases a squad.",
+      "as_player": "Sit far behind your team and drop shells on crowds and buildings that you or a teammate can see. Back off from anything that gets close, and pay for the big shell only when a packed squad or key building is worth it.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/manual/4570",
+          "title": "Warhammer 40,000: Dawn of War manual with Winter Assault section (Steam copy)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "PDF read as text. Winter Assault section: the Basilisk paragraph and the vehicle abilities list. Describes the game at that release.",
+          "supports": ["roles", "armament/0", "abilities/0", "mobility", "weaknesses", "counters"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Basilisk",
+          "title": "Soulstorm/Basilisk, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Stat box, lead, Tactics, Abilities and Weapons sections. The page carries Definitive Edition figures for the cannon.",
+          "supports": [
+            "roles",
+            "availability",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "countered_by",
+            "counters",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Imperial_Guard",
+          "title": "Soulstorm/Imperial Guard, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "The Basilisk line in the unit list and the tier boxes at the foot of the page.",
+          "supports": ["tier", "abilities/0"]
+        },
+        {
+          "url": "https://wiki-backend.dawn-of-war.pro/api/v1/ability/3/106545",
+          "title": "Earthshaker Round ability record (Soulstorm game data), dawn-of-war.pro",
+          "kind": "database",
+          "accessed": "2026-12-27",
+          "note": "Game data for what unlocks the button and its price per shot.",
+          "supports": ["tier", "abilities/0"]
+        },
+        {
+          "url": "https://wiki.dawn-of-war.pro/mod/3/race/guard/building/11235",
+          "title": "Mechanized Command (Soulstorm game data), dawn-of-war.pro",
+          "kind": "database",
+          "accessed": "2026-12-27",
+          "note": "Game data for what the Basilisk Depot needs.",
+          "supports": ["tier"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0",
+          "note": "The wiki page shows Definitive Edition values for the cannon. The official notes of patches 2.8.0 to 2.10.0 change only its damage, morale damage and knockback, which no code here uses."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout rests only on long sight and vehicle armour, with the wiki saying it can spot for Heavy Weapons Teams; it is a slow artillery piece, not a scout in the usual sense."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "The only warning the sources mention is the wind-up, and the wiki says squads can be wiped before the enemy notices, so the warning that bombard-area expects is weak."
+        },
+        {
+          "path": "body/plan",
+          "note": "No source says how far the gun turns. Coded as a fixed gun on the hull; an open mount is not allowed at large size."
+        },
+        {
+          "path": "armament/1",
+          "note": "No page says where the heavy bolter sits or how far it turns."
+        },
+        {
+          "path": "weaknesses/4",
+          "note": "The manual calls the cannon's set-up long, while today's wiki box gives a short one, a small part of the wait between two shells. The slow start rests on the manual.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by",
+          "note": "The fast-enemy matchup is reasoned from the cannon's dead zone, its poor aim at moving targets and the unit's frailty."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:casemate allowed.aim-models free-aim",
+          "note": "No source places the heavy bolter, so it takes its family's default mount, which a fixed-gun hull does not list."
+        }
+      ],
+      "fit_notes": [],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d3-dow1"
+    },
+    {
+      "id": "dow1.necrons.tomb-spyder",
+      "game": "dow1",
+      "introduced_in": "dow1-dark-crusade",
+      "faction": "necrons",
+      "name": "Tomb Spyder",
+      "flavour_affinity": [],
+      "class": "hover",
+      "nature": "uncrewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["anti-air", "engineer"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tier 2",
+        "basis": "Built at the Necron Monolith once the Greater Summoning Core stands, and the Core itself needs the Awakened Monolith, the Necrons' second tier step."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 250,
+        "basis": "Paid in power only, at a little over half the price of a main battle tank. Necron prices count no requisition, so the unit feels about a band dearer than this. It also takes up vehicle cap."
+      },
+      "mobility": {
+        "base": "hover",
+        "handling": "drift",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.13,
+        "notes": "Floats above the ground and is hit by ground weapons like any vehicle. A little faster than a Space Marine, the reference, and about three quarters of the pace of the Predator, the main tank. The wiki calls it slow for a vehicle. Drift is the hover default."
+      },
+      "body": {
+        "plan": "spider-frame",
+        "size": "large",
+        "notes": "A big floating machine with two heavy claws, spider-like by name. No page read describes its legs."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["flat-pool"],
+        "notes": "Step 1 of the armour-class order: its armour type is Vehicle Medium. The box shows no self-healing. The wiki calls its health low for a walker. Builder Scarabs can repair it, several at once. An enemy Lord Destroyer cannot possess it."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little further than a Space Marine and detects no hidden units."
+      },
+      "armament": [
+        {
+          "name": "Tomb Spyder Claw",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Two large claws, used up close. Very high damage against soldiers, vehicles and buildings, and each blow wears down morale badly. Now and then a blow becomes a wide swing that knocks nearby soldiers off their feet. The claws cannot reach fliers. Fitting the Particle Projector takes one claw away."
+        },
+        {
+          "name": "Particle Projector",
+          "slot": "acquired",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "condition": "Bought on the Spyder for power. It replaces one of the two claws.",
+          "summary": "A ranged particle beam that strikes a single target again and again. It reaches further than a rifle and further than the Spyder itself can see. It works best on soldiers, does fair harm to fliers, little to tougher tanks, and it aims badly while the Spyder moves.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player is the machine."
+      },
+      "abilities": [
+        {
+          "name": "Harvest",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "Sends the Spyder to the nearest fallen Necron soldiers in reach, where it takes in bodies one by one from a small area. Fallen Pariahs, Builder Scarabs and Necron Lords give it nothing to take. It holds up to 10 bodies and cannot attack while it gathers.",
+          "patterns": ["raise-from-remains"]
+        },
+        {
+          "name": "Spawn a squad (Necron Warriors, Flayed Ones, Immortals)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Turns stored bodies into a new squad beside it: 4 bodies make Necron Warriors, 5 make Flayed Ones and 6 make Immortals. It costs no power, only room under the squad cap, and it may go a little over that cap, by up to 5.",
+          "patterns": ["raise-from-remains"]
+        },
+        {
+          "name": "Spawn a squad of Attack Scarabs",
+          "kind": "active",
+          "cooldown": "short",
+          "source": "innate",
+          "summary": "Gives up a bit under a third of its health, plus power and vehicle cap, to make a swarm of small flying scarabs. The swarm stays as its own squad and attacks only aircraft.",
+          "patterns": ["produce-unit-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "The wreck stays on the field. Buying a new Spyder rebuilds the oldest lost one where it fell, so the enemy learns where it will return. A skirmish starts with three such wrecks near the headquarters. Sometimes the death throws nearby units down and shakes their morale, without harming health. The wiki box also lists a short get-up time, with no chance of rising by itself."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:raise-from-remains",
+          "why": "Turns fallen Necron soldiers into fresh squads without spending power, even a little past the squad cap."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "Its claws hit very hard, and a lucky wide swing can throw a whole squad down and break its morale."
+        },
+        {
+          "ref": "hits:structure",
+          "why": "Very good at tearing down buildings."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "With the bought Particle Projector it can shoot at aircraft, and a scarab swarm made from its own health can hunt them too."
+        },
+        {
+          "ref": "immune:hijack-vehicle",
+          "why": "An enemy Lord Destroyer cannot possess it, as is true of every Necron vehicle."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Low health for a walker-sized machine, so anti-vehicle fire wears it down quickly."
+        },
+        {
+          "ref": "range:melee",
+          "why": "Bought with claws only, so it must float right up to its target and is slow for a vehicle while doing it."
+        },
+        {
+          "ref": "pattern:raise-from-remains",
+          "why": "Needs Necron soldiers to have died first, and cannot attack while it gathers them."
+        },
+        {
+          "ref": "pattern:produce-unit-in-field",
+          "why": "Every scarab swarm costs it a bit under a third of its own health and a high power price."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Ranged anti-vehicle troops and guns can pick it apart while it is still floating toward them."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "With only claws and no scarabs out, it cannot strike a flying attacker that shoots it from above."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its claws and wide swings knock soldiers down and can break a tough squad's morale."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Once it reaches a building, the claws bring it down fast."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Once it has made a scarab swarm, the scarabs overwhelm aircraft that have no ground support."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Friendly Necron foot soldiers who fall in a fight leave the bodies it turns into the next wave."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Builder Scarabs can mend it, three of them at once."
+        }
+      ],
+      "memorable": "The Necrons' undertaker: after a lost fight it sweeps up the fallen and hands them back as fresh squads.",
+      "as_player": "A slow floating bruiser that wins long fights: claw whatever comes close, then gather your fallen side when the area is quiet and set new fighters on the field. Your health is also a purse, spent on a scarab swarm when planes show up.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/manual/4580",
+          "title": "Dawn of War: Dark Crusade manual, Steam",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "Official entry for the Tomb Spyder under Necron vehicles, and its lines in the ability list; launch version of Dark Crusade. Its words on what the scarabs attack do not hold for Soulstorm.",
+          "supports": ["roles", "abilities", "strengths"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Tomb_Spyder",
+          "title": "Soulstorm/Tomb Spyder, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Definitive Edition 2.9.0 or later figures; page created July 2026",
+          "note": "Unit, ability and weapon boxes and tactics. The page holds newer balance figures for the Warrior body cost and the scarab ability; those are undone here with the 2.9.0 notes.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "on_death",
+            "availability",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0",
+          "title": "Dawn of War Definitive Edition patch notes, Steam news (app 3556750)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "The 2.9.0 notes give old and new figures for the Spyder's Warrior body cost and for the scarab ability's health price, power price and wait. The old ones are used.",
+          "supports": ["abilities/1", "abilities/2"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Greater_Summoning_Core",
+          "title": "Soulstorm/Greater Summoning Core, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "supports": ["tier"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Attack_Scarabs",
+          "title": "Soulstorm/Attack Scarabs, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "What the spawned swarm is: a flying squad that cannot attack ground units.",
+          "supports": ["abilities/2", "roles/secondary", "counters"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The official line is from the manual of Dark Crusade, the expansion that brought the unit. It names two jobs, killing soldiers up close and support; only the first can be coded (see roles/secondary). The wiki shows a broader brawler that also wrecks buildings, so assault is the other reading."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "The manual also counts it as a support unit that brings dead infantry back. The support role needs a healing, repair or resupply part, and making new squads from bodies is linked to raise-from-remains instead; if that also counts as reviving allies, support comes first here and engineer drops out. Anti-air rests on the scarab button: in Soulstorm the swarm attacks only aircraft, and the wiki's Necrons page (https://dow.fandom.com/wiki/Soulstorm/Necrons, read, not cited) labels it anti-air, while the older manual still lets it fight on the ground. Engineer rests on the rule that a unit which trains soldiers itself counts as a barracks."
+        },
+        {
+          "path": "class",
+          "note": "The wiki calls it the Necrons' walker but files it under hover units. It is classed by how it moves. Walker is the other choice."
+        },
+        {
+          "path": "nature",
+          "note": "The unit page counts it among machines that serve the sleeping Necrons by themselves, never using the word robot. No page shows anyone inside. Read strictly, the rule for silent sources would make a hover unit crewed."
+        },
+        {
+          "path": "body/plan",
+          "note": "Spider frame rests on the name and the unit icon; no page describes legs, and it floats. The creature body plan is the other choice."
+        },
+        {
+          "path": "body/size",
+          "note": "No footprint is given and no size example names it. Large is judged from it being the army's walker-like heavy machine."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "Today's wiki price. No patch note from 2.8.0 to 2.10.0 changes it, so it is taken as the 1.2.0 price."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The wiki shows 5 bodies for Warriors, the newer figure. The 2.9.0 notes say it was 4 before."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The wiki shows the newer scarab figures. Before 2.9.0 the health price was higher, the power price higher and the wait much shorter. The vehicle cap the swarm takes also changed in the same notes."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "note": "The scarab button gathers no bodies: it takes power and health, and a lasting squad stands beside the Spyder at once. Producing a unit in the field fits that, though nothing has to be waited for. Raise from remains, which can also be paid with own health, is the other choice."
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "No page says whether the gathering is held or runs on by itself once ordered; channel is taken because it is work that lasts and stops the unit attacking."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "No official text read describes the shot. The game data's own line for this weapon (dawn-of-war.pro, https://wiki-backend.dawn-of-war.pro/api/v1/weapon/3/177204) calls it a beam of particles, so it is coded as laser, the beam family. Plasma, judged from the name, is the other reading."
+        },
+        {
+          "path": "armament/1/delivery",
+          "note": "Family default for a beam; no page says whether it is held on the target or strikes in pulses."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "No page says how the claws aim; the family default is used."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The Hell Talon page (https://dow.fandom.com/wiki/Soulstorm/Hell_Talon, read, not cited) says that bomber deals well with melee walkers such as the Spyder."
+        },
+        {
+          "path": "counters/1",
+          "note": "The wiki says it is very good at destroying buildings; the claws' building figures themselves are lower than their figures against soldiers and vehicles."
+        },
+        {
+          "path": "combos/0",
+          "note": "Reasoned from the wiki's account of Spyders turning the fallen into new troops after a fight."
+        },
+        {
+          "path": "combos/1",
+          "note": "From the Builder Scarabs page (https://dow.fandom.com/wiki/Soulstorm/Builder_Scarabs), read, not cited."
+        },
+        {
+          "path": "strengths/4",
+          "note": "The unit page gives the point without a game version. The Lord Destroyer page (https://dow.fandom.com/wiki/Soulstorm/Lord_Destroyer, read, not cited) rules out all Necron vehicles. He vanishes into the vehicle he takes and comes back when it is destroyed, so this is linked as hijacking and not as mind control."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d5-dow1",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "anti-infantry, with anti-air and engineer",
+          "wanted": "support",
+          "note": "Official text names support as one of its jobs, because it returns dead infantry to the fight. The role asks for a heal, repair or resupply part, and building new squads out of bodies is none of these."
+        },
+        {
+          "path": "body/plan",
+          "used": "spider-frame",
+          "wanted": "a floating construct with hanging limbs",
+          "note": "Every body plan for a hovercraft is a craft or a hull; this is a hovering machine with claws."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:spider-frame classes hover",
+          "note": "A hovering machine with a spider-like frame, classed as a hovercraft because it floats."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:spider-frame allowed.mobility hover",
+          "note": "The spider frame floats instead of walking on its legs."
+        }
+      ]
+    },
+    {
+      "id": "dow1.orks.squiggoth",
+      "game": "dow1",
+      "faction": "orks",
+      "name": "Squiggoth",
+      "flavour_affinity": ["soviet"],
+      "class": "walker",
+      "nature": "organic",
+      "availability": "limited",
+      "roles": {
+        "primary": "transport",
+        "secondary": ["anti-armour", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tier 3",
+        "basis": "A relic unit (the game's biggest end-game units). Da Mek Shop builds it only with the Orky Fort standing, Extra Vehicle Armor researched, enough Ork population from Waaagh! Banners and a relic held."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 800,
+        "basis": "Requisition and power added together: about one and three quarter times what a main battle tank costs. The required armour research and the vehicle cap it takes are not counted."
+      },
+      "mobility": {
+        "base": "legs-multi",
+        "handling": "pivot",
+        "traits": ["boost"],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "It strides at a main battle tank's pace, half again that of basic infantry. Rampage is faster still. Heavy or rough ground slows it, and it turns sluggishly (patch 2.9.0 of the Definitive Edition quickened its turning, which is not used here)."
+      },
+      "body": {
+        "plan": "beast",
+        "size": "huge",
+        "notes": "A giant war beast with a tower of guns on its back. It needs so much room that it can get stuck among its own side's buildings."
+      },
+      "armour": {
+        "class": "super-heavy",
+        "models": ["flat-pool"],
+        "notes": "The same top daemon armour grade as the great relic daemons. The comparison step gives heavy, and check A lifts it to super-heavy because it is huge and tier 3. The research needed to build it also adds a little health, so in play it has nearly twice a main battle tank's. The game treats it as a vehicle, so it can be repaired. Cover lowers the ranged damage it takes."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as a main battle tank, further than basic infantry. It cannot detect hidden units."
+      },
+      "armament": [
+        {
+          "name": "Zzzap Gun",
+          "slot": "primary",
+          "family": "tesla",
+          "damage": "electric",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": [],
+          "summary": "The big gun: an Ork energy cannon that throws a burst like lightning. It fires slowly and its damage swings from shot to shot. It is meant for killing vehicles, also hurts most soldiers badly, does less to buildings and great daemons, and can hit fliers. It reaches further than a basic rifle and misses far more on the move."
+        },
+        {
+          "name": "Twin Big Shoota",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": [],
+          "summary": "Two paired heavy machine guns for cutting down soldiers, with the same reach as the big gun. They fire fast but often miss, especially on the move. In version 1.2 they barely scratch power-armoured troops or buildings."
+        },
+        {
+          "name": "Squiggoth Gore",
+          "slot": "secondary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["stun"],
+          "summary": "The beast gores whatever it reaches. A hit is huge, badly shakes morale and stuns most victims. By chance it makes a special blow instead, such as a sweep all around that throws enemies down."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 2,
+          "kind": "passenger-cargo"
+        },
+        "notes": "One player walks the beast, fires its guns and gores. Each passenger place holds a whole squad, who cannot shoot while aboard. Heavy infantry may ride, but Stormboyz may not."
+      },
+      "abilities": [
+        {
+          "name": "Transport Vehicle",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Has room for two friendly squads and lets them off where they are wanted.",
+          "patterns": ["carry-passengers"]
+        },
+        {
+          "name": "Rampage",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Charges in a straight line, faster than it walks, up to about twice a basic rifle's reach. Whatever is in the way takes a little damage, loses morale and is flung aside, its own side included.",
+          "patterns": ["dash"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "No page says what becomes of the squads aboard when it dies."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:super-heavy",
+          "why": "A vast health pool behind daemon armour, and it can be repaired, so it stays on the field a very long time."
+        },
+        {
+          "ref": "passengers:2",
+          "why": "Takes two squads, heavy infantry too, into the middle of the fight."
+        },
+        {
+          "ref": "damage:electric",
+          "why": "The Zzzap Gun is deadly and, for an Ork gun, fairly accurate."
+        },
+        {
+          "ref": "pattern:dash",
+          "why": "Rampage breaks into a line and scatters whoever stands there."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "size:huge",
+          "why": "It is easily walled in by buildings and units, friendly ones too."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its shootas miss a lot, and so does its goring."
+        },
+        {
+          "ref": "tier:t3",
+          "why": "It arrives only after a long unlock: the Orky Fort, the armour research, banners for population and a relic."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Vehicles can ring it and block its way."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Once it is blocked, a mass of shooting soldiers behind the blockers can pour fire into it."
+        },
+        {
+          "ref": "unit:dow1.space-marines.grey-knights",
+          "why": "The game counts it as a daemon, and this squad is built to beat daemons, which ordinary close fighters are not."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its shootas are there to cut soldiers down, and its goring deals with crowds up close."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "The Zzzap Gun is its anti-vehicle weapon."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The official manual counts siege among its jobs, and both the big gun and the goring damage buildings."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "It hauls two squads, heavy ones included, to the front, where they can guard it."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Ork builders can patch it up like any vehicle."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Parked near Looted Tanks in its shooting stance, it punishes enemies who keep dancing around."
+        },
+        {
+          "ref": "unit:dow1.orks.looted-tank",
+          "why": "Parked near Looted Tanks in its shooting stance, it punishes enemies who keep dancing around."
+        }
+      ],
+      "memorable": "A walking fortress of a beast that carries two squads and a big zap gun, and charges straight through friend and foe.",
+      "as_player": "You steer a slow-turning giant, zapping vehicles at range, raking soldiers with the shootas and goring what comes close. Load two squads, then Rampage into the line, checking that your own side is not in the way.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/manual/4570",
+          "title": "Warhammer 40,000: Dawn of War manual (with the Winter Assault section), Steam",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "launch versions, 2004 and 2005",
+          "note": "PDF. The Squiggoth unit entry with its picture (printed page 38) and the Ork weapon entries for the Big Shoota, the Zzap Gun and the gore.",
+          "supports": ["roles", "body", "armament/0", "armament/1", "armament/2", "counters"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Squiggoth",
+          "title": "Soulstorm/Squiggoth, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Unit box, abilities, weapons, the armour research and tactics. The page was made in June 2026; its Twin Big Shoota values include a 2.10.0 change that is undone here.",
+          "supports": [
+            "availability",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Dawn_of_War/Squiggoth",
+          "title": "Dawn of War/Squiggoth, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "1.51",
+          "note": "The first game's page: who can ride, the room it needs and how to pin it down.",
+          "supports": ["crew/passengers", "body", "weaknesses", "countered_by", "counters"]
+        },
+        {
+          "url": "https://dawnofwar2.wiki.gg/wiki/Soulstorm/Grey_Knights",
+          "title": "Soulstorm/Grey Knights, Dawn of War Wiki (wiki.gg)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "1.2",
+          "supports": ["countered_by"]
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0",
+          "title": "Dawn of War Definitive Edition news and patch notes, Steam news feed",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "patches 2.8.0 to 2.11.1",
+          "note": "Used only to undo later changes: 2.10.0 gave the Twin Big Shootas armour piercing against some targets, and 2.9.0 changed turning speed.",
+          "supports": ["armament/1", "mobility"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0",
+          "note": "The wiki lists the Zzzap Gun first and the manual lists the Big Shootas first. The game data (dawn-of-war.pro, https://wiki.dawn-of-war.pro/mod/3/race/orks/unit/43408) has the Zzzap Gun in the first weapon slot, so it stays the main weapon.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "Coded as an instant hit from the manual's note that the gun hits by itself, though the box gives it an accuracy below full.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1",
+          "note": "The manual calls the Big Shoota an anti-infantry gun, yet the box's figures show these guns biting harder into vehicles than into soldiers.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Patch note 2.10.0 says that before it the guns had no armour piercing against the two power armour grades and all three building grades, so there they did only their smallest damage; buildings are still listed. The wiki page as of June 2026 (https://dow.fandom.com/wiki/Soulstorm/Squiggoth?oldid=43113) shows the same for all of these but light buildings.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "Stun rests on the manual, written for the first release. The Soulstorm box gives the ordinary gore no knockdown figure."
+        },
+        {
+          "path": "mobility/base",
+          "note": "No page about the game says how many legs it has, and the small unit picture in the manual shows only some of them. Four legs rests on the Alien Species wiki (https://aliens.fandom.com/wiki/Squiggoth), which describes the beast across the whole setting, not this game."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The figure comes from a page written after patch 2.8.0. No note from 2.8.0 to 2.10.0 changes speed, sight or price, but no version 1.2 box exists to confirm them."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "The manual lists Trample among its abilities and says it tramples whatever is ahead. No crush trait is given: the batch reads this as the Rampage charge, the only listed damage from moving."
+        },
+        {
+          "path": "abilities",
+          "note": "The manual also lists an Unbearable Roar. The Soulstorm box shows no such button or effect, so it is not recorded."
+        },
+        {
+          "path": "body/size",
+          "note": "Coded huge. No page gives its footprint; the first game's page says it takes more room than anything else."
+        },
+        {
+          "path": "crew/model",
+          "note": "Solo because no page says the Zzzap Gun and the Big Shootas fire at the same moment, or where each sits, so the crew rule counts them as firing one at a time. If they do fire together from separate mounts, the Big Shootas would go to a gunner, and a lone driver would keep full control."
+        },
+        {
+          "path": "crew/passengers",
+          "note": "Who may ride comes from the first game's page. The Soulstorm page only gives room for two squads."
+        },
+        {
+          "path": "countered_by",
+          "note": "The Grey Knights entry rests on that page naming Squiggoths among the daemons its squad hunts."
+        },
+        {
+          "path": "combos",
+          "note": "That the carried infantry can guard it is reasoned; the Dark Crusade page (https://dow.fandom.com/wiki/Dark_Crusade/Squiggoth) advises fielding infantry to support it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d2-dow1",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "transport",
+          "wanted": "siege",
+          "note": "The official role line names siege, but no stock weapon reaches long, which the role requires."
+        }
+      ]
+    },
+    {
+      "id": "dow1.sisters-of-battle.living-saint",
+      "game": "dow1",
+      "introduced_in": "dow1-soulstorm",
+      "faction": "sisters-of-battle",
+      "name": "Living Saint",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "limited",
+      "roles": {
+        "primary": "assault",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tier 3",
+        "basis": "Built at her own shrine, a tier-three building, and only while the side holds a captured relic."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 800,
+        "basis": "Requisition and power together are about one and three quarter times a main battle tank's price, the high band, like other relic units."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["leap"],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "Half as fast again as the basic squads, right at the top of the medium band and level with a Space Marine main tank. Her wings give her a jump over ground others cannot cross."
+      },
+      "body": {
+        "plan": "power-suit",
+        "size": "small",
+        "notes": "A single armoured woman with large wings."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["self-repair"],
+        "notes": "The soldier rule decided: she is soldier-sized and the game gives her the armour type of the greatest daemons, far tougher than any infantry armour and about as hard to hurt as a battle tank against most weapons. Her health is nonetheless low for a relic unit. She heals slowly by herself."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "She sees a little further than the basic squad and cannot find hidden units."
+      },
+      "armament": [
+        {
+          "name": "Ardent Blade",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["damage-over-time"],
+          "summary": "A burning sword and her only ordinary weapon. It does about twice as much to most soldiers, power armour included, as to vehicles and buildings, which it still hurts badly, and leaves whatever it struck burning for a while. It also wears down morale."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player is the Living Saint."
+      },
+      "abilities": [
+        {
+          "name": "Fly (Jump)",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Her wings carry her to a chosen spot well beyond rifle reach, over walls, cliffs and units. She stores a little over two such jumps, and each one comes back after a long wait.",
+          "patterns": ["leap"]
+        },
+        {
+          "name": "Flame of the Ardent Blade",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Point in a direction and a narrow fan of holy flame shoots out to about rifle reach. It burns every enemy ground unit and building in its path and badly shakes their morale, spares her own side and does not touch fliers. The wait afterwards is several times that of a jump.",
+          "patterns": ["fire-power-shot"]
+        },
+        {
+          "name": "Miraculous Intervention",
+          "kind": "triggered",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Fires by itself the moment she dies: she rises again with most of her health, at no price. It then needs a very long recharge, far longer than her other powers, and a death before it is ready is final. Two bugs are reported: until she finally dies or the power has recharged, the limits of several Sisters units drop by one and two of their leaders cannot be built; and a returned Saint may run after enemies although told to fall back.",
+          "patterns": ["rise-again"]
+        },
+        {
+          "name": "Faith income",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "While she lives she brings her side faith, the stock that pays for the Sisters' special powers.",
+          "patterns": ["earn-while-active"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "While Miraculous Intervention is ready she gets up again. A death that sticks shows nothing special, except that the Martyr's Gift research, bought for several Sisters units at once, then hands the side a lump of faith."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:rise-again",
+          "why": "Cut her down and she stands up again by herself with most of her health, so the enemy has to beat her twice."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "Her flame sweeps a whole group of soldiers ahead of her, hurting and unnerving them without harming friends."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "Her burning sword cuts through soldiers, power armour included, very fast and still hurts vehicles and buildings badly."
+        },
+        {
+          "ref": "pattern:leap",
+          "why": "Her jumps take her over walls and cliffs, to raid the back of a base or to get out of trouble."
+        },
+        {
+          "ref": "immune:sap-enemy-fire",
+          "why": "Morale does not apply to her, so fire and powers that break a squad's nerve do nothing to her aim."
+        },
+        {
+          "ref": "pattern:earn-while-active",
+          "why": "Just by living she keeps the faith coming that the Sisters' powers are paid with."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "She is frail next to other relic units, tough as her armour type is, and can be brought down far sooner than they can."
+        },
+        {
+          "ref": "range:melee",
+          "why": "Apart from a flame with a long wait, she has to walk or jump into contact to do harm, and her sword, like other melee weapons in this game, does not reach aircraft."
+        },
+        {
+          "ref": "pattern:rise-again",
+          "why": "The return has a very long recharge, so a second death soon after the first is final, and coming back can set off bugs that hamper her own side."
+        },
+        {
+          "ref": "cost:high",
+          "why": "She costs almost twice as much as a main battle tank, needs a captured relic and the top shrine, and a side may field only one."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Her flame does not hit fliers and her sword is a melee weapon, so aircraft can wear her down without an answer."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The flame is at its best against large groups of soldiers, breaking their nerve as it burns them, and the sword finishes off soldiers quickly."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:walker",
+          "why": "Penitent Engines make up a quick raiding force with her that pulls the enemy away from the main army."
+        },
+        {
+          "ref": "unit:dow1.sisters-of-battle.penitent-engine",
+          "why": "The same pairing: the Sisters' walking flamer engine is the partner named for that raiding force."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Lightning Fighters join the same raiding force and add strikes from the air."
+        },
+        {
+          "ref": "unit:dow1.sisters-of-battle.lightning-fighter",
+          "why": "The same pairing: the Sisters' fighter is the aircraft named for that force."
+        }
+      ],
+      "memorable": "A winged champion who burns a swathe through the enemy and, when she is cut down, gets straight back up.",
+      "as_player": "You are a winged sword fighter on foot: left mouse swings the burning blade, one key sweeps holy flame ahead of you and another jumps you over walls. The first death is free, since you rise on your own, so spend it boldly and then play carefully until the return is ready again.",
+      "sources": [
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Living_Saint",
+          "title": "Soulstorm/Living Saint, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "1.2.0",
+          "note": "Unit box for version 1.2.0 (tier, price, armour, health, speed, sight, limit), the sword's damage table, the three power tables, tactics (she is frail next to other relic units; two bugs of the return) and the Martyr's Gift research. Last edited in 2016.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "availability",
+            "armament",
+            "abilities",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://store.steampowered.com/manual/9450",
+          "title": "Warhammer 40,000: Dawn of War - Soulstorm manual, Steam copy of the official PDF",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "version": "Launch version (2008)",
+          "note": "Living Saint unit entry and the list of her abilities: the flame fired in a chosen direction, the return used automatically when she dies, and the jump on wings. It also says Sisters warriors wear power armour. Paraphrases checked by hand against the extracted text.",
+          "supports": ["roles", "body", "abilities/0", "abilities/1", "abilities/2", "abilities/3"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Shrine_of_the_Living_Saint",
+          "title": "Soulstorm/Shrine of the Living Saint, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "1.2.0",
+          "note": "The shrine is the tier-three building that produces her and she needs a captured relic.",
+          "supports": ["tier"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Penitent_engine",
+          "title": "Soulstorm/Penitent engine, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Names her, Lightning Fighters and Rhino-borne troops as partners in a mobile strike force, and repeats the unit-limit bug after her return.",
+          "supports": ["combos", "abilities/2"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Assault by the generalist step: no official line names a role, and she is neither fast nor able to cloak or teleport, so raider is out. The wiki's tactics advise using her to harass rather than to attack head on."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The sword's damage table gives a value against aircraft as high as against vehicles. It is left out because the game data marks the sword as unable to attack fliers (dawn-of-war.pro, https://wiki-backend.dawn-of-war.pro/api/v1/weapon/3/177040), as it does for the other melee weapons looked up."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "Partly reasoned: the page says that her flame misses fliers. That her sword cannot reach them comes from the game data (see armament/0/can_target)."
+        },
+        {
+          "path": "mobility/base",
+          "note": "Both wikis and the manual speak of flying or soaring, but what the game gives her is a jump with charges, and she is hit as a ground unit, so she is coded on foot with leap rather than as a flier."
+        },
+        {
+          "path": "armour/class",
+          "note": "Her armour type takes about as little from most weapons as a main battle tank, which would read as heavy; the soldier rule makes a soldier-sized unit with tougher armour light."
+        },
+        {
+          "path": "body/size",
+          "note": "Small as one soldier. Her wings make her look wider than other soldiers and no source gives a footprint."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The bug of running after enemies rests on the unit page; the Definitive Edition's official patch notes (https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0) later list a fix for revived units, the Living Saint among them, chasing the enemy that last fought them hand to hand."
+        },
+        {
+          "path": "availability",
+          "note": "The box limits her to one. She is coded limited, not unique, after the batch note that relic units capped at one are limited."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d1-dow1",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "assault",
+          "wanted": "raider",
+          "note": "The wiki calls her a harassment unit rather than a direct attacker, which fits raider. That role needs a fast pace, a cloak, a teleport or flight, and she walks, just on the medium side of the speed edge."
+        }
+      ]
+    },
+    {
+      "id": "dow1.space-marines.librarian",
+      "game": "dow1",
+      "faction": "space-marines",
+      "name": "Librarian",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["scout", "buffer"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tier 2",
+        "basis": "Bought at the Sacred Artifact, a building that needs the Monastery upgrade of the headquarters, the second step; the Librarian's own box also says tier two. Word of the Emperor additionally waits for research that needs the third step, the Fortress Monastery."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 325,
+        "basis": "Requisition and power counted together come to about seven tenths of a main battle tank's price, which is the low band. Research for his powers and weapons is paid on top and not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the same pace as the basic Space Marine Squad. Like other Space Marine soldiers he can also be dropped by pod once the Orbital Relay stands, a power of the whole side that is left off here."
+      },
+      "body": {
+        "plan": "power-suit",
+        "size": "small",
+        "notes": "One man in power armour."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["self-repair"],
+        "notes": "The soldier rule decided: the game gives him its commander armour, which most weapons hurt less than any soldier armour, and he is a soldier-sized man in power armour. He heals slowly by himself. Cover protects him like other soldiers. Two later leader researches raise his health and healing, shorten the waits of his powers and strengthen the Force Weapon."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": ["detector"],
+        "basis": "in-game",
+        "notes": "He sees much further than the basic squad and reveals hidden units around him, out to a little beyond what a basic squad can see at all."
+      },
+      "armament": [
+        {
+          "name": "Bolt Pistol",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": [],
+          "summary": "His weapon in the ranged stance, the one he starts in: a pistol with the same reach as the basic squad's rifles. It is decent against soldiers and weak against vehicles, hardly scratching heavy ones; the damage table also lets it hurt aircraft and buildings. It wears down enemy morale only slightly."
+        },
+        {
+          "name": "Power Sword",
+          "slot": "secondary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "His weapon up close. It hits armoured soldiers about twice as hard as the pistol does, does fair harm to vehicles and takes a solid bite out of enemy morale. Now and then he strikes a stronger blow that can throw enemies about. Research at the Armory (Wargear: Power Weapons) swaps it for the Force Weapon, which only shifts the damage: a little more against soldiers, much more against heavy vehicles and the biggest daemons."
+        },
+        {
+          "name": "Plasma Pistol",
+          "slot": "acquired",
+          "family": "plasma",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": [],
+          "summary": "Takes the Bolt Pistol's place for good: the same reach and about twice the damage against soldiers and light vehicles, though heavy vehicles still shrug it off.",
+          "condition": "Wargear: Plasma Pistols research at the Armory, shared by the commanders and sergeants.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player is the Librarian. In the game he can join a friendly infantry squad and move with it, a rule all attachable commanders share."
+      },
+      "abilities": [
+        {
+          "name": "Smite",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "His only power that needs no research. Aim at a spot or a squad at about rifle reach and a psychic blast hurts every enemy in a small circle, enough to kill or badly maim a squad of light soldiers. It works on soldiers, vehicles and lesser daemons, not on commanders, the biggest daemons, aircraft or buildings, and it shakes morale only a little. The wait afterwards is long.",
+          "patterns": ["fire-power-shot"]
+        },
+        {
+          "name": "Weaken Resolve",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "upgrade",
+          "summary": "Needs research at the Sacred Artifact. Aimed at enemy soldiers or daemons at about rifle reach, it all but stops them winning back morale for a good while, so a squad that breaks stays broken far longer and fights badly meanwhile. It does no damage, and machines ignore it.",
+          "patterns": ["sap-enemy-fire", "upgrade-in-field"]
+        },
+        {
+          "name": "Word of the Emperor",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "upgrade",
+          "summary": "Needs research that opens with the Fortress Monastery. For a short time, friendly soldiers in a wide circle around him still lose health but cannot die, and recover morale twice as fast. He is not covered himself, and killing him ends the effect at once. Whoever was beaten down to the last sliver of health is easy to kill when it runs out. It has by far the longest wait of his powers.",
+          "patterns": ["become-invulnerable", "rally-allies", "upgrade-in-field"]
+        },
+        {
+          "name": "Morale boost when attached",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "A squad he has joined as its leader holds more morale and wins it back a little faster, so it is slower to break. It needs no key and no research.",
+          "patterns": ["rally-allies"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "Word of the Emperor stops the moment he dies, and a squad he had joined takes a blow to its morale."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:become-invulnerable",
+          "why": "Once researched, Word of the Emperor stops the friendly soldiers around him from dying for a short while, however hard they are hit."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "Smite blasts a small area from rifle reach and can wipe out or cripple a whole squad, with nothing to research first."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "He uncovers hidden enemies near him for the team and sees much further than a basic squad."
+        },
+        {
+          "ref": "pattern:rally-allies",
+          "why": "The squad he joins holds its nerve better and gets it back sooner."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "He is one man in power armour and no front-line brawler: he can hold on hand to hand for a while, but squads built for melee wear him down."
+        },
+        {
+          "ref": "pattern:become-invulnerable",
+          "why": "His best power leaves him out, dies with him, and does not stop the damage, so battered soldiers can drop as soon as it ends."
+        },
+        {
+          "ref": "tier:t2",
+          "why": "He arrives with Smite alone; the two other powers are paid research, and Word of the Emperor waits for the top headquarters upgrade."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "A side has only one, so his death takes every one of his powers with it until he is bought again."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:blades",
+          "why": "Troops built for hand-to-hand fighting beat him if the melee drags on."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "A sniper assassin can take down lesser commanders in a shot or two, and the Librarian's death also cuts off Word of the Emperor."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Smite catches everyone bunched in its circle, so crowds of soldiers such as Imperial Guardsmen suffer badly."
+        },
+        {
+          "ref": "class:drone",
+          "why": "The same blast deals well with Tau drone swarms, which the basic squad's slow missile launchers handle poorly."
+        },
+        {
+          "ref": "cost:>=high",
+          "why": "His wiki page rates him very effective against relic units, the costly top units that need a captured relic."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Joined to a large squad, such as Space Marines or Terminators, he is harder to pick off and Word of the Emperor keeps the whole squad standing."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Healers such as the Chaplain or the Apothecary restore the soldiers left barely alive when Word of the Emperor ends."
+        },
+        {
+          "ref": "pattern:sap-enemy-fire",
+          "why": "The Chaplain's demoralising shout on the same squad as Weaken Resolve leaves it nearly useless while it lasts."
+        },
+        {
+          "ref": "unit:dow1.space-marines.chaplain",
+          "why": "The same pairing: the Chaplain brings the shout that goes with Weaken Resolve and healing for afterwards."
+        }
+      ],
+      "memorable": "A battle psyker whose Word of the Emperor keeps the soldiers around him from dying for a short while, as long as he himself stays alive.",
+      "as_player": "You are one armoured psyker on foot: a pistol at range, a sword up close, and one key that drops the Smite blast on a knot of enemies. Buy two more powers during the match: one keeps an enemy squad from getting its nerve back, one keeps your teammates from dying for a short while, so stand with them and stay alive.",
+      "sources": [
+        {
+          "url": "https://dawnofwar2.wiki.gg/wiki/Soulstorm/Librarian",
+          "title": "Soulstorm/Librarian, Dawn of War Wiki (wiki.gg)",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Soulstorm, pre-Definitive Edition figures",
+          "note": "Unit box (tier, price, speed, sight and detection, armour, health regeneration, morale), tactics, the three power tables with research needs, reaches and waits, and the weapon damage tables. The box states no version number.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://store.steampowered.com/manual/4570",
+          "title": "Warhammer 40,000: Dawn of War manual (with the Winter Assault section), Steam copy of the official PDF",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "version": "Launch version (2004)",
+          "note": "Librarian entry in the Space Marine units: its role line (headquarters unit and psyker), one per side, can join squads, Smite and Word of the Emperor. It describes the launch game, which gave him the Force Weapon from the start. Its weapon pages give bolt pistols an anti-infantry role line, and its Howling Banshee entry mentions the power armour of Space Marines. Paraphrases checked by hand against the extracted text.",
+          "supports": ["roles", "body", "availability", "armament/0", "abilities/0", "abilities/2"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Sacred_Artifact",
+          "title": "Soulstorm/Sacred Artifact, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "The building that makes the Librarian and needs the Monastery, with the limit of one and the list of his researches. The page was last edited in 2026, after the Definitive Edition's balance patches; only the requirements and the limit are used.",
+          "supports": ["tier", "availability", "abilities/1", "abilities/2"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Vindicare_Assassin",
+          "title": "Soulstorm/Vindicare Assassin, Dawn of War Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Tactics: the sniper assassin removes lesser enemy commanders in very few scoped shots.",
+          "supports": ["countered_by/1"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Librarian",
+          "title": "Soulstorm/Librarian, Dawn of War Wiki (fandom.com)",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Used for the chance of a stronger melee blow, the cover rules of the unit box and the list of who gets the plasma pistols. The page was edited after the Definitive Edition's balance patches and shows some of their figures, which are not used.",
+          "supports": ["armament/1", "armament/2", "armour"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Anti-infantry by the step that reads official strong-against text: the launch manual gives bolt pistols an anti-infantry role line. The wiki says his powers, not his gun, make him worth buying, but the only one every copy has is Smite, a blast that fits no role on the list for such units, and Word of the Emperor needs research. The morale boost to a joined squad would point to buffer, but it is a passive that many commanders share (the wiki.gg box of the Force Commander, https://dawnofwar2.wiki.gg/wiki/Soulstorm/Force_Commander, shows the same kind) and no source says he is brought for it."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout ranks first, at step 4, on his long sight, his detection and light armour. Buffer ranks at step 5, since only research brings the button behind it, Word of the Emperor. The morale boost to a squad he has joined points the same way, but it is a passive, neither a button nor a mode, so it gives no rank by itself. Weaken Resolve stops nobody from acting, so it gives no disabler."
+        },
+        {
+          "path": "abilities/0",
+          "note": "Figures are the wiki.gg page's. The Dawn of War Wiki on fandom.com (https://dow.fandom.com/wiki/Soulstorm/Librarian) now shows a longer wait, more damage and damage to commanders and high daemons, and lower morale; the official patch notes of 2026 (https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0) record the longer Smite wait as a later change.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1/patterns",
+          "note": "Weaken Resolve breaks nobody and hurts nobody by itself: it keeps morale from coming back, which matters once a squad is broken. The batch note on buttons against morale and the pattern's line both count that as sapping enemy fire."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The doubled morale recovery is in the wiki.gg power table only; the fandom page's effect text does not mention it."
+        },
+        {
+          "path": "abilities/3",
+          "note": "The boost is two figures in the unit box and a line of the box description. It is coded as an entry because the batch note treats what a commander does for his squad as his own ability."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "The damage table gives the sword a tiny value against aircraft. It is left out because the game data marks the sword as unable to attack fliers (dawn-of-war.pro, https://wiki-backend.dawn-of-war.pro/api/v1/weapon/3/177470). The same holds for the researched Force Weapon (https://wiki-backend.dawn-of-war.pro/api/v1/weapon/3/177546), whose value against aircraft is larger."
+        },
+        {
+          "path": "armament/1",
+          "note": "The launch manual lists the Force Weapon as his starting weapon and gives it a chance to kill outright; the wiki's Soulstorm pages make it a research swap for the Power Sword and name no such effect. By those pages only figures change, so it has no entry of its own.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned: the Vindicare page speaks of weaker enemy commanders in general, not of the Librarian."
+        },
+        {
+          "path": "counters/2",
+          "note": "The wiki's tactics line names relic units; it may rest on the Force Weapon, which is research, more than on his starting sword."
+        },
+        {
+          "path": "lineage",
+          "note": "Dawn of War II: Retribution has a Librarian too, a Space Marine psyker with a Smite of his own (Retribution/Librarian, Dawn of War Wiki, https://dawnofwar2.wiki.gg/wiki/Retribution/Librarian). That page is not cited here, and no Dawn of War II unit is coded yet."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d1-dow1",
+      "lineage": "librarian",
+      "fit_notes": []
+    },
+    {
+      "id": "dow1.tau.kroot-carnivores",
+      "game": "dow1",
+      "introduced_in": "dow1-dark-crusade",
+      "faction": "tau",
+      "name": "Kroot Carnivores",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Tier 1",
+        "basis": "Trained at the Tau Barracks as soon as it stands, with no further tech; the version 1.2 unit box lists the first tier."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 200,
+        "basis": "Requisition only, for the starting squad of four: under half the price of a main battle tank. Adding members later is not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["leap"],
+        "speed": "medium",
+        "speed_raw": 1.25,
+        "notes": "Walks about a quarter faster than basic infantry, still inside the medium band. The leap trait stands for the Feral Leap research, which the Dark Crusade manual describes as letting the squad spring from further off than before."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Alien fighters on foot. The squad starts at four and can be built up to ten."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["self-repair"],
+        "notes": "The game data gives the squad the high infantry armour type, which the armour map reads as unarmoured. The wiki's unit box names a tougher type, but it looks copied from another unit (see uncertain). Health comes back slowly on its own, and eating bodies raises the maximum (see the ability)."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as basic infantry, well past the Fire Warriors it spots for, and finds no hidden units."
+      },
+      "armament": [
+        {
+          "name": "Claws",
+          "slot": "primary",
+          "family": "blades",
+          "damage": "melee",
+          "mount": "free-aim",
+          "delivery": "melee",
+          "range": "melee",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "The squad's main way to fight: it charges in and tears at the enemy with its claws. The attack has no name of its own in the sources, so this one is our description. It is rated effective against light and heavy infantry and cannot reach aircraft."
+        },
+        {
+          "name": "Kroot Carnivore rifle",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "summary": "The rifle the squad fires when it is not fighting hand to hand. It reaches as far as the basic Space Marine rifle and works best on soldiers; it can shoot at fliers but barely scratches them. Its shots wear down morale as well as health, and early in a match it can win kills whose bodies then feed the squad."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The members move and take orders as one unit. A Kroot Shaper can be attached to lead them. The Devilfish transport cannot carry them."
+      },
+      "abilities": [
+        {
+          "name": "Cannibalize",
+          "kind": "active",
+          "source": "innate",
+          "patterns": ["feed-to-grow"],
+          "summary": "The squad eats a fallen enemy for a small heal and a rise in the top health of every member for as long as the squad lasts; members added later get it too. Any enemy body counts, whoever made the kill, but never a friendly one, and a body only stays usable for a limited while after death. The rise stops at a cap, and the sources disagree on how high it lies."
+        },
+        {
+          "name": "Feral Leap",
+          "kind": "active",
+          "source": "upgrade",
+          "patterns": ["leap", "upgrade-in-field"],
+          "summary": "Once researched, the squad can spring onto enemies from a long way off, stunning its targets, hurting them badly and knocking most of them off their feet."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:feed-to-grow",
+          "why": "Every enemy body eaten makes the squad harder to kill; fully fed, each member outlasts a Space Marine of the basic squad."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap melee squad on the field as soon as the barracks is up."
+        },
+        {
+          "ref": "pattern:leap",
+          "why": "With the leap researched they cross a long gap onto shooters and knock them down before the fight starts."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Rated effective against both light and heavy infantry at close quarters."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:feed-to-grow",
+          "why": "Before they have fed they are quite weak for early melee troops, and the growth depends on reaching enemy bodies in time."
+        },
+        {
+          "ref": "weapon:blades",
+          "why": "Late in a match their damage cannot keep up with elite melee squads, so they turn into a back-up force."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:blades",
+          "why": "Stronger hand-to-hand squads beat them: Slugga Boys can handle them early, and Howling Banshees and Possessed far out-damage them later."
+        },
+        {
+          "ref": "unit:dow1.orks.slugga-boy",
+          "why": "The basic Ork melee squad can handle early melee troops such as these."
+        },
+        {
+          "ref": "unit:dow1.eldar.howling-banshee",
+          "why": "Out-damages them by far in the late game."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "With no real armour and forced to walk in, the squad suffers from anti-soldier gunfire on the way, above all before it has fed."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Rated effective against light and heavy infantry once it closes."
+        },
+        {
+          "ref": "range:>=long",
+          "why": "Can leap onto long-range shooters who outrange the Tau and keep them busy."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "range:long",
+          "why": "Waiting just behind long-range shooters, the squad jumps whoever charges them and can act as their eyes ahead."
+        },
+        {
+          "ref": "unit:dow1.tau.fire-warrior",
+          "why": "Fire Warriors hit from very far but are helpless hand to hand; the Kroot guard them and spot for them."
+        },
+        {
+          "ref": "pattern:rally-allies",
+          "why": "A leader attached to the squad adds health and speed and shares what the squad has eaten."
+        },
+        {
+          "ref": "unit:dow1.tau.kroot-shaper",
+          "why": "The Shaper joins the squad, adds health and speed and brings a stronger attack."
+        }
+      ],
+      "memorable": "Cheap alien hunters who eat the enemy dead and grow tougher with every meal.",
+      "as_player": "You lead a small hunting pack that has to get its hands dirty. Win a skirmish, feed to grow for the rest of the life, then, once the leap is bought, pounce on shooters. The rifles are for the walk in.",
+      "sources": [
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Kroot_Carnivores",
+          "title": "Soulstorm/Kroot Carnivores, Dawn of War Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "version": "Soulstorm 1.2",
+          "note": "Version 1.2 unit box (tier, price, squad size, morale), the short description bullets and the Strategy section (feeding, cap, leap, early and late game). The speed, sight and armour lines of the box repeat the Fire Warriors' and are not used.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "cost_band",
+            "mobility/traits",
+            "body",
+            "armour/models",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://store.steampowered.com/manual/4580",
+          "title": "Dawn of War: Dark Crusade manual, Steam",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "Launch version (2006)",
+          "note": "PDF read as text, pages 10 and 12: the Kroot Carnivore entry (claws, enemy infantry, feeding on the fallen), the Kroot Shaper entry, and the lines on Cannibalism and Feral Leap with a hot key each.",
+          "supports": ["introduced_in", "roles/primary", "armament/0", "abilities/0", "abilities/1", "crew"]
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3556750&count=60&maxlength=0",
+          "title": "Dawn of War Definitive Edition news feed: 2.11.0 and 2.11.1 Update Patch Notes (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "version": "Definitive Edition 2.11.0 and 2.11.1",
+          "note": "2.11.0 lowers the ranged damage of the Kroot Carnivores and 2.11.1 corrects that cut, naming their rifle, so the squad has a ranged weapon; 2.11.0 also states the cap on the health won from bodies. An older fix in the same feed mentions their melee charge. Only the facts are used, no figure of the Definitive Edition.",
+          "supports": ["armament/0", "armament/1", "abilities/0"]
+        },
+        {
+          "url": "https://dow.fandom.com/wiki/Soulstorm/Fire_Warrior_Team",
+          "title": "Soulstorm/Fire Warrior Team, Dawn of War Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Strategy advice pairing Fire Warriors with Kroot as spotters and as leaping guards.",
+          "supports": ["combos"]
+        },
+        {
+          "url": "https://wiki.dawn-of-war.pro/mod/3/race/tau/unit/43610",
+          "title": "Kroot Carnivore Squad (Soulstorm game data), dawn-of-war.pro Dawn of War Wiki",
+          "kind": "database",
+          "accessed": "2026-12-27",
+          "version": "Labelled Soulstorm 1.3",
+          "note": "Game data of the squad: armour type, speed, sight and its two weapons, a rifle and an attack up close. Labelled 1.3 and older than version 1.2 in places, but it agrees with the 1.2 boxes of the Fire Warriors and three other units.",
+          "supports": ["armour/class", "mobility/speed", "sensors", "armament/0", "armament/1"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "armament/0",
+          "note": "No page read gives the weapon a name of its own or its figures. The Dark Crusade manual speaks of claws, so one hand-to-hand weapon is coded under that word; its family, damage and targets are the melee defaults."
+        },
+        {
+          "path": "armament/1",
+          "note": "The wiki pages of the unit describe only close combat. The rifle, and the name used here, come from official notes for the Definitive Edition. The Soulstorm game data (dawn-of-war.pro, https://wiki-backend.dawn-of-war.pro/api/v1/weapon/3/177450) has it too: its reach equals the reference rifle's, and it can attack fliers for little harm. No source read says how its shots travel, so delivery is the family default."
+        },
+        {
+          "path": "armour/class",
+          "note": "The version 1.2 box of the unit page says heavy-medium infantry armour, which would be light. That box shares its armour, mass, speed and sight with the Fire Warriors' box, and the page's early history says it was made from theirs. The game data (https://wiki.dawn-of-war.pro/mod/3/race/tau/unit/43610) and the Armor types page of the Dawn of War Wiki (https://dow.fandom.com/wiki/Soulstorm/Armor_types) both have high infantry, which is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0",
+          "note": "The unit page starts a member with far more health than the game data does (https://wiki.dawn-of-war.pro/mod/3/race/tau/unit/43610) and has a fully fed one at more than double. The official 2.11.0 notes for the Definitive Edition cap the gain and say that the cap did not change. That cap on top of the game data's start gives almost double. No cap is given in the summary; by either reading a fully fed member has more health than a basic Space Marine.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "The Dark Crusade manual gives feeding a hot key of its own, so it is a button, coded as a one-off order. No source read says whether a meal takes time or whether the squad also feeds by itself."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The Dark Crusade manual gives the leap a hot key of its own and says it stuns and does heavy damage. Its wording, an improved leap from farther off, may mean that a short charge exists without research; only the researched leap is coded. No page read says where the leap is researched or whether it has charges or a recharge; it is taken to reach squads already in the field, as squad research usually does."
+        },
+        {
+          "path": "countered_by",
+          "note": "The anti-infantry line is our reasoning from the lack of armour, melee reach and the advice that the squad starts out weak. The Howling Banshee line is reasoned from a comparison of late-game damage, not from a named fight. Only the Slugga Boy matchup is named, on the Slugga Boy Squad page of the Dawn of War Wiki (https://dow.fandom.com/wiki/Soulstorm/Slugga_Boy_Squad), read, not cited."
+        },
+        {
+          "path": "crew/notes",
+          "note": "That the transport cannot carry Kroot comes from the Soulstorm/Devilfish Troop Carrier page of the Dawn of War Wiki (https://dow.fandom.com/wiki/Soulstorm/Devilfish_Troop_Carrier)."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The version 1.2 box of the unit page gives the speed of basic infantry, but that line looks copied from the Fire Warriors (see armour/class). The game data's higher figure is used; both give the medium band.",
+          "sources_disagree": true
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The version 1.2 box of the unit page gives the Fire Warriors' short sight, which looks copied (see armour/class). The game data has the squad see as far as basic infantry, which fits its job as a spotter.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The Dark Crusade manual, written for the launch version, gives the rise in top health to every Kroot Carnivore on the battlefield. The unit page gives it to the members of the squad that eats, those added later among them. The page is followed, as it describes the researched version; watching a match on that patch would settle it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "tier/basis",
+          "note": "The Dark Crusade manual, written for the launch version, makes a building of its own, the Kroot Barracks, a condition for the squad. The version 1.2 boxes of the squad and of the Tau Barracks (https://dow.fandom.com/wiki/Soulstorm/Tau_Barracks) have it trained at the Tau Barracks. The boxes describe the version researched, so they are followed.",
+          "sources_disagree": true
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r5, agent d4-dow1",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "anti-infantry",
+          "wanted": "disabler",
+          "note": "The researched leap stuns and knocks most enemies down, but the leap pattern is movement and no stun or control part backs a disabler role."
+        }
+      ]
+    }
+  ]
+}
