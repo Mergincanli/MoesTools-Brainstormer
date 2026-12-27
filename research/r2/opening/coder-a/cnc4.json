@@ -1,0 +1,357 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "game": "cnc4",
+  "units": [
+    {
+      "id": "cnc4.nod.cyborg-commando",
+      "game": "cnc4",
+      "faction": "nod",
+      "name": "Cyborg Commando",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "infiltrator",
+        "secondary": ["anti-armour"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tier 2",
+        "basis": "A Tier 2 unit of the Nod Offense class: the GameReplays class tab and the wiki infobox both give it that tier. The wiki also asks for a player rank, which is an account level and not a tech step."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 6,
+        "basis": "GameReplays and the wiki infobox agree on the price in command points. It equals the price of the two main battle tanks that anchor this game's scale, so it takes the middle band."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "notes": "The official profile grades his speed only in words, a step above middling and short of fast, and no page gives a figure, so the word does not set the band. The wiki page of the Hijacker, another lone foot soldier of Nod, has that unit slower than him. Once crippled he drags himself over the ground (see the legless mode), and the wiki calls that crawl a quick one."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small"
+      },
+      "armour": {
+        "class": "light",
+        "models": ["directional", "self-repair"],
+        "notes": "Step 1 of the armour-class steps decided: the GameReplays tab gives him the Light armour word, which the armour_map makes light. Directional armour is a rule of this game for every unit: hits from the side hurt more and hits from behind hurt most, by an amount no source gives. Self-repair is his own, listed by GameReplays and the wiki, and is separate from the self-healing that high veterancy ranks bring to every unit."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives him a sight figure or grade, and none has him uncover hidden units."
+      },
+      "armament": [
+        {
+          "name": "OL-71 Pilum Laser",
+          "slot": "primary",
+          "family": "laser",
+          "damage": "energy",
+          "mount": "free-aim",
+          "delivery": "beam",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": [],
+          "summary": "His only gun, a pincer-shaped laser fed straight from his power core, so it skips the wind-up that other lasers in this game need. The manual rates laser fire good against heavy armour and the Crawler, neutral against medium armour on the ground or in the air, and poor against light armour and structures. Like other laser units he has to stand still to fire. A blue Tiberium core, which only Offense units can see and collect, strengthens it: the wiki has it fire much faster, GameReplays has it hit harder."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One cyborg, so one player. The official profile has these commandos working alone."
+      },
+      "abilities": [
+        {
+          "name": "Legless form",
+          "kind": "triggered",
+          "summary": "No button. When the health of his standing body runs out he does not die: he carries on as a legless cyborg that hauls himself along with what limbs he has left (see the legless mode). Only this second body can take vehicles.",
+          "patterns": ["crawl-on-after-death"],
+          "source": "innate"
+        },
+        {
+          "name": "Hijack Vehicle",
+          "kind": "active",
+          "summary": "Legless form only. He has to crawl up to an enemy vehicle until he can touch it. It is then held where it stands while he breaks in, kills the crew and takes control, and the stolen machine has top veterancy at once and fights for his side. No page read gives a cooldown or says how long the break-in takes.",
+          "patterns": ["hijack-vehicle"],
+          "source": "innate"
+        },
+        {
+          "name": "Infiltration Module",
+          "kind": "passive",
+          "summary": "A bought Tier 2 upgrade of the Nod Offense class that gives him a stealth generator. He stays out of sight of enemy units and radar until he opens fire, unless a detector is near, and uses this to work behind the lines or lie in ambush.",
+          "patterns": ["cloak"],
+          "source": "upgrade"
+        }
+      ],
+      "modes": [
+        {
+          "id": "legless",
+          "name": "Legless form",
+          "via": "crawl-on-after-death",
+          "summary": "What is left after his first death: no legs, pulling himself along on his armoured arms, still on the field and now able to take enemy vehicles. No page read says whether he can still fire the laser, how much health this body has, or how its pace compares with walking, so weapon, armour and movement are left as in the base form."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "The first time his health runs out he turns into the legless form instead of dying. When that crawling body is destroyed the pages show nothing special, so the infantry default applies."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "Once crippled he can take an enemy vehicle by reaching it, and the stolen machine comes to him at top veterancy (manual, official profile, wiki)."
+        },
+        {
+          "ref": "pattern:crawl-on-after-death",
+          "why": "Running out of health the first time only takes his legs, so the enemy has to put him down twice (wiki, official profile)."
+        },
+        {
+          "ref": "damage:energy",
+          "why": "The manual's counter table rates lasers good against heavy armour and the Crawler, and his opens fire with no wind-up, often before the enemy can react (manual, official profile)."
+        },
+        {
+          "ref": "armour-model:self-repair",
+          "why": "Lost health comes back by itself, with no repairer and before any veterancy (GameReplays, wiki)."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "With the bought Infiltration Module he goes unseen until he shoots, which lets him strike unguarded spots behind the enemy (manual, official profile)."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "He wears the light kind of armour, which gun weapons are best against (GameReplays, manual counter table)."
+        },
+        {
+          "ref": "damage:energy",
+          "why": "The same table rates lasers poor against light armour and against structures, so soldiers and buildings soak up much of his fire (manual)."
+        },
+        {
+          "ref": "weapon:laser",
+          "why": "Laser units in this game must halt to shoot, so he cannot keep firing while he closes in or falls back (the Scorpion Tank's wiki page says this of them all)."
+        },
+        {
+          "ref": "pattern:hijack-vehicle",
+          "why": "The theft opens up only after he has lost his legs, and the crawling body must then get right up to a vehicle to make it (wiki, official profile)."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "A player may have just one alive at a time (wiki, GameReplays)."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "damage:kinetic",
+          "why": "Gun weapons are the kind rated good against his light armour, so they wear him down best (manual counter table, GameReplays)."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Once he has bought the Infiltration Module: a detecting unit reveals any hidden enemy inside its radius, which strips his cover behind the lines (manual)."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:>=heavy",
+          "why": "Laser fire is rated good against heavy armour, and the official profile has him go for the biggest enemies first (manual counter table, official profile)."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "As a crawler he tears open an enemy vehicle at touching range, gets rid of its crew and turns it on its former side (official profile, manual)."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "His laser is rated poor against light armour, so an escort that clears soldiers covers him while he deals with the armour (manual counter table)."
+        }
+      ],
+      "memorable": "Shoot him down and he keeps coming without legs, until he drags himself to your tank, rips it open and drives it against you.",
+      "as_player": "You are the side's one cyborg hero: a laser that bites into heavy armour, aimed freely but fired from a standstill, and health that creeps back. When your legs are shot away, crawl to an enemy vehicle and take it over. Buy the stealth module to slip in unseen.",
+      "sources": [
+        {
+          "url": "https://cnc.fandom.com/wiki/Cyborg_Commando_(Tiberian_Twilight)/Profile",
+          "title": "Cyborg Commando (Tiberian Twilight)/Profile, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "version": "Pre-release official site text (archived March 2010)",
+          "note": "Copies EA's official unit page. Its Role line is marked classified. The box gives armament, type and a speed word; the story covers the laser with no wind-up, stealth generators and work behind the lines, and the badly damaged commando who crawls on and takes over enemy vehicles.",
+          "supports": [
+            "class",
+            "mobility",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "modes/0",
+            "crew",
+            "strengths/1",
+            "strengths/2",
+            "strengths/4",
+            "counters/0",
+            "counters/1"
+          ]
+        },
+        {
+          "url": "https://store.steampowered.com/manual/47700",
+          "title": "Command & Conquer 4: Tiberian Twilight manual (PDF), hosted by Steam",
+          "kind": "official",
+          "accessed": "2026-12-26",
+          "version": "Launch manual (2010)",
+          "note": "The publisher's manual. Printed page 21: the unit's own paragraph (laser, then vehicle theft once damaged). Page 14: the counter table. Pages 10 to 11: stealth and detection. Page 12: the armour rule for side and rear hits. Page 30: the Infiltration Module. Paraphrases checked by hand against a text dump.",
+          "supports": [
+            "roles",
+            "armour/models",
+            "armament/0/can_target",
+            "abilities/1",
+            "abilities/2",
+            "strengths/0",
+            "strengths/2",
+            "weaknesses/0",
+            "weaknesses/1",
+            "countered_by",
+            "counters",
+            "combos/0"
+          ]
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Cyborg_Commando_(Tiberian_Twilight)",
+          "title": "Cyborg Commando (Tiberian Twilight), Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "Infobox: tier, price, rank, one active per player, health regeneration and the upgrade. Game unit section: the legless respawn, the hold on the target at melee reach and the top veterancy of a taken vehicle.",
+          "supports": [
+            "availability",
+            "tier",
+            "cost_band",
+            "armour",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "modes/0",
+            "on_death",
+            "strengths/3",
+            "weaknesses/3",
+            "weaknesses/4",
+            "lineage"
+          ]
+        },
+        {
+          "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236",
+          "title": "Command & Conquer 4 game info: Nod Offense, GameReplays.org",
+          "kind": "guide",
+          "accessed": "2026-12-26",
+          "note": "The Cyborg Commando entry: laser category, light armour weak to gun fire, self-healing, hijack in legless form, the one-at-a-time cap, price, tier, both upgrades and the blue core's change.",
+          "supports": [
+            "availability",
+            "tier",
+            "cost_band",
+            "armour",
+            "armament/0",
+            "abilities/1",
+            "abilities/2",
+            "weaknesses/0",
+            "countered_by/0"
+          ]
+        },
+        {
+          "url": "https://cnc.fandom.com/wiki/Infiltration_module",
+          "title": "Infiltration module, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26",
+          "note": "The upgrade's own page: a Tier 2 Nod Offense upgrade that hides the commando with a stealth generator.",
+          "supports": ["abilities/2", "strengths/4"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "nature",
+          "note": "The wiki calls his body almost wholly robotic and the official profile speaks of a brain joined to a new body. No page calls him a robot or drone, so uncrewed machine is not met; he is coded organic, as a soldier. No page read says how EMP, mind or poison attacks treat him."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The official profile's Role line only says it is secret, so he is treated as having no designation and the manual's paragraph is the official description. It names his vehicle hijacking, which gives infiltrator at step 1. The theft is open only to the legless form, which every copy has."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour from the hijack button, which harms only vehicles, and from the laser, rated good against heavy armour. Raider is left out although the Infiltration Module gives a cloak and the profile has stealthed commandos hit unguarded installations: the cloak is not in every copy, and that job reads as sabotage, which infiltrator covers. Assault is left out because his armour is light."
+        },
+        {
+          "path": "body/plan",
+          "note": "Humanoid: the pages describe a cybernetic body with battle armour, not a man inside powered armour. The wiki's game page says infantry here are mostly in power armour or cybernetic."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No figure. The band is judged: the official profile's word puts him a little above middling, and the Hijacker's wiki page (https://cnc.fandom.com/wiki/Hijacker_(Tiberian_Twilight)) says that unit is slower than he is. Nothing read sets him against the Zone Trooper, the speed reference, so medium stands."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No page gives or compares the laser's reach; medium is the laser family's default."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No page read says how the shot travels; beam is the laser family's default."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Air rests on the manual's counter table, which rates lasers against medium aircraft instead of marking them unable to hit, as it does cannons, and on the GameReplays entry, which lacks the ground-only line that several other units carry. The game does not split its fliers. No page says outright that this unit's laser shoots at aircraft."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "The blue core: the wiki's Blue Tiberium core page (https://cnc.fandom.com/wiki/Blue_Tiberium_core) says it raises the rate of fire sharply, while the GameReplays tab says it raises damage. Either way only numbers change, so no second weapon is recorded. That only Offense units see these cores is from the manual, page 11.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1",
+          "note": "No page says whether the theft has a button or happens on an order, so active stands for a one-off act. The official profile says the vehicle is an enemy's; a closing line on the wiki's unit page about allied vehicles reads as describing the GDI Commando. No page says whether uncrewed vehicles can be taken, or whether he climbs out when a stolen vehicle dies (an achievement that the wiki's unit page mentions, for taking several vehicles with one commando, hints that he does)."
+        },
+        {
+          "path": "abilities/2",
+          "note": "No page says whether a commando already on the field gets the module when it is bought, so upgrade-in-field is not linked. That a detector still finds him rests on the manual's general stealth rules."
+        },
+        {
+          "path": "modes/0",
+          "note": "Whether the legless body still fires the laser is not stated. The profile speaks of commandeering vehicles for weaponry when the commando's own body fails, which could mean the gun is lost; a developer remark cited on the wiki only says these cyborgs fight on without limbs. The weapon is left working in both forms. Speed and health of the crawler are unknown."
+        },
+        {
+          "path": "weaknesses/2",
+          "note": "Rests on the Scorpion Tank's wiki page (https://cnc.fandom.com/wiki/Scorpion_tank_(Tiberian_Twilight)), read and not cited, which names firing only while still as a weakness of every laser unit. No page repeats it for the Cyborg Commando by name. The halt to fire in armament/0/summary rests on the same line."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned from two facts: the bought module hides him, and the manual's detecting units reveal hidden enemies close by. No page names detectors as his counter."
+        },
+        {
+          "path": "counters",
+          "note": "Structures are left out. The official profile has stealthed commandos go out to destroy unprotected installations, while the manual's counter table rates lasers poor against structures.",
+          "sources_disagree": true
+        },
+        {
+          "path": "combos/0",
+          "note": "Reasoned: an escort for the weakness the counter table shows against light armour. No page names a partner for him."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r2, agent open-c4-a",
+      "lineage": "cyborg-commando",
+      "fit_notes": [
+        {
+          "path": "nature",
+          "used": "organic",
+          "wanted": "cyborg",
+          "note": "A human brain in a body that is nearly all machine. Organic says EMP cannot touch him and uncrewed machine says mind and poison attacks cannot; neither term describes him and no page read settles either point."
+        }
+      ]
+    }
+  ]
+}

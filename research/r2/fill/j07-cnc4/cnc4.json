@@ -1,0 +1,749 @@
+{
+ "$schema": "../../schemas/source-unit.schema.json",
+ "schema_version": "1.0.0",
+ "vocab_version": "1.3.0",
+ "game": "cnc4",
+ "units": [
+  {
+   "id": "cnc4.gdi.firehawk",
+   "game": "cnc4",
+   "faction": "gdi",
+   "name": "Firehawk",
+   "flavour_affinity": [],
+   "class": "aircraft",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "siege",
+    "secondary": [
+     "anti-air"
+    ]
+   },
+   "tier": {
+    "band": "t2",
+    "gate": "Tier 2",
+    "basis": "A Tier 2 unit in GDI's Support class (GameReplays, wiki infobox): the Support Crawler has to buy its second tech tier first. The player rank Sergeant Major that the wiki's rank list also asks for is an account level and no tech step."
+   },
+   "cost_band": {
+    "band": "medium",
+    "raw": 6,
+    "basis": "Costs the same command points as the two main battle tanks that anchor this game's price bands (GameReplays, wiki infobox), so medium. The points come back when it is lost."
+   },
+   "mobility": {
+    "base": "jet",
+    "handling": "forward-only",
+    "traits": [],
+    "speed": "fast",
+    "speed_raw": 2,
+    "notes": "A fixed-wing jet (wiki text and picture). Its air speed figure is twice the Zone Trooper's land speed, so fast; the wiki counts it and Nod's Vertigo among the quickest aircraft and units of the game. It rearms without landing. Forward only is the jet default: no page says that it can hover (see uncertain). Supersonic Thrusters add speed on the way home (abilities/0); they are an order to go back, not a boost key."
+   },
+   "body": {
+    "plan": "fixed-wing",
+    "size": "large",
+    "notes": "One jet with swept wings, two tail fins and a glazed cockpit (wiki picture); a jet is large by the size examples."
+   },
+   "armour": {
+    "class": "light",
+    "models": [
+     "directional"
+    ],
+    "notes": "Step 1 of the armour-class steps decided: GameReplays gives it the Medium Aircraft armour word, which the armour_map makes light (the wiki writes medium armour). The sources disagree on health: the wiki's infobox gives twice what GameReplays and its guide give (see uncertain). The wiki counts it among the frailest units of the game. Directional is a rule of this game for every unit, aircraft too: hits from the side hurt more and hits from behind most (manual, page 12). The one page with figures, a GameReplays test of two other units, has a side shot do a quarter more than one to the front and a rear shot half as much again (see uncertain)."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "No page read gives it a sight figure or word, so medium is the default."
+   },
+   "armament": [
+    {
+     "name": "Air-to-ground bomb",
+     "slot": "primary",
+     "family": "bombs",
+     "damage": "explosive",
+     "mount": "body-aim",
+     "delivery": "drop",
+     "range": "short",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "traits": [
+      "splash"
+     ],
+     "summary": "One bomb to a load, carried together with the missiles and aimed by flying over the spot. Its damage is the game's Blast kind, which the manual's counter table rates good against reinforced structures, poor against the Crawler and neutral against soldiers and ground vehicles. It hurts everything bunched around the hit. After the drop the jet rearms in the air, slowly on its own and much quicker with a Crawler close by, with no need to dock or land."
+    },
+    {
+     "name": "Air-to-air missiles",
+     "slot": "secondary",
+     "family": "guided-missiles",
+     "damage": "armour-piercing",
+     "mount": "body-aim",
+     "delivery": "lock-on",
+     "range": "long",
+     "can_target": [
+      "low-air",
+      "high-air"
+     ],
+     "traits": [
+      "anti-air"
+     ],
+     "summary": "Two missiles for aircraft only, carried along with the bomb, so no swap is needed to turn from the ground to the sky. Their Rocket category is rated good against medium aircraft. They lock onto the flier they are sent at; a Vertigo with the bought cloak shakes the lock off as it hides again (see uncertain). Even so, rocket weapons of this game tend to miss a moving target, and the boost that stops it reaches only Tier 1 units, not this jet. They rearm in flight as the bomb does, faster near a Crawler."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "Its voice lines come from a pilot, so it is crewed. The source has no player seats, so solo is our proposal: the bomb is for the ground and the missiles for the air, picked by the target, so they are not two weapons working at once from separate mounts and give no gunner."
+   },
+   "abilities": [
+    {
+     "name": "Supersonic Thrusters",
+     "kind": "active",
+     "source": "innate",
+     "summary": "Sends the jet straight back to its Crawler at a higher speed. Near the Crawler it rearms much faster and can be mended, so it is the way out after a strike and the way to the next one. No page read gives a wait between uses or says whether it can fire on the way.",
+     "patterns": [
+      "retreat-to-base"
+     ]
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "bail-out"
+    ],
+    "basis": "proposal",
+    "notes": "No page shows anything special for the pilot, so this is the default for a crewed machine. A developer's answer on the wiki's page of the game says that a downed aircraft crashes and hurts what it falls on; that is a fall, not a death blast (see uncertain)."
+   },
+   "strengths": [
+    {
+     "ref": "damage:explosive",
+     "why": "Its Blast bomb is rated good against reinforced structures, and the GDI Support guide names it as the jet for breaking advanced base defences, Nod's Obelisk of Light among them (manual table, GameReplays guide)."
+    },
+    {
+     "ref": "hits:high-air",
+     "why": "Anti-air missiles ride along with the bomb, so it can turn on an enemy flier without giving up its bombing job (wiki, manual)."
+    },
+    {
+     "ref": "speed:fast",
+     "why": "It is one of the quickest things in the game and can reach a fight early (wiki)."
+    },
+    {
+     "ref": "pattern:retreat-to-base",
+     "why": "After a strike the thrusters take it home to rearm or be mended, which the guide rates as the best hit-and-run of its army (GameReplays guide)."
+    },
+    {
+     "ref": "mobility:jet",
+     "why": "Cannons cannot hit anything in the air (manual table)."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "armour-class:light",
+     "why": "Its hull is thin, among the frailest in the game, and rockets are what its armour is weak to (wiki, GameReplays)."
+    },
+    {
+     "ref": "weapon:bombs",
+     "why": "It holds a single bomb and then waits through a slow reload, so a wasted drop costs a long while away from home (wiki, GameReplays guide)."
+    },
+    {
+     "ref": "weapon:guided-missiles",
+     "why": "Only two missiles to a load, and rockets in this game often fail to hit a target on the move (wiki game page, GameReplays)."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "weapon:rockets",
+     "why": "Rocket fire is what Medium Aircraft armour fears; the wiki names Nod's Attack Bikes and Ascended (wiki, manual table, GameReplays)."
+    },
+    {
+     "ref": "unit:cnc4.nod.ascended",
+     "why": "The same rocket fire: the wiki names these anti-air soldiers as a threat to it."
+    },
+    {
+     "ref": "unit:cnc4.nod.attack-bike",
+     "why": "The same rocket fire: the wiki names these motorcycles with twin rocket pods."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "target:structure",
+     "why": "Its bomb is rated good against reinforced structures; the guide sends it at upgraded base defences and at damaged buildings (manual table, GameReplays guide)."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "Its missiles strafe air targets and are rated good against medium aircraft (manual, GameReplays)."
+    },
+    {
+     "ref": "unit:cnc4.nod.vertigo",
+     "why": "The same reason: the wiki says that Nod's bomber, which cannot shoot back at aircraft, suffers badly from these missiles."
+    },
+    {
+     "ref": "pattern:web-between-allies",
+     "why": "Spider Tanks have to stand close for their Laser Web, and one blast then damages the whole cluster (wiki, Spider tank page)."
+    },
+    {
+     "ref": "unit:cnc4.nod.spider-tank",
+     "why": "The same reason: the wiki names the Firehawk as a nuisance to massed Spider Tanks."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "pattern:repair-allies",
+     "why": "A Spanner mends aircraft in flight, which keeps a jet this frail in the fight longer (GameReplays guide, wiki)."
+    },
+    {
+     "ref": "unit:cnc4.gdi.spanner",
+     "why": "The same reason: the Spanner is GDI's flying repairer for air units."
+    },
+    {
+     "ref": "pattern:intercept-for-allies",
+     "why": "A Paladin in its anti-rocket mode shoots down the rockets this jet fears, and the guide advises sending Paladins to friends under rocket fire."
+    },
+    {
+     "ref": "unit:cnc4.gdi.paladin",
+     "why": "The same reason; the guide also names Firehawks and Paladins together as what it takes to break base defences."
+    }
+   ],
+   "memorable": "GDI's jet packs one bomb for the ground and two missiles for the sky, then blasts home on its thrusters to rearm.",
+   "as_player": "You fly a quick, thin-skinned jet: pass over a defence or a tight group to drop your one bomb, or loose your two missiles at a flier. Then hit the thrusters for your Crawler and rearm before the rockets find you.",
+   "sources": [
+    {
+     "url": "https://store.steampowered.com/manual/47700",
+     "title": "Command & Conquer 4: Tiberian Twilight manual (PDF), Steam",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "Launch manual (2010)",
+     "note": "The publisher's manual, hosted by Steam; printed page numbers. Page 20: its paragraph (bombing ground targets, strafing air ones with missiles, long reloads). Page 14: the counter table by weapon category and armour type. Page 12: armour is weaker at the side and rear. Read with pdftotext and compared by hand, since the copy-check cannot read a PDF.",
+     "supports": [
+      "roles",
+      "armour/models",
+      "armament/0",
+      "armament/1",
+      "strengths/0",
+      "strengths/1",
+      "strengths/4",
+      "countered_by/0",
+      "counters/0",
+      "counters/1"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Firehawk_(Tiberian_Twilight)",
+     "title": "Firehawk (Tiberian Twilight), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "version": "Patch 1.03",
+     "note": "Infobox: Support class, Tier 2, price, build time, air speed, health, weapons and the thrusters. Game unit: the reload in flight that a Crawler speeds up, one bomb and two missiles together, fragility, rocket threats.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility/speed",
+      "body",
+      "armour/notes",
+      "armament/0",
+      "armament/1",
+      "crew",
+      "abilities/0",
+      "strengths/1",
+      "strengths/2",
+      "weaknesses/0",
+      "weaknesses/1",
+      "countered_by",
+      "lineage",
+      "mobility/base"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012839",
+     "title": "Command & Conquer 4 game info: GDI Support, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "2010, after launch",
+     "note": "Its entry gives the weapon categories, the Medium Aircraft armour word, the thrusters with their faster reload at the Crawler, price, tier and health. The same tab's Accuracy Boost line says which units stop missing.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "armour",
+      "armament/0/damage",
+      "armament/1/damage",
+      "armament/1/summary",
+      "abilities/0",
+      "weaknesses/0",
+      "weaknesses/2",
+      "countered_by/0",
+      "counters/1"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=gdi-support-class-guide&st=1",
+     "title": "GDI Support Class: When the Sky is the Limit (page on Tier 2), GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "14 June 2010, after launch",
+     "note": "A strategy guide, its Firehawk part: one bomb and two missiles shown as ammo marks, use against base defences, the thrusters for hit-and-run, and the Paladin's anti-rocket mode for allies.",
+     "supports": [
+      "abilities/0",
+      "strengths/0",
+      "strengths/3",
+      "weaknesses/1",
+      "counters/0",
+      "combos",
+      "armour/notes"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Spider_tank",
+     "title": "Spider tank, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "version": "Patch 1.03",
+     "note": "Its In-game section says that a blast damages every Spider Tank in a group, and names the Firehawk among the units that do this.",
+     "supports": [
+      "armament/0/traits",
+      "counters/3",
+      "counters/4"
+     ]
+    }
+   ],
+   "confidence": "medium",
+   "uncertain": [
+    {
+     "path": "roles/secondary",
+     "note": "Anti-air alone, as the registry note has it. Anti-infantry is left out though the bomb splashes: the manual's table, which counts as official text here, names reinforced structures as what Blast is good against, and no page read names soldiers as this jet's target. Raider is left out as a bomber that makes single runs, although the cited guide calls it fine at hit-and-run."
+    },
+    {
+     "path": "armour/notes",
+     "note": "Health: the wiki's infobox figure is twice that of the GameReplays tab, and the cited guide agrees with GameReplays. No band depends on it.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armour/models",
+     "note": "How much more a side or rear hit does comes from Tip of the Week 23 on GameReplays (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-23-spartan-centurion-unit-comparison, read, not cited), which measured the Spartan and the Centurion shooting at each other. That the same shares hold for an aircraft is not said; the manual only gives the rule for every unit, without figures."
+    },
+    {
+     "path": "mobility/base",
+     "note": "Jet rests on its fixed wings and its speed. No page says whether it can stop and hover in play, as many strategy game aircraft do; were it able to, hovering flight would be the other choice."
+    },
+    {
+     "path": "armament/0/damage",
+     "note": "The wiki's infobox calls the bombs incendiary, but the same page gives fire bombs to Nod's Vertigo as the difference, and GameReplays shows Blast for this jet. Explosive, as the registry note settles it.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0/range",
+     "note": "No page gives a release distance. Short is the bomb family's default."
+    },
+    {
+     "path": "armament/1/family",
+     "note": "Guided missiles rests on one page: the wiki's Vertigo page (https://cnc.fandom.com/wiki/Vertigo_(Tiberian_Twilight), read, not cited) names this jet's missiles as the Vertigo's worst threat and then says that every rocket sent at a Vertigo loses its lock once the bomber cloaks again. So they lock on. The wiki's page of the game (https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight, read, not cited) says rockets tend to miss moving targets; that is a chance to hit, which the Accuracy Boost raises, and says nothing about steering. With no lock they would be rockets, with projectile delivery and a medium default range."
+    },
+    {
+     "path": "armament/1/delivery",
+     "note": "Lock-on rests on the same line of the wiki's Vertigo page (https://cnc.fandom.com/wiki/Vertigo_(Tiberian_Twilight), read, not cited). No page says whether the target gets a warning."
+    },
+    {
+     "path": "armament/1/range",
+     "note": "No page gives or compares their reach. Long is the guided missile family's default."
+    },
+    {
+     "path": "abilities/0/source",
+     "note": "The wiki's infobox lists Supersonic Thrusters under upgrades; the GameReplays tab shows it as an ability with no upgrade, and its upgrade list and the manual name no such upgrade. Innate.",
+     "sources_disagree": true
+    },
+    {
+     "path": "on_death/notes",
+     "note": "The crash damage rests on the developer answer quoted on the wiki's page of the game (https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight, read, not cited)."
+    },
+    {
+     "path": "weaknesses/2",
+     "note": "The missing of moving targets is said of rocket weapons in general (the wiki's page of the game, https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight, read, not cited, and the Accuracy Boost line on the cited GameReplays tab), not of this jet by name."
+    },
+    {
+     "path": "countered_by",
+     "note": "That the Ascended are anti-air soldiers rests on their wiki page (https://cnc.fandom.com/wiki/Ascended, read, not cited); the Attack Bike's rocket pods rest on https://cnc.fandom.com/wiki/Attack_bike_(Tiberian_Twilight) (read, not cited)."
+    },
+    {
+     "path": "counters/2",
+     "note": "Rests on the wiki's Vertigo page (https://cnc.fandom.com/wiki/Vertigo_(Tiberian_Twilight), read, not cited)."
+    },
+    {
+     "path": "counters/3",
+     "note": "The same Spider tank page also says that Spider Tanks in large groups do surprisingly well against aircraft. It is not listed in countered by, because the page singles out this jet's blast as a trouble for them.",
+     "sources_disagree": true
+    },
+    {
+     "path": "combos",
+     "note": "Reasoned. The Spanner pair rests on the jet's thin hull and on the guide's and wiki's word that a Spanner mends air units. The Paladin pair rests on its rocket weakness and on the guide's advice about its anti-rocket mode, which it gives for other aircraft."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent c3",
+   "lineage": "firehawk",
+   "fit_notes": [
+    {
+     "path": "abilities/0/patterns",
+     "used": "retreat-to-base",
+     "wanted": "a plain rush-home-to-base button",
+     "note": "The pattern's summary also has the unit harder to hurt and unable to fire on the way; no page says either of Supersonic Thrusters. The registry note asks for this link."
+    },
+    {
+     "path": "armament/0/traits",
+     "used": "splash",
+     "wanted": "a trait for a reload that speeds up near a friendly base",
+     "note": "The reload in flight that quickens beside a Crawler shapes how the jet fights, and no term holds it; it is only in the weapon summaries, since one bomb and a fixed pair of missiles give no magazine."
+    }
+   ]
+  },
+  {
+   "id": "cnc4.nod.avatar",
+   "game": "cnc4",
+   "faction": "nod",
+   "name": "Avatar",
+   "flavour_affinity": [
+    "soviet"
+   ],
+   "class": "walker",
+   "nature": "uncrewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "anti-armour",
+    "secondary": [
+     "assault"
+    ]
+   },
+   "tier": {
+    "band": "t3",
+    "gate": "Tier 3",
+    "basis": "A Tier 3 unit of the Nod Offense class (GameReplays, wiki infobox): the Offense Crawler has to buy its third tech tier first. The player rank Grand Confessor that the wiki's rank list gives is an account level and no tech step."
+   },
+   "cost_band": {
+    "band": "high",
+    "raw": 10,
+    "basis": "Costs more than one and a half times the command points of the two main battle tanks that anchor this game's price bands, but less than twice (GameReplays, wiki infobox), so high. The points come back when it is lost."
+   },
+   "mobility": {
+    "base": "legs-biped",
+    "handling": "pivot",
+    "traits": [],
+    "speed": "medium",
+    "notes": "A walker on two legs (wiki pictures). The official profile grades its speed Medium, a word the registry does not adopt, so the band is judged from neighbours (see uncertain); no page compares it with the main battle tanks, and it is set level with its rival the Mammoth. Every arm cannon it loses makes it quicker (abilities/0), which the band, for the unhurt walker, leaves out."
+   },
+   "body": {
+    "plan": "humanoid-mech",
+    "size": "large",
+    "notes": "A two-legged mech with a torso, two cannon arms and a gun in the chest (profile, wiki pictures). The profile types it a heavy walker, a weight inside the large band. It keeps the braces for two extra arms, which a blue core fills."
+   },
+   "armour": {
+    "class": "heavy",
+    "models": [
+     "directional",
+     "zonal"
+    ],
+    "notes": "Step 1 of the armour-class steps decided: GameReplays gives it the Heavy armour word, which the armour_map makes heavy; at large size check A does not raise it. Its health, on which the wiki and GameReplays agree, is among the biggest of the fighting units (wiki). Zonal stands for the arm cannons that are shot off while it lives. Directional is a rule of this game for every unit: hits from the side hurt more and hits from behind most (manual, page 12). The one page with figures, a GameReplays test of two other units, has a side shot do a quarter more than one to the front and a rear shot half as much again (see uncertain). Self-repair is left off (see uncertain)."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "No page read gives it a sight figure or word, so medium is the default."
+   },
+   "armament": [
+    {
+     "name": "Ballistic cannons",
+     "slot": "primary",
+     "family": "cannon",
+     "damage": "armour-piercing",
+     "mount": "body-aim",
+     "delivery": "projectile",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure"
+     ],
+     "traits": [],
+     "summary": "Three heavy guns as built, one on each arm and a somewhat stronger one in the chest, all firing on the same attack order, at ground targets only. The Cannon category is rated good against Medium ground armour, neutral against soldiers and heavy armour, and poor against structures and the Crawler. Cannon shots often miss while the walker or its target is moving. As health falls the arm guns are blown off until the chest gun alone is left (abilities/0). A blue Tiberium core, which only Offense units can collect, adds two more arm cannons: more barrels of the same gun, so numbers only; the wiki says it also makes the walker slower, tougher and less weakened by damage."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "No one sits in it: the official story has a pilot steer it over a neural link from a safe Nod base. That pilot is only in the story and never on the field, so solo, not a remote operator."
+   },
+   "abilities": [
+    {
+     "name": "Drop Cannon",
+     "kind": "triggered",
+     "source": "innate",
+     "summary": "No button. As the Avatar is hurt its arm cannons break off one by one, taking their firepower with them, and each loss makes it markedly faster, so a badly damaged one can hurry away. Repairs put the guns back. The chest cannon stays to the end.",
+     "patterns": [
+      "shed-weapons-for-speed"
+     ]
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "wreck"
+    ],
+    "basis": "in-game",
+    "notes": "It leaves a husk on the field, which an Engineer can claim and which can still be destroyed. Backup Systems, a bought upgrade for the whole side's husks, makes this one mend by itself and then stand up under its owner's control; the sources disagree on whether it rises with full or half health (see uncertain). The profile says that this takes time and that an Engineer is the quicker way."
+   },
+   "strengths": [
+    {
+     "ref": "damage:armour-piercing",
+     "why": "Its cannons are made to kill tanks and are rated good against Medium ground armour (profile, manual table)."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "It is very hard to bring down, with one of the largest health pools among fighting units (wiki)."
+    },
+    {
+     "ref": "pattern:shed-weapons-for-speed",
+     "why": "The more arms it loses the quicker it gets, which gives a damaged one a way out to be repaired and armed again (manual, wiki, profile)."
+    },
+    {
+     "ref": "nature:uncrewed-machine",
+     "why": "No crew is aboard to lose, so it fights on until it is disabled or destroyed, one of the reasons the wiki gives for how hard it is to kill."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "weapon:cannon",
+     "why": "Its guns cannot reach anything that flies (wiki, GameReplays)."
+    },
+    {
+     "ref": "delivery:projectile",
+     "why": "Its shells have real trouble hitting quick targets (wiki)."
+    },
+    {
+     "ref": "armour-model:zonal",
+     "why": "Each arm gun shot off cuts its firepower, down to the lone chest cannon (manual, wiki, profile)."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "Lasers are what Heavy armour is weak to, and the wiki counts energy weapons and lasers as its one real danger (manual table, GameReplays, wiki)."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "class:aircraft",
+     "why": "It cannot fire upward, so an air strike meets no answer from it (wiki, GameReplays)."
+    },
+    {
+     "ref": "unit:cnc4.gdi.paladin",
+     "why": "A laser gunship: the GDI Support guide says it does very well against heavy units that cannot shoot up, and names the Avatar."
+    },
+    {
+     "ref": "damage:energy",
+     "why": "Lasers are rated good against Heavy armour, and the wiki names energy weapons and lasers as what really hurts it (manual table, wiki)."
+    },
+    {
+     "ref": "speed:>=fast",
+     "why": "Fast attack units are hard for its cannons to hit (wiki)."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:vehicle",
+     "why": "Cannon fire is rated good against the game's Medium ground armour, worn by its main battle tanks and other middleweight vehicles (manual table, GameReplays, wiki)."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "pattern:repair-allies",
+     "why": "An Engineer's repairs bring back the lost cannons, so a retreat ends with a full set of guns again (profile, wiki)."
+    },
+    {
+     "ref": "unit:cnc4.shared.engineer",
+     "why": "The same reason: the profile names Engineers as the walker's repairers."
+    },
+    {
+     "ref": "pattern:recover-wreck",
+     "why": "An Engineer can claim its husk, which is quicker than waiting for Backup Systems to raise it (profile, wiki)."
+    },
+    {
+     "ref": "role:anti-air",
+     "why": "An anti-air partner covers the sky that the Avatar cannot reach."
+    }
+   ],
+   "memorable": "A crewless Nod walker whose gun arms are blown off as it is hurt, each loss making it faster, and whose husk can rise again.",
+   "as_player": "You drive a heavy walker with three tank-killing cannons that cannot touch the sky, so keep friends who can. When your arm guns start to fly off you speed up: break away to an Engineer to get them back. Fall, and your husk waits to be claimed or to stand again.",
+   "sources": [
+    {
+     "url": "https://store.steampowered.com/manual/47700",
+     "title": "Command & Conquer 4: Tiberian Twilight manual (PDF), Steam",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "Launch manual (2010)",
+     "note": "The publisher's manual, hosted by Steam; printed page numbers. Page 21: its paragraph (heavy combat walker, three cannons, guns lost and speed gained as it is damaged, upgrades for full regeneration). Page 14: the counter table by weapon category and armour type. Page 12: armour is weaker at the side and rear. Pages 26 and 27: Backup Systems. Read with pdftotext and compared by hand, since the copy-check cannot read a PDF.",
+     "supports": [
+      "armour/models",
+      "armament/0",
+      "abilities/0",
+      "on_death/notes",
+      "strengths/0",
+      "strengths/2",
+      "weaknesses/2",
+      "counters/0",
+      "weaknesses/3",
+      "countered_by/2"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Avatar_(Tiberian_Twilight)/Profile",
+     "title": "Avatar (Tiberian Twilight)/Profile, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "version": "Official site text, archived 8 March 2010, before release",
+     "note": "The wiki's copy of its page on the game's official site, commandandconquer.com; the page marks itself as a transcript and links the archived original, which was not opened. Designation, anti-tank role line, heavy walker type, speed word, the pilot's remote link, three cannons with braces for more, losing arm cannons, retreat once most are gone, the slow self-revival and Engineers.",
+     "supports": [
+      "roles",
+      "nature",
+      "mobility/notes",
+      "body",
+      "armament/0",
+      "crew",
+      "abilities/0",
+      "on_death/notes",
+      "strengths/0",
+      "combos",
+      "strengths/2",
+      "weaknesses/2"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Avatar_(Tiberian_Twilight)",
+     "title": "Avatar (Tiberian Twilight), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "version": "Patch 1.03",
+     "note": "Infobox: price, tier, health, the cannon loss. In-game unit: two arm cannons and a chest cannon, the pair added by a blue core, speed gained, the husk and Backup Systems, no attack on aircraft, trouble with fast targets. Its pictures show the two legs and arm guns.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "nature",
+      "mobility/base",
+      "body",
+      "armour/notes",
+      "armament/0",
+      "abilities/0",
+      "on_death",
+      "strengths",
+      "weaknesses",
+      "countered_by/0",
+      "countered_by/2",
+      "countered_by/3",
+      "memorable",
+      "lineage",
+      "counters/0",
+      "combos/0",
+      "combos/2"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236",
+     "title": "Command & Conquer 4 game info: Nod Offense, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "2010, after launch",
+     "note": "Its entry gives the Cannon category, ground targets only, the Heavy armour word, the passive cannon drop, price, tier, health, Backup Systems and the blue core's two cannons.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "armour",
+      "armament/0/damage",
+      "armament/0/can_target",
+      "abilities/0",
+      "on_death/notes",
+      "weaknesses/0",
+      "counters/0",
+      "weaknesses/3",
+      "countered_by/0"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=gdi-support-class-guide&st=2",
+     "title": "GDI Support Class: When the Sky is the Limit (page on Tier 3), GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "14 June 2010, after launch",
+     "note": "Where it weighs the Paladin against the Thunderhead, it names the Avatar as a heavy unit without anti-air that the Paladin does well against.",
+     "supports": [
+      "weaknesses/0",
+      "countered_by/1"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "roles/secondary",
+     "note": "Assault only, at step 4: heavy armour and medium-range cannons. No page calls it a front-line fighter in those words, and none says that it needs others in front of it. The manual's table rates cannons neutral against soldiers, so no anti-infantry."
+    },
+    {
+     "path": "mobility/base",
+     "note": "No text read counts its legs: two legs rest on the pictures on the cited wiki page and on the profile's humanlike four-handed design."
+    },
+    {
+     "path": "mobility/speed",
+     "note": "No figure. The profile's Medium and the losing of guns that makes it faster are all that is said. Judged medium from neighbours, as the registry note asks, with the Mammoth, its rival, whose figure on its wiki page (https://cnc.fandom.com/wiki/Mammoth_tank_(Tiberian_Twilight), read, not cited) makes it medium."
+    },
+    {
+     "path": "body/size",
+     "note": "Large, as a medium-to-assault mech: the profile's heavy walker. The wiki's Husk page (https://cnc.fandom.com/wiki/Husk, read, not cited) lists it as a superheavy walker, and the wiki's Avatar page calls it large. Were it huge, check A would make its armour super-heavy."
+    },
+    {
+     "path": "armour/models",
+     "note": "Only the wiki's Avatar page says it repairs itself out of combat. The manual ties full regeneration to upgrades and GameReplays lists no self-repair, so it is left off.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armour/notes",
+     "note": "How much more a side or rear hit does comes from Tip of the Week 23 on GameReplays (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-23-spartan-centurion-unit-comparison, read, not cited), which measured the Spartan and the Centurion shooting at each other. That the same shares hold for this walker is not said; the manual only gives the rule for every unit, without figures."
+    },
+    {
+     "path": "armament/0/mount",
+     "note": "No page says whether the torso turns or how far the arms swing. Arm and chest guns with no turret are coded as firing where the walker faces; a torso with limited twist would give a limited arc."
+    },
+    {
+     "path": "armament/0/range",
+     "note": "No page gives or compares its reach. Medium is the cannon family's default."
+    },
+    {
+     "path": "armament/0/can_target",
+     "note": "Buildings are listed because the unit's one weapon is said to attack ground units, the manual's table gives cannons some effect on structures, and the wiki's achievement list (https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight/Achievements, read, not cited) has one for a single Avatar that wrecks ten targets, buildings included."
+    },
+    {
+     "path": "armament/0/summary",
+     "note": "The missing while moving is said of cannons in general on the wiki's damage types page (https://cnc.fandom.com/wiki/Tiberian_Twilight_damage_types, read, not cited). Gun count: the wiki's Description speaks of up to four cannons, while its In-game unit section and the wiki's blue core page (https://cnc.fandom.com/wiki/Blue_Tiberium_core, read, not cited) have three, and five with a core, as GameReplays' two extra guns do.",
+     "sources_disagree": true
+    },
+    {
+     "path": "abilities/0/kind",
+     "note": "GameReplays calls the cannon drop passive, which here means that it has no button. Triggered by the ability-kinds list: each gun is lost once, at the moment the damage reaches a certain point, and repairs undo it. The speed that builds up with each loss could also be read as a passive."
+    },
+    {
+     "path": "on_death/notes",
+     "note": "The manual, the wiki's Avatar page and GameReplays have the husk stand up once at full health; the wiki's Backup Systems page (https://cnc.fandom.com/wiki/Backup_systems, read, not cited) says the unit then returns with half.",
+     "sources_disagree": true
+    },
+    {
+     "path": "counters/0",
+     "note": "The game's Medium ground word covers tanks that we code heavy as well as lighter vehicles and walkers, so the link is the plain vehicle class. The same table is only neutral against the game's Heavy armour."
+    },
+    {
+     "path": "combos/3",
+     "note": "Reasoned from the wiki's and GameReplays' word that it cannot attack aircraft; no page names such a partner."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent c3",
+   "lineage": "avatar"
+  }
+ ]
+}

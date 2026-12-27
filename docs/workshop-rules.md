@@ -52,7 +52,7 @@ Every piece says what it does and what it costs. The texts are our own ideas, no
 9. **A part suits the body.** Tracks go on tracks and wings on wings, and a beast gets horns and claws instead of boots and hatches.
 10. **A name suits its unit.** A name does not say something wrong about it: a slow unit is no "Hare", and a flamethrower does not throw "Hail". Wrong words are drawn again from the approved name lists, so no word is new (`names` in `words.json`). A name that you locked stays.
 11. **Rule-breakers by spice.** None at spice 1 and 2, 40% at 3, 70% at 4, always at 5. The player can also pick one, or take it off.
-12. **The rest of the card.** A fight in four steps, two parts to choose from at the first rank, and at most three weak points, all read from the same tags.
+12. **The rest of the card.** A fight in three or four steps (an ability without a key gets no step that says to use it, except drones), two parts to choose from at the first rank, and at most three weak points, all read from the same tags.
 13. **Same request, same unit.** Everything comes from the card's seed. Every choice above counts as part of the request, and so it counts for the card's id. A card carries the seed that gives it again: when the second or third card on a seed was taken, its seed ends in `~1` or `~2`, and `forge()` then looks at that card alone.
 
 The numbers are starting values, until the game has its own.

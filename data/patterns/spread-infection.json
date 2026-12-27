@@ -1,0 +1,297 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.3.0",
+  "id": "spread-infection",
+  "status": "proposed",
+  "name": "Spread an infection",
+  "aliases": ["contagion", "plague", "jumping sickness"],
+  "source_terms": ["Data Worm", "Virus", "Spores", "Malefic Visions", "Epidemic", "Toxic Overload", "Biotoxin Bomb"],
+  "category": "weapon-behaviour",
+  "summary": "A unit infects one enemy, who loses health over time until the sickness bursts, and when the victim dies it jumps to another enemy close by, so one use can travel through a packed group. In one form it passes to whoever stands near the sick, friend or foe, without waiting for a death. Repair or a cleanse ends it early. The answers are to be cured in time, to get away from friends before dying, and to keep a group spread out. A weapon's plain damage-over-time trait does not jump, a chain weapon jumps at once, and an infester that rides on its host is a unit of its own (infest-vehicle).",
+  "counterplay": [
+    "Get repaired or healed before you die: a cure ends it on you and stops it going further.",
+    "Move away from your friends while you are sick, so it has nobody to jump to.",
+    "Spread out as soon as one of you catches it.",
+    "Pressure whoever infects, so they cannot pick a victim in the middle of your group.",
+    "If it has already jumped, keep the sick away from the healthy and from each other, and cure whoever is closest to falling first."
+  ],
+  "source_units": ["cnc4.nod.hijacker", "dow1.chaos.hell-talon"],
+  "other_examples": [
+    {
+      "game": "ra2",
+      "franchise": "Command & Conquer",
+      "unit": "Virus (Yuri)",
+      "note": "A sniper whose shot kills a soldier; the body swells and bursts into a poison cloud that hurts everyone who walks in, friends and light vehicles too. Soldiers the cloud kills burst the same way, so a packed line can go down one after another.",
+      "sources": [
+        {
+          "url": "https://cnc.fandom.com/wiki/Virus",
+          "title": "Virus, Command & Conquer Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "game": "extra:League of Legends",
+      "franchise": "League of Legends",
+      "unit": "Malzahar's Malefic Visions",
+      "note": "An infection put on one enemy that does magic damage for a few seconds. If the victim dies while it lasts, it moves on to the nearest enemy and gives the caster back some energy.",
+      "sources": [
+        {
+          "url": "https://wiki.leagueoflegends.com/en-us/Malzahar",
+          "title": "Malzahar, League of Legends Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "shooter_analogues": [
+    {
+      "game": "extra:Warframe",
+      "franchise": "Warframe",
+      "unit": "Saryn's spores",
+      "note": "Spores that eat away at one enemy. A hit that bursts a spore, or the death of its host, passes fresh spores to enemies nearby. Those caught from another enemy do not pass on if the sickness itself is what kills them.",
+      "sources": [
+        {
+          "url": "https://wiki.warframe.com/w/Spores",
+          "title": "Spores, Warframe Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "game": "extra:Destiny 2",
+      "franchise": "Destiny",
+      "unit": "Osteo Striga",
+      "note": "A submachine gun whose final blows, or several precise hits, set off a burst that poisons the enemies nearby.",
+      "sources": [
+        {
+          "url": "https://www.destinypedia.com/Osteo_Striga",
+          "title": "Osteo Striga, Destinypedia",
+          "kind": "wiki",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "game": "extra:Risk of Rain 2",
+      "franchise": "Risk of Rain",
+      "unit": "Acrid's Epidemic",
+      "note": "A poisoning shot that, on hitting anything, leaps to two monsters close by and again from each of those, until none are left in reach or the limit is met.",
+      "sources": [
+        {
+          "url": "https://riskofrain2.wiki.gg/wiki/Acrid",
+          "title": "Acrid, Risk of Rain 2 Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "player_translation": {
+    "summary": "One sickness that keeps moving: pick a victim who stands near friends, and make the enemy choose between saving them and spreading out.",
+    "as_user": [
+      "Pick a victim with friends close by, since the sickness only travels when there is someone to take it.",
+      "Finish off a sick enemy to send it on, or leave it to eat away while they run for help.",
+      "Open a fight with it on a packed group, then chase whoever peels off to get cured.",
+      "Watch who runs to cure the victim: a healer on the move is your next chance."
+    ],
+    "as_target": [
+      "A sick mark over you means it is on you: get repaired or healed, and until then keep away from your friends.",
+      "If you cannot be cured in time, move well away from your team before you fall, so it has nowhere to jump.",
+      "A friend who can cure you must reach you without bringing others along."
+    ],
+    "teammates": [
+      "Keep enemies bunched with slows and chokepoints, so the sickness has neighbours to reach.",
+      "Follow a sick enemy who runs for a cure, and stop whoever tries to give it.",
+      "Shoot a sick enemy while they stand among their friends, since their death passes it on.",
+      "On the other side, a healer reaches the sick first and keeps the others back."
+    ],
+    "controls": [
+      "Q: infect the enemy under the cursor within reach, with a cooldown; one counted key.",
+      "No aim after the pick: the sickness does the rest.",
+      "The universal keys work as on every unit."
+    ],
+    "feedback": [
+      "A coloured mark with a draining bar sits over each sick unit, and a thread flashes from a dying victim to the next.",
+      "A rising pulse sound tells both sides that someone is close to bursting.",
+      "A count shows how far one infection has travelled.",
+      "A cleansing flash marks a cure."
+    ],
+    "changes_from_rts": [
+      "In the original one unit among many dies and passes it on; a player falling sick and killing friends by dying feels harsh, so each jump should be weaker than the last and the chain capped.",
+      "Repair is the cure in the original. In a shooter every player needs a way to be cured in time (Command & Conquer 4).",
+      "A victim must see it on their screen at once and have time to step away before the first jump.",
+      "A freshly cured player should be immune for a short while, so the same sickness cannot bounce back."
+    ]
+  },
+  "team_play": {
+    "potential": "medium",
+    "hooks": ["setup-finisher", "rescue"],
+    "notes": "The infector's team finishes the sick to send it on; the other side has to cure or isolate them, which pulls both teams into the same few seconds."
+  },
+  "build_difficulty": {
+    "level": "medium",
+    "notes": [
+      "Each victim needs a timer, a search for the next one in reach, and a cap on the chain.",
+      "Curing has to hook into every repair and cleanse tool.",
+      "A short immunity after a cure stops the sickness passing to and fro.",
+      "The jump must be decided by the server and shown to every player."
+    ]
+  },
+  "risks": {
+    "balance": {
+      "level": "medium",
+      "notes": [
+        "A tight group can lose several players to one use, so cap the jumps and weaken each one.",
+        "A side with no way to cure it has no answer but to scatter, so every side needs a cure.",
+        "With few players per team it may often have nowhere to jump."
+      ]
+    },
+    "readability": {
+      "level": "medium",
+      "notes": [
+        "The sick mark has to be clear from above and not be mistaken for another harm over time.",
+        "Players must see where the sickness jumped, or deaths will look random."
+      ]
+    }
+  },
+  "variants": [
+    {
+      "id": "jumping-sickness",
+      "name": "Jumping sickness",
+      "summary": "On a key, infect one enemy. They lose health for a while, and if they die while sick, the sickness jumps to the nearest enemy.",
+      "min_spice": 1,
+      "seen_in": "Command & Conquer 4 Hijacker's Data Worm, League of Legends Malzahar"
+    },
+    {
+      "id": "ripe-and-burst",
+      "name": "Ripen and burst",
+      "summary": "On a key, infect one enemy. When the sickness runs out, or they die, they burst, hurting the enemies close by and passing it to one of them.",
+      "min_spice": 2
+    },
+    {
+      "id": "poppable-spores",
+      "name": "Poppable spores",
+      "summary": "On a key, seed an enemy with spores that eat at them. A hit on them, or their death, throws fresh spores on enemies close by.",
+      "min_spice": 2,
+      "seen_in": "Warframe Saryn's spores"
+    },
+    {
+      "id": "toxic-remains",
+      "name": "Toxic remains",
+      "summary": "On a key, infect one enemy. If they die while sick, they leave a poison cloud that hurts anyone inside, your side too, and passes the sickness on to enemies in it.",
+      "min_spice": 3,
+      "seen_in": "Red Alert 2 Virus",
+      "overrides": {
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:spread-infection",
+            "why": "The cloud it leaves behind hurts your own side as well, and a cure ends it early."
+          }
+        ]
+      }
+    },
+    {
+      "id": "forked-plague",
+      "name": "Forked plague",
+      "summary": "On a key, infect one enemy. Each time a sick enemy dies, the sickness leaps to two others close by, up to a limit.",
+      "min_spice": 4,
+      "seen_in": "Risk of Rain 2 Acrid's Epidemic"
+    },
+    {
+      "id": "catching-plague",
+      "name": "Catching plague",
+      "summary": "On a key, drop a plague bomb on enemies very close to you. After a moment the sickness passes to healthy units beside the sick, your side too. Whoever has had it is safe from it for a while.",
+      "min_spice": 3,
+      "seen_in": "Dawn of War Hell Talon (Biotoxin Bomb)",
+      "overrides": {
+        "adds_strengths": [
+          {
+            "ref": "pattern:spread-infection",
+            "why": "It passes on without a kill, so one bomb can wear down a whole group that stays together."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:spread-infection",
+            "why": "It has to come very close to drop it, and the sickness passes to its own side as well."
+          }
+        ]
+      }
+    }
+  ],
+  "generator": {
+    "classes": ["infantry", "vehicle", "walker", "hover", "aircraft", "drone"],
+    "min_tier": "t2",
+    "kinds": ["active"],
+    "slot": "any",
+    "rarity": "uncommon",
+    "adds_strengths": [
+      {
+        "ref": "pattern:spread-infection",
+        "why": "One use can travel from victim to victim through a crowd."
+      }
+    ],
+    "adds_weaknesses": [
+      {
+        "ref": "pattern:spread-infection",
+        "why": "A cure cuts it short, and a lone victim gives it nowhere to go."
+      }
+    ],
+    "counters": [
+      {
+        "ref": "class:infantry",
+        "why": "Soldiers who stand close pass it from one to the next."
+      },
+      {
+        "ref": "speed:<=slow",
+        "why": "Slow units struggle to get away from their friends before it jumps."
+      }
+    ],
+    "countered_by": [
+      {
+        "ref": "pattern:repair-allies",
+        "why": "A repair or healing in time ends the sickness before it can jump."
+      },
+      {
+        "ref": "pattern:strip-effects",
+        "why": "One cleanse wipes it off every victim in reach before it can jump."
+      },
+      {
+        "ref": "speed:>=fast",
+        "why": "Quick units slip away from their group before it can jump."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "infest-vehicle",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "leave-hazard-zone",
+      "kind": "often-confused-with"
+    }
+  ],
+  "open_questions": [
+    "How many times may one infection jump before it dies out?",
+    "Is healing enough to cure it, or only a repair or cleanse tool?"
+  ],
+  "shooter_fit": {
+    "score": 3,
+    "reason": "A readable threat that splits groups and gives healers a job, seen in shooters, but on small teams it often has no neighbour to jump to."
+  },
+  "confidence": "high",
+  "review": {
+    "status": "unchecked"
+  }
+}

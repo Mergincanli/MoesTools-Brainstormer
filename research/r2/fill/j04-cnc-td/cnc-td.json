@@ -1,0 +1,358 @@
+{
+ "$schema": "../../schemas/source-unit.schema.json",
+ "schema_version": "1.0.0",
+ "vocab_version": "1.3.0",
+ "game": "cnc-td",
+ "units": [
+  {
+   "id": "cnc-td.gdi.orca",
+   "game": "cnc-td",
+   "faction": "gdi",
+   "name": "Orca",
+   "flavour_affinity": [],
+   "class": "aircraft",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "anti-armour",
+    "secondary": [
+     "anti-air",
+     "raider"
+    ]
+   },
+   "tier": {
+    "band": "t1",
+    "gate": "Helipad",
+    "basis": "Built at the Helipad, which in the game code needs only the Barracks, so under our rule it is basic tech. The wiki labels it tier 2, the code opens it at multiplayer level 6 of 7, and the manual's table also asks for a Weapons Factory."
+   },
+   "cost_band": {
+    "band": "high",
+    "raw": 1200,
+    "basis": "Its list price is half as much again as the Medium Tank's and falls in the high band. In the code a Helipad bought at its usual price brings GDI a free Orca, which does not change the list price; a game option can sell pad and gunship apart."
+   },
+   "mobility": {
+    "base": "rotor",
+    "handling": "strafe",
+    "speed": "very-fast",
+    "speed_raw": 5.38,
+    "notes": "Flies at a little over five times the Minigunner's pace, the same as the Apache, a third quicker than the Chinook and far beyond any ground vehicle. A VTOL that stops in the air to fire, so the rotor default of strafe stands. A move order ends in a landing: it sets down on any clear spot, not only on a pad, and ground guns can hit it there."
+   },
+   "body": {
+    "plan": "rotorcraft",
+    "size": "large",
+    "notes": "A one-pilot VTOL on two swivelling jet engines instead of a rotor, with a rocket launcher on each flank (wiki). The wiki also gives it a nose Gatling gun, which the game code does not arm it with. Large, as attack helicopters are."
+   },
+   "armour": {
+    "class": "light",
+    "models": [
+     "flat-pool"
+    ],
+    "notes": "Step 4 decides: helicopters are light. The code types its armour like a tank's (steel), so armour-piercing missiles bite hard. In flight it takes half damage (every aircraft does), though anti-air missiles are boosted against aircraft and win part of that back. On the pad it loses the halving and ground guns can hit it, though a SAM Site will not pick it there. Same health as the Apache."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "No fog of war. It lifts no shroud while flying; once landed it opens the same small patch a Minigunner does. In flight it never shows on the minimap, as for every aircraft of this game, though it is plain to see on the screen; near the ground or landed it shows there like a vehicle. The 2020 remaster also has it uncover a little ground around itself when it fires."
+   },
+   "armament": [
+    {
+     "name": "Dragon TOW rockets",
+     "slot": "primary",
+     "family": "guided-missiles",
+     "damage": "armour-piercing",
+     "mount": "body-aim",
+     "delivery": "lock-on",
+     "range": "long",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "low-air",
+      "high-air",
+      "structure",
+      "naval"
+     ],
+     "traits": [
+      "anti-air"
+     ],
+     "summary": "A load of six homing rockets, loosed as three pairs. The gunship turns to face its target, holds still to fire and takes up a new spot between pairs, waiting half as long as a ground unit with this launcher. Full damage to tank armour, less to buildings, a quarter to soldiers, whom it often misses. About twice the rifle's reach. It never looks for a target by itself: the player has to name each one. Once the target dies or the load is spent it heads back to a pad."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "One pilot in the fiction (wiki); the source has no player seats."
+   },
+   "abilities": [],
+   "resources": [
+    "limited-ammo"
+   ],
+   "on_death": {
+    "outcomes": [
+     "bail-out"
+    ],
+    "basis": "proposal",
+    "notes": "Nobody gets out in the source: the gunship vanishes in a fireball that hurts nothing nearby. This is the default for a crewed machine."
+   },
+   "strengths": [
+    {
+     "ref": "mobility:rotor",
+     "why": "It crosses walls and terrain, only weapons built to hit aircraft can reach it on the wing, and it takes only half damage while it is up."
+    },
+    {
+     "ref": "speed:very-fast",
+     "why": "Level with the Apache and far quicker than any ground vehicle, so it can strike and be gone."
+    },
+    {
+     "ref": "damage:armour-piercing",
+     "why": "Homing rockets that hit tank and Harvester armour at full weight from twice rifle range."
+    },
+    {
+     "ref": "hits:low-air",
+     "why": "Its rockets can shoot down helicopters, which most ground guns cannot even aim at."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "resource:limited-ammo",
+     "why": "After three pairs of rockets it must fly to a Helipad and sit while they are reloaded one at a time; with every pad lost it cannot rearm."
+    },
+    {
+     "ref": "armour-class:light",
+     "why": "A few anti-air missiles bring it down, and caught on its pad it takes full damage from whatever can reach it."
+    },
+    {
+     "ref": "damage:armour-piercing",
+     "why": "Its rockets often stray past soldiers and do only a quarter of their harm when they hit, so infantry are a poor use of the load."
+    },
+    {
+     "ref": "mount:body-aim",
+     "why": "It cannot shoot on the move: before each pair it has to hang still in the air with its whole body turned to the target."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "role:anti-air",
+     "why": "Only homing anti-air missiles reach it in flight: SAM Sites, Advanced Guard Towers and missile-armed units. The manual and StrategyWiki both point to such defences."
+    },
+    {
+     "ref": "pattern:capture-structure",
+     "why": "An Engineer who takes a Helipad with an Orca docked on it takes the gunship too."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:vehicle",
+     "why": "Armoured vehicles are what it is sent after, and only the few that carry missiles can fire at it while it flies."
+    },
+    {
+     "ref": "unit:cnc-td.shared.harvester",
+     "why": "The manual names Harvesters as a prime example of the armour it is good at taking out."
+    },
+    {
+     "ref": "target:structure",
+     "why": "Guns such as Nod's Turret cannot answer it, and with Ion Cannon strikes it can wreck enemy buildings."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "Its homing rockets can hit fliers, while the Apache's gun and the unarmed Chinook cannot shoot back. An enemy Orca can."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "damage:energy",
+     "why": "The manual pairs it with Ion Cannon strikes, an energy blast, to bring down enemy buildings with ease."
+    }
+   ],
+   "memorable": "GDI's twin-jet gunship: six rockets into tanks and Harvesters, a dash home to reload, and nothing but missiles able to touch it in the air.",
+   "as_player": "You skim over walls, pick a tank, Harvester or helicopter and put three pairs of homing rockets into it, then race back to a pad to reload. Give SAM Sites and missile troops a wide berth, and save your load from soldiers.",
+   "sources": [
+    {
+     "url": "https://cnc.fandom.com/wiki/Orca_(Tiberian_Dawn)",
+     "title": "Orca (Tiberian Dawn), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "note": "Infobox for faction, role, price, health, air speed, reach and damage type; the prose covers the airframe, targets and rearming. Its quote box copies the manual paragraph.",
+     "supports": [
+      "faction",
+      "name",
+      "body",
+      "roles/primary",
+      "armament/0",
+      "resources",
+      "weaknesses/1",
+      "counters/3"
+     ]
+    },
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/e/e9/CC-Manual.pdf/revision/latest",
+     "title": "Command & Conquer manual (Gold edition scan), hosted on the Command & Conquer Wiki",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "note": "Westwood's printed manual, read in the PDF. Orca entry on printed page 38, GDI tables on pages 42 and 43, Helipad on page 47, SAM Site on page 63.",
+     "supports": [
+      "roles/primary",
+      "tier",
+      "cost_band",
+      "armament/0",
+      "resources",
+      "weaknesses/0",
+      "countered_by/0",
+      "counters/0",
+      "counters/1",
+      "counters/2",
+      "combos/0"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/AADATA.CPP",
+     "title": "AADATA.CPP (aircraft data), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "2025 source release of the original game",
+     "note": "The Orca's entry: build level, Helipad prerequisite, shot count, health, sight, price, Dragon weapon, armour type, top speed, crew flag, radar and landing flags.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility",
+      "armour",
+      "sensors",
+      "armament/0",
+      "resources",
+      "availability"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/AIRCRAFT.CPP",
+     "title": "AIRCRAFT.CPP (aircraft behaviour), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "2025 source release of the original game",
+     "note": "Half damage while airborne, the attack routine (it halts to fire), the landing after each move order, the flight back to a pad when empty, the guard routine that leaves a player's craft idle, the halved wait between shots, and what happens on destruction.",
+     "supports": [
+      "armour/notes",
+      "armament/0/summary",
+      "resources",
+      "mobility/handling",
+      "on_death",
+      "strengths/0",
+      "weaknesses/0",
+      "weaknesses/3",
+      "mobility/notes",
+      "sensors/notes"
+     ]
+    },
+    {
+     "url": "https://strategywiki.org/wiki/Command_%26_Conquer/GDI_units",
+     "title": "Command & Conquer/GDI units, StrategyWiki",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "note": "Orca section: stat table (six rockets, ground and air), strong against vehicles and structures, weak against infantry, at risk from SAM Sites. The Engineer section says docked vehicles are captured with their building.",
+     "supports": [
+      "resources",
+      "weaknesses/2",
+      "countered_by/0",
+      "counters/0",
+      "counters/2",
+      "countered_by/1"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "resources",
+     "note": "The manual and the wiki's quote of it give five salvos; the code and StrategyWiki give six rockets fired in pairs, and the wiki's lore speaks of nine per launcher. The code is followed.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament",
+     "note": "The wiki lists a Gatling gun beside the rockets. The code arms the Orca with the Dragon launcher alone, so no gun entry is recorded.",
+     "sources_disagree": true
+    },
+    {
+     "path": "tier",
+     "note": "The wiki infobox says tier 2 and the manual's table asks for a Weapons Factory as well as the Helipad; the code asks only for the pad, which needs a Barracks. The registry tier map gives t1. StrategyWiki also says a Weapons Factory can build it once a pad stands, which is not a prerequisite in the code.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0/delivery",
+     "note": "Homing, the armour-piercing warhead, flight over walls and the anti-air flag of the Dragon rocket come from BBDATA.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BBDATA.CPP)."
+    },
+    {
+     "path": "armament/0/range",
+     "note": "The launcher's reach against the M16's, and the warhead's effect on each armour type, come from the tables in CONST.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/CONST.CPP)."
+    },
+    {
+     "path": "armament/0/summary",
+     "note": "That rockets aimed at soldiers scatter comes from BULLET.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BULLET.CPP)."
+    },
+    {
+     "path": "armament/0/can_target",
+     "note": "Naval is listed because the game has a Gunboat and no source says the rockets cannot hit it; the boat appears only in the campaign, never in multiplayer."
+    },
+    {
+     "path": "weaknesses",
+     "note": "That only anti-air shots can be fired at a flying aircraft, and that the SAM Site passes over a landed one, come from TECHNO.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/TECHNO.CPP)."
+    },
+    {
+     "path": "armour/notes",
+     "note": "The boost to anti-air missiles that reach an aircraft comes from BULLET.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BULLET.CPP), which also shows that blasts on the ground do not reach a flying craft. Net damage to a flying Orca stays below a ground target's, so no anti-air bonus is coded."
+    },
+    {
+     "path": "resources",
+     "note": "Reloading one rocket at a time, slower when power is short, comes from BUILDING.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BUILDING.CPP)."
+    },
+    {
+     "path": "cost_band/basis",
+     "note": "The free Orca with a new Helipad comes from BUILDING.CPP, the pad price that includes it from BDATA.CPP, and the option to sell them apart from SPECIAL.H, all in the same source folder (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BDATA.CPP, https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/SPECIAL.H)."
+    },
+    {
+     "path": "mobility/speed_raw",
+     "note": "The top speed number behind the Orca's speed name is in DEFINES.H (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/DEFINES.H) and flight movement in FLY.CPP; the ratio uses the registry's reference pace. COORD.CPP rounds each step down a little when flying north or east, for the Orca as for the Minigunner, and the ratio counts that."
+    },
+    {
+     "path": "on_death/notes",
+     "note": "That the fireball does no damage comes from the animation table in ADATA.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/ADATA.CPP)."
+    },
+    {
+     "path": "countered_by/1",
+     "note": "Rests on the Engineer (Tiberian Dawn) page of the Command & Conquer Wiki (https://cnc.fandom.com/wiki/Engineer_(Tiberian_Dawn)), which names the Orca among aircraft taken along with a captured Helipad; StrategyWiki's Engineer section says docked vehicles go with such a building."
+    },
+    {
+     "path": "counters/3",
+     "note": "Reasoned: the Orca's rockets are flagged for use on aircraft, the Apache's chain gun is not (BBDATA.CPP) and the Chinook is unarmed (AADATA.CPP)."
+    },
+    {
+     "path": "sensors/notes",
+     "note": "The remaster's small reveal on firing comes from AIRCRAFT.CPP of the 2020 code (https://raw.githubusercontent.com/electronicarts/CnC_Remastered_Collection/master/TIBERIANDAWN/AIRCRAFT.CPP); the original code, which counts, has none."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Anti-air rests on wording in the game code: TECHNO.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/TECHNO.CPP) calls every weapon with the aircraft flag anti-aircraft, and BBDATA.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BBDATA.CPP) sets that flag for the Dragon rocket. DEFINES.H (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/DEFINES.H) describes the same missile as anti-vehicle."
+    },
+    {
+     "path": "mobility/notes",
+     "note": "The aircraft data (AADATA.CPP) carries a flag saying the Orca cannot land on open ground, but nothing in the released code reads it; the move and idle routines in AIRCRAFT.CPP set it down on any clear cell."
+    },
+    {
+     "path": "sensors/notes",
+     "note": "That the minimap leaves out flying aircraft comes from RADAR.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/RADAR.CPP), which draws only what stands in a cell, and from AIRCRAFT.CPP, which lifts a craft out of its cell once it is well off the ground. The not-on-radar flag in AADATA.CPP is stored but never read."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent td4",
+   "lineage": "orca",
+   "fit_notes": [
+    {
+     "path": "combos/0",
+     "used": "damage:energy",
+     "wanted": "a link for a side's support power (here the Ion Cannon strike)",
+     "note": "The manual's partner for the Orca is a strike called from a building, not a teammate's weapon."
+    }
+   ]
+  }
+ ]
+}

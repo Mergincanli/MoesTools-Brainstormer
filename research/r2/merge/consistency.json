@@ -1,0 +1,650 @@
+{
+  "batch": "r2",
+  "what": "Merge pass, part 2: the consistency check of the 19 units, with two finders (registry, notes and repeated facts; links and conventions) and a skeptic of the other model family for both. The integrator added EXTRA-01 (a point that the first finder named but did not list) and EXTRA-02 (two findings that asked for opposite fixes).",
+  "ran": "27 December 2026. The findings refer to the units as of commit c6bdcd2.",
+  "counts": {
+    "findings": 13,
+    "confirmed": 12,
+    "not_confirmed": 1,
+    "distinct_problems_fixed": 9,
+    "also_found": 1
+  },
+  "checked": [
+    "Coded fields printed side by side for all 19 units (class, roles, tier, cost, mobility, body, armour, sensors, armament, abilities, patterns, on_death, modes) and set against the notes.",
+    "cnc-td notes and games.json: 8 units for role results, tier gates, build levels, prices, cost bands, speed steps, crush and crew flags, capture list, detectors, halting, scatter, survivors, aircraft half damage, naval.",
+    "cnc4 notes and games.json: point-by-point list and role results for 11 units, tier and command-point bands, ability and weapon pattern links against data/pattern-registry.json.",
+    "At least 15 note statements checked against the pages or code files they name (cnc-td: CONST.CPP, UDATA.CPP, BDATA.CPP, IDATA.CPP, AADATA.CPP, TECHNO.CPP, TURRET.CPP, FOOT.CPP, INFANTRY.CPP, UNIT.CPP, BULLET.CPP, AIRCRAFT.CPP; cnc4: manual, Husk page, stealth guide, Titan guide, counter pages).",
+    "More than 30 comparisons in words worked out again (speeds, sight and range ratios, health ratios, warhead and counter tables, prices, fire pace).",
+    "Game rules two or more units repeat (halting, straying shots, half damage in flight, crushing, crew survivors, side and rear hits, laser line damage, burrowing, cores, husks, command points): compared across units.",
+    "Not listed as a finding because j07 settled it, but worth a second look: the Avatar husk health clash may not exist. Manual pages 27 and 31, the Avatar wiki page and the Nod Offense tab only say the husk rises once it is whole and give no health for the unit that rises; only https://cnc.fandom.com/wiki/Backup_systems gives one (half). That touches cnc4.nod.avatar on_death/notes and uncertain/11 (sources_disagree) and the cnc4 Husks note.",
+    "Matchups: every strengths, weaknesses, counters, countered_by and combos entry of the 19 R2 units printed with link and reason and read against the Matchups rules",
+    "unit: links: 36 on the 19 units; each names an existing unit or a plausible planned id of the right game and faction; pairs that name each other compared, none contradicts",
+    "Pattern links in matchups and abilities (19 units): all in the registry and matching what the named unit links",
+    "Strengths and weaknesses of 19 units use the unit's own values",
+    "uncertain, fit_notes, atypical and supports paths of 19 units point at the right entry (two name a cooldown left out on purpose)",
+    "Buildings in counters on the 6 cnc4 laser and cannon units",
+    "Damage claims: the 8 cnc-td units against the warhead table and armour types in EA's code; cnc4 table claims against each other and the registry note",
+    "Halting to fire in weaknesses on the cnc-td and cnc4 units that have to halt",
+    "Coded fields listed in the brief printed side by side for the 19 units, with like units of other games where they are coded",
+    "flavour_affinity worked again for 19 units (all match); roles.primary and roles.secondary reviewed for 19 units (no change)",
+    "node scripts/validate.mjs passes, with warnings only"
+  ],
+  "findings": [
+    {
+      "id": "REGI-01",
+      "severity": "major",
+      "units": [
+        "cnc-td.gdi.orca"
+      ],
+      "path": "strengths/2/why",
+      "summary": "The reason says the Orca rockets hit Harvester armour at full weight. They do three quarters there.",
+      "evidence": "why reads: 'Homing rockets that hit tank and Harvester armour at full weight from twice rifle range.' https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UDATA.CPP, block UnitHarvester: armour type aluminum; the three gun tank blocks: steel. https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/CONST.CPP, Warheads table, armour-piercing row: 0xC0 (three quarters) against aluminum, 0xFF (full) against steel. https://cnc.fandom.com/wiki/Damage_Calculation_(Tiberian_Dawn), damage table, gives the same two figures. cnc-td.nod.stealth-tank strengths/3, the same Dragon launcher, says full against battle tanks and only most of it against Harvesters, so the two units contradict each other.",
+      "fix": "data/units/cnc-td.json, cnc-td.gdi.orca strengths/2/why: new text 'Homing rockets that hit tank armour at full weight and Harvesters at three quarters, from twice rifle range.'"
+    },
+    {
+      "id": "REGI-02",
+      "severity": "major",
+      "units": [
+        "cnc4.gdi.spartan",
+        "cnc4.nod.avatar"
+      ],
+      "path": "cnc4.gdi.spartan counters/0/ref, counters/0/why, uncertain/12/note",
+      "summary": "One rating (cannon good against the game's Medium ground armour) is linked armour-class:medium on the Spartan and class:vehicle on the Avatar.",
+      "evidence": "Printed: Spartan counters/0/ref = armour-class:medium, Avatar counters/0/ref = class:vehicle. Both rest on the same cell of the counter table (https://store.steampowered.com/manual/47700, page 14, Cannon row, Medium ground column: good). The two checkers (j05, j07) each kept their coder's choice, so the merged units disagree. armour-class:medium leaves out the battle tanks this game rates Medium and we code heavy (Hunter, Avenger, Sheppard, Spartan), which Spartan strengths/1 itself points at. docs/fields.md, Matchups: tanks in general are class:vehicle, and a link taken from a game's tag must be true for it.",
+      "fix": "data/units/cnc4.json, cnc4.gdi.spartan counters/0/ref: armour-class:medium -> class:vehicle. counters/0/why: 'Its shells are rated good against what the game calls Medium ground vehicles, the early battle tanks among them, and only middling against Heavy ones (manual table, wiki).' uncertain/12/note: 'The Medium word of this game covers battle tanks that we code heavy as well as lighter vehicles, so the link is the plain vehicle class. The same table is only neutral against its Heavy armour.' Related, smaller: cnc4.nod.scorpion-tank counters/0 (armour-class:<=medium for the claws) has the same gap, since https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc4-tip-of-the-week-8-the-scorpion-tank has Spartans clamped; it has no uncertain entry at counters/0 saying so."
+    },
+    {
+      "id": "REGI-03",
+      "severity": "major",
+      "units": [],
+      "path": "research/registry-notes/games-r2.md, cnc-td, Game-wide mechanics, 'Halting to fire'",
+      "summary": "The note leaves the APC out of the armed vehicles that must halt, and so says it fires on the move. It cannot.",
+      "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UDATA.CPP, block UnitAPC: the combat turret flag is false and the weapon is the M60 machine gun. https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/TURRET.CPP, Can_Fire: any vehicle with no turret, or a locked one, gets FIRE_MOVING while it has a move order. https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UNIT.CPP, Can_Fire, adds no APC exception. A printout of every armed vehicle's turret flags shows the APC is the only player vehicle the note's list misses. No coded unit repeats the error yet; the APC (planned id, linked by the Engineer) would be coded from this note.",
+      "fix": "In that bullet, change the list to: 'the APC, the Recon Bike, the Stealth Tank, the Flame Tank, the Artillery, the Rocket Launcher and the SSM Launcher.'"
+    },
+    {
+      "id": "REGI-04",
+      "severity": "minor",
+      "units": [
+        "cnc-td.nod.chem-warrior"
+      ],
+      "path": "weaknesses",
+      "summary": "Its primary weapon cannot fire while walking, but there is no mobility:foot weakness, as the settled rule asks and the Grenadier has.",
+      "evidence": "Printed weakness links: range:medium, weapon:chemical, armour-class:unarmoured, tier:t3, weapon-trait:friendly-fire. The halt appears only inside weaknesses/0 (range) and the weapon summary. games-r2.md, cnc-td, bullet on a primary weapon that cannot fire on the move: for soldiers it hangs on mobility:foot. cnc-td.gdi.grenadier weaknesses/4 does so. https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/INFANTRY.CPP, Can_Fire: no soldier fires while walking.",
+      "fix": "Add to weaknesses: {ref: 'mobility:foot', why: 'Like every soldier in the game he cannot spray while he walks, so he does no harm while closing in, chasing or pulling back.'}. Add to uncertain: {path: 'weaknesses/5', note: 'The halt for every soldier comes from the firing check in INFANTRY.CPP (same code folder); no page read says it of him.'}. Add weaknesses/5 to the supports of the INFANTRY.CPP source."
+    },
+    {
+      "id": "REGI-05",
+      "severity": "minor",
+      "units": [
+        "cnc-td.nod.stealth-tank"
+      ],
+      "path": "abilities/0/summary and weaknesses/1/why",
+      "summary": "Both texts say any base defence close by exposes the tank. The SAM Site, a base defence, does not.",
+      "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BDATA.CPP: the flag for revealing adjacent cloaked objects is false in ClassSAM and true for the Guard Tower, Advanced Guard Tower, Turret, Obelisk and Communications Center; https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/FOOT.CPP, Per_Cell_Process, shimmers a cloaked unit only beside an object with that flag. The notes' bullet 'Cloaking and detection' lists the same ones, without the SAM Site.",
+      "fix": "abilities/0/summary: 'A soldier, a base defence or a Communications Center' -> 'A soldier, a guard tower, a Turret, an Obelisk or a Communications Center'. weaknesses/1/why: 'any soldier or base defence close by exposes it' -> 'any soldier, guard tower, Turret or Obelisk right beside it exposes it'."
+    },
+    {
+      "id": "REGI-06",
+      "severity": "minor",
+      "units": [
+        "cnc4.gdi.refractor"
+      ],
+      "path": "counters/4/why",
+      "summary": "The reason states as fact that the Obelisk is not reinforced, which the unit itself records as disputed.",
+      "evidence": "why calls bunkers and the Obelisk defences that are not reinforced. Only https://cnc.fandom.com/wiki/Refractor/Profile (section Beamed Down) says so. https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc4-counter-system-1 (Nod structure list) and https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013270 (Obelisk of Light box) give it Reinforced armour, against which the manual rates lasers poor. uncertain/15 flags the clash and cnc4.gdi.firehawk strengths/0 treats the Obelisk as a target for its anti-reinforced bomb. The checker kept the link and mended the note; the why was left as it was.",
+      "fix": "counters/4/why: 'Base defences that no upgrade has reinforced, such as bunkers, are what the profile sends it in to knock out; the profile names the Obelisk too, though the guides give it tougher, reinforced armour (see uncertain).'"
+    },
+    {
+      "id": "LINK-01",
+      "severity": "major",
+      "units": [
+        "cnc-td.gdi.orca",
+        "cnc-td.nod.stealth-tank"
+      ],
+      "path": "data/units/cnc-td.json: cnc-td.gdi.orca strengths/2/why",
+      "summary": "The Orca's reason gives its rockets full damage on Harvester armour. EA's code gives three quarters, which is also what the Stealth Tank's record says for the same warhead.",
+      "evidence": "Orca strengths/2 says the homing rockets hit tank and Harvester armour at full weight. Stealth Tank strengths/3 says full damage to battle tanks and only most of it to Harvesters. https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/CONST.CPP, the Warheads table and the comment above it (columns none, wood, aluminium, steel, concrete): the armour-piercing row is full only under steel and three quarters under aluminium. https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UDATA.CPP, the Harvester entry, armour line: aluminium. The manual's Orca entry names Harvesters as an example of armour it destroys (counters/1 already records that) and gives no damage share.",
+      "fix": "cnc-td.gdi.orca strengths/2/why. Old: 'Homing rockets that hit tank and Harvester armour at full weight from twice rifle range.' New: 'Homing rockets that hit battle-tank armour at full weight, and a Harvester at about three quarters, from twice rifle range.'"
+    },
+    {
+      "id": "LINK-02",
+      "severity": "major",
+      "units": [
+        "cnc4.nod.cyborg-commando"
+      ],
+      "path": "data/units/cnc4.json: cnc4.nod.cyborg-commando uncertain/19 and counters",
+      "summary": "The note says two sources clash over buildings and leaves them out of counters. There is no clash: lasers are rated poor only against the Reinforced type, and the official profile names the job.",
+      "evidence": "uncertain/19 (path counters, sources_disagree) sets the profile's strikes on undefended installations against a manual rating of lasers as poor against structures. Manual, page 14, counter table: the laser row is Poor in the Reinforced column and Good in the Heavy one; no column is for structures. https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc4-counter-system-1, armour table: bunkers and the Missile, Viper and Rocket Pod turrets are Heavy, marked as able to become Reinforced at tier 2. https://cnc.fandom.com/wiki/Cyborg_Commando_(Tiberian_Twilight)/Profile, Background: for subtler work Commandos get stealth generators and go behind the lines to wreck undefended installations. roles.secondary raider already rests on that line (uncertain/1). The merge fixes changed this unit's armament summary and weaknesses/1 to reinforced structures but not this note. Refractor counters/4 and Scorpion Tank counters/2 list target:structure on like grounds.",
+      "fix": "(1) Add as counters/2: {\"ref\":\"target:structure\",\"why\":\"Installations left unguarded and not yet reinforced: the profile sends Commandos fitted with stealth, the bought Infiltration Module, behind the lines to wreck them, and lasers are rated good against the Heavy armour of early turrets and bunkers (profile, manual table).\"}. (2) uncertain/19: path 'counters' becomes 'counters/2', delete sources_disagree, new note: 'The link rests on the profile's stealth operation, which needs the bought module and is story text. The manual's table rates lasers poor only against the Reinforced type; a GameReplays counter guide (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc4-counter-system-1, read, not cited) files bunkers and basic turrets as Heavy until upgraded.' (3) Add counters/2 to the supports of sources/0 (manual) and sources/1 (profile)."
+    },
+    {
+      "id": "LINK-03",
+      "severity": "minor",
+      "units": [
+        "cnc-td.nod.chem-warrior"
+      ],
+      "path": "data/units/cnc-td.json: cnc-td.nod.chem-warrior weaknesses",
+      "summary": "His halt to spray is folded into the range:medium weakness. The settled rule hangs a soldier's inability to fire on the move on mobility:foot, as the Grenadier does.",
+      "evidence": "research/registry-notes/games-r2.md, cnc-td Research notes, settled bullet on a primary weapon that cannot fire on the move: summary and weaknesses, on mobility:foot for soldiers. The Chem Warrior's summary says he must stand still to spray. His weaknesses are range:medium, weapon:chemical, armour-class:unarmoured, tier:t3 and weapon-trait:friendly-fire, with no mobility:foot. Grenadier weaknesses/4 is mobility:foot; the cnc-td vehicles that halt, and the Orca, hang it on their mount. The basis is INFANTRY.CPP, Can_Fire (same notes, Halting to fire).",
+      "fix": "(1) Add weaknesses/5: {\"ref\":\"mobility:foot\",\"why\":\"Like every soldier in the game he cannot spray while walking, so he does no harm while he closes in, chases or pulls back.\"}. (2) weaknesses/0/why new: 'The spray reaches only as far as a rifle and he walks at a rifleman's pace, so he has to get right up to whatever he sprays.' (3) Add an uncertain entry at weaknesses/5: 'That soldiers cannot fire while they walk comes from the firing check in INFANTRY.CPP (same code folder); no page read says it of him.' (4) Add weaknesses/5 to the supports of the INFANTRY.CPP source."
+    },
+    {
+      "id": "LINK-04",
+      "severity": "minor",
+      "units": [
+        "cnc4.nod.avatar",
+        "cnc4.gdi.spartan"
+      ],
+      "path": "data/units/cnc4.json: cnc4.nod.avatar counters/0; research/registry-notes/games-r2.md, cnc4 Research notes",
+      "summary": "One line of the counter table (cannon good against Medium ground) is linked as armour-class:medium on the Spartan and class:vehicle on the Avatar. The Avatar's ground for differing, its anti-tank profile, is missing from its reason, and no batch note says which link stands for the tag.",
+      "evidence": "Spartan counters/0 is armour-class:medium (reason: Medium ground, only middling against Heavy). Avatar counters/0 is class:vehicle (reason: Medium ground, worn by main battle tanks and other middleweights). Their uncertain entries at counters argue opposite ways. Matchups rule 1 gives a game tag the nearest armour class, size or nature link, and gives tanks in general class:vehicle. https://cnc.fandom.com/wiki/Avatar_(Tiberian_Twilight)/Profile, Role line and Background: an anti-tank walker built with anti-tank cannons, so class:vehicle stands for the Avatar; the Spartan's reason and note rest on the tag alone. research/r2/fill/hesitations.md, unclear rules, asks for one batch-note line on this.",
+      "fix": "(1) Avatar counters/0/why new: 'Its profile makes it a tank killer, and the manual's table rates cannons good against the game's Medium ground armour, which the main battle tanks wear (profile, manual table).' (2) Add counters/0 to the supports of sources/1 (profile). (3) uncertain/12 note new: 'The profile names tanks as what it is built to kill, so the link is the plain vehicle class (matchups rule 1). The table's tag alone would give armour-class:medium, as on the Spartan; the same table is only neutral against the game's Heavy armour.' (4) Add to the cnc4 Research notes: '**Armour tags in matchups:** the table's Heavy is armour-class:>=heavy and its Medium ground is armour-class:medium, with the tag named in the reason. class:vehicle stands instead only where a page itself names tanks (the Avatar).'"
+    },
+    {
+      "id": "LINK-05",
+      "severity": "minor",
+      "units": [
+        "cnc4.gdi.refractor"
+      ],
+      "path": "data/units/cnc4.json: cnc4.gdi.refractor weaknesses/2",
+      "summary": "The Refractor's halt to fire sits inside its mobility:tracks weakness, while the other three laser units give the same halt its own weapon:laser weakness.",
+      "evidence": "Refractor weaknesses/2 (mobility:tracks) speaks of slow turning and then adds that it also halts to shoot. Spider Tank weaknesses/4, Cyborg Commando weaknesses/4 and Scorpion Tank weaknesses/0 are weapon:laser for that halt. The cnc4 registry note Halting and missing asks for it in weaknesses and matchups. uncertain/17 (at weaknesses/2) is about the halt only.",
+      "fix": "(1) weaknesses/2/why new: 'It crawls and turns slowly on its tracks, so it can be flanked before it brings the mirror round (wiki).' (2) Add weaknesses/4: {\"ref\":\"weapon:laser\",\"why\":\"Like the game's other laser units it has to halt to shoot, so its gun does nothing while it closes in or pulls back (wiki, Scorpion tank page).\"}. (3) uncertain/17 path: weaknesses/2 becomes weaknesses/4."
+    },
+    {
+      "id": "EXTRA-01",
+      "severity": "minor",
+      "units": [
+        "cnc4.nod.avatar"
+      ],
+      "path": "on_death/notes, uncertain/11 (sources_disagree) and research/registry-notes/games-r2.md, cnc4, the husks bullet",
+      "summary": "The clash between pages on the health an Avatar returns with may not exist.",
+      "evidence": "Not listed as a finding because j07 settled it, but worth a second look: the Avatar husk health clash may not exist. Manual pages 27 and 31, the Avatar wiki page and the Nod Offense tab only say the husk rises once it is whole and give no health for the unit that rises; only https://cnc.fandom.com/wiki/Backup_systems gives one (half). That touches cnc4.nod.avatar on_death/notes and uncertain/11 (sources_disagree) and the cnc4 Husks note.",
+      "fix": "If the pages bear it out: one page gives half health, the others give none, so sources_disagree goes and the note says that the figure rests on one page. Give the exact texts."
+    },
+    {
+      "id": "EXTRA-02",
+      "severity": "minor",
+      "units": [
+        "cnc4.gdi.spartan",
+        "cnc4.nod.avatar",
+        "cnc4.nod.scorpion-tank",
+        "cnc4.nod.cyborg-commando",
+        "cnc4.gdi.refractor",
+        "cnc4.nod.spider-tank"
+      ],
+      "path": "counters, links that stand for an armour word of the game",
+      "summary": "REGI-02 and LINK-04 propose opposite fixes for the same difference. Choose one reading for the whole game (which link stands for the table's Medium ground and Heavy words), by the matchup rules in the Conventions and by the armour classes these units really carry in our data, and give every edit that follows on every unit.",
+      "evidence": "REGI-02 and LINK-04",
+      "fix": "to be given by you"
+    }
+  ],
+  "verdicts": [
+    {
+      "id": "REGI-01",
+      "real": true,
+      "reason": "The Orca's reason is wrong about Harvesters and contradicts the Stealth Tank, which carries the same launcher. Battle tanks do take the full hit.",
+      "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/CONST.CPP, Warheads table with the column list above it: the armour-piercing row is full under steel and three quarters under aluminium. https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UDATA.CPP, armour line of each vehicle block: Harvester aluminium; Light, Medium and Mammoth Tank steel. https://cnc.fandom.com/wiki/Damage_Calculation_(Tiberian_Dawn), table: the same two shares. Printed: Stealth Tank strengths/3 has it right, and Orca counters/1 only calls the Harvester a good target, which still holds.",
+      "fix": "Change the reason (battle tanks, since the Stealth Tank is a tank with the softer type) and add one uncertain entry at strengths/2 that names the two code files. Nothing else in the entry repeats the error.",
+      "edits": [
+        {
+          "file": "data/units/cnc-td.json",
+          "unit": "cnc-td.gdi.orca",
+          "op": "replace",
+          "path": "strengths/2/why",
+          "old": "Homing rockets that hit tank and Harvester armour at full weight from twice rifle range.",
+          "new": "Homing rockets that hit battle tanks at full weight and Harvesters at three quarters of it, from twice rifle range."
+        },
+        {
+          "file": "data/units/cnc-td.json",
+          "unit": "cnc-td.gdi.orca",
+          "op": "append",
+          "path": "uncertain",
+          "at_index": 19,
+          "new": {
+            "path": "strengths/2",
+            "note": "The shares come from the warhead table in CONST.CPP and the armour types in UDATA.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UDATA.CPP): the Light, Medium and Mammoth Tanks wear steel, the Harvester aluminium."
+          }
+        }
+      ]
+    },
+    {
+      "id": "REGI-02",
+      "real": false,
+      "reason": "The difference between the two units is real, but it is LINK-04, and this finding draws the wrong conclusion: the Spartan's link is right. Its countered_by/0 already names the other battle tanks as its natural enemy, for the same shells-against-Medium duel. class:vehicle with the proposed reason would put those tanks in counters too, which matchups rule 6 forbids. The tag rule sends a game's armour word to an armour class, and the registry's armour map makes Medium medium. The j05 checker settled it the same way. The Scorpion part holds and is taken up under EXTRA-02.",
+      "evidence": "Printed Spartan counters/0, countered_by/0, weaknesses/2 and uncertain/12. https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=command-and-conquer-4-tip-of-the-week-41-main-battle-tanks, Basic Stats: the Spartan costs the same as Hunter, Avenger and Sheppard and has the least health of the four; the opening has these tanks counter each other. data/games.json, cnc4, armour_map: Medium to medium. docs/fields.md, Matchups rules 1 and 6.",
+      "fix": "No change to the Spartan link. See EXTRA-02 for the texts and for the Scorpion Tank note.",
+      "full_fix_under": "EXTRA-02",
+      "edits": []
+    },
+    {
+      "id": "REGI-03",
+      "real": true,
+      "reason": "The APC is armed, has no turret and no exception, so it must halt to fire. The note's list leaves it out and the next sentence then says the opposite. No coded unit repeats it, but the APC is a planned entry.",
+      "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UDATA.CPP, tabulated for every vehicle block: the APC has no combat turret and carries the M60 machine gun; it is the only armed player vehicle without a turret that the list misses. https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/TURRET.CPP, Can_Fire: no turret, or a turret that locks, plus a move target gives the moving error. https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UNIT.CPP, Can_Fire: its only special case is the dinosaur firing animation.",
+      "fix": "Add the APC as the first in the list in the Halting to fire bullet. The rest of the bullet stays: the APC needs no set-up wait, so no fit_note.",
+      "edits": [
+        {
+          "file": "research/registry-notes/games-r2.md",
+          "op": "replace_text",
+          "old": "(TURRET.CPP, Can_Fire; flags in UDATA.CPP): the Recon Bike, the Stealth Tank,",
+          "new": "(TURRET.CPP, Can_Fire; flags in UDATA.CPP): the APC, the Recon Bike, the Stealth Tank,"
+        }
+      ]
+    },
+    {
+      "id": "REGI-04",
+      "real": true,
+      "reason": "The settled bullet hangs a soldier's halt on mobility:foot. The Chem Warrior has it folded into the reach weakness, because his check came before the bullet was written. The Grenadier follows it.",
+      "evidence": "Printed: Chem Warrior weaknesses are range, weapon, armour class, tier and friendly fire; Grenadier weaknesses/4 is mobility:foot. research/registry-notes/games-r2.md, cnc-td Research notes, last settled bullet. https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/INFANTRY.CPP, Can_Fire: a soldier on the move gets the moving error while the defender-advantage option is on, and https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/SPECIAL.H turns that option on by default. research/r2/fill/hesitations.md, j02, asks for one choice for the whole game.",
+      "fix": "Add the mobility:foot weakness as weaknesses/5, take the halt out of weaknesses/0, and move the INFANTRY.CPP support from weaknesses/0 to weaknesses/5. Leave out the uncertain entry both finders propose: INFANTRY.CPP is one of his five cited sources and its note already states the halt (the Grenadier needs the entry because he does not cite the file). A sixth weakness is allowed, since no other entry gives the reason.",
+      "edits": [
+        {
+          "file": "data/units/cnc-td.json",
+          "unit": "cnc-td.nod.chem-warrior",
+          "op": "append",
+          "path": "weaknesses",
+          "at_index": 5,
+          "new": {
+            "ref": "mobility:foot",
+            "why": "Like every soldier in the game he cannot spray while walking, so he does no harm while he closes in, chases or pulls back."
+          }
+        },
+        {
+          "file": "data/units/cnc-td.json",
+          "unit": "cnc-td.nod.chem-warrior",
+          "op": "replace",
+          "path": "weaknesses/0/why",
+          "old": "The spray reaches only as far as a rifle and he walks at a rifleman's pace, so he has to get close and then stand still to use it.",
+          "new": "The spray reaches only as far as a rifle and he walks at a rifleman's pace, so he has to come right up to whatever he sprays."
+        },
+        {
+          "file": "data/units/cnc-td.json",
+          "unit": "cnc-td.nod.chem-warrior",
+          "op": "replace",
+          "path": "sources/4/supports/4",
+          "old": "weaknesses/0",
+          "new": "weaknesses/5"
+        }
+      ]
+    },
+    {
+      "id": "REGI-05",
+      "real": true,
+      "reason": "The SAM Site is a base defence and cannot reveal the tank, so 'any base defence' claims too much. countered_by/1 already lists the right four.",
+      "evidence": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BDATA.CPP, the flag for detecting cloaked neighbours in each building block: off for the SAM Site; on for both guard towers, the Turret, the Obelisk and the Communications Center. https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/FOOT.CPP, Per_Cell_Process: only an enemy with that flag in one of the eight cells around makes the tank flicker. https://strategywiki.org/wiki/Command_%26_Conquer/Nod_units, Stealth Tank text, and https://cnc.fandom.com/wiki/Stealth, Tiberian Dawn detectors, speak of defences in general; the notes rank the code first.",
+      "fix": "Change the two texts, and say in uncertain/14 (at countered_by/1) that the code leaves the SAM Site out while both sites speak of defences in general.",
+      "edits": [
+        {
+          "file": "data/units/cnc-td.json",
+          "unit": "cnc-td.nod.stealth-tank",
+          "op": "replace",
+          "path": "abilities/0/summary",
+          "old": "Always on, with no button. Standing or driving, the tank cannot be seen by the enemy, stays off their minimap, and nothing can be ordered to fire at it. It has to fade fully into view before it launches, and it hides again shortly after it has reloaded. Running over a soldier also drops the cloak. A soldier, a base defence or a Communications Center in the very next cell makes it flicker into view for a moment, and so does a hit or an enemy that bumps into it. Below a quarter of its health it manages to hide again only now and then.",
+          "new": "Always on, with no button. Standing or driving, the tank cannot be seen by the enemy, stays off their minimap, and nothing can be ordered to fire at it. It has to fade fully into view before it launches, and it hides again shortly after it has reloaded. Running over a soldier also drops the cloak. A soldier, a guard tower, a Turret, an Obelisk or a Communications Center in the very next cell makes it flicker into view for a moment, and so does a hit or an enemy that bumps into it. Below a quarter of its health it manages to hide again only now and then."
+        },
+        {
+          "file": "data/units/cnc-td.json",
+          "unit": "cnc-td.nod.stealth-tank",
+          "op": "replace",
+          "path": "weaknesses/1/why",
+          "old": "The cloak fails exactly when it matters: it drops for every volley, any soldier or base defence close by exposes it, and a nearly dead tank can hardly hide again (manual, code).",
+          "new": "The cloak fails exactly when it matters: it drops for every volley, any soldier, guard tower, Turret or Obelisk right beside it exposes it, and a nearly dead tank can hardly hide again (manual, code)."
+        },
+        {
+          "file": "data/units/cnc-td.json",
+          "unit": "cnc-td.nod.stealth-tank",
+          "op": "replace",
+          "path": "uncertain/14/note",
+          "old": "The sources differ on how close is close. FOOT.CPP, with the flags in IDATA.CPP and BDATA.CPP (electronicarts/CnC_Tiberian_Dawn on GitHub), and StrategyWiki let soldiers and defences expose it only from the next cell; the Stealth page of the Command & Conquer Wiki says base defences see it as far as they can shoot.",
+          "new": "The sources differ on how close is close, and on which defences count. FOOT.CPP, with the flags in IDATA.CPP and BDATA.CPP (electronicarts/CnC_Tiberian_Dawn on GitHub), lets every soldier, both guard towers, the Turret, the Obelisk and the Communications Center expose it, only from the next cell, and gives the SAM Site no such power. StrategyWiki also has it seen only from beside it, by soldiers and defences in general; the Stealth page of the Command & Conquer Wiki says base defences see it as far as they can shoot."
+        }
+      ]
+    },
+    {
+      "id": "REGI-06",
+      "real": true,
+      "reason": "The reason states the profile's example as a plain fact, while uncertain/15 of the same unit and the Firehawk's strengths/0 treat the Obelisk as reinforced. The checker mended the note only. The link stays.",
+      "evidence": "https://cnc.fandom.com/wiki/Refractor/Profile, Beamed Down: names bunkers and Obelisks as examples of structures without reinforcement. https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc4-counter-system-1, Nod Defense Structures: Obelisk Reinforced; bunker, Viper Turret and Rocket Pod Heavy until a later upgrade. https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013270, Obelisk of Light box: Reinforced, weak to Blast. https://store.steampowered.com/manual/47700, page 14: lasers Poor against Reinforced.",
+      "fix": "Change the reason only. uncertain/15 stays as it is.",
+      "edits": [
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.gdi.refractor",
+          "op": "replace",
+          "path": "counters/4/why",
+          "old": "Laser towers and other base defences that are not reinforced, such as bunkers and the Obelisk, are what the profile sends it in to knock out.",
+          "new": "The profile sends it in to break base defences that no upgrade has reinforced, such as bunkers. It names the Obelisk too, but the guides give that tower reinforced armour, on which lasers do poorly (see uncertain)."
+        }
+      ]
+    },
+    {
+      "id": "LINK-01",
+      "real": true,
+      "reason": "Same problem as REGI-01, confirmed there.",
+      "evidence": "See REGI-01.",
+      "fix": "See REGI-01.",
+      "full_fix_under": "REGI-01",
+      "edits": []
+    },
+    {
+      "id": "LINK-02",
+      "real": true,
+      "reason": "The note does not follow the settled line that the Poor grade for lasers is for the Reinforced type only. So there is no clash, and the profile names the job. The opening check left buildings out before that line was found; the j08 checker made the same correction on the Scorpion Tank. In effect it is a minor gap, since no coded field but this list depends on it.",
+      "evidence": "https://store.steampowered.com/manual/47700, page 14, counter table: the laser row is Poor under Reinforced and Good under Heavy, and no column is for buildings as such. https://cnc.fandom.com/wiki/Cyborg_Commando_(Tiberian_Twilight)/Profile, Background: stealth missions in the enemy's rear against installations nobody protects. https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc4-counter-system-1, structure lists: outposts, bunkers and basic turrets Heavy. https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-20-consider-commando: names no buildings as his target.",
+      "fix": "Add target:structure as counters/2, turn uncertain/19 into a note on that entry without sources_disagree, and add the two supports. One more place: sources/4 (the Commando guide) supports the whole counters list, which would then cover an entry it does not show, so narrow it to counters/0 and counters/1.",
+      "edits": [
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.cyborg-commando",
+          "op": "append",
+          "path": "counters",
+          "at_index": 2,
+          "new": {
+            "ref": "target:structure",
+            "why": "Buildings that nobody guards: the profile has Commandos with stealth gear slip past the front and wreck them. He needs the bought Infiltration Module for that, and a building already reinforced resists his laser (profile, manual table)."
+          }
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.cyborg-commando",
+          "op": "replace",
+          "path": "uncertain/19/path",
+          "old": "counters",
+          "new": "counters/2"
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.cyborg-commando",
+          "op": "replace",
+          "path": "uncertain/19/note",
+          "old": "Structures are left out. The profile has stealthy Commandos go after unprotected installations, while the manual's table rates lasers poor against structures.",
+          "new": "Rests on the profile's stealth missions, which are story text; no guide read sends him at buildings. The manual's table rates lasers poor only against the Reinforced type, and a GameReplays counter guide (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc4-counter-system-1, read, not cited) files bunkers and basic turrets as Heavy, which lasers beat, until an upgrade reinforces them. So the profile and the table do not clash."
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.cyborg-commando",
+          "op": "delete_key",
+          "path": "uncertain/19/sources_disagree",
+          "old": true
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.cyborg-commando",
+          "op": "append",
+          "path": "sources/0/supports",
+          "at_index": 15,
+          "new": "counters/2"
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.cyborg-commando",
+          "op": "append",
+          "path": "sources/1/supports",
+          "at_index": 13,
+          "new": "counters/2"
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.cyborg-commando",
+          "op": "replace",
+          "path": "sources/4/supports/13",
+          "old": "counters",
+          "new": "counters/0"
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.cyborg-commando",
+          "op": "append",
+          "path": "sources/4/supports",
+          "at_index": 14,
+          "new": "counters/1"
+        }
+      ]
+    },
+    {
+      "id": "LINK-03",
+      "real": true,
+      "reason": "Same problem as REGI-04, confirmed there. Its edit of weaknesses/0 is right and is included; its uncertain entry is not needed.",
+      "evidence": "See REGI-04.",
+      "fix": "See REGI-04.",
+      "full_fix_under": "REGI-04",
+      "edits": []
+    },
+    {
+      "id": "LINK-04",
+      "real": true,
+      "reason": "One line of the table is linked two ways, and nothing in the units or the notes says why. Both links are right, but for different reasons: the Avatar's official profile makes it a killer of tanks (rule 1: tanks in general are class:vehicle), and the Spartan's rests on the table's word. One ground in the finding is wrong: the Spartan's note does not rest on the tag alone, since its cited wiki page names tanks as wearers of Medium armour. What keeps them out of its counters is rule 6.",
+      "evidence": "https://cnc.fandom.com/wiki/Avatar_(Tiberian_Twilight)/Profile, Role line and A Gun In Each Hand: anti-tank walker with anti-tank cannons. https://cnc.fandom.com/wiki/Spartan_tank, In-game text: its cannon does well against Medium armour, tanks being the example, and less well against light and heavier targets. The rest is under EXTRA-02.",
+      "fix": "See EXTRA-02: links unchanged, reasons and notes corrected, one line in the batch note.",
+      "full_fix_under": "EXTRA-02",
+      "edits": []
+    },
+    {
+      "id": "LINK-05",
+      "real": true,
+      "reason": "Four units have the same halt; three give it its own weapon:laser weakness and the Refractor hides it in a reason about slow turning, on a link that does not cause it.",
+      "evidence": "Printed: Spider Tank weaknesses/4, Cyborg Commando weaknesses/4 and Scorpion Tank weaknesses/0 are weapon:laser; Refractor weaknesses/2 is mobility:tracks with both points. https://cnc.fandom.com/wiki/Scorpion_tank_(Tiberian_Twilight), Game unit: every laser unit shares the inability to shoot on the move.",
+      "fix": "Split the entry and move uncertain/17 with it. The supports stay: sources/2 backs weaknesses/2 for the slow turning, and the halt rests on the uncited page that uncertain/17 names, as on the Cyborg Commando.",
+      "edits": [
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.gdi.refractor",
+          "op": "replace",
+          "path": "weaknesses/2/why",
+          "old": "It crawls and turns slowly on its tracks, so it can be flanked before it brings the mirror round; like the game's other laser units it also has to halt to shoot (wiki).",
+          "new": "It crawls and turns slowly on its tracks, so it can be flanked before it brings the mirror round (wiki)."
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.gdi.refractor",
+          "op": "append",
+          "path": "weaknesses",
+          "at_index": 4,
+          "new": {
+            "ref": "weapon:laser",
+            "why": "Like every laser unit of the game it has to halt to shoot, so its gun does nothing while it closes in or pulls back (wiki, Scorpion tank page)."
+          }
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.gdi.refractor",
+          "op": "replace",
+          "path": "uncertain/17/path",
+          "old": "weaknesses/2",
+          "new": "weaknesses/4"
+        }
+      ]
+    },
+    {
+      "id": "EXTRA-01",
+      "real": true,
+      "reason": "The clash does not exist. The pages that speak of full health mean the husk, and say when it stands up. The one page with a figure for the risen unit has the same full mending first and then half health for the unit.",
+      "evidence": "https://store.steampowered.com/manual/47700, pages 27 (GDI) and 31 (Nod), Backup Systems: the husk mends over time and stands up when whole; no health for the unit. https://cnc.fandom.com/wiki/Avatar_(Tiberian_Twilight), In-game unit: it mends as a husk and rises when that is complete. https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236, Avatar box: the same. https://cnc.fandom.com/wiki/Backup_systems, Game effect: whole husk first, then the unit is back with half.",
+      "fix": "sources_disagree goes; on_death/notes, uncertain/11 and the Husks bullet say that the figure rests on one page. The Engineer entry needs no change: it gives no health.",
+      "edits": [
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.avatar",
+          "op": "replace",
+          "path": "on_death/notes",
+          "old": "It leaves a husk on the field, which an Engineer can claim and which can still be destroyed. Backup Systems, a bought upgrade for the whole side's husks, makes this one mend by itself and then stand up under its owner's control; the sources disagree on whether it rises with full or half health (see uncertain). The profile says that this takes time and that an Engineer is the quicker way.",
+          "new": "It leaves a husk on the field, which an Engineer can claim and which can still be destroyed. Backup Systems, a bought upgrade for the whole side's husks, makes this one mend by itself and stand up under its owner's control once the wreck is whole again. One page says that the walker then starts with half its health (see uncertain). The profile says that this takes time and that an Engineer is the quicker way."
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.avatar",
+          "op": "replace",
+          "path": "uncertain/11/note",
+          "old": "The manual, the wiki's Avatar page and GameReplays have the husk stand up once at full health; the wiki's Backup Systems page (https://cnc.fandom.com/wiki/Backup_systems, read, not cited) says the unit then returns with half.",
+          "new": "The manual, the wiki's Avatar page and GameReplays only say when the husk stands up: once it has mended completely. None of them says how healthy the walker then is. That it starts with half its health is said by the wiki's Backup Systems page alone (https://cnc.fandom.com/wiki/Backup_systems, read, not cited), which has the husk mend completely first as well, so the pages do not clash."
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.avatar",
+          "op": "delete_key",
+          "path": "uncertain/11/sources_disagree",
+          "old": true
+        },
+        {
+          "file": "research/registry-notes/games-r2.md",
+          "op": "replace_text",
+          "old": "The manual and the Avatar's page have it rise at full health; the [upgrade's page](https://cnc.fandom.com/wiki/Backup_systems) says the unit then starts with half. The husk can be destroyed or claimed before that.",
+          "new": "The husk stands up once it has mended completely (manual, the Avatar's page, GameReplays). Only the [upgrade's page](https://cnc.fandom.com/wiki/Backup_systems) says how healthy the risen unit is: half. The pages do not clash. The husk can be destroyed or claimed before that."
+        }
+      ]
+    },
+    {
+      "id": "EXTRA-02",
+      "real": true,
+      "reason": "One reading for the game: a link that rests on the counter table follows the registry's armour map. Medium ground is armour-class:medium, Heavy is armour-class:>=heavy, and the reason names the game's word. class:vehicle stands only where a page names tanks or vehicles in general as the prey. Why: rule 1 gives a game's tag an armour class, size or nature link, not a class. armour-class:medium is true for every ground unit it covers here and misses only the four battle tanks stepped up to heavy; class:vehicle would cover the light and Heavy vehicles too, where cannons are middling, and miss the medium walkers. armour-class:>=heavy holds every Heavy unit and adds only those four tanks. On the Spartan, rule 6 also keeps the battle tanks out of counters. No link changes.",
+      "evidence": "https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc4-counter-system-1, armour lists: 19 Medium ground units, among them Hunter, Avenger, Sheppard and Spartan (heavy in our data by the named step up) and the walkers Titan and Juggernaut. research/registry-notes/games-r2.md, cnc4, Armour class. https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-23-spartan-centurion-unit-comparison, duel section: the Centurion, a Medium unit, beats the Spartan and its turret. https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc4-tip-of-the-week-8-the-scorpion-tank, opening and GDI Defense parts: tanks, the Spartan included, are clamped. Printed all counters of the 11 units: the affected ones are Spartan, Avatar, Refractor, Spider Tank, Cyborg Commando and Scorpion Tank.",
+      "fix": "Avatar: reason and note rest on its profile, plus the support. Spartan: reason names the Centurion as the exception, the note explains the reading, plus the support. Spider Tank, Cyborg Commando and Scorpion Tank get the note that the Refractor already has at its >=heavy link (its uncertain/14, unchanged), and the Scorpion one more for its <=medium link. The Hijacker's >=heavy link rests on a guide's advice, not on the table: no change. One bullet is added to the cnc4 Research notes after Armour class.",
+      "edits": [
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.avatar",
+          "op": "replace",
+          "path": "counters/0/why",
+          "old": "Cannon fire is rated good against the game's Medium ground armour, worn by its main battle tanks and other middleweight vehicles (manual table, GameReplays, wiki).",
+          "new": "Its profile makes it a tank killer, and the manual's table rates cannons good against the game's Medium ground armour, worn by the main battle tanks and other middleweight vehicles (profile, manual table, GameReplays, wiki)."
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.avatar",
+          "op": "append",
+          "path": "sources/1/supports",
+          "at_index": 12,
+          "new": "counters/0"
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.avatar",
+          "op": "replace",
+          "path": "uncertain/12/note",
+          "old": "The game's Medium ground word covers tanks that we code heavy as well as lighter vehicles and walkers, so the link is the plain vehicle class. The same table is only neutral against the game's Heavy armour.",
+          "new": "The profile names tanks as what it is built to kill, so the link is the plain vehicle class (matchups rule 1). It also takes in light vehicles and the game's Heavy ones, against which the manual's table is only neutral. The table's Medium ground word by itself would give armour-class:medium, as on the Spartan Tank."
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.gdi.spartan",
+          "op": "replace",
+          "path": "counters/0/why",
+          "old": "Its shells are rated good against what the game calls Medium ground vehicles, and only middling against Heavy ones (manual table, wiki).",
+          "new": "Its shells are rated good against what the game calls Medium ground vehicles, and only middling against light and Heavy ones (manual table, wiki). The Centurion, whose shield throws shells back, is the exception (GameReplays guide)."
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.gdi.spartan",
+          "op": "append",
+          "path": "sources/3/supports",
+          "at_index": 13,
+          "new": "counters/0"
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.gdi.spartan",
+          "op": "replace",
+          "path": "uncertain/12/path",
+          "old": "counters",
+          "new": "counters/0"
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.gdi.spartan",
+          "op": "replace",
+          "path": "uncertain/12/note",
+          "old": "The game's Medium tag covers the battle tanks that this research codes as heavy as well as lighter vehicles; armour-class:medium is the word-list link nearest the tag, and it misses those tanks. class:vehicle is the other reading, but it would take in Heavy vehicles, against which the shells are only middling.",
+          "new": "Armour-class:medium stands for the table's Medium ground word, by the registry's armour map. It misses the game's battle tanks, which wear the same word but are coded heavy by a named step up, although the wiki names tanks among the targets. They stay out because they stand in countered_by as this tank's natural enemy: the same price, more health, and shells that its own armour is weak to; no page read has it win such a duel (matchups rule 6). Class:vehicle would bring them in, along with light and Heavy vehicles against which the shells are only middling."
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.spider-tank",
+          "op": "append",
+          "path": "uncertain",
+          "at_index": 16,
+          "new": {
+            "path": "counters/0",
+            "note": "The game's Heavy word leaves out its battle tanks: they wear Medium, while this research codes them as heavy by a named step up. So armour-class:>=heavy, the nearest link to the word, also takes in tanks against which the laser is only middling."
+          }
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.cyborg-commando",
+          "op": "append",
+          "path": "uncertain",
+          "at_index": 23,
+          "new": {
+            "path": "counters/1",
+            "note": "The game's Heavy word leaves out its battle tanks: they wear Medium, while this research codes them as heavy by a named step up. So armour-class:>=heavy, the nearest link to the word, also takes in tanks against which his laser is only middling."
+          }
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.scorpion-tank",
+          "op": "append",
+          "path": "uncertain",
+          "at_index": 16,
+          "new": {
+            "path": "counters/0",
+            "note": "The claws take what the game calls light and medium units, and its Medium word is also worn by the battle tanks that this research codes as heavy by a named step up. So the link misses those tanks, although the cited guide has tanks clamped as they come out of the Crawler and counts the Spartan Tank among the victims."
+          }
+        },
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.scorpion-tank",
+          "op": "append",
+          "path": "uncertain",
+          "at_index": 17,
+          "new": {
+            "path": "counters/1",
+            "note": "The game's Heavy word leaves out its battle tanks: they wear Medium, while this research codes them as heavy by a named step up. So armour-class:>=heavy, the nearest link to the word, also takes in tanks against which the laser is only middling."
+          }
+        },
+        {
+          "file": "research/registry-notes/games-r2.md",
+          "op": "replace_text",
+          "old": "  - Refractor and Avatar are Tier 3, so check A (body size) can still make them super-heavy.\n",
+          "new": "  - Refractor and Avatar are Tier 3, so check A (body size) can still make them super-heavy.\n- **Armour words in matchups** (settled in the merge pass, 27 December 2026). A link that rests on the counter table follows the armour_map, and its reason names the game's word: Medium ground is `armour-class:medium`, Heavy is `armour-class:>=heavy`. Medium air stays `class:aircraft`, as on the Firehawk: its armour class here is light, which soldiers share.\n  - The named step up parts the four battle tanks from their word. The first link misses them; the second takes them in, although a laser is only middling against them. Keep the link and say so in an uncertain entry at it.\n  - `class:vehicle` stands only where a page names tanks or vehicles in general as the unit's prey: the Avatar, by its profile. The Spartan keeps `armour-class:medium`: the other battle tanks are in its countered_by, and matchups rule 6 lets the same enemy stand in both lists only for different situations.\n"
+        }
+      ]
+    }
+  ],
+  "also_found": [
+    {
+      "id": "VER-01",
+      "severity": "minor",
+      "units": [
+        "cnc4.nod.avatar"
+      ],
+      "path": "sources/0/note",
+      "summary": "The note gives the wrong manual pages for Nod's Backup Systems. Pages 26 and 27 hold GDI's upgrade list; the Avatar's upgrade is in Nod's list on page 31.",
+      "evidence": "https://store.steampowered.com/manual/47700, read with pdftotext and word positions: the heading stands in the right half of the spread numbered 26 and 27 (GDI), and again in the right half of the spread numbered 30 and 31 (Nod).",
+      "fix": "Change the page numbers in the source note.",
+      "edits": [
+        {
+          "file": "data/units/cnc4.json",
+          "unit": "cnc4.nod.avatar",
+          "op": "replace",
+          "path": "sources/0/note",
+          "old": "The publisher's manual, hosted by Steam; printed page numbers. Page 21: its paragraph (heavy combat walker, three cannons, guns lost and speed gained as it is damaged, upgrades for full regeneration). Page 14: the counter table by weapon category and armour type. Page 12: armour is weaker at the side and rear. Pages 26 and 27: Backup Systems. Read with pdftotext and compared by hand, since the copy-check cannot read a PDF.",
+          "new": "The publisher's manual, hosted by Steam; printed page numbers. Page 21: its paragraph (heavy combat walker, three cannons, guns lost and speed gained as it is damaged, upgrades for full regeneration). Page 14: the counter table by weapon category and armour type. Page 12: armour is weaker at the side and rear. Page 31: Backup Systems in Nod's upgrade list (GDI's is on page 27). Read with pdftotext and compared by hand, since the copy-check cannot read a PDF."
+        }
+      ]
+    }
+  ],
+  "tool_problems": [
+    "node scripts/page-text.mjs on https://store.steampowered.com/manual/47700: asked for the manual's text; it printed none and said a PDF needs pdftotext. I fetched the PDF with curl (plain User-Agent) into a new folder and ran pdftotext.",
+    {
+      "tool": "scripts/page-text.mjs",
+      "asked": "print https://store.steampowered.com/manual/47700 (the cnc4 manual, a PDF)",
+      "happened": "printed no text, with a message about PDFs needing pdftotext; read an existing pdftotext copy of the manual from another workspace instead"
+    },
+    {
+      "tool": "scripts/page-text.mjs",
+      "asked": "print https://store.steampowered.com/manual/47700, the cnc4 manual (a PDF)",
+      "happened": "It printed no text and said that a PDF needs pdftotext. I read the PDF and the text dump that the registry_facts finder had saved."
+    }
+  ]
+}

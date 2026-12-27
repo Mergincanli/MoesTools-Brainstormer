@@ -1,0 +1,623 @@
+{
+ "$schema": "../../schemas/source-unit.schema.json",
+ "schema_version": "1.0.0",
+ "vocab_version": "1.3.0",
+ "game": "cnc-td",
+ "units": [
+  {
+   "id": "cnc-td.nod.recon-bike",
+   "game": "cnc-td",
+   "faction": "nod",
+   "name": "Recon Bike",
+   "lineage": "recon-bike",
+   "flavour_affinity": [
+    "allied"
+   ],
+   "class": "vehicle",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "scout",
+    "secondary": [
+     "anti-armour",
+     "anti-air"
+    ]
+   },
+   "tier": {
+    "band": "t1",
+    "gate": "Airstrip",
+    "basis": "Built at the Airstrip, Nod's vehicle factory, with no other building asked for (UDATA.CPP), so t1. Its multiplayer tech level is 2, which a lobby left at its starting level already allows. Only Nod's factory lists it; GDI is left out of its owners, though a captured Airstrip goes on building it."
+   },
+   "cost_band": {
+    "band": "low",
+    "raw": 500,
+    "basis": "Its list price is about seven tenths of the two main battle tanks' average, so low. It costs more than the Humvee and the Buggy."
+   },
+   "mobility": {
+    "base": "wheels",
+    "handling": "steer",
+    "traits": [],
+    "speed": "very-fast",
+    "speed_raw": 3.88,
+    "notes": "The fastest thing on the ground: by the registry's pace method about four times a Minigunner, over three times the Light and Medium Tanks and about a third quicker than the Humvee and Buggy. Halted with a target, it swings round on the spot to face it, unlike other wheeled vehicles (TARCOM.CPP); the wheel default of steering still stands. It crushes nothing."
+   },
+   "body": {
+    "plan": "casemate",
+    "size": "medium",
+    "notes": "A motorcycle with a single rider behind a small armoured windshield, twin missile launchers fixed to it and no turret. No source gives its footprint, so the size rests on the nearest example, a light vehicle."
+   },
+   "armour": {
+    "class": "light",
+    "models": [
+     "flat-pool"
+    ],
+    "notes": "Step 4 of the armour-class steps: the light class names motorbikes. The code files it under the armour type most buildings use, so fire does full damage to it, anti-tank and high-explosive warheads about three quarters and small arms about half. Its speed is no armour model: it has no dodge roll or miss chance, shots just land where it was."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "The game has no fog of war. The bike lifts the black shroud twice as far as a Minigunner, which is only about half as far as its missiles reach."
+   },
+   "armament": [
+    {
+     "name": "Dragon TOW rockets",
+     "slot": "primary",
+     "family": "guided-missiles",
+     "damage": "armour-piercing",
+     "mount": "body-aim",
+     "delivery": "lock-on",
+     "range": "long",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "low-air",
+      "high-air",
+      "structure",
+      "naval"
+     ],
+     "traits": [
+      "anti-air"
+     ],
+     "summary": "One homing missile at a time from launchers fixed to the bike, reaching twice as far as the rifle, with a wait of a few seconds between shots. The anti-tank warhead hits tank armour in full, most light vehicles and buildings less and soldiers at about a quarter, and it often strays when aimed at a soldier. It reaches fliers, adding about a third on a close hit, while aircraft in flight shrug off half. The bike must halt and roughly face its target: it cannot fire while driving."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "One rider. Solo proposal: it has a single weapon."
+   },
+   "abilities": [],
+   "on_death": {
+    "outcomes": [
+     "bail-out"
+    ],
+    "basis": "in-game",
+    "notes": "Only by chance, half the time: a badly hurt Minigunner climbs out (UNIT.CPP; the crew flag is in UDATA.CPP). A bike run over in the original game is simply removed, so nobody gets out."
+   },
+   "strengths": [
+    {
+     "ref": "speed:very-fast",
+     "why": "The quickest vehicle on the ground: kept moving with care, it makes tank shells, artillery, rockets and missiles miss, and it is first to where a scout or a raid is wanted."
+    },
+    {
+     "ref": "damage:armour-piercing",
+     "why": "Its anti-tank missiles hurt even the Medium and Mammoth Tanks badly for so cheap a platform (wiki)."
+    },
+    {
+     "ref": "hits:high-air",
+     "why": "Its missiles home in and reach aircraft; the manual rates it ideal against incoming air raids when it is left on guard."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "armour-class:light",
+     "why": "Next to no armour, so hits that land hurt badly and fire burns it at full strength; in the original release heavy vehicles can even drive over it, though the manual denies that."
+    },
+    {
+     "ref": "damage:armour-piercing",
+     "why": "Its only weapon does little to soldiers and often misses them, so it cannot fight infantry off."
+    },
+    {
+     "ref": "mount:body-aim",
+     "why": "Its launchers are fixed: it has to stop and face a target before it fires, giving up the movement that keeps it alive."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "weapon:machine-gun",
+     "why": "Instant-hit fire cannot be outrun, so machine guns punish a bike that lingers within their reach (wiki)."
+    },
+    {
+     "ref": "unit:cnc-td.gdi.humvee",
+     "why": "The manual has massed Humvees wiping out Nod's bikes; their machine guns are the instant hit a bike cannot dodge."
+    },
+    {
+     "ref": "class:infantry",
+     "why": "Rifles hit the moment they fire, while its missiles do little to soldiers and stray, so at equal price soldiers win a standing fight."
+    },
+    {
+     "ref": "mobility-trait:crush",
+     "why": "In the original release tanks, APCs and other crushers can run it over; the 2020 release and the manual say otherwise."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "armour-class:heavy",
+     "why": "Both the Medium and the Mammoth Tank suffer badly from its missiles, and its speed slips their slow shells (wiki)."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "Homing missiles make it a mobile air defence; the manual calls it ideal at destroying air attacks."
+    },
+    {
+     "ref": "role:logistics",
+     "why": "The manual tells players to hunt harvesters with packs of these bikes."
+    },
+    {
+     "ref": "unit:cnc-td.shared.harvester",
+     "why": "Packs of bikes hunt harvesters down (manual; the wiki also rates it for harvester hunting)."
+    },
+    {
+     "ref": "role:siege",
+     "why": "Lightly armoured launchers such as the rocket launcher are easy prey for its missiles (wiki)."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "unit:cnc-td.nod.recon-bike",
+     "why": "The manual advises using them in packs, to run down lone units and harvesters."
+    },
+    {
+     "ref": "role:siege",
+     "why": "A fast scout can uncover ground for Nod's long-range launchers, which shoot farther than they can see."
+    }
+   ],
+   "memorable": "A rocket motorbike that lives on speed alone: shells and slow missiles land behind it, but a machine gun cuts it down.",
+   "as_player": "A nimble rocket bike for one rider: carve arcs at top speed, point the nose at a tank, harvester or aircraft, loose a homing missile and leave before the guns answer. Scout ahead and hunt in packs; a burst of machine-gun fire or a tank on top of you ends the ride.",
+   "sources": [
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/e/e9/CC-Manual.pdf/revision/latest",
+     "title": "Command & Conquer Gold manual (scan hosted by the Command & Conquer Wiki), Nod units, page 54",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "Gold edition manual",
+     "note": "The Recon Bike's entry: packs, lone units and harvesters, air targets on guard, scouting. Page 36 (the Humvee) names Nod's cycles as prey for massed Humvees, page 33 rules out vehicles running each other over, and pages 60 and 61 give its level and prerequisite. Read from a pdftotext dump; the copy-check cannot read PDFs, so paraphrases were compared by hand.",
+     "supports": [
+      "roles",
+      "tier",
+      "cost_band",
+      "armament/0",
+      "strengths",
+      "countered_by",
+      "counters",
+      "combos"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Recon_Bike_(Tiberian_Dawn)",
+     "title": "Recon Bike (Tiberian Dawn), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "note": "Infobox (price, level, speed, sight, reach, damage name) and the background and game unit sections; the background quotes the manual's paragraph.",
+     "supports": [
+      "cost_band",
+      "mobility",
+      "body",
+      "sensors",
+      "armament/0",
+      "strengths",
+      "weaknesses",
+      "countered_by",
+      "counters",
+      "memorable"
+     ]
+    },
+    {
+     "url": "https://strategywiki.org/wiki/Command_%26_Conquer/Nod_units",
+     "title": "Command & Conquer/Nod units, StrategyWiki",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "note": "Recon Bike section: stat table, scouting while it keeps moving, poor against soldiers, good against aircraft and buildings, hit-and-run in groups.",
+     "supports": [
+      "armament/0",
+      "weaknesses",
+      "countered_by",
+      "counters"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UDATA.CPP",
+     "title": "UDATA.CPP (vehicle data), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "2025 source release of the original game",
+     "note": "The bike's block: price, tech level, no prerequisite, owners, wheels, top speed class, crew and crushable flags, armour type, the Dragon as its only weapon, no turret.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility",
+      "armour",
+      "armament/0",
+      "on_death",
+      "weaknesses"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/CONST.CPP",
+     "title": "CONST.CPP (weapon and warhead tables), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "2025 source release of the original game",
+     "note": "The Dragon's reach, reload wait and warhead, and the share of damage each warhead does to each armour type.",
+     "supports": [
+      "armament/0/range",
+      "armament/0/damage",
+      "armour",
+      "weaknesses"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "countered_by/3",
+     "note": "Whether it can be run over (also weaknesses/0). The original code flags the bike as crushable (UDATA.CPP; DRIVE.CPP, Overrun_Square, https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/DRIVE.CPP). The manual, page 33, rules out one vehicle overrunning another, and the 2020 copy switches the flag off (https://raw.githubusercontent.com/electronicarts/CnC_Remastered_Collection/master/TIBERIANDAWN/UDATA.CPP). The original code is followed.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0/summary",
+     "note": "The wiki's background gives the bike forward-firing light machine guns as well. The code gives it the Dragon alone (UDATA.CPP) and the manual names no other weapon, so no second weapon is recorded.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0",
+     "note": "Homing and hitting fliers rest on the Dragon's flags in BBDATA.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BBDATA.CPP), stray shots and the close-hit bonus on BULLET.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BULLET.CPP). TURRET.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/TURRET.CPP) and TARCOM.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/TARCOM.CPP) show that a vehicle with no turret cannot fire while it has a move order, and that the halted bike turns to face its target."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Both roles rest first on the manual: harvesters hunted in packs, and air raids shot down. EA's code labels the missile as well: a comment in DEFINES.H (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/DEFINES.H) sets the TOW against vehicles, one in BULLET.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BULLET.CPP) speaks of anti-tank missiles, and TECHNO.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/TECHNO.CPP) calls any weapon that may fire at a flier anti-aircraft."
+    },
+    {
+     "path": "armament/0/can_target",
+     "note": "Naval is listed because the game has ships (a GDI gunboat and a hovercraft), but only in campaign missions: no side can build a boat in multiplayer. No source speaks of the bike fighting them."
+    },
+    {
+     "path": "body/size",
+     "note": "No source gives the footprint. The code flags oversized vehicles (UDATA.CPP): the Medium Tank has the flag and the bike does not, which points to medium. The Light Tank lacks it too, so the nearest example, a light vehicle, decides. Small (about one soldier wide) is the other reading, and it would turn the mount into free aim."
+    },
+    {
+     "path": "countered_by/2",
+     "note": "Reasoned: the damage shares (CONST.CPP) and the scatter on soldiers (BULLET.CPP) set against the price of riflemen; StrategyWiki calls the missiles poor against infantry."
+    },
+    {
+     "path": "combos/1",
+     "note": "Reasoned from the manual calling it a scout and the launchers' reach being far beyond their own sight (UDATA.CPP)."
+    },
+    {
+     "path": "lineage",
+     "note": "Rests on the page Recon bike (Renegade), Command & Conquer Wiki (https://cnc.fandom.com/wiki/Recon_bike_(Renegade)): Renegade has a Nod Recon Bike from the same war, outside its standard play."
+    },
+    {
+     "path": "armour/models",
+     "note": "Dodging by speed is not a dodge mechanic of its own, so flat pool; evasive is the other reading."
+    },
+    {
+     "path": "on_death/outcomes",
+     "note": "The chance of a survivor rests on UNIT.CPP, Take_Damage (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UNIT.CPP), and on the crew flag in UDATA.CPP; DRIVE.CPP removes a crushed bike outright."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent td3",
+   "fit_notes": [
+    {
+     "path": "body/plan",
+     "used": "casemate",
+     "wanted": "open motorcycle frame with fixed launchers",
+     "note": "A rider sits exposed on two wheels while the launchers point where the bike points. Casemate covers the fixed launchers but not the open rider; open mount covers the rider but allows no body-aimed weapon."
+    }
+   ]
+  },
+  {
+   "id": "cnc-td.nod.ssm-launcher",
+   "game": "cnc-td",
+   "faction": "nod",
+   "name": "SSM Launcher",
+   "lineage": "ssm-launcher",
+   "flavour_affinity": [],
+   "class": "vehicle",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "siege",
+    "secondary": [
+     "anti-infantry"
+    ]
+   },
+   "tier": {
+    "band": "t2",
+    "gate": "Obelisk of Light",
+    "basis": "Built at the Airstrip only once an Obelisk of Light stands: the code asks for the Advanced Guard Tower and counts an Obelisk as one (UDATA.CPP; HOUSE.CPP), and the Obelisk needs no more than the Communications Center, so t2. It also needs multiplayer tech level 7, the highest. In multiplayer only Nod's factory builds it, or a captured one; GDI gets one only as a starting unit or from a crate."
+   },
+   "cost_band": {
+    "band": "medium",
+    "raw": 750,
+    "basis": "Its list price is a little above the two main battle tanks' average, inside the medium band."
+   },
+   "mobility": {
+    "base": "tracks",
+    "handling": "pivot",
+    "traits": [],
+    "speed": "medium",
+    "speed_raw": 1.16,
+    "notes": "Tracked; by the registry's pace method it keeps pace with the Light and Medium Tanks and is a little faster than riflemen. It crushes nothing. It cannot fire while driving, and after each halt it waits a moment before it can."
+   },
+   "body": {
+    "plan": "launcher-rack",
+    "size": "large",
+    "notes": "Two big missiles on exposed racks on a turning mount, on the frame of the rocket launcher (wiki). No footprint is given; it takes the size of a self-propelled launcher."
+   },
+   "armour": {
+    "class": "light",
+    "models": [
+     "flat-pool"
+    ],
+    "notes": "Step 5 of the armour-class steps: it has less health than the Humvee under the same armour type, so light. Anti-tank warheads do about three quarters of their damage to it, fire about two thirds, blasts and small arms a little over half."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "The game has no fog of war. It lifts the black shroud four times as far as a Minigunner, yet its missiles reach about two and a half times as far as that."
+   },
+   "armament": [
+    {
+     "name": "Honest John missiles",
+     "slot": "primary",
+     "family": "rockets",
+     "damage": "fire",
+     "mount": "slow-turret",
+     "delivery": "projectile",
+     "range": "long",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure",
+      "naval"
+     ],
+     "traits": [
+      "splash",
+      "magazine",
+      "friendly-fire"
+     ],
+     "summary": "Two napalm missiles with about five times the rifle's reach, past every base defence. They fly straight over walls to the aimed spot, without homing, and burn a wide area, friend or foe; they stray when aimed at soldiers or bare ground. Most buildings take full damage, the Obelisk and Advanced Guard Tower less, tank armour only a quarter. The second follows after a long pause; spent ones come back far more slowly, and only while the launcher stands still. It fires only at a halt, a moment after stopping, and never at aircraft in flight."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "Solo proposal: it has a single weapon."
+   },
+   "abilities": [],
+   "on_death": {
+    "outcomes": [
+     "bail-out"
+    ],
+    "basis": "in-game",
+    "notes": "Only by chance, half the time: a badly hurt Minigunner gets out (UNIT.CPP; the crew flag is in UDATA.CPP). With a missile still aboard the death explosion looks bigger but harms nobody."
+   },
+   "strengths": [
+    {
+     "ref": "range:long",
+     "why": "The longest reach in the game: it shells base defences and enemy artillery from places they cannot answer (manual, wiki)."
+    },
+    {
+     "ref": "damage:fire",
+     "why": "Its napalm warheads crack even tough base defences (manual)."
+    },
+    {
+     "ref": "weapon-trait:splash",
+     "why": "The wide blast punishes soldiers who stand packed together (manual)."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "weapon-trait:magazine",
+     "why": "Two missiles, a long gap between them and a far longer wait, spent standing still, for them to return: other units have to guard it meanwhile (manual)."
+    },
+    {
+     "ref": "armour-class:light",
+     "why": "Thin armour and little health: anything that gets to it finishes it quickly."
+    },
+    {
+     "ref": "delivery:projectile",
+     "why": "Its missiles do not home and take a while to arrive, so a unit that keeps moving can slip out from under them."
+    },
+    {
+     "ref": "mount:slow-turret",
+     "why": "The launcher cannot fire while driving and needs a moment after each halt, so it answers a rush late."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "class:aircraft",
+     "why": "It has no shot at anything in flight, and the guide names aircraft as the danger it most needs cover from."
+    },
+    {
+     "ref": "speed:>=fast",
+     "why": "Fast attackers slip out from under its unguided missiles and reach it during the long wait that follows."
+    },
+    {
+     "ref": "armour-class:heavy",
+     "why": "Tank armour shrugs off most of the napalm, so tanks can drive through the blasts and destroy it up close."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "target:structure",
+     "why": "From outside their reach it wears down base defences, even the laser obelisk and the missile tower (manual, wiki)."
+    },
+    {
+     "ref": "class:infantry",
+     "why": "Large groups of soldiers, above all slow or still ones, suffer badly under its wide blast (manual, guide)."
+    },
+    {
+     "ref": "role:siege",
+     "why": "It outranges the rocket launcher and other artillery and can shell them first (wiki)."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "role:anti-air",
+     "why": "Aircraft are what it most needs protection from, so anti-air cover keeps it firing."
+    },
+    {
+     "ref": "role:anti-armour",
+     "why": "An anti-tank escort stops the tanks that would close in while it waits for its missiles."
+    },
+    {
+     "ref": "role:scout",
+     "why": "A scout uncovers targets for it, since its missiles reach much farther than it can see."
+    }
+   ],
+   "memorable": "Nod's longest arm: two napalm missiles that outreach every defence, followed by a long and helpless wait.",
+   "as_player": "A one-seat siege truck: halt, swing the launcher onto a spot far beyond your own view and send a slow napalm missile, then a second, and stay put while they come back. Keep friends close: a plane, a tank or a fast runner that reaches you wins.",
+   "sources": [
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/e/e9/CC-Manual.pdf/revision/latest",
+     "title": "Command & Conquer Gold manual (scan hosted by the Command & Conquer Wiki), Nod units, page 56",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "Gold edition manual",
+     "note": "The launcher's entry: longest reach, napalm against base defences, grouped infantry, the very long reload and the need for guards. Pages 60 and 61 give its level and prerequisite. Read from a pdftotext dump; the copy-check cannot read PDFs, so paraphrases were compared by hand.",
+     "supports": [
+      "roles/secondary",
+      "tier",
+      "cost_band",
+      "armament/0",
+      "strengths",
+      "weaknesses",
+      "counters",
+      "combos"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/SSM_Launcher_(Tiberian_Dawn)",
+     "title": "SSM Launcher (Tiberian Dawn), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "note": "Infobox (price, level, gate, speed, sight, reach, damage name) and the background and game unit sections: the Obelisk requirement, who gets it in multiplayer, outreaching the defences and the rocket launcher.",
+     "supports": [
+      "roles/primary",
+      "tier",
+      "cost_band",
+      "mobility",
+      "body",
+      "sensors",
+      "armament/0",
+      "strengths",
+      "counters"
+     ]
+    },
+    {
+     "url": "https://strategywiki.org/wiki/Command_%26_Conquer/Nod_units",
+     "title": "Command & Conquer/Nod units, StrategyWiki",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "note": "SSM Launcher section: stat table with its ground-only target line, strong against infantry and buildings, longest reach, slow reload, needs protection, above all from aircraft.",
+     "supports": [
+      "armament/0",
+      "countered_by",
+      "counters",
+      "combos"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UDATA.CPP",
+     "title": "UDATA.CPP (vehicle data), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "2025 source release of the original game",
+     "note": "The block for UNIT_MSAM, which is this launcher: price, tech level, prerequisite, owners, two shots of ammunition, turret locked while moving, crew flag, armour type, tracks, top speed class.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility",
+      "armour",
+      "sensors",
+      "armament/0",
+      "on_death"
+     ]
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UNIT.CPP",
+     "title": "UNIT.CPP (vehicle behaviour), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "2025 source release of the original game",
+     "note": "The launcher's reload, which is paused while it drives; the wait after each halt; the crew survivor and the look of the death explosion.",
+     "supports": [
+      "mobility/notes",
+      "armament/0/traits",
+      "on_death",
+      "weaknesses"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "tier/gate",
+     "note": "The manual's table on page 61 asks for the Temple of Nod, which would make it t3. Its own chart on page 60, the wiki and the code (UDATA.CPP; HOUSE.CPP, https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/HOUSE.CPP) give the Obelisk of Light, which is followed. The Obelisk's own requirement is in BDATA.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BDATA.CPP), and a captured factory keeping its first owner's list in BUILDING.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BUILDING.CPP).",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0/summary",
+     "note": "A wait timer for the next missile back starts with the first shot (TURRET.CPP, https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/TURRET.CPP) and UNIT.CPP holds it while the launcher drives. TURRET.CPP also bars any shot while the launcher has a move order, and UNIT.CPP adds the short wait after a halt. Reach, the gap between shots and the damage shares come from CONST.CPP (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/CONST.CPP)."
+    },
+    {
+     "path": "armament/0/can_target",
+     "note": "No air: the missile is not flagged as anti-aircraft, and BULLET.CPP scatters it on soldiers and ground (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BBDATA.CPP; https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BULLET.CPP). Naval is listed because the game has ships (a GDI gunboat and a hovercraft), but only in campaign missions: no side can build a boat in multiplayer."
+    },
+    {
+     "path": "armament/0/traits",
+     "note": "Splash is the manual's wide effect. Friendly fire follows from the blast routine sparing only the shooter (COMBAT.CPP, https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/COMBAT.CPP). The small fires left after a hit are not coded as a lingering zone: no source read says they hurt."
+    },
+    {
+     "path": "body/size",
+     "note": "No source gives the footprint. Large follows the examples for self-propelled guns and the tank-like frame it shares with the rocket launcher."
+    },
+    {
+     "path": "strengths/1",
+     "note": "The manual's claim about tough defences holds against GDI's towers. Nod's own gun turret and SAM site carry tank armour (BDATA.CPP, https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BDATA.CPP), so the napalm does them only about a quarter."
+    },
+    {
+     "path": "countered_by",
+     "note": "Reasoned apart from the guide's point about aircraft: missiles that do not home and a long reload (speed), and the small share of fire damage tank armour takes (CONST.CPP)."
+    },
+    {
+     "path": "combos",
+     "note": "Reasoned: the manual asks for guards without naming a kind; aircraft come from the guide, tanks from the damage shares, and the scout from its reach being far beyond its sight."
+    },
+    {
+     "path": "lineage",
+     "note": "Rests on the page SSM launcher (Renegade), Command & Conquer Wiki (https://cnc.fandom.com/wiki/SSM_launcher_(Renegade)), which calls its campaign-only launcher the counterpart of this one, with one missile and wheels."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent td3",
+   "fit_notes": [
+    {
+     "path": "mobility/traits",
+     "used": "none",
+     "wanted": "automatic set-up delay after halting",
+     "note": "It must wait a moment after each halt before it can fire. The set-up runs by itself with no key, so it is no deploy-anchor."
+    }
+   ]
+  }
+ ]
+}

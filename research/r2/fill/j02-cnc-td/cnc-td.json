@@ -1,0 +1,663 @@
+{
+ "$schema": "../../schemas/source-unit.schema.json",
+ "schema_version": "1.0.0",
+ "vocab_version": "1.3.0",
+ "game": "cnc-td",
+ "units": [
+  {
+   "id": "cnc-td.nod.chem-warrior",
+   "game": "cnc-td",
+   "faction": "nod",
+   "name": "Chem Warrior",
+   "lineage": "chem-warrior",
+   "flavour_affinity": [],
+   "class": "infantry",
+   "nature": "organic",
+   "availability": "open",
+   "roles": {
+    "primary": "anti-infantry",
+    "secondary": []
+   },
+   "tier": {
+    "band": "t3",
+    "gate": "Temple of Nod",
+    "basis": "Trained at the Hand of Nod only once a Temple of Nod stands, the latest of Nod's tech buildings. The code gives it build level 7 and keeps it off the campaign's build lists, so it is chiefly a multiplayer unit. A GDI player who holds a captured Hand of Nod and has an Advanced Communications Center of their own can train it as well. No page read says why so cheap a soldier waits for the last building."
+   },
+   "cost_band": {
+    "band": "very-low",
+    "raw": 300,
+    "basis": "His list price is under half of the tank price that anchors the bands, so he sits below the low threshold, although he costs more than the riflemen and flame troopers beside him."
+   },
+   "mobility": {
+    "base": "foot",
+    "handling": "strafe",
+    "speed": "medium",
+    "speed_raw": 1,
+    "notes": "Walks exactly as fast as the Minigunner, the reference rifle soldier: the code gives both the same top speed."
+   },
+   "body": {
+    "plan": "humanoid",
+    "size": "small"
+   },
+   "armour": {
+    "class": "unarmoured",
+    "models": [
+     "flat-pool"
+    ],
+    "notes": "The soldier rule decided: the code gives infantry no armour type and the manual lists no armour for him. He has more health than a Minigunner, which does not change the class. Vehicles that crush soldiers can run him over. In the original game a hit keeps him lying low about twice as long as other soldiers, at half damage and a crawl, and repeating a move order does not get him to his feet as it does them."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "Tiberian Dawn has no fog of war, only a black shroud over unexplored ground. He lifts it only as far as the Minigunner does, which is among the shortest reaches in the game."
+   },
+   "armament": [
+    {
+     "name": "Chem spray",
+     "slot": "primary",
+     "family": "chemical",
+     "damage": "toxic",
+     "mount": "free-aim",
+     "delivery": "projectile",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure",
+      "naval"
+     ],
+     "traits": [
+      "splash",
+      "friendly-fire"
+     ],
+     "summary": "Squirts a brief puff of Tiberium gas that kills bunched soldiers within moments. It hurts everything right around the spot it hits, his own side included, and can damage walls and buildings. Tank armour takes only a small part of it, lighter vehicles more. It reaches no further than the rifle soldier's gun, pauses a good while between sprays, cannot pass over high walls and cannot be fired at aircraft in flight. Sprayed at a soldier or a patch of ground, it lands with some scatter. He has to stand still to spray."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "A single soldier; the player is the Chem Warrior."
+   },
+   "abilities": [],
+   "on_death": {
+    "outcomes": [
+     "death-blast"
+    ],
+    "basis": "in-game",
+    "notes": "He bursts when killed, hitting everything right around him, friend or foe, about as hard as one of his own sprays. A vehicle that runs him over leaves no burst."
+   },
+   "strengths": [
+    {
+     "ref": "immune:toxic",
+     "why": "Tiberium fields do him no harm, unlike every other soldier, so he can cross or hold them. Blossom tree spores still hurt him."
+    },
+    {
+     "ref": "hits:infantry",
+     "why": "His gas kills any soldiers caught in it, so he clears infantry far faster than a rifle does."
+    },
+    {
+     "ref": "weapon-trait:splash",
+     "why": "Each spray harms everyone close to the spot, which punishes soldiers who stand together."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "range:medium",
+     "why": "The spray reaches only as far as a rifle and he walks at a rifleman's pace, so he has to get close and then stand still to use it."
+    },
+    {
+     "ref": "weapon:chemical",
+     "why": "The sprayer cannot engage aircraft and does poorly against vehicles, tanks most of all."
+    },
+    {
+     "ref": "armour-class:unarmoured",
+     "why": "He wears no armour and vehicles can crush him."
+    },
+    {
+     "ref": "tier:t3",
+     "why": "He cannot be trained until the Temple of Nod is standing, late in a match."
+    },
+    {
+     "ref": "weapon-trait:friendly-fire",
+     "why": "His gas also harms friends near the target, and his death burst does the same to anyone beside him."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "class:vehicle",
+     "why": "The wiki warns against ever sending him at vehicles, and above all at those carrying guns made for killing soldiers."
+    },
+    {
+     "ref": "mobility-trait:crush",
+     "why": "Tanks, carriers and harvesters that drive over him kill him outright, without setting off his burst."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "He has no way to strike back at anything flying."
+    },
+    {
+     "ref": "weapon:sniper",
+     "why": "The Commando's rifle drops soldiers from far beyond the spray's reach."
+    },
+    {
+     "ref": "range:long",
+     "why": "Most guns and missiles in the game outreach his spray, so they can hit him while he is still walking up to use it."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:infantry",
+     "why": "The gas wipes out soldiers, and his health is better than that of the riflemen he often meets."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "role:anti-armour",
+     "why": "An escort that kills vehicles covers the thing he should never face."
+    },
+    {
+     "ref": "role:anti-air",
+     "why": "An anti-air escort covers him against aircraft, which he cannot touch."
+    },
+    {
+     "ref": "pattern:carry-passengers",
+     "why": "A ride in an APC gets a slow, short-reaching sprayer up to enemy soldiers without walking the whole way under fire."
+    }
+   ],
+   "memorable": "A bargain-priced soldier locked behind Nod's last building, who strolls through Tiberium, gasses infantry and bursts when he dies.",
+   "as_player": "A T3 anti-infantry sprayer. Left mouse puffs a short cloud of Tiberium gas that melts bunched soldiers, so creep in close; cross Tiberium freely, but dodge the spores. You burst when you die, so keep out of friendly huddles and well away from tanks and aircraft.",
+   "sources": [
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/e/e9/CC-Manual.pdf/revision/latest",
+     "title": "Command & Conquer instruction manual, Gold edition scan (PDF hosted by the Command & Conquer Wiki)",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "supports": [
+      "tier",
+      "cost_band",
+      "roles/primary",
+      "armament/0",
+      "armour",
+      "strengths/0",
+      "strengths/1",
+      "countered_by/1",
+      "countered_by/3",
+      "combos/2"
+     ],
+     "note": "Printed page 53 has the Chem-Warrior and Commando entries, page 37 the APC, page 52 the warning that large tanks crush infantry, and pages 60 and 61 the Nod tech chart and table with level, price and buildings. Read in the PDF; paraphrase checked by hand.",
+     "version": "Gold edition manual"
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Chemical_Warrior_(Tiberian_Dawn)",
+     "title": "Chemical Warrior (Tiberian Dawn), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "supports": [
+      "armament/0",
+      "strengths",
+      "weaknesses/1",
+      "countered_by/0",
+      "countered_by/2",
+      "counters",
+      "combos/0",
+      "combos/1",
+      "lineage"
+     ],
+     "note": "The Background section copies the manual's entry; the Game unit section covers Tiberium, spores, what he beats and what to keep him from. The See also section names the Renegade version."
+    },
+    {
+     "url": "https://strategywiki.org/wiki/Command_%26_Conquer/Nod_units",
+     "title": "Command & Conquer/Nod units, StrategyWiki",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "supports": [
+      "roles/primary",
+      "tier",
+      "cost_band",
+      "weaknesses/0",
+      "counters",
+      "countered_by/4"
+     ],
+     "note": "The Chem Warrior box and text: multiplayer training, needs the Temple, compared with the flame trooper for health, damage and Tiberium immunity."
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/IDATA.CPP",
+     "title": "IDATA.CPP (infantry data), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "supports": [
+      "faction",
+      "tier",
+      "cost_band",
+      "mobility",
+      "armour",
+      "sensors"
+     ],
+     "note": "The E5 entry: build level, building needed, price, health, sight, weapon, top speed, owning side and the run-away flag.",
+     "version": "2025 source release of the original game"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/INFANTRY.CPP",
+     "title": "INFANTRY.CPP (infantry behaviour), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "supports": [
+      "on_death",
+      "strengths/0",
+      "armour",
+      "armament/0",
+      "weaknesses/0"
+     ],
+     "note": "The damage routine sets off his burst on death and frightens him more than other soldiers when hit; the per-cell step spares him Tiberium harm; soldiers cannot fire while they walk; the scatter routine cancels the frightened run for a human player's soldiers.",
+     "version": "2025 source release of the original game"
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "armament/0/traits",
+     "note": "The manual and the wiki speak of a gas cloud that lasts a short while, but the code deals one blast where the spray lands and leaves no harm behind (CONST.CPP and ADATA.CPP in the same code folder), so no lingering zone is coded. The splash radius in the code is small; no page calls it tiny.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0/damage",
+     "note": "Toxic follows the registry's named exception. The game itself books the spray as high explosive (the wiki infobox and the code's weapon table), so it also breaks walls and hurts other Chem Warriors."
+    },
+    {
+     "path": "armament/0/range",
+     "note": "Rests on the code's weapon table (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/CONST.CPP), where the spray and the M16 share one reach; StrategyWiki shows the spray's figure."
+    },
+    {
+     "path": "armament/0/can_target",
+     "note": "Buildings rest on the high explosive warhead table in CONST.CPP and on step 4 of the target rules; aircraft are left out because the spray lacks the anti-aircraft flag (BBDATA.CPP, same folder). Naval follows the naval rule: the game's boats, the Gunboat and the Hovercraft (UDATA.CPP, same code folder), appear only in campaign missions, and no multiplayer side can build one."
+    },
+    {
+     "path": "strengths/0",
+     "note": "Immune:toxic stands for Tiberium, as the registry note says. It is not a general immunity: the code treats another Chem Warrior's spray as an explosion that hurts him, and blossom tree spores have their own warhead that hurts soldiers (TERRAIN.CPP, same code folder)."
+    },
+    {
+     "path": "abilities",
+     "note": "His data carries a run-away flag (IDATA.CPP), but no ability is recorded for it: on a human player's soldier the scatter routine (INFANTRY.CPP) cancels the run unless a hidden word in the settings file switches it on (OPTIONS.CPP, same code folder), so only computer players' Chem Warriors bolt when hit. This is read from the code, not seen in play, and no other page read mentions it. The 2020 remaster's infantry data (https://raw.githubusercontent.com/electronicarts/CnC_Remastered_Collection/master/TIBERIANDAWN/IDATA.CPP) drops the flag."
+    },
+    {
+     "path": "tier/basis",
+     "note": "The Temple counts as the Advanced Communications Center the code asks for (HOUSE.CPP), and a captured Hand of Nod goes on building Nod units (BUILDING.CPP), both in the same code folder."
+    },
+    {
+     "path": "on_death/notes",
+     "note": "That crushing leaves no burst rests on the crush routine in DRIVE.CPP (same code folder), which removes the soldier without damaging him."
+    },
+    {
+     "path": "weaknesses",
+     "note": "The Chemical Warrior wiki page's Background calls the gas very effective against light armour too, while its Game unit section says to keep him off vehicles.",
+     "sources_disagree": true
+    },
+    {
+     "path": "counters",
+     "note": "Light armour is left out of counters because that wiki page disagrees with itself on it (see the weaknesses note).",
+     "sources_disagree": true
+    },
+    {
+     "path": "countered_by",
+     "note": "The long-reach entry is reasoned from his short reach against the other ranges in the code's weapon table (CONST.CPP) and on StrategyWiki; the crush entry from the manual's warning that large tanks crush infantry and the code's list of crushers (UDATA.CPP and DRIVE.CPP in the same code folder)."
+    },
+    {
+     "path": "combos",
+     "note": "All three are reasoned: escorts for the vehicle and aircraft weaknesses the wiki names, and the APC as a ride for a short-reaching soldier who walks at rifle pace."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent td2",
+   "fit_notes": [
+    {
+     "path": "strengths/0",
+     "used": "immune:toxic",
+     "wanted": "immunity to a harmful ground resource",
+     "note": "What he shrugs off is Tiberium underfoot, a terrain hazard the code books as fire damage, not toxic attacks in general."
+    }
+   ]
+  },
+  {
+   "id": "cnc-td.gdi.grenadier",
+   "game": "cnc-td",
+   "faction": "gdi",
+   "name": "Grenadier",
+   "lineage": "grenadier",
+   "flavour_affinity": [],
+   "class": "infantry",
+   "nature": "organic",
+   "availability": "open",
+   "roles": {
+    "primary": "siege",
+    "secondary": [
+     "anti-infantry"
+    ]
+   },
+   "tier": {
+    "band": "t1",
+    "gate": "Barracks",
+    "basis": "Trained at the GDI Barracks with nothing else needed, from the first build level. A side that captures a GDI Barracks can train him too."
+   },
+   "cost_band": {
+    "band": "very-low",
+    "raw": 160,
+    "basis": "His list price is under a quarter of the tank price that anchors the bands, well below the low threshold, though above the rifle soldier's."
+   },
+   "mobility": {
+    "base": "foot",
+    "handling": "strafe",
+    "speed": "medium",
+    "speed_raw": 1.25,
+    "notes": "About a quarter faster than the Minigunner going by the paces the code produces, which the manual also notes."
+   },
+   "body": {
+    "plan": "humanoid",
+    "size": "small"
+   },
+   "armour": {
+    "class": "unarmoured",
+    "models": [
+     "flat-pool"
+    ],
+    "notes": "The soldier rule decided: the code gives infantry no armour type, and the manual lists none for him. His health equals the Minigunner's. Vehicles that crush soldiers can run him over."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "Tiberian Dawn has no fog of war, only a black shroud over unexplored ground. In the code he lifts it just as far as the Minigunner, although the manual says he sees further."
+   },
+   "armament": [
+    {
+     "name": "High explosive grenade",
+     "slot": "primary",
+     "family": "explosives",
+     "damage": "explosive",
+     "mount": "free-aim",
+     "delivery": "lobbed",
+     "range": "long",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "structure",
+      "naval"
+     ],
+     "traits": [
+      "splash",
+      "friendly-fire"
+     ],
+     "summary": "Throws a grenade in a high arc that clears walls and can knock them down, then bursts where it lands, hurting everything close by, his own side included. It flies slowly and tends to land a little off the mark, so it suits bunched soldiers and things that stand still, buildings above all. Tank armour takes only a small part of each blast. It reaches a little over one and a half times as far as the rifle and cannot be thrown at aircraft in flight. He has to stand still to throw."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "A single soldier; the player is the Grenadier."
+   },
+   "abilities": [],
+   "on_death": {
+    "outcomes": [
+     "death-blast"
+    ],
+    "basis": "in-game",
+    "notes": "The grenades he carries go off when he is killed: a small blast, weaker than one of his throws, that harms whoever is right beside him, friends included, and can set off a chain among weakened neighbours. A vehicle that runs him over gets no blast."
+   },
+   "strengths": [
+    {
+     "ref": "delivery:lobbed",
+     "why": "His throws arc over walls and cliffs, so he can shell enemies from behind cover that protects him."
+    },
+    {
+     "ref": "weapon-trait:splash",
+     "why": "Each burst catches everything close to it, which makes him good against clusters of soldiers."
+    },
+    {
+     "ref": "role:siege",
+     "why": "Grenades damage buildings well and can break the walls in front of them."
+    },
+    {
+     "ref": "range:long",
+     "why": "He throws clearly further than the rifle soldier can shoot."
+    },
+    {
+     "ref": "speed:medium",
+     "why": "He walks somewhat faster than the Minigunner."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "armour-class:unarmoured",
+     "why": "He is as fragile as a rifleman and vehicles can crush him."
+    },
+    {
+     "ref": "weapon:explosives",
+     "why": "The grenades he carries explode when he dies, hurting troops packed around him, so he works best spread out."
+    },
+    {
+     "ref": "weapon-trait:friendly-fire",
+     "why": "A grenade thrown into a close fight hurts his own side as much as the enemy."
+    },
+    {
+     "ref": "delivery:lobbed",
+     "why": "The slow, slightly scattered throw can be walked out from under by fast movers."
+    },
+    {
+     "ref": "mobility:foot",
+     "why": "Like every soldier in the game he cannot attack while walking, so he does no harm while he closes in, chases or pulls back."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "mobility-trait:crush",
+     "why": "Tanks and troop carriers can drive over him before his grenades wear them down."
+    },
+    {
+     "ref": "weapon:machine-gun",
+     "why": "Fast gun buggies made for hit and run on soldiers reach further than his throw and move far faster than he does."
+    },
+    {
+     "ref": "weapon:sniper",
+     "why": "The Commando kills soldiers from far outside grenade reach."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "He cannot throw at anything in the air, and attack helicopters hunt infantry."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "class:infantry",
+     "why": "Groups of soldiers suffer from the blast; Nod riflemen are named as especially exposed."
+    },
+    {
+     "ref": "target:structure",
+     "why": "He wears down buildings, defences and walls, often from behind a barrier."
+    },
+    {
+     "ref": "class:vehicle",
+     "why": "The wiki and StrategyWiki say his grenades can hurt even vehicles if he stays at a distance, though tank armour blunts them."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "pattern:build-cover",
+     "why": "A wall between him and the enemy lets his throws go over while their direct fire is blocked."
+    },
+    {
+     "ref": "role:anti-armour",
+     "why": "An escort that stops tanks keeps them from rolling over him."
+    },
+    {
+     "ref": "role:anti-air",
+     "why": "Anti-air cover deals with the aircraft his grenades cannot reach."
+    }
+   ],
+   "memorable": "The cheap GDI lobber whose grenades sail over walls, and whose own pack goes off when he falls.",
+   "as_player": "A T1 lobber. Left mouse throws an arcing grenade over walls that bursts among soldiers and chips buildings; lead moving targets and stay behind cover. You explode when you die, so keep a few steps from friends and never let a tank reach you.",
+   "sources": [
+    {
+     "url": "https://static.wikia.nocookie.net/cnc_gamepedia_en/images/e/e9/CC-Manual.pdf/revision/latest",
+     "title": "Command & Conquer instruction manual, Gold edition scan (PDF hosted by the Command & Conquer Wiki)",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility",
+      "armour",
+      "armament/0",
+      "strengths/0",
+      "strengths/4",
+      "countered_by/0",
+      "countered_by/1",
+      "countered_by/2",
+      "countered_by/3",
+      "counters/1"
+     ],
+     "note": "Printed page 35 has the Grenadier entry and the rifle soldier's warning about large tanks, pages 42 and 43 the GDI chart and table. Page 36 covers the Commando, page 37 the APC, page 54 the Nod Buggy and page 56 the Apache, used in matchups. Read in the PDF; paraphrase checked by hand.",
+     "version": "Gold edition manual"
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Grenadier_(Tiberian_Dawn)",
+     "title": "Grenadier (Tiberian Dawn), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "supports": [
+      "roles",
+      "tier",
+      "cost_band",
+      "armament/0",
+      "on_death",
+      "strengths",
+      "weaknesses/1",
+      "counters",
+      "combos/0",
+      "lineage"
+     ],
+     "note": "The Background quote copies the manual's entry; the Game unit section covers clusters, buildings, cover and the death explosion. The See also section names the Red Alert and Renegade grenadiers."
+    },
+    {
+     "url": "https://strategywiki.org/wiki/Command_%26_Conquer/GDI_units",
+     "title": "Command & Conquer/GDI units, StrategyWiki",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "supports": [
+      "roles",
+      "cost_band",
+      "mobility",
+      "on_death",
+      "weaknesses/1",
+      "countered_by/0",
+      "counters",
+      "combos/1"
+     ],
+     "note": "The Grenadier box and text: target ground, strong against infantry and structures, may hurt vehicles, can be run over and explodes on death."
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/IDATA.CPP",
+     "title": "IDATA.CPP (infantry data), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "supports": [
+      "faction",
+      "tier",
+      "cost_band",
+      "mobility",
+      "armour",
+      "sensors"
+     ],
+     "note": "The E2 entry: build level, no extra building, price, health, sight, weapon, top speed and owning side.",
+     "version": "2025 source release of the original game"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/CONST.CPP",
+     "title": "CONST.CPP (weapons and warheads), Command & Conquer (Tiberian Dawn) source code, Electronic Arts on GitHub",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "supports": [
+      "armament/0/range",
+      "armament/0/damage",
+      "armament/0/can_target",
+      "roles/secondary",
+      "weaknesses/2"
+     ],
+     "note": "Weapon table: the grenade's reach against the M16's. Warhead table: what high explosive does to each armour type, walls included.",
+     "version": "2025 source release of the original game"
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "roles/primary",
+     "note": "Siege comes from the reach step, since the grenade is lobbed and just counts as long. The manual calls him an all-round soldier, and in play he fights more like general infantry; the registry note flags this as a rule problem."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Anti-infantry rests on the splash test. The warhead table lets unarmoured soldiers take slightly less than full damage from high explosive; that is not read as soldiers resisting it, since the code's own comment and both guides name infantry as its target."
+    },
+    {
+     "path": "sensors/sight",
+     "note": "The manual says he sees further than normal infantry; the code gives him and the Minigunner the same sight. The code is followed.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armour/class",
+     "note": "The wiki's unit box lists kevlar vests for him, while the manual gives no armour and the code no armour type; the registry note has every soldier unarmoured.",
+     "sources_disagree": true
+    },
+    {
+     "path": "armament/0/delivery",
+     "note": "The arc and the flight over tall walls are flags in the code (https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BBDATA.CPP); the manual speaks of throwing over walls."
+    },
+    {
+     "path": "armament/0/can_target",
+     "note": "Aircraft are left out because the grenade lacks the anti-aircraft flag (BBDATA.CPP). Naval follows the naval rule: the game's boats, the Gunboat and the Hovercraft (UDATA.CPP, same code folder), appear only in campaign missions, and no multiplayer side can build one."
+    },
+    {
+     "path": "weaknesses/3",
+     "note": "The scatter and slow flight come from the code (BULLET.CPP and BBDATA.CPP in the same folder); no page read complains of it."
+    },
+    {
+     "path": "weaknesses/4",
+     "note": "That soldiers cannot fire while they walk comes from the firing check in INFANTRY.CPP (same code folder); no page read says it of him."
+    },
+    {
+     "path": "on_death/notes",
+     "note": "The size of the blast and the lack of one when crushed come from INFANTRY.CPP and DRIVE.CPP in the same code folder. The chain reaction is StrategyWiki's."
+    },
+    {
+     "path": "counters/0",
+     "note": "The remark about Nod riflemen comes from the Command & Conquer Wiki's Minigunner page (https://cnc.fandom.com/wiki/Minigunner_(Tiberian_Dawn)), read but not cited."
+    },
+    {
+     "path": "counters/2",
+     "note": "The wiki and StrategyWiki claim some use against vehicles, while the code lets tank armour take only about a quarter of the blast; light vehicles take more.",
+     "sources_disagree": true
+    },
+    {
+     "path": "countered_by",
+     "note": "The buggy, sniper and aircraft entries are reasoned: the manual gives the Buggy, Commando and Apache as soldier killers, and the code gives the buggy gun and sniper rifle longer reach and keeps the grenade off aircraft. Crushing is named by StrategyWiki."
+    },
+    {
+     "path": "combos",
+     "note": "The two escort entries are reasoned from the weaknesses (crushed by vehicles, helpless against aircraft). The wall entry rests on the wiki's advice to fight from behind natural or built barriers."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent td2",
+   "fit_notes": [
+    {
+     "path": "armament/0/traits",
+     "used": "splash",
+     "wanted": "breaks walls",
+     "note": "Knocking down walls and fences, which most guns cannot, is a main draw of this weapon and no trait records it."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,831 @@
+{
+ "$schema": "../../schemas/source-unit.schema.json",
+ "schema_version": "1.0.0",
+ "vocab_version": "1.3.0",
+ "game": "cnc4",
+ "units": [
+  {
+   "id": "cnc4.nod.spider-tank",
+   "game": "cnc4",
+   "faction": "nod",
+   "name": "Spider Tank",
+   "flavour_affinity": [],
+   "class": "vehicle",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "anti-armour",
+    "secondary": []
+   },
+   "tier": {
+    "band": "t1",
+    "gate": "Tier 1",
+    "basis": "A Tier 1 unit of the Nod Offense class (GameReplays, wiki infobox), so no tier upgrade comes first. The player rank that the wiki also asks for is an account level and no tech step."
+   },
+   "cost_band": {
+    "band": "low",
+    "raw": 3,
+    "basis": "Half the command points of the two main battle tanks that anchor this game's price bands, and level with an Engineer (GameReplays, wiki). That sits on the lowest value of the low band. The points come back when it is lost."
+   },
+   "mobility": {
+    "base": "wheels",
+    "handling": "steer",
+    "traits": [
+     "burrow"
+    ],
+    "speed": "medium",
+    "notes": "Each of its four legs ends in a wheel (wiki, pictures) and it rolls on them, so the wheels rule applies: the legs are noted here and do not make it a walker. Steer is the usual handling for wheels. The wiki calls it fast, a word the registry does not adopt, and no page gives a figure or compares it with the main battle tanks, so the band is judged from neighbours (see uncertain). Underground it moves slower and can pass cliffs (modes/0)."
+   },
+   "body": {
+    "plan": "spider-frame",
+    "size": "medium",
+    "notes": "A beetle-shaped hull held between four jointed legs, with a short laser at the nose and a rounded rear shell topped by a red crystal, where the web strands start (pictures on the wiki pages). The manual calls it superlight. It is a small fraction of the Widow's bulk, which carries several of them."
+   },
+   "armour": {
+    "class": "light",
+    "models": [
+     "directional"
+    ],
+    "notes": "Step 1 of the armour-class steps decided: GameReplays gives it the Light armour word, which the armour_map makes light, and the wiki infobox agrees. Its health is half the Scorpion Tank's and a little under half the Avenger's (GameReplays). Directional is a rule of this game for every unit: side hits hurt more and rear hits most (manual, page 12). Where GameReplays measured it, on two other tanks, a side shot did a quarter more and a rear shot half as much again (see uncertain). Digging in adds protection (modes/0), and veterancy ranks toughen it as they do every unit."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "No page read gives it a sight figure or word, so medium is the default, and none has it uncover hidden units. The bought Range Boost widens its sight together with its reach (manual, GameReplays)."
+   },
+   "armament": [
+    {
+     "name": "Laser",
+     "slot": "primary",
+     "family": "laser",
+     "damage": "energy",
+     "mount": "body-aim",
+     "delivery": "beam",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "low-air",
+      "high-air",
+      "structure"
+     ],
+     "traits": [
+      "pierce"
+     ],
+     "summary": "A small laser, and a feeble one while the Spider is alone (manual), which is why these tanks fight in groups. The manual's counter table rates lasers good against heavy units and the Crawler, middling against medium units on the ground or in the air, and poor against light units and reinforced structures. Like the other lasers of this game it also hurts enemies who stand along the straight line to its target (GameReplays tip), and the tank has to halt to shoot. A blue Tiberium core, seen and collected by Offense units only, makes it hit harder: a change of numbers, as are the common boosts bought for Tier 1 units."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "No player seats in the source. Its voice lines point to someone inside, so a crewed machine, and with a single gun solo is our proposal."
+   },
+   "abilities": [
+    {
+     "name": "Burrow",
+     "kind": "toggle",
+     "source": "innate",
+     "summary": "One switch with two orders, to dig in and to come back up (manual, GameReplays). While under the ground it is hidden from enemies who have no detection, is harder to hurt, travels more slowly and can get past cliffs (modes/0). The favourite use is to creep under a Crawler or a heavy unit with a whole pack and surface all at once (GameReplays guide).",
+     "patterns": [
+      "burrow"
+     ]
+    },
+    {
+     "name": "Laser Web",
+     "kind": "passive",
+     "source": "innate",
+     "summary": "No button is described. Spiders that are linked to one another stretch a web of beams between them, and any enemy caught inside it keeps taking damage (manual, wiki). It is what lets these cheap tanks bring down far stronger units, and it works best at close quarters. No page read says how near they must be, how many it takes or how hard it bites (see uncertain).",
+     "patterns": [
+      "web-between-allies"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "burrowed",
+     "name": "Burrowed",
+     "via": "burrow",
+     "summary": "Dug in: unseen unless a detector is near, better protected, slower and able to get up or down cliffs (manual, GameReplays). A GameReplays tip says that Nod's burrowing units have to come up before they attack, so the laser is silent below. No page says whether the web still hurts from underground (see uncertain). It remains a ground unit."
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "bail-out"
+    ],
+    "basis": "proposal",
+    "notes": "The pages show nothing special: it is destroyed and can be built again. It is a crewed machine outside the infantry class, so the default applies."
+   },
+   "strengths": [
+    {
+     "ref": "pattern:web-between-allies",
+     "why": "A pack of them strings a damaging web that lets cheap tanks take down much stronger enemies (manual, wiki, GameReplays guide)."
+    },
+    {
+     "ref": "weapon:laser",
+     "why": "Its laser belongs to the category rated good against heavy units and the Crawler (manual table, GameReplays)."
+    },
+    {
+     "ref": "cost:low",
+     "why": "At half the price of a main battle tank, a player can field a large pack within the command limit (GameReplays guide, wiki)."
+    },
+    {
+     "ref": "mobility-trait:burrow",
+     "why": "It can travel unseen, slip past cliffs and surface right under its target (manual, GameReplays guides)."
+    },
+    {
+     "ref": "hits:high-air",
+     "why": "Unusually for so small a tank, a large group of them does well against aircraft (wiki)."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "weapon:laser",
+     "why": "On its own the laser does little (manual), so a lone or thinned group loses most of its worth."
+    },
+    {
+     "ref": "damage:energy",
+     "why": "Laser damage is poor against light armour and reinforced buildings, and the tank struggles against soldiers and light vehicles (manual table, wiki)."
+    },
+    {
+     "ref": "armour-class:light",
+     "why": "Its thin armour is what bullets are best at, and a pack dies quickly once enemies turn on it (GameReplays, manual table)."
+    },
+    {
+     "ref": "pattern:web-between-allies",
+     "why": "Keeping the web means bunching up, so one blast wounds several of them together (wiki)."
+    },
+    {
+     "ref": "weapon:laser",
+     "why": "Like every laser unit of the game it has to halt to shoot, so it does no harm with its gun while it closes in or pulls back (wiki, Scorpion tank page)."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "damage:explosive",
+     "why": "Blast weapons catch the whole bunched pack and wear it down fast; the wiki names the Kodiak, Juggernaut and Firehawk among others."
+    },
+    {
+     "ref": "damage:kinetic",
+     "why": "Gun weapons are rated good against Light armour, and GameReplays names them as what this tank is weak to."
+    },
+    {
+     "ref": "sensor:detector",
+     "why": "A detector shows a buried pack before it can surface under its target (manual, GameReplays tip)."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "armour-class:>=heavy",
+     "why": "The web and lasers together are a known answer to slow heavy units and to Crawlers (manual table, wiki, GameReplays guide)."
+    },
+    {
+     "ref": "class:aircraft",
+     "why": "In larger groups they are surprisingly good at shooting down fliers (wiki)."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "pattern:web-between-allies",
+     "why": "Other Spiders are the key partner: the web exists only between several of them (manual, wiki)."
+    },
+    {
+     "ref": "unit:cnc4.nod.spider-tank",
+     "why": "The same reason: massed Spiders are far stronger than their price suggests."
+    },
+    {
+     "ref": "role:anti-armour",
+     "why": "A Widow, a heavy laser tank, can take Spiders aboard, and each one makes it tougher and deadlier (manual, wiki)."
+    },
+    {
+     "ref": "unit:cnc4.nod.widow",
+     "why": "The same reason: only the Widow takes Spiders aboard, up to four before a blue core."
+    },
+    {
+     "ref": "role:anti-infantry",
+     "why": "An escort that clears soldiers and light vehicles covers what the Spiders do badly (wiki)."
+    },
+    {
+     "ref": "unit:cnc4.nod.raider",
+     "why": "The same reason: the wiki names the Raider as their partner."
+    }
+   ],
+   "memorable": "Cheap little spider cars that string a burning web between themselves and surface under a giant to cook it.",
+   "as_player": "You drive a small, quick-to-buy spider car with a weak laser that only fires when you stop. Alone you merely chip away; stay close to other Spider players and the web between you burns whoever is inside. Dig in together, surface under something big, then get out before the blasts arrive, or ride on a friendly Widow to feed its gun.",
+   "sources": [
+    {
+     "url": "https://store.steampowered.com/manual/47700",
+     "title": "Command & Conquer 4: Tiberian Twilight manual (PDF), Steam",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "Launch manual (2010)",
+     "note": "The publisher's manual, hosted by Steam; printed page numbers. Page 21: the Spider Tank's paragraph (weak alone, deadly web when linked) and the Widow's (docking). Page 14: the counter table by weapon category and armour type. Page 11: burrowing. Page 12: weaker armour at the side and rear. Page 31: Arachnophobia. Read with pdftotext and compared by hand, since the copy-check cannot read a PDF.",
+     "supports": [
+      "roles",
+      "armament/0",
+      "armour/models",
+      "sensors/notes",
+      "abilities/0",
+      "abilities/1",
+      "modes/0",
+      "strengths/0",
+      "strengths/1",
+      "strengths/3",
+      "weaknesses/0",
+      "weaknesses/1",
+      "weaknesses/2",
+      "countered_by/1",
+      "countered_by/2",
+      "counters/0",
+      "combos/0",
+      "combos/2"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Spider_tank",
+     "title": "Spider tank, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "version": "Patch 1.03",
+     "note": "Infobox: Tier 1, price, Light armour, abilities (burrow, web, docking in the Widow). Background and In-game sections: four wheeled legs, the web, massing, weakness to soldiers, light vehicles and blast, good work against aircraft in groups, docking. Its gallery shows the body and a linked group.",
+     "supports": [
+      "class",
+      "tier",
+      "cost_band",
+      "armour",
+      "mobility/base",
+      "mobility/notes",
+      "body",
+      "crew/notes",
+      "abilities/1",
+      "strengths/0",
+      "strengths/2",
+      "strengths/4",
+      "weaknesses/1",
+      "weaknesses/3",
+      "countered_by/0",
+      "counters",
+      "combos"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236",
+     "title": "Command & Conquer 4 game info: Nod Offense, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "2010, after launch",
+     "note": "Its entry gives weapon category, armour word and what it is weak to, price, tier, health, the burrow and unburrow orders, the web, the upgrades and the blue core's change.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "armour",
+      "sensors/notes",
+      "armament/0/damage",
+      "armament/0/summary",
+      "abilities/0",
+      "abilities/1",
+      "modes/0",
+      "strengths/1",
+      "weaknesses/2",
+      "countered_by/1"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc4-tip-of-the-week-9-guerilla-warfare",
+     "title": "Tip of the Week #9: Guerrilla Warfare, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "19 June 2010, after patch 1.03",
+     "note": "The part on massed Spider Tanks: bury them, surface under a Crawler or other heavy target, bury again; they are fragile.",
+     "supports": [
+      "abilities/0",
+      "strengths/0",
+      "strengths/2",
+      "strengths/3",
+      "weaknesses/2",
+      "counters/0"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-15-one-percenters-21-30",
+     "title": "Tip of the Week #15: One Percenters 21-30, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "30 August 2010, after patch 1.03",
+     "note": "Points 24, 27 and 28: burrowed units must come up to attack and can be found with detection; lasers hurt everything along their line; burrowing units, Spiders among them, make good ambushes past cliffs.",
+     "supports": [
+      "armament/0/traits",
+      "armament/0/summary",
+      "modes/0",
+      "strengths/3",
+      "countered_by/2"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "roles/primary",
+     "note": "No official profile; the manual's paragraph names no role. Step 4 decides: the counter table rates lasers good against heavy units, although the same paragraph calls this laser weak by itself, which is about its strength and names no target."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Empty. The wiki's role field and prose also speak for anti-air, but a label on the unit and a wiki's own words do not count, and the manual rates lasers only middling against aircraft. Raider fails its speed requirement."
+    },
+    {
+     "path": "mobility/speed",
+     "note": "No figure. The wiki says fast, and its page on the Refractor (https://cnc.fandom.com/wiki/Refractor, read, not cited) has Spiders getting round that very slow tank. Judged as medium, the band the registry note gives the batch's units that have no figure."
+    },
+    {
+     "path": "body/plan",
+     "note": "Spider-frame for the silhouette, although that term expects a walker or drone on many legs; this one rolls on wheels (see atypical). A fixed-gun hull would also fit the nose laser."
+    },
+    {
+     "path": "body/size",
+     "note": "No size data. Medium rests on pictures: on the Widow's wiki page (https://cnc.fandom.com/wiki/Widow, read, not cited) each Spider is far smaller than the heavy tank beside it. A gallery shot on the Scorpion tank wiki page (https://cnc.fandom.com/wiki/Scorpion_tank_(Tiberian_Twilight), read, not cited) has linked Spiders and Avenger tanks in one view, and a Spider is less than half as long. The word tank in its name could instead put it with the large tanks."
+    },
+    {
+     "path": "armour/notes",
+     "note": "How much more side and rear hits do rests on Tip of the Week #23 on GameReplays (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-23-spartan-centurion-unit-comparison, read, not cited because the five places are taken). It compares the Spartan and the Centurion only; the manual gives the rule for all units, with no figures."
+    },
+    {
+     "path": "armament/0/mount",
+     "note": "No text says how the laser is mounted. Body aim rests on pictures from the cited wiki page, which show a short gun at the nose and no turret."
+    },
+    {
+     "path": "armament/0/delivery",
+     "note": "No page describes how the shot travels. Beam is the laser family's default."
+    },
+    {
+     "path": "armament/0/range",
+     "note": "No page gives or compares its reach. Medium is the laser family's default."
+    },
+    {
+     "path": "armament/0/can_target",
+     "note": "Aircraft rest on the wiki's remark about groups and the manual's middling grade against medium air. Buildings are in because the laser family may hit them and a poor grade is still some damage."
+    },
+    {
+     "path": "armament/0/summary",
+     "note": "That it must halt to shoot, here and in weaknesses/4, rests on the Scorpion tank wiki page (https://cnc.fandom.com/wiki/Scorpion_tank_(Tiberian_Twilight), read, not cited), which says it of all laser units. The Blue Tiberium core page (https://cnc.fandom.com/wiki/Blue_Tiberium_core, read, not cited) adds that the core also doubles what the Spider adds to a Widow."
+    },
+    {
+     "path": "abilities/1",
+     "note": "Passive is our reading: no page describes an order for the web. Nothing says how many Spiders or how close, whether it holds while they move, whether it reaches fliers or whether it spares friends."
+    },
+    {
+     "path": "modes/0/summary",
+     "note": "The tip about surfacing to attack speaks of burrowed Nod units in general. The manual says nothing on firing from below, and no page speaks of the web underground."
+    },
+    {
+     "path": "countered_by/2",
+     "note": "Reasoned: the manual and the tip say detection reveals burrowed units; no page names a detector as the Spider's counter."
+    },
+    {
+     "path": "countered_by/0",
+     "note": "The GameReplays guerrilla tip, cited, has massed Spiders hunt the Kodiak, while the wiki warns that the Kodiak's blasts hurt a whole pack. Read as two situations: a sudden ambush from below against a standing fight."
+    },
+    {
+     "path": "combos/2",
+     "note": "What happens to docked Spiders rests on the Widow's wiki page (https://cnc.fandom.com/wiki/Widow, read, not cited): they are let out to fight on when the Widow is destroyed. Docking is coded as the Widow's ability, so the Spider has no entry for it."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent c4",
+   "fit_notes": [
+    {
+     "path": "roles",
+     "used": "anti-armour",
+     "wanted": "raider",
+     "note": "The GameReplays guerrilla tip puts massed Spiders among its hit-and-run attacks: surface under a Crawler, burn it down, dig in and leave. Raider needs at least fast speed, a cloak or a teleport, and the Spider has medium speed and a burrow, so the role is left out."
+    }
+   ],
+   "atypical": [
+    {
+     "path": "body/plan",
+     "rule": "bodies:spider-frame classes vehicle",
+     "note": "A spider-shaped hull on legs that this game plays as an ordinary vehicle."
+    },
+    {
+     "path": "body/plan",
+     "rule": "bodies:spider-frame allowed.mobility wheels",
+     "note": "The legs carry wheels, so it drives instead of walking."
+    }
+   ]
+  },
+  {
+   "id": "cnc4.nod.scorpion-tank",
+   "game": "cnc4",
+   "faction": "nod",
+   "name": "Scorpion Tank",
+   "flavour_affinity": [],
+   "class": "vehicle",
+   "nature": "crewed-machine",
+   "availability": "open",
+   "roles": {
+    "primary": "anti-armour",
+    "secondary": [
+     "disabler",
+     "assault"
+    ]
+   },
+   "tier": {
+    "band": "t1",
+    "gate": "Tier 1",
+    "basis": "A Tier 1 unit of the Nod Offense class (GameReplays, wiki infobox), built by the Offense Crawler with no tier upgrade."
+   },
+   "cost_band": {
+    "band": "medium",
+    "raw": 6,
+    "basis": "Costs the same command points as the two main battle tanks that anchor this game's price bands (GameReplays, wiki infobox), so medium. The points come back when it is lost."
+   },
+   "mobility": {
+    "base": "tracks",
+    "handling": "pivot",
+    "traits": [
+     "burrow"
+    ],
+    "speed": "medium",
+    "notes": "For all its scorpion shape it drives: two broad track units carry the rear and there are no legs (pictures on the wiki pages; no text says so). Pivot is the usual handling for tracks. The official profile grades its pace Medium, a word the registry does not adopt, and a GameReplays guide calls it a slow tank; no figure compares it with the Avenger or Hunter (see uncertain). Underground it moves slower and can pass cliffs (modes/0)."
+   },
+   "body": {
+    "plan": "hull-turret",
+    "size": "large",
+    "notes": "A tracked hull with a cockpit at the front, two large grappling claws ahead of it and a segmented tail that rises from the rear deck with the laser crystal at its tip (pictures). The tail stands in for a turret. The official profile types it a medium tank, and tanks of every weight are large."
+   },
+   "armour": {
+    "class": "medium",
+    "models": [
+     "directional"
+    ],
+    "notes": "Step 1 of the armour-class steps decided: GameReplays gives it the Medium armour word, which the armour_map makes medium, and the wiki infobox agrees. It is not one of the named battle tanks that the registry raises to heavy. Its health is a little under the Avenger's (GameReplays). Directional is a rule of this game for every unit: side hits hurt more and rear hits most (manual, page 12). Where GameReplays measured it, on two other tanks, a side shot did a quarter more and a rear shot half as much again (see uncertain). Digging in adds protection (modes/0)."
+   },
+   "sensors": {
+    "sight": "medium",
+    "traits": [],
+    "basis": "proposal",
+    "notes": "No page read gives it a sight figure or word, so medium is the default. The bought Range Boost widens its sight together with its reach (manual, GameReplays)."
+   },
+   "armament": [
+    {
+     "name": "Obelisk of Light Tail Laser",
+     "slot": "primary",
+     "family": "laser",
+     "damage": "energy",
+     "mount": "limited-arc",
+     "delivery": "beam",
+     "range": "medium",
+     "can_target": [
+      "infantry",
+      "ground-vehicle",
+      "low-air",
+      "high-air",
+      "structure"
+     ],
+     "traits": [
+      "pierce"
+     ],
+     "summary": "Its only gun: a shrunken version of Nod's obelisk beam carried on the tail, powerful enough that the old tank cannon was dropped to feed it (profile). Lasers are rated good against heavy units and the Crawler, middling against medium units on the ground or in the air, and poor against light units and reinforced structures (manual table). It also hurts enemies standing along the line to its target (GameReplays tip), and it cannot fire while the tank is moving (wiki). It is the sting that finishes whatever the claws hold. A blue Tiberium core makes it stronger (see uncertain)."
+    }
+   ],
+   "crew": {
+    "model": "solo",
+    "basis": "proposal",
+    "notes": "No player seats in the source. The wiki speaks of Scorpion pilots and the pictures show a cockpit, so a crewed machine. The claws are an ability and no second weapon, so solo is our proposal."
+   },
+   "abilities": [
+    {
+     "name": "Burrow",
+     "kind": "toggle",
+     "source": "innate",
+     "summary": "One switch with two orders, to dig in and to come back up (GameReplays). It digs with its pincers, needs no stealth generator to stay unseen, and can surface in the middle of enemy troops (profile). The favourite ambush is to creep up on a group that has no detection, or one busy fighting an ally, come up among them and clamp one (GameReplays guide). See modes/0.",
+     "patterns": [
+      "burrow"
+     ]
+    },
+    {
+     "name": "Claw Grasp",
+     "kind": "active",
+     "source": "innate",
+     "summary": "One order seizes an enemy at touching range and another lets it go (GameReplays). The claws take light and medium units only (wiki). A medium vehicle is pinned where it is and shut down by an electromagnetic current that the claws give off at close range; a soldier or lighter unit is lifted clear and can be dragged away (profile). The victim cannot fight back (manual, GameReplays guide) while the tail laser takes it apart (wiki, profile), and GameReplays has the grip itself wear it down slowly. It ends when the Scorpion lets go or the victim dies; no page says what else breaks it, or whether the tank may turn its laser elsewhere meanwhile. Garrisoned soldiers cannot be clamped (GameReplays guide).",
+     "patterns": [
+      "grab-and-hold",
+      "disable-machine"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "burrowed",
+     "name": "Burrowed",
+     "via": "burrow",
+     "summary": "Dug in: unseen unless a detector is near, better protected, slower and able to get up or down cliffs (manual, GameReplays). A GameReplays tip says that Nod's burrowing units have to come up before they attack, so the tail laser is silent below. It remains a ground unit."
+    }
+   ],
+   "on_death": {
+    "outcomes": [
+     "bail-out"
+    ],
+    "basis": "proposal",
+    "notes": "The pages show nothing special: it is destroyed and can be built again. It is a crewed machine outside the infantry class, so the default applies."
+   },
+   "strengths": [
+    {
+     "ref": "pattern:grab-and-hold",
+     "why": "Whatever light or medium unit it catches stops fighting, even one that would otherwise beat it (manual, GameReplays guide)."
+    },
+    {
+     "ref": "weapon:laser",
+     "why": "The tail laser is rated good against heavy units and the Crawler and can cut through both (manual table, profile, wiki)."
+    },
+    {
+     "ref": "mobility-trait:burrow",
+     "why": "It can reach a lone group or an undefended Crawler unseen and surface on top of it (profile, wiki, GameReplays guide)."
+    },
+    {
+     "ref": "hits:high-air",
+     "why": "Its laser also does fair work against medium aircraft, so it is not helpless when fliers arrive (wiki)."
+    }
+   ],
+   "weaknesses": [
+    {
+     "ref": "weapon:laser",
+     "why": "It has to stand still to fire, like every laser unit (wiki, GameReplays guide)."
+    },
+    {
+     "ref": "speed:medium",
+     "why": "It is no sprinter, and an enemy who keeps backing off while firing can pick it apart (GameReplays guide)."
+    },
+    {
+     "ref": "pattern:grab-and-hold",
+     "why": "The claws hold one victim at a time and cannot take heavy units, so a crowd or a heavy tank is not stopped (wiki, GameReplays)."
+    },
+    {
+     "ref": "damage:energy",
+     "why": "Laser damage is poor against light armour, so tough soldiers shrug the beam off (manual table, GameReplays guide)."
+    },
+    {
+     "ref": "armour-class:medium",
+     "why": "Cannon fire is strong against its class of armour (manual table, GameReplays)."
+    }
+   ],
+   "countered_by": [
+    {
+     "ref": "damage:armour-piercing",
+     "why": "Cannons are rated good against medium ground units, and GameReplays names them as what this tank is weak to."
+    },
+    {
+     "ref": "class:infantry",
+     "why": "Massed Zone Troopers resist the beam, outnumber the claws and can garrison to stay out of the claws (GameReplays guide)."
+    },
+    {
+     "ref": "speed:>=medium",
+     "why": "Units that keep moving away stay out of claw reach and punish a tank that cannot shoot on the move (GameReplays guide)."
+    },
+    {
+     "ref": "damage:emp",
+     "why": "The guide has GDI Conductors shut Scorpions down with their EMP weapons."
+    },
+    {
+     "ref": "sensor:detector",
+     "why": "The ambush needs victims who cannot see it coming, so detection near a group spoils it (manual, GameReplays guide)."
+    }
+   ],
+   "counters": [
+    {
+     "ref": "armour-class:<=medium",
+     "why": "Its claws take soldiers and light or medium vehicles out of the fight one by one, which left GDI's early army with little answer (manual, wiki, GameReplays guide)."
+    },
+    {
+     "ref": "armour-class:>=heavy",
+     "why": "The laser is rated good against heavy armour and tears into units such as the Mastodon (manual table, wiki)."
+    },
+    {
+     "ref": "target:structure",
+     "why": "Base defences: turrets fall easily to the tail laser (GameReplays guide). Once a bought upgrade reinforces them they resist it better (manual table; see uncertain)."
+    }
+   ],
+   "combos": [
+    {
+     "ref": "role:support",
+     "why": "The guide's opening builds a couple of Engineers alongside the Scorpions, and Engineers can repair them."
+    },
+    {
+     "ref": "unit:cnc4.shared.engineer",
+     "why": "The same reason: the guide names the Engineer."
+    },
+    {
+     "ref": "role:anti-air",
+     "why": "When the enemy brings aircraft, the guide would add rocket vehicles that shoot upward (GameReplays guide)."
+    },
+    {
+     "ref": "unit:cnc4.nod.mantis",
+     "why": "The same reason: the guide names the Mantis."
+    },
+    {
+     "ref": "role:anti-infantry",
+     "why": "Against soldiers, which the beam hurts little, the guide adds Raiders."
+    },
+    {
+     "ref": "unit:cnc4.nod.raider",
+     "why": "The same reason: the guide names the Raider buggy."
+    }
+   ],
+   "memorable": "It bursts out of the ground, catches a tank in its claws and stings it to death with its tail.",
+   "as_player": "You drive a tracked scorpion with a tail laser that only fires while you stand still. Burrow to get close, come up beside a soldier or a light or medium vehicle, clamp it and let the tail do the rest while your team joins in. Stay clear of cannons, soldiers in cover and anything that keeps its distance.",
+   "sources": [
+    {
+     "url": "https://store.steampowered.com/manual/47700",
+     "title": "Command & Conquer 4: Tiberian Twilight manual (PDF), Steam",
+     "kind": "official",
+     "accessed": "2026-12-26",
+     "version": "Launch manual (2010)",
+     "note": "The publisher's manual, hosted by Steam; printed page numbers. Page 20: the Scorpion's paragraph (tail laser at range, claws up close). Page 14: the counter table by weapon category and armour type. Page 11: burrowing. Page 12: weaker armour at the side and rear. Read with pdftotext and compared by hand, since the copy-check cannot read a PDF.",
+     "supports": [
+      "roles",
+      "armament/0",
+      "armour/models",
+      "sensors/notes",
+      "abilities/1",
+      "modes/0",
+      "strengths/0",
+      "strengths/1",
+      "weaknesses/3",
+      "weaknesses/4",
+      "countered_by/0",
+      "countered_by/4",
+      "counters"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Scorpion_tank_(Tiberian_Twilight)/Profile",
+     "title": "Scorpion tank (Tiberian Twilight)/Profile, Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "version": "Official site text, archived 12 February 2010, before release",
+     "note": "The wiki's copy of the unit's page on the game's official site, commandandconquer.com; the archived original was not opened. Designation and role lines, type medium tank, speed Medium, the tail laser and dropped cannon, the claws with their current and dragging, and burrowing with pincers.",
+     "supports": [
+      "roles",
+      "body",
+      "mobility/notes",
+      "armament/0",
+      "abilities/0",
+      "abilities/1",
+      "strengths/1",
+      "strengths/2"
+     ]
+    },
+    {
+     "url": "https://cnc.fandom.com/wiki/Scorpion_tank_(Tiberian_Twilight)",
+     "title": "Scorpion tank (Tiberian Twilight), Command & Conquer Wiki",
+     "kind": "wiki",
+     "accessed": "2026-12-26",
+     "version": "Patch 1.03",
+     "note": "Infobox: Tier 1, price, Medium armour, the two claws and tail laser, the grab's limit to light and medium units, the blue core change. Game unit section: aircraft and heavy targets, ambushes, no firing on the move. Its pictures show tracks, claws and tail.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "mobility/base",
+      "body",
+      "armament/0",
+      "crew/notes",
+      "abilities/1",
+      "strengths/2",
+      "strengths/3",
+      "weaknesses/0",
+      "weaknesses/2",
+      "counters"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7013236",
+     "title": "Command & Conquer 4 game info: Nod Offense, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "2010, after launch",
+     "note": "Its entry gives weapon category, armour word and what it is weak to, price, tier, health, the burrow and grab orders with their release, the upgrades and the blue core's change.",
+     "supports": [
+      "tier",
+      "cost_band",
+      "armour",
+      "sensors/notes",
+      "armament/0/damage",
+      "abilities/0",
+      "abilities/1",
+      "modes/0",
+      "weaknesses/2",
+      "weaknesses/4",
+      "countered_by/0"
+     ]
+    },
+    {
+     "url": "https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc4-tip-of-the-week-8-the-scorpion-tank",
+     "title": "Tip of the Week #8: The Scorpion Tank, GameReplays.org",
+     "kind": "guide",
+     "accessed": "2026-12-26",
+     "version": "30 May 2010, after patch 1.03",
+     "note": "A strategy article about this unit alone: the clamping opening and the buried ambush, why the grab is so strong, and how GDI can answer it.",
+     "supports": [
+      "mobility/notes",
+      "abilities/0",
+      "abilities/1",
+      "strengths/0",
+      "strengths/2",
+      "weaknesses/0",
+      "weaknesses/1",
+      "weaknesses/3",
+      "countered_by/1",
+      "countered_by/2",
+      "countered_by/3",
+      "countered_by/4",
+      "counters/0",
+      "counters/2",
+      "combos"
+     ]
+    }
+   ],
+   "confidence": "high",
+   "uncertain": [
+    {
+     "path": "roles/primary",
+     "note": "The profile's role and type lines name no role in our words, and the manual's paragraph names none. Step 4 decides: lasers are rated good against heavy units."
+    },
+    {
+     "path": "roles/secondary",
+     "note": "Disabler comes from the claws (step 2). Assault comes last, at step 4, from medium armour and a gun of medium reach. The profile wants it as support for other Nod troops more than as a main battle tank, but no page says it needs others in front of it, and the cited GameReplays guide has it lead the opening push. The wiki also labels the unit anti-air; that is no official text, and the manual rates lasers only middling against aircraft."
+    },
+    {
+     "path": "mobility/base",
+     "note": "Tracks rest on the pictures on the cited wiki pages; no text says how it moves over the ground."
+    },
+    {
+     "path": "mobility/speed",
+     "note": "No figure. The official profile says Medium and a GameReplays guide calls the tank slow; neither word is adopted for this game, so medium is judged, as for the other units of the batch without a figure."
+    },
+    {
+     "path": "body/plan",
+     "note": "A raised tail is not a turret. Hull with turret is chosen because the laser sits on its own mount above the hull, as pictures show; a fixed-gun hull is the other reading, since no page says whether the tail swivels."
+    },
+    {
+     "path": "armour/notes",
+     "note": "How much more side and rear hits do rests on Tip of the Week #23 on GameReplays (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-23-spartan-centurion-unit-comparison, read, not cited because the five places are taken). It compares the Spartan and the Centurion only; the manual gives the rule for all units, with no figures."
+    },
+    {
+     "path": "armament/0/mount",
+     "note": "No page says how far the tail turns. Limited arc follows the mount rule for a gun that the sources place at the tail of a hull (step 3); the profile and the manual both call it a tail laser. This tail arches over the whole tank, so a main turret that turns slowly is the other reading."
+    },
+    {
+     "path": "armament/0/delivery",
+     "note": "No page describes how the shot travels. Beam is the laser family's default."
+    },
+    {
+     "path": "armament/0/range",
+     "note": "The manual and profile only say that the laser works at a distance while the claws work up close; nothing compares its reach. Medium is the laser family's default."
+    },
+    {
+     "path": "armament/0/traits",
+     "note": "Pierce rests on Tip of the Week #15 on GameReplays (https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-15-one-percenters-21-30, read, not cited because the five places are taken), point 27, which names the Scorpion Tank: a laser also damages the enemies on the line to its target."
+    },
+    {
+     "path": "armament/0/summary",
+     "note": "What a blue core changes is disputed. The wiki's page on the core (https://cnc.fandom.com/wiki/Blue_Tiberium_core, read, not cited) has the beam turn into a splitting prism type that hits several times and hard; the unit page and GameReplays list only more damage. The latter are followed and no acquired weapon is recorded.",
+     "sources_disagree": true
+    },
+    {
+     "path": "abilities/1/cooldown",
+     "note": "The wiki infobox has a cooldown figure but does not say what it times. The pages of the Avenger and the Venom (https://cnc.fandom.com/wiki/Avenger_(Tiberian_Twilight) and https://cnc.fandom.com/wiki/Venom_(Tiberian_Twilight), read, not cited) fill the same field although they have no button to time, so it may be the gun's firing interval. No band is given."
+    },
+    {
+     "path": "abilities/1",
+     "note": "No page says whether aircraft can be grabbed, whether the Scorpion can drive or dig while holding a medium vehicle, or what becomes of the victim if the Scorpion is destroyed. An achievement for grabbing is on the wiki's achievements page (https://cnc.fandom.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight/Achievements, read, not cited)."
+    },
+    {
+     "path": "modes/0/summary",
+     "note": "That it must surface to attack comes from the same Tip of the Week #15 (read, not cited), point 24, which speaks of burrowed Nod units in general. It is description only; no coded term rests on it."
+    },
+    {
+     "path": "countered_by",
+     "note": "The guide also backs Sheppard tanks with aircraft against massed Scorpions; aircraft are not listed, since the Scorpion can shoot back and no page says the claws cannot reach them."
+    },
+    {
+     "path": "counters/2",
+     "note": "Early base defences only. The manual's table rates lasers poor against Reinforced armour, but the GameReplays tabs of both Defense classes (https://www.gamereplays.org/commandandconquer4/portals.php?show=index&name=cnc4-gameinfo&tab=7012822 and tab 7013270, read, not cited) give Tier 1 turrets and bunkers Heavy armour, weak to lasers, until a bought upgrade reinforces them. So the guide and the table do not clash."
+    }
+   ],
+   "review": {
+    "status": "unchecked"
+   },
+   "researched_by": "batch r2, agent c4",
+   "lineage": "scorpion-tank",
+   "fit_notes": [
+    {
+     "path": "body/plan",
+     "used": "hull-turret",
+     "wanted": "a tail-mounted gun on a tracked hull with grappling arms",
+     "note": "Neither the turret tank nor the fixed-gun hull describes a gun carried on a raised tail with claws at the front."
+    }
+   ]
+  }
+ ]
+}

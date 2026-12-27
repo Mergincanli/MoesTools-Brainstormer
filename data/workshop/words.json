@@ -364,6 +364,10 @@
       "gives": ["drones"],
       "wants": ["scrap"]
     },
+    "crawl-on-after-death": {
+      "gives": ["second-life"],
+      "wants": []
+    },
     "crush-to-reload": {
       "gives": [],
       "wants": ["reach", "scrap"]
@@ -463,6 +467,21 @@
     "generate-income": {
       "gives": ["crew"],
       "wants": ["guard"]
+    },
+    "grab-and-hold": {
+      "gives": ["hold"],
+      "wants": ["reach", "friends"],
+      "variants": {
+        "drag-off": {
+          "gives": ["grip"]
+        },
+        "living-shield": {
+          "gives": ["grip"]
+        },
+        "swallow-whole": {
+          "gives": ["grip"]
+        }
+      }
     },
     "ground-slam": {
       "gives": ["burst", "area"],
@@ -564,6 +583,10 @@
       "gives": ["fast"],
       "wants": ["reach"]
     },
+    "prime-and-detonate": {
+      "gives": ["burst", "area"],
+      "wants": ["crowd"]
+    },
     "produce-unit-in-field": {
       "gives": ["drones", "crew"],
       "wants": ["guard"]
@@ -592,6 +615,18 @@
       "gives": ["crew"],
       "wants": ["friends"]
     },
+    "recover-wreck": {
+      "gives": [],
+      "wants": ["scrap", "guard"],
+      "variants": {
+        "friendly-salvage": {
+          "wants": ["guard"]
+        },
+        "crane-rebuild": {
+          "wants": ["guard"]
+        }
+      }
+    },
     "refill-on-ally-buff": {
       "gives": ["burst"],
       "wants": ["friends"]
@@ -612,6 +647,10 @@
       "gives": ["tough", "push"],
       "wants": ["time"]
     },
+    "retreat-to-base": {
+      "gives": ["fast"],
+      "wants": []
+    },
     "reveal-area": {
       "gives": ["mark"],
       "wants": ["sight"]
@@ -625,7 +664,7 @@
       "wants": ["friends"]
     },
     "rise-again": {
-      "gives": ["tough"],
+      "gives": ["second-life"],
       "wants": ["friends"]
     },
     "sacrifice-for-allies": {
@@ -639,6 +678,15 @@
     "self-destruct": {
       "gives": ["burst", "area"],
       "wants": ["reach"]
+    },
+    "shed-weapons-for-speed": {
+      "gives": ["flee"],
+      "wants": [],
+      "variants": {
+        "drop-by-choice": {
+          "gives": ["fast"]
+        }
+      }
     },
     "shrink-target": {
       "gives": ["open", "slow"],
@@ -664,6 +712,10 @@
       "gives": ["area"],
       "wants": ["friends"]
     },
+    "spread-infection": {
+      "gives": ["burn"],
+      "wants": ["crowd"]
+    },
     "stack-to-overload": {
       "gives": ["open", "burst"],
       "wants": ["aim"]
@@ -675,6 +727,15 @@
     "steer-orbital-beam": {
       "gives": ["area", "burn"],
       "wants": ["crowd", "guard"]
+    },
+    "strip-effects": {
+      "gives": [],
+      "wants": ["friends"],
+      "variants": {
+        "boost-breaker": {
+          "wants": []
+        }
+      }
     },
     "suppress-with-fire": {
       "gives": ["slow", "stream"],
@@ -704,9 +765,17 @@
       "gives": [],
       "wants": ["reach"]
     },
+    "unpack-into-base": {
+      "gives": [],
+      "wants": ["guard"]
+    },
     "upgrade-in-field": {
       "gives": ["tough"],
       "wants": ["scrap"]
+    },
+    "web-between-allies": {
+      "gives": ["area", "burn"],
+      "wants": ["friends", "crowd"]
     }
   },
   "helps_team": {
@@ -736,6 +805,7 @@
     "mark-target": "all",
     "pull-target": ["ally-rescue"],
     "raise-shield": ["ally-barrier", "bursting-barrier", "shield-dome"],
+    "recover-wreck": ["claim-any-wreck", "friendly-salvage", "crane-rebuild"],
     "retaliate-on-hit": ["thorns-aura"],
     "reveal-area": "all",
     "rewind-self": ["rewind-ally"],
@@ -743,9 +813,12 @@
     "shroud-area": "all",
     "spawn-decoy": ["tell-tale"],
     "spread-favoured-ground": ["planted-nodes", "pour-while-still", "buried-chain", "mending-ground", "barred-ground", "painted-patch"],
+    "strip-effects": ["clean-sweep", "aimed-wipe", "friend-cleanse", "banishing-wipe", "lingering-ward", "cleansing-aura"],
     "suppress-with-fire": ["spotting-suppression"],
     "teleport": ["move-teammates"],
-    "upgrade-in-field": ["team-research"]
+    "unpack-into-base": "all",
+    "upgrade-in-field": ["team-research"],
+    "web-between-allies": ["buddy-wire", "pack-net", "snaring-strands", "noose"]
   },
   "links": [
     {
@@ -1191,6 +1264,7 @@
     },
     "turn": {
       "hold": "Then use {a}: whoever is caught stays where they are.",
+      "grip": "Then use {a} and take one of them out of the fight.",
       "slow": "Then use {a} and they get slower and worse.",
       "burst": "Then use {a} for the big hit.",
       "hide": "Then use {a} and be gone from their screens.",
@@ -1203,12 +1277,13 @@
       "mark": "Then use {a} so everyone sees what is left.",
       "push": "Then use {a} and break up the group.",
       "open": "Then use {a} and let the team shoot at soft metal.",
-      "burn": "Then use {a} and let the ground do the rest.",
+      "burn": "Then use {a} and let it eat away at them.",
       "stream": "Then use {a} and do not let go."
     },
     "out": {
       "hide": "Leave behind {a}.",
       "fast": "Leave on {a}, before they reload.",
+      "flee": "Once you are badly hurt, {a} gets you out.",
       "push": "Throw them off with {a} and back away.",
       "area": "Leave {a} between you and them.",
       "tough": "Back out slowly. {A} {a:covers|cover} you.",

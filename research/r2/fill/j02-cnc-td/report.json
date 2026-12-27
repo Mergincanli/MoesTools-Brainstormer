@@ -1,0 +1,334 @@
+{
+ "file_written": "data/units/cnc-td.json",
+ "units": [
+  "cnc-td.nod.chem-warrior",
+  "cnc-td.gdi.grenadier"
+ ],
+ "validator_result": "OK (no error and no ATYPICAL line for either unit; the warnings and ATYPICAL lines printed belong to other games' files)",
+ "copy_check_result": "Exit 0: the 7 cited web pages checked from cache, no shared runs of 6+ words. The manual PDF is not read by the copy-check; my own six-word comparison of the two records against pdftotext output (and against the other cached Tiberian Dawn pages) found no shared runs.",
+ "hesitations": [
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "tier",
+   "chosen": "t3, gate Temple of Nod; basis says no page explains the gate",
+   "alternatives": [
+    "a stated design reason"
+   ],
+   "reason": "The rule is clear (registry tier_map plus IDATA.CPP asking for the Advanced Communications Center slot, which HOUSE.CPP lets the Temple fill). The sources are silent on why a 300-credit soldier waits for the top building."
+  },
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "roles/secondary",
+   "chosen": "empty",
+   "alternatives": [
+    "area-denial"
+   ],
+   "reason": "Area denial would need a lingering zone; the manual speaks of a short-lived cloud, the code leaves nothing behind."
+  },
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "armament/0/traits",
+   "chosen": "splash, friendly-fire",
+   "alternatives": [
+    "splash, friendly-fire, zone"
+   ],
+   "reason": "Manual and wiki describe a brief gas cloud; CONST.CPP and ADATA.CPP show one blast and no damage over time. Code taken to decide, recorded as sources_disagree. The code's blast radius is small but no page calls it tiny, so splash stays."
+  },
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "armament/0/can_target",
+   "chosen": "infantry, ground-vehicle, structure, naval",
+   "alternatives": [
+    "without naval"
+   ],
+   "reason": "The naval rule applies to games with ships; the only ship is the campaign-only Gunboat (UDATA.CPP marks it targetable). No page says anything about spraying it."
+  },
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "armament/0/delivery",
+   "chosen": "projectile",
+   "alternatives": [
+    "beam"
+   ],
+   "reason": "The code fires an unseen but travelling bullet (BBDATA.CPP); projectile is also the chemical family's default."
+  },
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "abilities/0",
+   "chosen": "triggered ability for the run-when-hit behaviour, empty patterns",
+   "alternatives": [
+    "no ability, only a note or a reason in countered_by"
+   ],
+   "reason": "abilities[] allows a passive or triggered entry when a source describes a distinct state no term covers. Only the code does (a named run-away flag, plus the fear routine); no page mentions it, and the 2020 code switches it off. Please have this checked: it is read from code, not seen in play, and it is a drawback, not a button."
+  },
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "abilities/0/kind",
+   "chosen": "triggered",
+   "alternatives": [
+    "passive"
+   ],
+   "reason": "Each hit starts a fright that wears off; a standing state could also read as passive."
+  },
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "strengths/0",
+   "chosen": "immune:toxic",
+   "alternatives": [
+    "no immunity link"
+   ],
+   "reason": "The registry note orders it. The code books Tiberium harm as fire and the spray as high explosive, so he is not immune to another Chem Warrior's spray, the only toxic weapon in the game."
+  },
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "weaknesses/4",
+   "chosen": "weapon-trait:friendly-fire, with the death burst named in the same reason",
+   "alternatives": [
+    "leave the burst to on_death.notes only"
+   ],
+   "reason": "No link kind points at an on-death outcome; rule 5 hangs a problem on the part that causes it, and a death burst has no such part."
+  },
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "countered_by/4",
+   "chosen": "range:long, reasoned",
+   "alternatives": [
+    "leave out"
+   ],
+   "reason": "Rests on his short reach and the run-away code; no source names long-reaching units."
+  },
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "counters",
+   "chosen": "class:infantry only",
+   "alternatives": [
+    "also armour-class:light",
+    "also target:structure"
+   ],
+   "reason": "The wiki page calls the gas effective on light armour in one section and says never to use it on vehicles in another. No source names buildings, although the warhead hits concrete at full strength."
+  },
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "combos",
+   "chosen": "role:anti-armour, role:anti-air, pattern:carry-passengers (all reasoned)",
+   "alternatives": [
+    "empty list"
+   ],
+   "reason": "No source names a partner; rule on matchups allows an escort for a weakness a page names. The APC ride is the weakest of the three."
+  },
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "body/plan",
+   "chosen": "humanoid",
+   "alternatives": [
+    "power-suit"
+   ],
+   "reason": "No source read speaks of a suit or armour for him."
+  },
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "armour/class",
+   "chosen": "unarmoured",
+   "alternatives": [
+    "light"
+   ],
+   "reason": "Code health is above the Minigunner's (70 against 50), but the soldier rule turns on armour type, and he has none."
+  },
+  {
+   "unit": "cnc-td.gdi.grenadier",
+   "path": "roles/primary",
+   "chosen": "siege",
+   "alternatives": [
+    "assault",
+    "anti-infantry"
+   ],
+   "reason": "Step 3 (lobbed and long) settles it, as the registry note says, although the manual calls him all-round. Reported as the rule problem the note asks for."
+  },
+  {
+   "unit": "cnc-td.gdi.grenadier",
+   "path": "roles/secondary",
+   "chosen": "anti-infantry",
+   "alternatives": [
+    "empty list"
+   ],
+   "reason": "Splash gives anti-infantry unless the data has soldiers resist the damage type. High explosive does 0xE0 of 0x100 to unarmoured soldiers (CONST.CPP), a slight cut. Read as not resisting; the rule gives no size for resist."
+  },
+  {
+   "unit": "cnc-td.gdi.grenadier",
+   "path": "sensors/sight",
+   "chosen": "medium (proposal), lifts the shroud as far as the Minigunner",
+   "alternatives": [
+    "as the manual has it: further than a rifle soldier"
+   ],
+   "reason": "Manual says he sees further; IDATA.CPP gives both a sight of 1. Code decides for this game."
+  },
+  {
+   "unit": "cnc-td.gdi.grenadier",
+   "path": "armour/class",
+   "chosen": "unarmoured",
+   "alternatives": [
+    "light"
+   ],
+   "reason": "The wiki infobox lists Kevlar vests (GDI). Manual says no armour, the code has no armour type, and the registry note has every soldier unarmoured."
+  },
+  {
+   "unit": "cnc-td.gdi.grenadier",
+   "path": "armament/0/family",
+   "chosen": "explosives",
+   "alternatives": [
+    "artillery"
+   ],
+   "reason": "A thrown grenade is explosives by the family and its tie-break; the artillery term also speaks of lobbing shells over cover but concerns guns and mortars."
+  },
+  {
+   "unit": "cnc-td.gdi.grenadier",
+   "path": "armament/0/can_target",
+   "chosen": "infantry, ground-vehicle, structure, naval",
+   "alternatives": [
+    "without naval"
+   ],
+   "reason": "Same naval question as the Chem Warrior: only the campaign Gunboat."
+  },
+  {
+   "unit": "cnc-td.gdi.grenadier",
+   "path": "counters/2",
+   "chosen": "class:vehicle, listed last",
+   "alternatives": [
+    "armour-class:light",
+    "leave vehicles out"
+   ],
+   "reason": "Wiki and StrategyWiki claim use against vehicles (at a distance); the warhead table lets steel armour take only a quarter. Marked sources_disagree."
+  },
+  {
+   "unit": "cnc-td.gdi.grenadier",
+   "path": "countered_by/1",
+   "chosen": "weapon:machine-gun, reasoned from the Nod Buggy",
+   "alternatives": [
+    "role:anti-infantry",
+    "leave out"
+   ],
+   "reason": "The manual names the Buggy as a hit-and-run soldier killer; that it beats a Grenadier rests on its longer reach and speed in the code. The Humvee carries a like gun, but the manual also says explosives hurt it, so the reason names only the buggies."
+  },
+  {
+   "unit": "cnc-td.gdi.grenadier",
+   "path": "combos/0",
+   "chosen": "pattern:build-cover",
+   "alternatives": [
+    "empty",
+    "a unit: link"
+   ],
+   "reason": "The wiki names walls and cliffs as the place to fight from; walls here are built by the base, not by a unit."
+  },
+  {
+   "unit": "cnc-td.gdi.grenadier",
+   "path": "weaknesses",
+   "chosen": "includes delivery:lobbed although it is also a strength",
+   "alternatives": [
+    "drop the weakness"
+   ],
+   "reason": "The slow, scattered throw is from BULLET.CPP and BBDATA.CPP only."
+  },
+  {
+   "unit": "cnc-td.gdi.grenadier",
+   "path": "strengths/4",
+   "chosen": "speed:medium",
+   "alternatives": [
+    "leave out"
+   ],
+   "reason": "A small edge (1.25 of the reference, still in the medium band); kept because the manual names it."
+  },
+  {
+   "unit": "cnc-td.gdi.grenadier",
+   "path": "lineage",
+   "chosen": "grenadier",
+   "alternatives": [
+    "leave out"
+   ],
+   "reason": "Red Alert and Renegade grenadiers share the name and job; the wiki's See also links them. The Tiberian Sun Disc Thrower is left out as a different name."
+  }
+ ],
+ "gaps": [
+  {
+   "unit": "cnc-td.gdi.grenadier",
+   "path": "armament/0/traits",
+   "used": "splash",
+   "wanted": "breaks walls",
+   "note": "No weapon trait says a weapon can knock down walls and fences, a main selling point of the grenade."
+  },
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "strengths/0",
+   "used": "immune:toxic",
+   "wanted": "immunity to a harmful ground resource",
+   "note": "Tiberium underfoot is a terrain hazard, booked by the code as fire; no link names it."
+  },
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "abilities/0/patterns",
+   "used": "empty",
+   "wanted": "panic-flee",
+   "note": "No pattern covers a unit that runs about by itself when hit."
+  }
+ ],
+ "unclear_rules": [
+  {
+   "topic": "Naval targets in a game whose only ship is campaign scenery",
+   "note": "The naval rule says games with ships list naval on ground weapons. Tiberian Dawn has the campaign Gunboat only. The batch should settle it once for all cnc-td units."
+  },
+  {
+   "topic": "Splash and 'soldiers resist its damage type'",
+   "note": "In cnc-td high explosive and fire do slightly less than full damage to unarmoured soldiers. The rule does not say whether any cut counts as resisting; this decides anti-infantry for the Grenadier."
+  },
+  {
+   "topic": "Code-only behaviours as abilities",
+   "note": "Whether a flag and routine in released source code count as a source describing a distinct state, when no page a player reads mentions it."
+  },
+  {
+   "topic": "Siege for the Grenadier",
+   "note": "Roles step 3 makes an all-round grenade thrower siege because a lobbed weapon just reaches long against a very short reference rifle."
+  },
+  {
+   "topic": "Weakness that lives in an on-death outcome",
+   "note": "A death burst that hurts friends has no link kind; I hung it on the grenade family (Grenadier) and on friendly-fire (Chem Warrior)."
+  },
+  {
+   "topic": "Five source slots and code-heavy games",
+   "note": "Many codes rest on several source files of one site, so most are named in uncertain entries instead of cited."
+  }
+ ],
+ "new_mechanics": [
+  {
+   "unit": "cnc-td.nod.chem-warrior",
+   "path": "abilities/0",
+   "proposed_id": "panic-flee",
+   "summary": "Being hit frightens the unit so that for a while it bolts about on its own and cannot keep firing. The enemy exploits it with any steady or long-reaching fire; the owner can only order it away or keep it from being hit first.",
+   "pages": [
+    "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/INFANTRY.CPP",
+    "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/IDATA.CPP",
+    "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/INFANTRY.H"
+   ]
+  }
+ ],
+ "pages_read_not_cited": [
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BBDATA.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BULLET.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/COMBAT.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/DRIVE.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/HOUSE.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/BUILDING.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/SIDEBAR.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/TERRAIN.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/INFANTRY.H",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/UDATA.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/ADATA.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/ANIM.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/CELL.CPP",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/CONST.CPP (cited for the Grenadier, only named in uncertain for the Chem Warrior)",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Tiberian_Dawn/main/INFANTRY.CPP (cited for the Chem Warrior, only named in uncertain for the Grenadier)",
+  "https://raw.githubusercontent.com/electronicarts/CnC_Remastered_Collection/master/TIBERIANDAWN/IDATA.CPP",
+  "https://cnc.fandom.com/wiki/Minigunner_(Tiberian_Dawn)",
+  "https://cnc.fandom.com/wiki/Damage_Calculation_(Tiberian_Dawn)"
+ ],
+ "source_problems": "StrategyWiki (Nod units, Chem Warrior text) gives the Chem Warrior over a quarter more health than the flame trooper, but IDATA.CPP gives both 70. The manual (printed page 35) says the Grenadier sees further than other infantry; the code gives him the Minigunner's sight of 1. The wiki's Chemical Warrior page calls the gas good against light armour in Background and says to keep him off vehicles in Game unit. The wiki's Grenadier infobox shows a cooldown of 50 where CONST.CPP and StrategyWiki have 60 (not used). The wiki's Grenadier infobox also lists Kevlar vests against the manual's lack of armour.",
+ "tool_problems": []
+}

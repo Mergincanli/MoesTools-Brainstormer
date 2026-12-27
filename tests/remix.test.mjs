@@ -90,10 +90,10 @@ describe('a remix', () => {
     const flat = { ...data, rules: { ...data.rules, defaults: { ...data.rules.defaults, remix: { ...data.rules.defaults.remix, favoured_times: 1 } } } }
     const own = d => seeds(120).filter(seed => {
       const r = roll(d, { seed, spice: 3, inputs: {}, remix: [{ from: ZERGLING, gives: ['body'] }, { from: REAPER, gives: ['weapon'] }] })
-      return r.ok && r.card.parts.mobility.speed === data.units[ZERGLING.slice(5)].mobility.speed
+      return r.ok && r.card.parts.armour.class === data.units[ZERGLING.slice(5)].armour.class // an uncommon value: its speed, medium, is the usual one, so it shows little
     }).length
     const [favoured, usual] = [own(data), own(flat)]
-    assert.ok(favoured > usual * 1.2, `${favoured} against ${usual} of 120 cards have the speed of the first unit`)
+    assert.ok(favoured > usual * 1.2, `${favoured} against ${usual} of 120 cards have the armour of the first unit`)
   })
 
   it('a lock on a value of its own changes nothing else (T2)', () => {

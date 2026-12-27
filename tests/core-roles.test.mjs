@@ -76,17 +76,17 @@ describe('G5 and T4: a role the user chooses can be held everywhere but one plac
 })
 
 describe('the patterns the model offers (section 4)', () => {
-  it('signature candidates: at spice 1 from 10 (Soviet aircraft T1) to 34; at spice 5 from 49 (aircraft T1) to 94 (walker T3)', () => {
+  it('signature candidates: at spice 1 from 10 (Soviet aircraft T1) to 34; at spice 5 from 52 (aircraft T1) to 103 (walker T3)', () => {
     const count = (c, t, f, s) => [...reach(c, t, f, s).patterns.values()].filter(p => p.signature.length > 0).length
     const one = combos().map(({ c, t, f }) => count(c, t, f, 1))
     assert.equal(Math.min(...one), 10)
     assert.equal(Math.max(...one), 34)
     assert.equal(count('aircraft', 't1', 'soviet', 1), 10)
     const five = CLASSES.flatMap(c => TIERS.map(t => count(c, t, 'soviet', 5)))
-    assert.equal(Math.min(...five), 49)
-    assert.equal(Math.max(...five), 94)
-    assert.equal(count('aircraft', 't1', 'soviet', 5), 49)
-    assert.equal(count('walker', 't3', 'soviet', 5), 94)
+    assert.equal(Math.min(...five), 52)
+    assert.equal(Math.max(...five), 103)
+    assert.equal(count('aircraft', 't1', 'soviet', 5), 52)
+    assert.equal(count('walker', 't3', 'soviet', 5), 103)
   })
 
   it('G5: repair-allies is out at spice 1 in the 36 combinations its own rarity allows: the repair tool it implies is uncommon', () => {

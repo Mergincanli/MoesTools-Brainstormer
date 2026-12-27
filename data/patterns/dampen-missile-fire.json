@@ -16,7 +16,7 @@
     "Fire missiles from outside the field's edge at targets outside it, or kill the field unit first with weapons it does not affect.",
     "Disable or destroy the source; it is usually a support unit or device that needs an escort."
   ],
-  "source_units": ["tempest-rising.gdf.shieldmaiden"],
+  "source_units": ["cnc4.gdi.spanner", "tempest-rising.gdf.shieldmaiden"],
   "other_examples": [
     {
       "game": "tempest-rising",
@@ -103,17 +103,17 @@
     "summary": "A support unit that plants itself and throws a wide jamming field around it: enemy rocket and missile launchers inside fire much more slowly, so the team holding that ground can shrug off rocket-heavy attackers. Moving switches the field off.",
     "as_user": [
       "Go where your team holds ground or pushes, and your field covers them by itself; there is no key to press.",
-      "You read the enemy line-up: your field blunts rocket troops, missile vehicles and launcher defences, so you pick your fights.",
+      "Read the enemy line-up: go where the fire you can slow is hurting your team most.",
       "Every time you move to stay alive the field drops, so you choose between safety and protection.",
       "Plant near enemy missile defences while your team assaults them, and their fire slows to a trickle."
     ],
     "as_target": [
-      "Inside the field your rockets and missiles do far less, and an interference icon on your HUD warns you.",
+      "Inside the field the fire it slows does far less, and an interference icon on your HUD warns you.",
       "Back out of the field before you fire, and pick targets your shots can reach without crossing it.",
       "Push the field unit to make it move, or kill it with weapons it does not affect."
     ],
     "teammates": [
-      "Allies holding ground inside the field take much less rocket and missile fire.",
+      "Allies holding ground inside the field take much less of the fire it slows.",
       "Keep enemies off the source of the field: if it is destroyed, the protection goes with it.",
       "Counter-pick: the enemy team has to bring guns or artillery instead of rockets once a field unit shows up."
     ],
@@ -202,11 +202,36 @@
     {
       "id": "slow-all-attacks",
       "name": "Slow all attacks",
-      "summary": "A small field around the unit slows the attack rate of every enemy inside it, whatever their weapon. It does not stack.",
+      "summary": "It slows the attack rate of every enemy close by, whatever their weapon. It does not stack.",
       "min_spice": 4,
-      "seen_in": "Dota 2 Shiva's Guard Freezing Aura",
+      "seen_in": "Dota 2 Shiva's Guard Freezing Aura; Command & Conquer 4 Spanner (Weapon Dampeners, pressed)",
       "overrides": {
-        "excludes": ["mobility:jet"]
+        "kinds": ["active", "passive"],
+        "excludes": ["mobility:jet"],
+        "adds_strengths": [
+          {
+            "ref": "pattern:dampen-missile-fire",
+            "why": "Enemies close to it shoot less often, whatever they carry, so its team takes less of every kind of fire."
+          }
+        ],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:dampen-missile-fire",
+            "why": "It works only close by, so it has to come near the very guns it wants to slow."
+          }
+        ],
+        "counters": [
+          {
+            "ref": "range:<=short",
+            "why": "Enemies who fight up close are within its reach, so their attacks come slower."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "range:>=long",
+            "why": "Long guns fire at full speed from outside its reach."
+          }
+        ]
       }
     }
   ],
