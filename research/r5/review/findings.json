@@ -1,12 +1,12 @@
 {
   "batch": "r5",
-  "review_run": "Eight reviewers on 27 December 2026: three for the units (one per game), one for the units side by side, two for the 12 pattern files, one for the record and one for the tools. A second reader of another model family tried to refute each finding. Then one agent checked that every fix had landed and one looked for new faults.",
+  "review_run": "Eight reviewers on 27 December 2026: three for the units (one per game), one for the units side by side, two for the 12 pattern files, one for the record and one for the tools. A second reader of another model family tried to refute each finding. After the fixes and the join with batch R2, three more reviewers (round: check of the fixes) looked whether every fix had landed, for new faults, and at the join; a second reader tested those findings too.",
   "counts": {
-    "found": 40,
-    "confirmed": 38,
-    "refuted": 2,
+    "found": 69,
+    "confirmed": 66,
+    "refuted": 3,
     "without_verdict": 0,
-    "fixed": 38,
+    "fixed": 66,
     "for_mustafa": 0,
     "open": 0
   },
@@ -427,7 +427,7 @@
       "severity": "minor",
       "file": "research/r5/patterns/README.md (Pairs that look alike)",
       "summary": "One look-alike pair is missing from the list for Mustafa: Phase through walls (Ghost walk, Thrown clear, Burst out) with Dash (Untouchable dash). An approved pair already keeps Untouchable dash apart from Phase out for a reason that fits the ghost walk just as well, and pair 3 puts the ghost walk beside Phase out.",
-      "evidence": "data/generator/rules.json, same_mechanic, note L2-11 (dash / untouchable-dash with become-invulnerable / phase-out, \"repeat\"): two keys that make the unit untouchable while it slips through or away, answered by waiting it out, silencing it first and punishing the end. The three twists of phase-through-walls do the same and have the same answers (counterplay[0] and [1]). Both can stand on one card: with the two abilities locked, 30 of 30 rolls succeed for each of the three twists. It takes a lock or a remix: in 6,000 free rolls with the ghost walk the dash never came up, so the effect is small.",
+      "evidence": "data/generator/rules.json, same_mechanic, note L2-11 (dash / untouchable-dash with become-invulnerable / phase-out, \"repeat\"): two keys that make the unit untouchable while it slips through or away, answered by waiting it out, silencing it first and punishing the end. The three twists of phase-through-walls do this too, with the same answers (counterplay[0] and [1]). Both can stand on one card: with the two abilities locked, 30 of 30 rolls succeed for each of the three twists. It takes a lock or a remix: in 6,000 free rolls with the ghost walk the dash never came up, so the effect is small.",
       "fix": "Add a row 14 to the table: \"Phase through walls (Ghost walk, Thrown clear, Burst out) | Dash (Untouchable dash) | Two keys that make you untouchable while you slip through or away. The rules already keep the dash apart from Phase out for this reason.\" and change \"these 13\" and \"13 pairs\" to 14 in this file, and in the pull request text (workspace r5/pr-body.md, lines 23 and 24, gives 13 twice).",
       "verdict": {
         "real": true,
@@ -521,7 +521,7 @@
         "better_fix": "The proposed sentence overstates the tier limit: docs/generator-rules.md section 6 says three borderline stuns are open at tier 1. Write: 'The word lists and the field rules did not change. Two of the new abilities stun, so they joined the generator's list of stuns, under the same limits as the others.' Adding the wild dance to decision 4 of the report is optional."
       },
       "status": "fixed",
-      "commit": "1c0b724"
+      "note": "the fix is in the text of pull request 25; the report has the same sentence"
     },
     {
       "dimension": "record",
@@ -537,7 +537,7 @@
         "evidence": "research/r5/patterns/README.md, 'Pairs that look alike': every row names versions. src/core/patterns.ts, sideMatches (lines 91-93) and sameMechanic (97-99), match the listed variants. A script over data/patterns: Phase through walls has 3 of 5 versions in the pair, Become invulnerable 2 of 10 in row 3 (and 1 more in row 4)."
       },
       "status": "fixed",
-      "commit": "1c0b724"
+      "note": "the fix is in the text of pull request 25; the report has the same sentence"
     },
     {
       "dimension": "record",
@@ -692,6 +692,522 @@
       },
       "status": "fixed",
       "commit": "1c0b724"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "closure",
+      "id": "CL-01",
+      "severity": "major",
+      "file": "research/r5/merge/consistency.json; research/r5/patterns/README.md; research/r5/patterns/result.json; research/r5/prep/editors.json; research/r5/prep/prep-dow1.json; research/r5/prep/prep-supcom.json; research/r5/fill/hesitations.md; research/r5/fill/u1-uaw/report.json; research/r5/review/findings.json; research/r5/rule-problems.md; research/registry-notes/games-r5.md; research/registry-notes/games-r1.md",
+      "summary": "RR-02 and tooling-2 are only partly closed. The three passages they named are reworded, but the copy-check they asked to run again still fails. With the page cache as it is now it finds 16 shared runs of six words in 12 files of the notes and the record. The runbook wants zero before the push. All are everyday phrases that match unrelated pages, so nothing was copied, but the gate is red. One of them is in the new findings.json itself.",
+      "evidence": "The offline copy-check named 16 shared runs in 12 files, all everyday phrases.",
+      "fix": "Each passage is reworded.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The three places of RR-02 are clean, but the same command still fails with 16 shared runs in 12 files, the ones the finding lists. They read as chance matches of everyday phrases and page names, not copying, so minor rather than major would be my weight. The gate is red all the same. The two hits in games-r1.md stand on main already.",
+        "evidence": "The same command gave the same list."
+      },
+      "status": "fixed",
+      "commit": "fbd94de",
+      "note": "the same passages as REG-10; the details are left out here, so that the record does not repeat them"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "closure",
+      "id": "CL-02",
+      "severity": "minor",
+      "file": "data/units/uaw.json (uaw.hierarchy.phase-tank, review)",
+      "summary": "The CONS-05 fix changed a checked text without taking it off the checked list. The Phase Tank is one of the sampled units. Its armament/1/summary got two new sentences in the final review, but the path still stands in review.checked_paths and the notes do not name it. So the record says a checker read sentences that did not exist then.",
+      "evidence": "A script compared every changed path between abb7f3e and 1c0b724 with review.checked_paths of the same record: this is the only hit. The added text says that a slave's own kills nearly always make more, and that the radiation spares no ally from another side. research/r5/checker/checks.json has \"armament/1/summary\" as ok, for the old text. docs/research-runbook.md line 191 (section 6, step 5): a path changed after the check is left out of checked_paths and named in the notes. The same record already does this for armament/0/summary, and rise-again.json does it for its reworded weakness (PA-4).",
+      "fix": "In uaw.hierarchy.phase-tank remove \"armament/1/summary\" from review.checked_paths, and add at the end of review.notes: \"Also changed after the check, in the final review: armament/1/summary (what the slaves' own kills do, and that the radiation does not spare allies from another side).\" Then npm run format, manifest and cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The Phase Tank is checked, armament/1/summary still stands in checked_paths, the sentences were added after the check, and the review note names only armament/0/summary.",
+        "evidence": "data/units/uaw.json, uaw.hierarchy.phase-tank review and armament/1/summary. A script compared every changed path since abb7f3e with checked_paths: this was the one hit in the files that existed then. docs/research-runbook.md section 6, step 5 (a path changed after the check is left out and named in the notes). The proposed edit on a scratch copy: validate OK."
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "closure",
+      "id": "CL-03",
+      "severity": "minor",
+      "file": "the draft pull-request text (workspace r5/pr-body.md); research/r5/review/findings.json (RR-05, RR-06)",
+      "summary": "RR-05 and RR-06 are marked fixed in commit 1c0b724, but the draft still has both old wordings, and that commit cannot hold the fix because the draft is not in the repository. RR-06 matters most: Mustafa would approve \"they never share a card\", while the pairs hold only for the named versions of each ability.",
+      "evidence": "pr-body.md (last changed 03:10, before the review): the TL;DR still ends its first paragraph with \"The word lists and the rules did not change.\" Decision 2 has no line about versions, and option A still says \"They never share a card.\" `git show 1c0b724 --stat` lists no pull-request text; the live text of pull request 25 is an older in-progress version without these questions. The pairs table in research/r5/patterns/README.md names versions in brackets, and mayJoin in src/core/patterns.ts compares the version for same_mechanic. The draft may be in rework now, so check the final text against this. Numbers are left aside here, as asked.",
+      "fix": "TL;DR: \"The word lists and the field rules did not change. Two of the new abilities stun, so they joined the generator's list of stuns, under the same limits as the others.\" Decision 2, before the options: \"Each pair counts only for the versions of the two abilities that are alike. Other versions can still share a card.\" Option A: \"Put them all on the list. Those versions never share a card.\" In findings.json, for RR-05 and RR-06, drop the commit and say that the fix is in the pull-request text; keep \"fixed\" only once it is there.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed as of this check: pr-body.md has not changed since 03:10, before the review fixes, and still holds both old wordings, while findings.json marks RR-05 and RR-06 fixed in a commit that cannot contain the draft. The draft may be in rework now, so this is a check to make on the final text.",
+        "evidence": "the workspace (modified 03:10; 1c0b724 is from 04:05): the TL;DR still says the rules did not change; decision 2 option A still has the pairs never sharing a card, with no word on versions. git show --stat 1c0b724 lists no pull-request text. findings.json: both entries fixed, commit 1c0b724. data/generator/rules.json hard_control: only stun-pulse of unleash-on-death and wild-dance of chain-leap are listed, one variant of five each.",
+        "better_fix": "The proposed TL;DR sentence overstates in the same way as RR-06: only one version of each ability stuns. Write: 'The word lists and the field rules did not change. One version each of two new abilities stuns, so those two versions joined the generator's list of stuns, under the same limits as the others.' The rest of the proposed fix is right."
+      },
+      "status": "fixed",
+      "note": "fixed in the text of pull request 25"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "closure",
+      "id": "CL-04",
+      "severity": "minor",
+      "file": "research/r5/patterns/README.md (Loose points, `live-on-a-clock`)",
+      "summary": "The line added for PA-3 is not true. It says that live-on-a-clock never shares a card with an ability that heals its user, and that only two twists of other abilities heal a little. A whole ability, heal-from-debuff, heals its user and is not barred, and more twists than two heal too. The data fix itself (feed-to-grow barred) works.",
+      "evidence": "data/patterns/live-on-a-clock.json, generator.conflicts_with: drain-health, feed-to-grow, heal-self. data/patterns/heal-from-debuff.json has no conflicts_with, and every one of its five twists gives the unit health. Script with roll(): signature locked to heal-from-debuff/home-field (passive), spice 3, seeds c0 to c799: 3 cards also take live-on-a-clock (c99, c562, c771, all short-flight); own-fire: 1 (c556). In 8,000 more rolls at spice 4 it came 7 times, never with kept-by-healing, so no card seen contradicts itself. With feed-to-grow/eat-and-grow locked: 0 of 800. Twists that also heal: borrowed-time of become-invulnerable, untouchable-dash of dash, frenzy-and-sustain of rage-when-wounded.",
+      "fix": "Replace the bullet by: \"- **`live-on-a-clock`** never shares a card with `heal-self`, `drain-health` or `feed-to-grow`. Other abilities that give their user health are not barred: `heal-from-debuff`, and single twists such as Frozen shell of `become-invulnerable` and Mend below of `burrow` (a twist cannot be barred on its own). The case is rare.\" No data change is needed.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: the bullet is false, because heal-from-debuff heals its user and is not barred. The finding is wrong on two points, though: a card can contradict itself, and a data change is worth making. The passive heal-from-debuff twists did not meet the passive clock twists (passive budget), but Absorb shots is a channel, and it does: such a card turns enemy energy shots into health and also says that only a teammate's healing or repairs can top the clock up.",
+        "evidence": "data/patterns/live-on-a-clock.json conflicts_with: drain-health, feed-to-grow, heal-self; heal-from-debuff.json has none. roll() with the signature locked to heal-from-debuff/absorb-shots (channel, medium), spice 4, seeds a0 to a1499: 3 cards take kept-by-healing and 1 takes fed-by-fighting (whose text says no healer can help). Seed a226 rendered with scripts/lib/render-card.mjs prints both the energy-shot heal and the teammate-only line. Home field at spice 3, seeds c0 to c799, took short-flight 3 times, as the finding says. 6,000 free rolls at spice 5: the two never met, so it takes a lock or a remix.",
+        "better_fix": "As for PA-3, fix the data: in data/patterns/live-on-a-clock.json set generator.conflicts_with to drain-health, feed-to-grow, heal-from-debuff, heal-self (the pattern is unchecked, so no checked path to drop). Then npm run format, manifest, cards, docs, coverage, top30. Tried on a scratch copy: validate OK, check-generator-data PASSED, pattern-lines 4 of 4, measure 7 of 7, and locking both is refused. README bullet: '- **`live-on-a-clock`** never shares a card with `heal-self`, `drain-health`, `feed-to-grow` or `heal-from-debuff`. Some single twists of other abilities also give health back, such as Frozen shell of `become-invulnerable` and Mend below of `burrow`. A twist cannot be barred on its own, so those can still meet it. The case is rare.'"
+      },
+      "status": "fixed",
+      "commit": "fbd94de",
+      "note": "fixed in the data as well: heal-from-debuff is barred now"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "closure",
+      "id": "CL-05",
+      "severity": "minor",
+      "file": "data/units/uaw.json (uaw.hierarchy.habitat-walker, uncertain armament/3)",
+      "summary": "The CONS-05 fix added a new fact to the Habitat Walker without saying where it comes from. Its armament/3 summary now says that the radiation does not spare allies from another side. That rests only on a tip on the Defiler page, which the unit neither cites nor names. Orlok got that source in his uncertain note, and the Phase Tank's note already names the Defiler page.",
+      "evidence": "data/units/uaw.json: the five sources of the Habitat Walker are its own page, an older revision of it, Hierarchy, Novus_Units and Ohm_Robot. Its uncertain entry at armament/3 names only the Mutant Slaves page. A search of https://universeatwar.fandom.com/wiki/Habitat_Walker for allies finds nothing about the radiation. The fact stands in the tips list near the end of https://universeatwar.fandom.com/wiki/Defiler, where it is said of the Defiler's own radiation. docs/fields.md, sources: an uncited page counts when an uncertain entry names it and says what it shows.",
+      "fix": "Add at the end of the note at armament/3: \"The harm to allies from another side rests on a tip on the Defiler page (https://universeatwar.fandom.com/wiki/Defiler), which speaks of the Defiler's own radiation.\" Then npm run format, manifest and cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. None of the five sources of the Habitat Walker says anything about radiation harming allies, and its uncertain note names only the Mutant Slaves page. The rule asks that an uncited page be named in an uncertain entry that says what it shows.",
+        "evidence": "node scripts/page-text.mjs on the Habitat_Walker page, its oldid=4891, Hierarchy, Novus_Units and Ohm_Robot: no such statement. https://universeatwar.fandom.com/wiki/Defiler, Trivia and Tips: a tip says the Defiler's radiation does not tell allies apart and warns against standing a non-Hierarchy ally near it. data/units/uaw.json: habitat-walker sources and uncertain armament/3; docs/fields.md, sources.",
+        "better_fix": "Add the proposed sentence to the Habitat Walker's armament/3 note. The Phase Tank's armament/1 note names the Defiler page but its list of what that shows leaves out the allies too: change the bracket to '(it hurts machines, heals Hierarchy soldiers, does not spare other allies and can raise organic dead)'. Then npm run format, manifest and cards."
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "closure",
+      "id": "CL-06",
+      "severity": "minor",
+      "file": "research/r5/merge/consistency.json (OP-50)",
+      "summary": "UAW-2 is fixed in the data and in rule problem 236, but the merge record still defends the old value. The reason of OP-50 says that the IGN article for Queen Altea is a different case because the developer signs it. The final review rejected exactly that. The two other overturned merge decisions (X-04 and OP-21) got a correction in brackets; this one did not.",
+      "evidence": "consistency.json, OP-50, reason, third sentence, against data/units/uaw.json: queen-altea sources/1/kind is \"community\", with an uncertain entry at sources/1/kind. X-04 and OP-21 end their decision with a note that names DOW1-01.",
+      "fix": "Add at the end of the OP-50 reason: \"(Corrected in the final review, UAW-2: the IGN article was read on a news site too, so it is coded community as well. Rule problem 236 asks how such articles should count.)\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, small and in the record only. The OP-50 reason still sets the IGN article apart because the developer signs it, which the final review overturned (UAW-2). X-04 and OP-21 carry a correction note; OP-50 does not.",
+        "evidence": "research/r5/merge/consistency.json, OP-50 reason, third sentence; data/units/uaw.json queen-altea sources/1/kind is community with an uncertain entry at that path; research/r5/rule-problems.md, problem 236. The proposed note on a scratch copy: format check passed and no new FOUND line."
+      },
+      "status": "fixed",
+      "commit": "fbd94de",
+      "note": "the same point as REG-06"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "closure",
+      "id": "CL-07",
+      "severity": "minor",
+      "file": "research/r5/patterns/README.md (What the integrator settled; Loose points)",
+      "summary": "The part of tooling-1 about waiting for batch R2 is settled, but this file still tells the old state. It says that two pattern files are missing and that four tests stop until R2 is merged in. R2 is merged in since 99b78f3. The join also changed two statements beside it: live-on-a-clock is no longer in the top 30 and crush-to-reload is one place lower, and the hard-control list is longer.",
+      "evidence": "research/r5/patterns/README.md, last bullet, and the bullets on the hard-control list (\"61 entries now\") and the top 30 (\"place 19 and ... at 30\"). data/patterns/strip-effects.json and spread-infection.json exist now; tests/measure.test.mjs loads and passes (7 of 7). docs/research/top-30-patterns.md: crush-to-reload is at 20, and line 44 lists Live on a clock under \"Just missed\". data/generator/rules.json hard_control grew from 26 entries to 28 with the join (40 to 44 with each variant counted by itself), and the comment at the top of scripts/check-generator-data.mjs gives the list as 66 now.",
+      "fix": "Last bullet: \"**Batch R2** brought the two pattern files that three units of this batch link: `strip-effects` (the Seer and Queen Altea) and `spread-infection` (the Hell Talon). It is merged in now, so no test waits for it any more.\" Hard-control bullet: \"The list had 61 entries then; with batch R2 it has 66.\" Top 30 bullet: begin with \"Before batch R2 was merged in, two new patterns were in the top 30: ...\" and add \"With batch R2 in, `crush-to-reload` is at place 20 and `live-on-a-clock` just misses the list.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The join made three statements of this file old: the wait for batch R2, the size of the hard-control list and the two places in the top 30.",
+        "evidence": "data/patterns/strip-effects.json and spread-infection.json exist; node --test tests/measure.test.mjs: 7 of 7. scripts/check-generator-data.mjs reports 66 variants listed (61 before 99b78f3). docs/research/top-30-patterns.md: Crush to reload at 20, Live on a clock under Just missed. research/r5/patterns/README.md still has the old text.",
+        "better_fix": "Use the proposed texts, but say variants, not entries, for the list (rules.json itself has 28 entries): 'The list had 61 variants then; with batch R2 it has 66.'"
+      },
+      "status": "fixed",
+      "commit": "fbd94de",
+      "note": "the same point as REG-07 and join-10"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "closure",
+      "id": "CL-08",
+      "severity": "minor",
+      "file": "research/r5/tool-problems.md (line 29)",
+      "summary": "A leftover of RR-09. The report and the game notes now say that the fan guide to Universe at War was read second-hand, but the summary paragraph of the tool record still says that it stays unread. The same file says twice that it was read through WebFetch.",
+      "evidence": "research/r5/tool-problems.md line 29, last sentence, against lines 18 and 23 of the same file, research/r5/README.md (\"It was read only second-hand\") and research/registry-notes/games-r5.md line 498.",
+      "fix": "Replace the last sentence of line 29 by: \"The fan FAQ was read only second-hand, through WebFetch, and the archived sites stay unread.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, trivial. The summary paragraph says the fan FAQ stays unread, while two lines of the same file, the report and the game notes say it was read second-hand.",
+        "evidence": "research/r5/tool-problems.md lines 18, 23 and 29; research/r5/README.md line 154; research/registry-notes/games-r5.md line 498. The proposed sentence on a scratch copy adds no FOUND line."
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "regression",
+      "id": "REG-01",
+      "severity": "major",
+      "file": "data/patterns/strip-effects.json",
+      "summary": "The join (99b78f3) rewrote two printed card lines for the units that clean their friends. They now print on every strip-effects card, and are false for the twist boost-breaker, which only strips enemies and helps no friend.",
+      "evidence": "player_translation/as_target/0 now reads: \"Go for whoever carries it before you commit your big effect: what you land on their friends does not last while that unit stands near.\" player_translation/teammates/1 reads: \"Go to it when you are burning, slowed or marked, since it can only help those within its reach.\" The twist boost-breaker in the same file: \"On a key, send out a blast that strips the boosts and shields off the enemies caught in it.\" data/workshop/words.json leaves boost-breaker out of helps_team for the same reason. src/core/text.ts prints as_target[0] and teammates[1] on every card, and docs/generator-rules.md section 18 wants a printed line to be true for every variant that can print it, or to say \"can\". I rolled signature strip-effects / boost-breaker (active, cooldown medium, t2, spice 3, seeds f-0 and f-1): both cards print both lines. The first line is also too strong for the keyed cleaning twists (clean-sweep, aimed-wipe, friend-cleanse, banishing-wipe, lingering-ward), which work once per cooldown and not all the while. Before the join (dc6dfaf) the two slots held lines that were true for every twist. The summary has a smaller slip of the same kind: it opens with \"A support key\", while the new twist cleansing-aura says \"No key\".",
+      "fix": "as_target/0: \"Go for whoever carries it before you commit your big effect: while it lives, it can wipe away the one you were counting on.\" teammates/1: \"Keep the fight close to whoever carries it, since it can only wipe what is within its reach.\" In player_translation/summary, open with \"A support tool that does little or no harm\" in place of \"A support key that does little or no harm\". Then npm run format, docs, manifest, cards, coverage, top30. Tried in a scratch copy: validate OK, tests/pattern-lines.test.mjs 4 of 4, check-generator-data passed, and the two rolled cards read right.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The pattern's first as-target line and second teammates line are printed on every strip-effects card. Both speak of cleaning friends, which the twist boost-breaker never does. The first line also reads as an all-the-time effect, while the keyed twists work once per cooldown. The 'support key' opening of the player summary does not suit cleansing-aura, which has no key. The proposed wording is right.",
+        "evidence": "node scripts/roll.mjs with strip-effects / boost-breaker locked (t2, spice 3, seeds f-0 and f-1): both cards print both lines, under 'Facing it' and 'For teammates'. src/core/text.ts takes as_target 0 and teammates 1; data/workshop/words.json leaves boost-breaker out of helps_team. git diff dc6dfaf 99b78f3 shows the join brought both lines in. With the fix applied in a scratch copy: validate OK, check:generator passed, pattern-lines and card-texts 14 of 14, and both rolled cards read right."
+      },
+      "status": "fixed",
+      "commit": "fbd94de",
+      "note": "the same point as join-1"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "regression",
+      "id": "REG-02",
+      "severity": "minor",
+      "file": "data/patterns/spread-infection.json",
+      "summary": "A printed feedback line says the infection moves from a dying victim, but the twist catching-plague, added in the join, passes it on without any death.",
+      "evidence": "player_translation/feedback/0 ends: \"a thread flashes from a dying victim to the next.\" The new twist catching-plague and the widened pattern summary say that it passes to healthy units standing by the sick, with no death needed. The page agrees: Hell Talon on the Dawn of War wiki, Biotoxin Bomb box, Effects row, gives a spread that starts 2 s after infection to units nearby that are not infected yet. Rolled with catching-plague (t2, spice 3, seeds f-0 and f-1): the card prints the line. Rule: docs/generator-rules.md section 18.",
+      "fix": "End the line with \"and a thread flashes from one victim to the next.\" Then format, docs, manifest, cards. Tried in the scratch copy with REG-01: all the same checks pass.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The feedback line is printed on catching-plague cards, and that twist passes the sickness on from living victims. The proposed ending also suits the other twists.",
+        "evidence": "Rolled spread-infection / catching-plague (t2, spice 3, seeds f-0 and f-1): the 'What others see' line speaks of a dying victim. https://dow.fandom.com/wiki/Soulstorm:Hell_Talon (cache), Biotoxin Bomb box, Effects: a couple of seconds after infection the poison can pass to healthy units close to the sick one; no death is needed. The new line shows on the card in the scratch copy."
+      },
+      "status": "fixed",
+      "commit": "fbd94de",
+      "note": "the same point as join-3"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "regression",
+      "id": "REG-03",
+      "severity": "minor",
+      "file": "data/units/uaw.json, data/units/dow1.json, docs/research/coverage.md",
+      "summary": "Three fit notes still say that the pattern lacks what the join added to it for these very units.",
+      "evidence": "uaw.json, Queen Altea, fit_notes path abilities/0/patterns: \"The pattern reads as a one-off wipe that also strips enemy boosts; her aura works all the time, only on friends\". The Seer has the same kind of note at abilities/1/patterns. strip-effects now has the twist cleansing-aura (\"No key: friends close to you shed harmful effects by themselves\"), with Universe at War Seer and Queen Altea in seen_in. dow1.json, Hell Talon, abilities/0/patterns: \"The pattern infects one enemy that later bursts. This bomb poisons an area, never bursts, can spread to friendly troops\". spread-infection now has catching-plague, with the Hell Talon in seen_in. docs/research/coverage.md (lines 501, 516 and 518) therefore still lists all three under \"Mechanics without a pattern of their own\". Precedent: research/r5/patterns/README.md says that the Methane Wagon lost its note once sap-enemy-fire covered it.",
+      "fix": "Delete these three fit_notes entries. For the Hell Talon it is the only one, so its list becomes empty, as it is for other units; Queen Altea keeps three others and the Seer keeps two. Then format, docs, manifest, coverage. The 54 notes on 27 units of the three R5 games become 51 on 26, so bring any count in the report along. If the short immunity after the Biotoxin Bomb should stay on record, move it into the ability's description.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. cleansing-aura now gives what the Queen Altea and Seer notes miss (always on, friends only, no new effects take hold), and catching-plague gives what the Hell Talon note misses (area bomb, passes to friends, immunity, no burst). The counts 54 on 27 becoming 51 on 26 are right. The immunity needs no move: the Biotoxin Bomb's description already records it.",
+        "evidence": "data/units/uaw.json (both notes) and data/units/dow1.json (Hell Talon) compared with the twists in data/patterns/strip-effects.json and spread-infection.json; docs/research/coverage.md lines 501, 516 and 518 list the three. A script over the uaw, dow1 and supcom unit files counted 54 notes on 27 units. With the three removed in a scratch copy and the pages rebuilt, the three rows are gone and validate is OK."
+      },
+      "status": "fixed",
+      "commit": "fbd94de",
+      "note": "the same point as join-4"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "regression",
+      "id": "REG-04",
+      "severity": "minor",
+      "file": "research/r5/patterns/README.md",
+      "summary": "The new sentence on live-on-a-clock (1c0b724) claims more than the data does: it shares cards with several abilities that heal their user.",
+      "evidence": "Loose points, line 69: \"never shares a card with an ability that heals its user\", and only two twists are named as heals. conflicts_with in data/patterns/live-on-a-clock.json holds drain-health, feed-to-grow and heal-self, and no more. With both abilities locked (live-on-a-clock / kept-by-healing, t3, spice 5) 8 of 8 rolls succeed for each of: heal-from-debuff / absorb-shots (turns shots into health), dash / untouchable-dash (wins back recent damage), spread-favoured-ground / own-web (mends its user on own webs), and become-invulnerable / frozen-shell.",
+      "fix": "Replace the bullet with: \"**`live-on-a-clock`** never shares a card with `drain-health`, `feed-to-grow` or `heal-self`. Other abilities have twists that heal their user and can still share a card with it: Frozen shell of `become-invulnerable`, Mend below of `burrow`, the shot-absorbing twist of `heal-from-debuff`, Untouchable dash of `dash` and the own web of `spread-favoured-ground`. A twist cannot be barred on its own. The case is rare.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: the sentence is false, since conflicts_with holds only drain-health, feed-to-grow and heal-self. The proposed replacement is incomplete. It names only the shot-absorbing twist of heal-from-debuff, but every twist of that pattern heals its user and the whole pattern is not barred (thrive-on-poison rolls beside the keyed short-flight twist). The Mending ground twist of spread-favoured-ground heals the user too.",
+        "evidence": "node scripts/roll.mjs --lock with two abilities (t3, spice 5): kept-by-healing rolls beside absorb-shots, mend-below, untouchable-dash, own-web, frozen-shell and mending-ground; short-flight rolls beside heal-from-debuff / thrive-on-poison on seeds g-1 to g-3. data/patterns/live-on-a-clock.json and heal-from-debuff.json read for the conflicts and twists.",
+        "better_fix": "Replace the bullet with: \"**`live-on-a-clock`** never shares a card with `drain-health`, `feed-to-grow` or `heal-self`. Other abilities that heal their user can still share a card with it, among them `heal-from-debuff` and some twists of other patterns (Frozen shell of `become-invulnerable`, Mend below of `burrow`, Untouchable dash of `dash`, the own web and Mending ground of `spread-favoured-ground`). A twist cannot be barred on its own, and `heal-from-debuff` is not barred as a whole. The case is rare.\""
+      },
+      "status": "fixed",
+      "commit": "fbd94de",
+      "note": "the same point as CL-04"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "regression",
+      "id": "REG-05",
+      "severity": "minor",
+      "file": "data/pattern-registry.json",
+      "summary": "Two registry summaries still hold the wording that the fixes corrected in the pattern files.",
+      "evidence": "feed-to-grow: the registry says \"Stop beside a fallen body and eat it\", while data/patterns/feed-to-grow.json was changed (finding PA-8) to \"Go to the fallen and eat them, or take up what they drop\", because the twist scoop-the-essence never stops. spread-infection: the registry says \"as it dies the infection jumps to another enemy close by\", while the joined pattern file has a form that passes to whoever stands near, friend or foe, with no death.",
+      "fix": "feed-to-grow: \"Eat the fallen, or take up what they drop: a small heal now and a higher top health for the rest of this life, up to a cap.\" spread-infection: \"Infect one enemy: it loses health until it bursts, and the infection jumps to others close by, mostly as the victim dies, unless repair cures it first.\" Then format, docs, manifest, cards. Tried: validate OK.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, with small effect. The feed-to-grow registry line still says to stop and eat, which finding PA-8 corrected in the pattern file because scoop-the-essence never stops. The spread-infection line ties the jump to death only, which catching-plague does not. Neither line is printed on a card or a written pattern's page (the generated pages take only the name from the registry), so this is upkeep of the shared list that research agents match against.",
+        "evidence": "data/pattern-registry.json entries read against data/patterns/feed-to-grow.json and spread-infection.json; git show 1c0b724 shows the pattern file changed and the registry not; scripts/build-docs.mjs uses the registry entry's name only. Both proposed lines pass validate in a scratch copy."
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "regression",
+      "id": "REG-06",
+      "severity": "minor",
+      "file": "research/r5/merge/consistency.json",
+      "summary": "Point OP-50 still says that the IGN article on Queen Altea counts as the developer's, but the fix UAW-2 recoded that source as community.",
+      "evidence": "OP-50, reason: \"The IGN article for Queen Altea differs: its byline is the developer.\" In data/units/uaw.json, queen-altea, sources/1/kind is now \"community\", and the uncertain entry for sources/1/kind says that it was coded so because it was read on a news site. The sister points X-04 and OP-21 got a \"(Corrected in the final review\" remark in 1c0b724; OP-50 did not.",
+      "fix": "Append to the reason of OP-50: \"(Corrected in the final review, UAW-2: the IGN article is coded community as well, since the kind goes by the site that was read.)\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, minor. OP-50 sets the IGN source apart from the Worthplaying one because of its byline. The byline statement is still true, but the two are now coded alike, and the sister points that the final review overturned carry a remark while this one does not.",
+        "evidence": "research/r5/merge/consistency.json OP-50, X-04 and OP-21; data/units/uaw.json queen-altea sources/1 is community with an uncertain entry; research/r5/review/findings.json UAW-2 names OP-50 as the exception that the rule's text does not allow. The proposed remark passes the offline copy-check."
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "regression",
+      "id": "REG-07",
+      "severity": "minor",
+      "file": "research/r5/patterns/README.md",
+      "summary": "Three statements went stale with the join (99b78f3).",
+      "evidence": "Line 72: \"Those two pattern files come with batch R2. Until it is merged in, four tests stop on them.\" Both files are in data/patterns now, and e04b47a records the tests on the joined data. Line 35: \"The list has 61 entries now\", while scripts/check-generator-data.mjs and docs/generator-rules.md section 6 have 66. Line 36: crush-to-reload \"at place 19 and `live-on-a-clock` at 30\", while docs/research/top-30-patterns.md has crush-to-reload at 20 and no live-on-a-clock (place 30 is Disable a machine).",
+      "fix": "Line 72: \"**Batch R2 is merged in** (99b78f3): the Seer and Queen Altea link `strip-effects`, the Hell Talon links `spread-infection`, and both patterns have a twist from these units now.\" Line 35, last sentence: \"The list had 61 entries then, and has 66 with batch R2.\" Line 36: \"**Two new patterns were in the top 30 when this phase ended:** `crush-to-reload` at place 19 and `live-on-a-clock` at 30. With the patterns of batch R2, `crush-to-reload` is 20th and `live-on-a-clock` just misses the list.\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, all three: both pattern files are in data/patterns, the hard-control list has 66 entries, and the top 30 has crush-to-reload at place 20 and no live-on-a-clock.",
+        "evidence": "research/r5/patterns/README.md lines 35, 36 and 72; node count of rules.hard_control.entries gives 66; docs/research/top-30-patterns.md places 20 and 30 and the 'Just missed' line; git log e04b47a records the test fixes on the joined data. The proposed wordings pass the offline copy-check."
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "regression",
+      "id": "REG-08",
+      "severity": "minor",
+      "file": "research/r5/rule-problems.md",
+      "summary": "After the join, the same rule-problem numbers stand for different problems in batches R2 and R5.",
+      "evidence": "The 18 items of research/r2/rule-problems.md are numbered between 228 and 252; those of research/r5/rule-problems.md run from 229 to 281. Example: R2 item 230 asks if a comment in game code counts as a label, and R5 item 230 is about a straight gun that shoots from off-screen past its own sight. Numbers were unique before: research/r4/rule-problems.md, line 19, says \"Numbers go on from R3\". The R5 texts cite bare numbers (\"rule problem 234\", \"rule problem 280\").",
+      "fix": "Keep the numbers, since records cite them, and add to the header of research/r5/rule-problems.md: \"Batch R2, which ran beside this one, uses the numbers 228 to 252 for other problems. Name the batch with the number: R5 item 230, R2 item 230.\" Write \"R5 item 234\" and \"R5 item 280\" where the R5 report cites them.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, minor. R2 uses 18 numbers from 228 to 252 and R5 runs from 229 to 281, so most of R2's numbers name a second problem in R5. Keeping the numbers and adding the batch name is the right fix. The R5 file's line on where its numbers start is a good place for the note.",
+        "evidence": "The item numbers were listed from research/r2/rule-problems.md and research/r5/rule-problems.md; R2 item 230 (comment in game code) and R5 item 230 (straight guns as off-screen) differ. research/r4/rule-problems.md says numbering runs on from the batch before.",
+        "better_fix": "Add after the sentence on where the numbers start (line 57 of research/r5/rule-problems.md): \"Batch R2, which ran beside this one, uses the numbers 228 to 252 for other problems, so name the batch with the number (R5 item 230, R2 item 230).\" Also note for the next batch that new numbers start at 282."
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "regression",
+      "id": "REG-09",
+      "severity": "minor",
+      "file": "README.md, docs/handoff.md",
+      "summary": "The two entry pages got their batch R2 text in the join and do not match the joined data: batch R5 is missing and the library counts are too low.",
+      "evidence": "README.md line 17: \"the Library shows the 159 units and 103 abilities\". The joined data has 188 units (counted over data/units; docs/research/coverage.md says 188 too) and 115 patterns that are not merged away. The next paragraph of README.md on more games, and the bullet \"More games, 26 December 2026\" in docs/handoff.md (line 37), name only batch R2.",
+      "fix": "README.md line 17: \"188 units and 115 abilities\". Add to the next paragraph: \"Batch R5 brought Supreme Commander, Dawn of War and Universe at War (29 units and twelve new pattern files, [research/r5/](research/r5/README.md)).\" Add the same sentence, with the link ../research/r5/README.md, to the bullet in docs/handoff.md.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The Library now holds 188 units and 115 abilities, and neither entry page names batch R5.",
+        "evidence": "node call of libraryFile() in scripts/lib/app-data.mjs returns 188 units and 115 abilities; README.md line 17 says 159 and 103; a search of README.md and docs/handoff.md finds no mention of R5 or its three games. The proposed sentences pass the offline copy-check in a scratch copy."
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "regression",
+      "id": "REG-10",
+      "severity": "minor",
+      "file": "research/r5/, research/registry-notes/",
+      "summary": "The copy-check of the record fails again: 16 shared runs of six words in 11 files. One comes from the fixes; the others are older texts that now meet more pages in the cache. All look like chance matches, but CLAUDE.md wants none before a push.",
+      "evidence": "The offline copy-check named 16 shared runs in 12 files, all everyday phrases.",
+      "fix": "Each passage is reworded.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed: the offline copy-check fails with 16 shared runs, which CLAUDE.md does not allow before a push. They sit in 12 files, not 11. All read as chance matches. The proposed rewordings keep the meaning and clear every run.",
+        "evidence": "The same command gave the same list."
+      },
+      "status": "fixed",
+      "commit": "fbd94de",
+      "note": "the same passages as CL-01; the details are left out here, so that the record does not repeat them"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "join",
+      "id": "join-1",
+      "severity": "major",
+      "file": "data/patterns/strip-effects.json",
+      "summary": "Two lines that every card with this signature prints are false for the twist boost-breaker. That twist only takes boosts and shields off enemies and does nothing for friends. The join put both lines in a printed place.",
+      "evidence": "player_translation.as_target[0] ends by saying that what you land on their friends does not last near the carrier. player_translation.teammates[1] says to go to it when you are burning, slowed or marked. src/core/text.ts prints as_target[0], teammates[0] and teammates[1] for every twist. I rolled a card with the signature locked to strip-effects/boost-breaker (seed show0, spice 4): both lines stand beside the effect \"send out a blast that strips the boosts and shields off the enemies\". The runbook, section 5, asks for lines that are true for every variant. In R2 other lines stood in these two places.",
+      "fix": "player_translation.as_target[0] -> \"Go for whoever carries it before you commit your big effect, because near that unit the effect may not last.\" player_translation.teammates: put in second place \"Call out which effect hurts your side most, so that its carrier goes where it is needed.\" (it replaces \"Call out what needs wiping, so it is used when it counts.\"), and move \"Go to it when you are burning, slowed or marked, since it can only help those within its reach.\" to third place or later. Then npm run format, docs, manifest, cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Both lines print for every twist, and Boost breaker does nothing for friends, so both are false on its card. The runbook (section 5) and section 18 of the rule sheet ask a printed line to be true for every variant that can print it. A variant's overrides cannot hold player-translation lines, so the shared line has to change. The join commit put these two in the printed places.",
+        "evidence": "Read src/core/text.ts: the card takes as_target[0], teammates[0] for the hook and teammates[1]. Rolled seed show0, spice 4, signature locked to strip-effects/boost-breaker (active, medium): the facing line speaks of effects on the enemy's friends not lasting, and the teammates line sends burning or slowed friends to the carrier. git show dc6dfaf:data/patterns/strip-effects.json had other lines in both places.",
+        "better_fix": "as_target[0] as proposed. For teammates[1] do not write 'its carrier': after 'which effect' it reads as the unit that carries the effect. Use: 'Call out which effect hurts your side most, so that the wipe goes where it is needed.' and move the 'Go to it when you are burning...' line to third. Tried in a scratch copy: tests/pattern-lines.test.mjs passes and the card prints both new lines."
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "join",
+      "id": "join-2",
+      "severity": "major",
+      "file": "data/units/cnc4.json",
+      "summary": "cnc4.gdi.spanner, abilities/1 (Weapon Dampeners) links dampen-missile-fire, but the interaction is the one that sap-enemy-fire describes. R2 chose the old link only because sap-enemy-fire was not in the registry at that time. It is there now.",
+      "evidence": "The entry says: pressed, and enemies close by fire less often whatever they shoot with. The summary of data/patterns/dampen-missile-fire.json is an always-on field while the unit stands still, against rockets and missiles only, with guns untouched, and moving switches it off. Its counterplay[0] (bring guns) does not help against the Spanner. The summary of data/patterns/sap-enemy-fire.json is enemies near it whose shots come slower for a while, and it says itself that a missile-dampening field is something else. research/r2/patterns/README.md line 29 and research/registry-notes/games-r2.md lines 373 and 389 show why R2 left the id out. The sweep for sap-enemy-fire in R5 (Methane Wagon) was done before R2 was merged in. docs/fields.md, Pattern links: link a pattern when the ability gives the interaction and the counterplay of its summary.",
+      "fix": "In cnc4.gdi.spanner: abilities/1/patterns -> [\"sap-enemy-fire\"]; strengths[3].ref and weaknesses[3].ref -> \"pattern:sap-enemy-fire\" (their texts stay true). Take \"abilities/1/patterns\", \"strengths\" and \"weaknesses\" out of review.checked_paths, or have them read again, and say so in review.notes. Run npm run sync-patterns (the Spanner moves from the source_units of dampen-missile-fire to those of sap-enemy-fire). Add the Spanner to the row of sap-enemy-fire in research/r5/patterns/README.md. In games-r2.md, line 373: name sap-enemy-fire as the link; line 389: say that the id exists since batch R5 and that the Scrambler stays rally-allies. Then docs, manifest, cards, coverage, top30. The role disabler still holds, because both patterns are in the category control. The variant dampen-missile-fire/slow-all-attacks can stay.",
+      "verdict": {
+        "real": false,
+        "reason": "A judgement call that was made on purpose, not a confirmed error. The premise is off: R2 did not lack the id. It registered sap-enemy-fire and took it out, saying that the Scrambler and the Dampeners both fit patterns that exist. The variant slow-all-attacks (close enemies attack slower, any weapon, pressed or passive) matches the Spanner exactly, R2 widened it for this unit, its note says to link it, and the R2 checker passed abilities/1/patterns. No sap-enemy-fire variant is a pressed pulse around the unit that slows fire. It is true that the pattern-wide summary of dampen-missile-fire speaks only of rockets and missiles, and that the summary of sap-enemy-fire also fits, so one could argue either way. But nothing false is printed for the Spanner, the counterplay of firing from outside the field still works, and whether these two are one play is already pair 9 for Mustafa. Moving one unit would not remove the overlap.",
+        "evidence": "Read data/units/cnc4.json (Spanner, checked, no wrong paths), both pattern files with their variants, research/r2/patterns/README.md ('What the integrator settled'), research/registry-notes/games-r2.md lines 373 and 389, and research/r5/patterns/README.md row 9. git log -S shows that slow-all-attacks dates from batch R3 (commit ef2460e).",
+        "better_fix": "No data change. If wanted, add to row 9 of research/r5/patterns/README.md that the Spanner (Weapon Dampeners) links the second pattern, so that Mustafa settles the link together with the pair."
+      },
+      "status": "answered",
+      "note": "answered: the link of the Spanner was chosen on purpose. Pair 9 of the look-alike list names it, so Mustafa settles both at once."
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "join",
+      "id": "join-3",
+      "severity": "minor",
+      "file": "data/patterns/spread-infection.json",
+      "summary": "Two printed lines do not fit the new twist catching-plague, which passes to whoever stands beside a sick unit, own side included, with no death needed.",
+      "evidence": "player_translation.feedback[0] says that a thread flashes from a dying victim to the next one: false for catching-plague, and half true for the twists that burst. player_translation.teammates[1], moved up by the join, sends teammates after a sick enemy who runs for a cure, and this twist then infects them. A card rolled with the signature locked to spread-infection/catching-plague (seed show0, spice 4) prints both. That the twist also catches your own side is right: https://dow.fandom.com/wiki/Soulstorm/Hell_Talon, section Abilities, box Biotoxin Bomb.",
+      "fix": "player_translation.feedback[0] -> \"A coloured mark with a draining bar sits over each sick unit, and a thread flashes from the sick to whoever catches it next.\" player_translation.teammates[1] -> \"When a sick enemy runs for a cure, shoot whoever comes to give it.\" Then npm run format, docs, manifest, cards.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Catching plague passes on with no death, yet its card says that a thread flashes from a dying victim. The teammates line tells them to follow a sick enemy, although this twist passes the sickness to healthy units beside the sick, their own included.",
+        "evidence": "Rolled seed show0, spice 4, signature locked to spread-infection/catching-plague (active, medium): both lines print. node scripts/page-text.mjs https://dow.fandom.com/wiki/Soulstorm/Hell_Talon: the Tactics text and the ability box Biotoxin Bomb both say that the disease can get onto friendly troops as well.",
+        "better_fix": "teammates[1] as proposed. A shorter feedback[0] that holds for every twist, including a victim's poison cloud: 'A coloured mark with a draining bar sits over each sick unit, and a thread flashes to whoever catches it next.' Both tried in a scratch copy: tests/pattern-lines.test.mjs passes and the card prints them."
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "join",
+      "id": "join-4",
+      "severity": "minor",
+      "file": "data/units/uaw.json",
+      "summary": "Three fit notes ask for something the joined patterns now have: a standing cleansing aura (Seer and Queen Altea in data/units/uaw.json) and a contagious cloud that also catches friends (Hell Talon in data/units/dow1.json).",
+      "evidence": "uaw.masari.seer fit_notes[0] (path abilities/1/patterns) and uaw.masari.queen-altea fit_notes[0] (path abilities/0/patterns) ask for a standing aura and say that strip-effects reads as a one-off wipe. strip-effects now has the twist cleansing-aura, and its summary says \"or all the time around it\". dow1.chaos.hell-talon fit_notes[0] (path abilities/0/patterns) says that spread-infection does not fit in full. It now has the twist catching-plague. The runbook, section 5: link the units to the new ids and replace the fit notes that asked for them. The gap report counts these notes, so it now reports three gaps that are closed. The Methane Wagon note was taken out in the same way.",
+      "fix": "Delete these three fit_notes entries: uaw.masari.seer index 0, uaw.masari.queen-altea index 0, dow1.chaos.hell-talon index 0 (fit_notes then becomes []). Keep the other notes and the links. The Hell Talon has the status \"checked\": add a word to its review.notes. Then npm run format, docs, manifest, cards, coverage.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. All three notes ask for what the two new twists now do (a standing cleanse on friends that also keeps new effects off; a spreading sickness that also catches the own side, never bursts and leaves immunity), and the gap report still lists them as gaps. R2 handled a widened variant the same way, with no fit_note.",
+        "evidence": "Read fit_notes and ability summaries of the Seer, Queen Altea and Hell Talon, and the variants cleansing-aura and catching-plague. docs/research/coverage.md lines 501, 516 and 518 list the three notes. Runbook section 5 says that linking replaces the fit notes that asked. The proposed steps are right; fit_notes is not one of the Hell Talon's checked paths."
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "join",
+      "id": "join-5",
+      "severity": "minor",
+      "file": "data/workshop/words.json",
+      "summary": "The tag \"area\" on prime-and-detonate is false for the twist coat-then-spark, a gel on the enemies that does nothing on the ground. Built units then print advice about covering ground.",
+      "evidence": "patterns[\"prime-and-detonate\"].gives is [\"burst\",\"area\"], with no variants entry. I built 14 units with this signature and twist (14 seeds). All 14 carry a sentence that treats the gel as ground cover: 7 say to leave it between you and them, others say that it covers the ground around you while the rifle needs your attention, or that something keeps them inside the spot it covers. This is the same fault as the earlier finding on chain-leap (PB-1).",
+      "fix": "patterns[\"prime-and-detonate\"]: add \"variants\": { \"coat-then-spark\": { \"gives\": [\"burst\"] } }. Then npm run cards, and run the workshop test files one by one.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. The gel sits on enemies and does nothing on the ground, yet the area tag makes built units say that it covers the ground around you and to leave it between you and them. The proposed fix removes those, but 'burst' is the weaker tag: the twist burns over time.",
+        "evidence": "Rolled 14 seeds (gel1 to gel14, spice 4) with prime-and-detonate/coat-then-spark locked: the ground-cover sentences about the gel appear in most of them. data/workshop/words.json has gives burst and area, no variants entry. Tried the tag change in a scratch copy and rerolled: the two ground-cover sentences about the gel are gone.",
+        "better_fix": "Use \"variants\": { \"coat-then-spark\": { \"gives\": [\"burn\"] } }. It then reads 'let it eat away at them' instead of 'for the big hit'. Note that one sentence stays with either tag, because it comes from wants crowd: something 'keeps them inside the spot' that the gel covers. It is defensible for a splash thrown at a spot; if not wanted, set \"wants\": [] for the variant too. Then npm run cards and the workshop tests one by one."
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "join",
+      "id": "join-6",
+      "severity": "minor",
+      "file": "data/workshop/words.json",
+      "summary": "The tag \"wants: friends\" on web-between-allies is false for the twist planted-post, which works without a partner.",
+      "evidence": "patterns[\"web-between-allies\"].wants is [\"friends\",\"crowd\"], with no variants entry. planted-post stretches the web from a post, and the helps_team list in the rules leaves this twist out. Built units with it say that friends stay near because of the belly hatch and that the ability pays them back, or that the fighting roof brings teammates close and the ability works best there. One of those units also says that it does nothing for its team. strip-effects/boost-breaker already has such an exception.",
+      "fix": "patterns[\"web-between-allies\"]: add \"variants\": { \"planted-post\": { \"wants\": [\"crowd\"] } }. Then npm run cards, and run the workshop test files one by one.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Planted post needs no partner and helps_team leaves it out, yet built units say that friends stay near and the post pays them back, or that teammates brought close make it work best.",
+        "evidence": "Rolled 14 seeds (web1 to web14, spice 4) with web-between-allies/planted-post locked: web2, web3 and web4 give friend advice that names the post (web8 gives it for another part). In a scratch copy with wants set to crowd for the variant, no friend sentence names the post any more. The proposed fix is right."
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "join",
+      "id": "join-7",
+      "severity": "minor",
+      "file": "research/r5/patterns/README.md",
+      "summary": "The list \"Pairs that look alike\" misses a pair between an R5 pattern and an R2 pattern: Raise from remains with Recover a wreck (Raise a helper).",
+      "evidence": "recover-wreck/raise-a-helper pulls an AI fighter that follows you out of a wreck. raise-from-remains (gather-then-raise, raise-one-where-it-lies, raise-them-all, pile-into-one) raises AI fighters that follow you out of the fallen. Both use the same remains and give the same helper; only the time limit differs. No conflicts_with and no same_mechanic entry in data/generator/rules.json keeps them apart, and a card rolls for each of the four combinations with both abilities locked.",
+      "fix": "Add to the table: \"| 15 | Raise from remains (Gather then raise, Raise one where it lies, Raise them all, Pile into one) | Recover a wreck (Raise a helper) | Both raise an AI fighter that follows you out of what is left of a dead unit. |\" It waits for Mustafa like the other pairs.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Raise a helper turns a wreck into an AI fighter that follows and fights for a limited time; the raise-from-remains twists turn wrecks or bodies into AI fighters that follow and fight. Nothing keeps the two apart, and R2's pattern was not in the branch when the list was written.",
+        "evidence": "data/generator/rules.json same_mechanic has no entry for either pattern. Rolled seed pair7, spice 5, with each of the four raise-from-remains twists plus recover-wreck/raise-a-helper locked: all four cards roll.",
+        "better_fix": "Add the row as proposed, and also fix the lead-in of the list: the TL;DR count, the words 'older patterns' (this one is R2's, made alongside), and the sentence on who proposed which rows."
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "join",
+      "id": "join-8",
+      "severity": "minor",
+      "file": "research/r5/patterns/README.md",
+      "summary": "The list also misses a pair for the new twist: Strip effects (Cleansing aura) with Repair and heal allies (Repair and cleanse).",
+      "evidence": "strip-effects/cleansing-aura takes harmful effects off the friends around the unit. repair-allies/repair-and-cleanse mends friends and takes harmful effects off them. A card with both rolls. research/r2/patterns/README.md already puts the sister pair (Repair and cleanse with Friend cleanse) before Mustafa, but cleansing-aura was added after that list was written.",
+      "fix": "Add to the table: \"| 16 | Strip effects (Cleansing aura, Friend cleanse) | Repair and heal allies (Repair and cleanse) | Both take harmful effects off the friends close by. |\" Say that batch R2 already asks about Friend cleanse, so that Mustafa answers once. Change the pair count in the TL;DR (14) to 16.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Both twists take harmful effects off friends close by, a card can hold both, and R2's list asks only about Friend cleanse with Repair and cleanse, not about the always-on aura.",
+        "evidence": "The twist's id is cleanse (shown name Repair and cleanse), not repair-and-cleanse as the finding writes. Rolled seed pair8, spice 5, strip-effects/cleansing-aura plus repair-allies/cleanse (active or channel): the card rolls. No same_mechanic entry. research/r2/patterns/README.md, the decision on two pairs, names only the Friend cleanse pair.",
+        "better_fix": "As proposed, naming the twist by its shown name Repair and cleanse (id cleanse), and with the TL;DR count raised by the rows actually added."
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "join",
+      "id": "join-9",
+      "severity": "minor",
+      "file": "research/r5/patterns/README.md",
+      "summary": "Row 9 (Sap enemy fire with Dampen missile fire) gives a reason that no longer holds, and it leaves out one twist. R2 widened slow-all-attacks to a pressed form as well.",
+      "evidence": "The row says that both are a small field with no key. dampen-missile-fire/slow-all-attacks now has the kinds active and passive. Two abilities with no key can never share a card: a roll with Dread aura and the passive form is refused because of the passive budget, while Dread aura with the pressed form rolls. sap-enemy-fire/concussing-blast (enemies it hits fire slower) with slow-all-attacks (every enemy close by attacks slower) is the same play too, and it rolls in both kinds.",
+      "fix": "Row 9 -> \"| 9 | Sap enemy fire (Dread aura, Concussing blast) | Dampen missile fire (Slow all attacks) | Both make the enemies close by shoot less for a while. |\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed. Slow all attacks can now be pressed, so 'no key' is wrong for it, and Concussing blast with Slow all attacks is the same play and can share a card. The proposed reason is itself not quite right: Dread aura makes hits softer, it does not make enemies shoot less.",
+        "evidence": "dampen-missile-fire.json: slow-all-attacks has kinds active and passive. Rolls with sap-enemy-fire locked: Dread aura with the passive form is refused (2 passives, budget 1 at every tier), Dread aura with the pressed form rolls, Concussing blast rolls with both forms.",
+        "better_fix": "Row 9: '| 9 | Sap enemy fire (Dread aura, Concussing blast) | Dampen missile fire (Slow all attacks) | Both make the fire of enemies close by count for less for a while. |'"
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "join",
+      "id": "join-10",
+      "severity": "minor",
+      "file": "research/r5/patterns/README.md",
+      "summary": "Four statements are out of date since the join: batch R2 is still awaited, the length of the hard-control list, the places in the top 30, and nothing on the two twists that R5 added to patterns of R2.",
+      "evidence": "Line 72 says that four tests stop until R2 is merged in: commit 99b78f3 merged it, and both files have a twist for the units now. Line 35 says that the hard-control list has 61 entries: scripts/check-generator-data.mjs counts 66 on the joined data (54 stun, 12 latch). Line 36 puts crush-to-reload at 19 and live-on-a-clock at 30: docs/research/top-30-patterns.md has crush-to-reload at 20, and live-on-a-clock now stands beside sap-enemy-fire under \"Just missed\".",
+      "fix": "Line 35: \"The list has 66 entries on the joined data.\" Line 36: \"One new pattern is in the top 30: crush-to-reload at place 20. live-on-a-clock and sap-enemy-fire just missed it.\" (read the places again after join-2, because the Spanner adds one unit to sap-enemy-fire). Line 72: replace it with \"Batch R2 is merged in. Two of its patterns got a twist for units of this batch: strip-effects (Cleansing aura, for the Seer and Queen Altea) and spread-infection (Catching plague, for the Hell Talon).\"",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed on all four points: the record still waits for batch R2, gives the old length of the hard-control list and old top-30 places, and says nothing about the two twists added to R2's patterns.",
+        "evidence": "node scripts/check-generator-data.mjs: 66 hard-control variants (54 stun, 12 latch). docs/research/top-30-patterns.md: crush-to-reload is 20th; Live on a clock and Sap enemy fire are under 'Just missed'; no other R5 pattern is listed. Read research/r5/patterns/README.md. The proposed text fits; the places need no re-reading if join-2 is not applied."
+      },
+      "status": "fixed",
+      "commit": "fbd94de"
+    },
+    {
+      "round": "check of the fixes",
+      "dimension": "join",
+      "id": "join-11",
+      "severity": "minor",
+      "file": "docs/generator-rules.md",
+      "summary": "Several counts were not redone on the joined data, or were counted on another base than before.",
+      "evidence": "Counted over the 115 patterns that are not merged away, as the earlier counts were. M1: the text says that 166 variants override strengths and 213 weaknesses, which is the state before both batches; it is 215 and 257 now. M2: the text says that 479 links are the pattern itself; it is 617 now (88 implied, 8 required and 5 not guaranteed are right). N3 (78 distinct links, 3 that cannot be met) and the table of link kinds (649 and 341 links) also count the 3 merged files drain-team-funds, overload-past-cap and stack-to-overload. Without them it is 77 distinct links, 2 of which cannot be met (weapon-trait:stun and immune:sap-enemy-fire; immune:stack-to-overload stands only in a merged file), 635 links in 18 kinds for countered_by, and 336 links in 20 kinds for counters. The numbers for slots, rarity, tiers, spread, points and hard control are right.",
+      "fix": "M1: 215 and 257. M2: 617. N3: 77 and 2, and take immune:stack-to-overload out of the list. Link table, countered_by (635): role 167, weapon-trait 100, range 77, class 69, speed 63, pattern 59, weapon 32, sensor 21, armour-class 13, damage 10, mobility-trait 8, nature 6, delivery 5, and cost, immune, target, armour-model, size 1 each. Counters (336): class 59, role 54, pattern 53, armour-class 26, speed 26, target 20, range 20, weapon 17, weapon-trait 13, mobility-trait 12, category 9, sensor 7, delivery 5, nature 5, crew 3, armour-model 2, resource 2, and cost, damage, sight 1 each. Or keep the present N3 and table numbers and say that they include the merged files. These are counts only, no rule changes.",
+      "verdict": {
+        "real": true,
+        "reason": "Confirmed, counts only. M1 and M2 still give the numbers from before both batches. N3 and the link table now include the three merged files, while the earlier counts and line 130 of the same sheet count only patterns that are not merged.",
+        "evidence": "Recounted with my own script: not-merged patterns have 215 and 257 overriding variants, 617 self links (88 implied, 8 required, 5 other), 635 countered_by links in 18 kinds with 77 distinct (2 impossible), and 336 counters links in 20 kinds, with the per-kind figures the finding gives. The same script at merge-base 912eee5 gives 166, 213, 479, 70 distinct, 514 and 260 for not-merged patterns, which is what the sheet then said."
+      },
+      "status": "fixed",
+      "commit": "fbd94de",
+      "note": "the counts now say that the three merged files are in them"
     }
   ]
 }
