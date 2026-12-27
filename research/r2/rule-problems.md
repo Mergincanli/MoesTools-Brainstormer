@@ -234,9 +234,9 @@ Recodes: none.
 - A copy of a unit called in by a support power: the tier note holds it.
 - A thief's price as a weakness: a judgement, not a rule.
 - Stealing a parked aircraft, the grab pattern's wording and the pattern that fits the Spanner's dampeners: questions for the pattern pass.
-- Armour tags do not match the battle tanks of C&C4, which the game calls Medium and we code heavy (Spartan, Refractor, Spider Tank, Cyborg Commando, Scorpion Tank): matchup rule 1 asks for the nearest tag and a reason that names the game's own word, and a doubt note says whom the tag misses.
+- Armour tags do not match the battle tanks of C&C4, which the game calls Medium and we code heavy (units with such a tag: Spartan, Refractor, Spider Tank, Cyborg Commando, Scorpion Tank): matchup rule 1 asks for the nearest tag and a reason that names the game's own word, and a doubt note says whom the tag misses.
 - The Cyborg Commando's main role comes from a theft that he can only do after he has lost his legs: main role step 1 reads the official text first, and every copy has that button.
 - A splash gun that hardly hurts anyone (C&C4 Engineer, against mines): a second role must also fit the role's meaning, and clearing soldiers does not.
 - Jet or hovering flight for the Firehawk, whose pages only show wings: the fixed-wing body allows jet alone, and a doubt note says that hovering is not ruled out.
 - Family names for units that Renegade has only in its campaign or outside its standard play (Recon Bike, SSM Launcher): the family link rule asks only for the same design in two games of our list, so they count.
-- A guide page that carries a word while all five source places are full: the sources rule wants it cited. Three units were set right in the final review: the Refractor and the Scorpion Tank now cite a page that says it, and the Cyborg Commando lost the word.
+- A guide page that carries a word while all five source places are full: the sources rule wants it cited. Three units were set right in the final review: the Scorpion Tank now cites the page, and the Refractor and the Cyborg Commando lost the word.

@@ -412,7 +412,7 @@ function pitchOf(w: WorkshopData, c: Card, noun: string, action: Action | undefi
   return `${first} ${twist ? twist.does : links[0]?.text ?? action?.does ?? ''}`.trim()
 }
 
-/** A fight in four steps, each told by the piece that is best at it. */
+/** A fight in three or four steps, each told by the piece that is best at it. */
 function fightOf(w: WorkshopData, pieces: Piece[], action: Action | undefined, armed: boolean, keyed: boolean): Build['fight'] {
   const F = w.words.fight
   const own = (at: string): boolean => at === 'action' || at === 'signature'

@@ -5,6 +5,7 @@ Mustafa asked on 11 November 2026 for the tool problems that agents report to be
 ## In groups
 
 - **A fault of the repository's own tool:** `scripts/copy-check.mjs` counts a PDF manual as a checked page, although it cannot read its text. Nearly every agent hit this. All compared the manuals by hand (`pdftotext`, then a six-word check). The tool should say that a PDF was not checked.
+- **Code files are read as web pages:** the copy-check drops everything between `<` and `>`, so a few words of a `.CPP` file can go unread (4 of 5 planted passages were found). The Tiberian Dawn code was compared by hand as well. The tool should read such files as plain text.
 - **The project's name went out:** the page reader and the copy-check sent the project's name in their request header, and one prep agent's own helper did too. Both tools now send a neutral name (commit 92945d4), and every brief asks for one.
 - **A bot check saved as a page:** when a site answers with a page that only tests for robots, `scripts/page-text.mjs` keeps that answer in its cache as if it were the page. A later copy-check then counts the page as read. The agents who saw it deleted the cached answer. The tool should know such answers and refuse them.
 - **Sites that refuse:** CNCNZ answers some of its class pages with a bot check, and so do the Team Fortress wiki and the Allegiance wiki; the wiki refused some picture files. Dot Esports, one Dawn of War wiki and the Arma wiki answered HTTP 403, and Blizzard's old game pages did not answer. All were left alone, and another page was used.

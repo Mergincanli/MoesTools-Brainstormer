@@ -8,19 +8,19 @@ R2 was paused on 24 October 2026, during its prep. On 26 December 2026 Mustafa a
 - **10 new patterns.** The library now has 103 live ones. The generator can use all ten, on cards and in the app's unit builder.
 - **The word lists and the field rules did not change.**
 - **The sample check passed.** It read 281 unit fields again at their sources, and 2 were wrong (0.7%). In the four sampled patterns 21 of 238 fields were wrong (8.8%). The limit is 15%. All are corrected.
-- **The final review** made 23 remarks. 21 were real. 20 are corrected, and one is a question for Mustafa.
+- **The final review** made 23 remarks on the units, the patterns and the tools. 21 were real. 20 are corrected, and one is a question for Mustafa. The report itself and the corrections were reviewed too, and what that found is corrected.
 - **Rule questions:** 18 new ones, and 5 of them matter most ([rule-problems.md](rule-problems.md)).
 - **One thing to know:** until this batch, our page reader told every website the name of this project. It now uses a neutral name (see [What went wrong](#what-went-wrong)).
 
 ## How it ran
 
 1. **Prep.** Tiberian Dawn had notes from October. Command & Conquer 4 had nothing, so it got new notes. An editor worked in the skeptic's corrections, and a trim picked 19 units ([prep/trim.json](prep/trim.json)).
-2. **Opening check.** The rules had changed since the last check, so two coders coded the same two units apart from each other: the Stealth Tank and the Cyborg Commando. 53 of 56 fields reached the 80% line. Three did not: second roles (50%), all roles together (67%) and the cooldown of abilities (50%). The rules themselves are unclear there, so the batch coded on by the current rules, and those points are rule problems 230, 232 and 237. Details: [opening/agreement.md](opening/agreement.md).
-3. **Fill.** Nine jobs of one or two units each. One agent researched and coded the units. A second agent, of another model family, read the whole job again at the sources. Every doubt is in [fill/hesitations.md](fill/hesitations.md).
+2. **Opening check.** The rules had changed since the last check, so two coders coded the same two units apart from each other: the Stealth Tank and the Cyborg Commando. 53 of 56 fields reached the 80% line. Three did not: second roles (50%), all roles together (67%) and the cooldown of abilities (50%). The rules themselves are unclear there, so the batch coded on by the current rules. The advice for those points is in rule problems 230, 232 and 237. No separate analyst drafted it, as the runbook asks. Details: [opening/agreement.md](opening/agreement.md).
+3. **Fill.** Nine jobs of one or two units each coded the other 17 units. One agent researched and coded the units. A second agent, of another model family, read the whole job again at the sources. Their doubts are in [fill/hesitations.md](fill/hesitations.md), and those of the two opening units in [opening/hesitations.md](opening/hesitations.md).
 4. **Merge pass.** The 19 units were compared with each other. 12 of 13 findings were confirmed. They came down to 9 separate problems, all corrected ([merge/README.md](merge/README.md)).
 5. **Patterns.** Three groups, each with a writer, a skeptic and a fix round. The skeptics confirmed 67 corrections ([patterns/README.md](patterns/README.md)).
 6. **Sample check.** The seed was committed before the draw (9bff45a). See [Sample check](#sample-check).
-7. **Final review.** Four reviewers read what the sample had left out: one for each game, one for the patterns and one for the tools. A skeptic tested each remark. All are in [review/findings.json](review/findings.json).
+7. **Final review.** Four reviewers read what the sample had left out: one for each game, one for the patterns and one for the tools. A skeptic tested each remark on the units and the patterns, and the integrator tested those on the tools. No separate reviewer looked at consistency, because the merge pass had done that. Then one reviewer read the record with this report, and two checked the corrections. All findings are in [review/findings.json](review/findings.json).
 
 ## The units
 
@@ -67,7 +67,7 @@ R2 was paused on 24 October 2026, during its prep. On 26 December 2026 Mustafa a
 - **Main roles:** anti-armour 6, siege 3, engineer 2, infiltrator 2, support 2, and one each of raider, scout, anti-infantry and assault.
 - **Tiers:** t1 9, t2 6, t3 4.
 - **New in the library:** a truck that becomes a base, a soldier who crawls on after his death and steals a tank, a tank that grabs its victim, a walker that throws its guns away to run, and tanks that link up by a laser web.
-- **Few "assault" units this time:** one of 19 has it as main role, against 40 of 85 in batch R4.
+- **Few "assault" units this time:** one of 19 has it as main role, against 26 of the 85 units of batch R4 (40 before the last rule-fix round).
 
 ## The new patterns
 
@@ -114,9 +114,12 @@ The patterns did worse than the units. 16 of the 21 faults were a confidence wor
 | Command & Conquer 4 units | 6 | 5 |
 | Patterns and their cards | 11 | 10 |
 | Tools and generator | 5 | 5 |
+| The rule questions (a separate check) | 1 | 1 |
+| The record and this report | 15 | 15 |
+| The corrections | 3 | 3 |
 
-- **Units:** small things, such as a reason that did not match its tag. A separate check of the rule questions found something bigger. Three units had a trait, "the shot goes through", from a guide page that they did not cite, which our rules forbid. The Refractor and the Scorpion Tank now rest on a cited page. The Cyborg Commando lost the trait.
-- **Patterns:** most remarks were about cards. A card gave false advice, for example that an ability gets you out of a fight when it does the opposite. The app's unit builder can now give one version of a pattern its own advice. This also took a wrong line off many cards of older patterns: a card told the player to use an ability that works by itself.
+- **Units:** mostly small things. One was bigger: a tag said that every rocket unit counters the Scorpion Tank, while the sources name cannons only. The check of the rule questions found another. Three units had a trait, "the shot goes through", from a guide page that they did not cite, which our rules forbid. The Scorpion Tank now cites that page. The Refractor and the Cyborg Commando lost the trait.
+- **Patterns:** most remarks were about cards. A card gave false advice, for example that an ability carries you into a fight, when it only helps you get out once you are hurt. The app's unit builder can now give one version of a pattern its own advice. This also took a wrong line off many cards of older patterns: a card told the player to use an ability that works by itself.
 - **Tools:** an earlier fix of this batch in the app (swapping the only part for a place) forgot who fires the gun. That is corrected, with two new tests.
 
 ## Copied wording
@@ -124,8 +127,10 @@ The patterns did worse than the units. 16 of the 21 faults were a confidence wor
 The rule: never six or more words in a row from a page.
 
 - **While the batch ran,** each agent compared its own file with the pages it had read.
-- **The full comparison** of 27 December 2026 took all units and patterns, this whole record and the game notes. (Its counts are filled in when the run over the wiki ends.)
-- **The two manuals are PDF files**, which the tool can't read. They were compared by hand with a six-word check: no shared runs.
+- **The full comparison** of 27 December 2026 went over all units and patterns, this whole record and the game notes. It took every page of the Command & Conquer Wiki, GameReplays, CNCNZ, StrategyWiki and the published game code that the library names, and every other page that this batch names. 1,083 addresses could be read. 12 matches came up in this record: 11 in the kept October drafts (lists of unit and power names, and a row of speeds) and 1 in the pattern record. They are reworded, in text only. Two more are in the notes of batch R1 and are the title of a wiki page.
+- **21 addresses could not be read.** They are folders, start pages, and addresses that no longer exist or refuse a program. No unit and no new pattern of this batch cites any of them.
+- **Two PDF manuals** were compared by hand, because the tool can't read a PDF: the [Tiberian Dawn manual](https://static.wikia.nocookie.net/cnc_gamepedia_en/images/e/e9/CC-Manual.pdf/revision/latest) and the [Command & Conquer 4 manual](https://store.steampowered.com/manual/47700). No shared runs.
+- **The released game code** was compared once more as plain text, because the tool can skip words in it. No shared runs. That came out of the test of each site, which was run after the fill and not before it ([prep/site-test.md](prep/site-test.md)).
 
 ## What went wrong
 
@@ -139,8 +144,8 @@ The rule: never six or more words in a row from a page.
 **Left for Mustafa.** Until he answers, the current rules hold, and nothing waits for it.
 
 1. **Make one pattern of two?** `build-structure` has a version where a unit drives out and becomes a building for good. That is nearly the same as the new `unpack-into-base`. Advice: make them one pattern.
-2. **Two pairs that should never share a card?** Stealing a vehicle while crawling with `hijack-vehicle`, and two abilities that both clean friends. Advice: yes to both.
-3. **Who holds the retreat key** on a vehicle with a separate driver? Now the pattern is kept off such vehicles. Advice: the driver.
+2. **Two pairs that should never share a card?** The crawling vehicle thief with `hijack-vehicle`, and two abilities that both clean bad effects off friends. Advice: yes to both.
+3. **Who holds the retreat key** on a vehicle with a commander? With a driver and a gunner it is the driver. With a commander no rule says it, so the pattern is kept off such vehicles. Advice: the driver.
 4. **Abilities that use up the unit**, such as blowing yourself up or becoming a building for good, still get a cooldown on a card, which makes no sense. Advice: give them "once per life" instead.
 5. **The 18 rule questions**, with one piece of advice for each. Advice: take them in one round after the last game of this batch, with the older open ones.
 
