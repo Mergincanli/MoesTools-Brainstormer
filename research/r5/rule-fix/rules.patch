@@ -1,0 +1,1265 @@
+diff --git a/README.md b/README.md
+index 750eecd..e6d8f58 100644
+--- a/README.md
++++ b/README.md
+@@ -22,7 +22,7 @@ On 26 December 2026 Mustafa asked for more games. Batch R2 went on with Tiberian
+ - [Handoff](docs/handoff.md): where the work stands and how to go on with it.
+ - [Proposal](docs/proposal.md): the plan, repository structure, decisions needed. Start here. Its counts (37 word lists at version 0.3.0, 23 planned patterns) are as they were when it was approved.
+ - [Samples](docs/samples.md): three researched units (RA3 Terror Drone, Hammer Tank, Multigunner IFV), three mechanic patterns and an example concept card.
+-- [Vocabularies](docs/vocabularies.md): the fixed word lists every record uses (version 1.3.0, approved), with each term's coding rule and each list's tie-breaks.
++- [Vocabularies](docs/vocabularies.md): the fixed word lists every record uses (version 1.4.0, approved), with each term's coding rule and each list's tie-breaks.
+ - [Fields](docs/fields.md): every field of every record type.
+ - [Coverage report](docs/research/coverage.md): what the research covers, counted from the data: games by class, patterns by category and by franchise, rule breaks and vocabulary gaps.
+ - [Odds and costs](docs/research/odds-and-costs.md): how often the generator picks each part, and what a card costs, next to the real units.
+diff --git a/data/vocab/ability-kinds.json b/data/vocab/ability-kinds.json
+index 77b62d8..784fddc 100644
+--- a/data/vocab/ability-kinds.json
++++ b/data/vocab/ability-kinds.json
+@@ -5,7 +5,7 @@
+   "description": "How an ability is triggered. 'Uses a key' kinds count toward the tier's key budget.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "active",
+@@ -58,7 +58,7 @@
+     },
+     {
+       "terms": ["active", "channel"],
+-      "rule": "Pick channel when the source says you hold the key to keep the effect going (press and hold to burn a boost, to keep a beam or a shield up), or that it stops as soon as you let go, move or are interrupted (a timed aim that damage or moving breaks off is one). Holding a key to aim or charge and releasing it to act is not channel: the effect starts on release. A timed action that runs to its end on its own is active."
++      "rule": "Pick channel when the source says you hold the key to keep the effect going (press and hold to burn a boost, to keep a beam or a shield up), or that it stops as soon as you let go, move or are interrupted (a timed aim that damage or moving breaks off is one). Holding a key to aim or charge and releasing it to act is not channel: the effect starts on release. A timed action that runs to its end on its own is active. A button that sets the unit to repair, heal or gather until the work is done or called off is channel."
+     },
+     {
+       "terms": ["active", "ultimate"],
+diff --git a/data/vocab/ability-sources.json b/data/vocab/ability-sources.json
+index 4d5e7ac..41ab85c 100644
+--- a/data/vocab/ability-sources.json
++++ b/data/vocab/ability-sources.json
+@@ -5,7 +5,7 @@
+   "description": "Where a source unit's ability comes from. Tier budgets count innate abilities only.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "innate",
+diff --git a/data/vocab/aim-models.json b/data/vocab/aim-models.json
+index 47d9346..aef42df 100644
+--- a/data/vocab/aim-models.json
++++ b/data/vocab/aim-models.json
+@@ -5,7 +5,7 @@
+   "description": "How a weapon's mount relates to movement. The biggest change from an RTS, where the game aims for you.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "free-aim",
+@@ -32,7 +32,7 @@
+       "label": "Limited arc",
+       "description": "The mount covers only part of the circle, for example the front quarter.",
+       "rarity": "uncommon",
+-      "source_rule": "A mount the source shows covering only part of the circle, including a set-up heavy weapon carried by soldiers. A gun that turns only a little off the nose is body-aim."
++      "source_rule": "A mount the source shows covering only part of the circle, including a set-up heavy weapon carried by soldiers. A gun that turns only a little off the nose is body-aim. The tie-break also gives it to a second weapon whose mount no source shows, when the body plan rules out the usual one."
+     },
+     {
+       "id": "auto-target",
+@@ -50,7 +50,7 @@
+   "tie_breaks": [
+     {
+       "terms": ["radial", "auto-target", "limited-arc", "free-aim", "slow-turret", "body-aim"],
+-      "rule": "Go down this list and take the first that fits. (1) It hits all around the unit at once, like an aura or a pulse: radial. (2) It fires by itself while the unit's player does something else (point-defence guns that fire at units, a deployed sentry gun, or launched drones that act on their own): auto-target. In a commanded game every weapon picks targets for itself, so there (2) needs one of those kinds; a turret carried on the unit (an add-on or a roof gun) goes on to the later steps, even when it picks its own targets while the unit is idle. (3) The source shows it covering only part of the circle: a gun on the side or front of a hull, a door gun, a tail gun, a mech torso that twists only partway, or a soldiers' heavy weapon that must be set up and then covers only an arc (a machine-gun team, a field gun): limited-arc. A gun that turns only a little either side of the nose (a tank destroyer) counts as fixed; see (6). If the source doesn't say how far a turret turns, treat it as a full turret. A gun the source places on the side or at the tail of a hull, or in a door, without saying how far it turns is limited-arc; one in the nose or the front of a hull is fixed; see (6). (4) A soldier or creature carries it, or it is built into a tiny or small body: free-aim. A squad's weapons all take the leader's mount. (5) It sits on a full turret, or on a torso that turns all the way round: slow-turret for the main turret (the one holding the main weapon) of a large or huge unit that moves on the ground (tracks, wheels, legs or hover), free-aim for any other turret (on a medium vehicle, a roof gun, a chin gun, a turret holding only another seat's weapon, any aircraft turret). A gun that turns with the main gun takes the same mount. When the source does not say how the main weapon is mounted, a body plan with a turret (hull-turret, multi-turret) puts it, and any weapon that takes its place, on the main turret. (6) It is fixed and fires where the unit faces (no turret, wing pods, forward launchers, bombs): body-aim. If a seat other than the driver fires it, use free-aim instead, because that seat cannot turn the unit. Game code or data that places a weapon (a firing point on the turret) counts as the source saying how it is mounted; design trivia that ties the model to a real vehicle (a side gun based on a real helicopter's) does not. The family's default mount only fills in when the source says nothing about how the weapon is mounted and the body plan gives it no turret (5). One entry for copies on several mounts takes the mount most of them have, even when together they cover every side; the summary names a copy that faces another way."
++      "rule": "Go down this list and take the first that fits. (1) It hits all around the unit at once, like an aura or a pulse: radial. (2) It fires by itself while the unit's player does something else (point-defence guns that fire at units, a deployed sentry gun, or launched drones that act on their own): auto-target. In a commanded game every weapon picks targets for itself, so there (2) needs one of those kinds; a turret carried on the unit (an add-on or a roof gun) goes on to the later steps, even when it picks its own targets while the unit is idle. (3) The source shows it covering only part of the circle: a gun on the side or front of a hull, a door gun, a tail gun, a mech torso that twists only partway, or a soldiers' heavy weapon that must be set up and then covers only an arc (a machine-gun team, a field gun): limited-arc. A gun that turns only a little either side of the nose (a tank destroyer) counts as fixed; see (6). If the source doesn't say how far a turret turns, treat it as a full turret. A gun the source places on the side or at the tail of a hull, or in a door, without saying how far it turns is limited-arc; one in the nose or the front of a hull is fixed; see (6). (4) A soldier or creature carries it, or it is built into a tiny or small body: free-aim. A squad's weapons all take the leader's mount. (5) It sits on a full turret, or on a torso that turns all the way round: slow-turret for the main turret (the one holding the main weapon) of a large or huge unit that moves on the ground (tracks, wheels, legs or hover), free-aim for any other turret (on a medium vehicle, a roof gun, a chin gun, a turret holding only another seat's weapon, any aircraft turret). A gun that turns with the main gun takes the same mount. When the source does not say how the main weapon is mounted, a body plan with a turret (hull-turret, multi-turret) puts it, and any weapon that takes its place, on the main turret. (6) It is fixed and fires where the unit faces (no turret, wing pods, forward launchers, bombs): body-aim. If a seat other than the driver fires it, use free-aim instead, because that seat cannot turn the unit. Game code or data that places a weapon (a firing point on the turret) counts as the source saying how it is mounted; design trivia that ties the model to a real vehicle (a side gun based on a real helicopter's) does not. The family's default mount only fills in when the source says nothing about how the weapon is mounted and the body plan gives it no turret (5). If the body plan does not allow that default, a second weapon takes limited-arc, or body-aim on a plan that has no limited arc. One entry for copies on several mounts takes the mount most of them have, even when together they cover every side; the summary names a copy that faces another way."
+     }
+   ]
+ }
+diff --git a/data/vocab/armour-classes.json b/data/vocab/armour-classes.json
+index 289ce84..72bba70 100644
+--- a/data/vocab/armour-classes.json
++++ b/data/vocab/armour-classes.json
+@@ -5,7 +5,7 @@
+   "description": "How tough the unit is next to the other units of its own game, as a band. Code it with the steps in the first tie-break below. Combined with one or two armour models on the card.",
+   "group": "core",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "unarmoured",
+diff --git a/data/vocab/armour-models.json b/data/vocab/armour-models.json
+index 9e04e7d..4ea80fd 100644
+--- a/data/vocab/armour-models.json
++++ b/data/vocab/armour-models.json
+@@ -2,10 +2,10 @@
+   "$schema": "../../schemas/vocabulary.schema.json",
+   "id": "armour-models",
+   "label": "Armour models",
+-  "description": "How the unit absorbs damage. A card has one or two; a researched unit up to three. If more apply, first keep the models the unit has without any loadout pick; then keep the rarest (rare, then uncommon, then common; on a tie, the one listed first here). Name the others in armour.notes. Shields you switch on, barriers that protect allies, invulnerability and 'draw fire' are abilities, so they live in patterns instead. Code what this unit has. Protection that comes from where it stands (cover), from rank (veterancy), from an order every unit of its kind has (the retreat bonus) or from game settings (difficulty) is not a model, even though the unit benefits; mention it in armour.notes. A model built into the unit's own armour counts even when every unit of its kind in the game shares it (Company of Heroes rear armour). For a squad, code what protects each member; losing members is part of the squad crew model. A model that only an optional loadout pick gives (reactive armour, an auto-repair module, a shield item) still counts; say in armour.notes that it is a pick. Sensor traits differ: a sensor pick goes to sensors.notes, because a pick that changes how a unit is hit changes what beats it, while a sensor pick rarely does.",
++  "description": "How the unit absorbs damage. A card has one or two; a researched unit up to three. If more apply, first keep the models the unit has without any loadout pick; then keep the rarest (rare, then uncommon, then common; on a tie, the one listed first here). Name the others in armour.notes. Shields you switch on, barriers that protect allies, invulnerability and 'draw fire' are abilities, so they live in patterns instead. Code what this unit has. Protection that comes from where it stands (cover), from rank (veterancy), from an order every unit of its kind has (the retreat bonus) or from game settings (difficulty) is not a model, even though the unit benefits; mention it in armour.notes. A model built into the unit's own armour counts even when every unit of its kind in the game shares it (Company of Heroes rear armour); a weak point that nearly every soldier of a game has is the exception (see Shared mechanics in the Conventions). For a squad, code what protects each member; losing members is part of the squad crew model. A model that only an optional loadout pick gives (reactive armour, an auto-repair module, a shield item) still counts; say in armour.notes that it is a pick. Protection that only riders, a donor, research, an upgrade or a part bought in the match adds (a shield, self-repair) does not count: code the unit as bought and tell the rest in armour.notes or in the ability that brings it. Sensor traits differ: a sensor pick goes to sensors.notes, because a pick that changes how a unit is hit changes what beats it, while a sensor pick rarely does.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "flat-pool",
+diff --git a/data/vocab/availability.json b/data/vocab/availability.json
+index 30e8fde..07914b0 100644
+--- a/data/vocab/availability.json
++++ b/data/vocab/availability.json
+@@ -5,7 +5,7 @@
+   "description": "How many of the unit a side may field at once. Count only a cap the game puts on this unit itself; a population or army cap shared by all units does not count.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "open",
+diff --git a/data/vocab/balance-flags.json b/data/vocab/balance-flags.json
+index bf9a478..99fcd97 100644
+--- a/data/vocab/balance-flags.json
++++ b/data/vocab/balance-flags.json
+@@ -5,7 +5,7 @@
+   "description": "Warnings the generator puts on a card. 'Block' flags never appear on rolled cards, only on hand-edited or remixed ones.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "no-counter",
+diff --git a/data/vocab/bodies.json b/data/vocab/bodies.json
+index 6039f75..e2fdbd1 100644
+--- a/data/vocab/bodies.json
++++ b/data/vocab/bodies.json
+@@ -5,7 +5,7 @@
+   "description": "The unit's upper-body shape and silhouette (legs and wheels live in mobility, scale in size). Each body lists the mobility types and sizes it fits and how its weapons can be mounted. A transforming unit records its second form's body in its modes. A mode records a second body only when the upper body changes shape (a mech folding into a jet); bracing, deploying or raising a gun in place keeps the body.",
+   "group": "core",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "humanoid",
+@@ -47,7 +47,7 @@
+     {
+       "id": "hull-turret",
+       "label": "Hull with turret",
+-      "description": "A chassis with a rotating turret: the classic tank shape, also on legs.",
++      "description": "A chassis with a rotating turret: the classic tank shape, also on legs when the turret is the main body.",
+       "classes": ["vehicle", "hover", "walker"],
+       "rarity": "common",
+       "allowed": {
+@@ -59,7 +59,7 @@
+     {
+       "id": "casemate",
+       "label": "Fixed-gun hull",
+-      "description": "A chassis with a forward-fixed main gun and no main turret, like a tank destroyer.",
++      "description": "A chassis with a forward-fixed main gun or built-in launcher and no main turret, like a tank destroyer.",
+       "classes": ["vehicle", "hover"],
+       "rarity": "uncommon",
+       "allowed": {
+@@ -182,6 +182,17 @@
+         "sizes": ["tiny", "small", "medium", "large"]
+       }
+     },
++    {
++      "id": "floating-hull",
++      "label": "Floating hull",
++      "description": "A machine that floats as one body, with no walking legs, rotors or aircraft wings: a flying or hovering warship, a flying fortress, or a war engine with claws or hanging limbs. Not a saucer, a ball, a figure or a creature.",
++      "classes": ["aircraft", "hover"],
++      "rarity": "rare",
++      "allowed": {
++        "mobility": ["hover", "rotor"],
++        "sizes": ["medium", "large", "huge"]
++      }
++    },
+     {
+       "id": "micro-bot",
+       "label": "Micro-bot",
+@@ -213,6 +224,24 @@
+     }
+   ],
+   "tie_breaks": [
++    {
++      "terms": [
++        "floating-hull",
++        "rotorcraft",
++        "fixed-wing",
++        "envelope",
++        "disc",
++        "beast",
++        "humanoid-mech",
++        "hull-turret",
++        "casemate",
++        "open-mount",
++        "box-carrier",
++        "launcher-rack",
++        "multi-turret"
++      ],
++      "rule": "Floating-hull is for a machine that floats and has no other plan's shape. A craft built like an aircraft (a fuselage with wings or fins, rotors or fans) keeps rotorcraft or fixed-wing, and so does one that its pages only call a gunship, fighter, bomber, dropship or helicopter. An airship is envelope, a creature or energy being is beast, and a machine shaped like a person is humanoid-mech. A saucer is disc, and so, with a fit_note, is a floating ball. A hovercraft built as a tank, gun hull, open vehicle, troop carrier or launcher keeps that plan. Any other flying or hovering warship is floating-hull, however many turrets it carries."
++    },
+     {
+       "terms": ["box-carrier", "hull-turret", "open-mount", "launcher-rack"],
+       "rule": "A hull whose riders sit hidden and protected inside is box-carrier, even with a small turret or a roof launcher (most APCs and IFVs). Hull-turret is for tanks, whose turret and gun are the main body. Open-mount needs crew or riders who sit exposed. Launcher-rack is for a vehicle built around an exposed rack, mast or mortar, with no passenger compartment."
+diff --git a/data/vocab/classes.json b/data/vocab/classes.json
+index ff1aafe..3cb20bd 100644
+--- a/data/vocab/classes.json
++++ b/data/vocab/classes.json
+@@ -5,7 +5,7 @@
+   "description": "What kind of body the player controls. The six generator classes come from the brief; 'naval' is kept for research only. Rarity applies only when the class is left open; a class you pick is always used.",
+   "group": "core",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "infantry",
+diff --git a/data/vocab/confidence.json b/data/vocab/confidence.json
+index d325bab..61491c1 100644
+--- a/data/vocab/confidence.json
++++ b/data/vocab/confidence.json
+@@ -5,12 +5,12 @@
+   "description": "How sure we are that a research entry's factual claims are correct. Our own design proposals (aim, crew, how it plays) are marked as proposals and not rated.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "high",
+       "label": "High",
+-      "description": "The cited sources include official text about the unit, read directly or through a faithful copy: a page that says what it copies, or an infobox description or tooltip field that the game's registry note names as a copy of in-game text and does not mark as still to be checked (the PlanetSide 2 Wiki's Description field; the StarCraft II wikis' unit description). Or they include pages from two different established sites that each describe the unit and agree. A page counts only if it is about the unit itself: its own page, or its own entry in a unit list. A paragraph of its own in a maker's article about several units counts as such an entry (a strategy guide's does not); an entry inside a patch-note post counts as patch notes. Patch notes and pages about other units do not count toward high. Pages of one site count as one site. Two wikis count as independent unless one names the other as its source."
++      "description": "The cited sources include official text about the unit, read directly or through a faithful copy: a page that says what it copies, a news page that prints an article or press release of the makers or the publisher whole, or an infobox description or tooltip field that the game's registry note names as a copy of in-game text and does not mark as still to be checked (the PlanetSide 2 Wiki's Description field; the StarCraft II wikis' unit description). Or they include pages from two different established sites that each describe the unit and agree. A page counts only if it is about the unit itself: its own page, or its own entry in a unit list. A paragraph of its own in a maker's article about several units counts as such an entry (a strategy guide's does not, nor does one in a wiki's page about a whole game); an entry inside a patch-note post counts as patch notes. Patch notes and pages about other units do not count toward high. Pages of one site count as one site. Two wikis count as independent unless one names the other as its source or copies its pages without saying so. A guide by one player, such as a Steam guide, is not an established site."
+     },
+     {
+       "id": "medium",
+diff --git a/data/vocab/cooldown-bands.json b/data/vocab/cooldown-bands.json
+index b29550e..4aff66f 100644
+--- a/data/vocab/cooldown-bands.json
++++ b/data/vocab/cooldown-bands.json
+@@ -2,10 +2,10 @@
+   "$schema": "../../schemas/vocabulary.schema.json",
+   "id": "cooldown-bands",
+   "label": "Cooldown bands",
+-  "description": "How often an ability can be used: the wait from one use until it can be used again. Band the source's cooldown figure alone; do not add the time the effect lasts. Use real seconds at the game's normal multiplayer speed (StarCraft II: Faster). Where the source gives a span (\"8 to 12 seconds\", \"up to 15 seconds\"), band its largest value. For an ability with charges, band the time to regain one charge. Edges are exact, and a value on an edge takes the higher band. An ability whose uses come back only at a resupply point or on respawn is per-life, with or without a figure, however many uses its stock holds (a Red Alert minelayer's five mines, reloaded only at a depot, which are also its limited-ammo resource). So is an action that uses up the unit, such as a self-destruct or a spy that is lost when it enters a building. An ability with no wait has no band: leave cooldown out. That covers instant orders that can be repeated, such as unloading, and mode switches that only take time to finish; say in the summary, in words, how long the switch takes. An ability held back only by another kind of stock, such as one that refills by itself or from income (Company of Heroes munitions, the unit's energy), has no band unless the source also gives a cooldown. A boost's own fuel tank, which only that ability burns and which refills by itself, is its cooldown, not a stock: band the time it takes to refill from empty. An energy pool stays a stock even on a unit with only one ability that spends it (the StarCraft II Medivac's Heal).",
++  "description": "How often an ability can be used: the wait from one use until it can be used again. Band the source's cooldown figure alone; do not add the time the effect lasts. Use real seconds at the game's normal multiplayer speed (StarCraft II: Faster). Where the source gives a span (\"8 to 12 seconds\", \"up to 15 seconds\"), band its largest value. For an ability with charges, band the time to regain one charge. Edges are exact, and a value on an edge takes the higher band. An ability whose uses come back only at a resupply point or on respawn is per-life, with or without a figure, however many uses its stock holds (a Red Alert minelayer's five mines, reloaded only at a depot, which are also its limited-ammo resource). So is an action that uses up the unit, such as a self-destruct or a spy that is lost when it enters a building. So is a button or trigger that turns the unit for good into another unit or into a mode it cannot leave (a morph, a one-way unpack), and a trigger on the unit's own death, unless a source gives that trigger a wait. An ability with no wait has no band: leave cooldown out. That covers instant orders that can be repeated, such as unloading, and mode switches that only take time to finish; say in the summary, in words, how long the switch takes. An ability held back only by another kind of stock, such as one that refills by itself or from income (Company of Heroes munitions, the unit's energy), has no band unless the source also gives a cooldown. A boost's own fuel tank, which only that ability burns and which refills by itself, is its cooldown, not a stock: band the time it takes to refill from empty. So is the time a unit needs to build its next shot itself (a warhead, not a drone), even when income pays for it: band that build time. An energy pool stays a stock even on a unit with only one ability that spends it (the StarCraft II Medivac's Heal).",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "spam",
+@@ -34,7 +34,7 @@
+     {
+       "id": "per-life",
+       "label": "Per life",
+-      "description": "Uses that come back only at a resupply point or on respawn, however many the stock holds (often one per life or purchase), or an action that uses up the unit.",
++      "description": "Uses that come back only at a resupply point or on respawn, however many the stock holds (often one per life or purchase), an action that uses up the unit or turns it for good into another unit or mode, or a trigger on its own death with no wait.",
+       "rank": 5
+     }
+   ]
+diff --git a/data/vocab/cost-bands.json b/data/vocab/cost-bands.json
+index 2219fc2..ab80143 100644
+--- a/data/vocab/cost-bands.json
++++ b/data/vocab/cost-bands.json
+@@ -5,7 +5,7 @@
+   "description": "Relative price. For source units it is relative within their own game: the games registry gives each band's lowest price, so a price exactly on a threshold takes the higher band. For generated concepts it is derived from the parts.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "very-low",
+diff --git a/data/vocab/crew-models.json b/data/vocab/crew-models.json
+index 7d7a175..a7ebd0a 100644
+--- a/data/vocab/crew-models.json
++++ b/data/vocab/crew-models.json
+@@ -5,7 +5,7 @@
+   "description": "Who operates the unit, and how many players that takes. Passenger seats are counted separately, so any crew model can also carry passengers. That covers the brief's 'transport with passengers' (shown on the card whenever there are passenger seats) and IFVs that have both a gunner and passengers.",
+   "group": "core",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "solo",
+@@ -20,7 +20,7 @@
+         "MechWarrior: one pilot per mech",
+         "PlanetSide 2: the Lightning light tank is built for one player"
+       ],
+-      "source_rule": "In-game for a unit with one player seat in the source (a MechWarrior mech, a PlanetSide 2 Lightning). The proposal for every unit without player seats unless driver-gunner, squad or remote applies. A crew named in lore or voice lines does not change it."
++      "source_rule": "In-game for a unit with one player seat in the source (a MechWarrior mech, a PlanetSide 2 Lightning) and for a soldier the player plays (a Renegade character). The proposal for every other unit unless driver-gunner, squad or remote applies. A crew named in lore or voice lines does not change it."
+     },
+     {
+       "id": "driver-gunner",
+@@ -46,7 +46,7 @@
+         "Foxhole light tanks: the driver only drives, a separate seat fires the main gun",
+         "Halo Warthog: driver, turret gunner and a passenger"
+       ],
+-      "source_rule": "In-game when the source has a driver seat and a separate gun seat. As a proposal, only for a vehicle, walker, hover or aircraft of medium size or bigger, never a power suit, that fires two weapons at the same time from separate mounts. A separate mount aims on its own: a roof gun, a gun on the front or side of the hull, a second turret. A gun that turns with the main gun is the same mount. These do not count: weapons swapped by a mode or toggle; weapons the source picks by target type (one for ground, one for air), which fire one at a time; weapons added by an upgrade, a passenger or a kill; and point defence that fires by itself. If the source doesn't say whether two weapons fire together, count them as one at a time. The driver keeps the main weapon and any gun that turns with it. Each other weapon on its own mount that fires at the same time as the main weapon goes to the gunner, and every other weapon stays with the driver (decision 2A; see armament[].seat).",
++      "source_rule": "In-game when the source has a driver seat and a separate gun seat. As a proposal, only for a vehicle, walker, hover or aircraft of medium size or bigger, never a power suit, that fires two weapons at the same time from separate mounts. A separate mount aims on its own: a roof gun, a gun on the front or side of the hull, a second turret. A gun that turns with the main gun is the same mount. These do not count: weapons swapped by a mode or toggle; weapons the source picks by target type (one for ground, one for air), which fire one at a time; weapons added by an upgrade, a passenger or a kill; and weapons with an auto-target mount (see Aim / mount; in a commanded game, picking its own targets is not enough for that mount). If the source doesn't say whether two weapons fire together, count them as one at a time. In a commanded game, count them as firing together instead when a page places the second gun on a mount of its own. Copies of one gun count as one weapon. The driver keeps the main weapon and any gun that turns with it. Each other weapon on its own mount that fires at the same time as the main weapon goes to the gunner, and every other weapon stays with the driver (decision 2A; see armament[].seat).",
+       "brings": {
+         "strengths": [
+           {
+@@ -163,7 +163,7 @@
+   "tie_breaks": [
+     {
+       "terms": ["solo", "driver-gunner"],
+-      "rule": "A unit with player seats copies them, however many weapons its one pilot fires. For a unit without player seats, count what the source unit does, not what its text says: two weapons firing at the same time from separate mounts make driver-gunner (its coding rule says what doesn't count); anything else is solo. Faction flavours never decide a source unit's crew; they only weight generated cards."
++      "rule": "A unit with player seats copies them, however many weapons its one pilot fires. For a unit without player seats, count what the source unit does, not what its text says: two weapons firing at the same time from separate mounts make driver-gunner (its coding rule says what counts); anything else is solo. Faction flavours never decide a source unit's crew; they only weight generated cards."
+     },
+     {
+       "terms": ["solo", "remote"],
+diff --git a/data/vocab/damage-types.json b/data/vocab/damage-types.json
+index 174abb5..3413510 100644
+--- a/data/vocab/damage-types.json
++++ b/data/vocab/damage-types.json
+@@ -5,7 +5,7 @@
+   "description": "What a hit does. 'Strong vs', 'weak vs' and 'no effect on' are typed links to what the target is (armour class, nature, armour model, target type). They drive the generator's counter hints and are relative, not numbers. On a researched unit, pick a weapon's type with the steps under armament[].damage in docs/fields.md.",
+   "group": "core",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "kinetic",
+diff --git a/data/vocab/faction-flavours.json b/data/vocab/faction-flavours.json
+index 86e895c..701b34b 100644
+--- a/data/vocab/faction-flavours.json
++++ b/data/vocab/faction-flavours.json
+@@ -5,7 +5,7 @@
+   "description": "Generic faction identities in Red Alert 3's spirit. A flavour makes its favoured parts three times as likely and one step more common for that faction (rare counts as uncommon, uncommon as common), so a grounded Soviet card can roll tesla weapons and an Allied card at spice 2 can roll prism. The step never applies to a class rarity, so a favoured cross-over (a flamethrower on a Soviet aircraft) still waits for high spice. It holds back its avoided parts until spice 3.",
+   "group": "core",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "soviet",
+diff --git a/data/vocab/handling.json b/data/vocab/handling.json
+index 2cee77a..4363178 100644
+--- a/data/vocab/handling.json
++++ b/data/vocab/handling.json
+@@ -5,7 +5,7 @@
+   "description": "How the controls feel: the first thing a player notices about a unit.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "strafe",
+diff --git a/data/vocab/mobility-traits.json b/data/vocab/mobility-traits.json
+index f3df7bd..20d2609 100644
+--- a/data/vocab/mobility-traits.json
++++ b/data/vocab/mobility-traits.json
+@@ -5,7 +5,7 @@
+   "description": "Extras on top of the base mobility; a card has up to two. Traits marked 'uses a key' are buttons: they count toward the tier's key budget and need their matching mechanic pattern. A source unit that leaps or teleports by itself, with no key, still takes the trait, with a passive ability that links its pattern.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "amphibious",
+diff --git a/data/vocab/mobility.json b/data/vocab/mobility.json
+index 4d6f715..334aa93 100644
+--- a/data/vocab/mobility.json
++++ b/data/vocab/mobility.json
+@@ -5,7 +5,7 @@
+   "description": "How the unit moves. Each type lists the classes that may use it (this is how 'aircraft don't get tracks' is enforced), its default handling, the speeds that make sense, and what kind of target it is (a flier is in low air or high air).",
+   "group": "core",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "foot",
+diff --git a/data/vocab/nature.json b/data/vocab/nature.json
+index 85e833d..1e15213 100644
+--- a/data/vocab/nature.json
++++ b/data/vocab/nature.json
+@@ -5,7 +5,7 @@
+   "description": "What the unit is made of, which decides how EMP, psionic, toxic and electric attacks affect it.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "organic",
+@@ -27,7 +27,7 @@
+       "id": "uncrewed-machine",
+       "label": "Uncrewed machine",
+       "description": "A drone or robot: immune to psionic and toxic attacks, extra-vulnerable to electric and EMP.",
+-      "source_rule": "Only when the source says it is a robot, drone or remote-controlled machine."
++      "source_rule": "Only when the source says it is a robot, drone or remote-controlled machine, or, where no source shows a crew, says it has no pilot or crew or shows it at work with no one running it. Firing without an order, or the word construct alone, does not count."
+     }
+   ]
+ }
+diff --git a/data/vocab/on-death.json b/data/vocab/on-death.json
+index fa923cc..3805827 100644
+--- a/data/vocab/on-death.json
++++ b/data/vocab/on-death.json
+@@ -5,14 +5,14 @@
+   "description": "What happens when the unit is destroyed. A card has one or two.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "respawn",
+       "label": "Respawn",
+       "description": "Nothing is left: the unit is simply gone. In a player version the player goes back to the buy screen (a remote operator goes back to their parked soldier).",
+       "rarity": "common",
+-      "source_rule": "In-game for a unit players drive in a game where they come back after it dies, including a vehicle whose crew die inside it. For a unit that is simply gone in the source, it is the proposal for infantry, organic units and uncrewed machines."
++      "source_rule": "In-game for a unit players drive or play in a game where they come back after it dies, including a vehicle whose crew die inside it. For a unit that is simply gone in the source, it is the proposal for infantry, organic units and uncrewed machines."
+     },
+     {
+       "id": "bail-out",
+diff --git a/data/vocab/pattern-categories.json b/data/vocab/pattern-categories.json
+index cdf4246..1d11c6d 100644
+--- a/data/vocab/pattern-categories.json
++++ b/data/vocab/pattern-categories.json
+@@ -2,10 +2,10 @@
+   "$schema": "../../schemas/vocabulary.schema.json",
+   "id": "pattern-categories",
+   "label": "Pattern categories",
+-  "description": "Groups for browsing mechanic patterns in the library. When several fit, pick the first in this order: conversion, infiltration, transport and garrison, mode change, summon, stealth and deception, control, defence, support, area, mobility, progression, weapon behaviour. A pattern may list up to two more categories for filtering.",
++  "description": "Groups for browsing mechanic patterns in the library. When several fit, pick the first in this order: conversion, infiltration, transport and garrison, mode change, summon, stealth and deception, control, defence, support, area, mobility, progression, weapon behaviour. A pattern may list up to two more categories for filtering. Such a category fits only a side of the pattern, so it does not count for that order.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "weapon-behaviour",
+diff --git a/data/vocab/range-bands.json b/data/vocab/range-bands.json
+index ea7b0e5..c0292b4 100644
+--- a/data/vocab/range-bands.json
++++ b/data/vocab/range-bands.json
+@@ -5,7 +5,7 @@
+   "description": "How far a weapon reaches, relative to the top-down screen. For source units the band compares the weapon with its own game: with the reach of the game's reference weapon (registry range_reference, usually the basic rifle) and with its own unit's sight (see each term's coding rule and the tie-breaks). It does not compare the weapon with the screen or with the unit's other weapons. Each weapon gets one band, from its longest reach against any target, as the stock weapon with no upgrades or veterancy.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "melee",
+@@ -70,7 +70,7 @@
+       "label": "Off-screen",
+       "description": "Beyond the camera view; needs spotting, a zoom or a scope mode.",
+       "rank": 5,
+-      "source_rule": "Any one of these: the weapon is long by its reach (figure or words) and reaches past its own unit's sight figure, the figure its sight band uses (for an add-on or a turret, the unit that carries it), where a reach known only from words passes that figure only when the sources say so; the source says it needs spotters or fires at targets beyond its own sight; or the shot is steered through its own camera, such as a TV-guided missile. A scope or zoom alone is not enough, and calling a weapon long-ranged never makes it off-screen.",
++      "source_rule": "Any one of these: the weapon is long by its reach (figure or words) and reaches past its own unit's sight figure, the figure its sight band uses (for an add-on or a turret, the unit that carries it), where a reach known only from words passes that figure only when the sources say so; the source says it needs spotters or fires at targets beyond its own sight; or the shot is steered through its own camera, such as a TV-guided missile. The first of these counts only for missiles, rockets, torpedoes and lobbed shots: a gun or beam fired straight at its target is off-screen only by the other two. A ram is never off-screen. A scope or zoom alone is not enough, and calling a weapon long-ranged never makes it off-screen.",
+       "brings": {
+         "strengths": [
+           {
+diff --git a/data/vocab/rarity.json b/data/vocab/rarity.json
+index b508fd8..b14b6f6 100644
+--- a/data/vocab/rarity.json
++++ b/data/vocab/rarity.json
+@@ -5,7 +5,7 @@
+   "description": "How readily the generator offers a term at each spice level (1 = grounded, 5 = wild). Weights are relative. A term can have its own rarity for some classes (its class rarity): a part that is possible but unusual for a class, such as a flamethrower on an aircraft, is rare there and so appears only from spice 4. A faction's favoured parts count one step more common for that faction, except where a class rarity applies. Rarity applies only to parts the generator picks; a class or part you choose yourself is always used.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "common",
+diff --git a/data/vocab/ratings.json b/data/vocab/ratings.json
+index 8d301ac..faf07ab 100644
+--- a/data/vocab/ratings.json
++++ b/data/vocab/ratings.json
+@@ -5,7 +5,7 @@
+   "description": "Low / medium / high on the scale of the field that uses it. For team-play potential higher is better; for build difficulty and risks higher is worse.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "low",
+diff --git a/data/vocab/resources.json b/data/vocab/resources.json
+index a31f3fa..b428cf0 100644
+--- a/data/vocab/resources.json
++++ b/data/vocab/resources.json
+@@ -5,7 +5,7 @@
+   "description": "A gauge on the unit itself that shapes how it plays. A card has at most one. A price paid from the team's or player's shared stock (Company of Heroes munitions, money for an upgrade) is not a resource; say in the ability's summary, in words, that each use draws on that stock.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "heat",
+@@ -25,7 +25,7 @@
+     {
+       "id": "limited-ammo",
+       "label": "Limited ammo",
+-      "description": "Total ammo is finite and does not come back on its own over time; only a supporter, a pickup or the base refills it, if anything does. Ammo that comes back on its own is the weapon's magazine trait, not this."
++      "description": "Total ammo is finite and does not come back on its own over time; only a supporter, a pickup, the base or the unit's own attacks refill it, if anything does. Ammo that comes back on its own is the weapon's magazine trait, not this."
+     },
+     {
+       "id": "kill-charge",
+diff --git a/data/vocab/roles.json b/data/vocab/roles.json
+index 0a66567..3593907 100644
+--- a/data/vocab/roles.json
++++ b/data/vocab/roles.json
+@@ -5,7 +5,7 @@
+   "description": "What the unit is for: its job or the targets it is best against, never how it does it (mechanics are patterns). A card has one primary role and up to two secondary roles. Requires says what a unit needs before it can claim a role. A source unit never claims a role whose requires it fails. If such a role still fits, leave it out and record it in fit_notes (path roles, wanted: that role). Meeting the requires is not enough: the role description must fit too. Official text means words the game or its makers wrote: the in-game role line, tooltip or production text, the manual, the official unit profile and patch notes. It still counts when read through a page that copies it, but not when a wiki quotes a single role word from an official page that nobody can open. A wiki's own words (its infobox labels, prose and tables), strategy guides and internal file names are not official text; the registry notes say which infobox fields copy in-game text. For a unit recorded once for several sides, official text counts only when every side's version carries it. Official words name a role only through the role's whole label or one of its aliases, in any word form (harasses for harasser, scouting for scout, Infiltration for Infiltrator), and only when they describe the unit's own job; each half of a slash label (Artillery / siege) counts as a label. One word of a longer label is not enough: 'Assault' alone does not name Frontline assault, so a Purpose such as 'Tank/Structure Assault' names no role. The unit's own name counts only when it names the unit's job (Engineer, Spy, Tank Destroyer, Slave Miner). These words name no role: main battle tank; light, medium or heavy tank; core or line infantry; multipurpose; general-purpose; attack (as in attack helicopter); support when it means firepower (combat support, fire support, artillery support, close air support); control in mind control, a control point, air control or zone control; and aura in a healing or repair aura (that job is support). Words that would give a role do not count when they hedge whether the unit or weapon does that job at all (to some extent, up to a point, can serve as); words that hedge only how much it destroys (potentially, at times) still count. How to pick the primary and secondary roles is under roles in docs/fields.md. The tie-breaks only choose between roles that both fit.",
+   "group": "core",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "assault",
+@@ -48,7 +48,7 @@
+       "description": "Hits from very far, from above or over cover; breaks defences and structures.",
+       "aliases": ["artillery", "bombardment", "bomber"],
+       "requires": [["delivery:lobbed", "delivery:drop", "range:>=long"]],
+-      "source_rule": "A lobbed weapon that reaches long or further, bombs dropped from the air, an innate button that hits an area at long reach or further, buildings included, or sends attackers out that far (it meets the requires as a weapon would: record the role in atypical; a strike bought or earned for each use does not count), a deploy mode that adds or swaps in a gun that reaches long or further and hits an area, a main weapon, not a sniper weapon, that reaches long or further against the ground on a unit to which the sources give an artillery piece's job (they call it siege or artillery, or have it strike from behind others or at targets that others spot), or a long-range missile or rocket that the sources say is built mainly to destroy structures (they name structures as its first or only target). A gun aimed straight at targets in view is never siege by that last clause, even when official text calls it strong against buildings; what else it is strong against may still give an anti role under roles.secondary. A long-range missile or cannon alone is not siege, and a team that sets up its gun before firing is not deploying."
++      "source_rule": "A lobbed weapon that reaches long or further (a grenade thrown by hand only on a unit to which the sources give an artillery piece's job), bombs dropped from the air, a button that hits an area at long reach or further, buildings included, or sends attackers out that far (it meets the requires as a weapon would: record the role in atypical; a strike bought or earned for each use does not count), a deploy mode that adds or swaps in a gun that reaches long or further and hits an area, a main weapon, not a sniper weapon, that reaches long or further against the ground on a unit to which the sources give an artillery piece's job (they call it siege or artillery, or have it strike from behind others or at targets that others spot), or a long-range missile or rocket that the sources say is built mainly to destroy structures (they name structures as its first or only target). A gun aimed straight at targets in view is never siege by that last clause, even when official text calls it strong against buildings; what else it is strong against may still give an anti role under roles.secondary. A long-range missile or cannon alone is not siege, and a team that sets up its gun before firing is not deploying."
+     },
+     {
+       "id": "marksman",
+@@ -103,7 +103,7 @@
+     {
+       "id": "disabler",
+       "label": "Disabler / control",
+-      "description": "Stops enemies from acting: stun, root, silence, freeze, slow.",
++      "description": "Stops or slows enemies: stun, knock-down, root, hold, silence, freeze, taking them out of their owner's command, or slower movement or fire. Not counted: a mere push; a slow under a tenth or called slight; a stop that only a lucky or well-timed hit gives, or that is only a side effect of a warhead or long-range bombardment. Stealing a unit in one of infiltrator's ways, the hold included, is that role's job.",
+       "requires": [
+         [
+           "weapon-trait:stun",
+@@ -112,7 +112,8 @@
+           "weapon-trait:slow",
+           "damage:cryo",
+           "damage:emp",
+-          "category:control"
++          "category:control",
++          "pattern:mind-control"
+         ]
+       ]
+     },
+@@ -134,7 +135,7 @@
+     {
+       "id": "buffer",
+       "label": "Buffer / aura",
+-      "description": "Makes nearby allies stronger for a time (more damage, armour, speed or accuracy) with an aura or a timed call. Spotting is scout; healing and resupply are support; buildings, spawn points among them, are engineer."
++      "description": "Makes nearby allies stronger (more damage, armour, speed or accuracy) or harder to see, hit or hurt, with an aura, a field or a timed call. A boost that only a building gets does not count, nor does a defence against missiles or torpedoes only. Spotting is scout; healing and resupply are support; buildings, spawn points among them, are engineer."
+     },
+     {
+       "id": "engineer",
+@@ -156,11 +157,11 @@
+     },
+     {
+       "terms": ["buffer", "scout"],
+-      "rule": "Finding and marking enemies is scout; buffer is for making allies stronger."
++      "rule": "Finding and marking enemies is scout; buffer is for making allies stronger or harder to see, hit or hurt."
+     },
+     {
+       "terms": ["disabler", "area-denial"],
+-      "rule": "A disabler acts on units; area denial acts on ground."
++      "rule": "A disabler acts on units; area denial acts on ground. A zone that slows those inside it gives both."
+     },
+     {
+       "terms": ["area-denial", "siege"],
+diff --git a/data/vocab/seat-roles.json b/data/vocab/seat-roles.json
+index 433e5eb..aeeb3eb 100644
+--- a/data/vocab/seat-roles.json
++++ b/data/vocab/seat-roles.json
+@@ -5,7 +5,7 @@
+   "description": "What one player in a multi-seat unit controls.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "driver",
+diff --git a/data/vocab/sensor-traits.json b/data/vocab/sensor-traits.json
+index bfbe998..8fee39d 100644
+--- a/data/vocab/sensor-traits.json
++++ b/data/vocab/sensor-traits.json
+@@ -5,7 +5,7 @@
+   "description": "Always-on ways a unit finds enemies or hides from them, on top of its sight band. They need no key; the same effects on a key are patterns (cloak, reveal an area, mark a target, jam sensors, fire countermeasures). For source units, list only the traits the stock unit has whatever its loadout. A sensor from a loadout pick, an upgrade or veterancy goes in sensors.notes. Never add a trait as a proposal.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "radar",
+diff --git a/data/vocab/sight-bands.json b/data/vocab/sight-bands.json
+index 8bc4dd1..857cb81 100644
+--- a/data/vocab/sight-bands.json
++++ b/data/vocab/sight-bands.json
+@@ -5,7 +5,7 @@
+   "description": "How far a unit sees through the fog of war, measured against the top-down screen. Walls and buildings block sight, and what one unit sees its whole team sees. For source units, compare the unit's sight with the sight of the game's reference unit (registry sight_reference, usually its basic rifle infantry). Use the stock unit in its default mode, and put a mode or upgrade that sees further in notes. Use the figure for how far it clears the fog; the registry says which one where a game lists two. A grade on the game's own word scale (Wargame optics) counts as a figure; the registry says which grades are short, medium and long. A statement about a group the unit belongs to (\"all infantry see 35 m\", \"most units see 35 m\") counts as its figure, unless the source names an exception that covers it. With no figure, or in a game with no fog of war, the band is medium and a proposal. A scout or recon label, other words (\"sees far\"), height, and zoom or thermal sights do not change it; the scout role carries scouting.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "short",
+diff --git a/data/vocab/sizes.json b/data/vocab/sizes.json
+index 51715d1..a51adcb 100644
+--- a/data/vocab/sizes.json
++++ b/data/vocab/sizes.json
+@@ -2,10 +2,10 @@
+   "$schema": "../../schemas/vocabulary.schema.json",
+   "id": "sizes",
+   "label": "Sizes",
+-  "description": "Footprint seen from above, which sets the hitbox. Pick the band whose examples name what the unit is. Examples win over measurements, because strategy games draw soldiers oversized. A weight word in the unit's type (light, medium, heavy or super-heavy tank) is not a size. A mech's weight class does count where its game sorts mechs by weight: light, medium to assault, or giant (superheavy, mega), as the examples have it. A size tag of the game that its registry note maps (StarCraft II's Massive) counts as an example. Count the hull, fuselage and wings, not a rotor disc or a gun barrel. Only for a unit that no example covers, measure. Compare it with the same game's foot soldier: under one and a half soldier-widths is small, up to three is medium, even when the tank is no wider. When it is wider than that, or the game has no foot soldiers, compare it with the game's main battle tank (with no tank, its cost-anchor units): clearly smaller is medium, about the same is large, twice or more is huge. A unit of class aircraft is at least medium. Where no source gives the footprint of a unit that no example covers, these stand in for it, in this order: the vehicle whose hull or chassis it is built on, whose size it takes; then the game's own size data, set against the same data for its main battle tank, such as a size group in the code or rules (the tank's group is about the same, a smaller group clearly smaller, a larger one large) or the room it takes in a transport (twice the tank's room or more is twice or more). Data that gives every unit the same stands in for nothing. With no stand-in, the nearest example decides, with an uncertain entry.",
++  "description": "Footprint seen from above, which sets the hitbox. Pick the band whose examples name what the unit is. Examples win over measurements, because strategy games draw soldiers oversized. A weight word in the unit's type (light, medium, heavy or super-heavy tank) is not a size. Nor is the word tank in a name enough: a machine that a source or a picture shows to be far smaller than the game's main battle tank is not sized as a tank. A mech's weight class does count where its game sorts mechs by weight: light, medium to assault, or giant (superheavy, mega), as the examples have it. A size tag of the game that its registry note maps (StarCraft II's Massive) counts as an example. Count the hull, fuselage and wings, not a rotor disc or a gun barrel. Only for a unit that no example covers, measure. Compare it with the same game's foot soldier: under one and a half soldier-widths is small, up to three is medium, even when the tank is no wider. When it is wider than that, or the game has no foot soldiers, compare it with the game's main battle tank (with no tank, its cost-anchor units): clearly smaller is medium, about the same is large, twice or more is huge. A unit of class aircraft is at least medium. Where no source gives the footprint of a unit that no example covers, these stand in for it, in this order: the vehicle whose hull or chassis it is built on, whose size it takes; then the game's own size data, set against the same data for its main battle tank, such as a size group in the code or rules (the tank's group is about the same, a smaller group clearly smaller, a larger one large) or the room it takes in a transport (twice the tank's room or more is twice or more). Data that gives every unit the same stands in for nothing. With no stand-in, the nearest example decides, with an uncertain entry. A giant creature then counts as large, not as huge like a giant mech, unless a page or a picture about the ground it takes points to huge.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "tiny",
+@@ -36,13 +36,13 @@
+     {
+       "id": "medium",
+       "label": "Medium",
+-      "description": "About two to three soldier-widths: buggies, cars, trucks, armoured cars, APCs and IFVs, light mechs and light walkers, light scout helicopters.",
++      "description": "About two to three soldier-widths: buggies, cars, motorbikes, trucks, armoured cars, APCs and IFVs, light mechs and light walkers, light scout helicopters.",
+       "rank": 3
+     },
+     {
+       "id": "large",
+       "label": "Large",
+-      "description": "Tanks of every weight (light, medium and heavy tanks, tank destroyers, self-propelled guns), carriers built on a tank hull, harvesters (ore trucks included) and mobile refineries, medium to assault mechs, attack and transport helicopters, jets, submarines.",
++      "description": "Tanks of every weight (light, medium and heavy tanks, tank destroyers, self-propelled guns), carriers built on a tank hull, harvesters (ore trucks included) and mobile refineries, medium to assault mechs, attack and transport helicopters, jets, submarines, destroyers of class naval.",
+       "rank": 4,
+       "brings": {
+         "weaknesses": [
+diff --git a/data/vocab/solo-fallback.json b/data/vocab/solo-fallback.json
+index 3ec8fec..1795505 100644
+--- a/data/vocab/solo-fallback.json
++++ b/data/vocab/solo-fallback.json
+@@ -5,7 +5,7 @@
+   "description": "What a lone player can do in a multi-seat unit.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "full-control",
+diff --git a/data/vocab/source-kinds.json b/data/vocab/source-kinds.json
+index 6bbe6a0..e3add11 100644
+--- a/data/vocab/source-kinds.json
++++ b/data/vocab/source-kinds.json
+@@ -5,7 +5,7 @@
+   "description": "Where a citation comes from, in order of preference.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "official",
+diff --git a/data/vocab/speed-bands.json b/data/vocab/speed-bands.json
+index f604c53..75ad8b4 100644
+--- a/data/vocab/speed-bands.json
++++ b/data/vocab/speed-bands.json
+@@ -5,7 +5,7 @@
+   "description": "Speed as a ratio to a reference unit. For source units it is the game's speed reference, named in the games registry: usually its basic rifle infantry, or a basic bot or medium mech where the game has none. Every unit of the game is compared with it, vehicles and aircraft included. For generated cards it is a Shamble Frontlines soldier. Compare the speeds each can keep up for as long as it likes: count a sprint or a boost only when nothing limits it (no meter, stamina or cooldown), for the reference and the unit alike. Use the stock unit: no upgrades, empty, at full health. Use the way it moves in a fight: flying speed for units that fight in the air, water speed for boats, land speed for the rest, amphibious and hover units included. Use plain open ground: the off-road speed where a game gives road and off-road speeds, off creep, with no other terrain bonus. A ratio exactly on an edge goes to the band nearer medium: 0.7 is slow, 1 and 1.5 are medium, 2.5 is fast. The validator computes the band from speed_raw the same way. With no usable figure, use comparisons. A source that compares the unit with a unit that has a band (\"faster than the Prowler\", \"keeps pace with infantry\") gives that unit's band, moved one band only when it says much faster or much slower. A speed word on its own (\"fast\", \"slow moving\") sets the band of the same name only where the registry's speed_reference says the game's words are read that way (Halo Wars 2); elsewhere it describes the unit among its own kind, so put it in notes. With nothing usable, judge from figures for neighbouring units or from footage, and add an uncertain entry for mobility/speed. If the judgement cannot tell which side of an edge the unit falls on, take the band nearer medium, as for a ratio exactly on an edge, and say so in that uncertain entry. Source units have no band for standing still.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "very-slow",
+diff --git a/data/vocab/target-types.json b/data/vocab/target-types.json
+index d470ce6..846d9eb 100644
+--- a/data/vocab/target-types.json
++++ b/data/vocab/target-types.json
+@@ -5,7 +5,7 @@
+   "description": "What a weapon can hit (on a weapon) or what kind of target a unit is (from its mobility; a tiny or small ground unit counts as infantry). Fliers are in one of two air layers: low air, which most direct-fire weapons can reach, and high air, which on cards only anti-air weapons reach.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "infantry",
+diff --git a/data/vocab/team-play-hooks.json b/data/vocab/team-play-hooks.json
+index e1d2d44..2600855 100644
+--- a/data/vocab/team-play-hooks.json
++++ b/data/vocab/team-play-hooks.json
+@@ -5,7 +5,7 @@
+   "description": "The ways a unit creates teamwork. Used on patterns and cards, and filterable in the library.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "setup-finisher",
+diff --git a/data/vocab/tiers.json b/data/vocab/tiers.json
+index cb9056c..c5dd419 100644
+--- a/data/vocab/tiers.json
++++ b/data/vocab/tiers.json
+@@ -5,7 +5,7 @@
+   "description": "How early, cheap and complex a unit is. Tiers cap the number of keys: every button except primary fire and movement (secondary weapon, active abilities, toggles, deploys, key-bound movement, ultimate). The cap is a maximum, not a target, and counts innate abilities only. Universal keys that every unit shares never count: E interact (enter or leave a seat, pick up), hold F shake off anything attached to you, hold X bail out of a vehicle, 1-3 switch seat, middle mouse ping, and G for a transport's driver to evict passengers. A signature fired with primary fire counts as primary fire only when it is the unit's primary weapon. For source units the tier comes from tech gating alone; games without tech tiers record none. Some games use 'tier' for upgraded versions of the same vehicle (Foxhole, Halo Wars): record those as upgrades, not tiers. The game's tier_map, read with its registry notes, decides what counts as a tech step. An add-on or research that is not on it, such as StarCraft II's Tech Lab or Reactor, is not a step; one the notes translate into a tier, such as Dawn of War's Monastery, is. A unit of a game without tech tiers has no tier and is never checked against a term's min_tier.",
+   "group": "core",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "t1",
+diff --git a/data/vocab/weapon-delivery.json b/data/vocab/weapon-delivery.json
+index 28d12a7..0764dae 100644
+--- a/data/vocab/weapon-delivery.json
++++ b/data/vocab/weapon-delivery.json
+@@ -5,7 +5,7 @@
+   "description": "How a shot reaches its target.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "hitscan",
+diff --git a/data/vocab/weapon-families.json b/data/vocab/weapon-families.json
+index 6020ec3..171e1f3 100644
+--- a/data/vocab/weapon-families.json
++++ b/data/vocab/weapon-families.json
+@@ -5,7 +5,7 @@
+   "description": "What the weapon is, judged by how it behaves in the source, not by its name. When the sources do not describe the shot, their plain word for what is fired decides, official text first (shell, missile, plasma, energy); without one, a single heavy shot is a cannon and a rotary gun a machine gun. A weapon of the same name on the same side may settle a tie. Say so in uncertain. Each family has defaults (damage, mount, delivery, range) and lists what it may be combined with. Air: every family lists the target types it can reach. High air is reached only by the anti-air families (flak, guided missiles, autocannons), by adaptive, which takes whatever weapon it gains, and by any weapon with the anti-air trait whose family reaches low air (in a commanded game, a researched weapon of such a family needs no trait). Most direct-fire families reach low air; lobbed, dropped, melee and short-range area families stay on the ground, except that explosives can reach a low flier by ramming it or clinging to it. Whatever the family, a lobbed, dropped or placed shot never hits a flier. Ships (research only) are on every family's list except flak's.",
+   "group": "core",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "small-arms",
+@@ -951,7 +951,7 @@
+     },
+     {
+       "terms": ["small-arms", "sniper"],
+-      "rule": "Sniper when the sources call it a sniper weapon, give it the game's sniper damage category, or describe slow, precise shots that reach further than ordinary rifles. The words must be about the attack being coded, not another mode or button of the same gun. Killing a soldier in one hit is not enough by itself: commandos' pistols often do. Otherwise a gun, bow, crossbow or thrown blade is small arms."
++      "rule": "Sniper when the sources call it a sniper weapon, give it the game's sniper damage category, or describe slow, precise shots that reach further than ordinary rifles. A damage category alone does not make a sniper of a gun that fires rapidly and reaches no further than ordinary rifles. The words must be about the attack being coded, not another mode or button of the same gun. Killing a soldier in one hit is not enough by itself: commandos' pistols often do. Otherwise a gun, bow, crossbow or thrown blade is small arms."
+     },
+     {
+       "terms": ["small-arms", "chemical"],
+diff --git a/data/vocab/weapon-traits.json b/data/vocab/weapon-traits.json
+index 2a7faaf..fa7e9b3 100644
+--- a/data/vocab/weapon-traits.json
++++ b/data/vocab/weapon-traits.json
+@@ -5,13 +5,13 @@
+   "description": "Combinable twists on a weapon. A card's weapon has up to three; a researched weapon up to four.",
+   "group": "supporting",
+   "status": "approved",
+-  "version": "1.3.0",
++  "version": "1.4.0",
+   "terms": [
+     {
+       "id": "splash",
+       "label": "Splash",
+       "description": "Damages an area around the impact.",
+-      "source_rule": "Set it when the sources say the hit hurts everything in an area around the impact. Leave it off when they say it hits one target at a time, call the area tiny or very small, or disagree. An area effect that does no damage, such as an area stun, is not splash. A radius figure in the sources counts as saying the hit hurts an area. Tiny or very small must be the sources' own words, never a judgement from the figure.",
++      "source_rule": "Set it when the sources say the hit hurts everything in an area around the impact. Leave it off when they say it hits one target at a time, call the area tiny or very small, or disagree. An area effect that does no damage, such as an area stun, is not splash. A radius figure in the sources counts as saying the hit hurts an area. A stream, such as a flame, has no single point of impact: set it when the sources say the stream hurts an area or several targets at once. Targets one behind another along the stream are pierce, whose rule says when to add splash. Tiny or very small must be the sources' own words, never a judgement from the figure.",
+       "brings": {
+         "strengths": [
+           {
+@@ -173,7 +173,7 @@
+       "excluded": {
+         "weapon-traits": ["overheat"]
+       },
+-      "source_rule": "Set it only when the sources show the reload as part of how this weapon fights: they describe it firing a burst or salvo and then stopping to reload, name its reload or clip as a strength or weakness of this weapon, or say its ammo runs out and comes back on its own. A reload time in a stats table, a passing mention, or a comparison of how often two guns reload does not count. A weapon that holds one shot per reload (a single-shot launcher or cannon) never gets it for that reload: its reload is its rate of fire, so say in the summary, in words, how long it takes. The same holds for a fixed burst that the game repeats at its normal rate of fire (a pair of shells or missiles, then a wait), even when a source calls the wait a reload: only a clip or an ammunition count in the sources (so many shots, then a reload of their own) makes it a magazine.",
++      "source_rule": "Set it only when the sources show the reload as part of how this weapon fights: they describe it firing a burst or salvo and then stopping to reload, name its reload or clip as a strength or weakness of this weapon, or say its ammo runs out and comes back on its own. A reload time or a clip size in a stats table, a passing mention, or a comparison of how often two guns reload does not count. A weapon that holds one shot per reload (a single-shot launcher or cannon) never gets it for that reload: its reload is its rate of fire, so say in the summary, in words, how long it takes. The same holds for a fixed burst that the game repeats at its normal rate of fire (a pair of shells or missiles, then a wait), even when a source calls the wait a reload: only a clip or an ammunition count that the sources show as part of the fight (so many shots, then a reload of their own) makes it a magazine.",
+       "brings": {
+         "strengths": [
+           {
+@@ -362,7 +362,7 @@
+     {
+       "id": "finite-ammo",
+       "label": "Limited ammo",
+-      "description": "Carries a fixed stock that does not come back by itself; only a teammate, a station or a pickup refills it, if anything does. A stock that refills on its own over time is magazine.",
++      "description": "Carries a limited stock that does not come back by itself; only a teammate, a station, a pickup or the unit's own attacks refill it, if anything does. A stock that refills on its own over time is magazine.",
+       "source_rule": "When the unit has the limited-ammo resource, give this trait only to the weapons that draw on it while others do not (a 'Mech's autocannon and missiles beside its lasers); when every weapon draws on it, the resource alone says so.",
+       "brings": {
+         "weaknesses": [
+diff --git a/data/workshop/parts.json b/data/workshop/parts.json
+index 70c826d..fd01379 100644
+--- a/data/workshop/parts.json
++++ b/data/workshop/parts.json
+@@ -3201,7 +3201,7 @@
+         "speed": 5
+       },
+       "fit": {
+-        "plan": ["fixed-wing", "rotorcraft", "envelope", "beast"]
++        "plan": ["fixed-wing", "rotorcraft", "envelope", "beast", "floating-hull"]
+       },
+       "hand": {
+         "does": "Aim behind you, and it fires at whoever sits there.",
+@@ -3244,7 +3244,7 @@
+         "speed": 5
+       },
+       "fit": {
+-        "plan": ["fixed-wing", "rotorcraft", "envelope"]
++        "plan": ["fixed-wing", "rotorcraft", "envelope", "floating-hull"]
+       },
+       "hand": {
+         "does": "Circle a spot, and it fires sideways at your cursor.",
+diff --git a/data/workshop/words.json b/data/workshop/words.json
+index a5df6b7..55fc9b3 100644
+--- a/data/workshop/words.json
++++ b/data/workshop/words.json
+@@ -1077,6 +1077,15 @@
+       "drive": "Feet",
+       "inside": "Belly",
+       "coax": "Beside the gun"
++    },
++    "floating-hull": {
++      "front": "Bow",
++      "sides": "Flanks",
++      "rear": "Stern",
++      "roof": "Deck",
++      "drive": "Lift and engine",
++      "inside": "Hold",
++      "coax": "Beside the gun"
+     }
+   },
+   "roles": {
+@@ -1110,6 +1119,7 @@
+     "hover/casemate": "hover gun",
+     "hover/launcher-rack": "hover launcher",
+     "hover/disc": "hover disc",
++    "hover/floating-hull": "hover cruiser",
+     "aircraft/beast": "flying beast",
+     "aircraft/disc": "flying disc",
+     "drone/disc": "disc drone",
+@@ -1132,6 +1142,7 @@
+     "fixed-wing": "plane",
+     "envelope": "airship",
+     "disc": "disc",
++    "floating-hull": "sky cruiser",
+     "micro-bot": "robot"
+   },
+   "feel": {
+diff --git a/research/registry-notes/games-r1.md b/research/registry-notes/games-r1.md
+index 0becc2c..d398364 100644
+--- a/research/registry-notes/games-r1.md
++++ b/research/registry-notes/games-r1.md
+@@ -480,7 +480,7 @@ Written for pilot round 1, then checked and extended to Uprising's skirmish unit
+   - Weapon range and sight are both in cells (WEAPON.CPP, TECHNO.CPP), so the off-screen test, which compares the two, works.
+ - **Band outcomes to expect (not errors).**
+   - The rifle's reach of 3 is among the game's shortest, so the Medium, Heavy and Mammoth Tanks' guns come out long.
+-  - Aircraft list sight 0, so their sight band is short, and the Hind, Yak and MiG guns come out off-screen.
++  - Aircraft list sight 0, so their sight band is short. Their straight guns (the Yak's, the Hind's) are not off-screen for that; missiles that are long by their reach still are.
+   - Also off-screen: the Artillery, V2, both submarines, the Cruiser, the Destroyer's missiles (by their reach against aircraft) and the Rocket Soldier's rockets.
+ - **Faction and availability traps.**
+   - Skirmish sides, by the infobox: the MRJ is Allied; the Transport Helicopter, Yak and MiG are Soviet (their Allied versions are campaign-only); the APC and the Spy are Allied (their Soviet versions are campaign-only). The Phase Transport is campaign-only.
+diff --git a/research/registry-notes/games-r2.md b/research/registry-notes/games-r2.md
+index d62728b..9463920 100644
+--- a/research/registry-notes/games-r2.md
++++ b/research/registry-notes/games-r2.md
+@@ -94,7 +94,6 @@ Written in the batch R2 preparation, before any unit of this game was coded, and
+ - **Step 3 comes before step 4**, and the rifle's reach is short, so most guns are long (see Range bands in the research notes). It settles these units before their strong-against text is read:
+   - Rocket Launcher and SSM Launcher: siege. They fire far at the ground, their pages call them artillery, and the manual keeps the first behind other units.
+   - Commando: marksman (a sniper rifle that reaches long).
+-  - Grenadier: siege, because its grenade is lobbed (BBDATA.CPP; the manual has it clear walls) and just reaches long. This looks odd for an all-purpose soldier: see the last bullet.
+ - **Roles step 4 and the roles.secondary drop rule read the same paragraph.** There are no separate strong-against or weak-against lines.
+   - Strong: the unit is useful, effective or good at destroying a kind of target; it is used mainly against it; it kills, tears through, mows through or shines against it, or makes it suffer; or its major advantage is attacking it. A limit such as en masse or in packs keeps the target. When one sentence names two targets, the first wins a tie.
+   - Weak: the unit dies against a kind of target, is vulnerable to it, or can be taken down or easily crushed by it.
+@@ -116,7 +115,7 @@ Written in the batch R2 preparation, before any unit of this game was coded, and
+   - StrategyWiki's unit pages (https://strategywiki.org/wiki/Command_%26_Conquer/GDI_units and https://strategywiki.org/wiki/Command_%26_Conquer/Nod_units). Most units there have a Strong vs. line, with no source given, and the build times are the Remastered Collection's. Cite them as kind guide; step 4 and the drop rule never read them. For the sources rule, StrategyWiki is the other established site.
+ - **When the literal reading looks wrong.**
+   - Minigunner: its only strong-against target is armour, and its rifle fails anti-armour's requires. A unit never claims a role whose requires it fails. So leave anti-armour out, add a fit_note at roles that wants it, and go on to step 5 (assault).
+-  - Light Tank (anti-infantry, though its shells do little to soldiers) and Grenadier (siege): keep the result, add an uncertain entry at roles/primary, and report it as a rule problem.
++  - Light Tank (anti-infantry, though its shells do little to soldiers): keep the result, add an uncertain entry at roles/primary, and report it as a rule problem.
+ 
+ ### Command & Conquer 4: Tiberian Twilight (`cnc4`)
+ 
+@@ -147,7 +146,7 @@ Written in the batch R2 preparation, before any unit of this game was coded, and
+   - Spider Tank: anti-armour, from its laser (step 4).
+   - Avatar: anti-armour, from the words anti-tank in its Role line (step 1).
+   - Cyborg Commando: infiltrator, because the manual says he hijacks vehicles (step 1). Anti-armour is secondary, from the laser.
+-  - Black Hand: assault (step 5). No text names a role, and the flame gun is Blast. Holy Water bombs name a weapon that an upgrade adds, so they count for nothing at the primary role. Weigh anti-infantry (splash) and area-denial (burning ground) as secondary roles.
++  - Black Hand: assault (step 5). No text names a role, and the flame gun is Blast. Holy Water bombs name a weapon that an upgrade adds, so they count for nothing at the primary role. Weigh anti-infantry and area-denial (both from the burning ground) as secondary roles.
+   - Hijacker: infiltrator, by name and by text (step 1).
+   - Scorpion Tank: anti-armour. Multi-Role names no role; the laser decides (step 4). Disabler is secondary, for the claw grab.
+ - **Other units, if they are ever coded.** Sheppard: the manual's support means its dodge aura, so weigh buffer. Dozer, Slave, Scalpel, Conductor, Archangel and Medusa: support, for repairs. Rhino: siege, since the manual calls its deployed form artillery. The Falcon MLRS is a structure.
+@@ -339,12 +338,12 @@ Written in the batch R2 preparation, before any unit of this game was coded, and
+   - Engineer: 2 remote C4, a secondary weapon, family explosives, delivery place, `throw-explosive` (as Red Alert 3's Tanya).
+   - Hotwire and Technician: the same entry, and 6 proximity C4 as a second entry with `lay-mines`.
+ - **Repair** (`repair-allies`): Engineer, Hotwire and Technician only. The repair gun is a repair-tool weapon, their primary. It mends soldiers, vehicles and buildings and defuses C4 and beacons (say so in its summary). Hotwire's and the Technician's works twice as fast and reaches further.
+-  - Roles: `support` for all three; their charges do not make them fighters. The Engineer gets it at step 1. For Hotwire and Technician it is step 2 (the job is the repair gun's), with an uncertain entry, since step 2 speaks of a tool as the only weapon.
++  - Roles: `support` for all three; their charges do not make them fighters. The Engineer gets it at step 1. Hotwire and Technician get it at step 2: their main weapon is the repair gun.
+ - **Armour bar: `charge-shield`** on every character and vehicle with armour above 0. It is a second gauge beside health (manual, PDF page 9). It takes a share of each hit until empty and does not fill by itself; an item or a station fills it (Combat/damage.cpp). That is what the model's words ask, so `flat-pool` (only when nothing else fits) is out. The bar never lifts the armour class.
+   - Soldiers refill it from vests, terminals and friendly repair guns.
+   - Vehicles refill it only from repair guns (health first, then armour) and from the repair facility on some maps ([StrategyWiki](https://strategywiki.org/wiki/Command_%26_Conquer:_Renegade/Multiplayer)).
+   - Add `self-repair` to the Mammoth Tank. It restores health, never armour ([Mammoth Tank](https://cnc.fandom.com/wiki/Mammoth_tank_(Renegade))), and by the vehicle guide it starts below half health.
+-- **Head hits: `weak-point`** on every character, on no vehicle. The guides report far more damage from a head hit, and the coding rule asks for a spot the shooter must aim at. Say in armour.notes that every soldier has it, and cite a guide. The Chem Warrior's big domed helmet is easier to hit: a weakness.
++- **Head hits are game-wide.** The guides report far more damage from a head hit on any character, so none gets `weak-point` for it (see Shared mechanics in the Conventions): say it in armour.notes and cite a guide. The exception is the Chem Warrior, whose big domed helmet the guide calls easier to headshot: `weak-point` and a weakness. Raveshaw's larger optional look is only a bigger target, so he gets none. No vehicle has such a spot.
+ - **When a unit dies** (`on_death`, basis in-game):
+   - Characters: `respawn`.
+   - Vehicles: `pilot-eject`. The driver or pilot comes out of the wreck unhurt as the fighter they bought and can take another vehicle, which is what that word's coding rule describes.
+@@ -463,10 +462,10 @@ Written in the batch R2 preparation, before any unit of this game was coded.
+   - Small second word: Flame tank, Mammoth tank, Stealth tank, Communications center, each with the suffix.
+   - No suffix: Repair facility.
+ - **Settled after the opening check and the first four jobs** (27 December 2026). They hold for every unit of this game.
+-  - **Wording in EA's code is wording in a source**, so it can label a weapon (can_target step 3 counts any wording in any source). DEFINES.H describes the TOW missile that the Dragon launcher fires as anti-vehicle, BULLET.CPP speaks of anti-tank missiles, and TECHNO.CPP calls every weapon with the aircraft flag anti-aircraft. So the Dragon rockets support anti-armour and then anti-air at step 3 of roles.secondary, on every unit that carries them. Add an uncertain entry at roles/secondary that names the files. A flag alone, with no such wording, only says what a weapon can hit.
++  - **Labels from EA's code** (can_target step 3). DEFINES.H describes the TOW missile that the Dragon launcher fires as anti-vehicle, BULLET.CPP speaks of anti-tank missiles, and TECHNO.CPP calls every weapon with the aircraft flag anti-aircraft. So the Dragon rockets support anti-armour and then anti-air at step 3 of roles.secondary, on every unit that carries them. Add an uncertain entry at roles/secondary that names the files. A flag alone, with no such wording, only says what a weapon can hit.
+   - **Naval:** the game has boats, the Gunboat and the Hovercraft, though only in campaign missions. The coding rule of naval makes no exception for that, so every weapon that lists ground vehicles lists naval too. Say in an uncertain entry at can_target that no multiplayer side builds a boat.
+   - **Soldiers do not resist high explosive or fire.** Both do seven eighths of their damage to a soldier, more than to most vehicle armour, and the comments beside the table call high explosive good against infantry (CONST.CPP). So their splash gives anti-infantry.
+-  - **The deployed MCV** follows the Planetary Annihilation Commander and the Iron Harvest Engineer: its build menu is three abilities, one each for buildings, defences and walls, and the last two give area-denial at step 2, as buttons that every copy has once it is deployed. It never packs up again, so it does not take deploy-anchor (that trait expects packing up and the pattern deploy-siege-mode): a fit_note says so. Its unpacking takes cooldown per-life.
++  - **The deployed MCV** follows the Planetary Annihilation Commander and the Iron Harvest Engineer: its build menu is three abilities, one each for buildings, defences and walls, and the last two give area-denial at step 2, as buttons that every copy has once it is deployed. It never packs up again, so it does not take deploy-anchor (that trait expects packing up and the pattern deploy-siege-mode): a fit_note says so.
+   - **A weapon in the primary slot that cannot fire on the move** has no trait for it: put it in the weapon's summary and in weaknesses. There it hangs on mobility:foot for soldiers and on the weapon's mount for vehicles and aircraft.
+ 
+ ### Command & Conquer 4: Tiberian Twilight (`cnc4`)
+@@ -498,7 +497,6 @@ Written in the batch R2 preparation, before any unit of this game was coded.
+   - Rocket maps to armour-piercing, yet here it is the anti-aircraft category. Never read it as proof of anti-armour.
+ - **What a weapon can hit.** GameReplays marks the Spartan, Avatar and Black Hand as able to attack ground units only: leave air out. The lasers (Refractor, Spider Tank, Cyborg Commando, Scorpion Tank) and the Firehawk's missiles reach aircraft. The game does not split its fliers, so list low air and high air.
+ - **Lasers pierce.** A GameReplays tip says that a laser also hurts every enemy on the straight line between the shooter and its target ([Tip of the Week 15](https://www.gamereplays.org/commandandconquer4/portals.php?show=page&name=cnc-4-tip-of-the-week-15-one-percenters-21-30), point 27; found in the opening check). That is the coding rule of `pierce`. A guide must be cited to count, so a unit has the trait only when it cites this page or another that says it: the Spider Tank and the Scorpion Tank cite the tip and have it. The Refractor and the Cyborg Commando do without: no page they cite speaks of the line.
+-- **A second life that comes once** (Spartan, Cyborg Commando): the triggered ability takes cooldown per-life, as on the Generals Battle Bus.
+ - **Speed.** Follow the plain division: the figure divided by the Zone Trooper's 5.
+   - Only six units have a figure. In the batch that is the Firehawk (air speed 10): twice the reference, fast.
+   - The other ten have words at most: Fast (Engineer), Medium (Avatar, Scorpion Tank), Medium-Slow (Refractor), Medium-Fast (Cyborg Commando), and fast, slow or quick in the wiki's prose. The registry does not adopt this game's speed words, so the Speed bands rule puts them in mobility.notes.
+@@ -587,11 +585,11 @@ Written in the batch R2 preparation, before any unit of this game was coded.
+   - Long: rocket launcher, sniper rifle, ramjet.
+   - Vehicle guns are not in the table. Use the infobox words with an uncertain entry, never range_raw. Long: Humvee, Buggy and APC machine guns; Light, Medium and Mammoth cannons; Artillery and MRLS (called extreme; off-screen only if that test holds). Medium: Mammoth missiles, Stealth Tank, Orca, Apache. Short: Flame Tank (its two-word grade picks no band, so the family default; the guide says it lacks reach).
+ - **Settled after the first coding round** (five coders met the same questions):
+-  - **Delivery.** Every gun in the weapons table has a velocity figure, and the field rule reads such a figure as a travelling shot. The released code is the better witness: from 400 m/s up it settles the hit at once (Combat/bullet.cpp, the instant-bullet limit), and the table gives its fastest guns exactly 400. So 400 and up lands at once: shotgun, sniper rifle, ramjet, laser rifle, laser chaingun, Volt rifle, personal ion cannon, railgun, repair guns. Below 400 it is `projectile`: automatic rifle, chaingun, flechette gun, Tiberium rifle, rockets, grenades, flame, chemicals. Among the instant ones a stream held on its target whose effect goes on or builds is `beam` (repair guns; the Volt rifle, which its page shows as a held stream), the rest `hitscan`. Vehicle guns have no figure: a shell or rocket is `projectile`, a machine gun takes the family default. Cite the code page and add an uncertain entry with sources_disagree.
++  - **Delivery.** Every gun in the weapons table has a velocity figure, and the field rule reads such a figure as a travelling shot unless the game treats it as instant. The released code tells which it does: from 400 m/s up it settles the hit at once (Combat/bullet.cpp, the instant-bullet limit), and the table gives its fastest guns exactly 400. So 400 and up lands at once: shotgun, sniper rifle, ramjet, laser rifle, laser chaingun, Volt rifle, personal ion cannon, railgun, repair guns. Below 400 it is `projectile`: automatic rifle, chaingun, flechette gun, Tiberium rifle, rockets, grenades, flame, chemicals. Among the instant ones a stream held on its target whose effect goes on or builds is `beam` (repair guns; the Volt rifle, which its page shows as a held stream), the rest `hitscan`. Vehicle guns have no figure: a shell or rocket is `projectile`, a machine gun takes the family default. Cite the code page and add an uncertain entry with sources_disagree.
+   - **`magazine`.** Clip sizes and reload times in tables, boxes and the guides' figure lists give no trait. Set it when a page tells it as part of the fight: how long the Volt rifle fires on one load, the laser rifle's quick reload as a strength, the MRLS's six rockets and then a long wait. The ramjet, shotgun, repair guns and machine guns do not get it unless a page does so.
+-  - **`limited-ammo`.** Every character whose bought gun has a finite reserve takes this resource, since only terminals and pick-ups refill it; that it is true of most of them does not matter ('Mechs have it too). When only some weapons draw on it (Hotwire's charges beside the endless repair gun), those weapons take `finite-ammo` as well. No vehicle has it.
+-  - **`crew.basis`** is in-game for characters too: the player is that soldier. The lone soldier in the field rule's list of proposals is one in a game where nobody plays him.
+-  - **Confidence.** The Steam guides are marked as first drafts by their author, so they are no second established site. High needs an official website entry about the unit itself (Humvee, Buggy, MRLS, Mammoth, Flame Tank, Stealth Tank, Engineer, stealth soldier, Gunner, Chem Warrior) or CNCNZ or another established site beside the wiki; the other characters are medium.
++  - **`limited-ammo`.** A reserve that only terminals and pick-ups refill is game-wide for the characters, so it gives neither the resource nor `finite-ammo` on a gun (see Shared mechanics in the Conventions). Only the rocket soldiers (Rocket Soldier Officer, Gunner) take `limited-ammo`: the official website says that such troops, short of spare rounds, need more help than others. Hotwire's charges keep `finite-ammo` beside the endless repair gun. No vehicle has either.
++  - **`crew.basis`** is in-game for characters too: the player is that soldier.
++  - **Confidence.** High needs an official website entry about the unit itself (Humvee, Buggy, MRLS, Mammoth, Flame Tank, Stealth Tank, Engineer, stealth soldier, Gunner, Chem Warrior) or CNCNZ or another established site beside the wiki; the other characters are medium.
+   - **The armour bar** and the way crews leave a wreck rest on the released code: one uncertain entry on each unit names the file. Naming the page there is enough; it need not take a source slot.
+   - **Low air for repair guns:** in, because the pages call helicopters vehicles and nothing excludes them; uncertain entry.
+   - **Roles.** A label such as anti-personnel on the main gun counts for a secondary role like anti-tank and anti-aircraft do. Anti-air needs reach to high air, which this game does not have: no unit gets it, and a fit note says so where a page praises the gun against helicopters.
+@@ -652,7 +650,7 @@ Written in the batch R2 preparation, before any unit of this game was coded.
+   - **Close-up stealth detection** is game-wide for infantry: the data gives most of them a detector of 100, less than half a rifle's reach (their squad files; the wiki's [Stealth](https://cnc.fandom.com/wiki/Stealth) page lists only the real detectors). It earns no `detector` trait and no scout role; say it in sensors.notes. The trait is for a longer reach (400 on the Sniper Team and the Venom), or for a vehicle or walker whose own page or manual text names it.
+   - **What riders, donors and bought parts add** is no armour model: `armour.models` tells of the unit as it is bought. The MARV's repairs with Engineers aboard and the Mechapede's separate segments go in armour.notes; weapons gained this way stay passenger or acquired entries.
+   - **A turret in the data** counts when its key names a part of the model (the Shatterers' cannon: `slow-turret`, although the wiki calls it fixed). The Devourer's key names the whole model, so its hull does the aiming, as the wiki says: `body-aim`. Add an uncertain entry on both.
+-  - **MARV:** the manual heads its entry M.A.R.V., so the id is `cnc3.gdi.marv`; the long name goes in the first source note. Its manual sentence says that it can harvest, so roles step 1 gives logistics, however odd that reads on the biggest tank of the game: keep it, with an uncertain entry (reported as a rule problem), and assault second.
++  - **MARV:** the manual heads its entry M.A.R.V., so the id is `cnc3.gdi.marv`; the long name goes in the first source note. Its manual sentence says that it can harvest. On an armed unit that is a thing it can do as well, so roles step 1 skips logistics: the MARV is assault, with logistics second.
+   - **Orders of the engineers** (Engineer, Combat Engineer, Saboteur, Assimilator): one entry for the capture button, linking `capture-structure` and `recover-wreck` (as `cnc-td` joins capture and vehicles), and one for repairing a building or bridge, without a pattern and with a fit note.
+   - **Mechapede:** buying segments is one active ability with `grow-segments`; the segments' weapons are acquired entries that link it too; no `upgrade-in-field`, because the new pattern says it more exactly.
+   - **Avatar:** each donor gives one known part, so the flamethrower is its own acquired entry; the second beam is of the laser's family and stays in the laser's summary.
+@@ -663,6 +661,6 @@ Written in the batch R2 preparation, before any unit of this game was coded.
+   - **Shards** (Mechapede, and the same for Shard Walker, Ravager and Seeker) are `autocannon` with a note; the discs are `plasma`.
+   - **Buzzers riding on a Scrin unit** can be ordered off with a button. That is our key for getting out, no ability: tell it in crew.notes.
+   - **Spotting from a carrier:** every vehicle that carries the Sniper Team keeps its spotting. Tell it in the summary; `spot-for-artillery` stays with the team.
+-  - **A weapon only one subfaction can research** is an own entry in the option group, with the subfaction in its condition.
++  - **A weapon only one subfaction can research** is an own entry in the option group, with the subfaction in its condition. A button that a subfaction lacks stays on the unit, and its summary says who lacks it.
+   - **Official text on a fan site** (EA's unit spotlights) counts as official when the page says what it copies.
+ - **Wiki titles.** Units from Tiberium Wars mostly end "(Tiberium Wars)"; Kane's Wrath additions are bare or end "(Kane's Wrath)". Check each title.
+diff --git a/research/registry-notes/games-r4.md b/research/registry-notes/games-r4.md
+index 5835b75..c55c698 100644
+--- a/research/registry-notes/games-r4.md
++++ b/research/registry-notes/games-r4.md
+@@ -489,7 +489,6 @@ Rewritten in the batch R4 preparation (11 November 2026) for multiplayer at patc
+   - **A unit neither Light nor Armored** (armour class, step 4 and the soldier rule): a stock point of armour where the Marine has none is tougher armour, so light (the Queen, the Ravager); with no point it is unarmoured (the Baneling).
+   - **Raider through a speed research** (Metabolic Boost, Hyperflight Rotors): secondary step 5 names upgrades, so the role may stand there when the wiki describes the unit's raids; record the speed in atypical, as the validator asks.
+   - **Creep:** the Queen's tumour is a building that serves the team, so engineer; the creep an Overlord drips is a patch of ground and no building, so buffer.
+-  - **A one-way morph into another unit** uses the unit up: cooldown per-life.
+   - **Burrow on a unit that has its own burrow entry** is also a mode: kind deploy when it cannot move below, toggle when it can.
+   - **A switch that changes what the basic attack picks by itself** (the Baneling's attack on buildings) is a button of the unit, so an entry.
+   - **A tiny cooldown figure beside an energy cost** is banded as the figure says, and the summary says that energy is the real limit.
+@@ -503,7 +502,6 @@ Rewritten in the batch R4 preparation (11 November 2026) for multiplayer at patc
+     - A warrior on foot is one soldier, so small, whatever room it takes in a transport (Zealot, Adept, High Templar, Dark Templar). A radius that a patch note gives counts as the circle (the Disruptor: medium). A crewed ship that does the job of a size example (a fighter, a gunship, a troop carrier) is large, as the Banshee is; a support ship that no example names (the Oracle) is measured.
+     - A Light warrior with a stock point of armour is light, through the soldier rule, because the Marine has none (Zealot, Adept). With no point it stays unarmoured (High Templar).
+     - Power-suit only when a page calls what the warrior wears powered armour or a power suit.
+-    - A mobility trait that uses a key is recorded when research gives the button (Charge: boost, Blink: teleport, burrow). A researched passive gives no trait.
+     - Climb has no pattern of its own, so a cliff walk is the trait alone, with no passive entry.
+     - An armed caster whose job the sources give through its buttons takes its main role from them, at roles step 2 (Sentry, High Templar, Mothership), although its shot does damage.
+     - A design note counts for roles step 1 only when it speaks of the released unit and names the job of the whole unit (the Observer's scouting). A note from before release, or a comment on one use of one button, does not count.
+@@ -543,7 +541,7 @@ Rewritten in the batch R4 preparation (11 November 2026) for multiplayer at patc
+   - the official site arms the Spartan with a rifle, the data with an SMG.
+   - Official text written in 2009 still decides role words and matchups.
+ - **Grunt speed.** Grunts move exactly as fast as Marines in the data (same `Velocity` and acceleration), but the manual and the rollover text call them slow. Band from the data figure and add an uncertain entry marked sources_disagree. Nothing read shows whether a squad moves at its bodies' `Velocity` in the engine.
+-- **Figures in the data.** Speed: `Velocity` divided by the Marines' 10 (speed_raw). Sight: every unit read has an LOS from 55 to 80, so every sight band is medium (long needs more than 82.5), and scout can never rest on long sight. Range: the reference is the Marines' rifle, 25; ignore the in-cover weapons. Many vehicle weapons reach past their own unit's LOS (the Scorpion's cannon reaches 65 with LOS 55, the Wraith's mortar 70, machine guns of 60 on several vehicles), so range bands will often come out off-screen by the rule's first reason. Code it as the rule says, and report it as a rule problem if it looks wrong.
++- **Figures in the data.** Speed: `Velocity` divided by the Marines' 10 (speed_raw). Sight: every unit read has an LOS from 55 to 80, so every sight band is medium (long needs more than 82.5), and scout can never rest on long sight. Range: the reference is the Marines' rifle, 25; ignore the in-cover weapons. Many vehicle weapons reach past their own unit's LOS (the Scorpion's cannon reaches 65 with LOS 55, the Wraith's mortar 70, machine guns of 60 on several vehicles), so their lobbed shots and missiles can be off-screen by the rule's first reason. A straight gun cannot.
+   - The Wraith's main gun is a plasma mortar that reaches far past its sight: whether it is lobbed decides roles step 3 (siege) before step 4 reads the triangle. Decide its delivery from the weapon's own sources.
+ - **Squads.** Halo Wars sells squads too, so decision 7B applies as for Halo Wars 2: record the squad size in notes. Body counts come from `squads.xml`: Marines 4 (New Blood adds one, the Medic another), Flamethrowers 2, Jackals 2, Hunters 2 (a bonded pair), Brutes 2, Suicide Grunts 4, Grunt squads one leader and 3 Grunts (Peons adds one more, although the manual says two). Each body has its own `Pop`, and a squad takes their sum (four Marines at a quarter each take 1), except the Spartan and the Covenant leaders, whose own pools leave unit population alone (see Population and caps).
+ - **Weapons in the data.** One tactics file holds every weapon a unit can use, those its upgrades and specials unlock included. A listed weapon can stay switched off until an upgrade turns it on (an ActionEnable effect in `techs.xml`): the Warthog's machine gun waits for Gunner and the Brute Chopper's plasma cannon for Autocannons, so both start armed only with their ram (the official site and the HW:Brute Chieftain page agree). Check `techs.xml` before coding a listed weapon as stock.
+@@ -625,7 +623,7 @@ Rewritten in the batch R4 preparation (11 November 2026). It replaces step 1's P
+ - **Patch notes.** Read the Steam news feed (Official role lines) with the page reader, which prints it post by post. Steam's own post pages and the Steam Community announcement pages give no post text. Cite the feed's address and name the post's title and date in the source; in other text, name a post by its date, because some titles run to six words or more and the copy-check flags them.
+ - **The Planetary Annihilation Fandom wiki** is an old, thin stub (its unit list is from build 71937). Do not use it for numbers. Its Commander page mixes Legion structures into the build list, keeps the old death-blast numbers and says the blast hurts allies, which stopped in June 2025.
+ - **Cost anchor.** The balance post of 11 April 2022 calls the Ant (T1, Light Tank, 150 metal) the game's intended main battle tank, while the registry anchors on the Leveler (its basis says why). Mustafa looks at this question later (23 December 2026); until then keep the Leveler anchor, the recommended answer; the Ant stays a light tank for its armour class (Game-wide mechanics, Armour types).
+-- **Range against sight.** Many long weapons reach past their own unit's Vision radius, and off-screen's first reason then applies: the Leveler's gun (120 against the Dox's 75) is long by its reach and passes its own sight (100), so it bands off-screen. Check every long weapon against its unit's own vision.
++- **Range against sight.** Many long weapons reach past their own unit's Vision radius. For lobbed shots, missiles and torpedoes, off-screen's first reason then applies, so check each against its unit's own vision. A straight gun stays long: the Leveler's (120 against the Dox's 75) passes its own sight (100) and is still long.
+ - **Traps.**
+   - The Skitter has no real weapon: the dummy tool it got in April 2024 only stops it rushing in when attack-moved.
+   - The Pelican's weapon only aims (Game-wide mechanics, Transports). The Typhoon's weapon does no damage: it launches Squall drones, which are not buildable units.
+diff --git a/research/registry-notes/games-r5.md b/research/registry-notes/games-r5.md
+index a062fdf..998c6f2 100644
+--- a/research/registry-notes/games-r5.md
++++ b/research/registry-notes/games-r5.md
+@@ -178,7 +178,7 @@ Written in the batch R5 preparation (26 December 2026), before any `supcom` unit
+   - Riders die with the transport: on_death.notes. Tier 1 transports have no guns; tier 2 ones and the Continental do.
+   - Sources disagree on whether a tier 1 transport can lift an ACU: say so in an uncertain entry.
+ - **Shields.**
+-  - Personal: armour model regen-shield (Titan, Obsidian, Harbinger Mark IV; on commanders only when bought).
++  - Personal: armour model regen-shield (Titan, Obsidian, Harbinger Mark IV). A commander has to buy its shield, so it is no model there: say it in armour.notes.
+   - Dome: one passive linking `raise-shield` (Parashield, Asylum, Athanah, Bulwark, Fatboy, Continental; the UEF commanders' bubble when bought). Its side fires out through it, enemies can walk in, and it comes back some time after it is drained. No mobile Cybran unit has a shield ([Shield](https://supcom.fandom.com/wiki/Shield)).
+ - **Armour class** (no armour map; the data has no armour type).
+   - Step 2 never applies. Light, Medium and Heavy in type names, and lightly or heavily armoured in one-liners, belong to the job, as in Planetary Annihilation.
+@@ -210,7 +210,7 @@ Written in the batch R5 preparation (26 December 2026), before any `supcom` unit
+   - Below the surface a unit is off radar and out of sight, though sonar finds it. Only torpedoes and depth charges can target it, and only torpedoes and tactical missiles fire from there ([Submerged](https://supcom.fandom.com/wiki/Submerged)). A gun that lists naval reaches surface ships only: say so in its summary.
+   - Hover: mobility hover. Torpedoes cannot hit it.
+   - Amphibious (walks on the sea bed) and AmphibiousFloating (the UEF and Cybran engineers, the Sparky): the trait amphibious. A walker on the sea bed is submerged but has no dive order, so no `burrow`. Torpedoes list naval; say that they also hit units on the sea bed.
+-  - The Salem is a destroyer that also walks ashore, slowly, on a plain move order: naval-surface with the trait amphibious (a break to record in atypical) and no mode.
++  - The Salem is a destroyer that also walks ashore, slowly, on a plain move order: naval-surface with the trait amphibious and no mode.
+ - **Crushing** (trait crush): Galactic Colossus, Monkeylord, Megalith and Ythotha. They flatten walls and land units, but not commanders or experimentals. The [Massive](https://supcom.fandom.com/wiki/Massive) page leaves out only the Fatboy, so the Scathis is open. No ordinary vehicle crushes.
+ - **Regeneration** (armour model self-repair): only where the data's `RegenRate` is above zero (commanders and most experimentals).
+ 
+@@ -432,7 +432,7 @@ Written in the batch R5 preparation (26 December 2026), before any `dow1` unit i
+ - **How the Role words read.**
+   - These name a role: Transport; Scout; Builder (engineer); Healer (support); Artillery and Siege (siege); Anti-Vehicle and Anti-Armor (anti-armour); Anti-Infantry.
+   - These name none, so step 1 goes on: Basic troops, Elite troops, Versatile, Fast Attack, Close-Combat Specialists, Fire Support, Infantry Support, Troop Support, Heavy Support, HQ, Leader, Psyker, Powerful Character, Helper, and the lines of the Bloodthirster and the Avatar, which name no job.
+-  - Enhances Infantry (many leaders) names none either: it is neither the label nor an alias of buffer. A leader can get buffer from the buttons and auras on its page at roles.primary step 2. At roles.secondary step 2 only a button or mode of every copy counts: an aura or a standing boost is a passive and gives no rank there, and a researched button counts at step 5.
++  - Enhances Infantry (many leaders) names none either: it is neither the label nor an alias of buffer. A leader can get buffer from the buttons and auras on its page at roles.primary step 2. At roles.secondary step 2 only what every copy has counts: a button or mode, and, for buffer alone, an aura or field that is always on (no other passive gives a rank there, and a leader's boost to the squad he has joined is no aura); a researched button counts at step 5.
+   - Anti-heavy weapons (Assault Marines, Raptors, Stormboyz) means squads that carry heavy weapons. It is not anti-armour.
+   - Some lines name more than one role: Gretchin (builder, scout), Bonesinger (builder, support), Whirlwind (artillery, anti-infantry), Squiggoth (transport, siege), Land Raider (transport, anti-vehicle, siege). Settle them as step 1 says. Both builders come out as engineer.
+   - Siege is used freely. The short-ranged siege of the Dreadnought, Killa Kan and Wraithlord fails the role's requires. The long-range siege note on the Predator, Chaos Predator, Looted Leman Russ, Fire Prism, Land Raider and Defiler counts only when the stock main weapon passes siege's coding rule and its range band.
+@@ -474,7 +474,7 @@ Written in the batch R5 preparation (26 December 2026). The first three bullets
+   - Neither patch lists a change to these, but for the Ohm Robot (125 before Patch 3). Mirabel's current page shows her reach (225): use that one, not the older 200.
+ - **Range bands**, against the Ohm Robot's 150: short up to 104, medium 105 to 225, long above 225.
+   - Long: Conqueror (240), the two production walkers (250), Vertigo (250), Inquisitor (255), Science Walker (270) and Sky Lord (280).
+-  - Off-screen, since they shoot past their own sight: Amplifier (280 against 270) and Field Inverter (275 against 240).
++  - Past their own sight: Amplifier (280 against 270) and Field Inverter (275 against 240). The Field Inverter fires a straight gun, so it is long. The Amplifier's page speaks of others scouting for it: settle its band by the range rule when it is coded.
+ - **Speed bands**, against the Ohm Robot's 1.5: Blade Trooper and Mirabel list two speeds, and the higher one is for long trips only. Take the lower for the band (1.3 and 1.5) and put the other in mobility.notes. A Masari unit takes its Light speed.
+ - **Prices.** Take the price on the unit page: for the Hierarchy, the one before Cost Optimizers. Multiply a Masari price by ten and show the sum in cost_band.raw. Never use the price tables for the global map in the fan FAQ: other prices and another exchange rate.
+ - **Gates.**
+@@ -542,5 +542,5 @@ Written in the batch R5 preparation (26 December 2026). The first three bullets
+   - Step 1, steps up: the registry maps Vehicle Medium to medium. The six tanks of the cost anchor go up to heavy: Predator, Chaos Predator, Leman Russ, Looted Tank, Ravager, Hammerhead. The Baneblade and the Restored Monolith go up to super-heavy.
+   - Step 2: nothing. Low, Medium and High are grades inside each family of armour types, so Daemon Medium is not our medium.
+   - Commander (not mapped): a commander the size of a soldier is light by the soldier rule; one in a suit bigger than a soldier is medium. Most weapons do less to this type than to any infantry type. Some units that are no commanders carry it too (Harlequin, Seer Council, Mad Dok, Techpriest Enginseer, Mega Armored Nobz).
+-  - Daemon Medium and High (not mapped): one the size of a soldier follows the soldier rule; a monster goes on to step 5. Most weapons hurt Daemon High about as little as they hurt a main battle tank. The Squiggoth has it too. Super-heavy only by check A.
++  - Daemon Medium and High (not mapped): one the size of a soldier follows the soldier rule, except that this note steps the Living Saint up to medium, since her armour takes about as little from most weapons as a main battle tank's; a monster goes on to step 5. Most weapons hurt Daemon High about as little as they hurt a main battle tank. The Squiggoth has it too. Super-heavy only by check A.
+ - **Pages that are missing or thin on both wikis.** No unit page for the Tau Commander, XV8 Crisis, XV88 Broadside, Barracuda, Skyray, Drone Harbinger, Ethereal, Greater Knarloc, Vespid, Krootox, Kroot Shaper and Kroot Hound Pack, the Haemonculus, or the Imperial Guard's Command Squad and General. Use the manuals and the race page. The Commissar, Priest and Psyker have pages only under `Dark Crusade/`. Chaos and Imperial Guard buildings have no `Soulstorm/` page.
+diff --git a/schemas/game.schema.json b/schemas/game.schema.json
+index e03f48f..0a7253c 100644
+--- a/schemas/game.schema.json
++++ b/schemas/game.schema.json
+@@ -74,7 +74,7 @@
+           "enum": ["commanded", "piloted", "both"]
+         },
+         "research_bucket": {
+-          "description": "The research batch this game belongs to, as planned on 24 October 2026: r1 Red Alert; r2 Tiberium series and Renegade (paused); r3 Generals, Tempest Rising, Iron Harvest; r4 StarCraft II, Halo Wars 2, Planetary Annihilation, MechWarrior/BattleTech (and Halo Wars, once added); later: the games shelved until after the app (Company of Heroes, World in Conflict, Wargame, Broken Arrow, Supreme Commander, Dawn of War, Battlefield, PlanetSide 2, Foxhole, WARDOGS, Arc Raiders).",
++          "description": "The research batch this game belongs to, as planned on 24 October and 26 December 2026: r1 Red Alert; r2 Tiberium series and Renegade; r3 Generals, Tempest Rising, Iron Harvest; r4 StarCraft II, Halo Wars, Halo Wars 2, Planetary Annihilation, MechWarrior/BattleTech; r5 Supreme Commander, Dawn of War, Universe at War; later: the games still shelved (Company of Heroes, World in Conflict, Wargame, Broken Arrow, Dawn of War II, Battlefield, PlanetSide 2, Foxhole, WARDOGS, Arc Raiders).",
+           "$ref": "common.schema.json#/$defs/slug"
+         },
+         "version_researched": {
+diff --git a/schemas/source-unit.schema.json b/schemas/source-unit.schema.json
+index 412c27b..b168376 100644
+--- a/schemas/source-unit.schema.json
++++ b/schemas/source-unit.schema.json
+@@ -112,12 +112,12 @@
+           "required": ["primary"],
+           "properties": {
+             "primary": {
+-              "description": "The unit's main job. Go through the steps in order and stop at the first one that gives a role. Use only what every copy has: weapons in the primary, secondary and alternate slots, and innate buttons. Passengers, upgrades, doctrines, option weapons and proposal fields never count; the default choice of a loadout group counts, because it holds the primary or secondary slot. 1. Official role line. Read the unit's designation (its type line). If it has none, read its official one-line description. Take the roles that line names and skip any whose description does not fit the unit (a killer who only slips in unseen is no infiltrator) or whose requires its stock parts fail (what every copy has), even when an option or upgrade weapon would meet them. If one is left, use it. If more are left, use the one whose target the main weapon has a bonus against, with bonuses read and ranked as in step 4; a role with no target (siege, transport) never wins this test and waits for roles.secondary step 1. If none has a bonus, go on; if steps 2 and 3 give no role either, use the first one that line names. 2. Not a fighter. If the unit is unarmed, or its only weapon is a tool (a weapon that does no damage and does not destroy, erase or take over its target: it repairs, heals, stuns, freezes, slows, marks or disguises), or it is built to carry, supply, build or spy and its guns are fired only from gunner or passenger seats (a transport helicopter's door guns), or it is itself a mine, or the sources give its job through what its buttons, sensors or passives do and not through its gun, use the role whose description fits its main button or main action and whose requires the stock unit meets: transport, support, engineer, logistics, infiltrator, scout, disabler, buffer, area denial or siege. A combat vehicle whose main gun is fired from a gunner seat (a Foxhole light tank) goes on to step 3. The main button or action is the one the sources say the unit is brought for: its own button before one that many units share, and a sensor or passive when that is the job. 3. Reach. Siege if the main weapon is lobbed and reaches long or further, if it is bombs dropped from the air, if the unit deploys into a mode that adds or swaps in a gun that reaches long or further and hits an area, if the main weapon (not a sniper weapon) reaches long or further against the ground and the sources give the unit an artillery piece's job, or if the main weapon is a long-range missile or rocket that the sources say is built mainly to destroy structures (see siege's coding rule). Marksman if the main weapon is a sniper weapon that reaches long or further. 4. Bonus. Anti-armour, anti-air or anti-infantry if the game data gives the main weapon at least a quarter more than full damage against that target, if official text says the unit is strong against it, or if the main weapon can hit nothing else (as roles.secondary defines it), which outranks any bonus. Official text that ties the strength to another of its weapons (the Mammoth Tank's missiles) does not count here; it counts for that weapon at roles.secondary step 3. Doing little damage to other targets is not a bonus. Extra damage that the game data writes on the target's side counts as the weapon's bonus: a resist or armour table in which a kind of target takes that much more than full damage from the weapon's damage type (a negative resistance). Full damage to one kind and less to the rest is still no bonus. Extra damage against a status counts against the kinds of target that can carry it; a status any target can carry names none. When this step gives more than one target, skip any whose role's requires the unit's stock parts fail, then take one that official text names before one that only the data shows, and among those the one with the largest bonus or, if that cannot be told, the one official text names first. 5. Generalist, for a unit with a weapon that is not a tool. A role that other official text gives as the unit's job (as at roles.secondary step 1) comes first, if its requires hold. Raider if the unit has light or no armour and is fast or very fast, has a cloak or a teleport in every copy, or is a flier that can attack only the ground. Otherwise assault. 6. Closest fit. A unit that no step has given a role (unarmed or armed only with tools, and step 2 found no role for its main button or main action) takes the role whose description comes closest to that button or action and whose requires the stock unit meets, with a fit_note that names the role wanted.",
++              "description": "The unit's main job. Go through the steps in order and stop at the first one that gives a role. Use only what every copy has: weapons in the primary, secondary and alternate slots, and innate buttons. Passengers, upgrades, doctrines, option weapons and proposal fields never count; the default choice of a loadout group counts, because it holds the primary or secondary slot. 1. Official role line. Read the unit's designation (its type line). If it has none, or the line is empty or only says that the job is secret, read its official one-line description. A type line that names no role still counts as the line: this step takes nothing from it and does not read the description in its place. Take the roles that line names and skip any whose description does not fit the unit (a killer who only slips in unseen is no infiltrator) or whose requires its stock parts fail (what every copy has), even when an option or upgrade weapon would meet them. On a unit with a weapon that is not a tool, also skip, here and at step 5, a role that the text names only as a thing the unit can do as well ('can harvest', 'can also repair'); it can still be a second role. If one is left, use it. If more are left, use the one whose target the main weapon has a bonus against, with bonuses read and ranked as in step 4; a role with no target (siege, transport) never wins this test and waits for roles.secondary step 1. If none has a bonus, go on; if steps 2 and 3 give no role either, use the first one that line names. 2. Not a fighter. If the unit is unarmed, or its main weapon is a tool (a weapon that does no damage and does not destroy, erase or take over its target: it repairs, heals, stuns, freezes, slows, marks or disguises), or it is built to carry, supply, build or spy and its guns are fired only from gunner or passenger seats (a transport helicopter's door guns), or it is itself a mine, or the sources give its job through what its buttons, sensors or passives do and not through its gun, use the role whose description fits its main button or main action and whose requires the stock unit meets: transport, support, engineer, logistics, infiltrator, scout, disabler, buffer, area denial or siege. A combat vehicle whose main gun is fired from a gunner seat (a Foxhole light tank) goes on to step 3. The main button or action is the one the sources say the unit is brought for: its own button before one that many units share, and a sensor or passive when that is the job. 3. Reach. Siege if the main weapon is lobbed and reaches long or further (a grenade thrown by hand only when the sources give the unit an artillery piece's job), if it is bombs dropped from the air, if the unit deploys into a mode that adds or swaps in a gun that reaches long or further and hits an area, if the main weapon (not a sniper weapon) reaches long or further against the ground and the sources give the unit an artillery piece's job, or if the main weapon is a long-range missile or rocket that the sources say is built mainly to destroy structures (see siege's coding rule). Marksman if the main weapon is a sniper weapon that reaches long or further. 4. Bonus. Anti-armour, anti-air or anti-infantry if the game data gives the main weapon at least a quarter more than full damage against that target, if official text says the unit is strong against it, or if the main weapon can hit nothing else (as roles.secondary defines it), which outranks any bonus. Official text that ties the strength to another of its weapons (the Mammoth Tank's missiles) does not count here; it counts for that weapon at roles.secondary step 3. Doing little damage to other targets is not a bonus. Extra damage that the game data writes on the target's side counts as the weapon's bonus: a resist or armour table in which a kind of target takes that much more than full damage from the weapon's damage type (a negative resistance). Full damage to one kind and less to the rest is still no bonus. Extra damage against a status counts against the kinds of target that can carry it; a status any target can carry names none. When this step gives more than one target, skip any whose role's requires the unit's stock parts fail, then take one that official text names before one that only the data shows, and among those the one with the largest bonus or, if that cannot be told, the one official text names first. 5. Generalist, for a unit with a weapon that is not a tool. A role that other official text gives as the unit's job (as at roles.secondary step 1) comes first, if its requires hold. Raider if the unit has light or no armour and is fast or very fast, has a cloak or a teleport in every copy, or is a flier that can attack only the ground. Otherwise assault. 6. Closest fit. A unit that no step has given a role (unarmed or armed only with tools, and step 2 found no role for its main button or main action) takes the role whose description comes closest to that button or action and whose requires the stock unit meets, with a fit_note that names the role wanted.",
+               "type": "string",
+               "x-vocab": "roles"
+             },
+             "secondary": {
+-              "description": "Up to two more jobs, written in rank order. A candidate is any role, other than the primary, whose requires the unit meets and whose description fits a sourced part of the unit. Proposal fields never count (a proposed sensor, mount or seat). Drop any role whose target official text calls a weak or limited point of the unit, whatever step would give it, upgrades included. A role's coding rule binds here as for the primary, unless it says As primary. How a weapon gives a role (a bonus is read as in roles.primary step 4; when an entry joins several guns, a label or a limit on one of them counts here, while roles.primary reads the entry as one weapon): anti-armour or anti-air if it has a bonus against that target, official text says it is strong against it, a source labels it anti-tank or anti-aircraft (a label as can_target step 3 defines it), or it can hit nothing else: the sources say, or the game data shows, that it cannot attack the other kinds of target the game has. A target list that is short only because can_target step 2 lists what a lock-on weapon locks onto, or because the title the entry follows for play has almost nothing else to shoot at (MechWarrior Online's 'Mechs), does not count. Anti-infantry for any of those, for a splash weapon, or for small arms (rifles, pistols, machine guns, shotguns) that do little to vehicles by the game's damage figures or a source's words. Splash does not count when the game data has soldiers resist its damage type, or when official text names other targets and no source names soldiers. A weapon that hits only fliers gives anti-air and no other anti role. Any other role whose requires the weapon itself meets; a role with no requires (assault, buffer, infiltrator, engineer, logistics) is never given by a weapon this way. Each candidate ranks at the first of these steps that supports it. Keep the first two. Inside a step, follow the order of the roles list. 1. Official text calls the unit by the role label or one of its aliases. 2. A button or mode that every copy has, and the alternate weapon it switches to. A mode gives assault only when the sources have that form fight at the front, and the speed, armour or senses that a role requires are read from the base form. A button that gives extra damage against one kind of target supports that target's anti role, and so does a button that harms only one kind of target or that a source labels anti-tank or anti-aircraft, as can_target step 3 defines a label (anti-tank mines that only vehicles set off). That anti role, or siege by its coding rule, may meet its requires through the button's damage, reach and targets, read as for a weapon, as at step 5; the validator reads requires only from weapons and patterns, so record the role in atypical. 3. Its weapons in the primary and secondary slots. 4. Speed, armour or senses alone. Raider: as roles.primary step 5 says, but not a bomber that makes single runs. Assault: not a flier, medium or heavier armour and a main weapon that is short- or medium-range or reaches no further than the main guns of the game's main battle tanks (the tanks its cost bands are anchored on). Not Assault when the sources say it needs others in front of it or is no front-line fighter. Neither of these two if its main weapon hits only fliers. Scout: at most medium armour, and long sight, a sensor trait or stealth (the stealth trait or a cloak that is always on; a cloak on a key counts only through its button), with an in-game basis. 5. Passengers, upgrades, doctrines, option weapons and acquired weapons. Rank these roles by how many of the options give them. Added seats give transport by themselves; any other role a rider brings counts only when a source shows its fire coming from the unit itself, and official strong-against text about a carrier counts for its riders. A role that enters here may meet its requires through the part that gives it (an anti-air option gun meets anti-air's need to hit high air); if the validator cannot read that part, record the role in atypical. Speed, armour or senses that an option adds count only as at step 4, and only when a cited source shows the unit doing that job. Leave a slot empty rather than fill it with a role that rests on none of these.",
++              "description": "Up to two more jobs, written in rank order. A candidate is any role, other than the primary, whose requires the unit meets and whose description fits a sourced part of the unit. Proposal fields never count (a proposed sensor, mount or seat). Drop any role whose target official text calls a weak or limited point of the unit, whatever step would give it, upgrades included. A role's coding rule binds here as for the primary, unless it says As primary. How a weapon gives a role (a bonus is read as in roles.primary step 4; when an entry joins several guns, a label or a limit on one of them counts here, while roles.primary reads the entry as one weapon): anti-armour or anti-air if it has a bonus against that target, official text says it is strong against it, a source labels it anti-tank or anti-aircraft (a label as can_target step 3 defines it), or it can hit nothing else: the sources say, or the game data shows, that it cannot attack the other kinds of target the game has. A target list that is short only because can_target step 2 lists what a lock-on weapon locks onto, or because the title the entry follows for play has almost nothing else to shoot at (MechWarrior Online's 'Mechs), does not count. Anti-infantry for any of those, for a splash or lingering-zone weapon, or for small arms (rifles, pistols, machine guns, shotguns) that do little to vehicles by the game's damage figures or a source's words. Splash or a zone does not count when the game data has soldiers resist its damage type, or when official text names other targets and no source names soldiers. A weapon that hits only fliers gives anti-air and no other anti role. Any other role whose requires the weapon itself meets; a role with no requires (assault, buffer, infiltrator, engineer, logistics) is never given by a weapon this way. Each candidate ranks at the first of these steps that supports it. Keep the first two. Inside a step, follow the order of the roles list. 1. Official text calls the unit by the role label or one of its aliases. 2. A button or mode that every copy has, and the alternate weapon it switches to. A mode gives assault only when the sources have that form fight at the front, and the speed, armour or senses that a role requires are read from the base form. A button that gives extra damage against one kind of target supports that target's anti role, and so does a button that harms only one kind of target or that a source labels anti-tank or anti-aircraft, as can_target step 3 defines a label (anti-tank mines that only vehicles set off). That anti role, or siege by its coding rule, may meet its requires through the button's damage, reach and targets, read as for a weapon, as at step 5; the validator reads requires only from weapons and patterns, so record the role in atypical. So may disabler, through a button or mode that stops, slows or takes over enemy units (a knock-down only when a source shows it breaking up or holding off enemies). What a button or build menu makes gives its maker no anti role: gun turrets and walls are area denial, and units picked from a list do not count. Only a button of its own that always makes the same unit or squad, one that can attack just one kind of target (such as aircraft), gives that anti role. Mines keep the line above, and whatever is coded as a weapon (a drone, a turret on the unit itself) counts as a weapon. For buffer, an aura or field that every copy has always on counts here too. 3. Its weapons in the primary and secondary slots. 4. Speed, armour or senses alone. Raider: as roles.primary step 5 says, but not a bomber that makes single runs (it drops its load in one pass and must rearm or turn back before it can bomb again). Assault: not a flier, medium or heavier armour and a main weapon that is short- or medium-range or reaches no further than the main guns of the game's main battle tanks (the tanks its cost bands are anchored on). Not Assault when the sources say it needs others in front of it or is no front-line fighter. Neither of these two if its main weapon hits only fliers. Scout: at most medium armour, and long sight, a sensor trait or stealth (the stealth trait or a cloak that is always on; a cloak on a key counts only through its button), with an in-game basis. 5. Passengers, upgrades, doctrines, option weapons and acquired weapons. Rank these roles by how many of the options give them. Added seats give transport by themselves; any other role a rider brings counts only when a source shows its fire coming from the unit itself, and official strong-against text about a carrier counts for its riders. A role that enters here may meet its requires through the part that gives it (an anti-air option gun meets anti-air's need to hit high air); if the validator cannot read that part, record the role in atypical. Speed, armour or senses that an option adds count only as at step 4, and only when a cited source shows the unit doing that job. A cloak or a teleport that an option adds gives raider too, on a unit with light or no armour, when a cited source shows it raiding. Leave a slot empty rather than fill it with a role that rests on none of these.",
+               "type": "array",
+               "maxItems": 2,
+               "items": {
+@@ -296,7 +296,7 @@
+               "x-vocab": "crew-models"
+             },
+             "basis": {
+-              "description": "in-game = players sit in this unit in the source and its operating seats are copied from there. That happens only for units players drive in a game whose registry control is piloted or both (Battlefield, PlanetSide 2, Foxhole, WARDOGS, Renegade, MechWarrior), not for AI enemies there. It is also in-game when the source moves a group of soldiers or tiny drones as one unit under one order (a squad). proposal = our pick for a player version: every other unit, including every RTS vehicle, aircraft, walker, drone and lone soldier. A crew named only in background text or voice lines changes nothing; mention it in crew.notes. The basis covers the operating seats (model, seats, solo fallback). Passenger seats are always copied from the source.",
++              "description": "in-game = players sit in or play this unit in the source and its operating seats are copied from there. That happens only for units players drive or play in a game whose registry control is piloted or both (Battlefield, PlanetSide 2, Foxhole, WARDOGS, Renegade, MechWarrior), not for AI enemies there. It is also in-game when the source moves a group of soldiers or tiny drones as one unit under one order (a squad). proposal = our pick for a player version: every other unit, including every RTS vehicle, aircraft, walker, drone and lone soldier. A crew named only in background text or voice lines changes nothing; mention it in crew.notes. The basis covers the operating seats (model, seats, solo fallback). Passenger seats are always copied from the source.",
+               "enum": ["in-game", "proposal"]
+             },
+             "solo_fallback": {
+@@ -345,14 +345,14 @@
+           }
+         },
+         "abilities": {
+-          "description": "One entry per button the unit has in the source, with these rules. Two buttons that undo each other (siege and unsiege, land and take off) are one entry. Each choice for one loadout button is its own entry, and the choices share an exclusive_group (flares, ECM or extinguisher). A build or call-in menu is one entry per pattern its items serve (all cover pieces are one build-cover entry, mines one lay-mines entry), plus one entry for all the items that no pattern fits; name them in its summary. Two separate buttons that use the same pattern for different jobs (a grenade and a sticky bomb) stay two entries. A button that only changes the view (a zoom) is left out. An ability with no button, done by ordering the unit at a target, takes the kind it is like: active for a one-off act, channel for work that lasts, passive for a round the unit then keeps up by itself. A button that boosts the unit for a time is kept, even when the boost is only numbers: it links dash when it adds only speed and costs nothing else, otherwise overclock-self, the generic stat-buff pattern (see Granularity). Add a passive or triggered entry only when Paired entries asks for one, or when a source describes the effect as a distinct state or behaviour (such as naming it as an ability, perk, upgrade or loadout pick, or giving it a section or announcement of its own) and it adds a mechanic, not just numbers, that no word-list term covers. If a word-list term says the same, use the term instead (an always-on scanner is a sensor trait). Leave out passives that only change numbers (more armour, faster reload, less sway), and note them in the matching field's notes. A pick, upgrade or perk that changes how one of the unit's other abilities works (a boost that refills faster and can also steer sideways) is not an entry of its own either: say what it changes, and that it is a pick or upgrade, in that ability's summary. The act of buying an upgrade is never an ability: record what it adds (a weapon, an ability with source upgrade, or a term). An ability that changes something else, such as turning a building into a barracks, is still an ability. Shared mechanics, universal keys and side-wide powers are left out (see Conventions).",
++          "description": "One entry per button the unit has in the source, with these rules. Two buttons that undo each other (siege and unsiege, land and take off) are one entry. Each choice for one loadout button is its own entry, and the choices share an exclusive_group (flares, ECM or extinguisher). A build or call-in menu is one entry per pattern its items serve (all cover pieces are one build-cover entry, mines one lay-mines entry), plus one entry for all the items that no pattern fits; name them in its summary. Two separate buttons that use the same pattern for different jobs (a grenade and a sticky bomb) stay two entries. A button that only changes the view (a zoom) is left out. An ability with no button, done by ordering the unit at a target, takes the kind it is like: active for a one-off act, channel for work that lasts, passive for a round the unit then keeps up by itself. A button that boosts the unit for a time is kept, even when the boost is only numbers: it links dash when it adds only speed and costs nothing else, otherwise overclock-self, the generic stat-buff pattern (see Granularity). Add a passive or triggered entry only when Paired entries asks for one, or when a source describes the effect as a distinct state or behaviour (such as naming it as an ability, perk, upgrade or loadout pick, or giving it a section or announcement of its own) and it adds a mechanic, not just numbers, that no word-list term covers. If a word-list term says the same, use the term instead (an always-on scanner is a sensor trait). Leave out passives that only change numbers (more armour, faster reload, less sway), and note them in the matching field's notes. A pick, upgrade or perk that changes how one of the unit's other abilities works (a boost that refills faster and can also steer sideways) is not an entry of its own either: say what it changes, and that it is a pick or upgrade, in that ability's summary. The act of buying an upgrade is never an ability: record what it adds (a weapon, an ability with source upgrade, or a term where Stock values allows one). An ability that changes something else, such as turning a building into a barracks, is still an ability. Shared mechanics, universal keys and side-wide powers are left out (see Conventions).",
+           "type": "array",
+           "items": {
+             "$ref": "#/$defs/ability"
+           }
+         },
+         "modes": {
+-          "description": "Second forms that change how the unit moves or what it is: deploy, siege, transform and burrowed modes. A unit's own burrow button brings a burrowed mode, and a unit that burrows to use its gun links both burrow and deploy-siege-mode (a mine does not). A deploy button with no set-up and no pack-up (the Overlord's creep) needs no mode. The base form is the form the unit is built or bought in; if it can be built in either, it is the form whose name the unit carries. A weapon swap alone is not a mode (see Paired entries), nor is a change of speed alone: that goes in mobility.notes or in the ability that causes it. A bought upgrade that changes the unit's own mobility type makes a mode too, even when it never changes back. Write only the parts that change from the base form; the unit's own class, body, armour and mobility hold for every mode that leaves them out.",
++          "description": "Second forms that change how the unit moves or what it is: deploy, siege, transform and burrowed modes. A unit's own burrow button brings a burrowed mode, and a unit that burrows to use its gun links both burrow and deploy-siege-mode (a mine does not). A deploy button with no set-up and no pack-up (the Overlord's creep) needs no mode. Nor does a flier that sets down with the same form and weapons (at the end of a move, to rearm, load, wait or be repaired): if a source says what can hit it there, tell it in mobility.notes or in a weakness. The base form is the form the unit is built or bought in; if it can be built in either, it is the form whose name the unit carries. When no page says which form it is built in, take the one the unit's type name fits, or else the one its page lists first. A weapon swap alone is not a mode (see Paired entries), nor is a change of speed alone: that goes in mobility.notes or in the ability that causes it. A bought upgrade that changes the unit's own mobility type makes a mode too, even when it never changes back. Write only the parts that change from the base form; the unit's own class, body, armour and mobility hold for every mode that leaves them out.",
+           "type": "array",
+           "maxItems": 3,
+           "items": {
+@@ -382,7 +382,7 @@
+               }
+             },
+             "basis": {
+-              "description": "in-game = the source shows what happens when this unit dies: a wreck others can work on, a blast that hurts what is near, crew or a pilot getting out on their own, or, for a unit players drive in a game where they come back after dying (registry control piloted or both), the player going back to pick again. proposal = the source shows nothing special, because the unit is simply gone (almost every RTS unit, and AI enemies in shooters). Then code the default from decision 3C: bail-out for a crewed machine that is not infantry, respawn for everything else. When the source shows an outcome, code only that, with basis in-game, and never add the default. An outcome the unit gets on its own counts even when it needs veterancy or happens only by chance; give the condition in on_death.notes. A power or upgrade the player picks or buys for the whole faction does not count.",
++              "description": "in-game = the source shows what happens when this unit dies: a wreck others can work on, a blast that hurts what is near, crew or a pilot getting out on their own, or, for a unit players drive or play in a game where they come back after dying (registry control piloted or both), the player going back to pick again. proposal = the source shows nothing special, because the unit is simply gone (almost every RTS unit, and AI enemies in shooters). Then code the default from decision 3C: bail-out for a crewed machine that is not infantry, respawn for everything else. When the source shows an outcome, code only that, with basis in-game, and never add the default. An outcome the unit gets on its own counts even when it needs veterancy or happens only by chance; give the condition in on_death.notes. A power or upgrade the player picks or buys for the whole faction does not count.",
+               "enum": ["in-game", "proposal"]
+             },
+             "notes": {
+@@ -514,11 +514,11 @@
+           "type": "string"
+         },
+         "slot": {
+-          "description": "primary = the main weapon, listed first. There is at most one, chosen among the weapons the base form always has. In a shooter it is the weapon the driver seat has selected at spawn (its first fire button), or, where players build their own fire groups and no source gives the spawn default, the weapon that the registry's design source lists first (MechWarrior: the BattleTechWiki infobox); if two loadout groups of the driver seat each have a default, the one in the first weapon slot is primary and the other is secondary. If the driver seat fires nothing in the source with a full crew (a Foxhole light tank, a PlanetSide 2 Sunderer), the main gun of the first gun seat in the source's seat order is primary. In an RTS, where one attack order fires everything, it is the weapon most members carry, otherwise the one the source lists first; the unit's roles never decide it. secondary = any other weapon the base form always has: on its own key, fired by another seat (a gunner's main gun), or used by the same attack order with the primary or against targets the primary cannot hit. A weapon that a mode adds while the primary keeps firing is also secondary, with mode. alternate = swapped in by a button the unit has (an ability or a mode); the weapon it replaces, usually the primary, is silent meanwhile (a unit whose base form has no weapon has none to silence). A weapon the unit picks by itself for the target or range is not alternate. A weapon left on a deployed body that fights on by itself (an emptied suit) keeps its entry and slot: the mode's summary says so, and the button that leaves it also links deploy-turret. passenger = set by who rides in a passenger-module seat. One entry per rider unit that changes the weapon, counting riders of every faction and expansion that can get in, captured or allied ones too. When the source says any unit of a role gives the same result (any engineer), make one entry for that role instead. acquired = gained during play: taken from a kill or a wreck (with a triggered ability, see Paired entries), or added or swapped in by a bought upgrade, research, a rank or a commander power (no ability; a power is no upgrade, so its weapon links no upgrade-in-field). Say which in condition. Research that adds an effect such as a slow or a stun to a stock weapon is such an entry too. option = a loadout choice that is not fitted by default (see option_group).",
++          "description": "primary = the main weapon, listed first. There is at most one, chosen among the weapons the base form always has. In a shooter it is the weapon the driver seat has selected at spawn (its first fire button), or, where players build their own fire groups and no source gives the spawn default, the weapon that the registry's design source lists first (MechWarrior: the BattleTechWiki infobox); if two loadout groups of the driver seat each have a default, the one in the first weapon slot is primary and the other is secondary. If the driver seat fires nothing in the source with a full crew (a Foxhole light tank, a PlanetSide 2 Sunderer), the main gun of the first gun seat in the source's seat order is primary. In an RTS, where one attack order fires everything, it is the weapon most members carry. Where that does not settle it, take the first of these that does: the weapon a source calls the main one; the melee weapon, if official text has the unit fight mainly or only in melee; the weapon the sources list first, and where their lists differ, the first weapon slot in the game's data, then official text, then the wiki's infobox. The unit's roles never decide it. secondary = any other weapon the base form always has: on its own key, fired by another seat (a gunner's main gun), or used by the same attack order with the primary or against targets the primary cannot hit. A weapon that a mode adds while the primary keeps firing is also secondary, with mode. alternate = swapped in by a button the unit has (an ability or a mode); the weapon it replaces, usually the primary, is silent meanwhile (a unit whose base form has no weapon has none to silence). A weapon the unit picks by itself for the target or range is not alternate. A weapon left on a deployed body that fights on by itself (an emptied suit) keeps its entry and slot: the mode's summary says so, and the button that leaves it also links deploy-turret. passenger = set by who rides in a passenger-module seat. One entry per rider unit that changes the weapon, counting riders of every faction and expansion that can get in, captured or allied ones too. When the source says any unit of a role gives the same result (any engineer), make one entry for that role instead. acquired = gained during play: taken from a kill or a wreck (with a triggered ability, see Paired entries), or added or swapped in by a bought upgrade, research, a rank or a commander power (no ability; a power is no upgrade, so its weapon links no upgrade-in-field). Say which in condition. Research that adds an effect such as a slow or a stun to a stock weapon is such an entry too. option = a loadout choice that is not fitted by default (see option_group).",
+           "enum": ["primary", "secondary", "alternate", "passenger", "acquired", "option"]
+         },
+         "seat": {
+-          "description": "Proposal, or copied from the source when crew.basis is in-game. Which seat fires it. Leave it out when the driver fires it: that covers every weapon a solo, squad or remote unit fires itself (passenger weapons take their passenger seat) and the driver's own weapons in a multi-seat unit. Write it only for another seat the unit has: gunner or commander when the crew model or crew.seats has that seat, or a passenger seat when it matches crew.passengers.kind. When crew.basis is in-game, write the seat that fires it in the source when every seat is full. A weapon the source hands to a lone driver whenever its own seat is empty (as in Renegade) still belongs to that seat; say in crew.notes that it passes to the driver. When crew.basis is proposal, follow decision 2A: the driver fires the main weapon and any gun that turns with it, and every other weapon on its own mount that the source fires at the same time as the main weapon goes to the gunner.",
++          "description": "Proposal, or copied from the source when crew.basis is in-game. Which seat fires it. Leave it out when the driver fires it: that covers every weapon a solo, squad or remote unit fires itself (passenger weapons take their passenger seat) and the driver's own weapons in a multi-seat unit. Write it only for another seat the unit has: gunner or commander when the crew model or crew.seats has that seat, or a passenger seat when it matches crew.passengers.kind. When crew.basis is in-game, write the seat that fires it in the source when every seat is full. A weapon the source hands to a lone driver whenever its own seat is empty (as in Renegade) still belongs to that seat; say in crew.notes that it passes to the driver. When crew.basis is proposal, follow decision 2A: the driver fires the main weapon and any gun that turns with it, and every other weapon on its own mount that the source fires at the same time as the main weapon goes to the gunner (Crew models says when two count as firing together).",
+           "type": "string",
+           "x-vocab": "seat-roles"
+         },
+@@ -540,7 +540,7 @@
+           "x-required-unless": "family is adaptive"
+         },
+         "delivery": {
+-          "description": "How the shot reaches the target, as the sources describe it. Use attach, ram, guided, lock-on, lobbed, drop, place or melee when the sources describe that way of hitting. Otherwise pick one of three. A shot seen travelling is projectile; a thrown or launched object such as a shuriken, an arrow or a rocket counts. A hit that lands the moment it is fired is hitscan. A beam kept on the target, whose effect lasts or builds while it stays on, is beam. When the sources do not say how it travels, use the family's default delivery. A rate of fire, the weapon's name or a hidden hit roll does not count as saying. A muzzle velocity or travel time in the sources does count as saying the shot travels, so among these three it is projectile; it never replaces a way of hitting the sources describe (lock-on, guided, lobbed and the rest). One attack button is one weapon entry, even when it works differently on different targets: code the delivery that comes first in this order: attach, ram, guided, lock-on, lobbed, drop, place, beam, projectile, hitscan, melee. Say what it does to the other targets in the summary, and list every target it can hit in can_target.",
++          "description": "How the shot reaches the target, as the sources describe it. Use attach, ram, guided, lock-on, lobbed, drop, place or melee when the sources describe that way of hitting. Otherwise pick one of three. A shot seen travelling is projectile; a thrown or launched object such as a shuriken, an arrow or a rocket counts. A hit that lands the moment it is fired is hitscan. A beam kept on the target, whose effect lasts or builds while it stays on, is beam. When the sources do not say how it travels, use the family's default delivery. A rate of fire, the weapon's name or a hidden hit roll does not count as saying. A muzzle velocity or travel time in the sources does count as saying the shot travels, so among these three it is projectile; it never replaces a way of hitting the sources describe (lock-on, guided, lobbed and the rest). A speed that the game itself treats as instant does not count: such a weapon is hitscan, or beam when it is a beam held on the target. One attack button is one weapon entry, even when it works differently on different targets: code the delivery that comes first in this order: attach, ram, guided, lock-on, lobbed, drop, place, beam, projectile, hitscan, melee. Say what it does to the other targets in the summary, and list every target it can hit in can_target.",
+           "type": "string",
+           "x-vocab": "weapon-delivery",
+           "x-required-unless": "family is adaptive"
+@@ -552,7 +552,7 @@
+           "x-required-unless": "family is adaptive"
+         },
+         "can_target": {
+-          "description": "Every kind of target the weapon can be fired at and hurt in the source, even a little: weak, poor or not effective still count. Leave a kind out when the sources say the weapon cannot attack it or does no damage to it, or when the game has no such targets. Then, in this order: 1. A weapon that does no damage (it repairs, stuns, pins or marks; one that destroys or removes its target does damage, as damage step 2 says), or that latches on, drains or takes over minds, lists only the kinds the sources name; it lists naval only when a source names ships among its targets or says it works on every unit. 2. A lock-on weapon lists only what it can lock onto, unless the sources say it can also fire without a lock. If they do not say what it locks onto, an anti-tank one lists ground vehicles and an anti-air one low air and high air. 3. Commanded games only: a weapon the sources label by its targets (anti-infantry, anti-vehicle, anti-air) or say hits only some kinds lists those kinds, plus any kind another source says it hurts. A label is any wording in any source, guides included, that names the weapon by its job or its targets: a heading such as anti-armour cannons, a wiki's anti-tank gun, a target line such as Target: Naval. Words about what it is good at (effective against, good against, strong against) are not a label: go on to step 4. Words such as anything else name every kind. A label on the unit, such as its role, does not count, and neither does a label on another unit's copy of the weapon unless a source says that copy has the same stats. Saying only what the weapon cannot hit (it cannot attack aircraft) is not saying it hits only some kinds: leave that kind out and go on to step 4. 4. Any other weapon lists every ground kind its family allows: infantry, ground vehicles and structures. Step 4 fills in only kinds the sources say nothing about. A kind the sources show the weapon hurting, even a little, is listed even when its family leaves it out (a flak gun whose direct hits scratch vehicles); the validator then lists the break as atypical, and the summary says how little it does. A source that says ground or surface means these. Structures: under steps 1 and 3, and for a family that leaves them out, list them only when the sources say the weapon damages buildings; a mention of a base is not enough. Under step 3, for a family that allows them, wording of the weapon's own that says ground or surface counts as saying so: a label such as anti-surface, a guide's Target: Ground, or an infobox's ground attack line or entry that is the weapon's own because it names the weapon or its warhead or the unit has no other weapon (that line gives no other kind by itself). A label that names only other kinds (anti-armour, anti-infantry) does not. Air: in a commanded game, list low air and high air only when the sources say the weapon attacks air units, unless the game splits its fliers and the weapon reaches only some. In a piloted game (control piloted or both in data/games.json), a weapon the player aims also lists low air when its family allows it. High air and naval follow their coding rules in Target types. A ground unit so tall that anti-air weapons also hit it adds no target kind to those weapons; the summary or a matchup says so. A flier that can be hit only while it stands on the ground is not an air target. A remark that only hedges whether a weapon can attack a kind at all (it may even reach airships) adds nothing.",
++          "description": "Every kind of target the weapon can be fired at and hurt in the source, even a little: weak, poor or not effective still count. Leave a kind out when the sources say the weapon cannot attack it or does no damage to it, or when the game has no such targets. Then, in this order: 1. A weapon that does no damage (it repairs, stuns, pins or marks; one that destroys or removes its target does damage, as damage step 2 says), or that latches on, drains or takes over minds, lists only the kinds the sources name; it lists naval only when a source names ships among its targets or says it works on every unit. 2. A lock-on weapon lists only what it can lock onto, unless the sources say it can also fire without a lock. If they do not say what it locks onto, an anti-tank one lists ground vehicles and an anti-air one low air and high air. 3. Commanded games only: a weapon the sources label by its targets (anti-infantry, anti-vehicle, anti-air) or say hits only some kinds lists those kinds, plus any kind another source says it hurts. A label is any wording in any source, guides included, that names the weapon by its job or its targets: a heading such as anti-armour cannons, a wiki's anti-tank gun, a target line such as Target: Naval. Comments and weapon names in released game code are wording too. A target line that names both ground and air fills this list but gives no anti role. Words about what it is good at (effective against, good against, strong against) are not a label: go on to step 4. Words such as anything else name every kind. A label on the unit, such as its role, does not count, and neither does a label on another unit's copy of the weapon unless a source says that copy has the same stats. But a sentence that calls a unit with one weapon an anti-aircraft, anti-tank or anti-infantry weapon does label that weapon. Saying only what the weapon cannot hit (it cannot attack aircraft) is not saying it hits only some kinds: leave that kind out and go on to step 4. 4. Any other weapon lists every ground kind its family allows: infantry, ground vehicles and structures. Step 4 fills in only kinds the sources say nothing about. A kind the sources show the weapon hurting, even a little, is listed even when its family leaves it out (a flak gun whose direct hits scratch vehicles); the validator then lists the break as atypical, and the summary says how little it does. A source that says ground or surface means these. Structures: under steps 1 and 3, and for a family that leaves them out, list them only when the sources say the weapon damages buildings; a mention of a base is not enough. Under step 3, for a family that allows them, wording of the weapon's own that says ground or surface counts as saying so: a label such as anti-surface, a guide's Target: Ground, or an infobox's ground attack line or entry that is the weapon's own because it names the weapon or its warhead or the unit has no other weapon (that line gives no other kind by itself). A label that names only other kinds (anti-armour, anti-infantry) does not. Air: in a commanded game, list low air and high air only when the sources say the weapon attacks air units, unless the game splits its fliers and the weapon reaches only some. In a piloted game (control piloted or both in data/games.json), a weapon the player aims also lists low air when its family allows it. High air and naval follow their coding rules in Target types. A ground unit so tall that anti-air weapons also hit it adds no target kind to those weapons; the summary or a matchup says so. A flier that can be hit only while it stands on the ground is not an air target. A remark that only hedges whether a weapon can attack a kind at all (it may even reach airships) adds nothing.",
+           "type": "array",
+           "items": {
+             "type": "string",
+@@ -702,7 +702,7 @@
+           }
+         },
+         "target": {
+-          "description": "Only when the mode changes what kind of target the unit is and gives no mobility that says so: a flier that lands, or a vehicle that deploys into a building. The kind it is in this mode, by the Target types rules (a large landed helicopter is a ground vehicle, a deployed refinery a structure). Go by how the game treats the form in play (what can attack it, the armour it takes), not by an internal flag. A building form keeps the unit's class and body plan.",
++          "description": "Only when the mode changes what kind of target the unit is and gives no mobility that says so: a flier that lands in another form, or a vehicle that deploys into a building. The kind it is in this mode, by the Target types rules (a large landed helicopter is a ground vehicle, a deployed refinery a structure). Go by how the game treats the form in play (what can attack it, the armour it takes), not by an internal flag. A building form keeps the unit's class and body plan.",
+           "type": "string",
+           "x-vocab": "target-types"
+         },
+diff --git a/scripts/build-coverage.mjs b/scripts/build-coverage.mjs
+index 399e06e..a439d04 100644
+--- a/scripts/build-coverage.mjs
++++ b/scripts/build-coverage.mjs
+@@ -83,7 +83,7 @@ export function patternUse({ games, units, patterns }) {
+ 
+ const labelOf = (vocab, list, id) => vocab[list]?.terms.find(t => t.id === id)?.label ?? id
+ // The word list behind the kinds of link a rule's "requires" names.
+-const LINK_LIST = { damage: 'damage-types', delivery: 'weapon-delivery', range: 'range-bands', speed: 'speed-bands', target: 'target-types', hits: 'target-types' }
++const LINK_LIST = { damage: 'damage-types', delivery: 'weapon-delivery', range: 'range-bands', speed: 'speed-bands', target: 'target-types', hits: 'target-types', 'weapon-trait': 'weapon-traits', category: 'pattern-categories' }
+ 
+ /** A recorded rule break in plain words, from the exact rule string the validator writes. */
+ export function ruleInWords(rule, { vocab, patterns = [] }) {
+diff --git a/scripts/build-docs.mjs b/scripts/build-docs.mjs
+index c95c8d5..c4842aa 100644
+--- a/scripts/build-docs.mjs
++++ b/scripts/build-docs.mjs
+@@ -352,7 +352,7 @@ function vocabDocs() {
+     '- **Core** lists are the ten the brief asks for. **Supporting** lists make them usable: scales, aim, traits, seats and so on.',
+     "- **Rules** say which terms can go together. They bind generated cards (so the generator can't roll tracks on an aircraft). " +
+     "Real units that break them are recorded as they are and listed as 'atypical'. Real games breaking our rules is useful spice material, and evidence for relaxing a rule. " +
+-    "A term's classes are every class it is physically possible for; a class left out is a hard ban. 'All' means every generator class; naval, kept for research, counts only where a term names it.",
++    "A term's classes are every class it is physically possible for; a class left out is a hard ban. 'All' means every generator class. Naval is kept for research only, and a researched ship never breaks a term's class list.",
+     '- **Rarity** feeds the spice control: common terms appear at every spice level, rare ones only when spice is turned up. ' +
+     "A part that is possible but unusual for a class has its own rarity there ('rare on: Aircraft' in the rules), so cross-overs such as a flamethrower on an aircraft appear only at high spice.",
+     "- **Typed links** such as 'at most Small (size)' or 'can hit high air' point at other terms; see [fields](fields.md).",
+@@ -566,7 +566,8 @@ function fieldsDocs() {
+     'A reasoned entry names those facts in its reason and gets an uncertain entry saying it is reasoned, at its path or, when one note covers several entries, at the list. ' +
+     'An entry that only restates a sourced gap or immunity as a matchup counts as named: the enemy rule 5 puts in countered by, or `pattern:mind-control` in counters for a unit the sources call immune. ' +
+     'When neither holds, leave the entry out, so combos may stay empty. ' +
+-    '(1) Name the other unit the way the sources do: by its job (`role:anti-armour`, `role:anti-air`) when they name a job; by what it fires when they name a weapon (`weapon:machine-gun`) or a kind of harm (`damage:electric`); by what it is (`class:aircraft`, `class:infantry`, `armour-class:heavy`) when they name a kind of unit. Tanks in general are `class:vehicle`; use `armour-class:heavy` when the sources say heavy tanks or set tanks apart from lighter vehicles. A kind the sources give only by a tag of their own game (Armored, Massive, Biological) takes the nearest word-list link that is true for it (armour class, size or nature), and the reason names the tag. When they name only a unit, use the same order for what decides the matchup: in countered by, what makes that unit win; in counters, what makes it lose to this one (Rocketeers caught in the air: `mobility:jetpack`); in combos, what it brings to the pair (a Rhino escort: `role:anti-armour`). If the sources leave that open and the unit is not coded yet, use the job they give it, or else its class. When one phrase names the enemy two ways at once (rocket-armed infantry), take the first that fits in this order. If that link alone drops half the point or covers units the reason is false for, and the other half is a matchup of its own, give that half a second entry (fast armour-piercing units: `damage:armour-piercing` and `speed:>=fast`), and let each reason give only its half. When the sources say only that faster units beat a slow or very slow one, `speed:>=medium` (the pace of the speed reference) is enough. ' +
++    'A partner that is only a power of the side (a support strike, a building scan) is no teammate: give it a combo link only when a teammate with that link would help in the same way, and otherwise keep it in a fit_note. ' +
++    '(1) Name the other unit the way the sources do: by its job (`role:anti-armour`, `role:anti-air`) when they name a job; by what it fires when they name a weapon (`weapon:machine-gun`) or a kind of harm (`damage:electric`); by what it is (`class:aircraft`, `class:infantry`, `armour-class:heavy`) when they name a kind of unit. "Sniper" names a job and a weapon at once: link `weapon:sniper`, and `role:marksman` only when the point is that the sniper holds one spot. Tanks in general are `class:vehicle`; use `armour-class:heavy` when the sources say heavy tanks or set tanks apart from lighter vehicles. A kind the sources give only by a tag of their own game (Armored, Massive, Biological) takes the nearest word-list link that is true for it (armour class, size or nature), and the reason names the tag. When they name only a unit, use the same order for what decides the matchup: in countered by, what makes that unit win; in counters, what makes it lose to this one (Rocketeers caught in the air: `mobility:jetpack`); in combos, what it brings to the pair (a Rhino escort: `role:anti-armour`). If the sources leave that open and the unit is not coded yet, use the job they give it, or else its class. When one phrase names the enemy two ways at once (rocket-armed infantry), take the first that fits in this order. If that link alone drops half the point or covers units the reason is false for, and the other half is a matchup of its own, give that half a second entry (fast armour-piercing units: `damage:armour-piercing` and `speed:>=fast`), and let each reason give only its half. When the sources say only that faster units beat a slow or very slow one, `speed:>=medium` (the pace of the speed reference) is enough. ' +
+     '(2) For fliers, use `class:aircraft` when the sources mean air units in general; use `target:low-air` or `target:high-air` only when the point holds for one layer. ' +
+     'For buildings, use `target:structure`; when the point holds only for some buildings, name them by their job in the reason (base defences, factories, a Radar Dome). ' +
+     'When the sources name units and buildings together by one job (anti-aircraft guns and anti-air troops), give one entry with the `role:` link for that job and name the buildings in its reason. ' +
+@@ -623,6 +624,7 @@ function fieldsDocs() {
+     'It names each mechanic, the units that lack it, and the pattern it would link or the pattern wanted. Coders follow the list. ' +
+     'A coder who meets a mechanic that may be game-wide but is not listed codes it on the unit and adds a fit_note, and the merge pass decides. ' +
+     'If this unit does a listed mechanic better or worse than the rest (it captures faster), say so in its strengths or weaknesses. ' +
++    'A head that takes extra damage, or a stock of ammunition that runs out, is such a mechanic when nearly every soldier of a game has it: name it in the note, give `weak-point` or `limited-ammo` only to a soldier that a cited source singles out as worse off than the rest, and put no `finite-ammo` on the guns instead. ' +
+     'Leave off actions that match one of our universal keys (enter or leave, pick up, shake off, bail out, switch seat, ping, evict passengers), even when the source gives the unit its own button for it, such as Evacuate. ' +
+     'But record what only some unit types gain from such an action (vehicles that turn salvage crates into weapons). Also record a button that does more than the key (troops that rappel onto a building and clear it). ' +
+     "A side-wide power (a protocol, doctrine or general's power) that changes every unit of a class is left off too. " +
+@@ -652,6 +654,7 @@ function fieldsDocs() {
+     '- **Stock values.** Every band describes the stock unit at the version researched: no researched or bought upgrades, no veterancy, no temporary buffs, in its default mode. ' +
+     'Put what upgrades change in notes, and what another mode changes in modes. ' +
+     'An ability or weapon that an upgrade unlocks is still recorded (ability source upgrade, weapon slot acquired); only its bands are taken as unlocked, before further upgrades. ' +
++    "A movement trait is listed also when research, an upgrade or a rank must first bring the unit's own button for it, and mobility.notes says what it needs; research that works without a button gives no trait. An armour model that only research, an upgrade or a rank brings is not listed (see Armour models). " +
+     'Passenger seats that only an upgrade adds are recorded too: put them in crew.passengers and name the upgrade in crew.notes. ' +
+     'The body plan describes the stock unit; an add-on turret goes in body.notes. ' +
+     "A loadout pick is not an upgrade: each field's own rule says how picks are recorded.",
+diff --git a/scripts/validate.mjs b/scripts/validate.mjs
+index bb0c624..b15c24f 100644
+--- a/scripts/validate.mjs
++++ b/scripts/validate.mjs
+@@ -26,6 +26,7 @@
+ //    stated in the word lists' prose: a weapon with the 'anti-air' trait, or any weapon of a unit from a commanded game,
+ //    may reach high air when its family reaches low air (its delivery still binds it: lobbed, dropped, placed and melee shots never hit high fliers), and an 'adaptive' weapon has no fixed
+ //    family, so no list of allowed weapon families binds it.
++//    A researched ship (class naval, kept for research only) breaks no term's class list; a card gets no such pass.
+ //    On example concept cards every break is an error. On researched units every break is printed as ATYPICAL and
+ //    must be recorded in the unit's 'atypical' list under its exact rule string (below); every 'atypical' entry
+ //    must match a rule the unit breaks, and its path must exist on the unit.
+@@ -379,6 +380,7 @@ export function validate(root = REPO_ROOT) {
+     const weapons = u.armament || []
+     const abil = u.abilities || []
+     return {
++      researched: true,
+       commanded: gameById[u.game]?.control === 'commanded',
+       class: u.class, tier: u.tier.band, cost: u.cost_band.band, nature: u.nature, availability: u.availability,
+       roles: [u.roles.primary, ...(u.roles.secondary || [])],
+@@ -484,7 +486,8 @@ export function validate(root = REPO_ROOT) {
+       if (!t) return
+       const name = w ? `weapon '${w.name || w.family}': ${WEAPON_PART_NAME[vid]} '${id}'` : `${vid} '${id}'`
+       const add = (rule, msg) => out.push({ rule: `${vid}:${id} ${rule}`, msg: `${name} ${msg}` })
+-      if (t.classes && !t.classes.includes(Q.class)) add(`classes ${Q.class}`, `is not for class '${Q.class}'`)
++      // Ships are kept for research only, so a researched ship never breaks a class list.
++      if (t.classes && !t.classes.includes(Q.class) && !(Q.researched && Q.class === 'naval')) add(`classes ${Q.class}`, `is not for class '${Q.class}'`)
+       if (t.min_tier && tierRank < rank('tiers', t.min_tier)) add(`min_tier ${t.min_tier}`, `needs tier ${t.min_tier} or higher`)
+       for (const [k, list] of Object.entries(t.allowed || {})) {
+         for (const x of has(k)) if (!list.includes(x) && !exempt(vid, k, x, w, Q)) add(`allowed.${k} ${x}`, `doesn't combine with ${k} '${x}'`)
+diff --git a/tests/validate.test.mjs b/tests/validate.test.mjs
+index ef53ece..e098ab3 100644
+--- a/tests/validate.test.mjs
++++ b/tests/validate.test.mjs
+@@ -223,6 +223,13 @@ const cases = [
+     const d = load(dir, UNITS); const u = unit(d, 'hammer-tank'); assert.equal(u.class, 'vehicle')
+     u.armour.models.push('downed-revive'); dump(dir, UNITS, d)
+   }],
++  ['unit: a ship never breaks a class list', '', 'ok', dir => {
++    assert.ok(!term(load(dir, VOCAB('armour-models')), 'downed-revive').classes.includes('naval'))
++    edit(dir, 'data/units/supcom.json', d => { const u = unit(d, 'salem'); assert.equal(u.class, 'naval'); u.armour.models.push('downed-revive') })
++  }],
++  ['card: a ship card gets no pass on class lists', "is not for class 'naval'", 'error', dir => {
++    const c = load(dir, CARD); c.parts.class = 'naval'; dump(dir, CARD, c)
++  }],
+   ['word lists with different versions', "differs from the other word lists'", 'error', dir => {
+     const v = load(dir, VOCAB('rarity')); v.version = '0.0.1'; dump(dir, VOCAB('rarity'), v)
+   }],
