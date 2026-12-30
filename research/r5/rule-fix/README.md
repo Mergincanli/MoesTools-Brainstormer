@@ -1,6 +1,6 @@
 # Rule round after the seven new games: word lists 1.4.0
 
-This is the list you asked for on 28 December 2026 ("Yes, start it"). It covers the 83 rule questions that came up while Tiberian Dawn, C&C 4, Renegade, Kane's Wrath, Dawn of War, Universe at War and Supreme Commander were added. **You approved it on 30 December 2026** ("Yes, all of them"), and it is applied: the word lists are at version 1.4.0, and the units below have their new values. The text below is the list as you read it.
+This is the list you asked for on 28 December 2026 ("Yes, start it"). It covers the 83 rule questions that came up while Tiberian Dawn, C&C 4, Renegade, Kane's Wrath, Dawn of War, Universe at War and Supreme Commander were added. **You approved it on 30 December 2026** ("Yes, all of them"), and it is applied: the word lists are at version 1.4.0, and the units below have their new values. The text below is the list as you read it. **Change 1 was taken out again the same evening,** when you saw in pictures what it did to the 13 units: they all looked alike, and like none of the real ones. That made word lists 1.4.1.
 
 ## TL;DR
 
@@ -37,7 +37,7 @@ Answer question 1. Questions 2 and 3 are inside it with my advice built in, so s
 
 The number in brackets is the question in the batch lists. "Exact words" is the text as it will stand in the rules. Old words around it stay.
 
-**1. A new shape: floating hull** (R5-280)
+**1. A new shape: floating hull** (R5-280). Taken out again on 30 December 2026.
 - Now: no shape fits a machine that floats with no rotors, wings or legs and is no saucer.
 - Units: Battlecruiser, Carrier, Tempest, Void Ray, Oracle, Warp Prism, Mothership, Kaiju, Thunderhead, Vimana, Talos, Tomb Spyder, Shroud.
 - Exact words, the shape: "A machine that floats as one body, with no walking legs, rotors or aircraft wings: a flying or hovering warship, a flying fortress, or a war engine with claws or hanging limbs. Not a saucer, a ball, a figure or a creature." For aircraft and hovercraft, medium to huge, rare.

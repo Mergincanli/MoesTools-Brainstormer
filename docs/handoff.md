@@ -1,6 +1,6 @@
 # Handoff: continuing Unit Forge in a new session
 
-Written on 10 November 2026, when the project moved from the session that ran it from 17 October to a new account. Read this first, then [CLAUDE.md](../CLAUDE.md) and the [research runbook](research-runbook.md). Updated on 11 November 2026: the phases that were open then are done, the saved work in progress (`research/handoff/`) has been used and deleted, and Mustafa approved pull request #6 (section 4). Updated on 12 November 2026: pull requests #7 and #8 are merged, batch R4 is parked after its prep, and the next work is a first generator, the plan's step 3b (section 3, "What is left", and section 4). Updated on 13 November 2026: pull request #9 is merged, and Mustafa approved the generator's rule sheet ([docs/generator-rules.md](generator-rules.md)), so the build has started. Updated on 22 December 2026: he let the paused step 3b go on; it is finished and merged with pull request #10 (section 3, "What is left", item 2, and section 4). Updated on 23 December 2026: pull request #11 is merged, and Mustafa answered the questions of R4's prep; R4 stays parked (section 4). The same evening: pull request #12 is merged, and the parts workshop was built on his wish for richer units (section 4, "Decided on 23 December 2026", items 4 and 5). Updated on 24 December 2026: batch R4 is researched, and Mustafa approved its merge with pull request #15 (section 3, "What is left", item 3, and section 4). Updated on 25 December 2026: the rule-fix round and plan step 4, the pattern cleanup, are done (pull requests #16 to #18; section 4). Updated on 30 December 2026: seven more games are in, and the rule round after them made word lists 1.4.0 (pull requests #24 to #28; sections 1 and 4).
+Written on 10 November 2026, when the project moved from the session that ran it from 17 October to a new account. Read this first, then [CLAUDE.md](../CLAUDE.md) and the [research runbook](research-runbook.md). Updated on 11 November 2026: the phases that were open then are done, the saved work in progress (`research/handoff/`) has been used and deleted, and Mustafa approved pull request #6 (section 4). Updated on 12 November 2026: pull requests #7 and #8 are merged, batch R4 is parked after its prep, and the next work is a first generator, the plan's step 3b (section 3, "What is left", and section 4). Updated on 13 November 2026: pull request #9 is merged, and Mustafa approved the generator's rule sheet ([docs/generator-rules.md](generator-rules.md)), so the build has started. Updated on 22 December 2026: he let the paused step 3b go on; it is finished and merged with pull request #10 (section 3, "What is left", item 2, and section 4). Updated on 23 December 2026: pull request #11 is merged, and Mustafa answered the questions of R4's prep; R4 stays parked (section 4). The same evening: pull request #12 is merged, and the parts workshop was built on his wish for richer units (section 4, "Decided on 23 December 2026", items 4 and 5). Updated on 24 December 2026: batch R4 is researched, and Mustafa approved its merge with pull request #15 (section 3, "What is left", item 3, and section 4). Updated on 25 December 2026: the rule-fix round and plan step 4, the pattern cleanup, are done (pull requests #16 to #18; section 4). Updated on 30 December 2026: seven more games are in, and the rule round after them made word lists 1.4.0 (pull requests #24 to #28; sections 1 and 4). The same evening he took change 1 of that round back (word lists 1.4.1; section 4).
 
 ## TL;DR
 
@@ -51,7 +51,7 @@ Written on 10 November 2026, when the project moved from the session that ran it
   - the full generator of step 5, with word lists 1.3.0 (pull request #20);
   - the app of step 6, and motion with the 3D test range (pull requests #21 and #22);
   - batches R2 and R5, seven games (pull requests #24 to #26), and 16 more look-alike pairs (pull request #27);
-  - the rule round after them, which made word lists 1.4.0, with the drawing of the floating hull (pull request #28).
+  - the rule round after them, which made word lists 1.4.0 (pull request #28), and the return of its change 1, which made them 1.4.1.
 
 ## 2. The commits on pull request #6
 
@@ -230,6 +230,11 @@ CI runs four check jobs on every push; it was green on each head it has finished
 3. **Renegade and Kane's Wrath go into the app** (pull request #26): "Yes, after Dawn of War".
 
 **Decided on 30 December 2026** (his answer to pull request #28, on a decision card: "Yes, all of them"): the 47 rule changes of [research/r5/rule-fix/README.md](../research/r5/rule-fix/README.md) go in as word lists 1.4.0, with the new shape (floating hull) and the wider disabler job, and into the public app after a full check. They answer 57 of the 83 questions of R2 and R5; the other 26 need no change, and Part 3 of the list says why.
+
+**Decided later on 30 December 2026,** when he saw the 13 units with the new shape in pictures:
+
+1. **Change 1 goes out again** (the body plan `floating-hull`, with its drawing). One shape for the Void Ray, the Mothership, the Warp Prism and ten others made them look the same, and like none of them. He agrees with the other changes.
+2. **The drawing of a researched unit stays close to its source.** It need not be a copy, but a player of the game must know it at once, and no two units look alike. Until now a unit in the library was drawn from its class, body, size and guns only. So the models of all 210 units are checked against their games, and he sees new ones before they go live.
 
 **Still open:**
 

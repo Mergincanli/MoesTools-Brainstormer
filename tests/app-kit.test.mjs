@@ -58,13 +58,6 @@ describe('the 3D drawings', () => {
     }
     assert.ok(n > 60)
   })
-  it('builds a floating hull for every side, high in the air and low over the ground', () => {
-    const parts = ['front', 'sides', 'rear'].map(at => ({ at, kind: 'fitting', id: at, draw: 'lamps' }))
-    for (const side of SIDES) for (const [cls, base] of [['aircraft', 'rotor'], ['hover', 'hover']]) for (const size of ['medium', 'huge']) {
-      assert.ok(hasBody(side, 'floating-hull'), side)
-      check({ side, cls, plan: 'floating-hull', base, size, main: 'cannon', second: 'mg', parts }, `${side} ${base} ${size}`)
-    }
-  })
   it('builds a picture for every real unit of the library', () => {
     for (const u of libraryFile().units) check(shapeOf(u, app.shop.words), u.name)
   })

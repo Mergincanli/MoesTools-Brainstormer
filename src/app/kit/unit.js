@@ -13,7 +13,6 @@ import * as w3 from './weapons-rare.js'
 import * as people from './people.js'
 import * as beasts from './beasts.js'
 import * as bodies4 from './bodies4.js'
-import * as cruisers from './cruisers.js'
 import * as p0 from './parts.js'
 import * as p1 from './parts-gear.js'
 import * as p2 from './parts-beast.js'
@@ -22,7 +21,7 @@ import { footwear } from './soles.js'
 export const weapons = { ...w0.weapons, ...w1.weapons, ...w2.weapons, ...w3.weapons }
 export const drives = { ...tank.drives, ...carriers.drives, ...walkers.drives, ...bodies4.drives }
 /** A body by side and plan, such as 'allied hull-turret', or by plan for every side. */
-export const bodies = { ...tank.bodies, ...tanks2.bodies, ...carriers.bodies, ...walkers.bodies, ...air.bodies, ...bodies4.bodies, ...cruisers.bodies, ...people.bodies, ...beasts.bodies }
+export const bodies = { ...tank.bodies, ...tanks2.bodies, ...carriers.bodies, ...walkers.bodies, ...air.bodies, ...bodies4.bodies, ...people.bodies, ...beasts.bodies }
 export const parts = { ...p0.parts, ...p1.parts, ...p2.parts }
 export const SIZE = { tiny: .62, small: .8, medium: 1, large: 1.18, huge: 1.36 }
 /** Where a part goes when the unit is pulled apart, in the frame of its own place. */

@@ -10,8 +10,8 @@ What the research covers so far, and where it is thin. Every number is counted f
 - **Patterns:** 119, without the 3 that were merged or rejected. 98 of them are known from five or more franchises, and 1 from one only.
 - **Thinnest classes:** Naval (research only) (5 units), Drone / support (7 units) and Hovercraft (13 units).
 - **No tier:** 20 units. **No price:** 9 units.
-- **Rule breaks:** 76, on 58 units. These are real units that do something our rules call unusual.
-- **Vocabulary gaps:** 262 notes on 153 units. The most are on roles (72), mobility types (31) and mechanics without a pattern of their own (26). In 198 of them the word lists have no such term; in the other 64 they have it, and the field rules chose another.
+- **Rule breaks:** 88, on 63 units. These are real units that do something our rules call unusual.
+- **Vocabulary gaps:** 275 notes on 154 units. The most are on roles (72), body plans (34) and mobility types (31). In 211 of them the word lists have no such term; in the other 64 they have it, and the field rules chose another.
 
 ## 1. Games by class
 
@@ -248,8 +248,11 @@ many units break may be too strict.
 | On foot (mobility types) with Very slow (speed bands) | 4 | Saboteur (Command & Conquer 3: Tiberium Wars), William Mason (Iron Harvest), Elemental (MechWarrior / BattleTech), Queen (StarCraft II) |
 | Artillery / siege (roles) without any of these: delivery "Lobbed", delivery "Drop", range "Long" or more | 3 | M.A.D. Tank (Command & Conquer: Red Alert), Ravager (StarCraft II), Swarm Host (StarCraft II) |
 | Cannon (weapon families) with Kinetic (damage types) | 3 | Technical (Command & Conquer: Generals), Hatchetman HCT-3F (MechWarrior / BattleTech), Atlas AS7-D (MechWarrior / BattleTech) |
+| Rotorcraft (body plans) with Huge (sizes) | 3 | Battlecruiser (StarCraft II), Tempest (StarCraft II), Carrier (StarCraft II) |
 | Sniper (weapon families) with Structures (target types) | 3 | Jarmen Kell (Command & Conquer: Generals), Anna Kos (Iron Harvest), Havoc (Command & Conquer: Renegade) |
 | Anti-armour (roles) without any of these: damage "Armour-piercing", damage "Energy", damage "Electric", damage "EMP", pattern "Infest a vehicle" | 2 | Battle Bus (Command & Conquer: Generals), Engineers (Iron Harvest) |
+| Creature (body plans) with Hover (mobility types) | 2 | Talos (Warhammer 40,000: Dawn of War), Archon (StarCraft II) |
+| Disc (body plans) with Huge (sizes) | 2 | Mothership (StarCraft II), Vimana (Tempest Rising) |
 | Huge (sizes) below T3 | 2 | Kaiju (Planetary Annihilation), Habitat Walker (Universe at War: Earth Assault) |
 | Humanoid (body plans) with Auto-target (aim / mount) | 2 | Anna Kos (Iron Harvest), Drone Operator (Tempest Rising) |
 | Melee weapon (weapon families) with Kinetic (damage types) | 2 | Buzzers (Command & Conquer 3: Tiberium Wars), Enlightened (Tempest Rising) |
@@ -257,8 +260,8 @@ many units break may be too strict.
 | Torpedoes (weapon families) on the class Walker / mech | 2 | Commander (Planetary Annihilation), Monkeylord (Supreme Commander) |
 | Unarmoured (armour classes) with Medium (sizes) | 2 | Hydralisk (StarCraft II), Mutalisk (StarCraft II) |
 | Anti-air (roles) without any of these: target "High air" | 1 | Viper (StarCraft II) |
+| Creature (body plans) on the class Hovercraft | 1 | Talos (Warhammer 40,000: Dawn of War) |
 | Creature (body plans) with Auto-target (aim / mount) | 1 | Brood Lord (StarCraft II) |
-| Creature (body plans) with Hover (mobility types) | 1 | Archon (StarCraft II) |
 | Drone launcher (weapon families) with Armour-piercing (damage types) | 1 | Drone Operator (Tempest Rising) |
 | Fixed-gun hull (body plans) with Free aim (aim / mount) | 1 | Flame Tank (Command & Conquer: Renegade) |
 | Heavy (armour classes) with Small (sizes) | 1 | Hunter Captain (Halo Wars 2) |
@@ -278,6 +281,9 @@ many units break may be too strict.
 | Melee weapon (weapon families) with High air (target types) | 1 | Arbiter (Halo Wars) |
 | Melee weapon (weapon families) with Low air (target types) | 1 | Arbiter (Halo Wars) |
 | Melee weapon (weapon families) with Ram / kamikaze (weapon delivery) | 1 | Tempest Sphere (Tempest Rising) |
+| Multi-turret giant (body plans) below T3 | 1 | Kaiju (Planetary Annihilation) |
+| Multi-turret giant (body plans) on the class Hovercraft | 1 | Kaiju (Planetary Annihilation) |
+| Multi-turret giant (body plans) with Hover (mobility types) | 1 | Kaiju (Planetary Annihilation) |
 | On foot (mobility types) with Very fast (speed bands) | 1 | Chrono Legionnaire (Command & Conquer: Red Alert 2) |
 | Open mount (body plans) with Body aim (aim / mount) | 1 | Prophet of Regret (Halo Wars) |
 | Pilot eject (on death) on the class Infantry | 1 | William Mason (Iron Harvest) |
@@ -285,7 +291,9 @@ many units break may be too strict.
 | Railgun / gauss (weapon families) with Energy (damage types) | 1 | Raveshaw (Command & Conquer: Renegade) |
 | Railgun / gauss (weapon families) with Projectile (weapon delivery) | 1 | Executioner (Gladiator) (MechWarrior / BattleTech) |
 | Repair tool (weapon families) with Hitscan (weapon delivery) | 1 | Field Mechanic (Command & Conquer: Red Alert) |
+| Spider frame (body plans) on the class Hovercraft | 1 | Tomb Spyder (Warhammer 40,000: Dawn of War) |
 | Spider frame (body plans) on the class Tank / ground vehicle | 1 | Spider Tank (Command & Conquer 4: Tiberian Twilight) |
+| Spider frame (body plans) with Hover (mobility types) | 1 | Tomb Spyder (Warhammer 40,000: Dawn of War) |
 | Spider frame (body plans) with Wheels (mobility types) | 1 | Spider Tank (Command & Conquer 4: Tiberian Twilight) |
 | Super-heavy (armour classes) below T3 | 1 | Habitat Walker (Universe at War: Earth Assault) |
 | Tesla / electric (weapon families) with Armour-piercing (damage types) | 1 | Voltaic Tank (Tempest Rising) |
@@ -302,7 +310,7 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Where | Notes | No such term | Another term won |
 |---|---:|---:|---:|
 | Roles | 72 | 14 | 58 |
-| Body plans | 21 | 21 |  |
+| Body plans | 34 | 34 |  |
 | Mobility types | 31 | 31 |  |
 | Damage types | 13 | 9 | 4 |
 | Mechanics without a pattern of their own | 26 | 26 |  |
@@ -398,10 +406,13 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Mobile Construction Vehicle (Command & Conquer (Tiberian Dawn)) | Troop carrier | an enclosed utility or cargo hull with no troop compartment |
 | Buzzers (Command & Conquer 3: Tiberium Wars) | Creature | a swarm body plan |
 | Scorpion Tank (Command & Conquer 4: Tiberian Twilight) | Hull with turret | a tail-mounted gun on a tracked hull with grappling arms |
+| Talos (Warhammer 40,000: Dawn of War) | Creature | a floating war engine with claws and a tail |
+| Tomb Spyder (Warhammer 40,000: Dawn of War) | Spider frame | a floating construct with hanging limbs |
 | Ghost (Halo Wars) | Fixed-gun hull | open bike frame with fixed guns |
 | Elephant (Halo Wars) | Troop carrier | It is a mobile troop factory rather than a carrier; no body plan describes a vehicle that unfolds into a building. |
 | Anna Kos (Iron Harvest) | Humanoid | a soldier with an animal partner (a humanoid body plus a beast) |
 | Phoenix Hawk LAM PHX-HK2 (MechWarrior / BattleTech) | Fixed-wing | a winged 'Mech, half fighter and half walker |
+| Kaiju (Planetary Annihilation) | Multi-turret giant | hover warship hull |
 | Locusts (Planetary Annihilation) | Micro-bot | swarm cloud |
 | Manhattan (Planetary Annihilation) | Launcher rack | a bomb carrier hull |
 | Minelayer (Command & Conquer: Red Alert, Allied Forces) | Troop carrier | an enclosed utility or cargo hull with no troop compartment |
@@ -410,10 +421,20 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Mastermind (Command & Conquer: Red Alert 2) | Hull with turret | a tracked hull carrying an emitter dome and no gun |
 | Slave Miner (Command & Conquer: Red Alert 2) | Hull with turret | a body plan for a large hauler or mobile refinery |
 | Archon (StarCraft II) | Creature | a floating energy figure |
+| Carrier (StarCraft II) | Rotorcraft | a body plan for a hovering capital warship |
 | Disruptor (StarCraft II) | Disc | a floating sphere |
+| Mothership (StarCraft II) | Disc | a body plan for a hovering capital warship |
+| Oracle (StarCraft II) | Rotorcraft | a body plan for a small hovering spacecraft |
+| Phoenix (StarCraft II) | Rotorcraft | a body plan for a small hovering spacecraft |
+| Tempest (StarCraft II) | Rotorcraft | a body plan for a hovering capital warship |
+| Void Ray (StarCraft II) | Rotorcraft | a body plan for a hovering warship |
+| Warp Prism (StarCraft II) | Rotorcraft | a body plan for a small hovering spacecraft |
+| Battlecruiser (StarCraft II) | Rotorcraft | a body plan for a hovering capital warship |
 | Hellion (StarCraft II) | Open mount | a light enclosed buggy with a weapon on its frame |
 | Tempest Sphere (Tempest Rising) | Fixed-gun hull | a sphere body: an armoured ball whose whole hull is the weapon |
 | Sentinel (Tempest Rising) | Open mount | a scout car or armoured car body with one gun mount |
+| Thunderhead (Tempest Rising) | Rotorcraft | a body plan for a floating alien hull with no rotors or wings |
+| Vimana (Tempest Rising) | Disc | a body plan for a huge flying pyramid or floating fortress |
 | Sky Lord (Universe at War: Earth Assault) | Humanoid mech | flying humanoid mech |
 
 ### Mobility types
