@@ -3,9 +3,8 @@ import { SLOTS, rect, oval, both, inset, scaled, star } from './shape.js'
 
 export const bodies = {}, drives = {}
 
-// ---------------------------------------------------------------- tools for this file, and for cruisers.js
-export const PI = Math.PI
-const SIDES = [1, -1], lerp = (a, b, t) => a + (b - a) * t
+// ---------------------------------------------------------------- tools for this file
+const PI = Math.PI, SIDES = [1, -1], lerp = (a, b, t) => a + (b - a) * t
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 const cross = (u, v) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
 const unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l) }
@@ -15,7 +14,7 @@ const mean = l => [0, 1, 2].map(i => l.reduce((s, p) => s + p[i], 0) / l.length)
  * A closed skin over rings of corners [x, y, z], every ring with as many. hi(i, j): the strip from corner j to j + 1 behind ring i is a worn edge.
  * by: the way the line of such an edge faces. soft: round, as cast metal. paint(i, j): another surface for a strip.
  */
-export function skin(k, rings, { m = 'main', hi = () => false, by, soft = false, paint } = {}) {
+function skin(k, rings, { m = 'main', hi = () => false, by, soft = false, paint } = {}) {
   k.loft([{ y: 0, p: [[0, 0]] }], { m, top: false, low: false }) // only starts a new piece
   const n = rings[0].length, F = []
   let out = 0
@@ -43,9 +42,9 @@ export function skin(k, rings, { m = 'main', hi = () => false, by, soft = false,
   }
 }
 /** One slice of a hull at z: roof [half width, height], side [half width, upper, lower], floor [half width, height]. */
-export const sec = (z, [tw, top], [w, y1, y2], [bw, low], b = .12) => both([[tw, top], [tw + b, top - b * .7], [w, y1], [w, y2], [bw, low]]).map(([x, y]) => [x, y, z])
+const sec = (z, [tw, top], [w, y1, y2], [bw, low], b = .12) => both([[tw, top], [tw + b, top - b * .7], [w, y1], [w, y2], [bw, low]]).map(([x, y]) => [x, y, z])
 /** A hull through such slices, its shoulders worn. */
-export const hull = (k, secs, o = {}) => skin(k, secs, { hi: (i, j) => j === 0 || j === 8, ...o })
+const hull = (k, secs, o = {}) => skin(k, secs, { hi: (i, j) => j === 0 || j === 8, ...o })
 /** The slices, d fatter all round, for a shell over a hull. */
 const fatter = (secs, d) => secs.map(r => { const c = mean(r); return r.map(([x, y, z]) => [x + Math.sign(x) * d, y + (y > c[1] ? d : -d), z]) })
 /** One round slice of a gas body: half width, height above and below its middle y. q below 1 makes it squarer, above 1 sharper. */
@@ -53,24 +52,24 @@ const round = (z, w, up, dn, y, n = 16, q = 1) => Array.from({ length: n }, (_, 
 /** The slices of a gas body between its stations [z, w, up, down, y], and the one at any z. */
 const between = (S, z) => { const i = Math.max(0, Math.min(S.length - 2, S.findIndex((s, j) => j && (s[0] - z) * (S[j - 1][0] - z) <= 0) - 1)), t = (z - S[i][0]) / (S[i + 1][0] - S[i][0]); return S[i].map((v, j) => lerp(v, S[i + 1][j], t)) }
 /** A plate that stands on its edge along the unit: corners [z, y], it grows from x outwards. */
-export const flank = (k, x, p, h, o) => k.at(x, 0, 0, () => k.plate(p.map(([z, y]) => [-y, z]), h, o), [0, 0, -PI / 2])
+const flank = (k, x, p, h, o) => k.at(x, 0, 0, () => k.plate(p.map(([z, y]) => [-y, z]), h, o), [0, 0, -PI / 2])
 /** A plate that faces forward: corners [x, y], it grows from z to the front. */
 const face = (k, z, p, h, o) => k.at(0, 0, z, () => k.plate(p.map(([x, y]) => [x, -y]), h, o), [PI / 2, 0, 0])
 /** A standing plate: corners [z, y], th thick, its middle at x = 0. */
-export const fin = (k, p, th, o = {}) => flank(k, -th / 2, p, th, { low: true, b: Math.min(.09, th * .3), ...o })
+const fin = (k, p, th, o = {}) => flank(k, -th / 2, p, th, { low: true, b: Math.min(.09, th * .3), ...o })
 /** A wing through stations from root to tip: [x, y, front, back, thickness]. The front edge is worn. */
 const wing = (k, st, o = {}) => skin(k, st.map(([x, y, a, b, t]) => { const e = Math.min(.24, (a - b) * .2); return [[x, y - t * .18, a], [x, y + t * .12, a], [x, y + t * .5, a - e], [x, y + t * .3, b + e * .6], [x, y + .04, b], [x, y - .05, b], [x, y - t * .5, a - e * 1.4]] }), { hi: (i, j) => j === 1, ...o })
 /** A feather along +Z: its end is cut at a slant, d says which way. */
-export const feather = (w, l, d = 1) => [[-w / 2, 0], [w / 2, 0], [w / 2, d > 0 ? l : l - w * 1.3], [-w / 2, d > 0 ? l - w * 1.3 : l]]
+const feather = (w, l, d = 1) => [[-w / 2, 0], [w / 2, 0], [w / 2, d > 0 ? l : l - w * 1.3], [-w / 2, d > 0 ? l - w * 1.3 : l]]
 /** A petal along +Z: narrow at the root, with a notch in the tip. */
-export const petal = (w, l, root = .3) => both([[0, l * .86], [w * .17, l], [w * .4, l * .9], [w * .5, l * .62], [w * .42, l * .3], [w * root, 0]])
+const petal = (w, l, root = .3) => both([[0, l * .86], [w * .17, l], [w * .4, l * .9], [w * .5, l * .62], [w * .42, l * .3], [w * root, 0]])
 /** A cream petal in a purple frame. */
-export const framed = (k, w, l, h = .16, root = .3, rim = .16) => { k.plate(petal(w, l, root), h, { m: 'frame', b: .05, low: true }); k.at(0, h - .02, 0, () => k.plate(inset(petal(w, l, root), rim), .09, { b: .03 })); k.at(0, .02, 0, () => k.plate(inset(petal(w, l, root), rim), .09, { b: .03 }), [0, 0, PI]) }
-export const hexagon = (r, from = 0) => oval(r, r, 6, from)
+const framed = (k, w, l, h = .16, root = .3, rim = .16) => { k.plate(petal(w, l, root), h, { m: 'frame', b: .05, low: true }); k.at(0, h - .02, 0, () => k.plate(inset(petal(w, l, root), rim), .09, { b: .03 })); k.at(0, .02, 0, () => k.plate(inset(petal(w, l, root), rim), .09, { b: .03 }), [0, 0, PI]) }
+const hexagon = (r, from = 0) => oval(r, r, 6, from)
 /** The five petals of the badge, r wide, lying flat. */
 const blossom = (k, r, { m = 'trim', h = .14 } = {}) => { k.around(5, () => k.at(0, 0, r * .14, () => k.plate(petal(r * .84, r * .86, .16), h, { m, b: Math.min(.05, h * .4) }))); k.lathe([[r * .24, 0], [r * .24, h * 1.4], [0, h * 1.9]], { m: 'accent', n: 10 }) }
 /** The end of an engine, blowing along +Z: a rim, a dark throat and the fire in it. */
-export function nozzle(k, r, { rim = 'metal', body = 'frame', n = 16, len = .9 } = {}) {
+function nozzle(k, r, { rim = 'metal', body = 'frame', n = 16, len = .9 } = {}) {
   k.lathe([[r * .9, 0], [r * 1.04, len * .3], [r * .96, len * .72]], { axis: 'z', m: body, n })
   k.lathe([[r * .96, len * .66], [r * 1.12, len * .72], [r * 1.12, len * .92], [r, len], [r * .82, len]], { axis: 'z', m: rim, n, hi: [2] })
   k.lathe([[r * .82, len], [r * .7, len * .6]], { axis: 'z', m: 'ink', n })
@@ -81,11 +80,11 @@ export function nozzle(k, r, { rim = 'metal', body = 'frame', n = 16, len = .9 }
 const TURN = { down: [0, 0, 0], up: [PI, 0, 0], right: [0, 0, PI / 2], left: [0, 0, -PI / 2], back: [PI / 2, 0, 0] }
 let shift = 0
 /** Adds a part of the drive that leaves to one side when the unit is pulled apart. */
-export const go = (rig, dir, node, build, at) => rig.add('drive', node, k => { k.piece = shift = (shift + 61) % 240; k.at(0, 0, 0, () => build(k), TURN[dir].map(a => -a)) }, { at, rot: TURN[dir] })
+const go = (rig, dir, node, build, at) => rig.add('drive', node, k => { k.piece = shift = (shift + 61) % 240; k.at(0, 0, 0, () => build(k), TURN[dir].map(a => -a)) }, { at, rot: TURN[dir] })
 /** The same for a left and a right one: build(k) makes the one at x above 0. */
-export const pair = (rig, node, build, at = [0, 0, 0]) => { for (const d of SIDES) go(rig, d > 0 ? 'right' : 'left', node, k => k.at(0, 0, 0, () => build(k, d), [0, 0, 0], [d, 1, 1]), [at[0] * d, at[1], at[2]]) }
+const pair = (rig, node, build, at = [0, 0, 0]) => { for (const d of SIDES) go(rig, d > 0 ? 'right' : 'left', node, k => k.at(0, 0, 0, () => build(k, d), [0, 0, 0], [d, 1, 1]), [at[0] * d, at[1], at[2]]) }
 /** A joint at height h that rises and sinks a little on the way. Standing, it is still. */
-export function afloat(rig, h, by = .3, speed = .8) {
+function afloat(rig, h, by = .3, speed = .8) {
   const root = rig.node(null, [0, h, 0])
   rig.tick.push(o => { const t = (o.t ?? 0) * speed, go = o.moving ?? 0; root.position.y = h + Math.sin(t) * by * go; root.rotation.z = Math.sin(t * .7) * .014 * go; root.rotation.x = Math.sin(t * .6) * .012 * go })
   return root
@@ -246,7 +245,7 @@ bodies['allied envelope'] = (rig, u) => {
 }
 
 /** A roof whose corners turn up. C: its corners [x, z], up: how high they go, sag: how far the edges hang in, rise and inner: the height and size of its flat top. */
-export function eave(k, C, { up = .5, sag = .05, h = .2, rise = .7, inner = .5, m = 'main', b = .1, rib = 0 } = {}) {
+function eave(k, C, { up = .5, sag = .05, h = .2, rise = .7, inner = .5, m = 'main', b = .1, rib = 0 } = {}) {
   const n = C.length, S = [0, .25, .5, .75], P = C.flatMap(([x, z], i) => { const [u, w] = C[(i + 1) % n]; return S.map(t => { const s = 1 - sag * Math.sin(t * PI); return [(x + (u - x) * t) * s, (z + (w - z) * t) * s, up * Math.abs(2 * t - 1) ** 1.7] }) })
   const r = (s, y, lift) => P.map(([x, z, q]) => [x * s, y + q * lift, z * s])
   if (rib) for (let i = 0; i < n; i++) { const a = r(1.03, h, 1)[i * 4], b = r((1 + inner) / 2, h + rise * .42 + .03, .35)[i * 4], c = r(inner, h + rise, 0)[i * 4]; k.one(() => { k.tube([a, b], rib, { m: 'frame', n: 6 }); k.tube([b, c], rib, { m: 'frame', n: 6 }) }) }

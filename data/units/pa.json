@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.4.0",
+  "vocab_version": "1.4.1",
   "game": "pa",
   "units": [
     {
@@ -2397,9 +2397,9 @@
         "notes": "Hovers over water, land and lava. It moves at a little over half the Dox's speed, about the pace of the Ant and the Leveler. It can step through teleporters since April 2024."
       },
       "body": {
-        "plan": "floating-hull",
+        "plan": "multi-turret",
         "size": "huge",
-        "notes": "A hover warship with four turning mounts: two twin main guns and two twin side guns, on a floating hull. Its mesh in the blueprint is wider than the Leveler's and over three times its length, so it counts as more than twice a battle tank."
+        "notes": "A hover warship with four turning mounts: two twin main guns and two twin side guns. Its mesh in the blueprint is wider than the Leveler's and over three times its length, so it counts as more than twice a battle tank."
       },
       "armour": {
         "class": "heavy",
@@ -2579,6 +2579,10 @@
           "note": "Measured from mesh bounds, since no size example names a hover warship."
         },
         {
+          "path": "body/plan",
+          "note": "Multi-turret is the closest plan for four turning mounts; its rules are written for tanks and walkers."
+        },
+        {
           "path": "combos",
           "note": "Both entries rest on one player's answer of April 2018 in a discussion thread, from before the later balance changes."
         },
@@ -2668,9 +2672,32 @@
           "note": "A large hovercraft that moves at only a little over half the Dox's speed."
         },
         {
+          "path": "body/plan",
+          "rule": "bodies:multi-turret classes hover",
+          "note": "A hovercraft with four turning mounts."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:multi-turret min_tier t3",
+          "note": "A second-tier unit."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:multi-turret allowed.mobility hover",
+          "note": "The many-turreted hull rides on a hover cushion."
+        },
+        {
           "path": "body/size",
           "rule": "sizes:huge min_tier t3",
           "note": "A second-tier unit far larger than the game's tanks."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "body/plan",
+          "used": "multi-turret",
+          "wanted": "hover warship hull",
+          "note": "The only ship plan is research-only and for naval units; multi-turret is meant for super-heavy tanks."
         }
       ]
     }

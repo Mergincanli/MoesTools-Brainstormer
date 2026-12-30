@@ -1,6 +1,6 @@
 <!-- Generated from the JSON in data/ and schemas/. Edit the JSON, not this file. -->
 
-# Vocabularies (v1.4.0, approved)
+# Vocabularies (v1.4.1, approved)
 
 Fixed word lists. Every source unit, pattern and generated card may only use these terms, and the validator rejects anything else. Ids (in `code`) are what the data stores; labels are what the app shows.
 
@@ -11,11 +11,11 @@ Fixed word lists. Every source unit, pattern and generated card may only use the
 - **'Good at' and 'Bad at'** are the lines a part can add to the strengths and weaknesses of a rolled card ([rule M5](generator-rules.md)).
 - **'Seen in'** examples illustrate a term and are not cited here; the research run cites them on the units.
 
-39 lists, 311 terms.
+39 lists, 310 terms.
 
 ## Contents
 
-**Core:** [Unit classes](#classes) (7) · [Tier bands](#tiers) (3) · [Faction flavours](#faction-flavours) (3) · [Roles](#roles) (16) · [Mobility types](#mobility) (12) · [Body plans](#bodies) (19) · [Weapon families](#weapon-families) (32) · [Damage types](#damage-types) (13) · [Armour classes](#armour-classes) (5) · [Crew models](#crew-models) (5)
+**Core:** [Unit classes](#classes) (7) · [Tier bands](#tiers) (3) · [Faction flavours](#faction-flavours) (3) · [Roles](#roles) (16) · [Mobility types](#mobility) (12) · [Body plans](#bodies) (18) · [Weapon families](#weapon-families) (32) · [Damage types](#damage-types) (13) · [Armour classes](#armour-classes) (5) · [Crew models](#crew-models) (5)
 
 **Supporting:** [Ability kinds](#ability-kinds) (7) · [Ability sources](#ability-sources) (5) · [Aim / mount](#aim-models) (6) · [Armour models](#armour-models) (15) · [Availability](#availability) (3) · [Balance flags](#balance-flags) (9) · [Confidence levels](#confidence) (3) · [Cooldown bands](#cooldown-bands) (5) · [Cost bands](#cost-bands) (5) · [Handling](#handling) (5) · [Mobility traits](#mobility-traits) (9) · [Nature](#nature) (3) · [On death](#on-death) (5) · [Pattern categories](#pattern-categories) (13) · [Range bands](#range-bands) (5) · [Rarity](#rarity) (3) · [Ratings](#ratings) (3) · [Resources](#resources) (5) · [Seat roles](#seat-roles) (6) · [Sensor traits](#sensor-traits) (5) · [Sight bands](#sight-bands) (3) · [Sizes](#sizes) (5) · [Solo fallback](#solo-fallback) (4) · [Source kinds](#source-kinds) (6) · [Speed bands](#speed-bands) (5) · [Target types](#target-types) (6) · [Team-play hooks](#team-play-hooks) (13) · [Weapon delivery](#weapon-delivery) (11) · [Weapon traits](#weapon-traits) (23)
 
@@ -189,14 +189,12 @@ The unit's upper-body shape and silhouette (legs and wheels live in mobility, sc
 | `fixed-wing` | Fixed-wing | An aeroplane airframe. | classes: Aircraft; only with mobility types: Jet; only with sizes: Medium, Large; only with aim / mount: Body aim, Auto-target | uncommon |
 | `envelope` | Gas envelope | An airship or blimp with a gondola. | classes: Aircraft; only with mobility types: Airship; only with sizes: Huge; from T3 | rare |
 | `disc` | Disc | A saucer or flying disc. | classes: Aircraft, Hovercraft, Drone / support; only with mobility types: Hover, Hovering flight, Jet; only with sizes: Tiny, Small, Medium, Large | rare |
-| `floating-hull` | Floating hull | A machine that floats as one body, with no walking legs, rotors or aircraft wings: a flying or hovering warship, a flying fortress, or a war engine with claws or hanging limbs. Not a saucer, a ball, a figure or a creature. | classes: Aircraft, Hovercraft; only with mobility types: Hover, Hovering flight; only with sizes: Medium, Large, Huge | rare |
 | `micro-bot` | Micro-bot | A compact robot on wheels, tracks, a hover pad or rotors, with no prominent legs. | classes: Drone / support; only with mobility types: Wheels, Tracks, Hover, Hovering flight; only with sizes: Tiny, Small | common |
 | `launcher-rack` | Launcher rack | A light chassis carrying an exposed launcher rack, radar mast or mortar: mobile anti-air, rocket artillery, sensor carriers. | classes: Tank / ground vehicle, Hovercraft, Walker / mech; only with sizes: Medium, Large; only with aim / mount: Free aim, Slow turret, Limited arc, Auto-target | uncommon |
 | `ship` | Ship or submarine | Research only. *(research only)* | classes: Naval (research only) |  |
 
 **Tie-breaks** (when two terms seem to fit a source unit):
 
-- *Floating hull* or *Rotorcraft* or *Fixed-wing* or *Gas envelope* or *Disc* or *Creature* or *Humanoid mech* or *Hull with turret* or *Fixed-gun hull* or *Open mount* or *Troop carrier* or *Launcher rack* or *Multi-turret giant*: Floating-hull is for a machine that floats and has no other plan's shape. A craft built like an aircraft (a fuselage with wings or fins, rotors or fans) keeps rotorcraft or fixed-wing, and so does one that its pages only call a gunship, fighter, bomber, dropship or helicopter. An airship is envelope, a creature or energy being is beast, and a machine shaped like a person is humanoid-mech. A saucer is disc, and so, with a fit_note, is a floating ball. A hovercraft built as a tank, gun hull, open vehicle, troop carrier or launcher keeps that plan. Any other flying or hovering warship is floating-hull, however many turrets it carries.
 - *Troop carrier* or *Hull with turret* or *Open mount* or *Launcher rack*: A hull whose riders sit hidden and protected inside is box-carrier, even with a small turret or a roof launcher (most APCs and IFVs). Hull-turret is for tanks, whose turret and gun are the main body. Open-mount needs crew or riders who sit exposed. Launcher-rack is for a vehicle built around an exposed rack, mast or mortar, with no passenger compartment.
 - *Humanoid* or *Power suit*: Power suit when the sources say the soldier wears powered armour, an exosuit or a battlesuit (Space Marines, the PlanetSide 2 MAX, Elementals). Humanoid for a soldier in ordinary body armour or carapace, however heavy. Size and armour class follow their own rules: one soldier's size is small, and the armour class comes from the armour-class steps and the soldier rule.
 - *Fixed-gun hull* or *Hull with turret*: Decide by where the main gun sits: fixed in the hull is casemate, even when a small turret on top carries another seat's gun (the Magrider); in a turret is hull-turret. A roof turret's free aim then breaks casemate's mount rule, and the validator lists that as atypical.

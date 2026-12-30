@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.4.0",
+  "vocab_version": "1.4.1",
   "game": "dow1",
   "units": [
     {
@@ -710,9 +710,9 @@
         "notes": "Floats on anti-gravity motors. A little faster than a Space Marine, the reference, and about three quarters of the pace of the Predator, the main tank. A later Definitive Edition patch made it faster; that is not used. Drift is the hover default."
       },
       "body": {
-        "plan": "floating-hull",
+        "plan": "beast",
         "size": "large",
-        "notes": "A floating torture engine; its icon shows a scorpion-like shape with claws and a raised tail. A war engine that floats, so a floating hull."
+        "notes": "A floating torture engine; its icon shows a scorpion-like shape with claws and a raised tail."
       },
       "armour": {
         "class": "medium",
@@ -889,18 +889,6 @@
       "confidence": "high",
       "uncertain": [
         {
-          "path": "roles/secondary",
-          "note": "Disabler from the bought Wildfire, which knocks soldiers down (step 5). Anti-infantry was not taken: the stinger does nearly as much to vehicles as to soldiers, and Wildfire hurts every ground kind alike."
-        },
-        {
-          "path": "armament/1/family",
-          "note": "No page read describes the shot. Machine gun rests on its very fast, unbroken fire; small arms, as a dart gun, is the other choice."
-        },
-        {
-          "path": "armament/1/delivery",
-          "note": "Family default; no page says how the shot travels."
-        },
-        {
           "path": "tier",
           "note": "No page read lists what the Wych-Cult Arena itself needs. The Raider page speaks of it among second-tier buildings (https://dow.fandom.com/wiki/Soulstorm/Raider)."
         },
@@ -915,6 +903,10 @@
         {
           "path": "class",
           "note": "It floats, so it is a hovercraft by movement, though it fights like a creature or walker."
+        },
+        {
+          "path": "body/plan",
+          "note": "Creature rests on the scorpion-like shape in the unit icon; no body plan is made for a floating war engine."
         },
         {
           "path": "body/size",
@@ -943,6 +935,18 @@
         {
           "path": "combos",
           "note": "Reasoned from the Tortured Slave page (https://dow.fandom.com/wiki/Soulstorm/Tortured_Slave), read, not cited: the slave repairs vehicles, and the page says the Talos is the better gatherer."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Disabler from the bought Wildfire, which knocks soldiers down (step 5). Anti-infantry was not taken: the stinger does nearly as much to vehicles as to soldiers, and Wildfire hurts every ground kind alike."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "No page read describes the shot. Machine gun rests on its very fast, unbroken fire; small arms, as a dart gun, is the other choice."
+        },
+        {
+          "path": "armament/1/delivery",
+          "note": "Family default; no page says how the shot travels."
         }
       ],
       "review": {
@@ -951,6 +955,12 @@
       "researched_by": "batch r5, agent d5-dow1",
       "fit_notes": [
         {
+          "path": "body/plan",
+          "used": "beast",
+          "wanted": "a floating war engine with claws and a tail",
+          "note": "No body plan for a hovercraft fits a shape like this."
+        },
+        {
           "path": "abilities/1/patterns",
           "used": "ground-slam",
           "wanted": "a random burst of blasts all round",
@@ -958,6 +968,16 @@
         }
       ],
       "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:beast classes hover",
+          "note": "A creature-like torture engine that floats, so it is classed as a hovercraft."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:beast allowed.mobility hover",
+          "note": "It rides on anti-gravity motors, which the creature body plan does not list."
+        },
         {
           "path": "roles/secondary/1",
           "rule": "roles:disabler requires weapon-trait:stun|weapon-trait:root|weapon-trait:silence|weapon-trait:slow|damage:cryo|damage:emp|category:control|pattern:mind-control",
@@ -1569,9 +1589,9 @@
         "notes": "Floats above the ground and is hit by ground weapons like any vehicle. A little faster than a Space Marine, the reference, and about three quarters of the pace of the Predator, the main tank. The wiki calls it slow for a vehicle. Drift is the hover default."
       },
       "body": {
-        "plan": "floating-hull",
+        "plan": "spider-frame",
         "size": "large",
-        "notes": "A big floating machine with two heavy claws, spider-like by name. No page read describes its legs. A war engine that floats, so a floating hull."
+        "notes": "A big floating machine with two heavy claws, spider-like by name. No page read describes its legs."
       },
       "armour": {
         "class": "medium",
@@ -1794,7 +1814,7 @@
         },
         {
           "path": "body/plan",
-          "note": "No page describes its shape beyond two claws. Floating hull because the wiki files it under its hover units; spider frame, from its name and icon, is the other reading, since the wiki also calls it the Necrons' walker."
+          "note": "Spider frame rests on the name and the unit icon; no page describes legs, and it floats. The creature body plan is the other choice."
         },
         {
           "path": "body/size",
@@ -1859,6 +1879,24 @@
           "used": "anti-infantry, with anti-air and engineer",
           "wanted": "support",
           "note": "Official text names support as one of its jobs, because it returns dead infantry to the fight. The role asks for a heal, repair or resupply part, and building new squads out of bodies is none of these."
+        },
+        {
+          "path": "body/plan",
+          "used": "spider-frame",
+          "wanted": "a floating construct with hanging limbs",
+          "note": "Every body plan for a hovercraft is a craft or a hull; this is a hovering machine with claws."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:spider-frame classes hover",
+          "note": "A hovering machine with a spider-like frame, classed as a hovercraft because it floats."
+        },
+        {
+          "path": "body/plan",
+          "rule": "bodies:spider-frame allowed.mobility hover",
+          "note": "The spider frame floats instead of walking on its legs."
         }
       ]
     },

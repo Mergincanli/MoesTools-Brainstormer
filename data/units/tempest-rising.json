@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.4.0",
+  "vocab_version": "1.4.1",
   "game": "tempest-rising",
   "units": [
     {
@@ -2452,9 +2452,9 @@
         "notes": "Patch 2.0.0 raised its speed to about one and two thirds of the Field Scout's (the makers' Veti changes post); since its edit of 7 November 2026 its page shows the same figure, with the beta's beside it as the campaign value. Among aircraft it now matches the GDF Skycrane and is a little slower than the Dynasty Hammerhand, the two transports its page names as its counterparts, and it moves at over twice the speed of the Caretaker or the Vimana. It floats rather than flies on wings, so hovering flight, a low flier here; in the source only weapons that can attack air units reach it, whatever their layer. Strafe is the default handling, and no source gives a reason to change it."
       },
       "body": {
-        "plan": "floating-hull",
+        "plan": "rotorcraft",
         "size": "large",
-        "notes": "A hovering Veti transport that its Codex likens to a dark storm cloud of charged metal; no source mentions rotors or wings, so it is read as a floating hull (see uncertain). Large, as a transport aircraft like its counterparts the Skycrane and Hammerhand; no source gives its footprint."
+        "notes": "A hovering Veti transport that its Codex likens to a dark storm cloud of charged metal; no source mentions rotors or wings, so rotorcraft (a VTOL-type airframe) is only the nearest plan (see fit_notes). Large, as a transport aircraft like its counterparts the Skycrane and Hammerhand; no source gives its footprint."
       },
       "armour": {
         "class": "light",
@@ -2714,13 +2714,15 @@
         {
           "path": "on_death",
           "note": "No page says what happens to a standing Rod, or to the riders in it, when the Thunderhead itself is destroyed."
-        },
-        {
-          "path": "body/plan",
-          "note": "No page describes its outline. Floating hull rests on the Codex, which speaks of a hull and a cloud of charged metal and names no rotor or wing; rotorcraft, as for other transport aircraft, is the other reading."
         }
       ],
       "fit_notes": [
+        {
+          "path": "body/plan",
+          "used": "rotorcraft",
+          "wanted": "a body plan for a floating alien hull with no rotors or wings",
+          "note": "Its Codex describes a brooding cloud of charged metal; nothing on the list is a hovering craft that is neither a helicopter nor a saucer."
+        },
         {
           "path": "crew/passengers/kind",
           "used": "passenger-cargo",
@@ -2802,9 +2804,9 @@
         "notes": "Its page's speed is about three quarters of the Field Scout's. Among aircraft it is a little slower than the Caretaker and less than half as fast as the Thunderhead. It floats like the other Veti craft, so hovering flight, a low flier here; in the source only weapons that can attack air units reach it. Relocate, its jump to any point in its owner's build area, gives the teleport trait. Strafe is the default handling."
       },
       "body": {
-        "plan": "floating-hull",
+        "plan": "disc",
         "size": "huge",
-        "notes": "A flying stepped pyramid, a floating ziggurat in its Codex: a flying fortress, so a floating hull. Huge: its Codex calls Vimanas vast vessels that blot out the sun, and the Celestial Gate's Codex says one is too big to hold itself together without its Gate; no source gives its footprint."
+        "notes": "A flying stepped pyramid, a floating ziggurat in its Codex; no plan fits (see fit_notes), and disc, the flying saucer, is the nearest alien flying shape. Huge: its Codex calls Vimanas vast vessels that blot out the sun, and the Celestial Gate's Codex says one is too big to hold itself together without its Gate; no source gives its footprint."
       },
       "armour": {
         "class": "super-heavy",
@@ -3171,6 +3173,12 @@
       ],
       "fit_notes": [
         {
+          "path": "body/plan",
+          "used": "disc",
+          "wanted": "a body plan for a huge flying pyramid or floating fortress",
+          "note": "Its page and Codex describe a flying stepped pyramid; disc, the nearest alien flying shape, allows no huge size, which is recorded as atypical."
+        },
+        {
           "path": "armament/0/damage",
           "used": "energy",
           "wanted": "a damage type that ignores every resistance and armour (the game's Omni)",
@@ -3185,7 +3193,14 @@
       "review": {
         "status": "unchecked"
       },
-      "researched_by": "batch r3, agent J08-TEMPEST-RISING"
+      "researched_by": "batch r3, agent J08-TEMPEST-RISING",
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:disc allowed.sizes huge",
+          "note": "The nearest plan for a flying pyramid allows sizes up to large, but its Codex makes it vast."
+        }
+      ]
     }
   ]
 }
