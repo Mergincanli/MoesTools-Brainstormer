@@ -1,6 +1,6 @@
 # Word-list changes: 1.3.0 to 1.4.0
 
-From `42d618c` to `data/vocab`. 0 list(s) added, 0 removed, 39 changed; 1 term(s) added, 0 removed, 19 changed, 7 tie-break rule(s) added, 6 removed.
+From `origin/main` to `data/vocab`. 0 list(s) added, 0 removed, 39 changed; 1 term(s) added, 0 removed, 19 changed, 7 tie-break rule(s) added, 6 removed.
 
 ## Changed lists
 

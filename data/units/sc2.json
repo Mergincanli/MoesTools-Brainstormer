@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.3.0",
+  "vocab_version": "1.4.0",
   "game": "sc2",
   "units": [
     {
@@ -3542,7 +3542,7 @@
           "damage": "energy",
           "mount": "limited-arc",
           "delivery": "projectile",
-          "range": "off-screen",
+          "range": "long",
           "can_target": ["infantry", "ground-vehicle"],
           "traits": [],
           "condition": "In Defender Mode, while anchored over its circle.",
@@ -3588,7 +3588,7 @@
           "why": "Its air rockets splash and thin out bunched light fliers."
         },
         {
-          "ref": "range:off-screen",
+          "ref": "range:long",
           "why": "The anchored cannon covers ground past the ship's usual sight, so it can hold a spot without sitting right over it."
         }
       ],
@@ -3723,10 +3723,6 @@
           "note": "Plasma rests on the StarCraft Wiki calling it a plasma cannon, in the wiki's own words rather than copied game text; no page calls its shots shells. As a cannon the damage would be armour-piercing."
         },
         {
-          "path": "armament/1/range",
-          "note": "Off-screen because the reach passes the ship's default sight, although anchoring lights up the chosen circle."
-        },
-        {
           "path": "armament/1/mount",
           "note": "It fires only into the chosen circle, coded as a limited arc."
         },
@@ -3841,7 +3837,7 @@
       "abilities": [
         {
           "name": "Heal",
-          "kind": "active",
+          "kind": "channel",
           "source": "innate",
           "patterns": ["repair-allies"],
           "summary": "Mends one nearby friendly biological unit, spending energy for the health it gives back, and can be left on autocast. Machines (except the Hellbat, which counts as biological too) and the riders it is carrying get nothing from it. A patient takes healing from one Medivac at a time. The Caduceus Reactor research at the Fusion Core makes energy refill twice as fast."
@@ -4376,9 +4372,9 @@
         "notes": "A little slower than the Marine and the Siege Tank, and among the slowest fliers of the game: it keeps pace with the Carrier and is clearly slower than the Viking, Medivac or Raven. It also gathers speed slowly. It hovers, can stop in place and fires while it moves, so strafe stays the default handling; the slow start never changes it. Tactical Jump (abilities/0) is its way across the map."
       },
       "body": {
-        "plan": "rotorcraft",
+        "plan": "floating-hull",
         "size": "huge",
-        "notes": "A capital warship that hovers without wings or rotors, so rotorcraft (a VTOL airframe) is only the nearest plan (see fit_notes). It carries the Massive attribute, the highest size class of the game, and is far bigger than a Siege Tank, so huge."
+        "notes": "A capital warship that hovers without wings or rotors: a floating hull. It carries the Massive attribute, the highest size class of the game, and is far bigger than a Siege Tank, so huge."
       },
       "armour": {
         "class": "super-heavy",
@@ -4641,20 +4637,7 @@
         "status": "unchecked"
       },
       "researched_by": "batch r4, agent a08",
-      "atypical": [
-        {
-          "path": "body/plan",
-          "rule": "bodies:rotorcraft allowed.sizes huge",
-          "note": "A hovering warship far bigger than the game's only tank; no helicopter-sized airframe."
-        }
-      ],
       "fit_notes": [
-        {
-          "path": "body/plan",
-          "used": "rotorcraft",
-          "wanted": "a body plan for a hovering capital warship",
-          "note": "A long spaceship hull with turrets is neither a helicopter or VTOL airframe, an airship envelope nor a disc."
-        },
         {
           "path": "mobility/base",
           "used": "rotor",
@@ -4935,7 +4918,7 @@
         "traits": ["burrow"],
         "speed": "medium",
         "speed_raw": 1.11,
-        "notes": "Unresearched it walks only a little faster than the Marine and the Siege Tank, the standard tank. Centrifugal Hooks, bought at the Baneling Nest, makes it roll and go noticeably faster, still within the medium band. Creep speeds it up by the usual Zerg amount."
+        "notes": "Unresearched it walks only a little faster than the Marine and the Siege Tank, the standard tank. Centrifugal Hooks, bought at the Baneling Nest, makes it roll and go noticeably faster, still within the medium band. Creep speeds it up by the usual Zerg amount. The burrow trait needs the Burrow research."
       },
       "body": {
         "plan": "beast",
@@ -5550,10 +5533,6 @@
           "sources_disagree": true
         },
         {
-          "path": "mobility/traits",
-          "note": "The trait is recorded although both Burrow and the ability to move underground are researched."
-        },
-        {
           "path": "counters",
           "note": "That Banelings are weak against Roaches comes from the StarCraft Wiki's Baneling page (https://starcraft.fandom.com/wiki/Baneling), read but not cited. The role link for anti-light attackers and the melee link are our reading of why the named units lose. The size of the Hellion's and Baneling's extra damage against Light units rests on their pages (https://starcraft.fandom.com/wiki/Hellion, https://starcraft.fandom.com/wiki/Baneling)."
         },
@@ -6090,10 +6069,6 @@
         {
           "path": "roles/secondary",
           "note": "Left empty. The wiki has it countering fliers, but such wording is no label, the spines have no bonus against air and also hit the ground, and no official strong-against line was read, so no rule step gives anti-air."
-        },
-        {
-          "path": "mobility/traits",
-          "note": "The boost trait stands for Lunge, which needs a research. A researched button that moves the unit brings its trait, as Blink does on the Stalker and Charge on the Zealot. The stock unit has no burst."
         },
         {
           "path": "mobility/notes",
@@ -7338,7 +7313,7 @@
         "traits": ["burrow"],
         "speed": "medium",
         "speed_raw": 1,
-        "notes": "Above ground it crawls at exactly the pace of the Marine, the speed reference, and of the Siege Tank. Burrowed it loses about a tenth of that (see modes), yet it is one of the few Zerg units that can travel below ground at all, and it slips underneath other units there. It cannot pass under buildings or rocks. It gains the usual Zerg share of speed on creep."
+        "notes": "Above ground it crawls at exactly the pace of the Marine, the speed reference, and of the Siege Tank. Burrowed it loses about a tenth of that (see modes), yet it is one of the few Zerg units that can travel below ground at all, and it slips underneath other units there. It cannot pass under buildings or rocks. It gains the usual Zerg share of speed on creep. The burrow trait needs the Burrow research."
       },
       "body": {
         "plan": "beast",
@@ -12685,9 +12660,9 @@
         "notes": "Flies, about a third faster than the Siege Tank and the Marine and a little faster than the Medivac without its boost. The Gravitic Drive research at the Robotics Bay lifts it into the fast band. Phasing Mode holds it still. Handling is the hovering-flight default."
       },
       "body": {
-        "plan": "rotorcraft",
+        "plan": "floating-hull",
         "size": "large",
-        "notes": "A robotic flying frame around a crystal core, with wings of projected energy. Large, as a flying transport."
+        "notes": "A robotic flying frame around a crystal core; its only wings are projected energy, so a floating hull. Large, as a flying transport."
       },
       "armour": {
         "class": "medium",
@@ -12933,12 +12908,6 @@
           "used": "rotor",
           "wanted": "a hovering flier that only anti-air weapons reach",
           "note": "The fliers of this game hover yet only weapons marked for Air reach them, so hovering flight overstates what ground guns can do to it."
-        },
-        {
-          "path": "body/plan",
-          "used": "rotorcraft",
-          "wanted": "a body plan for a small hovering spacecraft",
-          "note": "A crystal core with wings of projected energy is only loosely a helicopter or VTOL airframe. The disc is a saucer, and fixed-wing is tied to jets."
         },
         {
           "path": "roles",
@@ -13557,7 +13526,7 @@
       "body": {
         "plan": "rotorcraft",
         "size": "large",
-        "notes": "A one-pilot starfighter without rotors; rotorcraft stands for a hovering airframe (see fit_notes). It does the job of a fighter jet, one of the examples for large, although its collision circle alone would read smaller."
+        "notes": "A one-pilot starfighter with a fuselage and wings but no rotors: a hovering fighter, so rotorcraft. It does the job of a fighter jet, one of the examples for large, although its collision circle alone would read smaller."
       },
       "armour": {
         "class": "light",
@@ -13837,12 +13806,6 @@
           "used": "rotor",
           "wanted": "a hovering flier that only anti-air weapons reach",
           "note": "The fliers of this game hover, yet only weapons marked for Air reach them, unlike the low fliers this term describes. The game has one air layer."
-        },
-        {
-          "path": "body/plan",
-          "used": "rotorcraft",
-          "wanted": "a body plan for a small hovering spacecraft",
-          "note": "A swept starfighter hull without rotors is only loosely a helicopter or VTOL airframe, and fixed-wing is tied to jets."
         }
       ]
     },
@@ -13878,9 +13841,9 @@
         "notes": "A little faster than the Marine and the Siege Tank. Among the game's fliers it is on the slow side: level with the Banshee and the airborne Viking, and well behind the Phoenix, Oracle and Mutalisk. It can stop and hold still like every flier in the game, so hovering flight. The Flux Vanes research at the Fleet Beacon speeds it up by about a fifth, and Prismatic Alignment slows it (abilities/0)."
       },
       "body": {
-        "plan": "rotorcraft",
+        "plan": "floating-hull",
         "size": "large",
-        "notes": "A big crewed warship that hovers without rotors; rotorcraft stands for a hovering airframe (see fit_notes). It does the job of a gunship, one of the examples for large, and its collision circle is well over twice the Marine's."
+        "notes": "A big crewed warship that hovers; no wings or rotors are described, so a floating hull. It does the job of a gunship, one of the examples for large, and its collision circle is well over twice the Marine's."
       },
       "armour": {
         "class": "medium",
@@ -14198,12 +14161,6 @@
           "used": "rotor",
           "wanted": "a hovering flier that only anti-air weapons reach",
           "note": "The fliers of this game hover, yet only weapons marked for Air reach them, unlike the low fliers this term describes. The game has one air layer."
-        },
-        {
-          "path": "body/plan",
-          "used": "rotorcraft",
-          "wanted": "a body plan for a hovering warship",
-          "note": "A large rotorless starship is only loosely a helicopter or VTOL airframe, and fixed-wing is tied to jets."
         }
       ]
     },
@@ -14240,9 +14197,9 @@
         "notes": "Flies over three quarters faster than the Marine and the Siege Tank, which share one pace. Among fliers only the Phoenix is quicker, by a little; the Mutalisk keeps level with it, and the Corruptor, the Liberator, the Raven, the airborne Viking and the Void Ray are all slower. It can stop and hold still like every flier in the game, so hovering flight. No versus research changes its speed."
       },
       "body": {
-        "plan": "rotorcraft",
+        "plan": "floating-hull",
         "size": "medium",
-        "notes": "A sleek one-pilot spacecraft without rotors; rotorcraft stands for a hovering VTOL airframe (see fit_notes). No size example covers it, so it is measured: the circle the game gives it is two Marine-widths across, the same as the Phoenix and a little smaller than the Siege Tank, so medium."
+        "notes": "A sleek one-pilot warship that hovers; no wings or rotors are described, so a floating hull. No size example covers it, so it is measured: the circle the game gives it is two Marine-widths across, the same as the Phoenix and a little smaller than the Siege Tank, so medium."
       },
       "armour": {
         "class": "medium",
@@ -14580,12 +14537,6 @@
           "used": "rotor",
           "wanted": "a hovering flier that only anti-air weapons reach",
           "note": "The fliers of this game hover, yet only weapons marked for Air reach them, unlike the low fliers this term describes. The game has one air layer."
-        },
-        {
-          "path": "body/plan",
-          "used": "rotorcraft",
-          "wanted": "a body plan for a small hovering spacecraft",
-          "note": "A smooth hull without rotors that floats and strafes is only loosely a helicopter or VTOL airframe, and fixed-wing is tied to jets."
         }
       ]
     },
@@ -14600,7 +14551,7 @@
       "availability": "limited",
       "roles": {
         "primary": "buffer",
-        "secondary": ["area-denial"]
+        "secondary": ["disabler", "area-denial"]
       },
       "tier": {
         "band": "t3",
@@ -14621,9 +14572,9 @@
         "notes": "Moves at about seven tenths of the pace of the Marine and the Siege Tank, which share one speed, just inside the slow band; patch 5.0.15 took a fifth of its speed away. Among fliers only the Overlord without its research is clearly slower; the Brood Lord keeps level with it, and the Carrier and the Battlecruiser are quicker. It hovers, can stop and hold still, and fires on the move. Mass Recall (abilities/1) brings others to it and never moves the ship itself, so no teleport trait."
       },
       "body": {
-        "plan": "disc",
+        "plan": "floating-hull",
         "size": "huge",
-        "notes": "Three curved wings turn slowly round a bright core; the wiki gives it the same width as length and a third of that in height, which is the outline of a saucer. It carries the Massive attribute, and its circle in the game is over half as wide again as the Siege Tank's; by the registry note every Massive flier is huge."
+        "notes": "Three curved wings turn slowly round a bright core; the wiki gives it the same width as length and a third of that in height. That makes a round, flat ship with gaps between its wings, not a closed saucer: a floating hull. It carries the Massive attribute, and its circle in the game is over half as wide again as the Siege Tank's; by the registry note every Massive flier is huge."
       },
       "armour": {
         "class": "super-heavy",
@@ -14785,7 +14736,7 @@
           "why": "Enemies slowed inside Time Warp are late to leave the spot where area fire lands."
         }
       ],
-      "memorable": "A one-of-a-kind saucer that hides everyone around it except itself, calls an army to its side and thickens time under the enemy.",
+      "memorable": "A one-of-a-kind capital ship that hides everyone around it except itself, calls an army to its side and thickens time under the enemy.",
       "as_player": "You are the one big ship your team can have. Fly slowly in the middle of the group and pick your moment for three long-recharge keys: hide everyone near you, pull teammates from elsewhere to your side, or drop a slowing circle on the enemy line. Four light beams help on the way. You are always the visible target, so keep fighters close.",
       "sources": [
         {
@@ -14857,11 +14808,11 @@
       "uncertain": [
         {
           "path": "roles/primary",
-          "note": "The in-game description could not be read (Liquipedia is not requested in this batch), so step 1 gives nothing. The wiki calls it a support unit in its own words, and it neither heals nor resupplies anyone. Step 2 gives buffer although it is armed, because the sources bring it for its buttons and have it work from behind the front. The Cloaking Field, its own mark, is read as a timed aura that makes nearby friends harder to hit, as the hiding field of the Mobile Gap Generator was read in Red Alert 1; the description of the role lists damage, armour, speed and accuracy, not invisibility. If Time Warp is read as the main button, area denial and buffer change places. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
+          "note": "The in-game description could not be read (Liquipedia is not requested in this batch), so step 1 gives nothing. The wiki calls it a support unit in its own words, and it neither heals nor resupplies anyone. Step 2 gives buffer although it is armed, because the sources bring it for its buttons and have it work from behind the front. The Cloaking Field, its own mark, is a timed field that makes nearby friends harder to see. If Time Warp is read as the main button, disabler is the primary role. The game's skin collection has a line on every unit, copied on the Skins page of the StarCraft Wiki (https://starcraft.fandom.com/wiki/Skins, read, not cited); this one names no role."
         },
         {
           "path": "roles/secondary",
-          "note": "Area denial is Time Warp, a button of every copy, whose zoning Blizzard names (step 2). Long sight gives no scout at step 4: the ship is super-heavy, and no source has it find enemies."
+          "note": "Disabler and area denial are both Time Warp, a button of every copy, whose zoning Blizzard names (step 2). Long sight gives no scout at step 4: the ship is super-heavy, and no source has it find enemies."
         },
         {
           "path": "mobility/speed_raw",
@@ -14873,7 +14824,7 @@
         },
         {
           "path": "body/plan",
-          "note": "Disc is judged from the measures in the vehicle box and the wings in the Design text; no page read uses the word saucer. The other candidate is rotorcraft, the term used on the Battlecruiser."
+          "note": "Floating hull because the Design text shows separate wings with gaps between them, not a closed saucer; its outline is round and flat, so disc is the other reading."
         },
         {
           "path": "body/size",
@@ -14960,9 +14911,9 @@
       "researched_by": "batch r4, agent a24",
       "atypical": [
         {
-          "path": "body/plan",
-          "rule": "bodies:disc allowed.sizes huge",
-          "note": "A saucer-shaped capital ship far bigger than the game's only tank."
+          "path": "roles/secondary/0",
+          "rule": "roles:disabler requires weapon-trait:stun|weapon-trait:root|weapon-trait:silence|weapon-trait:slow|damage:cryo|damage:emp|category:control|pattern:mind-control",
+          "note": "Time Warp slows the units inside it; its pattern is filed under area."
         }
       ],
       "fit_notes": [
@@ -14971,18 +14922,6 @@
           "used": "rotor",
           "wanted": "a hovering flier that only anti-air weapons reach",
           "note": "The fliers of this game hover, yet only weapons marked for Air reach them, unlike the low fliers this term describes. The game has one air layer."
-        },
-        {
-          "path": "body/plan",
-          "used": "disc",
-          "wanted": "a body plan for a hovering capital warship",
-          "note": "The outline is round and flat, but it is an open ring of three wings about a core and not a closed saucer."
-        },
-        {
-          "path": "roles",
-          "used": "buffer, area-denial",
-          "wanted": "disabler",
-          "note": "Time Warp slows enemies and their attacks, which disabler describes. Its requires read a slow only from a weapon trait or from a pattern filed under control, and leave-hazard-zone is filed under area first."
         }
       ]
     },
@@ -15018,9 +14957,9 @@
         "notes": "Exactly as fast as the Marine on foot and the Siege Tank. Among fliers it is quicker than the Carrier, the Battlecruiser and the Brood Lord but slower than fighters such as the Viking or Corruptor. Patch 5.0.12 let it get up to speed much faster than before. It hovers and can stop and hold, so strafe stays the default handling."
       },
       "body": {
-        "plan": "rotorcraft",
+        "plan": "floating-hull",
         "size": "huge",
-        "notes": "A Protoss capital ship with large thrusters and a claw-shaped bow that holds the weapon, with no wings or rotors, so rotorcraft (a VTOL airframe) is only the nearest plan. It is Massive, the game's highest size class."
+        "notes": "A Protoss capital ship with large thrusters and a claw-shaped bow that holds the weapon, with no wings or rotors: a floating hull. It is Massive, the game's highest size class."
       },
       "armour": {
         "class": "super-heavy",
@@ -15347,24 +15286,11 @@
         "notes": "Sampled by the batch r4 checker (seed r4-2026-12-24) and re-checked field by field against its sources; research/r4/checker/checks.json lists every field and verdict. Nothing was found wrong."
       },
       "researched_by": "batch r4, agent a25",
-      "atypical": [
-        {
-          "path": "body/plan",
-          "rule": "bodies:rotorcraft allowed.sizes huge",
-          "note": "A hovering capital ship far bigger than the game's only tank; no helicopter-sized airframe."
-        }
-      ],
       "fit_notes": [
         {
           "path": "mobility/base",
           "used": "rotor",
           "note": "The game's fliers hover, yet only weapons marked for Air reach them, so they do not behave as low fliers that most direct-fire weapons can hit."
-        },
-        {
-          "path": "body/plan",
-          "used": "rotorcraft",
-          "wanted": "a body plan for a hovering capital warship",
-          "note": "A long starship hull with thrusters is neither a helicopter or VTOL airframe, an airship envelope nor a disc."
         }
       ]
     },
@@ -15399,9 +15325,9 @@
         "notes": "A little slower than the Marine and the Siege Tank and among the slowest fliers: it keeps pace with the Battlecruiser and is clearly slower than the Tempest. It also gathers speed very slowly. It hovers and can stop and hold, so strafe stays the default handling."
       },
       "body": {
-        "plan": "rotorcraft",
+        "plan": "floating-hull",
         "size": "huge",
-        "notes": "A great Protoss capital ship that carries its fighters inside, with no wings or rotors, so rotorcraft (a VTOL airframe) is only the nearest plan. It is Massive, the game's highest size class."
+        "notes": "A great Protoss capital ship that carries its fighters inside and floats with no wings or rotors: a floating hull. It is Massive, the game's highest size class."
       },
       "armour": {
         "class": "super-heavy",
@@ -15644,10 +15570,6 @@
           "sources_disagree": true
         },
         {
-          "path": "abilities/0",
-          "note": "No cooldown is coded: the pages give the time one Interceptor takes to make, which is a build time and not named a cooldown, and the order is otherwise held back by minerals. Short would be the band if the build time counted."
-        },
-        {
           "path": "body/size",
           "note": "Huge follows the registry note on Massive units, through the Massive page (https://starcraft.fandom.com/wiki/Massive, read, not cited); its collision circle alone, against the Siege Tank's (https://starcraft.fandom.com/wiki/Siege_tank_(StarCraft_II), read, not cited), would give large."
         },
@@ -15692,24 +15614,11 @@
         "status": "unchecked"
       },
       "researched_by": "batch r4, agent a25",
-      "atypical": [
-        {
-          "path": "body/plan",
-          "rule": "bodies:rotorcraft allowed.sizes huge",
-          "note": "A hovering warship far bigger than the game's only tank; no helicopter-sized airframe."
-        }
-      ],
       "fit_notes": [
         {
           "path": "mobility/base",
           "used": "rotor",
           "note": "The game's fliers hover, yet only weapons marked for Air reach them, so they do not behave as low fliers that most direct-fire weapons can hit."
-        },
-        {
-          "path": "body/plan",
-          "used": "rotorcraft",
-          "wanted": "a body plan for a hovering capital warship",
-          "note": "A long starship hull with a hangar is neither a helicopter or VTOL airframe, an airship envelope nor a disc."
         },
         {
           "path": "roles",

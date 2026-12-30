@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.3.0",
+  "vocab_version": "1.4.0",
   "game": "iron-harvest",
   "units": [
     {
@@ -401,7 +401,7 @@
       "availability": "open",
       "roles": {
         "primary": "siege",
-        "secondary": ["anti-infantry"]
+        "secondary": ["anti-infantry", "buffer"]
       },
       "tier": {
         "band": "t2",
@@ -475,13 +475,15 @@
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "structure"],
           "traits": [],
-          "summary": "A machine gun in a small turret on the right of the cabin, covering only about the right-hand half of the circle. Its bursts hurt infantry and do next to nothing to any armour or to buildings, and it reaches a little short of the reference rifle: close-in defence against soldiers, not a second main gun."
+          "summary": "A machine gun in a small turret on the right of the cabin, covering only about the right-hand half of the circle. Its bursts hurt infantry and do next to nothing to any armour or to buildings, and it reaches a little short of the reference rifle: close-in defence against soldiers, not a second main gun.",
+          "seat": "gunner"
         }
       ],
       "crew": {
-        "model": "solo",
+        "model": "driver-gunner",
         "basis": "proposal",
-        "notes": "No player seats: RTS units are ordered, not driven. The cabin with its view ports implies a crew, and the walker class makes it a crewed machine. Solo by decision 2A: no source says the side machine gun fires at the same moment as the cannon, so the two count as firing one at a time and both stay with the driver. It has no passenger seats."
+        "notes": "No player seats: RTS units are ordered, not driven. The cabin with its view ports implies a crew, and the walker class makes it a crewed machine. Driver-gunner by decision 2A: the side machine gun sits in a turret of its own, so a gunner fires it beside the cannon. It passes to the driver when no gunner is aboard. It has no passenger seats.",
+        "solo_fallback": "full-control"
       },
       "abilities": [
         {
@@ -594,7 +596,7 @@
         }
       ],
       "memorable": "Polania's two-mode artillery walker: it fires a forward-fixed cannon on the move, then spikes its front legs into the ground to lob long shells over cover, hiding itself and friends in smoke.",
-      "as_player": "A mid-tier walking gun with two jobs. Walking, left mouse fires a forward-fixed cannon, a slow, heavy shot that hurts mechs, aimed by turning the whole sluggish walker; a side machine gun guards your right and a smoke key hides you. Deploy to plant: you cannot move, and the cannon lobs long shells over cover into a narrow cone with a blind zone close in, while a second smoke key lobs a screen onto a spot. Keep a frontline ahead: whatever reaches your flank or dead zone wins.",
+      "as_player": "A mid-tier walking gun with two jobs. Walking, left mouse fires a forward-fixed cannon, a slow anti-mech shot, aimed by turning the whole sluggish walker; a gunner's side machine gun, yours when alone, guards your right and a smoke key hides you. Deploy to plant: you cannot move, and the cannon lobs long shells over cover into a narrow cone with a blind zone close in, while a second smoke key lobs a screen onto a spot. Keep a frontline ahead: whatever reaches your flank or dead zone wins.",
       "sources": [
         {
           "url": "https://iron-harvest.fandom.com/wiki/PZM-13_%22Mocny%22",
@@ -672,7 +674,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Anti-infantry ranks at step 2, through the planted cannon's blast (a splash weapon, the alternate the deploy button switches to); the walking cannon's splash and the machine gun give it again at step 3. Assault is left out at step 4: the page calls it fragile and best kept behind other units. Anti-armour is no candidate: no official text calls it strong against armour, the registry finds no bonus in the game data, and the wiki's mobile anti-mech unit is a label on the unit, not on the cannon. Read as a label on the walking cannon, it would give anti-armour at step 3 as the second role. Scout is no candidate either: the smoke buttons link lay-smoke, a stealth pattern that meets scout's requires, but hiding itself and friends finds or marks no enemy, so scout's description does not fit."
+          "note": "Anti-infantry ranks at step 2, through the planted cannon's blast (a splash weapon, the alternate the deploy button switches to); the walking cannon's splash and the machine gun give it again at step 3. Assault is left out at step 4: the page calls it fragile and best kept behind other units. Anti-armour is no candidate: no official text calls it strong against armour, the registry finds no bonus in the game data, and the wiki's mobile anti-mech unit is a label on the unit, not on the cannon. Read as a label on the walking cannon, it would give anti-armour at step 3 as the second role. Scout is no candidate either: the smoke buttons link lay-smoke, a stealth pattern that meets scout's requires, but hiding itself and friends finds or marks no enemy, so scout's description does not fit. Buffer ranks at step 2 too, from the Smokescreen, which hides friends close by; anti-infantry comes first in the roles list."
         },
         {
           "path": "tier",
@@ -739,7 +741,7 @@
         },
         {
           "path": "crew",
-          "note": "Solo because no source says the machine gun and the cannon fire at the same moment, so the crew rule counts them as one at a time. If they do fire together from their separate mounts, the proposal would be driver-gunner with the machine gun in the gunner seat."
+          "note": "No page says the machine gun and the cannon fire at the same moment. The crew rule takes it that they do in a commanded game, as the machine gun has a turret of its own."
         },
         {
           "path": "abilities/1",
@@ -1227,7 +1229,8 @@
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "structure"],
           "traits": [],
-          "summary": "Four heavy machine guns in ball mounts, one on each side of the hull: between them they watch every direction, and they keep shooting while the mech walks. Each fires long bursts with short pauses and reaches a little less far than the reference rifle. The infobox shows them doing little to any armour and next to nothing to heavy armour or buildings, so they are for infantry and light mechs."
+          "summary": "Four heavy machine guns in ball mounts, one on each side of the hull: between them they watch every direction, and they keep shooting while the mech walks. Each fires long bursts with short pauses and reaches a little less far than the reference rifle. The infobox shows them doing little to any armour and next to nothing to heavy armour or buildings, so they are for infantry and light mechs.",
+          "seat": "gunner"
         },
         {
           "name": "Rockets",
@@ -1249,7 +1252,7 @@
         "model": "driver-gunner",
         "basis": "proposal",
         "solo_fallback": "full-control",
-        "notes": "No player seats: RTS units are ordered, not driven, and no page read names a crew, so the walker class makes it a crewed machine. Driver-gunner: once it has entrenched, its rocket batteries, on mounts of their own at the front and flanks of the hull, fire beside the forward cannon, which keeps shooting into its narrow arc (the Kaiser page says they add firepower). By decision 2A the driver walks the mech, aims the cannon by turning the body and fires the side machine guns, since no source says those fire at the same moment as the cannon; the gunner fires the rockets, which pass to the driver when no gunner is aboard. It has no passenger seats."
+        "notes": "No player seats: RTS units are ordered, not driven, and no page read names a crew, so the walker class makes it a crewed machine. Driver-gunner: its side machine guns sit in ball mounts of their own, and once it has entrenched, its rocket batteries at the front and flanks fire beside the forward cannon too (the Kaiser page says they add firepower). By decision 2A the driver walks the mech and aims the cannon by turning the body; the gunner fires the machine guns and the rockets, which pass to the driver when no gunner is aboard. It has no passenger seats."
       },
       "abilities": [
         {
@@ -1372,7 +1375,7 @@
         }
       ],
       "memorable": "Saxony's walking fortress, a bunker on four legs: a forward-locked cannon that out-duels any mech, a machine gun on every side and, once veteran, rockets bared by digging in.",
-      "as_player": "A late, costly walking fortress that leads the push. Left mouse fires the forward-locked cannon, a slow, heavy shot that hurts any armour, so you aim by turning the whole lumbering mech; right mouse sweeps the side machine guns over infantry on any side, even on the move. Once you rank up, the deploy key digs you in: you cannot move or turn and the cannon covers only a narrow cone, while a gunner, or you alone, fires the rockets on your front and flanks. Guard your back, where hits do double.",
+      "as_player": "A late, costly walking fortress that leads the push. Left mouse fires the forward-locked cannon, a slow, heavy shot that hurts any armour, so you aim by turning the whole lumbering mech; a gunner, or you alone, sweeps the side machine guns over infantry all round, even on the move. Once you rank up, the deploy key digs you in: you cannot move or turn and the cannon covers only a narrow cone, while the rockets on your front and flanks join the gunner's fire. Guard your back, where hits do double.",
       "sources": [
         {
           "url": "https://iron-harvest.fandom.com/wiki/SKS_300_%22Kaiser%22",
@@ -1479,10 +1482,6 @@
           "note": "The infobox speed was entered on 23 May 2021 by an anonymous edit with no comment, in place of an April 2020 figure a little lower, and no KING Art post read from DevBlog #20 to #47 changes the Kaiser's speed. Either figure is under half the reference pace, so the band holds. The comparisons in mobility.notes use the infobox speeds on the SKS 156 \"Wotan\", PZM-24 \"Tur\" and SHM-70 \"Gulay-Gorod\" pages of the Iron Harvest Wiki (read, not cited)."
         },
         {
-          "path": "mobility/traits",
-          "note": "Deploy-anchor stands for Entrench, which a Kaiser gains only at its first veterancy rank, so an unranked Kaiser cannot deploy. It is kept because the button and its mode are recorded, as on the Red Alert 2 deploy units; mobility traits have no stock-only rule like the one for sensor traits."
-        },
-        {
           "path": "mobility/notes",
           "note": "Walking through buildings and over cover rests on the Unit page (the heavy and mega mechs pass easily through brick and stone buildings), the Mech page (the biggest mechs trudge through large structures) and the Sandbags page (mechs flatten sandbags by stepping on them), all on the Iron Harvest Wiki, read, not cited; the Kaiser page itself says nothing of buildings."
         },
@@ -1532,7 +1531,7 @@
         },
         {
           "path": "crew",
-          "note": "Driver-gunner rests on the rockets alone, which fire only for a veteran Kaiser that has dug in. The crew rule leaves out weapons that a mode swaps in and weapons that an upgrade, a passenger or a kill adds, but not one that a mode adds while the main gun keeps firing, and the Kaiser page has the rockets add firepower while the cannon still covers its narrow arc. If a weapon reached only through a veteran button should not count, the proposal would stay solo. The side machine guns stay with the driver because no source says they fire at the same moment as the cannon (the page says only that they fire on the move and cover every side); if they do, they would go to the gunner too."
+          "note": "No page says the side machine guns fire at the same moment as the cannon (it says only that they fire on the move and cover every side). The crew rule takes it that they do in a commanded game, as they sit in mounts of their own."
         },
         {
           "path": "abilities/0",
@@ -2285,10 +2284,6 @@
           "note": "The infobox speed was entered on 28 April 2020 with the weapon figures, and no post read changes it. The comparisons in mobility.notes use the infobox speeds on the PZM-13 \"Mocny\" and SLL 33 \"Erlkönig\" pages of the Iron Harvest Wiki (https://iron-harvest.fandom.com/wiki/PZM-13_%22Mocny%22 and https://iron-harvest.fandom.com/wiki/SLL_33_%22Erlk%C3%B6nig%22, read, not cited)."
         },
         {
-          "path": "mobility/traits",
-          "note": "Deploy-anchor stands for Sentry Mode, which a Nakovalnya gains only at its first veterancy rank, so a new one cannot anchor. It is kept because the button and its mode are recorded, as on the Kaiser; mobility traits have no stock-only rule like the one for sensor traits."
-        },
-        {
           "path": "body/size",
           "note": "No source gives its footprint. Large follows the self-propelled guns of our size examples, and the wiki's trivia likens it to the giant Tsar Tank. The Rusviet Workshop page says that building makes light mechs, and light mechs are medium in our size examples, so medium is the other reading."
         },
@@ -2834,13 +2829,15 @@
           "range": "short",
           "can_target": ["infantry", "ground-vehicle", "structure"],
           "traits": ["splash"],
-          "summary": "A flamethrower on a swivel on the head's left side, which covers mainly the mech's left side. It sprays long bursts of flame a little over half as far as the reference rifle reaches, and the wiki says its area effect is devastating to infantry. By the infobox the game's Light class takes about two thirds of what soldiers take, buildings half, Medium armour a sixth and Heavy armour next to nothing. It works while the Stark walks, so it can burn through infantry on the way to a target (wiki)."
+          "summary": "A flamethrower on a swivel on the head's left side, which covers mainly the mech's left side. It sprays long bursts of flame a little over half as far as the reference rifle reaches, and the wiki says its area effect is devastating to infantry. By the infobox the game's Light class takes about two thirds of what soldiers take, buildings half, Medium armour a sixth and Heavy armour next to nothing. It works while the Stark walks, so it can burn through infantry on the way to a target (wiki).",
+          "seat": "gunner"
         }
       ],
       "crew": {
-        "model": "solo",
+        "model": "driver-gunner",
         "basis": "proposal",
-        "notes": "No player seats: RTS units are ordered, not driven. The wiki says its pilot keeps calling himself Deuce (voice lines), so it is a crewed machine. Solo by the crew tie-break: no source says the flamethrower and the jackhammer fire at the same moment (the wiki says only that the flamethrower works on the move, on the way to a target), so they count as one at a time. No passenger seats."
+        "notes": "No player seats: RTS units are ordered, not driven. The wiki says its pilot keeps calling himself Deuce (voice lines), so it is a crewed machine. Driver-gunner: the flamethrower sits on a swivel of its own, so by decision 2A a gunner fires it beside the jackhammer. It passes to the driver when no gunner is aboard. No passenger seats.",
+        "solo_fallback": "full-control"
       },
       "abilities": [
         {
@@ -2946,7 +2943,7 @@
         }
       ],
       "memorable": "A bison-shaped Usonian mech that charges in with a giant jackhammer and a flamethrower at its side, hits harder the nearer it is to death, and can switch itself off to patch its wounds.",
-      "as_player": "A line-breaking brawler on four legs. Left mouse drives the jackhammer into whatever is right in front of you and wrecks mechs; right mouse sweeps the flamethrower over infantry on your left as you charge, and the more damage you take, the harder you hit. Q shuts you down for a few helpless seconds to patch yourself after a fight. Keep away from aircraft and field cannons, which you cannot touch from afar.",
+      "as_player": "A line-breaking brawler on four legs. Left mouse drives the jackhammer into whatever is right in front of you and wrecks mechs; a gunner, or you alone, sweeps the flamethrower over infantry on your left as you charge, and the more damage you take, the harder you hit. Q shuts you down for a few helpless seconds to patch yourself after a fight. Keep away from aircraft and field cannons, which you cannot touch from afar.",
       "sources": [
         {
           "url": "https://iron-harvest.fandom.com/wiki/M-22_%22Stark%22",
@@ -3067,7 +3064,7 @@
         },
         {
           "path": "crew",
-          "note": "Solo because no source says the flamethrower fires at the same moment as the jackhammer. If it does (it works on the move on the way to a target), the flamethrower on its own mount would go to a gunner and the crew would be driver-gunner, falling back to full control."
+          "note": "No page says the flamethrower fires at the same moment as the jackhammer (the wiki says only that it works on the move, on the way to a target). The crew rule takes it that they do in a commanded game, as the flamethrower has a mount of its own."
         },
         {
           "path": "abilities/0",

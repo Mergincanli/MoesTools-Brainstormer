@@ -1041,9 +1041,10 @@ export function drawUnit(g: CanvasRenderingContext2D, u: DrawnUnit, o: DrawOptio
   const back = (o.recoil ?? 0) * 9
   const hull = HULLS.test(u.plan)
   const beast = u.plan === 'beast'
+  const ship = u.plan === 'floating-hull'
   const small = u.cls === 'infantry' || u.cls === 'drone'
   // Half the length and half the width of the body.
-  const l = hull ? HULL_LENGTH[u.plan] ?? 58 : beast ? (small ? 32 : 46) : u.cls === 'walker' ? 30 : u.cls === 'infantry' ? 20 : u.cls === 'drone' ? 30 : 58
+  const l = hull ? HULL_LENGTH[u.plan] ?? 58 : beast ? (small ? 32 : 46) : u.cls === 'walker' ? 30 : u.cls === 'infantry' ? 20 : u.cls === 'drone' ? 30 : ship ? 74 : 58
   const w = hull ? HULL_WIDTH[u.plan] ?? 33 : beast ? (small ? 21 : 27) : u.cls === 'walker' ? 44 : u.cls === 'infantry' ? 34 : u.cls === 'drone' ? 28 : 33
 
   /** Draws one part; the one at o.only twice, with a glow. */
@@ -1378,6 +1379,22 @@ export function drawUnit(g: CanvasRenderingContext2D, u: DrawnUnit, o: DrawOptio
         dot(g, 0, 0, l * .64, p.base, null)
         for (let i = 0; i < 8; i++) dot(g, Math.cos(i * .785 + t) * l * .8, Math.sin(i * .785 + t) * l * .8, 4, p.glow, INK, 1.6)
         dot(g, 6, 0, 17, '#a8d4e6')
+      } else if (ship) {
+        // What holds it up, on both sides: four drums, two small hulls with lamps, or a row of petals. Then the hull, its deck and the bridge.
+        for (const q of [-1, 1]) {
+          if (flavour === 'soviet') for (const x of [l * .42, -l * .5]) { dot(g, x, q * w * .95, 17, p.dark); dot(g, x, q * w * .95, 11, p.glow); dot(g, x, q * w * .95, 7, p.base) }
+          else if (flavour === 'allied') {
+            poly(g, [[l * .34, q * w * 1.05], [-l * .1, q * w * 1.4], [-l * .9, q * w * 1.4], [-l * .84, q * w * .6], [-l * .1, q * w * .6]], p.dark)
+            for (let i = 0; i < 3; i++) dot(g, -l * .16 - i * l * .25, q * w * 1.32, 7, p.glow)
+          } else for (let i = -2; i < 3; i++) at(g, i * l * .27, q * w * .62, q * (1.57 + .2), () => { poly(g, [[0, -6], [18, -10], [32, -6], [28, 0], [32, 6], [18, 10], [0, 6]], p.base); line(g, [[10, 0], [22, 0]], p.glow, 4) })
+        }
+        const side: Point[] = flavour === 'empire' ? [[l * .72, w * .4], [l * .3, w * .72], [-l * .1, w * .6], [-l * .5, w * .72], [-l * .9, w * .3]] : [[l * .68, w * .5], [l * .25, w * .8], [-l * .75, w * .8], [-l, w * .5]]
+        const all = (k: number, b: number): Point[] => [[(l + b) * k, 0], ...side.map(([x, y]): Point => [x * k, y * k]), ...side.map(([x, y]): Point => [x * k, -y * k]).reverse()]
+        poly(g, all(1, 14), flavour === 'empire' ? p.dark : p.base)
+        poly(g, all(.8, 6), flavour === 'empire' ? p.base : p.light, null)
+        poly(g, [[l + 14, 0], [l * .82, w * .28], [l * .82, -w * .28]], p.trim)
+        box(g, -l * .74, -w * .44, l * .5, w * .88, flavour === 'allied' ? 4 : 13, p.dark)
+        box(g, -l * .4, -w * .34, 9, w * .68, 3, '#a8d4e6')
       } else if (jet) {
         poly(g, [[14, 0], [-12, -w * 2.1], [-34, -w * 2.1], [-24, 0], [-34, w * 2.1], [-12, w * 2.1]], p.base)
         poly(g, [[-44, 0], [-58, -26], [-70, -26], [-64, 0], [-70, 26], [-58, 26]], p.dark)
@@ -1403,9 +1420,10 @@ export function drawUnit(g: CanvasRenderingContext2D, u: DrawnUnit, o: DrawOptio
         line(g, [[-20, -14], [-20, 14]], p.trim, 5)
       }
       out.filter(x => x.at === 'front').forEach(put)
-      at(g, u.plan === 'disc' ? 0 : l * .5, 0, u.plan === 'disc' || !jet ? aim : aim * .25, () => {
+      at(g, u.plan === 'disc' ? 0 : ship ? l * .16 : l * .5, 0, u.plan === 'disc' || !jet ? aim : aim * .25, () => {
         mainGun(14, .74)
-        dot(g, 0, 0, 10, p.dark)
+        dot(g, 0, 0, ship ? 16 : 10, p.dark)
+        if (ship) dot(g, 0, 0, 10, p.trim)
       })
       if (u.second) {
         for (const q of [-1, 1]) second(jet ? -16 : 2, q * (jet ? w * 1.1 : 30), .4)
@@ -1428,7 +1446,7 @@ export function drawUnit(g: CanvasRenderingContext2D, u: DrawnUnit, o: DrawOptio
       top.forEach(put)
     }
     // Rotors, over everything else.
-    if (u.base === 'rotor' && u.plan !== 'disc' && !beast) {
+    if (u.base === 'rotor' && u.plan !== 'disc' && !ship && !beast) {
       const R = u.cls === 'drone' ? 22 : l * 1.25
       const hubs: Point[] = u.cls === 'drone' ? [[-l, -w], [l, -w], [-l, w], [l, w]] : [[2, 0]]
       for (const [x, y] of hubs) {

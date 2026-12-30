@@ -26,6 +26,7 @@
 //    stated in the word lists' prose: a weapon with the 'anti-air' trait, or any weapon of a unit from a commanded game,
 //    may reach high air when its family reaches low air (its delivery still binds it: lobbed, dropped, placed and melee shots never hit high fliers), and an 'adaptive' weapon has no fixed
 //    family, so no list of allowed weapon families binds it.
+//    A researched ship (class naval, kept for research only) breaks no term's class list; a card gets no such pass.
 //    On example concept cards every break is an error. On researched units every break is printed as ATYPICAL and
 //    must be recorded in the unit's 'atypical' list under its exact rule string (below); every 'atypical' entry
 //    must match a rule the unit breaks, and its path must exist on the unit.
@@ -379,6 +380,7 @@ export function validate(root = REPO_ROOT) {
     const weapons = u.armament || []
     const abil = u.abilities || []
     return {
+      researched: true,
       commanded: gameById[u.game]?.control === 'commanded',
       class: u.class, tier: u.tier.band, cost: u.cost_band.band, nature: u.nature, availability: u.availability,
       roles: [u.roles.primary, ...(u.roles.secondary || [])],
@@ -484,7 +486,8 @@ export function validate(root = REPO_ROOT) {
       if (!t) return
       const name = w ? `weapon '${w.name || w.family}': ${WEAPON_PART_NAME[vid]} '${id}'` : `${vid} '${id}'`
       const add = (rule, msg) => out.push({ rule: `${vid}:${id} ${rule}`, msg: `${name} ${msg}` })
-      if (t.classes && !t.classes.includes(Q.class)) add(`classes ${Q.class}`, `is not for class '${Q.class}'`)
+      // Ships are kept for research only, so a researched ship never breaks a class list.
+      if (t.classes && !t.classes.includes(Q.class) && !(Q.researched && Q.class === 'naval')) add(`classes ${Q.class}`, `is not for class '${Q.class}'`)
       if (t.min_tier && tierRank < rank('tiers', t.min_tier)) add(`min_tier ${t.min_tier}`, `needs tier ${t.min_tier} or higher`)
       for (const [k, list] of Object.entries(t.allowed || {})) {
         for (const x of has(k)) if (!list.includes(x) && !exempt(vid, k, x, w, Q)) add(`allowed.${k} ${x}`, `doesn't combine with ${k} '${x}'`)

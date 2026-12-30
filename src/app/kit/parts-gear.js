@@ -89,14 +89,23 @@ const DISC = {
   allied: { sides: [4.45, 5.47, 0, .6], drive: [2.95, 4.37, -1.5, .3], rear: [5.56, .56] },
   empire: { sides: [3.9, 5.56, 0, .6], drive: [2.59, 4.46, -1.5, .3], rear: [5.55, .56] },
 }
+/** The same for a ship that floats close to the ground, its shoulder 2.75 high. cruisers.js takes its mounts from here. */
+export const SHIP = {
+  soviet: { sides: [4.15, 2.4, -.25, 1], drive: [4.78, 2.05, -4.1, .5], rear: [2.45, 1] },
+  allied: { sides: [4.3, 2.4, -2.4, 1], drive: [4.2, 2.1, -5.75, .5], rear: [2.45, 1] },
+  empire: { sides: [2.35, 2.7, -.4, 1], drive: [1.8, 2.95, -5.7, .5], rear: [2.9, 1] },
+}
+const OWN = { disc: DISC, 'floating-hull': SHIP }
 const at4 = ([x, y, z, k]) => ({ x, y, z, k })
-/** The side mount of a hull or a saucer. */
-const sideAt = o => { if (o.plan === 'disc') return at4(DISC[side3(o.side)].sides); const h = hullOf(o); return { x: h.x, y: h.y, z: h.z, k: 1 } }
+/** Does it have a long side, as a tank has? */
+const long = o => !!HULL[o.plan] || o.plan === 'floating-hull'
+/** The side mount of a hull, a saucer or a ship. */
+const sideAt = o => { const own = OWN[o.plan]; if (own) return at4(own[side3(o.side)].sides); const h = hullOf(o); return { x: h.x, y: h.y, z: h.z, k: 1 } }
 /** The mount of the running gear's part, as unit.js makes it. */
 function driveAt(o) {
   const w = WALK[o.plan]?.[side3(o.side)]
   if (w) return at4(w)
-  if (o.plan === 'disc') return at4(DISC[side3(o.side)].drive)
+  if (OWN[o.plan]) return at4(OWN[o.plan][side3(o.side)].drive)
   const h = hullOf(o); return { x: h.x, y: h.y - .5, z: h.z - 3.4, k: .55 }
 }
 /** Draws one side in the units of the world: x out from the middle, y up from the ground, z forward. s: the mount. */
@@ -419,7 +428,7 @@ const outriggers = (k, o) => {
   const h = hullOf(o), s = sideAt(o), f = h.f, hover = h.base === 'hover', x0 = s.x, y0 = s.y - .15
   const out = hover ? 3.3 : 2.5, foot = Math.min(.8, y0 - 1.4)
   world(k, o, s, () => {
-    for (const z of o.plan === 'disc' ? [-2.0, 2.0] : [-h.l * .37, h.l * .31]) {
+    for (const z of OWN[o.plan] ? [s.z - 2, s.z + 2] : [-h.l * .37, h.l * .31]) {
       const A = [x0 + .3, y0 + .1, z], B = [x0 + out, y0 - .42, z], C = [x0 + out + .28, foot + .5, z]
       anchor(k, f, x0 - .12, y0 - .45, z, 1.5, 1.5)
       beam(k, [x0 - .1, y0 + .1, z], A, .7, .6, { m: 'frame', b: .1 })
@@ -581,9 +590,9 @@ const mirror = (k, f, w, h) => {
 
 /** Mirror plates on brackets, leaning back so that they shine upwards. */
 const sideMirrors = (k, o) => {
-  const f = side3(o.side), walker = o.cls === 'walker' || !!WALK[o.plan], two = !walker && !!HULL[o.plan]
+  const f = side3(o.side), walker = o.cls === 'walker' || !!WALK[o.plan], two = !walker && long(o)
   // on a walker it hangs below and outside the shoulder; under a wing it stands off past what hangs there
-  const air = o.cls === 'aircraft', fx = air ? -(o.d ?? 1) * 4.4 : 0
+  const air = o.cls === 'aircraft' && !two, fx = air ? -(o.d ?? 1) * 4.4 : 0
   const [w, h, y, z] = two ? [2.8, 2.0, -.3, 1.15] : walker ? [3.6, 3.2, -1.5, 2.2] : air ? [3.8, 2.8, .5, 1.5] : [3.8, 2.6, -.7, 2.1]
   for (const x of two ? [-1.75, 1.75] : [0]) k.at(x, 0, 0, () => {
     k.at(0, 0, -.55, () => wall(k, rect(1.1, .9, .2), .73, { m: 'frame', b: .05 }))
@@ -625,7 +634,7 @@ const rail = (k, f, pts, r, m) => { k.tube(pts, r, { m, n: 8, step: 5 }); for (c
 
 /** Hand rails on posts over a foot board: a place for friends to stand. */
 const grabRails = (k, o) => {
-  const f = side3(o.side), hull = !!HULL[o.plan] && o.cls !== 'walker', hover = o.base === 'hover' && hull
+  const f = side3(o.side), hull = long(o) && o.cls !== 'walker', hover = o.base === 'hover' && hull
   // a walker's board hangs shorter and lower, below the shoulder
   const L = hull ? 6.4 : 5.4, y = hull ? (hover ? -.5 : -1.5) : -3.0, z = hull ? (hover ? 1.55 : .5) : 2.0, top = y + (hull ? 3.2 : 2.9), half = L / 2
   // on a walker the whole rack stands out past the arm and towards the back
@@ -971,7 +980,7 @@ parts.arm = (k, o) => (o.id === 'shoulder-crane' ? shoulderCrane : probeArm)(k, 
 
 // ---------------------------------------------------------------- what trails behind
 // At the rear +Z points back. The ground is this far under the mount.
-const groundAt = o => { if (o.plan !== 'disc') return -hullOf(o).rearY; const [y, size] = DISC[side3(o.side)].rear; return -y / size }
+const groundAt = o => { if (!OWN[o.plan]) return -hullOf(o).rearY; const [y, size] = OWN[o.plan][side3(o.side)].rear; return -y / size }
 /** The coupling on the back of the hull. */
 const hitch = (k, f, y = -.6) => {
   k.at(0, 0, -.9, () => wall(k, pick(f, rect(2.2, 1.1, .2), [[-1.1, -.55], [.8, -.55], [1.1, -.2], [1.1, .55], [-.8, .55], [-1.1, .2]], hex(2.6, 1.2, .4)).map(([x, v]) => [x, v + y]), 1.25, { m: 'frame', b: .1 }))

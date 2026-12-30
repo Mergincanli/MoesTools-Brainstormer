@@ -1,6 +1,6 @@
-# Rule round after the seven new games: the list
+# Rule round after the seven new games: word lists 1.4.0
 
-This is the list you asked for on 28 December 2026 ("Yes, start it"). It covers the 83 rule questions that came up while Tiberian Dawn, C&C 4, Renegade, Kane's Wrath, Dawn of War, Universe at War and Supreme Commander were added. **Nothing here is in the project yet.** It goes in only after your yes.
+This is the list you asked for on 28 December 2026 ("Yes, start it"). It covers the 83 rule questions that came up while Tiberian Dawn, C&C 4, Renegade, Kane's Wrath, Dawn of War, Universe at War and Supreme Commander were added. **You approved it on 30 December 2026** ("Yes, all of them"), and it is applied: the word lists are at version 1.4.0, and the units below have their new values. The text below is the list as you read it.
 
 ## TL;DR
 
@@ -10,7 +10,7 @@ This is the list you asked for on 28 December 2026 ("Yes, start it"). It covers 
 - **One new shape, "floating hull",** for machines that hover as one body, such as the Battlecruiser. It also shows up on new cards, but only at spice 4 and 5.
 - **Tested:** every change was written by one agent and tested by another on a copy of the library. Then all of them went into one copy together. Every check passes there, and so do all 1,027 tests.
 
-## Decisions needed
+## Decisions needed (answered on 30 December 2026: A, with my advice on 2 and 3)
 
 **1. Shall this list go in, as word lists 1.4.0?**
    - **A. Yes, all of it.** The new words go in, the units below get their new values, everything is checked again, and it goes into the public app.

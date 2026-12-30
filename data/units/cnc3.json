@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.3.0",
+  "vocab_version": "1.4.0",
   "game": "cnc3",
   "units": [
     {
@@ -722,7 +722,7 @@
       "availability": "open",
       "roles": {
         "primary": "siege",
-        "secondary": ["buffer"]
+        "secondary": []
       },
       "tier": {
         "band": "t2",
@@ -765,7 +765,7 @@
           "damage": "energy",
           "mount": "slow-turret",
           "delivery": "beam",
-          "range": "off-screen",
+          "range": "long",
           "can_target": ["infantry", "ground-vehicle", "structure"],
           "summary": "After a short warm-up it holds a beam on one ground target and does damage for as long as it stays there; moving on to a new target costs a moment too. Beam Cannons that stand close together and fire on the same target merge their beams into one. The merged beam grows roughly with the square of the number in it, so each extra cannon adds more than the one before. It reaches well over twice as far as the rifle squad's rifles. On its own it cannot touch aircraft.",
           "patterns": ["band-together"]
@@ -800,7 +800,7 @@
       },
       "strengths": [
         {
-          "ref": "range:off-screen",
+          "ref": "range:long",
           "why": "It burns ground targets from farther than it can clear the fog, as long as a teammate shows them."
         },
         {
@@ -969,10 +969,6 @@
           "sources_disagree": true
         },
         {
-          "path": "roles/secondary",
-          "note": "Buffer rests on Charge Defenses, which strengthens its owner's own base defence, not a teammate's unit."
-        },
-        {
           "path": "body/plan",
           "note": "Coded from the turret module in the unit data and the picture on the wiki page, which shows an emitter on a swivel above a closed hull. An exposed emitter could also be read as a launcher rack."
         },
@@ -986,7 +982,7 @@
         },
         {
           "path": "armament/0/range",
-          "note": "Off-screen because the reach passes the fog-clearing figure. The data also gives a separate vision figure as large as the reach, so whether a spotter is needed in play is not certain."
+          "note": "The beam reaches past the figure for clearing the fog, but the data also gives a separate vision figure as large as the reach. So it is not certain that a teammate must show it far targets, as the first strength and the fourth weakness say. The band does not hang on this: a straight beam stays long."
         },
         {
           "path": "armament/0/summary",
@@ -1018,7 +1014,7 @@
       "fit_notes": [
         {
           "path": "roles",
-          "used": "siege, buffer",
+          "used": "siege",
           "wanted": "anti-air",
           "note": "Nod and Marked of Kane cannons burn aircraft through a Venom mirror, but the gun alone cannot and Black Hand lacks the button, so the anti-air requirement fails."
         },
@@ -1092,8 +1088,8 @@
       "nature": "crewed-machine",
       "availability": "limited",
       "roles": {
-        "primary": "logistics",
-        "secondary": ["assault", "anti-infantry"]
+        "primary": "assault",
+        "secondary": ["logistics", "anti-infantry"]
       },
       "tier": {
         "band": "t3",
@@ -1198,7 +1194,7 @@
           "family": "sniper",
           "damage": "kinetic",
           "delivery": "hitscan",
-          "range": "off-screen",
+          "range": "long",
           "can_target": ["infantry"],
           "when": "unit:cnc3.gdi.sniper",
           "condition": "A Sniper Team aboard (GDI and ZOCOM).",
@@ -1434,10 +1430,6 @@
         {
           "path": "name",
           "note": "EA did not release the string file. The manual heads the entry M.A.R.V. and the voice lines say MARV; the Intelligence Database and the wiki title give the long form, Mammoth Armored Reclamation Vehicle."
-        },
-        {
-          "path": "roles/primary",
-          "note": "The manual paragraph, the only official one-line text, says the vehicle can harvest Tiberium, which names logistics. Read as a side ability, the unit would be assault."
         },
         {
           "path": "armour/models",
@@ -1824,7 +1816,7 @@
       "game": "cnc3",
       "faction": "nod",
       "name": "Shadow Team",
-      "flavour_affinity": ["allied"],
+      "flavour_affinity": [],
       "class": "infantry",
       "nature": "organic",
       "availability": "open",
@@ -1871,7 +1863,7 @@
         {
           "name": "Dual machine pistols",
           "slot": "primary",
-          "family": "sniper",
+          "family": "small-arms",
           "damage": "kinetic",
           "mount": "free-aim",
           "delivery": "hitscan",
@@ -2080,10 +2072,6 @@
           "note": "Scout ranks at step 2 through the beacon, which spots ground for the Specter (the wiki likens the team to snipers that spot for artillery); if the beacon is not a scouting button, scout still ranks at step 4 on the permanent cloak, behind anti-infantry. Raider also fits (fast, cloaked, hit and run, per the wiki) and is left out by the two-slot cap."
         },
         {
-          "path": "armament/0/family",
-          "note": "Sniper by the small-arms or sniper tie-break, because the wiki's infobox and GlobalData/Weapon.xml (EA XML) put the pistols in the game's sniper damage category. In play they are quick-firing pistols with a little less reach than a rifle, and the database calls them rapid-fire weapons. Small arms would also take away the flavour and the atypical entry."
-        },
-        {
           "path": "armament/0/range",
           "note": "Banded from the data's reach against the Rifleman squad's rifles; the wiki's Usage section calls the reach short."
         },
@@ -2189,14 +2177,7 @@
         "wrong_paths": [],
         "notes": "Sampled by the batch r2 checker (seed r2-2026-12-27) and re-checked field by field against its sources; research/r2/checker/checks.json lists every field and verdict."
       },
-      "researched_by": "batch r2, agent k5",
-      "atypical": [
-        {
-          "path": "armament/0/family",
-          "rule": "weapon-families:sniper allowed.target-types structure",
-          "note": "The pistols carry the game's sniper damage category, yet the wiki says that the team can fire them at buildings, for very little damage."
-        }
-      ]
+      "researched_by": "batch r2, agent k5"
     },
     {
       "id": "cnc3.zocom.zone-shatterer",

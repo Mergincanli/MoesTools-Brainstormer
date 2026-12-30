@@ -1,5 +1,7 @@
 # Batch R5: rule problems
 
+**Since 30 December 2026** the rule round is in (word lists 1.4.0). [The list](rule-fix/README.md) says what changed for each question, and which ones need no change. The text below is as it was before the round.
+
 Nothing in the word lists, the schemas or [docs/fields.md](../../docs/fields.md) changes now. This is a list for you to decide on later. No unit was recoded for it.
 
 **Checked:** a second reader checked every claim against the written rules and the coded units, over all 169 units where a script could tell. Of the 52 entries, that reader corrected 31 and took out 7. The other 14 held.
@@ -232,7 +234,7 @@ A disabler is a unit that keeps enemies from acting. Now a weapon that slows a l
 - **Where the rule stands:** docs/fields.md, abilities: work that is ordered on a target, with no button of its own, is a held action ("channel") when it lasts. The last rule round wrote that down. What is open is work that has a button of its own.
 - **What happened:** gathering runs until done or cancelled. No page says whether a move order breaks it off. A timed action that runs to its end is a press ("active"), so a button for such work could be read as a press. Almost all units code such work as "channel", the Tomb Spyder and the Talos too.
 - **Proposed change:** "An ordered job that runs until it is done or cancelled, such as repair or gathering, is a channel, with or without a button of its own."
-- **What would change (by script):** the Medivac's Heal (StarCraft II) goes from a press to a held action. It is the only one of its kind coded as a press.
+- **What would change (by script):** the Medivac's Heal (StarCraft II) goes from a press to a held action. No other unit of its kind is coded as a press.
 - **Reports:** 2, and two open merge points.
 
 ### 247. Do units that a button makes give their maker a job?

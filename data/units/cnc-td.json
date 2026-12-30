@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.3.0",
+  "vocab_version": "1.4.0",
   "game": "cnc-td",
   "units": [
     {
@@ -286,7 +286,7 @@
       "uncertain": [
         {
           "path": "roles/secondary",
-          "note": "Both roles rest on labels for the weapon in the game's own code, read as wording in a source (can_target step 3), and rank at step 3 in the order of the roles list. Anti-armour: the list of shot types in DEFINES.H describes the TOW missile, which the weapon table in CONST.CPP gives to the Dragon launcher, as anti-vehicle, and BULLET.CPP speaks of anti-tank missiles that stray around soldiers. Anti-air: BBDATA.CPP sets the anti-aircraft flag on that missile, TECHNO.CPP calls flagged weapons anti-aircraft, and StrategyWiki's target line for it names ground and air (code files: electronicarts/CnC_Tiberian_Dawn on GitHub). No warhead does more than full damage and the manual has no strong-against line, so nothing else gives either role. Scout, from the cloak that is always on (step 4), comes third and is dropped, although StrategyWiki praises the tank most as a scout. If wording in code is no label, scout would stand alone, or behind anti-air if the target line counts."
+          "note": "Both roles rest on labels for the weapon in the game's own code, whose comments count as wording (can_target step 3), and rank at step 3 in the order of the roles list. Anti-armour: the list of shot types in DEFINES.H describes the TOW missile, which the weapon table in CONST.CPP gives to the Dragon launcher, as anti-vehicle, and BULLET.CPP speaks of anti-tank missiles that stray around soldiers. Anti-air: BBDATA.CPP sets the anti-aircraft flag on that missile, and TECHNO.CPP calls flagged weapons anti-aircraft; StrategyWiki's target line for it names both ground and air, so it gives no role (code files: electronicarts/CnC_Tiberian_Dawn on GitHub). No warhead does more than full damage and the manual has no strong-against line, so nothing else gives either role. Scout, from the cloak that is always on (step 4), comes third and is dropped, although StrategyWiki praises the tank most as a scout."
         },
         {
           "path": "mobility/speed",
@@ -294,11 +294,11 @@
         },
         {
           "path": "body/plan",
-          "note": "Nothing in the text says where the launchers sit. The render on the wiki page shows a flat box on the roof of a closed hull; UDATA.CPP gives the tank no turret, and TURRET.CPP (electronicarts/CnC_Tiberian_Dawn on GitHub) makes such a vehicle halt and turn its hull toward the target. Launcher-rack is the other candidate, because the wiki calls it a tracked missile carrier; a launcher fixed to a closed hull fits casemate better."
+          "note": "Nothing in the text says where the launchers sit. The render on the wiki page shows a flat box on the roof of a closed hull; UDATA.CPP gives the tank no turret, and TURRET.CPP (electronicarts/CnC_Tiberian_Dawn on GitHub) makes such a vehicle halt and turn its hull toward the target. The wiki calls it a tracked missile carrier, but a launcher built into a closed hull with no turret makes a fixed-gun hull, not a launcher rack."
         },
         {
           "path": "body/size",
-          "note": "No source gives its footprint. Large follows the size list's line on tanks of every weight, because the game and the manual call it a tank; its health and its small hull would suit medium."
+          "note": "No source gives its footprint. Large follows the size list's line on tanks of every weight: the game and the manual call it a tank, and nothing read shows it far smaller than the Medium Tank. The code's flag for oversized vehicles (UDATA.CPP, electronicarts/CnC_Tiberian_Dawn on GitHub) is on for the Medium Tank and off for this one and the Light Tank, which points to a smaller hull without saying by how much. Its health and its small hull would suit medium."
         },
         {
           "path": "sensors/traits",
@@ -1336,7 +1336,7 @@
       "body": {
         "plan": "casemate",
         "size": "medium",
-        "notes": "A motorcycle with a single rider behind a small armoured windshield, twin missile launchers fixed to it and no turret. No source gives its footprint, so the size rests on the nearest example, a light vehicle."
+        "notes": "A motorcycle with a single rider behind a small armoured windshield, twin missile launchers fixed to it and no turret. No source gives its footprint; the size list names motorbikes as medium."
       },
       "armour": {
         "class": "light",
@@ -1533,10 +1533,6 @@
         {
           "path": "armament/0/can_target",
           "note": "Naval is listed because the game has ships (a GDI gunboat and a hovercraft), but only in campaign missions: no side can build a boat in multiplayer. No source speaks of the bike fighting them."
-        },
-        {
-          "path": "body/size",
-          "note": "No source gives the footprint. The code flags oversized vehicles (UDATA.CPP): the Medium Tank has the flag and the bike does not, which points to medium. The Light Tank lacks it too, so the nearest example, a light vehicle, decides. Small (about one soldier wide) is the other reading, and it would turn the mount into free aim."
         },
         {
           "path": "countered_by/2",
@@ -1899,7 +1895,7 @@
       "nature": "organic",
       "availability": "open",
       "roles": {
-        "primary": "siege",
+        "primary": "assault",
         "secondary": ["anti-infantry"]
       },
       "tier": {
@@ -1969,7 +1965,7 @@
           "why": "Each burst catches everything close to it, which makes him good against clusters of soldiers."
         },
         {
-          "ref": "role:siege",
+          "ref": "hits:structure",
           "why": "Grenades damage buildings well and can break the walls in front of them."
         },
         {
@@ -2137,10 +2133,6 @@
       ],
       "confidence": "high",
       "uncertain": [
-        {
-          "path": "roles/primary",
-          "note": "Siege comes from the reach step, since the grenade is lobbed and just counts as long. The manual calls him an all-round soldier, and in play he fights more like general infantry; the registry note flags this as a rule problem."
-        },
         {
           "path": "roles/secondary",
           "note": "Anti-infantry rests on the splash test. The warhead table lets unarmoured soldiers take slightly less than full damage from high explosive; that is not read as soldiers resisting it, since the code's own comment and both guides name infantry as its target."
@@ -2344,8 +2336,8 @@
       ],
       "combos": [
         {
-          "ref": "damage:energy",
-          "why": "The manual pairs it with Ion Cannon strikes, an energy blast, to bring down enemy buildings with ease."
+          "ref": "pattern:bombard-area",
+          "why": "The manual pairs it with Ion Cannon strikes, called onto a spot, to bring down enemy buildings with ease."
         }
       ],
       "memorable": "GDI's twin-jet gunship: six rockets into tanks and Harvesters, a dash home to reload, and nothing but missiles able to touch it in the air.",
@@ -2521,14 +2513,7 @@
       },
       "researched_by": "batch r2, agent td4",
       "lineage": "orca",
-      "fit_notes": [
-        {
-          "path": "combos/0",
-          "used": "damage:energy",
-          "wanted": "a link for a side's support power (here the Ion Cannon strike)",
-          "note": "The manual's partner for the Orca is a strike called from a building, not a teammate's weapon."
-        }
-      ]
+      "fit_notes": []
     }
   ]
 }
