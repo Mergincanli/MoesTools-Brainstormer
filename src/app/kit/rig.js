@@ -1,10 +1,10 @@
 // Puts a unit together from its parts: every part is its own group, so it can be lit up, swapped, pulled apart and moved.
 import { Group, Mesh, InstancedMesh, Matrix4, Vector3, Quaternion, Euler, Box3 } from 'three'
 import { Kit } from './shape.js'
-import { paintOf } from './ink.js'
+import { paintOf, clearOf, CLEAR_LAYER } from './ink.js'
 
 export class Rig {
-  constructor(side, paint = side) { this.side = side; this.paint = paint; this.group = new Group(); this.parts = new Map(); this.sockets = {}; this.tick = [] }
+  constructor(side, paint = side) { this.side = side; this.paint = paint; this.group = new Group(); this.parts = new Map(); this.sockets = {}; this.tick = []; this.clears = [] }
   mat(tag) {
     let p = this.parts.get(tag)
     if (!p) this.parts.set(tag, p = { tag, mat: paintOf(this.paint), groups: [], away: new Vector3() })
@@ -15,9 +15,9 @@ export class Rig {
   /** Builds a part with a Kit. tag: whose part it is ('body', 'drive', 'main', 'front'...). Returns its group and its moving groups. */
   add(tag, parent, build, { at = [0, 0, 0], rot = [0, 0, 0], scale = 1 } = {}) {
     const p = this.mat(tag), g = this.node(parent, at, rot, scale), k = new Kit(), more = build(k) ?? {}, move = {}
-    for (const [name, { geo, pivot }] of Object.entries(k.done())) {
-      const m = new Mesh(geo, p.mat); m.position.set(...pivot); m.userData.tag = tag; g.add(m)
-      if (name) { move[name] = m; m.userData.home = m.position.clone() }
+    for (const [name, { geo, pivot, clear }] of Object.entries(k.done())) {
+      const m = new Mesh(geo, clear ? clearOf(this.paint, clear) : p.mat); m.position.set(...pivot); m.userData.tag = tag; g.add(m)
+      if (clear) { m.layers.set(CLEAR_LAYER); this.clears.push(m) } else if (name) { move[name] = m; m.userData.home = m.position.clone() }
     }
     p.groups.push(g); if (k.mouths) g.userData.mouths = k.mouths
     return { group: g, move, ...more }
@@ -32,7 +32,7 @@ export class Rig {
   /** What the unit moves on: from the list of drives. Returns { top, half, tw, out }: the height of the hull's shoulders, the middle and width of a track, and the half width over all. */
   drive(u, o = {}) { return (this.drives[u.base] ?? this.drives.tracks)(this, u, o) }
   box(exact = false) { this.group.updateMatrixWorld(true); return new Box3().setFromObject(this.group, exact) }
-  dispose() { this.group.traverse(o => { o.geometry?.dispose(); o.dispose?.() }); for (const p of this.parts.values()) p.mat.dispose() }
+  dispose() { this.group.traverse(o => { o.geometry?.dispose(); o.dispose?.() }); for (const p of this.parts.values()) p.mat.dispose(); for (const m of this.clears) m.material.dispose() }
 }
 
 /** The loop of a track seen from the side: circles [[z, y, r]...] in order, as a function from 0..1 to [y, z, angle]. */

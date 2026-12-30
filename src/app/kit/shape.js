@@ -62,6 +62,9 @@ export class Kit {
     return this
   }
 
+  /** Everything in fn can be seen through: a dome, a ball of energy, a sail. cells: the width of its honeycomb, 0: none. full: 0..1, how much it hides. */
+  clear(fn, { cells = 0, full = .3 } = {}) { const name = `clear ${cells} ${full}`; this.moving(name, [0, 0, 0], fn); this.subs[name].clear = { cells, full }; return this }
+
   /** Notes that a barrel ends here: this.mouths has the place in the part's own frame. */
   mouth(at) { (this.mouths ??= []).push(new Vector3(...at).applyMatrix4(this.m)) }
 
@@ -221,7 +224,7 @@ export class Kit {
       g.setAttribute('position', new BufferAttribute(p, 3)); g.setAttribute('normal', new BufferAttribute(new Float32Array(s.n), 3))
       g.setAttribute('inkN', new BufferAttribute(new Float32Array(s.k), 3)); g.setAttribute('info', new BufferAttribute(new Float32Array(s.i), 3)); g.setAttribute('thick', new BufferAttribute(new Float32Array(s.w), 1))
       g.computeBoundingBox(); g.computeBoundingSphere()
-      out[name] = { geo: g, pivot: s.pivot }
+      out[name] = { geo: g, pivot: s.pivot, clear: s.clear }
     }
     return out
   }

@@ -86,8 +86,8 @@ const along = (node, dir, pole) => { const y = dir.clone().negate().normalize(),
  * shoulder: [x, y, z], arm: [upper, fore], stride, lift }. D: what each bone wears.
  * Returns { frame, hips, tur, chest, feet, step }: step is called with (moment, go) before the arms are placed.
  */
-function person(rig, u, o, D) {
-  const S = o.scale, fly = u.base === 'jetpack', root = rig.node(null, [0, 0, 0], [0, 0, 0], S), frame = rig.node(root), loose = [], up = fly ? o.float : 0
+export function person(rig, u, o, D) {
+  const S = o.scale, fly = o.fly ?? u.base === 'jetpack', root = rig.node(null, [0, 0, 0], [0, 0, 0], S), frame = rig.node(root), loose = [], up = fly ? o.float : 0
   let no = 3
   /** Adds a piece of the person; pieces that lie side by side get other numbers, so that there is a line between them. */
   const wear = (tag, node, s, fn) => { const { group } = rig.add(tag, node, k => { k.piece = (no += 37) % 240; mirrored(k, s, () => fn(k)) }); if (tag === 'drive') loose.push([group, node]); return group }
@@ -160,7 +160,7 @@ function boots(p, [x, y, z], scale) {
 }
 
 /** An arm between a shoulder and a hand that is somewhere else. goal() gives the wrist in the frame of the turret, pole the way of the elbow. */
-function arm(p, s, o, D, goal, pole) {
+export function arm(p, s, o, D, goal, pole) {
   const top = p.rig.node(p.tur), low = p.rig.node(p.tur), [a, b] = o.arm, A = new Vector3(), n = new Vector3(), q = new Vector3(), pol = V(pole)
   p.wear('turret', top, s, k => D.upper(k, a)); p.wear('turret', low, s, k => D.fore(k, b))
   return () => {
@@ -465,7 +465,7 @@ const jets = {
 }
 
 // ------------------------------------------------------------------ the soldier on foot
-const FOLK = { scale: .3, back: -1.1, foot: [1.55, 1.15, -.85], h: 1.0, waist: 4.45, chest: .42, arm: [2.25, 2.35], stride: 5.4, lift: .7, toe: 2.35, float: 3.2 }
+export const FOLK = { scale: .3, back: -1.1, foot: [1.55, 1.15, -.85], h: 1.0, waist: 4.45, chest: .42, arm: [2.25, 2.35], stride: 5.4, lift: .7, toe: 2.35, float: 3.2 }
 
 bodies.humanoid = (rig, u) => {
   const f = sideOf(u.side), D = folk[f], o = { ...FOLK, ...D.bones, ...(SHOULDER[u.main] ? { chest: -.26 } : {}) }, p = person(rig, u, o, D); p.rig = rig

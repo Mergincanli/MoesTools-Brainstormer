@@ -17,6 +17,7 @@ import * as p0 from './parts.js'
 import * as p1 from './parts-gear.js'
 import * as p2 from './parts-beast.js'
 import { footwear } from './soles.js'
+import { models } from './units/index.js'
 
 export const weapons = { ...w0.weapons, ...w1.weapons, ...w2.weapons, ...w3.weapons }
 export const drives = { ...tank.drives, ...carriers.drives, ...walkers.drives, ...bodies4.drives }
@@ -30,12 +31,15 @@ const AWAY = { drive: [0, -2.6, 0], turret: [0, 0, 0], main: [0, .4, 4], seconda
 /** Where gear of the running gear hangs, seen from the side mounts, for bodies that are not a long hull: x times, y plus, z plus, size. */
 const LOW = { disc: [.66, -1.1, -1.5, .5], 'humanoid-mech': [.42, -2.6, -.6, .6], 'chicken-walker': [1, -.9, -.7, .6], 'spider-frame': [.9, -1.2, -.9, .6], 'fixed-wing': [.7, -.3, -1.2, .6], rotorcraft: [.8, -.4, -1.2, .6], 'micro-bot': [.85, -.5, -.5, .6] }
 
-export function makeUnit(u, { paint } = {}) {
-  const rig = new Rig(u.side, paint ?? u.side); rig.drives = drives
-  const b = (bodies[`${u.side} ${u.plan}`] ?? bodies[u.plan] ?? bodies['hull-turret'])(rig, u), S = rig.sockets
+/** paint: another paint for it. plain: the paint of a unit that has none of its own. */
+export function makeUnit(u, { paint, plain } = {}) {
+  // a researched unit with a model of its own: it brings its own colours, guns and gear
+  const own = u.model ? models[u.model] : undefined
+  const rig = new Rig(u.side, paint ?? own?.paint ?? plain ?? u.side); rig.drives = drives
+  const b = own ? own.build(rig, u) : (bodies[`${u.side} ${u.plan}`] ?? bodies[u.plan] ?? bodies['hull-turret'])(rig, u), S = rig.sockets
   const gun = (tag, name) => { const s = S[tag]; return s && rig.add(tag, s.node, k => (weapons[name] ?? weapons.cannon)(k, u.side), { at: s.at, rot: s.rot, scale: s.scale ?? 1 }) }
-  if (u.main) rig.main = gun('main', u.main)
-  if (u.second) rig.second = gun('secondary', u.second)
+  if (u.main && !own) rig.main = gun('main', u.main)
+  if (u.second && !own) rig.second = gun('secondary', u.second)
   // gear of the running gear has no place of its own: it hangs low at the sides
   if (S.sides && !S.drive) { const [x, y, z] = S.sides.at, [kx, dy, dz, k] = LOW[u.plan] ?? [1, -.5, -3.4, .55]; S.drive = { node: S.sides.node, at: [x * kx, y + dy, z + dz], scale: k * (S.sides.scale ?? 1), low: true } }
   rig.others = new Map()

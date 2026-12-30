@@ -4,6 +4,7 @@ import { Box3, Group, MathUtils, Mesh, PerspectiveCamera, PlaneGeometry, Raycast
 import { build } from './drawing/model.ts'
 import type { DrawnUnit, Flavour } from './drawing/types.ts'
 import { groundMat, Ink, shared } from './kit/ink.js'
+import { fetchModel } from './kit/units/index.js'
 import { Rig } from './kit/rig.js'
 import { parts, weapons, type UnitRig } from './kit/unit.js'
 import { Field } from './field/field.ts'
@@ -289,6 +290,8 @@ export class Stage {
 
   // ---- small pictures
 
+  /** What a picture of this unit has to wait for: the file with its own model. */
+  wait(u: DrawnUnit): Promise<void> | null { return fetchModel(u.model) }
   /** Is this picture ready? */
   has(what: What, size: number): boolean { return this.shelf.has(`${size} ${nameOf(what)}`) }
   /** A small picture, on a canvas of its own. */

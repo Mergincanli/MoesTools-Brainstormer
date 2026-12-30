@@ -13,6 +13,9 @@ You only make shapes. The ink (`ink.js`) and the paint (`paint.js`) do the rest.
 | `unit.js` | puts a unit together from what the generator says |
 | `tank.js`, `tanks2.js`, `carriers.js`, `walkers.js`, `air.js`, `people.js`, `beasts.js`, `bodies4.js` | bodies, and what they move on |
 | `weapons.js`, `weapons-kinetic.js`, `weapons-energy.js`, `weapons-rare.js` | guns, by the `draw` name in `data/workshop/words.json` |
+| `units/` | the models of the researched units, one file for each game or faction (see below) |
+| `forms.js` | shapes for such models: hulls through slices, wings, bent blades, balls and rings, sails you can see through |
+| `frames.js` | what carries such a model: people, legs, tracks, wheels, rotors |
 | `parts.js`, `parts-gear.js`, `parts-beast.js` | extra parts, by the `draw` name in `data/workshop/parts.json` |
 | `soles.js` | what a walker wears on its feet |
 | `sheet.js` | a sheet to judge your work (see below) |
@@ -39,7 +42,33 @@ A new part in the workshop needs a drawing with the same name: `tests/app-kit.te
    - **Soviets:** cast and riveted. Shield outlines, bowls, overlapping slabs, short fat barrels, gold rims, drums and stacks in pairs.
    - **Allies:** machined and swept. Circles, wedges, panels that end in feather cuts, long square barrels with slots, a yellow eye, thin gaps.
    - **Empire:** folded and lacquered. Hexagons, a narrow waist, petal plates, layered skirts, slim barrels, cream panels in purple frames, one red focal part, a tall crest.
-6. Copy no design from a game, a film or a toy. Learn from real machines.
+6. A part or a body for a rolled card copies no design from a game, a film or a toy: learn from real machines. A researched unit in the library is the opposite: it stays close to its source (see "A model of one real unit").
+
+## A model of one real unit
+
+Every researched unit in the library has a model of its own in `units/`. On 30 December 2026 Mustafa saw five different ships drawn as the same body, and set the rule: "They need to look as or at least be close to the source of inspiration ... Stay close to the source of inspiration where we got it from ... if there's overlap between one unit and another unit, just make them look distinct ... You don't have to copy it one-on-one, but you can at least like try to keep it close as possible."
+
+1. **Look first.** Find pictures of the real unit (its wiki pages, from more sides) before you draw. Never draw from a guess. If no good picture exists, say so.
+2. **Whoever knows the game names it at once.** Get the outline right first, then the two or three parts everybody remembers, then the colours of the real unit. The size of the parts to each other counts more than small details.
+3. **Draw it anew.** Our own pen, our own simpler shapes and the look of the app: chunky, flat paint, ink lines. No textures, no emblems of the game, no copied mesh, no picture in the repository.
+4. **No two alike.** Next to every other unit of its game it is clear which is which, by outline and not only by colour.
+5. **Nothing made up.** Do not add a gun, a wheel or a wing that the real one does not have.
+
+A model is an entry by the unit's id:
+
+```js
+models['sc2.terran.marine'] = {
+  paint: { main, frame, trim, panel, metal, rubber, glow, accent, ink, glass },  // its own ten colours
+  build(rig, u) { ...; rig.main = { ...gun, mouth: [[x, y, z]] }; return { tur } },
+}
+```
+
+- `rig.add(tag, joint, k => { ... })` draws a piece on a joint (`rig.node(parent, [x, y, z], [rx, ry, rz])`). Tags: `body`, `turret`, `main` (the gun), `secondary`, `drive` (what moves it). `tur` is the joint that turns to the target.
+- A unit with a gun sets `rig.main`: the result of `rig.add('main', ...)` with `mouth`, the places where its barrels end in that piece's own frame. `k.moving('recoil', [x, y, z], fn)` holds what jumps back at a shot.
+- What flies hangs on `afloat(rig, height, bob, speed)`. What walks uses `walk`, people `trooper`, vehicles `tracks` and `wheels`: all in `frames.js`, each with its own looks. `sc2-terran-ground.js` has an example of a soldier, a tank and a buggy; `dow1.js` and `pa.js` of beasts and machines with limbs; `sc2-protoss.js` of ships.
+- `k.clear(fn, { cells, full })` makes glass, shields and energy that you can see through.
+- Stay under about 25,000 triangles; a person needs about 7,000.
+- `units/index.js` brings a file in when the first unit of it is pictured. A new game needs a line there.
 
 ## How to look at your work
 
@@ -47,7 +76,7 @@ Run `npm run app` and open `sheet.html` on the address it gives. The page takes 
 
 `sheet.html?v=front,side,top&w=520&h=430&u=[{"side":"allied","plan":"hull-turret","base":"tracks","size":"medium","main":"cannon","parts":[{"at":"roof","draw":"minitur","barrel":"mg"}]}]`
 
-Views: `front`, `back`, `side`, `low`, `top`. `zoom=1.4` comes closer. Judge the outline first, then the middle shapes, then the details. Look for parts that float, holes, faces that are inside out, and black smears.
+A unit with `"model": "<its id in the library>"` shows its own model. Views: `front`, `back`, `side`, `low`, `top`. `zoom=1.4` comes closer. Judge the outline first, then the middle shapes, then the details. Look for parts that float, holes, faces that are inside out, and black smears.
 
 ## The test range
 

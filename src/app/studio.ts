@@ -12,7 +12,7 @@ const drawnParts = (u: DrawnUnit): string[][] => u.parts.filter(p => p.kind !== 
 /** The same for two pictures that look the same. */
 export function nameOf({ of: u, at }: What): string {
   const me = [u.side, u.shape], shape = [u.cls, u.plan, u.base]
-  if (!at) return JSON.stringify([me, shape, u.size, u.main, u.second, drawnParts(u)])
+  if (!at) return JSON.stringify([me, shape, u.size, u.main, u.second, drawnParts(u), u.model])
   if (at === 'body' || at === 'movement') return JSON.stringify([me, shape, at])
   if (at === 'action' || at === 'secondary') return JSON.stringify([me, at === 'action' ? u.main : u.second])
   return JSON.stringify([me, shape, drawnParts(u).find(p => p[0] === at)])

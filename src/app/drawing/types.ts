@@ -46,6 +46,8 @@ export interface DrawnUnit {
   /** The id of its rule-breaker. */
   twist?: string | null
   parts: DrawnPart[]
+  /** The id of a researched unit: the 3D kit may have a model of its own for it (kit/units). */
+  model?: string
 }
 
 /** Where an extra gun points on the body: one angle, or a pair for a gun on each side. */

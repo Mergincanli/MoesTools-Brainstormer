@@ -9,8 +9,10 @@ import { appData } from '../src/app/data.ts'
 import { unitOf } from '../src/app/drawing/draw.ts'
 import { build } from '../src/app/drawing/model.ts'
 import { shapeOf } from '../src/app/drawing/picture.ts'
-import { Kit } from '../src/app/kit/shape.js'
 import { bodies, parts, weapons } from '../src/app/kit/unit.js'
+import { Kit, SLOTS } from '../src/app/kit/shape.js'
+import { fetchModels, models } from '../src/app/kit/units/index.js'
+import { nameOf } from '../src/app/studio.ts'
 
 const app = appData(generatorFile()), read = name => JSON.parse(fs.readFileSync(new URL(`../data/workshop/${name}.json`, import.meta.url), 'utf8'))
 const CLASSES = ['infantry', 'vehicle', 'walker', 'hover', 'aircraft', 'drone'], SIDES = ['soviet', 'allied', 'empire']
@@ -58,7 +60,19 @@ describe('the 3D drawings', () => {
     }
     assert.ok(n > 60)
   })
-  it('builds a picture for every real unit of the library', () => {
+  it('builds a picture for every real unit of the library, from its own model where it has one', async () => {
+    await fetchModels()
     for (const u of libraryFile().units) check(shapeOf(u, app.shop.words), u.name)
+  })
+  it('has models only for units of the library, each in its own ten colours', async () => {
+    await fetchModels()
+    const ids = new Set(libraryFile().units.map(u => u.id))
+    assert.deepEqual(Object.keys(models).filter(id => !ids.has(id)), [])
+    for (const [id, { paint }] of Object.entries(models)) assert.deepEqual(SLOTS.filter(s => !/^#[0-9a-f]{6}$/.test(paint[s])), [], id)
+  })
+  it('keeps the small pictures of two units with their own models apart', () => {
+    const of = id => nameOf({ of: shapeOf(libraryFile().units.find(u => u.id === id), app.shop.words) })
+    assert.notEqual(of('sc2.protoss.void-ray'), of('sc2.protoss.oracle'))
+    assert.notEqual(of('sc2.protoss.phoenix'), of('sc2.protoss.oracle'))
   })
 })

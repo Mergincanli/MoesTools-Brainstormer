@@ -47,7 +47,7 @@ function UnitDetail({ app, lib, open, mix, unit: u }: DetailProps & { unit: Libr
   const reasons = (title: string, list: Reason[]): ComponentChildren => (list.length ? <><h4>{title}</h4><ul>{list.map((r, i) => <li key={i}><b>{link(r.ref)}.</b> {r.why}</li>)}</ul></> : null)
   return (
     <>
-      <div class="dhead" data-side={sideOf(u)}><UnitPicture unit={shapeOf(u, app.shop.words)} big label={`${u.name}, drawn from its class, body, size and guns`} /><Close onClick={() => open(null)} label="Close this card" /></div>
+      <div class="dhead" data-side={sideOf(u)}><UnitPicture unit={shapeOf(u, app.shop.words)} big label={`Our drawing of ${u.name}`} /><Close onClick={() => open(null)} label="Close this card" /></div>
       <h2>{u.name}</h2>
       <p class="soft">{gameTitle(app, u.game)}, {u.faction}</p>
       <p class="say">{u.memorable}</p>

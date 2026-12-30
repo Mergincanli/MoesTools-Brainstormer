@@ -3,6 +3,7 @@
 import { Mesh, OrthographicCamera, PerspectiveCamera, PlaneGeometry, Scene, Vector3 } from 'three'
 import { groundMat, Ink } from './ink.js'
 import { makeUnit } from './unit.js'
+import { fetchModel } from './units/index.js'
 
 const ONE = { side: 'soviet', plan: 'hull-turret', base: 'tracks', size: 'medium', main: 'cannon', parts: [] }
 const FROM = { front: [-.95, .62, 1], back: [.9, .7, -1.05], side: [-1.3, .22, .1], low: [-.8, .28, 1] }
@@ -30,6 +31,7 @@ function camera(view, c, r) {
 }
 
 try {
+  await Promise.all(list.map(u => fetchModel(u.model)))
   list.forEach((u, row) => {
     const scene = new Scene(), rig = makeUnit(u, { paint: u.paint }), floor = new Mesh(new PlaneGeometry(80, 80), groundMat())
     floor.rotation.x = -Math.PI / 2
