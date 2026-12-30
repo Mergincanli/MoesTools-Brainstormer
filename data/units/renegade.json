@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.3.0",
+  "vocab_version": "1.4.0",
   "game": "renegade",
   "units": [
     {
@@ -40,8 +40,8 @@
       },
       "armour": {
         "class": "unarmoured",
-        "models": ["charge-shield", "weak-point"],
-        "notes": "Step 1 of the armour-class steps: the Nod twin's infobox names the Kevlar skin type, which the armour map makes unarmoured, and the soldier rule keeps him there. He has about two and a half times a basic soldier's health but the same size of armour bar. That bar is a second gauge beside health which takes part of each hit until it is empty, and a terminal, a vest or a repair gun fills it again (charged shield). Every soldier in the game takes far more from a hit to the head (weak point, character guide)."
+        "models": ["charge-shield"],
+        "notes": "Step 1 of the armour-class steps: the Nod twin's infobox names the Kevlar skin type, which the armour map makes unarmoured, and the soldier rule keeps him there. He has about two and a half times a basic soldier's health but the same size of armour bar. That bar is a second gauge beside health which takes part of each hit until it is empty, and a terminal, a vest or a repair gun fills it again (charged shield). Every soldier in the game takes far more from a hit to the head (character guide), so no weak point is coded."
       },
       "sensors": {
         "sight": "medium",
@@ -69,7 +69,6 @@
         "notes": "One soldier, one player. As all characters do, he also carries a sidearm and a single time-delayed C4, and can buy a superweapon beacon; these are game-wide and left off. Sakura is his Nod twin, sold at the Hand of Nod with the same rifle, price, health and armour bar; her skill at stealth is background story only, and her class has no cloak."
       },
       "abilities": [],
-      "resources": ["limited-ammo"],
       "on_death": {
         "outcomes": ["respawn"],
         "basis": "in-game",
@@ -97,10 +96,6 @@
         {
           "ref": "weapon:sniper",
           "why": "The streak left by each shot shows watchers where he is, which the cheaper sniper rifle does not do."
-        },
-        {
-          "ref": "armour-model:weak-point",
-          "why": "A head hit does far more to him than a body hit, so a rival marksman can end him with one good shot."
         },
         {
           "ref": "cost:high",
@@ -172,7 +167,6 @@
             "armour",
             "armament/0",
             "crew",
-            "resources",
             "cost_band",
             "strengths",
             "weaknesses",
@@ -201,7 +195,7 @@
       "uncertain": [
         {
           "path": "confidence",
-          "note": "Medium: the play facts rest on one wiki and on two guides by one author, marked as drafts. The manual speaks only of the weapon in a line, and the official website's entry on Havoc is a life story with no play facts. The pages also differ on how the shot travels, which decides a coded term (armament/0/delivery)."
+          "note": "Medium: the play facts rest on one wiki and on two guides by one author, marked as drafts. The manual speaks only of the weapon in a line, and the official website's entry on Havoc is a life story with no play facts."
         },
         {
           "path": "roles/primary",
@@ -229,7 +223,7 @@
         },
         {
           "path": "armament/0/delivery",
-          "note": "The wiki's page and table give the shot a muzzle speed, which the delivery rule reads as a travelling shot. The vehicle guide says the shots arrive at once and cannot be dodged, and EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp) treats any round at least as fast as the figure given here as an instant hit, drawing a beam if the ammunition asks for one. Hitscan was chosen.",
+          "note": "The wiki's page and table give the shot a muzzle speed. The vehicle guide says the shots arrive at once and cannot be dodged, and EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp) treats any round at least as fast as the figure given here as an instant hit, drawing a beam if the ammunition asks for one. Hitscan was chosen.",
           "sources_disagree": true
         },
         {
@@ -325,8 +319,8 @@
       },
       "armour": {
         "class": "unarmoured",
-        "models": ["charge-shield", "weak-point"],
-        "notes": "Step 1 of the armour-class steps: his infobox names the Kevlar skin type, which the armour map makes unarmoured. He has about two and a half times a basic soldier's health but the same size of armour bar. The bar takes part of each hit until empty and is filled again at a terminal, by vests or by repair guns (charged shield). Every soldier takes far more from a hit to the head (weak point, character guide)."
+        "models": ["charge-shield"],
+        "notes": "Step 1 of the armour-class steps: his infobox names the Kevlar skin type, which the armour map makes unarmoured. He has about two and a half times a basic soldier's health but the same size of armour bar. The bar takes part of each hit until empty and is filled again at a terminal, by vests or by repair guns (charged shield). Every soldier takes far more from a hit to the head (character guide), so no weak point is coded."
       },
       "sensors": {
         "sight": "medium",
@@ -354,7 +348,6 @@
         "notes": "One soldier, one player. As all characters do, he also carries a sidearm and a single time-delayed C4, and can buy a superweapon beacon; these are game-wide and left off."
       },
       "abilities": [],
-      "resources": ["limited-ammo"],
       "on_death": {
         "outcomes": ["respawn"],
         "basis": "in-game",
@@ -382,10 +375,6 @@
         {
           "ref": "range:medium",
           "why": "He reaches no further than a standard rifle, so snipers and rocket launchers can open fire first."
-        },
-        {
-          "ref": "armour-model:weak-point",
-          "why": "A head hit does far more than a body hit, and the big mutant look is an easy shape to line up."
         },
         {
           "ref": "cost:high",
@@ -435,7 +424,7 @@
           "kind": "wiki",
           "accessed": "2026-12-27",
           "note": "Gameplay infobox: faction, price, building, health, armour bar, armour type and weapons. The multiplayer section: the two looks, short and mutated large, no Tiberium immunity and the large form as an easy sniper mark. The campaign boss fight is kept apart.",
-          "supports": ["cost_band", "armour", "body", "armament/0", "weaknesses/2", "countered_by/0"]
+          "supports": ["cost_band", "armour", "body", "armament/0", "countered_by/0"]
         },
         {
           "url": "https://cnc.fandom.com/wiki/Scorpion_railgun",
@@ -459,7 +448,7 @@
           "kind": "guide",
           "accessed": "2026-12-27",
           "note": "A player's guide that its author marks as a first draft. Its anti-vehicle section pairs the armoured Sydney with Raveshaw: health and armour, pace of fire and spare rounds, and Sydney's cannon as anti-vehicle, deadly to soldiers, a little slower to ready and with a slightly larger hit area. Also the single running pace and what every class carries.",
-          "supports": ["mobility", "armour", "armament/0", "crew", "resources", "cost_band", "counters/1"]
+          "supports": ["mobility", "armour", "armament/0", "crew", "cost_band", "counters/1"]
         },
         {
           "url": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp",
@@ -486,7 +475,7 @@
         },
         {
           "path": "armament/0/delivery",
-          "note": "The wiki gives a muzzle speed, which the delivery rule would read as a travelling shot, but EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp) treats any round at least as fast as the figure given here as an instant hit, drawing a beam if the ammunition asks for one. The railgun family allows only hitscan, and no page read describes a slow slug.",
+          "note": "The wiki gives a muzzle speed, but EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp) treats any round at least as fast as the figure given here as an instant hit, drawing a beam if the ammunition asks for one. The railgun family allows only hitscan, and no page read describes a slow slug.",
           "sources_disagree": true
         },
         {
@@ -570,7 +559,7 @@
       },
       "armour": {
         "class": "unarmoured",
-        "models": ["charge-shield", "weak-point"],
+        "models": ["charge-shield"],
         "notes": "His page names a kevlar skin, which the registry's armour map reads as unarmoured, and no published figure lifts him. He has two and a half times the health of a free class and an armour bar of the same size: a second gauge that takes part of each hit until it is empty and does not fill again by itself. Terminals, pick-ups and friendly repair guns refill it. Every soldier in the game takes far more from a head hit."
       },
       "sensors": {
@@ -599,7 +588,6 @@
         "notes": "One player is Mobius. He can ride as a passenger in an APC or a Transport Helicopter like any soldier."
       },
       "abilities": [],
-      "resources": ["limited-ammo"],
       "on_death": {
         "outcomes": ["respawn"],
         "basis": "in-game",
@@ -627,10 +615,6 @@
         {
           "ref": "cost:high",
           "why": "A large outlay next to the free classes, lost on every death, and he cannot be bought once the Barracks is destroyed."
-        },
-        {
-          "ref": "armour-model:weak-point",
-          "why": "Extra health does not rescue him from a clean head hit: the character guide says snipers and close shotgun blasts to the head can kill anyone."
         }
       ],
       "countered_by": [
@@ -687,7 +671,7 @@
           "title": "Black Widow Volt auto rifle, Command & Conquer Wiki",
           "kind": "wiki",
           "accessed": "2026-12-27",
-          "supports": ["armament/0", "resources", "strengths/0", "strengths/1", "weaknesses/0", "counters", "memorable"],
+          "supports": ["armament/0", "strengths/0", "strengths/1", "weaknesses/0", "counters", "memorable"],
           "note": "Weapon box (damage type, lingering damage, shot speed, reach, clip, rate, reload), users, and the campaign-only stun."
         },
         {
@@ -699,7 +683,6 @@
             "mobility",
             "armour",
             "armament/0",
-            "resources",
             "on_death",
             "strengths",
             "weaknesses",
@@ -738,7 +721,7 @@
         },
         {
           "path": "armament/0/delivery",
-          "note": "Beam because the gun's page and the Carlos Mendoza page of the Command & Conquer Wiki call the shot a beam and the character guide tells of continuous fire. The gun's page also gives a shot speed, which would mean a travelling shot; EA's released code lands any shot that fast at once.",
+          "note": "Beam because the gun's page and the Carlos Mendoza page of the Command & Conquer Wiki call the shot a beam and the character guide tells of continuous fire. The gun's page also gives a shot speed; EA's released code lands any shot that fast at once.",
           "sources_disagree": true
         },
         {
@@ -759,7 +742,7 @@
         },
         {
           "path": "armour/models",
-          "note": "How the armour bar works rests on the manual (scan on the Command & Conquer Wiki) and EA's Code/Combat/damage.cpp; the head weak spot rests on the guides."
+          "note": "How the armour bar works rests on the manual (scan on the Command & Conquer Wiki) and EA's Code/Combat/damage.cpp; the extra harm from a head hit (armour/notes) rests on the guides."
         },
         {
           "path": "cost_band",
@@ -831,7 +814,7 @@
       },
       "armour": {
         "class": "unarmoured",
-        "models": ["charge-shield", "weak-point"],
+        "models": ["charge-shield"],
         "notes": "Step 1 of the armour-class order: her infobox gives the Kevlar skin type, which the registry's armour map counts as unarmoured. She has twice a free soldier's health and the same armour bar, a second gauge that takes a share of each hit until it is empty and is topped up by vests, terminals and friendly repair guns. Like every soldier she takes far more from a hit to the head."
       },
       "sensors": {
@@ -888,7 +871,6 @@
         "notes": "One player is the soldier."
       },
       "abilities": [],
-      "resources": ["limited-ammo"],
       "on_death": {
         "outcomes": ["respawn"],
         "basis": "in-game",
@@ -922,11 +904,7 @@
           "why": "Extra health or not, she is a soldier on foot with no armour plating, and gunfire and vehicles hurt her in full."
         },
         {
-          "ref": "armour-model:weak-point",
-          "why": "A hit to the head does far more harm, and her work keeps her almost still beside a tank or a terminal."
-        },
-        {
-          "ref": "resource:limited-ammo",
+          "ref": "weapon-trait:finite-ammo",
           "why": "Her charges are a small stock that comes back only at a purchase terminal in her own buildings."
         }
       ],
@@ -1052,10 +1030,6 @@
       "confidence": "medium",
       "uncertain": [
         {
-          "path": "roles/primary",
-          "note": "Step 2 speaks of a unit whose only weapon is a tool, and she also carries charges that hurt. Support is kept, as the batch's registry note settles, because her job is the repair gun's."
-        },
-        {
           "path": "roles/secondary",
           "note": "Anti-infantry follows from the blast of her charges, their double damage to soldiers and the anti-personnel label that the proximity C4 page (https://cnc.fandom.com/wiki/Feather_proximity_C4) puts on the mines; area denial follows from the mines. No source gives her either label."
         },
@@ -1066,7 +1040,7 @@
         },
         {
           "path": "armament/0/delivery",
-          "note": "The weapons table gives the gun a shot speed, which the delivery rule alone would read as a travelling shot. EA's code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp) settles a hit at once from that very speed upward, and the repair gun's page (https://cnc.fandom.com/wiki/Gizmo_repair_gun) shows a stream kept on the target, so beam is used.",
+          "note": "The weapons table gives the gun a shot speed. EA's code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/bullet.cpp) settles a hit at once from that very speed upward, and the repair gun's page (https://cnc.fandom.com/wiki/Gizmo_repair_gun) shows a stream kept on the target, so beam is used.",
           "sources_disagree": true
         },
         {
@@ -1116,7 +1090,7 @@
         },
         {
           "path": "armour/models",
-          "note": "The manual shows the armour bar but not how it works. That it takes a share of each hit until it is empty is in EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp); the weak spot at the head rests on the guides."
+          "note": "The manual shows the armour bar but not how it works. That it takes a share of each hit until it is empty is in EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp); the extra harm from a head hit (armour/notes) rests on the guides."
         }
       ],
       "fit_notes": [
@@ -1234,7 +1208,7 @@
       },
       "armour": {
         "class": "unarmoured",
-        "models": ["charge-shield", "weak-point"],
+        "models": ["charge-shield"],
         "notes": "Step 1 of the armour-class order: his infobox gives the Kevlar skin type, which the registry's armour map counts as unarmoured. He has half as much health again as a free soldier and the same armour bar, and like every soldier takes far more from a hit to the head."
       },
       "sensors": {
@@ -1450,7 +1424,7 @@
         },
         {
           "path": "armour/models",
-          "note": "The manual shows the armour bar but not how it works. That it takes a share of each hit until it is empty is in EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp); the weak spot at the head rests on the guides."
+          "note": "The manual shows the armour bar but not how it works. That it takes a share of each hit until it is empty is in EA's released code (https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/damage.cpp); the extra harm from a head hit (armour/notes) rests on the guides."
         }
       ],
       "fit_notes": [
@@ -1546,7 +1520,7 @@
       },
       "armour": {
         "class": "unarmoured",
-        "models": ["charge-shield", "weak-point"],
+        "models": ["charge-shield"],
         "notes": "Step 1 of the armour-class steps decided: the infobox names the Kevlar skin that the armour map puts with plain flesh, and the free soldiers are no tougher by class. Besides health he has an armour bar that takes part of each hit until it is empty and is refilled by pickups, terminals or a friendly repair gun. Like every soldier he takes far more from a hit to the head. The sources split on how his total is shared: the wiki gives him twice as much armour as health, the character guide the reverse. Either way the total is about half again that of a free soldier."
       },
       "sensors": {
@@ -1583,7 +1557,6 @@
           "patterns": ["cloak"]
         }
       ],
-      "resources": ["limited-ammo"],
       "on_death": {
         "outcomes": ["respawn"],
         "basis": "in-game"
@@ -1622,7 +1595,7 @@
           "why": "Base defences that see through the cloak: a powered Advanced Guard Tower spots him from any distance and kills him at once. GDI's small guard towers, found on some maps, spot him too and work without power. Destroying the power plant blinds only the big tower."
         },
         {
-          "ref": "role:marksman",
+          "ref": "weapon:sniper",
           "why": "Once the shimmer shows, after a shot or at close quarters, he stands out as a fine mark for a sniper."
         },
         {
@@ -1695,7 +1668,6 @@
             "armour/notes",
             "armour/models",
             "armament/0/traits",
-            "resources",
             "abilities/0",
             "strengths/0",
             "weaknesses/0",
@@ -1708,7 +1680,7 @@
           "kind": "wiki",
           "accessed": "2026-12-27",
           "note": "Weapon box and Gameplay section: range, rate, clip, spare rounds, reload, burn, instant hit and noise.",
-          "supports": ["armament/0", "resources", "strengths/1", "strengths/2", "weaknesses/1", "countered_by/2"]
+          "supports": ["armament/0", "strengths/1", "strengths/2", "weaknesses/1", "countered_by/2"]
         },
         {
           "url": "https://raw.githubusercontent.com/electronicarts/CnC_Renegade/main/Code/Combat/smartgameobj.cpp",
@@ -1734,10 +1706,6 @@
         {
           "path": "roles/secondary",
           "note": "Scout and raider both rest on the always-on cloak (step 4) and are listed in the order of the roles list. Scout needs information to be part of the job; the wiki's remark that he spies on GDI forces is what supports it."
-        },
-        {
-          "path": "crew/basis",
-          "note": "Read as in-game because the player is this soldier. The wording of the basis rule lists lone soldiers among proposals, which is taken here to mean those of strategy games."
         },
         {
           "path": "armament/0/delivery",
@@ -1854,7 +1822,7 @@
       },
       "armour": {
         "class": "unarmoured",
-        "models": ["charge-shield", "weak-point"],
+        "models": ["charge-shield"],
         "notes": "A kevlar skin, which the registry's armour map reads as unarmoured. Health and armour bar match the free rifle soldier's. The bar is a second gauge that takes part of each hit until it is empty and does not fill again by itself; terminals, pick-ups and friendly repair guns refill it. Every soldier in the game takes far more from a head hit."
       },
       "sensors": {
@@ -1883,7 +1851,6 @@
         "notes": "One player is the trooper. He can ride as a passenger in an APC or a Transport Helicopter like any soldier."
       },
       "abilities": [],
-      "resources": ["limited-ammo"],
       "on_death": {
         "outcomes": ["respawn"],
         "basis": "in-game",
@@ -1959,7 +1926,7 @@
           "title": "Vulture shotgun, Command & Conquer Wiki",
           "kind": "wiki",
           "accessed": "2026-12-27",
-          "supports": ["armament/0", "resources", "weaknesses/0", "weaknesses/1", "countered_by/0"],
+          "supports": ["armament/0", "weaknesses/0", "weaknesses/1", "countered_by/0"],
           "note": "Weapon box: pellets, reach, shot speed, rate of fire, clip, spare ammunition, reload, and damage multipliers against vehicles and structures."
         },
         {
@@ -1973,7 +1940,6 @@
             "mobility",
             "armour",
             "armament/0",
-            "resources",
             "on_death",
             "strengths",
             "weaknesses/2",
@@ -2011,7 +1977,7 @@
         },
         {
           "path": "armament/0/delivery",
-          "note": "The gun's page gives a shot speed, which would mean a travelling shot, but EA's released code lands any shot that fast at once, so hitscan, which is also the shotgun family's default.",
+          "note": "The gun's page gives a shot speed, but EA's released code lands any shot that fast at once, so hitscan, which is also the shotgun family's default.",
           "sources_disagree": true
         },
         {
@@ -2025,7 +1991,7 @@
         },
         {
           "path": "armour/models",
-          "note": "How the armour bar works rests on the manual (scan on the Command & Conquer Wiki) and EA's Code/Combat/damage.cpp; the head weak spot rests on the guides."
+          "note": "How the armour bar works rests on the manual (scan on the Command & Conquer Wiki) and EA's Code/Combat/damage.cpp; the extra harm from a head hit (armour/notes) rests on the guides."
         },
         {
           "path": "countered_by/2",

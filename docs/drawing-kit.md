@@ -11,7 +11,7 @@ You only make shapes. The ink (`ink.js`) and the paint (`paint.js`) do the rest.
 | `shape.js` | the pen, `Kit`: every shape comes from it |
 | `rig.js` | the places of a unit where parts hang |
 | `unit.js` | puts a unit together from what the generator says |
-| `tank.js`, `tanks2.js`, `carriers.js`, `walkers.js`, `air.js`, `people.js`, `beasts.js`, `bodies4.js` | bodies, and what they move on |
+| `tank.js`, `tanks2.js`, `carriers.js`, `walkers.js`, `air.js`, `people.js`, `beasts.js`, `bodies4.js`, `cruisers.js` | bodies, and what they move on |
 | `weapons.js`, `weapons-kinetic.js`, `weapons-energy.js`, `weapons-rare.js` | guns, by the `draw` name in `data/workshop/words.json` |
 | `parts.js`, `parts-gear.js`, `parts-beast.js` | extra parts, by the `draw` name in `data/workshop/parts.json` |
 | `soles.js` | what a walker wears on its feet |

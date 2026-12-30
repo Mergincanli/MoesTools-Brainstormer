@@ -10,8 +10,8 @@ What the research covers so far, and where it is thin. Every number is counted f
 - **Patterns:** 119, without the 3 that were merged or rejected. 98 of them are known from five or more franchises, and 1 from one only.
 - **Thinnest classes:** Naval (research only) (5 units), Drone / support (7 units) and Hovercraft (13 units).
 - **No tier:** 20 units. **No price:** 9 units.
-- **Rule breaks:** 99, on 65 units. These are real units that do something our rules call unusual.
-- **Vocabulary gaps:** 290 notes on 162 units. The most are on roles (84), body plans (34) and mobility types (31). In 218 of them the word lists have no such term; in the other 72 they have it, and the field rules chose another.
+- **Rule breaks:** 76, on 58 units. These are real units that do something our rules call unusual.
+- **Vocabulary gaps:** 262 notes on 153 units. The most are on roles (72), mobility types (31) and mechanics without a pattern of their own (26). In 198 of them the word lists have no such term; in the other 64 they have it, and the field rules chose another.
 
 ## 1. Games by class
 
@@ -243,33 +243,24 @@ many units break may be too strict.
 
 | What the unit has | Units | Which |
 |---|---:|---|
+| Disabler / control (roles) without any of these: weapon-trait "Stun", weapon-trait "Root / pin", weapon-trait "Silence / disarm", weapon-trait "Slow", damage "Cryo", damage "EMP", category "Control", pattern "Take control" | 7 | Talos (Warhammer 40,000: Dawn of War), Harlequin (Warhammer 40,000: Dawn of War), Kroot Carnivores (Warhammer 40,000: Dawn of War), Jerome-092 (Halo Wars 2), Colossus (Halo Wars 2), Sickle (Command & Conquer: Red Alert 3), Mothership (StarCraft II) |
 | Unique (availability) below T2 | 6 | Jerome-092 (Halo Wars 2), Kinsano's Cyclops (Halo Wars 2), Hunter Captain (Halo Wars 2), Anna Kos (Iron Harvest), Olga Morozova (Iron Harvest), Commander (Planetary Annihilation) |
 | On foot (mobility types) with Very slow (speed bands) | 4 | Saboteur (Command & Conquer 3: Tiberium Wars), William Mason (Iron Harvest), Elemental (MechWarrior / BattleTech), Queen (StarCraft II) |
-| Radar (sensor traits) on the class Naval (research only) | 4 | Plan B (Supreme Commander), Salem Class (Supreme Commander), Uashavoh (Supreme Commander), Atlantis (Supreme Commander) |
-| Sniper (weapon families) with Structures (target types) | 4 | Shadow Team (Command & Conquer 3: Tiberium Wars), Jarmen Kell (Command & Conquer: Generals), Anna Kos (Iron Harvest), Havoc (Command & Conquer: Renegade) |
 | Artillery / siege (roles) without any of these: delivery "Lobbed", delivery "Drop", range "Long" or more | 3 | M.A.D. Tank (Command & Conquer: Red Alert), Ravager (StarCraft II), Swarm Host (StarCraft II) |
-| Burrow / submerge (mobility traits) on the class Naval (research only) | 3 | Plan B (Supreme Commander), Uashavoh (Supreme Commander), Atlantis (Supreme Commander) |
 | Cannon (weapon families) with Kinetic (damage types) | 3 | Technical (Command & Conquer: Generals), Hatchetman HCT-3F (MechWarrior / BattleTech), Atlas AS7-D (MechWarrior / BattleTech) |
-| Rotorcraft (body plans) with Huge (sizes) | 3 | Battlecruiser (StarCraft II), Tempest (StarCraft II), Carrier (StarCraft II) |
+| Sniper (weapon families) with Structures (target types) | 3 | Jarmen Kell (Command & Conquer: Generals), Anna Kos (Iron Harvest), Havoc (Command & Conquer: Renegade) |
 | Anti-armour (roles) without any of these: damage "Armour-piercing", damage "Energy", damage "Electric", damage "EMP", pattern "Infest a vehicle" | 2 | Battle Bus (Command & Conquer: Generals), Engineers (Iron Harvest) |
-| Creature (body plans) with Hover (mobility types) | 2 | Talos (Warhammer 40,000: Dawn of War), Archon (StarCraft II) |
-| Disc (body plans) with Huge (sizes) | 2 | Mothership (StarCraft II), Vimana (Tempest Rising) |
-| Fixed-gun hull (body plans) with Free aim (aim / mount) | 2 | Basilisk (Warhammer 40,000: Dawn of War), Flame Tank (Command & Conquer: Renegade) |
 | Huge (sizes) below T3 | 2 | Kaiju (Planetary Annihilation), Habitat Walker (Universe at War: Earth Assault) |
 | Humanoid (body plans) with Auto-target (aim / mount) | 2 | Anna Kos (Iron Harvest), Drone Operator (Tempest Rising) |
-| Interceptor (armour models) on the class Naval (research only) | 2 | Salem Class (Supreme Commander), Uashavoh (Supreme Commander) |
 | Melee weapon (weapon families) with Kinetic (damage types) | 2 | Buzzers (Command & Conquer 3: Tiberium Wars), Enlightened (Tempest Rising) |
 | Stun (weapon traits) below T2 | 2 | Anna Kos (Iron Harvest), Multigunner IFV (Command & Conquer: Red Alert 3) |
 | Torpedoes (weapon families) on the class Walker / mech | 2 | Commander (Planetary Annihilation), Monkeylord (Supreme Commander) |
 | Unarmoured (armour classes) with Medium (sizes) | 2 | Hydralisk (StarCraft II), Mutalisk (StarCraft II) |
-| Amphibious (mobility traits) on the class Naval (research only) | 1 | Salem Class (Supreme Commander) |
 | Anti-air (roles) without any of these: target "High air" | 1 | Viper (StarCraft II) |
-| Autocannon (weapon families) on the class Naval (research only) | 1 | Salem Class (Supreme Commander) |
-| Cannon (weapon families) on the class Naval (research only) | 1 | Salem Class (Supreme Commander) |
-| Creature (body plans) on the class Hovercraft | 1 | Talos (Warhammer 40,000: Dawn of War) |
 | Creature (body plans) with Auto-target (aim / mount) | 1 | Brood Lord (StarCraft II) |
+| Creature (body plans) with Hover (mobility types) | 1 | Archon (StarCraft II) |
 | Drone launcher (weapon families) with Armour-piercing (damage types) | 1 | Drone Operator (Tempest Rising) |
-| Guided missiles (weapon families) on the class Naval (research only) | 1 | Atlantis (Supreme Commander) |
+| Fixed-gun hull (body plans) with Free aim (aim / mount) | 1 | Flame Tank (Command & Conquer: Renegade) |
 | Heavy (armour classes) with Small (sizes) | 1 | Hunter Captain (Halo Wars 2) |
 | Hover (mobility types) on the class Walker / mech | 1 | Archon (StarCraft II) |
 | Hover (mobility types) with Slow (speed bands) | 1 | Devourer Tank (Command & Conquer 3: Tiberium Wars) |
@@ -278,7 +269,6 @@ many units break may be too strict.
 | Humanoid mech (body plans) on the class Hovercraft | 1 | Mecha Tengu (Command & Conquer: Red Alert 3) |
 | Humanoid mech (body plans) with Hover (mobility types) | 1 | Mecha Tengu (Command & Conquer: Red Alert 3) |
 | Humanoid mech (body plans) with Hovering flight (mobility types) | 1 | Sky Lord (Universe at War: Earth Assault) |
-| Laser (weapon families) on the class Naval (research only) | 1 | Uashavoh (Supreme Commander) |
 | Laser (weapon families) with Armour-piercing (damage types) | 1 | Hunter (Halo Wars) |
 | Laser (weapon families) with Kinetic (damage types) | 1 | Multigunner IFV (Command & Conquer: Red Alert 3) |
 | Launcher rack (body plans) with Radial (aim / mount) | 1 | Manhattan (Planetary Annihilation) |
@@ -288,9 +278,6 @@ many units break may be too strict.
 | Melee weapon (weapon families) with High air (target types) | 1 | Arbiter (Halo Wars) |
 | Melee weapon (weapon families) with Low air (target types) | 1 | Arbiter (Halo Wars) |
 | Melee weapon (weapon families) with Ram / kamikaze (weapon delivery) | 1 | Tempest Sphere (Tempest Rising) |
-| Multi-turret giant (body plans) below T3 | 1 | Kaiju (Planetary Annihilation) |
-| Multi-turret giant (body plans) on the class Hovercraft | 1 | Kaiju (Planetary Annihilation) |
-| Multi-turret giant (body plans) with Hover (mobility types) | 1 | Kaiju (Planetary Annihilation) |
 | On foot (mobility types) with Very fast (speed bands) | 1 | Chrono Legionnaire (Command & Conquer: Red Alert 2) |
 | Open mount (body plans) with Body aim (aim / mount) | 1 | Prophet of Regret (Halo Wars) |
 | Pilot eject (on death) on the class Infantry | 1 | William Mason (Iron Harvest) |
@@ -298,15 +285,11 @@ many units break may be too strict.
 | Railgun / gauss (weapon families) with Energy (damage types) | 1 | Raveshaw (Command & Conquer: Renegade) |
 | Railgun / gauss (weapon families) with Projectile (weapon delivery) | 1 | Executioner (Gladiator) (MechWarrior / BattleTech) |
 | Repair tool (weapon families) with Hitscan (weapon delivery) | 1 | Field Mechanic (Command & Conquer: Red Alert) |
-| Rockets (weapon families) on the class Naval (research only) | 1 | Plan B (Supreme Commander) |
-| Spider frame (body plans) on the class Hovercraft | 1 | Tomb Spyder (Warhammer 40,000: Dawn of War) |
 | Spider frame (body plans) on the class Tank / ground vehicle | 1 | Spider Tank (Command & Conquer 4: Tiberian Twilight) |
-| Spider frame (body plans) with Hover (mobility types) | 1 | Tomb Spyder (Warhammer 40,000: Dawn of War) |
 | Spider frame (body plans) with Wheels (mobility types) | 1 | Spider Tank (Command & Conquer 4: Tiberian Twilight) |
 | Super-heavy (armour classes) below T3 | 1 | Habitat Walker (Universe at War: Earth Assault) |
 | Tesla / electric (weapon families) with Armour-piercing (damage types) | 1 | Voltaic Tank (Tempest Rising) |
 | Tesla / electric (weapon families) with Energy (damage types) | 1 | Mobius (Command & Conquer: Renegade) |
-| Transport (roles) on the class Naval (research only) | 1 | Atlantis (Supreme Commander) |
 | Wheels (mobility types) with Very slow (speed bands) | 1 | SHM-68 "Nakovalnya" (Iron Harvest) |
 
 ## 7. Vocabulary gaps
@@ -318,8 +301,8 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 
 | Where | Notes | No such term | Another term won |
 |---|---:|---:|---:|
-| Roles | 84 | 18 | 66 |
-| Body plans | 34 | 34 |  |
+| Roles | 72 | 14 | 58 |
+| Body plans | 21 | 21 |  |
 | Mobility types | 31 | 31 |  |
 | Damage types | 13 | 9 | 4 |
 | Mechanics without a pattern of their own | 26 | 26 |  |
@@ -328,20 +311,18 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Unit classes | 4 | 4 |  |
 | What happens on death | 6 | 6 |  |
 | Armour models and classes | 7 | 6 | 1 |
-| Everything else | 63 | 62 | 1 |
+| Everything else | 60 | 59 | 1 |
 
 ### Roles
 
 | Unit | Got | Wanted |
 |---|---|---|
-| Black Hand (Command & Conquer 4: Tiberian Twilight) | Frontline assault, Area denial | an anti-structure (base-breaking) role |
+| Black Hand (Command & Conquer 4: Tiberian Twilight) | Frontline assault, Anti-infantry, Area denial | an anti-structure (base-breaking) role |
 | Bloodthirster (Warhammer 40,000: Dawn of War) | Frontline assault | a role for a building breaker that fights up close |
 | Scarab (Halo Wars 2) | Anti-infantry, Anti-armour, Anti-air | an anti-structure role |
-| Shroud (Halo Wars 2) | Buffer / aura | a protector role for units that hide or shield allies |
 | Kinsano's Cyclops (Halo Wars 2) | Anti-infantry, Frontline assault, Area denial | an anti-structure (anti-building) role |
 | Bluehawk (Planetary Annihilation) | Frontline assault | skirmisher |
 | Manhattan (Planetary Annihilation) | Frontline assault | mobile bomb (or siege) |
-| Nyx (Planetary Annihilation) | none | an electronic-warfare or concealment role |
 | Submarine (Command & Conquer: Red Alert) | Frontline assault | an anti-ship role |
 | Carrier (StarCraft II) | Frontline assault | Assault is written as a short to medium range brawler; this is a long-reach capital ship that fights through drones, and no role names that job. |
 | Warp Prism (StarCraft II) | Transport | a role for a unit that is itself a spawn point |
@@ -350,24 +331,18 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Salem Class (Supreme Commander) | Artillery / siege | an anti-ship role |
 | Uashavoh (Supreme Commander) | Frontline assault | an anti-ship or anti-submarine role |
 | Tempest Sphere (Tempest Rising) | Anti-infantry, Frontline assault | a base-breaking (anti-structure) role |
-| Seer (Universe at War: Earth Assault) | Buffer / aura | a protector role |
-| Field Inverter (Universe at War: Earth Assault) | Buffer / aura | a protector role |
-| Beam Cannon (Command & Conquer 3: Tiberium Wars) | Artillery / siege, Buffer / aura | Anti-air *(another term won)* |
+| Beam Cannon (Command & Conquer 3: Tiberium Wars) | Artillery / siege | Anti-air *(another term won)* |
 | Zone Shatterer (Command & Conquer 3: Tiberium Wars) | Anti-infantry | Anti-armour *(another term won)* |
 | Spartan (Command & Conquer 4: Tiberian Twilight) | Anti-armour, Frontline assault | Area denial *(another term won)* |
 | Spider Tank (Command & Conquer 4: Tiberian Twilight) | Anti-armour | Raider / flanker *(another term won)* |
 | Bloodthirster (Warhammer 40,000: Dawn of War) | Frontline assault | Anti-armour *(another term won)* |
-| Harlequin (Warhammer 40,000: Dawn of War) | Scout / recon | Disabler / control *(another term won)* |
 | Tomb Spyder (Warhammer 40,000: Dawn of War) | anti-infantry, with anti-air and engineer | Support *(another term won)* |
 | Squiggoth (Warhammer 40,000: Dawn of War) | Transport | Artillery / siege *(another term won)* |
 | Living Saint (Warhammer 40,000: Dawn of War) | Frontline assault | Raider / flanker *(another term won)* |
-| Kroot Carnivores (Warhammer 40,000: Dawn of War) | Anti-infantry | Disabler / control *(another term won)* |
 | Battle Bus (Command & Conquer: Generals) | Transport, Anti-infantry, Anti-armour | Area denial *(another term won)* |
 | Brute Chieftain (Halo Wars) | Frontline assault, Disabler / control, Anti-infantry | Anti-armour *(another term won)* |
 | Cyclops (Halo Wars) | Frontline assault | Artillery / siege *(another term won)* |
 | Skitterer (Halo Wars 2) | Buffer / aura, Anti-infantry | Scout / recon *(another term won)* |
-| Jerome-092 (Halo Wars 2) | Infiltrator / saboteur, Anti-armour | Disabler / control *(another term won)* |
-| Colossus (Halo Wars 2) | Anti-armour, Anti-infantry | Disabler / control *(another term won)* |
 | Jackrabbit (Halo Wars 2) | Scout / recon, Raider / flanker | Anti-armour *(another term won)* |
 | Anna Kos (Iron Harvest) | Anti-infantry, Support, Disabler / control | Marksman / overwatch *(another term won)* |
 | Anna Kos (Iron Harvest) | Anti-infantry, Support, Disabler / control | Scout / recon *(another term won)* |
@@ -377,13 +352,11 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Phoenix Hawk LAM PHX-HK2 (MechWarrior / BattleTech) | Frontline assault, Anti-infantry | Raider / flanker *(another term won)* |
 | Locusts (Planetary Annihilation) | Frontline assault | Raider / flanker *(another term won)* |
 | Minelayer (Command & Conquer: Red Alert, Allied Forces) | area-denial alone | Anti-armour *(another term won)* |
-| Mobile Gap Generator (Command & Conquer: Red Alert) | Buffer / aura | Support *(another term won)* |
 | M.A.D. Tank (Command & Conquer: Red Alert) | Artillery / siege | Anti-armour *(another term won)* |
 | Robot Tank (Command & Conquer: Red Alert 2) | Anti-armour, Frontline assault | Raider / flanker *(another term won)* |
 | Magnetron (Command & Conquer: Red Alert 2) | Artillery / siege, Disabler / control | Anti-armour *(another term won)* |
-| Mastermind (Command & Conquer: Red Alert 2) | Anti-infantry, Frontline assault | Anti-armour *(another term won)* |
+| Mastermind (Command & Conquer: Red Alert 2) | Anti-infantry, Disabler / control, Frontline assault | Anti-armour *(another term won)* |
 | Kirov Airship (Command & Conquer: Red Alert 3) | Artillery / siege | Anti-armour *(another term won)* |
-| Sickle (Command & Conquer: Red Alert 3) | Anti-infantry, Scout / recon, Frontline assault | Disabler / control *(another term won)* |
 | Havoc (Command & Conquer: Renegade) | Anti-infantry | Anti-air *(another term won)* |
 | Hotwire (Command & Conquer: Renegade) | Anti-infantry, Area denial | Anti-armour *(another term won)* |
 | Mobile Rocket Launcher System (Command & Conquer: Renegade) | Artillery / siege, Anti-armour | Anti-air *(another term won)* |
@@ -393,7 +366,6 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Archon (StarCraft II) | Frontline assault, Anti-infantry | Anti-air *(another term won)* |
 | Disruptor (StarCraft II) | Anti-infantry | Artillery / siege *(another term won)* |
 | High Templar (StarCraft II) | Disabler / control, Area denial | Anti-infantry *(another term won)* |
-| Mothership (StarCraft II) | Buffer / aura, Area denial | Disabler / control *(another term won)* |
 | Sentry (StarCraft II) | Area denial, Buffer / aura | Scout / recon *(another term won)* |
 | Stalker (StarCraft II) | Anti-armour, Frontline assault | Anti-air *(another term won)* |
 | Stalker (StarCraft II) | Anti-armour, Frontline assault | Raider / flanker *(another term won)* |
@@ -417,7 +389,6 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Tempest Sphere (Tempest Rising) | Anti-infantry, Frontline assault | Anti-armour *(another term won)* |
 | Drone Operator (Tempest Rising) | Anti-armour, Anti-air | Scout / recon *(another term won)* |
 | The Founder (Universe at War: Earth Assault) | Frontline assault, Engineer / builder | Transport *(another term won)* |
-| Vertigo (Universe at War: Earth Assault) | Raider / flanker, Scout / recon | Disabler / control *(another term won)* |
 
 ### Body plans
 
@@ -427,13 +398,10 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Mobile Construction Vehicle (Command & Conquer (Tiberian Dawn)) | Troop carrier | an enclosed utility or cargo hull with no troop compartment |
 | Buzzers (Command & Conquer 3: Tiberium Wars) | Creature | a swarm body plan |
 | Scorpion Tank (Command & Conquer 4: Tiberian Twilight) | Hull with turret | a tail-mounted gun on a tracked hull with grappling arms |
-| Talos (Warhammer 40,000: Dawn of War) | Creature | a floating war engine with claws and a tail |
-| Tomb Spyder (Warhammer 40,000: Dawn of War) | Spider frame | a floating construct with hanging limbs |
 | Ghost (Halo Wars) | Fixed-gun hull | open bike frame with fixed guns |
 | Elephant (Halo Wars) | Troop carrier | It is a mobile troop factory rather than a carrier; no body plan describes a vehicle that unfolds into a building. |
 | Anna Kos (Iron Harvest) | Humanoid | a soldier with an animal partner (a humanoid body plus a beast) |
 | Phoenix Hawk LAM PHX-HK2 (MechWarrior / BattleTech) | Fixed-wing | a winged 'Mech, half fighter and half walker |
-| Kaiju (Planetary Annihilation) | Multi-turret giant | hover warship hull |
 | Locusts (Planetary Annihilation) | Micro-bot | swarm cloud |
 | Manhattan (Planetary Annihilation) | Launcher rack | a bomb carrier hull |
 | Minelayer (Command & Conquer: Red Alert, Allied Forces) | Troop carrier | an enclosed utility or cargo hull with no troop compartment |
@@ -442,20 +410,10 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Mastermind (Command & Conquer: Red Alert 2) | Hull with turret | a tracked hull carrying an emitter dome and no gun |
 | Slave Miner (Command & Conquer: Red Alert 2) | Hull with turret | a body plan for a large hauler or mobile refinery |
 | Archon (StarCraft II) | Creature | a floating energy figure |
-| Carrier (StarCraft II) | Rotorcraft | a body plan for a hovering capital warship |
 | Disruptor (StarCraft II) | Disc | a floating sphere |
-| Mothership (StarCraft II) | Disc | a body plan for a hovering capital warship |
-| Oracle (StarCraft II) | Rotorcraft | a body plan for a small hovering spacecraft |
-| Phoenix (StarCraft II) | Rotorcraft | a body plan for a small hovering spacecraft |
-| Tempest (StarCraft II) | Rotorcraft | a body plan for a hovering capital warship |
-| Void Ray (StarCraft II) | Rotorcraft | a body plan for a hovering warship |
-| Warp Prism (StarCraft II) | Rotorcraft | a body plan for a small hovering spacecraft |
-| Battlecruiser (StarCraft II) | Rotorcraft | a body plan for a hovering capital warship |
 | Hellion (StarCraft II) | Open mount | a light enclosed buggy with a weapon on its frame |
 | Tempest Sphere (Tempest Rising) | Fixed-gun hull | a sphere body: an armoured ball whose whole hull is the weapon |
 | Sentinel (Tempest Rising) | Open mount | a scout car or armoured car body with one gun mount |
-| Thunderhead (Tempest Rising) | Rotorcraft | a body plan for a floating alien hull with no rotors or wings |
-| Vimana (Tempest Rising) | Disc | a body plan for a huge flying pyramid or floating fortress |
 | Sky Lord (Universe at War: Earth Assault) | Humanoid mech | flying humanoid mech |
 
 ### Mobility types
@@ -621,11 +579,9 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | `armament/mount` | Atlas AS7-D (MechWarrior / BattleTech) | Limited arc | a way to record a rear-facing mount |
 | `armament/mount` | Firestarter FS9-H (MechWarrior / BattleTech) | Limited arc | rear-facing arc |
 | `armament/mount` | Sickle (Command & Conquer: Red Alert 3) | Limited arc | split arcs: several mounts that together cover the whole circle, with only some able to bear on one target |
-| `armament/range` | Yak (Command & Conquer: Red Alert) | Off-screen | long (the band its reach alone gives) |
 | `armament/slot` | Shieldmaiden (Tempest Rising) | acquired | a way to mark a weapon change that a commander power (a doctrine) adds |
 | `body` | Mobile Construction Vehicle (Command & Conquer (Tiberian Dawn)) | box-carrier at size huge | a structure class and body for a deployed building form |
 | `body/size` | Raveshaw (Command & Conquer: Renegade) | small | a way to record a choice of looks with a different hitbox |
-| `combos` | Orca (Command & Conquer (Tiberian Dawn)) | damage:energy | a link for a side's support power (here the Ion Cannon strike) |
 | `combos` | Hacker (Command & Conquer: Generals) | no link for the Internet Center | a link kind for a friendly building that a unit works with |
 | `cost_band/band` | Enlightened (Tempest Rising) | Very low | a free value, or null allowed for a unit that is never bought in a game with costs |
 | `countered_by` | Atlas (Planetary Annihilation) | class:aircraft | an orbital target or class |
@@ -662,7 +618,6 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | `resources` | Devourer Tank (Command & Conquer 3: Tiberium Wars) | (none) | a stock of charged shots refilled from the map |
 | `resources` | Phoenix Hawk LAM PHX-HK2 (MechWarrior / BattleTech) | Shared heat, Fuel | limited-ammo as a third |
 | `resources` | Enlightened (Tempest Rising) | none | a way to record that the unit is itself its side's second resource |
-| `resources` | Orlok the Eternal (Universe at War: Earth Assault) | Limited ammo | ammunition gathered by the unit's own close attacks |
 | `sensors/traits` | Mobile Gap Generator (Command & Conquer: Red Alert) | none | an always-on area shroud for the enemy, if shroud-area gets a sensor-trait twin |
 | `sensors/traits` | Colossus (StarCraft II) | none | sees up onto higher ground |
 | `sensors/traits` | Monkeylord (Supreme Commander) | Radar | sonar (finds only things in water) |

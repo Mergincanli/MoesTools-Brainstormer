@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.3.0",
+  "vocab_version": "1.4.0",
   "game": "hw1",
   "units": [
     {
@@ -59,7 +59,7 @@
           "damage": "kinetic",
           "mount": "limited-arc",
           "delivery": "projectile",
-          "range": "off-screen",
+          "range": "long",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
           "traits": ["anti-air"],
           "summary": "Three small turrets, one on the cab roof and one at each rear side, that pick targets on their own while the Elephant is deployed. They do extra damage to light foot soldiers and to aircraft, and little to heavy armour and buildings.",
@@ -74,7 +74,7 @@
           "damage": "explosive",
           "mount": "free-aim",
           "delivery": "projectile",
-          "range": "off-screen",
+          "range": "long",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
           "traits": ["anti-air"],
           "condition": "After the Defense Turrets upgrade is bought, and only while deployed.",
@@ -258,10 +258,6 @@
         {
           "path": "armament/0/slot",
           "note": "No weapon works in the base form, so there is no primary. The turrets are a weapon that the deploy mode brings to an unarmed form, entered as alternate with its condition."
-        },
-        {
-          "path": "armament/0/range",
-          "note": "Off-screen by the range rule: in the stock data the machine guns reach a little past the Elephant's own sight. The upgraded data file cuts their reach to under it."
         },
         {
           "path": "armament/1",
@@ -1885,7 +1881,7 @@
           "damage": "explosive",
           "mount": "free-aim",
           "delivery": "projectile",
-          "range": "off-screen",
+          "range": "long",
           "can_target": ["low-air", "high-air"],
           "traits": ["homing", "anti-air"],
           "summary": "The main gun: a turret on top that turns all the way round and sends a stream of crystal needles which chase their target and burst. It is for aircraft only, and the game's damage table gives it several times its normal damage against them. It reaches about three times as far as the Marines' rifle, further than the Vampire itself sees. It falls silent while the stasis holds a target."
@@ -1898,7 +1894,7 @@
           "damage": "energy",
           "mount": "limited-arc",
           "delivery": "projectile",
-          "range": "off-screen",
+          "range": "long",
           "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
           "traits": [],
           "summary": "Two side turrets with a limited swing that fire plasma bolts at the same time as the needler. Their reach equals the needler's. In the game's damage table they do extra harm to soldiers and a little extra to medium vehicles, but well under full harm to heavy vehicles and buildings."
@@ -2072,10 +2068,6 @@
         {
           "path": "armament/0/can_target",
           "note": "Only the air layers are listed. The Vampire's own pages, the Summit table and the manual all present it as an anti-air gun, and its TargetPriority in the tactics file names only flying targets. Halo Nation's Heavy Needler page (https://halo.fandom.com/wiki/Heavy_Needler) opens by calling soldiers on the ground the weapon type's first target, but it covers several games there, and its Halo Wars part keeps to the anti-aircraft use."
-        },
-        {
-          "path": "armament/0/range",
-          "note": "Off-screen comes only from the reach test: in the data the needler reaches long and past the Vampire's own line of sight. No page calls it a very long-range weapon or says it needs a spotter, so long is how it may feel in play. The same holds for the plasma cannons (armament/1/range), whose reach is equal."
         },
         {
           "path": "armament/1",
@@ -2259,10 +2251,10 @@
       "mobility": {
         "base": "rotor",
         "handling": "strafe",
-        "traits": [],
+        "traits": ["boost"],
         "speed": "fast",
         "speed_raw": 2.5,
-        "notes": "The game data gives it two and a half times the Marines' pace, on the edge that goes to fast. At stock it is slower than the Vampire, Hawk and Hornet and about twice as quick as the Vulture. The Boost upgrade adds a burst at about three times its normal pace, which makes it quicker than anything else in the game; the boost trait is not coded, since it takes an upgrade."
+        "notes": "The game data gives it two and a half times the Marines' pace, on the edge that goes to fast. At stock it is slower than the Vampire, Hawk and Hornet and about twice as quick as the Vulture. The Boost upgrade adds a burst at about three times its normal pace, which makes it quicker than anything else in the game; that button, once bought, gives the boost trait."
       },
       "body": {
         "plan": "rotorcraft",
@@ -2840,10 +2832,10 @@
       "mobility": {
         "base": "hover",
         "handling": "drift",
-        "traits": [],
+        "traits": ["boost"],
         "speed": "very-fast",
         "speed_raw": 4,
-        "notes": "Rides an anti-gravity drive. The game data gives it four times a Marine's speed, about twice that of the Scorpion and Wraith main battle tanks, level with the UNSC Warthog and a little above the Brute Chopper. Drift is the hover default; the Strafe upgrade lets it juke sideways, and the Boosted Ram is a dash at a chosen target rather than a free burst."
+        "notes": "Rides an anti-gravity drive. The game data gives it four times a Marine's speed, about twice that of the Scorpion and Wraith main battle tanks, level with the UNSC Warthog and a little above the Brute Chopper. Drift is the hover default; the Strafe upgrade lets it juke sideways, and the Boosted Ram, a dash at a chosen target once its upgrade is bought, gives the boost trait."
       },
       "body": {
         "plan": "casemate",
@@ -3044,7 +3036,7 @@
         },
         {
           "path": "armour/models",
-          "note": "The stock Ghost has no dodge: the tactics file's dodge action is switched on by the second upgrade (techs.xml, https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml). So the model is a single health bar, by the Stock values rule and as the batch note does for upgrade shields. A reading that codes what an upgrade adds as a term would give evasive instead."
+          "note": "The stock Ghost has no dodge: the tactics file's dodge action is switched on by the second upgrade (techs.xml, https://raw.githubusercontent.com/coconutbird/ensemble-assets/1e8ced921a6dd099c4eac0936aa2f737c5d84ae6/save/root.era/data/techs.xml). So the model is a single health bar, by the Stock values rule."
         },
         {
           "path": "mobility/base",

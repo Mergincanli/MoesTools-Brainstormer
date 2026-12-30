@@ -83,7 +83,7 @@ export function patternUse({ games, units, patterns }) {
 
 const labelOf = (vocab, list, id) => vocab[list]?.terms.find(t => t.id === id)?.label ?? id
 // The word list behind the kinds of link a rule's "requires" names.
-const LINK_LIST = { damage: 'damage-types', delivery: 'weapon-delivery', range: 'range-bands', speed: 'speed-bands', target: 'target-types', hits: 'target-types' }
+const LINK_LIST = { damage: 'damage-types', delivery: 'weapon-delivery', range: 'range-bands', speed: 'speed-bands', target: 'target-types', hits: 'target-types', 'weapon-trait': 'weapon-traits', category: 'pattern-categories' }
 
 /** A recorded rule break in plain words, from the exact rule string the validator writes. */
 export function ruleInWords(rule, { vocab, patterns = [] }) {

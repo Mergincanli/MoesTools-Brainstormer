@@ -480,7 +480,7 @@ Written for pilot round 1, then checked and extended to Uprising's skirmish unit
   - Weapon range and sight are both in cells (WEAPON.CPP, TECHNO.CPP), so the off-screen test, which compares the two, works.
 - **Band outcomes to expect (not errors).**
   - The rifle's reach of 3 is among the game's shortest, so the Medium, Heavy and Mammoth Tanks' guns come out long.
-  - Aircraft list sight 0, so their sight band is short, and the Hind, Yak and MiG guns come out off-screen.
+  - Aircraft list sight 0, so their sight band is short. Their straight guns (the Yak's, the Hind's) are not off-screen for that; missiles that are long by their reach still are.
   - Also off-screen: the Artillery, V2, both submarines, the Cruiser, the Destroyer's missiles (by their reach against aircraft) and the Rocket Soldier's rockets.
 - **Faction and availability traps.**
   - Skirmish sides, by the infobox: the MRJ is Allied; the Transport Helicopter, Yak and MiG are Soviet (their Allied versions are campaign-only); the APC and the Spy are Allied (their Soviet versions are campaign-only). The Phase Transport is campaign-only.

@@ -1,5 +1,7 @@
 # Batch R2: rule problems (Renegade and Kane's Wrath)
 
+**Since 30 December 2026** the rule round is in (word lists 1.4.0). [The list](../r5/rule-fix/README.md) says what changed for each question, and which ones need no change. The text below is as it was before the round.
+
 This is the second list of the batch. It holds what was unclear, silent or odd in the rules while the 22 units of Renegade and Kane's Wrath were coded: 19 new items, 300 to 318. The first list is [rule-problems.md](rule-problems.md). Batch R5 numbers its own items up to 281, so this list starts at 300. Every unit is coded by the current rule meanwhile. No word list or rule has been changed.
 
 **Recodes** says which units would change if Mustafa says yes.

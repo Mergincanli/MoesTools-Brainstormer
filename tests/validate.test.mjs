@@ -223,6 +223,13 @@ const cases = [
     const d = load(dir, UNITS); const u = unit(d, 'hammer-tank'); assert.equal(u.class, 'vehicle')
     u.armour.models.push('downed-revive'); dump(dir, UNITS, d)
   }],
+  ['unit: a ship never breaks a class list', '', 'ok', dir => {
+    assert.ok(!term(load(dir, VOCAB('armour-models')), 'downed-revive').classes.includes('naval'))
+    edit(dir, 'data/units/supcom.json', d => { const u = unit(d, 'salem'); assert.equal(u.class, 'naval'); u.armour.models.push('downed-revive') })
+  }],
+  ['card: a ship card gets no pass on class lists', "is not for class 'naval'", 'error', dir => {
+    const c = load(dir, CARD); c.parts.class = 'naval'; dump(dir, CARD, c)
+  }],
   ['word lists with different versions', "differs from the other word lists'", 'error', dir => {
     const v = load(dir, VOCAB('rarity')); v.version = '0.0.1'; dump(dir, VOCAB('rarity'), v)
   }],

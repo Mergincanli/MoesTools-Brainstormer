@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.3.0",
+  "vocab_version": "1.4.0",
   "game": "ra1",
   "units": [
     {
@@ -1242,12 +1242,6 @@
       ],
       "fit_notes": [
         {
-          "path": "roles",
-          "used": "buffer",
-          "wanted": "support",
-          "note": "Its job is hiding teammates, which is team support, but support's requires (a repair tool, or a repair or resupply pattern) fail. Roles step 2 (unarmed) finds no listed role that fits: buffer is for making allies stronger and scout for finding enemies. Steps 3 to 5 need a weapon, so step 6 gives buffer, the closest role whose requires it meets: the field covers nearby teammates like an aura, though it hides them rather than making them stronger. The wiki's own role line calls it a support unit."
-        },
-        {
           "path": "sensors/traits",
           "used": "none",
           "wanted": "an always-on area shroud for the enemy, if shroud-area gets a sensor-trait twin",
@@ -2241,10 +2235,10 @@
           "damage": "kinetic",
           "mount": "body-aim",
           "delivery": "hitscan",
-          "range": "off-screen",
+          "range": "long",
           "can_target": ["infantry", "ground-vehicle", "structure", "naval"],
           "traits": [],
-          "summary": "Two guns fire together in strafing passes. It fires only when its nose points almost straight at the target, and each burst is aimed at a point straight ahead along its heading, well inside its full reach, so the fire follows the plane's line of flight. The manual says one pass can wipe out a group of soldiers on the march. Small-arms warhead; ground and sea targets only, and the wiki has Yaks raiding outlying buildings too. Force-firing a patch of ground sets off the mines there. It carries 15 bursts, then flies home to reload. Reach is a bit over one and a half times the rifle's; it bands off-screen only because aircraft have no sight range of their own."
+          "summary": "Two guns fire together in strafing passes. It fires only when its nose points almost straight at the target, and each burst is aimed at a point straight ahead along its heading, well inside its full reach, so the fire follows the plane's line of flight. The manual says one pass can wipe out a group of soldiers on the march. Small-arms warhead; ground and sea targets only, and the wiki has Yaks raiding outlying buildings too. Force-firing a patch of ground sets off the mines there. It carries 15 bursts, then flies home to reload. Reach is a bit over one and a half times the rifle's."
         }
       ],
       "crew": {
@@ -2418,7 +2412,7 @@
         },
         {
           "path": "armament/0/range",
-          "note": "Off-screen follows from aircraft having no sight range at all, as the registry notes expect; by reach alone the gun is long, and the manual grades its Range as Short, a grade the bands do not read."
+          "note": "By reach alone the gun is long; the manual grades its Range as Short, a grade the bands do not read."
         },
         {
           "path": "roles/secondary",
@@ -2436,14 +2430,6 @@
         {
           "path": "on_death",
           "note": "Bail-out, basis in-game: the reference copy of Rules.ini (OpenRA's raclassic repository, https://raw.githubusercontent.com/OpenRA/raclassic/master/ref/Rules.ini) marks the Yak as crewed, and the cited AIRCRAFT.CPP parachutes a rifleman from a crewed aircraft that is shot down, nine times in ten, where a soldier can stand. The copy is not cited, as the entry already has five sources."
-        }
-      ],
-      "fit_notes": [
-        {
-          "path": "armament/0/range",
-          "used": "off-screen",
-          "wanted": "long (the band its reach alone gives)",
-          "note": "Every RA1 aircraft has a nil sight range in the game data, so any gun an aircraft carries reaches past its sight and bands off-screen. In play this is a short strafing gun, not a weapon that fires beyond its view; a rule for units whose sight is nil would help."
         }
       ],
       "researched_by": "batch r1, agent J04-RA1",
@@ -2797,7 +2783,7 @@
           "path": "mobility/traits",
           "used": "none",
           "wanted": "burrow, as an automatic dive",
-          "note": "The sub dives and surfaces by itself, with no key, and naval-submerged already says it moves under water and surfaces to act. The burrow trait is a key, and its class list leaves out naval, so it is not coded; the passive ability carries the burrow pattern."
+          "note": "The sub dives and surfaces by itself, with no key, and naval-submerged already says it moves under water and surfaces to act. The burrow trait is a key, so it is not coded; the passive ability carries the burrow pattern."
         }
       ],
       "researched_by": "batch r1, agent J04-RA1",

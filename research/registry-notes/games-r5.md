@@ -178,7 +178,7 @@ Written in the batch R5 preparation (26 December 2026), before any `supcom` unit
   - Riders die with the transport: on_death.notes. Tier 1 transports have no guns; tier 2 ones and the Continental do.
   - Sources disagree on whether a tier 1 transport can lift an ACU: say so in an uncertain entry.
 - **Shields.**
-  - Personal: armour model regen-shield (Titan, Obsidian, Harbinger Mark IV; on commanders only when bought).
+  - Personal: armour model regen-shield (Titan, Obsidian, Harbinger Mark IV). A commander has to buy its shield, so it is no model there: say it in armour.notes.
   - Dome: one passive linking `raise-shield` (Parashield, Asylum, Athanah, Bulwark, Fatboy, Continental; the UEF commanders' bubble when bought). Its side fires out through it, enemies can walk in, and it comes back some time after it is drained. No mobile Cybran unit has a shield ([Shield](https://supcom.fandom.com/wiki/Shield)).
 - **Armour class** (no armour map; the data has no armour type).
   - Step 2 never applies. Light, Medium and Heavy in type names, and lightly or heavily armoured in one-liners, belong to the job, as in Planetary Annihilation.
@@ -210,7 +210,7 @@ Written in the batch R5 preparation (26 December 2026), before any `supcom` unit
   - Below the surface a unit is off radar and out of sight, though sonar finds it. Only torpedoes and depth charges can target it, and only torpedoes and tactical missiles fire from there ([Submerged](https://supcom.fandom.com/wiki/Submerged)). A gun that lists naval reaches surface ships only: say so in its summary.
   - Hover: mobility hover. Torpedoes cannot hit it.
   - Amphibious (walks on the sea bed) and AmphibiousFloating (the UEF and Cybran engineers, the Sparky): the trait amphibious. A walker on the sea bed is submerged but has no dive order, so no `burrow`. Torpedoes list naval; say that they also hit units on the sea bed.
-  - The Salem is a destroyer that also walks ashore, slowly, on a plain move order: naval-surface with the trait amphibious (a break to record in atypical) and no mode.
+  - The Salem is a destroyer that also walks ashore, slowly, on a plain move order: naval-surface with the trait amphibious and no mode.
 - **Crushing** (trait crush): Galactic Colossus, Monkeylord, Megalith and Ythotha. They flatten walls and land units, but not commanders or experimentals. The [Massive](https://supcom.fandom.com/wiki/Massive) page leaves out only the Fatboy, so the Scathis is open. No ordinary vehicle crushes.
 - **Regeneration** (armour model self-repair): only where the data's `RegenRate` is above zero (commanders and most experimentals).
 
@@ -432,7 +432,7 @@ Written in the batch R5 preparation (26 December 2026), before any `dow1` unit i
 - **How the Role words read.**
   - These name a role: Transport; Scout; Builder (engineer); Healer (support); Artillery and Siege (siege); Anti-Vehicle and Anti-Armor (anti-armour); Anti-Infantry.
   - These name none, so step 1 goes on: Basic troops, Elite troops, Versatile, Fast Attack, Close-Combat Specialists, Fire Support, Infantry Support, Troop Support, Heavy Support, HQ, Leader, Psyker, Powerful Character, Helper, and the lines of the Bloodthirster and the Avatar, which name no job.
-  - Enhances Infantry (many leaders) names none either: it is neither the label nor an alias of buffer. A leader can get buffer from the buttons and auras on its page at roles.primary step 2. At roles.secondary step 2 only a button or mode of every copy counts: an aura or a standing boost is a passive and gives no rank there, and a researched button counts at step 5.
+  - Enhances Infantry (many leaders) names none either: it is neither the label nor an alias of buffer. A leader can get buffer from the buttons and auras on its page at roles.primary step 2. At roles.secondary step 2 only what every copy has counts: a button or mode, and, for buffer alone, an aura or field that is always on (no other passive gives a rank there, and a leader's boost to the squad he has joined is no aura); a researched button counts at step 5.
   - Anti-heavy weapons (Assault Marines, Raptors, Stormboyz) means squads that carry heavy weapons. It is not anti-armour.
   - Some lines name more than one role: Gretchin (builder, scout), Bonesinger (builder, support), Whirlwind (artillery, anti-infantry), Squiggoth (transport, siege), Land Raider (transport, anti-vehicle, siege). Settle them as step 1 says. Both builders come out as engineer.
   - Siege is used freely. The short-ranged siege of the Dreadnought, Killa Kan and Wraithlord fails the role's requires. The long-range siege note on the Predator, Chaos Predator, Looted Leman Russ, Fire Prism, Land Raider and Defiler counts only when the stock main weapon passes siege's coding rule and its range band.
@@ -474,7 +474,7 @@ Written in the batch R5 preparation (26 December 2026). The first three bullets 
   - Neither patch lists a change to these, but for the Ohm Robot (125 before Patch 3). Mirabel's current page shows her reach (225): use that one, not the older 200.
 - **Range bands**, against the Ohm Robot's 150: short up to 104, medium 105 to 225, long above 225.
   - Long: Conqueror (240), the two production walkers (250), Vertigo (250), Inquisitor (255), Science Walker (270) and Sky Lord (280).
-  - Off-screen, since they shoot past their own sight: Amplifier (280 against 270) and Field Inverter (275 against 240).
+  - Past their own sight: Amplifier (280 against 270) and Field Inverter (275 against 240). The Field Inverter fires a straight gun, so it is long. The Amplifier's page speaks of others scouting for it: settle its band by the range rule when it is coded.
 - **Speed bands**, against the Ohm Robot's 1.5: Blade Trooper and Mirabel list two speeds, and the higher one is for long trips only. Take the lower for the band (1.3 and 1.5) and put the other in mobility.notes. A Masari unit takes its Light speed.
 - **Prices.** Take the price on the unit page: for the Hierarchy, the one before Cost Optimizers. Multiply a Masari price by ten and show the sum in cost_band.raw. Never use the price tables for the global map in the fan FAQ: other prices and another exchange rate.
 - **Gates.**
@@ -542,5 +542,5 @@ Written in the batch R5 preparation (26 December 2026). The first three bullets 
   - Step 1, steps up: the registry maps Vehicle Medium to medium. The six tanks of the cost anchor go up to heavy: Predator, Chaos Predator, Leman Russ, Looted Tank, Ravager, Hammerhead. The Baneblade and the Restored Monolith go up to super-heavy.
   - Step 2: nothing. Low, Medium and High are grades inside each family of armour types, so Daemon Medium is not our medium.
   - Commander (not mapped): a commander the size of a soldier is light by the soldier rule; one in a suit bigger than a soldier is medium. Most weapons do less to this type than to any infantry type. Some units that are no commanders carry it too (Harlequin, Seer Council, Mad Dok, Techpriest Enginseer, Mega Armored Nobz).
-  - Daemon Medium and High (not mapped): one the size of a soldier follows the soldier rule; a monster goes on to step 5. Most weapons hurt Daemon High about as little as they hurt a main battle tank. The Squiggoth has it too. Super-heavy only by check A.
+  - Daemon Medium and High (not mapped): one the size of a soldier follows the soldier rule, except that this note steps the Living Saint up to medium, since her armour takes about as little from most weapons as a main battle tank's; a monster goes on to step 5. Most weapons hurt Daemon High about as little as they hurt a main battle tank. The Squiggoth has it too. Super-heavy only by check A.
 - **Pages that are missing or thin on both wikis.** No unit page for the Tau Commander, XV8 Crisis, XV88 Broadside, Barracuda, Skyray, Drone Harbinger, Ethereal, Greater Knarloc, Vespid, Krootox, Kroot Shaper and Kroot Hound Pack, the Haemonculus, or the Imperial Guard's Command Squad and General. Use the manuals and the race page. The Commissar, Priest and Psyker have pages only under `Dark Crusade/`. Chaos and Imperial Guard buildings have no `Soulstorm/` page.

@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.3.0",
+  "vocab_version": "1.4.0",
   "game": "dow1",
   "units": [
     {
@@ -683,13 +683,13 @@
       "introduced_in": "dow1-soulstorm",
       "faction": "dark-eldar",
       "name": "Talos",
-      "flavour_affinity": [],
+      "flavour_affinity": ["soviet"],
       "class": "hover",
       "nature": "crewed-machine",
       "availability": "open",
       "roles": {
-        "primary": "logistics",
-        "secondary": ["assault"]
+        "primary": "assault",
+        "secondary": ["logistics", "disabler"]
       },
       "tier": {
         "band": "t2",
@@ -710,9 +710,9 @@
         "notes": "Floats on anti-gravity motors. A little faster than a Space Marine, the reference, and about three quarters of the pace of the Predator, the main tank. A later Definitive Edition patch made it faster; that is not used. Drift is the hover default."
       },
       "body": {
-        "plan": "beast",
+        "plan": "floating-hull",
         "size": "large",
-        "notes": "A floating torture engine; its icon shows a scorpion-like shape with claws and a raised tail."
+        "notes": "A floating torture engine; its icon shows a scorpion-like shape with claws and a raised tail. A war engine that floats, so a floating hull."
       },
       "armour": {
         "class": "medium",
@@ -727,19 +727,8 @@
       },
       "armament": [
         {
-          "name": "Talos Stinger",
-          "slot": "primary",
-          "family": "machine-gun",
-          "damage": "kinetic",
-          "mount": "free-aim",
-          "delivery": "hitscan",
-          "range": "medium",
-          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
-          "summary": "A light gun that fires a very fast stream of weak hits, at about rifle reach. It does a little to soldiers, vehicles, fliers and buildings alike, and is much less accurate on the move."
-        },
-        {
           "name": "Talos Claw",
-          "slot": "secondary",
+          "slot": "primary",
           "family": "blades",
           "damage": "melee",
           "mount": "free-aim",
@@ -747,6 +736,17 @@
           "range": "melee",
           "can_target": ["infantry", "ground-vehicle", "structure"],
           "summary": "The real weapon: bladed claws that hit very hard up close and wear down morale. Far weaker against buildings than against units, and it cannot reach fliers."
+        },
+        {
+          "name": "Talos Stinger",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "summary": "A light gun that fires a very fast stream of weak hits, at about rifle reach. It does a little to soldiers, vehicles, fliers and buildings alike, and is much less accurate on the move."
         }
       ],
       "crew": {
@@ -889,23 +889,15 @@
       "confidence": "high",
       "uncertain": [
         {
-          "path": "roles/primary",
-          "note": "The manual's paragraph is the only official description. Its one role word is the soul harvesting, which names logistics, so the first step stops there, although the unit is clearly brought to fight. Assault is the other reading."
-        },
-        {
           "path": "roles/secondary",
-          "note": "Assault by its armour and short-to-medium main reach. Anti-infantry was not taken: the stinger does nearly as much to vehicles as to soldiers, and Wildfire hurts every ground kind alike."
+          "note": "Disabler from the bought Wildfire, which knocks soldiers down (step 5). Anti-infantry was not taken: the stinger does nearly as much to vehicles as to soldiers, and Wildfire hurts every ground kind alike."
         },
         {
-          "path": "armament/0/slot",
-          "note": "The wiki box lists the ranged weapon first, so it is the main weapon by the order rule, though the claws do most of the harm and the manual speaks only of the melee attack."
-        },
-        {
-          "path": "armament/0/family",
+          "path": "armament/1/family",
           "note": "No page read describes the shot. Machine gun rests on its very fast, unbroken fire; small arms, as a dart gun, is the other choice."
         },
         {
-          "path": "armament/0/delivery",
+          "path": "armament/1/delivery",
           "note": "Family default; no page says how the shot travels."
         },
         {
@@ -925,10 +917,6 @@
           "note": "It floats, so it is a hovercraft by movement, though it fights like a creature or walker."
         },
         {
-          "path": "body/plan",
-          "note": "Creature rests on the scorpion-like shape in the unit icon; no body plan is made for a floating war engine."
-        },
-        {
           "path": "body/size",
           "note": "No footprint is given and no size example names it."
         },
@@ -939,10 +927,6 @@
         {
           "path": "mobility/speed",
           "note": "The wiki box shows the newer, faster figure. The 2.8.0 notes give the old one, which falls in the same band."
-        },
-        {
-          "path": "abilities/0/kind",
-          "note": "No page says whether the gathering is held or runs on by itself once ordered."
         },
         {
           "path": "abilities/1/patterns",
@@ -967,12 +951,6 @@
       "researched_by": "batch r5, agent d5-dow1",
       "fit_notes": [
         {
-          "path": "body/plan",
-          "used": "beast",
-          "wanted": "a floating war engine with claws and a tail",
-          "note": "No body plan for a hovercraft fits a shape like this."
-        },
-        {
           "path": "abilities/1/patterns",
           "used": "ground-slam",
           "wanted": "a random burst of blasts all round",
@@ -981,14 +959,9 @@
       ],
       "atypical": [
         {
-          "path": "body/plan",
-          "rule": "bodies:beast classes hover",
-          "note": "A creature-like torture engine that floats, so it is classed as a hovercraft."
-        },
-        {
-          "path": "body/plan",
-          "rule": "bodies:beast allowed.mobility hover",
-          "note": "It rides on anti-gravity motors, which the creature body plan does not list."
+          "path": "roles/secondary/1",
+          "rule": "roles:disabler requires weapon-trait:stun|weapon-trait:root|weapon-trait:silence|weapon-trait:slow|damage:cryo|damage:emp|category:control|pattern:mind-control",
+          "note": "The bought Wildfire knocks soldiers down, which the wiki uses to shake off attackers; its patterns are not control patterns."
         }
       ]
     },
@@ -1004,7 +977,7 @@
       "availability": "limited",
       "roles": {
         "primary": "anti-infantry",
-        "secondary": ["scout"]
+        "secondary": ["disabler", "scout"]
       },
       "tier": {
         "band": "t2",
@@ -1042,19 +1015,8 @@
       },
       "armament": [
         {
-          "name": "Shrieker Cannon",
-          "slot": "primary",
-          "family": "small-arms",
-          "damage": "kinetic",
-          "mount": "free-aim",
-          "delivery": "hitscan",
-          "range": "medium",
-          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
-          "summary": "A light hand-held gun with the same reach as the basic Space Marine rifle. It does its best work on soldiers, less on commanders and daemons, and only scratches vehicles, aircraft and buildings. It costs its victims a little morale as well."
-        },
-        {
           "name": "Riveblade",
-          "slot": "secondary",
+          "slot": "primary",
           "family": "blades",
           "damage": "melee",
           "mount": "free-aim",
@@ -1062,6 +1024,17 @@
           "range": "melee",
           "can_target": ["infantry", "ground-vehicle", "structure"],
           "summary": "The blade used at touching distance, far harder hitting than the gun. It strikes commanders with its full force, ordinary soldiers with much less, and barely marks vehicles and buildings. Its quick blows also wear down morale."
+        },
+        {
+          "name": "Shrieker Cannon",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "summary": "A light hand-held gun with the same reach as the basic Space Marine rifle. It does its best work on soldiers, less on commanders and daemons, and only scratches vehicles, aircraft and buildings. It costs its victims a little morale as well."
         }
       ],
       "crew": {
@@ -1257,15 +1230,15 @@
           "note": "The version 1.2 box says second tier. The Soul Shrine page of the Dawn of War Wiki (https://dow.fandom.com/wiki/Soulstorm/Soul_Shrine) calls that building the step up to it, and the Webway Assembly page (https://dow.fandom.com/wiki/Soulstorm/Webway_Assembly) asks the Harlequin for nothing else. The batch registry note takes a different step, the Mobilize for War research, as the Eldar second one. No page puts the Harlequin in another tier, so the box is followed."
         },
         {
-          "path": "armament/0/family",
+          "path": "armament/1/family",
           "note": "No source describes the shot. Coded small arms from its light damage that does little to vehicles, not from the word cannon in its name."
         },
         {
-          "path": "armament/0/delivery",
+          "path": "armament/1/delivery",
           "note": "No source says how the shot travels, so the family default is used."
         },
         {
-          "path": "armament/0/can_target",
+          "path": "armament/1/can_target",
           "note": "Air targets rest on a small share in the air column of the weapon box; the game has one air layer, so both air kinds are listed."
         },
         {
@@ -1290,12 +1263,12 @@
         "status": "unchecked"
       },
       "researched_by": "batch r5, agent d4-dow1",
-      "fit_notes": [
+      "fit_notes": [],
+      "atypical": [
         {
-          "path": "roles",
-          "used": "scout",
-          "wanted": "disabler",
-          "note": "The dance scatters and throws down whole squads, which is its advertised job, but no stun, slow or control pattern stands behind it, so the disabler role cannot be claimed."
+          "path": "roles/secondary/0",
+          "rule": "roles:disabler requires weapon-trait:stun|weapon-trait:root|weapon-trait:silence|weapon-trait:slow|damage:cryo|damage:emp|category:control|pattern:mind-control",
+          "note": "Dance of Death, a button of every copy, throws soldiers down, and the wiki uses it to break up big groups; no weapon or control pattern backs it."
         }
       ]
     },
@@ -1364,7 +1337,7 @@
           "slot": "secondary",
           "family": "machine-gun",
           "damage": "kinetic",
-          "mount": "free-aim",
+          "mount": "limited-arc",
           "delivery": "hitscan",
           "range": "short",
           "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
@@ -1557,13 +1530,6 @@
           "note": "The fast-enemy matchup is reasoned from the cannon's dead zone, its poor aim at moving targets and the unit's frailty."
         }
       ],
-      "atypical": [
-        {
-          "path": "body/plan",
-          "rule": "bodies:casemate allowed.aim-models free-aim",
-          "note": "No source places the heavy bolter, so it takes its family's default mount, which a fixed-gun hull does not list."
-        }
-      ],
       "fit_notes": [],
       "review": {
         "status": "unchecked"
@@ -1603,9 +1569,9 @@
         "notes": "Floats above the ground and is hit by ground weapons like any vehicle. A little faster than a Space Marine, the reference, and about three quarters of the pace of the Predator, the main tank. The wiki calls it slow for a vehicle. Drift is the hover default."
       },
       "body": {
-        "plan": "spider-frame",
+        "plan": "floating-hull",
         "size": "large",
-        "notes": "A big floating machine with two heavy claws, spider-like by name. No page read describes its legs."
+        "notes": "A big floating machine with two heavy claws, spider-like by name. No page read describes its legs. A war engine that floats, so a floating hull."
       },
       "armour": {
         "class": "medium",
@@ -1637,7 +1603,7 @@
           "damage": "energy",
           "mount": "free-aim",
           "delivery": "beam",
-          "range": "off-screen",
+          "range": "long",
           "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
           "condition": "Bought on the Spyder for power. It replaces one of the two claws.",
           "summary": "A ranged particle beam that strikes a single target again and again. It reaches further than a rifle and further than the Spyder itself can see. It works best on soldiers, does fair harm to fliers, little to tougher tanks, and it aims badly while the Spyder moves.",
@@ -1827,12 +1793,8 @@
           "note": "The wiki calls it the Necrons' walker but files it under hover units. It is classed by how it moves. Walker is the other choice."
         },
         {
-          "path": "nature",
-          "note": "The unit page counts it among machines that serve the sleeping Necrons by themselves, never using the word robot. No page shows anyone inside. Read strictly, the rule for silent sources would make a hover unit crewed."
-        },
-        {
           "path": "body/plan",
-          "note": "Spider frame rests on the name and the unit icon; no page describes legs, and it floats. The creature body plan is the other choice."
+          "note": "No page describes its shape beyond two claws. Floating hull because the wiki files it under its hover units; spider frame, from its name and icon, is the other reading, since the wiki also calls it the Necrons' walker."
         },
         {
           "path": "body/size",
@@ -1853,10 +1815,6 @@
         {
           "path": "abilities/2/patterns",
           "note": "The scarab button gathers no bodies: it takes power and health, and a lasting squad stands beside the Spyder at once. Producing a unit in the field fits that, though nothing has to be waited for. Raise from remains, which can also be paid with own health, is the other choice."
-        },
-        {
-          "path": "abilities/0/kind",
-          "note": "No page says whether the gathering is held or runs on by itself once ordered; channel is taken because it is work that lasts and stops the unit attacking."
         },
         {
           "path": "armament/1/family",
@@ -1901,24 +1859,6 @@
           "used": "anti-infantry, with anti-air and engineer",
           "wanted": "support",
           "note": "Official text names support as one of its jobs, because it returns dead infantry to the fight. The role asks for a heal, repair or resupply part, and building new squads out of bodies is none of these."
-        },
-        {
-          "path": "body/plan",
-          "used": "spider-frame",
-          "wanted": "a floating construct with hanging limbs",
-          "note": "Every body plan for a hovercraft is a craft or a hull; this is a hovering machine with claws."
-        }
-      ],
-      "atypical": [
-        {
-          "path": "body/plan",
-          "rule": "bodies:spider-frame classes hover",
-          "note": "A hovering machine with a spider-like frame, classed as a hovercraft because it floats."
-        },
-        {
-          "path": "body/plan",
-          "rule": "bodies:spider-frame allowed.mobility hover",
-          "note": "The spider frame floats instead of walking on its legs."
         }
       ]
     },
@@ -2356,9 +2296,9 @@
         "notes": "A single armoured woman with large wings."
       },
       "armour": {
-        "class": "light",
+        "class": "medium",
         "models": ["self-repair"],
-        "notes": "The soldier rule decided: she is soldier-sized and the game gives her the armour type of the greatest daemons, far tougher than any infantry armour and about as hard to hurt as a battle tank against most weapons. Her health is nonetheless low for a relic unit. She heals slowly by herself."
+        "notes": "Step 1, by a step that the game note names: she is soldier-sized, but the game gives her the armour type of the greatest daemons, far tougher than any infantry armour and about as hard to hurt as a battle tank against most weapons, so she is medium, one class above what the soldier rule alone would give. Her health is nonetheless low for a relic unit. She heals slowly by herself."
       },
       "sensors": {
         "sight": "medium",
@@ -2451,7 +2391,7 @@
       ],
       "weaknesses": [
         {
-          "ref": "armour-class:light",
+          "ref": "armour-class:medium",
           "why": "She is frail next to other relic units, tough as her armour type is, and can be brought down far sooner than they can."
         },
         {
@@ -2570,7 +2510,7 @@
         },
         {
           "path": "armour/class",
-          "note": "Her armour type takes about as little from most weapons as a main battle tank, which would read as heavy; the soldier rule makes a soldier-sized unit with tougher armour light."
+          "note": "Her armour type takes about as little from most weapons as a main battle tank, which would read as heavy, while her health is low for a relic unit and the soldier rule alone would give light. The game note puts her at medium."
         },
         {
           "path": "body/size",
@@ -2937,7 +2877,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Scout ranks first, at step 4, on his long sight, his detection and light armour. Two roles tie at step 5 with one option each: anti-armour from the researched Plasma Pistol, which the launch manual labels as an anti-armour weapon, and buffer from the researched Word of the Emperor. The order of the roles list puts anti-armour first. The wiki's damage table shows the pistol at its best against heavy infantry and doing little to heavy vehicles, so the manual may mean body armour, and buffer is the other reading. The morale boost to a joined squad is a passive and gives no rank; Weaken Resolve stops nobody from acting, so it gives no disabler."
+          "note": "Scout ranks first, at step 4, on his long sight, his detection and light armour. Two roles tie at step 5 with one option each: anti-armour from the researched Plasma Pistol, which the launch manual labels as an anti-armour weapon, and buffer from the researched Word of the Emperor. The order of the roles list puts anti-armour first. The wiki's damage table shows the pistol at its best against heavy infantry and doing little to heavy vehicles, so the manual may mean body armour, and buffer is the other reading. The morale boost reaches only the squad he has joined, so it is no aura and gives no rank; Weaken Resolve stops nobody from acting, so it gives no disabler."
         },
         {
           "path": "abilities/0",
@@ -2997,7 +2937,7 @@
       "availability": "open",
       "roles": {
         "primary": "anti-infantry",
-        "secondary": []
+        "secondary": ["disabler"]
       },
       "tier": {
         "band": "t1",
@@ -3280,12 +3220,12 @@
         "status": "unchecked"
       },
       "researched_by": "batch r5, agent d4-dow1",
-      "fit_notes": [
+      "fit_notes": [],
+      "atypical": [
         {
-          "path": "roles",
-          "used": "anti-infantry",
-          "wanted": "disabler",
-          "note": "The researched leap stuns and knocks most enemies down, but the leap pattern is movement and no stun or control part backs a disabler role."
+          "path": "roles/secondary/0",
+          "rule": "roles:disabler requires weapon-trait:stun|weapon-trait:root|weapon-trait:silence|weapon-trait:slow|damage:cryo|damage:emp|category:control|pattern:mind-control",
+          "note": "The researched Feral Leap stuns and knocks down; the leap pattern is movement."
         }
       ]
     }

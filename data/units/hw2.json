@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.3.0",
+  "vocab_version": "1.4.0",
   "game": "hw2",
   "units": [
     {
@@ -15,7 +15,7 @@
       "availability": "unique",
       "roles": {
         "primary": "anti-infantry",
-        "secondary": ["infiltrator", "anti-armour"]
+        "secondary": ["infiltrator", "disabler"]
       },
       "tier": {
         "band": "t1",
@@ -147,7 +147,7 @@
       ],
       "countered_by": [
         {
-          "ref": "role:marksman",
+          "ref": "weapon:sniper",
           "why": "A patch in April 2018 raised the damage Snipers do to infantry-type heroes."
         },
         {
@@ -292,7 +292,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Infiltrator rests on the codex naming a vehicle hijack among what his leap does; the takeover itself needs the bought upgrade. Anti-armour comes from the bought laser, which the gameplay page calls effective against vehicles (roles.secondary step 5). Anti-air from the same laser ranks after it and drops out. Raider is closed to him at medium speed."
+          "note": "Infiltrator rests on the codex naming a vehicle hijack among what his leap does; the takeover itself needs the bought upgrade. Disabler comes from the stun of the same Spartan Slam. Anti-armour, which the gameplay page gives the bought laser, ranks later, at step 5, and drops out, as does anti-air from that laser. Raider is closed to him at medium speed."
         },
         {
           "path": "armament/1",
@@ -364,17 +364,15 @@
           "path": "availability",
           "rule": "availability:unique min_tier t2",
           "note": "A leader hero sold at tech level 1, which the registry counts as t1; our list starts heroes at t2."
+        },
+        {
+          "path": "roles/secondary/1",
+          "rule": "roles:disabler requires weapon-trait:stun|weapon-trait:root|weapon-trait:silence|weapon-trait:slow|damage:cryo|damage:emp|category:control|pattern:mind-control",
+          "note": "Spartan Slam stuns; it is a leap, and the validator reads no stun from it."
         }
       ],
       "researched_by": "batch r4, agent b06",
-      "fit_notes": [
-        {
-          "path": "roles",
-          "used": "infiltrator, anti-armour",
-          "wanted": "disabler",
-          "note": "The slam's stun is a real disabling part, but disabler needs a stun weapon trait or a control pattern, and the stun sits on a leap ability, so the role is left out."
-        }
-      ],
+      "fit_notes": [],
       "lineage": "spartan"
     },
     {
@@ -963,7 +961,7 @@
       "availability": "open",
       "roles": {
         "primary": "anti-armour",
-        "secondary": ["anti-infantry"]
+        "secondary": ["anti-infantry", "disabler"]
       },
       "tier": {
         "band": "t3",
@@ -1006,7 +1004,7 @@
           "damage": "armour-piercing",
           "mount": "body-aim",
           "delivery": "hitscan",
-          "range": "off-screen",
+          "range": "long",
           "can_target": ["infantry", "ground-vehicle", "structure"],
           "summary": "A huge electromagnetic gun on the shoulder that throws a heavy slug at ground targets from a very great distance, further than the walker itself can see, with a slow rate of fire. It cannot aim at aircraft. A patch of November 2017 lengthened its reach."
         },
@@ -1020,13 +1018,15 @@
           "range": "medium",
           "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
           "traits": ["anti-air"],
-          "summary": "A rapid-firing shell gun on the left arm that can shoot at anything on the ground or in the air, though the walker as a whole does poorly against aircraft. A patch of November 2017 lengthened its reach."
+          "summary": "A rapid-firing shell gun on the left arm that can shoot at anything on the ground or in the air, though the walker as a whole does poorly against aircraft. A patch of November 2017 lengthened its reach.",
+          "seat": "gunner"
         }
       ],
       "crew": {
-        "model": "solo",
+        "model": "driver-gunner",
         "basis": "proposal",
-        "notes": "The lore gives it one operator. The two guns sit on separate hardpoints, but no page read says they fire at the same moment, so by decision 2A they count as firing one at a time and both stay with the driver."
+        "notes": "The lore gives it one operator. Driver and gunner is our proposal: the autocannon sits on its own mount on the left arm, so by decision 2A a gunner fires it beside the railgun. A lone driver takes over both.",
+        "solo_fallback": "full-control"
       },
       "abilities": [
         {
@@ -1045,7 +1045,7 @@
       },
       "strengths": [
         {
-          "ref": "range:off-screen",
+          "ref": "range:long",
           "why": "The railgun strikes ground targets from further off than the walker itself can see."
         },
         {
@@ -1102,7 +1102,7 @@
         }
       ],
       "memorable": "A towering two-legged walker that picks off vehicles from very far with a shoulder railgun and, once upgraded, stamps out a stunning shockwave.",
-      "as_player": "You stride slowly behind the front as the team's long gun, lining up vehicles with the railgun, which reaches past your own view when a teammate shows you the target, and using the arm cannon on whatever else comes near. With Stomp bought, anything that rushes your feet gets stunned.",
+      "as_player": "You stride slowly behind the front as the team's long gun, lining up vehicles with the railgun, which reaches past your own view when a teammate shows you the target, while a gunner, or you alone, turns the arm cannon on whatever else comes near. With Stomp bought, anything that rushes your feet gets stunned.",
       "sources": [
         {
           "url": "https://www.halopedia.org/Mark_II_(J)_Colossus",
@@ -1182,7 +1182,7 @@
         },
         {
           "path": "armament/0/range",
-          "note": "HaloWars2.com gives the walker one reach and does not say which gun it belongs to. It is read as the railgun's, because the game's words tie the huge distances to that gun; were it the autocannon's, the railgun would reach at least as far. The figure is long by the Marines' measure and also beyond the line of sight on the same page, hence off-screen. No page says the gun needs spotters."
+          "note": "HaloWars2.com gives the walker one reach and does not say which gun it belongs to. It is read as the railgun's, because the game's words tie the huge distances to that gun; were it the autocannon's, the railgun would reach at least as far. The figure is long by the Marines' measure. It also passes the line of sight on the same page, which does not make a straight gun off-screen, and no page says the gun needs spotters."
         },
         {
           "path": "armament/1/range",
@@ -1194,7 +1194,7 @@
         },
         {
           "path": "crew/model",
-          "note": "Driver plus gunner if the two guns are taken to fire together: they sit on separate hardpoints (the M193LP autocannon page, Halopedia, puts it on the left arm), but no page says they shoot at the same moment."
+          "note": "No page says the two guns shoot at the same moment. The crew rule takes it that they do in a commanded game, as they sit on separate mounts (the M193LP autocannon page, Halopedia, puts the autocannon on the left arm)."
         },
         {
           "path": "abilities/0",
@@ -1225,18 +1225,18 @@
           "note": "HaloWars2.com's figure and the game's word agree. The comparison with the Scorpion uses the site's page for that tank (https://halowars2.com/scorpion.html)."
         }
       ],
-      "fit_notes": [
-        {
-          "path": "roles",
-          "used": "anti-armour, anti-infantry",
-          "wanted": "disabler",
-          "note": "Stomp stuns, but disabler needs a stun weapon trait or a control pattern. The stun sits on an ability whose pattern, a slam that hurts everything around, belongs to the weapon patterns."
-        }
-      ],
+      "fit_notes": [],
       "review": {
         "status": "unchecked"
       },
-      "researched_by": "batch r4, agent b07"
+      "researched_by": "batch r4, agent b07",
+      "atypical": [
+        {
+          "path": "roles/secondary/1",
+          "rule": "roles:disabler requires weapon-trait:stun|weapon-trait:root|weapon-trait:silence|weapon-trait:slow|damage:cryo|damage:emp|category:control|pattern:mind-control",
+          "note": "The bought Stomp stuns; its pattern is a weapon pattern, and the validator reads no stun from it."
+        }
+      ]
     },
     {
       "id": "hw2.banished.scarab",
@@ -2065,7 +2065,7 @@
       ],
       "countered_by": [
         {
-          "ref": "role:marksman",
+          "ref": "weapon:sniper",
           "why": "The April 2018 patch notes make Snipers hit heroes on foot harder, and this Captain is one of those."
         },
         {
@@ -2199,7 +2199,7 @@
         },
         {
           "path": "countered_by",
-          "note": "The marksman and anti-infantry entries rest on https://www.halopedia.org/Season_10_(Halo_Wars_2) (patch of 2 April 2018), which speaks of all infantry-type heroes and does not name the Captain. The off-screen entry is reasoned from its slow pace and the beam's reach on HaloWars2.com, the speed entry from its slow pace."
+          "note": "The sniper and anti-infantry entries rest on https://www.halopedia.org/Season_10_(Halo_Wars_2) (patch of 2 April 2018), which speaks of all infantry-type heroes and does not name the Captain. The off-screen entry is reasoned from its slow pace and the beam's reach on HaloWars2.com, the speed entry from its slow pace."
         },
         {
           "path": "counters",
@@ -2334,9 +2334,9 @@
         "notes": "A hovering support flier, well short of the Banshee, the core Banished aircraft, and a little ahead of the Vulture. HaloWars2.com's figure is a little above a Marine's, in the medium band. A February 2018 patch note that raised its speed slightly had called it slow; the figure it set, level with a Marine's, would be medium too."
       },
       "body": {
-        "plan": "rotorcraft",
+        "plan": "floating-hull",
         "size": "large",
-        "notes": "A beetle-like flier with six mechanical legs trailing under a rounded shell; it takes the word list's helicopter or VTOL airframe. Large: the length on its page is a little more than the Wraith tank's."
+        "notes": "A beetle-like flier with six mechanical legs trailing under a rounded shell; no wings or rotors are described, so a floating hull. Large: the length on its page is a little more than the Wraith tank's."
       },
       "armour": {
         "class": "light",
@@ -2535,14 +2535,7 @@
           "sources_disagree": true
         }
       ],
-      "fit_notes": [
-        {
-          "path": "roles/primary",
-          "used": "buffer",
-          "wanted": "a protector role for units that hide or shield allies",
-          "note": "The type line calls it a support unit, but support needs healing or resupply. Buffer is the closest fit, though the Shroud raises no stat."
-        }
-      ],
+      "fit_notes": [],
       "review": {
         "status": "unchecked"
       },
@@ -2559,7 +2552,7 @@
       "availability": "open",
       "roles": {
         "primary": "buffer",
-        "secondary": ["area-denial"]
+        "secondary": ["disabler", "area-denial"]
       },
       "tier": {
         "band": "t1",
@@ -2727,6 +2720,10 @@
       ],
       "confidence": "medium",
       "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Disabler and area denial are both the keg's cloud, a button of every copy (step 2). Disabler rests on the slow in that cloud, which only HaloWars2.com gives."
+        },
         {
           "path": "tier",
           "note": "The outpost table says tech 1 and the unit page tech 0; both count as tier 1.",

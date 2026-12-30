@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/source-unit.schema.json",
   "schema_version": "1.0.0",
-  "vocab_version": "1.3.0",
+  "vocab_version": "1.4.0",
   "game": "uaw",
   "units": [
     {
@@ -70,7 +70,7 @@
           "damage": "energy",
           "mount": "free-aim",
           "delivery": "projectile",
-          "range": "off-screen",
+          "range": "long",
           "can_target": ["infantry", "ground-vehicle", "structure"],
           "condition": "Bought for one of the four leg sockets; lost if that socket is shot off.",
           "summary": "An extra plasma gun on a leg that reaches a little past what the walker can see by itself.",
@@ -311,7 +311,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Each of the two rests on one part bought for a socket, so list order ranks them. The Mutagen Tech Tree page of the Universe at War Wiki recommends the artillery part against tough living targets, which could also be read as anti-infantry."
+          "note": "Each of the two rests on one part bought for a socket, so list order ranks them. The Mutagen Tech Tree page of the Universe at War Wiki recommends the artillery part against tough living targets, which could also be read as anti-infantry. Siege rests on the Radiator Artillery part, read as a warhead lobbed a long way; no page read says plainly that its radiation harms buildings."
         },
         {
           "path": "armament/0/mount",
@@ -327,7 +327,7 @@
         },
         {
           "path": "armament/1/range",
-          "note": "The turret reaches a little past the walker's own sight by the listed figures, so it is off-screen; a teammate or other spotter would be needed for the last stretch."
+          "note": "The turret reaches a little past the walker's own sight by the listed figures. A straight gun is not off-screen for that, and no page says it needs a spotter."
         },
         {
           "path": "armament/2/range",
@@ -743,7 +743,7 @@
         },
         {
           "path": "crew",
-          "note": "Two seats rest on the maker's text saying he crushes while he fires. No page says whether the arm strikes by itself, in which case one seat would do."
+          "note": "Two seats rest on the maker's text saying he crushes while he fires."
         },
         {
           "path": "countered_by/1",
@@ -771,12 +771,6 @@
         }
       ],
       "fit_notes": [
-        {
-          "path": "resources",
-          "used": "limited-ammo",
-          "wanted": "ammunition gathered by the unit's own close attacks",
-          "note": "The stock is refilled by his own crushing, not by a base or supporter; kill-charge is meant for an upgrade or an ultimate."
-        },
         {
           "path": "armament/1/family",
           "used": "blades",
@@ -1198,7 +1192,7 @@
       "availability": "unique",
       "roles": {
         "primary": "support",
-        "secondary": ["disabler"]
+        "secondary": ["disabler", "buffer"]
       },
       "tier": {
         "band": "t2",
@@ -1461,7 +1455,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Disabler from Peace. Anti-infantry was weighed because a tip on her page calls Unmake deadly to crowds of infantry, but no ranking step gives it: it is no weapon and it harms every kind of unit."
+          "note": "Disabler and buffer both from Peace: what stands in its field can do nothing but walk, and nothing can hurt it. It covers friends and enemies alike, so buffer is the weaker of the two. Anti-infantry was weighed because a tip on her page calls Unmake deadly to crowds of infantry, but no ranking step gives it: it is no weapon and it harms every kind of unit."
         },
         {
           "path": "abilities/0/summary",
@@ -1512,10 +1506,6 @@
         {
           "path": "abilities/0/patterns",
           "note": "The aura's help to buildings is read as how fast they go up and are upgraded, which is how her page words it. If it also made them turn out units faster, boost-production would fit as a third pattern; no page read says so."
-        },
-        {
-          "path": "sources/1/kind",
-          "note": "Coded community because it was read on a news site, not on a site of the makers, although the developer studio signs it. Its text still counts as official for confidence. Whether such an article should be coded official is a question about the rule."
         }
       ],
       "fit_notes": [
@@ -1793,7 +1783,7 @@
         },
         {
           "path": "roles/secondary",
-          "note": "Buffer rests on research alone (step 5): with Shadowed Perception she hides the friends around her, which is read as the hiding fields of the Shroud (Halo Wars 2) and the Mothership (StarCraft II) were, although it raises no stat. Cleaning off mind control and viruses is not healing, repair or resupply. Remote Harm, also research, burns every kind of target through a link, so it gives no siege or anti role."
+          "note": "Buffer rests on research alone (step 5): with Shadowed Perception she hides the friends around her. Cleaning off mind control and viruses is not healing, repair or resupply. Remote Harm, also research, burns every kind of target through a link, so it gives no siege or anti role."
         },
         {
           "path": "abilities/2",
@@ -1827,12 +1817,6 @@
           "used": "upgrade-in-field",
           "wanted": "a pattern for being ignored by enemy units unless ordered",
           "note": "No registered pattern covers being left alone by automatic targeting."
-        },
-        {
-          "path": "roles/secondary",
-          "used": "buffer",
-          "wanted": "a protector role",
-          "note": "Hiding allies is neither healing nor resupply, so buffer is the nearest job, as for the shield of the Field Inverter."
         }
       ],
       "atypical": [],
@@ -1852,7 +1836,7 @@
       "availability": "open",
       "roles": {
         "primary": "raider",
-        "secondary": ["anti-infantry", "disabler"]
+        "secondary": ["anti-infantry", "scout"]
       },
       "tier": {
         "band": "t3",
@@ -1933,6 +1917,7 @@
         {
           "name": "Phoenix",
           "kind": "triggered",
+          "cooldown": "per-life",
           "summary": "Needs the third Light Matter research step. When she is destroyed in Light form, there is an even chance that she forms again at once with half her health.",
           "patterns": ["rise-again", "upgrade-in-field"],
           "source": "upgrade"
@@ -2117,7 +2102,7 @@
       "uncertain": [
         {
           "path": "roles/secondary",
-          "note": "Both roles follow the letter of the rules on thin grounds. Anti-infantry comes only from the area damage: no page names soldiers as her targets, while the makers' Patch Two notes (05-03-08 (Patch Two), Universe at War Wiki) speak of vehicles and buildings. Disabler comes only from the Dark gun's very slight slow. If one of them falls, scout is next, for her long sight."
+          "note": "Anti-infantry rests on thin grounds, only on the area damage: no page names soldiers as her targets, while the makers' Patch Two notes (05-03-08 (Patch Two), Universe at War Wiki) speak of vehicles and buildings. Scout comes from her long sight on light armour (step 4); no page read has her find or mark enemies. The Dark gun's slow is slight, so it gives no disabler."
         },
         {
           "path": "mobility/base",
@@ -2157,7 +2142,7 @@
         },
         {
           "path": "abilities/1",
-          "note": "No page gives a limit on how often the rebirth can happen, so no cooldown is coded. The Light Tech Tree ties it to Light form; the unit page names no form."
+          "note": "No page gives the rebirth a wait or a limit on how often it can happen. The Light Tech Tree ties it to Light form; the unit page names no form."
         },
         {
           "path": "availability",
@@ -2290,7 +2275,7 @@
           "damage": "armour-piercing",
           "mount": "free-aim",
           "delivery": "hitscan",
-          "range": "off-screen",
+          "range": "long",
           "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
           "traits": ["anti-air"],
           "summary": "One metal slug at a time, thrown by magnetism, with a short pause between shots. It reaches almost twice as far as the Ohm Robot's rifle and further than the walker can see. It does roughly half again full damage to vehicles, a little over full to soldiers, full to aircraft and less than full to the parts of walkers. It is silent while the shield is up."
@@ -2326,7 +2311,7 @@
           "why": "The wiki rates it as the best thing Novus has for shooting down aircraft."
         },
         {
-          "ref": "range:off-screen",
+          "ref": "range:long",
           "why": "It shoots further than it sees, so with someone spotting it can hit targets that cannot reach it."
         },
         {
@@ -2478,11 +2463,7 @@
       "uncertain": [
         {
           "path": "roles/secondary",
-          "note": "Buffer rests on the shield covering allies, which makes them harder to hurt, not stronger in any other way. Anti-air rests on one wiki sentence naming it Novus's best anti-aircraft weapon; the damage table has no aircraft row, so no bonus."
-        },
-        {
-          "path": "armament/0/range",
-          "note": "Off screen because the reach passes the listed sight. The Patch 3 notes (Universe at War Wiki) raise the walker's fog reveal by more than the listed sight rose, but even the full rise would leave its sight a little short of its reach, so the band holds."
+          "note": "Buffer rests on the shield covering allies. Anti-air rests on one wiki sentence naming it Novus's best anti-aircraft weapon; the damage table has no aircraft row, so no bonus."
         },
         {
           "path": "armament/0/delivery",
@@ -2596,12 +2577,6 @@
           "used": "raise-shield",
           "wanted": "a shield traded for the weapon that stays up as long as its mode",
           "note": "The shield has no pool or timer of its own: it lasts while the walker gives up its gun and passes part of each hit to the walker. A researched upgrade also sends shots back, which no pattern covers."
-        },
-        {
-          "path": "roles/secondary",
-          "used": "buffer",
-          "wanted": "a protector role",
-          "note": "Shielding allies is neither healing nor resupply, so buffer is the nearest job."
         }
       ],
       "modes": [
@@ -3080,7 +3055,7 @@
       "availability": "unique",
       "roles": {
         "primary": "raider",
-        "secondary": ["scout"]
+        "secondary": ["disabler", "scout"]
       },
       "tier": {
         "band": "t2",
@@ -3409,12 +3384,6 @@
         "status": "unchecked"
       },
       "fit_notes": [
-        {
-          "path": "roles",
-          "used": "raider, scout",
-          "wanted": "disabler",
-          "note": "Viral Control takes an enemy out of its owner's hands, but the mind-control pattern sits under conversion, so disabler's requirement is not met."
-        },
         {
           "path": "mobility/base",
           "used": "rotor",
