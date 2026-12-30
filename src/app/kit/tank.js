@@ -8,7 +8,7 @@ export const bodies = {}, drives = {}
 drives.tracks = (rig, u, { half = 3.3, l = 11.4, tw = 1.55 } = {}) => {
   const f = u.side, g = rig.node(null), red = f === 'soviet', n = red ? 5 : 6, wheel = red ? .86 : .74
   const y = wheel + .2, end = l / 2 - .85, zs = Array.from({ length: n }, (_, i) => -l / 2 + 2 + i * (l - 4) / (n - 1))
-  const path = loop([[zs[0], y, wheel + .1], [-end, y + .62, .74], [end, y + .72, .7], [zs[n - 1], y, wheel + .1]].reverse()), links = Math.round(path.length / .56), sets = []
+  const path = loop([[zs[0], y, wheel + .1], [-end, y + .62, .74], [end, y + .72, .7], [zs[n - 1], y, wheel + .1]]), links = Math.round(path.length / .56), sets = []
   for (const s of [1, -1]) {
     sets.push(rig.chain('drive', g, links, k => k.one(() => {
       // few faces: there are some eighty of these on a tank
@@ -28,7 +28,7 @@ drives.tracks = (rig, u, { half = 3.3, l = 11.4, tw = 1.55 } = {}) => {
       for (const z of [-l * .18, l * .16]) out(z, y + 1.06, .26, r => k.lathe([[0, 0], [r, 0], [r, .3], [0, .34]], { axis: 'x', m: 'metal', n: 10 }))
     }, { at: [s * half, 0, 0] })
   }
-  rig.tick.push(o => sets.forEach((x, i) => x.set(-((o.roll ?? 0) + (i ? -1 : 1) * (o.turned ?? 0) * half) / .56)))
+  rig.tick.push(o => sets.forEach((x, i) => x.set(((o.roll ?? 0) + (i ? -1 : 1) * (o.turned ?? 0) * half) / .56)))
   return { top: y + 1.98, half, tw, out: half + tw / 2 }
 }
 

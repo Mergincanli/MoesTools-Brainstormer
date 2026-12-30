@@ -67,7 +67,10 @@ models['sc2.terran.marine'] = {
 - A unit with a gun sets `rig.main`: the result of `rig.add('main', ...)` with `mouth`, the places where its barrels end in that piece's own frame. `k.moving('recoil', [x, y, z], fn)` holds what jumps back at a shot.
 - What flies hangs on `afloat(rig, height, bob, speed)`. What walks uses `walk`, people `trooper`, vehicles `tracks` and `wheels`: all in `frames.js`, each with its own looks. `sc2-terran-ground.js` has an example of a soldier, a tank and a buggy; `dow1.js` and `pa.js` of beasts and machines with limbs; `sc2-protoss.js` of ships.
 - `k.clear(fn, { cells, full })` makes glass, shields and energy that you can see through.
-- Stay under about 25,000 triangles; a person needs about 7,000.
+- A living body is a `form` with plates on it (`beasts.js`; `sc2-zerg.js` has horns, sacs, bands of shell and flaps of skin). List its points from back to front, or from top to bottom: then `v = 0` is the upper or the front side. The other way round, plates land underneath.
+- `lathe` needs a profile that runs upwards, or its faces turn inside out. `glow` is always mixed with white, so a red lamp comes out pink: paint a red part with another colour slot.
+- A person cut off by the camera on `sheet.html` is only too near: use a larger picture, not `zoom` above 1.3.
+- Stay under about 25,000 triangles; a person needs 7,000 to 13,000.
 - `units/index.js` brings a file in when the first unit of it is pictured. A new game needs a line there.
 
 ## How to look at your work

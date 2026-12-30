@@ -113,7 +113,7 @@ const gear = {}
 /** A second row of broad pads beside the track, along the ground and round both ends. */
 gear['wide-tracks'] = (k, o) => {
   const h = hullOf(o), f = h.f, wheel = f === 'soviet' ? .86 : .74, y = wheel + .2, end = h.l / 2 - .85, a = -h.l / 2 + 2, b = h.l / 2 - 2
-  const low = wheel + (f === 'soviet' ? -.14 : -.08), path = loop([[a, y, low], [-end, y + .62, .74], [end, y + .72, .7], [b, y, low]].reverse()), n = Math.round(path.length / 1.08), x = h.half + h.tw / 2 - .14
+  const low = wheel + (f === 'soviet' ? -.14 : -.08), path = loop([[a, y, low], [-end, y + .62, .74], [end, y + .72, .7], [b, y, low]]), n = Math.round(path.length / 1.08), x = h.half + h.tw / 2 - .14
   const pad = i => {
     if (f === 'soviet') { // cast duck bills: a gold lug and two bolts each
       k.plate([[x, -.46], [x + .9, -.46], [x + 1.45, -.2], [x + 1.45, .2], [x + .9, .46], [x, .46]], .24, { m: 'metal', b: .07 })

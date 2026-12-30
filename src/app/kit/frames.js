@@ -18,7 +18,7 @@ const PI = Math.PI, clamp = (x, a, b) => Math.max(a, Math.min(b, x))
  */
 export function tracks(rig, { half = 3.3, l = 11.4, w = 1.55, z = 0, n = 6, r = .72, front = [.7, .62], back = [.62, .66], pad = .56, rollers = 2, hub, link, node, one = false } = {}) {
   const g = rig.node(node ?? null, [0, 0, z]), y = r + .2, zf = l / 2 - front[1] - .14, zb = -l / 2 + back[1] + .14, a = zb + back[1] * .75 + r * .7, b = zf - front[1] * .75 - r * .7, zs = Array.from({ length: n }, (_, i) => (n > 1 ? a + i * (b - a) / (n - 1) : 0))
-  const path = loop([[zs[0], y, r + .1], [zb, y + back[0], back[1] + .1], [zf, y + front[0], front[1] + .1], [zs[n - 1], y, r + .1]].reverse()), links = Math.round(path.length / pad), sets = []
+  const path = loop([[zs[0], y, r + .1], [zb, y + back[0], back[1] + .1], [zf, y + front[0], front[1] + .1], [zs[n - 1], y, r + .1]]), links = Math.round(path.length / pad), sets = []
   const shoe = link ?? (k => {
     k.loft([{ y: -.08, p: rect(w, pad * .84) }, { y: .08, p: rect(w, pad * .8) }], { m: 'rubber' })
     for (const x of [-w * .27, w * .27]) k.loft([{ y: .07, p: scaled(rect(w * .42, pad * .46), 1, 1, x) }, { y: .19, p: scaled(rect(w * .36, pad * .3), 1, 1, x) }], { m: 'metal', low: false })
@@ -38,7 +38,7 @@ export function tracks(rig, { half = 3.3, l = 11.4, w = 1.55, z = 0, n = 6, r = 
       for (let i = 0; i < rollers; i++) { const t = (i + 1) / (rollers + 1); out(zb + (zf - zb) * t, y + (back[0] + back[1]) * (1 - t) + (front[0] + front[1]) * t - .24, .24, q => k.lathe([[0, 0], [q, 0], [q, .28], [0, .32]], { axis: 'x', m: 'metal', n: 10 })) }
     }, { at: [one ? 0 : s * half, 0, 0] })
   }
-  rig.tick.push(o => sets.forEach((x, i) => x.set(-((o.roll ?? 0) + (one ? 0 : (i ? -1 : 1) * (o.turned ?? 0) * half)) / pad)))
+  rig.tick.push(o => sets.forEach((x, i) => x.set(((o.roll ?? 0) + (one ? 0 : (i ? -1 : 1) * (o.turned ?? 0) * half)) / pad)))
   return { top: y + Math.max(front[0] + front[1], back[0] + back[1]) + .2, half, tw: w, out: half + w / 2, y }
 }
 
