@@ -3,9 +3,11 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { describe, it } from 'node:test'
+import { PerspectiveCamera } from 'three'
 import { generatorFile, libraryFile } from '../scripts/lib/app-data.mjs'
 import { newBench, rollUnit } from '../src/app/bench.ts'
 import { appData } from '../src/app/data.ts'
+import { aim, EDGE, frameOf } from '../src/app/drawing/aim.ts'
 import { unitOf } from '../src/app/drawing/draw.ts'
 import { build } from '../src/app/drawing/model.ts'
 import { shapeOf } from '../src/app/drawing/picture.ts'
@@ -22,9 +24,10 @@ const drawings = x => (x && typeof x === 'object' ? [...(typeof x.draw === 'stri
 /** Is there a body for it on this side? */
 const hasBody = (side, plan) => `${side} ${plan}` in bodies || plan in bodies
 
-/** Builds a unit and looks at how big it is. */
-function check(u, name) {
+/** Builds a unit and looks at how big it is. look: what else to do with it, before it moves. */
+function check(u, name, look) {
   const rig = build(u), b = rig.box(true)
+  look?.(rig.group)
   rig.pose({ t: 1.3, aim: .7, roll: 2, moving: 1, kick: 1, apart: .5 })
   for (const v of [...b.min.toArray(), ...b.max.toArray()]) assert.ok(Number.isFinite(v), `${name}: its size is not a number`)
   assert.ok(b.max.y > .8 && b.max.y < 40 && b.max.z - b.min.z > 1 && b.max.z - b.min.z < 60, `${name}: ${b.max.y} high, ${b.max.z - b.min.z} long`)
@@ -61,9 +64,15 @@ describe('the 3D drawings', () => {
     }
     assert.ok(n > 60)
   })
-  it('builds a picture for every real unit of the library, from its own model where it has one', async () => {
+  it('builds a picture for every real unit of the library, from its own model where it has one, and cuts nothing off', async () => {
     await fetchModels()
-    for (const u of libraryFile().units) check(shapeOf(u, app.shop.words), u.name)
+    const cam = new PerspectiveCamera(20, 1, 1, 400)
+    for (const u of libraryFile().units) check(shapeOf(u, app.shop.words), u.name, group => {
+      aim(cam, group, 'unit')
+      const { min, max } = frameOf(group, cam)
+      assert.ok(Math.max(-min.x, -min.y, max.x, max.y) < EDGE + 1e-6, `${u.id}: the edge of its small picture cuts it`)
+      assert.ok(Math.max(max.x - min.x, max.y - min.y) > 1.2, `${u.id}: it is small in its picture`)
+    })
   })
   it('lays a track around the outside of its wheels, right way up, and lets it run backwards on the ground', () => {
     // [z, y, r]: the last road wheel, the driving wheel behind it, the wheel in front, the first road wheel
